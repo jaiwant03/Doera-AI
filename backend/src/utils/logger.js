@@ -1,12 +1,24 @@
+import { redactSecrets } from '../services/guardrailService.js';
+
+const scrub = (val) => {
+  if (val === null || val === undefined || val === '') return '';
+  if (typeof val === 'string') return redactSecrets(val, { redactGenericJwt: true });
+  try {
+    return redactSecrets(JSON.stringify(val), { redactGenericJwt: true });
+  } catch {
+    return '[Unserializable Log Meta]';
+  }
+};
+
 export const logger = {
-  info: (msg, meta = '') => console.log(`[INFO] [${new Date().toISOString()}] ${msg}`, meta ? meta : ''),
-  warn: (msg, meta = '') => console.warn(`[WARN] [${new Date().toISOString()}] ${msg}`, meta ? meta : ''),
-  error: (msg, meta = '') => console.error(`[ERROR] [${new Date().toISOString()}] ${msg}`, meta ? meta : ''),
+  info: (msg, meta = '') => console.log(`[INFO] [${new Date().toISOString()}] ${scrub(msg)}`, meta ? scrub(meta) : ''),
+  warn: (msg, meta = '') => console.warn(`[WARN] [${new Date().toISOString()}] ${scrub(msg)}`, meta ? scrub(meta) : ''),
+  error: (msg, meta = '') => console.error(`[ERROR] [${new Date().toISOString()}] ${scrub(msg)}`, meta ? scrub(meta) : ''),
   debug: (msg, meta = '') => {
     if (process.env.NODE_ENV !== 'production') {
-      console.debug(`[DEBUG] [${new Date().toISOString()}] ${msg}`, meta ? meta : '');
+      console.debug(`[DEBUG] [${new Date().toISOString()}] ${scrub(msg)}`, meta ? scrub(meta) : '');
     }
-  }
+  },
 };
 
 // Guarantee global availability across all execution contexts, callbacks, and dynamically loaded modules
@@ -18,4 +30,3 @@ if (typeof globalThis !== 'undefined') {
 }
 
 export default logger;
-

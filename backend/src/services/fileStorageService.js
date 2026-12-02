@@ -69,14 +69,24 @@ class FileStorageService {
       return Buffer.from(textContent, 'utf8');
     }
 
-    // 4. File already on disk
-    if (attachment.storagePath && fs.existsSync(attachment.storagePath)) {
+    // 4. File already on disk (Strictly restricted to UPLOADS_ROOT to prevent repo/env file disclosure)
+    if (attachment.storagePath && this.isSafeUploadPath(attachment.storagePath) && fs.existsSync(attachment.storagePath)) {
       try {
         return fs.readFileSync(attachment.storagePath);
       } catch (_) {}
     }
 
     return null;
+  }
+
+  /**
+   * Ensures a storage path resolves strictly inside the UPLOADS_ROOT directory
+   */
+  isSafeUploadPath(candidatePath) {
+    if (!candidatePath || typeof candidatePath !== 'string') return false;
+    const resolvedRoot = path.resolve(UPLOADS_ROOT) + path.sep;
+    const resolvedTarget = path.resolve(candidatePath);
+    return resolvedTarget.startsWith(resolvedRoot);
   }
 
   /**
@@ -90,8 +100,8 @@ class FileStorageService {
     const mimeType = attachment.type || attachment.mimeType || 'application/octet-stream';
     const declaredSize = attachment.size || (buffer ? buffer.length : 0);
 
-    // If we have an existing valid storagePath that still exists, reuse it
-    if (attachment.storagePath && fs.existsSync(attachment.storagePath) && (!buffer || buffer.length === 0)) {
+    // If we have an existing valid storagePath inside UPLOADS_ROOT that still exists, reuse it
+    if (attachment.storagePath && this.isSafeUploadPath(attachment.storagePath) && fs.existsSync(attachment.storagePath) && (!buffer || buffer.length === 0)) {
       return {
         ...attachment,
         storagePath: attachment.storagePath,
