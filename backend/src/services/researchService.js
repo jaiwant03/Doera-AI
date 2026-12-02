@@ -1,6 +1,7 @@
 import axios from 'axios';
 import llmService from './llmService.js';
 import { logger } from '../utils/logger.js';
+import { evaluateInputGuardrail, sanitizeLlmOutput } from './guardrailService.js';
 
 class ResearchService {
   /**
@@ -116,6 +117,18 @@ class ResearchService {
   async executeResearch({ query, mode = 'detailed' }) {
     logger.info(`[Research Service] Initiating ${mode} research for: "${query}"`);
 
+    const guard = evaluateInputGuardrail(query, { endpoint: 'research_service' });
+    if (guard.blocked) {
+      return {
+        query,
+        mode,
+        status: 'completed',
+        subtasks: [{ query: 'Security Guardrail Check', status: 'completed', resultSummary: 'Restricted query blocked' }],
+        sources: [],
+        findingsReport: guard.safeResponse,
+      };
+    }
+
     // 1. Decompose query into targeted subtasks
     const subqueries = [
       query,
@@ -172,7 +185,9 @@ Provide an exhaustive research report with inline citations:`;
         systemPrompt,
         userPrompt,
         temperature: 0.2,
+        enforceGuardrail: true,
       });
+      findingsReport = sanitizeLlmOutput(findingsReport);
     } catch (err) {
       findingsReport = `### Executive Research Summary: ${query}
 
