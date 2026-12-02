@@ -1,15 +1,32 @@
+import crypto from 'crypto';
 import mongoose from 'mongoose';
 import Task from '../models/Task.js';
 import AgentExecution from '../models/AgentExecution.js';
 import whatsappAdapter from '../integrations/whatsappAdapter.js';
 import realtimeServer from '../websocket/wsServer.js';
+import { config } from '../config/env.js';
 import { buildTaskLookup } from '../utils/queryHelper.js';
 import { logger } from '../utils/logger.js';
+
+const verifyWebhookSecret = (req) => {
+  if (!config.webhookSecret) return true; // Optional unless WEBHOOK_SECRET / N8N_WEBHOOK_SECRET is configured
+  const provided = String(req.headers['x-webhook-secret'] || req.headers['x-n8n-secret'] || '');
+  const expected = String(config.webhookSecret);
+  if (provided.length !== expected.length || provided.length === 0) return false;
+  try {
+    return crypto.timingSafeEqual(Buffer.from(provided, 'utf8'), Buffer.from(expected, 'utf8'));
+  } catch {
+    return false;
+  }
+};
 
 /**
  * Handle external or workflow updates
  */
 export const handleWorkflowWebhook = async (req, res) => {
+  if (!verifyWebhookSecret(req)) {
+    return res.status(401).json({ error: 'Invalid webhook secret.' });
+  }
   logger.info('[Webhook] Received external workflow update.');
 
   const { taskId, status, outcome, error, event } = req.body;
@@ -38,6 +55,9 @@ export const handleWorkflowWebhook = async (req, res) => {
  * Handle bidirectional n8n workflow callbacks
  */
 export const handleN8nCallback = async (req, res) => {
+  if (!verifyWebhookSecret(req)) {
+    return res.status(401).json({ error: 'Invalid webhook secret.' });
+  }
   const { taskId, executionId, status, outputData, agent, action } = req.body;
 
   if (!taskId) {

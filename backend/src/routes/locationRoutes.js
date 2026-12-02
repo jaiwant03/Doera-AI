@@ -1,13 +1,16 @@
 import express from 'express';
 import locationService from '../services/locationService.js';
+import { locationLimiter } from '../middleware/rateLimiter.js';
+import { httpCache } from '../middleware/cacheMiddleware.js';
 import { logger } from '../utils/logger.js';
 
 const router = express.Router();
+router.use(locationLimiter);
 
 /**
  * GET /api/location/geocode?q=...
  */
-router.get('/geocode', async (req, res) => {
+router.get('/geocode', httpCache({ ttlSeconds: 3600, prefix: 'http_geo', varyByUser: false, allowPublic: true }), async (req, res) => {
   const { q } = req.query;
   if (!q) {
     return res.status(400).json({ error: 'Query parameter "q" is required.' });
@@ -28,7 +31,7 @@ router.get('/geocode', async (req, res) => {
 /**
  * GET /api/location/reverse?lat=...&lng=...
  */
-router.get('/reverse', async (req, res) => {
+router.get('/reverse', httpCache({ ttlSeconds: 3600, prefix: 'http_revgeo', varyByUser: false, allowPublic: true }), async (req, res) => {
   const { lat, lng } = req.query;
   if (lat === undefined || lng === undefined) {
     return res.status(400).json({ error: 'Parameters "lat" and "lng" are required.' });

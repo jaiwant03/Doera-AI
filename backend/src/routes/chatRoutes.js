@@ -13,13 +13,14 @@ import {
 } from '../controllers/chatController.js';
 import { authenticate } from '../middleware/auth.js';
 import { chatLimiter } from '../middleware/rateLimiter.js';
+import { httpCache } from '../middleware/cacheMiddleware.js';
 
 const router = express.Router();
 
 router.use(authenticate);
 
 // Models
-router.get('/models', getModels);
+router.get('/models', httpCache({ ttlSeconds: 300, prefix: 'http_models', varyByUser: false, allowPublic: true }), getModels);
 
 // Streaming & Standard Messaging (protected by user-based chatLimiter)
 router.post('/stream', chatLimiter, streamMessage);

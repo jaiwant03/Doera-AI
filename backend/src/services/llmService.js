@@ -3,6 +3,7 @@ import axios from 'axios';
 import { config } from '../config/env.js';
 import { logger } from '../utils/logger.js';
 import modelManager from './modelManager.js';
+import loadBalancerService from './loadBalancerService.js';
 import {
   validateGroqApiKeyFormat,
   sanitizeErrorMessage,
@@ -20,8 +21,9 @@ class LLMService {
   constructor() {
     this.provider = config.llmProvider;
     this.groqCooldownUntil = 0;
+    this.groqClientsByNode = new Map();
 
-    // Validate GROQ_API_KEY hygiene & header safety without exposing key material
+    // Validate GROQ_API_KEY(S) hygiene & header safety without exposing key material
     const keyStatus = validateGroqApiKeyFormat(config.groqApiKey);
     if (keyStatus.configured && !keyStatus.headerSafe) {
       logger.error('[LLM Service] GROQ_API_KEY rejected due to unsafe control/whitespace characters. Groq client disabled.');
@@ -35,6 +37,32 @@ class LLMService {
 
     this.openaiApiKey = config.openaiApiKey;
     this.openaiBaseUrl = config.openaiBaseUrl || 'https://api.openai.com/v1';
+  }
+
+  _acquireGroqLease(excludeIds = []) {
+    const pool = loadBalancerService.getPool('llm');
+    if (!pool) return null;
+    return pool.selectNode({ providerFilter: 'groq', excludeIds });
+  }
+
+  _getGroqClient(lease) {
+    if (!lease) return this.groqClient;
+    if (this.groqClientsByNode.has(lease.id)) {
+      return this.groqClientsByNode.get(lease.id);
+    }
+    const secret = lease.getSecret();
+    const status = validateGroqApiKeyFormat(secret);
+    if (!status.configured || !status.headerSafe) return null;
+    const client = new Groq({ apiKey: secret.trim(), timeout: 8000 });
+    this.groqClientsByNode.set(lease.id, client);
+    return client;
+  }
+
+  _hasHealthyGroqPool() {
+    const pool = loadBalancerService.getPool('llm');
+    if (!pool) return false;
+    const stats = pool.getStats();
+    return stats.nodes.some((n) => n.provider === 'groq' && n.circuitState !== 'OPEN' && !n.onCooldown);
   }
 
   /**
@@ -101,8 +129,8 @@ class LLMService {
       if (!signal?.aborted) onToken(safeChunk);
     });
 
-    // 1. Groq Native Stream
-    if (this.groqClient && !this._isGroqCoolingDown()) {
+    // 1. Groq Native Stream (Load-balanced across configured GROQ_API_KEYS / GROQ_API_KEY)
+    if ((this.groqClient || this._hasHealthyGroqPool()) && !this._isGroqCoolingDown()) {
       const modelsToTry = [
         chosenModel,
         'qwen/qwen3.8-27b',
@@ -110,14 +138,31 @@ class LLMService {
         'openai/gpt-oss-20b',
       ].filter(Boolean);
 
-      for (const modelName of modelsToTry) {
+      const triedKeyIds = [];
+      const maxKeyAttempts = Math.max(1, (config.groqApiKeys || []).length);
+
+      for (let keyAttempt = 0; keyAttempt < maxKeyAttempts; keyAttempt += 1) {
+        const lease = this._acquireGroqLease(triedKeyIds);
+        const activeGroqClient = this._getGroqClient(lease) || (keyAttempt === 0 ? this.groqClient : null);
+        if (!activeGroqClient) {
+          lease?.release();
+          break;
+        }
+        if (lease) triedKeyIds.push(lease.id);
+
+        let streamSucceeded = false;
+        let streamRateLimited = false;
+        let lastStreamErr = null;
+
         try {
-          const stream = await this.groqClient.chat.completions.create({
-            model: modelName,
-            messages: formattedMessages,
-            temperature: 0.3,
-            stream: true,
-          });
+          for (const modelName of modelsToTry) {
+            try {
+              const stream = await activeGroqClient.chat.completions.create({
+                model: modelName,
+                messages: formattedMessages,
+                temperature: 0.3,
+                stream: true,
+              });
 
           for await (const chunk of stream) {
             if (signal?.aborted) break;
@@ -127,17 +172,32 @@ class LLMService {
             }
           }
           safeStream.flush();
+          streamSucceeded = true;
           return;
         } catch (err) {
+          lastStreamErr = err;
           logger.warn(`[LLM Stream] Groq stream model ${modelName} failed, checking fallback: ${sanitizeErrorMessage(err)}`);
           if (err.status === 429 || err.message?.includes('rate_limit_exceeded') || err.message?.includes('Rate limit reached')) {
-            this._tripGroqCooldown(err.message);
+            streamRateLimited = true;
             break;
           }
           if (err.status === 401 || err.status === 403) {
             logger.error('[LLM Stream] Groq authentication guardrail rejected invalid credentials.');
             break;
           }
+        }
+      }
+        } finally {
+          if (lease) {
+            if (streamSucceeded) lease.recordSuccess();
+            else if (streamRateLimited) lease.recordRateLimit();
+            else lease.recordFailure();
+          }
+        }
+
+        if (streamRateLimited && !this._hasHealthyGroqPool()) {
+          this._tripGroqCooldown(lastStreamErr?.message || 'Rate limit reached across Groq pool');
+          break;
         }
       }
     }
@@ -226,17 +286,34 @@ class LLMService {
         ? userPrompt.slice(0, MAX_LLM_INPUT_CHARS)
         : userPrompt;
 
-    // 1. Cloud Groq Provider (Ultra-fast hosted GPT-OSS 120B / Qwen, zero local GPU required)
-    if (this.groqClient && !this._isGroqCoolingDown()) {
+    // 1. Cloud Groq Provider (Load-balanced across configured GROQ_API_KEYS / GROQ_API_KEY)
+    if ((this.groqClient || this._hasHealthyGroqPool()) && !this._isGroqCoolingDown()) {
       const modelsToTry = [
         'qwen/qwen3.8-27b',
         'openai/gpt-oss-120b',
         'openai/gpt-oss-20b',
       ];
 
-      for (const modelName of modelsToTry) {
+      const triedKeyIds = [];
+      const maxKeyAttempts = Math.max(1, (config.groqApiKeys || []).length);
+
+      for (let keyAttempt = 0; keyAttempt < maxKeyAttempts; keyAttempt += 1) {
+        const lease = this._acquireGroqLease(triedKeyIds);
+        const activeGroqClient = this._getGroqClient(lease) || (keyAttempt === 0 ? this.groqClient : null);
+        if (!activeGroqClient) {
+          lease?.release();
+          break;
+        }
+        if (lease) triedKeyIds.push(lease.id);
+
+        let loopCompletedWithoutReturn = false;
+        let attemptRateLimited = false;
+        let lastGenErr = null;
+
         try {
-          const response = await this.groqClient.chat.completions.create({
+          for (const modelName of modelsToTry) {
+            try {
+              const response = await activeGroqClient.chat.completions.create({
             model: modelName,
             messages: [
               { role: 'system', content: effectiveSystemPrompt },
@@ -273,11 +350,26 @@ class LLMService {
             logger.error('[LLM Service] Groq authentication guardrail blocked invalid credential attempt.');
             break;
           }
-          // If Groq is rate-limited on tokens, activate cooldown & break early so deterministic fallbacks engage
+          // If Groq is rate-limited on tokens, activate cooldown & break early so failover/fallback engages
           if (err.message?.includes('rate_limit_exceeded') || err.message?.includes('Rate limit reached') || err.status === 429) {
-            this._tripGroqCooldown(err.message);
+            lastGenErr = err;
+            attemptRateLimited = true;
             break;
           }
+        }
+      }
+          loopCompletedWithoutReturn = true;
+        } finally {
+          if (lease) {
+            if (!loopCompletedWithoutReturn) lease.recordSuccess();
+            else if (attemptRateLimited) lease.recordRateLimit();
+            else lease.recordFailure();
+          }
+        }
+
+        if (attemptRateLimited && !this._hasHealthyGroqPool()) {
+          this._tripGroqCooldown(lastGenErr?.message || 'Rate limit reached across Groq pool');
+          break;
         }
       }
     }

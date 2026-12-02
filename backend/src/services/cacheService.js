@@ -203,12 +203,12 @@ class CacheService {
    * Build normalized lookup cache key (bounded length via hash if long)
    */
   buildLookupKey(namespace, query) {
-    const normalized = String(query || '').trim().toLowerCase().replace(/\s+/g, ' ');
+    const normalized = String(query || '').trim().toLowerCase().replace(/\s+/g, '_');
     if (normalized.length > 96) {
       const digest = crypto.createHash('sha256').update(normalized).digest('hex').slice(0, 24);
-      return `${namespace}:h:${digest}`;
+      return `lookup:${namespace}:h_${digest}`;
     }
-    return `${namespace}:${normalized}`;
+    return `lookup:${namespace}:${normalized}`;
   }
 
   /**

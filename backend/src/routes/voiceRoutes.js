@@ -1,9 +1,12 @@
 import express from 'express';
 import { authenticate } from '../middleware/auth.js';
+import { voiceLimiter } from '../middleware/rateLimiter.js';
+import { sanitizeErrorMessage } from '../services/guardrailService.js';
 import voiceService from '../services/voiceService.js';
 
 const router = express.Router();
 router.use(authenticate);
+router.use(voiceLimiter);
 
 // 1. Transcribe Audio
 router.post('/transcribe', express.raw({ type: '*/*', limit: '25mb' }), async (req, res) => {
@@ -16,7 +19,7 @@ router.post('/transcribe', express.raw({ type: '*/*', limit: '25mb' }), async (r
     });
     res.json(result);
   } catch (err) {
-    res.status(500).json({ error: err.message || 'Transcription failed' });
+    res.status(500).json({ error: sanitizeErrorMessage(err) || 'Transcription failed' });
   }
 });
 
@@ -30,7 +33,7 @@ router.post('/speak', async (req, res) => {
     res.setHeader('Content-Type', 'audio/mpeg');
     res.send(audioBuffer);
   } catch (err) {
-    res.status(500).json({ error: err.message || 'Speech synthesis failed' });
+    res.status(500).json({ error: sanitizeErrorMessage(err) || 'Speech synthesis failed' });
   }
 });
 

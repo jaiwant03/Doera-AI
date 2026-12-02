@@ -1,5 +1,6 @@
 import express from 'express';
 import { requireAuth } from '../middleware/auth.js';
+import { researchLimiter } from '../middleware/rateLimiter.js';
 import {
   getMissions,
   createMission,
@@ -16,10 +17,10 @@ const router = express.Router();
 router.use(requireAuth);
 
 router.get('/', getMissions);
-router.post('/', createMission);
+router.post('/', researchLimiter, createMission);
 router.get('/:id', getMissionById);
 router.get('/:id/deliverables', getMissionDeliverables);
-router.post('/:id/follow-up', addFollowUpInstruction);
+router.post('/:id/follow-up', researchLimiter, addFollowUpInstruction);
 router.post('/:id/pause', pauseMission);
 router.post('/:id/resume', resumeMission);
 router.post('/:id/cancel', cancelMission);

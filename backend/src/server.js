@@ -8,7 +8,11 @@ import { v4 as uuidv4 } from 'uuid';
 import { config, validateEnv } from './config/env.js';
 import { connectDB, disconnectDB, isDBConnected, getDBStatus } from './config/database.js';
 import { getRedisClient, isRedisAvailable, disconnectRedis } from './config/redis.js';
-import { generalApiLimiter } from './middleware/rateLimiter.js';
+import { generalApiLimiter, authLimiter, getRateLimiterStats } from './middleware/rateLimiter.js';
+import { secretResponseGuard } from './middleware/secretResponseGuard.js';
+import { loadBalancerMiddleware, getNodeLoadMetrics } from './middleware/loadBalancerMiddleware.js';
+import cacheService from './services/cacheService.js';
+import loadBalancerService from './services/loadBalancerService.js';
 import heavyTaskLimiter from './utils/concurrencyLimiter.js';
 import { seedDefaultUsers } from './config/seed.js';
 import realtimeServer from './websocket/wsServer.js';
@@ -48,12 +52,21 @@ import proactiveEngine from './services/proactiveEngine.js';
 const app = express();
 const server = http.createServer(app);
 
+// Never advertise Express stack headers
+app.disable('x-powered-by');
+
 // Trust reverse proxy (essential for Render / Vercel accurate IP rate-limiting & SSL)
 app.set('trust proxy', 1);
 
 // Startup Environment Validation
 const envWarnings = validateEnv();
 envWarnings.forEach((w) => logger.warn(`[CONFIG] ${w}`));
+
+// Global Secret-Response & Header Guard (never leak keys, URIs, or credential fields)
+app.use(secretResponseGuard);
+
+// Adaptive Load Balancing Telemetry & Overload Shedding
+app.use(loadBalancerMiddleware);
 
 // Security Headers via Helmet (with permissive cross-origin resource policy for the SPA frontend)
 app.use(
@@ -157,6 +170,12 @@ const handleDependencies = (req, res) => {
       mode: isRedisAvailable() ? 'distributed-redis' : 'resilient-in-memory-fallback',
     },
     concurrency: heavyTaskLimiter.getStatus(),
+    cache: cacheService.getStats(),
+    rateLimiter: getRateLimiterStats(),
+    loadBalancer: {
+      node: getNodeLoadMetrics(),
+      pools: loadBalancerService.getSummary(),
+    },
     memoryTelemetry: {
       heapUsedMb: Number((mem.heapUsed / 1024 / 1024).toFixed(2)),
       heapTotalMb: Number((mem.heapTotal / 1024 / 1024).toFixed(2)),
@@ -173,7 +192,7 @@ app.use('/api', generalApiLimiter);
 
 // API Routes
 app.use('/api/auth', authRoutes);
-app.use('/auth', authRoutes); // Direct alias for external Google OAuth redirects and callbacks
+app.use('/auth', authLimiter, authRoutes); // Direct alias for external Google OAuth redirects and callbacks
 app.use('/api/chat', chatRoutes);
 app.use('/api/tasks', taskRoutes);
 app.use('/api/webhooks', webhookRoutes);

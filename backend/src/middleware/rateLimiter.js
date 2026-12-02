@@ -101,6 +101,7 @@ export const rateLimiter = (options = {}) => {
               res.setHeader('Retry-After', String(retryAfterSeconds));
               logger.warn(`[RateLimiter] 429 (${prefix}) triggered for ${identifier} (Redis)`);
               return res.status(429).json({
+                code: 'RATE_LIMIT_EXCEEDED',
                 error: 'Too many requests. Please slow down and try again shortly.',
                 retryAfterSeconds,
                 scope: prefix,
@@ -151,6 +152,7 @@ export const rateLimiter = (options = {}) => {
         res.setHeader('Retry-After', String(retryAfterSeconds));
         logger.warn(`[RateLimiter] 429 (${prefix}) triggered for ${identifier} (Memory)`);
         return res.status(429).json({
+          code: 'RATE_LIMIT_EXCEEDED',
           error: 'Too many requests. Please slow down and try again shortly.',
           retryAfterSeconds,
           scope: prefix,

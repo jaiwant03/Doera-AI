@@ -1,4 +1,5 @@
 import express from 'express';
+import { webhookLimiter } from '../middleware/rateLimiter.js';
 import {
   handleWorkflowWebhook,
   handleN8nCallback,
@@ -7,6 +8,7 @@ import {
 } from '../controllers/webhookController.js';
 
 const router = express.Router();
+router.use(webhookLimiter);
 
 router.post('/workflow', handleWorkflowWebhook);
 router.post('/n8n', handleN8nCallback);

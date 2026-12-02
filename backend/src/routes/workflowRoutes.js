@@ -1,5 +1,6 @@
 import express from 'express';
 import { authenticate } from '../middleware/auth.js';
+import { researchLimiter } from '../middleware/rateLimiter.js';
 import Workflow from '../models/Workflow.js';
 import WorkflowExecution from '../models/WorkflowExecution.js';
 import workflowCompiler from '../services/workflowCompiler.js';
@@ -19,7 +20,7 @@ router.get('/', async (req, res) => {
 });
 
 // Compile natural language prompt into workflow
-router.post('/compile', async (req, res) => {
+router.post('/compile', researchLimiter, async (req, res) => {
   try {
     const { prompt } = req.body;
     if (!prompt?.trim()) return res.status(400).json({ error: 'Prompt is required' });
