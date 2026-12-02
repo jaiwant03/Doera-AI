@@ -1,6 +1,7 @@
 import axios from 'axios';
 import { config } from '../config/env.js';
 import { logger } from '../utils/logger.js';
+import { validateGroqApiKeyFormat, sanitizeErrorMessage } from './guardrailService.js';
 
 class VoiceService {
   /**
@@ -8,7 +9,8 @@ class VoiceService {
    */
   async transcribeAudio({ buffer, filename = 'audio.webm', language = 'en' }) {
     // 1. Groq Ultra-Fast Whisper (Primary)
-    if (config.groqApiKey) {
+    const groqKeyCheck = validateGroqApiKeyFormat(config.groqApiKey);
+    if (groqKeyCheck.configured && groqKeyCheck.headerSafe) {
       try {
         const boundary = '----WebKitFormBoundary' + Math.random().toString(36).substring(2);
         let postData = [];
@@ -26,14 +28,14 @@ class VoiceService {
         const res = await axios.post('https://api.groq.com/openai/v1/audio/transcriptions', payload, {
           headers: {
             'Content-Type': `multipart/form-data; boundary=${boundary}`,
-            Authorization: `Bearer ${config.groqApiKey}`,
+            Authorization: `Bearer ${config.groqApiKey.trim()}`,
           },
           timeout: 12000,
         });
 
         return { text: res.data.text, provider: 'groq-whisper' };
       } catch (err) {
-        logger.warn(`[Voice Service] Groq Whisper failed: ${err.message}`);
+        logger.warn(`[Voice Service] Groq Whisper failed: ${sanitizeErrorMessage(err)}`);
       }
     }
 

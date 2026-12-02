@@ -3,27 +3,106 @@ import axios from 'axios';
 import { config } from '../config/env.js';
 import { logger } from '../utils/logger.js';
 import modelManager from './modelManager.js';
+import {
+  validateGroqApiKeyFormat,
+  sanitizeErrorMessage,
+  redactSecrets,
+  evaluateInputGuardrail,
+  sanitizeLlmOutput,
+  StreamingSecretSanitizer,
+  getChatSecurityDirective,
+} from './guardrailService.js';
+
+const MAX_LLM_INPUT_CHARS = 120000;
+const GROQ_RATE_LIMIT_COOLDOWN_MS = 15000;
 
 class LLMService {
   constructor() {
     this.provider = config.llmProvider;
-    this.groqClient = config.groqApiKey ? new Groq({ apiKey: config.groqApiKey, timeout: 5000 }) : null;
+    this.groqCooldownUntil = 0;
+
+    // Validate GROQ_API_KEY hygiene & header safety without exposing key material
+    const keyStatus = validateGroqApiKeyFormat(config.groqApiKey);
+    if (keyStatus.configured && !keyStatus.headerSafe) {
+      logger.error('[LLM Service] GROQ_API_KEY rejected due to unsafe control/whitespace characters. Groq client disabled.');
+      this.groqClient = null;
+    } else {
+      if (keyStatus.configured && !keyStatus.valid) {
+        logger.warn(`[LLM Service] GROQ_API_KEY format guardrail notice (${keyStatus.reason}). Ensure a valid gsk_ key is configured in environment variables.`);
+      }
+      this.groqClient = keyStatus.configured ? new Groq({ apiKey: config.groqApiKey.trim(), timeout: 8000 }) : null;
+    }
+
     this.openaiApiKey = config.openaiApiKey;
     this.openaiBaseUrl = config.openaiBaseUrl || 'https://api.openai.com/v1';
   }
 
   /**
-   * Genuine Progressive Token Streaming via Groq or OpenAI SSE
+   * Returns safe non-secret Groq configuration telemetry. Never leaks raw key material.
    */
-  async streamResponse({ messages, systemPrompt, model, onToken, signal }) {
+  getGroqGuardrailStatus() {
+    const status = validateGroqApiKeyFormat(config.groqApiKey);
+    return {
+      configured: status.configured,
+      validFormat: status.valid,
+      headerSafe: status.headerSafe,
+      rateLimitedCooldownActive: Date.now() < this.groqCooldownUntil,
+    };
+  }
+
+  _isGroqCoolingDown() {
+    return Date.now() < this.groqCooldownUntil;
+  }
+
+  _tripGroqCooldown(reason) {
+    this.groqCooldownUntil = Date.now() + GROQ_RATE_LIMIT_COOLDOWN_MS;
+    logger.warn(`[LLM Service] Groq rate-limit guardrail activated cooldown (${GROQ_RATE_LIMIT_COOLDOWN_MS / 1000}s): ${sanitizeErrorMessage(reason)}`);
+  }
+
+  _boundMessages(messages = []) {
+    return messages.map((m) => {
+      if (typeof m?.content === 'string' && m.content.length > MAX_LLM_INPUT_CHARS) {
+        return { ...m, content: m.content.slice(0, MAX_LLM_INPUT_CHARS) };
+      }
+      return m;
+    });
+  }
+
+  /**
+   * Genuine Progressive Token Streaming via Groq or OpenAI SSE with Key & Source-Code Guardrails
+   */
+  async streamResponse({ messages, systemPrompt, model, onToken, signal, enforceGuardrail = true }) {
     const chosenModel = model || modelManager.getDefaultModel();
-    const formattedMessages = [
-      { role: 'system', content: systemPrompt },
+
+    // Defense-in-depth input guardrail on latest user turn
+    if (enforceGuardrail && Array.isArray(messages) && messages.length > 0) {
+      const lastMsg = [...messages].reverse().find((m) => m.role === 'user');
+      const userText = typeof lastMsg?.content === 'string' ? lastMsg.content : '';
+      const check = evaluateInputGuardrail(userText);
+      if (check.blocked) {
+        for (const word of check.safeResponse.split(' ')) {
+          if (signal?.aborted) break;
+          onToken(word + ' ');
+        }
+        return;
+      }
+    }
+
+    const effectiveSystemPrompt = enforceGuardrail
+      ? `${systemPrompt || ''}\n${getChatSecurityDirective()}`.trim()
+      : systemPrompt;
+
+    const formattedMessages = this._boundMessages([
+      { role: 'system', content: effectiveSystemPrompt },
       ...messages,
-    ];
+    ]);
+
+    const safeStream = new StreamingSecretSanitizer((safeChunk) => {
+      if (!signal?.aborted) onToken(safeChunk);
+    });
 
     // 1. Groq Native Stream
-    if (this.groqClient) {
+    if (this.groqClient && !this._isGroqCoolingDown()) {
       const modelsToTry = [
         chosenModel,
         'qwen/qwen3.8-27b',
@@ -44,12 +123,21 @@ class LLMService {
             if (signal?.aborted) break;
             const token = chunk.choices[0]?.delta?.content || '';
             if (token) {
-              onToken(token);
+              safeStream.push(token);
             }
           }
+          safeStream.flush();
           return;
         } catch (err) {
-          logger.warn(`[LLM Stream] Groq stream model ${modelName} failed, checking fallback: ${err.message}`);
+          logger.warn(`[LLM Stream] Groq stream model ${modelName} failed, checking fallback: ${sanitizeErrorMessage(err)}`);
+          if (err.status === 429 || err.message?.includes('rate_limit_exceeded') || err.message?.includes('Rate limit reached')) {
+            this._tripGroqCooldown(err.message);
+            break;
+          }
+          if (err.status === 401 || err.status === 403) {
+            logger.error('[LLM Stream] Groq authentication guardrail rejected invalid credentials.');
+            break;
+          }
         }
       }
     }
@@ -95,19 +183,21 @@ class LLMService {
               try {
                 const parsed = JSON.parse(trimmed.slice(6));
                 const token = parsed.choices[0]?.delta?.content || '';
-                if (token) onToken(token);
+                if (token) safeStream.push(token);
               } catch (_) {}
             }
           }
         }
+        safeStream.flush();
         return;
       } catch (err) {
-        logger.warn('[LLM Stream] OpenAI stream failed:', err.message);
+        logger.warn('[LLM Stream] OpenAI stream failed:', sanitizeErrorMessage(err));
       }
     }
 
     // 3. Fallback progressive simulation if external streams fail
-    const fallbackText = "Hello! I am DOERA AI, your personal autonomous execution assistant (\"Don't Just Ask AI. Let AI Get It Done.\"). I specialize in taking real-world tasks off your shoulders—from finding verified local professionals and negotiating quotes to booking appointments and confirming outcomes.";
+    const fallbackText =
+      "Hello! I am DOERA AI, your personal autonomous execution assistant (\"Don't Just Ask AI. Let AI Get It Done.\"). I specialize in taking real-world tasks off your shoulders—from finding verified local professionals and negotiating quotes to booking appointments and confirming outcomes.";
     for (const word of fallbackText.split(' ')) {
       if (signal?.aborted) break;
       onToken(word + ' ');
@@ -116,11 +206,28 @@ class LLMService {
   }
 
   /**
-   * Complete prompt with structured JSON output or text
+   * Complete prompt with structured JSON output or text, with API key & output guardrails
    */
-  async generate({ systemPrompt, userPrompt, jsonMode = false, temperature = 0.2 }) {
+  async generate({ systemPrompt, userPrompt, jsonMode = false, temperature = 0.2, enforceGuardrail = false }) {
+    if (enforceGuardrail && !jsonMode && typeof userPrompt === 'string') {
+      const check = evaluateInputGuardrail(userPrompt);
+      if (check.blocked) {
+        return check.safeResponse;
+      }
+    }
+
+    const effectiveSystemPrompt =
+      enforceGuardrail && !jsonMode
+        ? `${systemPrompt || ''}\n${getChatSecurityDirective()}`.trim()
+        : systemPrompt;
+
+    const safeUserPrompt =
+      typeof userPrompt === 'string' && userPrompt.length > MAX_LLM_INPUT_CHARS
+        ? userPrompt.slice(0, MAX_LLM_INPUT_CHARS)
+        : userPrompt;
+
     // 1. Cloud Groq Provider (Ultra-fast hosted GPT-OSS 120B / Qwen, zero local GPU required)
-    if (this.groqClient) {
+    if (this.groqClient && !this._isGroqCoolingDown()) {
       const modelsToTry = [
         'qwen/qwen3.8-27b',
         'openai/gpt-oss-120b',
@@ -132,36 +239,43 @@ class LLMService {
           const response = await this.groqClient.chat.completions.create({
             model: modelName,
             messages: [
-              { role: 'system', content: systemPrompt },
-              { role: 'user', content: userPrompt },
+              { role: 'system', content: effectiveSystemPrompt },
+              { role: 'user', content: safeUserPrompt },
             ],
             temperature,
             max_tokens: 950,
             response_format: jsonMode ? { type: 'json_object' } : undefined,
           });
 
-          const content = response.choices[0]?.message?.content || '';
+          const rawContent = response.choices[0]?.message?.content || '';
+          const scrubbedContent = redactSecrets(rawContent, { redactGenericJwt: false });
+
           if (jsonMode) {
             try {
-              return JSON.parse(content);
+              return JSON.parse(scrubbedContent);
             } catch {
-              const match = content.match(/\{[\s\S]*\}/);
+              const match = scrubbedContent.match(/\{[\s\S]*\}/);
               if (match) return JSON.parse(match[0]);
-              return { error: 'Invalid JSON', raw: content };
+              return { error: 'Invalid JSON', raw: scrubbedContent };
             }
           }
-          return content;
+          return enforceGuardrail ? sanitizeLlmOutput(scrubbedContent) : scrubbedContent;
         } catch (err) {
-          logger.warn(`[LLM Service] Groq model ${modelName} completion failed: ${err.message}`);
+          logger.warn(`[LLM Service] Groq model ${modelName} completion failed: ${sanitizeErrorMessage(err)}`);
           if (jsonMode && err.error?.failed_generation) {
             try {
-              const cleaned = err.error.failed_generation.replace(/,\s*([\]\}])/g, '$1');
+              const cleaned = redactSecrets(err.error.failed_generation.replace(/,\s*([\]\}])/g, '$1'));
               const match = cleaned.match(/\{[\s\S]*\}/);
               if (match) return JSON.parse(match[0]);
             } catch {}
           }
-          // If Groq is rate-limited on tokens, break early so robust deterministic agent fallbacks can engage without hanging
+          if (err.status === 401 || err.status === 403) {
+            logger.error('[LLM Service] Groq authentication guardrail blocked invalid credential attempt.');
+            break;
+          }
+          // If Groq is rate-limited on tokens, activate cooldown & break early so deterministic fallbacks engage
           if (err.message?.includes('rate_limit_exceeded') || err.message?.includes('Rate limit reached') || err.status === 429) {
+            this._tripGroqCooldown(err.message);
             break;
           }
         }
@@ -176,8 +290,8 @@ class LLMService {
           {
             model: 'gpt-4o-mini',
             messages: [
-              { role: 'system', content: systemPrompt },
-              { role: 'user', content: userPrompt },
+              { role: 'system', content: effectiveSystemPrompt },
+              { role: 'user', content: safeUserPrompt },
             ],
             temperature,
             response_format: jsonMode ? { type: 'json_object' } : undefined,
@@ -191,15 +305,16 @@ class LLMService {
           }
         );
 
-        const content = res.data.choices[0]?.message?.content || '';
-        return jsonMode ? JSON.parse(content) : content;
+        const content = redactSecrets(res.data.choices[0]?.message?.content || '', { redactGenericJwt: false });
+        if (jsonMode) return JSON.parse(content);
+        return enforceGuardrail ? sanitizeLlmOutput(content) : content;
       } catch (err) {
-        logger.warn('[LLM Service] OpenAI cloud completion failed:', err.message);
+        logger.warn('[LLM Service] OpenAI cloud completion failed:', sanitizeErrorMessage(err));
       }
     }
 
     // 3. Intelligent deterministic fallback if external LLM key is not yet added
-    return this.fallbackCompletion(systemPrompt, userPrompt, jsonMode);
+    return this.fallbackCompletion(effectiveSystemPrompt, safeUserPrompt, jsonMode);
   }
 
   /**
@@ -232,7 +347,7 @@ class LLMService {
 
   fallbackCompletion(system, user, jsonMode) {
     if (!jsonMode) {
-      return `DOERA AI is processing your request: "${user.substring(0, 100)}..." with autonomous agent coordination.`;
+      return `DOERA AI is processing your request: "${String(user || '').substring(0, 100)}..." with autonomous agent coordination.`;
     }
 
     const sysLower = (system || '').toLowerCase();
