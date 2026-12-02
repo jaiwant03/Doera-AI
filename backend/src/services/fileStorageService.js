@@ -162,8 +162,8 @@ class FileStorageService {
 
     let targetPath = null;
 
-    // Check if it's an existing path on disk
-    if (typeof storagePathOrId === 'string' && fs.existsSync(storagePathOrId)) {
+    // Check if it's an existing path strictly inside UPLOADS_ROOT
+    if (typeof storagePathOrId === 'string' && this.isSafeUploadPath(storagePathOrId) && fs.existsSync(storagePathOrId)) {
       targetPath = storagePathOrId;
     } else {
       // Lookup in FileMetadata
@@ -171,7 +171,7 @@ class FileStorageService {
         const filter = { _id: storagePathOrId };
         if (userId) filter.userId = userId;
         const fileDoc = await FileMetadata.findOne(filter);
-        if (fileDoc && fileDoc.storageUrl && fs.existsSync(fileDoc.storageUrl)) {
+        if (fileDoc && fileDoc.storageUrl && this.isSafeUploadPath(fileDoc.storageUrl) && fs.existsSync(fileDoc.storageUrl)) {
           targetPath = fileDoc.storageUrl;
         }
       } catch (_) {}
