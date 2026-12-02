@@ -1,8 +1,13 @@
 import llmService from './llmService.js';
 import { v4 as uuidv4 } from 'uuid';
+import { evaluateInputGuardrail } from './guardrailService.js';
 
 class WorkflowCompiler {
   async compileFromPrompt(userPrompt, userId) {
+    const guard = evaluateInputGuardrail(userPrompt, { endpoint: 'workflow_compiler' });
+    if (guard.blocked) {
+      throw new Error(guard.safeResponse);
+    }
     const systemPrompt = `You are the DOERA AI Workflow Automation Architect. Convert the user's natural language request into a valid JSON automation workflow containing triggers, conditions, and actions. Output pure JSON only.`;
 
     const instructions = `Request: "${userPrompt}"
