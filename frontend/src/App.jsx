@@ -12,7 +12,7 @@ import ApprovalCenterPage from './pages/ApprovalCenterPage';
 import MissionControlPage from './pages/MissionControlPage';
 import CheckoutPage from './pages/CheckoutPage';
 import NotFound from './pages/NotFound';
-import LoadingIndicator from './components/UI/LoadingIndicator';
+import WorkspaceLoader from './components/UI/WorkspaceLoader';
 
 // Protected Route Wrapper
 const ProtectedRoute = ({ children }) => {
@@ -20,9 +20,10 @@ const ProtectedRoute = ({ children }) => {
 
   if (loading) {
     return (
-      <div className="h-screen w-screen flex items-center justify-center bg-[#08050B]">
-        <LoadingIndicator message="Initializing DOERA AI workspace..." size="lg" />
-      </div>
+      <WorkspaceLoader
+        title="Initializing DOERA AI workspace"
+        subtitle="Verifying session & synchronizing autonomous agents..."
+      />
     );
   }
 

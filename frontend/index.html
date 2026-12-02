@@ -9,9 +9,82 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+      html, body {
+        background-color: #08050B;
+        color: #FFFFFF;
+        margin: 0;
+        padding: 0;
+      }
+      .doera-boot-shell {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100vh;
+        height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        box-sizing: border-box;
+        background: radial-gradient(circle at 50% 45%, rgba(255, 85, 189, 0.1) 0%, rgba(156, 82, 232, 0.05) 35%, #08050B 72%);
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        text-align: center;
+      }
+      .doera-boot-ring-wrap {
+        position: relative;
+        width: 72px;
+        height: 72px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 18px;
+      }
+      .doera-boot-ring {
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        border: 2px solid rgba(255, 255, 255, 0.08);
+        border-top-color: #FF55BD;
+        border-right-color: #9C52E8;
+        animation: doeraBootSpin 1.1s linear infinite;
+      }
+      .doera-boot-dot {
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #FF55BD 0%, #9C52E8 100%);
+        box-shadow: 0 0 18px rgba(255, 85, 189, 0.65);
+      }
+      .doera-boot-title {
+        font-size: 17px;
+        font-weight: 600;
+        color: #FFFFFF;
+        letter-spacing: -0.02em;
+        margin: 0 0 6px 0;
+      }
+      .doera-boot-sub {
+        font-size: 12.5px;
+        color: #9A8BA5;
+        margin: 0;
+      }
+      @keyframes doeraBootSpin {
+        to { transform: rotate(360deg); }
+      }
+    </style>
   </head>
-  <body class="bg-white text-charcoal font-sans antialiased selection:bg-peacock-100 selection:text-peacock-900 min-h-screen">
-    <div id="root"></div>
+  <body class="font-sans antialiased min-h-screen">
+    <div id="root">
+      <div class="doera-boot-shell" role="status" aria-live="polite" aria-label="Loading DOERA AI">
+        <div class="doera-boot-ring-wrap" aria-hidden="true">
+          <div class="doera-boot-ring"></div>
+          <div class="doera-boot-dot"></div>
+        </div>
+        <h2 class="doera-boot-title">Loading DOERA AI</h2>
+        <p class="doera-boot-sub">Preparing your autonomous workspace...</p>
+      </div>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
