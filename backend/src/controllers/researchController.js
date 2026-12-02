@@ -8,6 +8,7 @@ import citationAgent from '../agents/citationAgent.js';
 import reportGenerationAgent from '../agents/reportGenerationAgent.js';
 import researchService from '../services/researchService.js';
 import { logger } from '../utils/logger.js';
+import { evaluateInputGuardrail, sanitizeErrorMessage, sanitizeLlmOutput } from '../services/guardrailService.js';
 
 /**
  * 1. Multi-Agent Research Mission Orchestrator
@@ -19,6 +20,21 @@ export const coordinateResearch = async (req, res) => {
 
     if (!promptText?.trim()) {
       return res.status(400).json({ error: 'Research prompt or query is required' });
+    }
+
+    const guard = evaluateInputGuardrail(promptText.trim(), { endpoint: 'research_coordinate' });
+    if (guard.blocked) {
+      logger.warn(`[ResearchController] Blocked restricted prompt: ${guard.category}`);
+      return res.status(200).json({
+        success: true,
+        missionType: 'GUARDRAIL_REFUSAL',
+        guardrailTriggered: true,
+        guardrailCategory: guard.category,
+        answer: guard.safeResponse,
+        agentActivity: [
+          { agent: 'SecurityGuardrail', status: 'completed', message: 'Blocked source code or secret extraction attempt' },
+        ],
+      });
     }
 
     const userId = req.user?._id ? String(req.user._id) : 'guest';
@@ -54,7 +70,7 @@ export const coordinateResearch = async (req, res) => {
     res.status(200).json({ success: true, ...result });
   } catch (err) {
     logger.error(`[ResearchController] Coordination failed: ${err.message}`);
-    res.status(500).json({ error: err.message || 'Multi-agent research mission failed' });
+    res.status(500).json({ error: sanitizeErrorMessage(err) || 'Multi-agent research mission failed' });
   }
 };
 
@@ -68,10 +84,15 @@ export const searchAcademicPapers = async (req, res) => {
       return res.status(400).json({ error: 'Query is required for paper search' });
     }
 
+    const guard = evaluateInputGuardrail(query.trim(), { endpoint: 'research_academic' });
+    if (guard.blocked) {
+      return res.status(403).json({ error: guard.safeResponse, guardrailCategory: guard.category });
+    }
+
     const result = await academicPaperAgent.searchPapers(query.trim(), { limit, sources });
     res.json({ success: true, ...result });
   } catch (err) {
-    res.status(500).json({ error: err.message || 'Paper search failed' });
+    res.status(500).json({ error: sanitizeErrorMessage(err) || 'Paper search failed' });
   }
 };
 
@@ -102,10 +123,15 @@ export const lookupWikipedia = async (req, res) => {
       return res.status(400).json({ error: 'Topic query is required' });
     }
 
+    const guard = evaluateInputGuardrail(query.trim(), { endpoint: 'research_wikipedia' });
+    if (guard.blocked) {
+      return res.status(403).json({ error: guard.safeResponse, guardrailCategory: guard.category });
+    }
+
     const result = await wikipediaAgent.explainTopic(query.trim(), { simple });
     res.json({ success: true, ...result });
   } catch (err) {
-    res.status(500).json({ error: err.message || 'Wikipedia lookup failed' });
+    res.status(500).json({ error: sanitizeErrorMessage(err) || 'Wikipedia lookup failed' });
   }
 };
 
@@ -115,10 +141,16 @@ export const lookupWikipedia = async (req, res) => {
 export const discoverNews = async (req, res) => {
   try {
     const { topic = '', limit = 8 } = req.body;
+    if (topic?.trim()) {
+      const guard = evaluateInputGuardrail(topic.trim(), { endpoint: 'research_news' });
+      if (guard.blocked) {
+        return res.status(403).json({ error: guard.safeResponse, guardrailCategory: guard.category });
+      }
+    }
     const result = await newsResearchAgent.searchNews(topic, limit);
     res.json({ success: true, ...result });
   } catch (err) {
-    res.status(500).json({ error: err.message || 'News discovery failed' });
+    res.status(500).json({ error: sanitizeErrorMessage(err) || 'News discovery failed' });
   }
 };
 
@@ -132,10 +164,15 @@ export const verifyFact = async (req, res) => {
       return res.status(400).json({ error: 'Statement is required for fact verification' });
     }
 
+    const guard = evaluateInputGuardrail(statement.trim(), { endpoint: 'research_verify' });
+    if (guard.blocked) {
+      return res.status(403).json({ error: guard.safeResponse, guardrailCategory: guard.category });
+    }
+
     const result = await factVerificationAgent.verifyClaim(statement.trim());
     res.json({ success: true, ...result });
   } catch (err) {
-    res.status(500).json({ error: err.message || 'Fact verification failed' });
+    res.status(500).json({ error: sanitizeErrorMessage(err) || 'Fact verification failed' });
   }
 };
 
@@ -166,6 +203,11 @@ export const generateReport = async (req, res) => {
       return res.status(400).json({ error: 'Report topic is required' });
     }
 
+    const guard = evaluateInputGuardrail(`${topic} ${objective || ''}`, { endpoint: 'research_report' });
+    if (guard.blocked) {
+      return res.status(403).json({ error: guard.safeResponse, guardrailCategory: guard.category });
+    }
+
     const result = await reportGenerationAgent.generateReport({
       topic: topic.trim(),
       objective,
@@ -193,10 +235,17 @@ export const startResearch = async (req, res) => {
       return res.status(400).json({ error: 'Research query is required' });
     }
 
+    const guard = evaluateInputGuardrail(query.trim(), { endpoint: 'research_start' });
+    if (guard.blocked) {
+      return res.status(403).json({ error: guard.safeResponse, guardrailCategory: guard.category });
+    }
+
     const researchResult = await researchService.executeResearch({
       query: query.trim(),
       mode: mode || 'detailed',
     });
+
+    const safeFindings = sanitizeLlmOutput(researchResult.findingsReport || '');
 
     const session = await ResearchSession.create({
       userId: req.user._id,
@@ -206,7 +255,7 @@ export const startResearch = async (req, res) => {
       status: researchResult.status,
       subtasks: researchResult.subtasks,
       sources: researchResult.sources,
-      findingsReport: researchResult.findingsReport,
+      findingsReport: safeFindings,
     });
 
     res.status(201).json({ session });

@@ -10,6 +10,7 @@ import localServiceAgent from '../agents/localServiceAgent.js';
 import universalIntentService, { CATEGORIES } from './universalIntentService.js';
 import llmService from './llmService.js';
 import { logger } from '../utils/logger.js';
+import { evaluateInputGuardrail, sanitizeLlmOutput } from './guardrailService.js';
 
 class MissionCoordinatorService {
   constructor() {
@@ -431,13 +432,31 @@ class MissionCoordinatorService {
   async handleDirectQuery(taskContext, intent, startedAt) {
     logger.info(`[Mission Coordinator] Processing direct query without multi-agent overhead: "${taskContext.userRequest}"`);
 
+    const guard = evaluateInputGuardrail(taskContext.userRequest, { endpoint: 'mission_coordinator_direct' });
+    if (guard.blocked) {
+      return {
+        status: 'completed',
+        coordinator: this.name,
+        userRequest: taskContext.userRequest,
+        selectedAgents: [],
+        subtasks: [
+          { id: 'guardrail_refusal', title: 'Security & Confidentiality Guardrail', agent: 'SecurityGuardrail', status: 'completed' },
+        ],
+        directAnswer: guard.safeResponse,
+        startedAt,
+        completedAt: new Date(),
+      };
+    }
+
     const answer = await llmService.generate({
       systemPrompt: 'You are DOERA AI, an intelligent autonomous system. Provide a clear, professional, direct answer to the user question.',
       userPrompt: taskContext.userRequest,
       temperature: 0.2,
+      enforceGuardrail: true,
     });
 
     const completedAt = new Date();
+    const rawDirectAnswer = typeof answer === 'string' ? answer : (answer.text || answer.answer || JSON.stringify(answer));
 
     return {
       status: 'completed',
@@ -447,7 +466,7 @@ class MissionCoordinatorService {
       subtasks: [
         { id: 'direct_answer', title: 'Direct Informational Response', agent: 'Coordinator', status: 'completed' },
       ],
-      directAnswer: typeof answer === 'string' ? answer : (answer.text || answer.answer || JSON.stringify(answer)),
+      directAnswer: sanitizeLlmOutput(rawDirectAnswer),
       startedAt,
       completedAt,
     };

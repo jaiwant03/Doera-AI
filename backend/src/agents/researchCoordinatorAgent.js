@@ -7,6 +7,7 @@ import reportGenerationAgent from './reportGenerationAgent.js';
 import researchService from '../services/researchService.js';
 import llmService from '../services/llmService.js';
 import { logger } from '../utils/logger.js';
+import { evaluateInputGuardrail, sanitizeLlmOutput } from '../services/guardrailService.js';
 
 /**
  * DOERA AI — Central Multi-Agent Research Coordinator
@@ -112,6 +113,22 @@ class ResearchCoordinatorAgent {
     const startedAt = new Date();
     logger.info(`[ResearchCoordinator] Coordinating mission for: "${userPrompt}"`);
 
+    const guardrail = evaluateInputGuardrail(userPrompt, { endpoint: 'research_coordinator_agent' });
+    if (guardrail.blocked) {
+      logger.warn(`[ResearchCoordinator] Blocked restricted research query: ${guardrail.category}`);
+      return {
+        missionType: 'GUARDRAIL_REFUSAL',
+        guardrailTriggered: true,
+        guardrailCategory: guardrail.category,
+        topic: 'Protected System Information',
+        answer: guardrail.safeResponse,
+        agentActivity: [
+          { agent: 'SecurityGuardrail', status: 'completed', message: 'Protected API credentials and project source code' },
+        ],
+        durationMs: Date.now() - startedAt.getTime(),
+      };
+    }
+
     const priorContext = this.getContext(userId, conversationId);
     const intent = overrideType ? { type: overrideType } : this.classifyMissionIntent(userPrompt, priorContext);
 
@@ -127,11 +144,13 @@ class ResearchCoordinatorAgent {
 The user is asking: "${userPrompt}" regarding the following previously retrieved papers.
 Answer clearly and identify which paper best fits, explaining why with concrete takeaways.`;
 
-        const answer = await llmService.generate({
+        const rawAnswer = await llmService.generate({
           systemPrompt,
           userPrompt: papersList,
           temperature: 0.2,
+          enforceGuardrail: true,
         });
+        const answer = sanitizeLlmOutput(rawAnswer);
 
         return {
           missionType: 'FOLLOW_UP_RESEARCH',

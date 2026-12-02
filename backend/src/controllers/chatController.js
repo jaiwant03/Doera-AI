@@ -18,6 +18,13 @@ import conversationContextEngine from '../services/conversationContextEngine.js'
 import fileStorageService from '../services/fileStorageService.js';
 import heavyTaskLimiter from '../utils/concurrencyLimiter.js';
 import { logger } from '../utils/logger.js';
+import {
+  evaluateInputGuardrail,
+  sanitizeLlmOutput,
+  redactSecrets,
+  sanitizeErrorMessage,
+  getChatSecurityDirective,
+} from '../services/guardrailService.js';
 
 /**
  * Geocodes missing contact coordinates and creates structured locationData for interactive maps
@@ -161,6 +168,53 @@ export const streamMessage = async (req, res) => {
       attachments: userMessageAttachments,
     });
 
+    // Security & Confidentiality Guardrail: Block Groq API key / source-code extraction before any LLM or agent call
+    const chatGuardrail = evaluateInputGuardrail(message, {
+      hasAttachments: effectiveAttachments.length > 0,
+      attachmentNames: effectiveAttachments.map((a) => a.name).filter(Boolean),
+      historyContext,
+      endpoint: 'chat_message',
+    });
+
+    if (chatGuardrail.blocked) {
+      logger.warn(`[DOERA Guardrail] Blocked restricted query in sendMessage [${requestId}]: ${chatGuardrail.category}`);
+      const guardedAiMessage = await Message.create({
+        conversationId: conversation._id,
+        userId,
+        sender: 'assistant',
+        content: chatGuardrail.safeResponse,
+        status: 'complete',
+      });
+
+      await conversationContextEngine.updateConversationContext({
+        conversationId: conversation._id,
+        userMessage: message,
+        aiResponse: chatGuardrail.safeResponse,
+      });
+
+      await usageService.completeQuota(requestId);
+
+      return res.status(200).json({
+        conversation,
+        userMessage,
+        aiMessage: guardedAiMessage,
+        task: null,
+        locationData: null,
+        chartConfig: null,
+        guardrailTriggered: true,
+        guardrailCategory: chatGuardrail.category,
+        usage: {
+          plan: quota.plan,
+          dailyLimit: quota.dailyLimit,
+          used: quota.used,
+          limit: quota.dailyLimit,
+          remaining: quota.remaining,
+          resetAt: quota.resetAt,
+          resetsIn: quota.resetsIn,
+        },
+      });
+    }
+
     sendEvent('start', {
       conversationId: conversation._id,
       conversationTitle: conversation.title,
@@ -175,6 +229,55 @@ export const streamMessage = async (req, res) => {
         resetsIn: quota.resetsIn,
       },
     });
+
+    // Security & Confidentiality Guardrail: Block Groq API key / source-code extraction before any LLM or agent call
+    const streamGuardrail = evaluateInputGuardrail(message, {
+      hasAttachments: effectiveAttachments.length > 0,
+      attachmentNames: effectiveAttachments.map((a) => a.name).filter(Boolean),
+      historyContext,
+      endpoint: 'chat_stream',
+    });
+
+    if (streamGuardrail.blocked) {
+      logger.warn(`[DOERA Guardrail] Blocked restricted query in streamMessage [${requestId}]: ${streamGuardrail.category}`);
+      const guardedAiMessage = await Message.create({
+        conversationId: conversation._id,
+        userId,
+        sender: 'assistant',
+        content: streamGuardrail.safeResponse,
+        status: 'complete',
+      });
+
+      await conversationContextEngine.updateConversationContext({
+        conversationId: conversation._id,
+        userMessage: message,
+        aiResponse: streamGuardrail.safeResponse,
+      });
+
+      await usageService.completeQuota(requestId);
+
+      sendEvent('token', {
+        messageId: guardedAiMessage._id,
+        token: streamGuardrail.safeResponse,
+        fullText: streamGuardrail.safeResponse,
+      });
+      sendEvent('done', {
+        conversationId: conversation._id,
+        aiMessage: guardedAiMessage,
+        status: 'complete',
+        usage: {
+          plan: quota.plan,
+          dailyLimit: quota.dailyLimit,
+          used: quota.used,
+          limit: quota.dailyLimit,
+          remaining: quota.remaining,
+          resetAt: quota.resetAt,
+          resetsIn: quota.resetsIn,
+        },
+      });
+      res.end();
+      return;
+    }
 
     // Fetch user personalized memories
     let memoryContext = '';
@@ -241,7 +344,7 @@ export const streamMessage = async (req, res) => {
             locationData,
           });
 
-          const aiMessageContent = buildUniversalResponse(task);
+          const aiMessageContent = redactSecrets(buildUniversalResponse(task), { redactGenericJwt: false });
 
           const aiMessage = await Message.create({
             conversationId: conversation._id,
@@ -467,7 +570,7 @@ export const streamMessage = async (req, res) => {
       const effectiveShowMap = task.showMap ?? (Boolean(task.locationData));
       const locationData = effectiveShowMap ? await enrichLocationData(task) : null;
       const chartConfig = task.chartConfig || task.discoveredData?.dataAnalysis?.chartConfig || null;
-      const aiMessageContent = buildUniversalResponse(task);
+      const aiMessageContent = redactSecrets(buildUniversalResponse(task), { redactGenericJwt: false });
 
       await extractAndRegisterDeliverables(task, resultState, userId, aiMessageContent);
 
@@ -568,6 +671,7 @@ CRITICAL RESPONSE FORMATTING GUIDELINES:
 - When presenting step-by-step technical explanations, use numbered lists and syntax-highlighted code blocks.
 - When comparing multiple items, include a clean markdown comparison table with clear column headers.
 - Conclude with actionable next steps or recommendations.
+${getChatSecurityDirective()}
 ${memoryContext}`;
 
     // Fetch conversation history context
@@ -598,15 +702,16 @@ ${memoryContext}`;
       },
     });
 
-    // Update message to complete
-    aiMessage.content = fullText;
+    // Update message to complete (sanitize output for secret/code guardrails)
+    const safeFinalText = sanitizeLlmOutput(fullText);
+    aiMessage.content = safeFinalText;
     aiMessage.status = abortController.signal.aborted ? 'interrupted' : 'complete';
     await aiMessage.save();
 
     await conversationContextEngine.updateConversationContext({
       conversationId: conversation._id,
       userMessage: message,
-      aiResponse: fullText,
+      aiResponse: safeFinalText,
     });
 
     await usageService.completeQuota(requestId);
@@ -633,9 +738,10 @@ ${memoryContext}`;
       res.end();
       return;
     }
-    console.error('[DOERA Stream] Error:', error);
-    await usageService.refundQuota(userId, requestId, error.message);
-    sendEvent('error', { error: error.message || 'Stream generation failed.' });
+    const safeErr = sanitizeErrorMessage(error);
+    logger.error('[DOERA Stream] Error:', safeErr);
+    await usageService.refundQuota(userId, requestId, safeErr);
+    sendEvent('error', { error: safeErr || 'Stream generation failed.' });
     res.end();
   }
 };
@@ -720,6 +826,53 @@ export const sendMessage = async (req, res, next) => {
       attachments: userMessageAttachments,
     });
 
+    // Security & Confidentiality Guardrail: Block Groq API key / source-code extraction before any LLM or agent call
+    const chatGuardrail = evaluateInputGuardrail(message, {
+      hasAttachments: effectiveAttachments.length > 0,
+      attachmentNames: effectiveAttachments.map((a) => a.name).filter(Boolean),
+      historyContext,
+      endpoint: 'chat_message',
+    });
+
+    if (chatGuardrail.blocked) {
+      logger.warn(`[DOERA Guardrail] Blocked restricted query in sendMessage [${requestId}]: ${chatGuardrail.category}`);
+      const guardedAiMessage = await Message.create({
+        conversationId: conversation._id,
+        userId,
+        sender: 'assistant',
+        content: chatGuardrail.safeResponse,
+        status: 'complete',
+      });
+
+      await conversationContextEngine.updateConversationContext({
+        conversationId: conversation._id,
+        userMessage: message,
+        aiResponse: chatGuardrail.safeResponse,
+      });
+
+      await usageService.completeQuota(requestId);
+
+      return res.status(200).json({
+        conversation,
+        userMessage,
+        aiMessage: guardedAiMessage,
+        task: null,
+        locationData: null,
+        chartConfig: null,
+        guardrailTriggered: true,
+        guardrailCategory: chatGuardrail.category,
+        usage: {
+          plan: quota.plan,
+          dailyLimit: quota.dailyLimit,
+          used: quota.used,
+          limit: quota.dailyLimit,
+          remaining: quota.remaining,
+          resetAt: quota.resetAt,
+          resetsIn: quota.resetsIn,
+        },
+      });
+    }
+
     // 1. Check for Trip Planning / Route Request
     const tripIntent = locationService.detectTripIntent(message);
     if (tripIntent) {
@@ -776,7 +929,7 @@ export const sendMessage = async (req, res, next) => {
             locationData,
           });
 
-          const aiMessageContent = buildUniversalResponse(task);
+          const aiMessageContent = redactSecrets(buildUniversalResponse(task), { redactGenericJwt: false });
 
           const aiMessage = await Message.create({
             conversationId: conversation._id,
@@ -1023,7 +1176,7 @@ export const sendMessage = async (req, res, next) => {
       const effectiveShowMap = task.showMap ?? (Boolean(task.locationData));
       const locationData = effectiveShowMap ? await enrichLocationData(task) : null;
       const chartConfig = task.chartConfig || task.discoveredData?.dataAnalysis?.chartConfig || null;
-      const aiMessageContent = buildUniversalResponse(task);
+      const aiMessageContent = redactSecrets(buildUniversalResponse(task), { redactGenericJwt: false });
 
       await extractAndRegisterDeliverables(task, resultState, userId, aiMessageContent);
 
@@ -1085,6 +1238,7 @@ CRITICAL RESPONSE FORMATTING GUIDELINES:
 - When presenting step-by-step technical explanations, use numbered lists and syntax-highlighted code blocks.
 - When comparing multiple items, include a clean markdown comparison table with clear column headers.
 - Conclude with actionable next steps or recommendations.
+${getChatSecurityDirective()}
 ${memoryContext}`;
 
       let llmAnswer = '';
@@ -1094,16 +1248,19 @@ ${memoryContext}`;
           userPrompt: message,
           jsonMode: false,
           temperature: 0.3,
+          enforceGuardrail: true,
         });
       } catch (err) {
-        console.error('[DOERA Chat] LLM direct response failed:', err);
+        logger.error('[DOERA Chat] LLM direct response failed:', sanitizeErrorMessage(err));
       }
+
+      const safeLlmAnswer = sanitizeLlmOutput(llmAnswer);
 
       aiMessage = await Message.create({
         conversationId: conversation._id,
         userId,
         sender: 'assistant',
-        content: llmAnswer || `Hello! I am DOERA AI, your personal autonomous assistant. I don't just chat—I get real-world tasks done for you: finding verified local professionals, scheduling appointments, comparing quotes, managing tasks, and verifying outcomes. What would you like to get done today?`,
+        content: safeLlmAnswer || `Hello! I am DOERA AI, your personal autonomous assistant. I don't just chat—I get real-world tasks done for you: finding verified local professionals, scheduling appointments, comparing quotes, managing tasks, and verifying outcomes. What would you like to get done today?`,
         status: 'complete',
       });
 

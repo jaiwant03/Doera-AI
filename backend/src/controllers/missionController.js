@@ -7,6 +7,7 @@ import Approval from '../models/Approval.js';
 import evidenceService from '../services/evidenceService.js';
 import realtimeServer from '../websocket/wsServer.js';
 import { logger } from '../utils/logger.js';
+import { evaluateInputGuardrail } from '../services/guardrailService.js';
 
 /**
  * DOERA AI — Mission Control Controller
@@ -161,6 +162,11 @@ export const createMission = async (req, res, next) => {
       return res.status(400).json({ error: 'userRequest is required to initialize a mission.' });
     }
 
+    const guard = evaluateInputGuardrail(userRequest, { endpoint: 'mission_create' });
+    if (guard.blocked) {
+      return res.status(403).json({ error: guard.safeResponse, guardrailCategory: guard.category });
+    }
+
     const dynamicMissionId = `MSN-${Date.now().toString(36).toUpperCase()}-${uuidv4().substring(0, 6).toUpperCase()}`;
 
     // Ensure subtasks have required structure and dependencies
@@ -300,6 +306,11 @@ export const addFollowUpInstruction = async (req, res, next) => {
 
     if (!instruction || !instruction.trim()) {
       return res.status(400).json({ error: 'Instruction text is required for follow-up.' });
+    }
+
+    const followUpGuard = evaluateInputGuardrail(instruction, { endpoint: 'mission_followup' });
+    if (followUpGuard.blocked) {
+      return res.status(403).json({ error: followUpGuard.safeResponse, guardrailCategory: followUpGuard.category });
     }
 
     const task = await Task.findOne({

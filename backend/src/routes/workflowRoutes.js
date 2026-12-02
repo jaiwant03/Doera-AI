@@ -3,6 +3,7 @@ import { authenticate } from '../middleware/auth.js';
 import Workflow from '../models/Workflow.js';
 import WorkflowExecution from '../models/WorkflowExecution.js';
 import workflowCompiler from '../services/workflowCompiler.js';
+import { evaluateInputGuardrail, sanitizeErrorMessage } from '../services/guardrailService.js';
 
 const router = express.Router();
 router.use(authenticate);
@@ -23,11 +24,16 @@ router.post('/compile', async (req, res) => {
     const { prompt } = req.body;
     if (!prompt?.trim()) return res.status(400).json({ error: 'Prompt is required' });
 
+    const guard = evaluateInputGuardrail(prompt, { endpoint: 'workflow_compile' });
+    if (guard.blocked) {
+      return res.status(403).json({ error: guard.safeResponse, guardrailCategory: guard.category });
+    }
+
     const compiled = await workflowCompiler.compileFromPrompt(prompt, req.user._id);
     const workflow = await Workflow.create(compiled);
     res.status(201).json({ workflow });
   } catch (err) {
-    res.status(500).json({ error: err.message || 'Failed to compile workflow' });
+    res.status(500).json({ error: sanitizeErrorMessage(err) || 'Failed to compile workflow' });
   }
 });
 
