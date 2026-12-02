@@ -1,4 +1,5 @@
 import axios from 'axios';
+import cacheService from './cacheService.js';
 import { logger } from '../utils/logger.js';
 
 /**
@@ -8,27 +9,18 @@ import { logger } from '../utils/logger.js';
  */
 class AcademicSearchService {
   constructor() {
-    this.cache = new Map();
-    this.CACHE_TTL_MS = 10 * 60 * 1000; // 10 minutes cache
+    this.CACHE_TTL_SECONDS = 10 * 60; // 10 minutes distributed + LRU cache
     this.DEFAULT_TIMEOUT_MS = 8000;
   }
 
-  _getCache(key) {
-    const entry = this.cache.get(key);
-    if (!entry) return null;
-    if (Date.now() - entry.timestamp > this.CACHE_TTL_MS) {
-      this.cache.delete(key);
-      return null;
-    }
-    return entry.data;
+  async _getCache(key) {
+    return await cacheService.get(cacheService.buildLookupKey('academic', key));
   }
 
-  _setCache(key, data) {
-    if (this.cache.size > 200) {
-      const oldestKey = this.cache.keys().next().value;
-      this.cache.delete(oldestKey);
+  async _setCache(key, data) {
+    if (Array.isArray(data) && data.length > 0) {
+      await cacheService.set(cacheService.buildLookupKey('academic', key), data, this.CACHE_TTL_SECONDS);
     }
-    this.cache.set(key, { timestamp: Date.now(), data });
   }
 
   /**
@@ -36,7 +28,7 @@ class AcademicSearchService {
    */
   async searchArxiv(query, limit = 5) {
     const cacheKey = `arxiv:${query}:${limit}`;
-    const cached = this._getCache(cacheKey);
+    const cached = await this._getCache(cacheKey);
     if (cached) return cached;
 
     try {
@@ -93,7 +85,7 @@ class AcademicSearchService {
         });
       }
 
-      this._setCache(cacheKey, entries);
+      await this._setCache(cacheKey, entries);
       return entries;
     } catch (err) {
       logger.warn(`[AcademicSearch] arXiv query error for "${query}": ${err.message}`);
@@ -106,7 +98,7 @@ class AcademicSearchService {
    */
   async searchCrossref(query, limit = 5) {
     const cacheKey = `crossref:${query}:${limit}`;
-    const cached = this._getCache(cacheKey);
+    const cached = await this._getCache(cacheKey);
     if (cached) return cached;
 
     try {
@@ -159,7 +151,7 @@ class AcademicSearchService {
         };
       });
 
-      this._setCache(cacheKey, results);
+      await this._setCache(cacheKey, results);
       return results;
     } catch (err) {
       logger.warn(`[AcademicSearch] Crossref query error for "${query}": ${err.message}`);
@@ -172,7 +164,7 @@ class AcademicSearchService {
    */
   async searchOpenAlex(query, limit = 5) {
     const cacheKey = `openalex:${query}:${limit}`;
-    const cached = this._getCache(cacheKey);
+    const cached = await this._getCache(cacheKey);
     if (cached) return cached;
 
     try {
@@ -226,7 +218,7 @@ class AcademicSearchService {
         };
       });
 
-      this._setCache(cacheKey, results);
+      await this._setCache(cacheKey, results);
       return results;
     } catch (err) {
       logger.warn(`[AcademicSearch] OpenAlex query error for "${query}": ${err.message}`);

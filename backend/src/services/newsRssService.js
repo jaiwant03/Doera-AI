@@ -1,4 +1,5 @@
 import axios from 'axios';
+import cacheService from './cacheService.js';
 import { logger } from '../utils/logger.js';
 
 /**
@@ -8,8 +9,7 @@ import { logger } from '../utils/logger.js';
  */
 class NewsRssService {
   constructor() {
-    this.cache = new Map();
-    this.CACHE_TTL_MS = 5 * 60 * 1000; // 5 mins
+    this.CACHE_TTL_SECONDS = 5 * 60; // 5 mins distributed + LRU cache
     this.TIMEOUT_MS = 6000;
 
     this.DEFAULT_FEEDS = [
@@ -21,18 +21,14 @@ class NewsRssService {
     ];
   }
 
-  _getCache(key) {
-    const entry = this.cache.get(key);
-    if (!entry) return null;
-    if (Date.now() - entry.timestamp > this.CACHE_TTL_MS) {
-      this.cache.delete(key);
-      return null;
-    }
-    return entry.data;
+  async _getCache(key) {
+    return await cacheService.get(cacheService.buildLookupKey('news', key));
   }
 
-  _setCache(key, data) {
-    this.cache.set(key, { timestamp: Date.now(), data });
+  async _setCache(key, data) {
+    if (Array.isArray(data) && data.length > 0) {
+      await cacheService.set(cacheService.buildLookupKey('news', key), data, this.CACHE_TTL_SECONDS);
+    }
   }
 
   /**
@@ -132,7 +128,7 @@ class NewsRssService {
    */
   async searchNews(topic = '', limit = 10) {
     const cacheKey = `news:${topic}:${limit}`;
-    const cached = this._getCache(cacheKey);
+    const cached = await this._getCache(cacheKey);
     if (cached) return cached;
 
     logger.info(`[NewsRssService] Searching feeds for topic: "${topic}"`);
@@ -176,7 +172,7 @@ class NewsRssService {
     }
 
     const finalArticles = unique.slice(0, limit);
-    this._setCache(cacheKey, finalArticles);
+    await this._setCache(cacheKey, finalArticles);
     return finalArticles;
   }
 }

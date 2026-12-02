@@ -1,4 +1,5 @@
 import axios from 'axios';
+import cacheService from './cacheService.js';
 import { logger } from '../utils/logger.js';
 
 /**
@@ -8,27 +9,18 @@ import { logger } from '../utils/logger.js';
  */
 class WikipediaService {
   constructor() {
-    this.cache = new Map();
-    this.CACHE_TTL_MS = 15 * 60 * 1000; // 15 mins
+    this.CACHE_TTL_SECONDS = 15 * 60; // 15 mins distributed + LRU cache
     this.TIMEOUT_MS = 7000;
   }
 
-  _getCache(key) {
-    const entry = this.cache.get(key);
-    if (!entry) return null;
-    if (Date.now() - entry.timestamp > this.CACHE_TTL_MS) {
-      this.cache.delete(key);
-      return null;
-    }
-    return entry.data;
+  async _getCache(key) {
+    return await cacheService.get(cacheService.buildLookupKey('wiki', key));
   }
 
-  _setCache(key, data) {
-    if (this.cache.size > 200) {
-      const oldestKey = this.cache.keys().next().value;
-      this.cache.delete(oldestKey);
+  async _setCache(key, data) {
+    if (data !== null && data !== undefined) {
+      await cacheService.set(cacheService.buildLookupKey('wiki', key), data, this.CACHE_TTL_SECONDS);
     }
-    this.cache.set(key, { timestamp: Date.now(), data });
   }
 
   /**
@@ -36,7 +28,7 @@ class WikipediaService {
    */
   async searchArticles(query, limit = 5) {
     const cacheKey = `wiki_search:${query}:${limit}`;
-    const cached = this._getCache(cacheKey);
+    const cached = await this._getCache(cacheKey);
     if (cached) return cached;
 
     try {
@@ -55,7 +47,7 @@ class WikipediaService {
         url: `https://en.wikipedia.org/wiki/${encodeURIComponent(item.title.replace(/\s+/g, '_'))}`,
       }));
 
-      this._setCache(cacheKey, results);
+      await this._setCache(cacheKey, results);
       return results;
     } catch (err) {
       logger.warn(`[WikipediaService] Search error for "${query}": ${err.message}`);
@@ -69,7 +61,7 @@ class WikipediaService {
   async getPageSummary(title) {
     const cleanTitle = title.trim().replace(/\s+/g, '_');
     const cacheKey = `wiki_summary:${cleanTitle}`;
-    const cached = this._getCache(cacheKey);
+    const cached = await this._getCache(cacheKey);
     if (cached) return cached;
 
     try {
@@ -90,7 +82,7 @@ class WikipediaService {
         source: 'Wikipedia (The Free Encyclopedia)',
       };
 
-      this._setCache(cacheKey, result);
+      await this._setCache(cacheKey, result);
       return result;
     } catch (err) {
       logger.warn(`[WikipediaService] Summary error for "${title}": ${err.message}`);
@@ -104,7 +96,7 @@ class WikipediaService {
   async getArticleSections(title) {
     const cleanTitle = title.trim();
     const cacheKey = `wiki_sections:${cleanTitle}`;
-    const cached = this._getCache(cacheKey);
+    const cached = await this._getCache(cacheKey);
     if (cached) return cached;
 
     try {
@@ -123,7 +115,7 @@ class WikipediaService {
           anchor: s.anchor,
         }));
 
-      this._setCache(cacheKey, sections);
+      await this._setCache(cacheKey, sections);
       return sections;
     } catch (err) {
       logger.warn(`[WikipediaService] Sections error for "${title}": ${err.message}`);

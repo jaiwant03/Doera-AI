@@ -114,6 +114,22 @@ class LocationService {
   async reverseGeocode(lat, lng) {
     if (lat === undefined || lng === undefined) return null;
 
+    const latNum = parseFloat(lat);
+    const lngNum = parseFloat(lng);
+    if (!Number.isNaN(latNum) && !Number.isNaN(lngNum)) {
+      const cacheKey = cacheService.buildLookupKey('revgeo', `${latNum.toFixed(4)}:${lngNum.toFixed(4)}`);
+      const cached = await cacheService.get(cacheKey);
+      if (cached) return cached;
+    }
+
+    const cacheResult = async (result) => {
+      if (result && !Number.isNaN(latNum) && !Number.isNaN(lngNum)) {
+        const cacheKey = cacheService.buildLookupKey('revgeo', `${latNum.toFixed(4)}:${lngNum.toFixed(4)}`);
+        await cacheService.set(cacheKey, result, 86400);
+      }
+      return result;
+    };
+
     // 1. Try OpenStreetMap Nominatim
     try {
       const url = `${this.nominatimBase}/reverse?format=json&lat=${lat}&lon=${lng}&zoom=14&addressdetails=1`;
@@ -133,14 +149,14 @@ class LocationService {
           place.display_name?.split(',')[0] ||
           'Current Location';
 
-        return {
-          lat: parseFloat(lat),
-          lng: parseFloat(lng),
+        return await cacheResult({
+          lat: latNum,
+          lng: lngNum,
           name,
           displayName: place.display_name,
           city: address.city || address.town || null,
           state: address.state || null,
-        };
+        });
       }
     } catch (err) {
       logger.warn(`[Location Service] Nominatim reverse geocoding notice for (${lat}, ${lng}):`, err.message);
@@ -160,14 +176,14 @@ class LocationService {
           .filter((v, i, a) => a.indexOf(v) === i)
           .join(', ');
 
-        return {
-          lat: parseFloat(lat),
-          lng: parseFloat(lng),
+        return await cacheResult({
+          lat: latNum,
+          lng: lngNum,
           name: areaName,
           displayName: displayName || `${lat}, ${lng}`,
           city: cityName,
           state: props.state || null,
-        };
+        });
       }
     } catch (err) {
       logger.warn(`[Location Service] Photon reverse geocoding fallback failed for (${lat}, ${lng}):`, err.message);
@@ -209,6 +225,14 @@ class LocationService {
     }
 
     const safeMode = ['driving', 'walking', 'cycling'].includes(mode) ? mode : 'driving';
+    const routeCacheKey = cacheService.buildLookupKey(
+      'route',
+      `${safeMode}:${Number(originLat).toFixed(4)},${Number(originLng).toFixed(4)}->${Number(destLat).toFixed(4)},${Number(destLng).toFixed(4)}`
+    );
+    const cachedRoute = await cacheService.get(routeCacheKey);
+    if (cachedRoute) {
+      return cachedRoute;
+    }
 
     try {
       // OSRM coordinate order: {lng},{lat};{lng},{lat}
@@ -252,7 +276,7 @@ class LocationService {
         }
       }
 
-      return {
+      const routeResult = {
         originName: origin.name || 'Origin',
         destinationName: destination.name || 'Destination',
         origin: { lat: originLat, lng: originLng, name: origin.name || 'Origin' },
@@ -265,6 +289,9 @@ class LocationService {
         coordinates,
         steps,
       };
+
+      await cacheService.set(routeCacheKey, routeResult, 3600);
+      return routeResult;
     } catch (err) {
       logger.warn('[Location Service] Route calculation failed:', err.message);
       return null;
