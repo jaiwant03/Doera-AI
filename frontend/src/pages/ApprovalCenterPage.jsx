@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import Sidebar from '../components/Sidebar/Sidebar';
 import AmbientBackground from '../components/AmbientBackground';
+import WorkspaceLoader from '../components/UI/WorkspaceLoader';
 import ApprovalCard from '../components/ApprovalCenter/ApprovalCard';
 import ApprovalDetailsModal from '../components/ApprovalCenter/ApprovalDetailsModal';
 import ApprovalEditModal from '../components/ApprovalCenter/ApprovalEditModal';
@@ -409,10 +410,11 @@ const ApprovalCenterPage = () => {
           {/* List of Approval Cards */}
           <div className="doera-approval-list">
             {loading ? (
-              <div style={{ textAlign: 'center', padding: '60px 0', color: '#8C7B94' }}>
-                <div className="doera-live-pulse-dot" style={{ margin: '0 auto 12px' }} />
-                <span>Loading Human Approval Queue...</span>
-              </div>
+              <WorkspaceLoader
+                mode="inline"
+                title="Loading Human Approval Queue"
+                subtitle="Fetching pending approvals & action reviews..."
+              />
             ) : approvals.length === 0 ? (
               <div className="doera-empty-approvals">
                 <div className="doera-empty-icon">
