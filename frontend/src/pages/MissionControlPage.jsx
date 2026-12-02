@@ -27,6 +27,7 @@ import {
 } from 'lucide-react';
 import Sidebar from '../components/Sidebar/Sidebar';
 import AmbientBackground from '../components/AmbientBackground';
+import WorkspaceLoader from '../components/UI/WorkspaceLoader';
 import missionService from '../services/missionService';
 import ProofOfExecutionCard from '../components/ProofOfExecution/ProofOfExecutionCard';
 import FollowUpTrackerCard from '../components/FollowUp/FollowUpTrackerCard';
@@ -391,9 +392,11 @@ export const MissionControlPage = () => {
           {/* Mission Cards List */}
           <div className="doera-missions-list">
             {loading && missions.length === 0 ? (
-              <div style={{ textAlign: 'center', padding: '40px 0', color: '#A38FA8' }}>
-                Loading missions telemetry...
-              </div>
+              <WorkspaceLoader
+                mode="inline"
+                title="Loading missions telemetry"
+                subtitle="Retrieving active swarms & execution histories..."
+              />
             ) : missions.length === 0 ? (
               <div style={{ textAlign: 'center', padding: '40px 0', color: '#A38FA8' }}>
                 No missions found matching current filter.
