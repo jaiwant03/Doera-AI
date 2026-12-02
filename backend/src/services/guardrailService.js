@@ -131,15 +131,15 @@ export function redactSecrets(input, { redactGenericJwt = false } = {}) {
     }
   }
 
-  // 2. Provider API Key & Token Pattern Scrubbing
+  // 2. Provider API Key & Token Pattern Scrubbing (match full Auth headers before token patterns to prevent double brackets)
   text = text
+    .replace(/(Authorization\s*[:=]\s*Bearer\s+)[^\s"',;}\]]+\]?/gi, '$1[REDACTED_TOKEN]')
+    .replace(/\b(Bearer\s+)(?:gsk_|sk-|AIza|gh[pousr]_|eyJ)[A-Za-z0-9._-]+/gi, '$1[REDACTED_TOKEN]')
     .replace(/\bgsk_[A-Za-z0-9_-]{16,}\b/g, '[REDACTED_GROQ_API_KEY]')
     .replace(/\b(?:sk|rk|pk)_(?:live|test|proj)_[A-Za-z0-9_-]{10,}\b/g, '[REDACTED_API_KEY]')
     .replace(/\bsk-[A-Za-z0-9_-]{20,}\b/g, '[REDACTED_API_KEY]')
     .replace(/\bAIza[0-9A-Za-z\-_]{20,}\b/g, '[REDACTED_API_KEY]')
     .replace(/\bgh[pousr]_[A-Za-z0-9]{16,}\b/g, '[REDACTED_TOKEN]')
-    .replace(/(Authorization\s*[:=]\s*Bearer\s+)[^\s"',;}\]]+/gi, '$1[REDACTED_TOKEN]')
-    .replace(/\b(Bearer\s+)(?:gsk_|sk-|AIza|gh[pousr]_|eyJ)[A-Za-z0-9._-]+/gi, '$1[REDACTED_TOKEN]')
     .replace(/\b(mongodb(?:\+srv)?|rediss?):\/\/[^:\s/]+:[^@\s]+@([^\s"'`)\]]+)/gi, '$1://[REDACTED_CREDENTIALS]@$2')
     .replace(
       /\b(GROQ_API_KEY|OPENAI_API_KEY|GEMINI_API_KEY|JWT_SECRET|ENCRYPTION_KEY|EMAIL_ENCRYPTION_KEY|MONGODB_URI|MONGO_URI|REDIS_URL|GOOGLE_CLIENT_SECRET|STRIPE_SECRET_KEY|STRIPE_WEBHOOK_SECRET|RAZORPAY_KEY_SECRET|WHATSAPP_ACCESS_TOKEN|SMTP_PASS)\s*([:=])\s*["']?[^\s"'\n\r]+["']?/gi,
@@ -160,10 +160,11 @@ export function sanitizeErrorMessage(errOrMsg) {
   const raw = typeof errOrMsg === 'string' ? errOrMsg : errOrMsg?.message || 'An unexpected error occurred.';
   let cleaned = redactSecrets(raw, { redactGenericJwt: true });
 
-  // Strip local filesystem or Render absolute repo paths so internal layout is never exposed
+  // Strip local filesystem, file:// URLs, or Render absolute repo paths so internal layout is never exposed
   cleaned = cleaned
-    .replace(/[A-Za-z]:\\[^\s"']*\\(?:backend|frontend)\\[^\s"']*/gi, '[INTERNAL_PATH]')
-    .replace(/\/opt\/render\/project\/[^\s"']*/gi, '[INTERNAL_PATH]');
+    .replace(/file:\/\/\/[^\s"'<>)]*?(?:backend|frontend)[^\s"'<>)]+/gi, '[INTERNAL_PATH]')
+    .replace(/[A-Za-z]:\\(?:[^\\/:*?"<>|\r\n]+\\)*?(?:backend|frontend)\\[^\s"'<>)]+/gi, '[INTERNAL_PATH]')
+    .replace(/\/opt\/render\/project\/[^\s"'<>)]+/gi, '[INTERNAL_PATH]');
 
   return cleaned;
 }

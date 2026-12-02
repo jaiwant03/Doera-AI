@@ -168,53 +168,6 @@ export const streamMessage = async (req, res) => {
       attachments: userMessageAttachments,
     });
 
-    // Security & Confidentiality Guardrail: Block Groq API key / source-code extraction before any LLM or agent call
-    const chatGuardrail = evaluateInputGuardrail(message, {
-      hasAttachments: effectiveAttachments.length > 0,
-      attachmentNames: effectiveAttachments.map((a) => a.name).filter(Boolean),
-      historyContext,
-      endpoint: 'chat_message',
-    });
-
-    if (chatGuardrail.blocked) {
-      logger.warn(`[DOERA Guardrail] Blocked restricted query in sendMessage [${requestId}]: ${chatGuardrail.category}`);
-      const guardedAiMessage = await Message.create({
-        conversationId: conversation._id,
-        userId,
-        sender: 'assistant',
-        content: chatGuardrail.safeResponse,
-        status: 'complete',
-      });
-
-      await conversationContextEngine.updateConversationContext({
-        conversationId: conversation._id,
-        userMessage: message,
-        aiResponse: chatGuardrail.safeResponse,
-      });
-
-      await usageService.completeQuota(requestId);
-
-      return res.status(200).json({
-        conversation,
-        userMessage,
-        aiMessage: guardedAiMessage,
-        task: null,
-        locationData: null,
-        chartConfig: null,
-        guardrailTriggered: true,
-        guardrailCategory: chatGuardrail.category,
-        usage: {
-          plan: quota.plan,
-          dailyLimit: quota.dailyLimit,
-          used: quota.used,
-          limit: quota.dailyLimit,
-          remaining: quota.remaining,
-          resetAt: quota.resetAt,
-          resetsIn: quota.resetsIn,
-        },
-      });
-    }
-
     sendEvent('start', {
       conversationId: conversation._id,
       conversationTitle: conversation.title,

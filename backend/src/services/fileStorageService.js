@@ -165,8 +165,8 @@ class FileStorageService {
     // Check if it's an existing path strictly inside UPLOADS_ROOT
     if (typeof storagePathOrId === 'string' && this.isSafeUploadPath(storagePathOrId) && fs.existsSync(storagePathOrId)) {
       targetPath = storagePathOrId;
-    } else {
-      // Lookup in FileMetadata
+    } else if (typeof storagePathOrId === 'string' && /^[0-9a-fA-F]{24}$/.test(storagePathOrId)) {
+      // Only query FileMetadata when given a valid 24-char ObjectId
       try {
         const filter = { _id: storagePathOrId };
         if (userId) filter.userId = userId;
