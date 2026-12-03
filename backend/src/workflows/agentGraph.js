@@ -128,7 +128,7 @@ const orchestratorNode = async (state) => {
     return {
       category: 'DATA_ANALYSIS',
       requiredAgents: activeReq,
-      subtasks: steps,
+      subtasks: steps.map((s) => ({ ...s, title: s.name })),
       steps,
       intentAnalysis: state.intentAnalysis || { primaryCategory: 'DATA_ANALYSIS' },
       currentAgent: 'DataAnalysis',
@@ -148,7 +148,7 @@ const orchestratorNode = async (state) => {
     return {
       category: 'DOCUMENT_ANALYSIS',
       requiredAgents: activeReq,
-      subtasks: steps,
+      subtasks: steps.map((s) => ({ ...s, title: s.name })),
       steps,
       intentAnalysis: state.intentAnalysis || { primaryCategory: 'DOCUMENT_ANALYSIS' },
       currentAgent: 'Document',
@@ -174,7 +174,7 @@ const orchestratorNode = async (state) => {
     return {
       category: 'LOCATION_DISCOVERY',
       requiredAgents: activeReq,
-      subtasks: steps,
+      subtasks: steps.map((s) => ({ ...s, title: s.name })),
       steps,
       intentAnalysis: state.intentAnalysis || { primaryCategory: 'LOCATION_DISCOVERY' },
       currentAgent: 'LocalService',

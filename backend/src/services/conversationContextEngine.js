@@ -223,12 +223,56 @@ function selectTargetDocumentsForQuery(storedDocs = [], query = '') {
 
 class ConversationContextEngine {
   /**
+   * Resolves effective non-empty user request when a user uploads/re-uploads files without typing text.
+   * If preceded by a missing-document recovery prompt, automatically resumes the pending user question.
+   */
+  resolveEffectiveUserRequest({ message = '', effectiveAttachments = [], rawMessages = [] }) {
+    const trimmed = String(message || '').trim();
+    if (trimmed) return trimmed;
+    if (!Array.isArray(effectiveAttachments) || effectiveAttachments.length === 0) return '';
+
+    const hasDoc = effectiveAttachments.some(isDocumentFile);
+    if (hasDoc && Array.isArray(rawMessages) && rawMessages.length > 0) {
+      // Walk backward skipping trailing empty-text file-upload user messages
+      let idx = rawMessages.length - 1;
+      while (idx >= 0 && rawMessages[idx]?.sender === 'user' && !String(rawMessages[idx]?.content || '').trim()) {
+        idx--;
+      }
+      const lastNonEmpty = rawMessages[idx];
+      if (
+        lastNonEmpty?.sender === 'assistant' &&
+        /(?:Document Access Required|Please re-upload the document|Please attach the file again|Unable to recover extracted text)/i.test(
+          lastNonEmpty.content || ''
+        )
+      ) {
+        for (let j = idx - 1; j >= 0; j--) {
+          const prev = rawMessages[j];
+          const prevText = String(prev?.content || '').trim();
+          if (prev?.sender === 'user' && prevText) {
+            return prevText;
+          }
+        }
+      }
+    }
+
+    const fileNames = effectiveAttachments.map((a) => getAttachmentName(a)).filter(Boolean).join(', ');
+    if (effectiveAttachments.every(isSpreadsheetFile)) {
+      return `Analyze the uploaded spreadsheet${effectiveAttachments.length > 1 ? 's' : ''}: ${fileNames}`;
+    }
+    if (effectiveAttachments.every(isImageFile)) {
+      return `Describe and analyze the uploaded image${effectiveAttachments.length > 1 ? 's' : ''}: ${fileNames}`;
+    }
+    return `Analyze and summarize the uploaded document${effectiveAttachments.length > 1 ? 's' : ''}: ${fileNames}`;
+  }
+
+  /**
    * Main Pipeline Entry:
    * Retrieves, resolves, and enriches the complete multi-turn conversation context.
    */
   async resolveConversationContext({ conversationId, userId, message = '', incomingAttachments = [] }) {
-    const text = (message || '').trim();
-    const lower = text.toLowerCase();
+    const rawText = (message || '').trim();
+    let text = rawText;
+    let lower = text.toLowerCase();
 
     // 1. Identify and Validate Current Conversation (Strict User Isolation)
     let conversation = null;
@@ -237,7 +281,14 @@ class ConversationContextEngine {
     }
 
     if (!conversation) {
-      const title = text.length > 40 ? `${text.substring(0, 37)}...` : text || 'New Workspace Task';
+      const attNames = Array.isArray(incomingAttachments)
+        ? incomingAttachments.map((a) => getAttachmentName(a)).filter(Boolean).join(', ')
+        : '';
+      const initialTitleSource = rawText || (attNames ? `Analysis: ${attNames}` : 'New Workspace Task');
+      const title =
+        initialTitleSource.length > 40
+          ? `${initialTitleSource.substring(0, 37)}...`
+          : initialTitleSource;
       conversation = await Conversation.create({
         userId,
         title,
@@ -298,6 +349,16 @@ class ConversationContextEngine {
     })
       .sort({ createdAt: 1 })
       .lean();
+
+    // If user uploaded/re-uploaded file(s) with no typed text, resolve an effective request (resuming any pending question)
+    if (!text && effectiveAttachments.length > 0) {
+      text = this.resolveEffectiveUserRequest({
+        message: rawText,
+        effectiveAttachments,
+        rawMessages,
+      });
+      lower = text.toLowerCase();
+    }
 
     // 3.5 Hydrate retained extracted document knowledge (Conversation + FileMetadata scoped strictly to userId + conversationId)
     const convStoredDocs = Array.isArray(conversation.lastDocumentAnalysis?.documents)
@@ -504,6 +565,7 @@ class ConversationContextEngine {
       historyContext,
       recentMessages,
       contextSummary: conversation.contextSummary || '',
+      effectiveMessage: text,
       effectiveAttachments,
       retainedDocumentFiles,
       missingBufferDocuments,
