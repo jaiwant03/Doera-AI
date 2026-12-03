@@ -1105,6 +1105,54 @@ class ConversationContextEngine {
   }
 
   /**
+   * Determines accurate final execution status & error message for DOCUMENT_ANALYSIS tasks
+   * so unreadable/expired documents never falsely report COMPLETED or generic fallback text.
+   */
+  resolveDocumentExecutionOutcome({ task, resultState, contextPayload }) {
+    const isDocTask =
+      task?.category === 'DOCUMENT_ANALYSIS' ||
+      Boolean(resultState?.discoveredData?.documents) ||
+      Boolean(task?.discoveredData?.documents) ||
+      Boolean(resultState?.discoveredData?.documentError);
+
+    if (!isDocTask) {
+      return { isDocTask: false, failed: false, failureMessage: null };
+    }
+
+    const docs = resultState?.discoveredData?.documents || task?.discoveredData?.documents || [];
+    const hasReadableDoc =
+      Array.isArray(docs) &&
+      docs.some((d) => hasValidExtractedContent(d));
+
+    const explicitErr =
+      resultState?.discoveredData?.documentError ||
+      resultState?.error?.message ||
+      (resultState?.status === 'FAILED' ? resultState?.currentAction : null) ||
+      contextPayload?.documentContextError?.message ||
+      null;
+
+    const failed = Boolean(
+      resultState?.status === 'FAILED' ||
+      resultState?.discoveredData?.documentError ||
+      (task?.category === 'DOCUMENT_ANALYSIS' && !hasReadableDoc)
+    );
+
+    if (!failed) {
+      return { isDocTask: true, failed: false, failureMessage: null };
+    }
+
+    const failureMessage =
+      explicitErr ||
+      'Unable to read or retrieve content from the uploaded document in this conversation. Please re-upload the document so I can analyze it.';
+
+    return {
+      isDocTask: true,
+      failed: true,
+      failureMessage: `### Document Access Required\n\n${failureMessage}`,
+    };
+  }
+
+  /**
    * Semantic + lexical classifier for ambiguous questions when document context exists in the conversation.
    * Uses content overlap first and falls back to AI intent classification when configured.
    */
