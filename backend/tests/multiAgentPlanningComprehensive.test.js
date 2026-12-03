@@ -318,7 +318,7 @@ describe('DOERA AI — Multi-Agent Planning Accuracy, Agent Isolation & Verifica
     });
 
     expect(md).toContain('Draft Only — Email Not Sent');
-    expect(md).toContain('NO_UNAUTHORIZED_DISPATCH'.replace(/_/g, ' ')) || expect(md).toContain('Delivery Guard');
+    expect(md).toContain('Delivery Guard');
     expect(md).not.toContain('₹50,000');
   });
 
