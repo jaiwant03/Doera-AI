@@ -98,6 +98,7 @@ export const AuthProvider = ({ children }) => {
     } finally {
       localStorage.removeItem('doera_token');
       localStorage.removeItem('doera_user');
+      localStorage.removeItem('doera_active_conversation_id');
       setToken(null);
       setUser(null);
       wsClient.disconnect();
