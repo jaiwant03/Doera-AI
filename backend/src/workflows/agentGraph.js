@@ -276,9 +276,21 @@ const researchNode = async (state) => {
   );
 
   try {
+    const reqAgents = state.requiredAgents || [];
+    const shouldRunDiscovery =
+      state.category !== 'MISSION_PLANNING' &&
+      !reqAgents.includes('Planning') &&
+      (
+        reqAgents.some((a) => ['LocalService', 'Discovery', 'Location', 'Execution', 'Scheduling'].includes(a)) ||
+        state.category === 'LOCATION_DISCOVERY' ||
+        state.category === 'LOCAL_SERVICE'
+      );
+
     const [researchRes, discoveryRes] = await Promise.all([
       researchAgent.conductResearch(state),
-      discoveryAgent.execute(state).catch(() => ({ output: { contacts: [] } })),
+      shouldRunDiscovery
+        ? discoveryAgent.execute(state).catch(() => ({ output: { contacts: [] } }))
+        : Promise.resolve({ output: { contacts: [] } }),
     ]);
 
     const contacts = discoveryRes.output?.contacts || [];

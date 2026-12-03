@@ -22,11 +22,15 @@ class OrchestratorAgent {
       ? taskContext.requiredAgents
       : (intent.requiredAgents || ['Planner', 'Research', 'Verification']);
 
-    // 2. Formulate subtasks dynamically
+    // 2. Formulate subtasks dynamically (skip extra LLM round-trip for deterministic Mission Planning, Data, and Vision)
     let subtasks = [];
-    const isDataOrVision = requiredAgents.includes('DataAnalysis') || requiredAgents.includes('Vision');
+    const skipLlmSubtaskPlanning =
+      intent.primaryCategory === CATEGORIES.MISSION_PLANNING ||
+      requiredAgents.includes('DataAnalysis') ||
+      requiredAgents.includes('Vision') ||
+      requiredAgents.includes('Planning');
 
-    if (!isDataOrVision) {
+    if (!skipLlmSubtaskPlanning) {
       try {
         const systemPrompt = `You are DOERA AI's Supervisor & Planner Agent.
 Formulate a minimal, efficient list of subtasks for: "${userRequest}".
@@ -69,9 +73,12 @@ Output pure JSON:
 
     // Ensure local service / discovery agent step exists for search & discovery tasks
     if (
+      !isLocalResearch &&
+      intent.primaryCategory !== CATEGORIES.MISSION_PLANNING &&
+      !requiredAgents.includes('Planning') &&
       !requiredAgents.includes('DataAnalysis') &&
       !requiredAgents.includes('Document') &&
-      (isLocalResearch || requiredAgents.includes('Location') || requiredAgents.includes('Research')) &&
+      (requiredAgents.includes('Location') || (requiredAgents.includes('Discovery') && requiredAgents.includes('Research'))) &&
       !subtasks.some((st) => st.agent === 'LocalService' || st.agent === 'Discovery')
     ) {
       const idx = subtasks.findIndex((st) => st.agent === 'Research' || /find|search|discover/i.test(st.title));
@@ -155,7 +162,7 @@ Output pure JSON:
     if (requiredAgents.includes('DataAnalysis')) {
       list.push({ id: 'data', title: 'Evaluating dataset patterns and statistical insights', agent: 'DataAnalysis', status: 'pending', dependencies: ['understand'] });
     }
-    if (requiredAgents.includes('Research') || requiredAgents.includes('Location')) {
+    if ((requiredAgents.includes('Discovery') || requiredAgents.includes('Location')) && !requiredAgents.includes('Planning')) {
       list.push({ id: 'discover', title: 'Discovering verified providers', agent: 'Discovery', status: 'pending', dependencies: ['understand'] });
     }
     if (requiredAgents.includes('Research')) {

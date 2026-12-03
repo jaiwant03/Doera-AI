@@ -545,8 +545,12 @@ export const ChatProvider = ({ children }) => {
 
       // Determine user-friendly error message
       let errorText = 'I encountered an error processing your request. Please check your network and configuration, then try again.';
+      const hasSpreadsheetAttachment = Array.isArray(attachments) && attachments.some(a => /\.(csv|tsv|xlsx|xls)$/i.test(a?.name || ''));
+      const isDatasetContext = hasSpreadsheetAttachment || /\b(dataset|csv|excel|spreadsheet)\b/i.test(content || '');
       if (!err.response && (err.code === 'ECONNABORTED' || err.message?.includes('timeout'))) {
-        errorText = 'The analysis took longer than expected to complete. DOERA may still be compiling your dataset insights in the background. Please refresh in a moment or retry with a specific focus.';
+        errorText = isDatasetContext
+          ? 'The analysis took longer than expected to complete. DOERA may still be compiling your dataset insights in the background. Please refresh in a moment or retry with a specific focus.'
+          : 'The request took longer than expected to respond. The backend engine may be under heavy load or restarting—please try again in a moment.';
       } else if (!err.response && (err.code === 'ERR_NETWORK' || err.message?.includes('Network Error') || err.message?.includes('ECONNREFUSED'))) {
         errorText = 'Unable to connect to DOERA Backend Engine. The server may be restarting or experiencing high load. Please try again in a few moments.';
       } else if (err.response?.status === 429) {

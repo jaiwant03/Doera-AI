@@ -32,7 +32,9 @@ class LLMService {
       if (keyStatus.configured && !keyStatus.valid) {
         logger.warn(`[LLM Service] GROQ_API_KEY format guardrail notice (${keyStatus.reason}). Ensure a valid gsk_ key is configured in environment variables.`);
       }
-      this.groqClient = keyStatus.configured ? new Groq({ apiKey: config.groqApiKey.trim(), timeout: 8000 }) : null;
+      this.groqClient = keyStatus.configured
+        ? new Groq({ apiKey: config.groqApiKey.trim(), timeout: 6500, maxRetries: 0 })
+        : null;
     }
 
     this.openaiApiKey = config.openaiApiKey;
@@ -53,7 +55,7 @@ class LLMService {
     const secret = lease.getSecret();
     const status = validateGroqApiKeyFormat(secret);
     if (!status.configured || !status.headerSafe) return null;
-    const client = new Groq({ apiKey: secret.trim(), timeout: 8000 });
+    const client = new Groq({ apiKey: secret.trim(), timeout: 6500, maxRetries: 0 });
     this.groqClientsByNode.set(lease.id, client);
     return client;
   }
@@ -313,16 +315,17 @@ class LLMService {
         try {
           for (const modelName of modelsToTry) {
             try {
+              const supportsJsonObject = modelName.includes('qwen');
               const response = await activeGroqClient.chat.completions.create({
-            model: modelName,
-            messages: [
-              { role: 'system', content: effectiveSystemPrompt },
-              { role: 'user', content: safeUserPrompt },
-            ],
-            temperature,
-            max_tokens: 950,
-            response_format: jsonMode ? { type: 'json_object' } : undefined,
-          });
+                model: modelName,
+                messages: [
+                  { role: 'system', content: effectiveSystemPrompt },
+                  { role: 'user', content: safeUserPrompt },
+                ],
+                temperature,
+                max_tokens: 950,
+                ...(jsonMode && supportsJsonObject ? { response_format: { type: 'json_object' } } : {}),
+              });
 
           const rawContent = response.choices[0]?.message?.content || '';
           const scrubbedContent = redactSecrets(rawContent, { redactGenericJwt: false });
