@@ -145,6 +145,12 @@ export const streamMessage = async (req, res) => {
 
     const conversation = contextPayload.conversation;
     const effectiveAttachments = contextPayload.effectiveAttachments;
+    const effectiveMessage =
+      contextPayload.effectiveMessage ||
+      String(message || '').trim() ||
+      (effectiveAttachments.length > 0
+        ? `Analyze uploaded file(s): ${effectiveAttachments.map((a) => a.name).filter(Boolean).join(', ')}`
+        : '');
     let historyContext = contextPayload.historyContext;
 
     if (model && conversation.selectedModel !== model) {
@@ -165,7 +171,7 @@ export const streamMessage = async (req, res) => {
       conversationId: conversation._id,
       userId,
       sender: 'user',
-      content: message,
+      content: message || '',
       attachments: userMessageAttachments,
     });
 
@@ -185,7 +191,7 @@ export const streamMessage = async (req, res) => {
     });
 
     // Security & Confidentiality Guardrail: Block Groq API key / source-code extraction before any LLM or agent call
-    const streamGuardrail = evaluateInputGuardrail(message, {
+    const streamGuardrail = evaluateInputGuardrail(effectiveMessage, {
       hasAttachments: effectiveAttachments.length > 0,
       attachmentNames: effectiveAttachments.map((a) => a.name).filter(Boolean),
       historyContext,
@@ -344,7 +350,7 @@ export const streamMessage = async (req, res) => {
 
     // 2. Universal Request Understanding & Dynamic Agent Selection
     const intent = await universalIntentService.understandRequest(
-      message,
+      effectiveMessage,
       effectiveAttachments,
       memoryContext,
       historyContext
@@ -432,7 +438,7 @@ export const streamMessage = async (req, res) => {
         missionId,
         userId,
         conversationId: conversation._id,
-        userRequest: message,
+        userRequest: effectiveMessage,
         intent,
         selectedAgents: intent.requiredAgents || ['Planner', 'Research', 'Verification'],
         contextPayload,
@@ -444,8 +450,8 @@ export const streamMessage = async (req, res) => {
         missionId,
         userId,
         conversationId: conversation._id,
-        userRequest: message,
-        title: intent.primaryObjective?.slice(0, 70) || message.slice(0, 60),
+        userRequest: effectiveMessage,
+        title: intent.primaryObjective?.slice(0, 70) || effectiveMessage.slice(0, 60),
         category: intent.primaryCategory,
         taskType: isolatedCtx.missionType,
         missionContextMeta: {
@@ -470,7 +476,7 @@ export const streamMessage = async (req, res) => {
           missionId,
           taskDocId: task._id,
           userId,
-          userRequest: message,
+          userRequest: effectiveMessage,
           userLocation: userLocation || null,
           category: intent.primaryCategory,
           missionType: isolatedCtx.missionType,
@@ -528,18 +534,35 @@ export const streamMessage = async (req, res) => {
       if (resultState) {
         task.status = resultState.status || 'PARTIALLY_COMPLETED';
         task.assignedAgents = resultState.requiredAgents || task.assignedAgents;
-        task.steps = resultState.steps || task.steps;
-        task.subtasks = (Array.isArray(resultState.subtasks) && resultState.subtasks.length > 0)
-          ? resultState.subtasks
-          : (resultState.steps || []).map((s) => ({
-              id: s.id,
-              title: s.name || s.action || s.agent,
-              agent: s.agent,
-              status: s.status || 'completed',
-              details: s.details || null,
-              startedAt: s.timestamp,
-              completedAt: s.timestamp,
-            }));
+        const validStepStatuses = ['pending', 'in_progress', 'completed', 'failed', 'skipped'];
+        const validSubtaskStatuses = ['pending', 'in_progress', 'completed', 'failed', 'paused', 'skipped'];
+        task.steps = (resultState.steps || task.steps || []).map((s, idx) => ({
+          id: s.id || `step-${idx + 1}`,
+          name: s.name || s.title || s.action || s.agent || 'Step',
+          agent: s.agent || 'Orchestrator',
+          status: validStepStatuses.includes(String(s.status || '').toLowerCase())
+            ? String(s.status).toLowerCase()
+            : 'completed',
+          details: s.details || '',
+          timestamp: s.timestamp || new Date(),
+          ...(s.evidence ? { evidence: s.evidence } : {}),
+          ...(s.error ? { error: s.error } : {}),
+        }));
+        const rawSubtasks =
+          Array.isArray(resultState.subtasks) && resultState.subtasks.length > 0
+            ? resultState.subtasks
+            : (resultState.steps || []);
+        task.subtasks = rawSubtasks.map((s, idx) => ({
+          id: s.id || `step-${idx + 1}`,
+          title: s.title || s.name || s.action || s.details || s.agent || 'Task step',
+          agent: s.agent || 'Orchestrator',
+          status: validSubtaskStatuses.includes(String(s.status || '').toLowerCase())
+            ? String(s.status).toLowerCase()
+            : 'completed',
+          details: s.details || null,
+          startedAt: s.startedAt || s.timestamp || new Date(),
+          completedAt: s.completedAt || s.timestamp || new Date(),
+        }));
         task.outcome = resultState.outcome || task.outcome;
         task.planningData = resultState.planningData || null;
         task.budgetData = resultState.budgetData || null;
@@ -594,11 +617,11 @@ export const streamMessage = async (req, res) => {
           task.status = 'COMPLETED';
         }
 
-        await task.save().catch(() => {});
+        await task.save().catch((saveErr) => logger.warn(`[DOERA Task] Save notice (${taskId}): ${saveErr.message}`));
       } else if (task.category === 'DOCUMENT_ANALYSIS' && contextPayload.documentContextError) {
         task.status = 'FAILED';
         task.currentAction = contextPayload.documentContextError.message;
-        await task.save().catch(() => {});
+        await task.save().catch((saveErr) => logger.warn(`[DOERA Task] Save notice (${taskId}): ${saveErr.message}`));
       }
 
       const effectiveShowMap = task.showMap ?? (Boolean(task.locationData));
@@ -903,6 +926,12 @@ export const sendMessage = async (req, res, next) => {
 
     conversation = contextPayload.conversation;
     const effectiveAttachments = contextPayload.effectiveAttachments;
+    const effectiveMessage =
+      contextPayload.effectiveMessage ||
+      String(message || '').trim() ||
+      (effectiveAttachments.length > 0
+        ? `Analyze uploaded file(s): ${effectiveAttachments.map((a) => a.name).filter(Boolean).join(', ')}`
+        : '');
     const historyContext = contextPayload.historyContext;
 
     if (model && conversation.selectedModel !== model) {
@@ -923,12 +952,12 @@ export const sendMessage = async (req, res, next) => {
       conversationId: conversation._id,
       userId,
       sender: 'user',
-      content: message,
+      content: message || '',
       attachments: userMessageAttachments,
     });
 
     // Security & Confidentiality Guardrail: Block Groq API key / source-code extraction before any LLM or agent call
-    const chatGuardrail = evaluateInputGuardrail(message, {
+    const chatGuardrail = evaluateInputGuardrail(effectiveMessage, {
       hasAttachments: effectiveAttachments.length > 0,
       attachmentNames: effectiveAttachments.map((a) => a.name).filter(Boolean),
       historyContext,
@@ -1086,7 +1115,7 @@ export const sendMessage = async (req, res, next) => {
     } catch (_) {}
 
     const intent = await universalIntentService.understandRequest(
-      message,
+      effectiveMessage,
       effectiveAttachments,
       memoryContext,
       historyContext
@@ -1185,7 +1214,7 @@ export const sendMessage = async (req, res, next) => {
         missionId,
         userId,
         conversationId: conversation._id,
-        userRequest: message,
+        userRequest: effectiveMessage,
         intent,
         selectedAgents: intent.requiredAgents || ['Planner', 'Research', 'Verification'],
         contextPayload,
@@ -1197,8 +1226,8 @@ export const sendMessage = async (req, res, next) => {
         missionId,
         userId,
         conversationId: conversation._id,
-        userRequest: message,
-        title: intent.primaryObjective?.slice(0, 70) || message.slice(0, 60),
+        userRequest: effectiveMessage,
+        title: intent.primaryObjective?.slice(0, 70) || effectiveMessage.slice(0, 60),
         category: intent.primaryCategory,
         taskType: isolatedCtx.missionType,
         missionContextMeta: {
@@ -1223,7 +1252,7 @@ export const sendMessage = async (req, res, next) => {
           missionId,
           taskDocId: task._id,
           userId,
-          userRequest: message,
+          userRequest: effectiveMessage,
           userLocation: userLocation || null,
           category: intent.primaryCategory,
           missionType: isolatedCtx.missionType,
@@ -1281,18 +1310,35 @@ export const sendMessage = async (req, res, next) => {
       if (resultState) {
         task.status = resultState.status || 'PARTIALLY_COMPLETED';
         task.assignedAgents = resultState.requiredAgents || task.assignedAgents;
-        task.steps = resultState.steps || task.steps;
-        task.subtasks = (Array.isArray(resultState.subtasks) && resultState.subtasks.length > 0)
-          ? resultState.subtasks
-          : (resultState.steps || []).map((s) => ({
-              id: s.id,
-              title: s.name || s.action || s.agent,
-              agent: s.agent,
-              status: s.status || 'completed',
-              details: s.details || null,
-              startedAt: s.timestamp,
-              completedAt: s.timestamp,
-            }));
+        const validStepStatuses = ['pending', 'in_progress', 'completed', 'failed', 'skipped'];
+        const validSubtaskStatuses = ['pending', 'in_progress', 'completed', 'failed', 'paused', 'skipped'];
+        task.steps = (resultState.steps || task.steps || []).map((s, idx) => ({
+          id: s.id || `step-${idx + 1}`,
+          name: s.name || s.title || s.action || s.agent || 'Step',
+          agent: s.agent || 'Orchestrator',
+          status: validStepStatuses.includes(String(s.status || '').toLowerCase())
+            ? String(s.status).toLowerCase()
+            : 'completed',
+          details: s.details || '',
+          timestamp: s.timestamp || new Date(),
+          ...(s.evidence ? { evidence: s.evidence } : {}),
+          ...(s.error ? { error: s.error } : {}),
+        }));
+        const rawSubtasks =
+          Array.isArray(resultState.subtasks) && resultState.subtasks.length > 0
+            ? resultState.subtasks
+            : (resultState.steps || []);
+        task.subtasks = rawSubtasks.map((s, idx) => ({
+          id: s.id || `step-${idx + 1}`,
+          title: s.title || s.name || s.action || s.details || s.agent || 'Task step',
+          agent: s.agent || 'Orchestrator',
+          status: validSubtaskStatuses.includes(String(s.status || '').toLowerCase())
+            ? String(s.status).toLowerCase()
+            : 'completed',
+          details: s.details || null,
+          startedAt: s.startedAt || s.timestamp || new Date(),
+          completedAt: s.completedAt || s.timestamp || new Date(),
+        }));
         task.outcome = resultState.outcome || task.outcome;
         task.planningData = resultState.planningData || null;
         task.budgetData = resultState.budgetData || null;
@@ -1347,11 +1393,11 @@ export const sendMessage = async (req, res, next) => {
           task.status = 'COMPLETED';
         }
 
-        await task.save().catch(() => {});
+        await task.save().catch((saveErr) => logger.warn(`[DOERA Task] Save notice (${taskId}): ${saveErr.message}`));
       } else if (task.category === 'DOCUMENT_ANALYSIS' && contextPayload.documentContextError) {
         task.status = 'FAILED';
         task.currentAction = contextPayload.documentContextError.message;
-        await task.save().catch(() => {});
+        await task.save().catch((saveErr) => logger.warn(`[DOERA Task] Save notice (${taskId}): ${saveErr.message}`));
       }
 
       const effectiveShowMap = task.showMap ?? (Boolean(task.locationData));
