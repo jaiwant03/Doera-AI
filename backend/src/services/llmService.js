@@ -21,6 +21,8 @@ class LLMService {
   constructor() {
     this.provider = config.llmProvider;
     this.groqCooldownUntil = 0;
+    this.openaiCooldownUntil = 0;
+    this.groqModelCooldowns = new Map();
     this.groqClientsByNode = new Map();
 
     // Validate GROQ_API_KEY(S) hygiene & header safety without exposing key material
@@ -82,6 +84,14 @@ class LLMService {
 
   _isGroqCoolingDown() {
     return Date.now() < this.groqCooldownUntil;
+  }
+
+  _isGroqModelCoolingDown(modelName) {
+    return Date.now() < (this.groqModelCooldowns.get(modelName) || 0);
+  }
+
+  _tripGroqModelCooldown(modelName, durationMs = GROQ_RATE_LIMIT_COOLDOWN_MS) {
+    this.groqModelCooldowns.set(modelName, Date.now() + durationMs);
   }
 
   _tripGroqCooldown(reason) {
@@ -314,6 +324,7 @@ class LLMService {
 
         try {
           for (const modelName of modelsToTry) {
+            if (this._isGroqModelCoolingDown(modelName)) continue;
             try {
               const supportsJsonObject = modelName.includes('qwen');
               const response = await activeGroqClient.chat.completions.create({
@@ -353,11 +364,12 @@ class LLMService {
             logger.error('[LLM Service] Groq authentication guardrail blocked invalid credential attempt.');
             break;
           }
-          // If Groq is rate-limited on tokens, activate cooldown & break early so failover/fallback engages
+          // Per-model rate limit (e.g. OTPM cap on Qwen): cool down that model and continue to next Groq model cleanly
           if (err.message?.includes('rate_limit_exceeded') || err.message?.includes('Rate limit reached') || err.status === 429) {
             lastGenErr = err;
             attemptRateLimited = true;
-            break;
+            this._tripGroqModelCooldown(modelName, 30000);
+            continue;
           }
         }
       }
@@ -370,7 +382,7 @@ class LLMService {
           }
         }
 
-        if (attemptRateLimited && !this._hasHealthyGroqPool()) {
+        if (loopCompletedWithoutReturn && attemptRateLimited && !this._hasHealthyGroqPool()) {
           this._tripGroqCooldown(lastGenErr?.message || 'Rate limit reached across Groq pool');
           break;
         }
@@ -378,7 +390,7 @@ class LLMService {
     }
 
     // 2. Cloud OpenAI / Compatible API Provider (Optional)
-    if (this.openaiApiKey) {
+    if (this.openaiApiKey && Date.now() >= this.openaiCooldownUntil) {
       try {
         const res = await axios.post(
           `${this.openaiBaseUrl}/chat/completions`,
@@ -404,6 +416,9 @@ class LLMService {
         if (jsonMode) return JSON.parse(content);
         return enforceGuardrail ? sanitizeLlmOutput(content) : content;
       } catch (err) {
+        if (err?.response?.status === 429 || err?.status === 429) {
+          this.openaiCooldownUntil = Date.now() + 30000;
+        }
         logger.warn('[LLM Service] OpenAI cloud completion failed:', sanitizeErrorMessage(err));
       }
     }
