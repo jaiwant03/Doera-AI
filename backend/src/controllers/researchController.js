@@ -46,68 +46,94 @@ export const coordinateResearch = async (req, res) => {
       overrideType,
     });
 
-    // Persist rich ResearchSession history across ALL research modes (papers, wiki, news, verify, web)
+    // Persist rich ResearchSession history using verified, relevance-checked sources
     try {
       const collectedSources = [];
+      const seenUrl = new Set();
       let sid = 1;
-      (result.papers || []).forEach((p) => {
-        if (p?.title && p?.url) {
-          collectedSources.push({
-            id: sid++,
-            title: p.title,
-            url: p.url,
-            snippet: p.abstract?.slice(0, 200) || '',
-            source: p.source || 'Academic',
-            verified: true,
-          });
-        }
-      });
-      if (result.wikipedia?.url && result.wikipedia?.title) {
-        collectedSources.push({
-          id: sid++,
-          title: `Wikipedia: ${result.wikipedia.title}`,
-          url: result.wikipedia.url,
-          snippet: (result.wikipedia.rawSummary || result.wikipedia.summary || '').slice(0, 200),
-          source: 'Wikipedia',
-          verified: true,
+
+      if (Array.isArray(result.verifiedSources) && result.verifiedSources.length > 0) {
+        result.verifiedSources.forEach((vs) => {
+          if (vs?.title && vs?.url && !seenUrl.has(vs.url)) {
+            seenUrl.add(vs.url);
+            collectedSources.push({
+              id: sid++,
+              title: vs.title,
+              url: vs.url,
+              snippet: (vs.snippet || '').slice(0, 220),
+              source: vs.publisher || 'Verified Reference',
+              relevanceScore: vs.relevanceScore ?? 0.9,
+              verified: true,
+            });
+          }
         });
       }
-      (result.news?.articles || []).slice(0, 5).forEach((a) => {
-        if (a?.title && a?.link) {
+
+      if (collectedSources.length === 0) {
+        (result.papers || []).forEach((p) => {
+          if (p?.title && p?.url && !seenUrl.has(p.url)) {
+            seenUrl.add(p.url);
+            collectedSources.push({
+              id: sid++,
+              title: p.title,
+              url: p.url,
+              snippet: p.abstract?.slice(0, 200) || '',
+              source: p.source || 'Academic',
+              verified: true,
+            });
+          }
+        });
+        if (result.wikipedia?.url && result.wikipedia?.title && !seenUrl.has(result.wikipedia.url)) {
+          seenUrl.add(result.wikipedia.url);
           collectedSources.push({
             id: sid++,
-            title: a.title,
-            url: a.link,
-            snippet: (a.description || '').slice(0, 200),
-            source: a.source || 'RSS News',
+            title: `Wikipedia: ${result.wikipedia.title}`,
+            url: result.wikipedia.url,
+            snippet: (result.wikipedia.rawSummary || result.wikipedia.summary || '').slice(0, 200),
+            source: 'Wikipedia',
             verified: true,
           });
         }
-      });
-      (result.verification?.sources || []).forEach((s) => {
-        if (s?.title && s?.url) {
-          collectedSources.push({
-            id: sid++,
-            title: s.title,
-            url: s.url,
-            snippet: (s.snippet || '').slice(0, 200),
-            source: s.type || 'Evidence Source',
-            verified: true,
-          });
-        }
-      });
-      (result.webResearch?.sources || []).forEach((s) => {
-        if (s?.title && s?.url) {
-          collectedSources.push({
-            id: sid++,
-            title: s.title,
-            url: s.url,
-            snippet: (s.snippet || '').slice(0, 200),
-            source: 'Web Search',
-            verified: true,
-          });
-        }
-      });
+        (result.news?.articles || []).slice(0, 5).forEach((a) => {
+          if (a?.title && a?.link && !seenUrl.has(a.link)) {
+            seenUrl.add(a.link);
+            collectedSources.push({
+              id: sid++,
+              title: a.title,
+              url: a.link,
+              snippet: (a.description || '').slice(0, 200),
+              source: a.source || 'RSS News',
+              verified: true,
+            });
+          }
+        });
+        (result.verification?.sources || []).forEach((s) => {
+          if (s?.title && s?.url && !seenUrl.has(s.url)) {
+            seenUrl.add(s.url);
+            collectedSources.push({
+              id: sid++,
+              title: s.title,
+              url: s.url,
+              snippet: (s.snippet || '').slice(0, 200),
+              source: s.type || 'Evidence Source',
+              verified: true,
+            });
+          }
+        });
+        (result.webResearch?.sources || []).forEach((s) => {
+          if (s?.title && s?.url && !seenUrl.has(s.url)) {
+            seenUrl.add(s.url);
+            collectedSources.push({
+              id: sid++,
+              title: s.title,
+              url: s.url,
+              snippet: (s.snippet || '').slice(0, 200),
+              source: s.source || 'Web Search',
+              verified: true,
+            });
+          }
+        });
+      }
 
       const reportSummary =
         typeof result.report === 'object' && result.report !== null
