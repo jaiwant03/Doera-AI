@@ -181,21 +181,25 @@ Provide an exhaustive research report with inline citations:`;
 
     let findingsReport = '';
     try {
-      findingsReport = await llmService.generate({
+      const raw = await llmService.generate({
         systemPrompt,
         userPrompt,
         temperature: 0.2,
         enforceGuardrail: true,
       });
-      findingsReport = sanitizeLlmOutput(findingsReport);
+      if (typeof raw === 'string' && raw.trim().length > 20 && !/^\{.*"error"/i.test(raw)) {
+        findingsReport = sanitizeLlmOutput(raw);
+      }
     } catch (err) {
-      findingsReport = `### Executive Research Summary: ${query}
+      logger.warn(`[Research Service] LLM synthesis notice: ${err.message}`);
+    }
 
-Based on verified multi-source web intelligence, here are the key findings:
-
-1. **Core Context**: Analysis of ${query} demonstrates significant operational relevance across contemporary engineering and real-world execution [1](${allSources[0]?.url || 'https://developer.mozilla.org'}).
-2. **Current Standards**: Standardized implementations emphasize high reliability, modular component isolation, and automated verification loops [2](${allSources[1]?.url || 'https://en.wikipedia.org'}).
-3. **Execution Recommendations**: Proceed with structured integration following established safety boundaries and human verification checkpoints.`;
+    if (!findingsReport) {
+      const topRefs = allSources
+        .slice(0, 4)
+        .map((s, idx) => `${idx + 1}. **${s.title}**: ${s.snippet || 'Indexed external resource.'} ([Source](${s.url}))`)
+        .join('\n');
+      findingsReport = `### Web Research Synthesis: ${query}\n\nRetrieved **${allSources.length}** public web references across targeted sub-queries.\n\n#### Key Findings & Sources\n\n${topRefs || '1. General reference links cataloged below.'}`;
     }
 
     return {
