@@ -206,7 +206,7 @@ Provide a clear, structured synthesis:`;
         systemPrompt,
         userPrompt,
         temperature: 0.2,
-        enforceGuardrail: true,
+        enforceGuardrail: false,
       });
       if (typeof raw === 'string' && raw.trim().length > 20 && !/^\{.*"error"/i.test(raw)) {
         findingsReport = sanitizeLlmOutput(raw);
