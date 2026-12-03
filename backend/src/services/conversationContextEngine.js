@@ -5,6 +5,222 @@ import fileStorageService from './fileStorageService.js';
 import llmService from './llmService.js';
 import { logger } from '../utils/logger.js';
 
+const SPREADSHEET_EXT_RE = /\.(csv|tsv|xlsx|xls)$/i;
+const IMAGE_EXT_RE = /\.(png|jpe?g|webp|gif|svg)$/i;
+const DOC_EXT_RE = /\.(pdf|ppt|pptx|doc|docx|txt|md|rtf|odt|odp)$/i;
+
+function getAttachmentName(file = {}) {
+  return file?.name || file?.originalName || file?.filename || '';
+}
+
+function isSpreadsheetFile(file = {}) {
+  const mime = (file?.type || file?.mimeType || '').toLowerCase();
+  const name = getAttachmentName(file);
+  return (
+    mime.includes('spreadsheet') ||
+    mime.includes('excel') ||
+    mime.includes('csv') ||
+    mime.includes('tab-separated') ||
+    SPREADSHEET_EXT_RE.test(name)
+  );
+}
+
+function isImageFile(file = {}) {
+  const mime = (file?.type || file?.mimeType || '').toLowerCase();
+  const name = getAttachmentName(file);
+  return mime.startsWith('image/') || IMAGE_EXT_RE.test(name);
+}
+
+function isDocumentFile(file = {}) {
+  if (!file || isSpreadsheetFile(file) || isImageFile(file)) return false;
+  const name = getAttachmentName(file);
+  const mime = (file?.type || file?.mimeType || '').toLowerCase();
+  return (
+    DOC_EXT_RE.test(name) ||
+    mime.includes('pdf') ||
+    mime.includes('presentation') ||
+    mime.includes('powerpoint') ||
+    mime.includes('word') ||
+    mime.includes('msword') ||
+    mime.includes('document') ||
+    mime.startsWith('text/') ||
+    Boolean(name)
+  );
+}
+
+function hasValidExtractedContent(doc) {
+  if (!doc || doc.extractionStatus === 'FAILED') return false;
+  if (typeof doc.extractedText !== 'string') return false;
+  const stripped = doc.extractedText.replace(/\[(Page|Slide|Sheet)[^\]]*\]/gi, '').trim();
+  return stripped.length > 0;
+}
+
+function normalizeStoredDocument(doc, uploadedFiles = []) {
+  if (!doc) return null;
+  const filename = doc.filename || doc.name || doc.originalName || 'Document';
+  const matchedUpload = Array.isArray(uploadedFiles)
+    ? uploadedFiles.find(
+        (u) =>
+          (doc.fileId && u.fileId && String(u.fileId) === String(doc.fileId)) ||
+          (u.name && u.name.toLowerCase() === filename.toLowerCase())
+      )
+    : null;
+
+  return {
+    fileId: doc.fileId || matchedUpload?.fileId || null,
+    filename,
+    fileType: doc.fileType || matchedUpload?.type || 'DOCUMENT',
+    fileSize: doc.fileSize || doc.size || matchedUpload?.size || 0,
+    storagePath: doc.storagePath || matchedUpload?.storagePath || null,
+    pageCount: doc.pageCount || 1,
+    wordCount: doc.wordCount || 0,
+    isScanned: Boolean(doc.isScanned),
+    isOcr: Boolean(doc.isOcr),
+    extractionStatus: doc.extractionStatus || (hasValidExtractedContent(doc) ? 'COMPLETED' : 'FAILED'),
+    extractedText: doc.extractedText || '',
+    summary: doc.summary || doc.summarization?.mainSubject || '',
+    pages: Array.isArray(doc.pages) ? doc.pages : [],
+    importantSections: Array.isArray(doc.importantSections) ? doc.importantSections : [],
+    extractedData: doc.extractedData || {},
+    technologies: Array.isArray(doc.technologies) ? doc.technologies : [],
+    limitations: Array.isArray(doc.limitations) ? doc.limitations : [],
+  };
+}
+
+function mergeExtractedDocuments(existingDocs = [], incomingDocs = [], uploadedFiles = []) {
+  const merged = [];
+  const upsertDoc = (rawDoc, preferIncoming = true) => {
+    const normalized = normalizeStoredDocument(rawDoc, uploadedFiles);
+    if (!normalized || !hasValidExtractedContent(normalized)) return;
+
+    const existingIdx = merged.findIndex(
+      (d) =>
+        (normalized.fileId && d.fileId && String(d.fileId) === String(normalized.fileId)) ||
+        d.filename.toLowerCase() === normalized.filename.toLowerCase()
+    );
+
+    if (existingIdx === -1) {
+      merged.push(normalized);
+    } else if (preferIncoming) {
+      const prev = merged[existingIdx];
+      merged[existingIdx] = {
+        ...prev,
+        ...normalized,
+        fileId: normalized.fileId || prev.fileId || null,
+        storagePath: normalized.storagePath || prev.storagePath || null,
+        pages: normalized.pages?.length ? normalized.pages : prev.pages,
+        importantSections: normalized.importantSections?.length ? normalized.importantSections : prev.importantSections,
+        technologies: normalized.technologies?.length ? normalized.technologies : prev.technologies,
+        summary: normalized.summary || prev.summary,
+      };
+    }
+  };
+
+  for (const d of existingDocs || []) upsertDoc(d, true);
+  for (const d of incomingDocs || []) upsertDoc(d, true);
+  return merged;
+}
+
+function findMatchingStoredDoc(storedDocs = [], fileEntry = {}) {
+  const fileName = getAttachmentName(fileEntry).toLowerCase();
+  return storedDocs.find(
+    (d) =>
+      (fileEntry.fileId && d.fileId && String(d.fileId) === String(fileEntry.fileId)) ||
+      (fileName && d.filename && d.filename.toLowerCase() === fileName)
+  );
+}
+
+function selectTargetDocumentsForQuery(storedDocs = [], query = '') {
+  if (!Array.isArray(storedDocs) || storedDocs.length === 0) {
+    return { documents: [], selectionMode: 'NONE' };
+  }
+  if (storedDocs.length === 1) {
+    return { documents: storedDocs, selectionMode: 'SINGLE_MATCH' };
+  }
+
+  const lower = (query || '').toLowerCase();
+  const isCompare = /(compare|comparison|difference between|differences?\b|\bvs\.?\b|versus|both (documents?|files?|pdfs?|ppts?|presentations?|proposals?)|all (documents?|files?)|which (document|proposal|one|file) is better|across (all|both))/i.test(lower);
+  if (isCompare) {
+    return { documents: storedDocs, selectionMode: 'COMPARE_ALL' };
+  }
+
+  // Ordinal selection: first/second/third/last/latest document
+  if (/\b(first|1st)\s+(?:doc|document|file|pdf|ppt|pptx|presentation|proposal|upload)\b/i.test(lower)) {
+    return { documents: [storedDocs[0]], selectionMode: 'EXPLICIT_SUBSET' };
+  }
+  if (/\b(second|2nd)\s+(?:doc|document|file|pdf|ppt|pptx|presentation|proposal|upload)\b/i.test(lower) && storedDocs[1]) {
+    return { documents: [storedDocs[1]], selectionMode: 'EXPLICIT_SUBSET' };
+  }
+  if (/\b(third|3rd)\s+(?:doc|document|file|pdf|ppt|pptx|presentation|proposal|upload)\b/i.test(lower) && storedDocs[2]) {
+    return { documents: [storedDocs[2]], selectionMode: 'EXPLICIT_SUBSET' };
+  }
+  if (/\b(latest|last|newest|most recent)\s+(?:doc|document|file|pdf|ppt|pptx|presentation|proposal|upload)\b/i.test(lower)) {
+    return { documents: [storedDocs[storedDocs.length - 1]], selectionMode: 'EXPLICIT_SUBSET' };
+  }
+
+  // Filename or stem matching (e.g., "proposal_b", "docB.pdf")
+  const filenameMatches = storedDocs.filter((doc) => {
+    const fn = (doc.filename || '').toLowerCase();
+    const stem = fn.replace(/\.[^.]+$/, '');
+    const tokens = stem.split(/[^a-z0-9]+/).filter((t) => t.length >= 3);
+    if (fn && lower.includes(fn)) return true;
+    if (stem.length >= 3 && lower.includes(stem)) return true;
+    return tokens.some((tok) => new RegExp(`\\b${tok}\\b`, 'i').test(lower));
+  });
+  if (filenameMatches.length === 1) {
+    return { documents: filenameMatches, selectionMode: 'EXPLICIT_SUBSET' };
+  }
+  if (filenameMatches.length > 1) {
+    return { documents: filenameMatches, selectionMode: 'COMPARE_ALL' };
+  }
+
+  // File extension / format reference matching when uniquely identifying one document
+  const formatFilter =
+    /\b(ppt|pptx|powerpoint|presentation|slides?|deck)\b/i.test(lower)
+      ? (d) => /ppt/i.test(d.fileType || d.filename || '')
+      : /\bpdf\b/i.test(lower)
+        ? (d) => /pdf/i.test(d.fileType || d.filename || '')
+        : /\b(docx?|word)\b/i.test(lower)
+          ? (d) => /doc/i.test(d.fileType || d.filename || '')
+          : null;
+  if (formatFilter) {
+    const byFormat = storedDocs.filter(formatFilter);
+    if (byFormat.length === 1) {
+      return { documents: byFormat, selectionMode: 'EXPLICIT_SUBSET' };
+    }
+    if (byFormat.length > 1) {
+      return { documents: [byFormat[byFormat.length - 1]], selectionMode: 'EXPLICIT_SUBSET' };
+    }
+  }
+
+  // Fallback relevance score against query tokens; default to latest uploaded doc to avoid unintended comparisons
+  const queryTokens = lower
+    .replace(/[^a-z0-9\s]/g, ' ')
+    .split(/\s+/)
+    .filter((w) => w.length >= 4 && !/^(what|which|where|when|this|that|with|from|explain|give|does|have|about|simple|terms)$/i.test(w));
+
+  if (queryTokens.length > 0) {
+    let bestDoc = null;
+    let bestScore = 0;
+    for (const doc of storedDocs) {
+      const haystack = `${doc.filename} ${doc.extractedText || ''}`.toLowerCase();
+      let score = 0;
+      for (const tok of queryTokens) {
+        if (haystack.includes(tok)) score += 1;
+      }
+      if (score >= bestScore) {
+        bestScore = score;
+        bestDoc = doc;
+      }
+    }
+    if (bestDoc && bestScore > 0) {
+      return { documents: [bestDoc], selectionMode: 'SINGLE_MATCH' };
+    }
+  }
+
+  return { documents: [storedDocs[storedDocs.length - 1]], selectionMode: 'DEFAULT_LATEST' };
+}
+
 class ConversationContextEngine {
   /**
    * Main Pipeline Entry:
@@ -43,19 +259,27 @@ class ConversationContextEngine {
           });
           if (stored) {
             effectiveAttachments.push(stored);
-            // Record in conversation uploaded files if not already present
-            const exists = conversationUploadedFiles.some(
+            // Record or update in conversation uploaded files
+            const existingIdx = conversationUploadedFiles.findIndex(
               (f) => f.name === stored.name || (f.fileId && stored.fileId && String(f.fileId) === String(stored.fileId))
             );
-            if (!exists) {
-              conversationUploadedFiles.push({
-                fileId: stored.fileId || null,
-                name: stored.name,
-                type: stored.type,
-                size: stored.size,
-                storagePath: stored.storagePath || null,
-                uploadedAt: new Date(),
-              });
+            const fileRecord = {
+              fileId: stored.fileId || null,
+              name: stored.name,
+              type: stored.type,
+              size: stored.size,
+              storagePath: stored.storagePath || null,
+              uploadedAt: new Date(),
+            };
+            if (existingIdx === -1) {
+              conversationUploadedFiles.push(fileRecord);
+            } else {
+              conversationUploadedFiles[existingIdx] = {
+                ...conversationUploadedFiles[existingIdx],
+                ...fileRecord,
+                fileId: fileRecord.fileId || conversationUploadedFiles[existingIdx].fileId || null,
+                storagePath: fileRecord.storagePath || conversationUploadedFiles[existingIdx].storagePath || null,
+              };
             }
           }
         } catch (saveErr) {
@@ -75,9 +299,58 @@ class ConversationContextEngine {
       .sort({ createdAt: 1 })
       .lean();
 
-    // If no incoming attachments, hydrate previous conversation attachments from disk
-    if (effectiveAttachments.length === 0 && conversationUploadedFiles.length > 0) {
-      for (const f of conversationUploadedFiles) {
+    // 3.5 Hydrate retained extracted document knowledge (Conversation + FileMetadata scoped strictly to userId + conversationId)
+    const convStoredDocs = Array.isArray(conversation.lastDocumentAnalysis?.documents)
+      ? conversation.lastDocumentAnalysis.documents
+      : [];
+    const dbExtractedDocs = await fileStorageService.getConversationExtractedDocuments(conversation._id, userId);
+    const mergedStoredDocs = mergeExtractedDocuments(convStoredDocs, dbExtractedDocs, conversationUploadedFiles);
+    const retainedDocumentFiles = [];
+    const missingBufferDocuments = [];
+
+    const hydratePriorFileList = async (fileList = []) => {
+      for (const f of fileList) {
+        if (isDocumentFile(f)) {
+          const cachedDoc = findMatchingStoredDoc(mergedStoredDocs, f);
+          if (cachedDoc && hasValidExtractedContent(cachedDoc)) {
+            retainedDocumentFiles.push({
+              fileId: cachedDoc.fileId || f.fileId || null,
+              name: cachedDoc.filename || f.name,
+              type: f.type || cachedDoc.fileType,
+              size: f.size || cachedDoc.fileSize,
+              storagePath: f.storagePath || cachedDoc.storagePath || null,
+            });
+            continue;
+          }
+
+          let buffer = null;
+          if (f.storagePath) {
+            buffer = await fileStorageService.getFileBuffer(f.storagePath, userId);
+          } else if (f.fileId) {
+            buffer = await fileStorageService.getFileBuffer(f.fileId, userId);
+          }
+
+          if (buffer && buffer.length > 0) {
+            effectiveAttachments.push({
+              name: f.name,
+              type: f.type,
+              size: f.size,
+              storagePath: f.storagePath || null,
+              fileId: f.fileId || null,
+              buffer,
+            });
+          } else {
+            missingBufferDocuments.push({
+              fileId: f.fileId || null,
+              name: f.name,
+              type: f.type,
+              storagePath: f.storagePath || null,
+            });
+          }
+          continue;
+        }
+
+        // Preserve exact existing hydration for Spreadsheets (DATA_ANALYSIS) and Images (IMAGE_ANALYSIS)
         let buffer = null;
         if (f.storagePath) {
           buffer = await fileStorageService.getFileBuffer(f.storagePath, userId);
@@ -89,39 +362,57 @@ class ConversationContextEngine {
           name: f.name,
           type: f.type,
           size: f.size,
-          storagePath: f.storagePath,
-          fileId: f.fileId,
+          storagePath: f.storagePath || null,
+          fileId: f.fileId || null,
           buffer: buffer || null,
         });
       }
+    };
+
+    // 3.6 Hydrate previous attachments ONLY when needed (spreadsheets/images always; documents ONLY if not yet extracted)
+    if (effectiveAttachments.length === 0 && conversationUploadedFiles.length > 0) {
+      await hydratePriorFileList(conversationUploadedFiles);
     }
 
-    // Also check for messages with attachments if conversation.uploadedFiles was empty
-    if (effectiveAttachments.length === 0) {
+    // Also check for messages with attachments if conversation.uploadedFiles yielded nothing
+    if (effectiveAttachments.length === 0 && retainedDocumentFiles.length === 0 && missingBufferDocuments.length === 0) {
       const prevMsgWithFiles = rawMessages
         .slice()
         .reverse()
         .find((m) => Array.isArray(m.attachments) && m.attachments.length > 0);
 
       if (prevMsgWithFiles) {
-        for (const att of prevMsgWithFiles.attachments) {
-          const buffer = att.storagePath ? await fileStorageService.getFileBuffer(att.storagePath, userId) : null;
-          effectiveAttachments.push({
-            name: att.name,
-            type: att.type,
-            size: att.size,
-            storagePath: att.storagePath || null,
-            fileId: att.fileId || null,
-            buffer: buffer || null,
-          });
-        }
+        await hydratePriorFileList(prevMsgWithFiles.attachments);
       }
     }
 
     // 4. Extract Prior Artifacts & Structured State
     const lastChartConfig = conversation.lastChartConfig || this.extractLatestFromMessages(rawMessages, 'chartConfig');
     const lastCalculation = conversation.lastCalculation || this.extractLatestFromMessages(rawMessages, 'calculation');
-    const lastDocumentAnalysis = conversation.lastDocumentAnalysis || null;
+    const allStoredDocumentAnalysis = mergedStoredDocs.length > 0
+      ? {
+          documents: mergedStoredDocs,
+          crossDocAnalysis: conversation.lastDocumentAnalysis?.crossDocAnalysis || null,
+        }
+      : null;
+    const targetDocSelection = selectTargetDocumentsForQuery(mergedStoredDocs, text);
+    const lastDocumentAnalysis = mergedStoredDocs.length > 0
+      ? {
+          documents: targetDocSelection.documents,
+          crossDocAnalysis:
+            targetDocSelection.selectionMode === 'COMPARE_ALL'
+              ? (conversation.lastDocumentAnalysis?.crossDocAnalysis || null)
+              : null,
+        }
+      : null;
+    const documentContextError =
+      incomingAttachments.length === 0 && mergedStoredDocs.length === 0 && missingBufferDocuments.length > 0
+        ? {
+            code: 'MISSING_DOCUMENT_CONTENT',
+            filenames: missingBufferDocuments.map((d) => d.name),
+            message: `Unable to recover extracted text or original file buffer for previously uploaded document(s): ${missingBufferDocuments.map((d) => d.name).join(', ')}. Please re-upload the document to continue.`,
+          }
+        : null;
     const lastVisionAnalysis = conversation.lastVisionAnalysis || null;
     const lastPlan = conversation.lastPlan || null;
     const lastBudget = conversation.lastBudget || null;
@@ -158,13 +449,15 @@ class ConversationContextEngine {
       })
       .join('\n\n');
 
-    // 6. Intelligent Reference & Follow-Up Resolution (Phase 8)
-    const followUpAnalysis = this.analyzeFollowUpIntent({
+    // 6. Intelligent Reference & Follow-Up Resolution (Phase 8 + Document Memory)
+    let followUpAnalysis = this.analyzeFollowUpIntent({
       text,
       lower,
       hasIncomingAttachments: incomingAttachments.length > 0,
       hasEffectiveAttachments: effectiveAttachments.length > 0,
       effectiveAttachments,
+      retainedDocumentFiles,
+      missingBufferDocuments,
       lastChartConfig,
       lastCalculation,
       lastDocumentAnalysis,
@@ -177,6 +470,31 @@ class ConversationContextEngine {
       rawMessages,
     });
 
+    // 6.5 Async Semantic / Lexical Follow-Up Resolution for arbitrary document questions
+    // Triggers when documents exist in conversation context and user asks an ambiguous follow-up
+    if (
+      !followUpAnalysis.isFollowUp &&
+      !followUpAnalysis.isExplicitDomainSwitch &&
+      incomingAttachments.length === 0 &&
+      (mergedStoredDocs.length > 0 || missingBufferDocuments.length > 0)
+    ) {
+      const semanticDocCheck = await this.classifyDocumentFollowUpAsync({
+        text,
+        storedDocs: mergedStoredDocs,
+        missingBufferDocuments,
+        historyContext,
+      });
+      if (semanticDocCheck?.relatesToDocument) {
+        followUpAnalysis = {
+          isFollowUp: true,
+          followUpType: 'DOCUMENT_INSPECTION',
+          resolvedCategory: 'DOCUMENT_ANALYSIS',
+          referencedArtifact: { documentAnalysis: lastDocumentAnalysis },
+          instructionType: semanticDocCheck.instructionType || 'DOCUMENT_QUERY',
+        };
+      }
+    }
+
     const clearPriorPlanningAndLocal = Boolean(followUpAnalysis.isExplicitDomainSwitch);
     return {
       conversation,
@@ -187,6 +505,13 @@ class ConversationContextEngine {
       recentMessages,
       contextSummary: conversation.contextSummary || '',
       effectiveAttachments,
+      retainedDocumentFiles,
+      missingBufferDocuments,
+      documentContextError,
+      hasStoredDocuments: mergedStoredDocs.length > 0,
+      storedDocumentCount: mergedStoredDocs.length,
+      allStoredDocumentAnalysis,
+      targetDocSelectionMode: targetDocSelection.selectionMode,
       activeArtifacts,
       lastChartConfig,
       lastCalculation,
@@ -215,6 +540,8 @@ class ConversationContextEngine {
     hasIncomingAttachments,
     hasEffectiveAttachments,
     effectiveAttachments = [],
+    retainedDocumentFiles = [],
+    missingBufferDocuments = [],
     lastChartConfig,
     lastCalculation,
     lastDocumentAnalysis,
@@ -226,12 +553,19 @@ class ConversationContextEngine {
     activeCategory,
     rawMessages = [],
   }) {
+    const hasDocContext = Boolean(
+      (Array.isArray(lastDocumentAnalysis?.documents) && lastDocumentAnalysis.documents.length > 0) ||
+      (Array.isArray(retainedDocumentFiles) && retainedDocumentFiles.length > 0) ||
+      (Array.isArray(missingBufferDocuments) && missingBufferDocuments.length > 0) ||
+      (Array.isArray(effectiveAttachments) && effectiveAttachments.some(isDocumentFile))
+    );
+
     if (
       rawMessages.length === 0 &&
       !lastPlan &&
       !lastChartConfig &&
       !lastCalculation &&
-      !lastDocumentAnalysis &&
+      !hasDocContext &&
       !lastVisionAnalysis &&
       !lastDraft &&
       !lastResearchResults
@@ -265,10 +599,12 @@ class ConversationContextEngine {
       /(covariance|correlation|which two columns|specify which two columns)/i.test(lastAssistantMsg.content || '') &&
       !/^(start|new|cancel|stop|reset)\b/i.test(lower);
 
-    // 1. Statistical & Chart Follow-ups (Phases 7, 8, 9)
+    // 1. Statistical & Chart Follow-ups (Strictly preserve Data Analytics & Visualization)
+    const hasSpreadsheetAttachment =
+      Array.isArray(effectiveAttachments) && effectiveAttachments.some(isSpreadsheetFile);
     const isStatFollowUp =
       isAnsweringCovarianceClarification ||
-      ((activeCategory === 'DATA_ANALYSIS' || hasEffectiveAttachments || Boolean(lastCalculation)) &&
+      ((activeCategory === 'DATA_ANALYSIS' || hasSpreadsheetAttachment || Boolean(lastCalculation)) &&
       /(mean|median|mode|average|avg|middle\s*value|most\s*frequent|occurs?\s*most|variance|\bvar\b|variation|standard\s*deviation|std\s*dev|stdev|coefficient\s*of\s*variation|\bcv\b|range|spread|quartile|quartiles|q1|q2|q3|iqr|interquartile|five[\s-]number|skew|skewness|kurtosis|outlier|outliers|anomalies|anomalous|correlation|spearman|pearson|covariance|statistical\s*(summary|analysis|profile|measures?|results?)|full\s*statistics|all\s*statistics|explain\s*(what\s*)?(this|the)?\s*(cv|variance|standard\s*deviation|mean|median|mode)|compare\s*(it\s*)?with\s*(the\s*)?previous\s*(standard\s*deviation|mean|median|variance)|give\s*me\s*a\s*complete\s*statistical\s*summary)/i.test(lower));
 
     if (isStatFollowUp) {
@@ -306,7 +642,11 @@ class ConversationContextEngine {
     const isExplicitDomainSwitch =
       /^(?:find\s+(?:recent\s+)?research\s+papers?|find\s+(?:\d+|five)\s+|(?:prepare|create|build)\s+(?:a|an)?\s*(?:budget|₹|\$|[\d,]+\s+budget|\d+[-\s]?(?:month|week)|.*roadmap)|draft\s+(?:a|an)?\s*email|i\s+want\s+to\s+organize\s+a\s+new)/i.test(
         lower
-      ) || Boolean(hasIncomingAttachments);
+      ) ||
+      /(?:^|\b)(?:plan\s+(?:a|an)\s+(?:\d+[-\s]?day\s+)?(?:trip|hackathon|workshop|symposium|conference)|book\s+an?\s+appointment|(?:find|search\s+for|locate)\s+.*?\s+(?:near\s+me|around\s+here))\b/i.test(
+        lower
+      ) ||
+      Boolean(hasIncomingAttachments);
 
     // 2. Planning Follow-ups (Hackathon, Event, Budget Revision, Schedule Update)
     const isExplicitPlanModification =
@@ -336,19 +676,56 @@ class ConversationContextEngine {
       };
     }
 
-    // 3. Document Follow-ups (Proposal, architecture, weaknesses, improvements, slide explanation, dates)
-    const isDocFollowUp =
-      activeCategory === 'DOCUMENT_ANALYSIS' ||
-      Boolean(lastDocumentAnalysis) ||
-      /(weakness|weaknesses|what are the weaknesses|how can i improve|improve the backend|third recommendation|first recommendation|second recommendation|proposed architecture|improved architecture|explain slide|technical requirements|important dates|summarize it again|compare (this|these) (with|and)?|which document is better|in this proposal|about this proposal)/i.test(lower);
+    // 3. Document Follow-ups (Proposal, solution, features, tech stack, advantages, architecture, slides, comparison)
+    const isUnrelatedStandaloneQuery =
+      !/(doc|document|pdf|ppt|pptx|presentation|slide|page|file|proposal|paper|report|uploaded|mentioned)/i.test(lower) &&
+      /\b(?:weather\s+in|time\s+in|exchange\s+rate|stock\s+price|write\s+a\s+(?:python|javascript|c\+\+|java)\s+(?:program|script|function)|who\s+won\s+the)\b/i.test(
+        lower
+      );
 
-    if (isDocFollowUp && (activeCategory === 'DOCUMENT_ANALYSIS' || hasEffectiveAttachments || Boolean(lastDocumentAnalysis))) {
+    const docNamesList = [
+      ...(lastDocumentAnalysis?.documents || []).map((d) => d.filename).filter(Boolean),
+      ...(retainedDocumentFiles || []).map((f) => f.name).filter(Boolean),
+      ...(missingBufferDocuments || []).map((f) => f.name).filter(Boolean),
+    ];
+    const mentionsKnownDocument = docNamesList.some((fname) => {
+      const fn = fname.toLowerCase();
+      const stem = fn.replace(/\.[^.]+$/, '');
+      if (fn && lower.includes(fn)) return true;
+      if (stem.length >= 3 && lower.includes(stem)) return true;
+      return false;
+    });
+
+    const isExplicitDocFollowUpPattern =
+      /(proposed\s+solution|problem\s+statement|explain\s+(?:the\s+)?architecture|system\s+architecture|technical\s+architecture|system\s+design|workflow|data\s+flow|key\s+features?|features?\b|technologies(\s+used)?|tech\s+stack|tools?\s+used|frameworks?\b|advantages?|benefits?|disadvantages?|weakness|weaknesses|what\s+are\s+the\s+weaknesses|vulnerabilit|risks?\b|limitations?|how\s+can\s+i\s+improve|improve\s+the\s+backend|(?:first|second|third)\s+recommendation|recommendations?|proposed\s+architecture|improved\s+architecture|explain\s+(?:this\s+)?in\s+simple\s+terms|in\s+simple\s+terms|explain\s+(?:this|that)\s+simply|explain\s+slide|explain\s+page|slide\s*\d+|page\s*\d+|technical\s+requirements?|important\s+dates?|deadlines?|milestones?|methodology|objectives?|conclusion|findings?|results?|summarize(\s+it)?(\s+again)?|summary|overview|compare\s+(?:this|these|both|all|the\s+(?:two|docs?|documents?|files?))|which\s+(?:document|proposal|file)\s+is\s+better|in\s+this\s+(?:proposal|doc|document|pdf|ppt|pptx|presentation|paper|report|file)|about\s+this\s+(?:proposal|doc|document|pdf|ppt|pptx|presentation|paper|report|file)|from\s+(?:this|the)\s+(?:doc|document|pdf|ppt|pptx|presentation|file)|(?:first|second|third|1st|2nd|3rd|latest|last)\s+(?:doc|document|file|pdf|ppt|pptx|presentation|proposal))/i.test(
+        lower
+      );
+
+    const isActiveDocSessionQuestion =
+      activeCategory === 'DOCUMENT_ANALYSIS' &&
+      text.trim().length > 2 &&
+      (/(what|why|how|who|where|when|which|explain|describe|list|extract|give|show|tell|clarify|elaborate|summarize|compare|outline|break\s*down|rephrase|simplify|can\s+you)/i.test(
+        lower
+      ) ||
+        /\?\s*$/.test(text));
+
+    if (
+      hasDocContext &&
+      !hasIncomingAttachments &&
+      !isExplicitDomainSwitch &&
+      !isUnrelatedStandaloneQuery &&
+      (mentionsKnownDocument || isExplicitDocFollowUpPattern || isActiveDocSessionQuestion)
+    ) {
       let instructionType = 'DOCUMENT_QUERY';
-      if (/(weakness)/i.test(lower)) instructionType = 'WEAKNESS_ELABORATION';
+      if (/(weakness|vulnerabilit|limitation|risk)/i.test(lower)) instructionType = 'WEAKNESS_ELABORATION';
       else if (/(improve|recommendation)/i.test(lower)) instructionType = 'IMPROVEMENT_ELABORATION';
-      else if (/(architecture)/i.test(lower)) instructionType = 'ARCHITECTURE_QUERY';
-      else if (/(compare)/i.test(lower)) instructionType = 'DOC_COMPARISON';
-      else if (/(slide)/i.test(lower)) instructionType = 'SLIDE_QUERY';
+      else if (/(architecture|system\s+design)/i.test(lower)) instructionType = 'ARCHITECTURE_QUERY';
+      else if (/(compare|difference|versus|vs\b|which\s+(?:document|proposal)\s+is\s+better)/i.test(lower)) {
+        instructionType = 'DOC_COMPARISON';
+      } else if (/(slide|page)\s*\d+/i.test(lower)) instructionType = 'SLIDE_QUERY';
+      else if (/(solution|features?|technologies|tech\s+stack|advantages?|benefits?)/i.test(lower)) {
+        instructionType = 'SECTION_QUERY';
+      }
 
       return {
         isFollowUp: true,
@@ -577,13 +954,47 @@ class ConversationContextEngine {
       if (effectiveMissionId) conversation.activeMissionId = effectiveMissionId;
       if (chartConfig) conversation.lastChartConfig = chartConfig;
       if (calculation) conversation.lastCalculation = calculation;
-      if (documentAnalysis) {
-        conversation.lastDocumentAnalysis = documentAnalysis;
-      } else if (documents || taskDoc?.discoveredData?.documents) {
-        conversation.lastDocumentAnalysis = {
-          documents: documents || taskDoc.discoveredData.documents,
-          crossDocAnalysis: crossDocAnalysis || taskDoc.discoveredData?.crossDocAnalysis || null,
-        };
+      const incomingDocs =
+        documentAnalysis?.documents ||
+        documents ||
+        taskDoc?.discoveredData?.documents ||
+        null;
+      const incomingCrossDoc =
+        documentAnalysis?.crossDocAnalysis ||
+        crossDocAnalysis ||
+        taskDoc?.discoveredData?.crossDocAnalysis ||
+        null;
+
+      if (Array.isArray(incomingDocs) && incomingDocs.length > 0) {
+        const validIncomingDocs = incomingDocs.filter(hasValidExtractedContent);
+        if (validIncomingDocs.length > 0) {
+          const existingDocs = Array.isArray(conversation.lastDocumentAnalysis?.documents)
+            ? conversation.lastDocumentAnalysis.documents
+            : [];
+          const mergedDocs = mergeExtractedDocuments(
+            existingDocs,
+            validIncomingDocs,
+            conversation.uploadedFiles || []
+          );
+          conversation.lastDocumentAnalysis = {
+            documents: mergedDocs,
+            crossDocAnalysis: incomingCrossDoc || conversation.lastDocumentAnalysis?.crossDocAnalysis || null,
+          };
+
+          for (const doc of validIncomingDocs) {
+            const matchedMeta = findMatchingStoredDoc(mergedDocs, {
+              fileId: doc.fileId,
+              name: doc.filename,
+            });
+            await fileStorageService.saveExtractedDocumentMetadata({
+              userId: userId || conversation.userId,
+              conversationId: conversation._id,
+              doc: matchedMeta || doc,
+              storagePath: matchedMeta?.storagePath || doc.storagePath || null,
+              fileId: matchedMeta?.fileId || doc.fileId || null,
+            });
+          }
+        }
       }
       if (visionAnalysis) {
         conversation.lastVisionAnalysis = visionAnalysis;
@@ -692,8 +1103,98 @@ class ConversationContextEngine {
       logger.warn(`[ContextEngine] Failed updating conversation context: ${err.message}`);
     }
   }
+
+  /**
+   * Semantic + lexical classifier for ambiguous questions when document context exists in the conversation.
+   * Uses content overlap first and falls back to AI intent classification when configured.
+   */
+  async classifyDocumentFollowUpAsync({ text = '', storedDocs = [], missingBufferDocuments = [], historyContext = '' }) {
+    const cleanText = String(text || '').trim();
+    if (!cleanText) return { relatesToDocument: false };
+    const lower = cleanText.toLowerCase();
+
+    // Never hijack obvious standalone non-document questions
+    if (
+      /^(start a new|new topic|what is quantum computing|what is artificial intelligence|what is machine learning|who is the president|what is the weather)/i.test(
+        lower
+      )
+    ) {
+      return { relatesToDocument: false };
+    }
+
+    // 1. Fast lexical overlap check against retained document text & filenames
+    const docNames = [
+      ...(storedDocs || []).map((d) => d.filename || ''),
+      ...(missingBufferDocuments || []).map((d) => d.name || ''),
+    ]
+      .filter(Boolean)
+      .join(', ');
+
+    const queryTokens = lower
+      .replace(/[^a-z0-9\s]/g, ' ')
+      .split(/\s+/)
+      .filter(
+        (t) =>
+          t.length >= 4 &&
+          !/^(what|where|when|which|that|this|these|those|with|from|into|about|does|have|been|were|will|would|could|should|explain|tell|give|show|make|more|some)$/i.test(
+            t
+          )
+      );
+
+    if (queryTokens.length > 0 && Array.isArray(storedDocs) && storedDocs.length > 0) {
+      const combinedCorpus = storedDocs
+        .map((d) => `${d.filename || ''} ${d.summary || ''} ${(d.extractedText || '').slice(0, 12000)}`)
+        .join(' ')
+        .toLowerCase();
+      let matches = 0;
+      for (const tok of queryTokens) {
+        if (combinedCorpus.includes(tok)) matches += 1;
+      }
+      if (matches >= 2 || (queryTokens.length === 1 && matches === 1 && /\b(it|its|this|that|there|they)\b/i.test(lower))) {
+        return { relatesToDocument: true, instructionType: 'DOCUMENT_QUERY' };
+      }
+    }
+
+    // 2. AI semantic intent classification (short-timeout guarded so offline tests never block)
+    try {
+      const docPreviews = (storedDocs || [])
+        .slice(0, 3)
+        .map((d, i) => `Doc ${i + 1}: "${d.filename}" (${d.fileType || 'DOC'}) - ${(d.summary || (d.extractedText || '').slice(0, 400)).replace(/\s+/g, ' ')}`)
+        .join('\n');
+
+      const llmPromise = llmService.generate({
+        systemPrompt: `You classify whether a user's follow-up message in an active conversation refers to previously uploaded document(s) or is a completely unrelated new task.
+Output strict JSON ONLY: {"relatesToDocument": true|false}`,
+        userPrompt: `Uploaded document(s): ${docNames || 'None'}
+${docPreviews}
+Recent Conversation History:
+${(historyContext || '').slice(-1000)}
+
+New User Message: "${cleanText}"
+
+Does this message ask about, follow up on, or clarify content from the uploaded document(s)?`,
+        jsonMode: true,
+        temperature: 0,
+      });
+
+      const timeoutPromise = new Promise((_, reject) =>
+        setTimeout(() => reject(new Error('Follow-up classifier timeout')), 2500)
+      );
+      const parsed = await Promise.race([llmPromise, timeoutPromise]);
+      if (parsed && typeof parsed.relatesToDocument === 'boolean') {
+        return {
+          relatesToDocument: parsed.relatesToDocument,
+          instructionType: parsed.relatesToDocument ? 'DOCUMENT_QUERY' : null,
+        };
+      }
+    } catch (_) {
+      // Safe fallback when LLM unavailable
+    }
+
+    return { relatesToDocument: false };
+  }
 }
 
 const conversationContextEngine = new ConversationContextEngine();
-export { conversationContextEngine };
+export { conversationContextEngine, selectTargetDocumentsForQuery };
 export default conversationContextEngine;
