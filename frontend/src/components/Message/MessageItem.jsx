@@ -243,9 +243,11 @@ const MessageItem = ({ message, activeTask }) => {
               </div>
             ) : (
               <>
-                <div className="doera-msg-user-bubble">
-                  {message.content || ''}
-                </div>
+                {(message.content || '').trim() && (
+                  <div className="doera-msg-user-bubble">
+                    {message.content}
+                  </div>
+                )}
                 <div className="doera-user-meta-row">
                   <span className="doera-msg-timestamp">
                     {formatTime(message.createdAt)}
