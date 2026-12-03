@@ -9,15 +9,19 @@ import llmService from '../services/llmService.js';
 import { logger } from '../utils/logger.js';
 import { evaluateInputGuardrail, sanitizeLlmOutput } from '../services/guardrailService.js';
 
+const NUMBER_WORDS = {
+  one: 1, two: 2, three: 3, four: 4, five: 5,
+  six: 6, seven: 7, eight: 8, nine: 9, ten: 10,
+};
+
 /**
  * DOERA AI — Central Multi-Agent Research Coordinator
  * Dynamically selects, orchestrates, and exchanges data across specialized intelligence agents.
- * Maintains conversation-level research memory for seamless multi-turn follow-ups.
+ * Maintains user-isolated conversation memory for seamless multi-turn follow-ups.
  */
 class ResearchCoordinatorAgent {
   constructor() {
     this.name = 'ResearchCoordinator';
-    // User-isolated conversation memory for multi-turn research
     this.sessionContexts = new Map();
   }
 
@@ -35,59 +39,87 @@ class ResearchCoordinatorAgent {
     this.sessionContexts.set(key, { ...existing, ...data, updatedAt: Date.now() });
   }
 
+  _extractRequestedPaperLimit(text = '') {
+    const numMatch = String(text).match(/\b(one|two|three|four|five|six|seven|eight|nine|ten|\d+)\s+(?:recent\s+|top\s+|academic\s+|scientific\s+|research\s+)?papers?\b/i);
+    if (!numMatch) return 5;
+    const raw = numMatch[1].toLowerCase();
+    const val = NUMBER_WORDS[raw] || parseInt(raw, 10);
+    return Number.isFinite(val) && val > 0 ? Math.min(val, 12) : 5;
+  }
+
+  _extractCleanTopic(userPrompt = '') {
+    let cleaned = String(userPrompt || '');
+    // Remove leading command directives carefully without deleting actual research nouns (like "agentic AI")
+    cleaned = cleaned
+      .replace(/^(?:please\s+)?(?:research|investigate|explore|analyze|study)\s+/i, '')
+      .replace(/\b(?:find|search\s+for|look\s+up|get|retrieve)\s+(?:the\s+)?(?:latest\s+|recent\s+|top\s+)?(?:one|two|three|four|five|six|seven|eight|nine|ten|\d+)?\s*(?:academic\s+|scientific\s+|research\s+)?papers?\s*(?:about|on|for|regarding)?\b/gi, ' ')
+      .replace(/\b(?:compare\s+(?:the\s+)?findings|identify\s+(?:the\s+)?research\s+gaps|and\s+generate\s+(?:an?\s+)?(?:ieee|apa|mla|chicago)?\s*references?(?:\s+list)?|generate\s+(?:an?\s+)?(?:ieee|apa|mla|chicago)?\s*references?(?:\s+list)?|literature\s+review\s+(?:on|of))\b/gi, ' ')
+      .replace(/^[,.\s;:-]+|[,.\s;:-]+$/g, '')
+      .replace(/\s*,\s*(?:and\s*)?[,.\s]*$/gi, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+
+    if (!cleaned || cleaned.length < 2) {
+      return String(userPrompt || '').trim();
+    }
+    return cleaned;
+  }
+
   /**
    * Determine required agents based on prompt and conversation context
    */
   classifyMissionIntent(userPrompt, priorContext = null) {
-    const p = userPrompt.toLowerCase();
+    const p = String(userPrompt || '').toLowerCase();
 
     // 1. Check for follow-up patterns if prior context exists
     if (priorContext?.papers && priorContext.papers.length > 0) {
-      if (/which one|most relevant|compare these|best suited/i.test(p)) {
+      if (/\b(which one|most relevant|compare these|best suited)\b/i.test(p) && !/\bfind\s+research\s+papers\b/i.test(p)) {
         return { type: 'FOLLOW_UP_COMPARE', isFollowUp: true };
       }
       if (/summarize the (first|second|third|fourth|fifth|\d+(?:st|nd|rd|th)?|last) paper/i.test(p)) {
         const numMatch = p.match(/(first|second|third|fourth|fifth|last|\d+)/i);
         return { type: 'FOLLOW_UP_SUMMARIZE', indexKey: numMatch ? numMatch[1] : 'first', isFollowUp: true };
       }
-      if (/generate (ieee|apa|mla|chicago)?\s*references|citation/i.test(p)) {
+      if (/(?:generate|convert|format|show)\s+(?:the\s+)?(ieee|apa|mla|chicago)?\s*(?:references|citations?)/i.test(p) && !/find|research/i.test(p)) {
         const styleMatch = p.match(/(ieee|apa|mla|chicago)/i);
         return { type: 'FOLLOW_UP_CITATIONS', style: styleMatch ? styleMatch[1].toUpperCase() : 'IEEE', isFollowUp: true };
       }
     }
 
-    // 2. Fact Verification
-    if (/verify this|check whether|is it true that|fact[- ]check|verify claim|evidence supporting/i.test(p)) {
+    // 2. Fact Verification (supports "Verify: ...", "Verify this...", "Fact check...", "Is it true...")
+    if (/^\s*(?:verify|fact[- ]?check)\s*:/i.test(p) || /\b(verify this|check whether|is it true that|fact[- ]?check|verify claim|evidence supporting)\b/i.test(p)) {
       return { type: 'FACT_VERIFICATION', agents: ['FactVerificationAgent'] };
     }
 
     // 3. News Discovery
-    if (/recent news|latest news|news about|breaking news|developments in.*news/i.test(p) || /news on/i.test(p)) {
+    if (/\b(recent\s+(?:[a-z0-9-]+\s+)?news|latest\s+(?:[a-z0-9-]+\s+)?news|news\s+(?:about|on|regarding)|breaking news|recent developments in.*news)\b/i.test(p)) {
       return { type: 'NEWS_DISCOVERY', agents: ['NewsResearchAgent'] };
     }
 
-    // 4. Pure Wikipedia / Conceptual Overview
-    if (/what is|explain|who was|overview of|define /i.test(p) && !/papers|academic|research studies|doi|ieee/i.test(p)) {
+    // 4. Web Research explicitly requested
+    if (/\b(web research|search the web|web search|online sources)\b/i.test(p) && !/\b(paper|papers|arxiv|crossref|openalex)\b/i.test(p)) {
+      return { type: 'WEB_RESEARCH', agents: ['WebResearchAgent'] };
+    }
+
+    // 5. Pure Wikipedia / Conceptual Overview
+    if (/^(?:what is|who is|who was|explain|overview of|define)\b/i.test(p) && !/papers|academic|research studies|doi|ieee/i.test(p)) {
       const isSimple = /simple terms|for beginners|explain like i'm/i.test(p);
       return { type: 'WIKIPEDIA_KNOWLEDGE', agents: ['WikipediaAgent'], simple: isSimple };
     }
 
-    // 5. Academic Paper Discovery / Literature Review
-    const hasPaperKeywords = /paper|papers|arxiv|crossref|openalex|literature review|research gap|academic/i.test(p);
-    const hasCitationKeywords = /citation|reference|ieee|apa|mla|chicago/i.test(p);
-    const hasReportKeywords = /report|literature review|gap analysis|comparison/i.test(p);
+    // 6. Academic Paper Discovery / Literature Review / Comprehensive Multi-Agent Research
+    const hasPaperKeywords = /\b(paper|papers|arxiv|crossref|openalex|literature review|research gap|academic|journal)\b/i.test(p);
+    const hasCitationKeywords = /\b(citation|citations|reference|references|ieee|apa|mla|chicago|bibliography)\b/i.test(p);
+    const hasReportKeywords = /\b(report|literature review|gap analysis|compare the findings|comparison)\b/i.test(p);
+    const limit = this._extractRequestedPaperLimit(userPrompt);
 
     if (hasPaperKeywords && (hasCitationKeywords || hasReportKeywords)) {
-      // Comprehensive Multi-Agent Orchestration
       const styleMatch = p.match(/(ieee|apa|mla|chicago)/i);
       return {
         type: 'COMPREHENSIVE_RESEARCH',
-        agents: [
-          'AcademicPaperAgent',
-          'CitationAgent',
-          'ReportGenerationAgent',
-        ],
+        agents: ['AcademicPaperAgent', 'CitationAgent', 'ReportGenerationAgent'],
         citationStyle: styleMatch ? styleMatch[1].toUpperCase() : 'IEEE',
+        limit,
       };
     }
 
@@ -95,14 +127,15 @@ class ResearchCoordinatorAgent {
       return {
         type: 'ACADEMIC_PAPERS',
         agents: ['AcademicPaperAgent', 'CitationAgent'],
-        limit: 5,
+        limit,
       };
     }
 
-    // Default to Web Research with encyclopedic fallback
+    // 7. General Multi-Source Research (Wikipedia + Web + Academic)
     return {
       type: 'GENERAL_RESEARCH',
-      agents: ['WikipediaAgent', 'AcademicPaperAgent'],
+      agents: ['WikipediaAgent', 'WebResearchAgent', 'AcademicPaperAgent'],
+      limit,
     };
   }
 
@@ -130,7 +163,9 @@ class ResearchCoordinatorAgent {
     }
 
     const priorContext = this.getContext(userId, conversationId);
-    const intent = overrideType ? { type: overrideType } : this.classifyMissionIntent(userPrompt, priorContext);
+    const intent = overrideType
+      ? { type: overrideType, limit: this._extractRequestedPaperLimit(userPrompt) }
+      : this.classifyMissionIntent(userPrompt, priorContext);
 
     const agentActivity = [];
 
@@ -138,25 +173,37 @@ class ResearchCoordinatorAgent {
     if (intent.isFollowUp && priorContext?.papers) {
       if (intent.type === 'FOLLOW_UP_COMPARE') {
         agentActivity.push({ agent: 'AcademicPaperAgent', status: 'completed', message: 'Comparing previously retrieved publications against follow-up criteria' });
-        
+
         const papersList = priorContext.papers.map((p, i) => `[${i + 1}] "${p.title}" (${p.publishedYear}): ${p.abstract}`).join('\n\n');
         const systemPrompt = `You are DOERA's Academic Research Specialist.
 The user is asking: "${userPrompt}" regarding the following previously retrieved papers.
 Answer clearly and identify which paper best fits, explaining why with concrete takeaways.`;
 
-        const rawAnswer = await llmService.generate({
-          systemPrompt,
-          userPrompt: papersList,
-          temperature: 0.2,
-          enforceGuardrail: true,
-        });
-        const answer = sanitizeLlmOutput(rawAnswer);
+        let answer = '';
+        try {
+          const rawAnswer = await llmService.generate({
+            systemPrompt,
+            userPrompt: papersList,
+            temperature: 0.2,
+            enforceGuardrail: true,
+          });
+          if (typeof rawAnswer === 'string' && rawAnswer.trim() && !/^\{.*"error"/i.test(rawAnswer)) {
+            answer = sanitizeLlmOutput(rawAnswer);
+          }
+        } catch (err) {
+          logger.warn(`[ResearchCoordinator] Follow-up comparison fallback: ${err.message}`);
+        }
+
+        if (!answer) {
+          answer = `Across the ${priorContext.papers.length} retrieved works on "${priorContext.topic}", **[1] ${priorContext.papers[0].title}** (${priorContext.papers[0].publishedYear || 'N/A'}) provides direct foundational coverage: ${priorContext.papers[0].abstract || 'verified abstract indexed'}.`;
+        }
 
         return {
           missionType: 'FOLLOW_UP_RESEARCH',
           topic: priorContext.topic,
           answer,
           referencedPapers: priorContext.papers,
+          papers: priorContext.papers,
           agentActivity,
           durationMs: Date.now() - startedAt.getTime(),
         };
@@ -180,6 +227,7 @@ Answer clearly and identify which paper best fits, explaining why with concrete 
           topic: targetPaper.title,
           paper: targetPaper,
           summary: targetPaper.abstract || 'Abstract details indexed from public repository.',
+          answer: `**${targetPaper.title}** (${targetPaper.publishedYear || 'N/A'}, ${targetPaper.source}): ${targetPaper.abstract || 'Indexed abstract metadata.'}`,
           citation: citationAgent.generateCitations([targetPaper], 'IEEE'),
           agentActivity,
           durationMs: Date.now() - startedAt.getTime(),
@@ -194,6 +242,7 @@ Answer clearly and identify which paper best fits, explaining why with concrete 
           missionType: 'CITATION_LIST',
           topic: priorContext.topic,
           citations,
+          papers: priorContext.papers,
           agentActivity,
           durationMs: Date.now() - startedAt.getTime(),
         };
@@ -202,13 +251,13 @@ Answer clearly and identify which paper best fits, explaining why with concrete 
 
     // --- CASE B: Fact Verification ---
     if (intent.type === 'FACT_VERIFICATION') {
-      agentActivity.push({ agent: 'FactVerificationAgent', status: 'running', message: 'Extracting claims and gathering cross-source corroboration' });
+      agentActivity.push({ agent: 'FactVerificationAgent', status: 'running', message: 'Gathering cross-source evidence from Wikipedia, academic repositories, and open web' });
       const verification = await factVerificationAgent.verifyClaim(userPrompt);
-      agentActivity[0].status = 'completed';
+      agentActivity[0].status = verification.sources?.length > 0 ? 'completed' : 'partial';
 
       return {
         missionType: 'FACT_VERIFICATION',
-        topic: userPrompt,
+        topic: verification.statement || userPrompt,
         verification,
         agentActivity,
         durationMs: Date.now() - startedAt.getTime(),
@@ -218,9 +267,12 @@ Answer clearly and identify which paper best fits, explaining why with concrete 
     // --- CASE C: News Discovery ---
     if (intent.type === 'NEWS_DISCOVERY') {
       agentActivity.push({ agent: 'NewsResearchAgent', status: 'running', message: 'Querying authentic tech & science RSS feeds' });
-      const cleanTopic = userPrompt.replace(/find recent|latest news|news about|breaking news/gi, '').trim() || 'Technology';
+      const cleanTopic = userPrompt
+        .replace(/^(?:please\s+)?(?:find|get|show|fetch)\s+(?:recent|latest|breaking)?\s*/i, '')
+        .replace(/\bnews(?:\s+about|\s+on|\s+regarding)?\b/gi, '')
+        .trim() || 'Technology';
       const newsResult = await newsResearchAgent.searchNews(cleanTopic, 8);
-      agentActivity[0].status = 'completed';
+      agentActivity[0].status = newsResult.articles?.length > 0 ? 'completed' : 'no_results';
 
       return {
         missionType: 'NEWS_DISCOVERY',
@@ -234,9 +286,12 @@ Answer clearly and identify which paper best fits, explaining why with concrete 
     // --- CASE D: Wikipedia Concept / Educational Overview ---
     if (intent.type === 'WIKIPEDIA_KNOWLEDGE') {
       agentActivity.push({ agent: 'WikipediaAgent', status: 'running', message: 'Querying Wikipedia REST API and concept hierarchies' });
-      const cleanTopic = userPrompt.replace(/what is|explain|who was|overview of|define|in simple terms/gi, '').trim();
+      const cleanTopic = userPrompt
+        .replace(/^(?:please\s+)?(?:what is|explain|who is|who was|overview of|define)\s+(?:a|an|the)?\s*/i, '')
+        .replace(/\bin simple terms\b|\?+$/gi, '')
+        .trim() || userPrompt;
       const wikiResult = await wikipediaAgent.explainTopic(cleanTopic, { simple: intent.simple });
-      agentActivity[0].status = 'completed';
+      agentActivity[0].status = wikiResult.status === 'not_found' ? 'no_results' : 'completed';
 
       return {
         missionType: 'WIKIPEDIA_KNOWLEDGE',
@@ -247,21 +302,71 @@ Answer clearly and identify which paper best fits, explaining why with concrete 
       };
     }
 
-    // --- CASE E: Academic Paper Search & Full Literature Review ---
-    // Extract topic
-    const cleanTopic = userPrompt
-      .replace(/find\s*(five|\d+)?\s*research papers about/gi, '')
-      .replace(/research agentic ai|research papers about|papers about|literature review on/gi, '')
-      .replace(/compare the findings|identify research gaps|generate an ieee reference list/gi, '')
-      .trim() || userPrompt;
+    // --- CASE E: Web Research or General Multi-Source Research ---
+    if (intent.type === 'WEB_RESEARCH' || intent.type === 'GENERAL_RESEARCH') {
+      const cleanTopic = this._extractCleanTopic(userPrompt);
+      if (intent.type === 'WEB_RESEARCH') {
+        agentActivity.push({ agent: 'WebResearchAgent', status: 'running', message: `Decomposing "${cleanTopic}" across live open-web searches` });
+        const webResearch = await researchService.executeResearch({ query: cleanTopic, mode: 'detailed' });
+        agentActivity[0].status = 'completed';
+        return {
+          missionType: 'WEB_RESEARCH',
+          topic: cleanTopic,
+          webResearch,
+          answer: webResearch.findingsReport,
+          agentActivity,
+          durationMs: Date.now() - startedAt.getTime(),
+        };
+      }
+
+      // GENERAL_RESEARCH: Orchestrate Wikipedia + Web + Academic in parallel!
+      agentActivity.push(
+        { agent: 'WikipediaAgent', status: 'running', message: `Retrieving encyclopedic baseline for "${cleanTopic}"` },
+        { agent: 'WebResearchAgent', status: 'running', message: `Searching public web sources for "${cleanTopic}"` },
+        { agent: 'AcademicPaperAgent', status: 'running', message: `Checking scholarly indexes for "${cleanTopic}"` }
+      );
+
+      const [wikiRes, webRes, academicRes] = await Promise.allSettled([
+        wikipediaAgent.explainTopic(cleanTopic),
+        researchService.executeResearch({ query: cleanTopic, mode: 'detailed' }),
+        academicPaperAgent.searchPapers(cleanTopic, { limit: intent.limit || 5 }),
+      ]);
+
+      const wikipedia = wikiRes.status === 'fulfilled' ? wikiRes.value : null;
+      const webResearch = webRes.status === 'fulfilled' ? webRes.value : null;
+      const papers = academicRes.status === 'fulfilled' ? (academicRes.value.papers || []) : [];
+
+      agentActivity[0].status = wikipedia?.status === 'completed' ? 'completed' : 'no_results';
+      agentActivity[1].status = webResearch?.sources?.length > 0 ? 'completed' : 'partial';
+      agentActivity[2].status = papers.length > 0 ? 'completed' : 'no_results';
+
+      if (papers.length > 0) {
+        this.setContext(userId, conversationId, { topic: cleanTopic, papers, timestamp: Date.now() });
+      }
+
+      const citations = papers.length > 0 ? citationAgent.generateCitations(papers, 'IEEE') : null;
+      return {
+        missionType: 'GENERAL_RESEARCH',
+        topic: cleanTopic,
+        wikipedia,
+        webResearch,
+        papers,
+        citations,
+        answer: webResearch?.findingsReport || wikipedia?.rawSummary || null,
+        agentActivity,
+        durationMs: Date.now() - startedAt.getTime(),
+      };
+    }
+
+    // --- CASE F: Academic Paper Search & Comprehensive Literature Review ---
+    const cleanTopic = this._extractCleanTopic(userPrompt);
+    const limit = intent.limit || 5;
 
     agentActivity.push({ agent: 'AcademicPaperAgent', status: 'running', message: `Querying arXiv, Crossref, and OpenAlex for "${cleanTopic}"` });
-    const papersResult = await academicPaperAgent.searchPapers(cleanTopic, { limit: 5 });
-    agentActivity[0].status = 'completed';
+    const papersResult = await academicPaperAgent.searchPapers(cleanTopic, { limit });
+    const papers = (papersResult.papers || []).slice(0, limit);
+    agentActivity[0].status = papers.length > 0 ? 'completed' : 'no_results';
 
-    const papers = papersResult.papers || [];
-
-    // Save context for follow-ups
     this.setContext(userId, conversationId, {
       topic: cleanTopic,
       papers,
@@ -272,23 +377,28 @@ Answer clearly and identify which paper best fits, explaining why with concrete 
     let report = null;
     let gaps = [];
 
-    // If citations or comprehensive report requested
     if (intent.type === 'COMPREHENSIVE_RESEARCH' || intent.agents?.includes('CitationAgent')) {
-      agentActivity.push({ agent: 'CitationAgent', status: 'running', message: 'Generating standardized citations' });
+      agentActivity.push({ agent: 'CitationAgent', status: 'running', message: `Formatting references in ${intent.citationStyle || 'IEEE'} style` });
       citations = citationAgent.generateCitations(papers, intent.citationStyle || 'IEEE');
-      agentActivity[1].status = 'completed';
+      agentActivity[agentActivity.length - 1].status = 'completed';
     }
 
     if (intent.type === 'COMPREHENSIVE_RESEARCH') {
       agentActivity.push({ agent: 'ReportGenerationAgent', status: 'running', message: 'Synthesizing literature review and research gap analysis' });
-      gaps = await academicPaperAgent.identifyResearchGaps(papers, cleanTopic);
-      report = await reportGenerationAgent.generateReport({
-        topic: cleanTopic,
-        papers,
-        reportType: 'literature_review',
-        citationStyle: intent.citationStyle || 'IEEE',
-      });
-      agentActivity[2].status = 'completed';
+      const [gapsRes, rawReportRes] = await Promise.all([
+        academicPaperAgent.identifyResearchGaps(papers, cleanTopic),
+        reportGenerationAgent.generateReport({
+          topic: cleanTopic,
+          papers,
+          reportType: 'literature_review',
+          citationStyle: intent.citationStyle || 'IEEE',
+        }),
+      ]);
+      gaps = gapsRes;
+      report = rawReportRes?.report
+        ? { ...rawReportRes.report, bibliography: rawReportRes.bibliography, generatedAt: rawReportRes.generatedAt }
+        : rawReportRes;
+      agentActivity[agentActivity.length - 1].status = 'completed';
     }
 
     return {
