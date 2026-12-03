@@ -366,9 +366,15 @@ export const streamMessage = async (req, res) => {
       ) {
         intent.isActionTask = true;
       }
-      if (contextPayload.followUpType === 'DOCUMENT_INSPECTION') {
-        if (!intent.requiredAgents.includes('Document')) intent.requiredAgents.push('Document');
-        if (!intent.requiredAgents.includes('Verification')) intent.requiredAgents.push('Verification');
+      if (
+        contextPayload.followUpType === 'DOCUMENT_INSPECTION' ||
+        (contextPayload.followUpType === 'GENERAL_ELABORATION' &&
+          contextPayload.resolvedCategory === 'DOCUMENT_ANALYSIS')
+      ) {
+        intent.isActionTask = true;
+        intent.primaryCategory = 'DOCUMENT_ANALYSIS';
+        intent.missionType = 'DOCUMENT_ANALYSIS';
+        intent.requiredAgents = ['Document', 'Verification'];
       }
       if (
         contextPayload.followUpType === 'LOCAL_RESEARCH_FOLLOW_UP' ||
@@ -485,6 +491,7 @@ export const streamMessage = async (req, res) => {
           lastChartConfig: contextPayload.lastChartConfig,
           lastCalculation: contextPayload.lastCalculation,
           lastDocumentAnalysis: isolatedCtx.priorDocumentAnalysis,
+          documentContextError: contextPayload.documentContextError || null,
           lastVisionAnalysis: contextPayload.lastVisionAnalysis,
           lastPlan: isolatedCtx.priorPlan,
           lastBudget: isolatedCtx.priorBudget,
@@ -560,12 +567,24 @@ export const streamMessage = async (req, res) => {
         task.isFollowUp = Boolean(contextPayload.isFollowUp || resultState.discoveredData?.localService?.isFollowUp);
         task.followUpAnswer = resultState.discoveredData?.localService?.followUpAnswer || null;
 
-        if (
+        const docOutcome = conversationContextEngine.resolveDocumentExecutionOutcome({
+          task,
+          resultState,
+          contextPayload,
+        });
+
+        if (docOutcome.isDocTask) {
+          task.bookingDetails = null;
+          task.pendingApproval = null;
+          task.externalContacts = [];
+          task.status = docOutcome.failed ? 'FAILED' : 'COMPLETED';
+          if (docOutcome.failed) {
+            task.currentAction = docOutcome.failureMessage;
+          }
+        } else if (
           task.category === 'DATA_ANALYSIS' ||
-          task.category === 'DOCUMENT_ANALYSIS' ||
           task.category === 'IMAGE_ANALYSIS' ||
           task.discoveredData?.dataAnalysis ||
-          task.discoveredData?.documents ||
           task.discoveredData?.vision ||
           task.chartConfig
         ) {
@@ -576,12 +595,23 @@ export const streamMessage = async (req, res) => {
         }
 
         await task.save().catch(() => {});
+      } else if (task.category === 'DOCUMENT_ANALYSIS' && contextPayload.documentContextError) {
+        task.status = 'FAILED';
+        task.currentAction = contextPayload.documentContextError.message;
+        await task.save().catch(() => {});
       }
 
       const effectiveShowMap = task.showMap ?? (Boolean(task.locationData));
       const locationData = effectiveShowMap ? await enrichLocationData(task) : null;
       const chartConfig = task.chartConfig || task.discoveredData?.dataAnalysis?.chartConfig || null;
-      const aiMessageContent = redactSecrets(buildUniversalResponse(task), { redactGenericJwt: false });
+      const postDocOutcome = conversationContextEngine.resolveDocumentExecutionOutcome({
+        task,
+        resultState,
+        contextPayload,
+      });
+      const aiMessageContent = postDocOutcome.failed
+        ? postDocOutcome.failureMessage
+        : redactSecrets(buildUniversalResponse(task), { redactGenericJwt: false });
 
       await extractAndRegisterDeliverables(task, resultState, userId, aiMessageContent);
 
@@ -1078,9 +1108,15 @@ export const sendMessage = async (req, res, next) => {
       ) {
         intent.isActionTask = true;
       }
-      if (contextPayload.followUpType === 'DOCUMENT_INSPECTION') {
-        if (!intent.requiredAgents.includes('Document')) intent.requiredAgents.push('Document');
-        if (!intent.requiredAgents.includes('Verification')) intent.requiredAgents.push('Verification');
+      if (
+        contextPayload.followUpType === 'DOCUMENT_INSPECTION' ||
+        (contextPayload.followUpType === 'GENERAL_ELABORATION' &&
+          contextPayload.resolvedCategory === 'DOCUMENT_ANALYSIS')
+      ) {
+        intent.isActionTask = true;
+        intent.primaryCategory = 'DOCUMENT_ANALYSIS';
+        intent.missionType = 'DOCUMENT_ANALYSIS';
+        intent.requiredAgents = ['Document', 'Verification'];
       }
       if (
         contextPayload.followUpType === 'LOCAL_RESEARCH_FOLLOW_UP' ||
@@ -1208,6 +1244,7 @@ export const sendMessage = async (req, res, next) => {
           lastChartConfig: contextPayload.lastChartConfig,
           lastCalculation: contextPayload.lastCalculation,
           lastDocumentAnalysis: isolatedCtx.priorDocumentAnalysis,
+          documentContextError: contextPayload.documentContextError || null,
           lastVisionAnalysis: contextPayload.lastVisionAnalysis,
           lastPlan: isolatedCtx.priorPlan,
           lastBudget: isolatedCtx.priorBudget,
@@ -1283,12 +1320,24 @@ export const sendMessage = async (req, res, next) => {
         task.isFollowUp = Boolean(contextPayload.isFollowUp || resultState.discoveredData?.localService?.isFollowUp);
         task.followUpAnswer = resultState.discoveredData?.localService?.followUpAnswer || null;
 
-        if (
+        const docOutcome = conversationContextEngine.resolveDocumentExecutionOutcome({
+          task,
+          resultState,
+          contextPayload,
+        });
+
+        if (docOutcome.isDocTask) {
+          task.bookingDetails = null;
+          task.pendingApproval = null;
+          task.externalContacts = [];
+          task.status = docOutcome.failed ? 'FAILED' : 'COMPLETED';
+          if (docOutcome.failed) {
+            task.currentAction = docOutcome.failureMessage;
+          }
+        } else if (
           task.category === 'DATA_ANALYSIS' ||
-          task.category === 'DOCUMENT_ANALYSIS' ||
           task.category === 'IMAGE_ANALYSIS' ||
           task.discoveredData?.dataAnalysis ||
-          task.discoveredData?.documents ||
           task.discoveredData?.vision ||
           task.chartConfig
         ) {
@@ -1299,12 +1348,23 @@ export const sendMessage = async (req, res, next) => {
         }
 
         await task.save().catch(() => {});
+      } else if (task.category === 'DOCUMENT_ANALYSIS' && contextPayload.documentContextError) {
+        task.status = 'FAILED';
+        task.currentAction = contextPayload.documentContextError.message;
+        await task.save().catch(() => {});
       }
 
       const effectiveShowMap = task.showMap ?? (Boolean(task.locationData));
       const locationData = effectiveShowMap ? await enrichLocationData(task) : null;
       const chartConfig = task.chartConfig || task.discoveredData?.dataAnalysis?.chartConfig || null;
-      const aiMessageContent = redactSecrets(buildUniversalResponse(task), { redactGenericJwt: false });
+      const postDocOutcome = conversationContextEngine.resolveDocumentExecutionOutcome({
+        task,
+        resultState,
+        contextPayload,
+      });
+      const aiMessageContent = postDocOutcome.failed
+        ? postDocOutcome.failureMessage
+        : redactSecrets(buildUniversalResponse(task), { redactGenericJwt: false });
 
       await extractAndRegisterDeliverables(task, resultState, userId, aiMessageContent);
 
