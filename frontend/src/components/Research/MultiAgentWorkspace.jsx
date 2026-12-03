@@ -575,13 +575,22 @@ export const MultiAgentWorkspace = ({ onClose, initialPrompt = '', conversationI
     }
 
     const exp = wiki.explanation && !wiki.explanation.error ? wiki.explanation : null;
+    const bullets = Array.isArray(exp?.bulletPoints) ? exp.bulletPoints : [];
+
     return (
       <div className="doera-wiki-card">
         <div className="doera-wiki-header">
           <div>
-            <span className="doera-source-badge" style={{ display: 'inline-block' }}>
-              Wikipedia Encyclopedia
-            </span>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+              <span className="doera-source-badge" style={{ display: 'inline-block' }}>
+                Wikipedia Encyclopedia
+              </span>
+              {wiki.question && wiki.question.toLowerCase() !== String(wiki.title || '').toLowerCase() && (
+                <span style={{ fontSize: '0.74rem', color: '#A39DB0' }}>
+                  Query: "{wiki.question}"
+                </span>
+              )}
+            </div>
             <h3>{wiki.title}</h3>
           </div>
           {wiki.url && (
@@ -612,6 +621,28 @@ export const MultiAgentWorkspace = ({ onClose, initialPrompt = '', conversationI
           )}
         </div>
 
+        {(bullets.length > 0 || exp?.directAnswerMarkdown) && (
+          <div className="doera-wiki-breakdown">
+            <h4 className="doera-wiki-subheading" style={{ color: '#FF55BD', fontSize: '0.96rem' }}>
+              {exp.answerHeading || 'Detailed Breakdown'}
+            </h4>
+            {bullets.length > 0 ? (
+              <ul className="doera-wiki-bullets">
+                {bullets.map((bp, i) => (
+                  <li key={i}>
+                    <strong style={{ color: '#FFF' }}>{bp.title || bp.heading}:</strong>{' '}
+                    <span>{bp.detail || bp.explanation || bp.description}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <div className="doera-report-inline-md">
+                <MarkdownRenderer content={normalizeResearchMarkdown(exp.directAnswerMarkdown)} />
+              </div>
+            )}
+          </div>
+        )}
+
         {Array.isArray(exp?.keyConcepts) && exp.keyConcepts.length > 0 && (
           <div>
             <h4 className="doera-wiki-subheading">Key Concepts</h4>
@@ -641,11 +672,24 @@ export const MultiAgentWorkspace = ({ onClose, initialPrompt = '', conversationI
           <div style={{ paddingTop: '0.85rem', borderTop: '1px solid rgba(255,255,255,0.08)' }}>
             <h4 className="doera-wiki-subheading">Article Sections</h4>
             <div className="doera-wiki-sections-list">
-              {wiki.sections.map((sec, i) => (
-                <span key={i} className="doera-wiki-section-tag">
-                  {String(sec.title || '').replace(/<[^>]+>/g, '')}
-                </span>
-              ))}
+              {wiki.sections.map((sec, i) => {
+                const secLabel = String(sec.title || '').replace(/<[^>]+>/g, '');
+                return wiki.url && sec.anchor ? (
+                  <a
+                    key={i}
+                    href={`${wiki.url}#${encodeURIComponent(sec.anchor)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="doera-wiki-section-tag"
+                  >
+                    {secLabel}
+                  </a>
+                ) : (
+                  <span key={i} className="doera-wiki-section-tag">
+                    {secLabel}
+                  </span>
+                );
+              })}
             </div>
           </div>
         )}
@@ -1201,7 +1245,7 @@ export const MultiAgentWorkspace = ({ onClose, initialPrompt = '', conversationI
             <input
               type="text"
               className="doera-tab-input"
-              placeholder="Look up any concept on Wikipedia (e.g. Quantum computing, Transformer model)..."
+              placeholder="Ask any topic or question (e.g. Quantum computing, Types of quantum computing, Transformer model)..."
               value={wikiQuery}
               onChange={(e) => setWikiQuery(e.target.value)}
             />

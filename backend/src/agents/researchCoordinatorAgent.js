@@ -101,8 +101,8 @@ class ResearchCoordinatorAgent {
       return { type: 'WEB_RESEARCH', agents: ['WebResearchAgent'] };
     }
 
-    // 5. Pure Wikipedia / Conceptual Overview
-    if (/^(?:what is|who is|who was|explain|overview of|define)\b/i.test(p) && !/papers|academic|research studies|doi|ieee/i.test(p)) {
+    // 5. Pure Wikipedia / Conceptual Overview & Breakdown ("what is/are", "types of", "explain", "define")
+    if (/^(?:what (?:is|are|was|were)|who (?:is|was|are|were)|explain|overview of|define|types? of|kinds? of|categories of)\b/i.test(p) && !/\b(papers?|academic|research studies|doi|ieee|news|verify|fact[- ]?check)\b/i.test(p)) {
       const isSimple = /simple terms|for beginners|explain like i'm/i.test(p);
       return { type: 'WIKIPEDIA_KNOWLEDGE', agents: ['WikipediaAgent'], simple: isSimple };
     }
@@ -285,18 +285,27 @@ Answer clearly and identify which paper best fits, explaining why with concrete 
 
     // --- CASE D: Wikipedia Concept / Educational Overview ---
     if (intent.type === 'WIKIPEDIA_KNOWLEDGE') {
-      agentActivity.push({ agent: 'WikipediaAgent', status: 'running', message: 'Querying Wikipedia REST API and concept hierarchies' });
+      agentActivity.push({ agent: 'WikipediaAgent', status: 'running', message: 'Querying Wikipedia REST API and full encyclopedic sections' });
       const cleanTopic = userPrompt
-        .replace(/^(?:please\s+)?(?:what is|explain|who is|who was|overview of|define)\s+(?:a|an|the)?\s*/i, '')
+        .replace(/^(?:please\s+)?(?:what\s+(?:is|are|was|were)(?:\s+the)?|explain|who\s+(?:is|was|are|were)|overview\s+of|define)\s+(?:a|an|the)?\s*/i, '')
         .replace(/\bin simple terms\b|\?+$/gi, '')
         .trim() || userPrompt;
-      const wikiResult = await wikipediaAgent.explainTopic(cleanTopic, { simple: intent.simple });
+      const wikiResult = await wikipediaAgent.explainTopic(cleanTopic, {
+        simple: intent.simple,
+        question: userPrompt,
+      });
       agentActivity[0].status = wikiResult.status === 'not_found' ? 'no_results' : 'completed';
+
+      const exp = wikiResult.explanation;
+      const wikiAnswer = exp?.directAnswerMarkdown
+        ? `${exp.overview ? `${exp.overview}\n\n` : ''}### ${exp.answerHeading || wikiResult.title}\n\n${exp.directAnswerMarkdown}`
+        : (exp?.overview || wikiResult.rawSummary || null);
 
       return {
         missionType: 'WIKIPEDIA_KNOWLEDGE',
-        topic: cleanTopic,
+        topic: wikiResult.title || cleanTopic,
         wikipedia: wikiResult,
+        answer: wikiAnswer,
         agentActivity,
         durationMs: Date.now() - startedAt.getTime(),
       };
@@ -327,7 +336,7 @@ Answer clearly and identify which paper best fits, explaining why with concrete 
       );
 
       const [wikiRes, webRes, academicRes] = await Promise.allSettled([
-        wikipediaAgent.explainTopic(cleanTopic),
+        wikipediaAgent.explainTopic(cleanTopic, { question: userPrompt }),
         researchService.executeResearch({ query: cleanTopic, mode: 'detailed' }),
         academicPaperAgent.searchPapers(cleanTopic, { limit: intent.limit || 5 }),
       ]);
