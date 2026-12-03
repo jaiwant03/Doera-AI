@@ -577,12 +577,12 @@ export const MultiAgentWorkspace = ({ onClose, initialPrompt = '', conversationI
     const exp = wiki.explanation && !wiki.explanation.error ? wiki.explanation : null;
     return (
       <div className="doera-wiki-card">
-        <div className="doera-section-header">
+        <div className="doera-wiki-header">
           <div>
-            <span className="doera-source-badge" style={{ marginBottom: '0.35rem', display: 'inline-block' }}>
+            <span className="doera-source-badge" style={{ display: 'inline-block' }}>
               Wikipedia Encyclopedia
             </span>
-            <h3 style={{ marginTop: '0.2rem' }}>{wiki.title}</h3>
+            <h3>{wiki.title}</h3>
           </div>
           {wiki.url && (
             <a href={wiki.url} target="_blank" rel="noopener noreferrer" className="doera-link-pill">
@@ -592,32 +592,34 @@ export const MultiAgentWorkspace = ({ onClose, initialPrompt = '', conversationI
           )}
         </div>
 
-        {wiki.thumbnail && (
-          <img
-            src={wiki.thumbnail}
-            alt={wiki.title}
-            style={{ maxWidth: '220px', borderRadius: '8px', marginBottom: '0.5rem' }}
-          />
-        )}
+        <div className="doera-wiki-hero">
+          <div className="doera-wiki-hero-text">
+            <div className="doera-report-inline-md" style={{ fontSize: '0.94rem', color: '#E2D9F3' }}>
+              <MarkdownRenderer content={normalizeResearchMarkdown(exp?.overview || wiki.rawSummary || wiki.summary)} />
+            </div>
 
-        <div className="doera-report-inline-md" style={{ fontSize: '0.94rem', color: '#E2D9F3' }}>
-          <MarkdownRenderer content={normalizeResearchMarkdown(exp?.overview || wiki.rawSummary || wiki.summary)} />
+            {exp?.overview && wiki.rawSummary && exp.overview !== wiki.rawSummary && (
+              <p className="doera-wiki-extract">
+                <strong style={{ color: '#FFF' }}>Encyclopedic Extract:</strong> {cleanPlainText(wiki.rawSummary)}
+              </p>
+            )}
+          </div>
+
+          {wiki.thumbnail && (
+            <div className="doera-wiki-thumb-wrap">
+              <img src={wiki.thumbnail} alt={wiki.title} className="doera-wiki-thumb" />
+            </div>
+          )}
         </div>
 
-        {exp?.overview && wiki.rawSummary && exp.overview !== wiki.rawSummary && (
-          <p style={{ lineHeight: '1.55', fontSize: '0.85rem', color: '#A39DB0', marginTop: '0.5rem' }}>
-            <strong>Encyclopedic Extract:</strong> {cleanPlainText(wiki.rawSummary)}
-          </p>
-        )}
-
         {Array.isArray(exp?.keyConcepts) && exp.keyConcepts.length > 0 && (
-          <div style={{ marginTop: '0.75rem' }}>
-            <h4 style={{ color: '#FFF', fontSize: '0.9rem', margin: '0 0 0.55rem' }}>Key Concepts</h4>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '0.6rem' }}>
+          <div>
+            <h4 className="doera-wiki-subheading">Key Concepts</h4>
+            <div className="doera-wiki-concepts-grid">
               {exp.keyConcepts.map((kc, i) => (
                 <div key={i} className="doera-web-source-item">
-                  <strong style={{ color: '#FF55BD', fontSize: '0.83rem' }}>{kc.term}</strong>
-                  <span style={{ color: '#D6D0E0', fontSize: '0.81rem', lineHeight: 1.4 }}>{kc.explanation}</span>
+                  <strong style={{ color: '#FF55BD', fontSize: '0.84rem' }}>{kc.term}</strong>
+                  <span style={{ color: '#D6D0E0', fontSize: '0.82rem', lineHeight: 1.48 }}>{kc.explanation}</span>
                 </div>
               ))}
             </div>
@@ -625,25 +627,22 @@ export const MultiAgentWorkspace = ({ onClose, initialPrompt = '', conversationI
         )}
 
         {Array.isArray(exp?.realWorldApplications) && exp.realWorldApplications.length > 0 && (
-          <div style={{ marginTop: '0.7rem' }}>
-            <h4 style={{ color: '#FFF', fontSize: '0.9rem', margin: '0 0 0.35rem' }}>Real-World Applications</h4>
-            <ul style={{ paddingLeft: '1.2rem', margin: 0, color: '#D6D0E0', fontSize: '0.85rem' }}>
+          <div>
+            <h4 className="doera-wiki-subheading">Real-World Applications</h4>
+            <ul style={{ paddingLeft: '1.25rem', margin: 0, color: '#D6D0E0', fontSize: '0.86rem', lineHeight: 1.55 }}>
               {exp.realWorldApplications.map((app, i) => (
-                <li key={i} style={{ marginBottom: '0.2rem' }}>{app}</li>
+                <li key={i} style={{ marginBottom: '0.28rem' }}>{app}</li>
               ))}
             </ul>
           </div>
         )}
 
         {Array.isArray(wiki.sections) && wiki.sections.length > 0 && (
-          <div style={{ marginTop: '0.85rem', paddingTop: '0.75rem', borderTop: '1px solid rgba(255,255,255,0.08)' }}>
-            <h4 style={{ color: '#FFF', fontSize: '0.86rem', margin: '0 0 0.45rem' }}>Article Sections</h4>
-            <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap' }}>
+          <div style={{ paddingTop: '0.85rem', borderTop: '1px solid rgba(255,255,255,0.08)' }}>
+            <h4 className="doera-wiki-subheading">Article Sections</h4>
+            <div className="doera-wiki-sections-list">
               {wiki.sections.map((sec, i) => (
-                <span
-                  key={i}
-                  style={{ padding: '0.25rem 0.58rem', background: 'rgba(255,255,255,0.04)', borderRadius: '6px', fontSize: '0.77rem', color: '#C5BFD2' }}
-                >
+                <span key={i} className="doera-wiki-section-tag">
                   {String(sec.title || '').replace(/<[^>]+>/g, '')}
                 </span>
               ))}

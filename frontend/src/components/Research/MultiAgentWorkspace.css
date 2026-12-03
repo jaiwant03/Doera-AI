@@ -444,9 +444,7 @@
 }
 
 .doera-paper-card,
-.doera-news-card,
-.doera-verify-card,
-.doera-wiki-card {
+.doera-news-card {
   background: rgba(14, 9, 21, 0.75);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 14px;
@@ -459,13 +457,110 @@
   backdrop-filter: blur(12px);
 }
 
+.doera-verify-card,
+.doera-wiki-card {
+  background: rgba(14, 9, 21, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  backdrop-filter: blur(14px);
+}
+
 .doera-paper-card:hover,
-.doera-news-card:hover,
-.doera-verify-card:hover,
-.doera-wiki-card:hover {
+.doera-news-card:hover {
   border-color: rgba(255, 85, 189, 0.35);
   transform: translateY(-2px);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+/* Wikipedia Knowledge Card Alignment */
+.doera-wiki-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  flex-wrap: wrap;
+}
+
+.doera-wiki-header h3 {
+  font-size: 1.16rem;
+  font-weight: 700;
+  color: #FFF;
+  margin: 0.3rem 0 0;
+}
+
+.doera-wiki-hero {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.4rem;
+}
+
+.doera-wiki-hero-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.doera-wiki-extract {
+  margin: 0;
+  padding: 0.65rem 0.9rem;
+  background: rgba(255, 255, 255, 0.025);
+  border-left: 3px solid rgba(192, 132, 252, 0.55);
+  border-radius: 0 8px 8px 0;
+  line-height: 1.6;
+  font-size: 0.85rem;
+  color: #B9B2C8;
+}
+
+.doera-wiki-thumb-wrap {
+  flex-shrink: 0;
+  width: 210px;
+}
+
+.doera-wiki-thumb {
+  display: block;
+  width: 100%;
+  max-height: 220px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+}
+
+.doera-wiki-subheading {
+  color: #FFF;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin: 0 0 0.55rem;
+}
+
+.doera-wiki-concepts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 0.75rem;
+}
+
+.doera-wiki-sections-list {
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.doera-wiki-section-tag {
+  padding: 0.28rem 0.65rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 6px;
+  font-size: 0.77rem;
+  color: #C5BFD2;
 }
 
 .doera-card-meta {
@@ -867,8 +962,18 @@
     padding: 1rem 0.75rem 5rem;
   }
 
-  .doera-research-grid {
+  .doera-research-grid,
+  .doera-wiki-concepts-grid {
     grid-template-columns: 1fr;
+  }
+
+  .doera-wiki-hero {
+    flex-direction: column-reverse;
+  }
+
+  .doera-wiki-thumb-wrap {
+    width: 100%;
+    max-width: 260px;
   }
 
   .doera-research-submit-bar {
