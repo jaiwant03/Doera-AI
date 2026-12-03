@@ -229,12 +229,12 @@ describe('DOERA AI — Dynamic Multi-Agent Collaboration and Intelligent Plannin
     expect(verification.status).toBe('completed');
     expect(verification.allTasksSucceeded).toBe(true);
 
-    const mathAudit = verification.verificationDimensions.find((d) => d.dimension === 'Budget Mathematical Audit');
-    const scheduleAudit = verification.verificationDimensions.find((d) => d.dimension === 'Schedule & Milestone Audit');
+    const mathAudit = verification.verificationDimensions.find((d) => d.checkName === 'BUDGET_ARITHMETIC_VALID');
+    const scheduleAudit = verification.verificationDimensions.find((d) => d.checkName === 'SCHEDULE_CHRONOLOGICAL');
     expect(mathAudit).toBeDefined();
-    expect(mathAudit.status).toBe('VERIFIED');
+    expect(mathAudit.status).toBe('Passed');
     expect(scheduleAudit).toBeDefined();
-    expect(scheduleAudit.status).toBe('VERIFIED');
+    expect(scheduleAudit.status).toBe('Passed');
   }, 120000);
 
   // Test 2: Dynamic Agent Selection (Never assign every request to all agents)
@@ -434,18 +434,18 @@ describe('DOERA AI — Dynamic Multi-Agent Collaboration and Intelligent Plannin
     expect(response).toContain('Chronological Execution Schedule');
     expect(response).toContain('Day 1: Ideation & Architecture');
     expect(response).toContain('Day 2: Final Sprint & Valedictory');
-    expect(response).toContain('Itemized Financial Model & Budget Allocation');
+    expect(response).toContain('Budget Breakdown & Arithmetic Audit');
     expect(response).toContain('₹50,000');
-    expect(response).toContain('✓ VERIFIED (100% Balanced)');
     expect(response).toContain('Food & Catering');
-    expect(response).toContain('Volunteer Team Organization Matrix');
+    expect(response).toContain('Organizing Team & Responsibilities');
     expect(response).toContain('Registration & Check-In');
-    expect(response).toContain('Operational Risk Assessment & Mitigation Matrix');
+    expect(response).toContain('Risk & Contingency Plan');
     expect(response).toContain('Wi-Fi Outage');
-    expect(response).toContain('Ready-to-Use Mission Communications Suite');
-    expect(response).toContain('Document A: Institutional Approval Request Letter');
-    expect(response).toContain('Document B: Corporate Sponsorship & Mentor Invitation Pitch');
-    expect(response).toContain('Document C: Participant Announcement & Onboarding Guide');
+    expect(response).toContain('Communication Drafts');
+    expect(response).toContain('Draft A: Institutional Approval Request Letter');
+    expect(response).toContain('Draft B: Sponsorship & Mentor Invitation Proposal');
+    expect(response).toContain('Draft C: Participant Onboarding Announcement');
+    expect(response).toContain('Draft Only — Email Not Sent');
     expect(response).toContain('Next Steps');
   });
 
