@@ -100,6 +100,117 @@
   margin-top: 4px;
 }
 
+.doera-user-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 5px;
+}
+
+.doera-user-meta-row .doera-msg-timestamp {
+  margin-top: 0;
+}
+
+.doera-user-update-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  color: #C5BFD2;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.doera-user-update-btn:hover:not(:disabled) {
+  background: rgba(255, 85, 189, 0.18);
+  border-color: rgba(255, 85, 189, 0.45);
+  color: #FFFFFF;
+}
+
+.doera-user-update-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.doera-user-edit-box {
+  width: min(560px, 78vw);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  background: rgba(22, 13, 30, 0.95);
+  border: 1px solid rgba(255, 85, 189, 0.45);
+  border-radius: 14px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+}
+
+.doera-user-edit-textarea {
+  width: 100%;
+  min-height: 68px;
+  padding: 8px 10px;
+  background: rgba(0, 0, 0, 0.38);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 9px;
+  color: #FFFFFF;
+  font-size: 14px;
+  line-height: 1.5;
+  font-family: inherit;
+  resize: vertical;
+  box-sizing: border-box;
+}
+
+.doera-user-edit-textarea:focus {
+  outline: none;
+  border-color: #FF55BD;
+}
+
+.doera-user-edit-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.doera-user-edit-cancel-btn {
+  padding: 6px 12px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  color: #D6D0E0;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.doera-user-edit-cancel-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #FFF;
+}
+
+.doera-user-edit-save-btn {
+  padding: 6px 14px;
+  background: linear-gradient(135deg, #FF55BD 0%, #8B38CF 100%);
+  border: none;
+  border-radius: 8px;
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.doera-user-edit-save-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
 .doera-msg-user-attachments {
   display: flex;
   flex-wrap: wrap;

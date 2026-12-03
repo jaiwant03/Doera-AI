@@ -10,7 +10,8 @@ import {
   CheckCircle2, 
   Clock, 
   XCircle,
-  RotateCcw
+  RotateCcw,
+  Edit3
 } from 'lucide-react';
 import MarkdownRenderer from './MarkdownRenderer';
 import ExecutionDetails from '../TaskStatus/ExecutionDetails';
@@ -28,10 +29,12 @@ const MessageItem = ({ message, activeTask }) => {
 
   const isUser = message.sender === 'user' || message.role === 'user';
   const { user } = useAuth();
-  const { feedbackMessage, sendMessage, messages, userLocation } = useChat();
+  const { feedbackMessage, sendMessage, editMessageAndResend, isSending, messages, userLocation } = useChat();
   const [copied, setCopied] = useState(false);
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [userFeedback, setUserFeedback] = useState(message.feedback || null);
+  const [isEditing, setIsEditing] = useState(false);
+  const [editedText, setEditedText] = useState(message.content || '');
 
   const handleRegenerate = () => {
     if (!sendMessage) return;
@@ -162,7 +165,29 @@ const MessageItem = ({ message, activeTask }) => {
     }
   };
 
-  // Render User Message (Gradient bubble + Avatar on right)
+  const canEditUserMsg =
+    Boolean(message._id) &&
+    !String(message._id).startsWith('temp-') &&
+    typeof editMessageAndResend === 'function';
+
+  const handleStartEdit = () => {
+    setEditedText(message.content || '');
+    setIsEditing(true);
+  };
+
+  const handleCancelEdit = () => {
+    setIsEditing(false);
+    setEditedText(message.content || '');
+  };
+
+  const handleConfirmUpdate = async () => {
+    const trimmed = editedText.trim();
+    if (!trimmed || isSending) return;
+    setIsEditing(false);
+    await editMessageAndResend(message._id, trimmed);
+  };
+
+  // Render User Message (Gradient bubble + Inline Update editor + Avatar on right)
   if (isUser) {
     return (
       <div className="doera-msg-user-row">
@@ -178,12 +203,68 @@ const MessageItem = ({ message, activeTask }) => {
                 ))}
               </div>
             )}
-            <div className="doera-msg-user-bubble">
-              {message.content || ''}
-            </div>
-            <span className="doera-msg-timestamp">
-              {formatTime(message.createdAt)}
-            </span>
+
+            {isEditing ? (
+              <div className="doera-user-edit-box">
+                <textarea
+                  className="doera-user-edit-textarea"
+                  value={editedText}
+                  onChange={(e) => setEditedText(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Escape') {
+                      e.preventDefault();
+                      handleCancelEdit();
+                    } else if (e.key === 'Enter' && !e.shiftKey) {
+                      e.preventDefault();
+                      handleConfirmUpdate();
+                    }
+                  }}
+                  rows={3}
+                  autoFocus
+                  placeholder="Update your question..."
+                />
+                <div className="doera-user-edit-actions">
+                  <button
+                    type="button"
+                    className="doera-user-edit-cancel-btn"
+                    onClick={handleCancelEdit}
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="button"
+                    className="doera-user-edit-save-btn"
+                    onClick={handleConfirmUpdate}
+                    disabled={!editedText.trim() || isSending}
+                  >
+                    Update & Regenerate
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <>
+                <div className="doera-msg-user-bubble">
+                  {message.content || ''}
+                </div>
+                <div className="doera-user-meta-row">
+                  <span className="doera-msg-timestamp">
+                    {formatTime(message.createdAt)}
+                  </span>
+                  {canEditUserMsg && (
+                    <button
+                      type="button"
+                      onClick={handleStartEdit}
+                      className="doera-user-update-btn"
+                      disabled={isSending}
+                      title="Edit / Update this question and regenerate the answer"
+                    >
+                      <Edit3 size={12} />
+                      <span>Update</span>
+                    </button>
+                  )}
+                </div>
+              </>
+            )}
           </div>
           <div className="doera-msg-user-avatar" title={user?.name || 'User'}>
             <span>{user?.name ? user.name.charAt(0).toUpperCase() : 'U'}</span>
