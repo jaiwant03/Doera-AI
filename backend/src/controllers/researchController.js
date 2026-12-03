@@ -279,18 +279,36 @@ export const generateReport = async (req, res) => {
       return res.status(403).json({ error: guard.safeResponse, guardrailCategory: guard.category });
     }
 
+    const cleanTopic = topic.trim();
+    let effectivePapers = Array.isArray(papers) ? papers : [];
+    let effectiveWiki = wikiData || null;
+
+    // If user invokes Report Generation directly without prior loaded papers, automatically gather grounded sources
+    if (effectivePapers.length === 0 && !effectiveWiki && !newsData && !verificationData) {
+      const [paperRes, wikiRes] = await Promise.allSettled([
+        academicPaperAgent.searchPapers(cleanTopic, { limit: 4 }),
+        wikipediaAgent.explainTopic(cleanTopic),
+      ]);
+      if (paperRes.status === 'fulfilled' && Array.isArray(paperRes.value?.papers)) {
+        effectivePapers = paperRes.value.papers;
+      }
+      if (wikiRes.status === 'fulfilled' && wikiRes.value?.status === 'completed') {
+        effectiveWiki = wikiRes.value;
+      }
+    }
+
     const result = await reportGenerationAgent.generateReport({
-      topic: topic.trim(),
+      topic: cleanTopic,
       objective,
-      papers,
-      wikiData,
+      papers: effectivePapers,
+      wikiData: effectiveWiki,
       newsData,
       verificationData,
       reportType,
       citationStyle,
     });
 
-    res.json({ success: true, ...result });
+    res.json({ success: true, papers: effectivePapers, wikipedia: effectiveWiki, ...result });
   } catch (err) {
     res.status(500).json({ error: err.message || 'Report generation failed' });
   }

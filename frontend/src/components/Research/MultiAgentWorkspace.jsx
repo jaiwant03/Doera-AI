@@ -27,15 +27,15 @@ import MarkdownRenderer from '../Message/MarkdownRenderer';
 import './MultiAgentWorkspace.css';
 
 const TABS = [
-  { id: 'workspace', label: 'Research Workspace', icon: Sparkles },
-  { id: 'academic', label: 'Academic Papers', icon: BookOpen },
-  { id: 'wikipedia', label: 'Wikipedia Knowledge', icon: Globe },
-  { id: 'web', label: 'Web Research', icon: Search },
-  { id: 'news', label: 'News Discovery', icon: Newspaper },
-  { id: 'verify', label: 'Fact Verification', icon: CheckCircle2 },
-  { id: 'citations', label: 'Citation Manager', icon: Quote },
-  { id: 'reports', label: 'Report Generation', icon: FileText },
-  { id: 'history', label: 'Mission History', icon: History },
+  { id: 'workspace', label: 'Workspace', fullTitle: 'Research Workspace', icon: Sparkles },
+  { id: 'academic', label: 'Papers', fullTitle: 'Academic Papers', icon: BookOpen },
+  { id: 'wikipedia', label: 'Wikipedia', fullTitle: 'Wikipedia Knowledge', icon: Globe },
+  { id: 'web', label: 'Web Search', fullTitle: 'Web Research', icon: Search },
+  { id: 'news', label: 'News', fullTitle: 'News Discovery', icon: Newspaper },
+  { id: 'verify', label: 'Fact Check', fullTitle: 'Fact Verification', icon: CheckCircle2 },
+  { id: 'citations', label: 'Citations', fullTitle: 'Citation Manager', icon: Quote },
+  { id: 'reports', label: 'Reports', fullTitle: 'Report Generation', icon: FileText },
+  { id: 'history', label: 'History', fullTitle: 'Mission History', icon: History },
 ];
 
 const SUGGESTIONS = [
@@ -45,6 +45,32 @@ const SUGGESTIONS = [
   'Verify: Large language models hallucinate reasoning traces',
   'Research agentic AI, find papers, and generate IEEE references',
 ];
+
+const AGENT_DISPLAY_NAMES = {
+  ResearchCoordinator: 'Coordinator',
+  AcademicPaperAgent: 'Academic Papers',
+  WikipediaAgent: 'Wikipedia Knowledge',
+  WebResearchAgent: 'Web Research',
+  NewsResearchAgent: 'News Discovery',
+  FactVerificationAgent: 'Fact Verification',
+  CitationAgent: 'Citation Formatter',
+  ReportGenerationAgent: 'Report Synthesizer',
+  SecurityGuardrail: 'Security Guardrail',
+};
+
+const MISSION_DISPLAY_NAMES = {
+  ACADEMIC_PAPERS: 'Academic Literature Discovery',
+  COMPREHENSIVE_RESEARCH: 'Full Literature Review & Citations',
+  WIKIPEDIA_KNOWLEDGE: 'Encyclopedic Knowledge Lookup',
+  NEWS_DISCOVERY: 'Live News Discovery',
+  FACT_VERIFICATION: 'Multi-Source Fact Verification',
+  WEB_RESEARCH: 'Deep Web Research',
+  GENERAL_RESEARCH: 'Multi-Source Knowledge Swarm',
+  FOLLOW_UP_RESEARCH: 'Paper Comparison Follow-Up',
+  PAPER_SUMMARY: 'Focused Paper Summary',
+  CITATION_LIST: 'Bibliography Export',
+  GUARDRAIL_REFUSAL: 'Security Policy Guardrail',
+};
 
 const unwrapReport = (rawReport) => {
   if (!rawReport) return null;
@@ -89,6 +115,14 @@ export const MultiAgentWorkspace = ({ onClose, initialPrompt = '', conversationI
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState(null);
   const [copiedId, setCopiedId] = useState(null);
+
+  // Per-tab focused inputs (eliminates user confusion across tabs!)
+  const [paperQuery, setPaperQuery] = useState('');
+  const [wikiQuery, setWikiQuery] = useState('');
+  const [webQuery, setWebQuery] = useState('');
+  const [newsTopic, setNewsTopic] = useState('');
+  const [verifyStatement, setVerifyStatement] = useState('');
+  const [reportTopic, setReportTopic] = useState('');
 
   // Active mission state
   const [missionResult, setMissionResult] = useState(null);
@@ -136,7 +170,7 @@ export const MultiAgentWorkspace = ({ onClose, initialPrompt = '', conversationI
     setReportData(null);
   };
 
-  // Unified multi-agent coordinator execution
+  // Unified multi-agent mission execution (Workspace tab)
   const handleExecuteMission = async (customPrompt) => {
     const queryToRun = (customPrompt || prompt).trim();
     if (!queryToRun || isLoading) return;
@@ -144,7 +178,7 @@ export const MultiAgentWorkspace = ({ onClose, initialPrompt = '', conversationI
     setIsLoading(true);
     setError(null);
     setActiveAgents([
-      { name: 'ResearchCoordinator', status: 'running', message: 'Classifying inquiry and selecting specialized agents' },
+      { name: 'ResearchCoordinator', status: 'running', message: 'Classifying request and dispatching specialized agents' },
     ]);
 
     try {
@@ -169,31 +203,28 @@ export const MultiAgentWorkspace = ({ onClose, initialPrompt = '', conversationI
           }))
         );
       } else {
-        setActiveAgents([{ name: 'ResearchCoordinator', status: 'completed', message: 'Mission finished' }]);
+        setActiveAgents([{ name: 'ResearchCoordinator', status: 'completed', message: 'Mission completed' }]);
       }
 
       if (Array.isArray(result.papers) && result.papers.length > 0) {
         setAcademicPapers(result.papers);
+        if (result.citations) {
+          setCitationsData(result.citations);
+          if (result.citations.style) setSelectedCitationStyle(result.citations.style);
+        } else {
+          // Ensure citations tab is immediately populated whenever papers are loaded
+          multiAgentResearchService
+            .generateCitations({ papers: result.papers, style: selectedCitationStyle })
+            .then((cRes) => setCitationsData(cRes))
+            .catch(() => {});
+        }
       }
-      if (result.wikipedia) {
-        setWikiData(result.wikipedia);
-      }
-      if (result.webResearch) {
-        setWebResearchData(result.webResearch);
-      }
-      if (result.news) {
-        setNewsData(result.news);
-      }
-      if (result.verification) {
-        setVerificationResult(result.verification);
-      }
-      if (result.citations) {
-        setCitationsData(result.citations);
-        if (result.citations.style) setSelectedCitationStyle(result.citations.style);
-      }
-      if (result.report) {
-        setReportData(unwrapReport(result.report));
-      }
+      if (result.wikipedia) setWikiData(result.wikipedia);
+      if (result.webResearch) setWebResearchData(result.webResearch);
+      if (result.news) setNewsData(result.news);
+      if (result.verification) setVerificationResult(result.verification);
+      if (result.report) setReportData(unwrapReport(result.report));
+      if (result.topic) setReportTopic(result.topic);
 
       refreshHistory();
     } catch (err) {
@@ -204,22 +235,87 @@ export const MultiAgentWorkspace = ({ onClose, initialPrompt = '', conversationI
     }
   };
 
-  // Dedicated Tab Actions so every tab also operates independently
-  const handleRunWebSearch = async () => {
-    const q = prompt.trim();
+  // Dedicated Tab Actions (cleanly isolated per tab)
+  const handleSearchAcademicTab = async () => {
+    const q = paperQuery.trim();
     if (!q || isLoading) return;
     setIsLoading(true);
     setError(null);
-    setActiveAgents([{ name: 'WebResearchAgent', status: 'running', message: `Searching public web sources for "${q}"` }]);
+    setSelectedCompareIds([]);
+    setComparisonResult(null);
+    try {
+      const res = await multiAgentResearchService.searchAcademicPapers({ query: q, limit: 6 });
+      const papers = res.papers || [];
+      setAcademicPapers(papers);
+      setReportTopic(q);
+      if (papers.length > 0) {
+        const citeRes = await multiAgentResearchService.generateCitations({ papers, style: selectedCitationStyle });
+        setCitationsData(citeRes);
+      }
+    } catch (err) {
+      setError(err.response?.data?.error || err.message || 'Academic paper search failed');
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleLookupWikiTab = async () => {
+    const q = wikiQuery.trim();
+    if (!q || isLoading) return;
+    setIsLoading(true);
+    setError(null);
+    try {
+      const res = await multiAgentResearchService.lookupWikipedia({ query: q, simple: false });
+      setWikiData(res);
+    } catch (err) {
+      setError(err.response?.data?.error || err.message || 'Wikipedia lookup failed');
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleRunWebSearchTab = async () => {
+    const q = webQuery.trim();
+    if (!q || isLoading) return;
+    setIsLoading(true);
+    setError(null);
     try {
       const res = await multiAgentResearchService.executeWebResearch({ query: q, mode: 'detailed', conversationId });
       const session = res.session || res;
       setWebResearchData(session);
-      setMissionResult((prev) => ({ ...(prev || {}), missionType: 'WEB_RESEARCH', topic: q, webResearch: session }));
-      setActiveAgents([{ name: 'WebResearchAgent', status: 'completed', message: `Retrieved ${session.sources?.length || 0} web sources` }]);
       refreshHistory();
     } catch (err) {
       setError(err.response?.data?.error || err.message || 'Web research failed');
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleDiscoverNewsTab = async () => {
+    const q = newsTopic.trim();
+    if (isLoading) return;
+    setIsLoading(true);
+    setError(null);
+    try {
+      const res = await multiAgentResearchService.discoverNews({ topic: q || 'Technology', limit: 8 });
+      setNewsData(res);
+    } catch (err) {
+      setError(err.response?.data?.error || err.message || 'News discovery failed');
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleVerifyClaimTab = async () => {
+    const s = verifyStatement.trim();
+    if (!s || isLoading) return;
+    setIsLoading(true);
+    setError(null);
+    try {
+      const res = await multiAgentResearchService.verifyClaim(s);
+      setVerificationResult(res);
+    } catch (err) {
+      setError(err.response?.data?.error || err.message || 'Fact verification failed');
     } finally {
       setIsLoading(false);
     }
@@ -292,16 +388,15 @@ export const MultiAgentWorkspace = ({ onClose, initialPrompt = '', conversationI
     }
   };
 
-  const handleGenerateReportFromContext = async () => {
-    const topic = prompt.trim() || missionResult?.topic || wikiData?.title || academicPapers[0]?.title;
-    if (!topic || isLoading) return;
+  const handleGenerateReportTab = async () => {
+    const cleanTopic = reportTopic.trim() || missionResult?.topic || wikiData?.title || academicPapers[0]?.title;
+    if (!cleanTopic || isLoading) return;
 
     setIsLoading(true);
     setError(null);
-    setActiveAgents([{ name: 'ReportGenerationAgent', status: 'running', message: `Compiling ${selectedReportType.replace('_', ' ')} report` }]);
     try {
       const res = await multiAgentResearchService.generateReport({
-        topic,
+        topic: cleanTopic,
         papers: academicPapers,
         wikiData: wikiData?.found !== false ? wikiData : null,
         newsData,
@@ -309,9 +404,15 @@ export const MultiAgentWorkspace = ({ onClose, initialPrompt = '', conversationI
         reportType: selectedReportType,
         citationStyle: selectedCitationStyle,
       });
-      const flat = unwrapReport(res);
-      setReportData(flat);
-      setActiveAgents([{ name: 'ReportGenerationAgent', status: 'completed', message: 'Structured report compiled' }]);
+      setReportData(unwrapReport(res));
+      if (Array.isArray(res.papers) && res.papers.length > 0 && academicPapers.length === 0) {
+        setAcademicPapers(res.papers);
+        multiAgentResearchService
+          .generateCitations({ papers: res.papers, style: selectedCitationStyle })
+          .then((cRes) => setCitationsData(cRes))
+          .catch(() => {});
+      }
+      if (res.wikipedia && !wikiData) setWikiData(res.wikipedia);
     } catch (err) {
       setError(err.response?.data?.error || err.message || 'Report generation failed');
     } finally {
@@ -319,8 +420,21 @@ export const MultiAgentWorkspace = ({ onClose, initialPrompt = '', conversationI
     }
   };
 
+  const getTabBadgeCount = (tabId) => {
+    switch (tabId) {
+      case 'academic': return academicPapers.length > 0 ? academicPapers.length : null;
+      case 'wikipedia': return wikiData?.title ? '1' : null;
+      case 'web': return webResearchData?.sources?.length > 0 ? webResearchData.sources.length : null;
+      case 'news': return newsData?.articles?.length > 0 ? newsData.articles.length : null;
+      case 'verify': return verificationResult ? '✓' : null;
+      case 'citations': return citationsData?.count > 0 ? citationsData.count : null;
+      case 'reports': return reportData ? '✓' : null;
+      case 'history': return historySessions.length > 0 ? historySessions.length : null;
+      default: return null;
+    }
+  };
+
   const newsArticles = newsData?.articles || [];
-  const newsSynthesis = newsData?.synthesis || null;
 
   const renderPaperCards = (papers, allowCompare = false) => (
     <div className="doera-research-grid">
@@ -366,7 +480,6 @@ export const MultiAgentWorkspace = ({ onClose, initialPrompt = '', conversationI
                     onClick={() => togglePaperCompare(idx)}
                     className="doera-link-pill"
                     style={{
-                      cursor: 'pointer',
                       borderColor: isSelected ? '#FF55BD' : undefined,
                       background: isSelected ? 'rgba(255,85,189,0.22)' : undefined,
                     }}
@@ -392,7 +505,7 @@ export const MultiAgentWorkspace = ({ onClose, initialPrompt = '', conversationI
       return (
         <div className="doera-wiki-card">
           <h3 style={{ margin: 0, color: '#FFF', fontSize: '1.05rem' }}>No Exact Wikipedia Article Found</h3>
-          <p style={{ margin: '0.5rem 0', color: '#C5BFD2', fontSize: '0.9rem' }}>
+          <p style={{ margin: '0.5rem 0 0', color: '#C5BFD2', fontSize: '0.9rem' }}>
             {wiki.message || `Could not locate a Wikipedia page matching "${wiki.topic}".`}
           </p>
         </div>
@@ -404,10 +517,10 @@ export const MultiAgentWorkspace = ({ onClose, initialPrompt = '', conversationI
       <div className="doera-wiki-card">
         <div className="doera-section-header">
           <div>
-            <span className="doera-source-badge" style={{ marginBottom: '0.4rem', display: 'inline-block' }}>
+            <span className="doera-source-badge" style={{ marginBottom: '0.35rem', display: 'inline-block' }}>
               Wikipedia Encyclopedia
             </span>
-            <h3 style={{ marginTop: '0.25rem' }}>{wiki.title}</h3>
+            <h3 style={{ marginTop: '0.2rem' }}>{wiki.title}</h3>
           </div>
           {wiki.url && (
             <a href={wiki.url} target="_blank" rel="noopener noreferrer" className="doera-link-pill">
@@ -421,28 +534,28 @@ export const MultiAgentWorkspace = ({ onClose, initialPrompt = '', conversationI
           <img
             src={wiki.thumbnail}
             alt={wiki.title}
-            style={{ maxWidth: '240px', borderRadius: '8px', marginBottom: '0.75rem' }}
+            style={{ maxWidth: '220px', borderRadius: '8px', marginBottom: '0.5rem' }}
           />
         )}
 
-        <p style={{ lineHeight: '1.65', fontSize: '0.95rem', color: '#E2D9F3', margin: 0 }}>
+        <p style={{ lineHeight: '1.65', fontSize: '0.94rem', color: '#E2D9F3', margin: 0 }}>
           {exp?.overview || wiki.rawSummary || wiki.summary}
         </p>
 
         {exp?.overview && wiki.rawSummary && exp.overview !== wiki.rawSummary && (
-          <p style={{ lineHeight: '1.55', fontSize: '0.86rem', color: '#A39DB0', marginTop: '0.75rem' }}>
+          <p style={{ lineHeight: '1.55', fontSize: '0.85rem', color: '#A39DB0', marginTop: '0.5rem' }}>
             <strong>Encyclopedic Extract:</strong> {wiki.rawSummary}
           </p>
         )}
 
         {Array.isArray(exp?.keyConcepts) && exp.keyConcepts.length > 0 && (
-          <div style={{ marginTop: '1rem' }}>
-            <h4 style={{ color: '#FFF', fontSize: '0.92rem', margin: '0 0 0.6rem' }}>Key Concepts</h4>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '0.65rem' }}>
+          <div style={{ marginTop: '0.75rem' }}>
+            <h4 style={{ color: '#FFF', fontSize: '0.9rem', margin: '0 0 0.55rem' }}>Key Concepts</h4>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '0.6rem' }}>
               {exp.keyConcepts.map((kc, i) => (
                 <div key={i} className="doera-web-source-item">
-                  <strong style={{ color: '#FF55BD', fontSize: '0.84rem' }}>{kc.term}</strong>
-                  <span style={{ color: '#D6D0E0', fontSize: '0.82rem', lineHeight: 1.4 }}>{kc.explanation}</span>
+                  <strong style={{ color: '#FF55BD', fontSize: '0.83rem' }}>{kc.term}</strong>
+                  <span style={{ color: '#D6D0E0', fontSize: '0.81rem', lineHeight: 1.4 }}>{kc.explanation}</span>
                 </div>
               ))}
             </div>
@@ -450,24 +563,24 @@ export const MultiAgentWorkspace = ({ onClose, initialPrompt = '', conversationI
         )}
 
         {Array.isArray(exp?.realWorldApplications) && exp.realWorldApplications.length > 0 && (
-          <div style={{ marginTop: '0.85rem' }}>
-            <h4 style={{ color: '#FFF', fontSize: '0.92rem', margin: '0 0 0.4rem' }}>Real-World Applications</h4>
-            <ul style={{ paddingLeft: '1.25rem', margin: 0, color: '#D6D0E0', fontSize: '0.86rem' }}>
+          <div style={{ marginTop: '0.7rem' }}>
+            <h4 style={{ color: '#FFF', fontSize: '0.9rem', margin: '0 0 0.35rem' }}>Real-World Applications</h4>
+            <ul style={{ paddingLeft: '1.2rem', margin: 0, color: '#D6D0E0', fontSize: '0.85rem' }}>
               {exp.realWorldApplications.map((app, i) => (
-                <li key={i} style={{ marginBottom: '0.25rem' }}>{app}</li>
+                <li key={i} style={{ marginBottom: '0.2rem' }}>{app}</li>
               ))}
             </ul>
           </div>
         )}
 
         {Array.isArray(wiki.sections) && wiki.sections.length > 0 && (
-          <div style={{ marginTop: '1rem', paddingTop: '0.85rem', borderTop: '1px solid rgba(255,255,255,0.08)' }}>
-            <h4 style={{ color: '#FFF', fontSize: '0.88rem', margin: '0 0 0.5rem' }}>Article Sections</h4>
+          <div style={{ marginTop: '0.85rem', paddingTop: '0.75rem', borderTop: '1px solid rgba(255,255,255,0.08)' }}>
+            <h4 style={{ color: '#FFF', fontSize: '0.86rem', margin: '0 0 0.45rem' }}>Article Sections</h4>
             <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap' }}>
               {wiki.sections.map((sec, i) => (
                 <span
                   key={i}
-                  style={{ padding: '0.28rem 0.6rem', background: 'rgba(255,255,255,0.04)', borderRadius: '6px', fontSize: '0.78rem', color: '#C5BFD2' }}
+                  style={{ padding: '0.25rem 0.58rem', background: 'rgba(255,255,255,0.04)', borderRadius: '6px', fontSize: '0.77rem', color: '#C5BFD2' }}
                 >
                   {String(sec.title || '').replace(/<[^>]+>/g, '')}
                 </span>
@@ -497,20 +610,20 @@ export const MultiAgentWorkspace = ({ onClose, initialPrompt = '', conversationI
           <span className={`doera-verdict-pill ${verdictClass}`}>{vResult.overallVerdict}</span>
         </div>
 
-        <p style={{ margin: '0.5rem 0', color: '#D6D0E0', fontSize: '0.9rem', lineHeight: '1.5' }}>
+        <p style={{ margin: '0.45rem 0', color: '#D6D0E0', fontSize: '0.9rem', lineHeight: '1.5' }}>
           {vResult.summary}
         </p>
 
         {Array.isArray(vResult.claims) && (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', marginTop: '0.75rem' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.7rem', marginTop: '0.65rem' }}>
             {vResult.claims.map((c, i) => (
               <div
                 key={i}
                 style={{ padding: '0.85rem', background: 'rgba(255,255,255,0.02)', borderLeft: '3px solid #FF55BD', borderRadius: '0 8px 8px 0' }}
               >
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.35rem', gap: '0.5rem' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.3rem', gap: '0.5rem' }}>
                   <strong style={{ color: '#FFF', fontSize: '0.88rem' }}>Claim #{i + 1}: {c.claim}</strong>
-                  <span style={{ fontSize: '0.75rem', fontWeight: 600, color: '#C084FC', whiteSpace: 'nowrap' }}>{c.status}</span>
+                  <span style={{ fontSize: '0.74rem', fontWeight: 600, color: '#C084FC', whiteSpace: 'nowrap' }}>{c.status}</span>
                 </div>
                 <p style={{ margin: '0 0 0.35rem', fontSize: '0.82rem', color: '#A39DB0', fontStyle: 'italic' }}>
                   "{c.evidenceQuote}"
@@ -540,15 +653,15 @@ export const MultiAgentWorkspace = ({ onClose, initialPrompt = '', conversationI
     return (
       <div>
         {syn && (
-          <div className="doera-report-card" style={{ marginBottom: '1.25rem' }}>
+          <div className="doera-report-card" style={{ marginBottom: '1.15rem' }}>
             <div className="doera-section-header">
               <h3>{syn.executiveHeadline || 'News Synthesis'}</h3>
               <span style={{ fontSize: '0.78rem', color: '#A39DB0' }}>RSS Intelligence</span>
             </div>
-            <p style={{ margin: '0 0 0.65rem', color: '#E2D9F3', lineHeight: 1.6 }}>{syn.summary}</p>
+            <p style={{ margin: '0 0 0.6rem', color: '#E2D9F3', lineHeight: 1.6 }}>{syn.summary}</p>
             {syn.opinionVsReporting && (
-              <p style={{ margin: 0, fontSize: '0.82rem', color: '#C084FC' }}>
-                <strong>Reporting vs Opinion Check:</strong> {syn.opinionVsReporting}
+              <p style={{ margin: 0, fontSize: '0.81rem', color: '#C084FC' }}>
+                <strong>Reporting vs Opinion:</strong> {syn.opinionVsReporting}
               </p>
             )}
           </div>
@@ -562,12 +675,12 @@ export const MultiAgentWorkspace = ({ onClose, initialPrompt = '', conversationI
                   <span>{art.publishedDate}</span>
                 </div>
                 <h4 className="doera-card-title">{art.title}</h4>
-                <p style={{ fontSize: '0.84rem', color: '#C5BFD2', margin: '0.5rem 0 0', lineHeight: '1.45' }}>
+                <p style={{ fontSize: '0.83rem', color: '#C5BFD2', margin: '0.45rem 0 0', lineHeight: '1.45' }}>
                   {art.description}
                 </p>
               </div>
               <div className="doera-card-footer">
-                <span style={{ fontSize: '0.75rem', color: '#A39DB0' }}>{art.type}</span>
+                <span style={{ fontSize: '0.74rem', color: '#A39DB0' }}>{art.type}</span>
                 <a href={art.link} target="_blank" rel="noopener noreferrer" className="doera-link-pill">
                   <ExternalLink size={13} />
                   <span>Read Story</span>
@@ -592,26 +705,26 @@ export const MultiAgentWorkspace = ({ onClose, initialPrompt = '', conversationI
         </div>
 
         {web.findingsReport && (
-          <div style={{ marginBottom: '1.25rem' }}>
+          <div style={{ marginBottom: '1.15rem' }}>
             <MarkdownRenderer content={web.findingsReport} />
           </div>
         )}
 
         {Array.isArray(web.sources) && web.sources.length > 0 && (
           <div>
-            <h4 style={{ color: '#FFF', fontSize: '0.92rem', margin: '0 0 0.65rem' }}>Verified Source Links</h4>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
+            <h4 style={{ color: '#FFF', fontSize: '0.9rem', margin: '0 0 0.6rem' }}>Verified Source Links</h4>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
               {web.sources.map((src, idx) => (
                 <div key={idx} className="doera-web-source-item">
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem' }}>
-                    <strong style={{ color: '#FFF', fontSize: '0.88rem' }}>{src.title}</strong>
+                    <strong style={{ color: '#FFF', fontSize: '0.87rem' }}>{src.title}</strong>
                     <a href={src.url} target="_blank" rel="noopener noreferrer" className="doera-link-pill">
                       <ExternalLink size={12} />
                       <span>Open</span>
                     </a>
                   </div>
                   {src.snippet && (
-                    <span style={{ color: '#A39DB0', fontSize: '0.82rem', lineHeight: 1.45 }}>{src.snippet}</span>
+                    <span style={{ color: '#A39DB0', fontSize: '0.81rem', lineHeight: 1.45 }}>{src.snippet}</span>
                   )}
                 </div>
               ))}
@@ -635,7 +748,7 @@ export const MultiAgentWorkspace = ({ onClose, initialPrompt = '', conversationI
               className="doera-link-pill"
               onClick={() => handleDownloadText(formatReportToMarkdown(r), 'doera-research-report.md', 'text/markdown')}
             >
-              <Download size={14} />
+              <Download size={13} />
               <span>Export Markdown</span>
             </button>
             <button
@@ -643,7 +756,7 @@ export const MultiAgentWorkspace = ({ onClose, initialPrompt = '', conversationI
               className="doera-link-pill"
               onClick={() => handleDownloadText(JSON.stringify(r, null, 2), 'doera-research-report.json', 'application/json')}
             >
-              <Download size={14} />
+              <Download size={13} />
               <span>Export JSON</span>
             </button>
           </div>
@@ -661,7 +774,7 @@ export const MultiAgentWorkspace = ({ onClose, initialPrompt = '', conversationI
           {Array.isArray(r.researchGapsAndLimitations) && (
             <div>
               <strong>Identified Gaps & Limitations:</strong>
-              <ul style={{ paddingLeft: '1.25rem', margin: '0.5rem 0' }}>
+              <ul style={{ paddingLeft: '1.25rem', margin: '0.45rem 0' }}>
                 {r.researchGapsAndLimitations.map((g, i) => <li key={i}>{g}</li>)}
               </ul>
             </div>
@@ -678,7 +791,7 @@ export const MultiAgentWorkspace = ({ onClose, initialPrompt = '', conversationI
       <header className="doera-research-header">
         <div className="doera-research-title-group">
           <div className="doera-research-icon-badge">
-            <Sparkles size={22} />
+            <Sparkles size={20} />
           </div>
           <div className="doera-research-title-text">
             <h2>Multi-Agent Research & Knowledge Intelligence</h2>
@@ -693,123 +806,144 @@ export const MultiAgentWorkspace = ({ onClose, initialPrompt = '', conversationI
           </div>
           {onClose && (
             <button onClick={onClose} className="doera-research-close-btn" title="Return to Chat">
-              <X size={16} />
+              <X size={15} />
               <span>Back to Chat</span>
             </button>
           )}
         </div>
       </header>
 
-      {/* 2. All 9 Navigation Tabs (Cleanly wrapped without clipping) */}
+      {/* 2. Unified Segmented Navigation Strip (All 9 tabs symmetrically aligned) */}
       <div className="doera-research-tabs-wrapper">
         <div className="doera-research-tabs">
           {TABS.map((tab) => {
             const Icon = tab.icon;
             const isActive = activeTab === tab.id;
+            const badge = getTabBadgeCount(tab.id);
             return (
               <button
                 key={tab.id}
                 type="button"
+                title={tab.fullTitle}
                 onClick={() => setActiveTab(tab.id)}
                 className={`doera-research-tab ${isActive ? 'active' : ''}`}
               >
-                <Icon size={15} />
-                <span>{tab.label}</span>
+                <Icon size={14} style={{ flexShrink: 0 }} />
+                <span className="doera-tab-label">{tab.label}</span>
+                {badge && <span className="doera-tab-count">{badge}</span>}
               </button>
             );
           })}
         </div>
       </div>
 
-      {/* 3. Shared Natural Language Task Input */}
-      <div className="doera-research-input-card">
-        <form
-          className="doera-research-input-form"
-          onSubmit={(e) => {
-            e.preventDefault();
-            if (activeTab === 'web') handleRunWebSearch();
-            else handleExecuteMission();
-          }}
-        >
-          <textarea
-            className="doera-research-textarea"
-            placeholder="Enter research topic, papers to find, claims to verify, or conceptual questions..."
-            value={prompt}
-            onChange={(e) => setPrompt(e.target.value)}
-            disabled={isLoading}
-          />
-
-          <div className="doera-research-input-footer">
-            <div className="doera-research-suggestions">
-              {SUGGESTIONS.map((s, idx) => (
-                <button
-                  type="button"
-                  key={idx}
-                  className="doera-research-suggestion-pill"
-                  onClick={() => {
-                    setPrompt(s);
-                    setActiveTab('workspace');
-                    handleExecuteMission(s);
-                  }}
-                >
-                  {s}
-                </button>
-              ))}
-            </div>
-
-            <button
-              type="submit"
-              className="doera-research-submit-btn"
-              disabled={isLoading || !prompt.trim()}
-            >
-              {isLoading ? (
-                <>
-                  <RefreshCw size={16} className="animate-spin" />
-                  <span>Orchestrating Agents...</span>
-                </>
-              ) : (
-                <>
-                  <Send size={16} />
-                  <span>{activeTab === 'web' ? 'Run Web Research' : 'Execute Mission'}</span>
-                </>
-              )}
-            </button>
-          </div>
-        </form>
-      </div>
-
-      {/* 4. Live Agent Activity Chips */}
-      {activeAgents.length > 0 && (
-        <div className="doera-agent-activity-bar">
-          <div className="doera-agent-activity-header">
-            <span>Participating Intelligence Agents</span>
-            <span>{isLoading ? 'Orchestrating In Parallel' : `Mission Type: ${missionResult?.missionType || 'Active'}`}</span>
-          </div>
-          <div className="doera-agent-chips">
-            {activeAgents.map((ag, i) => (
-              <div key={i} className={`doera-agent-chip ${ag.status}`} title={ag.message || ''}>
-                {ag.status === 'running' ? (
-                  <RefreshCw size={12} className="animate-spin" />
-                ) : (
-                  <CheckCircle2 size={12} />
-                )}
-                <span>{ag.name}{ag.status === 'no_results' ? ' (0 found)' : ''}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-
       {error && (
-        <div style={{ padding: '1rem', background: 'rgba(239,68,68,0.1)', border: '1px solid #EF4444', borderRadius: '10px', color: '#F87171', marginBottom: '1.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-          <AlertTriangle size={18} />
-          <span>{error}</span>
+        <div style={{ padding: '0.9rem 1rem', background: 'rgba(239,68,68,0.1)', border: '1px solid rgba(239,68,68,0.5)', borderRadius: '10px', color: '#F87171', marginBottom: '1.25rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.86rem' }}>
+            <AlertTriangle size={17} />
+            <span>{error}</span>
+          </div>
+          <button type="button" onClick={() => setError(null)} className="doera-copy-icon-btn" title="Dismiss">
+            <X size={15} />
+          </button>
         </div>
       )}
 
-      {/* SECTION 1: RESEARCH WORKSPACE (Unified dynamic display of ANY mission outcome) */}
+      {/* TAB 1: UNIFIED RESEARCH WORKSPACE */}
       {activeTab === 'workspace' && (
         <div>
+          <div className="doera-research-input-card">
+            <form
+              className="doera-research-input-form"
+              onSubmit={(e) => {
+                e.preventDefault();
+                handleExecuteMission();
+              }}
+            >
+              <textarea
+                className="doera-research-textarea"
+                placeholder="Ask any research question, search academic papers, verify a claim, explain a Wikipedia topic, or check recent news..."
+                value={prompt}
+                onChange={(e) => setPrompt(e.target.value)}
+                onKeyDown={(e) => {
+                  if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+                    e.preventDefault();
+                    handleExecuteMission();
+                  }
+                }}
+                disabled={isLoading}
+              />
+
+              <div className="doera-research-suggestions-row">
+                <span className="doera-suggestions-label">Try:</span>
+                {SUGGESTIONS.map((s, idx) => (
+                  <button
+                    type="button"
+                    key={idx}
+                    className="doera-research-suggestion-pill"
+                    onClick={() => {
+                      setPrompt(s);
+                      handleExecuteMission(s);
+                    }}
+                  >
+                    {s}
+                  </button>
+                ))}
+              </div>
+
+              <div className="doera-research-submit-bar">
+                <span className="doera-submit-hint">
+                  Automatically selects Academic, Wikipedia, News, Verification, Citation & Report agents • Ctrl+Enter to run
+                </span>
+                <button
+                  type="submit"
+                  className="doera-research-submit-btn"
+                  disabled={isLoading || !prompt.trim()}
+                >
+                  {isLoading ? (
+                    <>
+                      <RefreshCw size={15} className="animate-spin" />
+                      <span>Orchestrating Agents...</span>
+                    </>
+                  ) : (
+                    <>
+                      <Send size={15} />
+                      <span>Execute Mission</span>
+                    </>
+                  )}
+                </button>
+              </div>
+            </form>
+          </div>
+
+          {activeAgents.length > 0 && (
+            <div className="doera-agent-activity-bar">
+              <div className="doera-agent-activity-header">
+                <span>Participating Agents</span>
+                <span>
+                  {isLoading
+                    ? 'Running In Parallel...'
+                    : MISSION_DISPLAY_NAMES[missionResult?.missionType] || 'Completed'}
+                </span>
+              </div>
+              <div className="doera-agent-chips">
+                {activeAgents.map((ag, i) => (
+                  <div key={i} className={`doera-agent-chip ${ag.status}`} title={ag.message || ''}>
+                    {ag.status === 'running' ? (
+                      <RefreshCw size={12} className="animate-spin" />
+                    ) : (
+                      <CheckCircle2 size={12} />
+                    )}
+                    <span>
+                      {AGENT_DISPLAY_NAMES[ag.name] || ag.name}
+                      {ag.status === 'no_results' ? ' (0 found)' : ''}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
           {missionResult ? (
             <div>
               {missionResult.answer && (
@@ -820,18 +954,18 @@ export const MultiAgentWorkspace = ({ onClose, initialPrompt = '', conversationI
                         ? 'Security Policy Notice'
                         : missionResult.missionType === 'PAPER_SUMMARY'
                         ? 'Paper Summary'
-                        : 'Synthesized Intelligence Overview'}
+                        : 'Synthesized Overview'}
                     </h3>
                   </div>
                   <MarkdownRenderer content={missionResult.answer} />
                 </div>
               )}
 
-              {wikiData && <div style={{ marginBottom: '1.5rem' }}>{renderWikiBlock(wikiData)}</div>}
-              {verificationResult && <div style={{ marginBottom: '1.5rem' }}>{renderVerificationBlock(verificationResult)}</div>}
-              {newsData && <div style={{ marginBottom: '1.5rem' }}>{renderNewsBlock(newsData)}</div>}
+              {wikiData && <div style={{ marginBottom: '1.25rem' }}>{renderWikiBlock(wikiData)}</div>}
+              {verificationResult && <div style={{ marginBottom: '1.25rem' }}>{renderVerificationBlock(verificationResult)}</div>}
+              {newsData && <div style={{ marginBottom: '1.25rem' }}>{renderNewsBlock(newsData)}</div>}
               {webResearchData && missionResult.missionType !== 'GENERAL_RESEARCH' && (
-                <div style={{ marginBottom: '1.5rem' }}>{renderWebResearchBlock(webResearchData)}</div>
+                <div style={{ marginBottom: '1.25rem' }}>{renderWebResearchBlock(webResearchData)}</div>
               )}
 
               {academicPapers.length > 0 && (
@@ -854,7 +988,14 @@ export const MultiAgentWorkspace = ({ onClose, initialPrompt = '', conversationI
                         className="doera-link-pill"
                         onClick={() => setActiveTab('citations')}
                       >
-                        View Citations ({selectedCitationStyle})
+                        Citations ({selectedCitationStyle})
+                      </button>
+                      <button
+                        type="button"
+                        className="doera-link-pill"
+                        onClick={() => setActiveTab('reports')}
+                      >
+                        Open Report Tab
                       </button>
                     </div>
                   </div>
@@ -865,40 +1006,51 @@ export const MultiAgentWorkspace = ({ onClose, initialPrompt = '', conversationI
               {reportData && renderReportBlock(reportData)}
             </div>
           ) : (
-            <div style={{ textAlign: 'center', padding: '3rem 1rem', color: '#8E8A99' }}>
-              <Layers size={40} style={{ margin: '0 auto 1rem', opacity: 0.4, color: '#C084FC' }} />
-              <h3 style={{ color: '#FFF', fontSize: '1.1rem', margin: '0 0 0.5rem' }}>Autonomous Intelligence Swarm Ready</h3>
-              <p style={{ maxWidth: '520px', margin: '0 auto', fontSize: '0.88rem' }}>
-                Enter any query above or choose a preset to orchestrate Academic Discovery, Wikipedia Knowledge, Web Search, RSS News, Fact Verification, Citations, and Reports.
+            <div className="doera-empty-state">
+              <Layers size={38} style={{ margin: '0 auto 0.85rem', opacity: 0.45, color: '#C084FC' }} />
+              <h3>Autonomous Intelligence Swarm Ready</h3>
+              <p>
+                Enter any query above or choose one of the preset prompts to orchestrate Academic Discovery, Wikipedia Knowledge, Web Search, News Discovery, Fact Verification, Citations, and Reports.
               </p>
             </div>
           )}
         </div>
       )}
 
-      {/* SECTION 2: ACADEMIC PAPERS + INTERACTIVE 2-PAPER COMPARISON */}
+      {/* TAB 2: ACADEMIC PAPERS */}
       {activeTab === 'academic' && (
         <div>
-          <div className="doera-section-header">
-            <h3>Academic Research Papers ({academicPapers.length})</h3>
-            <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', alignItems: 'center' }}>
-              {selectedCompareIds.length === 2 && (
-                <button
-                  type="button"
-                  onClick={handleCompareSelectedPapers}
-                  disabled={isComparing}
-                  className="doera-research-submit-btn"
-                  style={{ padding: '0.42rem 0.9rem', fontSize: '0.8rem' }}
-                >
-                  <GitCompare size={14} />
-                  <span>{isComparing ? 'Comparing...' : 'Compare 2 Selected Papers'}</span>
-                </button>
-              )}
-              <span style={{ fontSize: '0.8rem', color: '#A39DB0' }}>
-                Select any 2 cards to compare methodology
-              </span>
-            </div>
-          </div>
+          <form
+            className="doera-tab-toolbar"
+            onSubmit={(e) => {
+              e.preventDefault();
+              handleSearchAcademicTab();
+            }}
+          >
+            <input
+              type="text"
+              className="doera-tab-input"
+              placeholder="Search academic papers across arXiv, Crossref & OpenAlex (e.g. agentic AI)..."
+              value={paperQuery}
+              onChange={(e) => setPaperQuery(e.target.value)}
+            />
+            {selectedCompareIds.length === 2 && (
+              <button
+                type="button"
+                onClick={handleCompareSelectedPapers}
+                disabled={isComparing}
+                className="doera-link-pill"
+                style={{ borderColor: '#FF55BD', background: 'rgba(255,85,189,0.2)' }}
+              >
+                <GitCompare size={14} />
+                <span>{isComparing ? 'Comparing...' : 'Compare 2 Selected'}</span>
+              </button>
+            )}
+            <button type="submit" className="doera-research-submit-btn" disabled={isLoading || !paperQuery.trim()}>
+              {isLoading ? <RefreshCw size={14} className="animate-spin" /> : <BookOpen size={14} />}
+              <span>Search Papers</span>
+            </button>
+          </form>
 
           {comparisonResult?.comparison && (
             <div className="doera-report-card" style={{ borderColor: 'rgba(255,85,189,0.4)' }}>
@@ -932,9 +1084,10 @@ export const MultiAgentWorkspace = ({ onClose, initialPrompt = '', conversationI
           )}
 
           {academicPapers.length === 0 ? (
-            <div style={{ textAlign: 'center', padding: '3rem 1rem', color: '#8E8A99' }}>
-              <BookOpen size={36} style={{ margin: '0 auto 1rem', opacity: 0.4 }} />
-              <p>No papers loaded. Search a topic above (e.g. "Find five research papers about agentic AI").</p>
+            <div className="doera-empty-state">
+              <BookOpen size={34} style={{ margin: '0 auto 0.75rem', opacity: 0.45, color: '#C084FC' }} />
+              <h3>No Academic Papers Loaded Yet</h3>
+              <p>Enter a topic above to search arXiv, Crossref, and OpenAlex, then select any two cards to compare them side by side.</p>
             </div>
           ) : (
             renderPaperCards(academicPapers, true)
@@ -942,63 +1095,104 @@ export const MultiAgentWorkspace = ({ onClose, initialPrompt = '', conversationI
         </div>
       )}
 
-      {/* SECTION 3: WIKIPEDIA KNOWLEDGE */}
+      {/* TAB 3: WIKIPEDIA KNOWLEDGE */}
       {activeTab === 'wikipedia' && (
         <div>
+          <form
+            className="doera-tab-toolbar"
+            onSubmit={(e) => {
+              e.preventDefault();
+              handleLookupWikiTab();
+            }}
+          >
+            <input
+              type="text"
+              className="doera-tab-input"
+              placeholder="Look up any concept on Wikipedia (e.g. Quantum computing, Transformer model)..."
+              value={wikiQuery}
+              onChange={(e) => setWikiQuery(e.target.value)}
+            />
+            <button type="submit" className="doera-research-submit-btn" disabled={isLoading || !wikiQuery.trim()}>
+              {isLoading ? <RefreshCw size={14} className="animate-spin" /> : <Globe size={14} />}
+              <span>Lookup Wikipedia</span>
+            </button>
+          </form>
+
           {wikiData ? (
             renderWikiBlock(wikiData)
           ) : (
-            <div style={{ textAlign: 'center', padding: '3rem 1rem', color: '#8E8A99' }}>
-              <Globe size={36} style={{ margin: '0 auto 1rem', opacity: 0.4 }} />
-              <p>Ask a conceptual question like "What is quantum computing?" to load verified Wikipedia articles.</p>
+            <div className="doera-empty-state">
+              <Globe size={34} style={{ margin: '0 auto 0.75rem', opacity: 0.45, color: '#C084FC' }} />
+              <h3>Wikipedia Knowledge Explorer</h3>
+              <p>Type any scientific, technical, or historical topic above to load structured encyclopedic explanations and sections.</p>
             </div>
           )}
         </div>
       )}
 
-      {/* SECTION 4: WEB RESEARCH */}
+      {/* TAB 4: WEB RESEARCH */}
       {activeTab === 'web' && (
         <div>
-          <div className="doera-section-header">
-            <h3>Web Research & Multi-Source Synthesis</h3>
-            {prompt.trim() && (
-              <button
-                type="button"
-                className="doera-link-pill"
-                onClick={handleRunWebSearch}
-                disabled={isLoading}
-              >
-                <Search size={13} />
-                <span>Search Web for "{prompt.trim().slice(0, 32)}"</span>
-              </button>
-            )}
-          </div>
+          <form
+            className="doera-tab-toolbar"
+            onSubmit={(e) => {
+              e.preventDefault();
+              handleRunWebSearchTab();
+            }}
+          >
+            <input
+              type="text"
+              className="doera-tab-input"
+              placeholder="Search live web sources & documentation (e.g. multi-agent AI architecture best practices)..."
+              value={webQuery}
+              onChange={(e) => setWebQuery(e.target.value)}
+            />
+            <button type="submit" className="doera-research-submit-btn" disabled={isLoading || !webQuery.trim()}>
+              {isLoading ? <RefreshCw size={14} className="animate-spin" /> : <Search size={14} />}
+              <span>Search Web</span>
+            </button>
+          </form>
 
           {webResearchData ? (
             renderWebResearchBlock(webResearchData)
           ) : (
-            <div style={{ textAlign: 'center', padding: '3rem 1rem', color: '#8E8A99' }}>
-              <Search size={36} style={{ margin: '0 auto 1rem', opacity: 0.4 }} />
-              <p>Enter a topic above and click "Run Web Research" to decompose queries across live public web sources.</p>
+            <div className="doera-empty-state">
+              <Search size={34} style={{ margin: '0 auto 0.75rem', opacity: 0.45, color: '#C084FC' }} />
+              <h3>Web Research Synthesizer</h3>
+              <p>Enter any web research query above to break down sub-queries across public search indexes and synthesize cited findings.</p>
             </div>
           )}
         </div>
       )}
 
-      {/* SECTION 5: NEWS DISCOVERY */}
+      {/* TAB 5: NEWS DISCOVERY */}
       {activeTab === 'news' && (
         <div>
-          <div className="doera-section-header">
-            <h3>Recent Tech & Science News Reports</h3>
-            <span style={{ fontSize: '0.82rem', color: '#A39DB0' }}>
-              Public RSS: Ars Technica • Hacker News • The Verge • BBC • ScienceDaily
-            </span>
-          </div>
+          <form
+            className="doera-tab-toolbar"
+            onSubmit={(e) => {
+              e.preventDefault();
+              handleDiscoverNewsTab();
+            }}
+          >
+            <input
+              type="text"
+              className="doera-tab-input"
+              placeholder="Filter RSS news topic (e.g. AI, Robotics, Quantum) or leave blank for top tech news..."
+              value={newsTopic}
+              onChange={(e) => setNewsTopic(e.target.value)}
+            />
+            <button type="submit" className="doera-research-submit-btn" disabled={isLoading}>
+              {isLoading ? <RefreshCw size={14} className="animate-spin" /> : <Newspaper size={14} />}
+              <span>Fetch Latest News</span>
+            </button>
+          </form>
 
           {newsArticles.length === 0 ? (
-            <div style={{ textAlign: 'center', padding: '3rem 1rem', color: '#8E8A99' }}>
-              <Newspaper size={36} style={{ margin: '0 auto 1rem', opacity: 0.4 }} />
-              <p>No recent news articles loaded. Try "Find recent AI news" in the prompt box.</p>
+            <div className="doera-empty-state">
+              <Newspaper size={34} style={{ margin: '0 auto 0.75rem', opacity: 0.45, color: '#C084FC' }} />
+              <h3>Tech & Science News Discovery</h3>
+              <p>Click "Fetch Latest News" above to pull current stories from Ars Technica, Hacker News, The Verge, BBC Tech, and ScienceDaily.</p>
             </div>
           ) : (
             renderNewsBlock(newsData)
@@ -1006,38 +1200,61 @@ export const MultiAgentWorkspace = ({ onClose, initialPrompt = '', conversationI
         </div>
       )}
 
-      {/* SECTION 6: FACT VERIFICATION */}
+      {/* TAB 6: FACT VERIFICATION */}
       {activeTab === 'verify' && (
         <div>
-          <div className="doera-section-header">
-            <h3>Fact Verification & Evidence Status</h3>
-          </div>
+          <form
+            className="doera-tab-toolbar"
+            onSubmit={(e) => {
+              e.preventDefault();
+              handleVerifyClaimTab();
+            }}
+          >
+            <input
+              type="text"
+              className="doera-tab-input"
+              placeholder="Enter any claim to verify (e.g. Large language models hallucinate reasoning traces)..."
+              value={verifyStatement}
+              onChange={(e) => setVerifyStatement(e.target.value)}
+            />
+            <button type="submit" className="doera-research-submit-btn" disabled={isLoading || !verifyStatement.trim()}>
+              {isLoading ? <RefreshCw size={14} className="animate-spin" /> : <ShieldCheck size={14} />}
+              <span>Verify Claim</span>
+            </button>
+          </form>
 
           {verificationResult ? (
             renderVerificationBlock(verificationResult)
           ) : (
-            <div style={{ textAlign: 'center', padding: '3rem 1rem', color: '#8E8A99' }}>
-              <ShieldCheck size={36} style={{ margin: '0 auto 1rem', opacity: 0.4 }} />
-              <p>Enter a claim like "Verify: Large language models hallucinate reasoning traces" to cross-check public sources.</p>
+            <div className="doera-empty-state">
+              <ShieldCheck size={34} style={{ margin: '0 auto 0.75rem', opacity: 0.45, color: '#C084FC' }} />
+              <h3>Multi-Source Fact Checker</h3>
+              <p>Enter a factual claim above to extract sub-claims and cross-check them against Wikipedia, academic abstracts, and open web records.</p>
             </div>
           )}
         </div>
       )}
 
-      {/* SECTION 7: CITATION MANAGER */}
+      {/* TAB 7: CITATION MANAGER */}
       {activeTab === 'citations' && (
         <div className="doera-citations-card">
           <div className="doera-section-header">
-            <h3>Citation & Reference Generator</h3>
-            <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', flexWrap: 'wrap' }}>
+            <div>
+              <h3>Citation & Reference Manager</h3>
+              <span style={{ fontSize: '0.78rem', color: '#8E8A99' }}>
+                {academicPapers.length > 0
+                  ? `Formatting ${academicPapers.length} loaded paper(s) in ${selectedCitationStyle}`
+                  : 'Automatically populated when papers are discovered'}
+              </span>
+            </div>
+            <div style={{ display: 'flex', gap: '0.45rem', alignItems: 'center', flexWrap: 'wrap' }}>
               {['IEEE', 'APA', 'MLA', 'CHICAGO'].map((style) => (
                 <button
                   key={style}
                   type="button"
                   onClick={() => handleStyleChange(style)}
-                  className={`doera-link-pill ${selectedCitationStyle === style ? 'active' : ''}`}
+                  className="doera-link-pill"
                   style={{
-                    cursor: 'pointer',
                     background: selectedCitationStyle === style ? 'rgba(255,85,189,0.25)' : 'rgba(255,255,255,0.04)',
                     borderColor: selectedCitationStyle === style ? '#FF55BD' : 'rgba(255,255,255,0.1)',
                   }}
@@ -1090,65 +1307,85 @@ export const MultiAgentWorkspace = ({ onClose, initialPrompt = '', conversationI
               ))}
             </div>
           ) : (
-            <div style={{ textAlign: 'center', padding: '3rem 1rem', color: '#8E8A99' }}>
-              <Quote size={36} style={{ margin: '0 auto 1rem', opacity: 0.4 }} />
-              <p>Search academic papers first to format references automatically in IEEE, APA, MLA, or Chicago.</p>
+            <div className="doera-empty-state">
+              <Quote size={34} style={{ margin: '0 auto 0.75rem', opacity: 0.45, color: '#C084FC' }} />
+              <h3>No Citations Formatted Yet</h3>
+              <p>Search academic papers first to format references in IEEE, APA, MLA, or Chicago styles.</p>
+              <button type="button" className="doera-research-submit-btn" onClick={() => setActiveTab('academic')}>
+                <BookOpen size={14} />
+                <span>Go to Papers Search</span>
+              </button>
             </div>
           )}
         </div>
       )}
 
-      {/* SECTION 8: REPORT GENERATION */}
+      {/* TAB 8: REPORT GENERATION */}
       {activeTab === 'reports' && (
         <div>
-          <div className="doera-section-header">
-            <h3>Research Report Synthesizer</h3>
-            <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', alignItems: 'center' }}>
-              <select
-                value={selectedReportType}
-                onChange={(e) => setSelectedReportType(e.target.value)}
-                style={{
-                  background: '#160B1D',
-                  color: '#FFF',
-                  border: '1px solid rgba(255,255,255,0.15)',
-                  borderRadius: '6px',
-                  padding: '0.35rem 0.65rem',
-                  fontSize: '0.8rem',
-                }}
-              >
-                <option value="literature_review">Literature Review</option>
-                <option value="gap_analysis">Research Gap Analysis</option>
-                <option value="executive_summary">Executive Summary</option>
-              </select>
-              <button
-                type="button"
-                onClick={handleGenerateReportFromContext}
-                disabled={isLoading || (!prompt.trim() && !missionResult?.topic && academicPapers.length === 0)}
-                className="doera-link-pill"
-                style={{ cursor: 'pointer', borderColor: '#FF55BD' }}
-              >
-                <FileText size={13} />
-                <span>Compile Report from Loaded Sources</span>
-              </button>
-            </div>
-          </div>
+          <form
+            className="doera-tab-toolbar"
+            onSubmit={(e) => {
+              e.preventDefault();
+              handleGenerateReportTab();
+            }}
+          >
+            <input
+              type="text"
+              className="doera-tab-input"
+              placeholder={
+                academicPapers.length > 0
+                  ? `Report topic (default: "${reportTopic || academicPapers[0]?.title}")...`
+                  : 'Enter topic for report (auto-fetches scholarly sources & Wikipedia)...'
+              }
+              value={reportTopic}
+              onChange={(e) => setReportTopic(e.target.value)}
+            />
+            <select
+              className="doera-tab-select"
+              value={selectedReportType}
+              onChange={(e) => setSelectedReportType(e.target.value)}
+            >
+              <option value="literature_review">Literature Review</option>
+              <option value="gap_analysis">Research Gap Analysis</option>
+              <option value="executive_summary">Executive Summary</option>
+            </select>
+            <button
+              type="submit"
+              className="doera-research-submit-btn"
+              disabled={isLoading || (!reportTopic.trim() && !missionResult?.topic && academicPapers.length === 0)}
+            >
+              {isLoading ? <RefreshCw size={14} className="animate-spin" /> : <FileText size={14} />}
+              <span>{isLoading ? 'Generating...' : 'Generate Report'}</span>
+            </button>
+          </form>
 
           {reportData ? (
             renderReportBlock(reportData)
           ) : (
-            <div style={{ textAlign: 'center', padding: '3rem 1rem', color: '#8E8A99' }}>
-              <FileText size={36} style={{ margin: '0 auto 1rem', opacity: 0.4 }} />
-              <p>Execute a research mission or click "Compile Report from Loaded Sources" to synthesize findings & gaps.</p>
+            <div className="doera-empty-state">
+              <FileText size={34} style={{ margin: '0 auto 0.75rem', opacity: 0.45, color: '#C084FC' }} />
+              <h3>Structured Report Synthesizer</h3>
+              <p>
+                {academicPapers.length > 0
+                  ? `You have ${academicPapers.length} paper(s) loaded — click "Generate Report" above to compile your ${selectedReportType.replace('_', ' ')}.`
+                  : 'Enter any topic above (e.g. Agentic AI) and click "Generate Report" to automatically retrieve papers and compile a cited report.'}
+              </p>
             </div>
           )}
         </div>
       )}
 
-      {/* SECTION 9: MISSION HISTORY */}
+      {/* TAB 9: MISSION HISTORY */}
       {activeTab === 'history' && (
         <div>
           <div className="doera-section-header">
-            <h3>Recent Research Sessions ({historySessions.length})</h3>
+            <div>
+              <h3>Recent Research Sessions ({historySessions.length})</h3>
+              <span style={{ fontSize: '0.78rem', color: '#8E8A99' }}>
+                Saved across workspace missions and web research queries
+              </span>
+            </div>
             <button type="button" className="doera-link-pill" onClick={refreshHistory}>
               <RefreshCw size={13} />
               <span>Refresh</span>
@@ -1156,24 +1393,29 @@ export const MultiAgentWorkspace = ({ onClose, initialPrompt = '', conversationI
           </div>
 
           {historySessions.length === 0 ? (
-            <div style={{ textAlign: 'center', padding: '3rem 1rem', color: '#8E8A99' }}>
-              <History size={36} style={{ margin: '0 auto 1rem', opacity: 0.4 }} />
-              <p>No past research missions recorded for this workspace yet.</p>
+            <div className="doera-empty-state">
+              <History size={34} style={{ margin: '0 auto 0.75rem', opacity: 0.45, color: '#C084FC' }} />
+              <h3>No Research History Yet</h3>
+              <p>Run a mission in the Workspace tab or Web Search tab to record reproducible research history here.</p>
+              <button type="button" className="doera-research-submit-btn" onClick={() => setActiveTab('workspace')}>
+                <Sparkles size={14} />
+                <span>Start in Workspace</span>
+              </button>
             </div>
           ) : (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.7rem' }}>
               {historySessions.map((session, i) => {
                 const isExpanded = expandedSessionIdx === i;
                 return (
                   <div
                     key={session._id || i}
-                    style={{ padding: '1rem', background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '10px' }}
+                    style={{ padding: '1rem', background: 'rgba(14, 9, 21, 0.7)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '12px' }}
                   >
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>
                       <div>
-                        <h4 style={{ margin: '0 0 0.3rem', color: '#FFF', fontSize: '0.95rem' }}>{session.query}</h4>
+                        <h4 style={{ margin: '0 0 0.25rem', color: '#FFF', fontSize: '0.94rem' }}>{session.query}</h4>
                         <span style={{ fontSize: '0.75rem', color: '#8E8A99' }}>
-                          {new Date(session.createdAt).toLocaleString()} • {session.missionType || session.mode} • {session.sources?.length || 0} sources
+                          {new Date(session.createdAt).toLocaleString()} • {MISSION_DISPLAY_NAMES[session.missionType] || session.mode} • {session.sources?.length || 0} sources
                         </span>
                       </div>
                       <div style={{ display: 'flex', gap: '0.5rem' }}>
