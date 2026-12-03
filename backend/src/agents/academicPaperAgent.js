@@ -15,9 +15,9 @@ class AcademicPaperAgent {
   /**
    * Search academic papers across arXiv, Crossref, and OpenAlex
    */
-  async searchPapers(topic, { limit = 5, sources = ['arxiv', 'crossref', 'openalex'] } = {}) {
+  async searchPapers(topic, { limit = 5, sources = ['arxiv', 'crossref', 'openalex'], understanding = null } = {}) {
     logger.info(`[AcademicPaperAgent] Querying scholarly literature for: "${topic}"`);
-    const papers = await academicSearchService.searchPapers(topic, { limit, sources });
+    const papers = await academicSearchService.searchPapers(topic, { limit, sources, understanding });
 
     return {
       agent: this.name,
