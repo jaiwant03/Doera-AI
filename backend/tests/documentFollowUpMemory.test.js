@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeAll, afterAll, afterEach } from '@jest/globals';
+import { describe, it, expect, jest, beforeAll, afterAll, afterEach } from '@jest/globals';
 import fs from 'fs';
 import path from 'path';
 import AdmZip from 'adm-zip';
@@ -71,6 +71,7 @@ describe('DOERA AI — Document Intelligence Follow-Up Context & Conversation Me
   });
 
   afterEach(async () => {
+    jest.restoreAllMocks();
     const collections = mongoose.connection.collections;
     for (const key in collections) {
       await collections[key].deleteMany({});
@@ -528,5 +529,112 @@ describe('DOERA AI — Document Intelligence Follow-Up Context & Conversation Me
     expect(dataCtx.resolvedCategory).toBe('DATA_ANALYSIS');
     expect(dataCtx.effectiveAttachments).toHaveLength(1);
     expect(Buffer.isBuffer(dataCtx.effectiveAttachments[0].buffer)).toBe(true);
+  });
+
+  it('Scenario 7: Re-uploading PPTX with empty text resumes pending question and saves valid Task without validation errors', async () => {
+    const userId = new mongoose.Types.ObjectId();
+    const Task = (await import('../src/models/Task.js')).default;
+    const usageService = (await import('../src/services/usageService.js')).default;
+    const llmService = (await import('../src/services/llmService.js')).default;
+    const chatController = await import('../src/controllers/chatController.js');
+
+    jest.spyOn(usageService, 'reserveQuota').mockResolvedValue({
+      plan: 'pro',
+      dailyLimit: 300,
+      used: 1,
+      remaining: 299,
+      resetAt: new Date().toISOString(),
+      resetsIn: '23h',
+    });
+    jest.spyOn(usageService, 'completeQuota').mockResolvedValue();
+    jest.spyOn(usageService, 'releaseQuota').mockResolvedValue();
+    jest.spyOn(usageService, 'refundQuota').mockResolvedValue();
+    jest.spyOn(llmService, 'generate').mockRejectedValue(new Error('Offline test mode'));
+
+    const conv = await Conversation.create({
+      userId,
+      title: 'Analyze this project proposal',
+      activeCategory: 'DOCUMENT_ANALYSIS',
+      lastDocumentAnalysis: {
+        documents: [
+          {
+            filename: 'DOERA_AI_Hackathon_Presentation.pptx',
+            fileType: 'PPTX',
+            extractedText: '',
+            limitations: ['Extraction failed: Empty PowerPoint buffer'],
+          },
+        ],
+      },
+    });
+
+    await Message.create({
+      conversationId: conv._id,
+      userId,
+      sender: 'user',
+      content: 'Also give me the proposed solution',
+    });
+    await Message.create({
+      conversationId: conv._id,
+      userId,
+      sender: 'assistant',
+      content:
+        '### Document Access Required\n\nUnable to recover extracted text or original file buffer for previously uploaded document(s): DOERA_AI_Hackathon_Presentation.pptx. Please re-upload the document to continue.',
+    });
+
+    const pptxBuffer = createSamplePptxBuffer([
+      'Problem Statement: Manual coordination across fragmented services wastes user time.',
+      'Proposed Solution: Multi-agent autonomous execution engine with verified orchestration and real-time follow-ups.',
+      'System Architecture: React frontend, Node.js Express API gateway, LangGraph orchestrator, MongoDB persistence.',
+    ]);
+
+    const resData = {};
+    const mockRes = {
+      statusCode: 200,
+      status(code) {
+        this.statusCode = code;
+        return this;
+      },
+      json(payload) {
+        resData.body = payload;
+        return this;
+      },
+    };
+
+    const req = {
+      user: { _id: userId },
+      headers: {},
+      body: {
+        conversationId: conv._id.toString(),
+        message: '',
+        attachments: [
+          {
+            name: 'DOERA_AI_Hackathon_Presentation.pptx',
+            type: 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+            size: pptxBuffer.length,
+            base64: pptxBuffer.toString('base64'),
+          },
+        ],
+      },
+    };
+
+    await chatController.sendMessage(req, mockRes, (err) => {
+      if (err) throw err;
+    });
+
+    expect(mockRes.statusCode).toBe(200);
+    expect(resData.body.aiMessage).toBeDefined();
+    expect(resData.body.aiMessage.content).not.toMatch(/userRequest.*required/i);
+    expect(resData.body.aiMessage.content).not.toMatch(/Document Access Required/i);
+
+    const savedTask = await Task.findById(resData.body.task._id).lean();
+    expect(savedTask.status).toBe('COMPLETED');
+    expect(savedTask.userRequest).toBe('Also give me the proposed solution');
+    expect(savedTask.subtasks.length).toBeGreaterThan(0);
+    expect(savedTask.subtasks.every((s) => Boolean(s.title))).toBe(true);
+
+    const updatedConv = await Conversation.findById(conv._id).lean();
+    expect(updatedConv.lastDocumentAnalysis.documents[0].extractedText).toContain('Proposed Solution');
+    const savedStoragePath = updatedConv.uploadedFiles?.[0]?.storagePath;
+    if (savedStoragePath) createdStoragePaths.push(savedStoragePath);
   });
 });

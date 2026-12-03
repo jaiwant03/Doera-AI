@@ -676,7 +676,7 @@ export const streamMessage = async (req, res) => {
         researchResults: isLocalTask ? (resultState?.discoveredData?.localService || resultState?.externalContacts || null) : undefined,
         locationData,
         artifacts: resultState?.activeArtifacts || [],
-        userMessage: message,
+        userMessage: effectiveMessage,
         aiResponse: aiMessageContent,
       });
 
@@ -903,7 +903,11 @@ export const sendMessage = async (req, res, next) => {
       await conversation.save();
       logger.info(`[DOERA Chat] Edited prompt ${editMessageId}: replaced ${msgIdsToDelete.length} message(s) and regenerating.`);
     } else if (!conversation) {
-      const title = message.length > 40 ? `${message.substring(0, 37)}...` : message;
+      const attNames = Array.isArray(effectiveIncomingAttachments)
+        ? effectiveIncomingAttachments.map((a) => a?.name).filter(Boolean).join(', ')
+        : '';
+      const rawTitleSrc = String(message || '').trim() || (attNames ? `Analysis: ${attNames}` : 'New Workspace Task');
+      const title = rawTitleSrc.length > 40 ? `${rawTitleSrc.substring(0, 37)}...` : rawTitleSrc;
       conversation = await Conversation.create({
         userId,
         title,
@@ -1452,7 +1456,7 @@ export const sendMessage = async (req, res, next) => {
         researchResults: isLocalTask ? (resultState?.discoveredData?.localService || resultState?.externalContacts || null) : undefined,
         locationData,
         artifacts: resultState?.activeArtifacts || [],
-        userMessage: message,
+        userMessage: effectiveMessage,
         aiResponse: aiMessageContent,
       });
 
