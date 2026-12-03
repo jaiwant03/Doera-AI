@@ -241,7 +241,7 @@ ${numberedSourceLegend || 'None — summarize general verified computing/technic
         systemPrompt,
         userPrompt: llmInput,
         temperature: 0.2,
-        enforceGuardrail: true,
+        enforceGuardrail: false,
       });
       if (typeof raw === 'string' && raw.trim().length > 60 && !/^\{.*"error"/i.test(raw)) {
         answer = sanitizeLlmOutput(raw).trim();
@@ -376,7 +376,7 @@ ${numberedSourceLegend || 'None — summarize general verified computing/technic
           systemPrompt: `You are DOERA's Academic Research Specialist. The user asks: "${userPrompt}". Evaluate the retrieved papers objectively with concrete citations.`,
           userPrompt: papersList,
           temperature: 0.2,
-          enforceGuardrail: true,
+          enforceGuardrail: false,
         });
         if (typeof rawAnswer === 'string' && rawAnswer.trim() && !/^\{.*"error"/i.test(rawAnswer)) {
           answer = sanitizeLlmOutput(rawAnswer);
