@@ -21,12 +21,15 @@ const ResearchSessionSchema = new mongoose.Schema(
     },
     mode: {
       type: String,
-      enum: ['quick', 'detailed', 'deep'],
       default: 'detailed',
+    },
+    missionType: {
+      type: String,
+      default: 'GENERAL_RESEARCH',
     },
     status: {
       type: String,
-      enum: ['queued', 'researching', 'synthesizing', 'completed', 'failed'],
+      enum: ['queued', 'researching', 'synthesizing', 'completed', 'partial', 'failed'],
       default: 'completed',
     },
     subtasks: [
@@ -38,10 +41,11 @@ const ResearchSessionSchema = new mongoose.Schema(
     ],
     sources: [
       {
-        id: { type: Number, required: true },
+        id: { type: Number, default: 1 },
         title: { type: String, required: true },
         url: { type: String, required: true },
         snippet: { type: String, default: '' },
+        source: { type: String, default: '' },
         relevanceScore: { type: Number, default: 0.9 },
         verified: { type: Boolean, default: true },
       },
