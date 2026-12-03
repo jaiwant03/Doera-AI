@@ -143,14 +143,24 @@ class NewsRssService {
       }
     });
 
-    // Filter by topic if specified
+    // Filter by topic if specified (preserve essential 2-letter acronyms like AI, ML, VR, 5G)
+    const SHORT_ALLOW = new Set(['ai', 'ml', 'vr', 'ar', '5g', '6g', 'ui', 'ux', 'os', 'io', 'it']);
     let filtered = allArticles;
-    if (topic && topic.trim()) {
-      const keywords = topic.toLowerCase().split(/\s+/).filter((w) => w.length > 2);
+    if (topic && topic.trim() && !/^(tech|technology|all|general)$/i.test(topic.trim())) {
+      const keywords = topic
+        .toLowerCase()
+        .replace(/[^\w\s]/g, ' ')
+        .split(/\s+/)
+        .filter((w) => w.length > 2 || SHORT_ALLOW.has(w));
       if (keywords.length > 0) {
         filtered = allArticles.filter((article) => {
           const text = `${article.title} ${article.description}`.toLowerCase();
-          return keywords.some((kw) => text.includes(kw));
+          return keywords.some((kw) => {
+            if (kw.length <= 2) {
+              return new RegExp(`\\b${kw}\\b`, 'i').test(text);
+            }
+            return text.includes(kw);
+          });
         });
       }
     }

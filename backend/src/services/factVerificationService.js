@@ -1,41 +1,126 @@
 import llmService from './llmService.js';
 import wikipediaService from './wikipediaService.js';
 import academicSearchService from './academicSearchService.js';
+import researchService from './researchService.js';
 import { logger } from '../utils/logger.js';
 
-/**
- * DOERA AI — Fact Verification Service
- * Extracts verifiable claims, retrieves multi-source evidence,
- * compares corroborating and contradicting signals, and assigns transparent evidence statuses.
- */
+const STOP_WORDS = new Set([
+  'the', 'a', 'an', 'is', 'are', 'was', 'were', 'in', 'on', 'at', 'of', 'to', 'for', 'with',
+  'by', 'about', 'that', 'this', 'these', 'those', 'it', 'they', 'we', 'verify', 'check',
+  'whether', 'true', 'false', 'claim', 'statement', 'approximately', 'around', 'roughly',
+  'can', 'do', 'does', 'did', 'has', 'have', 'had', 'and', 'or', 'but',
+]);
+
 class FactVerificationService {
+  _cleanStatement(statement = '') {
+    return String(statement || '')
+      .replace(/^\s*(?:verify|fact[- ]?check|check whether|is it true that)\s*:?\s*/i, '')
+      .replace(/["']/g, '')
+      .trim();
+  }
+
+  _extractSearchTerms(cleanClaim = '') {
+    const words = cleanClaim
+      .replace(/[^\w\s.-]/g, ' ')
+      .split(/\s+/)
+      .filter((w) => w.length > 1 && !STOP_WORDS.has(w.toLowerCase()));
+
+    // Prioritize top 2-4 significant terms for Wikipedia and scholarly search
+    const primaryQuery = words.slice(0, 4).join(' ') || cleanClaim;
+    const wikiConcept = words.slice(0, 2).join(' ') || primaryQuery;
+    return { primaryQuery, wikiConcept, keywords: words };
+  }
+
+  _buildDeterministicVerdict(statement, cleanClaim, evidenceSources, keywords) {
+    if (!evidenceSources || evidenceSources.length === 0) {
+      return {
+        overallVerdict: 'Insufficient evidence',
+        summary: 'No matching peer-reviewed or encyclopedic passages were retrieved within the lookup window.',
+        claims: [
+          {
+            claim: cleanClaim,
+            status: 'Insufficient evidence',
+            evidenceQuote: 'No direct corroborating text found in external repositories.',
+            sourceTitle: 'External Search Index',
+            sourceUrl: '',
+            explanation: 'Live lookups did not return sufficient evidentiary overlap.',
+          },
+        ],
+      };
+    }
+
+    // Score token + numeric overlap across retrieved snippets
+    const combinedEvidence = evidenceSources.map((s) => `${s.title} ${s.snippet}`.toLowerCase()).join(' ');
+    const sigWords = keywords.filter((w) => w.length > 2 || /^\d/.test(w));
+    const matchedWords = sigWords.filter((w) => combinedEvidence.includes(w.toLowerCase()));
+    const coverageRatio = sigWords.length > 0 ? matchedWords.length / sigWords.length : 0;
+
+    let status = 'Insufficient evidence';
+    if (coverageRatio >= 0.55) {
+      status = 'Supported by sources';
+    } else if (coverageRatio >= 0.25 || evidenceSources.length >= 2) {
+      status = 'Partially supported';
+    }
+
+    return {
+      overallVerdict: status,
+      summary: `Cross-referenced "${cleanClaim}" against ${evidenceSources.length} retrieved external sources (${matchedWords.length}/${sigWords.length} key terms corroborated).`,
+      claims: [
+        {
+          claim: cleanClaim,
+          status,
+          evidenceQuote: evidenceSources[0]?.snippet?.slice(0, 260) || 'Retrieved external record.',
+          sourceTitle: evidenceSources[0]?.title || 'External Reference',
+          sourceUrl: evidenceSources[0]?.url || '',
+          explanation: `Matched ${matchedWords.slice(0, 6).join(', ') || 'topic terms'} across ${evidenceSources.map((s) => s.type).slice(0, 3).join(', ')}.`,
+        },
+      ],
+    };
+  }
+
   /**
-   * Verify a statement or claim against authentic sources
+   * Verify a statement or claim against Wikipedia, academic repositories, and open web sources
    */
   async verifyClaim(statement) {
     logger.info(`[FactVerificationService] Initiating verification for: "${statement}"`);
 
-    // 1. Gather preliminary evidence from Wikipedia and academic records
-    const cleanQuery = statement.replace(/["']/g, '').trim();
-    const [wikiResult, academicResult] = await Promise.allSettled([
-      wikipediaService.lookupConcept(cleanQuery),
-      academicSearchService.searchPapers(cleanQuery, { limit: 3 }),
+    const cleanClaim = this._cleanStatement(statement);
+    const { primaryQuery, wikiConcept, keywords } = this._extractSearchTerms(cleanClaim);
+
+    const [wikiPrimary, wikiShort, academicResult, webResult] = await Promise.allSettled([
+      wikipediaService.lookupConcept(primaryQuery),
+      wikiConcept !== primaryQuery ? wikipediaService.lookupConcept(wikiConcept) : Promise.resolve({ found: false }),
+      academicSearchService.searchPapers(primaryQuery, { limit: 3 }),
+      researchService.searchWeb(cleanClaim),
     ]);
 
     const evidenceSources = [];
+    const seenUrls = new Set();
+    const pushSource = (src) => {
+      if (!src?.url || seenUrls.has(src.url)) return;
+      seenUrls.add(src.url);
+      evidenceSources.push(src);
+    };
 
-    if (wikiResult.status === 'fulfilled' && wikiResult.value?.found) {
-      evidenceSources.push({
-        title: wikiResult.value.title,
-        url: wikiResult.value.url,
-        snippet: wikiResult.value.summary,
+    if (wikiPrimary.status === 'fulfilled' && wikiPrimary.value?.found) {
+      pushSource({
+        title: wikiPrimary.value.title,
+        url: wikiPrimary.value.url,
+        snippet: wikiPrimary.value.summary,
         type: 'Wikipedia Encyclopedia',
       });
     }
-
+    if (wikiShort.status === 'fulfilled' && wikiShort.value?.found) {
+      pushSource({
+        title: wikiShort.value.title,
+        url: wikiShort.value.url,
+        snippet: wikiShort.value.summary,
+        type: 'Wikipedia Encyclopedia',
+      });
+    }
     if (academicResult.status === 'fulfilled' && Array.isArray(academicResult.value)) {
       academicResult.value.slice(0, 3).forEach((paper) => {
-        evidenceSources.push({
+        pushSource({
           title: paper.title,
           url: paper.url,
           snippet: paper.abstract || `Published in ${paper.journal || paper.source} (${paper.publishedYear})`,
@@ -43,47 +128,49 @@ class FactVerificationService {
         });
       });
     }
+    if (webResult.status === 'fulfilled' && Array.isArray(webResult.value)) {
+      webResult.value.slice(0, 2).forEach((web) => {
+        if (!String(web.url || '').includes('Special:Search')) {
+          pushSource({
+            title: web.title,
+            url: web.url,
+            snippet: web.snippet,
+            type: 'Web Reference',
+          });
+        }
+      });
+    }
 
-    // 2. Synthesize claim breakdown and evidence mapping with LLM
     const evidenceText = evidenceSources
       .map((s, i) => `[Evidence ${i + 1}] (${s.type}) ${s.title}: "${s.snippet}" [Source: ${s.url}]`)
       .join('\n\n');
 
     const systemPrompt = `You are DOERA's Fact Verification Agent.
-Evaluate the user's statement against the provided evidence sources.
-CRITICAL RULES:
-1. Extract the core factual claims from the statement.
-2. For each claim, evaluate whether the evidence supports, partially supports, contradicts, or lacks sufficient data.
-3. You must use EXACTLY one of these four evidence statuses:
-   - "Supported by sources"
-   - "Partially supported"
-   - "Contradicted by sources"
-   - "Insufficient evidence"
-4. NEVER label an unsupported claim as "Supported by sources".
-5. Provide the source link and a short factual rationale.
-
-Output valid JSON:
+Evaluate the user's statement strictly against the retrieved evidence sources.
+Use EXACTLY one of:
+- "Supported by sources"
+- "Partially supported"
+- "Contradicted by sources"
+- "Insufficient evidence"
+Never claim "Supported by sources" if no evidence supports it.
+Output valid JSON ONLY:
 {
   "overallVerdict": "Supported by sources" | "Partially supported" | "Contradicted by sources" | "Insufficient evidence",
-  "summary": "Clear, objective 2-sentence summary of the verification verdict",
+  "summary": "Clear, objective 2-sentence verdict summary",
   "claims": [
     {
-      "claim": "Individual factual claim extracted from statement",
+      "claim": "Individual factual claim extracted",
       "status": "Supported by sources" | "Partially supported" | "Contradicted by sources" | "Insufficient evidence",
-      "evidenceQuote": "Excerpt or documented fact from source",
-      "sourceTitle": "Source document title",
+      "evidenceQuote": "Direct snippet from retrieved source",
+      "sourceTitle": "Source title",
       "sourceUrl": "https://...",
-      "explanation": "Why this evidence supports or refutes the claim"
+      "explanation": "Why evidence supports, partially supports, contradicts, or is insufficient"
     }
   ],
-  "confidenceScore": 0.95
+  "confidenceScore": 0.9
 }`;
 
-    const userPrompt = `Statement to Verify:
-"${statement}"
-
-Retrieved Evidence Sources:
-${evidenceText || 'No direct academic or encyclopedic matches found for this specific query.'}`;
+    const userPrompt = `Statement: "${cleanClaim}"\n\nRetrieved Evidence Sources:\n${evidenceText || 'No external sources matched.'}`;
 
     try {
       const parsed = await llmService.generate({
@@ -93,44 +180,29 @@ ${evidenceText || 'No direct academic or encyclopedic matches found for this spe
         temperature: 0.1,
       });
 
-      return {
-        statement,
-        overallVerdict: parsed.overallVerdict || 'Insufficient evidence',
-        summary: parsed.summary || 'Evidence evaluated against peer-reviewed repositories and public encyclopedic entries.',
-        claims: parsed.claims && parsed.claims.length > 0 ? parsed.claims : [
-          {
-            claim: statement,
-            status: evidenceSources.length > 0 ? 'Partially supported' : 'Insufficient evidence',
-            evidenceQuote: evidenceSources[0]?.snippet || 'No corroborating indexed text found.',
-            sourceTitle: evidenceSources[0]?.title || 'Public Database',
-            sourceUrl: evidenceSources[0]?.url || 'https://en.wikipedia.org',
-            explanation: evidenceSources.length > 0 ? 'Documented in public knowledge base.' : 'No direct verifiable evidence was retrieved.',
-          },
-        ],
-        sources: evidenceSources,
-        verifiedAt: new Date().toISOString(),
-      };
+      const validVerdicts = new Set(['Supported by sources', 'Partially supported', 'Contradicted by sources', 'Insufficient evidence']);
+      if (parsed && !parsed.error && validVerdicts.has(parsed.overallVerdict) && Array.isArray(parsed.claims) && parsed.claims.length > 0) {
+        return {
+          statement: cleanClaim,
+          overallVerdict: parsed.overallVerdict,
+          summary: parsed.summary || 'Evaluated against external references.',
+          claims: parsed.claims,
+          sources: evidenceSources,
+          confidenceScore: parsed.confidenceScore ?? 0.85,
+          verifiedAt: new Date().toISOString(),
+        };
+      }
     } catch (err) {
-      logger.warn(`[FactVerificationService] LLM verification error: ${err.message}`);
-
-      return {
-        statement,
-        overallVerdict: evidenceSources.length > 0 ? 'Partially supported' : 'Insufficient evidence',
-        summary: `Retrieved ${evidenceSources.length} external evidence sources for this claim.`,
-        claims: [
-          {
-            claim: statement,
-            status: evidenceSources.length > 0 ? 'Partially supported' : 'Insufficient evidence',
-            evidenceQuote: evidenceSources[0]?.snippet?.slice(0, 200) || 'Database index check.',
-            sourceTitle: evidenceSources[0]?.title || 'External Source',
-            sourceUrl: evidenceSources[0]?.url || 'https://en.wikipedia.org',
-            explanation: 'Cross-referenced against open scientific and encyclopedic records.',
-          },
-        ],
-        sources: evidenceSources,
-        verifiedAt: new Date().toISOString(),
-      };
+      logger.warn(`[FactVerificationService] LLM verification notice: ${err.message}`);
     }
+
+    const fallback = this._buildDeterministicVerdict(statement, cleanClaim, evidenceSources, keywords);
+    return {
+      statement: cleanClaim,
+      ...fallback,
+      sources: evidenceSources,
+      verifiedAt: new Date().toISOString(),
+    };
   }
 }
 
