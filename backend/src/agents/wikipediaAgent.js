@@ -53,18 +53,20 @@ class WikipediaAgent {
   /**
    * Explain a concept, topic, or question using Wikipedia as the authoritative source
    */
-  async explainTopic(topic, { simple = false, question = null } = {}) {
+  async explainTopic(topic, { simple = false, question = null, understanding = null } = {}) {
     const userQuestion = (question || topic || '').trim();
     logger.info(`[WikipediaAgent] Retrieving encyclopedic knowledge for: "${topic}" (question: "${userQuestion}", simpleMode: ${simple})`);
 
-    const wikiData = await wikipediaService.lookupConcept(topic, userQuestion);
+    const wikiData = await wikipediaService.lookupConcept(topic, userQuestion, understanding);
 
     if (!wikiData.found) {
       return {
         agent: this.name,
         status: 'not_found',
         topic,
+        question: userQuestion,
         message: wikiData.message,
+        rejectedCandidates: wikiData.rejectedCandidates || [],
         source: 'Wikipedia (Public REST API)',
       };
     }
@@ -140,9 +142,14 @@ Article Section Titles: ${wikiData.sections?.map((s) => String(s.title || '').re
             directAnswerMarkdown,
           },
           rawSummary: baseSummary,
+          relevantExtract: contextBody,
           url: wikiData.url,
           thumbnail: wikiData.thumbnail,
           sections: wikiData.sections,
+          wikidata: wikiData.wikidata || null,
+          relevanceScore: wikiData.relevanceScore ?? 0.9,
+          relevanceReason: wikiData.relevanceReason || 'Verified Wikipedia concept article',
+          rejectedCandidates: wikiData.rejectedCandidates || [],
           relatedArticles: wikiData.relatedArticles,
           source: 'Wikipedia (Public REST API)',
           retrievedAt: wikiData.retrievedAt,
@@ -180,9 +187,14 @@ Article Section Titles: ${wikiData.sections?.map((s) => String(s.title || '').re
       title: wikiData.title,
       explanation: fallbackExplanation,
       rawSummary: baseSummary,
+      relevantExtract: contextBody,
       url: wikiData.url,
       thumbnail: wikiData.thumbnail,
       sections: wikiData.sections,
+      wikidata: wikiData.wikidata || null,
+      relevanceScore: wikiData.relevanceScore ?? 0.9,
+      relevanceReason: wikiData.relevanceReason || 'Verified Wikipedia concept article',
+      rejectedCandidates: wikiData.rejectedCandidates || [],
       relatedArticles: wikiData.relatedArticles,
       source: 'Wikipedia (Public REST API)',
       retrievedAt: wikiData.retrievedAt,

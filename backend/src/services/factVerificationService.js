@@ -89,8 +89,8 @@ class FactVerificationService {
     const { primaryQuery, wikiConcept, keywords } = this._extractSearchTerms(cleanClaim);
 
     const [wikiPrimary, wikiShort, academicResult, webResult] = await Promise.allSettled([
-      wikipediaService.lookupConcept(primaryQuery),
-      wikiConcept !== primaryQuery ? wikipediaService.lookupConcept(wikiConcept) : Promise.resolve({ found: false }),
+      wikipediaService.lookupConcept(primaryQuery, cleanClaim),
+      wikiConcept !== primaryQuery ? wikipediaService.lookupConcept(wikiConcept, cleanClaim) : Promise.resolve({ found: false }),
       academicSearchService.searchPapers(primaryQuery, { limit: 3 }),
       researchService.searchWeb(cleanClaim),
     ]);
