@@ -124,6 +124,7 @@ class ConversationContextEngine {
     const lastDocumentAnalysis = conversation.lastDocumentAnalysis || null;
     const lastVisionAnalysis = conversation.lastVisionAnalysis || null;
     const lastPlan = conversation.lastPlan || null;
+    const lastBudget = conversation.lastBudget || null;
     const lastDraft = conversation.lastDraft || null;
     let lastResearchResults = conversation.lastResearchResults || null;
     if (!lastResearchResults) {
@@ -169,6 +170,7 @@ class ConversationContextEngine {
       lastDocumentAnalysis,
       lastVisionAnalysis,
       lastPlan,
+      lastBudget,
       lastDraft,
       lastResearchResults,
       activeCategory: conversation.activeCategory,
@@ -190,13 +192,14 @@ class ConversationContextEngine {
       lastDocumentAnalysis,
       lastVisionAnalysis,
       lastPlan,
+      lastBudget,
       lastDraft,
       lastResearchResults,
       activeMissionId: conversation.activeMissionId || null,
       activeCategory: conversation.activeCategory || null,
       isFollowUp: followUpAnalysis.isFollowUp,
       followUpType: followUpAnalysis.followUpType,
-      resolvedCategory: followUpAnalysis.resolvedCategory || conversation.activeCategory || null,
+      resolvedCategory: followUpAnalysis.isFollowUp ? followUpAnalysis.resolvedCategory : null,
       referencedArtifact: followUpAnalysis.referencedArtifact,
       instructionType: followUpAnalysis.instructionType,
     };
@@ -216,6 +219,7 @@ class ConversationContextEngine {
     lastDocumentAnalysis,
     lastVisionAnalysis,
     lastPlan,
+    lastBudget,
     lastDraft,
     lastResearchResults,
     activeCategory,
@@ -297,18 +301,37 @@ class ConversationContextEngine {
       };
     }
 
-    // 2. Planning Follow-ups (Hackathon, Event, Budget)
-    const isPlanFollowUp =
-      activeCategory === 'MISSION_PLANNING' ||
-      /(reduce the budget|increase the budget|change the budget|revised schedule|schedule revision|responsibilities of each volunteer|volunteer responsibilities|organizing committee|timeline|venue arrangements)/i.test(lower);
+    // Detect explicit domain switches so unrelated new tasks never inherit old mission state
+    const isExplicitDomainSwitch =
+      /^(?:find\s+research\s+papers?|find\s+(?:\d+|five)\s+|prepare\s+a\s+(?:₹|\$|[\d,]+\s+budget|\d+[-\s]?(?:month|week))|draft\s+an?\s+email\s+requesting|i\s+want\s+to\s+organize\s+a\s+new)/i.test(
+        lower
+      ) || Boolean(hasIncomingAttachments);
 
-    if (isPlanFollowUp && (activeCategory === 'MISSION_PLANNING' || lastPlan || rawMessages.length > 0)) {
+    // 2. Planning Follow-ups (Hackathon, Event, Budget Revision, Schedule Update)
+    const isExplicitPlanModification =
+      /(reduce\s+(?:the\s+)?budget|increase\s+(?:the\s+)?budget|change\s+(?:the\s+)?budget|adjust\s+(?:the\s+)?budget|update\s+(?:the\s+)?schedule|revise\s+(?:the\s+)?schedule|revised\s+schedule|schedule\s+revision|update\s+(?:it\s+)?accordingly|responsibilities\s+of\s+each\s+volunteer|volunteer\s+responsibilities|organizing\s+committee|reallocate|cut\s+costs)/i.test(
+        lower
+      );
+    const isContextualPlanningContinue =
+      activeCategory === 'MISSION_PLANNING' &&
+      !isExplicitDomainSwitch &&
+      /(budget|schedule|day\s*[12]|timeline|venue|prizes?|food|catering|volunteer|sponsor|draft|risks?|adjust|reduce|increase|modify)/i.test(
+        lower
+      );
+
+    if (
+      !isExplicitDomainSwitch &&
+      (isExplicitPlanModification || isContextualPlanningContinue) &&
+      (activeCategory === 'MISSION_PLANNING' || lastPlan || lastBudget || rawMessages.length > 0)
+    ) {
       return {
         isFollowUp: true,
         followUpType: 'MISSION_PLANNING_CONTINUATION',
         resolvedCategory: 'MISSION_PLANNING',
-        referencedArtifact: { plan: lastPlan },
-        instructionType: /(reduce|budget)/i.test(lower) ? 'BUDGET_MODIFICATION' : 'SCHEDULE_OR_ROLES',
+        referencedArtifact: { plan: lastPlan, budget: lastBudget },
+        instructionType: /(reduce|increase|change|adjust|budget|reallocate|cost)/i.test(lower)
+          ? 'BUDGET_MODIFICATION'
+          : 'SCHEDULE_OR_ROLES',
       };
     }
 
@@ -419,8 +442,11 @@ class ConversationContextEngine {
       );
 
     if (
+      !isExplicitDomainSwitch &&
       !isNewCategorySearch &&
       !isExplicitNewSearch &&
+      !isExplicitPlanModification &&
+      !/\b(hackathon|workshop|roadmap|research\s+papers?|draft\s+an?\s+email)\b/i.test(lower) &&
       (isLocalFollowUpPattern ||
         (hasPreviousLocalResults &&
           /(which|show|give|compare|tell me|details|directions|address|phone|contact|map)/i.test(lower)))
@@ -453,7 +479,9 @@ class ConversationContextEngine {
 
     // 6. Email Assistant Follow-ups (More professional, add date/venue, show final version)
     const isEmailFollowUp =
-      activeCategory === 'COMMUNICATION' ||
+      !isExplicitDomainSwitch &&
+      (activeCategory === 'COMMUNICATION' &&
+        /(make it|revise|tone|add the|shorter|longer|formal|politer|final version|final draft|update the email)/i.test(lower)) ||
       /(make it more professional|more professional|add the (date|venue|timing|agenda)|revise the email|show me the final version|final draft|change tone to)/i.test(lower);
 
     if (isEmailFollowUp) {
@@ -518,6 +546,8 @@ class ConversationContextEngine {
     visionAnalysis = null,
     planningData = null,
     plan = null,
+    budgetData = null,
+    budget = null,
     draftData = null,
     draft = null,
     locationData = null,
@@ -536,6 +566,7 @@ class ConversationContextEngine {
       const effectiveCategory = category || taskDoc?.category || null;
       const effectiveMissionId = missionId || taskDoc?.missionId || null;
       const effectivePlan = plan || planningData;
+      const effectiveBudget = budget || budgetData;
       const effectiveDraft = draft || draftData;
       const effectiveResearch = researchResults || locationData || taskDoc?.locationData || null;
       const effectiveRequest = userRequest || userMessage || '';
@@ -563,6 +594,7 @@ class ConversationContextEngine {
         };
       }
       if (effectivePlan) conversation.lastPlan = effectivePlan;
+      if (effectiveBudget) conversation.lastBudget = effectiveBudget;
       if (effectiveDraft) conversation.lastDraft = effectiveDraft;
       // Rich Local Service Research Persistence
       const lsData = taskDoc?.discoveredData?.localService || (researchResults?.providers ? researchResults : null);
@@ -602,8 +634,14 @@ class ConversationContextEngine {
           lastFocusedBusiness: conversation.lastResearchResults?.lastFocusedBusiness || null,
           updatedAt: new Date(),
         };
-      } else if (effectiveResearch && !conversation.lastResearchResults) {
-        conversation.lastResearchResults = effectiveResearch;
+      } else {
+        const isLocalCategory =
+          effectiveCategory === 'LOCATION_DISCOVERY' ||
+          effectiveCategory === 'LOCAL_SERVICE_RESEARCH' ||
+          effectiveCategory === 'LOCAL_SERVICE';
+        if (isLocalCategory && effectiveResearch && !conversation.lastResearchResults) {
+          conversation.lastResearchResults = effectiveResearch;
+        }
       }
 
       // Update active artifacts list

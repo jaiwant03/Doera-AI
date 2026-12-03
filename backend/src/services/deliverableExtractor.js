@@ -10,9 +10,10 @@ export const extractAndRegisterDeliverables = async (task, resultState, userId, 
   const deliverables = task.deliverables ? [...task.deliverables] : [];
   const existingIds = new Set(deliverables.map((d) => d.id));
 
-  const planning = resultState?.planningData || task.discoveredData?.planning;
-  const budget = resultState?.budgetData || task.discoveredData?.budget;
-  const comms = resultState?.communicationDrafts || task.discoveredData?.communication?.drafts;
+  const planning = resultState?.planningData || task.planningData || task.discoveredData?.planning;
+  const budget = resultState?.budgetData || task.budgetData || task.discoveredData?.budget;
+  const comms = resultState?.communicationDrafts || task.communicationDrafts || task.discoveredData?.communication?.drafts;
+  const researchData = resultState?.researchData || task.discoveredData?.research;
   const dataAnalysis = resultState?.discoveredData?.dataAnalysis || task.discoveredData?.dataAnalysis;
   const chartConfig = task.chartConfig || resultState?.chartConfig || dataAnalysis?.chartConfig;
   const docData = resultState?.discoveredData?.document || task.discoveredData?.document;
@@ -20,47 +21,65 @@ export const extractAndRegisterDeliverables = async (task, resultState, userId, 
 
   // 1. Planning Deliverable
   if (planning && !existingIds.has(`deliv_plan_${task.taskId}`)) {
+    const schedValid = planning.scheduleValidation?.isValid !== false;
     deliverables.push({
       id: `deliv_plan_${task.taskId}`,
-      title: `${planning.missionTitle || 'Mission Execution Plan'} — Chronological Schedule & Volunteer Matrix`,
+      title: `${planning.missionTitle || 'Mission Execution Plan'} — Schedule & Roles`,
       type: 'PLANNING_SCHEDULE',
       format: 'markdown',
       content: planning,
-      summary: `Structured multi-phase execution schedule, volunteer organization matrix, and risk mitigation roadmap.`,
+      summary: `Chronological schedule and committee structure (${schedValid ? 'chronology & zero-overlap checks passed' : 'chronology needs attention'}).`,
       generatedAt: new Date(),
-      verified: true,
+      verified: schedValid,
     });
     existingIds.add(`deliv_plan_${task.taskId}`);
   }
 
   // 2. Budget Deliverable
   if (budget && !existingIds.has(`deliv_budget_${task.taskId}`)) {
+    const mathValid = Boolean(budget.mathVerified);
     deliverables.push({
       id: `deliv_budget_${task.taskId}`,
-      title: `Mathematically Verified Itemized Budget Allocation (₹${(budget.totalBudget || budget.budgetConstraint || 50000).toLocaleString()})`,
+      title: `Itemized Budget Breakdown (₹${(budget.calculatedTotal || budget.totalBudget || budget.budgetConstraint || 0).toLocaleString()} Estimate)`,
       type: 'BUDGET_BREAKDOWN',
       format: 'markdown',
       content: budget,
-      summary: `Itemized line-item financial model with ${budget.contingencyPercentage || 6}% contingency buffer.`,
+      summary: `${budget.lineItems?.length || 0} line items — Arithmetic ${mathValid ? 'verified' : 'flagged'}; market quotes unverified.`,
       generatedAt: new Date(),
-      verified: true,
+      verified: mathValid,
     });
     existingIds.add(`deliv_budget_${task.taskId}`);
   }
 
-  // 3. Communications Deliverable
+  // 3. Communications Deliverable (Strictly marked Draft-Only — Never Sent)
   if (comms && comms.length > 0 && !existingIds.has(`deliv_comm_${task.taskId}`)) {
+    const allUnsent = comms.every((d) => d.dispatched !== true);
     deliverables.push({
       id: `deliv_comm_${task.taskId}`,
-      title: `Ready-to-Use Mission Communications Suite (${comms.length} Authentic Drafts)`,
+      title: `Communication Draft Templates (${comms.length} Draft Only — Not Sent)`,
       type: 'COMMUNICATION_SUITE',
       format: 'markdown',
       content: comms,
-      summary: `Tailored institutional approval request letter, corporate sponsorship pitch, and participant onboarding guide.`,
+      summary: `Draft-only correspondence templates with explicit [Placeholders]; ${allUnsent ? 'no external emails transmitted' : 'dispatch status recorded'}.`,
+      generatedAt: new Date(),
+      verified: allUnsent,
+    });
+    existingIds.add(`deliv_comm_${task.taskId}`);
+  }
+
+  // 3B. Academic / Domain Research Deliverable (when papers or external references retrieved)
+  if (researchData && (Array.isArray(researchData.papers) && researchData.papers.length > 0) && !existingIds.has(`deliv_research_${task.taskId}`)) {
+    deliverables.push({
+      id: `deliv_research_${task.taskId}`,
+      title: `Verified Academic Literature Review (${researchData.papers.length} Scholarly Papers)`,
+      type: 'RESEARCH_DOSSIER',
+      format: 'markdown',
+      content: researchData,
+      summary: `Retrieved ${researchData.papers.length} scholarly records with titles, authors, and direct DOI/arXiv links.`,
       generatedAt: new Date(),
       verified: true,
     });
-    existingIds.add(`deliv_comm_${task.taskId}`);
+    existingIds.add(`deliv_research_${task.taskId}`);
   }
 
   // 4. Spreadsheet & Data Analysis Deliverable

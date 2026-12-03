@@ -1,5 +1,162 @@
 import llmService from '../services/llmService.js';
 import { logger } from '../utils/logger.js';
+import { extractMissionConstraints, MISSION_TYPES } from '../services/missionContextService.js';
+
+/**
+ * Parses a time string ("08:30 AM", "1:00 PM", "14:30") into minutes from midnight [0..1439].
+ */
+function parseTimeToMinutes(timeStr) {
+  if (!timeStr || typeof timeStr !== 'string') return null;
+  const clean = timeStr.trim().toUpperCase();
+  const match12 = clean.match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/);
+  if (match12) {
+    let h = parseInt(match12[1], 10);
+    const m = parseInt(match12[2], 10);
+    const period = match12[3];
+    if (h < 1 || h > 12 || m < 0 || m > 59) return null;
+    if (period === 'AM' && h === 12) h = 0;
+    if (period === 'PM' && h !== 12) h += 12;
+    return h * 60 + m;
+  }
+  const match24 = clean.match(/^(\d{1,2}):(\d{2})$/);
+  if (match24) {
+    const h = parseInt(match24[1], 10);
+    const m = parseInt(match24[2], 10);
+    if (h < 0 || h > 23 || m < 0 || m > 59) return null;
+    return h * 60 + m;
+  }
+  return null;
+}
+
+/**
+ * Validates schedule chronology, start < end intervals, overlaps, meal cadence, and requested day coverage.
+ * Shared deterministically between PlanningAgent and VerificationAgent.
+ */
+export function validateSchedule(schedule = [], { requestedDays = null, requestedMonths = null, missionType = null } = {}) {
+  const isRoadmap = missionType === MISSION_TYPES.PROJECT_ROADMAP || missionType === MISSION_TYPES.BUSINESS_STRATEGY;
+  if (!Array.isArray(schedule) || schedule.length === 0) {
+    return {
+      isValid: false,
+      isChronological: false,
+      hasOverlaps: false,
+      allTimestampsValid: false,
+      daysCovered: 0,
+      expectedDays: requestedDays || (isRoadmap ? 0 : 1),
+      overlapDetails: [],
+      chronologyIssues: ['No schedule blocks present.'],
+      mealBreakStatus: isRoadmap ? 'N/A' : 'Missing',
+      missingInformation: ['Complete schedule entries are missing.'],
+    };
+  }
+
+  if (isRoadmap) {
+    const periodsCovered = schedule.length;
+    const milestonesCount = schedule.reduce((sum, s) => sum + ((s.items || []).length), 0);
+    return {
+      isValid: periodsCovered > 0 && milestonesCount > 0,
+      isChronological: true,
+      hasOverlaps: false,
+      allTimestampsValid: true,
+      daysCovered: periodsCovered,
+      expectedDays: requestedMonths || periodsCovered,
+      overlapDetails: [],
+      chronologyIssues: [],
+      mealBreakStatus: 'N/A',
+      missingInformation: [],
+    };
+  }
+
+  let isChronological = true;
+  let hasOverlaps = false;
+  let allTimestampsValid = true;
+  const overlapDetails = [];
+  const chronologyIssues = [];
+  let mealMentions = 0;
+
+  for (const dayBlock of schedule) {
+    const dayLabel = dayBlock.day || 'Schedule Day';
+    const items = Array.isArray(dayBlock.items) ? dayBlock.items : [];
+    if (items.length === 0) {
+      chronologyIssues.push(`${dayLabel} contains zero scheduled items.`);
+      isChronological = false;
+      continue;
+    }
+
+    let prevStart = -1;
+    let prevEnd = -1;
+    let prevTitle = '';
+
+    for (const item of items) {
+      const act = `${item.activity || ''} ${item.title || ''}`;
+      if (/\b(breakfast|lunch|dinner|refreshment|snack|tea|coffee|meal|break)\b/i.test(act)) {
+        mealMentions += 1;
+      }
+
+      const rawTime = String(item.time || '').trim();
+      const parts = rawTime.split(/\s*(?:-|–|to)\s*/i);
+      const startMin = parseTimeToMinutes(parts[0]);
+      const endMinRaw = parts[1] ? parseTimeToMinutes(parts[1]) : null;
+
+      if (startMin === null) {
+        allTimestampsValid = false;
+        chronologyIssues.push(`${dayLabel}: Unparseable timestamp "${rawTime}" for "${item.activity}"`);
+        continue;
+      }
+
+      // Normalize overnight spillover past midnight if previous slot was late evening (>= 18:00)
+      const normalizedStart = prevStart >= 18 * 60 && startMin < 8 * 60 ? startMin + 24 * 60 : startMin;
+      let normalizedEnd = endMinRaw;
+      if (normalizedEnd !== null && normalizedEnd < normalizedStart) {
+        // E.g. 10:00 PM - 02:00 AM midnight span is valid; check > 12h mistake
+        if (normalizedEnd + 24 * 60 - normalizedStart <= 12 * 60) {
+          normalizedEnd += 24 * 60;
+        } else {
+          allTimestampsValid = false;
+          chronologyIssues.push(`${dayLabel}: End time precedes start time in "${rawTime}" (${item.activity}).`);
+        }
+      }
+
+      if (prevStart !== -1 && normalizedStart < prevStart) {
+        isChronological = false;
+        chronologyIssues.push(`${dayLabel}: "${item.activity}" (${rawTime}) starts before preceding activity "${prevTitle}".`);
+      }
+
+      if (prevEnd !== -1 && normalizedStart < prevEnd) {
+        hasOverlaps = true;
+        overlapDetails.push(`${dayLabel}: "${item.activity}" (${rawTime}) overlaps preceding activity "${prevTitle}".`);
+      }
+
+      prevStart = normalizedStart;
+      prevEnd = normalizedEnd !== null ? normalizedEnd : normalizedStart;
+      prevTitle = item.activity || 'Activity';
+    }
+  }
+
+  const expectedDays = requestedDays || schedule.length;
+  const daysCovered = schedule.length;
+  const mealBreakStatus =
+    daysCovered >= 2 || schedule.some((d) => (d.items || []).length >= 5)
+      ? mealMentions >= 2
+        ? 'Reasonable meal and break coverage verified'
+        : 'Needs Attention — Limited meal/refreshment breaks scheduled'
+      : 'Single-day meal schedule acceptable';
+
+  return {
+    isValid: isChronological && !hasOverlaps && allTimestampsValid && daysCovered >= expectedDays,
+    isChronological,
+    hasOverlaps,
+    allTimestampsValid,
+    daysCovered,
+    expectedDays,
+    overlapDetails,
+    chronologyIssues,
+    mealBreakStatus,
+    missingInformation: [
+      'Exact event calendar dates and venue room numbers are not specified in the prompt.',
+      'Confirmed faculty coordinator, industry mentor, and judging panel names are required prior to launch.',
+    ],
+  };
+}
 
 class PlanningAgent {
   constructor() {
@@ -7,203 +164,398 @@ class PlanningAgent {
   }
 
   /**
-   * Generates structured operational plans, chronological schedules,
-   * resource requirements, volunteer responsibilities, and risk management matrices.
+   * Generates task-appropriate, validated execution plans, chronological schedules,
+   * multi-month roadmaps, resource allocations, and risk matrices.
    */
   async planMission(taskContext, upstreamData = {}) {
     const startedAt = new Date();
     const userRequest = taskContext.userRequest || '';
-    logger.info(`[Planning Agent] Formulating structured execution plan for: "${userRequest}"`);
+    const missionType = taskContext.missionType || MISSION_TYPES.HACKATHON_OR_EVENT;
+    const constraints = taskContext.constraints || extractMissionConstraints(userRequest);
+    const priorPlan = taskContext.priorPlan || upstreamData.plan || null;
+    const priorBudget = taskContext.priorBudget || upstreamData.budget || null;
+    const researchContext = upstreamData.research || taskContext.research || null;
 
-    const researchContext = upstreamData.research || taskContext.discoveredData?.research || null;
+    logger.info(`[Planning Agent] Formulating ${missionType} plan for: "${userRequest}"`);
 
-    const systemPrompt = `You are DOERA AI's Specialized Planning Agent.
-Formulate a structured execution plan for: "${userRequest}".
-Generate valid JSON matching this schema:
-{
-  "missionTitle": "Concise descriptive title of the mission",
-  "objective": "Clear summary of the goal",
-  "scale": {
-    "participants": 100,
-    "duration": "2 Days",
-    "targetAudience": "College students & developers"
-  },
-  "phases": [
-    {
-      "phase": "Phase 1: Pre-Event Preparation",
-      "milestones": ["Venue confirmation", "Registration portal setup", "Sponsor outreach"]
-    },
-    {
-      "phase": "Phase 2: Live Event Execution",
-      "milestones": ["Check-in", "Hacking sprints", "Mentorship reviews", "Final pitching"]
-    },
-    {
-      "phase": "Phase 3: Post-Event Wind-down",
-      "milestones": ["Prize distribution", "Feedback collection", "Financial reconciliation"]
-    }
-  ],
-  "schedule": [
-    {
-      "day": "Day 1",
-      "items": [
-        { "time": "08:30 AM - 09:30 AM", "activity": "Participant Registration, Kit Distribution & Breakfast", "owner": "Logistics & Registration Team" },
-        { "time": "09:30 AM - 10:15 AM", "activity": "Opening Ceremony & Rules Briefing", "owner": "Core Organizing Committee" },
-        { "time": "10:15 AM", "activity": "Hacking Begins — Ideation & Architecture Setup", "owner": "Participants & Tech Mentors" },
-        { "time": "01:00 PM - 02:00 PM", "activity": "Networking Lunch & Refreshments", "owner": "Catering & Hospitality Team" },
-        { "time": "02:00 PM - 05:00 PM", "activity": "Core Prototype Development", "owner": "Participants" },
-        { "time": "05:00 PM - 06:30 PM", "activity": "Mentorship Checkpoint 1 (Feasibility Review)", "owner": "Industry Mentors & Judges" },
-        { "time": "08:30 PM - 09:30 PM", "activity": "Dinner & Energy Refreshments", "owner": "Catering Team" }
-      ]
-    },
-    {
-      "day": "Day 2",
-      "items": [
-        { "time": "08:00 AM - 09:00 AM", "activity": "Breakfast & Morning Coffee", "owner": "Hospitality Team" },
-        { "time": "09:00 AM - 11:30 AM", "activity": "Final Polish & Deployment", "owner": "Participants" },
-        { "time": "11:30 AM", "activity": "Code Freeze & Project Submission Deadline", "owner": "Tech Committee" },
-        { "time": "12:00 PM - 02:00 PM", "activity": "Preliminary Project Demonstrations", "owner": "Judging Panel" },
-        { "time": "03:00 PM - 04:30 PM", "activity": "Top 10 Finalist Presentations", "owner": "Finalist Teams & Grand Jury" },
-        { "time": "04:30 PM - 05:30 PM", "activity": "Valedictory Ceremony & Prize Distribution", "owner": "Dignitaries & Core Team" }
-      ]
-    }
-  ],
-  "resources": [
-    { "category": "Venue & Infrastructure", "details": "Auditorium / Hall with 100+ seating and AC" },
-    { "category": "Network & Power", "details": "High-bandwidth dedicated Wi-Fi (200 Mbps) and power strips" },
-    { "category": "Collateral & Kits", "details": "Participant ID badges, lanyards, stickers, certificates" }
-  ],
-  "volunteers": [
-    { "team": "Registration & Helpdesk", "headcount": 4, "responsibilities": "Participant verification, kit distribution, check-in tracking" },
-    { "team": "Technical & Network Support", "headcount": 4, "responsibilities": "Wi-Fi stability, power strip routing, portal submissions" },
-    { "team": "Food & Hospitality", "headcount": 4, "responsibilities": "Meal management, drinking water supply, snacks and coffee" },
-    { "team": "Judge & Mentor Coordination", "headcount": 2, "responsibilities": "Guiding industry mentors, maintaining scoring rubrics" },
-    { "team": "Media & Stage", "headcount": 2, "responsibilities": "Photography, social media coverage, stage hosting" }
-  ],
-  "risks": [
-    { "risk": "Campus Wi-Fi Dropout", "probability": "Medium", "impact": "High", "mitigation": "Arrange secondary 5G mobile hotspots and offline repository mirrors." },
-    { "risk": "Power Overload", "probability": "Medium", "impact": "Critical", "mitigation": "Distribute power loads across multiple circuit breakers with generator backup." },
-    { "risk": "Food / Refreshment Delay", "probability": "Low", "impact": "Medium", "mitigation": "Pre-order 10% buffer count with campus catering; schedule fixed delivery slots." }
-  ]
-}`;
+    const isRoadmap = missionType === MISSION_TYPES.PROJECT_ROADMAP || missionType === MISSION_TYPES.BUSINESS_STRATEGY;
+    const participantCount = constraints.participantCount || priorPlan?.scale?.participants || null;
+    const requestedDays = constraints.requestedDays || (isRoadmap ? null : (priorPlan?.scale?.days || (/hackathon|two-day|2-day/i.test(userRequest) ? 2 : 1)));
+    const requestedMonths = constraints.requestedMonths || (isRoadmap ? 6 : null);
 
-    const prevPlan = taskContext.lastPlan || upstreamData.plan || null;
-    const historySnippet = taskContext.historyContext || '';
+    let generatedPlan = null;
 
-    const userPrompt = `User Request: "${userRequest}"
-Prior Plan Context: ${prevPlan ? JSON.stringify(prevPlan) : 'None'}
-Conversation History: ${historySnippet ? historySnippet.slice(-1500) : 'None'}
-Upstream Research Findings: ${researchContext ? JSON.stringify(researchContext) : 'None provided'}`;
+    // 1. Follow-up budget-driven schedule adjustment (reconciles directly from priorPlan when revising)
+    if (taskContext.followUpType === 'MISSION_PLANNING_CONTINUATION' && priorPlan) {
+      generatedPlan = this.revisePlanForFollowUp(userRequest, priorPlan, { constraints, priorBudget });
+    } else {
+      // 2. Fresh generation via LLM (strictly bounded & validated against schedule rules)
+      try {
+        const systemPrompt = isRoadmap
+          ? this._buildRoadmapSystemPrompt(userRequest, requestedMonths || 6)
+          : this._buildEventSystemPrompt(userRequest, participantCount || 100, requestedDays || 2);
 
-    try {
-      const plan = await llmService.generate({
-        systemPrompt,
-        userPrompt,
-        jsonMode: true,
-        temperature: 0.1,
-      });
+        const userPrompt = `User Request: "${userRequest}"
+Mission Type: ${missionType}
+Research Advisory Context: ${researchContext ? String(researchContext).slice(0, 700) : 'None'}`;
 
-      const completedAt = new Date();
+        const candidate = await llmService.generate({
+          systemPrompt,
+          userPrompt,
+          jsonMode: true,
+          temperature: 0.1,
+        });
 
-      if (plan && plan.schedule && plan.schedule.length > 0) {
-        if (!plan.scale) plan.scale = {};
-        plan.scale.participants = this.extractParticipantCount(userRequest);
-        return {
-          agentName: this.name,
-          status: 'completed',
-          output: plan,
-          plan,
-          startedAt,
-          completedAt,
-        };
+        if (candidate && Array.isArray(candidate.schedule) && candidate.schedule.length > 0) {
+          const check = validateSchedule(candidate.schedule, { requestedDays, requestedMonths, missionType });
+          if (check.isValid) {
+            generatedPlan = candidate;
+            generatedPlan.scheduleValidation = check;
+          } else {
+            logger.warn(`[Planning Agent] LLM schedule failed validation (${check.chronologyIssues.concat(check.overlapDetails).join('; ')}). Falling back to verified deterministic schedule.`);
+          }
+        }
+      } catch (err) {
+        logger.warn('[Planning Agent] LLM generation notice, using deterministic validated planner:', err.message);
       }
-    } catch (err) {
-      logger.warn('[Planning Agent] LLM generation notice, using robust structured fallback:', err.message);
     }
 
-    // Deterministic fallback plan
-    const fallbackPlan = this.buildDeterministicPlan(userRequest);
-    const completedAt = new Date();
+    // 3. Deterministic Validated Fallback / Reconciliation
+    if (!generatedPlan) {
+      generatedPlan = isRoadmap
+        ? this.buildDeterministicRoadmap(userRequest, requestedMonths || 6, constraints)
+        : this.buildDeterministicEventPlan(userRequest, { participantCount, requestedDays, missionType });
+    }
 
+    // Ensure scale, validation metadata, and missing details are consistently attached
+    if (!generatedPlan.scale) generatedPlan.scale = {};
+    if (participantCount) generatedPlan.scale.participants = participantCount;
+    if (!generatedPlan.scale.duration) {
+      generatedPlan.scale.duration = constraints.durationLabel || (requestedMonths ? `${requestedMonths} Months` : `${requestedDays || 2} Days`);
+    }
+
+    const validation = validateSchedule(generatedPlan.schedule, {
+      requestedDays: isRoadmap ? null : (requestedDays || generatedPlan.schedule.length),
+      requestedMonths,
+      missionType,
+    });
+    generatedPlan.scheduleValidation = validation;
+    generatedPlan.missingInformation = Array.isArray(generatedPlan.missingInformation) && generatedPlan.missingInformation.length > 0
+      ? generatedPlan.missingInformation
+      : validation.missingInformation;
+
+    const completedAt = new Date();
     return {
       agentName: this.name,
       status: 'completed',
-      output: fallbackPlan,
-      plan: fallbackPlan,
+      missionType,
+      output: generatedPlan,
+      plan: generatedPlan,
       startedAt,
       completedAt,
     };
   }
 
-  extractParticipantCount(text) {
-    const match = text.match(/(\d+)\s*(?:participants?|students?|hackers?|attendees?|delegates?|people|members?)/i);
-    return match ? parseInt(match[1], 10) : 100;
+  _buildEventSystemPrompt(userRequest, participants, days) {
+    return `You are DOERA AI's Specialized Event & Operations Planning Agent.
+Prepare a complete, practical, strictly non-overlapping chronological schedule and operational framework for: "${userRequest}" (${participants} participants, ${days} days).
+Never claim a venue, mentor, or judge is confirmed—label TBD placeholders honestly.
+Output JSON ONLY:
+{
+  "missionTitle": "Descriptive operational title",
+  "objective": "Clear mission objective",
+  "scale": { "participants": ${participants}, "duration": "${days} Days", "targetAudience": "Target attendees" },
+  "phases": [
+    { "phase": "Pre-Event Preparation", "milestones": ["..."] },
+    { "phase": "Day 1–Day ${days} Live Execution", "milestones": ["..."] },
+    { "phase": "Post-Event Wind-down", "milestones": ["..."] }
+  ],
+  "schedule": [
+    {
+      "day": "Day 1",
+      "items": [
+        { "time": "08:30 AM - 09:15 AM", "activity": "Registration & Check-In", "owner": "Registration Desk" }
+      ]
+    }
+  ],
+  "resources": [{ "category": "Venue", "details": "Suggested venue requirements (unconfirmed)" }],
+  "volunteers": [{ "team": "Role Name", "headcount": 4, "responsibilities": "Scope (coordinators TBD)" }],
+  "risks": [{ "risk": "Hazard", "probability": "Medium", "impact": "High", "mitigation": "Action" }],
+  "missingInformation": ["Exact dates and confirmed venue hall", "Assigned volunteer lead & judge names"]
+}`;
   }
 
-  buildDeterministicPlan(text) {
-    const isHackathon = /hackathon|coding|competition/i.test(text);
-    const participants = this.extractParticipantCount(text);
+  _buildRoadmapSystemPrompt(userRequest, months) {
+    return `You are DOERA AI's Technical & Product Roadmap Planning Agent.
+Build a realistic, phased ${months}-month execution roadmap for: "${userRequest}".
+Do NOT include college hackathon meals or volunteer catering teams.
+Output JSON ONLY:
+{
+  "missionTitle": "Product / Strategic Roadmap Title",
+  "objective": "Clear deliverable objective",
+  "scale": { "duration": "${months} Months", "targetAudience": "Target users & delivery team" },
+  "phases": [
+    { "phase": "Phase 1: Discovery & Foundation (Months 1-2)", "milestones": ["..."] }
+  ],
+  "schedule": [
+    {
+      "day": "Month 1: Market Discovery & Architecture",
+      "items": [
+        { "time": "Weeks 1 - 2", "activity": "Customer interviews & problem spec", "owner": "Product Lead" }
+      ]
+    }
+  ],
+  "resources": [{ "category": "Engineering & AI Stack", "details": "Core stack requirements" }],
+  "volunteers": [{ "team": "Product & Engineering", "headcount": 2, "responsibilities": "Core architecture & shipping" }],
+  "risks": [{ "risk": "Key delivery or market risk", "probability": "Medium", "impact": "High", "mitigation": "Concrete mitigation" }],
+  "missingInformation": ["Team size and engineering budget", "Target launch market & compliance scope"]
+}`;
+  }
+
+  revisePlanForFollowUp(userRequest, priorPlan, { constraints, priorBudget }) {
+    const newBudget = constraints.budgetConstraint;
+    const oldBudget = priorBudget?.totalBudget || 50000;
+    const cloned = JSON.parse(JSON.stringify(priorPlan));
+    cloned.missionType = priorPlan.missionType || MISSION_TYPES.HACKATHON_OR_EVENT;
+
+    if (newBudget && newBudget < oldBudget) {
+      const reductionPct = Math.round(((oldBudget - newBudget) / oldBudget) * 100);
+      cloned.revisionNote = `Updated operational schedule to align with revised budget target of ₹${newBudget.toLocaleString()} (${reductionPct}% reduction from ₹${oldBudget.toLocaleString()}).`;
+
+      // Adjust meal & logistical cadence cleanly without breaking chronological continuity
+      if (Array.isArray(cloned.schedule)) {
+        cloned.schedule = cloned.schedule.map((dayBlock) => ({
+          ...dayBlock,
+          items: (dayBlock.items || []).map((item) => {
+            const act = String(item.activity || '');
+            if (/dinner/i.test(act)) {
+              return {
+                ...item,
+                activity: 'Light Evening Catering / Working Boxed Dinner (Budget-Optimized)',
+              };
+            }
+            if (/lunch/i.test(act)) {
+              return {
+                ...item,
+                activity: 'Institutional Dining Lunch Break (Subsidized Campus Menu)',
+              };
+            }
+            if (/kit distribution|badges/i.test(act)) {
+              return {
+                ...item,
+                activity: 'Registration, Digital Check-In & Standard Lanyard Tags',
+              };
+            }
+            return item;
+          }),
+        }));
+      }
+
+      if (Array.isArray(cloned.resources)) {
+        cloned.resources = cloned.resources.map((r) =>
+          /collateral|kits/i.test(r.category)
+            ? { ...r, details: 'Essential printed badges & digital certificates (swag trimmed for ₹' + newBudget.toLocaleString() + ' budget).' }
+            : r
+        );
+      }
+    } else if (newBudget) {
+      cloned.revisionNote = `Schedule reviewed and aligned to budget of ₹${newBudget.toLocaleString()}.`;
+    }
+
+    return cloned;
+  }
+
+  buildDeterministicEventPlan(text, { participantCount = 100, requestedDays = 2, missionType = MISSION_TYPES.HACKATHON_OR_EVENT } = {}) {
+    const isHackathon = /hackathon|coding|hack/i.test(text);
+    const pax = participantCount || 100;
+    const days = requestedDays || 2;
+
+    const schedule = [
+      {
+        day: 'Day 1',
+        items: [
+          { time: '08:30 AM - 09:15 AM', activity: 'Participant Registration, ID Verification & Check-In', owner: 'Registration Desk (Proposed Team)' },
+          { time: '09:15 AM - 09:45 AM', activity: 'Breakfast & Networking Mixer', owner: 'Hospitality Team' },
+          { time: '09:45 AM - 10:15 AM', activity: 'Opening Ceremony & Keynote Welcome', owner: 'Core Organizing Committee' },
+          { time: '10:15 AM - 10:45 AM', activity: 'Hackathon Rules, Code of Conduct & Judging Criteria Briefing', owner: 'Judging & Program Leads' },
+          { time: '10:45 AM - 11:30 AM', activity: 'Team Formation & Problem Statement Distribution', owner: 'Technical Committee' },
+          { time: '11:30 AM - 01:15 PM', activity: 'Hacking Sprint Session 1 — Architecture & Ideation', owner: 'Participants' },
+          { time: '01:15 PM - 02:15 PM', activity: 'Lunch Break', owner: 'Hospitality Team' },
+          { time: '02:15 PM - 05:00 PM', activity: 'Hacking Sprint Session 2 — Core Prototype Build', owner: 'Participants' },
+          { time: '05:00 PM - 06:30 PM', activity: 'Mentorship Checkpoint 1 & Tea/Coffee Break', owner: 'Industry Mentors (TBD)' },
+          { time: '06:30 PM - 08:30 PM', activity: 'Hacking Sprint Session 3 — API & UI Integration', owner: 'Participants' },
+          { time: '08:30 PM - 09:30 PM', activity: 'Dinner Break', owner: 'Hospitality Team' },
+          { time: '09:30 PM - 11:30 PM', activity: 'Overnight Coding Sprint & Mentorship Office Hours', owner: 'Technical Support Team' },
+        ],
+      },
+    ];
+
+    if (days >= 2) {
+      schedule.push({
+        day: 'Day 2',
+        items: [
+          { time: '07:30 AM - 08:30 AM', activity: 'Morning Breakfast & Refreshments', owner: 'Hospitality Team' },
+          { time: '08:30 AM - 11:00 AM', activity: 'Final Sprint, Bug Fixes & Demo Deck Preparation', owner: 'Participants & Mentors' },
+          { time: '11:00 AM - 11:30 AM', activity: 'Code Freeze & Final Project Submission Portal Lock', owner: 'Technical Committee' },
+          { time: '11:30 AM - 01:00 PM', activity: 'Preliminary Project Evaluations (Booth / Track Demos)', owner: 'Preliminary Jury' },
+          { time: '01:00 PM - 02:00 PM', activity: 'Lunch Break & Jury Score Tabulation', owner: 'Hospitality & Jury Ops' },
+          { time: '02:00 PM - 03:30 PM', activity: 'Top Finalist Stage Presentations & Live Q&A', owner: 'Finalist Teams & Grand Jury' },
+          { time: '03:30 PM - 04:00 PM', activity: 'Final Jury Deliberation & Winner Audit', owner: 'Judging Panel (TBD)' },
+          { time: '04:00 PM - 04:30 PM', activity: 'Winner Announcement & Prize Distribution', owner: 'College Leadership & Organizers' },
+          { time: '04:30 PM - 05:00 PM', activity: 'Closing Ceremony & Vote of Thanks', owner: 'Core Organizing Committee' },
+          { time: '05:00 PM - 05:45 PM', activity: 'Equipment Tear-Down, Cleanup & Campus Venue Handover', owner: 'Logistics & Venue Team' },
+        ],
+      });
+    }
+
     return {
-      missionTitle: isHackathon ? 'College Hackathon Operational Roadmap' : 'Project Execution Plan',
+      missionType,
+      missionTitle: isHackathon ? `College Hackathon Execution Plan (${pax} Participants, ${days} Days)` : 'Event Operational Execution Plan',
       objective: text,
       scale: {
-        participants,
-        duration: '2 Days',
-        targetAudience: 'College students & technical innovators',
+        participants: pax,
+        duration: `${days} ${days === 1 ? 'Day' : 'Days'}`,
+        targetAudience: 'College students, developers & student innovators',
       },
       phases: [
         {
-          phase: 'Phase 1: Pre-Event Preparation',
-          milestones: ['Venue confirmation', 'Registration portal setup', 'Mentor recruitment', 'Catering booking'],
-        },
-        {
-          phase: 'Phase 2: Live Execution',
-          milestones: ['Check-in & Kit distribution', 'Hacking sprint kickoff', 'Mid-way mentorship', 'Final project demos'],
-        },
-        {
-          phase: 'Phase 3: Post-Event',
-          milestones: ['Award announcements', 'Participation certificates', 'Feedback audit & sponsor report'],
-        },
-      ],
-      schedule: [
-        {
-          day: 'Day 1',
-          items: [
-            { time: '08:30 AM - 09:30 AM', activity: 'Registration & Kit Distribution', owner: 'Registration Team' },
-            { time: '09:30 AM - 10:15 AM', activity: 'Inaugural Keynote & Problem Statement Release', owner: 'Organizing Leads' },
-            { time: '10:15 AM', activity: 'Sprint Begins — Ideation & Architecture', owner: 'Participants' },
-            { time: '01:00 PM - 02:00 PM', activity: 'Lunch & Networking', owner: 'Hospitality Team' },
-            { time: '05:00 PM - 06:30 PM', activity: 'Mentorship Checkpoint 1', owner: 'Mentors & Judges' },
-            { time: '08:30 PM - 09:30 PM', activity: 'Dinner & Energy Refreshments', owner: 'Hospitality Team' },
+          phase: 'Pre-Event Preparation (2–4 Weeks Before)',
+          milestones: [
+            'Obtain institutional HOD/Principal approval and tentative auditorium reservation (currently unconfirmed)',
+            'Publish registration form, hackathon rules, problem themes, and judging rubric',
+            'Invite external industry mentors/judges and pitch in-kind tech sponsors',
+            'Finalize campus canteen / caterer quotations, power extension hardware, and Wi-Fi capacity check',
           ],
         },
         {
-          day: 'Day 2',
-          items: [
-            { time: '08:00 AM - 09:00 AM', activity: 'Breakfast & Morning Coffee', owner: 'Hospitality Team' },
-            { time: '11:30 AM', activity: 'Code Freeze & GitHub Submissions', owner: 'Technical Committee' },
-            { time: '12:00 PM - 02:00 PM', activity: 'Round 1 Project Demonstrations', owner: 'Judging Panel' },
-            { time: '03:00 PM - 04:30 PM', activity: 'Finalist Pitching (Auditorium)', owner: 'Top 10 Teams' },
-            { time: '04:30 PM - 05:30 PM', activity: 'Award Ceremony & Valedictory', owner: 'College Leadership & Guests' },
+          phase: `Live Event Execution (${days} Days)`,
+          milestones: [
+            'On-site registration check-in, team formation, and problem statement release',
+            'Structured hacking sprints interleaved with mentor checkpoints and meal cadence',
+            'Strict code freeze, project submission verification, two-round judging, and prize ceremony',
+          ],
+        },
+        {
+          phase: 'Post-Event Wind-Down & Audit',
+          milestones: [
+            'Venue inspection and audio/power equipment handover to campus maintenance',
+            'Distribute verified digital participation certificates and winner receipts',
+            'Reconcile actual invoices against budget and archive feedback survey metrics',
           ],
         },
       ],
+      schedule,
       resources: [
-        { category: 'Venue', details: 'Auditorium with seating for 100 participants and judging panel.' },
-        { category: 'Network', details: 'Dedicated high-speed Wi-Fi and power strips for all teams.' },
-        { category: 'Hardware', details: 'Projector, audio system, wireless mics, and backup power.' },
-        { category: 'Collateral', details: 'ID cards, lanyards, certificates, and event banners.' },
+        { category: 'Venue & Seating (Proposed)', details: `Main Auditorium / Innovation Hall seating ${pax}+ attendees plus judging breakout tables (booking not yet confirmed).` },
+        { category: 'Network & Power', details: `Dedicated campus Wi-Fi (~200 Mbps recommended), surge-protected extension boards for 25–35 team tables, and backup campus generator.` },
+        { category: 'A/V & Submission Tech', details: 'Dual wireless mics, HDMI/USB-C projector setup, timer display, and GitHub/submission portal tracking.' },
+        { category: 'Collateral & Kit Supplies', details: `${pax} participant badges/lanyards, evaluation scorecards, directional signage, and winner trophies/certificates.` },
       ],
       volunteers: [
-        { team: 'Registration & Logistics', headcount: 4, responsibilities: 'Badge distribution, check-in desk, hall logistics' },
-        { team: 'Technical & Wi-Fi Support', headcount: 4, responsibilities: 'Internet bandwidth, power strips, code freeze enforcement' },
-        { team: 'Food & Refreshments', headcount: 4, responsibilities: 'Meal distribution, tea/coffee counters, drinking water supply' },
-        { team: 'Mentor & Judge Liaison', headcount: 2, responsibilities: 'Judge greeting, rubric score compilation, timekeeping' },
-        { team: 'Media & Photography', headcount: 2, responsibilities: 'Social media updates, photography, stage coordination' },
+        { team: 'Registration & Check-In Desk', headcount: 4, responsibilities: 'ID verification, team check-in, badge/kit handover (lead TBD)' },
+        { team: 'Technical, Wi-Fi & Submission Support', headcount: 4, responsibilities: 'Power strips, campus IT coordination, repo submission freeze (lead TBD)' },
+        { team: 'Food & Hospitality Logistics', headcount: 4, responsibilities: 'Meal tray distribution, hydration counters, dietary tracking (lead TBD)' },
+        { team: 'Mentor & Jury Coordination', headcount: 3, responsibilities: 'Escorting judges, rubric sheet management, stage timekeeping (lead TBD)' },
+        { team: 'Stage, Media & Venue Handover', headcount: 3, responsibilities: 'Opening/closing stage A/V, event photography, post-event hall inspection (lead TBD)' },
       ],
       risks: [
-        { risk: 'Internet Connectivity Loss', probability: 'Medium', impact: 'High', mitigation: 'Keep backup 5G routers ready.' },
-        { risk: 'Power Load Overload', probability: 'Medium', impact: 'Critical', mitigation: 'Campus generator and multi-phase circuit routing.' },
-        { risk: 'Meal Shortages', probability: 'Low', impact: 'Medium', mitigation: 'Order 10% buffer count with catering service.' },
+        { risk: 'Campus Wi-Fi Saturation Under Concurrent Load', probability: 'Medium', impact: 'High', mitigation: 'Conduct 100-device load test 48h prior; stage 5G hotspots as failover.' },
+        { risk: 'Electrical Socket / Circuit Overload', probability: 'Medium', impact: 'Critical', mitigation: 'Distribute extension strips across separate circuit phases with electrician standby.' },
+        { risk: 'Overnight Security / Supervision Policy Restriction', probability: 'Medium', impact: 'High', mitigation: 'Secure explicit written faculty/wardens night-access clearance in Institutional Approval.' },
+        { risk: 'Commercial Catering Budget Overrun', probability: 'High', impact: 'High', mitigation: 'Lock subsidized campus dining/canteen menu quote upfront with 10% buffer.' },
+      ],
+      missingInformation: [
+        'Preferred event dates and campus exam/academic calendar clearance.',
+        'Confirmed campus venue / auditorium room allocation and overnight lab permission.',
+        'Named student coordinators, faculty advisor, and external judges/mentors.',
+        'Actual campus caterer & printing vendor quotes (current budget figures are indicative estimates).',
+      ],
+    };
+  }
+
+  buildDeterministicRoadmap(text, months = 6, constraints = {}) {
+    const cleanDuration = constraints.durationLabel || `${months} Months`;
+    const schedule = [
+      {
+        day: 'Month 1: Discovery, Validation & Technical Architecture',
+        items: [
+          { time: 'Weeks 1 - 2', activity: 'User discovery interviews, ICP definition, and core workflow specification', owner: 'Product Lead' },
+          { time: 'Weeks 3 - 4', activity: 'System architecture design, multi-tenant data schema, auth, and LLM provider abstraction', owner: 'Engineering Lead' },
+        ],
+      },
+      {
+        day: 'Month 2: Core MVP Engineering',
+        items: [
+          { time: 'Weeks 5 - 6', activity: 'Core AI orchestration API, prompt/guardrail pipeline, and primary dashboard UI', owner: 'Full-Stack Team' },
+          { time: 'Weeks 7 - 8', activity: 'End-to-end integration tests, error telemetry, and internal dogfooding', owner: 'Engineering & QA' },
+        ],
+      },
+      {
+        day: 'Month 3: Billing, Usage Quotas & Closed Alpha',
+        items: [
+          { time: 'Weeks 9 - 10', activity: 'Usage metering, rate limiting, subscription/entitlement gates, and onboarding flow', owner: 'Backend & Product' },
+          { time: 'Weeks 11 - 12', activity: 'Launch closed alpha with 10–20 design partners; triage top workflow friction points', owner: 'Founding Team' },
+        ],
+      },
+      {
+        day: 'Month 4: Reliability, Caching & Public Beta',
+        items: [
+          { time: 'Weeks 13 - 14', activity: 'Latency optimization, distributed caching, automated CI regression checks, and security audit', owner: 'Platform Engineering' },
+          { time: 'Weeks 15 - 16', activity: 'Open public beta launch, self-serve signup funnel, and documentation portal', owner: 'Growth & Product' },
+        ],
+      },
+    ];
+
+    if (months >= 5) {
+      schedule.push({
+        day: 'Month 5: Retention Loops & Ecosystem Integrations',
+        items: [
+          { time: 'Weeks 17 - 18', activity: 'Deliver top requested customer integrations, webhooks, and export workflows', owner: 'Product Engineering' },
+          { time: 'Weeks 19 - 20', activity: 'Evaluate activation, day-30 retention, and per-user inference unit economics', owner: 'Product & Analytics' },
+        ],
+      });
+    }
+    if (months >= 6) {
+      schedule.push({
+        day: 'Month 6: General Availability (GA) & Commercial Scale',
+        items: [
+          { time: 'Weeks 21 - 22', activity: 'Production load testing, SLA monitoring, and enterprise RBAC readiness', owner: 'Infrastructure Team' },
+          { time: 'Weeks 23 - 24', activity: 'General Availability launch campaign, customer case studies, and Q3 roadmap planning', owner: 'Leadership & GTM' },
+        ],
+      });
+    }
+
+    return {
+      missionType: MISSION_TYPES.PROJECT_ROADMAP,
+      missionTitle: `${cleanDuration} Product Execution Roadmap`,
+      objective: text,
+      scale: {
+        duration: cleanDuration,
+        targetAudience: 'Product, engineering & go-to-market teams',
+      },
+      phases: [
+        { phase: 'Phase 1: Validation & Architecture (Months 1–2)', milestones: ['Validated problem spec', 'Multi-tenant architecture', 'Working core MVP'] },
+        { phase: 'Phase 2: Alpha, Monetization & Hardening (Months 3–4)', milestones: ['Usage metering & billing', 'Closed alpha feedback loop', 'Security & performance hardening'] },
+        { phase: `Phase 3: Growth & GA Launch (Months 5–${months})`, milestones: ['Key customer integrations', 'Verified unit economics', 'Production GA rollout'] },
+      ],
+      schedule,
+      resources: [
+        { category: 'Engineering & Product Roles (Proposed)', details: 'Product Manager / Founder, Full-Stack & AI Engineer(s), Design/QA support (exact team headcount TBD).' },
+        { category: 'Cloud & AI Infrastructure', details: 'Managed database, Redis cache/rate-limiting layer, CI/CD observability, and fallback-resilient LLM gateway.' },
+      ],
+      volunteers: [
+        { team: 'Product & Customer Discovery', headcount: 1, responsibilities: 'User interviews, prioritization, beta partner feedback' },
+        { team: 'AI & Backend Systems', headcount: 2, responsibilities: 'Core APIs, LLM reliability, security & metering' },
+        { team: 'Frontend & UX', headcount: 1, responsibilities: 'Responsive workspace, onboarding, analytics UI' },
+      ],
+      risks: [
+        { risk: 'LLM Inference Costs Exceeding Tier Pricing', probability: 'Medium', impact: 'High', mitigation: 'Enforce per-user quotas, response caching, and fast model tier routing.' },
+        { risk: 'Scope Creep Delaying Beta Launch', probability: 'High', impact: 'Medium', mitigation: 'Lock MVP feature set by Week 4 and defer non-critical integrations to Month 5.' },
+        { risk: 'Low Alpha-to-Paid Conversion', probability: 'Medium', impact: 'High', mitigation: 'Instrument activation funnels in Month 3 and co-build with design partners.' },
+      ],
+      missingInformation: [
+        'Engineering team size, budget ceiling, and target SaaS vertical/niche.',
+        'Target pricing model, cloud vendor preferences, and compliance constraints (SOC2/GDPR).',
       ],
     };
   }

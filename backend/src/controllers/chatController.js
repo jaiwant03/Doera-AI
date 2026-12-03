@@ -15,6 +15,7 @@ import universalIntentService, { CATEGORIES } from '../services/universalIntentS
 import locationService from '../services/locationService.js';
 import extractAndRegisterDeliverables from '../services/deliverableExtractor.js';
 import conversationContextEngine from '../services/conversationContextEngine.js';
+import { createIsolatedMissionContext } from '../services/missionContextService.js';
 import fileStorageService from '../services/fileStorageService.js';
 import heavyTaskLimiter from '../utils/concurrencyLimiter.js';
 import { logger } from '../utils/logger.js';
@@ -376,6 +377,22 @@ export const streamMessage = async (req, res) => {
         if (!intent.requiredAgents.includes('LocalService')) intent.requiredAgents.push('LocalService');
         if (!intent.requiredAgents.includes('Verification')) intent.requiredAgents.push('Verification');
       }
+      if (contextPayload.followUpType === 'MISSION_PLANNING_CONTINUATION') {
+        const lowerMsg = message.toLowerCase();
+        const revAgents = [];
+        if (/\b(schedule|timeline|itinerary|agenda|roadmap|day|session|phase|adjust|update)\b/i.test(lowerMsg) || contextPayload.lastPlan) {
+          revAgents.push('Planning');
+        }
+        if (/\b(budget|cost|reduce|increase|cut|trim|rs|inr|₹|allocation|fund)\b/i.test(lowerMsg) || contextPayload.lastBudget) {
+          revAgents.push('Budget');
+        }
+        if (/\b(email|letter|draft|announcement|sponsor|hod|principal)\b/i.test(lowerMsg)) {
+          revAgents.push('Communication');
+        }
+        if (revAgents.length === 0) revAgents.push('Planning');
+        revAgents.push('Verification');
+        intent.requiredAgents = Array.from(new Set(revAgents));
+      }
     }
 
     logger.info(
@@ -405,6 +422,17 @@ export const streamMessage = async (req, res) => {
     if (intent.isActionTask) {
       const missionId = `MSN-${Date.now().toString(36).toUpperCase()}-${uuidv4().substring(0, 6).toUpperCase()}`;
       const taskId = missionId;
+      const isolatedCtx = createIsolatedMissionContext({
+        missionId,
+        userId,
+        conversationId: conversation._id,
+        userRequest: message,
+        intent,
+        selectedAgents: intent.requiredAgents || ['Planner', 'Research', 'Verification'],
+        contextPayload,
+        attachments: effectiveAttachments,
+      });
+
       const task = await Task.create({
         taskId,
         missionId,
@@ -413,12 +441,19 @@ export const streamMessage = async (req, res) => {
         userRequest: message,
         title: intent.primaryObjective?.slice(0, 70) || message.slice(0, 60),
         category: intent.primaryCategory,
+        taskType: isolatedCtx.missionType,
+        missionContextMeta: {
+          missionId,
+          missionType: isolatedCtx.missionType,
+          parentMissionId: isolatedCtx.parentMissionId,
+          isolatedAt: new Date(),
+        },
         status: 'EXECUTING',
         currentAgent: 'Orchestrator',
-        currentAction: `Coordinating specialized agents for ${intent.primaryCategory.toLowerCase().replace('_', ' ')}...`,
+        currentAction: `Coordinating isolated mission (${isolatedCtx.missionType.toLowerCase().replace(/_/g, ' ')})...`,
         intentAnalysis: intent,
         userLocation: userLocation || null,
-        assignedAgents: intent.requiredAgents || ['Planner', 'Research', 'Verification'],
+        assignedAgents: isolatedCtx.selectedAgents,
       });
 
       // Run execution through LangGraph dynamic agent workflow
@@ -426,14 +461,19 @@ export const streamMessage = async (req, res) => {
       try {
         const initialState = {
           taskId,
+          missionId,
           taskDocId: task._id,
           userId,
           userRequest: message,
           userLocation: userLocation || null,
           category: intent.primaryCategory,
+          missionType: isolatedCtx.missionType,
+          constraints: isolatedCtx.constraints,
+          requiredAgents: isolatedCtx.selectedAgents,
+          intentAnalysis: intent,
           status: 'EXECUTING',
           currentAgent: 'Orchestrator',
-          currentAction: 'Executing multi-agent coordination with verified discovery...',
+          currentAction: 'Executing isolated multi-agent mission workflow...',
           steps: [],
           externalContacts: [],
           attachments: effectiveAttachments,
@@ -444,11 +484,12 @@ export const streamMessage = async (req, res) => {
           followUpType: contextPayload.followUpType,
           lastChartConfig: contextPayload.lastChartConfig,
           lastCalculation: contextPayload.lastCalculation,
-          lastDocumentAnalysis: contextPayload.lastDocumentAnalysis,
+          lastDocumentAnalysis: isolatedCtx.priorDocumentAnalysis,
           lastVisionAnalysis: contextPayload.lastVisionAnalysis,
-          lastPlan: contextPayload.lastPlan,
-          lastDraft: contextPayload.lastDraft,
-          lastResearchResults: contextPayload.lastResearchResults,
+          lastPlan: isolatedCtx.priorPlan,
+          lastBudget: isolatedCtx.priorBudget,
+          lastDraft: isolatedCtx.priorDraft,
+          lastResearchResults: isolatedCtx.priorLocalResults,
           activeArtifacts: contextPayload.activeArtifacts,
           isApproved: false, // Enforce human approval gate before external outreach
           onEvent: async (evt) => {
@@ -479,14 +520,31 @@ export const streamMessage = async (req, res) => {
 
       if (resultState) {
         task.status = resultState.status || 'PARTIALLY_COMPLETED';
+        task.assignedAgents = resultState.requiredAgents || task.assignedAgents;
         task.steps = resultState.steps || task.steps;
+        task.subtasks = (Array.isArray(resultState.subtasks) && resultState.subtasks.length > 0)
+          ? resultState.subtasks
+          : (resultState.steps || []).map((s) => ({
+              id: s.id,
+              title: s.name || s.action || s.agent,
+              agent: s.agent,
+              status: s.status || 'completed',
+              details: s.details || null,
+              startedAt: s.timestamp,
+              completedAt: s.timestamp,
+            }));
         task.outcome = resultState.outcome || task.outcome;
+        task.planningData = resultState.planningData || null;
+        task.budgetData = resultState.budgetData || null;
+        task.communicationDrafts = resultState.communicationDrafts || [];
         task.bookingDetails = resultState.bookingDetails || task.bookingDetails;
         task.externalContacts = resultState.externalContacts || task.externalContacts;
         task.pendingApproval = resultState.pendingApproval || task.pendingApproval;
         task.discoveredData = resultState.discoveredData || task.discoveredData;
         task.comparisonMatrix = resultState.comparisonMatrix || task.comparisonMatrix;
         task.verificationReport = resultState.outcome?.verificationDimensions || [];
+        task.verificationResults = resultState.qualityAudit || resultState.outcome?.qualityAudit || null;
+        task.missingInformation = resultState.outcome?.missingInformation || resultState.qualityAudit?.missingInformation || [];
         task.chartConfig = resultState.chartConfig || resultState.discoveredData?.dataAnalysis?.chartConfig || task.chartConfig || null;
         task.currentAgent = resultState.currentAgent || 'Orchestrator';
         task.currentAction = resultState.currentAction || 'Execution synthesized with verified evidence.';
@@ -541,8 +599,10 @@ export const streamMessage = async (req, res) => {
         status: 'complete',
       });
 
+      const isLocalTask = task.category === 'LOCAL_RESEARCH' || task.category === 'LOCATION_DISCOVERY';
       await conversationContextEngine.updateConversationContext({
         conversationId: conversation._id,
+        missionId: task.missionId,
         category: task.category,
         taskDoc: task,
         chartConfig,
@@ -557,9 +617,10 @@ export const streamMessage = async (req, res) => {
           formattedAnswer: resultState?.discoveredData?.visionFormattedAnswer || task.discoveredData?.visionFormattedAnswer || resultState?.directAnswer || null,
           intentType: resultState?.discoveredData?.visionIntentType || task.discoveredData?.visionIntentType || null,
         } : null,
-        plan: resultState?.plan || task.discoveredData?.planning || null,
-        draft: resultState?.emailDraft || resultState?.draft || null,
-        researchResults: resultState?.discoveredData?.localService || resultState?.externalContacts || null,
+        plan: task.planningData || resultState?.planningData || task.discoveredData?.planning || null,
+        budget: task.budgetData || resultState?.budgetData || task.discoveredData?.budget || null,
+        draft: (task.communicationDrafts && task.communicationDrafts[0]) || resultState?.emailDraft || resultState?.draft || null,
+        researchResults: isLocalTask ? (resultState?.discoveredData?.localService || resultState?.externalContacts || null) : undefined,
         locationData,
         artifacts: resultState?.activeArtifacts || [],
         userMessage: message,
@@ -971,6 +1032,22 @@ export const sendMessage = async (req, res, next) => {
         if (!intent.requiredAgents.includes('LocalService')) intent.requiredAgents.push('LocalService');
         if (!intent.requiredAgents.includes('Verification')) intent.requiredAgents.push('Verification');
       }
+      if (contextPayload.followUpType === 'MISSION_PLANNING_CONTINUATION') {
+        const lowerMsg = message.toLowerCase();
+        const revAgents = [];
+        if (/\b(schedule|timeline|itinerary|agenda|roadmap|day|session|phase|adjust|update)\b/i.test(lowerMsg) || contextPayload.lastPlan) {
+          revAgents.push('Planning');
+        }
+        if (/\b(budget|cost|reduce|increase|cut|trim|rs|inr|₹|allocation|fund)\b/i.test(lowerMsg) || contextPayload.lastBudget) {
+          revAgents.push('Budget');
+        }
+        if (/\b(email|letter|draft|announcement|sponsor|hod|principal)\b/i.test(lowerMsg)) {
+          revAgents.push('Communication');
+        }
+        if (revAgents.length === 0) revAgents.push('Planning');
+        revAgents.push('Verification');
+        intent.requiredAgents = Array.from(new Set(revAgents));
+      }
     }
 
     logger.info(
@@ -1011,6 +1088,17 @@ export const sendMessage = async (req, res, next) => {
     if (intent.isActionTask) {
       const missionId = `MSN-${Date.now().toString(36).toUpperCase()}-${uuidv4().substring(0, 6).toUpperCase()}`;
       const taskId = missionId;
+      const isolatedCtx = createIsolatedMissionContext({
+        missionId,
+        userId,
+        conversationId: conversation._id,
+        userRequest: message,
+        intent,
+        selectedAgents: intent.requiredAgents || ['Planner', 'Research', 'Verification'],
+        contextPayload,
+        attachments: effectiveAttachments,
+      });
+
       task = await Task.create({
         taskId,
         missionId,
@@ -1019,12 +1107,19 @@ export const sendMessage = async (req, res, next) => {
         userRequest: message,
         title: intent.primaryObjective?.slice(0, 70) || message.slice(0, 60),
         category: intent.primaryCategory,
+        taskType: isolatedCtx.missionType,
+        missionContextMeta: {
+          missionId,
+          missionType: isolatedCtx.missionType,
+          parentMissionId: isolatedCtx.parentMissionId,
+          isolatedAt: new Date(),
+        },
         status: 'EXECUTING',
         currentAgent: 'Orchestrator',
-        currentAction: `Coordinating specialized agents for ${intent.primaryCategory.toLowerCase().replace('_', ' ')}...`,
+        currentAction: `Coordinating isolated mission (${isolatedCtx.missionType.toLowerCase().replace(/_/g, ' ')})...`,
         intentAnalysis: intent,
         userLocation: userLocation || null,
-        assignedAgents: intent.requiredAgents || ['Planner', 'Research', 'Verification'],
+        assignedAgents: isolatedCtx.selectedAgents,
       });
 
       // Run execution through LangGraph dynamic agent workflow
@@ -1032,14 +1127,19 @@ export const sendMessage = async (req, res, next) => {
       try {
         const initialState = {
           taskId,
+          missionId,
           taskDocId: task._id,
           userId,
           userRequest: message,
           userLocation: userLocation || null,
           category: intent.primaryCategory,
+          missionType: isolatedCtx.missionType,
+          constraints: isolatedCtx.constraints,
+          requiredAgents: isolatedCtx.selectedAgents,
+          intentAnalysis: intent,
           status: 'EXECUTING',
           currentAgent: 'Orchestrator',
-          currentAction: 'Executing multi-agent coordination with verified discovery...',
+          currentAction: 'Executing isolated multi-agent mission workflow...',
           steps: [],
           externalContacts: [],
           attachments: effectiveAttachments,
@@ -1050,11 +1150,12 @@ export const sendMessage = async (req, res, next) => {
           followUpType: contextPayload.followUpType,
           lastChartConfig: contextPayload.lastChartConfig,
           lastCalculation: contextPayload.lastCalculation,
-          lastDocumentAnalysis: contextPayload.lastDocumentAnalysis,
+          lastDocumentAnalysis: isolatedCtx.priorDocumentAnalysis,
           lastVisionAnalysis: contextPayload.lastVisionAnalysis,
-          lastPlan: contextPayload.lastPlan,
-          lastDraft: contextPayload.lastDraft,
-          lastResearchResults: contextPayload.lastResearchResults,
+          lastPlan: isolatedCtx.priorPlan,
+          lastBudget: isolatedCtx.priorBudget,
+          lastDraft: isolatedCtx.priorDraft,
+          lastResearchResults: isolatedCtx.priorLocalResults,
           activeArtifacts: contextPayload.activeArtifacts,
           isApproved: false, // Enforce human approval gate before external outreach
           onEvent: async (evt) => {
@@ -1085,14 +1186,31 @@ export const sendMessage = async (req, res, next) => {
 
       if (resultState) {
         task.status = resultState.status || 'PARTIALLY_COMPLETED';
+        task.assignedAgents = resultState.requiredAgents || task.assignedAgents;
         task.steps = resultState.steps || task.steps;
+        task.subtasks = (Array.isArray(resultState.subtasks) && resultState.subtasks.length > 0)
+          ? resultState.subtasks
+          : (resultState.steps || []).map((s) => ({
+              id: s.id,
+              title: s.name || s.action || s.agent,
+              agent: s.agent,
+              status: s.status || 'completed',
+              details: s.details || null,
+              startedAt: s.timestamp,
+              completedAt: s.timestamp,
+            }));
         task.outcome = resultState.outcome || task.outcome;
+        task.planningData = resultState.planningData || null;
+        task.budgetData = resultState.budgetData || null;
+        task.communicationDrafts = resultState.communicationDrafts || [];
         task.bookingDetails = resultState.bookingDetails || task.bookingDetails;
         task.externalContacts = resultState.externalContacts || task.externalContacts;
         task.pendingApproval = resultState.pendingApproval || task.pendingApproval;
         task.discoveredData = resultState.discoveredData || task.discoveredData;
         task.comparisonMatrix = resultState.comparisonMatrix || task.comparisonMatrix;
         task.verificationReport = resultState.outcome?.verificationDimensions || [];
+        task.verificationResults = resultState.qualityAudit || resultState.outcome?.qualityAudit || null;
+        task.missingInformation = resultState.outcome?.missingInformation || resultState.qualityAudit?.missingInformation || [];
         task.chartConfig = resultState.chartConfig || resultState.discoveredData?.dataAnalysis?.chartConfig || task.chartConfig || null;
         task.currentAgent = resultState.currentAgent || 'Orchestrator';
         task.currentAction = resultState.currentAction || 'Execution synthesized with verified evidence.';
@@ -1147,8 +1265,10 @@ export const sendMessage = async (req, res, next) => {
         status: 'complete',
       });
 
+      const isLocalTask = task.category === 'LOCAL_RESEARCH' || task.category === 'LOCATION_DISCOVERY';
       await conversationContextEngine.updateConversationContext({
         conversationId: conversation._id,
+        missionId: task.missionId,
         category: task.category,
         taskDoc: task,
         chartConfig,
@@ -1163,9 +1283,10 @@ export const sendMessage = async (req, res, next) => {
           formattedAnswer: resultState?.discoveredData?.visionFormattedAnswer || task.discoveredData?.visionFormattedAnswer || resultState?.directAnswer || null,
           intentType: resultState?.discoveredData?.visionIntentType || task.discoveredData?.visionIntentType || null,
         } : null,
-        plan: resultState?.plan || task.discoveredData?.planning || null,
-        draft: resultState?.emailDraft || resultState?.draft || null,
-        researchResults: resultState?.discoveredData?.localService || resultState?.externalContacts || null,
+        plan: task.planningData || resultState?.planningData || task.discoveredData?.planning || null,
+        budget: task.budgetData || resultState?.budgetData || task.discoveredData?.budget || null,
+        draft: (task.communicationDrafts && task.communicationDrafts[0]) || resultState?.emailDraft || resultState?.draft || null,
+        researchResults: isLocalTask ? (resultState?.discoveredData?.localService || resultState?.externalContacts || null) : undefined,
         locationData,
         artifacts: resultState?.activeArtifacts || [],
         userMessage: message,

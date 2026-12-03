@@ -1,5 +1,159 @@
 import llmService from '../services/llmService.js';
 import { logger } from '../utils/logger.js';
+import { extractMissionConstraints, MISSION_TYPES } from '../services/missionContextService.js';
+
+/**
+ * Deterministic Financial Reconciliation & Verification Engine.
+ * Strictly validates:
+ * - Item Total = Unit Cost × Quantity (zero unverified line items)
+ * - Total Cost = Sum(Item Totals)
+ * - Percentages sum to ~100% (99.5%..100.5%)
+ * - Total <= Budget Constraint
+ * - Exact Cost per Participant
+ * - Distinguishes mathematical correctness from real-world market price verification
+ */
+export function validateAndReconcileBudget(rawBudget = {}, { totalBudget, participantCount = null } = {}) {
+  const rawItems = Array.isArray(rawBudget.lineItems) ? rawBudget.lineItems : [];
+  const discrepancies = [];
+  const assumptionWarnings = [];
+
+  if (rawItems.length === 0) {
+    return {
+      totalBudget: totalBudget || 0,
+      currency: rawBudget.currency || 'INR',
+      participantCount,
+      calculatedTotal: 0,
+      budgetConstraint: totalBudget || 0,
+      variance: totalBudget || 0,
+      costPerParticipant: null,
+      lineItems: [],
+      mathVerified: false,
+      marketPricesVerified: false,
+      marketVerificationStatus: 'ESTIMATE_ONLY',
+      budgetValidation: {
+        itemArithmeticValid: false,
+        totalArithmeticValid: false,
+        withinBudgetLimit: false,
+        percentageSum: 0,
+        percentageValid: false,
+        perParticipantCostValid: false,
+        marketPricesVerified: false,
+        discrepancies: ['No itemized line items provided.'],
+        assumptionWarnings: ['No financial breakdown present to audit.'],
+      },
+    };
+  }
+
+  // 1. Validate & reconcile each row strictly: amount === unitCost * quantity
+  const reconciledItems = rawItems.map((item) => {
+    const qty = Math.max(1, Number(item.quantity) || 1);
+    let unitCost = Number(item.unitCost);
+    const rawAmount = Number(item.amount);
+
+    if ((Number.isNaN(unitCost) || unitCost <= 0) && !Number.isNaN(rawAmount) && rawAmount > 0) {
+      unitCost = Math.round((rawAmount / qty) * 100) / 100;
+    }
+    if (Number.isNaN(unitCost) || unitCost < 0) unitCost = 0;
+
+    const computedAmount = Math.round(unitCost * qty * 100) / 100;
+    if (!Number.isNaN(rawAmount) && Math.abs(rawAmount - computedAmount) > 1) {
+      discrepancies.push(
+        `Reconciled "${item.category || item.item}": Unit Cost (${unitCost}) × Qty (${qty}) = ${computedAmount} (corrected from ${rawAmount}).`
+      );
+    }
+
+    return {
+      category: item.category || 'Operations',
+      item: item.item || item.category || 'Estimated expense',
+      unitCost,
+      quantity: qty,
+      amount: computedAmount,
+      pricingBasis: 'ESTIMATE',
+      isEstimate: true,
+    };
+  });
+
+  // 2. Sum all reconciled item totals
+  const calculatedTotal = Math.round(reconciledItems.reduce((sum, li) => sum + li.amount, 0) * 100) / 100;
+  const effectiveLimit = totalBudget || calculatedTotal;
+  const withinBudgetLimit = calculatedTotal <= effectiveLimit;
+  if (!withinBudgetLimit) {
+    discrepancies.push(
+      `Calculated total (₹${calculatedTotal.toLocaleString()}) exceeds stated budget constraint (₹${effectiveLimit.toLocaleString()}) by ₹${(calculatedTotal - effectiveLimit).toLocaleString()}.`
+    );
+  }
+
+  // 3. Calculate exact percentages & ensure rounding sums close to 100%
+  const withShares = reconciledItems.map((li) => ({
+    ...li,
+    sharePercentage: calculatedTotal > 0 ? Number(((li.amount / calculatedTotal) * 100).toFixed(1)) : 0,
+  }));
+  const percentageSum = Number(withShares.reduce((acc, li) => acc + li.sharePercentage, 0).toFixed(1));
+  const percentageValid = Math.abs(percentageSum - 100) <= 0.5;
+
+  // 4. Per-participant cost calculation & realism audit
+  const effectivePax = participantCount && participantCount > 0 ? Number(participantCount) : null;
+  const costPerParticipant = effectivePax ? Number((calculatedTotal / effectivePax).toFixed(2)) : null;
+
+  // 5. Realistic pricing assumption checks (transparent disclosure)
+  assumptionWarnings.push(
+    'All line-item costs are indicative planning estimates, not confirmed vendor or caterer quotes.'
+  );
+  const foodItem = withShares.find((li) => /food|cater|meal|refreshment|lunch|dinner/i.test(`${li.category} ${li.item}`));
+  if (foodItem && effectivePax) {
+    const foodPerPerson = foodItem.amount / effectivePax;
+    if (foodPerPerson < 250) {
+      assumptionWarnings.push(
+        `Food allocation (~₹${Math.round(foodPerPerson)}/person) assumes subsidized campus canteen or institutional meal pricing; commercial external catering will exceed this estimate.`
+      );
+    }
+  }
+  const contingencyItem = withShares.find((li) => /contingency|buffer|reserve/i.test(`${li.category} ${li.item}`));
+  if (!contingencyItem || (calculatedTotal > 0 && (contingencyItem.amount / calculatedTotal) < 0.05)) {
+    assumptionWarnings.push('Emergency contingency reserve is below 5% of total budget.');
+  }
+
+  const allItemsExact = withShares.every((li) => Math.abs((li.unitCost * li.quantity) - li.amount) < 0.05);
+  const totalMatchesSum = Math.abs(withShares.reduce((s, li) => s + li.amount, 0) - calculatedTotal) < 0.05;
+  const mathVerified = allItemsExact && totalMatchesSum && withinBudgetLimit && percentageValid;
+
+  return {
+    ...rawBudget,
+    totalBudget: effectiveLimit,
+    currency: rawBudget.currency || 'INR',
+    participantCount: effectivePax,
+    costPerParticipant,
+    lineItems: withShares,
+    calculatedTotal,
+    budgetConstraint: effectiveLimit,
+    variance: Math.round((effectiveLimit - calculatedTotal) * 100) / 100,
+    percentageSum,
+    mathVerified,
+    marketPricesVerified: false,
+    marketVerificationStatus: 'ESTIMATE_ONLY',
+    financialObservations: Array.isArray(rawBudget.financialObservations) && rawBudget.financialObservations.length > 0
+      ? rawBudget.financialObservations
+      : [
+          `Verified arithmetic total of ₹${calculatedTotal.toLocaleString()} across ${withShares.length} line items (percentage sum: ${percentageSum}%).`,
+          effectivePax
+            ? `Calculated per-participant unit cost: ₹${costPerParticipant.toLocaleString()} per attendee.`
+            : 'Participant count was not explicitly fixed; per-person cost requires attendee confirmation.',
+        ],
+    assumptionWarnings,
+    discrepancies,
+    budgetValidation: {
+      itemArithmeticValid: allItemsExact,
+      totalArithmeticValid: totalMatchesSum,
+      withinBudgetLimit,
+      percentageSum,
+      percentageValid,
+      perParticipantCostValid: effectivePax ? costPerParticipant !== null : true,
+      marketPricesVerified: false,
+      discrepancies,
+      assumptionWarnings,
+    },
+  };
+}
 
 class BudgetAgent {
   constructor() {
@@ -7,225 +161,229 @@ class BudgetAgent {
   }
 
   /**
-   * Calculates itemized budgets, verifies mathematical totals against constraints,
-   * checks per-participant unit economics, and provides financial risk audits.
+   * Calculates mathematically exact budgets tailored to the current mission,
+   * supporting hackathon, workshop, budget-only, and follow-up revisions.
    */
   async calculateBudget(taskContext, upstreamData = {}) {
     const startedAt = new Date();
     const userRequest = taskContext.userRequest || '';
-    logger.info(`[Budget Agent] Formulating financial model and budget breakdown for: "${userRequest}"`);
+    const missionType = taskContext.missionType || MISSION_TYPES.HACKATHON_OR_EVENT;
+    logger.info(`[Budget Agent] Formulating & validating budget for: "${userRequest}"`);
 
-    const planningContext = upstreamData.planning || taskContext.discoveredData?.planning || null;
+    const planningContext = upstreamData.planning || taskContext.planning || null;
+    const priorBudget = taskContext.priorBudget || null;
+    const constraints = taskContext.constraints || extractMissionConstraints(userRequest);
 
-    // 1. Extract financial constraints from user prompt or defaults
-    const budgetConstraint = this.extractBudgetConstraint(userRequest);
-    const participantCount = this.extractParticipantCount(userRequest, planningContext);
-    const totalBudget = budgetConstraint || 50000; // Default ₹50,000 as per user example
+    const totalBudget =
+      constraints.budgetConstraint ||
+      priorBudget?.totalBudget ||
+      50000;
+    const participantCount =
+      constraints.participantCount ||
+      planningContext?.scale?.participants ||
+      priorBudget?.participantCount ||
+      (/hackathon|workshop|conference|seminar/i.test(userRequest) ? 100 : null);
 
-    // 2. Structured deterministic line item budgeting
-    const systemPrompt = `You are DOERA AI's Specialized Budget & Financial Agent.
-Your responsibility:
-1. Formulate a realistic, mathematically balanced itemized budget allocation within the strict limit of ₹${totalBudget.toLocaleString()} for ${participantCount} participants.
-2. Break expenses into realistic categories:
-   - Food & Refreshments (Meals, snacks, tea/coffee)
-   - Prizes & Awards (Winner, Runner-up, Trophies)
-   - Logistics, Kits & Printing (Badges, lanyards, certificates, banners)
-   - Audio/Visual & Tech Infrastructure (Cables, power strips, cloud credits)
-   - Emergency Contingency Buffer (at least 5% of total budget)
-3. Ensure the mathematical sum of all categories EXACTLY equals or is within ₹${totalBudget}.
-4. Provide unit cost economics (cost per participant).
-5. Identify financial constraints and cost-saving recommendations.
+    let candidateBudget = null;
+
+    try {
+      const systemPrompt = `You are DOERA AI's Financial & Budget Validation Agent.
+Design a realistic itemized budget for: "${userRequest}"
+Strict budget ceiling: ₹${totalBudget.toLocaleString()}
+${participantCount ? `Participants: ${participantCount}` : 'Scale: General / unspecified participants'}
+${priorBudget ? `Prior budget context to adapt cleanly: ₹${priorBudget.totalBudget}` : ''}
+
+CRITICAL ARITHMETIC RULES:
+1. For EVERY line item: amount MUST strictly equal unitCost * quantity.
+2. The SUM of all lineItem.amount values MUST be <= ${totalBudget}.
+3. Label estimates accurately — do NOT pretend vendor quotes are confirmed.
+4. Tailor categories specifically to this request (e.g. workshop vs 2-day hackathon vs SaaS).
 
 Output JSON ONLY:
 {
   "totalBudget": ${totalBudget},
-  "currency": "INR",
-  "participantCount": ${participantCount},
-  "costPerParticipant": ${Math.round(totalBudget / Math.max(participantCount, 1))},
+  "currency": "${constraints.currency || 'INR'}",
   "lineItems": [
-    {
-      "category": "Food & Catering",
-      "item": "2 Lunches, 1 Dinner, 2 Breakfasts & Refreshments (Institutional Rate)",
-      "unitCost": 220,
-      "quantity": 100,
-      "amount": 22000,
-      "sharePercentage": 44
-    },
-    {
-      "category": "Prizes & Recognition",
-      "item": "Winner (₹10,000) + Runner-Up (₹5,000) + Trophies (₹2,000)",
-      "unitCost": 17000,
-      "quantity": 1,
-      "amount": 17000,
-      "sharePercentage": 34
-    },
-    {
-      "category": "Collateral & Kits",
-      "item": "Lanyards, Printed ID Badges, Stickers & Certificates",
-      "unitCost": 45,
-      "quantity": 100,
-      "amount": 4500,
-      "sharePercentage": 9
-    },
-    {
-      "category": "Operations & Tech",
-      "item": "Heavy-duty power strips, HDMI cables & presentation supplies",
-      "unitCost": 3500,
-      "quantity": 1,
-      "amount": 3500,
-      "sharePercentage": 7
-    },
-    {
-      "category": "Contingency Buffer",
-      "item": "Emergency reserve for unforeseen expenses",
-      "unitCost": 3000,
-      "quantity": 1,
-      "amount": 3000,
-      "sharePercentage": 6
-    }
+    { "category": "Category", "item": "Specific specification (Estimate)", "unitCost": 100, "quantity": ${participantCount || 1}, "amount": ${100 * (participantCount || 1)} }
   ],
-  "financialObservations": [
-    "Allocating ₹22,000 (44%) to food requires leveraging campus institutional dining rates rather than external commercial caterers.",
-    "Prize pool of ₹15,000 cash + ₹2,000 trophies is competitive for a college-level event while fitting budget boundaries.",
-    "Contingency reserve of ₹3,000 (6%) protects against minor last-minute logistics expenses."
-  ],
-  "costSavingSuggestions": [
-    "Partner with tech sponsors for free cloud credits / API access to zero-out software costs.",
-    "Seek college student council endorsement for free auditorium and campus audio system usage."
-  ]
+  "financialObservations": ["Observation 1"],
+  "costSavingSuggestions": ["Suggestion 1"]
 }`;
 
-    const prevPlan = taskContext.lastPlan || planningContext;
-    const historySnippet = taskContext.historyContext || '';
-
-    let budgetData = null;
-    try {
-      budgetData = await llmService.generate({
+      const parsed = await llmService.generate({
         systemPrompt,
-        userPrompt: `Request: "${userRequest}"\nTotal Budget: ₹${totalBudget}\nParticipants: ${participantCount}\nPlanning Details: ${prevPlan ? JSON.stringify(prevPlan.scale || {}) : 'None'}\nPrior Conversation: ${historySnippet ? historySnippet.slice(-1000) : 'None'}`,
+        userPrompt: `Mission Type: ${missionType}\nBudget Ceiling: ${totalBudget}\nParticipants: ${participantCount || 'Not specified'}\nRequest: "${userRequest}"`,
         jsonMode: true,
         temperature: 0.1,
       });
+
+      if (parsed && Array.isArray(parsed.lineItems) && parsed.lineItems.length > 0 && !parsed.error) {
+        const reconciledLlm = validateAndReconcileBudget(parsed, { totalBudget, participantCount });
+        // Accept LLM items ONLY when mathematically sound and within limit (with >= 90% utilization)
+        if (reconciledLlm.mathVerified && reconciledLlm.calculatedTotal >= totalBudget * 0.85) {
+          candidateBudget = reconciledLlm;
+        } else {
+          logger.warn(`[Budget Agent] LLM budget failed strict reconciliation (${reconciledLlm.discrepancies.join('; ')}). Using exact deterministic financial model.`);
+        }
+      }
     } catch (err) {
-      logger.warn('[Budget Agent] LLM generation notice, using deterministic mathematical budget:', err.message);
+      logger.warn('[Budget Agent] LLM generation notice, using deterministic financial model:', err.message);
     }
 
-    if (!budgetData || !Array.isArray(budgetData.lineItems) || budgetData.lineItems.length === 0) {
-      budgetData = this.buildDeterministicBudget(totalBudget, participantCount);
+    if (!candidateBudget) {
+      const rawDeterministic = this.buildDeterministicBudget({
+        userRequest,
+        totalBudget,
+        participantCount,
+        missionType,
+      });
+      candidateBudget = validateAndReconcileBudget(rawDeterministic, { totalBudget, participantCount });
     }
-
-    // Mathematical verification: Audit sum of line items deterministically
-    const calculatedTotal = budgetData.lineItems.reduce((acc, item) => acc + (Number(item.amount) || 0), 0);
-    const mathValid = calculatedTotal <= totalBudget;
 
     const completedAt = new Date();
-
     return {
       agentName: this.name,
       status: 'completed',
-      output: {
-        ...budgetData,
-        calculatedTotal,
-        budgetConstraint: totalBudget,
-        mathVerified: mathValid,
-        variance: totalBudget - calculatedTotal,
-      },
-      budget: {
-        ...budgetData,
-        calculatedTotal,
-        budgetConstraint: totalBudget,
-        mathVerified: mathValid,
-        variance: totalBudget - calculatedTotal,
-      },
+      output: candidateBudget,
+      budget: candidateBudget,
       startedAt,
       completedAt,
     };
   }
 
   extractBudgetConstraint(text) {
-    const match = text.match(/(?:budget\s*(?:of|is|:)?\s*)?(?:₹|Rs\.?|INR)\s*([\d,]+)/i) ||
-                  text.match(/(?:budget\s*(?:of|is|:)?\s*)([\d,]+)\s*(?:rupees|inr)?/i);
-    if (match && match[1]) {
-      const num = parseInt(match[1].replace(/,/g, ''), 10);
-      if (!isNaN(num) && num > 0) return num;
-    }
-    return 50000;
+    return extractMissionConstraints(text).budgetConstraint || 50000;
   }
 
   extractParticipantCount(text, planningContext) {
-    if (planningContext?.scale?.participants) {
-      return Number(planningContext.scale.participants);
-    }
-    const match = text.match(/(\d+)\s*(?:participants|attendees|students|delegates|hackers|teams)/i);
-    if (match && match[1]) {
-      const num = parseInt(match[1], 10);
-      if (!isNaN(num) && num > 0) return num;
-    }
-    return 100;
+    if (planningContext?.scale?.participants) return Number(planningContext.scale.participants);
+    return extractMissionConstraints(text).participantCount || 100;
   }
 
-  buildDeterministicBudget(totalBudget = 50000, participantCount = 100) {
-    const foodAmount = Math.round(totalBudget * 0.44);
-    const prizeAmount = Math.round(totalBudget * 0.34);
-    const kitsAmount = Math.round(totalBudget * 0.09);
-    const opsAmount = Math.round(totalBudget * 0.07);
-    const contingencyAmount = totalBudget - (foodAmount + prizeAmount + kitsAmount + opsAmount);
+  /**
+   * Builds strictly reconciled integer/exact line items where unitCost * quantity === amount
+   * for EVERY row and sum(amount) === totalBudget for any participant count & budget.
+   */
+  buildDeterministicBudget({ userRequest = '', totalBudget = 50000, participantCount = 100, missionType = MISSION_TYPES.HACKATHON_OR_EVENT } = {}) {
+    const lower = String(userRequest).toLowerCase();
+    const isWorkshop = /workshop|seminar|bootcamp|training/i.test(lower);
+    const pax = Math.max(1, Number(participantCount) || 100);
+    const budget = Math.max(1000, Number(totalBudget) || 50000);
+
+    if (isWorkshop || missionType === MISSION_TYPES.BUDGET_PLANNING) {
+      const foodUnit = Math.floor((budget * 0.36) / pax);
+      const foodAmount = foodUnit * pax;
+
+      const kitsUnit = Math.floor((budget * 0.16) / pax);
+      const kitsAmount = kitsUnit * pax;
+
+      const speakerAmount = Math.round(budget * 0.22);
+      const venueAvAmount = Math.round(budget * 0.18);
+      const contingencyAmount = budget - (foodAmount + kitsAmount + speakerAmount + venueAvAmount);
+
+      return {
+        totalBudget: budget,
+        currency: 'INR',
+        participantCount: pax,
+        lineItems: [
+          {
+            category: 'Refreshments & Working Meals (Estimate)',
+            item: 'Working lunch, tea/coffee breaks & drinking water',
+            unitCost: foodUnit,
+            quantity: pax,
+            amount: foodAmount,
+          },
+          {
+            category: 'Materials, Handouts & Certificates (Estimate)',
+            item: 'Printed workbooks, participant folders, name badges & certificates',
+            unitCost: kitsUnit,
+            quantity: pax,
+            amount: kitsAmount,
+          },
+          {
+            category: 'Speaker Honorarium & Mementos (Estimate)',
+            item: 'Resource person / instructor honorarium & travel allowance',
+            unitCost: speakerAmount,
+            quantity: 1,
+            amount: speakerAmount,
+          },
+          {
+            category: 'Venue & A/V Logistics (Estimate)',
+            item: 'Seminar hall A/V setup, projector, banners & stationery',
+            unitCost: venueAvAmount,
+            quantity: 1,
+            amount: venueAvAmount,
+          },
+          {
+            category: 'Contingency Reserve',
+            item: 'Emergency unallocated buffer',
+            unitCost: contingencyAmount,
+            quantity: 1,
+            amount: contingencyAmount,
+          },
+        ],
+        costSavingSuggestions: [
+          'Use an institutional campus auditorium/seminar hall to waive commercial venue rental.',
+          'Issue digital certificates via email to trim printing overhead and increase the contingency buffer.',
+        ],
+      };
+    }
+
+    // Standard Hackathon / Multi-Day Competition exact arithmetic allocation
+    const foodUnit = Math.floor((budget * 0.44) / pax);
+    const foodAmount = foodUnit * pax;
+
+    const kitsUnit = Math.floor((budget * 0.09) / pax);
+    const kitsAmount = kitsUnit * pax;
+
+    const prizeAmount = Math.round(budget * 0.34);
+    const opsAmount = Math.round(budget * 0.07);
+    const contingencyAmount = budget - (foodAmount + kitsAmount + prizeAmount + opsAmount);
 
     return {
-      totalBudget,
+      totalBudget: budget,
       currency: 'INR',
-      participantCount,
-      costPerParticipant: Math.round(totalBudget / Math.max(participantCount, 1)),
+      participantCount: pax,
       lineItems: [
         {
-          category: 'Food & Refreshments',
-          item: '2 Lunches, 1 Dinner, 2 Breakfasts & Refreshments (Campus Canteen)',
-          unitCost: Math.round(foodAmount / participantCount),
-          quantity: participantCount,
+          category: 'Food & Refreshments (Estimate)',
+          item: `Meals & refreshments across event duration for ${pax} participants (campus dining assumption)`,
+          unitCost: foodUnit,
+          quantity: pax,
           amount: foodAmount,
-          sharePercentage: 44,
         },
         {
-          category: 'Prizes & Awards',
-          item: 'Cash Prizes (1st & 2nd place) + Trophies',
+          category: 'Prizes & Awards (Estimate)',
+          item: 'Winner & runner-up cash pool + trophies/medals',
           unitCost: prizeAmount,
           quantity: 1,
           amount: prizeAmount,
-          sharePercentage: 34,
         },
         {
-          category: 'Badges, Lanyards & Kits',
-          item: 'Printed Badges, Lanyards, Stickers & Certificates',
-          unitCost: Math.round(kitsAmount / participantCount),
-          quantity: participantCount,
+          category: 'Badges, Kits & Printing (Estimate)',
+          item: 'Printed ID badges, lanyards, certificates & banners',
+          unitCost: kitsUnit,
+          quantity: pax,
           amount: kitsAmount,
-          sharePercentage: 9,
         },
         {
-          category: 'Technical & Stage Operations',
-          item: 'Power strips, network extension cables, stage banners',
+          category: 'Technical & Stage Operations (Estimate)',
+          item: 'Power strips, network extension hardware, A/V supplies',
           unitCost: opsAmount,
           quantity: 1,
           amount: opsAmount,
-          sharePercentage: 7,
         },
         {
           category: 'Contingency Buffer',
-          item: 'Emergency logistics buffer',
+          item: 'Emergency operational reserve',
           unitCost: contingencyAmount,
           quantity: 1,
           amount: contingencyAmount,
-          sharePercentage: 6,
         },
       ],
-      financialObservations: [
-        `Total allocated expenditures exactly equal ₹${totalBudget.toLocaleString()} (100% budget adherence).`,
-        `Per-participant allocation of ₹${Math.round(totalBudget / participantCount)} is optimized for a 2-day on-campus technical competition.`,
-        `₹${contingencyAmount.toLocaleString()} reserved for unforeseen operational expenses.`,
-      ],
       costSavingSuggestions: [
-        'Engage technology sponsors for in-kind prizes (e.g. software licenses or cloud credits).',
-        'Use campus Wi-Fi infrastructure to eliminate commercial internet leasing expenses.',
+        'Partner with tech sponsors for in-kind API credits or software licenses to supplement cash prizes.',
+        'Lock campus canteen bulk rates early to protect per-participant meal margins.',
       ],
     };
   }

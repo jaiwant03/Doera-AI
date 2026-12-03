@@ -642,6 +642,65 @@ export const MissionControlPage = () => {
                             </div>
                           </div>
                         )}
+
+                        {/* Evidence-Based Verification Audit Summary */}
+                        {Array.isArray(dossierData?.verificationReport || activeMission?.verificationReport) &&
+                          (dossierData?.verificationReport || activeMission?.verificationReport).length > 0 && (
+                          <div style={{ background: '#0D0714', border: '1px solid #23112E', borderRadius: 12, padding: 16 }}>
+                            <h4 style={{ fontSize: 12, textTransform: 'uppercase', color: '#10B981', margin: '0 0 10px 0' }}>
+                              Verification Audit ({(dossierData?.verificationReport || activeMission?.verificationReport).length} Checks)
+                            </h4>
+                            <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                              {(dossierData?.verificationReport || activeMission?.verificationReport).map((chk, cIdx) => {
+                                const st = chk.status || 'Not Verified';
+                                const badgeColor =
+                                  st === 'Passed' || st === 'VERIFIED'
+                                    ? '#10B981'
+                                    : st === 'Needs Attention'
+                                    ? '#F59E0B'
+                                    : '#A38FA8';
+                                return (
+                                  <div
+                                    key={cIdx}
+                                    style={{
+                                      padding: '8px 10px',
+                                      borderRadius: 8,
+                                      background: '#160B1D',
+                                      border: '1px solid rgba(255,255,255,0.06)',
+                                      display: 'flex',
+                                      justifyContent: 'space-between',
+                                      alignItems: 'flex-start',
+                                      gap: 10,
+                                    }}
+                                  >
+                                    <div>
+                                      <div style={{ fontSize: 12, fontWeight: 600, color: '#F5EEF8' }}>
+                                        {chk.dimension || chk.checkName}
+                                      </div>
+                                      <div style={{ fontSize: 11, color: '#A38FA8', marginTop: 2 }}>
+                                        {chk.evidence || chk.note || chk.explanation}
+                                      </div>
+                                    </div>
+                                    <span
+                                      style={{
+                                        fontSize: 10.5,
+                                        fontWeight: 700,
+                                        color: badgeColor,
+                                        whiteSpace: 'nowrap',
+                                        padding: '2px 8px',
+                                        borderRadius: 999,
+                                        background: 'rgba(255,255,255,0.04)',
+                                        border: `1px solid ${badgeColor}40`,
+                                      }}
+                                    >
+                                      {st}
+                                    </span>
+                                  </div>
+                                );
+                              })}
+                            </div>
+                          </div>
+                        )}
                       </div>
                     )}
 

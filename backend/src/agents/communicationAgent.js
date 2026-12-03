@@ -156,62 +156,142 @@ Conversation History: ${historySnippet ? historySnippet.slice(-1500) : 'None'}`;
   }
 
   /**
-   * Generates mission-specific communication drafts (e.g. hackathon proposals, sponsor outreach, participant announcements)
-   * incorporating upstream Planning and Budget findings.
+   * Generates task-appropriate communication drafts (standalone email drafts with placeholders,
+   * or full mission suite for hackathons/events). Strictly marks drafts as NOT SENT.
    */
   async prepareMissionCommunications(taskContext, upstreamData = {}) {
     const startedAt = new Date();
     const userRequest = taskContext.userRequest || '';
-    logger.info(`[Communication Agent] Generating mission communication suite for: "${userRequest}"`);
+    const missionType = taskContext.missionType || '';
+    const isStandaloneEmail =
+      missionType === 'EMAIL_DRAFT_ONLY' ||
+      (!upstreamData.planning && !upstreamData.budget && /\b(draft|write|compose)\s+(?:an?\s+)?(?:formal|official|polite|brief)?\s*(?:email|letter|permission)/i.test(userRequest));
 
-    const planning = upstreamData.planning || taskContext.discoveredData?.planning || null;
-    const budget = upstreamData.budget || taskContext.discoveredData?.budget || null;
+    logger.info(`[Communication Agent] Generating ${isStandaloneEmail ? 'standalone email draft' : 'mission communication suite'} for: "${userRequest}"`);
+
+    if (isStandaloneEmail) {
+      let draftObj = null;
+      try {
+        const parsed = await llmService.generate({
+          systemPrompt: `You are DOERA AI's Professional Communication Agent.
+Draft the requested email/letter cleanly and accurately.
+Use clear bracketed placeholders like [HOD Name], [Department Name], [Proposed Date], [Time Window], [Venue / Seminar Hall], [Your Name] wherever specific user details were NOT provided.
+NEVER invent confirmed venues, dates, sender names, or claim the email has been sent.
+Output JSON ONLY:
+{
+  "drafts": [
+    {
+      "type": "PERMISSION_REQUEST_EMAIL",
+      "recipient": "[Target Recipient Title/Name]",
+      "subject": "Clear formal subject line",
+      "content": "Full plain-text email body with clean [Placeholders]",
+      "missingPlaceholders": ["HOD Name", "Department Name", "Event Dates", "Venue", "Sender Name"]
+    }
+  ]
+}`,
+          userPrompt: `Email Request: "${userRequest}"\nPrior Draft: ${taskContext.priorDraft ? JSON.stringify(taskContext.priorDraft) : 'None'}`,
+          jsonMode: true,
+          temperature: 0.2,
+        });
+        if (parsed && Array.isArray(parsed.drafts) && parsed.drafts.length > 0 && !parsed.error) {
+          draftObj = parsed.drafts[0];
+        }
+      } catch (err) {
+        logger.warn('[Communication Agent] Standalone email LLM notice, using clean template:', err.message);
+      }
+
+      if (!draftObj) {
+        const isHod = /\bhod\b|head of (the )?department/i.test(userRequest);
+        const isWorkshop = /workshop|seminar|training/i.test(userRequest);
+        const subjectTopic = isWorkshop ? 'Technical Workshop' : 'Academic Event';
+        const recipient = isHod ? 'Head of Department ([Department Name])' : '[Recipient Name / Title]';
+        draftObj = {
+          type: 'PERMISSION_REQUEST_EMAIL',
+          recipient,
+          subject: `Request for Permission to Conduct ${subjectTopic} — [Proposed Date]`,
+          content: `Respected ${isHod ? 'Sir/Madam' : '[Recipient Name]'},\n\nI am writing to respectfully request permission to organize and conduct a ${subjectTopic.toLowerCase()} titled "[Workshop / Event Title]" under the [Department Name] on [Proposed Date] from [Start Time] to [End Time].\n\nEvent Summary:\n- Topic & Objective: [Brief 1–2 line objective & target skills]\n- Target Participants: [Target Class / Number of Participants]\n- Proposed Venue & Requirements: [Seminar Hall / Lab Name], projector, audio system, and internet access\n- Budget / Resource Note: [Expected Budget or Zero-Cost Institutional Support]\n\nAll academic schedules and laboratory guidelines will be strictly followed during the session. I would be grateful for your approval to proceed with student registrations and logistical arrangements.\n\nThank you for your time and support.\n\nYours sincerely,\n[Your Full Name]\n[Roll Number / Designation]\n[Contact Number / Email]`,
+          missingPlaceholders: ['HOD / Recipient Name', 'Department Name', 'Workshop Title', 'Proposed Date & Time', 'Venue / Lab Name', 'Sender Name & Contact'],
+        };
+      }
+
+      const missingPlaceholders = Array.isArray(draftObj.missingPlaceholders)
+        ? draftObj.missingPlaceholders
+        : Array.from(new Set((String(draftObj.content || '').match(/\[[^\]]+\]/g) || []).map((p) => p.slice(1, -1))));
+
+      const finalized = {
+        ...draftObj,
+        missingPlaceholders,
+        dispatched: false,
+        deliveryStatus: 'DRAFT_ONLY',
+      };
+
+      const completedAt = new Date();
+      return {
+        agentName: this.name,
+        status: 'completed',
+        dispatched: false,
+        deliveryStatus: 'DRAFT_ONLY',
+        missingPlaceholders,
+        output: { drafts: [finalized], dispatched: false, deliveryStatus: 'DRAFT_ONLY' },
+        drafts: [finalized],
+        startedAt,
+        completedAt,
+      };
+    }
+
+    const planning = upstreamData.planning || taskContext.planning || null;
+    const budget = upstreamData.budget || taskContext.budget || null;
 
     const scale = planning?.scale || { participants: 100, duration: '2 Days' };
     const totalBudget = budget?.totalBudget ? `₹${budget.totalBudget.toLocaleString()}` : '₹50,000';
 
     const systemPrompt = `You are DOERA AI's Specialized Communication Agent.
-Create 3 complete, polished, ready-to-use communication documents for the user's mission:
-1. Institutional Permission Letter (To Dean / Principal / HOD requesting venue, Wi-Fi, and lab access).
+Create 3 complete, ready-to-review communication drafts for the user's event mission:
+1. Institutional Approval Letter (To Dean / Principal / HOD requesting venue, Wi-Fi, and overnight lab supervision).
 2. Corporate Sponsorship & Mentor Invitation Pitch (Inviting tech companies for mentorship, API credits, or prizes).
-3. Participant Announcement & Onboarding Email (Sent to registered hackers with schedule, rules, and prep instructions).
+3. Participant Announcement & Onboarding Email (Sent to registered participants with schedule, rules, and prep guidelines).
 
-Incorporate authentic event context:
+Use explicit bracketed placeholders like [College Name], [Event Dates], [Auditorium Name], [Coordinator Name] where facts are unconfirmed. Never claim any message has been sent.
+
+Incorporate event parameters:
 - Scale: ${scale.participants || 100} participants, ${scale.duration || '2 Days'}
-- Budget Target: ${totalBudget}
+- Budget Ceiling: ${totalBudget}
 
 Output JSON ONLY:
 {
   "drafts": [
     {
       "type": "INSTITUTIONAL_APPROVAL",
-      "recipient": "College Principal / Dean of Academic Affairs",
-      "subject": "Formal Request: Permission to Host Two-Day Campus Hackathon (${scale.participants} Participants)",
-      "content": "Formal letter body..."
+      "recipient": "Principal / Dean / HOD ([Institution Name])",
+      "subject": "Formal Request: Permission to Host Two-Day Campus Hackathon (${scale.participants || 100} Participants)",
+      "content": "Formal letter body with [Placeholders]..."
     },
     {
       "type": "SPONSOR_OUTREACH",
       "recipient": "Prospective Technology Sponsors & Mentors",
       "subject": "Partnership Opportunity: College Hackathon Innovation Challenge",
-      "content": "Compelling partnership proposal..."
+      "content": "Compelling partnership proposal with [Placeholders]..."
     },
     {
       "type": "PARTICIPANT_ANNOUNCEMENT",
-      "recipient": "Accepted Hackathon Participants",
-      "subject": "You're In! Welcome to the 2-Day College Hackathon — Essential Guide & Schedule",
-      "content": "Welcoming guide with time blocks..."
+      "recipient": "Registered Hackathon Participants",
+      "subject": "Welcome to the 2-Day College Hackathon — Essential Schedule & Guidelines",
+      "content": "Onboarding guide with [Placeholders]..."
     }
   ]
 }`;
 
     let commData = null;
     try {
-      commData = await llmService.generate({
+      const parsed = await llmService.generate({
         systemPrompt,
         userPrompt: `Mission: "${userRequest}"\nPlanning Data: ${JSON.stringify(planning?.schedule ? { schedule: planning.schedule.slice(0, 2) } : {})}\nBudget: ${totalBudget}`,
         jsonMode: true,
         temperature: 0.2,
       });
+      if (parsed && Array.isArray(parsed.drafts) && parsed.drafts.length > 0 && !parsed.error) {
+        commData = parsed;
+      }
     } catch (err) {
       logger.warn('[Communication Agent] LLM generation notice, using deterministic templates:', err.message);
     }
@@ -219,28 +299,27 @@ Output JSON ONLY:
     const defaultDrafts = [
       {
         type: 'INSTITUTIONAL_APPROVAL',
-        recipient: 'The Principal / Dean of Student Affairs',
-        subject: `Request for Permission to Host 2-Day College Hackathon (${scale.participants} Participants)`,
-        content: `Respected Principal / Dean,\n\nWe respectfully request permission to organize a two-day technical hackathon on campus for ${scale.participants} students with a structured operational budget of ${totalBudget}.\n\nWe require auditorium access, high-speed Wi-Fi connectivity, and overnight lab supervision. A dedicated student volunteer team has been assigned to oversee safety, logistics, and cleaning.\n\nThank you for your continued encouragement of student technical innovation.\n\nSincerely,\nStudent Organizing Committee`,
+        recipient: 'The Principal / Dean of Student Affairs ([Institution Name])',
+        subject: `Request for Permission to Host ${scale.duration || '2-Day'} College Hackathon (${scale.participants || 100} Participants)`,
+        content: `Respected Principal / Dean,\n\nWe respectfully request permission to organize a ${scale.duration || 'two-day'} technical hackathon at [Proposed Campus Venue / Auditorium Name] on [Event Dates] for ${scale.participants || 100} participants within an estimated operational budget of ${totalBudget}.\n\nSupport Requested (Subject to Approval):\n- Venue reservation ([Auditorium / Hall Name]) and campus Wi-Fi access\n- Power backup & faculty/night supervision clearance\n- Subsidized institutional canteen rate verification\n\nA student organizing committee under [Faculty Coordinator Name] will oversee safety, schedules, and venue handover.\n\nThank you for your consideration.\n\nSincerely,\n[Student Lead Name & Department]`,
       },
       {
         type: 'SPONSOR_OUTREACH',
-        recipient: 'Prospective Technology Partners & Mentors',
-        subject: 'Sponsorship & Mentorship Invitation: Campus Hackathon',
-        content: `Dear Technology Partner,\n\nWe invite your organization to partner with us for our upcoming 2-Day College Hackathon, bringing together ${scale.participants} talented student developers.\n\nWe welcome in-kind software licenses, API access credits, or mentorship participation to help guide the next generation of engineers. In return, we offer prominent brand placement and direct recruitment access to top performers.\n\nWarm regards,\nCorporate Relations Team`,
+        recipient: 'Prospective Technology Partners & Industry Mentors ([Organization Name])',
+        subject: `Sponsorship & Mentorship Invitation: [Event Name] Campus Hackathon`,
+        content: `Dear [Partner / Contact Name],\n\nWe invite [Organization Name] to partner with us for our upcoming ${scale.duration || '2-day'} campus hackathon on [Event Dates], bringing together ${scale.participants || 100} student developers.\n\nWe welcome technical mentorship, API/cloud credits, or prize sponsorship to enrich student learning. In return, partners receive logo placement, challenge track sponsorship options, and finalist showcase access.\n\nPlease let us know a convenient time to share our sponsorship brochure.\n\nWarm regards,\n[Outreach Lead Name & Contact]`,
       },
       {
         type: 'PARTICIPANT_ANNOUNCEMENT',
-        recipient: 'Accepted Hackathon Participants',
-        subject: 'Welcome to the 2-Day College Hackathon — Essential Guide & Next Steps',
-        content: `Hello Hackers!\n\nCongratulations on your selection for our 2-day hackathon. Please arrive at the Campus Auditorium at 08:30 AM on Day 1 for registration and kit collection. Problem statements and judging rubrics will be released during the opening keynote.\n\nEnsure you bring your student ID card, laptops, chargers, and enthusiasm. Meals and refreshments will be provided.\n\nHappy Hacking!\nOrganizing Team`,
+        recipient: 'Registered Hackathon Participants',
+        subject: `Welcome to [Event Name] — Schedule, Rules & Onboarding Details`,
+        content: `Hello [Participant / Team Name],\n\nWe are excited to welcome you to our ${scale.duration || '2-day'} campus hackathon at [Venue Name] on [Event Dates]!\n\nKey Reminders:\n- Check-in opens at 08:30 AM on Day 1 (please carry your Student ID card & laptops/chargers)\n- Opening keynote, rules briefing & problem statements begin at 09:45 AM\n- Final code freeze is scheduled for Day 2 at 11:00 AM\n\nReach out to [Organizing Team Email / Contact] for any team queries.\n\nBest regards,\n[Organizing Committee Name]`,
       },
     ];
 
     if (!commData || !Array.isArray(commData.drafts) || commData.drafts.length === 0) {
       commData = { drafts: defaultDrafts };
     } else {
-      // Ensure all 3 essential document types exist
       const existingTypes = new Set(commData.drafts.map((d) => d.type));
       for (const def of defaultDrafts) {
         if (!existingTypes.has(def.type)) {
@@ -249,13 +328,21 @@ Output JSON ONLY:
       }
     }
 
-    const completedAt = new Date();
+    const annotatedDrafts = commData.drafts.map((d) => ({
+      ...d,
+      dispatched: false,
+      deliveryStatus: 'DRAFT_ONLY',
+      missingPlaceholders: Array.from(new Set((String(d.content || '').match(/\[[^\]]+\]/g) || []).map((p) => p.slice(1, -1)))),
+    }));
 
+    const completedAt = new Date();
     return {
       agentName: this.name,
       status: 'completed',
-      output: commData,
-      drafts: commData.drafts,
+      dispatched: false,
+      deliveryStatus: 'DRAFT_ONLY',
+      output: { drafts: annotatedDrafts, dispatched: false, deliveryStatus: 'DRAFT_ONLY' },
+      drafts: annotatedDrafts,
       startedAt,
       completedAt,
     };

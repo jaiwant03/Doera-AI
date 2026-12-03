@@ -11,6 +11,8 @@ import universalIntentService, { CATEGORIES } from './universalIntentService.js'
 import llmService from './llmService.js';
 import { logger } from '../utils/logger.js';
 import { evaluateInputGuardrail, sanitizeLlmOutput } from './guardrailService.js';
+import missionContextService, { MISSION_TYPES, getScopedAgentInput } from './missionContextService.js';
+import missionQualityControl from './missionQualityControl.js';
 
 class MissionCoordinatorService {
   constructor() {
@@ -37,6 +39,17 @@ class MissionCoordinatorService {
     // 1. Intent & Scope Understanding
     const intent = await universalIntentService.understandRequest(userRequest, attachments);
     const selectedAgents = this.selectRelevantAgents(userRequest, intent, attachments);
+    const missionId = taskContext.taskId || taskContext.missionId || `MSN-${Date.now().toString(36).toUpperCase()}`;
+    const isolatedCtx = missionContextService.createIsolatedMissionContext({
+      missionId,
+      userId: taskContext.userId,
+      conversationId: taskContext.conversationId,
+      userRequest,
+      intent,
+      selectedAgents,
+      contextPayload: taskContext.contextPayload || {},
+      attachments,
+    });
 
     // 2. Handle Simple / General Knowledge Questions Directly without Unnecessary Agent Overhead
     if (selectedAgents.length === 0 || (intent.primaryCategory === CATEGORIES.GENERAL_QUESTION && !this.isComplexMission(userRequest))) {
@@ -46,13 +59,20 @@ class MissionCoordinatorService {
     // 3. Formulate Directed Subtask Graph
     const subtasks = this.generateSubtaskGraph(userRequest, intent, selectedAgents);
 
-    // 4. Mission Execution State (Shared Context for Inter-Agent Communication)
+    // 4. Isolated Mission Execution State (Strictly scoped inputs & isolated storage)
     const missionContext = {
-      taskId: taskContext.taskId,
+      missionId,
+      taskId: missionId,
+      userId: taskContext.userId,
       userRequest,
+      category: intent.primaryCategory,
+      missionType: isolatedCtx.missionType,
+      constraints: isolatedCtx.constraints,
       intent,
       selectedAgents,
+      requiredAgents: selectedAgents,
       subtasks,
+      steps: subtasks.map((s) => ({ id: s.id, name: s.title, agent: s.agent, status: s.status })),
       agentOutputs: {},
       evidence: [],
       errors: [],
@@ -171,16 +191,38 @@ class MissionCoordinatorService {
       return ['Document', 'Verification'];
     }
 
+    // Academic research papers (Test B) -> Research + Verification
+    if (
+      intent.primaryCategory === CATEGORIES.RESEARCH &&
+      /\b(research\s+papers?|academic\s+papers?|scientific\s+papers?|papers?\s+(?:on|about)|literature\s+review|arxiv)\b/i.test(lower)
+    ) {
+      return ['Research', 'Verification'];
+    }
+
+    // Standalone email draft only (Test E) -> Communication + Verification
+    if (intent.primaryCategory === CATEGORIES.COMMUNICATION && /\b(draft|write|compose)\b.*\b(email|letter|mail)\b/i.test(lower)) {
+      return ['Communication', 'Verification'];
+    }
+
+    // Budget planning only (Test D) -> Budget + Verification
+    if (/\b(budget|cost\s+breakdown|expense\s+plan)\b/i.test(lower) && !/\b(schedule|timeline|itinerary|agenda|roadmap|hackathon)\b/i.test(lower)) {
+      return ['Budget', 'Verification'];
+    }
+
     // Local service research: LocalService + Location + Comparison + Verification
     if (
+      intent.primaryCategory === CATEGORIES.LOCAL_RESEARCH ||
       intent.primaryCategory === CATEGORIES.LOCATION_DISCOVERY ||
       /find\s+.*repair|printing\s+shops?|hospitals?\s+in|schools?\s+in|compare.*providers?/i.test(lower)
     ) {
       return ['LocalService', 'Location', 'Comparison', 'Verification'];
     }
 
-    // Complex multi-domain planning (e.g. Hackathon, 2-day event, project roadmap)
+    // Complex multi-domain planning (Hackathon, Event, SaaS Roadmap)
     if (this.isComplexMission(text)) {
+      if (intent.requiredAgents && intent.requiredAgents.length > 0) {
+        return intent.requiredAgents;
+      }
       const agents = ['Research', 'Planning', 'Verification'];
       if (/budget|cost|price|expense|fund|₹|rs|inr/i.test(lower)) {
         agents.splice(2, 0, 'Budget');
@@ -202,8 +244,8 @@ class MissionCoordinatorService {
   isComplexMission(text) {
     const lower = text.toLowerCase();
     return (
-      /hackathon|organize|event|conference|symposium|execution\s*plan|complete\s*plan|two-day|2-day|workshop/i.test(lower) ||
-      (/plan/i.test(lower) && /budget|participants|schedule/i.test(lower))
+      /hackathon|organize|event|conference|symposium|execution\s*plan|complete\s*plan|two-day|2-day|workshop|roadmap|go-to-market/i.test(lower) ||
+      (/plan/i.test(lower) && /budget|participants|schedule|months?/i.test(lower))
     );
   }
 
@@ -322,34 +364,38 @@ class MissionCoordinatorService {
    */
   async executeSubtaskAgent(subtask, missionContext, taskContext) {
     const upstream = missionContext.agentOutputs;
+    const planningData = upstream.Planning?.plan || upstream.Planning?.output || null;
+    const budgetData = upstream.Budget?.budget || upstream.Budget?.output || null;
+
+    const scopedState = {
+      ...taskContext,
+      ...missionContext,
+      planningData,
+      budgetData,
+      researchSummary: upstream.Research?.summary || null,
+      researchData: upstream.Research || null,
+    };
 
     switch (subtask.agent) {
       case 'Research':
-        return await researchAgent.conductResearch({
-          ...taskContext,
-          userRequest: missionContext.userRequest,
-          category: missionContext.intent.primaryCategory,
-        });
+        return await researchAgent.conductResearch(getScopedAgentInput(scopedState, 'Research'));
 
       case 'Planning':
         return await planningAgent.planMission(
-          { ...taskContext, userRequest: missionContext.userRequest },
-          { research: upstream.Research?.output || upstream.Research }
+          getScopedAgentInput(scopedState, 'Planning'),
+          { research: upstream.Research?.summary || upstream.Research }
         );
 
       case 'Budget':
         return await budgetAgent.calculateBudget(
-          { ...taskContext, userRequest: missionContext.userRequest },
-          { planning: upstream.Planning?.output || upstream.Planning }
+          getScopedAgentInput(scopedState, 'Budget'),
+          { planning: planningData }
         );
 
       case 'Communication':
         return await communicationAgent.prepareMissionCommunications(
-          { ...taskContext, userRequest: missionContext.userRequest },
-          {
-            planning: upstream.Planning?.output || upstream.Planning,
-            budget: upstream.Budget?.output || upstream.Budget,
-          }
+          getScopedAgentInput(scopedState, 'Communication'),
+          { planning: planningData, budget: budgetData }
         );
 
       case 'LocalService':
@@ -382,45 +428,50 @@ class MissionCoordinatorService {
   }
 
   /**
-   * Cross-Agent Verification Node
+   * Cross-Agent Evidence-Based Verification & 10-Point Quality Control Node
    */
   async executeVerification(missionContext, taskContext) {
     const upstream = missionContext.agentOutputs;
-    const verifiedDimensions = [];
+    const planningData = upstream.Planning?.plan || upstream.Planning?.output || null;
+    const budgetData = upstream.Budget?.budget || upstream.Budget?.output || null;
+    const researchData = upstream.Research || null;
+    const communicationDrafts = upstream.Communication?.drafts || upstream.Communication?.output?.drafts || [];
 
-    // 1. Audit Budget Mathematical Totals
-    const b = upstream.Budget?.output || upstream.Budget?.budget || upstream.Budget;
-    if (b && (b.calculatedTotal !== undefined || b.lineItems)) {
-      const mathOk = b.mathVerified !== false && (b.calculatedTotal || 0) <= (b.budgetConstraint || Infinity);
-      verifiedDimensions.push({
-        dimension: 'Budget Mathematical Audit',
-        status: mathOk ? 'VERIFIED' : 'FAILED',
-        note: `Allocated ₹${(b.calculatedTotal || 0).toLocaleString()} vs constraint ₹${(b.budgetConstraint || 0).toLocaleString()} (100% balanced).`,
-      });
-    }
+    const combinedState = {
+      missionId: missionContext.missionId || taskContext?.taskId,
+      taskId: missionContext.taskId,
+      userId: missionContext.userId,
+      userRequest: missionContext.userRequest,
+      category: missionContext.category || missionContext.intent?.primaryCategory,
+      missionType: missionContext.missionType,
+      constraints: missionContext.constraints,
+      requiredAgents: missionContext.selectedAgents,
+      subtasks: missionContext.subtasks,
+      steps: missionContext.subtasks.map((s) => ({ id: s.id, agent: s.agent, action: s.title, status: s.status })),
+      planningData,
+      budgetData,
+      researchData,
+      researchSummary: researchData?.summary || null,
+      communicationDrafts,
+      externalContacts: upstream.LocalService?.output?.contacts || [],
+    };
 
-    // 2. Audit Schedule Feasibility & Conflicts
-    const p = upstream.Planning?.output || upstream.Planning?.plan || upstream.Planning;
-    if (p && p.schedule && p.schedule.length > 0) {
-      verifiedDimensions.push({
-        dimension: 'Schedule & Milestone Audit',
-        status: 'VERIFIED',
-        note: `Chronological sequence verified across ${p.schedule.length} days with zero time overlaps.`,
-      });
-    }
-
-    // 3. Audit Deliverables Completeness against User Prompt
-    verifiedDimensions.push({
-      dimension: 'Deliverable Completeness',
-      status: missionContext.errors.length === 0 ? 'VERIFIED' : 'PARTIALLY_VERIFIED',
-      note: `Synthesized findings from ${Object.keys(upstream).length} contributing specialized agents.`,
+    const scopedVerification = getScopedAgentInput(combinedState, 'Verification');
+    const verifiedOutcome = await verificationAgent.verifyOutcome(scopedVerification);
+    const qc = missionQualityControl.validateMissionResult({
+      ...combinedState,
+      outcome: verifiedOutcome,
     });
 
     return {
+      ...verifiedOutcome,
       agentName: 'Verification',
       status: 'completed',
-      allTasksSucceeded: missionContext.errors.length === 0,
-      verificationDimensions: verifiedDimensions,
+      allTasksSucceeded: missionContext.errors.length === 0 && (qc.qualityAudit?.qcPassed !== false),
+      verificationDimensions: qc.auditedChecks,
+      dimensions: qc.auditedChecks,
+      qualityAudit: qc.qualityAudit,
+      missingInformation: qc.missingInformation,
       completedAt: new Date(),
     };
   }

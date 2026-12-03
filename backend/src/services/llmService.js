@@ -327,6 +327,7 @@ class LLMService {
             if (this._isGroqModelCoolingDown(modelName)) continue;
             try {
               const supportsJsonObject = modelName.includes('qwen');
+              const effectiveMaxTokens = supportsJsonObject ? 950 : 1500;
               const response = await activeGroqClient.chat.completions.create({
                 model: modelName,
                 messages: [
@@ -334,7 +335,7 @@ class LLMService {
                   { role: 'user', content: safeUserPrompt },
                 ],
                 temperature,
-                max_tokens: 950,
+                max_tokens: effectiveMaxTokens,
                 ...(jsonMode && supportsJsonObject ? { response_format: { type: 'json_object' } } : {}),
               });
 

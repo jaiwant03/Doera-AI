@@ -8,6 +8,11 @@ import evidenceService from '../services/evidenceService.js';
 import realtimeServer from '../websocket/wsServer.js';
 import { logger } from '../utils/logger.js';
 import { evaluateInputGuardrail } from '../services/guardrailService.js';
+import planningAgent from '../agents/planningAgent.js';
+import budgetAgent from '../agents/budgetAgent.js';
+import verificationAgent from '../agents/verificationAgent.js';
+import missionQualityControl from '../services/missionQualityControl.js';
+import { getScopedAgentInput, extractMissionConstraints } from '../services/missionContextService.js';
 
 /**
  * DOERA AI — Mission Control Controller
@@ -291,6 +296,12 @@ export const getMissionById = async (req, res, next) => {
       deliverables: task.deliverables || [],
       subtasks: task.subtasks || [],
       assignedAgents: task.assignedAgents || [],
+      verificationReport: task.verificationReport || task.outcome?.verificationDimensions || [],
+      verificationResults: task.verificationResults || task.outcome?.qualityAudit || null,
+      planningData: task.planningData || task.discoveredData?.planning || null,
+      budgetData: task.budgetData || task.discoveredData?.budget || null,
+      communicationDrafts: task.communicationDrafts || task.discoveredData?.communication?.drafts || [],
+      missingInformation: task.missingInformation || task.outcome?.missingInformation || [],
     });
   } catch (error) {
     next(error);
@@ -328,6 +339,87 @@ export const addFollowUpInstruction = async (req, res, next) => {
 
     const followUpId = `sub_flw_${Date.now()}`;
     const followUpTitle = `Follow-Up: ${instruction.slice(0, 75)}`;
+    const isPlanningFollowUp =
+      task.category === 'MISSION_PLANNING' ||
+      Boolean(task.planningData || task.budgetData || task.discoveredData?.planning || task.discoveredData?.budget);
+
+    let followUpSummary = 'Follow-up instruction executed and appended to mission records.';
+    let updatedPlan = task.planningData || task.discoveredData?.planning || null;
+    let updatedBudget = task.budgetData || task.discoveredData?.budget || null;
+
+    if (isPlanningFollowUp) {
+      const priorPlan = updatedPlan;
+      const priorBudget = updatedBudget;
+      const constraints = extractMissionConstraints(instruction);
+      const effectiveState = {
+        missionId: task.missionId || task.taskId,
+        taskId: task.taskId,
+        userId,
+        userRequest: instruction,
+        category: task.category,
+        missionType: task.taskType || task.missionContextMeta?.missionType,
+        constraints: {
+          ...constraints,
+          participantCount: constraints.participantCount || priorBudget?.participantCount || priorPlan?.scale?.participants || null,
+        },
+        isFollowUp: true,
+        followUpType: 'MISSION_PLANNING_CONTINUATION',
+        lastPlan: priorPlan,
+        lastBudget: priorBudget,
+        planningData: priorPlan,
+        budgetData: priorBudget,
+        requiredAgents: task.assignedAgents,
+      };
+
+      if (/\b(schedule|timeline|itinerary|agenda|roadmap|day|session|phase|adjust|update)\b/i.test(instruction) || priorPlan) {
+        const pRes = await planningAgent.planMission(getScopedAgentInput(effectiveState, 'Planning'));
+        updatedPlan = pRes.plan || pRes.output || updatedPlan;
+        task.planningData = updatedPlan;
+        task.discoveredData = { ...(task.discoveredData || {}), planning: updatedPlan };
+      }
+      if (/\b(budget|cost|reduce|increase|cut|trim|rs|inr|₹|allocation|fund)\b/i.test(instruction) || priorBudget) {
+        const bRes = await budgetAgent.calculateBudget(
+          getScopedAgentInput({ ...effectiveState, planningData: updatedPlan }, 'Budget'),
+          { planning: updatedPlan }
+        );
+        updatedBudget = bRes.budget || bRes.output || updatedBudget;
+        task.budgetData = updatedBudget;
+        task.discoveredData = { ...(task.discoveredData || {}), budget: updatedBudget };
+      }
+
+      const verifiedOutcome = await verificationAgent.verifyOutcome(
+        getScopedAgentInput(
+          {
+            ...effectiveState,
+            planningData: updatedPlan,
+            budgetData: updatedBudget,
+            communicationDrafts: task.communicationDrafts || [],
+          },
+          'Verification'
+        )
+      );
+      const qc = missionQualityControl.validateMissionResult({
+        ...effectiveState,
+        planningData: updatedPlan,
+        budgetData: updatedBudget,
+        communicationDrafts: task.communicationDrafts || [],
+        outcome: verifiedOutcome,
+      });
+
+      task.verificationReport = qc.auditedChecks;
+      task.verificationResults = qc.qualityAudit;
+      task.missingInformation = qc.missingInformation;
+      task.outcome = {
+        ...(task.outcome || {}),
+        ...verifiedOutcome,
+        dimensions: qc.auditedChecks,
+        verificationDimensions: qc.auditedChecks,
+        missingInformation: qc.missingInformation,
+        qualityAudit: qc.qualityAudit,
+      };
+
+      followUpSummary = `Recalculated ${updatedBudget ? `budget (₹${(updatedBudget.calculatedTotal || 0).toLocaleString()})` : 'plan'} & re-verified schedule under isolated mission follow-up.`;
+    }
 
     // 1. Append subtask to mission
     task.subtasks.push({
@@ -342,7 +434,7 @@ export const addFollowUpInstruction = async (req, res, next) => {
       result: {
         instruction,
         processed: true,
-        summary: `Follow-up instruction executed and appended to mission records.`,
+        summary: followUpSummary,
       },
     });
 
@@ -353,8 +445,8 @@ export const addFollowUpInstruction = async (req, res, next) => {
       title: `Follow-Up Action Output: ${instruction.slice(0, 50)}`,
       type: 'REPORT',
       format: 'markdown',
-      content: `### Follow-Up Execution Report\n\n**Directive:** ${instruction}\n\n**Status:** Verified & Integrated\n\n**Output:** The follow-up directive has been processed and reconciled with upstream mission artifacts.`,
-      summary: instruction,
+      content: `### Follow-Up Execution Report\n\n**Directive:** ${instruction}\n\n**Status:** Verified & Integrated\n\n**Output:** ${followUpSummary}`,
+      summary: followUpSummary,
       generatedAt: new Date(),
       verified: true,
     };

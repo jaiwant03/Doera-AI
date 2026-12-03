@@ -18,6 +18,8 @@ import verificationAgent from '../agents/verificationAgent.js';
 import followUpAgent from '../agents/followUpAgent.js';
 import recoveryAgent from '../agents/recoveryAgent.js';
 import universalIntentService from '../services/universalIntentService.js';
+import missionContextService, { MISSION_TYPES, getScopedAgentInput } from '../services/missionContextService.js';
+import missionQualityControl from '../services/missionQualityControl.js';
 
 import mongoose from 'mongoose';
 import Approval from '../models/Approval.js';
@@ -62,6 +64,16 @@ const TaskStateAnnotation = Annotation.Root({
   budgetData: Annotation({ reducer: (x, y) => y ?? x, default: () => null }),
   lastDocumentAnalysis: Annotation({ reducer: (x, y) => y ?? x, default: () => null }),
   lastResearchResults: Annotation({ reducer: (x, y) => y ?? x, default: () => null }),
+  missionId: Annotation({ reducer: (x, y) => y ?? x, default: () => null }),
+  missionType: Annotation({ reducer: (x, y) => y ?? x, default: () => null }),
+  constraints: Annotation({ reducer: (x, y) => y ?? x, default: () => null }),
+  researchData: Annotation({ reducer: (x, y) => y ?? x, default: () => null }),
+  lastPlan: Annotation({ reducer: (x, y) => y ?? x, default: () => null }),
+  lastBudget: Annotation({ reducer: (x, y) => y ?? x, default: () => null }),
+  lastDraft: Annotation({ reducer: (x, y) => y ?? x, default: () => null }),
+  isFollowUp: Annotation({ reducer: (x, y) => y ?? x, default: () => false }),
+  followUpType: Annotation({ reducer: (x, y) => y ?? x, default: () => null }),
+  qualityAudit: Annotation({ reducer: (x, y) => y ?? x, default: () => null }),
   showMap: Annotation({ reducer: (x, y) => y ?? x, default: () => null }),
   responseType: Annotation({ reducer: (x, y) => y ?? x, default: () => null }),
   presentationMode: Annotation({ reducer: (x, y) => y ?? x, default: () => null }),
@@ -188,7 +200,11 @@ const orchestratorNode = async (state) => {
     { step: { id: 'understand', name: 'Planning task requirements', status: 'completed', timestamp: new Date() } }
   );
 
-  const activeReq = state.requiredAgents && state.requiredAgents.length > 1 ? state.requiredAgents : plan.requiredAgents;
+  const activeReq = (state.requiredAgents && state.requiredAgents.length > 0) ? state.requiredAgents : plan.requiredAgents;
+  const resolvedMissionType =
+    state.missionType ||
+    missionContextService.resolveMissionType(state.userRequest, plan.category, activeReq, state.attachments);
+
   let nextAgent = 'Verification';
   if (activeReq.includes('Vision')) nextAgent = 'Vision';
   else if (activeReq.includes('Document')) nextAgent = 'Document';
@@ -203,6 +219,7 @@ const orchestratorNode = async (state) => {
 
   return {
     category: plan.category,
+    missionType: resolvedMissionType,
     requiredAgents: activeReq,
     subtasks: plan.subtasks,
     steps: updatedSteps,
@@ -277,23 +294,30 @@ const researchNode = async (state) => {
 
   try {
     const reqAgents = state.requiredAgents || [];
+    const scopedInput = getScopedAgentInput(state, 'Research');
+    const isLocalScope =
+      scopedInput.missionType === MISSION_TYPES.LOCAL_SERVICE_RESEARCH ||
+      scopedInput.missionType === MISSION_TYPES.OUTREACH_OR_BOOKING ||
+      state.category === 'LOCATION_DISCOVERY' ||
+      state.category === 'LOCAL_SERVICE';
+
+    // Strictly prevent local business directory scraping on academic/planning/roadmap/budget/email tasks
     const shouldRunDiscovery =
-      state.category !== 'MISSION_PLANNING' &&
+      isLocalScope &&
       !reqAgents.includes('Planning') &&
-      (
-        reqAgents.some((a) => ['LocalService', 'Discovery', 'Location', 'Execution', 'Scheduling'].includes(a)) ||
-        state.category === 'LOCATION_DISCOVERY' ||
-        state.category === 'LOCAL_SERVICE'
-      );
+      !reqAgents.includes('Budget') &&
+      scopedInput.missionType !== MISSION_TYPES.ACADEMIC_RESEARCH &&
+      scopedInput.missionType !== MISSION_TYPES.EMAIL_DRAFT_ONLY &&
+      reqAgents.some((a) => ['LocalService', 'Discovery', 'Location', 'Execution', 'Scheduling'].includes(a));
 
     const [researchRes, discoveryRes] = await Promise.all([
-      researchAgent.conductResearch(state),
+      researchAgent.conductResearch(scopedInput),
       shouldRunDiscovery
         ? discoveryAgent.execute(state).catch(() => ({ output: { contacts: [] } }))
         : Promise.resolve({ output: { contacts: [] } }),
     ]);
 
-    const contacts = discoveryRes.output?.contacts || [];
+    const contacts = shouldRunDiscovery ? (discoveryRes.output?.contacts || []) : [];
 
     const steps = state.steps.map((s) =>
       s.agent === 'Research' || s.id === 'research' || s.id === 'discover'
@@ -303,56 +327,92 @@ const researchNode = async (state) => {
             details:
               contacts.length > 0
                 ? `Discovered ${contacts.length} verified providers with documented citations.`
-                : 'Factual research compiled with verified citations.',
+                : researchRes.papers?.length > 0
+                ? `Retrieved ${researchRes.papers.length} scholarly records from public registries.`
+                : `Domain research compiled with ${researchRes.sources?.length || 0} reference source(s).`,
             timestamp: new Date(),
           }
         : s
+    );
+
+    const subtasks = (state.subtasks || []).map((st) =>
+      st.agent === 'Research' || st.id === 'research'
+        ? { ...st, status: 'completed', output: { sourcesCount: researchRes.sources?.length || 0, papersCount: researchRes.papers?.length || 0 } }
+        : st
     );
 
     await logMissionEvent(
       state,
       'STEP_PROGRESS',
       'Research',
-      `Research completed with ${researchRes.sources?.length || 0} citations. ${contacts.length} verified providers cataloged.`,
+      `Research completed with ${researchRes.sources?.length || 0} references.`,
       { step: { id: 'research', name: 'Deep research and fact-checking', status: 'completed', timestamp: new Date() } }
     );
 
     return {
       researchSummary: researchRes.summary,
-      externalContacts: contacts,
+      researchData: researchRes,
+      discoveredData: {
+        ...(state.discoveredData || {}),
+        research: researchRes,
+      },
+      externalContacts: shouldRunDiscovery ? contacts : state.externalContacts,
       steps,
+      subtasks,
       currentAgent: 'Orchestrator',
-      currentAction: 'Synthesizing verified research and location intelligence...',
+      currentAction: 'Synthesizing scoped research intelligence...',
     };
   } catch (err) {
     logger.error('[Research Node] Error:', err.message);
+    const failedSteps = (state.steps || []).map((s) =>
+      s.agent === 'Research' || s.id === 'research'
+        ? { ...s, status: 'failed', details: `Research failed: ${err.message}`, timestamp: new Date() }
+        : s
+    );
+    const failedSubtasks = (state.subtasks || []).map((st) =>
+      st.agent === 'Research' || st.id === 'research'
+        ? { ...st, status: 'failed', error: err.message }
+        : st
+    );
     return {
+      steps: failedSteps,
+      subtasks: failedSubtasks,
       error: { message: err.message, recoverable: true },
-      currentAgent: 'Recovery',
+      currentAgent: 'Verification',
     };
   }
 };
 
 /**
- * 4. MERGING NODE (Combines Research + Location findings)
+ * 4. MERGING NODE (Routes scoped upstream research to downstream specialized agents)
  */
 const mergingNode = async (state) => {
   logger.info(`[LangGraph Workflow] Merging findings for: ${state.taskId}`);
-  await logMissionEvent(state, 'STEP_PROGRESS', 'Planner', 'Cross-referencing research and location evidence...', {
+  await logMissionEvent(state, 'STEP_PROGRESS', 'Planner', 'Cross-referencing mission scope and research findings...', {
     step: { id: 'merge', name: 'Cross-verifying findings', status: 'completed', timestamp: new Date() },
   });
 
-  const next = state.requiredAgents.includes('Planning')
+  const req = state.requiredAgents || [];
+  const next = req.includes('Planning')
     ? 'Planning'
-    : (state.requiredAgents.includes('Communication') ? 'Communication' : 'Verification');
+    : req.includes('Budget')
+    ? 'Budget'
+    : req.includes('Comparison')
+    ? 'Comparison'
+    : req.includes('Communication')
+    ? 'Communication'
+    : 'Verification';
 
   return {
     currentAgent: next,
-    currentAction: state.requiredAgents.includes('Planning')
-      ? 'Synthesizing research into structured execution plan and schedule...'
-      : (state.requiredAgents.includes('Communication')
-          ? 'Outreach required. Preparing draft and staging human authorization gate.'
-          : 'Synthesizing final verified response.'),
+    currentAction:
+      next === 'Planning'
+        ? 'Synthesizing research into structured execution plan and schedule...'
+        : next === 'Budget'
+        ? 'Calculating itemized financial model and verifying arithmetic...'
+        : next === 'Communication'
+        ? 'Drafting requested communication output...'
+        : 'Synthesizing final verified response.',
   };
 };
 
@@ -365,49 +425,75 @@ const planningNode = async (state) => {
     state,
     'STEP_PROGRESS',
     'Planning',
-    'Formulating chronological schedule, volunteer matrix, and operational roadmap...',
+    'Formulating chronological schedule, team matrix, and operational roadmap...',
     { step: { id: 'planning', name: 'Formulating mission execution plan', status: 'in_progress', timestamp: new Date() } }
   );
 
-  const planningRes = await planningAgent.planMission(
-    state,
-    { research: state.researchSummary }
-  );
+  try {
+    const scopedInput = getScopedAgentInput(state, 'Planning');
+    const planningRes = await planningAgent.planMission(scopedInput, {
+      research: scopedInput.research,
+    });
 
-  const plan = planningRes.plan || planningRes.output || {};
-  const steps = (state.steps || []).map((s) =>
-    s.agent === 'Planning' || s.id === 'planning' || s.id === 'sub_planning'
-      ? {
-          ...s,
-          status: 'completed',
-          details: `Chronological schedule established across ${plan.schedule?.length || 2} days. Volunteer matrix organized.`,
-          timestamp: new Date(),
-        }
-      : s
-  );
+    const plan = planningRes.plan || planningRes.output || {};
+    const steps = (state.steps || []).map((s) =>
+      s.agent === 'Planning' || s.id === 'planning' || s.id === 'sub_planning'
+        ? {
+            ...s,
+            status: 'completed',
+            details: `Schedule validated across ${plan.schedule?.length || 1} block(s). Chronology valid: ${plan.scheduleValidation?.isValid !== false}.`,
+            timestamp: new Date(),
+          }
+        : s
+    );
+    const subtasks = (state.subtasks || []).map((st) =>
+      st.agent === 'Planning' || st.id === 'planning'
+        ? { ...st, status: 'completed', output: { durationBlocks: plan.schedule?.length || 0, valid: plan.scheduleValidation?.isValid !== false } }
+        : st
+    );
 
-  await logMissionEvent(
-    state,
-    'STEP_PROGRESS',
-    'Planning',
-    `Execution plan formulated with ${plan.volunteers?.length || 5} volunteer teams and risk mitigations.`,
-    { step: { id: 'planning', name: 'Formulating mission execution plan', status: 'completed', timestamp: new Date() } }
-  );
+    await logMissionEvent(
+      state,
+      'STEP_PROGRESS',
+      'Planning',
+      `Execution plan formulated across ${plan.schedule?.length || 0} block(s).`,
+      { step: { id: 'planning', name: 'Formulating mission execution plan', status: 'completed', timestamp: new Date() } }
+    );
 
-  const nextAgent = state.requiredAgents.includes('Budget')
-    ? 'Budget'
-    : (state.requiredAgents.includes('Communication') ? 'Communication' : 'Verification');
+    const nextAgent = state.requiredAgents.includes('Budget')
+      ? 'Budget'
+      : (state.requiredAgents.includes('Communication') ? 'Communication' : 'Verification');
 
-  return {
-    planningData: plan,
-    discoveredData: {
-      ...(state.discoveredData || {}),
-      planning: plan,
-    },
-    steps,
-    currentAgent: nextAgent,
-    currentAction: `Delegating execution to ${nextAgent} Agent.`,
-  };
+    return {
+      planningData: plan,
+      discoveredData: {
+        ...(state.discoveredData || {}),
+        planning: plan,
+      },
+      steps,
+      subtasks,
+      currentAgent: nextAgent,
+      currentAction: `Delegating execution to ${nextAgent} Agent.`,
+    };
+  } catch (err) {
+    logger.error('[Planning Node] Error:', err.message);
+    const failedSteps = (state.steps || []).map((s) =>
+      s.agent === 'Planning' || s.id === 'planning'
+        ? { ...s, status: 'failed', details: `Planning failed: ${err.message}`, timestamp: new Date() }
+        : s
+    );
+    const failedSubtasks = (state.subtasks || []).map((st) =>
+      st.agent === 'Planning' || st.id === 'planning'
+        ? { ...st, status: 'failed', error: err.message }
+        : st
+    );
+    const nextAgent = state.requiredAgents.includes('Budget') ? 'Budget' : 'Verification';
+    return {
+      steps: failedSteps,
+      subtasks: failedSubtasks,
+      currentAgent: nextAgent,
+    };
+  }
 };
 
 /**
@@ -423,43 +509,68 @@ const budgetNode = async (state) => {
     { step: { id: 'budget', name: 'Financial model and budget allocation', status: 'in_progress', timestamp: new Date() } }
   );
 
-  const budgetRes = await budgetAgent.calculateBudget(
-    state,
-    { planning: state.planningData || state.discoveredData?.planning }
-  );
+  try {
+    const scopedInput = getScopedAgentInput(state, 'Budget');
+    const budgetRes = await budgetAgent.calculateBudget(scopedInput, {
+      planning: state.planningData || state.discoveredData?.planning,
+    });
 
-  const bOut = budgetRes.output || budgetRes.budget || {};
-  const steps = (state.steps || []).map((s) =>
-    s.agent === 'Budget' || s.id === 'budget' || s.id === 'sub_budget'
-      ? {
-          ...s,
-          status: 'completed',
-          details: `Allocated ₹${(bOut.calculatedTotal || 0).toLocaleString()} across ${bOut.lineItems?.length || 0} line items. Math verification: ${bOut.mathVerified ? 'PASS' : 'FLAG'}.`,
-          timestamp: new Date(),
-        }
-      : s
-  );
+    const bOut = budgetRes.output || budgetRes.budget || {};
+    const steps = (state.steps || []).map((s) =>
+      s.agent === 'Budget' || s.id === 'budget' || s.id === 'sub_budget'
+        ? {
+            ...s,
+            status: 'completed',
+            details: `Allocated ₹${(bOut.calculatedTotal || 0).toLocaleString()} across ${bOut.lineItems?.length || 0} items. Math valid: ${bOut.mathVerified ? 'Yes' : 'Needs Attention'}.`,
+            timestamp: new Date(),
+          }
+        : s
+    );
+    const subtasks = (state.subtasks || []).map((st) =>
+      st.agent === 'Budget' || st.id === 'budget'
+        ? { ...st, status: 'completed', output: { calculatedTotal: bOut.calculatedTotal, mathVerified: bOut.mathVerified } }
+        : st
+    );
 
-  await logMissionEvent(
-    state,
-    'STEP_PROGRESS',
-    'Budget',
-    `Budget balanced: ₹${(bOut.calculatedTotal || 0).toLocaleString()} allocated within limit ₹${(bOut.budgetConstraint || 0).toLocaleString()}.`,
-    { step: { id: 'budget', name: 'Financial model and budget allocation', status: 'completed', timestamp: new Date() } }
-  );
+    await logMissionEvent(
+      state,
+      'STEP_PROGRESS',
+      'Budget',
+      `Budget balanced: ₹${(bOut.calculatedTotal || 0).toLocaleString()} allocated within limit ₹${(bOut.budgetConstraint || 0).toLocaleString()}.`,
+      { step: { id: 'budget', name: 'Financial model and budget allocation', status: 'completed', timestamp: new Date() } }
+    );
 
-  const nextAgent = state.requiredAgents.includes('Communication') ? 'Communication' : 'Verification';
+    const nextAgent = state.requiredAgents.includes('Communication') ? 'Communication' : 'Verification';
 
-  return {
-    budgetData: bOut,
-    discoveredData: {
-      ...(state.discoveredData || {}),
-      budget: bOut,
-    },
-    steps,
-    currentAgent: nextAgent,
-    currentAction: `Delegating execution to ${nextAgent} Agent.`,
-  };
+    return {
+      budgetData: bOut,
+      discoveredData: {
+        ...(state.discoveredData || {}),
+        budget: bOut,
+      },
+      steps,
+      subtasks,
+      currentAgent: nextAgent,
+      currentAction: `Delegating execution to ${nextAgent} Agent.`,
+    };
+  } catch (err) {
+    logger.error('[Budget Node] Error:', err.message);
+    const failedSteps = (state.steps || []).map((s) =>
+      s.agent === 'Budget' || s.id === 'budget'
+        ? { ...s, status: 'failed', details: `Budget failed: ${err.message}`, timestamp: new Date() }
+        : s
+    );
+    const failedSubtasks = (state.subtasks || []).map((st) =>
+      st.agent === 'Budget' || st.id === 'budget'
+        ? { ...st, status: 'failed', error: err.message }
+        : st
+    );
+    return {
+      steps: failedSteps,
+      subtasks: failedSubtasks,
+      currentAgent: 'Verification',
+    };
+  }
 };
 
 /**
@@ -574,22 +685,24 @@ const approvalGateNode = async (state) => {
  * 6. COMMUNICATION NODE
  */
 const communicationNode = async (state) => {
-  const isMissionPlanning =
+  const isDraftOnlyOrPlanning =
+    state.missionType === MISSION_TYPES.EMAIL_DRAFT_ONLY ||
     state.category === 'MISSION_PLANNING' ||
     state.requiredAgents.includes('Planning') ||
     Boolean(state.planningData || state.discoveredData?.planning);
 
-  if (isMissionPlanning) {
-    logger.info(`[LangGraph Workflow] Communication Agent preparing mission communications for: ${state.taskId}`);
+  if (isDraftOnlyOrPlanning) {
+    logger.info(`[LangGraph Workflow] Communication Agent preparing draft-only templates for: ${state.taskId}`);
     await logMissionEvent(
       state,
       'STEP_PROGRESS',
       'Communication',
-      'Preparing institutional approval letter, sponsor proposal, and participant onboarding guide...',
+      'Preparing communication draft templates (Draft Only — Not Sent)...',
       { step: { id: 'communicate', name: 'Preparing mission communications', status: 'in_progress', timestamp: new Date() } }
     );
 
-    const commRes = await communicationAgent.prepareMissionCommunications(state, {
+    const scopedInput = getScopedAgentInput(state, 'Communication');
+    const commRes = await communicationAgent.prepareMissionCommunications(scopedInput, {
       planning: state.planningData || state.discoveredData?.planning,
       budget: state.budgetData || state.discoveredData?.budget,
     });
@@ -599,17 +712,22 @@ const communicationNode = async (state) => {
         ? {
             ...s,
             status: 'completed',
-            details: `Prepared ${commRes.drafts?.length || 3} ready-to-use communication drafts (Institutional, Sponsor, Participant).`,
+            details: `Prepared ${commRes.drafts?.length || 1} Draft-Only communication template(s) (NOT dispatched).`,
             timestamp: new Date(),
           }
         : s
+    );
+    const subtasks = (state.subtasks || []).map((st) =>
+      st.agent === 'Communication' || st.id === 'communicate'
+        ? { ...st, status: 'completed', output: { draftCount: commRes.drafts?.length || 0, deliveryStatus: 'DRAFT_ONLY' } }
+        : st
     );
 
     await logMissionEvent(
       state,
       'STEP_PROGRESS',
       'Communication',
-      'Communication drafts compiled for institutional approval, sponsor outreach, and participant onboarding.',
+      `Compiled ${commRes.drafts?.length || 1} draft template(s) marked Draft Only.`,
       { step: { id: 'communicate', name: 'Preparing mission communications', status: 'completed', timestamp: new Date() } }
     );
 
@@ -620,8 +738,9 @@ const communicationNode = async (state) => {
         communication: commRes,
       },
       steps,
+      subtasks,
       currentAgent: 'Verification',
-      currentAction: 'Auditing mission deliverables and cross-agent findings...',
+      currentAction: 'Auditing mission deliverables and draft completeness...',
     };
   }
 
@@ -1017,40 +1136,89 @@ const schedulingNode = async (state) => {
  * 10. VERIFICATION NODE (Produces truthful final outcome and audits evidence)
  */
 const verificationNode = async (state) => {
-  logger.info(`[LangGraph Workflow] Verification Node auditing: ${state.taskId}`);
+  logger.info(`[LangGraph Workflow] Verification & 10-Point QC Node auditing: ${state.taskId}`);
   await logMissionEvent(
     state,
     'STEP_PROGRESS',
     'Verification',
-    'Auditing execution evidence, citations, and provider confirmations...',
+    'Running domain-isolated verification checks and 10-point quality control audit...',
     { step: { id: 'verify', name: 'Verifying outcomes and evidence', status: 'in_progress', timestamp: new Date() } }
   );
 
-  const verifiedOutcome = await verificationAgent.verifyOutcome(state);
+  const scopedVerificationInput = getScopedAgentInput(state, 'Verification');
+  const verifiedOutcome = await verificationAgent.verifyOutcome(scopedVerificationInput);
 
-  const steps = state.steps.map((s) => ({
-    ...s,
-    status: 'completed',
-    timestamp: s.timestamp || new Date(),
-    details: s.details || (s.agent === 'Verification' || s.id === 'verify' ? `Outcome verified: ${verifiedOutcome.summary}` : s.details),
-  }));
+  // 10-Point Final Quality-Control Stage
+  const qcResult = missionQualityControl.validateMissionResult({
+    ...state,
+    missionType: scopedVerificationInput.missionType,
+    constraints: scopedVerificationInput.constraints,
+    outcome: verifiedOutcome,
+  });
+
+  const finalOutcome = {
+    ...verifiedOutcome,
+    dimensions: qcResult.auditedChecks,
+    verificationDimensions: qcResult.auditedChecks,
+    verificationChecks: qcResult.auditedChecks,
+    missingInformation: qcResult.missingInformation,
+    qualityAudit: qcResult.qualityAudit,
+  };
+
+  // Preserve real failed/skipped statuses — never mark failed subtasks as completed
+  const steps = (qcResult.dedupedSteps.length > 0 ? qcResult.dedupedSteps : state.steps || []).map((s) => {
+    if (s.agent === 'Verification' || s.id === 'verify') {
+      return {
+        ...s,
+        status: 'completed',
+        timestamp: new Date(),
+        details: finalOutcome.summary,
+      };
+    }
+    if (s.status === 'failed' || s.status === 'skipped') {
+      return s;
+    }
+    if (s.status === 'pending' && !(state.requiredAgents || []).includes(s.agent)) {
+      return { ...s, status: 'skipped', timestamp: new Date() };
+    }
+    return {
+      ...s,
+      status: s.status === 'in_progress' ? 'completed' : (s.status || 'completed'),
+      timestamp: s.timestamp || new Date(),
+    };
+  });
+
+  const subtasks = (state.subtasks || []).map((st) => {
+    if (st.agent === 'Verification' || st.id === 'verify') {
+      return { ...st, status: 'completed', output: qcResult.qualityAudit };
+    }
+    const matchingStep = steps.find((s) => s.id === st.id || s.agent === st.agent);
+    return matchingStep ? { ...st, status: matchingStep.status } : st;
+  });
 
   await logMissionEvent(
     state,
     'STATUS_CHANGE',
     'Verification',
-    `Audit completed: Outcome verified with ${verifiedOutcome.evidence?.length || 0} citations.`,
+    `Audit & QC completed: ${qcResult.qualityAudit.passedCount} Passed, ${qcResult.qualityAudit.needsAttentionCount} Needs Attention, ${qcResult.qualityAudit.notVerifiedCount} Not Verified.`,
     { step: { id: 'verify', name: 'Verifying outcomes and evidence', status: 'completed', timestamp: new Date() } }
   );
 
   return {
     steps,
-    outcome: verifiedOutcome,
+    subtasks,
+    externalContacts: qcResult.sanitizedExternalContacts,
+    bookingDetails: qcResult.sanitizedBookingDetails,
+    planningData: qcResult.sanitizedPlanning ?? state.planningData,
+    budgetData: qcResult.sanitizedBudget ?? state.budgetData,
+    communicationDrafts: qcResult.sanitizedDrafts,
+    qualityAudit: qcResult.qualityAudit,
+    outcome: finalOutcome,
     currentAgent: state.requiredAgents.includes('FollowUp') ? 'FollowUp' : 'Orchestrator',
     currentAction: state.requiredAgents.includes('FollowUp')
       ? 'Registering background response tracker...'
-      : 'Mission completed with verified evidence.',
-    status: verifiedOutcome.allTasksSucceeded ? 'COMPLETED' : 'PARTIALLY_COMPLETED',
+      : finalOutcome.summary,
+    status: qcResult.qualityAudit.failedAgents.length === 0 ? 'COMPLETED' : 'PARTIALLY_COMPLETED',
   };
 };
 
@@ -1261,7 +1429,12 @@ const workflow = new StateGraph(TaskStateAnnotation)
     if (req.includes('Planning')) return 'planning';
     if (req.includes('Budget')) return 'budget';
     if (req.includes('Comparison') && !state.comparisonMatrix) return 'comparison';
-    if (req.includes('Communication') && !state.executionEvidence) return 'approval_gate';
+    if (req.includes('Communication')) {
+      if (state.missionType === MISSION_TYPES.EMAIL_DRAFT_ONLY || state.category === 'MISSION_PLANNING') {
+        return 'communication';
+      }
+      if (!state.executionEvidence) return 'approval_gate';
+    }
     if (req.includes('Scheduling') && !state.bookingDetails) return 'scheduling';
     return 'verification';
   })
@@ -1299,13 +1472,18 @@ const workflow = new StateGraph(TaskStateAnnotation)
   // Research -> Merging
   .addEdge('research', 'merging')
 
-  // Merging -> Planning or Comparison or Approval Gate or Verification
+  // Merging -> Planning or Budget or Comparison or Approval Gate or Verification
   .addConditionalEdges('merging', (state) => {
     const req = state.requiredAgents || [];
     if (req.includes('Planning') && !state.planningData) return 'planning';
     if (req.includes('Budget') && !state.budgetData) return 'budget';
     if (req.includes('Comparison') && !state.comparisonMatrix) return 'comparison';
-    if (req.includes('Communication') && !state.executionEvidence) return 'approval_gate';
+    if (req.includes('Communication')) {
+      if (state.missionType === MISSION_TYPES.EMAIL_DRAFT_ONLY || state.category === 'MISSION_PLANNING') {
+        return 'communication';
+      }
+      if (!state.executionEvidence) return 'approval_gate';
+    }
     if (req.includes('Scheduling') && !state.bookingDetails) return 'scheduling';
     return 'verification';
   })
@@ -1342,13 +1520,14 @@ const workflow = new StateGraph(TaskStateAnnotation)
     return 'communication';
   })
 
-  // Communication -> Execution or Verification (Mission planning does not execute external dispatches)
+  // Communication -> Execution or Verification (Planning & Email Drafts never auto-dispatch externally)
   .addConditionalEdges('communication', (state) => {
-    const isMissionPlanning =
+    const isNonDispatchCommunication =
+      state.missionType === MISSION_TYPES.EMAIL_DRAFT_ONLY ||
       state.category === 'MISSION_PLANNING' ||
       state.requiredAgents.includes('Planning') ||
       Boolean(state.planningData || state.budgetData);
-    if (isMissionPlanning) return 'verification';
+    if (isNonDispatchCommunication) return 'verification';
     return 'execution';
   })
 

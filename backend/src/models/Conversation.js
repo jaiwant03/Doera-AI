@@ -72,6 +72,10 @@ const ConversationSchema = new mongoose.Schema(
       type: mongoose.Schema.Types.Mixed,
       default: null,
     },
+    lastBudget: {
+      type: mongoose.Schema.Types.Mixed,
+      default: null,
+    },
     lastResearchResults: {
       type: mongoose.Schema.Types.Mixed,
       default: null,

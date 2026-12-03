@@ -218,6 +218,12 @@ const MessageItem = ({ message, activeTask }) => {
                   <span>Task completed</span>
                 </span>
               )}
+              {attachedTask && attachedTask.status === 'PARTIALLY_COMPLETED' && (
+                <span className="doera-inline-status pending">
+                  <Clock size={12} />
+                  <span>Completed with notes</span>
+                </span>
+              )}
               {attachedTask && ['AWAITING_APPROVAL', 'WAITING_FOR_APPROVAL', 'ACTION_REQUIRED'].includes(attachedTask.status) && (
                 <span className="doera-inline-status pending">
                   <Clock size={12} />
