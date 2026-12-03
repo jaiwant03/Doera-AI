@@ -60,8 +60,17 @@ class UniversalIntentService {
       !isDocAnalysis &&
       /(?:^\s*(?:please\s+)?(?:draft|write|compose|prepare)\s+(?:a|an)?\s*(?:formal|professional|official|polite|brief)?\s*(?:email|mail|letter|permission\s+letter|request\s+email)|\bdraft\s+(?:an?\s+)?email\b)/i.test(lower) &&
       !/\b(execution\s*plan|complete\s*plan|hackathon|send\s+now|dispatch\s+now|automatically\s+send)\b/i.test(lower);
+    const isBudgetOnly =
+      !hasSpreadsheetAttachment &&
+      !isDataAnalysis &&
+      !isDocAnalysis &&
+      !isEmailDraftOnly &&
+      /\b(budget|cost\s+breakdown|expense\s+plan)\b/i.test(lower) &&
+      /(prepare|calculate|create|estimate|plan|breakdown|make|for)/i.test(lower) &&
+      !/\b(schedule|timeline|itinerary|agenda|roadmap|execution\s*plan|complete\s*plan|organize|host)\b/i.test(lower);
     const isMissionPlanning =
       !isEmailDraftOnly &&
+      !isBudgetOnly &&
       (
         /(organize|plan|host|conduct|manage|execution\s*plan|complete\s*plan)\s+(?:a|an)?\s*(?:two-day|2-day|\d+-day)?\s*(?:[a-z0-9_-]+\s+){0,4}(?:hackathon|event|symposium|conference|workshop|fest|competition|championship|bootcamp|seminar)/i.test(lower) ||
         ((/hackathon|symposium|conference|fest|workshop/i.test(lower) || /\borganize\b/i.test(lower)) && /budget|participants|schedule|plan/i.test(lower))
@@ -70,15 +79,8 @@ class UniversalIntentService {
       !isDataAnalysis &&
       !isDocAnalysis &&
       !isEmailDraftOnly &&
+      !isBudgetOnly &&
       /(?:product\s+(?:launch\s+)?roadmap|development\s+roadmap|business\s+strategy|go[-\s]?to[-\s]?market|launch\s+(?:roadmap|strategy)|roadmap\s+for|\d+[-\s]?(?:month|week|year)\s+(?:[a-z0-9-]+\s+){0,4}(?:roadmap|plan|strategy)|(?:create|build|prepare|design)\s+(?:a|an)?\s*(?:[a-z0-9-]+\s+){0,5}(?:roadmap|strategy))/i.test(lower);
-    const isBudgetOnly =
-      !isDataAnalysis &&
-      !isDocAnalysis &&
-      !isEmailDraftOnly &&
-      !isMissionPlanning &&
-      !isRoadmapPlanning &&
-      /\bbudget\b/i.test(lower) &&
-      /(prepare|calculate|create|estimate|plan|breakdown|make|for)/i.test(lower);
     const isAcademicPaperResearch =
       !isDataAnalysis &&
       !isDocAnalysis &&
