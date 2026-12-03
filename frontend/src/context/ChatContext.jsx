@@ -439,6 +439,148 @@ export const ChatProvider = ({ children }) => {
     }
   };
 
+  const _resolveEffectiveLocation = (overrideLocation = null) => {
+    if (overrideLocation !== null) return overrideLocation;
+    if (userLocation && (userLocation.status === 'resolved' || userLocation.status === 'manual' || userLocation.lat || userLocation.name)) {
+      return userLocation;
+    }
+    if (userLocation?.status === 'denied' || userLocation?.denied) {
+      return { denied: true, source: 'denied' };
+    }
+    return null;
+  };
+
+  const _applyMessageOutcome = (data, tempMessageId, fallbackUserMsg) => {
+    const conversation = data.conversation;
+    const userMsg = data.userMessage || fallbackUserMsg;
+    const aiMsg = data.aiMessage;
+    const task = data.task;
+    const showMap = aiMsg?.showMap ?? task?.showMap;
+    const locationData = showMap === false
+      ? null
+      : (data.locationData || aiMsg?.locationData || (task?.showMap !== false ? task?.locationData : null));
+    const chartConfig = data.chartConfig || aiMsg?.chartConfig || task?.chartConfig || null;
+
+    if (conversation) {
+      if (typeof window !== 'undefined') {
+        localStorage.setItem(ACTIVE_CONV_STORAGE_KEY, String(conversation._id || conversation.id));
+      }
+      currentConversationRef.current = conversation;
+      setCurrentConversation(conversation);
+      setConversations((prev) => {
+        if (!Array.isArray(prev)) return [conversation];
+        const exists = prev.some((c) => c && String(c._id || c.id) === String(conversation._id || conversation.id));
+        if (exists) {
+          return prev.map((c) => (c && String(c._id || c.id) === String(conversation._id || conversation.id) ? conversation : c));
+        }
+        return [conversation, ...prev];
+      });
+    }
+
+    const aiMsgWithTask = aiMsg
+      ? {
+          ...aiMsg,
+          task: aiMsg.task || task,
+          locationData: showMap === false ? null : locationData,
+          showMap,
+          chartConfig,
+        }
+      : null;
+
+    setMessages((prev) => {
+      const list = Array.isArray(prev) ? prev.filter((m) => m && m._id !== tempMessageId) : [];
+      const nextList = [...list, userMsg];
+      if (aiMsgWithTask) nextList.push(aiMsgWithTask);
+      return nextList;
+    });
+
+    if (data.usage) {
+      setSubscription((prev) => ({
+        ...prev,
+        plan: data.usage.plan || prev.plan,
+        dailyLimit: data.usage.dailyLimit || data.usage.limit || prev.dailyLimit,
+        limitRequests: data.usage.dailyLimit || data.usage.limit || prev.limitRequests,
+        usedRequests: data.usage.used !== undefined ? data.usage.used : prev.usedRequests,
+        remainingRequests: data.usage.remaining !== undefined ? data.usage.remaining : prev.remainingRequests,
+        resetAt: data.usage.resetAt || prev.resetAt,
+        resetsIn: data.usage.resetsIn || prev.resetsIn,
+      }));
+    }
+
+    if (task) {
+      setActiveTask(task);
+      setTasks((prev) => ({ ...prev, [task._id || task.taskId]: task }));
+    }
+  };
+
+  const _handleChatError = (err, content, attachments = []) => {
+    if (
+      err.response?.data?.error === 'DAILY_LIMIT_REACHED' ||
+      err.response?.data?.error === 'FREE_LIMIT_REACHED' ||
+      err.response?.data?.code === 'SUBSCRIPTION_LIMIT_EXCEEDED'
+    ) {
+      const details = err.response?.data || {};
+      const plan = (details.plan || subscription?.plan || 'free').toLowerCase();
+      const limit = details.dailyLimit || (plan === 'pro' ? 300 : plan === 'max' ? 500 : 20);
+      const resetsIn = details.resetsIn || 'the next reset';
+
+      setShowUpgradeModal(true);
+
+      let messageText = '';
+      if (plan === 'free') {
+        messageText = `**Your daily DOERA FREE allowance has been used.**\n\nYou have used all ${limit} requests for today. Your allowance will automatically refresh in **${resetsIn}** (at next UTC reset).\n\nNeed more requests now? Upgrade to **DOERA Pro ($12/mo for 300 requests/day)** or **DOERA Max ($25/mo for 500 requests/day)**.`;
+      } else if (plan === 'pro') {
+        messageText = `**Your daily Pro allowance has been used.**\n\nYou have used all ${limit} requests for today. Your allowance will automatically refresh in **${resetsIn}**.\n\nNeed higher capacity? Upgrade to **DOERA Max ($25/mo for 500 requests/day)**.`;
+      } else {
+        messageText = `**You have reached today's ${limit}-request allowance.**\n\nYour DOERA Max allowance will automatically refresh in **${resetsIn}** (at next UTC reset).`;
+      }
+
+      setMessages((prev) => [
+        ...prev,
+        {
+          _id: 'limit-' + Date.now(),
+          sender: 'assistant',
+          content: messageText,
+          createdAt: new Date().toISOString(),
+        },
+      ]);
+      return;
+    }
+
+    let errorText = 'I encountered an error processing your request. Please check your network and configuration, then try again.';
+    const hasSpreadsheetAttachment = Array.isArray(attachments) && attachments.some((a) => /\.(csv|tsv|xlsx|xls)$/i.test(a?.name || ''));
+    const isDatasetContext = hasSpreadsheetAttachment || /\b(dataset|csv|excel|spreadsheet)\b/i.test(content || '');
+    if (!err.response && (err.code === 'ECONNABORTED' || err.message?.includes('timeout'))) {
+      errorText = isDatasetContext
+        ? 'The analysis took longer than expected to complete. DOERA may still be compiling your dataset insights in the background. Please refresh in a moment or retry with a specific focus.'
+        : 'The request took longer than expected to respond. The backend engine may be under heavy load or restarting—please try again in a moment.';
+    } else if (!err.response && (err.code === 'ERR_NETWORK' || err.message?.includes('Network Error') || err.message?.includes('ECONNREFUSED'))) {
+      errorText = 'Unable to connect to DOERA Backend Engine. The server may be restarting or experiencing high load. Please try again in a few moments.';
+    } else if (err.response?.status === 429) {
+      const retrySec = err.response.data?.retryAfterSeconds || err.response.headers?.['retry-after'] || 15;
+      errorText = `Too many requests submitted. To protect server resources, please wait ${retrySec} seconds before sending another task.`;
+    } else if (err.response?.status === 504 || err.response?.status === 502) {
+      errorText = 'The backend server took longer than usual to respond or is restarting. Please try again in a moment.';
+    } else if (err.response?.status === 413) {
+      errorText = 'The uploaded dataset exceeds the maximum allowable upload size. Please upload a spreadsheet under 50MB.';
+    } else if (err.response?.data?.error && typeof err.response.data.error === 'string') {
+      errorText = `Error: ${err.response.data.error}`;
+    } else if (err.response?.data?.message && typeof err.response.data.message === 'string') {
+      errorText = `Error: ${err.response.data.message}`;
+    }
+
+    setMessages((prev) => [
+      ...prev,
+      {
+        _id: 'err-' + Date.now(),
+        sender: 'assistant',
+        content: errorText,
+        isError: true,
+        createdAt: new Date().toISOString(),
+      },
+    ]);
+  };
+
   // Send message
   const sendMessage = async (content, attachments = [], overrideLocation = null) => {
     if ((!content || !content.trim()) && attachments.length === 0) return;
@@ -454,14 +596,9 @@ export const ChatProvider = ({ children }) => {
         attachments,
         createdAt: new Date().toISOString(),
       };
-      setMessages(prev => [...prev, optimisticMsg]);
+      setMessages((prev) => [...prev, optimisticMsg]);
 
-      const effectiveLocation = overrideLocation !== null
-        ? overrideLocation
-        : (userLocation && (userLocation.status === 'resolved' || userLocation.status === 'manual' || userLocation.lat || userLocation.name)
-            ? userLocation
-            : (userLocation?.status === 'denied' || userLocation?.denied ? { denied: true, source: 'denied' } : null));
-
+      const effectiveLocation = _resolveEffectiveLocation(overrideLocation);
       console.log('[DIAGNOSTICS][Point 3] Chat submission payload:', {
         message: content,
         userLocation: effectiveLocation,
@@ -475,140 +612,55 @@ export const ChatProvider = ({ children }) => {
         userLocation: effectiveLocation,
       });
 
-      const data = res.data || {};
-      const conversation = data.conversation;
-      const userMsg = data.userMessage || optimisticMsg;
-      const aiMsg = data.aiMessage;
-      const task = data.task;
-      const showMap = aiMsg?.showMap ?? task?.showMap;
-      const locationData = showMap === false
-        ? null
-        : (data.locationData || aiMsg?.locationData || (task?.showMap !== false ? task?.locationData : null));
-      const chartConfig = data.chartConfig || aiMsg?.chartConfig || task?.chartConfig || null;
-
-      // Update current conversation safely
-      if (conversation && (!currentConversation || currentConversation._id !== conversation._id)) {
-        if (typeof window !== 'undefined') {
-          localStorage.setItem(ACTIVE_CONV_STORAGE_KEY, String(conversation._id || conversation.id));
-        }
-        setCurrentConversation(conversation);
-        setConversations(prev => {
-          if (!Array.isArray(prev)) return [conversation];
-          const exists = prev.some(c => c && c._id === conversation._id);
-          if (exists) {
-            return prev.map(c => (c && c._id === conversation._id ? conversation : c));
-          }
-          return [conversation, ...prev];
-        });
-      }
-
-      // Replace optimistic message and append real AI message with task & locationData attached safely
-      const aiMsgWithTask = aiMsg
-        ? {
-            ...aiMsg,
-            task: aiMsg.task || task,
-            locationData: showMap === false ? null : locationData,
-            showMap: showMap,
-            chartConfig: chartConfig,
-          }
-        : null;
-      setMessages(prev => {
-        const list = Array.isArray(prev) ? prev.filter(m => m && m._id !== optimisticMsg._id) : [];
-        const nextList = [...list, userMsg];
-        if (aiMsgWithTask) nextList.push(aiMsgWithTask);
-        return nextList;
-      });
-
-      // Update daily usage tracking if returned
-      if (data.usage) {
-        setSubscription(prev => ({
-          ...prev,
-          plan: data.usage.plan || prev.plan,
-          dailyLimit: data.usage.dailyLimit || data.usage.limit || prev.dailyLimit,
-          limitRequests: data.usage.dailyLimit || data.usage.limit || prev.limitRequests,
-          usedRequests: data.usage.used !== undefined ? data.usage.used : prev.usedRequests,
-          remainingRequests: data.usage.remaining !== undefined ? data.usage.remaining : prev.remainingRequests,
-          resetAt: data.usage.resetAt || prev.resetAt,
-          resetsIn: data.usage.resetsIn || prev.resetsIn,
-        }));
-      }
-
-      // If task was launched
-      if (task) {
-        setActiveTask(task);
-        setTasks(prev => ({ ...prev, [task._id || task.taskId]: task }));
-      }
+      _applyMessageOutcome(res.data || {}, optimisticMsg._id, optimisticMsg);
     } catch (err) {
       console.error('[DOERA Chat] Error sending message:', err);
+      _handleChatError(err, content, attachments);
+    } finally {
+      setIsSending(false);
+    }
+  };
 
-      // Check if user reached daily allowance (Requirement #8)
-      if (
-        err.response?.data?.error === 'DAILY_LIMIT_REACHED' ||
-        err.response?.data?.error === 'FREE_LIMIT_REACHED' ||
-        err.response?.data?.code === 'SUBSCRIPTION_LIMIT_EXCEEDED'
-      ) {
-        const details = err.response?.data || {};
-        const plan = (details.plan || subscription?.plan || 'free').toLowerCase();
-        const limit = details.dailyLimit || (plan === 'pro' ? 300 : plan === 'max' ? 500 : 20);
-        const resetsIn = details.resetsIn || 'the next reset';
+  // Edit / Update an existing user message in place and regenerate its answer cleanly
+  const editMessageAndResend = async (messageId, newContent) => {
+    const cleanText = String(newContent || '').trim();
+    const convId = currentConversation ? (currentConversation._id || currentConversation.id) : null;
+    if (!cleanText || !messageId || !convId || isSending) return false;
 
-        setShowUpgradeModal(true);
+    const previousSnapshot = messages;
+    const targetIdx = messages.findIndex((m) => m && String(m._id || m.id) === String(messageId));
+    if (targetIdx === -1) return false;
 
-        let messageText = '';
-        if (plan === 'free') {
-          messageText = `**Your daily DOERA FREE allowance has been used.**\n\nYou have used all ${limit} requests for today. Your allowance will automatically refresh in **${resetsIn}** (at next UTC reset).\n\nNeed more requests now? Upgrade to **DOERA Pro ($12/mo for 300 requests/day)** or **DOERA Max ($25/mo for 500 requests/day)**.`;
-        } else if (plan === 'pro') {
-          messageText = `**Your daily Pro allowance has been used.**\n\nYou have used all ${limit} requests for today. Your allowance will automatically refresh in **${resetsIn}**.\n\nNeed higher capacity? Upgrade to **DOERA Max ($25/mo for 500 requests/day)**.`;
-        } else {
-          messageText = `**You have reached today's ${limit}-request allowance.**\n\nYour DOERA Max allowance will automatically refresh in **${resetsIn}** (at next UTC reset).`;
-        }
+    const targetMsg = messages[targetIdx];
+    const tempEditId = 'temp-edit-' + Date.now();
 
-        setMessages(prev => [
-          ...prev,
-          {
-            _id: 'limit-' + Date.now(),
-            sender: 'assistant',
-            content: messageText,
-            createdAt: new Date().toISOString(),
-          }
-        ]);
-        return;
-      }
+    try {
+      setIsSending(true);
+      const optimisticEditedMsg = {
+        ...targetMsg,
+        _id: tempEditId,
+        content: cleanText,
+        createdAt: new Date().toISOString(),
+      };
 
-      // Determine user-friendly error message
-      let errorText = 'I encountered an error processing your request. Please check your network and configuration, then try again.';
-      const hasSpreadsheetAttachment = Array.isArray(attachments) && attachments.some(a => /\.(csv|tsv|xlsx|xls)$/i.test(a?.name || ''));
-      const isDatasetContext = hasSpreadsheetAttachment || /\b(dataset|csv|excel|spreadsheet)\b/i.test(content || '');
-      if (!err.response && (err.code === 'ECONNABORTED' || err.message?.includes('timeout'))) {
-        errorText = isDatasetContext
-          ? 'The analysis took longer than expected to complete. DOERA may still be compiling your dataset insights in the background. Please refresh in a moment or retry with a specific focus.'
-          : 'The request took longer than expected to respond. The backend engine may be under heavy load or restarting—please try again in a moment.';
-      } else if (!err.response && (err.code === 'ERR_NETWORK' || err.message?.includes('Network Error') || err.message?.includes('ECONNREFUSED'))) {
-        errorText = 'Unable to connect to DOERA Backend Engine. The server may be restarting or experiencing high load. Please try again in a few moments.';
-      } else if (err.response?.status === 429) {
-        const retrySec = err.response.data?.retryAfterSeconds || err.response.headers?.['retry-after'] || 15;
-        errorText = `Too many requests submitted. To protect server resources, please wait ${retrySec} seconds before sending another task.`;
-      } else if (err.response?.status === 504 || err.response?.status === 502) {
-        errorText = 'The backend server took longer than usual to respond or is restarting. Please try again in a moment.';
-      } else if (err.response?.status === 413) {
-        errorText = 'The uploaded dataset exceeds the maximum allowable upload size. Please upload a spreadsheet under 50MB.';
-      } else if (err.response?.data?.error && typeof err.response.data.error === 'string') {
-        errorText = `Error: ${err.response.data.error}`;
-      } else if (err.response?.data?.message && typeof err.response.data.message === 'string') {
-        errorText = `Error: ${err.response.data.message}`;
-      }
+      setMessages([...messages.slice(0, targetIdx), optimisticEditedMsg]);
+      setActiveTask(null);
 
-      // Append standard error message to chat
-      setMessages(prev => [
-        ...prev,
-        {
-          _id: 'err-' + Date.now(),
-          sender: 'assistant',
-          content: errorText,
-          isError: true,
-          createdAt: new Date().toISOString(),
-        }
-      ]);
+      const effectiveLocation = _resolveEffectiveLocation(null);
+      const res = await api.put(`/chat/messages/${messageId}`, {
+        conversationId: convId,
+        message: cleanText,
+        model: selectedModel,
+        userLocation: effectiveLocation,
+      });
+
+      _applyMessageOutcome(res.data || {}, tempEditId, optimisticEditedMsg);
+      return true;
+    } catch (err) {
+      console.error('[DOERA Chat] Error updating & regenerating message:', err);
+      setMessages(previousSnapshot);
+      _handleChatError(err, cleanText, targetMsg?.attachments || []);
+      return false;
     } finally {
       setIsSending(false);
     }
@@ -839,6 +891,7 @@ export const ChatProvider = ({ children }) => {
         archiveConversation,
         feedbackMessage,
         sendMessage,
+        editMessageAndResend,
         approveTask,
         rejectTask,
         cancelTask,
