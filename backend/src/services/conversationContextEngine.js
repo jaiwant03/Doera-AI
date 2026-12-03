@@ -177,6 +177,7 @@ class ConversationContextEngine {
       rawMessages,
     });
 
+    const clearPriorPlanningAndLocal = Boolean(followUpAnalysis.isExplicitDomainSwitch);
     return {
       conversation,
       conversationId: conversation._id,
@@ -191,11 +192,11 @@ class ConversationContextEngine {
       lastCalculation,
       lastDocumentAnalysis,
       lastVisionAnalysis,
-      lastPlan,
-      lastBudget,
-      lastDraft,
-      lastResearchResults,
-      activeMissionId: conversation.activeMissionId || null,
+      lastPlan: clearPriorPlanningAndLocal ? null : lastPlan,
+      lastBudget: clearPriorPlanningAndLocal ? null : lastBudget,
+      lastDraft: clearPriorPlanningAndLocal ? null : lastDraft,
+      lastResearchResults: clearPriorPlanningAndLocal ? null : lastResearchResults,
+      activeMissionId: clearPriorPlanningAndLocal ? null : (conversation.activeMissionId || null),
       activeCategory: conversation.activeCategory || null,
       isFollowUp: followUpAnalysis.isFollowUp,
       followUpType: followUpAnalysis.followUpType,
@@ -303,7 +304,7 @@ class ConversationContextEngine {
 
     // Detect explicit domain switches so unrelated new tasks never inherit old mission state
     const isExplicitDomainSwitch =
-      /^(?:find\s+research\s+papers?|find\s+(?:\d+|five)\s+|prepare\s+a\s+(?:₹|\$|[\d,]+\s+budget|\d+[-\s]?(?:month|week))|draft\s+an?\s+email\s+requesting|i\s+want\s+to\s+organize\s+a\s+new)/i.test(
+      /^(?:find\s+(?:recent\s+)?research\s+papers?|find\s+(?:\d+|five)\s+|(?:prepare|create|build)\s+(?:a|an)?\s*(?:budget|₹|\$|[\d,]+\s+budget|\d+[-\s]?(?:month|week)|.*roadmap)|draft\s+(?:a|an)?\s*email|i\s+want\s+to\s+organize\s+a\s+new)/i.test(
         lower
       ) || Boolean(hasIncomingAttachments);
 
@@ -509,6 +510,7 @@ class ConversationContextEngine {
     return {
       isFollowUp: false,
       followUpType: 'NEW_INDEPENDENT_TASK',
+      isExplicitDomainSwitch,
       resolvedCategory: null,
       referencedArtifact: null,
       instructionType: 'NEW_TASK',
