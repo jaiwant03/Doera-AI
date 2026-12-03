@@ -129,7 +129,7 @@ const CORE_FEATURES = [
   }
 ];
 
-const WelcomeScreen = ({ onSelectPrompt, onOpenMultiAgent }) => {
+const WelcomeScreen = ({ onSelectPrompt }) => {
   const [selectedFeature, setSelectedFeature] = useState(null);
   const [copied, setCopied] = useState(false);
 
@@ -180,16 +180,11 @@ const WelcomeScreen = ({ onSelectPrompt, onOpenMultiAgent }) => {
   }, []);
 
   const handleTryFeature = useCallback((promptText) => {
-    if (selectedFeature?.id === 'multi-agent-planning' && onOpenMultiAgent) {
-      onOpenMultiAgent();
-      setSelectedFeature(null);
-      return;
-    }
     if (onSelectPrompt) {
       onSelectPrompt(promptText);
     }
     setSelectedFeature(null);
-  }, [onSelectPrompt, selectedFeature, onOpenMultiAgent]);
+  }, [onSelectPrompt]);
 
   return (
     <div className="doera-welcome-experience">
@@ -215,13 +210,7 @@ const WelcomeScreen = ({ onSelectPrompt, onOpenMultiAgent }) => {
               key={feature.id}
               type="button"
               className="doera-feature-card"
-              onClick={() => {
-                if (feature.id === 'multi-agent-planning' && onOpenMultiAgent) {
-                  onOpenMultiAgent();
-                } else {
-                  setSelectedFeature(feature);
-                }
-              }}
+              onClick={() => setSelectedFeature(feature)}
               style={{ '--card-accent': feature.accentColor }}
               aria-label={`Open ${feature.title}`}
             >

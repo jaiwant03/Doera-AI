@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { PanelLeft, Plus, Sparkles } from 'lucide-react';
 import Sidebar from '../components/Sidebar/Sidebar';
 import Header from '../components/UI/Header';
@@ -14,6 +14,7 @@ import { useChat } from '../context/ChatContext';
 
 const ChatPage = () => {
   const location = useLocation();
+  const navigate = useNavigate();
 
   // Sidebar defaults to open on desktop ("otherwise it should be visible")
   const [sidebarOpen, setSidebarOpen] = useState(() => {
@@ -30,10 +31,9 @@ const ChatPage = () => {
   });
 
   useEffect(() => {
-    if (location.search.includes('tab=multi-agent')) {
-      setShowMultiAgentWorkspace(true);
-    }
-  }, [location.search]);
+    const isResearchRoute = location.pathname === '/research' || location.search.includes('tab=multi-agent');
+    setShowMultiAgentWorkspace(isResearchRoute);
+  }, [location.pathname, location.search]);
   const {
     messages,
     activeTask,
@@ -71,7 +71,8 @@ const ChatPage = () => {
   }, []);
 
   const handleSelectPrompt = (promptText) => {
-    setPrefilledInput(promptText);
+    setPrefilledInput('');
+    setTimeout(() => setPrefilledInput(promptText), 0);
   };
 
   const handleSendMessage = (content, attachments, overrideLocation) => {
@@ -131,6 +132,9 @@ const ChatPage = () => {
               onClick={() => {
                 createNewConversation();
                 setPrefilledInput('');
+                if (location.pathname !== '/chat' || location.search.includes('tab=multi-agent')) {
+                  navigate('/chat');
+                }
               }}
               className="doera-sidebar-floating-btn"
               title="New Task"
@@ -139,10 +143,16 @@ const ChatPage = () => {
               <Plus size={18} />
             </button>
             <button
-              onClick={() => setShowMultiAgentWorkspace((prev) => !prev)}
+              onClick={() => {
+                if (showMultiAgentWorkspace) {
+                  navigate('/chat', { replace: true });
+                } else {
+                  navigate('/chat?tab=multi-agent');
+                }
+              }}
               className="doera-sidebar-floating-btn"
-              title="Toggle Multi-Agent Intelligence Workspace"
-              aria-label="Multi-Agent Workspace"
+              title="Toggle Multi-Agent Research Workspace"
+              aria-label="Multi-Agent Research Workspace"
               style={{ color: showMultiAgentWorkspace ? '#FF55BD' : undefined }}
             >
               <Sparkles size={18} />
@@ -158,7 +168,7 @@ const ChatPage = () => {
           {showMultiAgentWorkspace ? (
             <div className="doera-chat-scroll-wrapper" style={{ padding: 0 }}>
               <MultiAgentWorkspace
-                onClose={() => setShowMultiAgentWorkspace(false)}
+                onClose={() => navigate('/chat', { replace: true })}
                 conversationId={currentConversation?._id}
               />
             </div>
@@ -167,7 +177,6 @@ const ChatPage = () => {
               <WelcomeScreen 
                 onSelectPrompt={handleSelectPrompt} 
                 onSendMessage={handleSendMessage}
-                onOpenMultiAgent={() => setShowMultiAgentWorkspace(true)}
               />
             </div>
           ) : (
@@ -185,14 +194,16 @@ const ChatPage = () => {
             onCancel={stopGeneration}
           />
 
-          {/* Dedicated Floating Chat Input Composer — Always Visible & Interactive */}
-          <section className="doera-composer-section">
-            <ChatInput
-              onSendMessage={handleSendMessage}
-              isSending={isSending}
-              initialValue={prefilledInput}
-            />
-          </section>
+          {/* Dedicated Floating Chat Input Composer — Hidden inside Multi-Agent Research view */}
+          {!showMultiAgentWorkspace && (
+            <section className="doera-composer-section">
+              <ChatInput
+                onSendMessage={handleSendMessage}
+                isSending={isSending}
+                initialValue={prefilledInput}
+              />
+            </section>
+          )}
         </div>
       </main>
 

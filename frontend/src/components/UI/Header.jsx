@@ -1,10 +1,20 @@
 import React from 'react';
 import { Menu, Plus } from 'lucide-react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { useChat } from '../../context/ChatContext';
 import AnimatedLogo from './AnimatedLogo';
 
 const Header = ({ onOpenSidebar }) => {
   const { createNewConversation } = useChat();
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  const handleNewTask = () => {
+    createNewConversation();
+    if (location.pathname !== '/chat' || location.search.includes('tab=multi-agent')) {
+      navigate('/chat');
+    }
+  };
 
   return (
     <header className="doera-mobile-header">
@@ -23,7 +33,7 @@ const Header = ({ onOpenSidebar }) => {
       </div>
 
       <button
-        onClick={createNewConversation}
+        onClick={handleNewTask}
         className="doera-btn-icon"
         style={{ color: 'var(--peacock)', background: 'var(--peacock-light)' }}
         title="New Task"

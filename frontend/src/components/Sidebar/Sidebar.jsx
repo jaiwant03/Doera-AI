@@ -146,7 +146,7 @@ const Sidebar = ({ isOpen, onToggle, onClose }) => {
   const handleSelect = (id) => {
     selectConversation(id);
     setActiveMenuId(null);
-    if (location.pathname !== '/chat') {
+    if (location.pathname !== '/chat' || location.search.includes('tab=multi-agent')) {
       navigate('/chat');
     }
     if (window.innerWidth < 1024 && onClose) {
@@ -157,7 +157,7 @@ const Sidebar = ({ isOpen, onToggle, onClose }) => {
   const handleNewChat = () => {
     createNewConversation();
     setActiveMenuId(null);
-    if (location.pathname !== '/chat') {
+    if (location.pathname !== '/chat' || location.search.includes('tab=multi-agent')) {
       navigate('/chat');
     }
     if (window.innerWidth < 1024 && onClose) {
