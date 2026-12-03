@@ -211,15 +211,15 @@ class MissionCoordinatorService {
 
     // Local service research: LocalService + Location + Comparison + Verification
     if (
-      intent.primaryCategory === CATEGORIES.LOCAL_RESEARCH ||
       intent.primaryCategory === CATEGORIES.LOCATION_DISCOVERY ||
+      (Array.isArray(intent.categories) && intent.categories.includes(CATEGORIES.LOCATION_DISCOVERY)) ||
       /find\s+.*repair|printing\s+shops?|hospitals?\s+in|schools?\s+in|compare.*providers?/i.test(lower)
     ) {
       return ['LocalService', 'Location', 'Comparison', 'Verification'];
     }
 
     // Complex multi-domain planning (Hackathon, Event, SaaS Roadmap)
-    if (this.isComplexMission(text)) {
+    if (intent.primaryCategory === CATEGORIES.MISSION_PLANNING || this.isComplexMission(text)) {
       if (intent.requiredAgents && intent.requiredAgents.length > 0) {
         return intent.requiredAgents;
       }
