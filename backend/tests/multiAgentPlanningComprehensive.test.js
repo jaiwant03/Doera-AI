@@ -22,6 +22,7 @@ import wikipediaService from '../src/services/wikipediaService.js';
 import researchService from '../src/services/researchService.js';
 import llmService from '../src/services/llmService.js';
 import Conversation from '../src/models/Conversation.js';
+import Message from '../src/models/Message.js';
 
 describe('DOERA AI — Multi-Agent Planning Accuracy, Agent Isolation & Verification Suite', () => {
   beforeEach(() => {
@@ -328,6 +329,7 @@ describe('DOERA AI — Multi-Agent Planning Accuracy, Agent Isolation & Verifica
     expect(localIntent.requiredAgents).toEqual(expect.arrayContaining(['LocalService', 'Location', 'Comparison', 'Verification']));
 
     // Simulate active LOCATION_DISCOVERY conversation in DB, then user sends unrelated Workshop Budget prompt
+    jest.spyOn(Message, 'find').mockReturnValue({ sort: () => ({ lean: async () => [] }) });
     jest.spyOn(Conversation, 'findOne').mockResolvedValue({
       _id: 'conv-isolated-1',
       userId: 'user-alpha',
@@ -369,6 +371,7 @@ describe('DOERA AI — Multi-Agent Planning Accuracy, Agent Isolation & Verifica
       constraints: { durationDays: 2, participantCount: 100, budgetConstraint: 50000 },
     });
 
+    jest.spyOn(Message, 'find').mockReturnValue({ sort: () => ({ lean: async () => [] }) });
     jest.spyOn(Conversation, 'findOne').mockResolvedValue({
       _id: 'conv-hack-1',
       userId: 'user-alpha',
