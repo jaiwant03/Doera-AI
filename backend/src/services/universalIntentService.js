@@ -54,26 +54,31 @@ class UniversalIntentService {
       /(analyze|analysis|trend|distribution|correlation|dataset|csv|excel|spreadsheet|sheet|metrics|statistics|table|data|chart|expenses?|spending|sales|revenue|profit|cost|price|transactions?|columns?|rows?|top\s*\d+|lowest|highest|average|mean|median|mode|variance|variation|standard\s*deviation|std\s*dev|stdev|coefficient\s*of\s*variation|\bcv\b|skewness|kurtosis|quartiles?|iqr|interquartile|covariance|range|sum|total|rank|growth|outliers?|anomalies|spread|middle\s*value|most\s*frequent|how\s*much\s*variation)/i.test(lower) &&
       (hasSpreadsheetAttachment || /(dataset|dataframe|spreadsheet|numbers|rows|columns|expenses?|sales|table|chart|amount|day|year|month|values|records)/i.test(lower) || Boolean(historyContext))
     );
+    const isEmailDraftOnly =
+      !hasSpreadsheetAttachment &&
+      !isDataAnalysis &&
+      !isDocAnalysis &&
+      /(?:^\s*(?:please\s+)?(?:draft|write|compose|prepare)\s+(?:a|an)?\s*(?:formal|professional|official|polite|brief)?\s*(?:email|mail|letter|permission\s+letter|request\s+email)|\bdraft\s+(?:an?\s+)?email\b)/i.test(lower) &&
+      !/\b(execution\s*plan|complete\s*plan|hackathon|send\s+now|dispatch\s+now|automatically\s+send)\b/i.test(lower);
     const isMissionPlanning =
-      /(organize|plan|host|conduct|manage|execution\s*plan|complete\s*plan)\s+(?:a|an)?\s*(?:two-day|2-day|\d+-day)?\s*(?:[a-z0-9_-]+\s+){0,4}(?:hackathon|event|symposium|conference|workshop|fest|competition|championship|bootcamp|seminar)/i.test(lower) ||
-      ((/hackathon|symposium|conference|fest|workshop/i.test(lower) || /\borganize\b/i.test(lower)) && /budget|participants|schedule|plan/i.test(lower));
+      !isEmailDraftOnly &&
+      (
+        /(organize|plan|host|conduct|manage|execution\s*plan|complete\s*plan)\s+(?:a|an)?\s*(?:two-day|2-day|\d+-day)?\s*(?:[a-z0-9_-]+\s+){0,4}(?:hackathon|event|symposium|conference|workshop|fest|competition|championship|bootcamp|seminar)/i.test(lower) ||
+        ((/hackathon|symposium|conference|fest|workshop/i.test(lower) || /\borganize\b/i.test(lower)) && /budget|participants|schedule|plan/i.test(lower))
+      );
     const isRoadmapPlanning =
       !isDataAnalysis &&
       !isDocAnalysis &&
-      /(?:development\s+roadmap|product\s+roadmap|business\s+strategy|go[-\s]?to[-\s]?market|launch\s+strategy|\d+[-\s]?(?:month|week|year)\s+(?:roadmap|plan|strategy)|prepare\s+(?:a|an)?\s*(?:[a-z0-9-]+\s+){0,4}(?:roadmap|strategy))/i.test(lower);
+      !isEmailDraftOnly &&
+      /(?:product\s+(?:launch\s+)?roadmap|development\s+roadmap|business\s+strategy|go[-\s]?to[-\s]?market|launch\s+(?:roadmap|strategy)|roadmap\s+for|\d+[-\s]?(?:month|week|year)\s+(?:[a-z0-9-]+\s+){0,4}(?:roadmap|plan|strategy)|(?:create|build|prepare|design)\s+(?:a|an)?\s*(?:[a-z0-9-]+\s+){0,5}(?:roadmap|strategy))/i.test(lower);
     const isBudgetOnly =
       !isDataAnalysis &&
       !isDocAnalysis &&
+      !isEmailDraftOnly &&
       !isMissionPlanning &&
       !isRoadmapPlanning &&
       /\bbudget\b/i.test(lower) &&
       /(prepare|calculate|create|estimate|plan|breakdown|make|for)/i.test(lower);
-    const isEmailDraftOnly =
-      !isDataAnalysis &&
-      !isDocAnalysis &&
-      !isMissionPlanning &&
-      /(draft|write|compose|prepare)\s+(?:a|an)?\s*(?:formal|professional|official|polite|brief)?\s*(?:email|mail|letter|permission\s+letter|request\s+email)/i.test(lower) &&
-      !/\b(send\s+now|dispatch\s+now|automatically\s+send)\b/i.test(lower);
     const isAcademicPaperResearch =
       !isDataAnalysis &&
       !isDocAnalysis &&
@@ -196,7 +201,11 @@ User Personalized Context: ${memoryContext || 'None'}`;
       hasImageAttachment,
       isDocAnalysis,
       isDataAnalysis,
+      isAcademicPaperResearch,
       isMissionPlanning,
+      isRoadmapPlanning,
+      isBudgetOnly,
+      isEmailDraftOnly,
       isTravel,
       isOutreach,
       isBooking,
@@ -452,6 +461,7 @@ User Personalized Context: ${memoryContext || 'None'}`;
     if (flags.isRoadmapPlanning) {
       const lowerText = text.toLowerCase();
       categories.push(CATEGORIES.MISSION_PLANNING);
+      requiredAgents.delete('Planner');
       requiredAgents.add('Research');
       requiredAgents.add('Planning');
       if (/budget|cost|pricing|financial|revenue|₹|\$/i.test(lowerText)) {
@@ -484,6 +494,7 @@ User Personalized Context: ${memoryContext || 'None'}`;
     if (flags.isMissionPlanning) {
       const lowerText = text.toLowerCase();
       categories.push(CATEGORIES.MISSION_PLANNING);
+      requiredAgents.delete('Planner');
       requiredAgents.add('Research');
       requiredAgents.add('Planning');
       if (/budget|cost|₹|rs|inr|\$|hackathon|symposium|conference|workshop|event/i.test(lowerText)) {
