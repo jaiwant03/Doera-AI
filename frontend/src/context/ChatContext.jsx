@@ -362,7 +362,7 @@ export const ChatProvider = ({ children }) => {
         resetAt: null,
       });
     }
-  }, [token, fetchSubscription]);
+  }, [token, fetchSubscription, loadConversations]);
 
   // Load messages for selected conversation
   const selectConversation = async (conversationId) => {
@@ -373,6 +373,7 @@ export const ChatProvider = ({ children }) => {
       if (typeof window !== 'undefined') {
         localStorage.setItem(ACTIVE_CONV_STORAGE_KEY, String(conversationId));
       }
+      currentConversationRef.current = res.data.conversation;
       setCurrentConversation(res.data.conversation);
       setMessages(res.data.messages || []);
       
@@ -400,6 +401,7 @@ export const ChatProvider = ({ children }) => {
     if (typeof window !== 'undefined') {
       localStorage.setItem(ACTIVE_CONV_STORAGE_KEY, 'new');
     }
+    currentConversationRef.current = null;
     setCurrentConversation(null);
     setMessages([]);
     setActiveTask(null);
