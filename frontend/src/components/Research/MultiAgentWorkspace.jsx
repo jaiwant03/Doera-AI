@@ -39,11 +39,11 @@ const TABS = [
 ];
 
 const SUGGESTIONS = [
-  'Find five research papers about agentic AI',
-  'What is quantum computing?',
-  'Find recent AI news',
-  'Verify: Large language models hallucinate reasoning traces',
-  'Research agentic AI, find papers, and generate IEEE references',
+  'What is quantum computing and its types?',
+  'Explain the difference between RAG and fine-tuning',
+  'Find five research papers about multi-agent artificial intelligence',
+  'Find recent developments in quantum computing',
+  'Verify whether large language models can hallucinate factual information',
 ];
 
 const AGENT_DISPLAY_NAMES = {
@@ -53,6 +53,7 @@ const AGENT_DISPLAY_NAMES = {
   WebResearchAgent: 'Web Research',
   NewsResearchAgent: 'News Discovery',
   FactVerificationAgent: 'Fact Verification',
+  VerificationAgent: 'Relevance & Completeness Check',
   CitationAgent: 'Citation Formatter',
   ReportGenerationAgent: 'Report Synthesizer',
   SecurityGuardrail: 'Security Guardrail',
@@ -61,12 +62,12 @@ const AGENT_DISPLAY_NAMES = {
 const MISSION_DISPLAY_NAMES = {
   ACADEMIC_PAPERS: 'Academic Literature Discovery',
   COMPREHENSIVE_RESEARCH: 'Full Literature Review & Citations',
-  WIKIPEDIA_KNOWLEDGE: 'Encyclopedic Knowledge Lookup',
-  NEWS_DISCOVERY: 'Live News Discovery',
+  WIKIPEDIA_KNOWLEDGE: 'Encyclopedic Knowledge & Breakdown',
+  NEWS_DISCOVERY: 'Recent Developments & News',
   FACT_VERIFICATION: 'Multi-Source Fact Verification',
   WEB_RESEARCH: 'Deep Web Research',
-  GENERAL_RESEARCH: 'Multi-Source Knowledge Swarm',
-  FOLLOW_UP_RESEARCH: 'Paper Comparison Follow-Up',
+  GENERAL_RESEARCH: 'Multi-Source Research & Analysis',
+  FOLLOW_UP_RESEARCH: 'Follow-Up Context Analysis',
   PAPER_SUMMARY: 'Focused Paper Summary',
   CITATION_LIST: 'Bibliography Export',
   GUARDRAIL_REFUSAL: 'Security Policy Guardrail',
@@ -1084,22 +1085,99 @@ export const MultiAgentWorkspace = ({ onClose, initialPrompt = '', conversationI
               {missionResult.answer && (
                 <div className="doera-report-card">
                   <div className="doera-section-header">
-                    <h3>
-                      {missionResult.missionType === 'GUARDRAIL_REFUSAL'
-                        ? 'Security Policy Notice'
-                        : missionResult.missionType === 'PAPER_SUMMARY'
-                        ? 'Paper Summary'
-                        : 'Synthesized Overview'}
-                    </h3>
+                    <div>
+                      <h3>
+                        {missionResult.missionType === 'GUARDRAIL_REFUSAL'
+                          ? 'Security Policy Notice'
+                          : missionResult.missionType === 'PAPER_SUMMARY'
+                          ? 'Paper Summary'
+                          : missionResult.understanding?.comparisonTargets?.length === 2
+                          ? `Comparative Analysis: ${missionResult.understanding.comparisonTargets.join(' vs ')}`
+                          : 'Synthesized Research Answer'}
+                      </h3>
+                      {Array.isArray(missionResult.rejectedSources) && missionResult.rejectedSources.length > 0 && (
+                        <span style={{ fontSize: '0.74rem', color: '#9E9AA7' }}>
+                          Filtered out {missionResult.rejectedSources.length} off-topic candidate(s) via question-relevance validation
+                        </span>
+                      )}
+                    </div>
+                    {missionResult.completenessAudit && (
+                      <span className={`doera-audit-pill ${missionResult.completenessAudit.passed ? '' : 'partial'}`}>
+                        <CheckCircle2 size={13} />
+                        <span>
+                          {missionResult.completenessAudit.passed
+                            ? `Verified (${Math.round((missionResult.completenessAudit.completenessScore || 1) * 100)}%)`
+                            : `Partial Coverage (${Math.round((missionResult.completenessAudit.completenessScore || 0.7) * 100)}%)`}
+                        </span>
+                      </span>
+                    )}
                   </div>
                   <MarkdownRenderer content={normalizeResearchMarkdown(missionResult.answer)} />
+                  {Array.isArray(missionResult.completenessAudit?.missingAspects) &&
+                    missionResult.completenessAudit.missingAspects.length > 0 && (
+                      <div style={{ marginTop: '0.85rem', padding: '0.6rem 0.85rem', background: 'rgba(245, 158, 11, 0.08)', borderLeft: '3px solid #FBBF24', borderRadius: '0 8px 8px 0', fontSize: '0.8rem', color: '#FDE68A' }}>
+                        <strong>Source Disclosure:</strong> Limited live external coverage for: {missionResult.completenessAudit.missingAspects.join('; ')}. Model reasoning has been separated from verified source claims.
+                      </div>
+                    )}
                 </div>
               )}
 
-              {wikiData && <div style={{ marginBottom: '1.25rem' }}>{renderWikiBlock(wikiData)}</div>}
+              {Array.isArray(missionResult.verifiedSources) && missionResult.verifiedSources.length > 0 && (
+                <div className="doera-report-card">
+                  <div className="doera-section-header">
+                    <h3>Attributed Verified Sources ({missionResult.verifiedSources.length})</h3>
+                    <span style={{ fontSize: '0.75rem', color: '#8E8A99' }}>
+                      Relevance-checked public references supporting this response
+                    </span>
+                  </div>
+                  <div className="doera-verified-sources-list">
+                    {missionResult.verifiedSources.map((src, idx) => (
+                      <div key={idx} className="doera-source-attrib-card">
+                        <div className="doera-source-attrib-top">
+                          <a
+                            href={src.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="doera-source-attrib-title"
+                          >
+                            [{src.id || idx + 1}] {src.title}
+                          </a>
+                          <a href={src.url} target="_blank" rel="noopener noreferrer" className="doera-link-pill" style={{ flexShrink: 0 }}>
+                            <ExternalLink size={11} />
+                            <span>Source</span>
+                          </a>
+                        </div>
+                        <div className="doera-source-attrib-meta">
+                          <span>{src.publisher || 'Public Reference'}</span>
+                          {src.authors && <span>• {src.authors}</span>}
+                          {src.publishedDate && <span>• {src.publishedDate}</span>}
+                          {src.relevanceScore && <span>• {Math.round(src.relevanceScore * 100)}% relevance</span>}
+                        </div>
+                        {src.supportsPart && (
+                          <div>
+                            <span className="doera-source-supports-badge">Supports: {src.supportsPart}</span>
+                          </div>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {Array.isArray(missionResult.comparisonEntities) && missionResult.comparisonEntities.length > 1 ? (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '1.1rem', marginBottom: '1.25rem' }}>
+                  {missionResult.comparisonEntities.map((entityWiki, idx) => (
+                    <div key={idx}>{renderWikiBlock(entityWiki)}</div>
+                  ))}
+                </div>
+              ) : (
+                wikiData && wikiData.status === 'completed' && (
+                  <div style={{ marginBottom: '1.25rem' }}>{renderWikiBlock(wikiData)}</div>
+                )
+              )}
               {verificationResult && <div style={{ marginBottom: '1.25rem' }}>{renderVerificationBlock(verificationResult)}</div>}
               {newsData && <div style={{ marginBottom: '1.25rem' }}>{renderNewsBlock(newsData)}</div>}
-              {webResearchData && missionResult.missionType !== 'GENERAL_RESEARCH' && (
+              {webResearchData && missionResult.missionType === 'WEB_RESEARCH' && (
                 <div style={{ marginBottom: '1.25rem' }}>{renderWebResearchBlock(webResearchData)}</div>
               )}
 

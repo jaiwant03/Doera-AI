@@ -595,6 +595,80 @@ a.doera-wiki-section-tag:hover {
   color: #FFF;
 }
 
+/* Verification & Attributed Sources Bar */
+.doera-audit-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.26rem 0.68rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(16, 185, 129, 0.38);
+  color: #34D399;
+}
+
+.doera-audit-pill.partial {
+  background: rgba(245, 158, 11, 0.14);
+  border-color: rgba(245, 158, 11, 0.38);
+  color: #FBBF24;
+}
+
+.doera-verified-sources-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 0.7rem;
+}
+
+.doera-source-attrib-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.45rem;
+  padding: 0.85rem 0.95rem;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 10px;
+}
+
+.doera-source-attrib-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.doera-source-attrib-title {
+  color: #FFF;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.38;
+  text-decoration: none;
+}
+
+.doera-source-attrib-title:hover {
+  color: #FF55BD;
+}
+
+.doera-source-attrib-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  font-size: 0.73rem;
+  color: #9E9AA7;
+}
+
+.doera-source-supports-badge {
+  display: inline-block;
+  padding: 0.16rem 0.48rem;
+  border-radius: 6px;
+  font-size: 0.7rem;
+  background: rgba(192, 132, 252, 0.14);
+  color: #D8B4FE;
+  border: 1px solid rgba(192, 132, 252, 0.28);
+}
+
 .doera-card-meta {
   display: flex;
   align-items: center;
