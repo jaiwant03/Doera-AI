@@ -3,12 +3,14 @@ import api from '../services/api';
 import wsClient from '../services/websocket';
 import { useAuth } from './AuthContext';
 
+const ACTIVE_CONV_STORAGE_KEY = 'doera_active_conversation_id';
 const ChatContext = createContext(null);
 
 export const ChatProvider = ({ children }) => {
   const { user, token } = useAuth();
   const [conversations, setConversations] = useState([]);
   const [currentConversation, setCurrentConversation] = useState(null);
+  const currentConversationRef = useRef(null);
   const [messages, setMessages] = useState([]);
   const [activeTask, setActiveTask] = useState(null);
   const [tasks, setTasks] = useState({});
@@ -306,6 +308,10 @@ export const ChatProvider = ({ children }) => {
     };
   }, [token, fetchSubscription]);
 
+  useEffect(() => {
+    currentConversationRef.current = currentConversation;
+  }, [currentConversation]);
+
   // Load conversations on mount or auth change
   const loadConversations = useCallback(async () => {
     if (!token) return;
@@ -314,15 +320,26 @@ export const ChatProvider = ({ children }) => {
       const res = await api.get('/chat/conversations');
       const convs = res.data.conversations || [];
       setConversations(convs);
-      if (convs.length > 0 && !currentConversation) {
-        selectConversation(convs[0]._id || convs[0].id);
+
+      const savedConvId =
+        typeof window !== 'undefined' ? localStorage.getItem(ACTIVE_CONV_STORAGE_KEY) : null;
+
+      if (!currentConversationRef.current) {
+        if (savedConvId && savedConvId !== 'new') {
+          const matchingConv = convs.find((c) => String(c._id || c.id) === String(savedConvId));
+          if (matchingConv) {
+            await selectConversation(matchingConv._id || matchingConv.id);
+          } else {
+            localStorage.setItem(ACTIVE_CONV_STORAGE_KEY, 'new');
+          }
+        }
       }
     } catch (err) {
       console.error('[DOERA Chat] Failed to load conversations:', err);
     } finally {
       setIsLoading(false);
     }
-  }, [token, currentConversation]);
+  }, [token]);
 
   useEffect(() => {
     if (token) {
@@ -353,6 +370,9 @@ export const ChatProvider = ({ children }) => {
     try {
       setIsLoading(true);
       const res = await api.get(`/chat/conversations/${conversationId}`);
+      if (typeof window !== 'undefined') {
+        localStorage.setItem(ACTIVE_CONV_STORAGE_KEY, String(conversationId));
+      }
       setCurrentConversation(res.data.conversation);
       setMessages(res.data.messages || []);
       
@@ -377,6 +397,9 @@ export const ChatProvider = ({ children }) => {
 
   // Create new conversation
   const createNewConversation = () => {
+    if (typeof window !== 'undefined') {
+      localStorage.setItem(ACTIVE_CONV_STORAGE_KEY, 'new');
+    }
     setCurrentConversation(null);
     setMessages([]);
     setActiveTask(null);
@@ -387,7 +410,11 @@ export const ChatProvider = ({ children }) => {
     try {
       await api.delete(`/chat/conversations/${conversationId}`);
       setConversations(prev => prev.filter(c => (c._id || c.id) !== conversationId));
-      if (currentConversation && (currentConversation._id || currentConversation.id) === conversationId) {
+      const savedConvId = typeof window !== 'undefined' ? localStorage.getItem(ACTIVE_CONV_STORAGE_KEY) : null;
+      if (
+        (currentConversation && (currentConversation._id || currentConversation.id) === conversationId) ||
+        String(savedConvId) === String(conversationId)
+      ) {
         createNewConversation();
       }
     } catch (err) {
@@ -459,6 +486,9 @@ export const ChatProvider = ({ children }) => {
 
       // Update current conversation safely
       if (conversation && (!currentConversation || currentConversation._id !== conversation._id)) {
+        if (typeof window !== 'undefined') {
+          localStorage.setItem(ACTIVE_CONV_STORAGE_KEY, String(conversation._id || conversation.id));
+        }
         setCurrentConversation(conversation);
         setConversations(prev => {
           if (!Array.isArray(prev)) return [conversation];
