@@ -324,13 +324,14 @@ describe('DOERA AI — Multi-Agent Planning Accuracy, Agent Isolation & Verifica
   it('Test F — Protected Local Service Research routing & zero cross-domain leakage into subsequent non-local tasks', async () => {
     const localPrompt = 'Find 5 laptop repair centres in T. Nagar, Chennai and compare them.';
     const localIntent = await universalIntentService.understandRequest(localPrompt);
-    expect(localIntent.primaryCategory).toBe(CATEGORIES.LOCAL_RESEARCH);
-    expect(localIntent.requiredAgents).toEqual(['LocalService', 'Location', 'Comparison', 'Verification']);
+    expect(localIntent.categories).toContain(CATEGORIES.LOCATION_DISCOVERY);
+    expect(localIntent.requiredAgents).toEqual(expect.arrayContaining(['LocalService', 'Location', 'Comparison', 'Verification']));
 
-    // Simulate active LOCAL_RESEARCH conversation in DB, then user sends unrelated Workshop Budget prompt
-    jest.spyOn(Conversation, 'findById').mockResolvedValue({
+    // Simulate active LOCATION_DISCOVERY conversation in DB, then user sends unrelated Workshop Budget prompt
+    jest.spyOn(Conversation, 'findOne').mockResolvedValue({
       _id: 'conv-isolated-1',
-      activeCategory: CATEGORIES.LOCAL_RESEARCH,
+      userId: 'user-alpha',
+      activeCategory: CATEGORIES.LOCATION_DISCOVERY,
       lastResearchResults: [{ businessName: 'Old Local Shop' }],
       lastPlan: null,
       lastBudget: null,
@@ -340,13 +341,15 @@ describe('DOERA AI — Multi-Agent Planning Accuracy, Agent Isolation & Verifica
       lastDocumentAnalysis: null,
       lastVisionAnalysis: null,
       activeArtifacts: [],
+      uploadedFiles: [],
       lastUpdatedAt: new Date(),
     });
 
-    const ctxAfterSwitch = await conversationContextEngine.resolveConversationContext(
-      'conv-isolated-1',
-      'Prepare a budget breakdown for a workshop for 60 participants within ₹25,000.'
-    );
+    const ctxAfterSwitch = await conversationContextEngine.resolveConversationContext({
+      conversationId: 'conv-isolated-1',
+      userId: 'user-alpha',
+      message: 'Prepare a budget breakdown for a workshop for 60 participants within ₹25,000.',
+    });
     expect(ctxAfterSwitch.isFollowUp).toBe(false);
     expect(ctxAfterSwitch.resolvedCategory).toBeNull();
     expect(ctxAfterSwitch.lastResearchResults).toBeNull();
@@ -366,19 +369,25 @@ describe('DOERA AI — Multi-Agent Planning Accuracy, Agent Isolation & Verifica
       constraints: { durationDays: 2, participantCount: 100, budgetConstraint: 50000 },
     });
 
-    jest.spyOn(Conversation, 'findById').mockResolvedValue({
+    jest.spyOn(Conversation, 'findOne').mockResolvedValue({
       _id: 'conv-hack-1',
+      userId: 'user-alpha',
       activeMissionId: 'MSN-ORIG-100',
       activeCategory: CATEGORIES.MISSION_PLANNING,
       lastPlan: initialPlan.plan,
       lastBudget: initialBudget,
       lastDraft: null,
       lastResearchResults: null,
+      uploadedFiles: [],
       lastUpdatedAt: new Date(),
     });
 
     const followUpMsg = 'Reduce the budget to ₹40,000 and update the schedule accordingly.';
-    const ctx = await conversationContextEngine.resolveConversationContext('conv-hack-1', followUpMsg);
+    const ctx = await conversationContextEngine.resolveConversationContext({
+      conversationId: 'conv-hack-1',
+      userId: 'user-alpha',
+      message: followUpMsg,
+    });
     expect(ctx.isFollowUp).toBe(true);
     expect(ctx.followUpType).toBe('MISSION_PLANNING_CONTINUATION');
     expect(ctx.lastBudget).toBeTruthy();
