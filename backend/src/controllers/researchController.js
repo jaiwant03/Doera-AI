@@ -46,22 +46,93 @@ export const coordinateResearch = async (req, res) => {
       overrideType,
     });
 
-    // Optionally save to ResearchSession history
+    // Persist rich ResearchSession history across ALL research modes (papers, wiki, news, verify, web)
     try {
+      const collectedSources = [];
+      let sid = 1;
+      (result.papers || []).forEach((p) => {
+        if (p?.title && p?.url) {
+          collectedSources.push({
+            id: sid++,
+            title: p.title,
+            url: p.url,
+            snippet: p.abstract?.slice(0, 200) || '',
+            source: p.source || 'Academic',
+            verified: true,
+          });
+        }
+      });
+      if (result.wikipedia?.url && result.wikipedia?.title) {
+        collectedSources.push({
+          id: sid++,
+          title: `Wikipedia: ${result.wikipedia.title}`,
+          url: result.wikipedia.url,
+          snippet: (result.wikipedia.rawSummary || result.wikipedia.summary || '').slice(0, 200),
+          source: 'Wikipedia',
+          verified: true,
+        });
+      }
+      (result.news?.articles || []).slice(0, 5).forEach((a) => {
+        if (a?.title && a?.link) {
+          collectedSources.push({
+            id: sid++,
+            title: a.title,
+            url: a.link,
+            snippet: (a.description || '').slice(0, 200),
+            source: a.source || 'RSS News',
+            verified: true,
+          });
+        }
+      });
+      (result.verification?.sources || []).forEach((s) => {
+        if (s?.title && s?.url) {
+          collectedSources.push({
+            id: sid++,
+            title: s.title,
+            url: s.url,
+            snippet: (s.snippet || '').slice(0, 200),
+            source: s.type || 'Evidence Source',
+            verified: true,
+          });
+        }
+      });
+      (result.webResearch?.sources || []).forEach((s) => {
+        if (s?.title && s?.url) {
+          collectedSources.push({
+            id: sid++,
+            title: s.title,
+            url: s.url,
+            snippet: (s.snippet || '').slice(0, 200),
+            source: 'Web Search',
+            verified: true,
+          });
+        }
+      });
+
+      const reportSummary =
+        typeof result.report === 'object' && result.report !== null
+          ? JSON.stringify(result.report)
+          : (result.answer ||
+              result.webResearch?.findingsReport ||
+              result.verification?.summary ||
+              result.wikipedia?.rawSummary ||
+              result.news?.synthesis?.summary ||
+              '');
+
       await ResearchSession.create({
         userId: req.user._id,
         conversationId: conversationId || null,
         query: promptText.trim(),
-        mode: result.missionType || 'comprehensive',
+        mode: result.missionType === 'COMPREHENSIVE_RESEARCH' ? 'deep' : 'detailed',
+        missionType: result.missionType || 'GENERAL_RESEARCH',
         status: 'completed',
-        sources: (result.papers || []).map((p) => ({
-          title: p.title,
-          url: p.url,
-          snippet: p.abstract?.slice(0, 200) || '',
-          source: p.source,
-          verified: true,
+        subtasks: (result.agentActivity || []).map((a) => ({
+          query: a.message || a.agent,
+          status: a.status === 'failed' ? 'failed' : 'completed',
+          resultSummary: `${a.agent}: ${a.status}`,
         })),
-        findingsReport: typeof result.report === 'object' ? JSON.stringify(result.report) : (result.answer || ''),
+        sources: collectedSources,
+        findingsReport: reportSummary,
       });
     } catch (saveErr) {
       logger.warn(`[ResearchController] Could not persist session history: ${saveErr.message}`);

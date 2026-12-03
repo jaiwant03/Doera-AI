@@ -239,13 +239,18 @@ class AcademicSearchService {
     if (sources.includes('openalex')) promises.push(this.searchOpenAlex(query, limit));
 
     const settled = await Promise.allSettled(promises);
-    const combined = [];
+    const sourceBuckets = settled
+      .filter((res) => res.status === 'fulfilled' && Array.isArray(res.value) && res.value.length > 0)
+      .map((res) => res.value);
 
-    settled.forEach((res) => {
-      if (res.status === 'fulfilled' && Array.isArray(res.value)) {
-        combined.push(...res.value);
+    // Round-robin interleave across arXiv, Crossref, OpenAlex for balanced multi-source diversity
+    const combined = [];
+    const maxLen = sourceBuckets.reduce((m, b) => Math.max(m, b.length), 0);
+    for (let i = 0; i < maxLen; i++) {
+      for (const bucket of sourceBuckets) {
+        if (bucket[i]) combined.push(bucket[i]);
       }
-    });
+    }
 
     // Deduplicate by normalized title
     const seenTitles = new Set();
