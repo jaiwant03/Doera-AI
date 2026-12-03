@@ -185,6 +185,138 @@ class FileStorageService {
   }
 
   /**
+   * Checks whether an extracted document contains usable non-empty text
+   */
+  hasValidExtractedText(doc) {
+    if (!doc || doc.extractionStatus === 'FAILED') return false;
+    if (typeof doc.extractedText !== 'string') return false;
+    const cleaned = doc.extractedText.replace(/\[(Page|Slide|Sheet)[^\]]*\]/gi, '').trim();
+    return cleaned.length > 0;
+  }
+
+  /**
+   * Persists extracted document text & structured metadata in FileMetadata
+   * Strictly scoped to { userId, conversationId }. Never modifies raw upload validation.
+   */
+  async saveExtractedDocumentMetadata({ userId, conversationId, doc, storagePath = null, fileId = null }) {
+    if (!userId || !conversationId || !doc || !doc.filename) return null;
+
+    const isValid = this.hasValidExtractedText(doc);
+    const structuredSnapshot = {
+      fileType: doc.fileType || 'DOCUMENT',
+      pageCount: doc.pageCount || 1,
+      wordCount: doc.wordCount || 0,
+      isScanned: Boolean(doc.isScanned),
+      isOcr: Boolean(doc.isOcr),
+      extractionStatus: doc.extractionStatus || (isValid ? 'COMPLETED' : 'FAILED'),
+      pages: Array.isArray(doc.pages) ? doc.pages.slice(0, 120) : [],
+      importantSections: Array.isArray(doc.importantSections) ? doc.importantSections : [],
+      extractedData: doc.extractedData || {},
+      technologies: Array.isArray(doc.technologies) ? doc.technologies : [],
+      limitations: Array.isArray(doc.limitations) ? doc.limitations : [],
+      fileSize: doc.fileSize || doc.size || 0,
+    };
+
+    try {
+      let existing = null;
+      const resolvedFileId = fileId || doc.fileId || null;
+      if (resolvedFileId && /^[0-9a-fA-F]{24}$/.test(String(resolvedFileId))) {
+        existing = await FileMetadata.findOne({ _id: resolvedFileId, userId, conversationId });
+      }
+      if (!existing) {
+        existing = await FileMetadata.findOne({
+          userId,
+          conversationId,
+          originalName: doc.filename,
+        }).sort({ createdAt: -1 });
+      }
+
+      if (existing) {
+        if (isValid) {
+          existing.extractedText = doc.extractedText;
+          existing.status = 'completed';
+        } else if (!existing.extractedText) {
+          existing.status = 'failed';
+        }
+        if (doc.summary || doc.summarization?.mainSubject) {
+          existing.summary = doc.summary || doc.summarization?.mainSubject;
+        }
+        existing.structuredData = structuredSnapshot;
+        if (!existing.storageUrl && (storagePath || doc.storagePath)) {
+          existing.storageUrl = storagePath || doc.storagePath;
+        }
+        await existing.save();
+        return existing;
+      }
+
+      if (!isValid) return null;
+
+      return await FileMetadata.create({
+        userId,
+        conversationId,
+        filename: `${Date.now()}-${String(doc.filename).replace(/[^a-zA-Z0-9._-]/g, '_')}`,
+        originalName: doc.filename,
+        mimeType: doc.mimeType || doc.type || 'application/octet-stream',
+        size: doc.fileSize || doc.size || 0,
+        storageUrl: storagePath || doc.storagePath || '',
+        extractedText: doc.extractedText,
+        summary: doc.summary || doc.summarization?.mainSubject || '',
+        structuredData: structuredSnapshot,
+        status: 'completed',
+      });
+    } catch (err) {
+      logger.warn(`[FileStorage] Extracted metadata persistence notice: ${err.message}`);
+      return null;
+    }
+  }
+
+  /**
+   * Retrieves extracted document snapshots from FileMetadata strictly scoped to { conversationId, userId }
+   */
+  async getConversationExtractedDocuments(conversationId, userId) {
+    if (!conversationId || !userId) return [];
+
+    try {
+      const files = await FileMetadata.find({
+        conversationId,
+        userId,
+        status: { $ne: 'failed' },
+        extractedText: { $exists: true, $ne: '' },
+      })
+        .sort({ createdAt: 1 })
+        .lean();
+
+      return files
+        .map((f) => {
+          const sd = f.structuredData || {};
+          return {
+            fileId: f._id,
+            filename: f.originalName || f.filename,
+            fileType: sd.fileType || 'DOCUMENT',
+            fileSize: sd.fileSize || f.size || 0,
+            storagePath: f.storageUrl || null,
+            pageCount: sd.pageCount || 1,
+            wordCount: sd.wordCount || 0,
+            isScanned: Boolean(sd.isScanned),
+            isOcr: Boolean(sd.isOcr),
+            extractionStatus: sd.extractionStatus || 'COMPLETED',
+            extractedText: f.extractedText,
+            summary: f.summary || '',
+            pages: Array.isArray(sd.pages) ? sd.pages : [],
+            importantSections: Array.isArray(sd.importantSections) ? sd.importantSections : [],
+            extractedData: sd.extractedData || {},
+            technologies: Array.isArray(sd.technologies) ? sd.technologies : [],
+            limitations: Array.isArray(sd.limitations) ? sd.limitations : [],
+          };
+        })
+        .filter((d) => this.hasValidExtractedText(d));
+    } catch (err) {
+      logger.warn(`[FileStorage] Failed loading conversation extracted docs: ${err.message}`);
+      return [];
+    }
+  }
+
+  /**
    * Retrieves all files uploaded in a conversation, ensuring buffers can be hydrated
    */
   async getConversationFiles(conversationId, userId) {
@@ -201,6 +333,8 @@ class FileStorageService {
       type: f.mimeType,
       size: f.size,
       storagePath: f.storageUrl,
+      extractedText: f.extractedText || null,
+      status: f.status || 'completed',
       createdAt: f.createdAt,
     }));
   }
