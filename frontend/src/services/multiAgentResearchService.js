@@ -73,6 +73,14 @@ export const multiAgentResearchService = {
   },
 
   /**
+   * Execute structured multi-query web research
+   */
+  async executeWebResearch({ query, mode = 'detailed', conversationId }) {
+    const res = await api.post('/research', { query, mode, conversationId });
+    return res.data;
+  },
+
+  /**
    * Get mission history sessions
    */
   async getSessions(conversationId) {
