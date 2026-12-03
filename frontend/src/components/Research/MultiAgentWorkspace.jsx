@@ -109,6 +109,68 @@ const formatReportToMarkdown = (report) => {
   return md;
 };
 
+const cleanPlainText = (raw) => {
+  if (!raw || typeof raw !== 'string') return '';
+  return raw
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&amp;/gi, '&')
+    .replace(/&lt;/gi, '<')
+    .replace(/&gt;/gi, '>')
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;|&apos;/gi, "'")
+    .replace(/\s+/g, ' ')
+    .trim();
+};
+
+const normalizeResearchMarkdown = (rawInput) => {
+  if (!rawInput) return '';
+  let raw = typeof rawInput === 'string' ? rawInput : JSON.stringify(rawInput, null, 2);
+  const trimmed = raw.trim();
+
+  if (trimmed.startsWith('{')) {
+    try {
+      const parsed = JSON.parse(trimmed);
+      if (parsed && typeof parsed === 'object') {
+        const unwrapped = unwrapReport(parsed);
+        if (unwrapped?.title || unwrapped?.executiveSummary || unwrapped?.coreFindings) {
+          raw = formatReportToMarkdown(unwrapped);
+        } else if (typeof parsed.answer === 'string') {
+          raw = parsed.answer;
+        } else if (typeof parsed.findingsReport === 'string') {
+          raw = parsed.findingsReport;
+        } else if (typeof parsed.summary === 'string') {
+          raw = parsed.summary;
+        }
+      }
+    } catch {
+      // Keep original text if not valid JSON
+    }
+  }
+
+  return raw
+    .split(/(```[\s\S]*?```)/g)
+    .map((segment) => {
+      if (segment.startsWith('```')) return segment;
+      let text = segment.replace(/\r\n/g, '\n');
+      if (!text.includes('\n') && text.includes('\\n')) {
+        text = text.replace(/\\n/g, '\n');
+      } else {
+        text = text.replace(/\\n(?=#|---|- |\* |\d+\.)/g, '\n');
+      }
+      text = text
+        .replace(/([^\n|])\s+---+(?:\s+|$)(?!\|)/g, '$1\n\n---\n\n')
+        .replace(/([^\n#])\s+(#{2,4}\s+)/g, '$1\n\n$2')
+        .replace(/^(#{1,4}\s+\*\*[^*\n]{2,100}\*\*)(?:[ \t]*[:\-–—]?[ \t]+)([A-Z0-9"'(\[])/gm, '$1\n\n$2')
+        .replace(/^(#{1,4})[ \t]+\*\*([^\n*][^*\n]*?)\*\*[ \t]*$/gm, '$1 $2')
+        .replace(/\n{3,}/g, '\n\n')
+        .trim();
+      return text;
+    })
+    .join('\n\n')
+    .trim();
+};
+
 export const MultiAgentWorkspace = ({ onClose, initialPrompt = '', conversationId }) => {
   const [activeTab, setActiveTab] = useState('workspace');
   const [prompt, setPrompt] = useState(initialPrompt);
@@ -457,7 +519,7 @@ export const MultiAgentWorkspace = ({ onClose, initialPrompt = '', conversationI
               <p className="doera-card-authors">
                 {Array.isArray(paper.authors) ? paper.authors.slice(0, 4).join(', ') : paper.authors}
               </p>
-              <p className="doera-card-abstract">{paper.abstract}</p>
+              <p className="doera-card-abstract">{cleanPlainText(paper.abstract)}</p>
             </div>
 
             <div className="doera-card-footer">
@@ -538,13 +600,13 @@ export const MultiAgentWorkspace = ({ onClose, initialPrompt = '', conversationI
           />
         )}
 
-        <p style={{ lineHeight: '1.65', fontSize: '0.94rem', color: '#E2D9F3', margin: 0 }}>
-          {exp?.overview || wiki.rawSummary || wiki.summary}
-        </p>
+        <div className="doera-report-inline-md" style={{ fontSize: '0.94rem', color: '#E2D9F3' }}>
+          <MarkdownRenderer content={normalizeResearchMarkdown(exp?.overview || wiki.rawSummary || wiki.summary)} />
+        </div>
 
         {exp?.overview && wiki.rawSummary && exp.overview !== wiki.rawSummary && (
           <p style={{ lineHeight: '1.55', fontSize: '0.85rem', color: '#A39DB0', marginTop: '0.5rem' }}>
-            <strong>Encyclopedic Extract:</strong> {wiki.rawSummary}
+            <strong>Encyclopedic Extract:</strong> {cleanPlainText(wiki.rawSummary)}
           </p>
         )}
 
@@ -610,9 +672,9 @@ export const MultiAgentWorkspace = ({ onClose, initialPrompt = '', conversationI
           <span className={`doera-verdict-pill ${verdictClass}`}>{vResult.overallVerdict}</span>
         </div>
 
-        <p style={{ margin: '0.45rem 0', color: '#D6D0E0', fontSize: '0.9rem', lineHeight: '1.5' }}>
-          {vResult.summary}
-        </p>
+        <div className="doera-report-inline-md" style={{ margin: '0.45rem 0', fontSize: '0.9rem' }}>
+          <MarkdownRenderer content={normalizeResearchMarkdown(vResult.summary)} />
+        </div>
 
         {Array.isArray(vResult.claims) && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.7rem', marginTop: '0.65rem' }}>
@@ -658,7 +720,9 @@ export const MultiAgentWorkspace = ({ onClose, initialPrompt = '', conversationI
               <h3>{syn.executiveHeadline || 'News Synthesis'}</h3>
               <span style={{ fontSize: '0.78rem', color: '#A39DB0' }}>RSS Intelligence</span>
             </div>
-            <p style={{ margin: '0 0 0.6rem', color: '#E2D9F3', lineHeight: 1.6 }}>{syn.summary}</p>
+            <div className="doera-report-inline-md" style={{ margin: '0 0 0.6rem', color: '#E2D9F3' }}>
+              <MarkdownRenderer content={normalizeResearchMarkdown(syn.summary)} />
+            </div>
             {syn.opinionVsReporting && (
               <p style={{ margin: 0, fontSize: '0.81rem', color: '#C084FC' }}>
                 <strong>Reporting vs Opinion:</strong> {syn.opinionVsReporting}
@@ -676,7 +740,7 @@ export const MultiAgentWorkspace = ({ onClose, initialPrompt = '', conversationI
                 </div>
                 <h4 className="doera-card-title">{art.title}</h4>
                 <p style={{ fontSize: '0.83rem', color: '#C5BFD2', margin: '0.45rem 0 0', lineHeight: '1.45' }}>
-                  {art.description}
+                  {cleanPlainText(art.description)}
                 </p>
               </div>
               <div className="doera-card-footer">
@@ -706,7 +770,7 @@ export const MultiAgentWorkspace = ({ onClose, initialPrompt = '', conversationI
 
         {web.findingsReport && (
           <div style={{ marginBottom: '1.15rem' }}>
-            <MarkdownRenderer content={web.findingsReport} />
+            <MarkdownRenderer content={normalizeResearchMarkdown(web.findingsReport)} />
           </div>
         )}
 
@@ -762,24 +826,52 @@ export const MultiAgentWorkspace = ({ onClose, initialPrompt = '', conversationI
           </div>
         </div>
         <div className="doera-report-body">
-          {r.objective && <p><strong>Objective:</strong> {r.objective}</p>}
-          {r.executiveSummary && <p><strong>Executive Summary:</strong> {r.executiveSummary}</p>}
+          {r.objective && (
+            <div className="doera-report-inline-md">
+              <MarkdownRenderer content={`**Objective:** ${normalizeResearchMarkdown(r.objective)}`} />
+            </div>
+          )}
+          {r.executiveSummary && (
+            <div className="doera-report-inline-md">
+              <MarkdownRenderer content={`### Executive Summary\n\n${normalizeResearchMarkdown(r.executiveSummary)}`} />
+            </div>
+          )}
           {Array.isArray(r.coreFindings) && r.coreFindings.map((cf, i) => (
-            <div key={i} className="doera-report-core-finding">
+            <div key={i} className="doera-report-core-finding doera-report-inline-md">
               <h4>{cf.heading}</h4>
-              <p style={{ margin: 0 }}>{cf.analysis}</p>
+              <MarkdownRenderer content={normalizeResearchMarkdown(cf.analysis)} />
             </div>
           ))}
-          {r.comparativeAnalysis && <p><strong>Comparative Analysis:</strong> {r.comparativeAnalysis}</p>}
+          {r.comparativeAnalysis && (
+            <div className="doera-report-inline-md">
+              <MarkdownRenderer content={`### Comparative Analysis\n\n${normalizeResearchMarkdown(r.comparativeAnalysis)}`} />
+            </div>
+          )}
           {Array.isArray(r.researchGapsAndLimitations) && (
             <div>
               <strong>Identified Gaps & Limitations:</strong>
               <ul style={{ paddingLeft: '1.25rem', margin: '0.45rem 0' }}>
-                {r.researchGapsAndLimitations.map((g, i) => <li key={i}>{g}</li>)}
+                {r.researchGapsAndLimitations.map((g, i) => <li key={i}>{cleanPlainText(g)}</li>)}
               </ul>
             </div>
           )}
-          {r.conclusion && <p><strong>Conclusion:</strong> {r.conclusion}</p>}
+          {r.conclusion && (
+            <div className="doera-report-inline-md">
+              <MarkdownRenderer content={`### Conclusion\n\n${normalizeResearchMarkdown(r.conclusion)}`} />
+            </div>
+          )}
+          {Array.isArray(r.bibliography?.citations) && r.bibliography.citations.length > 0 && (
+            <div style={{ marginTop: '0.5rem', paddingTop: '0.85rem', borderTop: '1px solid rgba(255,255,255,0.08)' }}>
+              <strong style={{ display: 'block', marginBottom: '0.55rem', color: '#FFF' }}>
+                References ({r.bibliography.style || 'IEEE'})
+              </strong>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem', fontSize: '0.83rem', color: '#C5BFD2' }}>
+                {r.bibliography.citations.map((c, idx) => (
+                  <div key={idx}>{c.citationText}</div>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </div>
     );
@@ -957,7 +1049,7 @@ export const MultiAgentWorkspace = ({ onClose, initialPrompt = '', conversationI
                         : 'Synthesized Overview'}
                     </h3>
                   </div>
-                  <MarkdownRenderer content={missionResult.answer} />
+                  <MarkdownRenderer content={normalizeResearchMarkdown(missionResult.answer)} />
                 </div>
               )}
 
@@ -1060,11 +1152,13 @@ export const MultiAgentWorkspace = ({ onClose, initialPrompt = '', conversationI
                   Dismiss
                 </button>
               </div>
-              <p style={{ color: '#E2D9F3', lineHeight: 1.6 }}>{comparisonResult.comparison.comparisonOverview}</p>
+              <div className="doera-report-inline-md" style={{ color: '#E2D9F3', marginBottom: '0.65rem' }}>
+                <MarkdownRenderer content={normalizeResearchMarkdown(comparisonResult.comparison.comparisonOverview)} />
+              </div>
               {comparisonResult.comparison.methodologyComparison && (
-                <p style={{ color: '#C5BFD2', lineHeight: 1.55 }}>
-                  <strong>Methodology Comparison:</strong> {comparisonResult.comparison.methodologyComparison}
-                </p>
+                <div className="doera-report-inline-md" style={{ color: '#C5BFD2' }}>
+                  <MarkdownRenderer content={`**Methodology Comparison:** ${normalizeResearchMarkdown(comparisonResult.comparison.methodologyComparison)}`} />
+                </div>
               )}
               <div className="doera-compare-grid">
                 <div className="doera-web-source-item">
@@ -1403,23 +1497,24 @@ export const MultiAgentWorkspace = ({ onClose, initialPrompt = '', conversationI
               </button>
             </div>
           ) : (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.7rem' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
               {historySessions.map((session, i) => {
                 const isExpanded = expandedSessionIdx === i;
+                const srcCount = session.sources?.length || 0;
+                const formattedNotes = session.findingsReport
+                  ? normalizeResearchMarkdown(session.findingsReport)
+                  : '';
                 return (
-                  <div
-                    key={session._id || i}
-                    style={{ padding: '1rem', background: 'rgba(14, 9, 21, 0.7)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '12px' }}
-                  >
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>
+                  <div key={session._id || i} className="doera-history-card">
+                    <div className="doera-history-card-top">
                       <div>
-                        <h4 style={{ margin: '0 0 0.25rem', color: '#FFF', fontSize: '0.94rem' }}>{session.query}</h4>
-                        <span style={{ fontSize: '0.75rem', color: '#8E8A99' }}>
-                          {new Date(session.createdAt).toLocaleString()} • {MISSION_DISPLAY_NAMES[session.missionType] || session.mode} • {session.sources?.length || 0} sources
+                        <h4 className="doera-history-query">{session.query}</h4>
+                        <span className="doera-history-meta">
+                          {new Date(session.createdAt).toLocaleString()} • {MISSION_DISPLAY_NAMES[session.missionType] || session.mode} • {srcCount} {srcCount === 1 ? 'source' : 'sources'}
                         </span>
                       </div>
-                      <div style={{ display: 'flex', gap: '0.5rem' }}>
-                        {session.findingsReport && (
+                      <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+                        {formattedNotes && (
                           <button
                             type="button"
                             className="doera-link-pill"
@@ -1443,16 +1538,56 @@ export const MultiAgentWorkspace = ({ onClose, initialPrompt = '', conversationI
                       </div>
                     </div>
 
-                    {isExpanded && session.findingsReport && (
-                      <div style={{ marginTop: '0.75rem', paddingTop: '0.75rem', borderTop: '1px solid rgba(255,255,255,0.08)', fontSize: '0.84rem', color: '#D6D0E0' }}>
-                        {(() => {
-                          try {
-                            const parsed = JSON.parse(session.findingsReport);
-                            return parsed.executiveSummary || session.findingsReport;
-                          } catch {
-                            return session.findingsReport.slice(0, 600);
-                          }
-                        })()}
+                    {isExpanded && formattedNotes && (
+                      <div className="doera-history-preview">
+                        <div className="doera-history-preview-header">
+                          <span>Formatted Research Notes</span>
+                          <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap' }}>
+                            <button
+                              type="button"
+                              className="doera-link-pill"
+                              onClick={() => handleCopyText(formattedNotes, `hist_${session._id || i}`)}
+                            >
+                              {copiedId === `hist_${session._id || i}` ? <Check size={12} color="#34D399" /> : <Copy size={12} />}
+                              <span>{copiedId === `hist_${session._id || i}` ? 'Copied' : 'Copy Notes'}</span>
+                            </button>
+                            <button
+                              type="button"
+                              className="doera-link-pill"
+                              onClick={() => handleDownloadText(formattedNotes, 'doera-research-notes.md', 'text/markdown')}
+                            >
+                              <Download size={12} />
+                              <span>Export .md</span>
+                            </button>
+                          </div>
+                        </div>
+
+                        <div className="doera-history-preview-body">
+                          <MarkdownRenderer content={formattedNotes} />
+                        </div>
+
+                        {srcCount > 0 && (
+                          <div className="doera-history-sources">
+                            <span className="doera-history-sources-label">Sources ({srcCount}):</span>
+                            <div className="doera-history-sources-list">
+                              {session.sources.slice(0, 8).map((src, sIdx) => (
+                                src?.url ? (
+                                  <a
+                                    key={sIdx}
+                                    href={src.url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="doera-link-pill"
+                                    title={src.title}
+                                  >
+                                    <ExternalLink size={11} />
+                                    <span>{src.title?.length > 44 ? `${src.title.slice(0, 44)}...` : src.title}</span>
+                                  </a>
+                                ) : null
+                              ))}
+                            </div>
+                          </div>
+                        )}
                       </div>
                     )}
                   </div>

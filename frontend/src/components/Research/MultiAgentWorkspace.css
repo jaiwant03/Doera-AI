@@ -692,6 +692,153 @@
   font-size: 0.96rem;
 }
 
+/* Scoped Markdown Prose inside Research Workspace */
+.doera-research-workspace .doera-markdown-body {
+  color: #DFD8EC;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  word-break: break-word;
+}
+
+.doera-research-workspace .doera-markdown-body > *:first-child {
+  margin-top: 0;
+}
+
+.doera-research-workspace .doera-markdown-body > *:last-child {
+  margin-bottom: 0;
+}
+
+.doera-research-workspace .doera-prose-p {
+  margin: 0 0 0.8rem 0;
+  color: #DFD8EC;
+  line-height: 1.65;
+}
+
+.doera-research-workspace .doera-prose-p:last-child {
+  margin-bottom: 0;
+}
+
+.doera-research-workspace .doera-prose-h1 {
+  font-size: 1.18rem;
+  margin: 1rem 0 0.65rem;
+  padding-bottom: 0.4rem;
+}
+
+.doera-research-workspace .doera-prose-h2 {
+  font-size: 1.05rem;
+  margin: 1.1rem 0 0.55rem;
+  padding-bottom: 0.35rem;
+}
+
+.doera-research-workspace .doera-prose-h3 {
+  font-size: 0.96rem;
+  margin: 0.95rem 0 0.45rem;
+}
+
+.doera-research-workspace .doera-prose-h4 {
+  font-size: 0.9rem;
+  margin: 0.75rem 0 0.35rem;
+}
+
+.doera-research-workspace .doera-prose-hr {
+  margin: 1rem 0;
+}
+
+.doera-research-workspace .doera-prose-list {
+  margin: 0.45rem 0 0.85rem 1.25rem;
+}
+
+.doera-research-workspace .doera-prose-list li {
+  margin-bottom: 0.35rem;
+  line-height: 1.58;
+}
+
+.doera-report-inline-md .doera-prose-p {
+  margin-bottom: 0.45rem;
+}
+
+/* Mission History Cards & Formatted Preview */
+.doera-history-card {
+  padding: 1rem 1.1rem;
+  background: rgba(14, 9, 21, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  transition: border-color 0.18s ease;
+}
+
+.doera-history-card:hover {
+  border-color: rgba(255, 85, 189, 0.25);
+}
+
+.doera-history-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.doera-history-query {
+  margin: 0 0 0.25rem;
+  color: #FFF;
+  font-size: 0.96rem;
+  font-weight: 600;
+}
+
+.doera-history-meta {
+  font-size: 0.76rem;
+  color: #8E8A99;
+}
+
+.doera-history-preview {
+  margin-top: 0.9rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.doera-history-preview-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #C084FC;
+}
+
+.doera-history-preview-body {
+  padding: 0.95rem 1.1rem;
+  background: rgba(0, 0, 0, 0.26);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 10px;
+  max-height: 460px;
+  overflow-y: auto;
+}
+
+.doera-history-sources {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.doera-history-sources-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #A39DB0;
+}
+
+.doera-history-sources-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
 /* Clean Empty States */
 .doera-empty-state {
   text-align: center;
