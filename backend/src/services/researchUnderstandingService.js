@@ -72,11 +72,11 @@ class ResearchUnderstandingService {
       prev = cleaned;
       cleaned = cleaned
         .replace(
-          /^(?:please\s+)?(?:what\s+(?:is|are|was|were)(?:\s+the)?|who\s+(?:is|are|was|were)|which\s+(?:are|is)(?:\s+the)?|how\s+(?:does|do|is|are)|can\s+you\s+(?:explain|tell|list|give|compare)|tell\s+me\s+(?:what|about)|explain(?:\s+the)?|define|describe|summarize(?:\s+research\s+on|\s+recent\s+developments\s+in)?|research(?:\s+on)?|investigate|explore|analyze|study|list(?:\s+of)?|overview\s+of|summary\s+of|differences?\s+between|difference\s+between|comparison\s+(?:between|of)|compare|verify\s+(?:whether|that|claim:?)|fact[- ]?check:?|check\s+(?:whether|if)|is\s+it\s+true\s+that|major|main|common|different|various|types?\s+of|kinds?\s+of|categories\s+of|classification\s+of|forms?\s+of|models?\s+of|architectures?\s+of|examples?\s+of|applications?\s+of|uses?\s+of|benefits?\s+of|advantages?\s+of|disadvantages?\s+of|features?\s+of|components?\s+of|the|a|an)\s+/i,
+          /^(?:please\s+)?(?:what\s+(?:is|are|was|were)(?:\s+the)?|who\s+(?:is|are|was|were)|which\s+(?:are|is)(?:\s+the)?|how\s+(?:does|do|is|are)|can\s+you\s+(?:explain|tell|list|give|compare)|tell\s+me\s+(?:what|about)|explain(?:\s+the)?|define|describe|summarize(?:\s+research\s+on|\s+recent\s+developments\s+in)?|research(?:\s+on)?|investigate|explore|analyze|study|list(?:\s+of)?|overview\s+of|summary\s+of|differences?\s+between|difference\s+between|comparison\s+(?:between|of)|compare|verify\s+(?:whether|if|that|claim:?)|fact[- ]?check:?|check\s+(?:whether|if)|whether|is\s+it\s+true\s+that|major|main|common|different|various|types?\s+of|kinds?\s+of|categories\s+of|classification\s+of|forms?\s+of|models?\s+of|architectures?\s+of|examples?\s+of|applications?\s+of|uses?\s+of|benefits?\s+of|advantages?\s+of|disadvantages?\s+of|features?\s+of|components?\s+of|the|a|an)\s+/i,
           ''
         )
         .replace(
-          /\s+(?:types?|kinds?|categories|classifications?|forms?|variants?|examples?|applications?|uses?|benefits?|advantages?|disadvantages?|features?|components?|explained|explanation|meaning|definition|summary|does|do)$/i,
+          /\s+(?:types?|kinds?|categories|classifications?|forms?|variants?|examples?|applications?|uses?|benefits?|advantages?|disadvantages?|features?|components?|explained|explanation|meaning|definition|summary|does|do|factual\s+information)$/i,
           ''
         )
         .replace(/^[,.\s;:-]+|[,.\s;:-]+$/g, '')

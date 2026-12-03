@@ -88,9 +88,26 @@ class FactVerificationService {
     const cleanClaim = this._cleanStatement(statement);
     const { primaryQuery, wikiConcept, keywords } = this._extractSearchTerms(cleanClaim);
 
+    const wikiUnderstandingPrimary = {
+      mainSubject: primaryQuery,
+      resolvedQuery: primaryQuery,
+      isConceptualQuestion: true,
+      isEntityQuestion: false,
+      subtopics: keywords,
+    };
+    const wikiUnderstandingShort = {
+      mainSubject: wikiConcept,
+      resolvedQuery: wikiConcept,
+      isConceptualQuestion: true,
+      isEntityQuestion: false,
+      subtopics: keywords,
+    };
+
     const [wikiPrimary, wikiShort, academicResult, webResult] = await Promise.allSettled([
-      wikipediaService.lookupConcept(primaryQuery, cleanClaim),
-      wikiConcept !== primaryQuery ? wikipediaService.lookupConcept(wikiConcept, cleanClaim) : Promise.resolve({ found: false }),
+      wikipediaService.lookupConcept(primaryQuery, cleanClaim, wikiUnderstandingPrimary),
+      wikiConcept !== primaryQuery
+        ? wikipediaService.lookupConcept(wikiConcept, cleanClaim, wikiUnderstandingShort)
+        : Promise.resolve({ found: false }),
       academicSearchService.searchPapers(primaryQuery, { limit: 3 }),
       researchService.searchWeb(cleanClaim),
     ]);
