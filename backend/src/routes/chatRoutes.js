@@ -10,6 +10,7 @@ import {
   togglePinConversation,
   archiveConversation,
   feedbackMessage,
+  updateMessageAndRegenerate,
 } from '../controllers/chatController.js';
 import { authenticate } from '../middleware/auth.js';
 import { chatLimiter } from '../middleware/rateLimiter.js';
@@ -37,5 +38,6 @@ router.patch('/conversations/:id/archive', archiveConversation);
 
 // Messages
 router.post('/messages/:id/feedback', feedbackMessage);
+router.put('/messages/:id', chatLimiter, updateMessageAndRegenerate);
 
 export default router;

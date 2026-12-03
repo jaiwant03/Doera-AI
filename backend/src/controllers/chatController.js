@@ -762,7 +762,7 @@ ${memoryContext}`;
 
 // 3. STANDARD REST SEND MESSAGE (RETAINED FOR ZERO-REGRESSION TEST & BACKWARD COMPATIBILITY)
 export const sendMessage = async (req, res, next) => {
-  const { conversationId, message, model, attachments = [], userLocation } = req.body;
+  const { conversationId, message, model, attachments = [], userLocation, editMessageId = null } = req.body;
   const userId = req.user._id;
 
   if (!message && attachments.length === 0) {
@@ -792,7 +792,64 @@ export const sendMessage = async (req, res, next) => {
       conversation = await Conversation.findOne({ _id: conversationId, userId });
     }
 
-    if (!conversation) {
+    // If editing/updating an existing user prompt, truncate that turn & downstream messages before regenerating cleanly
+    let effectiveIncomingAttachments = attachments;
+    if (editMessageId && conversation) {
+      const allMsgs = await Message.find({ conversationId: conversation._id, userId })
+        .sort({ createdAt: 1, _id: 1 })
+        .select('_id createdAt taskId attachments sender role')
+        .lean();
+
+      const targetIdx = allMsgs.findIndex(
+        (m) => String(m._id) === String(editMessageId) && (m.sender === 'user' || m.role === 'user')
+      );
+
+      if (targetIdx === -1) {
+        await usageService.releaseQuota(userId, requestId, 'Message not found for edit').catch(() => {});
+        return res.status(404).json({ error: 'Original user question not found in this conversation.' });
+      }
+
+      const targetMsg = allMsgs[targetIdx];
+      const preservedAttachments = Array.isArray(targetMsg.attachments) ? targetMsg.attachments : [];
+      if (
+        (!effectiveIncomingAttachments || effectiveIncomingAttachments.length === 0) &&
+        (!conversation.uploadedFiles || conversation.uploadedFiles.length === 0) &&
+        preservedAttachments.length > 0
+      ) {
+        effectiveIncomingAttachments = preservedAttachments;
+      }
+
+      const toDelete = allMsgs.slice(targetIdx);
+      const msgIdsToDelete = toDelete.map((m) => m._id);
+      const taskIdsToDelete = toDelete.map((m) => m.taskId).filter(Boolean);
+
+      await Message.deleteMany({ _id: { $in: msgIdsToDelete }, conversationId: conversation._id, userId });
+      await Task.deleteMany({
+        conversationId: conversation._id,
+        userId,
+        $or: [
+          { _id: { $in: taskIdsToDelete } },
+          { createdAt: { $gte: targetMsg.createdAt } },
+        ],
+      });
+
+      if (targetIdx === 0 && message?.trim()) {
+        conversation.title = message.length > 40 ? `${message.substring(0, 37)}...` : message;
+        conversation.historyContext = '';
+        conversation.lastDocumentAnalysis = null;
+        conversation.lastVisionAnalysis = null;
+        conversation.lastPlan = null;
+        conversation.lastBudget = null;
+        conversation.lastDraft = null;
+        conversation.lastChartConfig = null;
+        conversation.lastCalculation = null;
+        conversation.lastResearchResults = null;
+      }
+      conversation.lastMessageAt = new Date();
+      if (model) conversation.selectedModel = model;
+      await conversation.save();
+      logger.info(`[DOERA Chat] Edited prompt ${editMessageId}: replaced ${msgIdsToDelete.length} message(s) and regenerating.`);
+    } else if (!conversation) {
       const title = message.length > 40 ? `${message.substring(0, 37)}...` : message;
       conversation = await Conversation.create({
         userId,
@@ -811,7 +868,7 @@ export const sendMessage = async (req, res, next) => {
       conversationId: conversation?._id || conversationId,
       userId,
       message,
-      incomingAttachments: attachments,
+      incomingAttachments: effectiveIncomingAttachments,
     });
 
     conversation = contextPayload.conversation;
@@ -1364,6 +1421,7 @@ ${memoryContext}`;
       task,
       locationData: finalLocationData,
       chartConfig: finalChartConfig,
+      editedMessageId: editMessageId || null,
       usage: {
         plan: quota.plan,
         dailyLimit: quota.dailyLimit,
@@ -1382,6 +1440,26 @@ ${memoryContext}`;
       return res.status(403).json(error.details);
     }
     next(error);
+  }
+};
+
+// 3b. UPDATE EXISTING USER MESSAGE & REGENERATE ANSWER
+export const updateMessageAndRegenerate = async (req, res, next) => {
+  try {
+    const messageId = req.params.id;
+    let convId = req.body?.conversationId;
+    if (!convId && messageId) {
+      const existing = await Message.findOne({ _id: messageId, userId: req.user._id }).select('conversationId').lean();
+      if (existing) convId = existing.conversationId;
+    }
+    req.body = {
+      ...req.body,
+      conversationId: convId,
+      editMessageId: messageId,
+    };
+    return sendMessage(req, res, next);
+  } catch (err) {
+    next(err);
   }
 };
 
