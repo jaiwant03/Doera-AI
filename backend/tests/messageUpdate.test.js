@@ -87,10 +87,11 @@ describe('DOERA AI — Update User Prompt & Regenerate Answer', () => {
       return { ...obj, toObject: () => obj };
     });
 
-    jest.spyOn(universalIntentService, 'classify').mockResolvedValue({
-      category: 'CONVERSATION',
-      confidence: 0.9,
-      isSimpleQuery: true,
+    jest.spyOn(universalIntentService, 'understandRequest').mockResolvedValue({
+      primaryCategory: 'CONVERSATION',
+      categories: ['CONVERSATION'],
+      requiredAgents: [],
+      isActionTask: false,
     });
     jest.spyOn(llmService, 'generate').mockResolvedValue(
       '### Tech Stack\nThe hackathon presentation outlines React, Node.js, MongoDB, and multi-agent orchestration.'
@@ -179,9 +180,11 @@ describe('DOERA AI — Update User Prompt & Regenerate Answer', () => {
         return this;
       },
     }));
-    jest.spyOn(universalIntentService, 'classify').mockResolvedValue({
-      category: 'CONVERSATION',
-      isSimpleQuery: true,
+    jest.spyOn(universalIntentService, 'understandRequest').mockResolvedValue({
+      primaryCategory: 'CONVERSATION',
+      categories: ['CONVERSATION'],
+      requiredAgents: [],
+      isActionTask: false,
     });
     jest.spyOn(llmService, 'generate').mockResolvedValue('Updated answer for revised question.');
 
