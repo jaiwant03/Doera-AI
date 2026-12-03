@@ -63,6 +63,9 @@ const TaskStateAnnotation = Annotation.Root({
   planningData: Annotation({ reducer: (x, y) => y ?? x, default: () => null }),
   budgetData: Annotation({ reducer: (x, y) => y ?? x, default: () => null }),
   lastDocumentAnalysis: Annotation({ reducer: (x, y) => y ?? x, default: () => null }),
+  documentContextError: Annotation({ reducer: (x, y) => y ?? x, default: () => null }),
+  historyContext: Annotation({ reducer: (x, y) => y ?? x, default: () => '' }),
+  contextSummary: Annotation({ reducer: (x, y) => y ?? x, default: () => '' }),
   lastResearchResults: Annotation({ reducer: (x, y) => y ?? x, default: () => null }),
   missionId: Annotation({ reducer: (x, y) => y ?? x, default: () => null }),
   missionType: Annotation({ reducer: (x, y) => y ?? x, default: () => null }),
@@ -943,14 +946,107 @@ const documentNode = async (state) => {
     { step: { id: 'doc', name: 'Document analysis and extraction', status: 'in_progress', timestamp: new Date() } }
   );
 
+  const hasIncomingFiles = Array.isArray(state.attachments) && state.attachments.length > 0;
+  const hasCachedDocs = Array.isArray(state.lastDocumentAnalysis?.documents) && state.lastDocumentAnalysis.documents.length > 0;
+
+  if (!hasIncomingFiles && !hasCachedDocs) {
+    const recoveryMsg =
+      state.documentContextError?.message ||
+      'Unable to locate readable extracted content or original file buffer for this document in the current conversation. Please re-upload the document to continue.';
+    const failedSteps = (state.steps || []).map((s) =>
+      s.agent === 'Document' || s.id === 'doc'
+        ? { ...s, status: 'failed', details: recoveryMsg, timestamp: new Date() }
+        : s
+    );
+    return {
+      steps: failedSteps,
+      status: 'FAILED',
+      error: { code: 'MISSING_DOCUMENT_CONTENT', message: recoveryMsg },
+      discoveredData: {
+        ...(state.discoveredData || {}),
+        documents: [],
+        crossDocAnalysis: null,
+        documentError: recoveryMsg,
+      },
+      outcome: { summary: recoveryMsg, verificationDimensions: [] },
+      currentAgent: 'Orchestrator',
+      currentAction: recoveryMsg,
+      bookingDetails: null,
+      pendingApproval: null,
+      externalContacts: [],
+    };
+  }
+
   const docResult = await documentAgent.analyzeDocument(state, state.attachments || []);
+  let finalDocs = Array.isArray(docResult.documents) ? docResult.documents : [];
+  let finalCrossDoc = docResult.crossDocAnalysis || null;
+
+  const hasReadableDoc = finalDocs.some(
+    (d) =>
+      d &&
+      d.extractionStatus !== 'FAILED' &&
+      typeof d.extractedText === 'string' &&
+      d.extractedText.replace(/\[(Page|Slide|Sheet)[^\]]*\]/gi, '').trim().length > 0
+  );
+
+  if (!hasReadableDoc) {
+    const reasonList = finalDocs
+      .flatMap((d) => [...(d.limitations || []), ...(d.missingInformation || [])])
+      .filter(Boolean);
+    const errMsg =
+      state.documentContextError?.message ||
+      (reasonList.length > 0
+        ? `Document extraction failed (${reasonList.join('; ')}). Please re-upload a readable file or try again.`
+        : 'Unable to extract readable content from the uploaded document. Please re-upload the file to continue.');
+
+    const failedSteps = (state.steps || []).map((s) =>
+      s.agent === 'Document' || s.id === 'doc'
+        ? { ...s, status: 'failed', details: errMsg, timestamp: new Date() }
+        : s
+    );
+    return {
+      steps: failedSteps,
+      status: 'FAILED',
+      error: { code: 'EXTRACTION_FAILED', message: errMsg },
+      discoveredData: {
+        ...(state.discoveredData || {}),
+        documents: finalDocs,
+        crossDocAnalysis: null,
+        documentError: errMsg,
+      },
+      outcome: { summary: errMsg, verificationDimensions: [] },
+      currentAgent: 'Orchestrator',
+      currentAction: errMsg,
+      bookingDetails: null,
+      pendingApproval: null,
+      externalContacts: [],
+    };
+  }
+
+  // If user uploaded a new document in an existing multi-document conversation and requested comparison
+  const isCompareFollowUp = /(compare|comparison|difference between|differences?\b|\bvs\.?\b|versus|both (documents?|files?|pdfs?|ppts?|proposals?)|previous (document|file|pdf|ppt))/i.test(
+    state.userRequest || ''
+  );
+  if (hasIncomingFiles && hasCachedDocs && isCompareFollowUp) {
+    const newNames = new Set(finalDocs.map((d) => (d.filename || '').toLowerCase()));
+    const priorUniqueDocs = state.lastDocumentAnalysis.documents.filter(
+      (d) => d && !newNames.has((d.filename || '').toLowerCase()) && d.extractedText
+    );
+    if (priorUniqueDocs.length > 0) {
+      const combinedDocs = [...priorUniqueDocs, ...finalDocs];
+      finalDocs = combinedDocs;
+      if (!finalCrossDoc) {
+        finalCrossDoc = await documentAgent.performMultiDocComparison(combinedDocs, state.userRequest);
+      }
+    }
+  }
 
   const steps = state.steps.map((s) =>
     s.agent === 'Document' || s.id === 'doc'
       ? {
           ...s,
           status: 'completed',
-          details: `Processed ${docResult.documentCount} documents. Extracted key findings and section references.`,
+          details: `Processed ${finalDocs.length} document(s). Extracted key findings and section references.`,
           timestamp: new Date(),
         }
       : s
@@ -960,7 +1056,7 @@ const documentNode = async (state) => {
     state,
     'STEP_PROGRESS',
     'Document',
-    `Audited ${docResult.documentCount} documents with section references.`,
+    `Audited ${finalDocs.length} document(s) with section references.`,
     { step: { id: 'doc', name: 'Document analysis and extraction', status: 'completed', timestamp: new Date() } }
   );
 
@@ -968,10 +1064,10 @@ const documentNode = async (state) => {
     steps,
     discoveredData: {
       ...(state.discoveredData || {}),
-      documents: docResult.documents,
-      crossDocAnalysis: docResult.crossDocAnalysis,
+      documents: finalDocs,
+      crossDocAnalysis: finalCrossDoc,
     },
-    dataPayload: docResult.documents?.[0]?.extractedData || state.dataPayload,
+    dataPayload: finalDocs?.[0]?.extractedData || state.dataPayload,
     currentAgent: state.requiredAgents.includes('DataAnalysis') ? 'DataAnalysis' : 'Verification',
     currentAction: 'Document analysis complete.',
     bookingDetails: null,
@@ -1451,8 +1547,9 @@ const workflow = new StateGraph(TaskStateAnnotation)
     return 'verification';
   })
 
-  // Document -> DataAnalysis or Verification (strictly no unneeded research/booking)
+  // Document -> END on failure, else DataAnalysis or Verification (strictly no unneeded research/booking)
   .addConditionalEdges('document', (state) => {
+    if (state.status === 'FAILED' || state.discoveredData?.documentError) return END;
     const req = state.requiredAgents || [];
     if (req.includes('DataAnalysis')) return 'data_analysis';
     if (req.includes('Research') && state.category !== 'DOCUMENT_ANALYSIS') return 'research';
