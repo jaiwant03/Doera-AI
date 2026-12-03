@@ -289,7 +289,7 @@ describe('DOERA AI — Multi-Agent Planning Accuracy, Agent Isolation & Verifica
 
     expect(commRes.dispatched).toBe(false);
     expect(commRes.deliveryStatus).toBe('DRAFT_ONLY');
-    expect(commRes.drafts[0].recipient).toMatch(/HOD/i);
+    expect(commRes.drafts[0].recipient).toMatch(/Head of Department|HOD/i);
     expect(commRes.drafts[0].missingPlaceholders.length).toBeGreaterThan(0);
 
     const verifyRes = await verificationAgent.verifyOutcome({
