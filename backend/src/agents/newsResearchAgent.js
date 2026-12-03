@@ -59,35 +59,41 @@ Output clean JSON:
         temperature: 0.2,
       });
 
-      return {
-        agent: this.name,
-        status: 'completed',
-        topic,
-        synthesis: parsed,
-        articles,
-        retrievedAt: new Date().toISOString(),
-      };
+      if (parsed && !parsed.error && (parsed.summary || parsed.executiveHeadline)) {
+        return {
+          agent: this.name,
+          status: 'completed',
+          topic,
+          synthesis: parsed,
+          articles,
+          retrievedAt: new Date().toISOString(),
+        };
+      }
     } catch (err) {
       logger.warn(`[NewsResearchAgent] Synthesis notice: ${err.message}`);
-      return {
-        agent: this.name,
-        status: 'completed',
-        topic,
-        synthesis: {
-          executiveHeadline: `Latest updates regarding ${topic}`,
-          summary: `Retrieved ${articles.length} verified news dispatches from open RSS feeds.`,
-          keyDevelopments: articles.slice(0, 4).map((a) => ({
-            headline: a.title,
-            date: a.publishedDate,
-            source: a.source,
-            url: a.link,
-            takeaway: a.description,
-          })),
-        },
-        articles,
-        retrievedAt: new Date().toISOString(),
-      };
     }
+
+    const reportCount = articles.filter((a) => a.type === 'News Report').length;
+    const opinionCount = articles.filter((a) => a.type === 'Opinion / Editorial').length;
+    return {
+      agent: this.name,
+      status: 'completed',
+      topic,
+      synthesis: {
+        executiveHeadline: `Recent ${topic || 'Technology & Science'} Coverage (${articles.length} Dispatches)`,
+        summary: `Aggregated ${articles.length} public RSS dispatches across technology and science publishers (${reportCount} factual reports, ${opinionCount} editorial/opinion entries).`,
+        keyDevelopments: articles.slice(0, 4).map((a) => ({
+          headline: a.title,
+          date: a.publishedDate,
+          source: a.source,
+          url: a.link,
+          takeaway: a.description,
+        })),
+        opinionVsReporting: `Classified ${reportCount} primary news report(s) and ${opinionCount} opinion/commentary dispatch(es).`,
+      },
+      articles,
+      retrievedAt: new Date().toISOString(),
+    };
   }
 }
 

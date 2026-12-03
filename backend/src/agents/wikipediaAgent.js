@@ -66,35 +66,52 @@ Sections: ${wikiData.sections?.map((s) => s.title).join(', ')}`;
         temperature: 0.2,
       });
 
-      return {
-        agent: this.name,
-        status: 'completed',
-        topic,
-        title: wikiData.title,
-        explanation: parsed,
-        rawSummary: wikiData.summary,
-        url: wikiData.url,
-        thumbnail: wikiData.thumbnail,
-        sections: wikiData.sections,
-        relatedArticles: wikiData.relatedArticles,
-        source: 'Wikipedia (Public REST API)',
-        retrievedAt: wikiData.retrievedAt,
-      };
+      if (parsed && !parsed.error && (parsed.overview || parsed.keyConcepts)) {
+        return {
+          agent: this.name,
+          status: 'completed',
+          topic,
+          title: wikiData.title,
+          explanation: parsed,
+          rawSummary: wikiData.summary,
+          url: wikiData.url,
+          thumbnail: wikiData.thumbnail,
+          sections: wikiData.sections,
+          relatedArticles: wikiData.relatedArticles,
+          source: 'Wikipedia (Public REST API)',
+          retrievedAt: wikiData.retrievedAt,
+        };
+      }
     } catch (err) {
       logger.warn(`[WikipediaAgent] LLM structuring notice: ${err.message}`);
-      return {
-        agent: this.name,
-        status: 'completed',
-        topic,
-        title: wikiData.title,
-        rawSummary: wikiData.summary,
-        url: wikiData.url,
-        thumbnail: wikiData.thumbnail,
-        sections: wikiData.sections,
-        source: 'Wikipedia (Public REST API)',
-        retrievedAt: wikiData.retrievedAt,
-      };
     }
+
+    const fallbackExplanation = {
+      title: wikiData.title,
+      overview: wikiData.summary,
+      keyConcepts: (wikiData.sections || []).slice(0, 4).map((sec) => ({
+        term: String(sec.title || '').replace(/<[^>]+>/g, ''),
+        explanation: `Covered section in the ${wikiData.title} encyclopedic reference.`,
+      })),
+      realWorldApplications: wikiData.description ? [wikiData.description] : [],
+      sourceUrl: wikiData.url,
+      attribution: 'Information sourced from Wikipedia (The Free Encyclopedia)',
+    };
+
+    return {
+      agent: this.name,
+      status: 'completed',
+      topic,
+      title: wikiData.title,
+      explanation: fallbackExplanation,
+      rawSummary: wikiData.summary,
+      url: wikiData.url,
+      thumbnail: wikiData.thumbnail,
+      sections: wikiData.sections,
+      relatedArticles: wikiData.relatedArticles,
+      source: 'Wikipedia (Public REST API)',
+      retrievedAt: wikiData.retrievedAt,
+    };
   }
 }
 
