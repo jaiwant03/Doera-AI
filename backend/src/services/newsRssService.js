@@ -1,5 +1,6 @@
 import axios from 'axios';
 import cacheService from './cacheService.js';
+import sourceRelevanceService from './sourceRelevanceService.js';
 import { logger } from '../utils/logger.js';
 
 /**
@@ -83,6 +84,10 @@ class NewsRssService {
         description = `${description.substring(0, 277)}...`;
       }
 
+      // Extract authentic publisher attribution (supports Google News <source> tag)
+      const pubSourceMatch = block.match(/<source[^>]*>(?:<!\[CDATA\[([\s\S]*?)\]\]>|([\s\S]*?))<\/source>/i);
+      const itemSource = (pubSourceMatch ? (pubSourceMatch[1] || pubSourceMatch[2]) : '').replace(/<[^>]+>/g, '').trim() || feedName;
+
       // Detect if opinion / analysis or news report
       const isOpinion = /opinion|editorial|perspective|review|column|commentary/i.test(title);
 
@@ -90,7 +95,7 @@ class NewsRssService {
         articles.push({
           title,
           link,
-          source: feedName,
+          source: itemSource,
           publishedDate: isoDate || 'Recent',
           rawDate,
           description: description || 'No summary available for this feed entry.',
@@ -124,16 +129,27 @@ class NewsRssService {
   }
 
   /**
-   * Search news across all configured feeds for a topic or keyword
+   * Search news across public feeds & Google News topic RSS with strict relevance filtering
    */
   async searchNews(topic = '', limit = 10) {
-    const cacheKey = `news:${topic}:${limit}`;
+    const cleanTopic = String(topic || '').trim();
+    const isGenericFeed = !cleanTopic || /^(tech|technology|all|general)$/i.test(cleanTopic);
+    const cacheKey = `news:${cleanTopic}:${limit}`;
     const cached = await this._getCache(cacheKey);
     if (cached) return cached;
 
-    logger.info(`[NewsRssService] Searching feeds for topic: "${topic}"`);
+    logger.info(`[NewsRssService] Searching feeds for topic: "${cleanTopic}"`);
 
-    const feedPromises = this.DEFAULT_FEEDS.map((feed) => this.fetchFeed(feed));
+    const feedsToQuery = [...this.DEFAULT_FEEDS];
+    if (!isGenericFeed) {
+      feedsToQuery.unshift({
+        name: 'Google News Search',
+        url: `https://news.google.com/rss/search?q=${encodeURIComponent(cleanTopic)}&hl=en-US&gl=US&ceid=US:en`,
+        category: 'topic',
+      });
+    }
+
+    const feedPromises = feedsToQuery.map((feed) => this.fetchFeed(feed));
     const feedResults = await Promise.allSettled(feedPromises);
 
     const allArticles = [];
@@ -143,34 +159,26 @@ class NewsRssService {
       }
     });
 
-    // Filter by topic if specified (preserve essential 2-letter acronyms like AI, ML, VR, 5G)
-    const SHORT_ALLOW = new Set(['ai', 'ml', 'vr', 'ar', '5g', '6g', 'ui', 'ux', 'os', 'io', 'it']);
+    // Strict topic relevance filtering (NEVER return unrelated articles for a specific topic!)
     let filtered = allArticles;
-    if (topic && topic.trim() && !/^(tech|technology|all|general)$/i.test(topic.trim())) {
-      const keywords = topic
-        .toLowerCase()
-        .replace(/[^\w\s]/g, ' ')
-        .split(/\s+/)
-        .filter((w) => w.length > 2 || SHORT_ALLOW.has(w));
-      if (keywords.length > 0) {
-        filtered = allArticles.filter((article) => {
-          const text = `${article.title} ${article.description}`.toLowerCase();
-          return keywords.some((kw) => {
-            if (kw.length <= 2) {
-              return new RegExp(`\\b${kw}\\b`, 'i').test(text);
-            }
-            return text.includes(kw);
-          });
-        });
-      }
+    if (!isGenericFeed) {
+      const understanding = {
+        mainSubject: cleanTopic,
+        resolvedQuery: cleanTopic,
+        questionIntent: 'NEWS_DEVELOPMENTS',
+        isConceptualQuestion: false,
+        isEntityQuestion: false,
+        subtopics: ['news', 'developments', 'recent'],
+      };
+      const rel = sourceRelevanceService.filterSources(
+        allArticles.map((a) => ({ ...a, url: a.link })),
+        understanding,
+        { threshold: 0.34, maxResults: limit * 2 }
+      );
+      filtered = rel.accepted;
     }
 
-    // Fall back to all recent articles if keyword filter yielded zero matches
-    if (filtered.length === 0 && allArticles.length > 0) {
-      filtered = allArticles;
-    }
-
-    // Deduplicate by title
+    // Deduplicate by title and sort newest dated items first
     const seen = new Set();
     const unique = [];
     for (const art of filtered) {
@@ -180,6 +188,12 @@ class NewsRssService {
         unique.push(art);
       }
     }
+
+    unique.sort((a, b) => {
+      const da = /^\d{4}-\d{2}-\d{2}/.test(a.publishedDate) ? a.publishedDate : '0000-00-00';
+      const db = /^\d{4}-\d{2}-\d{2}/.test(b.publishedDate) ? b.publishedDate : '0000-00-00';
+      return db.localeCompare(da);
+    });
 
     const finalArticles = unique.slice(0, limit);
     await this._setCache(cacheKey, finalArticles);

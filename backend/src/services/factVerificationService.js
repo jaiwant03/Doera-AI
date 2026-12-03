@@ -2,6 +2,7 @@ import llmService from './llmService.js';
 import wikipediaService from './wikipediaService.js';
 import academicSearchService from './academicSearchService.js';
 import researchService from './researchService.js';
+import sourceRelevanceService from './sourceRelevanceService.js';
 import { logger } from '../utils/logger.js';
 
 const STOP_WORDS = new Set([
@@ -94,28 +95,30 @@ class FactVerificationService {
       researchService.searchWeb(cleanClaim),
     ]);
 
-    const evidenceSources = [];
+    const evidenceSourcesRaw = [];
     const seenUrls = new Set();
     const pushSource = (src) => {
       if (!src?.url || seenUrls.has(src.url)) return;
       seenUrls.add(src.url);
-      evidenceSources.push(src);
+      evidenceSourcesRaw.push(src);
     };
 
     if (wikiPrimary.status === 'fulfilled' && wikiPrimary.value?.found) {
       pushSource({
         title: wikiPrimary.value.title,
         url: wikiPrimary.value.url,
-        snippet: wikiPrimary.value.summary,
+        snippet: wikiPrimary.value.relevantExtract || wikiPrimary.value.summary,
         type: 'Wikipedia Encyclopedia',
+        source: 'Wikipedia',
       });
     }
     if (wikiShort.status === 'fulfilled' && wikiShort.value?.found) {
       pushSource({
         title: wikiShort.value.title,
         url: wikiShort.value.url,
-        snippet: wikiShort.value.summary,
+        snippet: wikiShort.value.relevantExtract || wikiShort.value.summary,
         type: 'Wikipedia Encyclopedia',
+        source: 'Wikipedia',
       });
     }
     if (academicResult.status === 'fulfilled' && Array.isArray(academicResult.value)) {
@@ -124,22 +127,39 @@ class FactVerificationService {
           title: paper.title,
           url: paper.url,
           snippet: paper.abstract || `Published in ${paper.journal || paper.source} (${paper.publishedYear})`,
+          authors: paper.authors,
+          publishedDate: paper.publishedYear,
           type: `Academic (${paper.source})`,
+          source: paper.source,
         });
       });
     }
     if (webResult.status === 'fulfilled' && Array.isArray(webResult.value)) {
-      webResult.value.slice(0, 2).forEach((web) => {
+      webResult.value.slice(0, 3).forEach((web) => {
         if (!String(web.url || '').includes('Special:Search')) {
           pushSource({
             title: web.title,
             url: web.url,
             snippet: web.snippet,
             type: 'Web Reference',
+            source: web.source || 'Web Reference',
           });
         }
       });
     }
+
+    const relEval = sourceRelevanceService.filterSources(
+      evidenceSourcesRaw,
+      {
+        mainSubject: primaryQuery,
+        resolvedQuery: cleanClaim,
+        isConceptualQuestion: true,
+        isEntityQuestion: false,
+        subtopics: keywords,
+      },
+      { threshold: 0.32, maxResults: 8 }
+    );
+    const evidenceSources = relEval.accepted.length > 0 ? relEval.accepted : evidenceSourcesRaw;
 
     const evidenceText = evidenceSources
       .map((s, i) => `[Evidence ${i + 1}] (${s.type}) ${s.title}: "${s.snippet}" [Source: ${s.url}]`)

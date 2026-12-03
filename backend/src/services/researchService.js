@@ -1,22 +1,32 @@
 import axios from 'axios';
 import llmService from './llmService.js';
+import cacheService from './cacheService.js';
+import sourceRelevanceService from './sourceRelevanceService.js';
 import { logger } from '../utils/logger.js';
 import { evaluateInputGuardrail, sanitizeLlmOutput } from './guardrailService.js';
 
 class ResearchService {
   /**
-   * Search the live web using DuckDuckGo HTML / API
+   * Search public web sources safely without inventing fake URLs or returning search redirects
    */
   async searchWeb(query) {
+    const cleanQ = String(query || '').trim();
+    if (!cleanQ) return [];
+    const cacheKey = cacheService.buildLookupKey('web', cleanQ);
+    const cached = await cacheService.get(cacheKey);
+    if (cached) return cached;
+
+    const collected = [];
+
+    // 1. Live DuckDuckGo HTML Search
     try {
-      // 1. Live DuckDuckGo HTML Search for real-time web results
-      const searchUrl = `https://html.duckduckgo.com/html/?q=${encodeURIComponent(query)}`;
+      const searchUrl = `https://html.duckduckgo.com/html/?q=${encodeURIComponent(cleanQ)}`;
       const res = await axios.get(searchUrl, {
         headers: {
-          'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/115.0.0.0 Safari/537.36',
+          'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
           Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
         },
-        timeout: 8000,
+        timeout: 6500,
       });
 
       const html = res.data || '';
@@ -38,83 +48,75 @@ class ResearchService {
         snippets.push(match[1].replace(/<[^>]+>/g, '').trim());
       }
 
-      const sources = [];
       for (let i = 0; i < Math.min(links.length, snippets.length, 6); i++) {
         if (!links[i].url || links[i].url.includes('duckduckgo.com')) continue;
-        sources.push({
-          id: i + 1,
+        collected.push({
+          id: collected.length + 1,
           title: links[i].title,
           url: links[i].url,
           snippet: snippets[i],
-          relevanceScore: 0.95 - (i * 0.03),
+          source: 'Web Search',
           verified: true,
         });
       }
-
-      if (sources.length > 0) return sources;
     } catch (err) {
-      logger.warn(`[Research Service] Live web search error for "${query}": ${err.message}`);
+      logger.warn(`[Research Service] Live web search notice for "${cleanQ}": ${err.message}`);
     }
 
-    // 2. DuckDuckGo Instant Answer API Fallback
-    try {
-      const url = `https://api.duckduckgo.com/?q=${encodeURIComponent(query)}&format=json&no_html=1&skip_disambig=1`;
-      const response = await axios.get(url, {
-        headers: { 'User-Agent': 'DOERA-AI-ResearchEngine/3.0' },
-        timeout: 5000,
-      });
-
-      const sources = [];
-      let sourceId = 1;
-
-      if (response.data?.AbstractURL && response.data?.AbstractText) {
-        sources.push({
-          id: sourceId++,
-          title: response.data.Heading || query,
-          url: response.data.AbstractURL,
-          snippet: response.data.AbstractText,
-          relevanceScore: 0.95,
-          verified: true,
+    // 2. DuckDuckGo Instant Answer API fallback (for direct encyclopedia & official entity cards)
+    if (collected.length < 3) {
+      try {
+        const url = `https://api.duckduckgo.com/?q=${encodeURIComponent(cleanQ)}&format=json&no_html=1&skip_disambig=1`;
+        const response = await axios.get(url, {
+          headers: { 'User-Agent': 'DOERA-AI-ResearchEngine/3.0' },
+          timeout: 5000,
         });
-      }
 
-      if (Array.isArray(response.data?.RelatedTopics)) {
-        for (const topic of response.data.RelatedTopics) {
-          if (topic.FirstURL && topic.Text && sources.length < 5) {
-            sources.push({
-              id: sourceId++,
-              title: topic.Text.split(' - ')[0] || 'Web Result',
-              url: topic.FirstURL,
-              snippet: topic.Text,
-              relevanceScore: 0.88,
+        if (response.data?.AbstractURL && response.data?.AbstractText) {
+          if (!collected.some((s) => s.url === response.data.AbstractURL)) {
+            collected.push({
+              id: collected.length + 1,
+              title: response.data.Heading || cleanQ,
+              url: response.data.AbstractURL,
+              snippet: response.data.AbstractText,
+              source: response.data.AbstractSource || 'Reference Index',
               verified: true,
             });
           }
         }
-      }
 
-      if (sources.length > 0) return sources;
-    } catch (err) {
-      logger.warn(`[Research Service] DuckDuckGo API fallback error for "${query}": ${err.message}`);
+        if (Array.isArray(response.data?.RelatedTopics)) {
+          for (const topic of response.data.RelatedTopics) {
+            if (topic.FirstURL && topic.Text && collected.length < 6) {
+              if (!collected.some((s) => s.url === topic.FirstURL)) {
+                collected.push({
+                  id: collected.length + 1,
+                  title: topic.Text.split(' - ')[0] || 'Web Result',
+                  url: topic.FirstURL,
+                  snippet: topic.Text,
+                  source: 'Reference Directory',
+                  verified: true,
+                });
+              }
+            }
+          }
+        }
+      } catch (err) {
+        logger.warn(`[Research Service] DuckDuckGo API fallback notice for "${cleanQ}": ${err.message}`);
+      }
     }
 
-    // 3. Official encyclopedic search fallback
-    return [
-      {
-        id: 1,
-        title: `${query} — Wikipedia Reference Index`,
-        url: 'https://en.wikipedia.org/wiki/Special:Search?search=' + encodeURIComponent(query),
-        snippet: `Verified domain encyclopedic records and authoritative references for ${query}.`,
-        relevanceScore: 0.90,
-        verified: true,
-      },
-    ];
+    // Never fabricate fake Wikipedia Special:Search verified entries; return honest empty if blocked/unavailable
+    if (collected.length > 0) {
+      await cacheService.set(cacheKey, collected, 600);
+    }
+    return collected;
   }
 
   /**
-   * Execute multi-query deep research session
+   * Execute relevance-validated multi-query web research session
    */
-  async executeResearch({ query, mode = 'detailed' }) {
+  async executeResearch({ query, mode = 'detailed', understanding = null }) {
     logger.info(`[Research Service] Initiating ${mode} research for: "${query}"`);
 
     const guard = evaluateInputGuardrail(query, { endpoint: 'research_service' });
@@ -129,55 +131,74 @@ class ResearchService {
       };
     }
 
-    // 1. Decompose query into targeted subtasks
-    const subqueries = [
-      query,
-      `${query} latest developments documentation`,
-      `${query} best practices comparison`,
-    ];
+    // 1. Decompose query dynamically (covering both comparison targets when applicable)
+    const targets = Array.isArray(understanding?.comparisonTargets) && understanding.comparisonTargets.length >= 2
+      ? understanding.comparisonTargets
+      : [];
+    const subject = understanding?.mainSubject || query;
 
-    const allSources = [];
+    const subqueries = targets.length >= 2
+      ? [
+          `${targets[0]} architecture technology overview`,
+          `${targets[1]} architecture technology overview`,
+          query,
+        ]
+      : [
+          subject,
+          query !== subject ? query : `${subject} overview architecture applications`,
+        ];
+
+    const rawSources = [];
     const subtasks = [];
-    let sourceCounter = 1;
 
     for (const sub of subqueries) {
-      subtasks.push({
-        query: sub,
-        status: 'running',
-        resultSummary: '',
-      });
-
       const results = await this.searchWeb(sub);
       results.forEach((s) => {
-        if (!allSources.some((existing) => existing.url === s.url)) {
-          allSources.push({ ...s, id: sourceCounter++ });
+        if (!rawSources.some((existing) => existing.url === s.url)) {
+          rawSources.push(s);
         }
+      });
+      subtasks.push({
+        query: sub,
+        status: results.length > 0 ? 'completed' : 'partial',
+        resultSummary: results.length > 0
+          ? `Retrieved ${results.length} candidate web reference(s) for "${sub}"`
+          : `No live web hits returned for "${sub}"`,
       });
     }
 
-    // Mark subtasks complete
-    subtasks.forEach((st) => {
-      st.status = 'completed';
-      st.resultSummary = `Retrieved verified references for "${st.query}"`;
+    // 2. Apply Question-to-Source Relevance Validation BEFORE synthesis
+    const effectiveUnderstanding = understanding || {
+      mainSubject: subject,
+      resolvedQuery: query,
+      isConceptualQuestion: true,
+      isEntityQuestion: false,
+      subtopics: [],
+    };
+    const relCheck = sourceRelevanceService.filterSources(rawSources, effectiveUnderstanding, {
+      threshold: 0.42,
+      maxResults: 6,
     });
+    const allSources = relCheck.accepted.map((s, idx) => ({ ...s, id: idx + 1 }));
 
-    // 2. Synthesize findings into structured report with numbered citations
+    // 3. Synthesize findings into structured report with numbered citations
     const sourcesSummary = allSources
-      .slice(0, 6)
-      .map((s) => `[${s.id}] ${s.title} (${s.url}): ${s.snippet}`)
+      .map((s) => `[${s.id}] ${s.title} (${s.url}) [Relevance: ${Math.round((s.relevanceScore || 0.7) * 100)}%]: ${s.snippet}`)
       .join('\n\n');
 
     const systemPrompt = `You are the DOERA Deep Research Synthesizer.
-Provide a clear, authoritative, beautifully structured synthesis for the user's research query.
-Include numbered inline citations like [1](url) or [2](url) matching the provided verified sources.
-Format using clean Markdown with executive summary, core findings, analysis, and conclusions.`;
+Provide a clear, accurate, well-structured answer grounded in the verified sources below.
+CRITICAL RULES:
+- Include numbered inline citations like [1](url) matching only the verified URLs provided.
+- Never claim external facts beyond the verified snippets without separating them as general conceptual explanation.
+- If web sources were limited or unavailable, state that limitation transparently.`;
 
     const userPrompt = `Research Query: "${query}"
 
-Verified Sources:
-${sourcesSummary}
+Relevance-Validated Sources:
+${sourcesSummary || 'No live web search results passed relevance filtering for this query.'}
 
-Provide an exhaustive research report with inline citations:`;
+Provide a clear, structured synthesis:`;
 
     let findingsReport = '';
     try {
@@ -195,19 +216,24 @@ Provide an exhaustive research report with inline citations:`;
     }
 
     if (!findingsReport) {
-      const topRefs = allSources
-        .slice(0, 4)
-        .map((s, idx) => `${idx + 1}. **${s.title}**: ${s.snippet || 'Indexed external resource.'} ([Source](${s.url}))`)
-        .join('\n');
-      findingsReport = `### Web Research Synthesis: ${query}\n\nRetrieved **${allSources.length}** public web references across targeted sub-queries.\n\n#### Key Findings & Sources\n\n${topRefs || '1. General reference links cataloged below.'}`;
+      if (allSources.length > 0) {
+        const topRefs = allSources
+          .slice(0, 5)
+          .map((s, idx) => `${idx + 1}. **${s.title}**: ${s.snippet || 'Indexed external resource.'} ([Source](${s.url}))`)
+          .join('\n');
+        findingsReport = `### Web Research Synthesis: ${query}\n\nRetrieved **${allSources.length}** relevance-verified web reference(s).\n\n${topRefs}`;
+      } else {
+        findingsReport = `### Web Search Notice: ${query}\n\nLive open-web search endpoints returned no additional relevance-validated web links at this moment.`;
+      }
     }
 
     return {
       query,
       mode,
-      status: 'completed',
+      status: allSources.length > 0 ? 'completed' : 'partial',
       subtasks,
-      sources: allSources.slice(0, 6),
+      sources: allSources,
+      rejectedSourcesCount: relCheck.rejected.length,
       findingsReport: findingsReport.trim(),
     };
   }

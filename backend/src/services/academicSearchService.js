@@ -1,5 +1,6 @@
 import axios from 'axios';
 import cacheService from './cacheService.js';
+import sourceRelevanceService from './sourceRelevanceService.js';
 import { logger } from '../utils/logger.js';
 
 /**
@@ -228,15 +229,16 @@ class AcademicSearchService {
 
   /**
    * Unified Academic Discovery across arXiv, Crossref, and OpenAlex
-   * Merges, deduplicates, and ranks papers by relevance.
+   * Merges, deduplicates, and filters/ranks papers by relevance threshold.
    */
-  async searchPapers(query, { sources = ['arxiv', 'crossref', 'openalex'], limit = 5 } = {}) {
+  async searchPapers(query, { sources = ['arxiv', 'crossref', 'openalex'], limit = 5, understanding = null } = {}) {
     logger.info(`[AcademicSearch] Discovering papers across [${sources.join(', ')}] for: "${query}"`);
 
+    const fetchLimit = Math.max(limit, 5);
     const promises = [];
-    if (sources.includes('arxiv')) promises.push(this.searchArxiv(query, limit));
-    if (sources.includes('crossref')) promises.push(this.searchCrossref(query, limit));
-    if (sources.includes('openalex')) promises.push(this.searchOpenAlex(query, limit));
+    if (sources.includes('arxiv')) promises.push(this.searchArxiv(query, fetchLimit));
+    if (sources.includes('crossref')) promises.push(this.searchCrossref(query, fetchLimit));
+    if (sources.includes('openalex')) promises.push(this.searchOpenAlex(query, fetchLimit));
 
     const settled = await Promise.allSettled(promises);
     const sourceBuckets = settled
@@ -264,7 +266,22 @@ class AcademicSearchService {
       }
     }
 
-    return uniquePapers.slice(0, Math.max(limit, 5));
+    // Apply lightweight question-to-source relevance check while preserving multi-source diversity
+    const relUnderstanding = understanding || {
+      mainSubject: query,
+      resolvedQuery: query,
+      isConceptualQuestion: true,
+      isEntityQuestion: false,
+      subtopics: [],
+    };
+    const filtered = sourceRelevanceService.filterSources(uniquePapers, relUnderstanding, {
+      threshold: 0.35,
+      maxResults: Math.max(limit, 5) * 2,
+    });
+
+    // Guarantee returning up to requested limit (fallback to top unique candidates only if strict filter dropped too low)
+    const finalPool = filtered.accepted.length >= limit ? filtered.accepted : uniquePapers;
+    return finalPool.slice(0, Math.max(limit, 5));
   }
 }
 
