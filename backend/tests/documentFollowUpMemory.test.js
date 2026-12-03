@@ -101,7 +101,7 @@ describe('DOERA AI — Document Intelligence Follow-Up Context & Conversation Me
       name: 'Smart_Hospital_Triage.pptx',
       type: 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
       size: pptxBuffer.length,
-      data: pptxBuffer.toString('base64'),
+      base64: pptxBuffer.toString('base64'),
     };
 
     // Turn 1: Upload PPTX & process via existing pipeline
@@ -274,7 +274,7 @@ describe('DOERA AI — Document Intelligence Follow-Up Context & Conversation Me
           name: 'Cloud_FinOps_Proposal.docx',
           type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
           size: docxBuf.length,
-          data: docxBuf.toString('base64'),
+          base64: docxBuf.toString('base64'),
         },
       ],
     });
@@ -508,6 +508,13 @@ describe('DOERA AI — Document Intelligence Follow-Up Context & Conversation Me
           storagePath: csvPath,
         },
       ],
+    });
+    await Message.create({
+      conversationId: dataConv._id,
+      userId,
+      sender: 'user',
+      content: 'Analyze this expense spreadsheet',
+      attachments: [{ name: 'expenses_test.csv', type: 'text/csv', size: 40, storagePath: csvPath }],
     });
 
     const dataCtx = await conversationContextEngine.resolveConversationContext({
