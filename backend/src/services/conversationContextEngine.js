@@ -553,11 +553,26 @@ class ConversationContextEngine {
     activeCategory,
     rawMessages = [],
   }) {
+    const hasSpreadsheetAttachment =
+      Array.isArray(effectiveAttachments) && effectiveAttachments.some(isSpreadsheetFile);
+    const hasImageAttachmentOnly =
+      Array.isArray(effectiveAttachments) &&
+      effectiveAttachments.some(isImageFile) &&
+      !effectiveAttachments.some(isDocumentFile);
+    const hasEffectiveDocAttachment = Boolean(
+      (hasEffectiveAttachments &&
+        !hasSpreadsheetAttachment &&
+        !hasImageAttachmentOnly &&
+        activeCategory !== 'DATA_ANALYSIS' &&
+        activeCategory !== 'IMAGE_ANALYSIS') ||
+      (Array.isArray(effectiveAttachments) && effectiveAttachments.some(isDocumentFile))
+    );
     const hasDocContext = Boolean(
-      (Array.isArray(lastDocumentAnalysis?.documents) && lastDocumentAnalysis.documents.length > 0) ||
+      activeCategory === 'DOCUMENT_ANALYSIS' ||
+      lastDocumentAnalysis ||
       (Array.isArray(retainedDocumentFiles) && retainedDocumentFiles.length > 0) ||
       (Array.isArray(missingBufferDocuments) && missingBufferDocuments.length > 0) ||
-      (Array.isArray(effectiveAttachments) && effectiveAttachments.some(isDocumentFile))
+      hasEffectiveDocAttachment
     );
 
     if (
@@ -600,11 +615,17 @@ class ConversationContextEngine {
       !/^(start|new|cancel|stop|reset)\b/i.test(lower);
 
     // 1. Statistical & Chart Follow-ups (Strictly preserve Data Analytics & Visualization)
-    const hasSpreadsheetAttachment =
-      Array.isArray(effectiveAttachments) && effectiveAttachments.some(isSpreadsheetFile);
+    const canBeStatAttachment = Boolean(
+      hasSpreadsheetAttachment ||
+      (hasEffectiveAttachments &&
+        !hasEffectiveDocAttachment &&
+        !hasImageAttachmentOnly &&
+        activeCategory !== 'DOCUMENT_ANALYSIS' &&
+        activeCategory !== 'IMAGE_ANALYSIS')
+    );
     const isStatFollowUp =
       isAnsweringCovarianceClarification ||
-      ((activeCategory === 'DATA_ANALYSIS' || hasSpreadsheetAttachment || Boolean(lastCalculation)) &&
+      ((activeCategory === 'DATA_ANALYSIS' || canBeStatAttachment || Boolean(lastCalculation)) &&
       /(mean|median|mode|average|avg|middle\s*value|most\s*frequent|occurs?\s*most|variance|\bvar\b|variation|standard\s*deviation|std\s*dev|stdev|coefficient\s*of\s*variation|\bcv\b|range|spread|quartile|quartiles|q1|q2|q3|iqr|interquartile|five[\s-]number|skew|skewness|kurtosis|outlier|outliers|anomalies|anomalous|correlation|spearman|pearson|covariance|statistical\s*(summary|analysis|profile|measures?|results?)|full\s*statistics|all\s*statistics|explain\s*(what\s*)?(this|the)?\s*(cv|variance|standard\s*deviation|mean|median|mode)|compare\s*(it\s*)?with\s*(the\s*)?previous\s*(standard\s*deviation|mean|median|variance)|give\s*me\s*a\s*complete\s*statistical\s*summary)/i.test(lower));
 
     if (isStatFollowUp) {
