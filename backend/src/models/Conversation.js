@@ -28,7 +28,7 @@ const ConversationSchema = new mongoose.Schema(
     },
     selectedModel: {
       type: String,
-      default: 'openai/gpt-oss-120b',
+      default: 'doera-deterministic-v1',
     },
     activeMissionId: {
       type: String,

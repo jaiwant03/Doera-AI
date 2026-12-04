@@ -13,7 +13,7 @@ export const PLAN_ENTITLEMENTS = {
     requestLimit: 20, // 20 requests per day (automatically resets daily)
     dailyLimit: 20,
     interval: 'day',
-    modelsAllowed: ['openai/gpt-oss-120b', 'qwen/qwen3.8-27b', 'openai/gpt-oss-20b', 'llama-3.3-70b-versatile', 'llama-3.1-8b-instant'],
+    modelsAllowed: ['doera-deterministic-v1', 'doera-native-core'],
     maxAttachments: 2,
     maxFileSizeMb: 5,
     webResearch: false,
@@ -31,7 +31,7 @@ export const PLAN_ENTITLEMENTS = {
     requestLimit: 300, // 300 requests per day (automatically resets daily)
     dailyLimit: 300,
     interval: 'day',
-    modelsAllowed: ['openai/gpt-oss-120b', 'qwen/qwen3.8-27b', 'openai/gpt-oss-20b', 'llama-3.3-70b-versatile', 'llama-3.1-8b-instant', 'gpt-4o-mini'],
+    modelsAllowed: ['doera-deterministic-v1', 'doera-native-core'],
     maxAttachments: 5,
     maxFileSizeMb: 25,
     webResearch: true,
@@ -49,7 +49,7 @@ export const PLAN_ENTITLEMENTS = {
     requestLimit: 500, // 500 requests per day (automatically resets daily)
     dailyLimit: 500,
     interval: 'day',
-    modelsAllowed: ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant', 'gpt-4o-mini', 'gpt-4o'],
+    modelsAllowed: ['doera-deterministic-v1', 'doera-native-core'],
     maxAttachments: 10,
     maxFileSizeMb: 100,
     webResearch: true,

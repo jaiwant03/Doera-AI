@@ -1,3 +1,5 @@
+import { jest } from '@jest/globals';
+import axios from 'axios';
 import sharp from 'sharp';
 import imageProcessor from '../src/services/imageProcessor.js';
 import visionAgent from '../src/agents/visionAgent.js';
@@ -166,6 +168,89 @@ describe('DOERA AI — Vision Agent & Universal Image Understanding Suite', () =
   // 2. VISION AGENT & DYNAMIC REASONING TESTS
   // =========================================================================
   describe('VisionAgent — Multi-Tier Visual Understanding & Question Answering', () => {
+    beforeEach(() => {
+      jest.spyOn(axios, 'get').mockResolvedValue({
+        data: {
+          data: [{ id: 'qwen/qwen3.8-27b', input_modalities: ['text', 'image'], active: true }],
+        },
+      });
+      jest.spyOn(axios, 'post').mockImplementation(async (_url, body) => {
+        const userText = body?.messages?.find((m) => m.role === 'user')?.content?.find?.((c) => c.type === 'text')?.text || '';
+        const sysText = body?.messages?.find((m) => m.role === 'system')?.content || '';
+        const isCompare = /Compare Image 1/i.test(userText);
+        if (isCompare) {
+          return {
+            data: {
+              choices: [
+                {
+                  message: {
+                    content: JSON.stringify({
+                      formattedAnswer: '### Interface Comparison\n\nCompared dark dashboard vs light portal UI.',
+                      summary: 'Comparison of dark_dashboard.png vs light_portal.webp highlighting readability differences.',
+                      matrix: [{ dimension: 'Contrast & Readability', 'dark_dashboard.png': 'Dark card layout', 'light_portal.webp': 'High-contrast light documentation', verdict: 'Light portal favors long-form reading' }],
+                      keyDifferences: [{ aspect: 'Theme', details: 'Dark obsidian theme vs bright documentation layout' }],
+                      recommendation: 'Choose light_portal.webp for dense data tables and dense reading documentation.',
+                    }),
+                  },
+                },
+              ],
+            },
+          };
+        }
+        const isChart = /revenue_chart\.jpg/i.test(userText);
+        const isDoc = /documentation\.webp/i.test(userText);
+        const isContrast = /contrast|accessibility/i.test(userText);
+        const isExtract = /Extract and list all visible text/i.test(userText);
+        return {
+          data: {
+            choices: [
+              {
+                message: {
+                  content: JSON.stringify({
+                    formattedAnswer: isChart
+                      ? 'Chart showing Quarterly Revenue Growth Trend from Q1 2026 to Q2 2026.'
+                      : isDoc
+                        ? 'Documentation page layout with header navigation and structured readable body typography.'
+                        : isContrast
+                          ? 'Contrast review: check subtle body text against dark #150C1C card backgrounds.'
+                          : isExtract
+                            ? 'Visible UI text includes DOERA AI Engine, Dashboard, Pricing, Autonomous Agent Orchestrator, and Launch Task.'
+                            : 'UI design review for DOERA AI Engine dark mode interface with card hierarchy and pink CTAs.',
+                    summary: isChart
+                      ? 'Quarterly Revenue Growth Trend chart.'
+                      : isDoc
+                        ? 'Light-theme documentation interface screenshot.'
+                        : 'DOERA AI Engine web UI dashboard screenshot.',
+                    detectedType: isChart ? 'CHART_GRAPH' : 'WEBSITE_UI',
+                    detectedText: isChart
+                      ? 'Quarterly Revenue Growth Trend Q1 2026 Q2 2026'
+                      : isDoc
+                        ? 'Documentation Page Overview'
+                        : 'DOERA AI Engine Autonomous Agent Orchestrator Launch Task',
+                    keyElements: isChart ? ['Chart Axes', 'Revenue Labels'] : ['Top Navigation', 'Main Cards'],
+                    observations: [
+                      {
+                        category: isContrast ? 'Contrast' : 'Layout & Typography',
+                        observation: isDoc ? 'Light theme clean layout' : 'Structured card hierarchy on DOERA dashboard.',
+                      },
+                    ],
+                    identifiedIssues: /REVIEW/i.test(sysText) ? ['Secondary copy contrast can be improved'] : [],
+                    recommendations: /REVIEW|ACCESSIBILITY/i.test(sysText)
+                      ? ['Increase secondary label contrast against dark containers']
+                      : [],
+                  }),
+                },
+              },
+            ],
+          },
+        };
+      });
+    });
+
+    afterEach(() => {
+      jest.restoreAllMocks();
+    });
+
     test('analyzes website UI screenshot and answers specific UI questions', async () => {
       const attachments = [
         {

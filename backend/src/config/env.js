@@ -9,21 +9,6 @@ dotenv.config({ path: path.resolve(__dirname, '../../.env') });
 // Standard MongoDB URI from environment or local fallback
 let baseMongoUri = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/doera-ai';
 
-// Parse comma/newline/space-separated API key pools for load balancing while keeping single-key compatibility
-const parseKeyPool = (multiValue = '', ...singleValues) => {
-  const combined = [
-    ...(String(multiValue || '').split(/[\s,;]+/)),
-    ...singleValues.map((v) => String(v || '').trim()),
-  ]
-    .map((k) => k.trim())
-    .filter(Boolean);
-  return [...new Set(combined)];
-};
-
-const groqApiKeys = parseKeyPool(process.env.GROQ_API_KEYS, process.env.GROQ_API_KEY);
-const openaiApiKeys = parseKeyPool(process.env.OPENAI_API_KEYS, process.env.OPENAI_API_KEY);
-const geminiApiKeys = parseKeyPool(process.env.GEMINI_API_KEYS, process.env.GEMINI_API_KEY, process.env.GOOGLE_API_KEY);
-
 export const config = {
   port: parseInt(process.env.PORT, 10) || 5000,
   nodeEnv: process.env.NODE_ENV || 'development',
@@ -36,15 +21,8 @@ export const config = {
   jwtSecret: process.env.JWT_SECRET || 'doera_ai_development_jwt_secret_key_super_secure_32chars!',
   encryptionKey: process.env.ENCRYPTION_KEY || 'doera_ai_32_bytes_super_secure_encrypt_key_0123',
 
-  // Cloud LLM Provider (groq, openai, or built-in intelligent fallback)
-  llmProvider: process.env.LLM_PROVIDER || 'groq',
-  groqApiKey: groqApiKeys[0] || '',
-  groqApiKeys,
-  openaiApiKey: openaiApiKeys[0] || '',
-  openaiApiKeys,
-  openaiBaseUrl: process.env.OPENAI_BASE_URL || 'https://api.openai.com/v1',
-  geminiApiKey: geminiApiKeys[0] || '',
-  geminiApiKeys,
+  // Deterministic Code-Based Intelligence Mode (No AI APIs or LLMs)
+  intelligenceMode: process.env.INTELLIGENCE_MODE || 'deterministic',
   
   // Google Integrations
   googleClientId: process.env.GOOGLE_CLIENT_ID || '827156118247-ebaf4o2s8g21122btv0iv9v1sf5cmmqm.apps.googleusercontent.com',
@@ -100,9 +78,6 @@ export const validateEnv = () => {
         ? 'CRITICAL: ENCRYPTION_KEY not set in production environment!'
         : 'ENCRYPTION_KEY not set; using development fallback.'
     );
-  }
-  if (config.groqApiKeys.length === 0 && config.llmProvider === 'groq') {
-    warnings.push('GROQ_API_KEY not configured. Orchestration will run with intelligent rule-based planner until key is provided.');
   }
   return warnings;
 };

@@ -289,24 +289,45 @@ class VisionAgent {
         f.mimeType?.startsWith('image/') ||
         /\.(png|jpe?g|webp|gif|svg)$/i.test(f.name || f.filename || f.originalName || ''));
 
+    const cachedVisionImages = [
+      ...(Array.isArray(taskContext.lastVisionAnalysis?.images) ? taskContext.lastVisionAnalysis.images : []),
+      ...(taskContext.lastVisionAnalysis?.primaryImage ? [taskContext.lastVisionAnalysis.primaryImage] : []),
+    ];
+
     let imageFiles = [];
     for (const f of incomingFiles) {
       if (isImgCandidate(f)) {
-        const buf = await this._resolveImageBuffer(f, userId);
-        imageFiles.push({ ...f, buffer: buf });
+        let buf = await this._resolveImageBuffer(f, userId);
+        let mergedFile = { ...f, buffer: buf };
+        if (!buf || buf.length === 0) {
+          const fname = (f.name || f.filename || f.originalName || '').toLowerCase();
+          const cachedMatch = cachedVisionImages.find(
+            (c) =>
+              (f.fileId && c.fileId && String(c.fileId) === String(f.fileId)) ||
+              (fname && (c.filename || c.name || '').toLowerCase() === fname)
+          );
+          if (cachedMatch) {
+            buf = await this._resolveImageBuffer(cachedMatch, userId);
+            mergedFile = {
+              ...cachedMatch,
+              ...f,
+              buffer: buf,
+              dataUrl: f.dataUrl || cachedMatch.vlmDataUrl || cachedMatch.dataUrl || null,
+              vlmDataUrl: f.vlmDataUrl || cachedMatch.vlmDataUrl || null,
+              vlmBase64: f.vlmBase64 || cachedMatch.vlmBase64 || null,
+            };
+          }
+        }
+        imageFiles.push(mergedFile);
       }
     }
 
     // 2. Fallback to persisted conversation vision cache for follow-up turns without new attachments
-    if (imageFiles.length === 0 && taskContext.lastVisionAnalysis?.images?.length > 0) {
-      for (const img of taskContext.lastVisionAnalysis.images) {
+    if (imageFiles.length === 0 && cachedVisionImages.length > 0) {
+      for (const img of cachedVisionImages) {
         const buf = await this._resolveImageBuffer(img, userId);
         imageFiles.push({ ...img, buffer: buf });
       }
-    } else if (imageFiles.length === 0 && taskContext.lastVisionAnalysis?.primaryImage) {
-      const img = taskContext.lastVisionAnalysis.primaryImage;
-      const buf = await this._resolveImageBuffer(img, userId);
-      imageFiles.push({ ...img, buffer: buf });
     }
 
     if (imageFiles.length === 0) {
@@ -351,11 +372,48 @@ class VisionAgent {
       const file = targetImages[i];
       const filename = file.name || file.filename || file.originalName || `image-${i + 1}.png`;
 
+      const hasAnyInlineBytes = Boolean(
+        (Buffer.isBuffer(file.buffer) && file.buffer.length > 0) ||
+          file.base64 ||
+          file.vlmBase64 ||
+          file.dataUrl ||
+          file.vlmDataUrl ||
+          file.content ||
+          file.text
+      );
+
+      if (!hasAnyInlineBytes && (file.storagePath || file.fileId)) {
+        const missingMsg =
+          `### Image Re-upload Required\n\n` +
+          `Unable to recover the image file for **${filename}** from storage (it may have been uploaded in an earlier remote/ephemeral session). Please re-upload or attach **${filename}** to analyze it again.`;
+        logger.warn(`[Vision Agent] Stored image bytes unavailable for "${filename}" (storagePath=${file.storagePath || 'none'}, fileId=${file.fileId || 'none'}).`);
+        analyzedImages.push({
+          filename,
+          storagePath: file.storagePath || null,
+          fileId: file.fileId || null,
+          format: (filename.split('.').pop() || 'IMG').toUpperCase(),
+          fileSize: file.size || 0,
+          error: 'Stored image payload unavailable in current environment',
+          summary: `Re-upload required for ${filename}.`,
+          formattedAnswer: missingMsg,
+          detailedExplanation: missingMsg,
+          observations: [],
+          detectedText: '',
+          identifiedIssues: [],
+          recommendations: [],
+          limitations: ['Stored image data from the earlier session is not accessible in this environment.'],
+          visionProviderFailed: true,
+          providerErrors: [{ provider: 'fileStorage', category: 'missing_storage_object', reason: 'Previously uploaded image file was not found in local storage.' }],
+          providerFailureSummary: `Stored image "${filename}" requires re-upload in this environment.`,
+        });
+        continue;
+      }
+
       try {
         const processed = await imageProcessor.processImage({
           filename,
           mimeType: file.type || file.mimeType || 'image/png',
-          base64Content: file.base64 || (file.dataUrl?.includes(',') ? file.dataUrl.split(',')[1] : null),
+          base64Content: file.base64 || file.vlmBase64 || ((file.vlmDataUrl || file.dataUrl)?.includes(',') ? (file.vlmDataUrl || file.dataUrl).split(',')[1] : null),
           buffer: file.buffer || null,
           size: file.size || file.fileSize || (file.buffer ? file.buffer.length : 0),
           rawText: file.content || file.text || '',
@@ -410,7 +468,15 @@ class VisionAgent {
             deepAnalysis.detailedExplanation || sanitizedAnswer,
             userRequest
           ),
-          observations: Array.isArray(deepAnalysis.observations) ? deepAnalysis.observations : [],
+          observations:
+            Array.isArray(deepAnalysis.observations) && deepAnalysis.observations.length > 0
+              ? deepAnalysis.observations
+              : [
+                  {
+                    category: 'Visual Palette & Theme',
+                    observation: `${processed.visualMetrics?.theme || 'Visual Theme'} (${processed.dimensions?.width || '?'}×${processed.dimensions?.height || '?'} px ${processed.format}) with hues ${(processed.visualMetrics?.dominantColors || []).slice(0, 3).join(', ') || 'sampled from image'}.`,
+                  },
+                ],
           detectedText: deepAnalysis.detectedText || processed.ocr.text || '',
           keyElements: Array.isArray(deepAnalysis.keyElements) ? deepAnalysis.keyElements : [],
           identifiedIssues: Array.isArray(deepAnalysis.identifiedIssues) ? deepAnalysis.identifiedIssues : [],
@@ -536,10 +602,10 @@ class VisionAgent {
     }
 
     if (
-      /credit_balance_exhausted|insufficient_quota|exceeded your current quota|billing_not_active|payment required/.test(
+      /credit_balance_exhausted|insufficient_quota|exceeded your current quota|billing_not_active|payment required|tokens per day|\btpd\b|try again in \d+[mh]/i.test(
         lower
       ) ||
-      (/billing/.test(lower) && !/rate limit|tokens per minute|requests per minute|try again in/.test(lower))
+      (/billing/.test(lower) && !/rate limit|tokens per minute|requests per minute|try again in \d+(?:\.\d+)?s/i.test(lower))
     ) {
       return {
         provider: providerLabel,

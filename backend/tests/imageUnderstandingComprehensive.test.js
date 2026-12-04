@@ -495,4 +495,49 @@ describe('DOERA AI — Image Understanding Section 11 Comprehensive Suite (Tests
     expect(liveRes.formattedAnswer).not.toMatch(/Gemini:\s*API key not configured/i);
     expect(liveRes.formattedAnswer).not.toMatch(/glowing neon magenta|Interactive Reticle/i);
   }, 45000);
+
+  it('TEST K: Cross-environment follow-up recovers images via FileMetadata inlineBase64 & handles unrecoverable remote storage cleanly', async () => {
+    const userId = new mongoose.Types.ObjectId();
+    const conv = await Conversation.create({ userId, title: 'Cross Env Vision Recovery' });
+
+    // 1. Simulate fresh upload saved on disk + FileMetadata inlineBase64
+    const saved = await (await import('../src/services/fileStorageService.js')).default.saveAttachment({
+      userId,
+      conversationId: conv._id,
+      attachment: {
+        name: 'hussh_home.png',
+        type: 'image/png',
+        size: husshScreenshotPng.length,
+        dataUrl: `data:image/png;base64,${husshScreenshotPng.toString('base64')}`,
+      },
+    });
+    expect(saved.fileId).toBeTruthy();
+
+    // Remove the disk file & rewrite storagePath to an unavailable /opt/render path -> MongoDB inlineBase64 must recover it!
+    const fsPromises = await import('fs/promises');
+    await fsPromises.unlink(saved.storagePath);
+    const deadRenderPath = `/opt/render/project/src/backend/uploads/${userId}/${conv._id}/1796389258401-hussh_home.png`;
+    conv.uploadedFiles = [{ fileId: saved.fileId, name: 'hussh_home.png', type: 'image/png', size: saved.size, storagePath: deadRenderPath }];
+    await conv.save();
+
+    const recoveredCtx = await conversationContextEngine.resolveConversationContext({
+      conversationId: conv._id,
+      userId,
+      message: 'what is the image about?',
+      incomingAttachments: [],
+    });
+    expect(recoveredCtx.effectiveAttachments.length).toBe(1);
+    expect(Buffer.isBuffer(recoveredCtx.effectiveAttachments[0].buffer)).toBe(true);
+    expect(recoveredCtx.effectiveAttachments[0].buffer.length).toBe(husshScreenshotPng.length);
+
+    // 2. If an older pre-fix conversation has dead storagePath & no inline data anywhere -> clear "Image Re-upload Required" instead of invalid format error
+    const legacyRes = await visionAgent.analyzeImage(
+      { userRequest: 'what is the image about?' },
+      [{ name: 'Screenshot 2026-11-26 141513.png', type: 'image/png', storagePath: deadRenderPath, fileId: new mongoose.Types.ObjectId().toString(), buffer: null }]
+    );
+    expect(legacyRes.status).toBe('failed');
+    expect(legacyRes.visionProviderFailed).toBe(true);
+    expect(legacyRes.formattedAnswer).toContain('Image Re-upload Required');
+    expect(legacyRes.formattedAnswer).not.toContain('Please upload a valid PNG');
+  }, 30000);
 });

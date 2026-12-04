@@ -100,12 +100,24 @@ class FileStorageService {
     const mimeType = attachment.type || attachment.mimeType || 'application/octet-stream';
     const declaredSize = attachment.size || (buffer ? buffer.length : 0);
 
-    // If we have an existing valid storagePath inside UPLOADS_ROOT that still exists, reuse it
-    if (attachment.storagePath && this.isSafeUploadPath(attachment.storagePath) && fs.existsSync(attachment.storagePath) && (!buffer || buffer.length === 0)) {
-      return {
-        ...attachment,
-        storagePath: attachment.storagePath,
-      };
+    // If we have an existing valid file on disk or recoverable stored payload by storagePath/fileId, reuse it
+    if (!buffer || buffer.length === 0) {
+      let existingBuf = null;
+      if (attachment.storagePath) {
+        existingBuf = await this.getFileBuffer(attachment.storagePath, userId);
+      }
+      if ((!existingBuf || existingBuf.length === 0) && attachment.fileId) {
+        existingBuf = await this.getFileBuffer(attachment.fileId, userId);
+      }
+      if (existingBuf && existingBuf.length > 0) {
+        return {
+          ...attachment,
+          name: originalName,
+          type: mimeType,
+          size: existingBuf.length,
+          buffer: existingBuf,
+        };
+      }
     }
 
     if (!buffer || buffer.length === 0) {
@@ -114,6 +126,8 @@ class FileStorageService {
         name: originalName,
         type: mimeType,
         size: declaredSize,
+        ...(attachment.fileId ? { fileId: attachment.fileId } : {}),
+        ...(attachment.storagePath ? { storagePath: attachment.storagePath } : {}),
       };
     }
 
@@ -126,6 +140,20 @@ class FileStorageService {
     await fs.promises.writeFile(storagePath, buffer);
     logger.info(`[FileStorage] Successfully stored file "${originalName}" (${(buffer.length / 1024).toFixed(1)} KB) at ${storagePath}`);
 
+    // For images within MongoDB safe payload budget (<= 2.5MB), persist inlineBase64 in FileMetadata
+    // so follow-ups & edits survive ephemeral container restarts or Render <-> Docker environment switches.
+    const isImageUpload =
+      String(mimeType || '').toLowerCase().startsWith('image/') ||
+      /\.(png|jpe?g|webp|gif|svg)$/i.test(originalName);
+    const structuredData =
+      isImageUpload && buffer.length <= 2_500_000
+        ? {
+            fileType: 'IMAGE',
+            inlineBase64: buffer.toString('base64'),
+            inlineMimeType: mimeType,
+          }
+        : {};
+
     // Register or find FileMetadata in MongoDB
     let fileDoc = null;
     try {
@@ -137,6 +165,7 @@ class FileStorageService {
         mimeType,
         size: buffer.length,
         storageUrl: storagePath,
+        structuredData,
         status: 'completed',
       });
     } catch (metaErr) {
@@ -159,29 +188,69 @@ class FileStorageService {
    */
   async getFileBuffer(storagePathOrId, userId = null) {
     if (!storagePathOrId) return null;
+    const refStr =
+      typeof storagePathOrId === 'string'
+        ? storagePathOrId
+        : storagePathOrId?.toString
+          ? storagePathOrId.toString()
+          : '';
+    if (!refStr || refStr === '[object Object]') return null;
 
     let targetPath = null;
+    let inlineBuffer = null;
 
-    // Check if it's an existing path strictly inside UPLOADS_ROOT
-    if (typeof storagePathOrId === 'string' && this.isSafeUploadPath(storagePathOrId) && fs.existsSync(storagePathOrId)) {
-      targetPath = storagePathOrId;
-    } else if (typeof storagePathOrId === 'string' && /^[0-9a-fA-F]{24}$/.test(storagePathOrId)) {
-      // Only query FileMetadata when given a valid 24-char ObjectId
+    // 1. Check if it's an existing path strictly inside UPLOADS_ROOT
+    if (this.isSafeUploadPath(refStr) && fs.existsSync(refStr)) {
+      targetPath = refStr;
+    }
+
+    // 2. Map cross-environment upload paths (e.g. Windows D:\...\uploads\user\conv\file or /opt/render/.../uploads/...) into local UPLOADS_ROOT
+    if (!targetPath) {
+      const relMatch = refStr.match(/(?:^|[\\/])uploads[\\/](.+)$/i);
+      if (relMatch?.[1]) {
+        const candidateRel = path.resolve(UPLOADS_ROOT, ...relMatch[1].split(/[\\/]+/).filter(Boolean));
+        if (this.isSafeUploadPath(candidateRel) && fs.existsSync(candidateRel)) {
+          targetPath = candidateRel;
+        }
+      }
+    }
+
+    // 3. Query FileMetadata by 24-char ObjectId OR storageUrl to recover local file or MongoDB inlineBase64
+    if (!targetPath) {
       try {
-        const filter = { _id: storagePathOrId };
+        const filter = /^[0-9a-fA-F]{24}$/.test(refStr)
+          ? { _id: refStr }
+          : { storageUrl: refStr };
         if (userId) filter.userId = userId;
-        const fileDoc = await FileMetadata.findOne(filter);
-        if (fileDoc && fileDoc.storageUrl && this.isSafeUploadPath(fileDoc.storageUrl) && fs.existsSync(fileDoc.storageUrl)) {
-          targetPath = fileDoc.storageUrl;
+        const fileDoc = await FileMetadata.findOne(filter).sort({ createdAt: -1 }).lean();
+        if (fileDoc) {
+          if (fileDoc.storageUrl && this.isSafeUploadPath(fileDoc.storageUrl) && fs.existsSync(fileDoc.storageUrl)) {
+            targetPath = fileDoc.storageUrl;
+          } else if (fileDoc.storageUrl) {
+            const relDocMatch = String(fileDoc.storageUrl).match(/(?:^|[\\/])uploads[\\/](.+)$/i);
+            if (relDocMatch?.[1]) {
+              const candidateDocRel = path.resolve(UPLOADS_ROOT, ...relDocMatch[1].split(/[\\/]+/).filter(Boolean));
+              if (this.isSafeUploadPath(candidateDocRel) && fs.existsSync(candidateDocRel)) {
+                targetPath = candidateDocRel;
+              }
+            }
+          }
+          if (!targetPath && fileDoc.structuredData?.inlineBase64) {
+            inlineBuffer = Buffer.from(fileDoc.structuredData.inlineBase64, 'base64');
+          }
         }
       } catch (_) {}
     }
 
-    if (!targetPath || !fs.existsSync(targetPath)) {
-      return null;
+    if (targetPath && fs.existsSync(targetPath)) {
+      return await fs.promises.readFile(targetPath);
     }
 
-    return await fs.promises.readFile(targetPath);
+    if (inlineBuffer && inlineBuffer.length > 0) {
+      return inlineBuffer;
+    }
+
+    return null;
   }
 
   /**

@@ -20,7 +20,7 @@ const ReservationSchema = new mongoose.Schema(
     },
     model: {
       type: String,
-      default: 'openai/gpt-oss-120b',
+      default: 'doera-deterministic-v1',
     },
     requestType: {
       type: String,

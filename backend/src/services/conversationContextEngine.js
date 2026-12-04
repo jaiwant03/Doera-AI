@@ -415,7 +415,8 @@ class ConversationContextEngine {
         let buffer = null;
         if (f.storagePath) {
           buffer = await fileStorageService.getFileBuffer(f.storagePath, userId);
-        } else if (f.fileId) {
+        }
+        if ((!buffer || buffer.length === 0) && f.fileId) {
           buffer = await fileStorageService.getFileBuffer(f.fileId, userId);
         }
 
@@ -1110,7 +1111,8 @@ class ConversationContextEngine {
       }
       const compactVisionImages = (imgs = []) =>
         (Array.isArray(imgs) ? imgs : []).map((img) => {
-          const hasDiskRef = Boolean(img?.storagePath || img?.fileId);
+          const inlineCandidate = img?.vlmDataUrl || img?.dataUrl || null;
+          const keepInline = typeof inlineCandidate === 'string' && inlineCandidate.length <= 2_000_000;
           return {
             filename: img.filename,
             storagePath: img.storagePath || null,
@@ -1128,8 +1130,8 @@ class ConversationContextEngine {
             detectedText: img.detectedText,
             visionProvider: img.visionProvider || null,
             visionModel: img.visionModel || null,
-            // Preserve inline dataUrl only if there is no disk reference to avoid exceeding MongoDB 16MB doc size
-            ...(hasDiskRef ? {} : { dataUrl: img.dataUrl || null }),
+            // Always preserve compact VLM dataUrl when <= 2MB so follow-ups work across Docker/Render restarts
+            ...(keepInline ? { dataUrl: inlineCandidate } : {}),
           };
         });
 
