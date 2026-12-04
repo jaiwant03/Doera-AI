@@ -8,6 +8,7 @@ import {
   httpAgent,
   httpsAgent,
   getHttpPoolStats,
+  destroyHttpPools,
   retryWithBackoff,
   CircuitBreaker,
   circuitBreakerRegistry,
@@ -25,7 +26,7 @@ import loadBalancerService from '../src/services/loadBalancerService.js';
 import cacheService from '../src/services/cacheService.js';
 import { httpCache, invalidateHttpCache } from '../src/middleware/cacheMiddleware.js';
 import { requestDeduplicator, getDeduplicationStats, resetDeduplicationForTesting } from '../src/middleware/requestDeduplicator.js';
-import { errorHandler } from '../middleware/errorHandler.js';
+import { errorHandler } from '../src/middleware/errorHandler.js';
 import monitoringService, { redactSensitiveString } from '../src/services/monitoringService.js';
 import { ConcurrencyLimiter, heavyTaskLimiter, llmLimiter, researchLimiterPool } from '../src/utils/concurrencyLimiter.js';
 import taskQueue from '../src/queue/taskQueue.js';
@@ -53,6 +54,7 @@ describe('Production Optimization & Reliability Architecture (15 Pillars)', () =
 
   afterAll(() => {
     monitoringService.shutdown();
+    destroyHttpPools();
   });
 
   test('1. Connection Pooling: HTTP/HTTPS keep-alive agents & DB pool telemetry without secret leaks', () => {

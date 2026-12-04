@@ -161,7 +161,7 @@ export class CircuitBreaker {
   ) {
     this.name = name;
     this.failureThreshold = Math.max(1, failureThreshold);
-    this.resetTimeoutMs = Math.max(1000, resetTimeoutMs);
+    this.resetTimeoutMs = Math.max(10, resetTimeoutMs);
     this.halfOpenMaxCalls = Math.max(1, halfOpenMaxCalls);
     this.isFailure = isFailure || (() => true);
 
