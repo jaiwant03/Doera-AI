@@ -3033,6 +3033,9 @@ function buildMissionPlanningSection(planningWrapper, budgetWrapper, commWrapper
   if (scale.targetAudience) {
     md += `- **Target Audience**: ${scale.targetAudience}\n`;
   }
+  if (Array.isArray(plan?.sharedContext?.assumptions) && plan.sharedContext.assumptions.length > 0) {
+    md += `- **Assumed Defaults** *(not specified in prompt)*: ${plan.sharedContext.assumptions.join(' ')}\n`;
+  }
   md += `- **Coordinating Specialized Agents**: ${activeAgentChain}\n\n`;
 
   // 2. Researched Facts vs General Suggestions (whenever Research ran)
@@ -3074,7 +3077,11 @@ function buildMissionPlanningSection(planningWrapper, budgetWrapper, commWrapper
   if (plan?.schedule && plan.schedule.length > 0) {
     md += `#### ${sectionNum++}. ${isRoadmap ? 'Monthly Execution Timeline' : 'Chronological Execution Schedule'}\n\n`;
     plan.schedule.forEach((daySchedule) => {
-      md += `##### ${daySchedule.day || 'Timeline Block'}\n\n`;
+      const heading = daySchedule.theme ? `${daySchedule.day || 'Timeline Block'} — ${daySchedule.theme}` : (daySchedule.day || 'Timeline Block');
+      md += `##### ${heading}\n\n`;
+      if (daySchedule.objective) {
+        md += `*Objective: ${daySchedule.objective}*\n\n`;
+      }
       md += `| ${isRoadmap ? 'Time Window' : 'Time Block'} | Activity / Milestone | Lead / Owner |\n`;
       md += `| :--- | :--- | :--- |\n`;
       (daySchedule.items || []).forEach((item) => {
@@ -3135,6 +3142,18 @@ function buildMissionPlanningSection(planningWrapper, budgetWrapper, commWrapper
     md += `| :--- | :--- |\n`;
     plan.resources.forEach((res) => {
       md += `| ${res.category || 'Infrastructure'} | ${res.details || ''} |\n`;
+    });
+    md += `\n`;
+  }
+
+  // 7b. Task Dependencies & Ownership
+  if (Array.isArray(plan?.tasks) && plan.tasks.length > 0) {
+    md += `#### ${sectionNum++}. Execution Tasks, Owners & Dependencies\n\n`;
+    md += `| Task ID | Phase / Day | Task Description | Owner | Depends On |\n`;
+    md += `| :--- | :--- | :--- | :--- | :--- |\n`;
+    plan.tasks.forEach((t) => {
+      const deps = Array.isArray(t.dependsOn) && t.dependsOn.length > 0 ? t.dependsOn.join(', ') : 'None';
+      md += `| \`${t.id}\` | ${t.day || '-'} | ${t.title || ''} | ${t.owner || 'Lead'} | ${deps} |\n`;
     });
     md += `\n`;
   }
