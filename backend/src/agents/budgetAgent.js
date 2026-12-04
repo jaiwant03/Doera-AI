@@ -1,6 +1,6 @@
-import llmService from '../services/llmService.js';
 import { logger } from '../utils/logger.js';
 import { extractMissionConstraints, MISSION_TYPES } from '../services/missionContextService.js';
+import { extractConstraints } from '../services/nlp/index.js';
 
 /**
  * Deterministic Financial Reconciliation & Verification Engine.
@@ -184,60 +184,20 @@ class BudgetAgent {
       priorBudget?.participantCount ||
       (/hackathon|workshop|conference|seminar/i.test(userRequest) ? 100 : null);
 
-    let candidateBudget = null;
-
-    try {
-      const systemPrompt = `You are DOERA AI's Financial & Budget Validation Agent.
-Design a realistic itemized budget for: "${userRequest}"
-Strict budget ceiling: ₹${totalBudget.toLocaleString()}
-${participantCount ? `Participants: ${participantCount}` : 'Scale: General / unspecified participants'}
-${priorBudget ? `Prior budget context to adapt cleanly: ₹${priorBudget.totalBudget}` : ''}
-
-CRITICAL ARITHMETIC RULES:
-1. For EVERY line item: amount MUST strictly equal unitCost * quantity.
-2. The SUM of all lineItem.amount values MUST be <= ${totalBudget}.
-3. Label estimates accurately — do NOT pretend vendor quotes are confirmed.
-4. Tailor categories specifically to this request (e.g. workshop vs 2-day hackathon vs SaaS).
-
-Output JSON ONLY:
-{
-  "totalBudget": ${totalBudget},
-  "currency": "${constraints.currency || 'INR'}",
-  "lineItems": [
-    { "category": "Category", "item": "Specific specification (Estimate)", "unitCost": 100, "quantity": ${participantCount || 1}, "amount": ${100 * (participantCount || 1)} }
-  ],
-  "financialObservations": ["Observation 1"],
-  "costSavingSuggestions": ["Suggestion 1"]
-}`;
-
-      const parsed = await llmService.generate({
-        systemPrompt,
-        userPrompt: `Mission Type: ${missionType}\nBudget Ceiling: ${totalBudget}\nParticipants: ${participantCount || 'Not specified'}\nRequest: "${userRequest}"`,
-        jsonMode: true,
-        temperature: 0.1,
-      });
-
-      if (parsed && Array.isArray(parsed.lineItems) && parsed.lineItems.length > 0 && !parsed.error) {
-        const reconciledLlm = validateAndReconcileBudget(parsed, { totalBudget, participantCount });
-        // Accept LLM items ONLY when mathematically sound and within limit (with >= 90% utilization)
-        if (reconciledLlm.mathVerified && reconciledLlm.calculatedTotal >= totalBudget * 0.85) {
-          candidateBudget = reconciledLlm;
-        } else {
-          logger.warn(`[Budget Agent] LLM budget failed strict reconciliation (${reconciledLlm.discrepancies.join('; ')}). Using exact deterministic financial model.`);
-        }
-      }
-    } catch (err) {
-      logger.warn('[Budget Agent] LLM generation notice, using deterministic financial model:', err.message);
-    }
-
-    if (!candidateBudget) {
-      const rawDeterministic = this.buildDeterministicBudget({
-        userRequest,
-        totalBudget,
-        participantCount,
-        missionType,
-      });
-      candidateBudget = validateAndReconcileBudget(rawDeterministic, { totalBudget, participantCount });
+    const rawDeterministic = this.buildDeterministicBudget({
+      userRequest,
+      totalBudget,
+      participantCount,
+      missionType,
+    });
+    const candidateBudget = validateAndReconcileBudget(rawDeterministic, { totalBudget, participantCount });
+    const nlpCheck = extractConstraints(userRequest, { intentCategory: 'MISSION_PLANNING' });
+    if (nlpCheck.conflicts.length > 0) {
+      candidateBudget.conflicts = nlpCheck.conflicts;
+      candidateBudget.financialObservations = [
+        ...(candidateBudget.financialObservations || []),
+        ...nlpCheck.conflicts.map((c) => `Constraint Alert: ${c.message}`),
+      ];
     }
 
     const completedAt = new Date();
