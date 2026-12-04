@@ -2,7 +2,7 @@
 # DOERA AI — Backend & Worker Production Dockerfile
 # Multi-stage build with minimal attack surface & non-root execution
 # ==============================================================================
-FROM node:20-slim AS deps
+FROM node:22-alpine AS deps
 
 WORKDIR /app
 ENV PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1
@@ -10,7 +10,7 @@ ENV PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1
 COPY package.json package-lock.json ./
 RUN npm ci --omit=dev && npm cache clean --force
 
-FROM node:20-slim AS runtime
+FROM node:22-alpine AS runtime
 
 WORKDIR /app
 ENV NODE_ENV=production
