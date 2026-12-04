@@ -112,8 +112,8 @@ class MissionQualityControlService {
     if (sanitizedPlanning && Array.isArray(sanitizedPlanning.schedule)) {
       const isRoadmap = missionType === MISSION_TYPES.PROJECT_ROADMAP || missionType === MISSION_TYPES.BUSINESS_STRATEGY;
       const schedCheck = validateSchedule(sanitizedPlanning.schedule, {
-        requestedDays: isRoadmap ? null : constraints.durationDays || sanitizedPlanning.schedule.length,
-        requestedMonths: isRoadmap ? constraints.durationMonths || sanitizedPlanning.schedule.length : null,
+        requestedDays: isRoadmap ? null : (constraints.requestedDays || constraints.durationDays || sanitizedPlanning.schedule.length),
+        requestedMonths: isRoadmap ? (constraints.requestedMonths || constraints.durationMonths || sanitizedPlanning.schedule.length) : null,
         missionType,
       });
       sanitizedPlanning.scheduleValidation = schedCheck;
@@ -152,10 +152,19 @@ class MissionQualityControlService {
     const hasRealExecution = Boolean(missionState.executionEvidence?.realAction);
     const actionStatus = hasRealExecution ? 'EXECUTED' : 'PROPOSED_ONLY';
 
+    const criticalDiscrepancy = Boolean(
+      missionState.verificationData?.hasDiscrepancies ||
+      (Array.isArray(missionState.verificationData?.conflicts) && missionState.verificationData.conflicts.length > 0)
+    );
+
     const qualityAudit = {
       missionId: missionState.missionId || missionState.taskId,
       missionType,
-      qcPassed: failedAgents.length === 0 && (sanitizedBudget ? sanitizedBudget.mathVerified : true) && (!sanitizedPlanning || sanitizedPlanning.scheduleValidation?.isValid !== false),
+      qcPassed:
+        failedAgents.length === 0 &&
+        !criticalDiscrepancy &&
+        (sanitizedBudget ? sanitizedBudget.mathVerified : true) &&
+        (!sanitizedPlanning || sanitizedPlanning.scheduleValidation?.isValid !== false),
       actionStatus,
       passedCount,
       needsAttentionCount,

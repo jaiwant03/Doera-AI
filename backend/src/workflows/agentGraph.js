@@ -1341,7 +1341,10 @@ const verificationNode = async (state) => {
     currentAction: state.requiredAgents.includes('FollowUp')
       ? 'Registering background response tracker...'
       : finalOutcome.summary,
-    status: qcResult.qualityAudit.failedAgents.length === 0 ? 'COMPLETED' : 'PARTIALLY_COMPLETED',
+    status:
+      qcResult.qualityAudit.failedAgents.length === 0 && qcResult.qualityAudit.qcPassed !== false
+        ? 'COMPLETED'
+        : 'PARTIALLY_COMPLETED',
   };
 };
 
