@@ -1,4 +1,3 @@
-import llmService from './llmService.js';
 import wikipediaService from './wikipediaService.js';
 import academicSearchService from './academicSearchService.js';
 import researchService from './researchService.js';
@@ -177,61 +176,6 @@ class FactVerificationService {
       { threshold: 0.32, maxResults: 8 }
     );
     const evidenceSources = relEval.accepted.length > 0 ? relEval.accepted : evidenceSourcesRaw;
-
-    const evidenceText = evidenceSources
-      .map((s, i) => `[Evidence ${i + 1}] (${s.type}) ${s.title}: "${s.snippet}" [Source: ${s.url}]`)
-      .join('\n\n');
-
-    const systemPrompt = `You are DOERA's Fact Verification Agent.
-Evaluate the user's statement strictly against the retrieved evidence sources.
-Use EXACTLY one of:
-- "Supported by sources"
-- "Partially supported"
-- "Contradicted by sources"
-- "Insufficient evidence"
-Never claim "Supported by sources" if no evidence supports it.
-Output valid JSON ONLY:
-{
-  "overallVerdict": "Supported by sources" | "Partially supported" | "Contradicted by sources" | "Insufficient evidence",
-  "summary": "Clear, objective 2-sentence verdict summary",
-  "claims": [
-    {
-      "claim": "Individual factual claim extracted",
-      "status": "Supported by sources" | "Partially supported" | "Contradicted by sources" | "Insufficient evidence",
-      "evidenceQuote": "Direct snippet from retrieved source",
-      "sourceTitle": "Source title",
-      "sourceUrl": "https://...",
-      "explanation": "Why evidence supports, partially supports, contradicts, or is insufficient"
-    }
-  ],
-  "confidenceScore": 0.9
-}`;
-
-    const userPrompt = `Statement: "${cleanClaim}"\n\nRetrieved Evidence Sources:\n${evidenceText || 'No external sources matched.'}`;
-
-    try {
-      const parsed = await llmService.generate({
-        systemPrompt,
-        userPrompt,
-        jsonMode: true,
-        temperature: 0.1,
-      });
-
-      const validVerdicts = new Set(['Supported by sources', 'Partially supported', 'Contradicted by sources', 'Insufficient evidence']);
-      if (parsed && !parsed.error && validVerdicts.has(parsed.overallVerdict) && Array.isArray(parsed.claims) && parsed.claims.length > 0) {
-        return {
-          statement: cleanClaim,
-          overallVerdict: parsed.overallVerdict,
-          summary: parsed.summary || 'Evaluated against external references.',
-          claims: parsed.claims,
-          sources: evidenceSources,
-          confidenceScore: parsed.confidenceScore ?? 0.85,
-          verifiedAt: new Date().toISOString(),
-        };
-      }
-    } catch (err) {
-      logger.warn(`[FactVerificationService] LLM verification notice: ${err.message}`);
-    }
 
     const fallback = this._buildDeterministicVerdict(statement, cleanClaim, evidenceSources, keywords);
     return {

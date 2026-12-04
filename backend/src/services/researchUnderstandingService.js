@@ -1,4 +1,3 @@
-import llmService from './llmService.js';
 import { logger } from '../utils/logger.js';
 
 const NUMBER_WORDS = {
@@ -401,32 +400,7 @@ class ResearchUnderstandingService {
     const looksPurelyEncyclopedic =
       /^(?:what\s+(?:is|are|was|were)|who\s+(?:is|was|are|were)|explain|overview\s+of|define|describe|types?\s+of|kinds?\s+of|categories\s+of|how\s+(?:does|do))\b/i.test(p);
 
-    // Optional fast LLM refinement ONLY when heuristics need clarity on ambiguous multi-clause prompts
-    let refinedSubject = mainSubject;
-    if (
-      refinedSubject.split(/\s+/).length > 5 &&
-      !/^report/i.test(p)
-    ) {
-      try {
-        const llmParsed = await llmService.generate({
-          systemPrompt: `Extract the exact core subject, question intent, and whether this asks about an organization/company entity vs a general technical concept.
-Output compact JSON only:
-{
-  "mainSubject": "2-5 word core topic or entity",
-  "isEntityQuestion": false,
-  "subtopics": ["subtopic 1", "subtopic 2"]
-}`,
-          userPrompt: `Question: "${raw}"`,
-          jsonMode: true,
-          temperature: 0.0,
-        });
-        if (llmParsed && !llmParsed.error && typeof llmParsed.mainSubject === 'string' && llmParsed.mainSubject.trim().length >= 2) {
-          refinedSubject = llmParsed.mainSubject.trim();
-        }
-      } catch {
-        // Silent deterministic fallback
-      }
-    }
+    const refinedSubject = mainSubject;
 
     const finalIsEntity = isEntity || this._looksLikeEntityName(refinedSubject, raw);
     const questionIntent = finalIsEntity

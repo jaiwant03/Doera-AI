@@ -7,7 +7,7 @@ import User from '../models/User.js';
 import Memory from '../models/Memory.js';
 import taskQueue from '../queue/taskQueue.js';
 import agentGraph from '../workflows/agentGraph.js';
-import llmService from '../services/llmService.js';
+import { evaluateDeterministicGeneralQuery } from '../services/nlp/index.js';
 import modelManager from '../services/modelManager.js';
 import usageService, { QuotaExceededError } from '../services/usageService.js';
 import buildUniversalResponse from '../services/universalResponseBuilder.js';
@@ -754,33 +754,18 @@ CRITICAL RESPONSE FORMATTING GUIDELINES:
 ${getChatSecurityDirective()}
 ${memoryContext}`;
 
-    // Fetch conversation history context
-    const previousMessages = await Message.find({
-      conversationId: conversation._id,
-      _id: { $ne: aiMessage._id },
-    })
-      .sort({ createdAt: -1 })
-      .limit(6);
-
-    const historyForLlm = previousMessages.reverse().map((m) => ({
-      role: m.sender === 'user' ? 'user' : 'assistant',
-      content: m.content,
-    }));
-
-    await llmService.streamResponse({
-      messages: [...historyForLlm, { role: 'user', content: message }],
-      systemPrompt,
-      model: model || conversation.selectedModel,
-      signal: abortController.signal,
-      onToken: (token) => {
-        fullText += token;
-        sendEvent('token', {
-          messageId: aiMessage._id,
-          token,
-          fullText,
-        });
-      },
-    });
+    // Deterministic non-AI general response + progressive SSE token emission
+    const deterministic = evaluateDeterministicGeneralQuery(message);
+    const chunks = deterministic.answer.match(/\S+\s*|\n+/g) || [deterministic.answer];
+    for (const chunk of chunks) {
+      if (abortController.signal.aborted) break;
+      fullText += chunk;
+      sendEvent('token', {
+        messageId: aiMessage._id,
+        token: chunk,
+        fullText,
+      });
+    }
 
     // Update message to complete (sanitize output for secret/code guardrails)
     const safeFinalText = sanitizeLlmOutput(fullText);
@@ -1508,26 +1493,14 @@ CRITICAL RESPONSE FORMATTING GUIDELINES:
 ${getChatSecurityDirective()}
 ${memoryContext}`;
 
-      let llmAnswer = '';
-      try {
-        llmAnswer = await llmService.generate({
-          systemPrompt,
-          userPrompt: message,
-          jsonMode: false,
-          temperature: 0.3,
-          enforceGuardrail: true,
-        });
-      } catch (err) {
-        logger.error('[DOERA Chat] LLM direct response failed:', sanitizeErrorMessage(err));
-      }
-
-      const safeLlmAnswer = sanitizeLlmOutput(llmAnswer);
+      const deterministic = evaluateDeterministicGeneralQuery(message);
+      const safeDirectAnswer = sanitizeLlmOutput(deterministic.answer);
 
       aiMessage = await Message.create({
         conversationId: conversation._id,
         userId,
         sender: 'assistant',
-        content: safeLlmAnswer || `Hello! I am DOERA AI, your personal autonomous assistant. I don't just chat—I get real-world tasks done for you: finding verified local professionals, scheduling appointments, comparing quotes, managing tasks, and verifying outcomes. What would you like to get done today?`,
+        content: safeDirectAnswer,
         status: 'complete',
       });
 

@@ -1,4 +1,3 @@
-import llmService from './llmService.js';
 import cacheService from './cacheService.js';
 import sourceRelevanceService from './sourceRelevanceService.js';
 import { logger } from '../utils/logger.js';
@@ -181,50 +180,15 @@ class ResearchService {
     });
     const allSources = relCheck.accepted.map((s, idx) => ({ ...s, id: idx + 1 }));
 
-    // 3. Synthesize findings into structured report with numbered citations
-    const sourcesSummary = allSources
-      .map((s) => `[${s.id}] ${s.title} (${s.url}) [Relevance: ${Math.round((s.relevanceScore || 0.7) * 100)}%]: ${s.snippet}`)
-      .join('\n\n');
-
-    const systemPrompt = `You are the DOERA Deep Research Synthesizer.
-Provide a clear, accurate, well-structured answer grounded in the verified sources below.
-CRITICAL RULES:
-- Include numbered inline citations like [1](url) matching only the verified URLs provided.
-- Never claim external facts beyond the verified snippets without separating them as general conceptual explanation.
-- If web sources were limited or unavailable, state that limitation transparently.`;
-
-    const userPrompt = `Research Query: "${query}"
-
-Relevance-Validated Sources:
-${sourcesSummary || 'No live web search results passed relevance filtering for this query.'}
-
-Provide a clear, structured synthesis:`;
-
     let findingsReport = '';
-    try {
-      const raw = await llmService.generate({
-        systemPrompt,
-        userPrompt,
-        temperature: 0.2,
-        enforceGuardrail: false,
-      });
-      if (typeof raw === 'string' && raw.trim().length > 20 && !/^\{.*"error"/i.test(raw)) {
-        findingsReport = sanitizeLlmOutput(raw);
-      }
-    } catch (err) {
-      logger.warn(`[Research Service] LLM synthesis notice: ${err.message}`);
-    }
-
-    if (!findingsReport) {
-      if (allSources.length > 0) {
-        const topRefs = allSources
-          .slice(0, 5)
-          .map((s, idx) => `${idx + 1}. **${s.title}**: ${s.snippet || 'Indexed external resource.'} ([Source](${s.url}))`)
-          .join('\n');
-        findingsReport = `### Web Research Synthesis: ${query}\n\nRetrieved **${allSources.length}** relevance-verified web reference(s).\n\n${topRefs}`;
-      } else {
-        findingsReport = `### Web Search Notice: ${query}\n\nLive open-web search endpoints returned no additional relevance-validated web links at this moment.`;
-      }
+    if (allSources.length > 0) {
+      const topRefs = allSources
+        .slice(0, 5)
+        .map((s, idx) => `${idx + 1}. **${s.title}**: ${s.snippet || 'Indexed external resource.'} ([Source](${s.url}))`)
+        .join('\n');
+      findingsReport = `### Web Research Synthesis: ${query}\n\nRetrieved **${allSources.length}** relevance-verified web reference(s).\n\n${topRefs}`;
+    } else {
+      findingsReport = `### Web Search Notice: ${query}\n\nLive open-web search endpoints returned no additional relevance-validated web links at this moment.`;
     }
 
     return {

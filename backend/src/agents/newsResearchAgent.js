@@ -1,5 +1,4 @@
 import newsRssService from '../services/newsRssService.js';
-import llmService from '../services/llmService.js';
 import { logger } from '../utils/logger.js';
 
 /**
@@ -27,50 +26,6 @@ class NewsResearchAgent {
         message: `No recent RSS news dispatches found for "${topic}".`,
         articles: [],
       };
-    }
-
-    const articlesText = articles
-      .map((a, i) => `[Article ${i + 1}] (${a.source} - ${a.publishedDate}) [${a.type}] "${a.title}": ${a.description} (URL: ${a.link})`)
-      .join('\n\n');
-
-    const systemPrompt = `You are DOERA's News Research Agent.
-Summarize the current news developments on "${topic}" based on the provided authentic RSS reports.
-RULES:
-1. Synthesize the key developments into coherent thematic groups.
-2. Clearly distinguish objective news reporting from opinion/editorial commentary.
-3. Reference publication dates accurately. Never claim an old article is breaking news.
-4. Provide actionable takeaways.
-
-Output clean JSON:
-{
-  "executiveHeadline": "Concise summary of the dominant trend or development",
-  "summary": "1-2 paragraphs synthesizing the latest developments",
-  "keyDevelopments": [
-    { "headline": "Major development", "date": "Date/Recent", "source": "Publisher", "url": "URL", "takeaway": "Significance" }
-  ],
-  "opinionVsReporting": "Note clarifying whether reports are predominantly factual reporting or speculative/editorial"
-}`;
-
-    try {
-      const parsed = await llmService.generate({
-        systemPrompt,
-        userPrompt: articlesText,
-        jsonMode: true,
-        temperature: 0.2,
-      });
-
-      if (parsed && !parsed.error && (parsed.summary || parsed.executiveHeadline)) {
-        return {
-          agent: this.name,
-          status: 'completed',
-          topic,
-          synthesis: parsed,
-          articles,
-          retrievedAt: new Date().toISOString(),
-        };
-      }
-    } catch (err) {
-      logger.warn(`[NewsResearchAgent] Synthesis notice: ${err.message}`);
     }
 
     const reportCount = articles.filter((a) => a.type === 'News Report').length;

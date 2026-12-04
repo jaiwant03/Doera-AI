@@ -7,7 +7,7 @@ import reportGenerationAgent from './reportGenerationAgent.js';
 import researchService from '../services/researchService.js';
 import researchUnderstandingService from '../services/researchUnderstandingService.js';
 import sourceRelevanceService from '../services/sourceRelevanceService.js';
-import llmService from '../services/llmService.js';
+import { tokenize, scoreBm25Passage } from '../services/nlp/index.js';
 import { logger } from '../utils/logger.js';
 import { evaluateInputGuardrail, sanitizeLlmOutput } from '../services/guardrailService.js';
 
@@ -188,81 +188,15 @@ class ResearchCoordinatorAgent {
       );
     }
 
-    const numberedSourceLegend = verifiedSources
-      .slice(0, 8)
-      .map((s) => `[${s.id}] ${s.title} (${s.publisher}) — ${s.url}`)
-      .join('\n');
-
-    const structureInstruction = isComparison
-      ? `Output a structured Markdown comparison covering BOTH "${understanding.comparisonTargets[0]}" and "${understanding.comparisonTargets[1]}":
-1. Direct Overview
-2. Side-by-Side Comparison Table (clean Markdown table with key dimensions: Core Concept/Technology, Architecture/Approach, Strengths, Limitations, Primary Use Cases)
-3. Detailed Analysis of Each Option
-4. Practical Use Cases & Selection Guidance
-5. Verified Sources & Attribution (distinguishing retrieved source facts from synthesized explanation)`
-      : understanding.isEntityQuestion
-      ? `Output a clear, factual Markdown profile for entity "${understanding.mainSubject}":
-1. Organization & Overview
-2. Core Technology, Products & Platform
-3. Key Technical Capabilities & Differentiation
-4. Real-World Applications / Strategic Context
-5. Verified Sources & Attribution (clearly separate retrieved source facts from general context & disclose any missing unverified details)`
-      : `Adapt sections cleanly to answer "${userPrompt}" dynamically:
-- Definition (clear and accurate)
-- How It Works (core mechanisms & technical principles)
-- If the user asks for types/architectures/categories: clearly present categorized bullet points AND explicitly distinguish foundational computing architectures/models from hardware or physical implementation technologies where applicable.
-- Applications & Real-World Use Cases
-- Verified Sources & Attribution (cite [1], [2] matching only the URLs listed below, and briefly separate Verified Retrieved Facts vs Synthesized Explanation / Limitations)`;
-
-    const systemPrompt = `You are DOERA AI's Principal Research Synthesis Specialist.
-Answer the user's complete question accurately and thoroughly using the retrieved relevance-verified sources below.
-CRITICAL ANTI-HALLUCINATION RULES:
-1. NEVER introduce unrelated companies or entity profiles (e.g., do not discuss Rigetti Computing unless the user asked about it).
-2. Cite ONLY URLs and facts actually present in Verified Sources or well-established domain principles clearly marked as general explanation.
-3. Cover EVERY requested subtopic in "${userPrompt}".
-4. If external sources were only partially available, state that limitation honestly rather than inventing citations or publication dates.
-
-${structureInstruction}`;
-
-    const llmInput = `User Question: "${userPrompt}"
-Main Subject: ${understanding.mainSubject}
-Requested Subtopics: ${(understanding.subtopics || []).join('; ')}
-${understanding.isFollowUp && priorContext?.topic ? `Active Prior Topic Context: "${priorContext.topic}"` : ''}
-
-Retrieved Evidence:
-${evidenceContext.join('\n\n') || 'Limited live external sources returned above relevance threshold.'}
-
-Available Verified Source Links:
-${numberedSourceLegend || 'None — summarize general verified computing/technical knowledge transparently without inventing URLs.'}`;
-
-    let answer = '';
-    try {
-      const raw = await llmService.generate({
-        systemPrompt,
-        userPrompt: llmInput,
-        temperature: 0.2,
-        enforceGuardrail: false,
-      });
-      if (typeof raw === 'string' && raw.trim().length > 60 && !/^\{.*"error"/i.test(raw)) {
-        answer = sanitizeLlmOutput(raw).trim();
-      }
-    } catch (err) {
-      logger.warn(`[ResearchCoordinator] Grounded synthesis fallback notice: ${err.message}`);
-    }
-
-    if (!answer) {
-      answer = this._buildDeterministicStructuredAnswer({
-        userPrompt,
-        understanding,
-        wikipedia,
-        comparisonWikis,
-        webResearch,
-        papers,
-        verifiedSources,
-      });
-    }
-
-    return answer;
+    return this._buildDeterministicStructuredAnswer({
+      userPrompt,
+      understanding,
+      wikipedia,
+      comparisonWikis,
+      webResearch,
+      papers,
+      verifiedSources,
+    });
   }
 
   /**
@@ -368,23 +302,17 @@ ${numberedSourceLegend || 'None — summarize general verified computing/technic
 
     // --- CASE A: Paper-level follow-up queries ---
     if (understanding.legacyType === 'FOLLOW_UP_COMPARE' && priorContext?.papers) {
-      agentActivity.push({ agent: 'AcademicPaperAgent', status: 'completed', message: 'Comparing previously retrieved publications against follow-up criteria' });
-      const papersList = priorContext.papers.map((p, i) => `[${i + 1}] "${p.title}" (${p.publishedYear}): ${p.abstract}`).join('\n\n');
-      let answer = '';
-      try {
-        const rawAnswer = await llmService.generate({
-          systemPrompt: `You are DOERA's Academic Research Specialist. The user asks: "${userPrompt}". Evaluate the retrieved papers objectively with concrete citations.`,
-          userPrompt: papersList,
-          temperature: 0.2,
-          enforceGuardrail: false,
-        });
-        if (typeof rawAnswer === 'string' && rawAnswer.trim() && !/^\{.*"error"/i.test(rawAnswer)) {
-          answer = sanitizeLlmOutput(rawAnswer);
-        }
-      } catch {}
-      if (!answer) {
-        answer = `Across the ${priorContext.papers.length} retrieved works on "${priorContext.topic}", **[1] ${priorContext.papers[0].title}** (${priorContext.papers[0].publishedYear || 'N/A'}) offers strong alignment: ${priorContext.papers[0].abstract || 'verified abstract'}.`;
-      }
+      agentActivity.push({ agent: 'AcademicPaperAgent', status: 'completed', message: 'Comparing previously retrieved publications deterministically against follow-up criteria' });
+      const queryTokens = tokenize(userPrompt, { removeStopwords: true, minLength: 3 });
+      const ranked = priorContext.papers
+        .map((p, idx) => ({
+          paper: p,
+          index: idx + 1,
+          score: scoreBm25Passage(queryTokens, `${p.title || ''} ${p.abstract || ''}`),
+        }))
+        .sort((a, b) => b.score - a.score);
+      const top = ranked[0] || { paper: priorContext.papers[0], index: 1 };
+      const answer = `Across the ${priorContext.papers.length} retrieved works on "${priorContext.topic}", **[${top.index}] ${top.paper.title}** (${top.paper.publishedYear || 'N/A'}) ranks highest for "${userPrompt}": ${top.paper.abstract || 'verified abstract'}.`;
       return {
         missionType: 'FOLLOW_UP_RESEARCH',
         topic: priorContext.topic,
