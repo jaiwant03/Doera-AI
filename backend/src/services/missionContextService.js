@@ -13,6 +13,7 @@ import { v4 as uuidv4 } from 'uuid';
 
 export const MISSION_TYPES = {
   HACKATHON_OR_EVENT: 'HACKATHON_OR_EVENT',
+  PERSONAL_SCHEDULE: 'PERSONAL_SCHEDULE',
   PROJECT_ROADMAP: 'PROJECT_ROADMAP',
   BUSINESS_STRATEGY: 'BUSINESS_STRATEGY',
   BUDGET_PLANNING: 'BUDGET_PLANNING',
@@ -143,6 +144,11 @@ export function resolveMissionType(userRequest = '', category = '', requiredAgen
   if (isBudgetOnly) return MISSION_TYPES.BUDGET_PLANNING;
 
   if (cat === 'MISSION_PLANNING' || cat === 'PLANNING' || agents.has('Planning')) {
+    if (
+      /\b(daily\s+schedule|study\s+plan|routine|time[-\s]?block|personal\s+schedule|schedule\s+my\s+day|organize\s+my\s+(?:day|tasks?|week))\b/i.test(lower)
+    ) {
+      return MISSION_TYPES.PERSONAL_SCHEDULE;
+    }
     if (/\b(hackathon|workshop|symposium|conference|seminar|bootcamp|fest|competition|event|organize)\b/i.test(lower)) {
       return MISSION_TYPES.HACKATHON_OR_EVENT;
     }

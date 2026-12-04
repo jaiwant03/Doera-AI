@@ -1,6 +1,6 @@
-import llmService from '../services/llmService.js';
 import { logger } from '../utils/logger.js';
 import { extractMissionConstraints, MISSION_TYPES } from '../services/missionContextService.js';
+import { buildPersonalSchedulePlan, extractConstraints } from '../services/nlp/index.js';
 
 /**
  * Parses a time string ("08:30 AM", "1:00 PM", "14:30") into minutes from midnight [0..1439].
@@ -184,47 +184,56 @@ class PlanningAgent {
     const requestedMonths = constraints.requestedMonths || (isRoadmap ? 6 : null);
 
     let generatedPlan = null;
+    const isPersonalSchedule = missionType === MISSION_TYPES.PERSONAL_SCHEDULE;
+    const constraintCheck = extractConstraints(userRequest, { intentCategory: 'MISSION_PLANNING' });
 
-    // 1. Follow-up budget-driven schedule adjustment (reconciles directly from priorPlan when revising)
+    // 1. Follow-up budget-driven schedule adjustment OR Deterministic schedule/plan generation
     if (taskContext.followUpType === 'MISSION_PLANNING_CONTINUATION' && priorPlan) {
       generatedPlan = this.revisePlanForFollowUp(userRequest, priorPlan, { constraints, priorBudget });
+    } else if (isPersonalSchedule) {
+      const sched = buildPersonalSchedulePlan(userRequest);
+      generatedPlan = {
+        missionTitle: 'Personal Time-Blocked Daily Schedule',
+        objective: userRequest,
+        scale: {
+          duration: sched.date,
+          tasksScheduled: sched.tasksCount,
+        },
+        phases: [
+          {
+            phase: `Scheduled Execution (${sched.date})`,
+            milestones: sched.slots.map((s) => `${s.startTime}–${s.endTime}: ${s.task} (${s.durationMinutes} min)`),
+          },
+        ],
+        schedule: [
+          {
+            dayLabel: sched.date,
+            title: 'Time-Blocked Agenda',
+            slots: sched.slots.map((s) => ({
+              startTime: s.startTime,
+              endTime: s.endTime,
+              activity: s.task,
+              notes: s.fixed ? 'Fixed user slot' : 'Auto-packed flexible slot',
+            })),
+          },
+        ],
+        conflicts: sched.conflicts,
+        missingInformation:
+          sched.tasksCount === 0
+            ? ['Explicit task names and time windows/durations (e.g. "9am-10:30am Deep work, 11am Team sync 45m")']
+            : [],
+      };
     } else {
-      // 2. Fresh generation via LLM (strictly bounded & validated against schedule rules)
-      try {
-        const systemPrompt = isRoadmap
-          ? this._buildRoadmapSystemPrompt(userRequest, requestedMonths || 6)
-          : this._buildEventSystemPrompt(userRequest, participantCount || 100, requestedDays || 2);
-
-        const userPrompt = `User Request: "${userRequest}"
-Mission Type: ${missionType}
-Research Advisory Context: ${researchContext ? String(researchContext).slice(0, 700) : 'None'}`;
-
-        const candidate = await llmService.generate({
-          systemPrompt,
-          userPrompt,
-          jsonMode: true,
-          temperature: 0.1,
-        });
-
-        if (candidate && Array.isArray(candidate.schedule) && candidate.schedule.length > 0) {
-          const check = validateSchedule(candidate.schedule, { requestedDays, requestedMonths, missionType });
-          if (check.isValid) {
-            generatedPlan = candidate;
-            generatedPlan.scheduleValidation = check;
-          } else {
-            logger.warn(`[Planning Agent] LLM schedule failed validation (${check.chronologyIssues.concat(check.overlapDetails).join('; ')}). Falling back to verified deterministic schedule.`);
-          }
-        }
-      } catch (err) {
-        logger.warn('[Planning Agent] LLM generation notice, using deterministic validated planner:', err.message);
-      }
-    }
-
-    // 3. Deterministic Validated Fallback / Reconciliation
-    if (!generatedPlan) {
       generatedPlan = isRoadmap
         ? this.buildDeterministicRoadmap(userRequest, requestedMonths || 6, constraints)
         : this.buildDeterministicEventPlan(userRequest, { participantCount, requestedDays, missionType });
+    }
+
+    if (constraintCheck.conflicts.length > 0) {
+      generatedPlan.conflicts = [
+        ...(Array.isArray(generatedPlan.conflicts) ? generatedPlan.conflicts : []),
+        ...constraintCheck.conflicts,
+      ];
     }
 
     // Ensure scale, validation metadata, and missing details are consistently attached

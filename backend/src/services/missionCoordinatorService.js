@@ -8,7 +8,7 @@ import documentAgent from '../agents/documentAgent.js';
 import dataAnalysisAgent from '../agents/dataAnalysisAgent.js';
 import localServiceAgent from '../agents/localServiceAgent.js';
 import universalIntentService, { CATEGORIES } from './universalIntentService.js';
-import llmService from './llmService.js';
+import { evaluateDeterministicGeneralQuery } from './nlp/index.js';
 import { logger } from '../utils/logger.js';
 import { evaluateInputGuardrail, sanitizeLlmOutput } from './guardrailService.js';
 import missionContextService, { MISSION_TYPES, getScopedAgentInput } from './missionContextService.js';
@@ -499,15 +499,9 @@ class MissionCoordinatorService {
       };
     }
 
-    const answer = await llmService.generate({
-      systemPrompt: 'You are DOERA AI, an intelligent autonomous system. Provide a clear, professional, direct answer to the user question.',
-      userPrompt: taskContext.userRequest,
-      temperature: 0.2,
-      enforceGuardrail: true,
-    });
-
+    const deterministic = evaluateDeterministicGeneralQuery(taskContext.userRequest);
     const completedAt = new Date();
-    const rawDirectAnswer = typeof answer === 'string' ? answer : (answer.text || answer.answer || JSON.stringify(answer));
+    const rawDirectAnswer = deterministic.answer;
 
     return {
       status: 'completed',
