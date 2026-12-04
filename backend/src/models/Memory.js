@@ -34,5 +34,7 @@ const MemorySchema = new mongoose.Schema(
 );
 
 MemorySchema.index({ userId: 1, category: 1 });
+MemorySchema.index({ userId: 1, key: 1 });
+MemorySchema.index({ userId: 1, updatedAt: -1 });
 
 export default mongoose.models.Memory || mongoose.model('Memory', MemorySchema);

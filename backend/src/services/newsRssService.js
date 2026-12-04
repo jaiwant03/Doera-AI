@@ -1,7 +1,7 @@
-import axios from 'axios';
 import cacheService from './cacheService.js';
 import sourceRelevanceService from './sourceRelevanceService.js';
 import { logger } from '../utils/logger.js';
+import { resilientAxiosGet } from '../utils/resilience.js';
 
 /**
  * DOERA AI — News Discovery RSS Service
@@ -113,13 +113,13 @@ class NewsRssService {
    */
   async fetchFeed(feed) {
     try {
-      const res = await axios.get(feed.url, {
+      const res = await resilientAxiosGet('rss', feed.url, {
         timeout: this.TIMEOUT_MS,
         headers: {
           'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) DOERA-NewsRSS/3.0',
           Accept: 'application/rss+xml, application/atom+xml, text/xml, application/xml;q=0.9,*/*;q=0.8',
         },
-      });
+      }, { retries: 1 });
 
       return this._parseXmlFeed(res.data, feed.name);
     } catch (err) {

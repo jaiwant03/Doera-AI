@@ -111,6 +111,96 @@ class ModelManager {
     const defaultModel = models.find((m) => m.isDefault);
     return defaultModel ? defaultModel.id : (models[0]?.id || 'openai/gpt-oss-120b');
   }
+
+  /**
+   * Task-aware & health-aware multi-provider model routing.
+   * Balances speed/rate-limit efficiency for light classification vs deep reasoning/large-context synthesis.
+   */
+  selectModelRoute({
+    taskType = 'general',
+    complexity = 'medium',
+    tokenEstimate = 0,
+    jsonMode = false,
+    preferredModel = null,
+    isModelCoolingDown = null,
+    healthyProviders = null,
+  } = {}) {
+    const available = this.getAvailableModels();
+    const availableIds = new Set(available.map((m) => m.id));
+    const providerOk = (provider) => {
+      if (!healthyProviders) return true;
+      return healthyProviders[provider.toLowerCase()] !== false;
+    };
+
+    const isFastTask =
+      complexity === 'low' ||
+      taskType === 'classification' ||
+      taskType === 'intent' ||
+      (jsonMode && tokenEstimate > 0 && tokenEstimate < 1200 && complexity !== 'high');
+
+    const isLargeContext = tokenEstimate > 12000 || complexity === 'high' || taskType === 'synthesis';
+
+    let orderedCandidates = [];
+
+    if (preferredModel && availableIds.has(preferredModel)) {
+      orderedCandidates.push(preferredModel);
+    }
+
+    if (isFastTask) {
+      orderedCandidates.push(
+        'openai/gpt-oss-20b',
+        'qwen/qwen3.8-27b',
+        'openai/gpt-oss-120b',
+        'gpt-4o-mini',
+        'gemini-1.5-flash',
+        'gpt-4o',
+        'gemini-1.5-pro'
+      );
+    } else if (isLargeContext) {
+      orderedCandidates.push(
+        'openai/gpt-oss-120b',
+        'gemini-1.5-pro',
+        'gpt-4o',
+        'qwen/qwen3.8-27b',
+        'gemini-1.5-flash',
+        'gpt-4o-mini',
+        'openai/gpt-oss-20b'
+      );
+    } else {
+      orderedCandidates.push(
+        'qwen/qwen3.8-27b',
+        'openai/gpt-oss-120b',
+        'openai/gpt-oss-20b',
+        'gpt-4o-mini',
+        'gemini-1.5-flash',
+        'gpt-4o',
+        'gemini-1.5-pro'
+      );
+    }
+
+    // Deduplicate & keep configured, healthy models first
+    const seen = new Set();
+    const routed = [];
+    for (const id of orderedCandidates) {
+      if (seen.has(id)) continue;
+      seen.add(id);
+      const modelMeta = available.find((m) => m.id === id);
+      if (!modelMeta) continue;
+      if (!providerOk(modelMeta.provider)) continue;
+      if (typeof isModelCoolingDown === 'function' && isModelCoolingDown(id)) continue;
+      routed.push(modelMeta);
+    }
+
+    return {
+      tier: isFastTask ? 'fast' : isLargeContext ? 'flagship' : 'balanced',
+      primary: routed[0]?.id || this.getDefaultModel(),
+      candidates: routed.map((m) => ({
+        id: m.id,
+        provider: m.provider.toLowerCase(),
+        contextWindow: m.contextWindow,
+      })),
+    };
+  }
 }
 
 export const modelManager = new ModelManager();

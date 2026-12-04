@@ -108,4 +108,12 @@ const defaultMax = process.env.MAX_CONCURRENT_HEAVY_TASKS
   : 2;
 
 export const heavyTaskLimiter = new ConcurrencyLimiter(defaultMax);
+export const llmLimiter = new ConcurrencyLimiter(
+  process.env.MAX_CONCURRENT_LLM ? parseInt(process.env.MAX_CONCURRENT_LLM, 10) : 8,
+  { maxQueue: 80 }
+);
+export const researchLimiterPool = new ConcurrencyLimiter(
+  process.env.MAX_CONCURRENT_RESEARCH ? parseInt(process.env.MAX_CONCURRENT_RESEARCH, 10) : 6,
+  { maxQueue: 60 }
+);
 export default heavyTaskLimiter;

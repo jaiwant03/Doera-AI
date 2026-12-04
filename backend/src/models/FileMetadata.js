@@ -61,5 +61,7 @@ const FileMetadataSchema = new mongoose.Schema(
 );
 
 FileMetadataSchema.index({ userId: 1, createdAt: -1 });
+FileMetadataSchema.index({ userId: 1, status: 1, createdAt: -1 });
+FileMetadataSchema.index({ conversationId: 1, createdAt: -1 });
 
 export default mongoose.models.FileMetadata || mongoose.model('FileMetadata', FileMetadataSchema, 'filemetadata');

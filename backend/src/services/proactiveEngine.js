@@ -10,6 +10,7 @@ import TaskEvent from '../models/TaskEvent.js';
 import realtimeServer from '../websocket/wsServer.js';
 import emailAdapter from '../integrations/emailAdapter.js';
 import { logger } from '../utils/logger.js';
+import { acquireDistributedLock, releaseDistributedLock } from '../config/redis.js';
 
 class ProactiveEngine {
   constructor() {
@@ -31,6 +32,13 @@ class ProactiveEngine {
   }
 
   async tick() {
+    const ownerId = `proactive:${process.pid}:${Date.now()}`;
+    const acquired = await acquireDistributedLock('proactive_engine_tick', 55, ownerId);
+    if (!acquired) {
+      logger.debug('[Proactive Engine] Tick skipped; another worker holds distributed lock.');
+      return { skipped: true, reason: 'lock_held' };
+    }
+
     const now = new Date();
     try {
       // 1. Find all active workflows scheduled to run at or before now
@@ -45,8 +53,12 @@ class ProactiveEngine {
 
       // 2. Monitor Pending Tasks for Unanswered Follow-Ups
       await this.monitorFollowUps();
+      return { skipped: false };
     } catch (err) {
       logger.error('[Proactive Engine] Tick error:', err.message);
+      return { skipped: false, error: err.message };
+    } finally {
+      await releaseDistributedLock('proactive_engine_tick', ownerId);
     }
   }
 

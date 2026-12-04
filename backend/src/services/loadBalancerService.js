@@ -332,6 +332,25 @@ class LoadBalancerRegistry {
     }
     return summary;
   }
+
+  getSearchPool() {
+    if (!this.pools.has('search_providers')) {
+      const pool = new LoadBalancerPool('search_providers', {
+        strategy: config.loadBalancerStrategy || 'weighted-least-latency',
+        failureThreshold: 4,
+        resetMs: 30000,
+      });
+      pool.setNodes([
+        { id: 'wikipedia', provider: 'wikimedia', weight: 3 },
+        { id: 'openalex', provider: 'academic', weight: 3 },
+        { id: 'arxiv', provider: 'academic', weight: 2 },
+        { id: 'crossref', provider: 'academic', weight: 2 },
+        { id: 'duckduckgo', provider: 'web', weight: 2 },
+      ]);
+      this.pools.set('search_providers', pool);
+    }
+    return this.pools.get('search_providers');
+  }
 }
 
 export const loadBalancerService = new LoadBalancerRegistry();

@@ -363,5 +363,7 @@ TaskSchema.virtual('actualProgress').get(function () {
 });
 
 TaskSchema.index({ userId: 1, createdAt: -1 });
+TaskSchema.index({ userId: 1, status: 1, createdAt: -1 });
+TaskSchema.index({ conversationId: 1, createdAt: -1 });
 
 export default mongoose.models.Task || mongoose.model('Task', TaskSchema);

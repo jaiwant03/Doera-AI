@@ -124,6 +124,66 @@ export const redisDel = async (key) => {
   }
 };
 
+// In-memory lock fallback for single-process deployments when Redis is absent
+const memoryLocks = new Map();
+
+/**
+ * Acquire a distributed lock (Redis SET NX EX with single-process memory fallback).
+ * Ensures scheduled jobs / cron ticks execute on at most one cluster worker or container.
+ */
+export const acquireDistributedLock = async (lockKey, ttlSeconds = 55, ownerId = `pid-${process.pid}`) => {
+  const fullKey = `lock:${lockKey}`;
+  const safeTtl = Math.max(2, Math.floor(Number(ttlSeconds) || 55));
+
+  if (isRedisAvailable()) {
+    try {
+      const result = await redisClient.set(fullKey, ownerId, 'EX', safeTtl, 'NX');
+      return result === 'OK';
+    } catch (err) {
+      logger.debug(`[DOERA Redis] Lock acquire failed for "${fullKey}": ${err.message}`);
+    }
+  }
+
+  const now = Date.now();
+  const existing = memoryLocks.get(fullKey);
+  if (existing && existing.expiresAt > now) {
+    return existing.ownerId === ownerId;
+  }
+
+  memoryLocks.set(fullKey, { ownerId, expiresAt: now + safeTtl * 1000 });
+  return true;
+};
+
+/**
+ * Release a distributed lock only if still held by ownerId.
+ */
+export const releaseDistributedLock = async (lockKey, ownerId = `pid-${process.pid}`) => {
+  const fullKey = `lock:${lockKey}`;
+
+  if (isRedisAvailable()) {
+    try {
+      const script =
+        'if redis.call("get", KEYS[1]) == ARGV[1] then return redis.call("del", KEYS[1]) else return 0 end';
+      await redisClient.eval(script, 1, fullKey, ownerId);
+    } catch (err) {
+      logger.debug(`[DOERA Redis] Lock release failed for "${fullKey}": ${err.message}`);
+    }
+  }
+
+  const existing = memoryLocks.get(fullKey);
+  if (existing && existing.ownerId === ownerId) {
+    memoryLocks.delete(fullKey);
+  }
+};
+
+/**
+ * Safe telemetry status for Redis (no credentials exposed).
+ */
+export const getRedisStatus = () => ({
+  connected: isRedisAvailable(),
+  status: redisClient ? redisClient.status : 'disabled',
+});
+
 /**
  * Cleanly disconnect Redis on server shutdown
  */
@@ -148,5 +208,8 @@ export default {
   redisGet,
   redisSet,
   redisDel,
+  acquireDistributedLock,
+  releaseDistributedLock,
+  getRedisStatus,
   disconnectRedis,
 };

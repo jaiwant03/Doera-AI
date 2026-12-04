@@ -213,4 +213,7 @@ ApprovalSchema.pre('save', function (next) {
   next();
 });
 
+ApprovalSchema.index({ userId: 1, status: 1, createdAt: -1 });
+ApprovalSchema.index({ expiresAt: 1, status: 1 });
+
 export default mongoose.models.Approval || mongoose.model('Approval', ApprovalSchema);

@@ -1,8 +1,8 @@
-import axios from 'axios';
 import cacheService from './cacheService.js';
 import researchUnderstandingService from './researchUnderstandingService.js';
 import sourceRelevanceService from './sourceRelevanceService.js';
 import { logger } from '../utils/logger.js';
+import { resilientAxiosGet } from '../utils/resilience.js';
 
 /**
  * DOERA AI — Wikipedia Knowledge Service
@@ -35,10 +35,10 @@ class WikipediaService {
 
     try {
       const url = `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(query)}&format=json&utf8=1&srlimit=${limit}`;
-      const res = await axios.get(url, {
+      const res = await resilientAxiosGet('wikipedia', url, {
         timeout: this.TIMEOUT_MS,
         headers: { 'User-Agent': 'DOERA-AI-WikipediaService/3.0 (contact@doera.ai)' },
-      });
+      }, { retries: 2 });
 
       const searchList = res.data?.query?.search || [];
       const results = searchList.map((item) => ({
@@ -68,10 +68,10 @@ class WikipediaService {
 
     try {
       const url = `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(cleanTitle)}`;
-      const res = await axios.get(url, {
+      const res = await resilientAxiosGet('wikipedia', url, {
         timeout: this.TIMEOUT_MS,
         headers: { 'User-Agent': 'DOERA-AI-WikipediaService/3.0 (contact@doera.ai)' },
-      });
+      }, { retries: 2 });
 
       const data = res.data;
       const result = {
@@ -140,10 +140,10 @@ class WikipediaService {
 
     try {
       const url = `https://www.wikidata.org/w/api.php?action=wbsearchentities&search=${encodeURIComponent(cleanQ)}&language=en&format=json&limit=${limit}&origin=*`;
-      const res = await axios.get(url, {
+      const res = await resilientAxiosGet('wikidata', url, {
         timeout: 5500,
         headers: { 'User-Agent': 'DOERA-AI-WikidataService/3.0 (contact@doera.ai)' },
-      });
+      }, { retries: 1 });
       const items = (res.data?.search || []).map((entry) => ({
         id: entry.id,
         label: entry.label,
@@ -198,10 +198,10 @@ class WikipediaService {
 
     try {
       const url = `https://en.wikipedia.org/w/api.php?action=query&prop=extracts&explaintext=1&redirects=1&titles=${encodeURIComponent(cleanTitle)}&format=json&utf8=1`;
-      const res = await axios.get(url, {
+      const res = await resilientAxiosGet('wikipedia', url, {
         timeout: this.TIMEOUT_MS,
         headers: { 'User-Agent': 'DOERA-AI-WikipediaService/3.0 (contact@doera.ai)' },
-      });
+      }, { retries: 2 });
 
       const pages = res.data?.query?.pages || {};
       const page = Object.values(pages)[0];
@@ -309,10 +309,10 @@ class WikipediaService {
 
     try {
       const url = `https://en.wikipedia.org/w/api.php?action=parse&page=${encodeURIComponent(cleanTitle)}&prop=sections&format=json`;
-      const res = await axios.get(url, {
+      const res = await resilientAxiosGet('wikipedia', url, {
         timeout: this.TIMEOUT_MS,
         headers: { 'User-Agent': 'DOERA-AI-WikipediaService/3.0' },
-      });
+      }, { retries: 1 });
 
       const rawSections = res.data?.parse?.sections || [];
       const sections = rawSections

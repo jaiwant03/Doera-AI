@@ -103,6 +103,7 @@ const ConversationSchema = new mongoose.Schema(
 );
 
 ConversationSchema.index({ userId: 1, isPinned: -1, lastMessageAt: -1 });
+ConversationSchema.index({ userId: 1, isArchived: 1, isPinned: -1, lastMessageAt: -1 });
 ConversationSchema.index({ userId: 1, updatedAt: -1 });
 
 export default mongoose.models.Conversation || mongoose.model('Conversation', ConversationSchema);

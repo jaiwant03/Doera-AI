@@ -9,10 +9,20 @@ import nativeWorkflows from '../workflows/nativeWorkflows.js';
 import buildEvidenceBasedResponse from '../services/evidenceResponseBuilder.js';
 import { buildTaskLookup } from '../utils/queryHelper.js';
 import { logger } from '../utils/logger.js';
+import heavyTaskLimiter from '../utils/concurrencyLimiter.js';
+import { retryWithBackoff, isTransientError } from '../utils/resilience.js';
+import monitoringService from '../services/monitoringService.js';
 
 class TaskQueue {
   constructor() {
     this.runningTasks = new Map(); // taskId -> { abortController, task }
+    this.inFlightPromises = new Set();
+    this.stats = {
+      enqueued: 0,
+      completed: 0,
+      failed: 0,
+      retried: 0,
+    };
   }
 
   /**
@@ -30,12 +40,49 @@ class TaskQueue {
       logger.warn('[Task Queue] Native workflow trigger error:', err.message);
     });
 
-    // Run execution loop in background
+    this.stats.enqueued += 1;
+    monitoringService.incrementCounter('jobsEnqueued', 1);
+
+    // Run concurrency-bounded execution loop with exponential backoff retries in background
+    let resolveJob;
+    const jobPromise = new Promise((resolve) => {
+      resolveJob = resolve;
+    });
+    this.inFlightPromises.add(jobPromise);
+    jobPromise.finally(() => this.inFlightPromises.delete(jobPromise));
+
     setImmediate(async () => {
       try {
-        await this.runTaskExecution(taskId, isResume);
+        await heavyTaskLimiter.runWithLimit(() =>
+          retryWithBackoff(() => this.runTaskExecution(taskId, isResume), {
+            maxRetries: 2,
+            baseDelayMs: 1000,
+            maxDelayMs: 8000,
+            tag: `taskQueue:${taskId}`,
+            shouldRetry: (err) =>
+              !String(err?.message || '').includes('Task not found') && isTransientError(err),
+            onRetry: ({ attempt, delayMs, error }) => {
+              this.stats.retried += 1;
+              monitoringService.incrementCounter('jobsRetried', 1);
+              logger.warn(
+                `[Task Queue] Retrying task ${taskId} (attempt ${attempt}, wait ${delayMs}ms): ${error?.message}`
+              );
+            },
+          })
+        );
+        this.stats.completed += 1;
+        monitoringService.incrementCounter('jobsCompleted', 1);
       } catch (err) {
+        this.stats.failed += 1;
+        monitoringService.incrementCounter('jobsFailed', 1);
+        monitoringService.recordError({
+          source: 'taskQueue',
+          statusCode: 500,
+          message: `Task ${taskId} failed: ${err.message}`,
+        });
         logger.error(`[Task Queue] Uncaught error running task ${taskId}:`, err.message);
+      } finally {
+        resolveJob();
       }
     });
 
@@ -276,6 +323,26 @@ class TaskQueue {
 
     realtimeServer.sendToUser(task.userId, 'task_update', { task });
     return this.enqueueTask(task);
+  }
+  getQueueStatus() {
+    return {
+      runningCount: this.runningTasks.size,
+      inFlightPromises: this.inFlightPromises.size,
+      limiter: heavyTaskLimiter.getStatus(),
+      stats: { ...this.stats },
+    };
+  }
+
+  async drain(timeoutMs = 5000) {
+    if (this.inFlightPromises.size === 0) return { drained: true, remaining: 0 };
+    await Promise.race([
+      Promise.allSettled([...this.inFlightPromises]),
+      new Promise((resolve) => setTimeout(resolve, timeoutMs)),
+    ]);
+    return {
+      drained: this.inFlightPromises.size === 0,
+      remaining: this.inFlightPromises.size,
+    };
   }
 }
 

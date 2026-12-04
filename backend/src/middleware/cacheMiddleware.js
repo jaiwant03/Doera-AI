@@ -94,7 +94,25 @@ export const httpCache = ({
   };
 };
 
+/**
+ * Invalidate cached HTTP responses by prefix whenever underlying mutation endpoints succeed.
+ */
+export const invalidateHttpCache = (...prefixes) => {
+  const cleanPrefixes = prefixes.flat().filter(Boolean);
+  return (_req, res, next) => {
+    res.on('finish', () => {
+      if (res.statusCode >= 200 && res.statusCode < 400) {
+        for (const prefix of cleanPrefixes) {
+          cacheService.delByPrefix(`lookup:${prefix}:`).catch(() => {});
+        }
+      }
+    });
+    next();
+  };
+};
+
 export default {
   httpCache,
   noStoreCache,
+  invalidateHttpCache,
 };

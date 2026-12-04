@@ -7,6 +7,7 @@
   "scripts": {
     "start": "node --max-old-space-size=460 src/server.js",
     "start:cluster": "node --max-old-space-size=460 src/cluster.js",
+    "start:worker": "node --max-old-space-size=460 src/worker.js",
     "dev": "node --watch-path=src src/server.js",
     "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand --detectOpenHandles --forceExit"
   },

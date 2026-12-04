@@ -102,6 +102,7 @@ const MessageSchema = new mongoose.Schema(
 );
 
 MessageSchema.index({ conversationId: 1, createdAt: 1 });
+MessageSchema.index({ conversationId: 1, role: 1, createdAt: -1 });
 MessageSchema.index({ userId: 1, createdAt: -1 });
 
 export default mongoose.models.Message || mongoose.model('Message', MessageSchema);

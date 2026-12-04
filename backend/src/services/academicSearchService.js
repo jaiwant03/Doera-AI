@@ -1,7 +1,7 @@
-import axios from 'axios';
 import cacheService from './cacheService.js';
 import sourceRelevanceService from './sourceRelevanceService.js';
 import { logger } from '../utils/logger.js';
+import { resilientAxiosGet } from '../utils/resilience.js';
 
 /**
  * DOERA AI — Academic Research Discovery Service
@@ -36,10 +36,10 @@ class AcademicSearchService {
       const cleanQuery = query.replace(/[^\w\s-]/gi, ' ').trim();
       const url = `http://export.arxiv.org/api/query?search_query=all:${encodeURIComponent(cleanQuery)}&start=0&max_results=${limit}&sortBy=relevance&sortOrder=descending`;
 
-      const res = await axios.get(url, {
+      const res = await resilientAxiosGet('arxiv', url, {
         timeout: this.DEFAULT_TIMEOUT_MS,
         headers: { 'User-Agent': 'DOERA-AI-AcademicSearch/3.0' },
-      });
+      }, { retries: 2 });
 
       const xml = res.data || '';
       const entries = [];
@@ -105,12 +105,12 @@ class AcademicSearchService {
     try {
       const url = `https://api.crossref.org/works?query=${encodeURIComponent(query)}&rows=${limit}&select=DOI,title,author,published,created,publisher,container-title,abstract,URL,is-referenced-by-count`;
 
-      const res = await axios.get(url, {
+      const res = await resilientAxiosGet('crossref', url, {
         timeout: this.DEFAULT_TIMEOUT_MS,
         headers: {
           'User-Agent': 'DOERA-AI-Research/3.0 (mailto:research@doera.ai)',
         },
-      });
+      }, { retries: 2 });
 
       const items = res.data?.message?.items || [];
       const results = items.map((item) => {
@@ -171,12 +171,12 @@ class AcademicSearchService {
     try {
       const url = `https://api.openalex.org/works?search=${encodeURIComponent(query)}&per-page=${limit}`;
 
-      const res = await axios.get(url, {
+      const res = await resilientAxiosGet('openalex', url, {
         timeout: this.DEFAULT_TIMEOUT_MS,
         headers: {
           'User-Agent': 'DOERA-AI-OpenAlex/3.0 (mailto:research@doera.ai)',
         },
-      });
+      }, { retries: 2 });
 
       const items = res.data?.results || [];
       const results = items.map((item) => {

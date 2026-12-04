@@ -20,6 +20,9 @@ export const connectDB = async (customUri) => {
 
   const maxPoolSize = process.env.MONGO_MAX_POOL_SIZE ? parseInt(process.env.MONGO_MAX_POOL_SIZE, 10) : 10;
   const minPoolSize = process.env.MONGO_MIN_POOL_SIZE ? parseInt(process.env.MONGO_MIN_POOL_SIZE, 10) : 2;
+  const waitQueueTimeoutMS = process.env.MONGO_WAIT_QUEUE_TIMEOUT_MS
+    ? parseInt(process.env.MONGO_WAIT_QUEUE_TIMEOUT_MS, 10)
+    : 10000;
 
   try {
     const conn = await mongoose.connect(uri, {
@@ -27,6 +30,8 @@ export const connectDB = async (customUri) => {
       maxPoolSize,
       minPoolSize,
       maxIdleTimeMS: 30000,
+      waitQueueTimeoutMS,
+      heartbeatFrequencyMS: 10000,
       socketTimeoutMS: 45000,
       autoIndex: config.nodeEnv !== 'production',
     });
@@ -74,6 +79,35 @@ export const isDBConnected = () => {
   return mongoose.connection.readyState === 1;
 };
 
+/**
+ * Synchronize schema indexes safely at startup (essential in production when autoIndex=false).
+ */
+export const ensureDatabaseIndexes = async () => {
+  if (mongoose.connection.readyState !== 1) {
+    return { synced: false, models: [], reason: 'not_connected' };
+  }
+
+  const syncedModels = [];
+  const failedModels = [];
+  const modelNames = mongoose.modelNames();
+
+  for (const name of modelNames) {
+    try {
+      const model = mongoose.model(name);
+      await model.createIndexes();
+      syncedModels.push(name);
+    } catch (err) {
+      failedModels.push({ model: name, error: err.message });
+    }
+  }
+
+  return {
+    synced: failedModels.length === 0,
+    models: syncedModels,
+    failures: failedModels,
+  };
+};
+
 export const getDBStatus = () => {
   const states = {
     0: 'disconnected',
@@ -81,12 +115,18 @@ export const getDBStatus = () => {
     2: 'connecting',
     3: 'disconnecting',
   };
+  const maxPoolSize = process.env.MONGO_MAX_POOL_SIZE ? parseInt(process.env.MONGO_MAX_POOL_SIZE, 10) : 10;
+  const minPoolSize = process.env.MONGO_MIN_POOL_SIZE ? parseInt(process.env.MONGO_MIN_POOL_SIZE, 10) : 2;
+  const isConnectedState = mongoose.connection.readyState === 1;
+
   return {
     state: states[mongoose.connection.readyState] || 'unknown',
     readyState: mongoose.connection.readyState,
     host: mongoose.connection.host || null,
     name: mongoose.connection.name || null,
-    poolSize: mongoose.connection.readyState === 1 ? (process.env.MONGO_MAX_POOL_SIZE ? parseInt(process.env.MONGO_MAX_POOL_SIZE, 10) : 10) : 0,
+    poolSize: isConnectedState ? maxPoolSize : 0,
+    minPoolSize: isConnectedState ? minPoolSize : 0,
+    modelCount: mongoose.modelNames().length,
   };
 };
 
