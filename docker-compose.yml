@@ -1,0 +1,123 @@
+# ==============================================================================
+# DOERA AI — Full-Stack Docker Compose Stack
+# NOTE: External n8n automation runs outside this repository via N8N_WEBHOOK_URL.
+# ==============================================================================
+services:
+  mongo:
+    image: mongo:7
+    container_name: doera-mongo
+    restart: unless-stopped
+    volumes:
+      - doera_mongo_data:/data/db
+    ports:
+      - "${MONGO_PORT:-27017}:27017"
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+  redis:
+    image: redis:7-alpine
+    container_name: doera-redis
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory", "128mb", "--maxmemory-policy", "allkeys-lru"]
+    volumes:
+      - doera_redis_data:/data
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: doera-backend
+    restart: unless-stopped
+    env_file:
+      - path: ./backend/.env
+        required: false
+    environment:
+      NODE_ENV: production
+      PORT: 5000
+      MONGODB_URI: ${MONGODB_URI:-mongodb://mongo:27017/doera-ai}
+      REDIS_URL: ${REDIS_URL:-redis://redis:6379}
+      FRONTEND_URL: ${FRONTEND_URL:-http://localhost:5173}
+      MONGO_MAX_POOL_SIZE: ${MONGO_MAX_POOL_SIZE:-10}
+      MONGO_MIN_POOL_SIZE: ${MONGO_MIN_POOL_SIZE:-2}
+      MAX_CONCURRENT_HEAVY_TASKS: ${MAX_CONCURRENT_HEAVY_TASKS:-3}
+      MAX_CONCURRENT_LLM: ${MAX_CONCURRENT_LLM:-8}
+      DISABLE_PROACTIVE_IN_API: "true"
+      LB_STRATEGY: ${LB_STRATEGY:-weighted-least-latency}
+    volumes:
+      - doera_uploads:/app/uploads
+    ports:
+      - "${BACKEND_PORT:-5000}:5000"
+    depends_on:
+      mongo:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:5000/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  worker:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: doera-worker
+    restart: unless-stopped
+    command: ["npm", "run", "start:worker"]
+    env_file:
+      - path: ./backend/.env
+        required: false
+    environment:
+      NODE_ENV: production
+      MONGODB_URI: ${MONGODB_URI:-mongodb://mongo:27017/doera-ai}
+      REDIS_URL: ${REDIS_URL:-redis://redis:6379}
+      MONGO_MAX_POOL_SIZE: ${MONGO_MAX_POOL_SIZE:-6}
+      MONGO_MIN_POOL_SIZE: ${MONGO_MIN_POOL_SIZE:-1}
+      MAX_CONCURRENT_HEAVY_TASKS: ${MAX_CONCURRENT_HEAVY_TASKS:-3}
+    volumes:
+      - doera_uploads:/app/uploads
+    depends_on:
+      mongo:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_URL: /api
+        VITE_WS_URL: ""
+    container_name: doera-frontend
+    restart: unless-stopped
+    ports:
+      - "${FRONTEND_PORT:-5173}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:80/"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  doera_mongo_data:
+  doera_redis_data:
+  doera_uploads:
