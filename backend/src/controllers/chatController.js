@@ -620,7 +620,14 @@ export const streamMessage = async (req, res) => {
           task.bookingDetails = null;
           task.pendingApproval = null;
           task.externalContacts = [];
-          task.status = 'COMPLETED';
+          const isVisionFailed =
+            task.category === 'IMAGE_ANALYSIS' &&
+            Boolean(
+              resultState.visionResult?.visionProviderFailed ||
+                resultState.visionResult?.status === 'failed'
+            ) &&
+            resultState.visionResult?.intentType !== 'IMAGE_TEXT_EXTRACTION';
+          task.status = isVisionFailed ? 'FAILED' : 'COMPLETED';
         }
 
         await task.save().catch((saveErr) => logger.warn(`[DOERA Task] Save notice (${taskId}): ${saveErr.message}`));
@@ -1406,7 +1413,14 @@ export const sendMessage = async (req, res, next) => {
           task.bookingDetails = null;
           task.pendingApproval = null;
           task.externalContacts = [];
-          task.status = 'COMPLETED';
+          const isVisionFailed =
+            task.category === 'IMAGE_ANALYSIS' &&
+            Boolean(
+              resultState.visionResult?.visionProviderFailed ||
+                resultState.visionResult?.status === 'failed'
+            ) &&
+            resultState.visionResult?.intentType !== 'IMAGE_TEXT_EXTRACTION';
+          task.status = isVisionFailed ? 'FAILED' : 'COMPLETED';
         }
 
         await task.save().catch((saveErr) => logger.warn(`[DOERA Task] Save notice (${taskId}): ${saveErr.message}`));

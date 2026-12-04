@@ -1161,6 +1161,9 @@ const visionNode = async (state) => {
     !state.requiredAgents?.includes('DataAnalysis') &&
     !state.requiredAgents?.includes('Research') &&
     !state.requiredAgents?.includes('Verification');
+  const isVisionProviderFailed =
+    Boolean(visionResult?.visionProviderFailed || visionResult?.status === 'failed') &&
+    visionResult?.intentType !== 'IMAGE_TEXT_EXTRACTION';
 
   return {
     steps,
@@ -1177,8 +1180,10 @@ const visionNode = async (state) => {
     currentAgent: state.requiredAgents?.includes('DataAnalysis')
       ? 'DataAnalysis'
       : (isPureVision ? 'Orchestrator' : (state.requiredAgents?.includes('Verification') ? 'Verification' : 'Orchestrator')),
-    currentAction: 'Visual analysis complete.',
-    status: isPureVision ? 'COMPLETED' : state.status,
+    currentAction: isVisionProviderFailed
+      ? (visionResult?.providerFailureSummary || 'Vision provider unavailable.')
+      : 'Visual analysis complete.',
+    status: isPureVision ? (isVisionProviderFailed ? 'FAILED' : 'COMPLETED') : state.status,
   };
 };
 

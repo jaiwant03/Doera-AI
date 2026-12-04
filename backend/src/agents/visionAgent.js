@@ -1083,8 +1083,10 @@ Output valid JSON only with keys:
       logger.warn(`[Vision Agent] Ignoring non-vision GROQ_VISION_MODEL override: "${envOverride}"`);
     }
 
+    const isTestEnv = process.env.NODE_ENV === 'test' || Boolean(process.env.JEST_WORKER_ID);
     const now = Date.now();
     if (
+      !isTestEnv &&
       this._groqCacheKey === activeKey &&
       Array.isArray(this._cachedGroqVisionModels) &&
       now - this._groqModelCheckedAt < 5 * 60 * 1000
