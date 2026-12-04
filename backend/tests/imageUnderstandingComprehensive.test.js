@@ -1,9 +1,12 @@
 import { describe, it, expect, jest, beforeAll, afterAll, afterEach } from '@jest/globals';
 import axios from 'axios';
+import fs from 'fs';
 import sharp from 'sharp';
 import mongoose from 'mongoose';
 import { MongoMemoryServer } from 'mongodb-memory-server';
 
+import { config } from '../src/config/env.js';
+import modelManager from '../src/services/modelManager.js';
 import Conversation from '../src/models/Conversation.js';
 import Message from '../src/models/Message.js';
 import visionAgent, { sanitizeVisionMarkdownOutput } from '../src/agents/visionAgent.js';
@@ -333,4 +336,163 @@ describe('DOERA AI — Image Understanding Section 11 Comprehensive Suite (Tests
     });
     expect(rendered).toBe('Clean observation.');
   });
+
+  it('TEST I: Provider routing (Groq <-> OpenAI), text-only model rejection, transient retry & non-Gemini failure status', async () => {
+    // 1. ModelManager vision route respects preferredProvider, excludes text-only models & unconfigured Gemini
+    const textOnlyGroqRoute = modelManager.selectVisionModelRoute({
+      preferredProvider: 'groq',
+      availableProviders: { groq: true, openai: true, gemini: false },
+      groqVisionModels: [], // Groq key hosts text-only models
+    });
+    expect(textOnlyGroqRoute.primaryProvider).toBe('openai');
+    expect(textOnlyGroqRoute.primary).toBe('gpt-4o');
+    expect(textOnlyGroqRoute.candidates.some((c) => c.provider === 'gemini')).toBe(false);
+    expect(modelManager.isVisionCapableModel('openai/gpt-oss-120b')).toBe(false);
+    expect(modelManager.isVisionCapableModel('openai/gpt-oss-20b')).toBe(false);
+    expect(modelManager.isVisionCapableModel('qwen/qwen3.8-27b')).toBe(true);
+    // Regular text routing & getAvailableModels remain unaffected
+    expect(typeof modelManager.getDefaultModel()).toBe('string');
+    expect(modelManager.selectModelRoute({ estimatedTokens: 500, category: 'GENERAL' }).tier).toBeDefined();
+
+    // 2. Groq /models returns text-only models ONLY -> must NOT call Groq chat/completions; fails over to OpenAI gpt-4o
+    const origGroqKey = config.groqApiKey;
+    const origOpenaiKey = config.openaiApiKey;
+    const origOpenaiKeys = config.openaiApiKeys;
+    const origPref = config.llmProvider;
+    const origGeminiKey = config.geminiApiKey;
+    const origGeminiKeys = config.geminiApiKeys;
+
+    try {
+      config.groqApiKey = 'gsk_test_mock';
+      config.openaiApiKey = 'sk-test-mock';
+      config.openaiApiKeys = ['sk-test-mock'];
+      config.llmProvider = 'groq';
+      config.geminiApiKey = '';
+      config.geminiApiKeys = [];
+
+      const getSpy = jest.spyOn(axios, 'get').mockResolvedValue({
+        data: {
+          data: [
+            { id: 'openai/gpt-oss-120b', input_modalities: ['text'], active: true },
+            { id: 'openai/gpt-oss-20b', input_modalities: ['text'], active: true },
+          ],
+        },
+      });
+      const postSpy = jest.spyOn(axios, 'post').mockResolvedValue({
+        data: {
+          choices: [
+            {
+              message: {
+                content: JSON.stringify({
+                  formattedAnswer: 'OpenAI Vision inspected Northstar Cloud hero cleanly.',
+                  summary: 'Northstar Cloud FinOps portal screenshot.',
+                  detectedType: 'WEBSITE_UI',
+                }),
+              },
+            },
+          ],
+        },
+      });
+
+      const failoverRes = await visionAgent.analyzeImage(
+        { userRequest: 'Tell me what this image is about.' },
+        [{ name: 'northstar.png', type: 'image/png', buffer: unrelatedWebsitePng }]
+      );
+      expect(getSpy).toHaveBeenCalled();
+      // Only OpenAI endpoint should have been called with gpt-4o, NEVER Groq text-only models
+      expect(postSpy.mock.calls.every(([url]) => url.includes('api.openai.com'))).toBe(true);
+      expect(postSpy.mock.calls[0][1].model).toBe('gpt-4o');
+      expect(failoverRes.status).toBe('completed');
+      expect(failoverRes.visionProviderFailed).toBe(false);
+      expect(failoverRes.formattedAnswer).toContain('Northstar Cloud');
+
+      // 3. Groq /models lists qwen/qwen3.8-27b with image modality + OpenAI is preferred & quota-exhausted -> fails over immediately to Groq Vision
+      getSpy.mockResolvedValue({
+        data: {
+          data: [
+            { id: 'openai/gpt-oss-120b', input_modalities: ['text'], active: true },
+            { id: 'qwen/qwen3.8-27b', input_modalities: ['text', 'image'], active: true },
+          ],
+        },
+      });
+      config.llmProvider = 'openai';
+      let callCount = 0;
+      postSpy.mockImplementation(async (url, body) => {
+        callCount += 1;
+        if (url.includes('api.openai.com')) {
+          const err = new Error('Credit balance exhausted');
+          err.response = { status: 429, data: { error: { code: 'credit_balance_exhausted', message: 'You have no credits remaining.' } } };
+          throw err;
+        }
+        expect(url).toContain('api.groq.com');
+        expect(body.model).toBe('qwen/qwen3.8-27b');
+        return {
+          data: {
+            choices: [
+              {
+                message: {
+                  content: JSON.stringify({
+                    formattedAnswer: 'Groq Vision Qwen 3.8 accurately read the chart.',
+                    summary: 'Monthly Active Users rising Jan to Apr.',
+                    detectedType: 'CHART_GRAPH',
+                  }),
+                },
+              },
+            ],
+          },
+        };
+      });
+
+      const openaiQuotaFailover = await visionAgent.analyzeImage(
+        { userRequest: 'Explain the trends in this chart.' },
+        [{ name: 'users_chart.png', type: 'image/png', buffer: chartPng }]
+      );
+      expect(callCount).toBe(2); // 1 OpenAI quota_error (no wasted retry!) + 1 Groq Vision success
+      expect(openaiQuotaFailover.status).toBe('completed');
+      expect(openaiQuotaFailover.images[0].visionProvider).toBe('Groq');
+      expect(openaiQuotaFailover.images[0].visionModel).toBe('qwen/qwen3.8-27b');
+
+      // 4. All OpenAI + Groq providers fail -> honest failure state & NO Gemini not configured message
+      postSpy.mockImplementation(async () => {
+        const err = new Error('Unauthorized key');
+        err.response = { status: 401, data: { error: { code: 'invalid_api_key', message: 'Invalid API key provided' } } };
+        throw err;
+      });
+      const totalFailureRes = await visionAgent.analyzeImage(
+        { userRequest: 'What objects are visible?' },
+        [{ name: 'photo.jpg', type: 'image/jpeg', buffer: photoNoTextJpg }]
+      );
+      expect(totalFailureRes.status).toBe('failed');
+      expect(totalFailureRes.visionProviderFailed).toBe(true);
+      expect(totalFailureRes.formattedAnswer).toMatch(/Visual Analysis Unavailable|Limited OCR & Pixel Fallback/i);
+      expect(totalFailureRes.formattedAnswer).not.toMatch(/Gemini:\s*API key not configured/i);
+    } finally {
+      config.groqApiKey = origGroqKey;
+      config.openaiApiKey = origOpenaiKey;
+      config.openaiApiKeys = origOpenaiKeys;
+      config.llmProvider = origPref;
+      config.geminiApiKey = origGeminiKey;
+      config.geminiApiKeys = origGeminiKeys;
+    }
+  }, 45000);
+
+  it('TEST J (LIVE Groq Vision): Actual real-world HUSSH screenshot end-to-end visual verification', async () => {
+    const husshRealPath = 'C:\\Users\\JAIWANT KARRUN.S.A\\Pictures\\Screenshots\\Screenshot 2026-11-26 141513.png';
+    if (!config.groqApiKey || !fs.existsSync(husshRealPath)) {
+      return;
+    }
+    const buf = fs.readFileSync(husshRealPath);
+    const liveRes = await visionAgent.analyzeImage(
+      { userRequest: 'Tell me what this image is about.' },
+      [{ name: 'Screenshot 2026-11-26 141513.png', type: 'image/png', buffer: buf }]
+    );
+
+    expect(liveRes.status).toBe('completed');
+    expect(liveRes.visionProviderFailed).toBe(false);
+    expect(liveRes.images[0].visionProvider).toBe('Groq');
+    expect(liveRes.images[0].visionModel).toBe('qwen/qwen3.8-27b');
+    expect(liveRes.formattedAnswer).toMatch(/hussh|supercomputing|agent one/i);
+    expect(liveRes.formattedAnswer).not.toMatch(/Gemini:\s*API key not configured/i);
+    expect(liveRes.formattedAnswer).not.toMatch(/glowing neon magenta|Interactive Reticle/i);
+  }, 45000);
 });
