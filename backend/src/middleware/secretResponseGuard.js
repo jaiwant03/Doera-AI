@@ -15,9 +15,6 @@ export const scrubResponsePayload = (text, { isJson = false } = {}) => {
 
   // Scrub all pooled keys as well as Redis / payment / webhook credential patterns
   const poolKeys = [
-    ...(config.groqApiKeys || []),
-    ...(config.openaiApiKeys || []),
-    ...(config.geminiApiKeys || []),
     config.webhookSecret,
     config.whatsappVerifyToken,
     process.env.SMTP_PASS,
