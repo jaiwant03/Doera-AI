@@ -536,9 +536,10 @@ class VisionAgent {
     }
 
     if (
-      /credit_balance_exhausted|insufficient_quota|exceeded your current quota|billing|quota exceeded|payment required/.test(
+      /credit_balance_exhausted|insufficient_quota|exceeded your current quota|billing_not_active|payment required/.test(
         lower
-      )
+      ) ||
+      (/billing/.test(lower) && !/rate limit|tokens per minute|requests per minute|try again in/.test(lower))
     ) {
       return {
         provider: providerLabel,
@@ -548,6 +549,25 @@ class VisionAgent {
         retryable: false,
         retryAfterMs: 0,
         reason: `${providerLabel} quota or billing limit exhausted (${status || 'quota'}): ${cleanMsg}`,
+      };
+    }
+
+    if (status === 429 || /rate_limit|rate limit|too many requests|tokens per minute|requests per minute/.test(lower)) {
+      const retrySecHeader = Number(err?.response?.headers?.['retry-after'] || 0);
+      const matchSec = cleanMsg.match(/try again in\s+(\d+(?:\.\d+)?)s/i);
+      const parsedSec = matchSec ? Number(matchSec[1]) : retrySecHeader;
+      const retryAfterMs =
+        Number.isFinite(parsedSec) && parsedSec > 0
+          ? Math.min(4500, Math.max(400, Math.ceil(parsedSec * 1000) + 150))
+          : 1500;
+      return {
+        provider: providerLabel,
+        category: 'rate_limit',
+        status: status || 429,
+        code,
+        retryable: true,
+        retryAfterMs,
+        reason: `${providerLabel} rate limit reached (${status || 429}): ${cleanMsg}`,
       };
     }
 
@@ -565,25 +585,6 @@ class VisionAgent {
         retryable: false,
         retryAfterMs: 0,
         reason: `${providerLabel} model does not support image input (${status || 'unsupported'}): ${cleanMsg}`,
-      };
-    }
-
-    if (status === 429 || /rate_limit|too many requests|tokens per minute|requests per minute/.test(lower)) {
-      const retrySecHeader = Number(err?.response?.headers?.['retry-after'] || 0);
-      const matchSec = cleanMsg.match(/try again in\s+(\d+(?:\.\d+)?)s/i);
-      const parsedSec = matchSec ? Number(matchSec[1]) : retrySecHeader;
-      const retryAfterMs =
-        Number.isFinite(parsedSec) && parsedSec > 0
-          ? Math.min(4500, Math.max(400, Math.ceil(parsedSec * 1000) + 150))
-          : 1500;
-      return {
-        provider: providerLabel,
-        category: 'rate_limit',
-        status: status || 429,
-        code,
-        retryable: true,
-        retryAfterMs,
-        reason: `${providerLabel} rate limit reached (${status || 429}): ${cleanMsg}`,
       };
     }
 
@@ -854,11 +855,13 @@ ${strictGrounding}`;
     );
     const chosenSpatial =
       highConfSpatial.length > 0
-        ? highConfSpatial.slice(0, 18)
+        ? highConfSpatial.slice(0, 10)
         : allSpatial
             .filter((l) => (l.confidence === undefined || Number(l.confidence) >= 45) && l.text && l.text.trim().length > 2)
-            .slice(0, 10);
-    const spatialOcr = chosenSpatial.map((l) => `[${l.region}] ${l.text}`).join('\n');
+            .slice(0, 8);
+    const spatialOcr = chosenSpatial
+      .map((l) => `[${l.region}] ${String(l.text).slice(0, 90)}`)
+      .join('\n');
 
     return [
       `Supporting Image Context (verify directly against the attached image pixels — do not trust OCR blindly if OCR misread stylized fonts):`,
@@ -1021,14 +1024,15 @@ Output valid JSON only with keys:
         },
       ],
       temperature: 0.1,
-      max_tokens: isGroq ? 680 : 1400,
+      max_tokens: isGroq ? 820 : 1400,
       response_format: { type: 'json_object' },
     };
 
     let res = null;
+    let currentPayload = { ...payload };
     for (let attempt = 0; attempt < 2; attempt += 1) {
       try {
-        res = await axios.post(endpoint, payload, {
+        res = await axios.post(endpoint, currentPayload, {
           headers: {
             Authorization: `Bearer ${apiKey}`,
             'Content-Type': 'application/json',
@@ -1037,6 +1041,17 @@ Output valid JSON only with keys:
         });
         break;
       } catch (err) {
+        const errMsg = String(err?.response?.data?.error?.message || err?.message || '');
+        const isJsonModeError =
+          err?.response?.status === 400 &&
+          /failed to generate json|json_validate_failed|response_format/i.test(errMsg) &&
+          Boolean(currentPayload.response_format);
+        if (attempt === 0 && isJsonModeError) {
+          logger.warn(`[Vision Agent] ${providerLabel} (${model}) retrying without strict response_format due to JSON validation error.`);
+          const { response_format: _removed, ...relaxedPayload } = currentPayload;
+          currentPayload = relaxedPayload;
+          continue;
+        }
         const classified = this._classifyProviderError(err, providerLabel);
         if (attempt === 0 && classified.retryable && classified.retryAfterMs > 0) {
           logger.warn(
@@ -1706,8 +1721,14 @@ Output valid JSON only with keys:
 
   parseJSONResponse(text) {
     if (!text) return null;
+    const stripped = String(text)
+      .replace(/<think>[\s\S]*?<\/think>/gi, '')
+      .replace(/^```(?:json)?\s*/i, '')
+      .replace(/\s*```$/i, '')
+      .trim();
+    if (!stripped) return null;
     try {
-      const parsed = JSON.parse(text);
+      const parsed = JSON.parse(stripped);
       if (parsed && typeof parsed === 'object') {
         if (!VISION_INTENT_LABELS.has(parsed.requestIntent)) {
           delete parsed.requestIntent;
@@ -1715,20 +1736,26 @@ Output valid JSON only with keys:
         return parsed;
       }
     } catch {
-      const match = String(text).match(/\{[\s\S]*\}/);
+      const match = stripped.match(/\{[\s\S]*\}/);
       if (match) {
         try {
-          return JSON.parse(match[0]);
+          const parsed = JSON.parse(match[0]);
+          if (parsed && typeof parsed === 'object') {
+            if (!VISION_INTENT_LABELS.has(parsed.requestIntent)) {
+              delete parsed.requestIntent;
+            }
+            return parsed;
+          }
         } catch (_) {}
       }
     }
     return {
-      summary: String(text).slice(0, 300),
-      formattedAnswer: String(text),
+      summary: stripped.slice(0, 300),
+      formattedAnswer: stripped,
       detectedType: 'GENERAL_PHOTOGRAPH',
       observations: [],
       detectedText: '',
-      detailedExplanation: String(text),
+      detailedExplanation: stripped,
       keyElements: [],
       identifiedIssues: [],
       recommendations: [],
