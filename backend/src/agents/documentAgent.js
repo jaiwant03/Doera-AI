@@ -651,6 +651,30 @@ ${textSnippet}`;
       });
     }
 
+    // Ensure DATES_EXTRACTION items preserve internal [Slide X] / [Page X] citations accurately
+    if (Array.isArray(result.datesExtraction?.dates)) {
+      const isPpt = String(processed.fileType || '').toUpperCase().includes('PPT');
+      const pagesList = buildPagesFromExtractedText(processed.extractedText, processed.pages);
+      result.datesExtraction.dates = result.datesExtraction.dates.map((d) => {
+        if (!d || typeof d === 'string') return d;
+        const dateNeedle = String(d.date || '').toLowerCase();
+        const eventNeedle = String(d.event || '').toLowerCase().slice(0, 24);
+        const matchedPage = pagesList.find((sp) => {
+          const t = String(sp.text || '').toLowerCase();
+          return (dateNeedle && t.includes(dateNeedle)) || (eventNeedle && t.includes(eventNeedle));
+        });
+        let citation = d.citation ? String(d.citation) : '';
+        if (matchedPage) {
+          citation = isPpt ? `[Slide ${matchedPage.pageNumber}]` : `[Page ${matchedPage.pageNumber}]`;
+        } else if (citation && isPpt && /\[Page\s*(\d+)\]/i.test(citation)) {
+          citation = citation.replace(/\[Page\s*(\d+)\]/gi, '[Slide $1]');
+        } else if (!citation) {
+          citation = isPpt ? '[Slide 1]' : '[Page 1]';
+        }
+        return { ...d, citation };
+      });
+    }
+
     return result;
   }
 
@@ -942,8 +966,10 @@ Output structured JSON:
   }
 }`;
 
-      case 'DATES_EXTRACTION':
-        return `Output JSON: { "requestIntent": "DATES_EXTRACTION", "datesExtraction": { "dates": [ { "date": "Exact date/timeline string", "event": "Milestone", "citation": "[Page X]" } ] } }`;
+      case 'DATES_EXTRACTION': {
+        const unit = String(processed.fileType || '').toUpperCase().includes('PPT') ? 'Slide' : 'Page';
+        return `Output JSON: { "requestIntent": "DATES_EXTRACTION", "datesExtraction": { "dates": [ { "date": "Exact date/timeline string", "event": "Milestone", "citation": "[${unit} X]" } ] } }`;
+      }
 
       case 'REQUIREMENTS_EXTRACTION':
         return `Output JSON: { "requestIntent": "REQUIREMENTS_EXTRACTION", "requirementsExtraction": { "requirements": [ { "requirement": "Requirement from document", "category": "Functional | Technical | Infrastructure | Non-Functional", "citation": "[Page X]" } ] } }`;
