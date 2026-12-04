@@ -618,11 +618,14 @@ class SpreadsheetService {
     const categoricalCols = headers.filter((h) => columnSchema[h]?.type === 'categorical');
     const dateCols = headers.filter((h) => columnSchema[h]?.type === 'date');
 
-    // Identify primary metric column
-    const metricCol = this.findBestColumnMatch(queryLower, numericCols, [
+    // Identify primary metric column (exclude filter-clause column references like "Filter only Category 2")
+    const metricQueryLower = filterSpec ? queryLower.replace(filterSpec.raw.toLowerCase(), '').trim() : queryLower;
+    const nonIdNumericCols = numericCols.filter((c) => !/^(?:category|cat|id|code|index|serial|sr_?no)$/i.test(c.trim()));
+    const preferredMetricPool = nonIdNumericCols.length > 0 ? nonIdNumericCols : numericCols;
+    const metricCol = this.findBestColumnMatch(metricQueryLower, preferredMetricPool, [
       'amount', 'expense', 'expenses', 'spending', 'cost', 'sales', 'revenue', 'profit', 'price',
       'salary', 'score', 'units', 'quantity', 'total', 'val', 'growth', 'budget', 'balance',
-    ]) || numericCols[0] || null;
+    ]) || preferredMetricPool[0] || null;
 
     // Dimension candidates: avoid picking metricCol when other candidates exist
     const nonMetricHeaders = headers.filter((h) => h !== metricCol);

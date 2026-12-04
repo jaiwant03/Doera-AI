@@ -1,6 +1,61 @@
 import { logger } from '../utils/logger.js';
-import { extractMissionConstraints, MISSION_TYPES } from '../services/missionContextService.js';
+import { extractMissionConstraints, buildSharedPlanningContext, MISSION_TYPES } from '../services/missionContextService.js';
 import { buildPersonalSchedulePlan, extractConstraints } from '../services/nlp/index.js';
+import { resourceAgent } from './resourceAgent.js';
+import { riskAgent } from './riskAgent.js';
+
+function isMealOrBreakActivity(activity = '') {
+  return /\b(breakfast|lunch|dinner|refreshment|snack|tea|coffee|meal|break|hydration)\b/i.test(String(activity));
+}
+
+/**
+ * Detects duplicate or near-identical non-meal schedules across different days.
+ */
+export function detectDuplicateDailySchedules(schedule = []) {
+  if (!Array.isArray(schedule) || schedule.length <= 1) {
+    return { hasDuplicates: false, duplicatePairs: [] };
+  }
+
+  const signatures = schedule.map((dayBlock, idx) => {
+    const label = dayBlock.day || dayBlock.dayLabel || `Day ${idx + 1}`;
+    const coreItems = (dayBlock.items || [])
+      .map((it) => String(it.activity || it.title || '').trim())
+      .filter((act) => act && !isMealOrBreakActivity(act))
+      .map((act) => act.toLowerCase().replace(/\s+/g, ' '));
+    return { label, coreItems, key: coreItems.join(' | ') };
+  });
+
+  const duplicatePairs = [];
+  for (let i = 0; i < signatures.length; i += 1) {
+    for (let j = i + 1; j < signatures.length; j += 1) {
+      const a = signatures[i];
+      const b = signatures[j];
+      if (!a.coreItems.length || !b.coreItems.length) continue;
+
+      if (a.key === b.key) {
+        duplicatePairs.push(`${a.label} and ${b.label} have identical non-meal schedules.`);
+        continue;
+      }
+
+      const setA = new Set(a.coreItems);
+      const setB = new Set(b.coreItems);
+      let intersection = 0;
+      for (const item of setA) {
+        if (setB.has(item)) intersection += 1;
+      }
+      const union = new Set([...setA, ...setB]).size;
+      const similarity = union > 0 ? intersection / union : 0;
+      if (similarity >= 0.75) {
+        duplicatePairs.push(`${a.label} and ${b.label} share ${Math.round(similarity * 100)}% identical activities.`);
+      }
+    }
+  }
+
+  return {
+    hasDuplicates: duplicatePairs.length > 0,
+    duplicatePairs,
+  };
+}
 
 /**
  * Parses a time string ("08:30 AM", "1:00 PM", "14:30") into minutes from midnight [0..1439].
@@ -134,6 +189,18 @@ export function validateSchedule(schedule = [], { requestedDays = null, requeste
 
   const expectedDays = requestedDays || schedule.length;
   const daysCovered = schedule.length;
+  const durationMatch = daysCovered === expectedDays;
+  const duplicateCheck = detectDuplicateDailySchedules(schedule);
+
+  let missingOwnerCount = 0;
+  for (const dayBlock of schedule) {
+    for (const item of dayBlock.items || []) {
+      if (!item.owner || !String(item.owner).trim()) {
+        missingOwnerCount += 1;
+      }
+    }
+  }
+
   const mealBreakStatus =
     daysCovered >= 2 || schedule.some((d) => (d.items || []).length >= 5)
       ? mealMentions >= 2
@@ -141,13 +208,24 @@ export function validateSchedule(schedule = [], { requestedDays = null, requeste
         : 'Needs Attention — Limited meal/refreshment breaks scheduled'
       : 'Single-day meal schedule acceptable';
 
+  if (!durationMatch) {
+    chronologyIssues.push(`Duration mismatch: generated ${daysCovered} day(s) but expected ${expectedDays} day(s).`);
+  }
+  if (duplicateCheck.hasDuplicates) {
+    chronologyIssues.push(...duplicateCheck.duplicatePairs);
+  }
+
   return {
-    isValid: isChronological && !hasOverlaps && allTimestampsValid && daysCovered >= expectedDays,
+    isValid: isChronological && !hasOverlaps && allTimestampsValid && durationMatch && !duplicateCheck.hasDuplicates,
     isChronological,
     hasOverlaps,
     allTimestampsValid,
     daysCovered,
     expectedDays,
+    durationMatch,
+    hasDuplicates: duplicateCheck.hasDuplicates,
+    duplicatePairs: duplicateCheck.duplicatePairs,
+    missingOwnerCount,
     overlapDetails,
     chronologyIssues,
     mealBreakStatus,
@@ -179,8 +257,9 @@ class PlanningAgent {
     logger.info(`[Planning Agent] Formulating ${missionType} plan for: "${userRequest}"`);
 
     const isRoadmap = missionType === MISSION_TYPES.PROJECT_ROADMAP || missionType === MISSION_TYPES.BUSINESS_STRATEGY;
-    const participantCount = constraints.participantCount || priorPlan?.scale?.participants || null;
-    const requestedDays = constraints.requestedDays || (isRoadmap ? null : (priorPlan?.scale?.days || (/hackathon|two-day|2-day/i.test(userRequest) ? 2 : 1)));
+    const sharedContext = taskContext.sharedContext || buildSharedPlanningContext({ userRequest, constraints, missionType });
+    const participantCount = constraints.participantCount || priorPlan?.scale?.participants || sharedContext.resolved.participants || null;
+    const requestedDays = constraints.requestedDays || (isRoadmap ? null : (priorPlan?.scale?.days || sharedContext.resolved.days));
     const requestedMonths = constraints.requestedMonths || (isRoadmap ? 6 : null);
 
     let generatedPlan = null;
@@ -246,9 +325,11 @@ class PlanningAgent {
     // Ensure scale, validation metadata, and missing details are consistently attached
     if (!generatedPlan.scale) generatedPlan.scale = {};
     if (participantCount) generatedPlan.scale.participants = participantCount;
+    if (requestedDays && !isRoadmap) generatedPlan.scale.days = requestedDays;
     if (!generatedPlan.scale.duration) {
-      generatedPlan.scale.duration = constraints.durationLabel || (requestedMonths ? `${requestedMonths} Months` : `${requestedDays || 2} Days`);
+      generatedPlan.scale.duration = constraints.durationLabel || (requestedMonths ? `${requestedMonths} Months` : `${requestedDays || 2} ${(requestedDays || 2) === 1 ? 'Day' : 'Days'}`);
     }
+    generatedPlan.sharedContext = sharedContext;
 
     const validation = validateSchedule(generatedPlan.schedule, {
       requestedDays: isRoadmap ? null : (requestedDays || generatedPlan.schedule.length),
@@ -396,210 +477,354 @@ Output JSON ONLY:
     return cloned;
   }
 
+  buildProgressiveEventSchedule(domain, days, pax) {
+    const dCount = Math.max(1, Number(days) || 1);
+
+    const buildHackathonDay = (dayNum) => {
+      if (dCount === 1) {
+        return {
+          day: 'Day 1',
+          dayNumber: 1,
+          theme: 'Single-Day Rapid Hackathon Sprint & Demo Showcase',
+          objective: `Complete check-in, rapid prototyping, mentoring, and judging for ${pax} participants in 1 day.`,
+          items: [
+            { time: '08:00 AM - 08:45 AM', activity: `Registration, ID Verification & Badge Distribution (${pax} pax)`, owner: 'Registration Desk' },
+            { time: '08:45 AM - 09:15 AM', activity: 'Opening Keynote, Rules Briefing & Problem Statements Release', owner: 'Core Organizing Committee' },
+            { time: '09:15 AM - 12:30 PM', activity: 'Rapid Ideation & Core Prototype Build Sprint', owner: 'Participants & Mentors' },
+            { time: '12:30 PM - 01:15 PM', activity: 'Lunch Break', owner: 'Hospitality Team' },
+            { time: '01:15 PM - 03:45 PM', activity: 'Feature Integration, Testing & Submission Freeze', owner: 'Technical Committee' },
+            { time: '03:45 PM - 05:15 PM', activity: 'Live Demo Presentations & Jury Evaluation', owner: 'Judging Panel (TBD)' },
+            { time: '05:15 PM - 06:00 PM', activity: 'Winner Announcement, Awards & Closing Handover', owner: 'Organizing Committee' },
+          ],
+        };
+      }
+
+      if (dayNum === 1) {
+        return {
+          day: 'Day 1',
+          dayNumber: 1,
+          theme: 'Opening, Team Formation & Ideation Kickoff',
+          objective: `Onboard ${pax} participants, finalize teams/problem tracks, and launch initial architecture prototypes.`,
+          items: [
+            { time: '08:30 AM - 09:15 AM', activity: `Participant Registration, ID Verification & Check-In (${pax} badges)`, owner: 'Registration Desk' },
+            { time: '09:15 AM - 09:45 AM', activity: 'Breakfast & Networking Mixer', owner: 'Hospitality Team' },
+            { time: '09:45 AM - 10:15 AM', activity: 'Opening Ceremony & Keynote Welcome', owner: 'Core Organizing Committee' },
+            { time: '10:15 AM - 10:45 AM', activity: 'Hackathon Rules, Code of Conduct & Judging Criteria Briefing', owner: 'Judging & Program Leads' },
+            { time: '10:45 AM - 11:30 AM', activity: 'Team Formation & Problem Statement Selection', owner: 'Technical Committee' },
+            { time: '11:30 AM - 01:15 PM', activity: 'Sprint 1 — Problem Framing, Wireframes & System Architecture', owner: 'Participants' },
+            { time: '01:15 PM - 02:15 PM', activity: 'Lunch Break', owner: 'Hospitality Team' },
+            { time: '02:15 PM - 05:00 PM', activity: 'Sprint 2 — Initial Environment Setup & Scaffold Prototype', owner: 'Participants' },
+            { time: '05:00 PM - 06:30 PM', activity: 'Mentorship Checkpoint 1 (Architecture Validation) & Tea Break', owner: 'Industry Mentors (TBD)' },
+            { time: '06:30 PM - 08:30 PM', activity: 'Sprint 3 — Core Data Model & First Working Module', owner: 'Participants' },
+            { time: '08:30 PM - 09:30 PM', activity: 'Dinner Break', owner: 'Hospitality Team' },
+            { time: '09:30 PM - 11:00 PM', activity: 'Day 1 Progress Sync & Overnight Safety / Repo Check', owner: 'Technical Support Team' },
+          ],
+        };
+      }
+
+      if (dayNum === dCount) {
+        return {
+          day: `Day ${dayNum}`,
+          dayNumber: dayNum,
+          theme: 'Final Polish, Code Freeze, Jury Demos & Awards',
+          objective: `Lock final project submissions from Day ${dayNum - 1}, execute multi-round judging, and close the ${dCount}-day hackathon.`,
+          items: [
+            { time: '07:30 AM - 08:30 AM', activity: 'Morning Breakfast & Final Day Briefing', owner: 'Hospitality Team' },
+            { time: '08:30 AM - 11:00 AM', activity: 'Final Bug Fixes, Demo Video Capture & Pitch Deck Polish', owner: 'Participants & Mentors' },
+            { time: '11:00 AM - 11:30 AM', activity: 'Code Freeze & Final Submission Portal Lock', owner: 'Technical Committee' },
+            { time: '11:30 AM - 01:00 PM', activity: 'Preliminary Booth Evaluations & Track Judging', owner: 'Preliminary Jury (TBD)' },
+            { time: '01:00 PM - 02:00 PM', activity: 'Lunch Break & Jury Score Tabulation', owner: 'Hospitality & Jury Ops' },
+            { time: '02:00 PM - 03:30 PM', activity: 'Grand Finale Stage Demos & Live Jury Q&A', owner: 'Finalist Teams & Grand Jury' },
+            { time: '03:30 PM - 04:00 PM', activity: 'Final Jury Deliberation & Winner Audit', owner: 'Judging Panel (TBD)' },
+            { time: '04:00 PM - 04:30 PM', activity: 'Winner Announcement & Prize Distribution', owner: 'Organizers' },
+            { time: '04:30 PM - 05:00 PM', activity: 'Closing Ceremony & Venue Handover', owner: 'Logistics Team' },
+          ],
+        };
+      }
+
+      // Unique intermediate days for 3, 4, 5, 7+ day hackathons
+      const intermediateStages = [
+        {
+          theme: 'Core Feature Implementation & Mentor Architecture Review',
+          objective: 'Translate Day 1 scaffolds into functional backend/frontend modules.',
+          morning: 'Core Feature Build Sprint — Backend Logic & Primary Workflows',
+          midday: 'Mentor Clinic Round 1 — Technical Feasibility & Scope Review',
+          afternoon: 'Frontend UI Implementation & Internal API Wiring',
+          evening: 'Evening Checkpoint 2 — Working Alpha Build Verification',
+        },
+        {
+          theme: 'End-to-End Integration, Testing & Mid-Hackathon Demo',
+          objective: 'Connect system components, resolve integration blockers, and run mid-point reviews.',
+          morning: 'End-to-End API, Database & Third-Party Integration Sprint',
+          midday: 'Mid-Point Peer & Jury Checkpoint Demo',
+          afternoon: 'Defect Triage, Edge-Case Handling & UX Refinement',
+          evening: 'Evening Checkpoint 3 — Feature-Complete Beta Lock',
+        },
+        {
+          theme: 'Performance Hardening, Security & Validation Testing',
+          objective: 'Harden reliability, test edge cases under load, and verify judging rubric coverage.',
+          morning: 'Automated Testing, Load Verification & Security Checks',
+          midday: 'Mentor Clinic Round 2 — Scalability & Impact Review',
+          afternoon: 'Data Seeding, Error Recovery & Live Demo Reliability Pass',
+          evening: 'Evening Checkpoint 4 — Stability Sign-Off',
+        },
+        {
+          theme: 'User Experience Polish & Pre-Submission Rehearsal',
+          objective: 'Refine user journeys, documentation, and dry-run pitch presentations.',
+          morning: 'UI Polish, Accessibility & Demo Flow Optimization',
+          midday: 'Technical Documentation, README & Architecture Diagram Freeze',
+          afternoon: 'Guided Pitch Rehearsals & Timing Calibration with Mentors',
+          evening: 'Evening Checkpoint 5 — Pre-Freeze Readiness Audit',
+        },
+        {
+          theme: 'Final Integration Freeze & Stakeholder Showcase Prep',
+          objective: 'Verify final release candidates before closing-day submission freeze.',
+          morning: 'Release Candidate Packaging & Environment Verification',
+          midday: 'Mock Jury Q&A & Value-Proposition Coaching',
+          afternoon: 'Backup Video Recording & Slide Deck Cross-Check',
+          evening: 'Evening Checkpoint 6 — Final Day Readiness Briefing',
+        },
+      ];
+      const stage = intermediateStages[(dayNum - 2) % intermediateStages.length];
+      return {
+        day: `Day ${dayNum}`,
+        dayNumber: dayNum,
+        theme: stage.theme,
+        objective: stage.objective,
+        items: [
+          { time: '08:00 AM - 08:45 AM', activity: `Morning Breakfast & Day ${dayNum} Standup Briefing`, owner: 'Hospitality & Program Leads' },
+          { time: '08:45 AM - 12:30 PM', activity: `Day ${dayNum} Morning Sprint: ${stage.morning}`, owner: 'Participants & Tech Mentors' },
+          { time: '12:30 PM - 01:30 PM', activity: 'Lunch Break', owner: 'Hospitality Team' },
+          { time: '01:30 PM - 03:30 PM', activity: `Day ${dayNum} Review: ${stage.midday}`, owner: 'Industry Mentors (TBD)' },
+          { time: '03:30 PM - 06:30 PM', activity: `Day ${dayNum} Afternoon Sprint: ${stage.afternoon}`, owner: 'Participants' },
+          { time: '06:30 PM - 07:30 PM', activity: 'Dinner Break', owner: 'Hospitality Team' },
+          { time: '07:30 PM - 09:30 PM', activity: `Day ${dayNum} Milestone Gate: ${stage.evening}`, owner: 'Technical Committee' },
+        ],
+      };
+    };
+
+    const buildGenericProgressiveDay = (dayNum) => {
+      const labels = {
+        workshop: ['Foundations & Environment Setup', 'Applied Architecture & Guided Lab', 'Integration & Debugging Lab', 'Production Patterns & Testing', 'Optimization & Peer Review', 'Capstone Build Sprint', 'Capstone Showcase & Certification'],
+        bootcamp: ['Orientation & Core Fundamentals', 'Applied Module 2 & Lab Drills', 'System Integration Workshop', 'Mid-Bootcamp Project Sprint', 'Testing, Security & Deployment', 'Team Capstone Polish', 'Final Demo Day & Graduation'],
+        conference: ['Inaugural Keynote & Track A', 'Technical Track B & Roundtables', 'Applied Research & Case Studies', 'Industry Workshops & Panels', 'Innovation Expo & Lightning Talks', 'Ecosystem Collaboration Forum', 'Synthesis Panel, Awards & Valedictory'],
+        competition: ['Opening Briefing & Qualifying Round', 'Technical Heat / Quarterfinals', 'Semifinal Challenge & Evaluation', 'Mentor Coaching & Refinement', 'Finalist Preparation Round', 'Pre-Final Dry Run', 'Grand Finale, Jury Audit & Awards'],
+        fest: ['Opening Parade & Day 1 Showcases', 'Inter-Club Competitions & Stalls', 'Cultural & Creative Preliminaries', 'Special Guest Performances & Expo', 'Semifinal Showdowns', 'Pre-Finale Rehearsals & Carnival', 'Grand Finale, Awards & Closing'],
+        event: ['Opening Orientation & Core Session 1', 'Deep-Dive Working Sessions', 'Collaborative Track & Case Reviews', 'Mid-Program Checkpoint & Workshops', 'Applied Execution & Group Outputs', 'Pre-Closing Synthesis & Review', 'Final Presentations, Awards & Handover'],
+      };
+      const domainLabels = labels[domain] || labels.event;
+      const theme = dayNum === dCount && dCount > 1
+        ? domainLabels[domainLabels.length - 1]
+        : domainLabels[Math.min(dayNum - 1, domainLabels.length - 2)] || `Day ${dayNum} Execution Stage`;
+
+      if (dayNum === 1) {
+        return {
+          day: 'Day 1',
+          dayNumber: 1,
+          theme,
+          objective: `Onboard ${pax} attendees and complete ${theme.toLowerCase()}.`,
+          items: [
+            { time: '08:30 AM - 09:30 AM', activity: `Attendee Registration, Badge Issuance (${pax} pax) & Welcome Desk`, owner: 'Registration Desk' },
+            { time: '09:30 AM - 10:30 AM', activity: `Opening Keynote & ${domain.charAt(0).toUpperCase() + domain.slice(1)} Objectives Briefing`, owner: 'Program Chair' },
+            { time: '10:30 AM - 12:30 PM', activity: `Day 1 Morning Track: ${theme}`, owner: 'Lead Facilitators' },
+            { time: '12:30 PM - 01:30 PM', activity: 'Lunch & Networking Break', owner: 'Hospitality Team' },
+            { time: '01:30 PM - 04:00 PM', activity: `Day 1 Afternoon Workshop / Session Block (${domain})`, owner: 'Session Leads' },
+            { time: '04:00 PM - 05:00 PM', activity: dCount === 1 ? 'Closing Summary, Certificates & Venue Handover' : 'Day 1 Recap, Feedback & Next-Day Prep', owner: 'Organizing Committee' },
+          ],
+        };
+      }
+
+      if (dayNum === dCount) {
+        return {
+          day: `Day ${dayNum}`,
+          dayNumber: dayNum,
+          theme,
+          objective: `Synthesize outputs from Days 1-${dayNum - 1}, run final evaluations, and close the ${dCount}-day ${domain}.`,
+          items: [
+            { time: '09:00 AM - 09:30 AM', activity: `Morning Breakfast & Day ${dayNum} Readiness Check`, owner: 'Hospitality Team' },
+            { time: '09:30 AM - 12:30 PM', activity: `Final ${domain.charAt(0).toUpperCase() + domain.slice(1)} Presentations / Capstone Assessments`, owner: 'Evaluation Panel (TBD)' },
+            { time: '12:30 PM - 01:30 PM', activity: 'Lunch Break', owner: 'Hospitality Team' },
+            { time: '01:30 PM - 03:15 PM', activity: 'Valedictory Panel, Recognition & Certificate Distribution', owner: 'Organizing Committee' },
+            { time: '03:15 PM - 04:30 PM', activity: 'Post-Event Feedback Capture & Orderly Venue Handover', owner: 'Logistics Team' },
+          ],
+        };
+      }
+
+      return {
+        day: `Day ${dayNum}`,
+        dayNumber: dayNum,
+        theme,
+        objective: `Advance from Day ${dayNum - 1} milestones into ${theme.toLowerCase()}.`,
+        items: [
+          { time: '09:00 AM - 09:30 AM', activity: `Morning Refreshments & Day ${dayNum - 1} Recap Briefing`, owner: 'Program Coordinator' },
+          { time: '09:30 AM - 12:30 PM', activity: `Day ${dayNum} Morning Block: ${theme} (Part A)`, owner: 'Track Moderators' },
+          { time: '12:30 PM - 01:30 PM', activity: 'Lunch Break', owner: 'Hospitality Team' },
+          { time: '01:30 PM - 04:00 PM', activity: `Day ${dayNum} Afternoon Block: Applied Practice & Checkpoint ${dayNum}`, owner: 'Facilitators & Mentors' },
+          { time: '04:00 PM - 05:00 PM', activity: `Day ${dayNum} Progress Debrief & Day ${dayNum + 1} Handoff`, owner: 'Organizing Committee' },
+        ],
+      };
+    };
+
+    const schedule = [];
+    for (let d = 1; d <= dCount; d += 1) {
+      schedule.push(domain === 'hackathon' ? buildHackathonDay(d) : buildGenericProgressiveDay(d));
+    }
+    return schedule;
+  }
+
   buildDeterministicEventPlan(text, { participantCount = null, requestedDays = 2, missionType = MISSION_TYPES.HACKATHON_OR_EVENT, constraints = {} } = {}) {
     const lower = String(text || '').toLowerCase();
-    const isHackathon = /\bhackathon\b|\bcoding competition\b/i.test(lower);
-    const isWorkshop = /\b(workshop|bootcamp|training|hands-on|lab)\b/i.test(lower) && !isHackathon;
-    const isConference = /\b(conference|symposium|summit|seminar|conclave)\b/i.test(lower) && !isHackathon;
+    const isHackathon = /\bhackathon\b|\bcoding\s+marathon/i.test(lower);
+    const isBootcamp = /\bbootcamp\b/i.test(lower) && !isHackathon;
+    const isWorkshop = /\b(workshop|training|hands-on|lab|seminar)\b/i.test(lower) && !isHackathon && !isBootcamp;
+    const isConference = /\b(conference|symposium|summit|conclave)\b/i.test(lower) && !isHackathon;
+    const isCompetition = /\b(competition|contest|olympiad|tournament)\b/i.test(lower) && !isHackathon;
     const isFest = /\b(fest|festival|cultural|carnival|concert|music)\b/i.test(lower);
     const isMeetup = /\b(meetup|networking|offsite|townhall|community event)\b/i.test(lower);
 
-    const pax = participantCount || (isHackathon ? 100 : isWorkshop ? 60 : isConference ? 150 : isFest ? 300 : 80);
+    const pax = participantCount || (isHackathon ? 100 : isWorkshop || isBootcamp ? 60 : isConference ? 150 : isFest ? 300 : 100);
     const days = Math.max(1, Number(requestedDays) || (isHackathon ? 2 : 1));
-    const domain = isHackathon ? 'hackathon' : isWorkshop ? 'workshop' : isConference ? 'conference' : isFest ? 'fest' : isMeetup ? 'meetup' : 'event';
+    const domain = isHackathon
+      ? 'hackathon'
+      : isBootcamp
+        ? 'bootcamp'
+        : isWorkshop
+          ? 'workshop'
+          : isConference
+            ? 'conference'
+            : isCompetition
+              ? 'competition'
+              : isFest
+                ? 'fest'
+                : isMeetup
+                  ? 'meetup'
+                  : 'event';
 
     const cleanGoal = String(text || '')
       .replace(/^(?:i want to |help me |please )?(?:organize|plan|host|conduct|manage|create a schedule for)\s+/i, '')
       .replace(/\.$/, '')
       .trim();
 
-    const domainMeta = {
-      hackathon: {
-        title: `College Hackathon Execution Plan (${pax} Participants, ${days} ${days === 1 ? 'Day' : 'Days'})`,
-        audience: 'Students, software developers & mentors',
-        day1: [
-          { time: '08:30 AM - 09:15 AM', activity: 'Participant Registration, ID Verification & Check-In', owner: 'Registration Desk (Proposed Team)' },
-          { time: '09:15 AM - 09:45 AM', activity: 'Breakfast & Networking Mixer', owner: 'Hospitality Team' },
-          { time: '09:45 AM - 10:15 AM', activity: 'Opening Ceremony & Keynote Welcome', owner: 'Core Organizing Committee' },
-          { time: '10:15 AM - 10:45 AM', activity: 'Hackathon Rules, Code of Conduct & Judging Criteria Briefing', owner: 'Judging & Program Leads' },
-          { time: '10:45 AM - 11:30 AM', activity: 'Team Formation & Problem Statement Distribution', owner: 'Technical Committee' },
-          { time: '11:30 AM - 01:15 PM', activity: 'Hacking Sprint Session 1 — Architecture & Ideation', owner: 'Participants' },
-          { time: '01:15 PM - 02:15 PM', activity: 'Lunch Break', owner: 'Hospitality Team' },
-          { time: '02:15 PM - 05:00 PM', activity: 'Hacking Sprint Session 2 — Core Prototype Build', owner: 'Participants' },
-          { time: '05:00 PM - 06:30 PM', activity: 'Mentorship Checkpoint 1 & Tea/Coffee Break', owner: 'Industry Mentors (TBD)' },
-          { time: '06:30 PM - 08:30 PM', activity: 'Hacking Sprint Session 3 — Integration & Testing', owner: 'Participants' },
-          { time: '08:30 PM - 09:30 PM', activity: 'Dinner Break', owner: 'Hospitality Team' },
-          { time: '09:30 PM - 11:30 PM', activity: 'Late-Night Sprint & Mentor Office Hours', owner: 'Technical Support Team' },
-        ],
-        day2: [
-          { time: '07:30 AM - 08:30 AM', activity: 'Morning Breakfast & Refreshments', owner: 'Hospitality Team' },
-          { time: '08:30 AM - 11:00 AM', activity: 'Final Sprint, Bug Fixes & Demo Deck Preparation', owner: 'Participants & Mentors' },
-          { time: '11:00 AM - 11:30 AM', activity: 'Code Freeze & Final Project Submission Portal Lock', owner: 'Technical Committee' },
-          { time: '11:30 AM - 01:00 PM', activity: 'Preliminary Project Evaluations (Booth / Track Demos)', owner: 'Preliminary Jury' },
-          { time: '01:00 PM - 02:00 PM', activity: 'Lunch Break & Jury Score Tabulation', owner: 'Hospitality & Jury Ops' },
-          { time: '02:00 PM - 03:30 PM', activity: 'Top Finalist Stage Presentations & Live Q&A', owner: 'Finalist Teams & Grand Jury' },
-          { time: '03:30 PM - 04:00 PM', activity: 'Final Jury Deliberation & Winner Audit', owner: 'Judging Panel (TBD)' },
-          { time: '04:00 PM - 04:30 PM', activity: 'Winner Announcement & Prize Distribution', owner: 'Organizers' },
-          { time: '04:30 PM - 05:00 PM', activity: 'Closing Ceremony & Venue Handover', owner: 'Logistics Team' },
-        ],
-      },
-      workshop: {
-        title: `Hands-On Workshop Execution Plan (${pax} Attendees, ${days} ${days === 1 ? 'Day' : 'Days'})`,
-        audience: 'Participants, trainers & technical learners',
-        day1: [
-          { time: '09:00 AM - 09:30 AM', activity: 'Check-In, Wi-Fi Credentials & Workbook Setup', owner: 'Registration Desk' },
-          { time: '09:30 AM - 10:00 AM', activity: 'Welcome Briefing & Learning Objectives Overview', owner: 'Lead Instructor (TBD)' },
-          { time: '10:00 AM - 11:30 AM', activity: 'Module 1: Core Concepts & Guided Walkthrough', owner: 'Lead Instructor' },
-          { time: '11:30 AM - 11:45 AM', activity: 'Morning Tea & Refreshment Break', owner: 'Hospitality Team' },
-          { time: '11:45 AM - 01:15 PM', activity: 'Hands-On Lab Exercise 1 & Troubleshooting', owner: 'Instructors & Lab TAs' },
-          { time: '01:15 PM - 02:15 PM', activity: 'Working Lunch Break', owner: 'Hospitality Team' },
-          { time: '02:15 PM - 04:00 PM', activity: 'Module 2: Applied Mini-Project Lab', owner: 'Instructors & Attendees' },
-          { time: '04:00 PM - 04:45 PM', activity: 'Participant Showcase, Q&A & Feedback Collection', owner: 'Coordinating Lead' },
-        ],
-        day2: [
-          { time: '09:00 AM - 09:30 AM', activity: 'Day 1 Recap & Lab Environment Check', owner: 'Lead Instructor' },
-          { time: '09:30 AM - 12:30 PM', activity: 'Module 3: Advanced Practical Implementation', owner: 'Instructors & Lab TAs' },
-          { time: '12:30 PM - 01:30 PM', activity: 'Lunch Break', owner: 'Hospitality Team' },
-          { time: '01:30 PM - 03:30 PM', activity: 'Capstone Evaluation, Assessment & Live Q&A', owner: 'Instructor Panel' },
-          { time: '03:30 PM - 04:15 PM', activity: 'Certificate Issuance Notice & Closing Wrap-Up', owner: 'Program Coordinator' },
-        ],
-      },
-      conference: {
-        title: `Conference & Symposium Execution Plan (${pax} Delegates, ${days} ${days === 1 ? 'Day' : 'Days'})`,
-        audience: 'Keynote speakers, presenters, students & industry delegates',
-        day1: [
-          { time: '08:30 AM - 09:30 AM', activity: 'Delegate Registration & Badge Collection', owner: 'Registration Desk' },
-          { time: '09:30 AM - 10:30 AM', activity: 'Inaugural Session & Opening Keynote Address', owner: 'Program Chair' },
-          { time: '10:30 AM - 11:00 AM', activity: 'Morning Tea Break & Exhibition Booth Visit', owner: 'Hospitality & Expo Leads' },
-          { time: '11:00 AM - 01:00 PM', activity: 'Technical Track A / Speaker Sessions', owner: 'Track Moderators' },
-          { time: '01:00 PM - 02:00 PM', activity: 'Networking Lunch Break', owner: 'Hospitality Team' },
-          { time: '02:00 PM - 04:00 PM', activity: 'Panel Discussion & Invited Industry Talks', owner: 'Panel Moderator' },
-          { time: '04:00 PM - 05:15 PM', activity: 'Paper / Poster Showcase & Tea Refreshments', owner: 'Jury & Hospitality' },
-        ],
-        day2: [
-          { time: '09:00 AM - 09:30 AM', activity: 'Morning Breakfast & Day 2 Check-In', owner: 'Hospitality Team' },
-          { time: '09:30 AM - 12:30 PM', activity: 'Technical Track B & Interactive Fireside Chat', owner: 'Track Moderators' },
-          { time: '12:30 PM - 01:30 PM', activity: 'Lunch Break', owner: 'Hospitality Team' },
-          { time: '01:30 PM - 03:30 PM', activity: 'Closing Panel, Best Presentation Awards & Valedictory', owner: 'Organizing Committee' },
-        ],
-      },
-      fest: {
-        title: `Event & Cultural Festival Plan (${pax} Attendees, ${days} ${days === 1 ? 'Day' : 'Days'})`,
-        audience: 'Campus audience, performers, student clubs & guests',
-        day1: [
-          { time: '09:00 AM - 10:00 AM', activity: 'Stage Audio Soundcheck, Vendor Setup & Security Gate Open', owner: 'Stage & Safety Team' },
-          { time: '10:00 AM - 12:30 PM', activity: 'Opening Parade & Daytime Club Competitions', owner: 'Event Hosts' },
-          { time: '12:30 PM - 01:45 PM', activity: 'Lunch Stalls & Mid-Day Activity Zone', owner: 'Food Court & Volunteer Leads' },
-          { time: '01:45 PM - 04:30 PM', activity: 'Preliminary Showcase Performances & Interactive Stalls', owner: 'Program Team' },
-          { time: '04:30 PM - 05:15 PM', activity: 'Evening Refreshment Break & Crowd Flow Reset', owner: 'Crowd Operations' },
-          { time: '05:15 PM - 08:30 PM', activity: 'Main Stage Evening Showcase & Headliner Segment', owner: 'Stage & AV Crew' },
-        ],
-        day2: [
-          { time: '09:30 AM - 12:30 PM', activity: 'Finals Competitions & Exhibition Stalls', owner: 'Program Coordinators' },
-          { time: '12:30 PM - 01:30 PM', activity: 'Lunch Break & Performer Check-In', owner: 'Hospitality Team' },
-          { time: '01:30 PM - 05:00 PM', activity: 'Grand Finale Showcases, Awards & Closing Cleanup', owner: 'Core Organizing Committee' },
-        ],
-      },
-      event: {
-        title: `Structured Event Execution Plan${cleanGoal ? `: ${cleanGoal.slice(0, 48)}` : ''} (${pax} Attendees, ${days} ${days === 1 ? 'Day' : 'Days'})`,
-        audience: 'Event participants, guests & organizing stakeholders',
-        day1: [
-          { time: '09:00 AM - 09:30 AM', activity: 'Guest Check-In, Welcome Desk & Signage Verification', owner: 'Registration Desk' },
-          { time: '09:30 AM - 10:15 AM', activity: 'Opening Remarks & Program Agenda Overview', owner: 'Event Lead' },
-          { time: '10:15 AM - 12:30 PM', activity: 'Primary Session Block & Group Engagement Activities', owner: 'Program Facilitators' },
-          { time: '12:30 PM - 01:30 PM', activity: 'Lunch & Informal Networking Break', owner: 'Hospitality Team' },
-          { time: '01:30 PM - 03:45 PM', activity: 'Afternoon Breakout Sessions / Presentations', owner: 'Session Leads' },
-          { time: '03:45 PM - 04:30 PM', activity: 'Closing Summary, Action Items & Venue Wrap-Up', owner: 'Logistics Team' },
-        ],
-        day2: [
-          { time: '09:00 AM - 09:30 AM', activity: 'Morning Breakfast & Day 2 Briefing', owner: 'Hospitality Team' },
-          { time: '09:30 AM - 12:30 PM', activity: 'Day 2 Working Sessions & Key Deliverables Review', owner: 'Facilitators' },
-          { time: '12:30 PM - 01:30 PM', activity: 'Lunch Break', owner: 'Hospitality Team' },
-          { time: '01:30 PM - 04:00 PM', activity: 'Final Wrap-Up, Stakeholder Feedback & Site Handover', owner: 'Event Lead' },
-        ],
-      },
-    };
-    domainMeta.meetup = {
-      ...domainMeta.event,
-      title: `Meetup & Community Gathering Plan (${pax} Attendees, ${days} ${days === 1 ? 'Day' : 'Days'})`,
-      audience: 'Community members, speakers & organizers',
+    const titleMap = {
+      hackathon: `College Hackathon Execution Plan (${pax} Participants, ${days} ${days === 1 ? 'Day' : 'Days'})`,
+      bootcamp: `Intensive Bootcamp Execution Plan (${pax} Learners, ${days} ${days === 1 ? 'Day' : 'Days'})`,
+      workshop: `Hands-On Workshop Execution Plan (${pax} Attendees, ${days} ${days === 1 ? 'Day' : 'Days'})`,
+      conference: `Conference & Symposium Execution Plan (${pax} Delegates, ${days} ${days === 1 ? 'Day' : 'Days'})`,
+      competition: `Technical Competition Execution Plan (${pax} Competitors, ${days} ${days === 1 ? 'Day' : 'Days'})`,
+      fest: `Event & Cultural Festival Plan (${pax} Attendees, ${days} ${days === 1 ? 'Day' : 'Days'})`,
+      meetup: `Meetup & Community Gathering Plan (${pax} Attendees, ${days} ${days === 1 ? 'Day' : 'Days'})`,
+      event: `Structured Event Execution Plan${cleanGoal ? `: ${cleanGoal.slice(0, 48)}` : ''} (${pax} Attendees, ${days} ${days === 1 ? 'Day' : 'Days'})`,
     };
 
-    const selected = domainMeta[domain] || domainMeta.event;
-    const schedule = [{ day: 'Day 1', items: selected.day1 }];
-    for (let d = 2; d <= Math.min(days, 5); d += 1) {
-      const template = selected.day2 || selected.day1;
-      schedule.push({
-        day: `Day ${d}`,
-        items: template.map((it) => ({ ...it })),
-      });
-    }
+    const audienceMap = {
+      hackathon: 'Students, software developers & mentors',
+      bootcamp: 'Cohort learners, mentors & instructors',
+      workshop: 'Participants, trainers & technical learners',
+      conference: 'Keynote speakers, presenters, students & industry delegates',
+      competition: 'Competing teams, evaluators & coordinators',
+      fest: 'Campus audience, performers, student clubs & guests',
+      meetup: 'Community members, speakers & organizers',
+      event: 'Event participants, guests & organizing stakeholders',
+    };
+
+    const schedule = this.buildProgressiveEventSchedule(domain, days, pax);
+
+    const resourcePlan = resourceAgent.allocateMissionResources({
+      participantCount: pax,
+      days,
+      eventType: domain,
+      missionType,
+    });
+
+    const riskAssessment = riskAgent.assessMissionRisks({
+      participantCount: pax,
+      days,
+      budget: constraints.budgetConstraint || 50000,
+      currency: constraints.currency || 'INR',
+      eventType: domain,
+    });
+
+    const tasks = [
+      { id: 'TASK-01', title: `Confirm venue capacity >= ${resourcePlan.venue.recommendedRoomCapacity} seats`, day: 'Pre-Event', owner: 'Venue & Operations Lead', dependsOn: [] },
+      { id: 'TASK-02', title: `Order ${resourcePlan.materials[0].totalAllocated} participant badges & lanyards (${pax} pax + buffer)`, day: 'Pre-Event', owner: 'Registration Desk', dependsOn: ['TASK-01'] },
+      { id: 'TASK-03', title: `Provision ${resourcePlan.venue.wifiBandwidthMbps} Mbps Wi-Fi for ${resourcePlan.venue.wifiConcurrentDevices} devices`, day: 'Pre-Event', owner: 'IT & Infrastructure Lead', dependsOn: ['TASK-01'] },
+      ...schedule.map((dayBlock, idx) => ({
+        id: `TASK-DAY-${idx + 1}`,
+        title: `Execute ${dayBlock.day}: ${dayBlock.theme}`,
+        day: dayBlock.day,
+        owner: dayBlock.items[0]?.owner || 'Organizing Committee',
+        dependsOn: idx === 0 ? ['TASK-01', 'TASK-02', 'TASK-03'] : [`TASK-DAY-${idx}`],
+      })),
+      { id: 'TASK-CLOSE', title: 'Reconcile vendor receipts & archive attendee feedback', day: 'Post-Event', owner: 'Finance & Program Lead', dependsOn: [`TASK-DAY-${schedule.length}`] },
+    ];
 
     const dynamicMissing = [];
     if (!constraints.dates || constraints.dates.length === 0) {
       dynamicMissing.push('Exact event calendar dates and venue/room confirmation are not specified in the prompt.');
     }
-    if (!constraints.budget && !/\b(?:budget|₹|\$|inr|rs)\b/i.test(lower)) {
+    if (!constraints.budgetConstraint && !/\b(?:budget|₹|\$|inr|rs)\b/i.test(lower)) {
       dynamicMissing.push('Target budget limit was not specified; using planning baseline estimates subject to confirmation.');
     }
-    if (!participantCount && !constraints.participants) {
+    if (!participantCount && !constraints.participantCount) {
       dynamicMissing.push(`Exact attendee count was omitted; schedule and seating scaled around an assumed baseline of ${pax}.`);
     }
     dynamicMissing.push('Confirmed coordinators, speakers/judges, and written vendor quotations remain TBD prior to execution.');
 
-    const roleVerb = isHackathon ? 'Mentorship, Jury & Rules' : isWorkshop ? 'Instructor & Lab TA' : 'Program & Speaker';
+    const roleVerb = isHackathon ? 'Mentorship, Jury & Rules' : isWorkshop || isBootcamp ? 'Instructor & Lab TA' : 'Program & Speaker';
 
     return {
       missionType,
-      missionTitle: selected.title,
+      missionTitle: titleMap[domain] || titleMap.event,
       objective: text,
       scale: {
         participants: pax,
+        days,
         duration: `${days} ${days === 1 ? 'Day' : 'Days'}`,
-        targetAudience: selected.audience,
+        targetAudience: audienceMap[domain] || audienceMap.event,
       },
       phases: [
         {
           phase: 'Pre-Event Preparation (2–4 Weeks Before)',
           milestones: [
-            `Secure stakeholder clearance and tentative venue capacity confirmation for ${pax} attendees (unconfirmed)`,
-            `Publish ${domain} schedule, registration intake form, and attendee guidelines`,
+            `Secure stakeholder clearance and venue capacity confirmation for ${pax} attendees (recommended hall >= ${resourcePlan.venue.recommendedRoomCapacity} capacity, unconfirmed)`,
+            `Publish ${days}-day ${domain} schedule, registration intake form, and attendee guidelines`,
             'Lock written vendor quotes for catering, A/V hardware, and contingency reserve',
           ],
         },
         {
-          phase: `Live ${domain === 'hackathon' ? 'Event' : domain.charAt(0).toUpperCase() + domain.slice(1)} Execution (${days} ${days === 1 ? 'Day' : 'Days'})`,
-          milestones: [
-            'Managed check-in, agenda enforcement, and scheduled meal/refreshment windows',
-            'Speaker/session moderation, technical readiness, and day-of issue resolution',
-            'Closing wrap-up, feedback capture, and orderly venue handover',
-          ],
+          phase: `Live ${domain.charAt(0).toUpperCase() + domain.slice(1)} Execution (${days} ${days === 1 ? 'Day' : 'Days'})`,
+          milestones: schedule.map((d) => `${d.day}: ${d.theme}`),
         },
         {
           phase: 'Post-Event Wind-Down & Reconciliation',
           milestones: [
             'Reconcile actual vendor receipts against planned budget estimates',
-            'Dispatch digital attendance certificates and attendee feedback summaries',
+            `Dispatch digital attendance certificates for ${pax} participants and summarize feedback`,
           ],
         },
       ],
       schedule,
+      tasks,
+      resourcePlan,
+      riskAssessment,
       resources: [
-        { category: 'Venue & Seating (Proposed)', details: `Main hall / venue space sized for ${pax}+ attendees plus check-in desk (booking not yet confirmed).` },
-        { category: 'A/V & Infrastructure', details: 'Projector/LED display, wireless microphones, stable Wi-Fi, extension cords, and power backup.' },
-        { category: 'Materials & Check-In Collateral', details: `${pax} badges/passes, directional signage, digital schedules, and completion certificates.` },
+        { category: 'Venue & Seating (Proposed)', details: `${resourcePlan.venue.roomType} sized for ${resourcePlan.venue.recommendedRoomCapacity} seats (supports ${pax} participants; booking not yet confirmed).` },
+        { category: 'A/V & Infrastructure', details: `${resourcePlan.venue.wifiBandwidthMbps} Mbps Wi-Fi (${resourcePlan.venue.wifiConcurrentDevices} concurrent devices), ${resourcePlan.venue.powerOutlets} power outlets, ${resourcePlan.venue.audioVisual.join(', ')}.` },
+        { category: 'Materials & Check-In Collateral', details: `${resourcePlan.materials[0].totalAllocated} badges (${pax} + ${resourcePlan.materials[0].bufferQuantity} buffer), ${resourcePlan.materials[1].totalAllocated} welcome kits, ${pax} certificates.` },
       ],
       volunteers: [
-        { team: 'Registration & Check-In Desk', headcount: Math.max(2, Math.round(pax / 35)), responsibilities: 'Check-in, ID verification, badge handover (lead TBD)' },
-        { team: 'Technical & A/V Support', headcount: Math.max(2, Math.round(pax / 40)), responsibilities: 'Mics, slides, Wi-Fi check, room setup (lead TBD)' },
-        { team: 'Hospitality & Meals Team', headcount: Math.max(2, Math.round(pax / 35)), responsibilities: 'Catering coordination, hydration, dining flow (lead TBD)' },
-        { team: `${roleVerb} Operations`, headcount: 3, responsibilities: 'Timekeeping, guest escorting & session transitions (lead TBD)' },
+        { team: 'Registration & Check-In Desk', headcount: resourcePlan.staffing.registrationDeskStaff, responsibilities: `Check-in, ID verification, ${pax} badge handovers (lead TBD)` },
+        { team: 'Technical & A/V Support', headcount: resourcePlan.staffing.avAndItSupport, responsibilities: `Mics, slides, ${resourcePlan.venue.wifiConcurrentDevices}-device Wi-Fi check, room setup (lead TBD)` },
+        { team: 'Hospitality & Meals Team', headcount: resourcePlan.staffing.volunteers, responsibilities: `Catering coordination (${resourcePlan.catering.totalMealPacks} total meal packs across ${days} ${days === 1 ? 'day' : 'days'}), ${resourcePlan.catering.hydrationStations} hydration stations (lead TBD)` },
+        { team: `${roleVerb} Operations`, headcount: resourcePlan.staffing.mentorsOrSpeakers, responsibilities: 'Timekeeping, guest escorting & session transitions (lead TBD)' },
       ],
-      risks: [
-        { risk: 'Audio/Visual or Wi-Fi Disruption', probability: 'Medium', impact: 'High', mitigation: 'Perform equipment and bandwidth dry-run 24h before start with offline deck backups.' },
-        { risk: 'Schedule Overruns Across Sessions', probability: 'High', impact: 'Medium', mitigation: 'Enforce 5–10 minute buffer windows and designate a stage timekeeper.' },
-        { risk: 'Catering & Vendor Budget Overrun', probability: 'Medium', impact: 'High', mitigation: 'Lock written per-head vendor quotes upfront and protect contingency buffer.' },
-      ],
+      risks: riskAssessment.risks.map((r) => ({
+        risk: r.title,
+        probability: r.likelihood,
+        impact: r.severity,
+        mitigation: r.mitigation,
+        owner: r.owner,
+      })),
       missingInformation: dynamicMissing,
     };
   }

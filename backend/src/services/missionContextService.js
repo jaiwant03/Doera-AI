@@ -41,12 +41,14 @@ export function extractMissionConstraints(text = '') {
 
   const wordToNum = {
     one: 1, two: 2, three: 3, four: 4, five: 5,
-    six: 6, seven: 7, eight: 8, nine: 9, ten: 10, twelve: 12,
+    six: 6, seven: 7, eight: 8, nine: 9, ten: 10,
+    eleven: 11, twelve: 12, thirteen: 13, fourteen: 14,
+    fifteen: 15, twenty: 20, thirty: 30,
   };
 
   const dayMatch =
     lower.match(/\b(\d+)[\s-]*(?:day|days)\b/) ||
-    lower.match(/\b(one|two|three|four|five|six|seven)[\s-]*(?:day|days)\b/);
+    lower.match(/\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen)[\s-]*(?:day|days)\b/);
   if (dayMatch) {
     requestedDays = wordToNum[dayMatch[1]] || parseInt(dayMatch[1], 10);
     durationLabel = `${requestedDays} ${requestedDays === 1 ? 'Day' : 'Days'}`;
@@ -74,9 +76,10 @@ export function extractMissionConstraints(text = '') {
   const paxMatch = text.match(/\b(\d+)\s*(?:participants?|students?|hackers?|attendees?|delegates?|members?|people|learners?)\b/i);
   const participantCount = paxMatch ? parseInt(paxMatch[1], 10) : null;
 
-  // Budget extraction (supports ₹, Rs, INR, $, USD)
+  // Budget extraction (supports ₹, Rs, INR, $, USD, and 50k shorthand)
   let budgetConstraint = null;
   let currency = 'INR';
+  const kBudgetMatch = text.match(/(?:₹|Rs\.?|INR|\$)?\s*(\d+(?:\.\d+)?)\s*k\b/i);
   const inrMatch =
     text.match(/(?:₹|Rs\.?|INR)\s*([\d,]+(?:\.\d+)?)/i) ||
     text.match(/\b(?:budget|under|within|limit|reduce(?:\s+the)?\s+budget(?:\s+to)?|increase(?:\s+the)?\s+budget(?:\s+to)?|to)\s*(?:of|is|:)?\s*(?:₹|Rs\.?|INR)?\s*([\d,]{3,})(?:\s*(?:rupees|inr))?/i);
@@ -88,16 +91,85 @@ export function extractMissionConstraints(text = '') {
   } else if (inrMatch && inrMatch[1]) {
     const val = Math.round(parseFloat(inrMatch[1].replace(/,/g, '')));
     if (!Number.isNaN(val) && val > 0) budgetConstraint = val;
+  } else if (kBudgetMatch && /\b(budget|inr|rs|₹|\$|rupees)\b/i.test(text)) {
+    if (text.includes('$')) currency = 'USD';
+    const val = Math.round(parseFloat(kBudgetMatch[1]) * 1000);
+    if (!Number.isNaN(val) && val > 0) budgetConstraint = val;
   }
+
+  let eventType = 'event';
+  if (/\bhackathon\b|\bcoding\s+marathon/i.test(lower)) eventType = 'hackathon';
+  else if (/\bbootcamp\b/i.test(lower)) eventType = 'bootcamp';
+  else if (/\bworkshop\b|\btraining\b|\bseminar\b/i.test(lower)) eventType = 'workshop';
+  else if (/\bconference\b|\bsymposium\b|\bsummit\b|\bconclave\b/i.test(lower)) eventType = 'conference';
+  else if (/\bcompetition\b|\bcontest\b|\bolympiad\b|\btournament\b/i.test(lower)) eventType = 'competition';
+  else if (/\bfest\b|\bfestival\b|\bcultural\b|\bcarnival\b/i.test(lower)) eventType = 'fest';
+  else if (/\bmeetup\b|\bnetworking\b/i.test(lower)) eventType = 'meetup';
 
   return {
     requestedDays,
+    durationDays: requestedDays,
     requestedMonths,
+    durationMonths: requestedMonths,
     requestedWeeks,
     durationLabel,
     participantCount,
     budgetConstraint,
     currency,
+    eventType,
+  };
+}
+
+/**
+ * Builds an authoritative shared planning context that preserves explicit user requirements
+ * separately from calculated defaults/assumptions so agents stay strictly synchronized.
+ */
+export function buildSharedPlanningContext({ userRequest = '', constraints = null, missionType = MISSION_TYPES.HACKATHON_OR_EVENT } = {}) {
+  const c = constraints || extractMissionConstraints(userRequest);
+  const defaultDays = c.eventType === 'workshop' || c.eventType === 'competition' ? 1 : 2;
+  const defaultPax = c.eventType === 'workshop' ? 60 : c.eventType === 'conference' ? 150 : c.eventType === 'fest' ? 300 : 100;
+  const defaultBudget = 50000;
+
+  const days = c.requestedDays || defaultDays;
+  const participants = c.participantCount || defaultPax;
+  const budget = c.budgetConstraint || defaultBudget;
+  const assumptions = [];
+  const missingInputs = [];
+
+  if (!c.requestedDays && !c.requestedMonths && !c.requestedWeeks && missionType === MISSION_TYPES.HACKATHON_OR_EVENT) {
+    assumptions.push(`Duration not specified by user; defaulted to ${days} ${days === 1 ? 'day' : 'days'}.`);
+    missingInputs.push('event duration (days)');
+  }
+  if (!c.participantCount && missionType === MISSION_TYPES.HACKATHON_OR_EVENT) {
+    assumptions.push(`Participant count not specified by user; defaulted to ${participants} participants.`);
+    missingInputs.push('participant count');
+  }
+  if (!c.budgetConstraint && (missionType === MISSION_TYPES.HACKATHON_OR_EVENT || missionType === MISSION_TYPES.BUDGET_PLANNING)) {
+    assumptions.push(`Budget limit not specified by user; modeled against ${c.currency === 'USD' ? '$' : '₹'}${budget.toLocaleString()} baseline.`);
+    missingInputs.push('budget limit');
+  }
+
+  return {
+    eventType: c.eventType || 'event',
+    missionType,
+    currency: c.currency || 'INR',
+    userRequirements: {
+      days: c.requestedDays || null,
+      months: c.requestedMonths || null,
+      weeks: c.requestedWeeks || null,
+      participants: c.participantCount || null,
+      budget: c.budgetConstraint || null,
+    },
+    resolved: {
+      days,
+      months: c.requestedMonths || null,
+      weeks: c.requestedWeeks || null,
+      participants,
+      budget,
+      durationLabel: c.durationLabel || `${days} ${days === 1 ? 'Day' : 'Days'}`,
+    },
+    assumptions,
+    missingInputs,
   };
 }
 
@@ -181,6 +253,7 @@ export function createIsolatedMissionContext({
   const category = intent.primaryCategory || 'GENERAL_EXECUTION';
   const missionType = intent.missionType || resolveMissionType(userRequest, category, selectedAgents, attachments);
   const constraints = extractMissionConstraints(userRequest);
+  const sharedContext = buildSharedPlanningContext({ userRequest, constraints, missionType });
 
   const isFollowUpPlanning = Boolean(
     contextPayload.isFollowUp &&
@@ -204,6 +277,7 @@ export function createIsolatedMissionContext({
     userRequest,
     selectedAgents: [...selectedAgents],
     constraints,
+    sharedContext,
     isFollowUp: isFollowUpPlanning,
     followUpType: isFollowUpPlanning ? 'MISSION_PLANNING_CONTINUATION' : contextPayload.followUpType || null,
     priorPlan: isFollowUpPlanning ? (contextPayload.lastPlan || null) : null,
@@ -241,6 +315,11 @@ export function getScopedAgentInput(missionState, agentName) {
     category: missionState.category,
     missionType: missionState.missionType || resolveMissionType(missionState.userRequest, missionState.category, missionState.requiredAgents),
     constraints: missionState.constraints || extractMissionConstraints(missionState.userRequest),
+    sharedContext: missionState.sharedContext || buildSharedPlanningContext({
+      userRequest: missionState.userRequest,
+      constraints: missionState.constraints,
+      missionType: missionState.missionType,
+    }),
     isFollowUp: Boolean(missionState.isFollowUp),
     followUpType: missionState.followUpType || null,
   };
@@ -299,6 +378,7 @@ export function getScopedAgentInput(missionState, agentName) {
 export const missionContextService = {
   MISSION_TYPES,
   extractMissionConstraints,
+  buildSharedPlanningContext,
   resolveMissionType,
   createIsolatedMissionContext,
   assertMissionOwnership,

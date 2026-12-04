@@ -113,7 +113,7 @@ Technologies Used: Node.js, Express, MongoDB, MQTT, React, and Tailwind CSS.
         content: proposalText,
       };
 
-      const q1 = await documentAgent.analyzeDocuments({ userRequest: 'What is the problem statement?' }, [attachment]);
+      const q1 = await documentAgent.analyzeDocument({ userRequest: 'What is the problem statement?' }, [attachment]);
       const md1 = buildUniversalResponse({
         category: 'DOCUMENT_ANALYSIS',
         userRequest: 'What is the problem statement?',
@@ -121,7 +121,7 @@ Technologies Used: Node.js, Express, MongoDB, MQTT, React, and Tailwind CSS.
       });
       expect(md1).toMatch(/28% electricity|unmonitored HVAC/i);
 
-      const q2 = await documentAgent.analyzeDocuments(
+      const q2 = await documentAgent.analyzeDocument(
         { userRequest: 'Explain the proposed solution.', lastDocumentAnalysis: { documents: q1.documents } },
         []
       );
@@ -132,7 +132,7 @@ Technologies Used: Node.js, Express, MongoDB, MQTT, React, and Tailwind CSS.
       });
       expect(md2).toMatch(/IoT sensor network|deterministic rule scheduler/i);
 
-      const qMissing = await documentAgent.analyzeDocuments(
+      const qMissing = await documentAgent.analyzeDocument(
         { userRequest: 'What is the Kubernetes cluster budget?', lastDocumentAnalysis: { documents: q1.documents } },
         []
       );
@@ -276,7 +276,7 @@ Technologies Used: Node.js, Express, MongoDB, MQTT, React, and Tailwind CSS.
       const userId = new mongoose.Types.ObjectId();
       const conv = await Conversation.create({ userId, title: 'Send Email Test' });
       const taskId = `MSN-TEST-${Date.now()}`;
-      await Task.create({
+      const taskDoc = await Task.create({
         taskId,
         missionId: taskId,
         userId,
@@ -300,7 +300,7 @@ Technologies Used: Node.js, Express, MongoDB, MQTT, React, and Tailwind CSS.
 
       expect(sendState.status).toBe('WAITING_FOR_APPROVAL');
       expect(sendState.requiresHumanApproval).toBe(true);
-      const pending = await Approval.findOne({ taskId, userId, status: 'PENDING_APPROVAL' });
+      const pending = await Approval.findOne({ taskId: taskDoc._id, userId, status: 'PENDING_APPROVAL' });
       expect(pending).not.toBeNull();
       expect(pending.target.email).toBe('dean@college.edu');
     });
