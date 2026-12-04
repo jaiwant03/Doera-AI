@@ -6,7 +6,7 @@ import helmet from 'helmet';
 import mongoose from 'mongoose';
 import { v4 as uuidv4 } from 'uuid';
 import { config, validateEnv } from './config/env.js';
-import { connectDB, disconnectDB, isDBConnected, getDBStatus } from './config/database.js';
+import { connectDB, disconnectDB, isDBConnected, getDBStatus, ensureDatabaseIndexes } from './config/database.js';
 import { getRedisClient, isRedisAvailable, disconnectRedis } from './config/redis.js';
 import { generalApiLimiter, authLimiter, getRateLimiterStats } from './middleware/rateLimiter.js';
 import { secretResponseGuard } from './middleware/secretResponseGuard.js';
@@ -17,7 +17,24 @@ import heavyTaskLimiter from './utils/concurrencyLimiter.js';
 import { seedDefaultUsers } from './config/seed.js';
 import realtimeServer from './websocket/wsServer.js';
 import { errorHandler } from './middleware/errorHandler.js';
-import { logger } from './utils/logger.js';
+import { logger, setLoggerErrorHook } from './utils/logger.js';
+import monitoringService from './services/monitoringService.js';
+import taskQueue from './queue/taskQueue.js';
+import {
+  circuitBreakerRegistry,
+  getHttpPoolStats,
+  destroyHttpPools,
+} from './utils/resilience.js';
+import { getTokenOptimizationStats } from './utils/tokenOptimizer.js';
+import { getDeduplicationStats } from './middleware/requestDeduplicator.js';
+
+setLoggerErrorHook((msg) => {
+  monitoringService.recordError({
+    source: 'logger',
+    statusCode: 500,
+    message: msg,
+  });
+});
 
 // Guarantee global availability of logger across all asynchronous and event contexts
 if (typeof global !== 'undefined') {
@@ -67,6 +84,7 @@ app.use(secretResponseGuard);
 
 // Adaptive Load Balancing Telemetry & Overload Shedding
 app.use(loadBalancerMiddleware);
+app.use(monitoringService.createMiddleware());
 
 // Security Headers via Helmet (with permissive cross-origin resource policy for the SPA frontend)
 app.use(
@@ -170,8 +188,13 @@ const handleDependencies = (req, res) => {
       mode: isRedisAvailable() ? 'distributed-redis' : 'resilient-in-memory-fallback',
     },
     concurrency: heavyTaskLimiter.getStatus(),
+    taskQueue: taskQueue.getQueueStatus(),
     cache: cacheService.getStats(),
     rateLimiter: getRateLimiterStats(),
+    deduplication: getDeduplicationStats(),
+    tokenOptimization: getTokenOptimizationStats(),
+    circuitBreakers: circuitBreakerRegistry.getSummary(),
+    httpPools: getHttpPoolStats(),
     loadBalancer: {
       node: getNodeLoadMetrics(),
       pools: loadBalancerService.getSummary(),
@@ -186,6 +209,30 @@ const handleDependencies = (req, res) => {
 };
 app.get('/health/dependencies', handleDependencies);
 app.get('/api/health/dependencies', handleDependencies);
+
+// 4. Structured Monitoring Metrics Endpoints (JSON + Prometheus Exposition Format)
+const handleMetricsJson = (_req, res) => {
+  res.json(
+    monitoringService.getSnapshot({
+      taskQueue: taskQueue.getQueueStatus(),
+      deduplication: getDeduplicationStats(),
+      concurrency: heavyTaskLimiter.getStatus(),
+    })
+  );
+};
+const handleMetricsPrometheus = (_req, res) => {
+  res.setHeader('Content-Type', 'text/plain; version=0.0.4; charset=utf-8');
+  res.send(
+    monitoringService.toPrometheusText({
+      taskQueue: taskQueue.getQueueStatus(),
+      deduplication: getDeduplicationStats(),
+    })
+  );
+};
+app.get('/metrics', handleMetricsJson);
+app.get('/api/metrics', handleMetricsJson);
+app.get('/metrics/prometheus', handleMetricsPrometheus);
+app.get('/api/metrics/prometheus', handleMetricsPrometheus);
 
 // Apply General Rate Limiter to all /api routes
 app.use('/api', generalApiLimiter);
@@ -220,10 +267,13 @@ realtimeServer.init(server);
 // Start Server Function
 export const startServer = async () => {
   await connectDB();
+  await ensureDatabaseIndexes().catch((err) => {
+    logger.warn(`[DOERA] Startup index sync notice: ${err.message}`);
+  });
   getRedisClient(); // Initialize Redis client if REDIS_URL is configured
   await seedDefaultUsers();
 
-  if (config.nodeEnv !== 'test') {
+  if (config.nodeEnv !== 'test' && process.env.DISABLE_PROACTIVE_IN_API !== 'true') {
     proactiveEngine.start();
   }
 
@@ -255,6 +305,9 @@ const handleShutdown = async (signal) => {
   proactiveEngine.stop();
   server.close(async () => {
     logger.info('[DOERA] HTTP and WebSocket server stopped.');
+    await taskQueue.drain(5000).catch(() => {});
+    monitoringService.shutdown();
+    destroyHttpPools();
     await disconnectRedis().catch(() => {});
     await disconnectDB().catch(() => {});
     process.exit(0);
@@ -275,6 +328,9 @@ process.once('SIGUSR2', async () => {
   logger.info('[DOERA] Received SIGUSR2 (nodemon restart). Releasing port and shutting down cleanly...');
   proactiveEngine.stop();
   server.close(async () => {
+    await taskQueue.drain(3000).catch(() => {});
+    monitoringService.shutdown();
+    destroyHttpPools();
     await disconnectRedis().catch(() => {});
     await disconnectDB().catch(() => {});
     process.kill(process.pid, 'SIGUSR2');

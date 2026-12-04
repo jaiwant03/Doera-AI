@@ -10,10 +10,22 @@ const scrub = (val) => {
   }
 };
 
+let loggerErrorHook = null;
+export const setLoggerErrorHook = (hookFn) => {
+  loggerErrorHook = typeof hookFn === 'function' ? hookFn : null;
+};
+
 export const logger = {
   info: (msg, meta = '') => console.log(`[INFO] [${new Date().toISOString()}] ${scrub(msg)}`, meta ? scrub(meta) : ''),
   warn: (msg, meta = '') => console.warn(`[WARN] [${new Date().toISOString()}] ${scrub(msg)}`, meta ? scrub(meta) : ''),
-  error: (msg, meta = '') => console.error(`[ERROR] [${new Date().toISOString()}] ${scrub(msg)}`, meta ? scrub(meta) : ''),
+  error: (msg, meta = '') => {
+    const safeMsg = scrub(msg);
+    const safeMeta = meta ? scrub(meta) : '';
+    console.error(`[ERROR] [${new Date().toISOString()}] ${safeMsg}`, safeMeta);
+    try {
+      loggerErrorHook?.(safeMsg, safeMeta);
+    } catch (_) {}
+  },
   debug: (msg, meta = '') => {
     if (process.env.NODE_ENV !== 'production') {
       console.debug(`[DEBUG] [${new Date().toISOString()}] ${scrub(msg)}`, meta ? scrub(meta) : '');

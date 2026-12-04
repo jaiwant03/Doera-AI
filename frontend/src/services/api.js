@@ -25,6 +25,22 @@ api.interceptors.request.use(
       config.headers['X-Request-Id'] = `req-${Date.now().toString(36)}-${Math.random().toString(36).substring(2, 7)}`;
     }
 
+    // Attach Idempotency-Key for state-changing mutations so safe retries never duplicate writes
+    const method = (config.method || 'get').toLowerCase();
+    const isFormData = typeof FormData !== 'undefined' && config.data instanceof FormData;
+    if (
+      !isFormData &&
+      ['post', 'put', 'patch'].includes(method) &&
+      !config.headers['Idempotency-Key'] &&
+      !config.headers['idempotency-key']
+    ) {
+      const uuid =
+        typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+          ? crypto.randomUUID()
+          : `idem-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+      config.headers['Idempotency-Key'] = uuid;
+    }
+
     return config;
   },
   (error) => Promise.reject(error)
