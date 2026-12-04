@@ -1858,20 +1858,22 @@ Output structured JSON:
       .split(/\s+/)
       .filter((t) => t.length >= 3 && !stopWords.has(t));
 
-    // Score lines/paragraphs by matching query tokens
+    // Score lines/paragraphs by matching query tokens + BM25 lexical relevance
+    const bm25Tokens = tokenize(userRequest, { removeStopwords: true, minLength: 3 });
     const scoredMatches = [];
-    if (queryTokens.length > 0) {
+    if (queryTokens.length > 0 || bm25Tokens.length > 0) {
       for (const item of allLines) {
         const lineLower = item.text.toLowerCase();
         let hits = 0;
         for (const tok of queryTokens) {
           if (lineLower.includes(tok)) hits += 1;
         }
-        if (hits > 0) {
-          scoredMatches.push({ ...item, hits });
+        const bm25Score = scoreBm25Passage(bm25Tokens, item.text);
+        if (hits > 0 || bm25Score >= 0.85) {
+          scoredMatches.push({ ...item, hits, bm25Score });
         }
       }
-      scoredMatches.sort((a, b) => b.hits - a.hits);
+      scoredMatches.sort((a, b) => (b.hits - a.hits) || (b.bm25Score - a.bm25Score));
     }
 
     const bestHits = scoredMatches[0]?.hits || 0;
@@ -1911,96 +1913,66 @@ Output structured JSON:
   }
 
   /**
-   * Multi-Document Comparative Analysis (strictly grounded)
+   * Multi-Document Comparative Analysis (100% deterministic, strictly evidence-grounded)
    */
   async performMultiDocComparison(docs, userRequest) {
-    logger.info(`[Document Agent] Performing multi-document comparison across ${docs.length} documents.`);
+    logger.info(`[Document Agent] Performing deterministic multi-document comparison across ${docs.length} documents for: "${userRequest}".`);
 
-    const docPreviews = docs
-      .map((d, idx) => {
-        const sample = (d.extractedText || '').slice(0, 6000);
-        return `=== DOCUMENT ${idx + 1}: "${d.filename}" (${d.fileType}, ${d.pageCount} pages/slides) ===\n${sample}`;
-      })
-      .join('\n\n');
+    const doc1 = docs[0] || { filename: 'Document 1', pageCount: 1, wordCount: 0, fileType: 'DOC', extractedText: '' };
+    const doc2 = docs[1] || { filename: 'Document 2', pageCount: 1, wordCount: 0, fileType: 'DOC', extractedText: '' };
 
-    const systemPrompt = `You are DOERA's Multi-Document Intelligence Agent.
-Compare ONLY the facts documented in the uploaded files with respect to: "${userRequest}".
-Do not invent capabilities or technologies absent from either file. State clearly when one file lacks information.
-Output structured JSON:
-{
-  "comparisonObjective": "What is being compared",
-  "comparisonSummary": "Grounded executive summary of differences and commonalities",
-  "comparisonMatrix": [
-    {
-      "criteria": "Comparison Criterion",
-      "doc1Value": "Value documented in Document 1",
-      "doc2Value": "Value documented in Document 2",
-      "verdict": "Grounded comparison observation"
-    }
-  ],
-  "commonRequirements": ["Shared element present across documents"],
-  "conflictingRequirements": [
-    {
-      "issue": "Difference description",
-      "doc1Stance": "Document 1 stance",
-      "doc2Stance": "Document 2 stance"
-    }
-  ],
-  "missingInEach": {
-    "doc1Lacks": ["Topics present in Doc 2 but absent in Doc 1"],
-    "doc2Lacks": ["Topics present in Doc 1 but absent in Doc 2"]
-  },
-  "recommendation": "Objective recommendation grounded in the documented comparison"
-}
-Output pure JSON ONLY.`;
+    const kws1 = extractKeywords(doc1.extractedText || '', { limit: 15, includeBigrams: false }).map((k) => k.term);
+    const kws2 = extractKeywords(doc2.extractedText || '', { limit: 15, includeBigrams: false }).map((k) => k.term);
+    const set2 = new Set(kws2);
+    const set1 = new Set(kws1);
+    const commonTerms = kws1.filter((k) => set2.has(k));
+    const uniqueDoc1 = kws1.filter((k) => !set2.has(k)).slice(0, 6);
+    const uniqueDoc2 = kws2.filter((k) => !set1.has(k)).slice(0, 6);
 
-    const userPrompt = `Inquiry: "${userRequest}"
-Documents to compare:
-${docPreviews}`;
+    const tech1 = doc1.technologies?.length ? doc1.technologies : [];
+    const tech2 = doc2.technologies?.length ? doc2.technologies : [];
+    const techSet2 = new Set(tech2);
+    const techSet1 = new Set(tech1);
 
-    try {
-      const parsed = await llmService.generate({
-        systemPrompt,
-        userPrompt,
-        jsonMode: true,
-        temperature: 0.1,
-        taskType: 'synthesis',
-        maxInputTokens: 9000,
+    const conflictingRequirements = [];
+    if (doc1.pageCount !== doc2.pageCount || Math.abs((doc1.wordCount || 0) - (doc2.wordCount || 0)) > 150) {
+      conflictingRequirements.push({
+        issue: 'Document Depth & Volume Difference',
+        doc1Stance: `${doc1.filename}: ${doc1.pageCount} page(s)/slide(s), ${doc1.wordCount} words`,
+        doc2Stance: `${doc2.filename}: ${doc2.pageCount} page(s)/slide(s), ${doc2.wordCount} words`,
       });
-
-      if (parsed && parsed.comparisonMatrix) {
-        return parsed;
-      }
-    } catch (err) {
-      logger.warn(`[Document Agent] Multi-doc LLM notice: ${err.message}`);
     }
 
-    const doc1 = docs[0] || { filename: 'Document 1', pageCount: 1, wordCount: 0, fileType: 'DOC' };
-    const doc2 = docs[1] || { filename: 'Document 2', pageCount: 1, wordCount: 0, fileType: 'DOC' };
     return {
       comparisonObjective: `Comparative analysis between "${doc1.filename}" and "${doc2.filename}"`,
-      comparisonSummary: `Evaluated ${docs.length} uploaded document(s): "${doc1.filename}" and "${doc2.filename}".`,
+      comparisonSummary: `Evaluated ${docs.length} uploaded document(s): "${doc1.filename}" (${doc1.wordCount} words) and "${doc2.filename}" (${doc2.wordCount} words). Shared themes: ${commonTerms.slice(0, 5).join(', ') || 'None detected in top keywords'}.`,
       comparisonMatrix: [
         {
           criteria: 'Document Scope',
           doc1Value: `${doc1.pageCount} page(s)/slide(s), ${doc1.wordCount} words (${doc1.fileType})`,
           doc2Value: `${doc2.pageCount} page(s)/slide(s), ${doc2.wordCount} words (${doc2.fileType})`,
-          verdict: 'Both sources extracted and compared',
+          verdict: 'Measured directly from extracted files',
         },
         {
           criteria: 'Documented Technologies',
-          doc1Value: doc1.technologies?.length ? doc1.technologies.join(', ') : 'Not explicitly listed',
-          doc2Value: doc2.technologies?.length ? doc2.technologies.join(', ') : 'Not explicitly listed',
-          verdict: 'Compared from document text',
+          doc1Value: tech1.length ? tech1.join(', ') : 'Not explicitly listed',
+          doc2Value: tech2.length ? tech2.join(', ') : 'Not explicitly listed',
+          verdict: 'Extracted from document content',
+        },
+        {
+          criteria: 'Dominant Extracted Topics',
+          doc1Value: kws1.slice(0, 6).join(', ') || 'Insufficient text',
+          doc2Value: kws2.slice(0, 6).join(', ') || 'Insufficient text',
+          verdict: commonTerms.length > 0 ? `${commonTerms.length} overlapping keyword(s)` : 'Distinct topical focus',
         },
       ],
-      commonRequirements: [],
-      conflictingRequirements: [],
+      commonRequirements: commonTerms.slice(0, 8),
+      conflictingRequirements,
       missingInEach: {
-        doc1Lacks: [],
-        doc2Lacks: [],
+        doc1Lacks: [...tech2.filter((t) => !techSet1.has(t)), ...uniqueDoc2].slice(0, 6),
+        doc2Lacks: [...tech1.filter((t) => !techSet2.has(t)), ...uniqueDoc1].slice(0, 6),
       },
-      recommendation: `Select sections from "${doc1.filename}" or "${doc2.filename}" to inspect in further detail.`,
+      recommendation: `Review sections covering unique topics (${uniqueDoc1.slice(0, 3).join(', ') || 'none'} vs. ${uniqueDoc2.slice(0, 3).join(', ') || 'none'}) or ask a targeted question comparing a specific aspect.`,
     };
   }
 }
