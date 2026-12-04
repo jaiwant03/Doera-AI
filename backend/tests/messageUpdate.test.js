@@ -7,7 +7,6 @@ import Memory from '../src/models/Memory.js';
 import usageService from '../src/services/usageService.js';
 import conversationContextEngine from '../src/services/conversationContextEngine.js';
 import universalIntentService from '../src/services/universalIntentService.js';
-import llmService from '../src/services/llmService.js';
 
 describe('DOERA AI — Update User Prompt & Regenerate Answer', () => {
   afterEach(() => {
@@ -93,9 +92,6 @@ describe('DOERA AI — Update User Prompt & Regenerate Answer', () => {
       requiredAgents: [],
       isActionTask: false,
     });
-    jest.spyOn(llmService, 'generate').mockResolvedValue(
-      '### Tech Stack\nThe hackathon presentation outlines React, Node.js, MongoDB, and multi-agent orchestration.'
-    );
 
     const req = {
       params: { id: 'msg_2' },
@@ -103,7 +99,7 @@ describe('DOERA AI — Update User Prompt & Regenerate Answer', () => {
       headers: {},
       body: {
         conversationId: 'conv_edit_1',
-        message: 'Also list the tech stack from this presentation.',
+        message: 'Calculate 25 * 4 for this budget check.',
       },
     };
     const res = {
@@ -131,8 +127,8 @@ describe('DOERA AI — Update User Prompt & Regenerate Answer', () => {
     expect(deletedTaskSpy).toHaveBeenCalled();
     expect(mockConv.uploadedFiles).toHaveLength(1);
     expect(res.payload.editedMessageId).toBe('msg_2');
-    expect(res.payload.userMessage.content).toBe('Also list the tech stack from this presentation.');
-    expect(res.payload.aiMessage.content).toContain('Tech Stack');
+    expect(res.payload.userMessage.content).toBe('Calculate 25 * 4 for this budget check.');
+    expect(res.payload.aiMessage.content).toContain('100');
   });
 
   it('updates conversation title & resets prior state when editing the very first prompt', async () => {
@@ -186,7 +182,6 @@ describe('DOERA AI — Update User Prompt & Regenerate Answer', () => {
       requiredAgents: [],
       isActionTask: false,
     });
-    jest.spyOn(llmService, 'generate').mockResolvedValue('Updated answer for revised question.');
 
     const req = {
       params: { id: 'msg_first' },
@@ -194,7 +189,7 @@ describe('DOERA AI — Update User Prompt & Regenerate Answer', () => {
       headers: {},
       body: {
         conversationId: 'conv_edit_2',
-        message: 'Updated prompt headline',
+        message: 'What can you do?',
       },
     };
     const res = {
@@ -213,9 +208,9 @@ describe('DOERA AI — Update User Prompt & Regenerate Answer', () => {
     await chatController.updateMessageAndRegenerate(req, res, jest.fn());
 
     expect(res.statusCode).toBe(200);
-    expect(mockConv.title).toBe('Updated prompt headline');
+    expect(mockConv.title).toBe('What can you do?');
     expect(mockConv.lastPlan).toBeNull();
-    expect(res.payload.aiMessage.content).toContain('Updated answer');
+    expect(res.payload.aiMessage.content).toContain('100% code-based deterministic');
   });
 
   it('returns 404 safely when trying to edit a non-existent or unauthorized message', async () => {
