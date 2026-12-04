@@ -27,7 +27,7 @@ export function evaluateSafeArithmetic(expr = '') {
     return Number.isFinite(val) ? Number(val.toFixed(6)) : null;
   }
 
-  const mathMatch = cleaned.match(/(-?\d+(?:\.\d+)?(?:\s*[+\-*/^%()]\s*-?\d+(?:\.\d+)?)+)/);
+  const mathMatch = cleaned.match(/([(\s]*-?\d+(?:\.\d+)?(?:[\s)]*[+\-*/^%][\s(]*-?\d+(?:\.\d+)?)+[\s)]*)/);
   if (!mathMatch) return null;
 
   const tokens = mathMatch[1].match(/\d+(?:\.\d+)?|[+\-*/^()]/g);
