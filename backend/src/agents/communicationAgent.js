@@ -1,6 +1,6 @@
 import emailAdapter from '../integrations/emailAdapter.js';
 import whatsappAdapter from '../integrations/whatsappAdapter.js';
-import llmService from '../services/llmService.js';
+import { extractRecipientInfo, extractDates, extractConstraints, lintEmailDraft } from '../services/nlp/index.js';
 import { logger } from '../utils/logger.js';
 
 class CommunicationAgent {
@@ -8,65 +8,99 @@ class CommunicationAgent {
     this.name = 'Communication';
   }
 
+  _applyToneAndRevision(baseDraft, userRequest = '', toneHint = 'professional') {
+    const lower = String(userRequest || '').toLowerCase();
+    const tone = /\b(friendly|warm|casual)\b/i.test(lower)
+      ? 'friendly'
+      : /\b(formal|official|executive|dean|principal|hod|respect)\b/i.test(lower)
+        ? 'formal'
+        : toneHint;
+
+    let body = String(baseDraft || '').trim();
+    if (tone === 'formal') {
+      body = body.replace(/^Hi\s+([^,\n]+),/im, 'Dear $1,').replace(/^Hello\s+([^,\n]+),/im, 'Respected $1,');
+      body = body.replace(/\bThanks,\s*$/im, 'Sincerely,').replace(/\bCheers,\s*$/im, 'Yours sincerely,');
+    } else if (tone === 'friendly') {
+      body = body.replace(/^Respected\s+([^,\n]+),/im, 'Hi $1,').replace(/^Yours sincerely,/im, 'Warm regards,');
+    }
+
+    if (/\b(shorter|concise|brief|trim)\b/i.test(lower)) {
+      const paras = body.split(/\n{2,}/);
+      if (paras.length > 3) {
+        body = [paras[0], paras[1], paras[paras.length - 1]].join('\n\n');
+      }
+    }
+
+    const dates = extractDates(userRequest);
+    if (dates.length > 0 && /\[(?:Proposed\s+)?(?:Event\s+)?Dates?\]/i.test(body)) {
+      body = body.replace(/\[(?:Proposed\s+)?(?:Event\s+)?Dates?\]/gi, dates[0].iso);
+    }
+    return { body, tone };
+  }
+
   /**
-   * Draft communication requiring human authorization before dispatch
+   * Draft communication requiring human authorization before dispatch (100% deterministic NLP + rule linter)
    */
   async prepareOutreach(taskContext, primaryContact) {
     const startedAt = new Date();
     const recipientName = primaryContact?.businessName || 'Recipient';
-    logger.info(`[Communication Agent] Drafting communication for: ${recipientName}`);
+    logger.info(`[Communication Agent] Deterministically drafting communication for: ${recipientName}`);
 
+    const userRequest = String(taskContext.userRequest || '').trim();
     const prevDraft = taskContext?.lastDraft || null;
-    const historySnippet = taskContext?.historyContext || '';
+    const recipientInfo = extractRecipientInfo(userRequest);
+    const extracted = extractConstraints(userRequest, { intentCategory: 'COMMUNICATION' });
 
-    const systemPrompt = `You are DOERA AI's Communication & Email Assistant.
-Draft or revise a professional email/message on behalf of the user.
-If revising an earlier draft, strictly incorporate the user's latest instructions (e.g. more professional tone, adding date, venue, requirements, agenda) while preserving context.
-Output JSON only:
-{
-  "subject": "Clear, professional subject line",
-  "emailHtml": "<p>Professional HTML message body...</p>",
-  "emailText": "Professional plain text message...",
-  "whatsappText": "Concise WhatsApp message text if relevant..."
-}`;
+    const recipientLabel =
+      recipientInfo.primaryEmail ||
+      primaryContact?.email ||
+      primaryContact?.phone ||
+      primaryContact?.businessName ||
+      recipientInfo.recipientName ||
+      prevDraft?.recipient ||
+      'Intended Recipient';
 
-    const userPrompt = primaryContact
-      ? `Client Request: "${taskContext.userRequest}"
-Provider: "${primaryContact.businessName}"
-Address: "${primaryContact.address || 'Local'}"`
-      : `User Email Request: "${taskContext.userRequest}"
-Prior Draft Context: ${prevDraft ? JSON.stringify(prevDraft) : 'None'}
-Conversation History: ${historySnippet ? historySnippet.slice(-1500) : 'None'}`;
+    const cleanTopic = userRequest
+      .replace(/^(?:please\s+)?(?:draft|write|compose|send|revise|make)\s+(?:an?\s+)?(?:email|mail|letter|message)?\s*(?:to|for|about|regarding)?\s*/i, '')
+      .trim() || 'Requested Correspondence';
 
-    let draft = {};
-    try {
-      draft = await llmService.generate({
-        systemPrompt,
-        userPrompt,
-        jsonMode: true,
-        temperature: 0.2,
-      });
-    } catch (err) {
-      logger.warn('[Communication Agent] LLM draft generation notice, using safe template:', err.message);
+    const subject =
+      recipientInfo.subject ||
+      (primaryContact
+        ? `Inquiry regarding service appointment - ${primaryContact.businessName}`
+        : prevDraft?.subject || `Regarding: ${cleanTopic.slice(0, 65)}`);
+
+    let emailText = '';
+    if (prevDraft?.emailText && /\b(shorter|concise|brief|formal|friendly|warm|revise|update|change|tone|polite)\b/i.test(userRequest)) {
+      const revised = this._applyToneAndRevision(prevDraft.emailText, userRequest, recipientInfo.tone);
+      emailText = revised.body;
+    } else if (primaryContact) {
+      emailText = `Dear ${primaryContact.businessName},\n\nWe are reaching out on behalf of our client regarding: ${userRequest}. Kindly share your earliest available appointment slot${extracted.dates[0] ? ` (preferred date: ${extracted.dates[0].iso})` : ''} and applicable service fee details.\n\nThank you,\n[Your Name]`;
+    } else {
+      const salutation = recipientInfo.tone === 'formal' ? 'Respected Sir/Madam,' : `Dear ${recipientInfo.recipientName || '[Recipient Name]'},`;
+      const signoff = recipientInfo.tone === 'friendly' ? 'Warm regards,' : 'Yours sincerely,';
+      const coreDraft = `${salutation}\n\nI am writing regarding ${cleanTopic}${extracted.dates[0] ? ` scheduled for ${extracted.dates[0].iso}` : ''}.\n\nKey Details:\n- Objective: ${cleanTopic}\n- Timeline / Date: ${extracted.dates[0]?.iso || '[Proposed Date]'}\n- Additional Notes: [Add specific context or attachments if needed]\n\nPlease let me know your confirmation or if any further details are required.\n\nThank you for your time and consideration.\n\n${signoff}\n[Your Full Name]\n[Contact Details]`;
+      emailText = this._applyToneAndRevision(coreDraft, userRequest, recipientInfo.tone).body;
     }
 
-    const recipientLabel = primaryContact?.email || primaryContact?.phone || primaryContact?.businessName || prevDraft?.recipient || 'Intended Recipient';
-    const subject = draft.subject || (primaryContact ? `Inquiry regarding service appointment - ${primaryContact.businessName}` : (prevDraft?.subject || `Regarding: ${taskContext.userRequest.slice(0, 50)}`));
-    const emailText =
-      draft.emailText ||
-      (primaryContact
-        ? `Dear ${primaryContact.businessName},\n\nWe are reaching out on behalf of our client regarding: ${taskContext.userRequest}. Kindly provide your earliest available appointment slot and fee details.\n\nThank you,\nDOERA AI Client Services`
-        : `Subject: ${subject}\n\nDear Sir/Madam,\n\nI am writing to formally request permission regarding: ${taskContext.userRequest}.\n\nThank you for your consideration.\n\nSincerely,\nDOERA AI User`);
-    const whatsappText =
-      draft.whatsappText ||
-      `Hello, regarding: ${taskContext.userRequest}. Please let us know your earliest availability. Thank you!`;
+    const whatsappText = primaryContact
+      ? `Hello ${primaryContact.businessName}, regarding: ${cleanTopic}. Please let us know your earliest availability. Thank you!`
+      : `Hello, regarding ${cleanTopic}. Let me know if we can coordinate details.`;
+
+    const lintReport = lintEmailDraft({
+      subject,
+      body: emailText,
+      recipients: recipientInfo.emails.length > 0 ? recipientInfo.emails : (primaryContact?.email ? [primaryContact.email] : []),
+    });
 
     const draftObj = {
       subject,
-      emailHtml: draft.emailHtml || `<p>${emailText.replace(/\n/g, '<br/>')}</p>`,
+      emailHtml: `<p>${emailText.replace(/\n/g, '<br/>')}</p>`,
       emailText,
       whatsappText,
       recipient: recipientLabel,
+      tone: recipientInfo.tone,
+      lintReport,
     };
 
     return {
@@ -75,12 +109,13 @@ Conversation History: ${historySnippet ? historySnippet.slice(-1500) : 'None'}`;
       status: 'drafted',
       actionType: 'SEND_OUTREACH',
       recipient: recipientLabel,
-      recipientName: primaryContact?.businessName || 'Recipient',
+      recipientName: primaryContact?.businessName || recipientInfo.recipientName || 'Recipient',
       subject,
       emailHtml: draftObj.emailHtml,
       emailText,
       whatsappText,
       draft: draftObj,
+      lintReport,
       message: emailText, // Summary for approval UI preview
       channel: primaryContact?.email ? 'Email' : (primaryContact?.phone ? 'WhatsApp / SMS' : 'Email (Personal OAuth)'),
       requiresApproval: true,
@@ -170,57 +205,61 @@ Conversation History: ${historySnippet ? historySnippet.slice(-1500) : 'None'}`;
     logger.info(`[Communication Agent] Generating ${isStandaloneEmail ? 'standalone email draft' : 'mission communication suite'} for: "${userRequest}"`);
 
     if (isStandaloneEmail) {
-      let draftObj = null;
-      try {
-        const parsed = await llmService.generate({
-          systemPrompt: `You are DOERA AI's Professional Communication Agent.
-Draft the requested email/letter cleanly and accurately.
-Use clear bracketed placeholders like [HOD Name], [Department Name], [Proposed Date], [Time Window], [Venue / Seminar Hall], [Your Name] wherever specific user details were NOT provided.
-NEVER invent confirmed venues, dates, sender names, or claim the email has been sent.
-Output JSON ONLY:
-{
-  "drafts": [
-    {
-      "type": "PERMISSION_REQUEST_EMAIL",
-      "recipient": "[Target Recipient Title/Name]",
-      "subject": "Clear formal subject line",
-      "content": "Full plain-text email body with clean [Placeholders]",
-      "missingPlaceholders": ["HOD Name", "Department Name", "Event Dates", "Venue", "Sender Name"]
-    }
-  ]
-}`,
-          userPrompt: `Email Request: "${userRequest}"\nPrior Draft: ${taskContext.priorDraft ? JSON.stringify(taskContext.priorDraft) : 'None'}`,
-          jsonMode: true,
-          temperature: 0.2,
-        });
-        if (parsed && Array.isArray(parsed.drafts) && parsed.drafts.length > 0 && !parsed.error) {
-          draftObj = parsed.drafts[0];
-        }
-      } catch (err) {
-        logger.warn('[Communication Agent] Standalone email LLM notice, using clean template:', err.message);
-      }
+      const recipientInfo = extractRecipientInfo(userRequest);
+      const dates = extractDates(userRequest);
+      const prior = taskContext.priorDraft || taskContext.lastDraft || null;
 
-      if (!draftObj) {
-        const isHod = /\bhod\b|head of (the )?department/i.test(userRequest);
-        const isWorkshop = /workshop|seminar|training/i.test(userRequest);
-        const subjectTopic = isWorkshop ? 'Technical Workshop' : 'Academic Event';
-        const recipient = isHod ? 'Head of Department ([Department Name])' : '[Recipient Name / Title]';
+      const isHod = /\bhod\b|head of (the )?department/i.test(userRequest);
+      const isWorkshop = /workshop|seminar|training|hackathon/i.test(userRequest);
+      const isApology = /apology|apologize|sorry|delay|reschedule/i.test(userRequest);
+
+      let draftObj;
+      if (prior && /\b(shorter|concise|brief|formal|friendly|warm|revise|tone|update|change|polish)\b/i.test(userRequest)) {
+        const revised = this._applyToneAndRevision(prior.content || prior.emailText || '', userRequest, recipientInfo.tone);
+        draftObj = {
+          type: prior.type || 'REVISED_EMAIL_DRAFT',
+          recipient: recipientInfo.primaryEmail || prior.recipient || '[Recipient Name / Title]',
+          subject: recipientInfo.subject || prior.subject || 'Updated Correspondence',
+          content: revised.body,
+          tone: revised.tone,
+        };
+      } else if (isApology) {
+        draftObj = {
+          type: 'APOLOGY_OR_RESCHEDULE_EMAIL',
+          recipient: recipientInfo.primaryEmail || recipientInfo.recipientName || '[Recipient Name / Title]',
+          subject: recipientInfo.subject || `Update & Sincere Apology Regarding [Meeting / Commitment]`,
+          content: `Dear ${recipientInfo.recipientName || '[Recipient Name]'},\n\nI sincerely apologize for any inconvenience caused regarding ${userRequest.replace(/^(?:draft|write|compose)\s+(?:an?\s+)?/i, '')}.\n\nI remain committed to resolving this promptly${dates[0] ? ` and propose ${dates[0].iso} as an updated timeline` : ' at your earliest convenience'}. Please let me know what works best for you.\n\nThank you very much for your patience and understanding.\n\nSincerely,\n[Your Full Name]\n[Contact Details]`,
+          tone: 'diplomatic-concise',
+        };
+      } else {
+        const subjectTopic = isWorkshop ? 'Technical Workshop' : 'Requested Initiative / Permission';
+        const recipient =
+          recipientInfo.primaryEmail ||
+          (isHod ? 'Head of Department ([Department Name])' : recipientInfo.recipientName || '[Recipient Name / Title]');
+        const baseContent = `Respected ${isHod ? 'Sir/Madam' : (recipientInfo.recipientName || '[Recipient Name]')},\n\nI am writing to respectfully request permission regarding: ${userRequest}${isWorkshop ? ' under the [Department Name]' : ''}.\n\nEvent / Request Summary:\n- Topic & Objective: ${recipientInfo.subject || (isWorkshop ? '[Workshop / Event Title]' : '[Concise Summary]')}\n- Proposed Date & Window: ${dates[0]?.iso || '[Proposed Date]'} ([Start Time] – [End Time])\n- Proposed Venue & Requirements: [Seminar Hall / Lab Name or Online Link]\n- Target Participants / Audience: [Target Group / Count]\n\nAll institutional schedules and guidelines will be strictly followed. I would be grateful for your approval to proceed.\n\nThank you for your time and support.\n\nYours sincerely,\n[Your Full Name]\n[Roll Number / Designation]\n[Contact Number / Email]`;
+        const toned = this._applyToneAndRevision(baseContent, userRequest, recipientInfo.tone);
         draftObj = {
           type: 'PERMISSION_REQUEST_EMAIL',
           recipient,
-          subject: `Request for Permission to Conduct ${subjectTopic} — [Proposed Date]`,
-          content: `Respected ${isHod ? 'Sir/Madam' : '[Recipient Name]'},\n\nI am writing to respectfully request permission to organize and conduct a ${subjectTopic.toLowerCase()} titled "[Workshop / Event Title]" under the [Department Name] on [Proposed Date] from [Start Time] to [End Time].\n\nEvent Summary:\n- Topic & Objective: [Brief 1–2 line objective & target skills]\n- Target Participants: [Target Class / Number of Participants]\n- Proposed Venue & Requirements: [Seminar Hall / Lab Name], projector, audio system, and internet access\n- Budget / Resource Note: [Expected Budget or Zero-Cost Institutional Support]\n\nAll academic schedules and laboratory guidelines will be strictly followed during the session. I would be grateful for your approval to proceed with student registrations and logistical arrangements.\n\nThank you for your time and support.\n\nYours sincerely,\n[Your Full Name]\n[Roll Number / Designation]\n[Contact Number / Email]`,
-          missingPlaceholders: ['HOD / Recipient Name', 'Department Name', 'Workshop Title', 'Proposed Date & Time', 'Venue / Lab Name', 'Sender Name & Contact'],
+          subject: recipientInfo.subject || `Request for Permission: ${subjectTopic} — ${dates[0]?.iso || '[Proposed Date]'}`,
+          content: toned.body,
+          tone: toned.tone,
         };
       }
 
-      const missingPlaceholders = Array.isArray(draftObj.missingPlaceholders)
-        ? draftObj.missingPlaceholders
-        : Array.from(new Set((String(draftObj.content || '').match(/\[[^\]]+\]/g) || []).map((p) => p.slice(1, -1))));
+      const missingPlaceholders = Array.from(
+        new Set((String(draftObj.content || '').match(/\[[^\]]+\]/g) || []).map((p) => p.slice(1, -1)))
+      );
+      const lintReport = lintEmailDraft({
+        subject: draftObj.subject,
+        body: draftObj.content,
+        recipients: recipientInfo.emails,
+      });
 
       const finalized = {
         ...draftObj,
         missingPlaceholders,
+        lintReport,
         dispatched: false,
         deliveryStatus: 'DRAFT_ONLY',
       };
@@ -232,7 +271,8 @@ Output JSON ONLY:
         dispatched: false,
         deliveryStatus: 'DRAFT_ONLY',
         missingPlaceholders,
-        output: { drafts: [finalized], dispatched: false, deliveryStatus: 'DRAFT_ONLY' },
+        lintReport,
+        output: { drafts: [finalized], dispatched: false, deliveryStatus: 'DRAFT_ONLY', lintReport },
         drafts: [finalized],
         startedAt,
         completedAt,
@@ -244,57 +284,6 @@ Output JSON ONLY:
 
     const scale = planning?.scale || { participants: 100, duration: '2 Days' };
     const totalBudget = budget?.totalBudget ? `₹${budget.totalBudget.toLocaleString()}` : '₹50,000';
-
-    const systemPrompt = `You are DOERA AI's Specialized Communication Agent.
-Create 3 complete, ready-to-review communication drafts for the user's event mission:
-1. Institutional Approval Letter (To Dean / Principal / HOD requesting venue, Wi-Fi, and overnight lab supervision).
-2. Corporate Sponsorship & Mentor Invitation Pitch (Inviting tech companies for mentorship, API credits, or prizes).
-3. Participant Announcement & Onboarding Email (Sent to registered participants with schedule, rules, and prep guidelines).
-
-Use explicit bracketed placeholders like [College Name], [Event Dates], [Auditorium Name], [Coordinator Name] where facts are unconfirmed. Never claim any message has been sent.
-
-Incorporate event parameters:
-- Scale: ${scale.participants || 100} participants, ${scale.duration || '2 Days'}
-- Budget Ceiling: ${totalBudget}
-
-Output JSON ONLY:
-{
-  "drafts": [
-    {
-      "type": "INSTITUTIONAL_APPROVAL",
-      "recipient": "Principal / Dean / HOD ([Institution Name])",
-      "subject": "Formal Request: Permission to Host Two-Day Campus Hackathon (${scale.participants || 100} Participants)",
-      "content": "Formal letter body with [Placeholders]..."
-    },
-    {
-      "type": "SPONSOR_OUTREACH",
-      "recipient": "Prospective Technology Sponsors & Mentors",
-      "subject": "Partnership Opportunity: College Hackathon Innovation Challenge",
-      "content": "Compelling partnership proposal with [Placeholders]..."
-    },
-    {
-      "type": "PARTICIPANT_ANNOUNCEMENT",
-      "recipient": "Registered Hackathon Participants",
-      "subject": "Welcome to the 2-Day College Hackathon — Essential Schedule & Guidelines",
-      "content": "Onboarding guide with [Placeholders]..."
-    }
-  ]
-}`;
-
-    let commData = null;
-    try {
-      const parsed = await llmService.generate({
-        systemPrompt,
-        userPrompt: `Mission: "${userRequest}"\nPlanning Data: ${JSON.stringify(planning?.schedule ? { schedule: planning.schedule.slice(0, 2) } : {})}\nBudget: ${totalBudget}`,
-        jsonMode: true,
-        temperature: 0.2,
-      });
-      if (parsed && Array.isArray(parsed.drafts) && parsed.drafts.length > 0 && !parsed.error) {
-        commData = parsed;
-      }
-    } catch (err) {
-      logger.warn('[Communication Agent] LLM generation notice, using deterministic templates:', err.message);
-    }
 
     const defaultDrafts = [
       {
@@ -317,18 +306,7 @@ Output JSON ONLY:
       },
     ];
 
-    if (!commData || !Array.isArray(commData.drafts) || commData.drafts.length === 0) {
-      commData = { drafts: defaultDrafts };
-    } else {
-      const existingTypes = new Set(commData.drafts.map((d) => d.type));
-      for (const def of defaultDrafts) {
-        if (!existingTypes.has(def.type)) {
-          commData.drafts.push(def);
-        }
-      }
-    }
-
-    const annotatedDrafts = commData.drafts.map((d) => ({
+    const annotatedDrafts = defaultDrafts.map((d) => ({
       ...d,
       dispatched: false,
       deliveryStatus: 'DRAFT_ONLY',
