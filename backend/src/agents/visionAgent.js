@@ -838,7 +838,7 @@ ${strictGrounding}`;
       }
 
       case 'OBJECT_IDENTIFICATION': {
-        formattedAnswer = `### Measured Visual Telemetry (${processed.filename})\n\n` +
+        formattedAnswer = `### Visible Elements & Measured Visual Telemetry (${processed.filename})\n\n` +
           (ocrLines.length > 0
             ? `- **Readable Text Labels**: ${ocrLines.slice(0, 6).join(', ')}\n`
             : `- **Text Layer**: No embedded text detected.\n`) +

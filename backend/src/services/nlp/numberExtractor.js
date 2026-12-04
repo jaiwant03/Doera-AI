@@ -60,8 +60,10 @@ export function extractBudget(text = '') {
     break;
   }
 
-  // Also check explicit negative budget phrasing like "-500 budget" or "budget of -1000"
-  const negativeMatch = src.match(/(?:budget|₹|rs\.?|inr|\$)\s*(?:of|is)?\s*(-\s*[\d,]+)/i);
+  // Also check explicit negative budget phrasing like "-500 budget", "budget of -1000", or "₹-500"
+  const negativeMatch =
+    src.match(/(?:budget|₹|rs\.?|inr|\$)\s*(?:of|is|:)?\s*(-\s*[\d,]+(?:\.\d+)?)/i) ||
+    src.match(/(-\s*[\d,]+(?:\.\d+)?)\s*(?:₹|rs\.?|inr|usd|\$)?\s*budget\b/i);
   if (negativeMatch) {
     return {
       amount: -Math.abs(Number(negativeMatch[1].replace(/[,\s-]/g, ''))),

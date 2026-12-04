@@ -10,9 +10,9 @@ class CommunicationAgent {
 
   _applyToneAndRevision(baseDraft, userRequest = '', toneHint = 'professional') {
     const lower = String(userRequest || '').toLowerCase();
-    const tone = /\b(friendly|warm|casual)\b/i.test(lower)
+    const tone = /\b(friendly|friendlier|warm|warmer|casual|informal)\b/i.test(lower)
       ? 'friendly'
-      : /\b(formal|official|executive|dean|principal|hod|respect)\b/i.test(lower)
+      : /\b(formal|more formal|official|executive|dean|principal|hod|respect)\b/i.test(lower)
         ? 'formal'
         : toneHint;
 
@@ -71,16 +71,20 @@ class CommunicationAgent {
         : prevDraft?.subject || `Regarding: ${cleanTopic.slice(0, 65)}`);
 
     let emailText = '';
-    if (prevDraft?.emailText && /\b(shorter|concise|brief|formal|friendly|warm|revise|update|change|tone|polite)\b/i.test(userRequest)) {
+    let finalTone = recipientInfo.tone;
+    if (prevDraft?.emailText && /\b(shorter|concise|brief|formal|friendly|friendlier|warm|warmer|revise|update|change|tone|polite)\b/i.test(userRequest)) {
       const revised = this._applyToneAndRevision(prevDraft.emailText, userRequest, recipientInfo.tone);
       emailText = revised.body;
+      finalTone = revised.tone;
     } else if (primaryContact) {
       emailText = `Dear ${primaryContact.businessName},\n\nWe are reaching out on behalf of our client regarding: ${userRequest}. Kindly share your earliest available appointment slot${extracted.dates[0] ? ` (preferred date: ${extracted.dates[0].iso})` : ''} and applicable service fee details.\n\nThank you,\n[Your Name]`;
     } else {
       const salutation = recipientInfo.tone === 'formal' ? 'Respected Sir/Madam,' : `Dear ${recipientInfo.recipientName || '[Recipient Name]'},`;
       const signoff = recipientInfo.tone === 'friendly' ? 'Warm regards,' : 'Yours sincerely,';
       const coreDraft = `${salutation}\n\nI am writing regarding ${cleanTopic}${extracted.dates[0] ? ` scheduled for ${extracted.dates[0].iso}` : ''}.\n\nKey Details:\n- Objective: ${cleanTopic}\n- Timeline / Date: ${extracted.dates[0]?.iso || '[Proposed Date]'}\n- Additional Notes: [Add specific context or attachments if needed]\n\nPlease let me know your confirmation or if any further details are required.\n\nThank you for your time and consideration.\n\n${signoff}\n[Your Full Name]\n[Contact Details]`;
-      emailText = this._applyToneAndRevision(coreDraft, userRequest, recipientInfo.tone).body;
+      const toned = this._applyToneAndRevision(coreDraft, userRequest, recipientInfo.tone);
+      emailText = toned.body;
+      finalTone = toned.tone;
     }
 
     const whatsappText = primaryContact
@@ -99,7 +103,7 @@ class CommunicationAgent {
       emailText,
       whatsappText,
       recipient: recipientLabel,
-      tone: recipientInfo.tone,
+      tone: finalTone,
       lintReport,
     };
 

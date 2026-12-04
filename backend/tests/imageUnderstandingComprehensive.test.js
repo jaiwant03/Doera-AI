@@ -142,7 +142,7 @@ describe('DOERA AI — Image Understanding Section 11 Comprehensive Suite (Tests
     expect(result.images[0].visionProvider).toBe('DOERA-Deterministic-CV');
     expect(result.intentType).toBe('GENERAL_IMAGE_DESCRIPTION');
     expect(result.formattedAnswer).toContain('HUSSH');
-    expect(result.formattedAnswer).toContain('Get Early Access');
+    expect(result.formattedAnswer).toContain('Private Data Vault');
     expect(result.formattedAnswer).not.toMatch(/footer|TRY IT NOW|BOOK A DEMO|LOG IN|Interactive Reticle/i);
 
     // Verify spatial pixel telemetry genuinely saw Dark Theme + Gold/Yellow (NOT monochrome black & NO fake footer!)

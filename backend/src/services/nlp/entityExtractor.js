@@ -65,9 +65,9 @@ export function extractRecipientInfo(text = '') {
 
   const lower = src.toLowerCase();
   let tone = 'professional';
-  if (/\b(?:formal|official|academic|executive|dean|principal|hod)\b/.test(lower)) {
+  if (/\b(?:formal|more formal|official|academic|executive|dean|principal|hod)\b/.test(lower)) {
     tone = 'formal';
-  } else if (/\b(?:friendly|warm|casual|informal|hey|hi)\b/.test(lower)) {
+  } else if (/\b(?:friendly|friendlier|warm|warmer|casual|informal|hey|hi)\b/.test(lower)) {
     tone = 'friendly';
   } else if (/\b(?:urgent|apology|sorry|apologize|reschedule|delay|immediately)\b/.test(lower)) {
     tone = 'diplomatic-concise';
