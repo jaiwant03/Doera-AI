@@ -257,13 +257,15 @@ class PlanningAgent {
     logger.info(`[Planning Agent] Formulating ${missionType} plan for: "${userRequest}"`);
 
     const isRoadmap = missionType === MISSION_TYPES.PROJECT_ROADMAP || missionType === MISSION_TYPES.BUSINESS_STRATEGY;
+    const isPersonalSchedule = missionType === MISSION_TYPES.PERSONAL_SCHEDULE;
     const sharedContext = taskContext.sharedContext || buildSharedPlanningContext({ userRequest, constraints, missionType });
     const participantCount = constraints.participantCount || priorPlan?.scale?.participants || sharedContext.resolved.participants || null;
-    const requestedDays = constraints.requestedDays || (isRoadmap ? null : (priorPlan?.scale?.days || sharedContext.resolved.days));
+    const requestedDays = isPersonalSchedule
+      ? 1
+      : constraints.requestedDays || (isRoadmap ? null : (priorPlan?.scale?.days || sharedContext.resolved.days));
     const requestedMonths = constraints.requestedMonths || (isRoadmap ? 6 : null);
 
     let generatedPlan = null;
-    const isPersonalSchedule = missionType === MISSION_TYPES.PERSONAL_SCHEDULE;
     const constraintCheck = extractConstraints(userRequest, { intentCategory: 'MISSION_PLANNING' });
 
     // 1. Follow-up budget-driven schedule adjustment OR Deterministic schedule/plan generation
@@ -628,7 +630,13 @@ Output JSON ONLY:
             { time: '09:30 AM - 10:30 AM', activity: `Opening Keynote & ${domain.charAt(0).toUpperCase() + domain.slice(1)} Objectives Briefing`, owner: 'Program Chair' },
             { time: '10:30 AM - 12:30 PM', activity: `Day 1 Morning Track: ${theme}`, owner: 'Lead Facilitators' },
             { time: '12:30 PM - 01:30 PM', activity: 'Lunch & Networking Break', owner: 'Hospitality Team' },
-            { time: '01:30 PM - 04:00 PM', activity: `Day 1 Afternoon Workshop / Session Block (${domain})`, owner: 'Session Leads' },
+            {
+              time: '01:30 PM - 04:00 PM',
+              activity: domain === 'workshop'
+                ? 'Hands-On Lab Exercise & Applied Practice Block'
+                : `Day 1 Afternoon Workshop / Session Block (${domain})`,
+              owner: 'Session Leads',
+            },
             { time: '04:00 PM - 05:00 PM', activity: dCount === 1 ? 'Closing Summary, Certificates & Venue Handover' : 'Day 1 Recap, Feedback & Next-Day Prep', owner: 'Organizing Committee' },
           ],
         };
