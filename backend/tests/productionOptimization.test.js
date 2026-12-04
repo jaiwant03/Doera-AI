@@ -128,7 +128,9 @@ describe('Production Optimization & Reliability Architecture (15 Pillars)', () =
     const keyB = buildPromptCacheKey({ model: 'qwen', systemPrompt: 's', userPrompt: 'u', jsonMode: true });
     expect(keyA).toBe(keyB);
     recordCachedCompletionHit(250);
-    expect(getTokenOptimizationStats().cachedCompletionHits).toBeGreaterThanOrEqual(1);
+    const stats = getTokenOptimizationStats();
+    expect(stats.cachedCompletionsServed).toBeGreaterThanOrEqual(1);
+    expect(stats.estimatedTokensSaved).toBeGreaterThanOrEqual(250);
   });
 
   test('4. Model Routing: Task-aware tiering, cooldown avoidance & healthy provider selection', () => {
@@ -388,6 +390,7 @@ describe('Production Optimization & Reliability Architecture (15 Pillars)', () =
     expect(promText).toContain('# TYPE doera_http_requests_total counter');
     expect(promText).toContain('doera_http_requests_total 2');
     expect(promText).toContain('doera_http_request_duration_ms{quantile="0.95"}');
+    expect(promText).toContain('doera_tokens_saved_total ');
   });
 
   test('11. Docker Containerization & Compose Architecture Verification (External n8n Preserved)', () => {
