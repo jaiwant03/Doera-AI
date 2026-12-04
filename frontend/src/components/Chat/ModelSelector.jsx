@@ -5,36 +5,20 @@ import './ModelSelector.css';
 
 const DEFAULT_MODELS = [
   {
-    id: 'llama-3.3-70b-versatile',
-    name: 'LLaMA 3.3 70B',
-    provider: 'Groq',
-    description: 'Flagship reasoning & autonomous orchestration',
-    speed: 'Ultra-Fast',
+    id: 'doera-deterministic-v1',
+    name: 'DOERA Rule Engine',
+    provider: 'DOERA Native',
+    description: '100% deterministic NLP, CV/OCR & algorithmic execution',
+    speed: 'Instant',
     badge: 'DEFAULT',
   },
   {
-    id: 'llama-3.1-8b-instant',
-    name: 'LLaMA 3.1 8B',
-    provider: 'Groq',
-    description: 'Instant response for rapid queries',
-    speed: 'Blazing',
+    id: 'doera-native-core',
+    name: 'DOERA Compact Rules',
+    provider: 'DOERA Native',
+    description: 'Fast rule-based routing, math & parsing workflows',
+    speed: 'Sub-ms',
     badge: 'FAST',
-  },
-  {
-    id: 'gpt-4o-mini',
-    name: 'GPT-4o Mini',
-    provider: 'OpenAI',
-    description: 'Efficient coding & lightweight execution',
-    speed: 'Fast',
-    badge: 'CODING',
-  },
-  {
-    id: 'gpt-4o',
-    name: 'GPT-4o',
-    provider: 'OpenAI',
-    description: 'Advanced multimodal intelligence',
-    speed: 'High-Power',
-    badge: 'PRO',
   },
 ];
 

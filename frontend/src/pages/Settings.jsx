@@ -38,7 +38,7 @@ const Settings = () => {
     whatsapp: { configured: false, phoneNumberId: '' },
     googlePlaces: { configured: false },
     n8n: { connected: true, webhookUrl: 'http://localhost:5678/webhook' },
-    llm: { provider: 'groq', model: 'llama-3.3-70b-versatile' }
+    llm: { provider: 'doera-native', model: 'doera-deterministic-v1' }
   });
 
   const [aiPreferences, setAiPreferences] = useState({
@@ -405,7 +405,7 @@ const Settings = () => {
               </div>
             </div>
 
-            {/* LLM Model Provider */}
+            {/* Intelligence Engine */}
             <div className="doera-integration-row">
               <div className="doera-integration-left">
                 <div className="doera-integration-icon-box llm">
@@ -413,17 +413,17 @@ const Settings = () => {
                 </div>
                 <div className="doera-integration-info">
                   <div className="doera-integration-title-line">
-                    <h3 className="doera-integration-name">LLM Provider</h3>
-                    <span className="doera-badge-status active">Groq Cloud (LLaMA 3.3)</span>
+                    <h3 className="doera-integration-name">Intelligence Engine</h3>
+                    <span className="doera-badge-status active">DOERA Deterministic Core</span>
                   </div>
                   <p className="doera-integration-desc">
-                    Cloud orchestration powered by Groq LLaMA 3.3 with intelligent fallback planner.
+                    100% code-based NLP, classical CV/OCR, statistical math, and rule orchestration without AI APIs.
                   </p>
                 </div>
               </div>
               <div className="doera-integration-right">
                 <div className="doera-pill-model-spec">
-                  <span>groq / llama-3.3-70b</span>
+                  <span>doera-native / deterministic-v1</span>
                 </div>
               </div>
             </div>
@@ -675,7 +675,7 @@ const Settings = () => {
                   </div>
                   <ul style={{ margin: '14px 0 0 0', padding: 0, listStyle: 'none', fontSize: 12, color: '#BBA9C0', display: 'flex', flexDirection: 'column', gap: 7 }}>
                     <li>✓ 300 Autonomous Requests / Day</li>
-                    <li>✓ Priority Groq LLaMA 3.3 Engine</li>
+                    <li>✓ Priority Deterministic Multi-Module Engine</li>
                     <li>✓ Fast-Lane Parallel Multi-Agent Routing</li>
                     <li>✓ Proactive Background Schedulers</li>
                   </ul>

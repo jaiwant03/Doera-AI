@@ -22,7 +22,7 @@ const CORE_FEATURES = [
   {
     id: 'multi-agent-planning',
     title: 'Multi-Agent Planning',
-    shortDesc: 'Orchestrates specialized AI agents to plan, execute, and verify complex goals.',
+    shortDesc: 'Orchestrates specialized deterministic engines to plan, execute, and verify complex goals.',
     icon: Users,
     accentColor: '#C084FC',
     badgeText: 'ORCHESTRATION',
@@ -61,8 +61,8 @@ const CORE_FEATURES = [
     shortDesc: 'Analyzes screenshots, UI designs, diagrams, and photos with pixel-level precision.',
     icon: ImageIcon,
     accentColor: '#F43F5E',
-    badgeText: 'VISION AI',
-    whatItDoes: 'Inspects raw image pixels using multimodal vision AI models to understand UI wireframes, flowcharts, technical schematics, handwritten notes, charts, and application screenshots.',
+    badgeText: 'COMPUTER VISION & OCR',
+    whatItDoes: 'Inspects raw image pixels deterministically using color clustering, Sobel/Laplacian sharpness & layout metrics, and local OCR to analyze UI screens, charts, diagrams, and documents.',
     howToUse: [
       'Attach image files (.png, .jpg, .jpeg, .webp) via the composer attachment button or drag-and-drop.',
       'Ask any question, design critique, code translation request, or transcription prompt.',

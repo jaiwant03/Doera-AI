@@ -17,7 +17,7 @@ export const ChatProvider = ({ children }) => {
   const [isLoading, setIsLoading] = useState(false);
   const [isSending, setIsSending] = useState(false);
   const [isStreaming, setIsStreaming] = useState(false);
-  const [selectedModel, setSelectedModel] = useState('llama-3.3-70b-versatile');
+  const [selectedModel, setSelectedModel] = useState('doera-deterministic-v1');
   const [connectionStatus, setConnectionStatus] = useState('disconnected');
   const abortControllerRef = useRef(null);
   const [subscription, setSubscription] = useState({

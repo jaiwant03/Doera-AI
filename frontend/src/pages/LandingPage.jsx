@@ -935,7 +935,7 @@ ws.onmessage = (event) => {
             <p className="plan-desc">For daily workflows and exploring DOERA AI capabilities.</p>
             <ul className="plan-features">
               <li><CheckCircle2 size={16} /> 20 daily requests (auto-resets daily)</li>
-              <li><CheckCircle2 size={16} /> Standard Groq & Gemini models</li>
+              <li><CheckCircle2 size={16} /> Deterministic code-based NLP & workflows</li>
               <li><CheckCircle2 size={16} /> Basic web research</li>
               <li><CheckCircle2 size={16} /> Single session memory</li>
             </ul>
