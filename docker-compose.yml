@@ -68,7 +68,7 @@ services:
     restart: unless-stopped
     init: true
     stop_grace_period: 15s
-    command: ["npm", "run", "start:worker"]
+    command: ["node", "--max-old-space-size=460", "src/worker.js"]
     env_file:
       - ./backend/.env
     environment:
