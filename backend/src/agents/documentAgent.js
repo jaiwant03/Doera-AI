@@ -140,6 +140,14 @@ class DocumentAgent {
           importantSections: deepAnalysis.importantSections || processed.sections || [],
           extractedData: deepAnalysis.extractedData || processed.structuredData || {},
           limitations: processed.limitations || [],
+          summary:
+            deepAnalysis.summary ||
+            deepAnalysis.proposalAnalysis?.executiveSummary ||
+            deepAnalysis.summarization?.mainSubject ||
+            deepAnalysis.specificAnswer?.directAnswer ||
+            deepAnalysis.architectureAnalysis?.summary ||
+            processed.summary ||
+            `Extracted ${processed.metadata?.wordCount || 0} words from ${file.name}.`,
           ...deepAnalysis,
           requestIntent: deepAnalysis.requestIntent || 'GENERAL_ANALYSIS',
         });
@@ -207,6 +215,14 @@ class DocumentAgent {
           importantSections: prevDoc.importantSections || [],
           extractedData: prevDoc.extractedData || {},
           limitations: prevDoc.limitations || [],
+          summary:
+            deepAnalysis.summary ||
+            deepAnalysis.proposalAnalysis?.executiveSummary ||
+            deepAnalysis.summarization?.mainSubject ||
+            deepAnalysis.specificAnswer?.directAnswer ||
+            deepAnalysis.architectureAnalysis?.summary ||
+            prevDoc.summary ||
+            `Evaluated ${prevDoc.filename}.`,
           ...deepAnalysis,
           requestIntent: deepAnalysis.requestIntent || 'GENERAL_ANALYSIS',
         });
