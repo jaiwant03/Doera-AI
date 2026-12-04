@@ -1,5 +1,6 @@
 import imageProcessor from '../services/imageProcessor.js';
 import fileStorageService from '../services/fileStorageService.js';
+import modelManager from '../services/modelManager.js';
 import { config } from '../config/env.js';
 import { logger } from '../utils/logger.js';
 import axios from 'axios';
@@ -92,6 +93,7 @@ class VisionAgent {
   constructor() {
     this.name = 'Vision';
     this._cachedGroqVisionModel = null;
+    this._cachedGroqVisionModels = null;
     this._groqModelCheckedAt = 0;
   }
 
@@ -416,6 +418,9 @@ class VisionAgent {
           limitations: Array.isArray(deepAnalysis.limitations) ? deepAnalysis.limitations : [],
           visionProvider: deepAnalysis.visionProvider || null,
           visionModel: deepAnalysis.visionModel || null,
+          visionProviderFailed: Boolean(deepAnalysis.visionProviderFailed),
+          providerErrors: Array.isArray(deepAnalysis.providerErrors) ? deepAnalysis.providerErrors : [],
+          providerFailureSummary: deepAnalysis.providerFailureSummary || '',
           dataUrl: processed.dataUrl,
           vlmDataUrl: processed.vlmDataUrl,
           vlmBase64: processed.vlmBase64,
@@ -438,12 +443,18 @@ class VisionAgent {
           identifiedIssues: [],
           recommendations: [],
           limitations: ['Image decoding failed before visual inspection.'],
+          visionProviderFailed: true,
+          providerErrors: [{ provider: 'imageProcessor', category: 'decode_error', reason: err.message }],
+          providerFailureSummary: err.message,
         });
       }
     }
 
     let comparison = null;
     let finalFormattedAnswer = '';
+    let overallVisionFailed = false;
+    let providerErrors = [];
+    let providerFailureSummary = '';
 
     if (
       analyzedImages.length > 1 &&
@@ -454,13 +465,27 @@ class VisionAgent {
         comparison.formattedAnswer || comparison.summary || '',
         userRequest
       );
+      overallVisionFailed = Boolean(comparison.visionProviderFailed);
+      providerErrors = Array.isArray(comparison.providerErrors) ? comparison.providerErrors : [];
+      providerFailureSummary = comparison.providerFailureSummary || '';
     } else if (analyzedImages.length > 0) {
-      finalFormattedAnswer = analyzedImages[0].formattedAnswer || analyzedImages[0].summary || '';
+      const primary = analyzedImages[0];
+      finalFormattedAnswer = primary.formattedAnswer || primary.summary || '';
+      overallVisionFailed = Boolean(primary.visionProviderFailed);
+      providerErrors = Array.isArray(primary.providerErrors) ? primary.providerErrors : [];
+      providerFailureSummary = primary.providerFailureSummary || '';
     }
+
+    const ocrSucceededForExtraction =
+      intentType === 'IMAGE_TEXT_EXTRACTION' &&
+      analyzedImages.some((img) => !img.error && (img.ocr?.wordsCount || 0) > 0);
 
     return {
       agentName: this.name,
-      status: 'completed',
+      status: overallVisionFailed && !ocrSucceededForExtraction ? 'failed' : 'completed',
+      visionProviderFailed: overallVisionFailed,
+      providerErrors,
+      providerFailureSummary,
       imageCount: analyzedImages.length,
       intentType,
       formattedAnswer: finalFormattedAnswer,
@@ -480,68 +505,177 @@ class VisionAgent {
   }
 
   /**
+   * Classifies multimodal provider errors cleanly so permanent failures (auth/quota/unsupported_model)
+   * fail over immediately while transient rate-limit errors may perform one bounded backoff wait.
+   */
+  _classifyProviderError(err, providerLabel = 'Provider') {
+    const status = err?.response?.status || null;
+    const rawCode = err?.response?.data?.error?.code || err?.code || '';
+    const code = String(rawCode || '').trim();
+    const rawMsg =
+      err?.response?.data?.error?.message ||
+      err?.message ||
+      'Unknown provider error';
+    const cleanMsg = String(rawMsg).replace(/(?:gsk_|sk-|AIza)[A-Za-z0-9_-]+/g, '[redacted]');
+    const lower = `${code} ${cleanMsg}`.toLowerCase();
+
+    if (
+      status === 401 ||
+      status === 403 ||
+      /invalid_api_key|incorrect api key|unauthorized|authentication|permission_denied/.test(lower)
+    ) {
+      return {
+        provider: providerLabel,
+        category: 'auth_error',
+        status,
+        code,
+        retryable: false,
+        retryAfterMs: 0,
+        reason: `${providerLabel} authentication failed (${status || 'auth'}): ${cleanMsg}`,
+      };
+    }
+
+    if (
+      /credit_balance_exhausted|insufficient_quota|exceeded your current quota|billing|quota exceeded|payment required/.test(
+        lower
+      )
+    ) {
+      return {
+        provider: providerLabel,
+        category: 'quota_error',
+        status,
+        code,
+        retryable: false,
+        retryAfterMs: 0,
+        reason: `${providerLabel} quota or billing limit exhausted (${status || 'quota'}): ${cleanMsg}`,
+      };
+    }
+
+    if (
+      status === 404 ||
+      /model_not_found|does not exist|not supported|unsupported|image_url|vision.*not.*support|must be.*text|input_modalities/.test(
+        lower
+      )
+    ) {
+      return {
+        provider: providerLabel,
+        category: 'unsupported_model',
+        status,
+        code,
+        retryable: false,
+        retryAfterMs: 0,
+        reason: `${providerLabel} model does not support image input (${status || 'unsupported'}): ${cleanMsg}`,
+      };
+    }
+
+    if (status === 429 || /rate_limit|too many requests|tokens per minute|requests per minute/.test(lower)) {
+      const retrySecHeader = Number(err?.response?.headers?.['retry-after'] || 0);
+      const matchSec = cleanMsg.match(/try again in\s+(\d+(?:\.\d+)?)s/i);
+      const parsedSec = matchSec ? Number(matchSec[1]) : retrySecHeader;
+      const retryAfterMs =
+        Number.isFinite(parsedSec) && parsedSec > 0
+          ? Math.min(4500, Math.max(400, Math.ceil(parsedSec * 1000) + 150))
+          : 1500;
+      return {
+        provider: providerLabel,
+        category: 'rate_limit',
+        status: status || 429,
+        code,
+        retryable: true,
+        retryAfterMs,
+        reason: `${providerLabel} rate limit reached (${status || 429}): ${cleanMsg}`,
+      };
+    }
+
+    if (
+      code === 'ECONNABORTED' ||
+      code === 'ETIMEDOUT' ||
+      /timeout|timed out|socket hang up|econnrefused/.test(lower)
+    ) {
+      return {
+        provider: providerLabel,
+        category: 'timeout',
+        status,
+        code,
+        retryable: false,
+        retryAfterMs: 0,
+        reason: `${providerLabel} request timed out or connection failed: ${cleanMsg}`,
+      };
+    }
+
+    return {
+      provider: providerLabel,
+      category: 'provider_error',
+      status,
+      code,
+      retryable: false,
+      retryAfterMs: 0,
+      reason: `${providerLabel} error (${status || code || 'err'}): ${cleanMsg}`,
+    };
+  }
+
+  /**
    * Sends the actual uploaded image pixels to genuine multimodal Vision models only.
-   * Priority:
-   *  1. Google Gemini Vision (gemini-2.5-flash / gemini-2.0-flash / gemini-1.5-flash)
-   *  2. OpenAI Vision (gpt-4o / gpt-4.1-mini / gpt-4o-mini)
-   *  3. Groq / Custom OpenAI-Compatible Vision model (when available on key)
-   *  4. Local Ollama Multimodal Vision (qwen2.5vl / llama3.2-vision / gemma3 / llava / moondream)
-   *  5. Honest strict-evidence fallback (never delegates unseen pixels to a text-only LLM!)
+   * Priority follows configured providers (Groq <-> OpenAI first; Gemini only if explicitly configured).
+   * Never sends image payloads to text-only models and never blames Gemini if Gemini is not configured.
    */
   async performVisualInference(processed, userRequest, intentType, historyContext = '') {
     const providerFailures = [];
+    const providerErrors = [];
 
-    // Tier 1: Google Gemini Vision
-    const geminiKeys = (config.geminiApiKeys && config.geminiApiKeys.length > 0)
-      ? config.geminiApiKeys
-      : (config.geminiApiKey ? [config.geminiApiKey] : []);
-    if (geminiKeys.length > 0) {
-      for (const apiKey of geminiKeys) {
-        try {
-          const geminiRes = await this.callGeminiVision(processed, userRequest, intentType, historyContext, apiKey);
-          if (geminiRes && geminiRes.formattedAnswer) {
-            return geminiRes;
-          }
-        } catch (err) {
-          providerFailures.push(`Gemini: ${err.message}`);
-          logger.warn(`[Vision Agent] Gemini Vision fallback: ${err.message}`);
-        }
+    const openaiKeys =
+      config.openaiApiKeys && config.openaiApiKeys.length > 0
+        ? config.openaiApiKeys
+        : config.openaiApiKey
+          ? [config.openaiApiKey]
+          : [];
+    const geminiKeys =
+      config.geminiApiKeys && config.geminiApiKeys.length > 0
+        ? config.geminiApiKeys
+        : config.geminiApiKey
+          ? [config.geminiApiKey]
+          : [];
+
+    let groqVisionDiscovery = { models: [], lookupError: null };
+    if (config.groqApiKey) {
+      groqVisionDiscovery = await this._resolveGroqVisionModels();
+      if (groqVisionDiscovery.lookupError) {
+        providerErrors.push(groqVisionDiscovery.lookupError);
+        providerFailures.push(groqVisionDiscovery.lookupError.reason);
+      } else if (groqVisionDiscovery.models.length === 0) {
+        const msg = 'Groq: configured account hosts text/audio models only (no image-capable vision model available)';
+        providerErrors.push({ provider: 'Groq', category: 'unsupported_model', reason: msg });
+        providerFailures.push(msg);
       }
     } else {
-      providerFailures.push('Gemini: API key not configured');
+      providerFailures.push('Groq: API key not configured');
     }
 
-    // Tier 2: OpenAI Multimodal Vision
-    const openaiKeys = (config.openaiApiKeys && config.openaiApiKeys.length > 0)
-      ? config.openaiApiKeys
-      : (config.openaiApiKey ? [config.openaiApiKey] : []);
-    if (openaiKeys.length > 0) {
-      for (const apiKey of openaiKeys) {
-        try {
-          const openaiRes = await this.callOpenAIVision(processed, userRequest, intentType, historyContext, apiKey);
-          if (openaiRes && openaiRes.formattedAnswer) {
-            return openaiRes;
-          }
-        } catch (err) {
-          const apiMsg = err.response?.data?.error?.code || err.response?.data?.error?.message || err.message;
-          providerFailures.push(`OpenAI (${err.response?.status || 'err'}): ${apiMsg}`);
-          logger.warn(`[Vision Agent] OpenAI Vision attempt fallback: ${apiMsg}`);
-        }
-      }
-    } else {
+    if (openaiKeys.length === 0) {
       providerFailures.push('OpenAI: API key not configured');
     }
 
-    // Tier 3: Groq Vision / Configured OpenAI-Compatible Vision Endpoint
-    if (config.groqApiKey) {
-      try {
-        const groqVisionModel = await this._resolveGroqVisionModel();
-        if (groqVisionModel) {
+    const route = modelManager.selectVisionModelRoute({
+      preferredProvider: config.llmProvider || 'groq',
+      availableProviders: {
+        groq: Boolean(config.groqApiKey) && groqVisionDiscovery.models.length > 0,
+        openai: openaiKeys.length > 0,
+        gemini: geminiKeys.length > 0,
+      },
+      groqVisionModels: groqVisionDiscovery.models,
+    });
+
+    const attemptedProviders = new Set();
+
+    for (const candidate of route.candidates) {
+      if (candidate.provider === 'groq' && !attemptedProviders.has(`groq:${candidate.id}`)) {
+        attemptedProviders.add(`groq:${candidate.id}`);
+        try {
           const groqRes = await this.callOpenAICompatibleVision({
             baseUrl: 'https://api.groq.com/openai/v1',
             apiKey: config.groqApiKey,
-            model: groqVisionModel,
-            providerLabel: 'GroqVision',
+            model: candidate.id,
+            providerLabel: 'Groq',
             processed,
             userRequest,
             intentType,
@@ -550,29 +684,57 @@ class VisionAgent {
           if (groqRes && groqRes.formattedAnswer) {
             return groqRes;
           }
-        } else {
-          providerFailures.push('Groq: current API key hosts text/audio models only');
+        } catch (err) {
+          const classified = this._classifyProviderError(err, 'Groq');
+          providerErrors.push(classified);
+          providerFailures.push(classified.reason);
+          logger.warn(`[Vision Agent] Groq Vision (${candidate.id}) fallback [${classified.category}]: ${classified.reason}`);
         }
-      } catch (err) {
-        providerFailures.push(`GroqVision: ${err.message}`);
-        logger.warn(`[Vision Agent] Groq Vision fallback: ${err.message}`);
+      } else if (candidate.provider === 'openai' && !attemptedProviders.has('openai')) {
+        attemptedProviders.add('openai');
+        for (const apiKey of openaiKeys) {
+          try {
+            const openaiRes = await this.callOpenAIVision(processed, userRequest, intentType, historyContext, apiKey);
+            if (openaiRes && openaiRes.formattedAnswer) {
+              return openaiRes;
+            }
+          } catch (err) {
+            const classified = this._classifyProviderError(err, 'OpenAI');
+            providerErrors.push(classified);
+            providerFailures.push(classified.reason);
+            logger.warn(`[Vision Agent] OpenAI Vision attempt fallback [${classified.category}]: ${classified.reason}`);
+          }
+        }
+      } else if (candidate.provider === 'gemini' && !attemptedProviders.has('gemini') && geminiKeys.length > 0) {
+        attemptedProviders.add('gemini');
+        for (const apiKey of geminiKeys) {
+          try {
+            const geminiRes = await this.callGeminiVision(processed, userRequest, intentType, historyContext, apiKey);
+            if (geminiRes && geminiRes.formattedAnswer) {
+              return geminiRes;
+            }
+          } catch (err) {
+            const classified = this._classifyProviderError(err, 'Gemini');
+            providerErrors.push(classified);
+            providerFailures.push(classified.reason);
+            logger.warn(`[Vision Agent] Gemini Vision fallback: ${classified.reason}`);
+          }
+        }
       }
     }
 
-    // Tier 4: Local / Self-Hosted Ollama Multimodal Vision
+    // Optional Local / Self-Hosted Ollama Multimodal Vision (only if running locally)
     try {
       const ollamaRes = await this.callOllamaVision(processed, userRequest, intentType, historyContext);
       if (ollamaRes && ollamaRes.formattedAnswer) {
         return ollamaRes;
       }
-      providerFailures.push('Ollama: no multimodal vision model installed locally');
     } catch (err) {
-      providerFailures.push(`Ollama: ${err.message}`);
       logger.warn(`[Vision Agent] Ollama Vision notice: ${err.message}`);
     }
 
-    // Tier 5: Strict Evidence Grounding (NO text-only LLM guessing & NO hardcoded UI mockups)
-    return this.buildDeterministicVisionAnalysis(processed, userRequest, intentType, providerFailures);
+    // Honest Limited OCR & Pixel Fallback (NO fake completion, NO unconfigured Gemini mentions)
+    return this.buildDeterministicVisionAnalysis(processed, userRequest, intentType, providerFailures, providerErrors);
   }
 
   /**
