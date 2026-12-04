@@ -1,5 +1,4 @@
 import { config } from '../config/env.js';
-import { validateGroqApiKeyFormat } from './guardrailService.js';
 import { logger } from '../utils/logger.js';
 
 const DEFAULT_CIRCUIT_FAILURE_THRESHOLD = 3;
@@ -271,47 +270,23 @@ class LoadBalancerRegistry {
 
   initDefaultPools() {
     const strategy = config.loadBalancerStrategy || 'weighted-least-latency';
-    const llmPool = this.getOrCreatePool('llm', { strategy });
+    const enginePool = this.getOrCreatePool('llm', { strategy });
 
-    const specs = [];
-    (config.groqApiKeys || []).forEach((key, idx) => {
-      const validation = validateGroqApiKeyFormat(key);
-      if (validation.configured) {
-        specs.push({
-          id: `groq-primary-${idx + 1}`,
-          provider: 'groq',
-          weight: idx === 0 ? 3 : 2,
-          secret: key.trim(),
-          meta: { baseUrl: 'https://api.groq.com/openai/v1' },
-        });
-      }
-    });
-
-    (config.openaiApiKeys || []).forEach((key, idx) => {
-      if (key && key.trim()) {
-        specs.push({
-          id: `openai-node-${idx + 1}`,
-          provider: 'openai',
-          weight: 2,
-          secret: key.trim(),
-          meta: { baseUrl: config.openaiBaseUrl || 'https://api.openai.com/v1' },
-        });
-      }
-    });
-
-    (config.geminiApiKeys || []).forEach((key, idx) => {
-      if (key && key.trim()) {
-        specs.push({
-          id: `gemini-node-${idx + 1}`,
-          provider: 'gemini',
-          weight: 2,
-          secret: key.trim(),
-          meta: {},
-        });
-      }
-    });
-
-    llmPool.setNodes(specs);
+    // Code-based deterministic processing pool (zero external AI provider keys required)
+    enginePool.setNodes([
+      {
+        id: 'doera-deterministic-core-1',
+        provider: 'doera-native',
+        weight: 3,
+        meta: { mode: 'code-based' },
+      },
+      {
+        id: 'doera-deterministic-core-2',
+        provider: 'doera-native',
+        weight: 2,
+        meta: { mode: 'code-based' },
+      },
+    ]);
   }
 
   getOrCreatePool(name, options = {}) {

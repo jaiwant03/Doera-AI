@@ -205,7 +205,7 @@ class UsageService {
             requestId,
             idempotencyKey,
             status: 'reserved',
-            model: model || 'openai/gpt-oss-120b',
+            model: model || 'doera-deterministic-v1',
             requestType,
             reservedAt: new Date(),
           },
