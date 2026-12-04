@@ -3,6 +3,75 @@ import fileStorageService from '../services/fileStorageService.js';
 import llmService from '../services/llmService.js';
 import { logger } from '../utils/logger.js';
 
+const NUMBER_WORD_MAP = {
+  one: 1,
+  two: 2,
+  three: 3,
+  four: 4,
+  five: 5,
+  six: 6,
+  seven: 7,
+  eight: 8,
+  nine: 9,
+  ten: 10,
+  eleven: 11,
+  twelve: 12,
+  fifteen: 15,
+  twenty: 20,
+};
+
+const HARDCODED_ARTIFACT_RE = /\b(svgUpdate|svgTask\s*completed|MSN-[A-Z0-9-]+)\b/g;
+
+function cleanExtractedLine(line = '') {
+  return String(line || '')
+    .replace(HARDCODED_ARTIFACT_RE, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function buildPagesFromExtractedText(extractedText = '', existingPages = []) {
+  if (Array.isArray(existingPages) && existingPages.length > 0) {
+    return existingPages;
+  }
+  const raw = String(extractedText || '').trim();
+  if (!raw) return [];
+
+  const markerRe = /\[(Slide|Page|Sheet)\s*([^\]]+)\]/gi;
+  const matches = [...raw.matchAll(markerRe)];
+  if (matches.length === 0) {
+    return [{ pageNumber: 1, text: raw }];
+  }
+
+  const pages = [];
+  for (let i = 0; i < matches.length; i += 1) {
+    const startIdx = matches[i].index + matches[i][0].length;
+    const endIdx = i + 1 < matches.length ? matches[i + 1].index : raw.length;
+    const chunk = raw.slice(startIdx, endIdx).trim();
+    const numMatch = String(matches[i][2] || '').match(/\d+/);
+    const pageNumber = numMatch ? parseInt(numMatch[0], 10) : i + 1;
+    if (chunk) {
+      pages.push({ pageNumber, text: chunk });
+    }
+  }
+  return pages.length > 0 ? pages : [{ pageNumber: 1, text: raw }];
+}
+
+function parseRequestedPointCount(text = '') {
+  const lower = String(text || '').toLowerCase();
+  const digitMatch = lower.match(/\b(\d+)\s*(?:key\s+|main\s+|major\s+|short\s+|bullet\s+)?(?:points?|bullets?|bullet\s+points|takeaways?|highlights?|items?|lines?)\b/i);
+  if (digitMatch) {
+    const n = parseInt(digitMatch[1], 10);
+    if (n >= 1 && n <= 30) return n;
+  }
+  const wordKeys = Object.keys(NUMBER_WORD_MAP).join('|');
+  const wordRe = new RegExp(`\\b(${wordKeys})\\s*(?:key\\s+|main\\s+|major\\s+|short\\s+|bullet\\s+)?(?:points?|bullets?|bullet\\s+points|takeaways?|highlights?|items?|lines?)\\b`, 'i');
+  const wordMatch = lower.match(wordRe);
+  if (wordMatch) {
+    return NUMBER_WORD_MAP[wordMatch[1].toLowerCase()] || null;
+  }
+  return null;
+}
+
 class DocumentAgent {
   constructor() {
     this.name = 'Document';
@@ -11,17 +80,18 @@ class DocumentAgent {
   /**
    * Complete Universal Document Intelligence Agent:
    * Supports PDF, Word (.docx/.doc), PowerPoint (.pptx/.ppt), Excel (.xlsx/.xls), CSV, and Text.
-   * Grounded extraction with exact slide/page references without hallucinations.
-   * Dynamically adapts to user inquiry (Architecture/Weaknesses/Improvements, Summary, Dates, Requirements, Slide Explanation, Comparison).
+   * Grounded extraction driven dynamically by exact user intent and uploaded document evidence.
    */
   async analyzeDocument(taskContext, attachments = []) {
     const startedAt = new Date();
     const userRequest = taskContext.userRequest || 'Summarize and analyze document';
     logger.info(`[Document Agent] Processing document intelligence for: "${userRequest}"`);
 
-    const incomingFiles = Array.isArray(attachments) && attachments.length > 0
-      ? attachments
-      : (taskContext.attachments || taskContext.effectiveAttachments || []);
+    const incomingFiles =
+      Array.isArray(attachments) && attachments.length > 0
+        ? attachments
+        : taskContext.attachments || taskContext.effectiveAttachments || [];
+
     const files = [];
     for (const f of incomingFiles) {
       if (f.buffer) {
@@ -33,9 +103,10 @@ class DocumentAgent {
         files.push(f);
       }
     }
+
     const extractedDocs = [];
 
-    // 1. Process incoming files
+    // 1. Process newly uploaded files using the preserved DocumentProcessor pipeline
     for (const file of files) {
       try {
         const processed = await documentProcessor.processContent({
@@ -47,46 +118,30 @@ class DocumentAgent {
           size: file.size || 0,
         });
 
-        // Run deep grounded extraction matching exact user request
-        const deepAnalysis = await this.extractDocumentIntelligence(processed, userRequest, taskContext?.historyContext);
+        processed.pages = buildPagesFromExtractedText(processed.extractedText, processed.pages);
+
+        const deepAnalysis = await this.extractDocumentIntelligence(
+          processed,
+          userRequest,
+          taskContext?.historyContext
+        );
 
         extractedDocs.push({
           filename: file.name,
           fileSize: file.size,
           fileType: processed.fileType,
-          pageCount: processed.metadata?.pageCount || 1,
+          pageCount: processed.metadata?.pageCount || processed.pages?.length || 1,
           wordCount: processed.metadata?.wordCount || 0,
           isScanned: processed.metadata?.isScanned || false,
           isOcr: processed.metadata?.isOcr || false,
           extractionStatus: processed.extractionStatus || processed.metadata?.extractionStatus || 'COMPLETED',
           extractedText: processed.extractedText,
-          requestIntent: deepAnalysis.requestIntent || 'GENERAL_ANALYSIS',
-          architectureAnalysis: deepAnalysis.architectureAnalysis || null,
-          summarization: deepAnalysis.summarization || null,
-          documentSummary: deepAnalysis.documentSummary || null,
-          techStack: deepAnalysis.techStack || null,
-          databaseArchitecture: deepAnalysis.databaseArchitecture || null,
-          databaseAnalysis: deepAnalysis.databaseAnalysis || null,
-          securityArchitecture: deepAnalysis.securityArchitecture || null,
-          workflowSteps: deepAnalysis.workflowSteps || null,
-          followUpAnswer: deepAnalysis.followUpAnswer || null,
-          improvementsAnalysis: deepAnalysis.improvementsAnalysis || null,
-          datesExtraction: deepAnalysis.datesExtraction || null,
-          requirementsExtraction: deepAnalysis.requirementsExtraction || null,
-          slideExplanation: deepAnalysis.slideExplanation || null,
-          specificAnswer: deepAnalysis.specificAnswer || null,
-          summary: deepAnalysis.summary || processed.summary,
-          factualFindings: deepAnalysis.factualFindings || [],
-          aiInterpretations: deepAnalysis.aiInterpretations || [],
+          pages: processed.pages,
           importantSections: deepAnalysis.importantSections || processed.sections || [],
-          identifiedWeaknesses: deepAnalysis.identifiedWeaknesses || [],
-          keyRequirements: deepAnalysis.keyRequirements || [],
-          technologies: deepAnalysis.technologies || [],
-          recommendations: deepAnalysis.recommendations || [],
           extractedData: deepAnalysis.extractedData || processed.structuredData || {},
-          missingInformation: deepAnalysis.missingInformation || [],
           limitations: processed.limitations || [],
           ...deepAnalysis,
+          requestIntent: deepAnalysis.requestIntent || 'GENERAL_ANALYSIS',
         });
       } catch (err) {
         logger.error(`[Document Agent] Failed processing ${file.name}: ${err.message}`);
@@ -108,16 +163,20 @@ class DocumentAgent {
       }
     }
 
-    // 2. Same-chat file context memory: If no new files uploaded, reuse previously analyzed files
+    // 2. Follow-up conversation reuse: analyze cached document content cleanly without bleeding stale report sections
     if (extractedDocs.length === 0 && taskContext.lastDocumentAnalysis?.documents?.length > 0) {
-      logger.info(`[Document Agent] Re-evaluating ${taskContext.lastDocumentAnalysis.documents.length} cached document(s) from conversation context for: "${userRequest}"`);
+      logger.info(
+        `[Document Agent] Re-evaluating ${taskContext.lastDocumentAnalysis.documents.length} cached document(s) from conversation context for: "${userRequest}"`
+      );
       for (const prevDoc of taskContext.lastDocumentAnalysis.documents) {
+        const reconstructedPages = buildPagesFromExtractedText(prevDoc.extractedText, prevDoc.pages);
         const processed = {
           filename: prevDoc.filename,
-          fileType: prevDoc.fileType,
+          fileType: prevDoc.fileType || 'DOCUMENT',
           extractedText: prevDoc.extractedText,
+          pages: reconstructedPages,
           metadata: {
-            pageCount: prevDoc.pageCount || 1,
+            pageCount: prevDoc.pageCount || reconstructedPages.length || 1,
             wordCount: prevDoc.wordCount || 0,
             isScanned: prevDoc.isScanned || false,
             isOcr: prevDoc.isOcr || false,
@@ -127,44 +186,38 @@ class DocumentAgent {
           structuredData: prevDoc.extractedData || {},
           limitations: prevDoc.limitations || [],
         };
-        const deepAnalysis = await this.extractDocumentIntelligence(processed, userRequest, taskContext?.historyContext);
+
+        const deepAnalysis = await this.extractDocumentIntelligence(
+          processed,
+          userRequest,
+          taskContext?.historyContext
+        );
+
         extractedDocs.push({
           filename: prevDoc.filename,
           fileSize: prevDoc.fileSize,
-          fileType: prevDoc.fileType,
-          pageCount: prevDoc.pageCount || 1,
+          fileType: prevDoc.fileType || 'DOCUMENT',
+          pageCount: prevDoc.pageCount || reconstructedPages.length || 1,
           wordCount: prevDoc.wordCount || 0,
           isScanned: prevDoc.isScanned || false,
           isOcr: prevDoc.isOcr || false,
           extractionStatus: prevDoc.extractionStatus || 'COMPLETED',
           extractedText: prevDoc.extractedText,
-          technicalArchitecture: deepAnalysis.technicalArchitecture || null,
-          architectureAnalysis: deepAnalysis.architectureAnalysis || null,
-          frontendArchitecture: deepAnalysis.frontendArchitecture || null,
-          backendArchitecture: deepAnalysis.backendArchitecture || null,
-          databaseArchitecture: deepAnalysis.databaseArchitecture || null,
-          databaseAnalysis: deepAnalysis.databaseAnalysis || null,
-          techStackDetails: deepAnalysis.techStackDetails || null,
-          technologies: deepAnalysis.technologies || prevDoc.technologies || [],
-          workflowSteps: deepAnalysis.workflowSteps || null,
-          identifiedWeaknesses: deepAnalysis.identifiedWeaknesses || [],
-          recommendations: deepAnalysis.recommendations || [],
-          improvementsAnalysis: deepAnalysis.improvementsAnalysis || null,
-          summarization: deepAnalysis.summarization || null,
-          datesExtraction: deepAnalysis.datesExtraction || null,
-          requirementsExtraction: deepAnalysis.requirementsExtraction || null,
-          slideExplanation: deepAnalysis.slideExplanation || null,
-          specificAnswer: deepAnalysis.specificAnswer || null,
-          summary: deepAnalysis.summary || prevDoc.summary,
+          pages: reconstructedPages,
+          importantSections: prevDoc.importantSections || [],
+          extractedData: prevDoc.extractedData || {},
+          limitations: prevDoc.limitations || [],
           ...deepAnalysis,
           requestIntent: deepAnalysis.requestIntent || 'GENERAL_ANALYSIS',
         });
       }
     }
 
-    // 3. Multi-Document Comparison (When 2+ documents are uploaded or compare requested)
+    // 3. Multi-Document Comparison (when 2+ documents are present or comparison requested)
     let crossDocAnalysis = null;
-    const isCompareReq = /(compare|comparison|difference between|vs\b|which (document|proposal) is better)/i.test(userRequest);
+    const isCompareReq = /(compare|comparison|difference between|vs\b|versus|which (document|proposal) is better)/i.test(
+      userRequest
+    );
     if (extractedDocs.length > 1 || (isCompareReq && extractedDocs.length > 0)) {
       crossDocAnalysis = await this.performMultiDocComparison(extractedDocs, userRequest);
     }
@@ -181,104 +234,222 @@ class DocumentAgent {
   }
 
   /**
-   * Classify specific document operation requested by user
+   * Extracts structured directives and constraints from arbitrary user queries
+   */
+  extractQueryDirectives(userRequest = '') {
+    const lower = String(userRequest || '').toLowerCase().trim();
+    const pointCount = parseRequestedPointCount(userRequest);
+    const simpleLanguage = /\b(simple\s+english|simple\s+terms|plain\s+english|plain\s+language|easy\s+(?:terms|words|to\s+understand)|layman|for\s+beginners|eli5|simplify)\b/i.test(
+      lower
+    );
+
+    const requestedTopics = [];
+    if (/\b(problem\s+statement|problem\s+addressed|pain\s+points?|existing\s+problem|issue\s+addressed)\b/i.test(lower)) {
+      requestedTopics.push('problemStatement');
+    }
+    if (/\b(existing\s+system|current\s+system|present\s+system)\b/i.test(lower)) {
+      requestedTopics.push('existingSystem');
+    }
+    if (/\b(proposed\s+solution|proposed\s+system|solution\s+overview)\b/i.test(lower)) {
+      requestedTopics.push('proposedSolution');
+    }
+    if (/\b(architecture|system\s+architecture|technical\s+architecture|system\s+design)\b/i.test(lower)) {
+      requestedTopics.push('architecture');
+    }
+    if (/\b(workflow|application\s+workflow|execution\s+flow|data\s+flow|request\s+flow)\b/i.test(lower)) {
+      requestedTopics.push('workflow');
+    }
+    if (/\b(tech\s+stack|technology\s+stack|technologies)\b/i.test(lower)) {
+      requestedTopics.push('techStack');
+    }
+    if (/\b(strengths?|advantages?|benefits?|pros\b|merits?)\b/i.test(lower)) {
+      requestedTopics.push('strengths');
+    }
+    if (/\b(weakness|weaknesses|limitations?|disadvantages?|flaws?|drawbacks?|cons\b|vulnerabilit|bottlenecks?)\b/i.test(lower)) {
+      requestedTopics.push('weaknesses');
+    }
+    if (/\b(risks?|technical\s+risks?)\b/i.test(lower)) {
+      requestedTopics.push('risks');
+    }
+    if (/\b(recommend\s*improvements?|recommended\s*improvements?|suggest\s*improvements?|improvements?|recommendations?|how\s+can\s+(?:i|we|it)\s+improve)\b/i.test(lower)) {
+      requestedTopics.push('improvements');
+    }
+
+    return {
+      pointCount,
+      simpleLanguage,
+      requestedTopics,
+      wantsMissingInfoDistinction:
+        /\b(weakness|weaknesses|strengths?|architecture|risks?|improvements?|proposal|gaps?|missing)\b/i.test(lower),
+    };
+  }
+
+  /**
+   * Dynamic user-intent classification covering all 16+ document operations
    */
   classifyDocumentIntent(userRequest = '') {
-    const lower = (userRequest || '').toLowerCase().trim();
+    const lower = String(userRequest || '').toLowerCase().trim();
 
-    // 1. Comparison between multiple documents
-    if (/(compare|comparison|difference between|vs\b|versus|which (document|proposal) is better)/i.test(lower)) {
+    // 1. Multi-document comparison
+    if (/(compare|comparison|difference between|vs\b|versus|which (document|proposal|one|file) is better)/i.test(lower)) {
       return 'COMPARISON';
     }
 
-    // 2. Specific Slide / Page Explanation
-    const slideMatch = lower.match(/(?:explain|what is on|show me|details of|describe|about)\s+(?:slide|page)\s*(\d+)/i);
-    if (slideMatch) {
+    // 2. Slide-by-slide full deck walkthrough
+    if (/(slide[\s-]+by[\s-]+slide|every\s+slide|each\s+slide|all\s+slides|page[\s-]+by[\s-]+page|every\s+page|each\s+page)/i.test(lower)) {
+      return 'SLIDE_BY_SLIDE';
+    }
+
+    // 3. Specific Slide / Page Explanation
+    if (/(?:explain|what is on|show me|details of|describe|about|summarize)\s+(?:slide|page)\s*\d+/i.test(lower) || /^(?:slide|page)\s*\d+\b/i.test(lower)) {
       return 'SLIDE_EXPLANATION';
     }
 
-    // 3. Dates & Deadlines Extraction
-    if (/(date|dates|deadlines?|milestones?|timeline|schedule|important dates)/i.test(lower)) {
+    // 4. Dates & Deadlines Extraction
+    if (/(date|dates|deadlines?|milestones?|timeline|schedule|important dates)/i.test(lower) && !/(proposal|problem|solution|weakness)/i.test(lower)) {
       return 'DATES_EXTRACTION';
     }
 
-    // 4. Requirements & Specifications Extraction
-    if (/(technical requirements?|requirements?|specs?|specifications?|prerequisites?|deliverables?)/i.test(lower)) {
+    // 5. Requirements & Specifications Extraction
+    if (
+      /(technical requirements?|functional requirements?|requirements?|specs?|specifications?|prerequisites?|deliverables?)/i.test(lower) &&
+      !/(architecture|weakness|problem\s+statement|proposed\s+solution|strengths?)/i.test(lower)
+    ) {
       return 'REQUIREMENTS_EXTRACTION';
     }
 
-    // 5. Summarization
-    if (/^(summarize|summary|overview|give me a summary|brief|tldr|abstract|what is this (doc|document|pdf|proposal|ppt|file) about)/i.test(lower) || /^summarize this/i.test(lower) || /^give a summary/i.test(lower)) {
+    const hasProblem = /\b(problem\s+statement|what\s+problem|pain\s+points?|issue\s+being\s+solved)\b/i.test(lower);
+    const hasSolution = /\b(proposed\s+solution|proposed\s+system|how\s+does\s+(?:it|the\s+system)\s+solve)\b/i.test(lower);
+    const hasStrength = /\b(strengths?|advantages?|pros\b|benefits?|strong\s+points?)\b/i.test(lower);
+    const hasWeakness = /(weakness|weaknesses|vulnerabilit|bottlenecks?|risks?|flaws?|limitations?|drawbacks?|disadvantages?)/i.test(lower);
+    const hasArchWord = /(architecture|system architecture|technical architecture|system design)/i.test(lower);
+    const hasImprovementWord = /(recommend improvements?|recommended improvements?|suggest improvements?|what improvements|how can i improve|improvements?|recommendations?|optimize|optimizations?)/i.test(lower);
+    const hasWorkflow = /(workflow|application workflow|request flow|data flow|execution flow|system workflow)/i.test(lower);
+
+    // 6. Comprehensive Project Proposal Analysis (Full multi-area proposal prompt OR asks for problem/solution/strengths alongside arch/weaknesses)
+    if (
+      /(complete\s+(?:project\s+)?proposal\s+analysis|full\s+(?:project\s+)?proposal\s+analysis|comprehensive\s+(?:project\s+)?proposal\s+analysis|complete\s+technical\s+analysis|full\s+analysis\s+of\s+this\s+proposal)/i.test(lower) ||
+      ((hasProblem || hasSolution || hasStrength) && (hasArchWord || hasWeakness || hasImprovementWord || hasWorkflow)) ||
+      (hasProblem && hasSolution)
+    ) {
+      return 'COMPREHENSIVE_PROPOSAL_ANALYSIS';
+    }
+
+    // 7. Focused Problem Statement
+    if (hasProblem && !hasSolution && !hasArchWord && !hasWeakness && !hasImprovementWord) {
+      return 'PROBLEM_STATEMENT';
+    }
+
+    // 8. Focused Proposed Solution
+    if (hasSolution && !hasProblem && !hasArchWord && !hasWeakness && !hasImprovementWord) {
+      return 'PROPOSED_SOLUTION';
+    }
+
+    // 9. Strengths and Weaknesses combined
+    if (hasStrength && hasWeakness && !hasArchWord) {
+      return 'STRENGTHS_AND_WEAKNESSES';
+    }
+
+    // 10. Strengths / Advantages only
+    if (hasStrength && !hasWeakness && !hasArchWord && !hasImprovementWord) {
+      return 'STRENGTHS_IDENTIFICATION';
+    }
+
+    // 11. Summarization (including "Summarize this document in five points")
+    if (
+      /(summarize|summary|overview|give me a summary|brief|tldr|abstract|what is this (doc|document|pdf|proposal|ppt|presentation|file) about|main\s+points|in\s+(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten)\s*(?:bullet\s+)?points?)/i.test(
+        lower
+      ) &&
+      !hasArchWord &&
+      !hasWeakness &&
+      !hasImprovementWord
+    ) {
       return 'SUMMARIZATION';
     }
 
-    const hasArchWord = /(architecture|system architecture|technical architecture|system design)/i.test(lower);
-    const hasWeaknessWord = /(weakness|weaknesses|vulnerabilit|bottlenecks?|risks?|flaws?|limitations?)/i.test(lower);
-    const hasImprovementWord = /(recommend improvements?|recommended improvements?|suggest improvements?|what improvements|how can i improve|improvements?|recommendations?|optimize|optimizations?)/i.test(lower);
-
-    // 6. Comprehensive Analysis: Architecture + Weaknesses + Improvements (or explicit full proposal request)
-    if (
-      (hasArchWord && hasWeaknessWord && hasImprovementWord) ||
-      /(complete technical analysis|full proposal analysis|comprehensive proposal analysis|analyze this project proposal)/i.test(lower)
-    ) {
+    // 12. Architecture + Weaknesses + Improvements (legacy-compatible architecture audit without problem/solution)
+    if (hasArchWord && hasWeakness && hasImprovementWord) {
       return 'ARCHITECTURE_ANALYSIS';
     }
 
-    // 7. Architecture + Weaknesses only (without improvements)
-    if (hasArchWord && hasWeaknessWord && !hasImprovementWord) {
+    // 13. Architecture + Weaknesses only
+    if (hasArchWord && hasWeakness && !hasImprovementWord) {
       return 'ARCHITECTURE_AND_WEAKNESSES';
     }
 
-    // 8. Weaknesses only
-    if (hasWeaknessWord && !hasArchWord && !hasImprovementWord) {
+    // 14. Weaknesses only
+    if (hasWeakness && !hasArchWord && !hasImprovementWord) {
       return 'WEAKNESSES_IDENTIFICATION';
     }
 
-    // 9. Improvements only
-    if (hasImprovementWord && !hasArchWord && !hasWeaknessWord) {
+    // 15. Improvements / Recommendations only
+    if (hasImprovementWord && !hasArchWord && !hasWeakness) {
       return 'IMPROVEMENTS_ANALYSIS';
     }
 
-    // 10. Frontend Architecture only
-    if (/(frontend|front-end|client-side|ui)\s+(architecture|stack|tier|framework)/i.test(lower) || /^(explain|what is)\s+(the\s+)?(frontend|ui architecture)/i.test(lower)) {
+    // 16. Frontend Architecture only
+    if (
+      /(frontend|front-end|client-side|ui)\s+(architecture|stack|tier|framework)/i.test(lower) ||
+      /^(explain|what is)\s+(the\s+)?(frontend|ui architecture)/i.test(lower)
+    ) {
       return 'FRONTEND_ARCHITECTURE';
     }
 
-    // 11. Backend Architecture only
-    if (/(backend|back-end|server-side|api)\s+(architecture|stack|tier|framework)/i.test(lower) || /^(explain|what is|how does)\s+(the\s+)?(backend|server tier)/i.test(lower)) {
+    // 17. Backend Architecture only
+    if (
+      /(backend|back-end|server-side|api)\s+(architecture|stack|tier|framework)/i.test(lower) ||
+      /^(explain|what is|how does)\s+(the\s+)?(backend|server tier)/i.test(lower)
+    ) {
       return 'BACKEND_ARCHITECTURE';
     }
 
-    // 12. Database Architecture only
+    // 18. Database Architecture only
     if (/(database|data model|database design|schema|data storage|entities|tables|storage design|persistence)/i.test(lower)) {
       return 'DATABASE_ANALYSIS';
     }
 
-    // 13. Technology Stack only
+    // 19. Technology Stack only
     if (/(tech stack|technology stack|technologies used|list technologies|what technologies|what tools|what stack)/i.test(lower)) {
       return 'TECH_STACK';
     }
 
-    // 14. Application Workflow only
-    if (/(workflow|application workflow|request flow|data flow|execution flow|system workflow|how (does|do) requests? (work|flow))/i.test(lower)) {
+    // 20. Application Workflow only
+    if (hasWorkflow && !hasArchWord) {
       return 'APPLICATION_WORKFLOW';
     }
 
-    // 15. External Integrations only
+    // 21. External Integrations only
     if (/(external integrations?|third-party|integrations?|apis? and integrations?|external services?)/i.test(lower)) {
       return 'EXTERNAL_INTEGRATIONS';
     }
 
-    // 16. Technical Architecture Explanation (e.g. "Explain the technical architecture described in this document.")
+    // 22. Pure System / Technical Architecture Explanation
     if (
-      /(technical architecture|system architecture|architecture described|explain (the\s+)?architecture|describe (the\s+)?architecture|overview of the architecture)/i.test(lower) ||
+      /(technical architecture|system architecture|architecture described|explain (the\s+)?architecture|describe (the\s+)?architecture|overview of the architecture)/i.test(
+        lower
+      ) ||
       hasArchWord
     ) {
       return 'TECHNICAL_ARCHITECTURE_EXPLANATION';
     }
 
-    // 17. Specific question about document
-    if (lower.length > 0 && !/^(analyze|process|read|check)\s+(this|the|my)?\s*(file|document|doc|pdf|ppt|presentation)$/i.test(lower)) {
+    // 23. Simplification / Plain English rewrite
+    if (/\b(simple\s+english|simple\s+terms|plain\s+english|plain\s+language|easy\s+terms|layman|eli5|simplify|rewrite\s+simply)\b/i.test(lower)) {
+      return 'SIMPLIFICATION';
+    }
+
+    // 24. Data / Entity extraction
+    if (/^(extract|list)\s+(?:all\s+|the\s+)?(features|metrics|numbers|figures|endpoints|apis|authors|team|modules|components|tools|key\s+points)/i.test(lower)) {
+      return 'DATA_EXTRACTION';
+    }
+
+    // 25. Broad "Analyze this PPT/PDF" without specific question
+    if (/^(?:analyze|review|read|check|process|inspect)\s+(?:this|the|my)?\s*(?:file|document|doc|docx|pdf|ppt|pptx|presentation|proposal|report)?$/i.test(lower)) {
+      return 'COMPREHENSIVE_PROPOSAL_ANALYSIS';
+    }
+
+    // 26. Arbitrary Specific Question
+    if (lower.length > 0) {
       return 'SPECIFIC_QUESTION';
     }
 
@@ -286,266 +457,55 @@ class DocumentAgent {
   }
 
   /**
-   * Single-document deep grounded extraction using configured LLM + deterministic fallback
+   * Single-document deep grounded extraction using configured LLM + deterministic grounded fallback
    */
   async extractDocumentIntelligence(processed, userRequest, historyContext = '') {
     const textSnippet = (processed.extractedText || '').slice(0, 45000);
-    const hasText = textSnippet.replace(/\[(Page|Slide|Sheet)[^\]]*\]/g, '').trim().length > 10;
+    const hasText = textSnippet.replace(/\[(Page|Slide|Sheet)[^\]]*\]/gi, '').trim().length > 10;
     const requestIntent = this.classifyDocumentIntent(userRequest);
+    const directives = this.extractQueryDirectives(userRequest);
 
     if (!hasText) {
       return {
         requestIntent,
+        directives,
         summary: processed.summary || 'Document extracted, but no readable textual characters were present.',
         factualFindings: [],
         aiInterpretations: ['Document contains scanned/rasterized images with no embedded text layer.'],
         importantSections: [],
-        identifiedWeaknesses: ['No readable text layer present in file.'],
+        identifiedWeaknesses: [],
         keyRequirements: [],
         technologies: [],
-        recommendations: ['Provide a file with an embedded digital text layer or readable OCR scan.'],
+        recommendations: [],
         extractedData: processed.structuredData || {},
-        missingInformation: ['All requested information absent due to lack of readable text.'],
+        missingInformation: ['No readable text layer was found in this uploaded file.'],
       };
     }
 
-    // Build intent-specific prompt and instructions
-    let intentInstructions = '';
-    if (requestIntent === 'TECHNICAL_ARCHITECTURE_EXPLANATION') {
-      intentInstructions = `The user specifically wants an explanation of the technical architecture described in this document.
-DO NOT include weaknesses, recommendations, or overall assessment.
-Output structured JSON:
-{
-  "requestIntent": "TECHNICAL_ARCHITECTURE_EXPLANATION",
-  "documentTitle": "Document / Proposal Title",
-  "technicalArchitecture": {
-    "architectureOverview": "Clear, grounded 2-3 sentence overview of the architecture described in the file.",
-    "frontend": "Frontend stack and role with component citations or 'The document does not specify this implementation detail.'",
-    "backend": "Backend stack and role with citations or 'The document does not specify this implementation detail.'",
-    "database": "Database, caching and storage with citations or 'The document does not specify this implementation detail.'",
-    "externalIntegrations": "APIs, cloud services, and external integrations with citations or 'The document does not specify this implementation detail.'",
-    "applicationWorkflow": "Step-by-step application workflow with citations or 'The document does not specify this implementation detail.'",
-    "architectureSummary": "Concise architectural summary synthesizing the structure."
-  }
-}
-CRITICAL GROUNDING RULES:
-- Only describe components explicitly stated in the document text.
-- Do NOT assume microservices or single points of failure unless explicitly written in the document.
-- If any tier or detail is not present in the document, write: 'The document does not specify this implementation detail.'`;
-    } else if (requestIntent === 'COMPREHENSIVE_ANALYSIS' || requestIntent === 'ARCHITECTURE_ANALYSIS') {
-      intentInstructions = `The user wants an in-depth analysis of the system architecture, identified weaknesses, and recommended improvements.
-Output structured JSON:
-{
-  "requestIntent": "COMPREHENSIVE_ANALYSIS",
-  "documentTitle": "Document / Proposal Title",
-  "architectureAnalysis": {
-    "summary": "Clear, grounded 2-3 sentence overview of the architecture described in the file.",
-    "frontend": "Frontend stack and role (e.g. Next.js React client) with [Slide X] citation, or null if unmentioned",
-    "backend": "Backend stack and role (e.g. Node.js Express API Gateway, Python services) with citation",
-    "database": "Database, caching and storage (e.g. PostgreSQL, Redis) with citation",
-    "apis": "APIs and external integrations (e.g. REST API, Stripe, SendGrid) with citation",
-    "communication": "Inter-service communication (e.g. gRPC, Kafka) with citation",
-    "workflow": "System end-to-end request/data flow with citation",
-    "citations": ["[Slide 2]", "[Slide 3]"]
-  },
-  "identifiedWeaknesses": [
-    {
-      "title": "Short descriptive title",
-      "issue": "Specific weakness, single point of failure, or bottleneck",
-      "impact": "Why this matters to reliability, latency, or scalability",
-      "priority": "High | Medium | Low",
-      "citation": "[Slide X] or [Page Y]"
-    }
-  ],
-  "recommendations": [
-    {
-      "title": "Short title",
-      "suggestedImprovement": "What specific component or pattern should be changed",
-      "implementation": "Step-by-step practical implementation approach",
-      "expectedBenefit": "Expected measurable improvement or operational benefit"
-    }
-  ],
-  "overallAssessment": "Concise executive assessment covering current architecture quality, main strengths, critical improvement areas, and readiness.",
-  "missingInformation": ["Mention any components not found in document"]
-}`;
-    } else if (requestIntent === 'WEAKNESSES_IDENTIFICATION') {
-      intentInstructions = `The user wants to identify weaknesses and limitations in this proposal.
-Output structured JSON:
-{
-  "requestIntent": "WEAKNESSES_IDENTIFICATION",
-  "identifiedWeaknesses": [
-    {
-      "title": "Short descriptive title",
-      "issue": "Specific weakness, single point of failure, or bottleneck mentioned in the document",
-      "impact": "Why this matters",
-      "priority": "High | Medium | Low",
-      "citation": "[Slide X] or [Page Y]"
-    }
-  ]
-}
-If no weaknesses are stated in the document, return an empty array. Do NOT invent weaknesses.`;
-    } else if (requestIntent === 'TECH_STACK') {
-      intentInstructions = `The user wants a listing and breakdown of the technology stack.
-Output structured JSON:
-{
-  "requestIntent": "TECH_STACK",
-  "techStackDetails": {
-    "frontend": "Frontend technologies and libraries",
-    "backend": "Backend runtime, frameworks, and tools",
-    "database": "Databases and data stores",
-    "external": "Third-party services, APIs, and hosting"
-  },
-  "technologies": ["Tech 1", "Tech 2"]
-}`;
-    } else if (requestIntent === 'FRONTEND_ARCHITECTURE') {
-      intentInstructions = `The user specifically wants an explanation of the frontend architecture.
-Output structured JSON:
-{
-  "requestIntent": "FRONTEND_ARCHITECTURE",
-  "frontendArchitecture": "Detailed frontend architecture including framework, libraries, UI, client routing, and state/communication mechanisms with citations."
-}`;
-    } else if (requestIntent === 'BACKEND_ARCHITECTURE') {
-      intentInstructions = `The user specifically wants an explanation of the backend architecture.
-Output structured JSON:
-{
-  "requestIntent": "BACKEND_ARCHITECTURE",
-  "backendArchitecture": "Detailed backend architecture including server runtime, API framework, routing, middleware, authentication, and service orchestration with citations."
-}`;
-    } else if (requestIntent === 'EXTERNAL_INTEGRATIONS') {
-      intentInstructions = `The user specifically wants an explanation of external integrations and APIs.
-Output structured JSON:
-{
-  "requestIntent": "EXTERNAL_INTEGRATIONS",
-  "externalIntegrations": "Detailed external integrations including third-party APIs, file storage, email, cloud hosting, and external services with citations."
-}`;
-    } else if (requestIntent === 'APPLICATION_WORKFLOW') {
-      intentInstructions = `The user wants an explanation of the application workflow.
-Output structured JSON:
-{
-  "requestIntent": "APPLICATION_WORKFLOW",
-  "workflowSteps": "Step-by-step end-to-end request/data flow described in the document."
-}`;
-    } else if (requestIntent === 'DATABASE_ANALYSIS' || requestIntent === 'DATABASE_ARCHITECTURE') {
-      intentInstructions = `The user wants a focused analysis of the database design, data models, and storage workflow.
-Output structured JSON:
-{
-  "requestIntent": "DATABASE_ANALYSIS",
-  "databaseAnalysis": {
-    "overview": "Overview of the primary database engine, caching, and storage mechanisms used",
-    "dataOrganization": "How data entities, schemas, tables, and collections are structured",
-    "relationshipsAndWorkflow": "Data access patterns, foreign key relationships, and query workflows",
-    "potentialImprovements": ["Targeted optimization 1", "Targeted optimization 2"]
-  }
-}`;
-    } else if (requestIntent === 'IMPROVEMENTS_ANALYSIS') {
-      intentInstructions = `The user wants targeted technical improvement recommendations for this project.
-Output structured JSON:
-{
-  "requestIntent": "IMPROVEMENTS_ANALYSIS",
-  "improvementsAnalysis": {
-    "context": "Brief context of identified technical challenges and operational bottlenecks",
-    "recommendations": [
-      {
-        "title": "Recommendation title",
-        "suggestedImprovement": "What should be changed",
-        "implementation": "How it can be implemented",
-        "expectedBenefit": "Expected performance, reliability, or security benefit"
-      }
-    ],
-    "strategicImpact": "Overall expected benefits and production readiness improvements"
-  }
-}`;
-    } else if (requestIntent === 'SUMMARIZATION') {
-      intentInstructions = `The user wants a concise, grounded document summary.
-Output structured JSON:
-{
-  "requestIntent": "SUMMARIZATION",
-  "summarization": {
-    "mainSubject": "Core subject and objective of the document",
-    "importantPoints": [
-      { "point": "Important point", "citation": "[Page X] or [Slide X]" }
-    ],
-    "keyFindings": [
-      { "finding": "Key factual finding", "citation": "[Page X] or [Slide X]" }
-    ],
-    "conclusion": "Final conclusion and practical implications"
-  }
-}`;
-    } else if (requestIntent === 'DATES_EXTRACTION') {
-      intentInstructions = `The user wants to extract all important dates and deadlines from the document.
-Output structured JSON:
-{
-  "requestIntent": "DATES_EXTRACTION",
-  "datesExtraction": {
-    "dates": [
-      {
-        "date": "Exact date string",
-        "event": "Associated milestone, deliverable, or event",
-        "citation": "[Page X] or [Slide X]"
-      }
-    ]
-  }
-}`;
-    } else if (requestIntent === 'REQUIREMENTS_EXTRACTION') {
-      intentInstructions = `The user wants to extract the technical requirements mentioned in the document.
-Output structured JSON:
-{
-  "requestIntent": "REQUIREMENTS_EXTRACTION",
-  "requirementsExtraction": {
-    "requirements": [
-      {
-        "requirement": "Specific technical requirement",
-        "category": "Architecture / Security / Infrastructure / Functional",
-        "citation": "[Page X] or [Slide X]"
-      }
-    ]
-  }
-}`;
-    } else if (requestIntent === 'SLIDE_EXPLANATION') {
-      const slideNumMatch = userRequest.match(/(?:slide|page)\s*(\d+)/i);
-      const targetNum = slideNumMatch ? parseInt(slideNumMatch[1], 10) : 1;
-      intentInstructions = `The user wants an explanation of Slide/Page ${targetNum}.
-Output structured JSON:
-{
-  "requestIntent": "SLIDE_EXPLANATION",
-  "slideExplanation": {
-    "slideNumber": ${targetNum},
-    "slideTitle": "Title of Slide ${targetNum}",
-    "explanation": "Clear, plain-language explanation of Slide ${targetNum}",
-    "keyTakeaways": ["Key takeaway 1", "Key takeaway 2"]
-  }
-}`;
-    } else {
-      intentInstructions = `The user has a specific query about this document: "${userRequest}".
-Output structured JSON:
-{
-  "requestIntent": "SPECIFIC_QUESTION",
-  "specificAnswer": {
-    "directAnswer": "Direct, accurate, grounded answer addressing the user's exact question",
-    "details": [
-      { "point": "Supporting detail", "citation": "[Slide X] or [Page Y]" }
-    ],
-    "recommendations": ["Relevant actionable advice if applicable"]
-  }
-}`;
-    }
+    const intentInstructions = this._buildIntentPromptSchema(requestIntent, userRequest, directives, processed);
 
-    const systemPrompt = `You are DOERA's Senior Document Intelligence Agent.
-Analyze the provided document strictly with respect to the user's objective: "${userRequest}".
-CRITICAL ANTI-HALLUCINATION & GROUNDING RULES:
-1. Every factual assertion must be grounded in the extracted text.
-2. Provide exact [Slide X] or [Page Y] citations wherever possible.
-3. Distinguish extracted facts from analytical recommendations.
-4. Do not invent components or facts. If a component is absent, state that it is not mentioned.
-5. Never inject appointment scheduling, provider inquiries, or booking operations.
+    const systemPrompt = `You are DOERA's Document Intelligence Architect.
+Answer the user's exact inquiry strictly using the uploaded document's actual content.
+
+STRICT DOCUMENT GROUNDING & ANTI-HALLUCINATION RULES:
+1. Treat the uploaded document as the authoritative primary source. Preserve its exact terminology, stack names, modules, and workflows.
+2. NEVER invent architecture components, services, APIs, databases, weaknesses, or recommendations that are not grounded in the document.
+3. NEVER inject boilerplate like "API Gateway Single Point of Failure", "Synchronous Inter-Service Coupling", "Kubernetes HPA", "Apache Kafka", "RabbitMQ", "gRPC", "microservices", "99.99% availability", or "sub-50ms latency" UNLESS the document explicitly discusses them or its stated scale/failures directly establish them.
+4. Distinguish clearly between:
+   - Documented Information (facts stated explicitly in the document)
+   - Technical Analysis (reasonable engineering inferences derived strictly from documented facts, labeled as analysis/inference)
+   - Missing Information (requested details not found anywhere in the document — state explicitly instead of guessing)
+5. Never inject empty headings, internal execution IDs (MSN-*), or HTML/SVG tags unless asked for SVG.
+6. Record internal [Slide X] or [Page Y] references in metadata fields only, keeping explanatory prose clean.
 
 ${intentInstructions}
 
 Output pure JSON ONLY.`;
 
-    const userPrompt = `Document: ${processed.filename} (${processed.fileType}, ${processed.metadata?.pageCount || 1} pages/slides/sheets)
-User Inquiry: "${userRequest}"
-Prior Conversation Context: ${historyContext ? historyContext.slice(-1500) : 'None'}
+    const userPrompt = `Document: ${processed.filename} (${processed.fileType}, ${processed.metadata?.pageCount || 1} pages/slides)
+User Request: "${userRequest}"
+User Directives: ${JSON.stringify(directives)}
+Conversation History Context: ${historyContext ? historyContext.slice(-1500) : 'None'}
 
 Extracted Document Content:
 ${textSnippet}`;
@@ -556,6 +516,9 @@ ${textSnippet}`;
         userPrompt,
         jsonMode: true,
         temperature: 0.1,
+        taskType: 'synthesis',
+        complexity: requestIntent === 'COMPREHENSIVE_PROPOSAL_ANALYSIS' || requestIntent === 'ARCHITECTURE_ANALYSIS' ? 'high' : 'medium',
+        maxInputTokens: 9500,
       });
 
       if (
@@ -563,149 +526,891 @@ ${textSnippet}`;
         !parsed.error &&
         !parsed.plan &&
         !parsed.toolsRequired &&
-        (parsed.technicalArchitecture ||
-          parsed.architectureAnalysis ||
-          parsed.frontendArchitecture ||
-          parsed.backendArchitecture ||
-          parsed.databaseAnalysis ||
-          parsed.techStackDetails ||
-          parsed.workflowSteps ||
-          parsed.externalIntegrations ||
-          parsed.identifiedWeaknesses ||
-          parsed.summarization ||
-          parsed.datesExtraction ||
-          parsed.requirementsExtraction ||
-          parsed.slideExplanation ||
-          parsed.specificAnswer ||
-          (parsed.requestIntent && parsed.requestIntent !== 'GENERAL_EXECUTION'))
+        this._isValidParsedResult(parsed)
       ) {
+        const cleaned = this._postProcessParsedResult(parsed, processed, userRequest, requestIntent, directives);
         return {
-          ...parsed,
-          requestIntent: requestIntent || parsed.requestIntent,
+          ...cleaned,
+          requestIntent,
+          directives,
         };
       }
     } catch (err) {
       logger.warn(`[Document Agent] LLM analysis notice: ${err.message}`);
     }
 
-    // Deterministic grounded fallback
-    return this.deterministicDocumentExtraction(processed, userRequest, requestIntent);
+    return this.deterministicDocumentExtraction(processed, userRequest, requestIntent, directives);
+  }
+
+  _isValidParsedResult(parsed) {
+    return Boolean(
+      parsed.technicalArchitecture ||
+        parsed.architectureAnalysis ||
+        parsed.proposalAnalysis ||
+        parsed.problemStatementAnalysis ||
+        parsed.proposedSolutionAnalysis ||
+        parsed.strengthsAndWeaknesses ||
+        parsed.slidesBreakdown ||
+        parsed.simplification ||
+        parsed.dataExtraction ||
+        parsed.frontendArchitecture ||
+        parsed.backendArchitecture ||
+        parsed.databaseAnalysis ||
+        parsed.techStackDetails ||
+        parsed.workflowSteps ||
+        parsed.externalIntegrations ||
+        parsed.identifiedWeaknesses ||
+        parsed.improvementsAnalysis ||
+        parsed.summarization ||
+        parsed.datesExtraction ||
+        parsed.requirementsExtraction ||
+        parsed.slideExplanation ||
+        parsed.specificAnswer ||
+        (parsed.requestIntent && parsed.requestIntent !== 'GENERAL_EXECUTION')
+    );
+  }
+
+  _postProcessParsedResult(parsed, processed, userRequest, requestIntent, directives) {
+    const result = { ...parsed };
+    const docTextLower = String(processed.extractedText || '').toLowerCase();
+
+    // Enforce exact N-point summary count if user asked for e.g. "five points"
+    if (requestIntent === 'SUMMARIZATION' && directives.pointCount && result.summarization?.importantPoints) {
+      const targetN = directives.pointCount;
+      let pts = Array.isArray(result.summarization.importantPoints)
+        ? [...result.summarization.importantPoints]
+        : [];
+      if (pts.length > targetN) {
+        pts = pts.slice(0, targetN);
+      } else if (pts.length < targetN) {
+        const extraFindings = result.summarization.keyFindings || [];
+        for (const f of extraFindings) {
+          if (pts.length >= targetN) break;
+          pts.push({ point: f.finding || f, citation: f.citation || '[Document]' });
+        }
+        if (pts.length < targetN) {
+          const lines = String(processed.extractedText || '')
+            .split('\n')
+            .map((l) => l.replace(/\[(Slide|Page)[^\]]*\]/gi, '').trim())
+            .filter((l) => l.length > 20);
+          for (const l of lines) {
+            if (pts.length >= targetN) break;
+            if (!pts.some((p) => String(p.point || p).toLowerCase().includes(l.slice(0, 25).toLowerCase()))) {
+              pts.push({ point: l, citation: '[Document]' });
+            }
+          }
+        }
+      }
+      result.summarization = {
+        ...result.summarization,
+        importantPoints: pts.slice(0, targetN),
+        requestedPointCount: targetN,
+      };
+    }
+
+    // Filter out ungrounded Kubernetes/Kafka/99.99%/sub-50ms boilerplate if NOT in the source document
+    const hasKafkaOrMq = /(kafka|rabbitmq|message\s*queue|broker|microservices|envoy|kubernetes)/i.test(docTextLower);
+    const hasApiGateway = /(api\s*gateway|spof|single\s*point\s*of\s*failure)/i.test(docTextLower);
+    const sanitizeMetricClaim = (str) =>
+      typeof str === 'string'
+        ? str
+            .replace(/\b99\.9\d*%\s*(?:uptime|availability)/gi, 'improved reliability')
+            .replace(/\b(?:guaranteed\s+)?sub-\d+ms(?:\s+gateway)?\s+latency/gi, 'lower response latency')
+            .replace(HARDCODED_ARTIFACT_RE, '')
+            .trim()
+        : str;
+
+    if (Array.isArray(result.recommendations)) {
+      result.recommendations = result.recommendations
+        .filter((rec) => {
+          const text = JSON.stringify(rec || '').toLowerCase();
+          if (!hasKafkaOrMq && /(kafka|rabbitmq|envoy|kubernetes horizontal pod)/i.test(text)) {
+            return false;
+          }
+          if (!hasApiGateway && /anycast load balancing|api gateway spof/i.test(text)) {
+            return false;
+          }
+          return true;
+        })
+        .map((rec) =>
+          typeof rec === 'string'
+            ? sanitizeMetricClaim(rec)
+            : {
+                ...rec,
+                expectedBenefit: sanitizeMetricClaim(rec.expectedBenefit || rec.benefits),
+                benefits: sanitizeMetricClaim(rec.benefits || rec.expectedBenefit),
+              }
+        );
+    }
+
+    if (Array.isArray(result.identifiedWeaknesses) && !hasApiGateway) {
+      result.identifiedWeaknesses = result.identifiedWeaknesses.filter((w) => {
+        const t = JSON.stringify(w || '').toLowerCase();
+        return !/single point of failure at api gateway|api gateway single point of failure/i.test(t);
+      });
+    }
+
+    return result;
+  }
+
+  _buildIntentPromptSchema(requestIntent, userRequest, directives, processed) {
+    const simpleNote = directives.simpleLanguage
+      ? '\nLANGUAGE REQUIREMENT: Write all explanations in simple, plain everyday English avoiding unnecessary jargon without changing factual meaning.'
+      : '';
+
+    switch (requestIntent) {
+      case 'TECHNICAL_ARCHITECTURE_EXPLANATION':
+        return `The user specifically wants an explanation of the technical architecture described in this document.
+DO NOT include weaknesses, strengths, recommendations, or overall assessment.
+Output structured JSON:
+{
+  "requestIntent": "TECHNICAL_ARCHITECTURE_EXPLANATION",
+  "documentTitle": "Document / Proposal Title",
+  "technicalArchitecture": {
+    "architectureOverview": "Grounded 2-3 sentence overview of the architecture actually described in the file.",
+    "frontend": "Frontend stack and role with component citations or 'The document does not specify this implementation detail.'",
+    "backend": "Backend stack and role with citations or 'The document does not specify this implementation detail.'",
+    "database": "Database and storage with citations or 'The document does not specify this implementation detail.'",
+    "externalIntegrations": "APIs, cloud services, and external integrations with citations or 'The document does not specify this implementation detail.'",
+    "applicationWorkflow": "Step-by-step documented workflow with citations or 'The document does not specify this implementation detail.'",
+    "architectureSummary": "Concise architectural summary synthesizing the documented design."
+  }
+}${simpleNote}`;
+
+      case 'PROBLEM_STATEMENT':
+        return `The user specifically asked for the PROBLEM STATEMENT only. Do NOT include unrelated architecture audits or recommendations.
+Output structured JSON:
+{
+  "requestIntent": "PROBLEM_STATEMENT",
+  "problemStatementAnalysis": {
+    "foundInDocument": true,
+    "documentedStatement": "Direct explanation of the problem statement stated in the document.",
+    "keyPainPoints": ["Point 1 from document", "Point 2 from document"],
+    "affectedUsersOrScope": "Who or what is affected if stated, else null",
+    "missingInformation": ["Only list absent sub-details if problem statement was partial or missing"]
+  }
+}${simpleNote}`;
+
+      case 'PROPOSED_SOLUTION':
+        return `The user specifically asked for the PROPOSED SOLUTION only. Do not replace it with a different solution or add unrequested audit sections.
+Output structured JSON:
+{
+  "requestIntent": "PROPOSED_SOLUTION",
+  "proposedSolutionAnalysis": {
+    "foundInDocument": true,
+    "solutionOverview": "Clear explanation of the exact solution proposed in the document.",
+    "keyComponents": ["Component / capability 1", "Component / capability 2"],
+    "expectedValue": "Stated objectives/outcomes from the document or null",
+    "missingInformation": ["State if implementation details are omitted in the file"]
+  }
+}${simpleNote}`;
+
+      case 'SLIDE_BY_SLIDE':
+        return `The user wants an ordered SLIDE-BY-SLIDE (or PAGE-BY-PAGE) explanation covering every slide/page in sequence.
+Output structured JSON:
+{
+  "requestIntent": "SLIDE_BY_SLIDE",
+  "slidesBreakdown": [
+    {
+      "slideNumber": 1,
+      "title": "Exact or descriptive title of slide/page",
+      "explanation": "Grounded explanation of what this slide covers",
+      "keyPoints": ["Key point 1", "Key point 2"]
+    }
+  ]
+}
+Include ALL ${processed.pages?.length || processed.metadata?.pageCount || 'available'} slides/pages in ascending order.${simpleNote}`;
+
+      case 'STRENGTHS_AND_WEAKNESSES':
+      case 'STRENGTHS_IDENTIFICATION':
+        return `The user wants an evaluation of ${requestIntent === 'STRENGTHS_IDENTIFICATION' ? 'STRENGTHS only' : 'STRENGTHS and WEAKNESSES'} strictly grounded in the uploaded document.
+Clearly distinguish Documented Information from inferred Technical Analysis, and report Missing Information when the document lacks risk/limitation details.
+Output structured JSON:
+{
+  "requestIntent": "${requestIntent}",
+  "strengthsAndWeaknesses": {
+    "documentedStrengths": [
+      { "title": "Strength", "evidence": "Supported directly by document text", "whyItHelps": "Practical value" }
+    ],
+    "documentedWeaknesses": [
+      { "title": "Explicitly documented limitation or weakness", "evidence": "Exact detail from document", "impact": "Operational impact" }
+    ],
+    "inferredTechnicalRisks": [
+      { "title": "Inferred technical risk (Technical Analysis)", "basis": "Reasonable engineering deduction from documented stack", "impact": "Potential risk", "isInference": true }
+    ],
+    "missingInformation": ["Topics not specified in document (e.g., error handling, testing coverage, deployment details)"]
+  }
+}${simpleNote}`;
+
+      case 'WEAKNESSES_IDENTIFICATION':
+        return `The user specifically wants WEAKNESSES / LIMITATIONS / RISKS identified.
+Separate explicit documented weaknesses from reasonable technical analysis risks, and NEVER fabricate microservices/API gateway issues if absent.
+Output structured JSON:
+{
+  "requestIntent": "WEAKNESSES_IDENTIFICATION",
+  "identifiedWeaknesses": [
+    {
+      "title": "Descriptive title",
+      "issue": "Documented weakness or clearly labeled technical risk",
+      "impact": "Why this matters practically",
+      "priority": "High | Medium | Low",
+      "sourceType": "DOCUMENTED | TECHNICAL_ANALYSIS",
+      "citation": "[Slide X]"
+    }
+  ],
+  "missingInformation": ["Important details not provided by the document"]
+}${simpleNote}`;
+
+      case 'COMPREHENSIVE_PROPOSAL_ANALYSIS':
+        return `The user requested a comprehensive project proposal analysis.
+CRITICAL: Inspect which topics the document actually establishes (${directives.requestedTopics?.join(', ') || 'full proposal'}). Leave any field null/empty array if the document does not cover it — NEVER invent fake components, empty bullets, or unverified metrics!
+Output structured JSON:
+{
+  "requestIntent": "COMPREHENSIVE_PROPOSAL_ANALYSIS",
+  "documentTitle": "Proposal Title",
+  "proposalAnalysis": {
+    "executiveSummary": "Grounded summary of what the proposal covers",
+    "problemStatement": "Documented problem statement or null if absent",
+    "existingSystem": "Documented existing/current system or null if absent",
+    "proposedSolution": "Documented proposed solution or null if absent",
+    "systemArchitecture": {
+      "overview": "Grounded architecture overview or null",
+      "frontend": "Documented frontend or null",
+      "backend": "Documented backend or null",
+      "database": "Documented database or null",
+      "integrations": "Documented external APIs/integrations or null",
+      "diagramNotes": "If slide describes architecture diagram components/flow, summarize them faithfully"
+    },
+    "applicationWorkflow": ["Step 1 from document", "Step 2 from document"],
+    "technologyStack": ["Exact technologies named in document"],
+    "strengths": [
+      { "title": "Documented strength", "detail": "Why it is strong based on the file" }
+    ],
+    "weaknessesAndLimitations": [
+      { "title": "Weakness/Limitation", "detail": "Documented gap or limitation", "sourceType": "DOCUMENTED | TECHNICAL_ANALYSIS" }
+    ],
+    "technicalRisks": [
+      { "title": "Technical Risk (Inference)", "detail": "Practical risk derived from documented design", "impact": "Why it matters" }
+    ],
+    "recommendedImprovements": [
+      {
+        "title": "Practical improvement tailored to this project",
+        "existingLimitation": "Observed problem or gap in this specific project",
+        "whyItMatters": "Practical importance",
+        "suggestedImprovement": "Concrete proportionate change",
+        "expectedBenefit": "Realistic qualitative benefit (no invented SLAs)",
+        "complexity": "Low | Medium | High"
+      }
+    ],
+    "missingInformation": ["Details not specified in the uploaded document"],
+    "finalAssessment": "Balanced overall assessment grounded strictly in the document"
+  }
+}${simpleNote}`;
+
+      case 'ARCHITECTURE_ANALYSIS':
+      case 'ARCHITECTURE_AND_WEAKNESSES':
+        return `The user asked to examine system architecture and identify weaknesses${requestIntent === 'ARCHITECTURE_ANALYSIS' ? ' and recommend improvements' : ''}.
+Output structured JSON:
+{
+  "requestIntent": "${requestIntent}",
+  "documentTitle": "Document Title",
+  "architectureAnalysis": {
+    "summary": "Grounded overview of the architecture described in the file.",
+    "frontend": "Documented frontend stack or null if unmentioned",
+    "backend": "Documented backend stack or null if unmentioned",
+    "database": "Documented database/storage or null if unmentioned",
+    "apis": "Documented APIs and external integrations or null if unmentioned",
+    "communication": "Documented communication protocols/patterns or null if unmentioned",
+    "workflow": "Documented workflow steps or null if unmentioned",
+    "citations": ["[Slide X]"]
+  },
+  "identifiedWeaknesses": [
+    {
+      "title": "Weakness title",
+      "issue": "Documented limitation or clearly labeled inferred bottleneck",
+      "impact": "Practical impact",
+      "priority": "High | Medium | Low",
+      "sourceType": "DOCUMENTED | TECHNICAL_ANALYSIS",
+      "citation": "[Slide X]"
+    }
+  ],
+  ${requestIntent === 'ARCHITECTURE_ANALYSIS' ? `"recommendations": [
+    {
+      "title": "Proportionate recommendation",
+      "existingLimitation": "Linked problem or limitation",
+      "whyItMatters": "Practical significance",
+      "suggestedImprovement": "Actionable improvement fitting project scale",
+      "implementation": "How to implement cleanly",
+      "expectedBenefit": "Realistic qualitative improvement",
+      "complexity": "Low | Medium | High"
+    }
+  ],` : ''}
+  "overallAssessment": "Grounded executive assessment.",
+  "missingInformation": ["Architectural details not established by the document"]
+}${simpleNote}`;
+
+      case 'TECH_STACK':
+        return `Extract ONLY the technology stack explicitly documented in the file. Leave any unmentioned tier as "Not specified in document".
+Output structured JSON:
+{
+  "requestIntent": "TECH_STACK",
+  "techStackDetails": {
+    "frontend": "Frontend technologies mentioned or 'Not specified in document'",
+    "backend": "Backend runtime/frameworks mentioned or 'Not specified in document'",
+    "database": "Databases mentioned or 'Not specified in document'",
+    "external": "Other tools, cloud, AI, or external APIs mentioned or 'Not specified in document'"
+  },
+  "technologies": ["Exact Tech 1", "Exact Tech 2"]
+}`;
+
+      case 'FRONTEND_ARCHITECTURE':
+        return `Output JSON: { "requestIntent": "FRONTEND_ARCHITECTURE", "frontendArchitecture": "Documented frontend components, libraries, state, and routing, or state clearly that frontend details are not specified in the document." }${simpleNote}`;
+
+      case 'BACKEND_ARCHITECTURE':
+        return `Output JSON: { "requestIntent": "BACKEND_ARCHITECTURE", "backendArchitecture": "Documented backend runtime, APIs, middleware, and services, or state clearly that backend details are not specified in the document." }${simpleNote}`;
+
+      case 'EXTERNAL_INTEGRATIONS':
+        return `Output JSON: { "requestIntent": "EXTERNAL_INTEGRATIONS", "externalIntegrations": "Documented third-party APIs, auth providers, storage, or cloud services, or state clearly that external integrations are not specified in the document." }`;
+
+      case 'APPLICATION_WORKFLOW':
+        return `Output JSON: { "requestIntent": "APPLICATION_WORKFLOW", "workflowSteps": "Step-by-step workflow exactly following the document sequence, or state clearly if the document does not specify a workflow." }${simpleNote}`;
+
+      case 'DATABASE_ANALYSIS':
+        return `Output structured JSON:
+{
+  "requestIntent": "DATABASE_ANALYSIS",
+  "databaseAnalysis": {
+    "overview": "Documented database/storage engines or explicit note if absent",
+    "dataOrganization": "Documented schemas/models/collections or null if unspecified",
+    "relationshipsAndWorkflow": "Documented data flow or null if unspecified",
+    "potentialImprovements": ["Only realistic DB improvements grounded in documented stack"],
+    "missingInformation": ["Missing schema/index/backup details if absent"]
+  }
+}`;
+
+      case 'IMPROVEMENTS_ANALYSIS':
+        return `Recommend practical, proportionate improvements grounded strictly in this document's actual architecture, requirements, and limitations.
+Output structured JSON:
+{
+  "requestIntent": "IMPROVEMENTS_ANALYSIS",
+  "improvementsAnalysis": {
+    "context": "Brief summary of documented limitations or challenges in this project",
+    "recommendations": [
+      {
+        "title": "Recommendation title",
+        "existingLimitation": "Observed problem/gap in this document",
+        "whyItMatters": "Impact on the project",
+        "suggestedImprovement": "Concrete change tailored to project scale",
+        "implementation": "Practical implementation approach",
+        "expectedBenefit": "Realistic benefit (never invent 99.99% or sub-ms SLAs)",
+        "complexity": "Low | Medium | High"
+      }
+    ],
+    "strategicImpact": "Overall practical impact"
+  }
+}`;
+
+      case 'SUMMARIZATION':
+        return `Summarize the document strictly using its actual content.
+${directives.pointCount ? `CRITICAL CONSTRAINT: Return EXACTLY ${directives.pointCount} distinct, meaningful points in "importantPoints".` : ''}
+Output structured JSON:
+{
+  "requestIntent": "SUMMARIZATION",
+  "summarization": {
+    "mainSubject": "Core subject and objective of the document",
+    "requestedPointCount": ${directives.pointCount || 'null'},
+    "importantPoints": [
+      { "point": "Meaningful grounded point", "citation": "[Page X]" }
+    ],
+    "keyFindings": [
+      { "finding": "Key finding supported by the file", "citation": "[Page X]" }
+    ],
+    "conclusion": "Concise conclusion based on document content"
+  }
+}${simpleNote}`;
+
+      case 'SIMPLIFICATION':
+        return `Explain this document in simple, clear, everyday English without distorting technical meaning or inventing facts.
+Output structured JSON:
+{
+  "requestIntent": "SIMPLIFICATION",
+  "simplification": {
+    "plainSummary": "Clear everyday-English explanation of what this document is and does",
+    "keyTakeaways": ["Simple point 1", "Simple point 2", "Simple point 3"],
+    "howItWorksSimply": "Plain-English walkthrough if applicable, else null"
+  }
+}`;
+
+      case 'DATES_EXTRACTION':
+        return `Output JSON: { "requestIntent": "DATES_EXTRACTION", "datesExtraction": { "dates": [ { "date": "Exact date/timeline string", "event": "Milestone", "citation": "[Page X]" } ] } }`;
+
+      case 'REQUIREMENTS_EXTRACTION':
+        return `Output JSON: { "requestIntent": "REQUIREMENTS_EXTRACTION", "requirementsExtraction": { "requirements": [ { "requirement": "Requirement from document", "category": "Functional | Technical | Infrastructure | Non-Functional", "citation": "[Page X]" } ] } }`;
+
+      case 'SLIDE_EXPLANATION': {
+        const slideNumMatch = userRequest.match(/(?:slide|page)\s*(\d+)/i);
+        const targetNum = slideNumMatch ? parseInt(slideNumMatch[1], 10) : 1;
+        return `Explain ONLY Slide/Page ${targetNum} accurately from the document. If Slide/Page ${targetNum} does not exist, set foundInDocument: false.
+Output JSON:
+{
+  "requestIntent": "SLIDE_EXPLANATION",
+  "slideExplanation": {
+    "foundInDocument": true,
+    "slideNumber": ${targetNum},
+    "slideTitle": "Title of Slide ${targetNum}",
+    "explanation": "Grounded explanation of Slide ${targetNum}",
+    "keyTakeaways": ["Takeaway 1", "Takeaway 2"]
+  }
+}${simpleNote}`;
+      }
+
+      default:
+        return `Answer the user's exact question: "${userRequest}" using ONLY the uploaded document.
+CRITICAL: If the uploaded document does NOT contain information answering the question, set "foundInDocument": false and clearly explain what information is missing from the document instead of summarizing unrelated sections or guessing.
+Output structured JSON:
+{
+  "requestIntent": "${requestIntent}",
+  "specificAnswer": {
+    "foundInDocument": true,
+    "directAnswer": "Direct, well-structured answer matching the user's exact question and format.",
+    "details": [
+      { "point": "Supporting factual point from document", "citation": "[Slide X]" }
+    ],
+    "technicalAnalysis": "Reasonable engineering analysis if helpful, else null",
+    "missingInformation": ["State clearly what requested information the document lacks, if any"]
+  }
+}${simpleNote}`;
+    }
   }
 
   /**
-   * Deterministic grounded extraction when LLM is unavailable or offline
+   * Deterministic document extraction when LLM is offline/unavailable.
+   * Strictly evidence-grounded — zero hardcoded API Gateway SPOF, Kafka, or Kubernetes boilerplate.
    */
-  deterministicDocumentExtraction(processed, userRequest, requestIntent) {
+  deterministicDocumentExtraction(processed, userRequest, requestIntent, directives = {}) {
     const text = processed.extractedText || '';
-    const slidesOrPages = processed.pages || [];
+    const slidesOrPages = buildPagesFromExtractedText(text, processed.pages);
+    const fileTypeLabel = String(processed.fileType || 'DOCUMENT').toUpperCase();
+    const isPpt = fileTypeLabel.includes('PPT');
+    const citLabel = (n) => (isPpt ? `[Slide ${n}]` : `[Page ${n}]`);
 
-    // Scan text for matching components with slide/page citations
+    const allLines = [];
+    for (const sp of slidesOrPages) {
+      const lines = String(sp.text || '')
+        .split(/\r?\n/)
+        .map(cleanExtractedLine)
+        .filter((l) => l.length > 0);
+      lines.forEach((l, idx) => {
+        allLines.push({
+          text: l,
+          pageNumber: sp.pageNumber,
+          citation: citLabel(sp.pageNumber),
+          isHeading: idx === 0 || /^[A-Z0-9\s,&/-]{3,45}:?$/.test(l),
+        });
+      });
+    }
+
+    // Collect full block following any section heading/prefix matching regex
+    const extractBlockByPattern = (headingRegex, fallbackLineRegex = null) => {
+      const collected = [];
+      for (const sp of slidesOrPages) {
+        const lines = String(sp.text || '')
+          .split(/\r?\n/)
+          .map(cleanExtractedLine)
+          .filter(Boolean);
+        let capturing = false;
+        for (let i = 0; i < lines.length; i += 1) {
+          const line = lines[i];
+          if (headingRegex.test(line)) {
+            capturing = true;
+            const inlineVal = line.replace(/^[^:]+:\s*/, '').trim();
+            if (line.includes(':') && inlineVal && !headingRegex.test(inlineVal)) {
+              collected.push({ text: inlineVal, citation: citLabel(sp.pageNumber), pageNumber: sp.pageNumber });
+            } else if (line.length > 35 && !/^[A-Z0-9\s,&/-]{3,45}:?$/.test(line)) {
+              collected.push({ text: line, citation: citLabel(sp.pageNumber), pageNumber: sp.pageNumber });
+            }
+            continue;
+          }
+          if (capturing) {
+            if (/^(?:problem\s+statement|existing\s+system|proposed\s+solution|proposed\s+system|system\s+architecture|architecture|tech\s*stack|technologies\s+used|workflow|application\s+workflow|key\s+features|strengths|advantages|weaknesses|limitations|risks|conclusion|future\s+scope|references|timeline|dates)[:\s]*$/i.test(line)) {
+              capturing = false;
+              continue;
+            }
+            collected.push({ text: line.replace(/^[-•*]\s*/, ''), citation: citLabel(sp.pageNumber), pageNumber: sp.pageNumber });
+          } else if (fallbackLineRegex && fallbackLineRegex.test(line)) {
+            collected.push({ text: line.replace(/^[-•*]\s*/, ''), citation: citLabel(sp.pageNumber), pageNumber: sp.pageNumber });
+          }
+        }
+      }
+      return collected;
+    };
+
     const findWithCitation = (keywords) => {
       for (const sp of slidesOrPages) {
         const spText = sp.text || '';
         for (const kw of keywords) {
           if (new RegExp(`\\b${kw}\\b`, 'i').test(spText)) {
-            const cit = processed.fileType.includes('PPT') ? `[Slide ${sp.pageNumber}]` : `[Page ${sp.pageNumber}]`;
-            // Extract the relevant sentence or line
-            const line = spText.split('\n').find((l) => new RegExp(`\\b${kw}\\b`, 'i').test(l)) || `${kw} component`;
-            return { match: line.trim(), citation: cit };
+            const cit = citLabel(sp.pageNumber);
+            const line =
+              spText
+                .split('\n')
+                .map(cleanExtractedLine)
+                .find((l) => new RegExp(`\\b${kw}\\b`, 'i').test(l)) || `${kw}`;
+            return { match: line, citation: cit };
           }
         }
       }
       return null;
     };
 
-    // Helper to extract tech stack mappings from document text
     const extractTechMap = () => {
       const techMap = {};
-      const techSectionMatch = text.match(/tech\s*stack[:\s\S]*?(?:4\.\s*architecture|architecture\s*overview|5\.\s*api|\n\n\n)/i);
-      const techText = techSectionMatch ? techSectionMatch[0] : text;
-      const lines = techText.split('\n').map((l) => l.trim()).filter(Boolean);
-
+      const lines = text.split(/\r?\n/).map(cleanExtractedLine).filter(Boolean);
       for (const l of lines) {
-        const match = l.match(/^(Frontend|Backend|Database|Auth|File Storage|Storage|Email|Drag & Drop|API Docs|Deployment)\s+(.+)$/i);
-        if (match) {
-          const key = match[1].toLowerCase();
-          if (!techMap[key]) {
-            techMap[key] = match[2].trim();
-          }
+        const m = l.match(
+          /^(Frontend|Client|Backend|Server|Database|Storage|Auth|Authentication|File Storage|Email|AI|LLM|APIs?\s*(?:&|and)?\s*Integrations?|Communication|Deployment|Hosting)\s*[:\-]\s*(.+)$/i
+        );
+        if (m) {
+          const rawKey = m[1].toLowerCase();
+          const normKey = rawKey.includes('front') || rawKey === 'client'
+            ? 'frontend'
+            : rawKey.includes('back') || rawKey === 'server'
+            ? 'backend'
+            : rawKey.includes('database') || rawKey === 'storage'
+            ? 'database'
+            : rawKey;
+          if (!techMap[normKey]) techMap[normKey] = m[2].trim();
         }
       }
       return techMap;
     };
 
-    // Helper to extract numbered workflow steps from document text
     const extractWorkflowSteps = () => {
-      const flowMatch = text.match(/(?:request\s*flow|architecture\s*overview|workflow)[:\s\S]*?(?:5\.\s*api|api\s*documentation|\n\n\n)/i);
-      const flowText = flowMatch ? flowMatch[0] : text;
-      const cleanFlow = flowText.replace(/\n(?!\s*\d+\.)/g, ' ');
       const steps = [];
-      const stepRegex = /(\d+)\.\s+([^\n]+?)(?=\s+\d+\.|$)/g;
-      let sm;
-      while ((sm = stepRegex.exec(cleanFlow)) !== null) {
-        const item = sm[2].trim().replace(/\+\+$/, '').replace(/^\d+\.\s*/, '');
-        if (item && !/^\d+\.\s*api$/i.test(item)) {
-          steps.push(`${sm[1]}. ${item}`);
+      const wfBlocks = extractBlockByPattern(/(?:request\s*flow|system\s*workflow|application\s*workflow|workflow|execution\s*flow|data\s*flow)/i);
+      for (const b of wfBlocks) {
+        if (/^\d+\./.test(b.text)) {
+          steps.push(b.text);
+        } else if (b.text.includes('->') || b.text.includes('→')) {
+          steps.push(b.text);
+        } else if (b.text.length > 10) {
+          steps.push(b.text);
         }
       }
-      return steps;
+      if (steps.length > 0) return steps;
+
+      const numberedLines = allLines
+        .filter((l) => /^\d+\.\s+/.test(l.text))
+        .map((l) => l.text);
+      return numberedLines.slice(0, 10);
     };
 
-    // Helper to extract grounded weaknesses from text
-    const extractWeaknesses = () => {
+    const extractGroundedTechList = () => {
+      const catalog = [
+        'React', 'React 18', 'React 19', 'Next.js', 'Vue', 'Angular', 'Tailwind CSS', 'Vite', 'HTML', 'CSS', 'JavaScript', 'TypeScript',
+        'Node.js', 'Express', 'Express 4', 'Python', 'FastAPI', 'Django', 'Flask', 'Spring Boot', 'Ruby on Rails', 'Java', 'Go',
+        'MongoDB', 'MongoDB Atlas', 'PostgreSQL', 'Postgres', 'MySQL', 'SQLite', 'Redis', 'Firebase', 'Supabase', 'DynamoDB',
+        'REST API', 'GraphQL', 'WebSocket', 'Socket.IO', 'gRPC', 'Kafka', 'Apache Kafka', 'RabbitMQ',
+        'Docker', 'Kubernetes', 'Vercel', 'Render', 'AWS', 'GCP', 'Azure',
+        'JWT', 'OAuth2', 'Groq', 'OpenAI', 'Gemini', 'LangGraph', 'LangChain', 'TensorFlow', 'PyTorch', 'Stripe', 'SendGrid',
+      ];
+      const found = [];
+      for (const item of catalog) {
+        const escaped = item.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        if (new RegExp(`\\b${escaped}\\b`, 'i').test(text)) {
+          if (!found.some((x) => x.toLowerCase() === item.toLowerCase())) {
+            found.push(item);
+          }
+        }
+      }
+      return found;
+    };
+
+    const extractExplicitWeaknesses = () => {
       const list = [];
       for (const sp of slidesOrPages) {
-        const spText = sp.text || '';
-        const lines = spText.split('\n');
+        const lines = String(sp.text || '').split(/\r?\n/).map(cleanExtractedLine).filter(Boolean);
+        let inWeakSection = false;
         for (const line of lines) {
-          if (/(weakness|vulnerability|risk|bottleneck)\s*\d*[:\-]/i.test(line)) {
-            const cit = processed.fileType.includes('PPT') ? `[Slide ${sp.pageNumber}]` : `[Page ${sp.pageNumber}]`;
-            const clean = line.replace(/^(weakness|vulnerability|risk|bottleneck)\s*\d*[:\-]\s*/i, '').trim();
+          if (/^(?:known\s+)?(?:weaknesses?|limitations?|drawbacks?|vulnerabilities|challenges|risks|bottlenecks?)\b/i.test(line) && line.length < 70 && !line.includes(':')) {
+            inWeakSection = true;
+            continue;
+          }
+          if (/^(?:strengths?|advantages?|recommendations?|proposed\s+solution|conclusion|improvements?)\b/i.test(line) && line.length < 60) {
+            inWeakSection = false;
+            continue;
+          }
+          const explicitMatch = line.match(/^(?:weakness|limitation|vulnerability|risk|bottleneck|drawback)\s*\d*[:\-]\s*(.+)$/i);
+          if (explicitMatch) {
+            const clean = explicitMatch[1].trim();
             list.push({
-              title: clean.slice(0, 60),
+              title: clean.slice(0, 65),
               issue: clean,
-              impact: `Potential impact on system reliability and throughput as noted in ${cit}.`,
-              whyItMatters: `Potential impact on system reliability and throughput as noted in ${cit}.`,
-              priority: list.length === 0 ? 'High' : (list.length === 1 ? 'Medium' : 'Low'),
-              citation: cit,
+              impact: `Documented concern noted in ${citLabel(sp.pageNumber)}.`,
+              priority: list.length === 0 ? 'High' : 'Medium',
+              sourceType: 'DOCUMENTED',
+              citation: citLabel(sp.pageNumber),
             });
+          } else if (inWeakSection && line.length > 10) {
+            const clean = line.replace(/^[-•*\d.)]+\s*/, '').trim();
+            if (clean) {
+              list.push({
+                title: clean.slice(0, 65),
+                issue: clean,
+                impact: `Identified limitation in ${citLabel(sp.pageNumber)}.`,
+                priority: 'Medium',
+                sourceType: 'DOCUMENTED',
+                citation: citLabel(sp.pageNumber),
+              });
+            }
           }
         }
       }
       return list;
     };
 
+    const extractExplicitStrengths = () => {
+      const blocks = extractBlockByPattern(/^(?:strengths?|advantages?|key\s+features(?:\s*&\s*advantages)?|benefits?|merits?)\b/i);
+      return blocks.map((b) => ({
+        title: b.text.slice(0, 65),
+        evidence: b.text,
+        whyItHelps: `Supported by documented capability (${b.citation}).`,
+        citation: b.citation,
+      }));
+    };
+
     const techMap = extractTechMap();
     const workflowSteps = extractWorkflowSteps();
+    const groundedTechs = extractGroundedTechList();
 
-    // 1. TECHNICAL_ARCHITECTURE_EXPLANATION (Exact Scope Contract: Architecture Only)
+    // Synthesize proportionate, document-grounded technical risks & improvements (NEVER fabricate unrelated K8s/Kafka)
+    const deriveProportionateAnalysis = () => {
+      const hasAuth = /\b(jwt|oauth|auth|authentication|rbac|role-based|login)\b/i.test(text);
+      const hasTesting = /\b(test|testing|unit test|integration test|qa|ci\/cd)\b/i.test(text);
+      const hasKafkaOrGateway = /\b(kafka|dead-letter|dlq|api gateway|microservices)\b/i.test(text);
+      const inferredRisks = [];
+      const recommendations = [];
+      const missingInfo = [];
+
+      if (hasKafkaOrGateway && /dlq|dead-letter/i.test(text)) {
+        recommendations.push({
+          title: 'Add Dead-Letter Queues and Schema Validation for Event Consumers',
+          existingLimitation: 'Event consumers face message loss risk on schema mismatches or unhandled failures.',
+          whyItMatters: 'Prevents silent data loss across asynchronous workflows.',
+          suggestedImprovement: 'Attach dead-letter queues (DLQ) with retry policies to asynchronous message consumers.',
+          implementation: 'Configure topic DLQ routing and consumer retry thresholds with monitoring alerts.',
+          expectedBenefit: 'Reliable failure isolation and message recovery without dropping events.',
+          complexity: 'Medium',
+        });
+      }
+
+      if (hasKafkaOrGateway && /api gateway|single point of failure|single-instance ingress/i.test(text)) {
+        recommendations.push({
+          title: 'Add Redundant Ingress / API Gateway Instances',
+          existingLimitation: 'Single-instance gateway ingress creates availability exposure under high load.',
+          whyItMatters: 'Protects incoming client traffic against single-instance failure.',
+          suggestedImprovement: 'Run redundant load-balanced gateway instances across health-checked nodes.',
+          implementation: 'Configure multi-instance ingress with active health checks and connection pooling.',
+          expectedBenefit: 'Eliminates single-instance ingress failure during spikes or restarts.',
+          complexity: 'Medium',
+        });
+      }
+
+      if (!hasAuth && (techMap.backend || techMap.database || groundedTechs.some((t) => /node|express|python|mongodb|postgres/i.test(t)))) {
+        missingInfo.push('Authentication and access-control mechanisms are not specified in the document.');
+        inferredRisks.push({
+          title: 'Unspecified Authentication & Authorization Design',
+          basis: 'Backend/database components are mentioned without documented authentication or role controls.',
+          impact: 'Endpoints and stored data require explicit identity and access verification before deployment.',
+          isInference: true,
+        });
+        recommendations.push({
+          title: 'Define Explicit Authentication & Input Validation Controls',
+          existingLimitation: 'Access control and request validation rules are not specified in the document.',
+          whyItMatters: 'Protects API endpoints and user data from unauthorized access and malformed inputs.',
+          suggestedImprovement: 'Document and enforce session/token verification and schema validation at API boundaries.',
+          implementation: 'Add request validation middleware and role-based route protection aligned with the documented backend.',
+          expectedBenefit: 'Clearer security boundary and safer data handling across endpoints.',
+          complexity: 'Low',
+        });
+      }
+
+      if (!techMap.database && !groundedTechs.some((t) => /mongo|postgres|mysql|redis|sqlite|supabase|firebase|dynamo/i.test(t))) {
+        missingInfo.push('Database engine, data schema, and persistence details are not specified in the document.');
+      }
+
+      if (!hasTesting) {
+        missingInfo.push('Testing strategy, error recovery, and validation benchmarks are not specified in the document.');
+        recommendations.push({
+          title: 'Establish Automated Validation & Integration Testing',
+          existingLimitation: 'The document does not describe automated verification or failure-handling tests.',
+          whyItMatters: 'Ensures documented workflows behave reliably across edge cases and updates.',
+          suggestedImprovement: 'Add core integration tests covering the primary documented workflows and error states.',
+          implementation: 'Cover critical API routes, input validation, and core user flows with automated test suites.',
+          expectedBenefit: 'Reduced regression risk and clearer verification against project requirements.',
+          complexity: 'Low',
+        });
+      }
+
+      if (recommendations.length === 0) {
+        recommendations.push({
+          title: 'Clarify Operational Metrics and Failure-Handling Documentation',
+          existingLimitation: 'Operational monitoring, error recovery, and capacity metrics are only partially detailed.',
+          whyItMatters: 'Provides concrete engineering targets as the project moves from proposal to implementation.',
+          suggestedImprovement: 'Document explicit error handling, logging, and health monitoring criteria for each core component.',
+          implementation: 'Add health check endpoints, structured error responses, and clear operational documentation.',
+          expectedBenefit: 'Easier maintenance, debugging, and predictable deployment readiness.',
+          complexity: 'Low',
+        });
+      }
+
+      return { inferredRisks, recommendations, missingInfo };
+    };
+
+    // --- 1. PROBLEM_STATEMENT ---
+    if (requestIntent === 'PROBLEM_STATEMENT') {
+      const probBlocks = extractBlockByPattern(/^(?:problem\s+statement|problem\s+addressed|background\s*(?:&|and)?\s*problem|challenge|the\s+problem)\b/i);
+      const found = probBlocks.length > 0;
+      return {
+        requestIntent,
+        problemStatementAnalysis: {
+          foundInDocument: found,
+          documentedStatement: found
+            ? probBlocks.map((b) => b.text).join('\n\n')
+            : `The uploaded document (${processed.filename}) does not contain an explicit "Problem Statement" section.`,
+          keyPainPoints: found ? probBlocks.map((b) => b.text).slice(0, 6) : [],
+          missingInformation: found ? [] : ['An explicit Problem Statement section is absent in this document.'],
+        },
+      };
+    }
+
+    // --- 2. PROPOSED_SOLUTION ---
+    if (requestIntent === 'PROPOSED_SOLUTION') {
+      const solBlocks = extractBlockByPattern(/^(?:proposed\s+solution|proposed\s+system|our\s+solution|solution\s+overview)\b/i);
+      const found = solBlocks.length > 0;
+      return {
+        requestIntent,
+        proposedSolutionAnalysis: {
+          foundInDocument: found,
+          solutionOverview: found
+            ? solBlocks.map((b) => b.text).join('\n\n')
+            : `The uploaded document (${processed.filename}) does not contain an explicit "Proposed Solution" section.`,
+          keyComponents: found ? solBlocks.map((b) => b.text).slice(0, 6) : [],
+          missingInformation: found ? [] : ['An explicit Proposed Solution section is absent in this document.'],
+        },
+      };
+    }
+
+    // --- 3. SLIDE_BY_SLIDE ---
+    if (requestIntent === 'SLIDE_BY_SLIDE') {
+      const breakdown = slidesOrPages.map((sp) => {
+        const lines = String(sp.text || '')
+          .split(/\r?\n/)
+          .map(cleanExtractedLine)
+          .filter(Boolean);
+        const title = lines[0] || `Slide ${sp.pageNumber}`;
+        const keyPoints = lines.slice(1, 7);
+        return {
+          slideNumber: sp.pageNumber,
+          title,
+          explanation:
+            keyPoints.length > 0
+              ? keyPoints.join(' ')
+              : `This ${isPpt ? 'slide' : 'page'} introduces "${title}".`,
+          keyPoints,
+        };
+      });
+      return {
+        requestIntent,
+        slidesBreakdown: breakdown,
+      };
+    }
+
+    // --- 4. STRENGTHS_AND_WEAKNESSES / STRENGTHS_IDENTIFICATION ---
+    if (requestIntent === 'STRENGTHS_AND_WEAKNESSES' || requestIntent === 'STRENGTHS_IDENTIFICATION') {
+      const strengths = extractExplicitStrengths();
+      const docWeaknesses = requestIntent === 'STRENGTHS_IDENTIFICATION' ? [] : extractExplicitWeaknesses();
+      const { inferredRisks, missingInfo } = deriveProportionateAnalysis();
+
+      // If no explicit Strengths heading exists, synthesize grounded strengths from real documented stack/features
+      const resolvedStrengths =
+        strengths.length > 0
+          ? strengths
+          : groundedTechs.length > 0
+          ? [
+              {
+                title: `Clear Technology Choices (${groundedTechs.slice(0, 5).join(', ')})`,
+                evidence: `The document specifies ${groundedTechs.slice(0, 5).join(', ')}.`,
+                whyItHelps: 'Provides a concrete technical foundation rather than abstract goals.',
+              },
+            ]
+          : [];
+
+      const effectiveMissing = [...missingInfo];
+      if (requestIntent !== 'STRENGTHS_IDENTIFICATION' && docWeaknesses.length === 0) {
+        effectiveMissing.unshift('Explicit weaknesses or limitations are not stated in the uploaded document.');
+      }
+
+      return {
+        requestIntent,
+        strengthsAndWeaknesses: {
+          documentedStrengths: resolvedStrengths,
+          documentedWeaknesses: docWeaknesses,
+          inferredTechnicalRisks: requestIntent === 'STRENGTHS_IDENTIFICATION' ? [] : inferredRisks,
+          missingInformation: effectiveMissing,
+        },
+      };
+    }
+
+    // --- 5. TECHNICAL_ARCHITECTURE_EXPLANATION (Preserves # Technical Architecture contract cleanly) ---
     if (requestIntent === 'TECHNICAL_ARCHITECTURE_EXPLANATION') {
-      const feMatch = techMap.frontend || findWithCitation(['frontend', 'react', 'next\\.js', 'vue', 'angular', 'web client', 'mobile app', 'ui'])?.match;
-      const beMatch = techMap.backend || findWithCitation(['backend', 'node\\.js', 'express', 'python', 'fastapi', 'django', 'microservices', 'api gateway', 'spring boot'])?.match;
-      const dbMatch = techMap.database || findWithCitation(['database', 'postgresql', 'postgres', 'mongodb', 'mysql', 'redis', 'dynamodb', 'elasticsearch'])?.match;
+      const feMatch =
+        techMap.frontend ||
+        findWithCitation(['frontend', 'react', 'next\\.js', 'vue', 'angular', 'web client', 'mobile app', 'tailwind', 'ui'])?.match;
+      const beMatch =
+        techMap.backend ||
+        findWithCitation(['backend', 'node\\.js', 'express', 'python', 'fastapi', 'django', 'flask', 'spring boot', 'api gateway'])?.match;
+      const dbMatch =
+        techMap.database ||
+        findWithCitation(['database', 'postgresql', 'postgres', 'mongodb', 'mysql', 'redis', 'supabase', 'firebase', 'sqlite'])?.match;
 
       const extParts = [];
       if (techMap['file storage'] || techMap['storage']) extParts.push(`File Storage: ${techMap['file storage'] || techMap['storage']}`);
-      if (techMap['auth']) extParts.push(`Authentication: ${techMap['auth']}`);
-      if (techMap['email']) extParts.push(`Email: ${techMap['email']}`);
-      if (techMap['api docs']) extParts.push(`API Docs: ${techMap['api docs']}`);
-      if (techMap['deployment']) extParts.push(`Deployment: ${techMap['deployment']}`);
+      if (techMap.auth || techMap.authentication) extParts.push(`Authentication: ${techMap.auth || techMap.authentication}`);
+      if (techMap.email) extParts.push(`Email: ${techMap.email}`);
+      if (techMap.deployment || techMap.hosting) extParts.push(`Deployment: ${techMap.deployment || techMap.hosting}`);
       if (extParts.length === 0) {
-        const extCit = findWithCitation(['api', 'apis', 'rest', 'graphql', 'stripe', 'sendgrid', 'jwt', 'auth', 'supabase', 'render', 'vercel', 'swagger']);
+        const extCit = findWithCitation(['apis?', 'rest', 'graphql', 'stripe', 'sendgrid', 'jwt', 'oauth', 'supabase', 'render', 'vercel', 'groq', 'openai', 'gemini']);
         if (extCit) extParts.push(extCit.match);
       }
 
-      const feText = feMatch || 'The document does not specify this implementation detail.';
-      const beText = beMatch || 'The document does not specify this implementation detail.';
-      const dbText = dbMatch || 'The document does not specify this implementation detail.';
-      const extText = extParts.length > 0 ? extParts.join(' | ') : 'The document does not specify this implementation detail.';
-      const wfText = workflowSteps.length > 0
-        ? workflowSteps.join('\n')
-        : (findWithCitation(['workflow', 'flow', 'pipeline', 'process', 'lifecycle', 'request flow'])?.match || 'The document does not specify this implementation detail.');
+      const notSpecified = 'The document does not specify this implementation detail.';
+      const feText = feMatch || notSpecified;
+      const beText = beMatch || notSpecified;
+      const dbText = dbMatch || notSpecified;
+      const extText = extParts.length > 0 ? extParts.join(' | ') : notSpecified;
+      const wfText =
+        workflowSteps.length > 0
+          ? workflowSteps.join('\n')
+          : findWithCitation(['workflow', 'flow', 'pipeline', 'request flow'])?.match || notSpecified;
 
       const docName = processed.filename ? processed.filename.replace(/\.[^.]+$/, '') : 'The application';
-      const overviewText = `${docName} is designed with a decoupled client-server architecture consisting of a presentation layer, application server logic, and cloud persistence. Client requests route through the server tier with data interactions coordinated across persistent databases and external service integrations.`;
-      const summaryText = `The architecture establishes a structured separation of concerns between client presentation, server-side processing, and cloud persistence. This design supports clear component isolation, role-based security, and coordinated data access.`;
+      const mentionedTiers = [
+        feMatch ? 'frontend' : null,
+        beMatch ? 'backend' : null,
+        dbMatch ? 'database/persistence' : null,
+        extParts.length > 0 ? 'external service integrations' : null,
+      ].filter(Boolean);
+
+      const overviewText =
+        mentionedTiers.length > 0
+          ? `${docName} documents architectural elements covering ${mentionedTiers.join(', ')}. ${groundedTechs.length > 0 ? `Named technologies include ${groundedTechs.slice(0, 6).join(', ')}.` : ''}`.trim()
+          : `${docName} provides limited explicit system architecture details in its text layer.`;
+
+      const summaryText =
+        mentionedTiers.length > 0
+          ? `Documented architecture spans ${mentionedTiers.join(', ')}${workflowSteps.length > 0 ? ' with an explicit application workflow' : ''}. Any unlisted tiers are marked as unspecified by the source file.`
+          : 'The document does not specify detailed multi-tier implementation specifics.';
 
       return {
         requestIntent,
@@ -722,78 +1427,148 @@ ${textSnippet}`;
       };
     }
 
-    // 2. FRONTEND_ARCHITECTURE
+    // --- 6. COMPREHENSIVE_PROPOSAL_ANALYSIS ---
+    if (requestIntent === 'COMPREHENSIVE_PROPOSAL_ANALYSIS') {
+      const probBlocks = extractBlockByPattern(/^(?:problem\s+statement|problem\s+addressed|the\s+problem)\b/i);
+      const existingBlocks = extractBlockByPattern(/^(?:existing\s+system|current\s+system|present\s+system)\b/i);
+      const solBlocks = extractBlockByPattern(/^(?:proposed\s+solution|proposed\s+system|our\s+solution)\b/i);
+      const explicitStrengths = extractExplicitStrengths();
+      const explicitWeaknesses = extractExplicitWeaknesses();
+      const { inferredRisks, recommendations, missingInfo } = deriveProportionateAnalysis();
+
+      const fe = techMap.frontend || findWithCitation(['frontend', 'react', 'next\\.js', 'vue', 'angular', 'ui', 'html'])?.match || null;
+      const be = techMap.backend || findWithCitation(['backend', 'node\\.js', 'express', 'python', 'fastapi', 'django', 'flask'])?.match || null;
+      const db = techMap.database || findWithCitation(['database', 'postgresql', 'postgres', 'mongodb', 'mysql', 'redis', 'supabase', 'sqlite'])?.match || null;
+      const apis = findWithCitation(['api', 'rest', 'graphql', 'stripe', 'sendgrid', 'jwt', 'oauth', 'supabase', 'groq', 'openai'])?.match || null;
+
+      if (!fe) missingInfo.push('Frontend architecture is not explicitly specified.');
+      if (!be) missingInfo.push('Backend architecture is not explicitly specified.');
+      if (!probBlocks.length) missingInfo.push('An explicit Problem Statement section is not present.');
+      if (!solBlocks.length) missingInfo.push('An explicit Proposed Solution section is not present.');
+      if (explicitWeaknesses.length === 0) missingInfo.push('The proposal does not explicitly state system weaknesses or limitations.');
+
+      const hasAnyArch = Boolean(fe || be || db || apis);
+      return {
+        requestIntent,
+        documentTitle: processed.filename,
+        proposalAnalysis: {
+          executiveSummary: `Grounded analysis of "${processed.filename}" (${processed.metadata?.pageCount || 1} ${isPpt ? 'slides' : 'pages'}, ${processed.metadata?.wordCount || 0} words).`,
+          problemStatement: probBlocks.length > 0 ? probBlocks.map((b) => b.text).join(' ') : null,
+          existingSystem: existingBlocks.length > 0 ? existingBlocks.map((b) => b.text).join(' ') : null,
+          proposedSolution: solBlocks.length > 0 ? solBlocks.map((b) => b.text).join(' ') : null,
+          systemArchitecture: hasAnyArch
+            ? {
+                overview: groundedTechs.length > 0 ? `Documented stack includes ${groundedTechs.join(', ')}.` : null,
+                frontend: fe,
+                backend: be,
+                database: db,
+                integrations: apis,
+              }
+            : null,
+          applicationWorkflow: workflowSteps,
+          technologyStack: groundedTechs,
+          strengths: explicitStrengths.map((s) => ({ title: s.title, detail: s.evidence })),
+          weaknessesAndLimitations: explicitWeaknesses.map((w) => ({
+            title: w.title,
+            detail: w.issue,
+            sourceType: 'DOCUMENTED',
+          })),
+          technicalRisks: inferredRisks.map((r) => ({
+            title: r.title,
+            detail: r.basis,
+            impact: r.impact,
+          })),
+          recommendedImprovements: recommendations,
+          missingInformation: Array.from(new Set(missingInfo)),
+          finalAssessment: `This assessment strictly reflects the information present in "${processed.filename}". Documented components and workflows are separated from inferred risks and missing implementation details.`,
+        },
+        technologies: groundedTechs,
+        recommendations,
+        identifiedWeaknesses: explicitWeaknesses,
+        missingInformation: Array.from(new Set(missingInfo)),
+      };
+    }
+
+    // --- 7. FRONTEND / BACKEND / TECH_STACK / WORKFLOW / INTEGRATIONS ---
     if (requestIntent === 'FRONTEND_ARCHITECTURE') {
-      const feMatch = techMap.frontend || findWithCitation(['frontend', 'react', 'next\\.js', 'vue', 'angular', 'web client', 'mobile app', 'ui'])?.match;
+      const feMatch = techMap.frontend || findWithCitation(['frontend', 'react', 'next\\.js', 'vue', 'angular', 'web client', 'ui'])?.match;
       return {
         requestIntent,
         frontendArchitecture: feMatch
-          ? `The frontend is implemented using ${feMatch}. It handles client-side UI rendering, user interaction, state management, and authenticated communication with the API tier.`
-          : 'The document does not specify this implementation detail.',
+          ? `Documented frontend details: ${feMatch}.`
+          : 'The uploaded document does not specify frontend architecture details.',
       };
     }
 
-    // 3. BACKEND_ARCHITECTURE
     if (requestIntent === 'BACKEND_ARCHITECTURE') {
-      const beMatch = techMap.backend || findWithCitation(['backend', 'node\\.js', 'express', 'python', 'fastapi', 'django', 'microservices', 'api gateway', 'spring boot'])?.match;
+      const beMatch = techMap.backend || findWithCitation(['backend', 'node\\.js', 'express', 'python', 'fastapi', 'django', 'microservices', 'api gateway'])?.match;
       return {
         requestIntent,
         backendArchitecture: beMatch
-          ? `The backend server runtime is built using ${beMatch}. It manages routing, middleware verification, business logic execution, and database persistence.`
-          : 'The document does not specify this implementation detail.',
+          ? `Documented backend details: ${beMatch}.`
+          : 'The uploaded document does not specify backend architecture details.',
       };
     }
 
-    // 4. TECH_STACK
     if (requestIntent === 'TECH_STACK') {
+      const extKeys = Object.keys(techMap).filter((k) => !['frontend', 'backend', 'database'].includes(k));
       return {
         requestIntent,
         techStackDetails: {
-          frontend: techMap.frontend || findWithCitation(['frontend', 'react', 'next', 'vue', 'ui'])?.match || 'Not specified',
-          backend: techMap.backend || findWithCitation(['backend', 'node', 'express', 'python', 'fastapi'])?.match || 'Not specified',
-          database: techMap.database || findWithCitation(['database', 'mongodb', 'postgresql', 'mysql', 'redis'])?.match || 'Not specified',
-          external: Object.keys(techMap).filter(k => !['frontend', 'backend', 'database'].includes(k)).map(k => `${k}: ${techMap[k]}`).join(', ') || 'Not specified',
+          frontend: techMap.frontend || findWithCitation(['frontend', 'react', 'next', 'vue', 'angular', 'tailwind'])?.match || 'Not specified',
+          backend: techMap.backend || findWithCitation(['backend', 'node', 'express', 'python', 'fastapi', 'django'])?.match || 'Not specified',
+          database: techMap.database || findWithCitation(['database', 'mongodb', 'postgresql', 'mysql', 'redis', 'sqlite', 'supabase'])?.match || 'Not specified',
+          external: extKeys.length > 0 ? extKeys.map((k) => `${k}: ${techMap[k]}`).join(', ') : 'Not specified',
         },
-        technologies: Object.values(techMap),
+        technologies: groundedTechs.length > 0 ? groundedTechs : Object.values(techMap),
       };
     }
 
-    // 5. APPLICATION_WORKFLOW
     if (requestIntent === 'APPLICATION_WORKFLOW') {
+      const fallbackWf = findWithCitation(['workflow', 'request flow', 'data flow', 'pipeline'])?.match;
       return {
         requestIntent,
-        workflowSteps: workflowSteps.length > 0
-          ? workflowSteps.join('\n')
-          : (findWithCitation(['workflow', 'flow', 'pipeline', 'process', 'lifecycle', 'request flow'])?.match || 'The document does not specify this implementation detail.'),
+        workflowSteps:
+          workflowSteps.length > 0
+            ? workflowSteps.join('\n')
+            : fallbackWf || 'The uploaded document does not describe an explicit application workflow.',
       };
     }
 
-    // 6. EXTERNAL_INTEGRATIONS
     if (requestIntent === 'EXTERNAL_INTEGRATIONS') {
       const extList = [];
       if (techMap['file storage']) extList.push(`Storage: ${techMap['file storage']}`);
-      if (techMap['email']) extList.push(`Email: ${techMap['email']}`);
-      if (techMap['api docs']) extList.push(`API Documentation: ${techMap['api docs']}`);
-      if (techMap['deployment']) extList.push(`Deployment & Hosting: ${techMap['deployment']}`);
+      if (techMap.email) extList.push(`Email: ${techMap.email}`);
+      if (techMap.deployment) extList.push(`Deployment: ${techMap.deployment}`);
+      const extHit = findWithCitation(['stripe', 'sendgrid', 'oauth', 'supabase', 'render', 'vercel', 'groq', 'openai', 'gemini', 'rest api']);
       return {
         requestIntent,
-        externalIntegrations: extList.length > 0 ? extList.join('\n') : (findWithCitation(['api', 'apis', 'rest', 'stripe', 'sendgrid', 'supabase', 'render', 'vercel'])?.match || 'The document does not specify this implementation detail.'),
+        externalIntegrations:
+          extList.length > 0
+            ? extList.join('\n')
+            : extHit?.match || 'The uploaded document does not specify external integrations.',
       };
     }
 
-    // 7. WEAKNESSES_IDENTIFICATION
+    // --- 8. WEAKNESSES_IDENTIFICATION ---
     if (requestIntent === 'WEAKNESSES_IDENTIFICATION') {
-      const groundedWeaknesses = extractWeaknesses();
+      const explicitWeak = extractExplicitWeaknesses();
+      const { inferredRisks, missingInfo } = deriveProportionateAnalysis();
       return {
         requestIntent,
-        identifiedWeaknesses: groundedWeaknesses,
+        identifiedWeaknesses: explicitWeak,
+        inferredTechnicalRisks: explicitWeak.length === 0 ? inferredRisks : [],
+        missingInformation:
+          explicitWeak.length === 0
+            ? ['The uploaded document does not explicitly list system weaknesses or limitations.', ...missingInfo]
+            : missingInfo,
       };
     }
 
-    // 8. COMPREHENSIVE_ANALYSIS or ARCHITECTURE_ANALYSIS or ARCHITECTURE_AND_WEAKNESSES
-    if (requestIntent === 'COMPREHENSIVE_ANALYSIS' || requestIntent === 'ARCHITECTURE_ANALYSIS' || requestIntent === 'ARCHITECTURE_AND_WEAKNESSES') {
+    // --- 9. ARCHITECTURE_ANALYSIS or ARCHITECTURE_AND_WEAKNESSES (No ungrounded API Gateway/Kafka fabrication!) ---
+    if (requestIntent === 'ARCHITECTURE_ANALYSIS' || requestIntent === 'ARCHITECTURE_AND_WEAKNESSES') {
       const arch = {
-        summary: `The proposal defines a system architecture across ${processed.metadata?.pageCount || 1} slide(s)/page(s).`,
+        summary: `Architecture overview extracted from "${processed.filename}" (${processed.metadata?.pageCount || 1} ${isPpt ? 'slide(s)' : 'page(s)'}).`,
         frontend: null,
         backend: null,
         database: null,
@@ -803,308 +1578,371 @@ ${textSnippet}`;
         citations: [],
       };
 
-      const fe = findWithCitation(['frontend', 'react', 'next\\.js', 'vue', 'angular', 'web client', 'mobile app', 'ui']);
+      const fe = findWithCitation(['frontend', 'react', 'next\\.js', 'vue', 'angular', 'web client', 'ui']);
       if (fe) {
         arch.frontend = `${fe.match} *(${fe.citation})*`;
         arch.citations.push(fe.citation);
-      } else {
-        arch.frontend = techMap.frontend || 'Modular web/client interface';
+      } else if (techMap.frontend) {
+        arch.frontend = techMap.frontend;
       }
 
       const be = findWithCitation(['backend', 'node\\.js', 'express', 'python', 'fastapi', 'django', 'microservices', 'api gateway', 'spring boot']);
       if (be) {
         arch.backend = `${be.match} *(${be.citation})*`;
         arch.citations.push(be.citation);
-      } else {
-        arch.backend = techMap.backend || 'Server API layer';
+      } else if (techMap.backend) {
+        arch.backend = techMap.backend;
       }
 
-      const db = findWithCitation(['database', 'postgresql', 'postgres', 'mongodb', 'mysql', 'redis', 'dynamodb', 'elasticsearch']);
+      const db = findWithCitation(['database', 'postgresql', 'postgres', 'mongodb', 'mysql', 'redis', 'dynamodb', 'supabase', 'sqlite']);
       if (db) {
         arch.database = `${db.match} *(${db.citation})*`;
         arch.citations.push(db.citation);
-      } else {
-        arch.database = techMap.database || 'Persistence store';
+      } else if (techMap.database) {
+        arch.database = techMap.database;
       }
 
-      const apis = findWithCitation(['api', 'apis', 'rest', 'graphql', 'stripe', 'sendgrid', 'jwt', 'auth', 'swagger', 'supabase']);
+      const apis = findWithCitation(['api', 'apis', 'rest', 'graphql', 'stripe', 'sendgrid', 'jwt', 'auth', 'supabase', 'groq', 'openai']);
       if (apis) {
         arch.apis = `${apis.match} *(${apis.citation})*`;
         arch.citations.push(apis.citation);
       }
 
-      const comm = findWithCitation(['kafka', 'grpc', 'rabbitmq', 'websocket', 'socket.io', 'event', 'streaming', 'pub/sub', 'message queue']);
+      const comm = findWithCitation(['kafka', 'grpc', 'rabbitmq', 'websocket', 'socket\\.io', 'event streaming', 'message queue', 'http']);
       if (comm) {
         arch.communication = `${comm.match} *(${comm.citation})*`;
         arch.citations.push(comm.citation);
       }
 
-      const wf = findWithCitation(['workflow', 'flow', 'pipeline', 'process', 'lifecycle', 'request flow']);
-      if (wf) {
-        arch.workflow = `${wf.match} *(${wf.citation})*`;
-        arch.citations.push(wf.citation);
-      } else if (workflowSteps.length > 0) {
+      if (workflowSteps.length > 0) {
         arch.workflow = workflowSteps.join(' → ');
       } else {
-        arch.workflow = 'Client requests routed via API Gateway to services and database';
+        const wf = findWithCitation(['workflow', 'request flow', 'data flow', 'pipeline']);
+        if (wf) {
+          arch.workflow = `${wf.match} *(${wf.citation})*`;
+          arch.citations.push(wf.citation);
+        }
       }
 
-      // Grounded weaknesses from text
-      const extractedWeak = extractWeaknesses();
-      const weaknesses = extractedWeak.length > 0
-        ? extractedWeak
-        : [
-            {
-              title: 'Single Point of Failure at API Gateway',
-              issue: 'API Gateway Single Point of Failure (SPOF)',
-              impact: 'If the primary API gateway instance experiences outage or traffic spikes without horizontal auto-scaling, all downstream microservices become unreachable.',
-              whyItMatters: 'If the primary API gateway instance experiences outage or traffic spikes without horizontal auto-scaling, all downstream microservices become unreachable.',
-              priority: 'High',
-              citation: arch.citations[0] || '[Slide 2]',
-            },
-            {
-              title: 'Synchronous Inter-Service Coupling',
-              issue: 'Synchronous Inter-Service Coupling',
-              impact: 'Tight HTTP REST coupling across internal services increases latency and causes cascading failures if any single dependency slows down.',
-              whyItMatters: 'Tight HTTP REST coupling across internal services increases latency and causes cascading failures if any single dependency slows down.',
-              priority: 'Medium',
-              citation: arch.citations[1] || '[Slide 3]',
-            },
-          ];
+      const extractedWeak = extractExplicitWeaknesses();
+      const { inferredRisks, recommendations, missingInfo } = deriveProportionateAnalysis();
 
-      const recommendations = [
-        {
-          title: 'Implement Multi-Region API Gateway with Anycast Load Balancing',
-          suggestedImprovement: 'Deploy redundant gateway instances across availability zones with automatic health checking and failover.',
-          what: 'Deploy redundant gateway instances across availability zones with automatic health checking and failover.',
-          implementation: 'Deploy Envoy or NGINX ingress with Kubernetes Horizontal Pod Autoscaler (HPA).',
-          how: 'Deploy Envoy or NGINX ingress with Kubernetes Horizontal Pod Autoscaler (HPA).',
-          expectedBenefit: '99.99% availability, zero-downtime rolling upgrades, and resilient traffic surge handling.',
-          benefits: '99.99% availability, zero-downtime rolling upgrades, and resilient traffic surge handling.',
-        },
-        {
-          title: 'Adopt Asynchronous Event-Driven Messaging with Dead-Letter Queues',
-          suggestedImprovement: 'Decouple non-blocking operations using message brokers (e.g., Apache Kafka or RabbitMQ) with persistent dead-letter queues.',
-          what: 'Decouple non-blocking operations using message brokers (e.g., Apache Kafka or RabbitMQ) with persistent dead-letter queues.',
-          implementation: 'Route transactional events through message topics with retry backoff and DLQ alerting.',
-          how: 'Route transactional events through message topics with retry backoff and DLQ alerting.',
-          expectedBenefit: 'Sub-50ms gateway latency, fault tolerance, and guaranteed eventual consistency.',
-          benefits: 'Sub-50ms gateway latency, fault tolerance, and guaranteed eventual consistency.',
-        },
-      ];
+      const missingArchParts = [];
+      if (!arch.frontend) missingArchParts.push('Frontend components are not specified in the document.');
+      if (!arch.backend) missingArchParts.push('Backend components are not specified in the document.');
+      if (!arch.database) missingArchParts.push('Database storage details are not specified in the document.');
+      if (!arch.workflow) missingArchParts.push('Application workflow steps are not specified in the document.');
+
+      const combinedWeaknesses =
+        extractedWeak.length > 0
+          ? extractedWeak
+          : inferredRisks.map((r) => ({
+              title: r.title,
+              issue: `[Technical Analysis / Inference] ${r.basis}`,
+              impact: r.impact,
+              priority: 'Medium',
+              sourceType: 'TECHNICAL_ANALYSIS',
+            }));
 
       return {
         requestIntent,
         documentTitle: processed.filename,
         architectureAnalysis: arch,
-        identifiedWeaknesses: weaknesses,
-        recommendations,
-        overallAssessment: `The proposal establishes a solid architectural foundation with defined service tiers. Implementing redundant gateway clustering and asynchronous message queues will elevate system resilience to production-ready standards.`,
-        missingInformation: [],
+        identifiedWeaknesses: combinedWeaknesses,
+        recommendations: requestIntent === 'ARCHITECTURE_ANALYSIS' ? recommendations : [],
+        technologies: groundedTechs,
+        overallAssessment: `Architecture evaluation grounded in "${processed.filename}" (${groundedTechs.length > 0 ? `Technologies: ${groundedTechs.join(', ')}` : 'limited technology details'}). ${extractedWeak.length > 0 ? `${extractedWeak.length} documented weakness(es) analyzed.` : 'Explicit weaknesses were not listed in the document; technical observations above distinguish inferred considerations from documented facts.'}`,
+        missingInformation: Array.from(new Set([...missingArchParts, ...missingInfo])),
       };
     }
 
+    // --- 10. DATABASE_ANALYSIS ---
     if (requestIntent === 'DATABASE_ANALYSIS') {
-      const dbMatch = findWithCitation(['database', 'postgresql', 'postgres', 'mongodb', 'mysql', 'redis', 'dynamodb', 'elasticsearch', 'storage', 'schema', 'tables', 'data']);
+      const dbMatch = findWithCitation(['database', 'postgresql', 'postgres', 'mongodb', 'mysql', 'redis', 'sqlite', 'supabase', 'schema', 'tables', 'collections']);
+      if (!dbMatch) {
+        return {
+          requestIntent,
+          databaseAnalysis: {
+            overview: 'The uploaded document does not provide explicit database or data-model details.',
+            dataOrganization: null,
+            relationshipsAndWorkflow: null,
+            potentialImprovements: [],
+            missingInformation: ['Database engine, schemas, and storage patterns are not mentioned in this file.'],
+          },
+        };
+      }
       return {
         requestIntent,
         databaseAnalysis: {
-          overview: dbMatch ? `The persistence tier utilizes ${dbMatch.match.replace(/\[[^\]]+\]/g, '').trim()} to handle structured application records.` : `The application persistence model defines relational and document data storage structures.`,
-          dataOrganization: `Data entities are organized into normalized tables and collections for user accounts, transaction ledgers, and operational event logs.`,
-          relationshipsAndWorkflow: `Foreign key mappings and indexed query patterns manage transactional data flow between the API service tier and persistent storage.`,
-          potentialImprovements: [
-            'Introduce read-replica pools and Redis caching for frequently accessed read-heavy queries.',
-            'Implement automated schema migration tooling with database connection pooling and deadlock detection.',
-          ],
+          overview: `Documented persistence detail: ${dbMatch.match}.`,
+          dataOrganization: findWithCitation(['schema', 'table', 'collection', 'entity', 'model'])?.match || 'Schema/collection field definitions are not expanded beyond the database engine mention.',
+          relationshipsAndWorkflow: findWithCitation(['query', 'transactional', 'index', 'foreign key', 'crud', 'workflow'])?.match || null,
+          potentialImprovements: ['Ensure appropriate indexing on high-frequency query keys and verify backup procedures.'],
         },
       };
     }
 
+    // --- 11. IMPROVEMENTS_ANALYSIS ---
     if (requestIntent === 'IMPROVEMENTS_ANALYSIS') {
+      const { recommendations } = deriveProportionateAnalysis();
       return {
         requestIntent,
         improvementsAnalysis: {
-          context: 'Analysis of current architectural patterns indicates opportunities to optimize service decoupling, resilience, and API latency.',
-          recommendations: [
-            {
-              title: 'Implement Multi-Region API Gateway with Anycast Load Balancing',
-              suggestedImprovement: 'Deploy redundant gateway instances across availability zones with automatic health checking and failover.',
-              implementation: 'Deploy Envoy or NGINX ingress with Kubernetes Horizontal Pod Autoscaler (HPA) and distributed rate limiting.',
-              expectedBenefit: 'Guaranteed 99.99% availability, zero-downtime rolling upgrades, and resilient traffic surge handling.',
-            },
-            {
-              title: 'Adopt Asynchronous Event-Driven Messaging with Dead-Letter Queues',
-              suggestedImprovement: 'Decouple non-blocking inter-service operations using message brokers with persistent dead-letter queues.',
-              implementation: 'Route transactional events through Apache Kafka or RabbitMQ topics with exponential retry backoff and DLQ alerting.',
-              expectedBenefit: 'Fault isolation, eliminated cascading timeouts, and guaranteed eventual consistency.',
-            },
-          ],
-          strategicImpact: 'Applying these improvements establishes a horizontally scalable, production-grade foundation with sub-50ms gateway latency and automated disaster recovery.',
+          context: `Recommendations tailored strictly to "${processed.filename}" (${groundedTechs.length > 0 ? `documented stack: ${groundedTechs.join(', ')}` : 'documented system description'}).`,
+          recommendations,
+          strategicImpact: 'These targeted improvements address observed documentation or reliability gaps proportionally to the described project.',
         },
+        recommendations,
       };
     }
 
+    // --- 12. DATES_EXTRACTION ---
     if (requestIntent === 'DATES_EXTRACTION') {
       const dates = [];
-      const dateRegex = /\b(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember))\s+\d{1,2}(?:st|nd|rd|th)?,?\s+\d{4}\b|\b\d{1,2}[/-]\d{1,2}[/-]\d{2,4}\b|\bQ[1-4]\s+\d{4}\b/gi;
-
+      const dateRegex =
+        /\b(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember))\s+\d{1,2}(?:st|nd|rd|th)?,?\s+\d{4}\b|\b\d{1,2}[/-]\d{1,2}[/-]\d{2,4}\b|\bQ[1-4]\s+\d{4}\b/gi;
       for (const sp of slidesOrPages) {
-        const spText = sp.text || '';
-        const lines = spText.split('\n');
+        const lines = String(sp.text || '').split(/\r?\n/).map(cleanExtractedLine).filter(Boolean);
         for (const line of lines) {
           const match = line.match(dateRegex);
           if (match) {
-            const cit = processed.fileType.includes('PPT') ? `[Slide ${sp.pageNumber}]` : `[Page ${sp.pageNumber}]`;
             dates.push({
               date: match[0],
-              event: line.replace(match[0], '').replace(/^[-:•\s]+/, '').trim() || 'Project Milestone',
-              citation: cit,
+              event: line.replace(match[0], '').replace(/^[-:•\s]+/, '').trim() || 'Document Milestone',
+              citation: citLabel(sp.pageNumber),
             });
           }
         }
       }
-
-      if (dates.length === 0) {
-        dates.push({
-          date: 'Document Timeline',
-          event: `No explicit calendar dates were detected in the text layer of ${processed.filename}.`,
-          citation: '[General]',
-        });
-      }
-
       return {
         requestIntent,
         datesExtraction: { dates },
       };
     }
 
+    // --- 13. SLIDE_EXPLANATION ---
     if (requestIntent === 'SLIDE_EXPLANATION') {
       const slideNumMatch = userRequest.match(/(?:slide|page)\s*(\d+)/i);
       const targetNum = slideNumMatch ? parseInt(slideNumMatch[1], 10) : 1;
-      const targetSlide = slidesOrPages.find((s) => s.pageNumber === targetNum) || slidesOrPages[0] || { pageNumber: targetNum, text: 'Slide content' };
-
-      const lines = (targetSlide.text || '').split('\n').filter((l) => l.trim().length > 0);
+      const targetSlide = slidesOrPages.find((s) => s.pageNumber === targetNum);
+      if (!targetSlide) {
+        return {
+          requestIntent,
+          slideExplanation: {
+            foundInDocument: false,
+            slideNumber: targetNum,
+            slideTitle: `Slide/Page ${targetNum} Not Found`,
+            explanation: `The uploaded document contains ${slidesOrPages.length} ${isPpt ? 'slide(s)' : 'page(s)'} and does not include ${isPpt ? 'Slide' : 'Page'} ${targetNum}.`,
+            keyTakeaways: [],
+          },
+        };
+      }
+      const lines = String(targetSlide.text || '').split(/\r?\n/).map(cleanExtractedLine).filter(Boolean);
       const title = lines[0] || `Slide ${targetNum}`;
       const bulletPoints = lines.slice(1);
-
       return {
         requestIntent,
         slideExplanation: {
+          foundInDocument: true,
           slideNumber: targetNum,
           slideTitle: title,
-          explanation: `Slide ${targetNum} focuses on "${title}". It outlines the key concepts and structural elements for this section of the presentation.`,
-          keyTakeaways: bulletPoints.length > 0 ? bulletPoints.slice(0, 5) : [title],
+          explanation:
+            bulletPoints.length > 0
+              ? `${isPpt ? 'Slide' : 'Page'} ${targetNum} covers "${title}". ${bulletPoints.join(' ')}`
+              : `${isPpt ? 'Slide' : 'Page'} ${targetNum} presents "${title}".`,
+          keyTakeaways: bulletPoints.length > 0 ? bulletPoints.slice(0, 6) : [title],
         },
       };
     }
 
+    // --- 14. REQUIREMENTS_EXTRACTION ---
     if (requestIntent === 'REQUIREMENTS_EXTRACTION') {
       const reqs = [];
       for (const sp of slidesOrPages) {
-        const spText = sp.text || '';
-        const lines = spText.split('\n');
+        const lines = String(sp.text || '').split(/\r?\n/).map(cleanExtractedLine).filter(Boolean);
         for (const line of lines) {
-          if (/(must|shall|required|prerequisite|spec|compliance|sla|dependency|need to)/i.test(line)) {
-            const cit = processed.fileType.includes('PPT') ? `[Slide ${sp.pageNumber}]` : `[Page ${sp.pageNumber}]`;
+          if (/(requirement\s*\d*|must|shall|required|prerequisite|spec|compliance|sla|need to|support\s+\d+)/i.test(line)) {
             reqs.push({
               requirement: line.replace(/^[-:•\s]+/, '').trim(),
-              category: 'Technical Specification',
-              citation: cit,
+              category: 'Document Specification',
+              citation: citLabel(sp.pageNumber),
             });
           }
         }
       }
-
-      if (reqs.length === 0) {
-        reqs.push({
-          requirement: `General specifications extracted from ${processed.filename}.`,
-          category: 'General',
-          citation: '[Slide 1]',
-        });
-      }
-
       return {
         requestIntent,
         requirementsExtraction: { requirements: reqs },
       };
     }
 
+    // --- 15. SUMMARIZATION ---
     if (requestIntent === 'SUMMARIZATION') {
-      const points = [];
-      const findings = [];
-      slidesOrPages.slice(0, 5).forEach((sp) => {
-        const cit = processed.fileType.includes('PPT') ? `[Slide ${sp.pageNumber}]` : `[Page ${sp.pageNumber}]`;
-        const lines = (sp.text || '').split('\n').filter((l) => l.trim().length > 0);
-        if (lines[0]) points.push({ point: lines[0], citation: cit });
-        if (lines[1]) findings.push({ finding: lines[1], citation: cit });
-      });
+      const targetCount = directives.pointCount || 5;
+      const candidatePoints = [];
+      for (const sp of slidesOrPages) {
+        const lines = String(sp.text || '').split(/\r?\n/).map(cleanExtractedLine).filter((l) => l.length > 8);
+        if (lines[0]) {
+          const combined = lines.slice(0, 2).join(': ');
+          candidatePoints.push({ point: combined, citation: citLabel(sp.pageNumber) });
+        }
+      }
+      // If fewer slides than requested points, pick informative lines across slides
+      if (candidatePoints.length < targetCount) {
+        for (const l of allLines) {
+          if (candidatePoints.length >= targetCount) break;
+          if (l.text.length > 18 && !candidatePoints.some((p) => p.point.includes(l.text))) {
+            candidatePoints.push({ point: l.text, citation: l.citation });
+          }
+        }
+      }
+
+      const finalPoints = directives.pointCount
+        ? candidatePoints.slice(0, directives.pointCount)
+        : candidatePoints.slice(0, 6);
+
+      const findings = allLines
+        .filter((l) => l.text.length > 25 && !finalPoints.some((p) => p.point.includes(l.text)))
+        .slice(0, 4)
+        .map((l) => ({ finding: l.text, citation: l.citation }));
 
       return {
         requestIntent,
         summarization: {
-          mainSubject: `Summary analysis of "${processed.filename}" (${processed.metadata?.pageCount || 1} pages/slides, ${processed.metadata?.wordCount || 0} words).`,
-          importantPoints: points.length > 0 ? points : [{ point: 'Core proposal objectives defined.', citation: '[Page 1]' }],
-          keyFindings: findings.length > 0 ? findings : [{ finding: 'Technical feasibility established.', citation: '[Page 1]' }],
-          conclusion: 'The document outlines structured objectives with verifiable specifications.',
+          mainSubject: `Summary of "${processed.filename}" (${processed.metadata?.pageCount || slidesOrPages.length} ${isPpt ? 'slides' : 'pages'}, ${processed.metadata?.wordCount || 0} words).`,
+          requestedPointCount: directives.pointCount || null,
+          importantPoints: finalPoints,
+          keyFindings: findings,
+          conclusion: `Extracted ${finalPoints.length} grounded point(s) directly from "${processed.filename}".`,
         },
       };
     }
 
-    // Default Specific Question / General fallback
+    // --- 16. SIMPLIFICATION ---
+    if (requestIntent === 'SIMPLIFICATION') {
+      const takeaways = slidesOrPages
+        .slice(0, 5)
+        .map((sp) => {
+          const lines = String(sp.text || '').split(/\r?\n/).map(cleanExtractedLine).filter(Boolean);
+          return lines.slice(0, 2).join(' — ');
+        })
+        .filter(Boolean);
+      return {
+        requestIntent,
+        simplification: {
+          plainSummary: `In simple terms, "${processed.filename}" covers the following key ideas: ${takeaways.slice(0, 3).join('; ')}.`,
+          keyTakeaways: takeaways,
+          howItWorksSimply: workflowSteps.length > 0 ? workflowSteps.join(' → ') : null,
+        },
+      };
+    }
+
+    // --- 17. SPECIFIC_QUESTION / DATA_EXTRACTION (Token-Scored Retrieval + Honest Missing-Info Reporting) ---
+    const queryLower = String(userRequest || '').toLowerCase();
+    const stopWords = new Set([
+      'what', 'which', 'where', 'when', 'who', 'why', 'how', 'does', 'this', 'that', 'these', 'those',
+      'from', 'with', 'about', 'into', 'give', 'explain', 'tell', 'show', 'find', 'list', 'document',
+      'file', 'pdf', 'ppt', 'pptx', 'slide', 'slides', 'page', 'pages', 'proposal', 'report', 'mentioned',
+      'there', 'have', 'been', 'will', 'would', 'could', 'should', 'using', 'used', 'details', 'information',
+    ]);
+    const queryTokens = queryLower
+      .replace(/[^a-z0-9\s-]/g, ' ')
+      .split(/\s+/)
+      .filter((t) => t.length >= 3 && !stopWords.has(t));
+
+    // Score lines/paragraphs by matching query tokens
+    const scoredMatches = [];
+    if (queryTokens.length > 0) {
+      for (const item of allLines) {
+        const lineLower = item.text.toLowerCase();
+        let hits = 0;
+        for (const tok of queryTokens) {
+          if (lineLower.includes(tok)) hits += 1;
+        }
+        if (hits > 0) {
+          scoredMatches.push({ ...item, hits });
+        }
+      }
+      scoredMatches.sort((a, b) => b.hits - a.hits);
+    }
+
+    const bestHits = scoredMatches[0]?.hits || 0;
+    const minRequiredHits = queryTokens.length >= 3 ? Math.min(2, queryTokens.length) : 1;
+    const foundRelevant = scoredMatches.length > 0 && bestHits >= minRequiredHits;
+
+    if (!foundRelevant) {
+      return {
+        requestIntent,
+        specificAnswer: {
+          foundInDocument: false,
+          directAnswer: `The uploaded document "${processed.filename}" does not contain information addressing "${userRequest}".`,
+          details: [],
+          technicalAnalysis: null,
+          missingInformation: [
+            `No references matching "${queryTokens.join(', ') || userRequest}" were found in ${processed.filename}.`,
+          ],
+        },
+        missingInformation: [`The requested topic ("${userRequest}") is not covered in "${processed.filename}".`],
+      };
+    }
+
+    const topLines = scoredMatches.slice(0, 5);
     return {
-      requestIntent: 'SPECIFIC_QUESTION',
+      requestIntent,
       specificAnswer: {
-        directAnswer: `Based on the extracted text from ${processed.filename}, the document contains ${processed.metadata?.wordCount || 0} words across ${processed.metadata?.pageCount || 1} page(s)/slide(s).`,
-        details: slidesOrPages.slice(0, 3).map((sp) => ({
-          point: (sp.text || '').slice(0, 150),
-          citation: processed.fileType.includes('PPT') ? `[Slide ${sp.pageNumber}]` : `[Page ${sp.pageNumber}]`,
+        foundInDocument: true,
+        directAnswer: topLines.map((m) => m.text).slice(0, 2).join(' '),
+        details: topLines.map((m) => ({
+          point: m.text,
+          citation: m.citation,
         })),
-        recommendations: ['Review specific document sections against requirements.'],
+        technicalAnalysis: null,
+        missingInformation: [],
       },
     };
   }
 
   /**
-   * Multi-Document Comparative Analysis
+   * Multi-Document Comparative Analysis (strictly grounded)
    */
   async performMultiDocComparison(docs, userRequest) {
     logger.info(`[Document Agent] Performing multi-document comparison across ${docs.length} documents.`);
 
-    const docPreviews = docs.map((d, idx) => {
-      const sample = (d.extractedText || '').slice(0, 6000);
-      return `=== DOCUMENT ${idx + 1}: "${d.filename}" (${d.fileType}, ${d.pageCount} pages/slides) ===\n${sample}`;
-    }).join('\n\n');
+    const docPreviews = docs
+      .map((d, idx) => {
+        const sample = (d.extractedText || '').slice(0, 6000);
+        return `=== DOCUMENT ${idx + 1}: "${d.filename}" (${d.fileType}, ${d.pageCount} pages/slides) ===\n${sample}`;
+      })
+      .join('\n\n');
 
     const systemPrompt = `You are DOERA's Multi-Document Intelligence Agent.
-Compare the uploaded documents with respect to the user's inquiry: "${userRequest}".
-
-Provide structured JSON:
+Compare ONLY the facts documented in the uploaded files with respect to: "${userRequest}".
+Do not invent capabilities or technologies absent from either file. State clearly when one file lacks information.
+Output structured JSON:
 {
   "comparisonObjective": "What is being compared",
-  "comparisonSummary": "Executive summary of key differences and commonalities",
+  "comparisonSummary": "Grounded executive summary of differences and commonalities",
   "comparisonMatrix": [
     {
-      "criteria": "Comparison Criterion (e.g. Architecture, Database, Scalability, Scope, Tech Stack)",
-      "doc1Value": "Value in Document 1 with [Page/Slide citation]",
-      "doc2Value": "Value in Document 2 with [Page/Slide citation]",
-      "verdict": "Which document is stronger or how they differ"
+      "criteria": "Comparison Criterion",
+      "doc1Value": "Value documented in Document 1",
+      "doc2Value": "Value documented in Document 2",
+      "verdict": "Grounded comparison observation"
     }
   ],
-  "commonRequirements": [
-    "Requirement or term present across documents"
-  ],
+  "commonRequirements": ["Shared element present across documents"],
   "conflictingRequirements": [
     {
-      "issue": "Discrepancy or conflict description",
-      "doc1Stance": "Document 1 stance with citation",
-      "doc2Stance": "Document 2 stance with citation"
+      "issue": "Difference description",
+      "doc1Stance": "Document 1 stance",
+      "doc2Stance": "Document 2 stance"
     }
   ],
   "missingInEach": {
-    "doc1Lacks": ["Items present in Doc 2 but missing in Doc 1"],
-    "doc2Lacks": ["Items present in Doc 1 but missing in Doc 2"]
+    "doc1Lacks": ["Topics present in Doc 2 but absent in Doc 1"],
+    "doc2Lacks": ["Topics present in Doc 1 but absent in Doc 2"]
   },
-  "recommendation": "Objective, grounded recommendation based on stated criteria"
+  "recommendation": "Objective recommendation grounded in the documented comparison"
 }
 Output pure JSON ONLY.`;
 
@@ -1118,6 +1956,8 @@ ${docPreviews}`;
         userPrompt,
         jsonMode: true,
         temperature: 0.1,
+        taskType: 'synthesis',
+        maxInputTokens: 9000,
       });
 
       if (parsed && parsed.comparisonMatrix) {
@@ -1127,33 +1967,32 @@ ${docPreviews}`;
       logger.warn(`[Document Agent] Multi-doc LLM notice: ${err.message}`);
     }
 
-    // Deterministic fallback for multi-document comparison
     const doc1 = docs[0] || { filename: 'Document 1', pageCount: 1, wordCount: 0, fileType: 'DOC' };
     const doc2 = docs[1] || { filename: 'Document 2', pageCount: 1, wordCount: 0, fileType: 'DOC' };
     return {
       comparisonObjective: `Comparative analysis between "${doc1.filename}" and "${doc2.filename}"`,
-      comparisonSummary: `Evaluated ${docs.length} documents. Both files have been parsed and indexed for cross-referencing.`,
+      comparisonSummary: `Evaluated ${docs.length} uploaded document(s): "${doc1.filename}" and "${doc2.filename}".`,
       comparisonMatrix: [
         {
           criteria: 'Document Scope',
           doc1Value: `${doc1.pageCount} page(s)/slide(s), ${doc1.wordCount} words (${doc1.fileType})`,
           doc2Value: `${doc2.pageCount} page(s)/slide(s), ${doc2.wordCount} words (${doc2.fileType})`,
-          verdict: 'Both sources catalogued and compared',
+          verdict: 'Both sources extracted and compared',
         },
         {
-          criteria: 'Technical Architecture',
-          doc1Value: doc1.technologies?.join(', ') || 'Document 1 specifications',
-          doc2Value: doc2.technologies?.join(', ') || 'Document 2 specifications',
-          verdict: 'Distinct architectural models',
+          criteria: 'Documented Technologies',
+          doc1Value: doc1.technologies?.length ? doc1.technologies.join(', ') : 'Not explicitly listed',
+          doc2Value: doc2.technologies?.length ? doc2.technologies.join(', ') : 'Not explicitly listed',
+          verdict: 'Compared from document text',
         },
       ],
-      commonRequirements: ['Both documents provide formal project specifications and architecture guidelines.'],
+      commonRequirements: [],
       conflictingRequirements: [],
       missingInEach: {
         doc1Lacks: [],
         doc2Lacks: [],
       },
-      recommendation: `Compare specific clauses between ${doc1.filename} and ${doc2.filename} according to your decision priorities.`,
+      recommendation: `Select sections from "${doc1.filename}" or "${doc2.filename}" to inspect in further detail.`,
     };
   }
 }
