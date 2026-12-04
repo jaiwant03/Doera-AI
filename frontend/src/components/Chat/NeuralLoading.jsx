@@ -311,19 +311,17 @@ const NeuralLoading = ({
     );
   }
 
-  // Full Screen / Central Intelligence Mode (Exact Match to Image 2 Phone 3)
+  // Full Screen / Central Intelligence Mode
   return (
-    <div className="neural-full-overlay animate-fadeIn">
+    <div
+      className="neural-full-overlay animate-fadeIn"
+      role="status"
+      aria-label="Generating response"
+    >
       <div className="neural-full-container">
         {/* 3D Organic Particle Mesh Canvas */}
         <div className="neural-canvas-stage">
           <canvas ref={canvasRef} className="neural-canvas full" />
-        </div>
-
-        {/* Dynamic Contextual Intelligence Status Text */}
-        <div className="neural-status-block">
-          <h3 className="neural-status-title">{statusText}</h3>
-          {subText && <p className="neural-status-sub">{subText}</p>}
         </div>
 
         {/* Optional Progress Indicator for Autonomous Tasks */}

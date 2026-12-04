@@ -82,24 +82,6 @@ const ChatPage = () => {
 
   const hasMessages = messages && messages.length > 0;
 
-  // Derive dynamic context-aware message based on actual backend execution states
-  const getLoaderMessage = () => {
-    if (isLoading) return 'Loading your DOERA AI workspace...';
-    if (activeTask?.currentAction) return activeTask.currentAction;
-    if (activeTask?.status === 'PLANNING') return 'Orchestrating intelligent agents...';
-    if (activeTask?.status === 'UNDERSTANDING') return 'Understanding your request & requirements...';
-    if (activeTask?.status === 'EXECUTING') return 'Turning intelligence into action...';
-    if (isSending) return 'DOERA is thinking...';
-    return 'DOERA is executing your request...';
-  };
-
-  const getLoaderSubText = () => {
-    if (activeTask?.title) return activeTask.title;
-    if (activeTask?.status === 'EXECUTING') return 'Executing verified external integrations...';
-    if (activeTask?.status === 'PLANNING') return 'Deconstructing workflow into autonomous subtasks...';
-    return 'Synthesizing response with real-world verification...';
-  };
-
   // Show the 3D particle mesh loader when waiting for AI generation, dismounting seamlessly when streaming starts
   const showFullScreenLoader = isSending && !isStreaming;
 
@@ -185,12 +167,9 @@ const ChatPage = () => {
             </div>
           )}
 
-          {/* 3D Particle-Mesh Neural Loader (Image 2 - Third Phone reference) */}
+          {/* 3D Particle-Mesh Neural Loader */}
           <DoeraFullScreenLoader
             isLoading={showFullScreenLoader}
-            operationType="task"
-            statusText={getLoaderMessage()}
-            subText={getLoaderSubText()}
             onCancel={stopGeneration}
           />
 
