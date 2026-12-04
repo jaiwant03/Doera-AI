@@ -63,45 +63,32 @@ class ModelManager {
 
     const isLargeContext = tokenEstimate > 12000 || complexity === 'high' || taskType === 'synthesis';
 
-    let orderedCandidates = [];
+    const orderedCandidates = [];
 
     if (preferredModel && availableIds.has(preferredModel)) {
       orderedCandidates.push(preferredModel);
     }
 
-    if (isFastTask) {
-      orderedCandidates.push(
-        'openai/gpt-oss-20b',
-        'qwen/qwen3.8-27b',
-        'openai/gpt-oss-120b',
-        'gpt-4o-mini',
-        'gemini-1.5-flash',
-        'gpt-4o',
-        'gemini-1.5-pro'
-      );
-    } else if (isLargeContext) {
-      orderedCandidates.push(
-        'openai/gpt-oss-120b',
-        'gemini-1.5-pro',
-        'gpt-4o',
-        'qwen/qwen3.8-27b',
-        'gemini-1.5-flash',
-        'gpt-4o-mini',
-        'openai/gpt-oss-20b'
-      );
-    } else {
-      orderedCandidates.push(
-        'qwen/qwen3.8-27b',
-        'openai/gpt-oss-120b',
-        'openai/gpt-oss-20b',
-        'gpt-4o-mini',
-        'gemini-1.5-flash',
-        'gpt-4o',
-        'gemini-1.5-pro'
-      );
+    const sortedAvailable = [...available].sort((a, b) => {
+      const aCtx = Number(a.contextWindow || 0);
+      const bCtx = Number(b.contextWindow || 0);
+      if (isFastTask) {
+        if (a.tier === 'fast' && b.tier !== 'fast') return -1;
+        if (b.tier === 'fast' && a.tier !== 'fast') return 1;
+        return aCtx - bCtx;
+      }
+      if (isLargeContext) {
+        if (a.isDefault && !b.isDefault) return -1;
+        if (b.isDefault && !a.isDefault) return 1;
+        return bCtx - aCtx;
+      }
+      return (b.isDefault ? 1 : 0) - (a.isDefault ? 1 : 0);
+    });
+
+    for (const m of sortedAvailable) {
+      orderedCandidates.push(m.id);
     }
 
-    // Deduplicate & keep configured, healthy models first
     const seen = new Set();
     const routed = [];
     for (const id of orderedCandidates) {
@@ -119,15 +106,14 @@ class ModelManager {
       primary: routed[0]?.id || this.getDefaultModel(),
       candidates: routed.map((m) => ({
         id: m.id,
-        provider: m.provider.toLowerCase(),
+        provider: String(m.provider || 'doera-native').toLowerCase(),
         contextWindow: m.contextWindow,
       })),
     };
   }
 
   /**
-   * Determine whether a model ID is known to support image+text multimodal inputs.
-   * Rejects text-only, audio-only, or TTS/guard models cleanly.
+   * Determine whether an engine ID supports deterministic local image+OCR+CV inputs.
    */
   isVisionCapableModel(modelId = '', modelDescriptor = null) {
     if (modelDescriptor && Array.isArray(modelDescriptor.input_modalities)) {
@@ -140,118 +126,51 @@ class ModelManager {
     const id = String(modelId || '').trim().toLowerCase();
     if (!id) return false;
 
-    // Explicit text/audio-only exclusions
-    if (
-      /(?:whisper|tts|guard|prompt-guard|safeguard|embed|rerank|orpheus|gpt-oss-120b|gpt-oss-20b|llama-3\.3-70b|llama-3\.1-8b|mixtral|gemma)/i.test(
-        id
-      )
-    ) {
-      return false;
-    }
-
-    // Known vision-capable catalog models or descriptors
     const matchedCatalog = (this.models || []).find(
       (m) => String(m.id || '').toLowerCase() === id
     );
     if (matchedCatalog?.supportsVision) return true;
 
-    return (
-      id === 'qwen/qwen3.8-27b' ||
-      /^gpt-4o(?:-mini)?(?:-\d{4}-\d{2}-\d{2})?$/.test(id) ||
-      /^gpt-4\.1(?:-mini|-nano)?$/.test(id) ||
-      /^gpt-5(?:-mini|-nano)?$/.test(id) ||
-      /^gemini-(?:1\.5|2\.0|2\.5)-(?:flash|pro)/.test(id) ||
-      /(?:vision|llama-4-scout|llama-4-maverick|llava|pixtral|qwen.*vl|qwen3\.8)/i.test(id)
-    );
+    return id === 'doera-deterministic-v1' || id === 'doera-native-core';
   }
 
   /**
-   * Isolated multimodal vision router.
-   * Respects configured provider priority (Groq <-> OpenAI first; Gemini only if explicitly configured)
-   * and never returns text-only models. Leaves selectModelRoute() and getAvailableModels() untouched.
+   * Deterministic image CV + OCR pipeline route (no external VLMs or API keys required).
    */
   selectVisionModelRoute({
-    preferredProvider = 'groq',
-    availableProviders = null,
-    groqVisionModels = undefined,
     healthyProviders = null,
   } = {}) {
-    const normalizedPref = String(preferredProvider || 'groq').trim().toLowerCase();
-    const isAvailable = (provider) => {
-      if (!availableProviders || typeof availableProviders !== 'object') {
-        return provider === 'groq' || provider === 'openai';
-      }
-      return Boolean(availableProviders[provider]);
+    const isHealthy =
+      !healthyProviders ||
+      Array.from(healthyProviders).some((p) => String(p).toLowerCase().includes('doera')) ||
+      healthyProviders.size === 0;
+
+    const primaryCandidate = {
+      id: 'doera-deterministic-v1',
+      provider: 'doera-native',
+      contextWindow: '256k',
+      supportsVision: true,
+      inputModalities: ['text', 'image'],
     };
 
-    const providerOrderBase =
-      normalizedPref === 'openai'
-        ? ['openai', 'groq', 'gemini']
-        : normalizedPref === 'gemini' && isAvailable('gemini')
-          ? ['gemini', 'groq', 'openai']
-          : ['groq', 'openai', 'gemini'];
-
-    const healthySet = healthyProviders
-      ? new Set(Array.from(healthyProviders).map((p) => String(p).toLowerCase()))
-      : null;
-
-    const orderedProviders = providerOrderBase.filter((p) => isAvailable(p));
-    if (healthySet) {
-      orderedProviders.sort((a, b) => {
-        const aHealthy = healthySet.has(a) ? 0 : 1;
-        const bHealthy = healthySet.has(b) ? 0 : 1;
-        return aHealthy - bHealthy;
-      });
-    }
-
-    const candidates = [];
-    for (const provider of orderedProviders) {
-      if (provider === 'groq') {
-        const groqList =
-          groqVisionModels === undefined
-            ? ['qwen/qwen3.8-27b']
-            : Array.isArray(groqVisionModels)
-              ? groqVisionModels
-              : [];
-        for (const modelId of groqList) {
-          if (this.isVisionCapableModel(modelId)) {
-            candidates.push({
-              id: modelId,
-              provider: 'groq',
-              contextWindow: '128k',
-              supportsVision: true,
-              inputModalities: ['text', 'image'],
-            });
-          }
-        }
-      } else if (provider === 'openai') {
-        for (const modelId of ['gpt-4o', 'gpt-4o-mini']) {
-          candidates.push({
-            id: modelId,
-            provider: 'openai',
+    const candidates = isHealthy
+      ? [
+          primaryCandidate,
+          {
+            id: 'doera-native-core',
+            provider: 'doera-native',
             contextWindow: '128k',
             supportsVision: true,
             inputModalities: ['text', 'image'],
-          });
-        }
-      } else if (provider === 'gemini') {
-        for (const modelId of ['gemini-1.5-flash', 'gemini-1.5-pro']) {
-          candidates.push({
-            id: modelId,
-            provider: 'gemini',
-            contextWindow: '1M',
-            supportsVision: true,
-            inputModalities: ['text', 'image'],
-          });
-        }
-      }
-    }
+          },
+        ]
+      : [primaryCandidate];
 
     return {
       tier: 'vision',
-      preferredProvider: normalizedPref,
-      primary: candidates[0]?.id || null,
-      primaryProvider: candidates[0]?.provider || null,
+      preferredProvider: 'doera-native',
+      primary: candidates[0]?.id || 'doera-deterministic-v1',
+      primaryProvider: candidates[0]?.provider || 'doera-native',
       candidates,
     };
   }
