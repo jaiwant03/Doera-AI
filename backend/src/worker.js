@@ -5,7 +5,15 @@ import proactiveEngine from './services/proactiveEngine.js';
 import taskQueue from './queue/taskQueue.js';
 import monitoringService from './services/monitoringService.js';
 import { destroyHttpPools } from './utils/resilience.js';
-import { logger } from './utils/logger.js';
+import { logger, setLoggerErrorHook } from './utils/logger.js';
+
+setLoggerErrorHook((msg) => {
+  monitoringService.recordError({
+    source: 'worker_logger',
+    statusCode: 500,
+    message: msg,
+  });
+});
 
 /**
  * DOERA AI Dedicated Background Worker Process
