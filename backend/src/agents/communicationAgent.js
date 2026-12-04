@@ -345,28 +345,36 @@ class CommunicationAgent {
 
     const planning = upstreamData.planning || taskContext.planning || null;
     const budget = upstreamData.budget || taskContext.budget || null;
+    const constraints = taskContext.constraints || extractMissionConstraints(userRequest);
 
-    const scale = planning?.scale || { participants: 100, duration: '2 Days' };
-    const totalBudget = budget?.totalBudget ? `₹${budget.totalBudget.toLocaleString()}` : '₹50,000';
+    const pax = planning?.scale?.participants || constraints.participantCount || 100;
+    const days = planning?.scale?.days || constraints.requestedDays || planning?.schedule?.length || 2;
+    const durationText = planning?.scale?.duration || `${days} ${days === 1 ? 'Day' : 'Days'}`;
+    const durationHyphen = `${days}-Day`;
+    const eventTypeRaw = constraints.eventType || (/\bworkshop\b/i.test(userRequest) ? 'workshop' : /\bbootcamp\b/i.test(userRequest) ? 'bootcamp' : /\bconference\b/i.test(userRequest) ? 'conference' : /\bcompetition\b/i.test(userRequest) ? 'competition' : /\bfest\b/i.test(userRequest) ? 'fest' : 'hackathon');
+    const eventLabel = eventTypeRaw.charAt(0).toUpperCase() + eventTypeRaw.slice(1);
+    const currencySym = (budget?.currency || constraints.currency) === 'USD' ? '$' : '₹';
+    const budgetVal = budget?.totalBudget || constraints.budgetConstraint || 50000;
+    const totalBudget = `${currencySym}${Number(budgetVal).toLocaleString()}`;
 
     const defaultDrafts = [
       {
         type: 'INSTITUTIONAL_APPROVAL',
         recipient: 'The Principal / Dean of Student Affairs ([Institution Name])',
-        subject: `Request for Permission to Host ${scale.duration || '2-Day'} College Hackathon (${scale.participants || 100} Participants)`,
-        content: `Respected Principal / Dean,\n\nWe respectfully request permission to organize a ${scale.duration || 'two-day'} technical hackathon at [Proposed Campus Venue / Auditorium Name] on [Event Dates] for ${scale.participants || 100} participants within an estimated operational budget of ${totalBudget}.\n\nSupport Requested (Subject to Approval):\n- Venue reservation ([Auditorium / Hall Name]) and campus Wi-Fi access\n- Power backup & faculty/night supervision clearance\n- Subsidized institutional canteen rate verification\n\nA student organizing committee under [Faculty Coordinator Name] will oversee safety, schedules, and venue handover.\n\nThank you for your consideration.\n\nSincerely,\n[Student Lead Name & Department]`,
+        subject: `Request for Permission to Host ${durationHyphen} ${eventLabel} (${pax} Participants)`,
+        content: `Respected Principal / Dean,\n\nWe respectfully request permission to organize a ${durationText.toLowerCase()} ${eventLabel.toLowerCase()} at [Proposed Campus Venue / Auditorium Name] on [Event Dates] for ${pax} participants within an estimated operational budget of ${totalBudget}.\n\nSupport Requested (Subject to Approval):\n- Venue reservation ([Auditorium / Hall Name] with capacity >= ${Math.ceil(pax * 1.15)}) and campus Wi-Fi access\n- Power backup & faculty supervision clearance across all ${days} ${days === 1 ? 'day' : 'days'}\n- Subsidized institutional canteen rate verification\n\nA student organizing committee under [Faculty Coordinator Name] will oversee safety, schedules, and venue handover.\n\nThank you for your consideration.\n\nSincerely,\n[Student Lead Name & Department]`,
       },
       {
         type: 'SPONSOR_OUTREACH',
         recipient: 'Prospective Technology Partners & Industry Mentors ([Organization Name])',
-        subject: `Sponsorship & Mentorship Invitation: [Event Name] Campus Hackathon`,
-        content: `Dear [Partner / Contact Name],\n\nWe invite [Organization Name] to partner with us for our upcoming ${scale.duration || '2-day'} campus hackathon on [Event Dates], bringing together ${scale.participants || 100} student developers.\n\nWe welcome technical mentorship, API/cloud credits, or prize sponsorship to enrich student learning. In return, partners receive logo placement, challenge track sponsorship options, and finalist showcase access.\n\nPlease let us know a convenient time to share our sponsorship brochure.\n\nWarm regards,\n[Outreach Lead Name & Contact]`,
+        subject: `Sponsorship & Mentorship Invitation: [Event Name] ${eventLabel}`,
+        content: `Dear [Partner / Contact Name],\n\nWe invite [Organization Name] to partner with us for our upcoming ${durationHyphen.toLowerCase()} ${eventLabel.toLowerCase()} on [Event Dates], bringing together ${pax} participants.\n\nWe welcome technical mentorship, API/cloud credits, or prize sponsorship to enrich participant learning. In return, partners receive logo placement, challenge track sponsorship options, and showcase access.\n\nPlease let us know a convenient time to share our sponsorship brochure.\n\nWarm regards,\n[Outreach Lead Name & Contact]`,
       },
       {
         type: 'PARTICIPANT_ANNOUNCEMENT',
-        recipient: 'Registered Hackathon Participants',
-        subject: `Welcome to [Event Name] — Schedule, Rules & Onboarding Details`,
-        content: `Hello [Participant / Team Name],\n\nWe are excited to welcome you to our ${scale.duration || '2-day'} campus hackathon at [Venue Name] on [Event Dates]!\n\nKey Reminders:\n- Check-in opens at 08:30 AM on Day 1 (please carry your Student ID card & laptops/chargers)\n- Opening keynote, rules briefing & problem statements begin at 09:45 AM\n- Final code freeze is scheduled for Day 2 at 11:00 AM\n\nReach out to [Organizing Team Email / Contact] for any team queries.\n\nBest regards,\n[Organizing Committee Name]`,
+        recipient: `Registered ${eventLabel} Participants`,
+        subject: `Welcome to [Event Name] — ${durationHyphen} Schedule, Rules & Onboarding Details`,
+        content: `Hello [Participant / Team Name],\n\nWe are excited to welcome you to our ${durationHyphen.toLowerCase()} ${eventLabel.toLowerCase()} at [Venue Name] on [Event Dates]!\n\nKey Reminders:\n- Check-in opens at 08:30 AM on Day 1 (please carry your ID card & laptops/chargers)\n- Opening keynote, rules briefing & session kickoff begin on Day 1 morning\n- Final showcase / closing evaluations take place on Day ${days}\n\nReach out to [Organizing Team Email / Contact] for any queries.\n\nBest regards,\n[Organizing Committee Name]`,
       },
     ];
 

@@ -117,12 +117,18 @@ export function validateAndReconcileBudget(rawBudget = {}, { totalBudget, partic
   const totalMatchesSum = Math.abs(withShares.reduce((s, li) => s + li.amount, 0) - calculatedTotal) < 0.05;
   const mathVerified = allItemsExact && totalMatchesSum && withinBudgetLimit && percentageValid;
 
+  const perParticipantPerDay = effectivePax && rawBudget.days
+    ? Math.round((calculatedTotal / (effectivePax * Math.max(1, Number(rawBudget.days)))) * 100) / 100
+    : null;
+
   return {
     ...rawBudget,
     totalBudget: effectiveLimit,
     currency: rawBudget.currency || 'INR',
     participantCount: effectivePax,
+    days: rawBudget.days || null,
     costPerParticipant,
+    perParticipantPerDay,
     lineItems: withShares,
     calculatedTotal,
     budgetConstraint: effectiveLimit,
@@ -183,14 +189,33 @@ class BudgetAgent {
       planningContext?.scale?.participants ||
       priorBudget?.participantCount ||
       (/hackathon|workshop|conference|seminar/i.test(userRequest) ? 100 : null);
+    const days =
+      constraints.requestedDays ||
+      planningContext?.scale?.days ||
+      planningContext?.schedule?.length ||
+      priorBudget?.days ||
+      2;
 
     const rawDeterministic = this.buildDeterministicBudget({
       userRequest,
       totalBudget,
       participantCount,
+      days,
       missionType,
     });
     const candidateBudget = validateAndReconcileBudget(rawDeterministic, { totalBudget, participantCount });
+    if (candidateBudget.perParticipantPerDay !== null && candidateBudget.perParticipantPerDay < 150) {
+      candidateBudget.isTightBudget = true;
+      const sym = candidateBudget.currency === 'USD' ? '$' : '₹';
+      candidateBudget.assumptionWarnings = [
+        ...(candidateBudget.assumptionWarnings || []),
+        `Tight per-participant daily allocation (${sym}${candidateBudget.perParticipantPerDay}/pax/day across ${days} days for ${candidateBudget.participantCount} pax): requires campus venue waiver or sponsor meal top-up.`,
+      ];
+      candidateBudget.financialObservations = [
+        ...(candidateBudget.financialObservations || []),
+        `Multi-day budget compression alert: ${sym}${candidateBudget.perParticipantPerDay}/participant/day across ${days} days; prioritize light refreshments and institutional venue waiver.`,
+      ];
+    }
     const nlpCheck = extractConstraints(userRequest, { intentCategory: 'MISSION_PLANNING' });
     if (nlpCheck.conflicts.length > 0) {
       candidateBudget.conflicts = nlpCheck.conflicts;
@@ -224,21 +249,23 @@ class BudgetAgent {
    * Builds strictly reconciled integer/exact line items where unitCost * quantity === amount
    * for EVERY row and sum(amount) === totalBudget for any participant count & budget.
    */
-  buildDeterministicBudget({ userRequest = '', totalBudget = 50000, participantCount = 100, missionType = MISSION_TYPES.HACKATHON_OR_EVENT } = {}) {
+  buildDeterministicBudget({ userRequest = '', totalBudget = 50000, participantCount = 100, days = 2, missionType = MISSION_TYPES.HACKATHON_OR_EVENT } = {}) {
     const lower = String(userRequest).toLowerCase();
     const isHackathon = /\bhackathon\b|\bcoding/i.test(lower);
     const isWorkshop = /workshop|seminar|bootcamp|training/i.test(lower) && !isHackathon;
     const isConference = /conference|symposium|summit|conclave/i.test(lower) && !isHackathon;
     const isFest = /fest|festival|cultural|carnival|concert|music/i.test(lower);
     const pax = Math.max(1, Number(participantCount) || (isWorkshop ? 60 : isConference ? 150 : isFest ? 300 : 100));
+    const totalDays = Math.max(1, Number(days) || 1);
     const budget = Math.max(1000, Number(totalBudget) || 50000);
+    const dayLabel = `${totalDays} ${totalDays === 1 ? 'day' : 'days'}`;
 
     const buildAllocatedRows = (weights, fixedEntries, suggestions) => {
       const varRows = weights.map((w) => {
         const unitCost = Math.max(0, Math.floor((budget * w.share) / pax));
         return {
           category: w.category,
-          item: w.item.replace('{pax}', String(pax)),
+          item: w.item.replace('{pax}', String(pax)).replace('{days}', dayLabel),
           unitCost,
           quantity: pax,
           amount: unitCost * pax,
@@ -254,6 +281,7 @@ class BudgetAgent {
         totalBudget: budget,
         currency: 'INR',
         participantCount: pax,
+        days: totalDays,
         lineItems: [
           ...varRows,
           ...fixedRows,
@@ -266,8 +294,8 @@ class BudgetAgent {
     if (isWorkshop || missionType === MISSION_TYPES.BUDGET_PLANNING) {
       return buildAllocatedRows(
         [
-          { share: 0.36, category: 'Refreshments & Working Meals (Estimate)', item: 'Working lunch, tea/coffee breaks & drinking water ({pax} attendees)' },
-          { share: 0.16, category: 'Materials, Handouts & Certificates (Estimate)', item: 'Printed workbooks, participant folders, name badges & certificates' },
+          { share: 0.36, category: 'Refreshments & Working Meals (Estimate)', item: 'Working lunch, tea/coffee breaks & drinking water across {days} ({pax} attendees)' },
+          { share: 0.16, category: 'Materials, Handouts & Certificates (Estimate)', item: 'Printed workbooks, participant folders, name badges & certificates ({pax} pax)' },
         ],
         [
           { share: 0.22, category: 'Speaker Honorarium & Mementos (Estimate)', item: 'Resource person / instructor honorarium & travel allowance' },
@@ -316,8 +344,8 @@ class BudgetAgent {
 
     return buildAllocatedRows(
       [
-        { share: 0.44, category: 'Food & Refreshments (Estimate)', item: 'Meals & refreshments across event duration for {pax} participants (campus dining assumption)' },
-        { share: 0.09, category: 'Badges, Kits & Printing (Estimate)', item: 'Printed ID badges, lanyards, certificates & banners' },
+        { share: 0.44, category: 'Food & Refreshments (Estimate)', item: 'Meals & refreshments across {days} for {pax} participants (campus dining assumption)' },
+        { share: 0.09, category: 'Badges, Kits & Printing (Estimate)', item: 'Printed ID badges, lanyards, certificates & banners ({pax} pax)' },
       ],
       [
         { share: 0.34, category: 'Prizes & Awards (Estimate)', item: 'Winner & runner-up cash pool + trophies/medals' },
