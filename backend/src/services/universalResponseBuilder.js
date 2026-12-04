@@ -841,12 +841,83 @@ function stripPageReferences(text) {
     .trim();
 }
 
+function removeEmptyMarkdownHeadings(markdown = '') {
+  let lines = String(markdown || '').split('\n');
+  let changed = true;
+  let guard = 0;
+
+  while (changed && guard < 5) {
+    changed = false;
+    guard += 1;
+    const nextLines = [];
+    for (let i = 0; i < lines.length; i += 1) {
+      const line = lines[i];
+      const match = line.match(/^(#{1,4})\s+\S/);
+      if (!match) {
+        nextLines.push(line);
+        continue;
+      }
+      const level = match[1].length;
+      let j = i + 1;
+      while (j < lines.length && lines[j].trim() === '') {
+        j += 1;
+      }
+      if (j >= lines.length) {
+        changed = true;
+        continue;
+      }
+      const nextHeadingMatch = lines[j].match(/^(#{1,4})\s+\S/);
+      if (nextHeadingMatch && nextHeadingMatch[1].length <= level) {
+        changed = true;
+        continue;
+      }
+      nextLines.push(line);
+    }
+    lines = nextLines;
+  }
+
+  return lines.join('\n');
+}
+
+/**
+ * Removes unintended rendering artifacts (raw <svg>, svgUpdate, svgTask completed,
+ * MSN execution IDs, empty markdown sections, and consecutive duplicate headings)
+ * from Document Intelligence output without touching requested SVG content.
+ */
+function sanitizeDocumentMarkdownOutput(md, userRequest = '') {
+  if (!md || typeof md !== 'string') return '';
+  let out = md;
+  const explicitlyAskedForSvg = /\bsvg\b/i.test(String(userRequest || ''));
+
+  if (!explicitlyAskedForSvg) {
+    out = out
+      .replace(/<svg\b[^>]*>[\s\S]*?<\/svg>/gi, '')
+      .replace(/\b(?:svgUpdate|svgTask\s*completed|svgCopy)\b/gi, '')
+      .replace(/(?:^|\n)\s*svg\s*(?=\n|$)/gi, '\n');
+  }
+
+  out = out
+    .replace(/\bMSN-[A-Z0-9]+-[A-Z0-9]+\b/g, '')
+    // Remove duplicate consecutive identical headings
+    .replace(/(^|\n)(#{1,4}\s+[^\n]+)\n+\2\b/gi, '$1$2')
+    .replace(/[ \t]{2,}/g, ' ')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+
+  out = removeEmptyMarkdownHeadings(out)
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+
+  return out;
+}
+
 export function buildDocumentAnalysisResponse(docs, crossDocAnalysis, task, userRequest) {
   let md = '';
   const docList = Array.isArray(docs) ? docs : (docs ? [docs] : []);
   const primaryDoc = docList[0] || {};
   const requestIntent = primaryDoc.requestIntent || 'GENERAL_ANALYSIS';
   const reqLower = (userRequest || task?.userRequest || '').toLowerCase().trim();
+  const finalize = (raw) => sanitizeDocumentMarkdownOutput(raw, userRequest || task?.userRequest || '');
 
   // Multi-document comparison check
   const isCompareReq =
@@ -887,7 +958,7 @@ export function buildDocumentAnalysisResponse(docs, crossDocAnalysis, task, user
     }
 
     if (crossDocAnalysis?.commonRequirements?.length > 0) {
-      md += `### Strengths and Weaknesses\n`;
+      md += `### Common Elements\n`;
       crossDocAnalysis.commonRequirements.forEach((r) => (md += `- ${stripPageReferences(r)}\n`));
       md += `\n`;
     }
@@ -896,28 +967,274 @@ export function buildDocumentAnalysisResponse(docs, crossDocAnalysis, task, user
       md += `### Final Assessment & Recommendation\n${stripPageReferences(crossDocAnalysis.recommendation)}\n`;
     }
 
-    return md.trim();
+    return finalize(md);
   }
 
-  // 2. TECHNICAL ARCHITECTURE EXPLANATION (Exact Scope Contract: # Technical Architecture)
-  // When user asks specifically for technical/system architecture (without requesting weaknesses or improvements)
+  // 2. PROBLEM STATEMENT ONLY
+  if (requestIntent === 'PROBLEM_STATEMENT' || primaryDoc.problemStatementAnalysis) {
+    const ps = primaryDoc.problemStatementAnalysis || {};
+    md += `## Problem Statement\n\n`;
+    if (ps.foundInDocument === false) {
+      md += `${stripPageReferences(ps.documentedStatement || 'The uploaded document does not include an explicit problem statement.')}\n\n`;
+      if (ps.missingInformation?.length > 0) {
+        md += `### Missing Information\n`;
+        ps.missingInformation.forEach((m) => (md += `- ${stripPageReferences(m)}\n`));
+      }
+      return finalize(md);
+    }
+    if (ps.documentedStatement) {
+      md += `${stripPageReferences(ps.documentedStatement)}\n\n`;
+    }
+    if (ps.keyPainPoints?.length > 0) {
+      md += `### Documented Pain Points\n`;
+      ps.keyPainPoints.forEach((p) => (md += `- ${stripPageReferences(p)}\n`));
+      md += `\n`;
+    }
+    if (ps.affectedUsersOrScope) {
+      md += `**Scope / Affected Users:** ${stripPageReferences(ps.affectedUsersOrScope)}\n`;
+    }
+    return finalize(md);
+  }
+
+  // 3. PROPOSED SOLUTION ONLY
+  if (requestIntent === 'PROPOSED_SOLUTION' || primaryDoc.proposedSolutionAnalysis) {
+    const sol = primaryDoc.proposedSolutionAnalysis || {};
+    md += `## Proposed Solution\n\n`;
+    if (sol.foundInDocument === false) {
+      md += `${stripPageReferences(sol.solutionOverview || 'The uploaded document does not include an explicit proposed solution section.')}\n\n`;
+      if (sol.missingInformation?.length > 0) {
+        md += `### Missing Information\n`;
+        sol.missingInformation.forEach((m) => (md += `- ${stripPageReferences(m)}\n`));
+      }
+      return finalize(md);
+    }
+    if (sol.solutionOverview) {
+      md += `${stripPageReferences(sol.solutionOverview)}\n\n`;
+    }
+    if (sol.keyComponents?.length > 0) {
+      md += `### Key Components & Capabilities\n`;
+      sol.keyComponents.forEach((c) => (md += `- ${stripPageReferences(c)}\n`));
+      md += `\n`;
+    }
+    if (sol.expectedValue) {
+      md += `**Expected Value:** ${stripPageReferences(sol.expectedValue)}\n`;
+    }
+    return finalize(md);
+  }
+
+  // 4. SLIDE-BY-SLIDE EXPLANATION
+  if (requestIntent === 'SLIDE_BY_SLIDE' || Array.isArray(primaryDoc.slidesBreakdown)) {
+    const slides = primaryDoc.slidesBreakdown || [];
+    md += `## Slide-by-Slide Explanation (${primaryDoc.filename || 'Presentation'})\n\n`;
+    if (slides.length === 0) {
+      md += `The uploaded document does not expose structured slide divisions.\n`;
+      return finalize(md);
+    }
+    slides.forEach((s, idx) => {
+      const num = s.slideNumber || idx + 1;
+      const title = stripPageReferences(s.title) || `Slide ${num}`;
+      md += `### Slide ${num}: ${title}\n`;
+      if (s.explanation) {
+        md += `${stripPageReferences(s.explanation)}\n\n`;
+      }
+      if (Array.isArray(s.keyPoints) && s.keyPoints.length > 0) {
+        s.keyPoints.forEach((kp) => (md += `- ${stripPageReferences(kp)}\n`));
+        md += `\n`;
+      }
+    });
+    return finalize(md);
+  }
+
+  // 5. STRENGTHS & WEAKNESSES (OR STRENGTHS ONLY)
+  if (
+    requestIntent === 'STRENGTHS_AND_WEAKNESSES' ||
+    requestIntent === 'STRENGTHS_IDENTIFICATION' ||
+    primaryDoc.strengthsAndWeaknesses
+  ) {
+    const sw = primaryDoc.strengthsAndWeaknesses || {};
+    const docStrengths = sw.documentedStrengths || [];
+    const docWeaknesses = sw.documentedWeaknesses || [];
+    const inferredRisks = sw.inferredTechnicalRisks || [];
+    const missing = sw.missingInformation || [];
+
+    md += requestIntent === 'STRENGTHS_IDENTIFICATION'
+      ? `## Documented Strengths\n\n`
+      : `## Strengths & Weaknesses Analysis\n\n`;
+
+    if (docStrengths.length > 0) {
+      md += `### Documented Information — Strengths\n`;
+      docStrengths.forEach((s) => {
+        if (typeof s === 'string') {
+          md += `- ${stripPageReferences(s)}\n`;
+        } else {
+          md += `- **${stripPageReferences(s.title)}**: ${stripPageReferences(s.evidence || s.detail || '')}${s.whyItHelps ? ` *(${stripPageReferences(s.whyItHelps)})*` : ''}\n`;
+        }
+      });
+      md += `\n`;
+    }
+
+    if (requestIntent !== 'STRENGTHS_IDENTIFICATION') {
+      if (docWeaknesses.length > 0) {
+        md += `### Documented Information — Weaknesses & Limitations\n`;
+        docWeaknesses.forEach((w) => {
+          if (typeof w === 'string') {
+            md += `- ${stripPageReferences(w)}\n`;
+          } else {
+            md += `- **${stripPageReferences(w.title || 'Limitation')}**: ${stripPageReferences(w.evidence || w.issue || '')}${w.impact ? ` — *Impact:* ${stripPageReferences(w.impact)}` : ''}\n`;
+          }
+        });
+        md += `\n`;
+      }
+
+      if (inferredRisks.length > 0) {
+        md += `### Technical Analysis — Inferred Risks & Limitations\n`;
+        inferredRisks.forEach((r) => {
+          md += `- **${stripPageReferences(r.title)}** *(Inferred)*: ${stripPageReferences(r.basis || r.detail || '')}${r.impact ? ` — *Potential impact:* ${stripPageReferences(r.impact)}` : ''}\n`;
+        });
+        md += `\n`;
+      }
+    }
+
+    if (missing.length > 0) {
+      md += `### Missing Information\n`;
+      missing.forEach((m) => (md += `- ${stripPageReferences(m)}\n`));
+    }
+
+    return finalize(md);
+  }
+
+  // 6. SIMPLIFICATION / PLAIN ENGLISH
+  if (requestIntent === 'SIMPLIFICATION' || primaryDoc.simplification) {
+    const simp = primaryDoc.simplification || {};
+    md += `## Plain-English Explanation\n\n`;
+    if (simp.plainSummary) {
+      md += `${stripPageReferences(simp.plainSummary)}\n\n`;
+    }
+    if (Array.isArray(simp.keyTakeaways) && simp.keyTakeaways.length > 0) {
+      md += `### Key Points in Simple Terms\n`;
+      simp.keyTakeaways.forEach((t) => (md += `- ${stripPageReferences(t)}\n`));
+      md += `\n`;
+    }
+    if (simp.howItWorksSimply) {
+      md += `### How It Works\n${stripPageReferences(simp.howItWorksSimply)}\n`;
+    }
+    return finalize(md);
+  }
+
+  // 7. COMPREHENSIVE PROJECT PROPOSAL ANALYSIS (Dynamic 12-area framework; ZERO empty headings)
+  if (requestIntent === 'COMPREHENSIVE_PROPOSAL_ANALYSIS' && primaryDoc.proposalAnalysis) {
+    const p = primaryDoc.proposalAnalysis;
+    md += `## Project Proposal Analysis: ${primaryDoc.filename || 'Uploaded Proposal'}\n\n`;
+
+    let secNum = 1;
+    const addSec = (title, body) => {
+      const clean = typeof body === 'string' ? stripPageReferences(body).trim() : '';
+      if (!clean) return;
+      md += `### ${secNum}. ${title}\n${clean}\n\n`;
+      secNum += 1;
+    };
+
+    addSec('Executive Summary', p.executiveSummary);
+    addSec('Problem Statement', p.problemStatement);
+    addSec('Existing System', p.existingSystem);
+    addSec('Proposed Solution', p.proposedSolution);
+
+    const sa = p.systemArchitecture || {};
+    const archBlocks = [];
+    if (sa.overview) archBlocks.push(stripPageReferences(sa.overview));
+    if (sa.frontend) archBlocks.push(`- **Frontend:** ${stripPageReferences(sa.frontend)}`);
+    if (sa.backend) archBlocks.push(`- **Backend:** ${stripPageReferences(sa.backend)}`);
+    if (sa.database) archBlocks.push(`- **Database:** ${stripPageReferences(sa.database)}`);
+    if (sa.integrations) archBlocks.push(`- **External Integrations:** ${stripPageReferences(sa.integrations)}`);
+    if (sa.diagramNotes) archBlocks.push(`- **Diagram Analysis:** ${stripPageReferences(sa.diagramNotes)}`);
+    if (archBlocks.length > 0) {
+      addSec('System Architecture', archBlocks.join('\n'));
+    }
+
+    if (Array.isArray(p.applicationWorkflow) && p.applicationWorkflow.length > 0) {
+      addSec(
+        'Application Workflow',
+        p.applicationWorkflow.map((w, i) => (/^\d+\./.test(w.trim()) ? stripPageReferences(w) : `${i + 1}. ${stripPageReferences(w)}`)).join('\n')
+      );
+    }
+
+    if (Array.isArray(p.technologyStack) && p.technologyStack.length > 0) {
+      addSec('Technology Stack', p.technologyStack.map((t) => `- **${stripPageReferences(t)}**`).join('\n'));
+    }
+
+    if (Array.isArray(p.strengths) && p.strengths.length > 0) {
+      addSec(
+        'Strengths',
+        p.strengths
+          .map((s) => (typeof s === 'string' ? `- ${stripPageReferences(s)}` : `- **${stripPageReferences(s.title)}:** ${stripPageReferences(s.detail || '')}`))
+          .join('\n')
+      );
+    }
+
+    if (Array.isArray(p.weaknessesAndLimitations) && p.weaknessesAndLimitations.length > 0) {
+      addSec(
+        'Weaknesses and Limitations',
+        p.weaknessesAndLimitations
+          .map((w) => {
+            if (typeof w === 'string') return `- ${stripPageReferences(w)}`;
+            const tag = w.sourceType === 'TECHNICAL_ANALYSIS' ? ' *(Technical Analysis)*' : ' *(Documented)*';
+            return `- **${stripPageReferences(w.title)}**${tag}: ${stripPageReferences(w.detail || w.issue || '')}`;
+          })
+          .join('\n')
+      );
+    }
+
+    if (Array.isArray(p.technicalRisks) && p.technicalRisks.length > 0) {
+      addSec(
+        'Technical Risks',
+        p.technicalRisks
+          .map((r) => `- **${stripPageReferences(r.title)}** *(Inferred)*: ${stripPageReferences(r.detail || '')}${r.impact ? ` — *Impact:* ${stripPageReferences(r.impact)}` : ''}`)
+          .join('\n')
+      );
+    }
+
+    if (Array.isArray(p.recommendedImprovements) && p.recommendedImprovements.length > 0) {
+      const recLines = p.recommendedImprovements.map((imp, idx) => {
+        if (typeof imp === 'string') return `- ${stripPageReferences(imp)}`;
+        const parts = [`**${idx + 1}. ${stripPageReferences(imp.title || 'Improvement')}**`];
+        if (imp.existingLimitation) parts.push(`- **Existing limitation:** ${stripPageReferences(imp.existingLimitation)}`);
+        if (imp.whyItMatters) parts.push(`- **Why it matters:** ${stripPageReferences(imp.whyItMatters)}`);
+        if (imp.suggestedImprovement) parts.push(`- **Suggested improvement:** ${stripPageReferences(imp.suggestedImprovement)}`);
+        if (imp.expectedBenefit) parts.push(`- **Expected benefit:** ${stripPageReferences(imp.expectedBenefit)}`);
+        if (imp.complexity) parts.push(`- **Complexity:** ${imp.complexity}`);
+        return parts.join('\n');
+      });
+      addSec('Recommended Improvements', recLines.join('\n\n'));
+    }
+
+    if (Array.isArray(p.missingInformation) && p.missingInformation.length > 0) {
+      addSec('Missing Information', p.missingInformation.map((m) => `- ${stripPageReferences(m)}`).join('\n'));
+    }
+
+    addSec('Final Assessment', p.finalAssessment);
+
+    return finalize(md);
+  }
+
+  // 8. TECHNICAL ARCHITECTURE EXPLANATION (Exact Scope Contract: # Technical Architecture)
   const isTechArchOnly =
     requestIntent === 'TECHNICAL_ARCHITECTURE_EXPLANATION' ||
     (
       /(technical architecture|system architecture|architecture described|explain (the\s+)?(technical\s+|system\s+)?architecture)/i.test(reqLower) &&
       !/(frontend|front-end|backend|back-end|database|data model|workflow|integrations?)/i.test(reqLower) &&
-      !/(weakness|weaknesses|vulnerabilit|bottlenecks?|improv|recommend)/i.test(reqLower)
+      !/(weakness|weaknesses|vulnerabilit|bottlenecks?|improv|recommend|problem\s+statement|proposed\s+solution|strengths?)/i.test(reqLower)
     );
 
   if (isTechArchOnly) {
     const techArch = primaryDoc.technicalArchitecture || primaryDoc.architectureAnalysis || {};
+    const notSpec = 'The document does not specify this implementation detail.';
     const overview = techArch.architectureOverview || techArch.summary || primaryDoc.summary || 'Architecture overview described in the document.';
-    const frontend = techArch.frontend || 'The document does not specify this implementation detail.';
-    const backend = techArch.backend || 'The document does not specify this implementation detail.';
-    const database = techArch.database || 'The document does not specify this implementation detail.';
-    const externalIntegrations = techArch.externalIntegrations || techArch.apis || 'The document does not specify this implementation detail.';
-    const applicationWorkflow = techArch.applicationWorkflow || techArch.workflow || 'The document does not specify this implementation detail.';
-    const summary = techArch.architectureSummary || 'The architecture provides a decoupled design foundation for application workloads.';
+    const frontend = techArch.frontend || notSpec;
+    const backend = techArch.backend || notSpec;
+    const database = techArch.database || notSpec;
+    const externalIntegrations = techArch.externalIntegrations || techArch.apis || notSpec;
+    const applicationWorkflow = techArch.applicationWorkflow || techArch.workflow || notSpec;
+    const summary = techArch.architectureSummary || 'Synthesized strictly from the documented components above.';
 
     md += `# Technical Architecture\n\n`;
     md += `## Architecture Overview\n${stripPageReferences(overview)}\n\n`;
@@ -928,34 +1245,32 @@ export function buildDocumentAnalysisResponse(docs, crossDocAnalysis, task, user
     md += `## Application Workflow\n${stripPageReferences(applicationWorkflow)}\n\n`;
     md += `## Architecture Summary\n${stripPageReferences(summary)}\n`;
 
-    return md.trim();
+    return finalize(md);
   }
 
-  // 3. FRONTEND ARCHITECTURE ONLY
+  // 9. FRONTEND ARCHITECTURE ONLY
   const isFrontendOnly =
     requestIntent === 'FRONTEND_ARCHITECTURE' ||
     (/(frontend|front-end|ui)\s+(architecture|stack|tier)/i.test(reqLower) && !/(backend|database)/i.test(reqLower));
 
   if (isFrontendOnly) {
-    const fe = primaryDoc.frontendArchitecture || primaryDoc.technicalArchitecture?.frontend || primaryDoc.architectureAnalysis?.frontend || 'The document does not specify this implementation detail.';
-    md += `## Frontend Architecture\n\n`;
-    md += `${stripPageReferences(fe)}\n`;
-    return md.trim();
+    const fe = primaryDoc.frontendArchitecture || primaryDoc.technicalArchitecture?.frontend || primaryDoc.architectureAnalysis?.frontend || 'The document does not specify frontend architecture details.';
+    md += `## Frontend Architecture\n\n${stripPageReferences(fe)}\n`;
+    return finalize(md);
   }
 
-  // 4. BACKEND ARCHITECTURE ONLY
+  // 10. BACKEND ARCHITECTURE ONLY
   const isBackendOnly =
     requestIntent === 'BACKEND_ARCHITECTURE' ||
     (/(backend|back-end|server)\s+(architecture|stack|tier)/i.test(reqLower) && !/(frontend|database)/i.test(reqLower));
 
   if (isBackendOnly) {
-    const be = primaryDoc.backendArchitecture || primaryDoc.technicalArchitecture?.backend || primaryDoc.architectureAnalysis?.backend || 'The document does not specify this implementation detail.';
-    md += `## Backend Architecture\n\n`;
-    md += `${stripPageReferences(be)}\n`;
-    return md.trim();
+    const be = primaryDoc.backendArchitecture || primaryDoc.technicalArchitecture?.backend || primaryDoc.architectureAnalysis?.backend || 'The document does not specify backend architecture details.';
+    md += `## Backend Architecture\n\n${stripPageReferences(be)}\n`;
+    return finalize(md);
   }
 
-  // 5. TECHNOLOGY STACK ONLY
+  // 11. TECHNOLOGY STACK ONLY
   const isTechStackOnly =
     requestIntent === 'TECH_STACK' ||
     /(tech stack|technology stack|list technologies|what technologies|technologies used)/i.test(reqLower);
@@ -964,69 +1279,85 @@ export function buildDocumentAnalysisResponse(docs, crossDocAnalysis, task, user
     md += `## Technology Stack\n\n`;
     if (primaryDoc.techStackDetails) {
       const ts = primaryDoc.techStackDetails;
-      if (ts.frontend && ts.frontend !== 'Not specified') md += `### Frontend Stack\n${stripPageReferences(ts.frontend)}\n\n`;
-      if (ts.backend && ts.backend !== 'Not specified') md += `### Backend Stack\n${stripPageReferences(ts.backend)}\n\n`;
-      if (ts.database && ts.database !== 'Not specified') md += `### Database & Persistence\n${stripPageReferences(ts.database)}\n\n`;
-      if (ts.external && ts.external !== 'Not specified') md += `### Cloud & Third-Party Services\n${stripPageReferences(ts.external)}\n\n`;
-    } else if (primaryDoc.technologies?.length > 0) {
-      md += primaryDoc.technologies.map((t) => `- **${t}**`).join('\n') + '\n';
-    } else {
-      md += `The document does not specify explicit technology stack details.\n`;
+      if (ts.frontend && !/^not specified/i.test(ts.frontend)) md += `### Frontend Stack\n${stripPageReferences(ts.frontend)}\n\n`;
+      if (ts.backend && !/^not specified/i.test(ts.backend)) md += `### Backend Stack\n${stripPageReferences(ts.backend)}\n\n`;
+      if (ts.database && !/^not specified/i.test(ts.database)) md += `### Database & Persistence\n${stripPageReferences(ts.database)}\n\n`;
+      if (ts.external && !/^not specified/i.test(ts.external)) md += `### Cloud & Third-Party Services\n${stripPageReferences(ts.external)}\n\n`;
     }
-    return md.trim();
+    if (md.trim() === '## Technology Stack') {
+      if (primaryDoc.technologies?.length > 0) {
+        md += primaryDoc.technologies.map((t) => `- **${t}**`).join('\n') + '\n';
+      } else {
+        md += `The document does not specify explicit technology stack details.\n`;
+      }
+    }
+    return finalize(md);
   }
 
-  // 6. APPLICATION WORKFLOW ONLY
+  // 12. APPLICATION WORKFLOW ONLY
   const isWorkflowOnly =
     requestIntent === 'APPLICATION_WORKFLOW' ||
     (/(workflow|application workflow|request flow|data flow)/i.test(reqLower) && !/(architecture|weakness)/i.test(reqLower));
 
   if (isWorkflowOnly) {
-    const wf = primaryDoc.workflowSteps || primaryDoc.technicalArchitecture?.applicationWorkflow || primaryDoc.architectureAnalysis?.workflow || 'The document does not specify this implementation detail.';
-    md += `## Application Workflow\n\n`;
-    md += `${stripPageReferences(wf)}\n`;
-    return md.trim();
+    const wf = primaryDoc.workflowSteps || primaryDoc.technicalArchitecture?.applicationWorkflow || primaryDoc.architectureAnalysis?.workflow || 'The document does not specify application workflow details.';
+    md += `## Application Workflow\n\n${stripPageReferences(wf)}\n`;
+    return finalize(md);
   }
 
-  // 7. EXTERNAL INTEGRATIONS ONLY
+  // 13. EXTERNAL INTEGRATIONS ONLY
   const isExternalOnly =
     requestIntent === 'EXTERNAL_INTEGRATIONS' ||
     (/(external integrations?|third-party|apis? and integrations?)/i.test(reqLower) && !/(architecture|weakness)/i.test(reqLower));
 
   if (isExternalOnly) {
-    const apis = primaryDoc.externalIntegrations || primaryDoc.technicalArchitecture?.externalIntegrations || primaryDoc.architectureAnalysis?.apis || 'The document does not specify this implementation detail.';
-    md += `## External Integrations\n\n`;
-    md += `${stripPageReferences(apis)}\n`;
-    return md.trim();
+    const apis = primaryDoc.externalIntegrations || primaryDoc.technicalArchitecture?.externalIntegrations || primaryDoc.architectureAnalysis?.apis || 'The document does not specify external integrations.';
+    md += `## External Integrations\n\n${stripPageReferences(apis)}\n`;
+    return finalize(md);
   }
 
-  // 8. WEAKNESSES IDENTIFICATION ONLY
+  // 14. WEAKNESSES IDENTIFICATION ONLY
   const isWeaknessesOnly =
     requestIntent === 'WEAKNESSES_IDENTIFICATION' ||
-    (/(weakness|weaknesses|vulnerabilit|bottlenecks?|risks?)/i.test(reqLower) && !/(architecture|improv|recommend)/i.test(reqLower));
+    (/(weakness|weaknesses|vulnerabilit|bottlenecks?|risks?|limitations?)/i.test(reqLower) && !/(architecture|improv|recommend|strength)/i.test(reqLower));
 
   if (isWeaknessesOnly) {
     const weaknesses = primaryDoc.identifiedWeaknesses || [];
+    const inferredRisks = primaryDoc.inferredTechnicalRisks || [];
+    const missing = primaryDoc.missingInformation || [];
+
     md += `## Identified Weaknesses & Limitations\n\n`;
     if (weaknesses.length > 0) {
       weaknesses.forEach((w, idx) => {
         const title = w.title || w.issue?.slice(0, 50) || `Limitation ${idx + 1}`;
         const issue = w.issue || w.title || 'Identified limitation.';
-        const impact = w.impact || w.whyItMatters || 'Potential risk to system operation or scalability.';
-        const priority = w.priority || 'Medium';
-
         md += `**${idx + 1}. ${stripPageReferences(title)}**\n`;
         md += `- **Issue:** ${stripPageReferences(issue)}\n`;
-        md += `- **Impact:** ${stripPageReferences(impact)}\n`;
-        md += `- **Priority:** ${priority}\n\n`;
+        if (w.impact || w.whyItMatters) md += `- **Impact:** ${stripPageReferences(w.impact || w.whyItMatters)}\n`;
+        if (w.priority) md += `- **Priority:** ${w.priority}\n`;
+        md += `\n`;
       });
     } else {
-      md += `*No critical architectural vulnerabilities or operational bottlenecks were explicitly flagged in the provided proposal content.*\n\n`;
+      md += `*No explicit weaknesses or limitations were documented directly in the uploaded file.*\n\n`;
     }
-    return md.trim();
+
+    if (inferredRisks.length > 0) {
+      md += `### Technical Analysis (Inferred Risks)\n`;
+      inferredRisks.forEach((r) => {
+        md += `- **${stripPageReferences(r.title)}**: ${stripPageReferences(r.basis || '')}${r.impact ? ` *(Impact: ${stripPageReferences(r.impact)})*` : ''}\n`;
+      });
+      md += `\n`;
+    }
+
+    if (missing.length > 0) {
+      md += `### Missing Information\n`;
+      missing.forEach((m) => (md += `- ${stripPageReferences(m)}\n`));
+    }
+
+    return finalize(md);
   }
 
-  // 9. DATABASE_ANALYSIS (e.g. "Explain the database design.")
+  // 15. DATABASE ANALYSIS
   const wantsDatabaseOnly =
     requestIntent === 'DATABASE_ANALYSIS' ||
     requestIntent === 'DATABASE_ARCHITECTURE' ||
@@ -1035,257 +1366,256 @@ export function buildDocumentAnalysisResponse(docs, crossDocAnalysis, task, user
   if (wantsDatabaseOnly) {
     const dbInfo = primaryDoc.databaseAnalysis || {};
     const arch = primaryDoc.architectureAnalysis || {};
-    const dbOverview = primaryDoc.technicalArchitecture?.database || dbInfo.overview || arch.database || 'The persistence tier utilizes structured tables/collections to manage application records.';
+    const dbOverview = primaryDoc.technicalArchitecture?.database || dbInfo.overview || arch.database || 'The uploaded document does not specify database architecture details.';
 
     md += `## Database Architecture\n\n`;
-    md += `### Database Overview\n`;
-    md += `${stripPageReferences(dbOverview)}\n\n`;
+    md += `### Database Overview\n${stripPageReferences(dbOverview)}\n\n`;
 
     if (dbInfo.dataOrganization) {
-      md += `### Data Organization & Schemas\n`;
-      md += `${stripPageReferences(dbInfo.dataOrganization)}\n\n`;
+      md += `### Data Organization & Schemas\n${stripPageReferences(dbInfo.dataOrganization)}\n\n`;
     }
-
-    if (dbInfo.relationshipsAndWorkflow || arch.workflow) {
-      md += `### Relationships and Storage Workflow\n`;
-      md += `${stripPageReferences(dbInfo.relationshipsAndWorkflow || arch.workflow)}\n\n`;
+    if (dbInfo.relationshipsAndWorkflow) {
+      md += `### Relationships and Storage Workflow\n${stripPageReferences(dbInfo.relationshipsAndWorkflow)}\n\n`;
     }
-
-    if (dbInfo.potentialImprovements && dbInfo.potentialImprovements.length > 0) {
+    if (dbInfo.potentialImprovements?.length > 0) {
       md += `### Potential Improvements\n`;
-      dbInfo.potentialImprovements.forEach((imp) => {
-        md += `- ${stripPageReferences(imp)}\n`;
-      });
+      dbInfo.potentialImprovements.forEach((imp) => (md += `- ${stripPageReferences(imp)}\n`));
+      md += `\n`;
+    }
+    if (dbInfo.missingInformation?.length > 0) {
+      md += `### Missing Information\n`;
+      dbInfo.missingInformation.forEach((m) => (md += `- ${stripPageReferences(m)}\n`));
     }
 
-    return md.trim();
+    return finalize(md);
   }
 
-  // 10. IMPROVEMENTS_ONLY (e.g. "Recommend improvements for this project.")
+  // 16. IMPROVEMENTS ONLY
   const wantsImprovementsOnly =
     (requestIntent === 'IMPROVEMENTS_ANALYSIS' ||
-    requestIntent === 'IMPROVEMENTS_RECOMMENDATIONS' ||
-    /(recommend improvements?|recommended improvements?|suggest improvements?|what improvements|how can i improve)/i.test(reqLower)) &&
+      requestIntent === 'IMPROVEMENTS_RECOMMENDATIONS' ||
+      /(recommend improvements?|recommended improvements?|suggest improvements?|what improvements|how can i improve)/i.test(reqLower)) &&
     !/(architecture|system architecture)/i.test(reqLower);
 
   if (wantsImprovementsOnly) {
     const improvements = primaryDoc.recommendations || primaryDoc.improvementsAnalysis?.recommendations || [];
-    const context = primaryDoc.improvementsAnalysis?.context || 'Targeted technical recommendations derived from document architecture analysis.';
+    const context = primaryDoc.improvementsAnalysis?.context;
 
     md += `## Recommended Improvements\n\n`;
-    md += `### 1. Identified Issues & Context\n`;
-    md += `${stripPageReferences(context)}\n\n`;
-
-    md += `### 2. Recommended Improvements\n\n`;
+    if (context) {
+      md += `### Context\n${stripPageReferences(context)}\n\n`;
+    }
     if (improvements.length > 0) {
       improvements.forEach((imp, idx) => {
-        const title = imp.title || `Technical Improvement ${idx + 1}`;
-        const suggested = imp.suggestedImprovement || imp.what || imp.title || 'Adopt decoupled microservices pattern.';
-        const how = imp.implementation || imp.how || 'Implement resilient microservices with automated horizontal autoscaling.';
-        const benefits = imp.expectedBenefit || imp.benefits || 'Enhanced fault isolation, sub-second latency, and horizontal scalability.';
-
+        if (typeof imp === 'string') {
+          md += `- ${stripPageReferences(imp)}\n`;
+          return;
+        }
+        const title = imp.title || `Recommendation ${idx + 1}`;
         md += `**Recommendation ${idx + 1} — ${stripPageReferences(title)}**\n`;
-        md += `- **Suggested improvement:** ${stripPageReferences(suggested)}\n`;
-        md += `- **Implementation:** ${stripPageReferences(how)}\n`;
-        md += `- **Expected benefit:** ${stripPageReferences(benefits)}\n\n`;
+        if (imp.existingLimitation) md += `- **Existing limitation:** ${stripPageReferences(imp.existingLimitation)}\n`;
+        if (imp.whyItMatters) md += `- **Why it matters:** ${stripPageReferences(imp.whyItMatters)}\n`;
+        if (imp.suggestedImprovement || imp.what) md += `- **Suggested improvement:** ${stripPageReferences(imp.suggestedImprovement || imp.what)}\n`;
+        if (imp.implementation || imp.how) md += `- **Implementation:** ${stripPageReferences(imp.implementation || imp.how)}\n`;
+        if (imp.expectedBenefit || imp.benefits) md += `- **Expected benefit:** ${stripPageReferences(imp.expectedBenefit || imp.benefits)}\n`;
+        if (imp.complexity) md += `- **Complexity:** ${imp.complexity}\n`;
+        md += `\n`;
       });
     } else {
-      md += `*No specific recommendations were recorded for this document.*\n\n`;
+      md += `The uploaded document does not indicate specific bottlenecks requiring changes.\n\n`;
     }
-
     if (primaryDoc.improvementsAnalysis?.strategicImpact) {
-      md += `### 3. Expected Benefits & Strategic Impact\n`;
-      md += `${stripPageReferences(primaryDoc.improvementsAnalysis.strategicImpact)}\n`;
+      md += `### Strategic Impact\n${stripPageReferences(primaryDoc.improvementsAnalysis.strategicImpact)}\n`;
     }
-
-    return md.trim();
+    return finalize(md);
   }
 
-  // 11. ARCHITECTURE & WEAKNESSES ONLY (e.g. "Examine the system architecture and identify weaknesses.")
+  // 17. ARCHITECTURE & WEAKNESSES ONLY
   const wantsArchitectureAndWeaknessesOnly =
-    /(architecture|system architecture)/i.test(reqLower) &&
-    /(weakness|weaknesses|bottlenecks?|vulnerabilit)/i.test(reqLower) &&
-    !/(recommend|improvement|improve|suggest)/i.test(reqLower);
+    requestIntent === 'ARCHITECTURE_AND_WEAKNESSES' ||
+    (/(architecture|system architecture)/i.test(reqLower) &&
+      /(weakness|weaknesses|bottlenecks?|vulnerabilit)/i.test(reqLower) &&
+      !/(recommend|improvement|improve|suggest)/i.test(reqLower));
 
   if (wantsArchitectureAndWeaknessesOnly) {
     const arch = primaryDoc.architectureAnalysis || {};
     const weaknesses = primaryDoc.identifiedWeaknesses || [];
-    const assessment = primaryDoc.overallAssessment || primaryDoc.summary || '';
+    const assessment = primaryDoc.overallAssessment || '';
+    const missing = primaryDoc.missingInformation || [];
 
     md += `## Project Proposal Analysis\n\n`;
-    md += `### Document Analysis\n`;
-    md += `**Document:** ${primaryDoc.filename || 'Project Proposal'} (\`${primaryDoc.fileType || 'PDF'}\`)\n`;
-    md += `System architecture evaluation and identified operational weaknesses.\n\n`;
-    md += `---\n\n`;
+    md += `**Document:** ${primaryDoc.filename || 'Uploaded Proposal'} (\`${primaryDoc.fileType || 'DOCUMENT'}\`)\n\n`;
 
-    // 1. System Architecture
     md += `### 1. System Architecture\n\n`;
+    if (arch.summary) md += `${stripPageReferences(arch.summary)}\n\n`;
     if (arch.frontend) md += `**Frontend**\n${stripPageReferences(arch.frontend)}\n\n`;
     if (arch.backend) md += `**Backend**\n${stripPageReferences(arch.backend)}\n\n`;
     if (arch.database) md += `**Database**\n${stripPageReferences(arch.database)}\n\n`;
     if (arch.apis) md += `**Integrations**\n${stripPageReferences(arch.apis)}\n\n`;
     if (arch.communication) md += `**Communication**\n${stripPageReferences(arch.communication)}\n\n`;
-    md += `**Application Workflow**\n${stripPageReferences(arch.workflow || 'Client requests route through the gateway layer to backend services with transactional database updates.')}\n\n`;
+    if (arch.workflow) md += `**Application Workflow**\n${stripPageReferences(arch.workflow)}\n\n`;
 
-    // 2. Identified Weaknesses
     md += `### 2. Identified Weaknesses\n\n`;
     if (weaknesses.length > 0) {
       weaknesses.forEach((w, idx) => {
-        const title = w.title || w.issue?.slice(0, 50) || `Architectural Vulnerability ${idx + 1}`;
-        const issue = w.issue || w.title || 'Architectural bottleneck identified in configuration.';
-        const impact = w.impact || w.whyItMatters || 'Potential risk to system throughput, reliability, or scalability.';
-        const priority = w.priority || (idx === 0 ? 'High' : (idx === 1 ? 'Medium' : 'Low'));
-
+        const title = w.title || w.issue?.slice(0, 50) || `Limitation ${idx + 1}`;
+        const issue = w.issue || w.title || '';
         md += `**Weakness ${idx + 1} — ${stripPageReferences(title)}**\n`;
-        md += `- **Issue:** ${stripPageReferences(issue)}\n`;
-        md += `- **Impact:** ${stripPageReferences(impact)}\n`;
-        md += `- **Priority:** ${priority}\n\n`;
+        if (issue) md += `- **Issue:** ${stripPageReferences(issue)}\n`;
+        if (w.impact || w.whyItMatters) md += `- **Impact:** ${stripPageReferences(w.impact || w.whyItMatters)}\n`;
+        if (w.priority) md += `- **Priority:** ${w.priority}\n`;
+        md += `\n`;
       });
     } else {
-      md += `*No critical architectural vulnerabilities or operational bottlenecks were explicitly flagged in the provided proposal content.*\n\n`;
+      md += `*No explicit architectural vulnerabilities were stated in the provided document.*\n\n`;
     }
 
-    // 3. Overall Assessment
-    md += `### 3. Overall Assessment\n`;
-    md += `${stripPageReferences(assessment || 'The architecture demonstrates clear tier separation. Resolving the identified single point of failure bottlenecks will guarantee high availability.')}\n`;
+    if (missing.length > 0) {
+      md += `### Missing Information\n`;
+      missing.forEach((m) => (md += `- ${stripPageReferences(m)}\n`));
+      md += `\n`;
+    }
 
-    return md.trim();
+    if (assessment) {
+      md += `### 3. Overall Assessment\n${stripPageReferences(assessment)}\n`;
+    }
+
+    return finalize(md);
   }
 
-  // 12. COMPREHENSIVE ARCHITECTURE & PROPOSAL ANALYSIS (When architecture, weaknesses, AND improvements are all requested)
+  // 18. ARCHITECTURE + WEAKNESSES + IMPROVEMENTS ANALYSIS
   if (
     requestIntent === 'COMPREHENSIVE_ANALYSIS' ||
     requestIntent === 'ARCHITECTURE_ANALYSIS' ||
-    (
-      /(architecture|system architecture)/i.test(reqLower) &&
+    (/(architecture|system architecture)/i.test(reqLower) &&
       /(weakness|weaknesses|vulnerabilit)/i.test(reqLower) &&
-      /(recommend|improv)/i.test(reqLower)
-    ) ||
+      /(recommend|improv)/i.test(reqLower)) ||
     /analyze this project proposal/i.test(reqLower)
   ) {
     const arch = primaryDoc.architectureAnalysis || {};
     const weaknesses = primaryDoc.identifiedWeaknesses || [];
     const improvements = primaryDoc.recommendations || [];
     const assessment = primaryDoc.overallAssessment || primaryDoc.summary || '';
-    const execSummary = arch.summary || primaryDoc.summary || 'Overview of project proposal architecture and operational specifications.';
+    const execSummary = arch.summary || primaryDoc.summary || `Grounded overview of "${primaryDoc.filename || 'Uploaded Proposal'}".`;
+    const missing = primaryDoc.missingInformation || [];
 
     md += `## Project Proposal Analysis\n\n`;
     md += `### Document Analysis\n`;
-    md += `**Document:** ${primaryDoc.filename || 'Project Proposal'} (\`${primaryDoc.fileType || 'PDF'}\`)\n`;
-    md += `Comprehensive architectural evaluation, identified weaknesses, and targeted technical recommendations.\n\n`;
+    md += `**Document:** ${primaryDoc.filename || 'Project Proposal'} (\`${primaryDoc.fileType || 'DOCUMENT'}\`)\n\n`;
     md += `---\n\n`;
 
-    // 1. Executive Summary
-    md += `### 1. Executive Summary\n`;
-    md += `${stripPageReferences(execSummary)}\n\n`;
+    md += `### 1. Executive Summary\n${stripPageReferences(execSummary)}\n\n`;
 
-    // 2. System Architecture
     md += `### 2. System Architecture\n\n`;
     if (arch.frontend) md += `**Frontend**\n${stripPageReferences(arch.frontend)}\n\n`;
     if (arch.backend) md += `**Backend**\n${stripPageReferences(arch.backend)}\n\n`;
     if (arch.database) md += `**Database**\n${stripPageReferences(arch.database)}\n\n`;
     if (arch.apis) md += `**Integrations**\n${stripPageReferences(arch.apis)}\n\n`;
     if (arch.communication) md += `**Communication**\n${stripPageReferences(arch.communication)}\n\n`;
-    md += `**Application Workflow**\n${stripPageReferences(arch.workflow || 'Client requests route through the gateway layer to backend services with transactional database updates.')}\n\n`;
-
-    if (!arch.frontend && !arch.backend && !arch.database) {
-      if (primaryDoc.technologies?.length > 0) {
-        md += `**Identified Stacks & Components**\n${primaryDoc.technologies.map(t => `\`${t}\``).join(', ')}\n\n`;
-      }
+    if (arch.workflow) md += `**Application Workflow**\n${stripPageReferences(arch.workflow)}\n\n`;
+    if (!arch.frontend && !arch.backend && !arch.database && primaryDoc.technologies?.length > 0) {
+      md += `**Identified Technologies**\n${primaryDoc.technologies.map((t) => `\`${t}\``).join(', ')}\n\n`;
     }
 
-    // 3. Identified Weaknesses
     md += `### 3. Identified Weaknesses\n\n`;
     if (weaknesses.length > 0) {
       weaknesses.forEach((w, idx) => {
-        const title = w.title || w.issue?.slice(0, 50) || `Architectural Vulnerability ${idx + 1}`;
-        const issue = w.issue || w.title || 'Architectural bottleneck identified in configuration.';
-        const impact = w.impact || w.whyItMatters || 'Potential risk to system throughput, reliability, or scalability under peak loads.';
-        const priority = w.priority || (idx === 0 ? 'High' : (idx === 1 ? 'Medium' : 'Low'));
-
+        const title = w.title || w.issue?.slice(0, 50) || `Limitation ${idx + 1}`;
+        const issue = w.issue || w.title || '';
         md += `**Weakness ${idx + 1} — ${stripPageReferences(title)}**\n`;
-        md += `- **Issue:** ${stripPageReferences(issue)}\n`;
-        md += `- **Impact:** ${stripPageReferences(impact)}\n`;
-        md += `- **Priority:** ${priority}\n\n`;
+        if (issue) md += `- **Issue:** ${stripPageReferences(issue)}\n`;
+        if (w.impact || w.whyItMatters) md += `- **Impact:** ${stripPageReferences(w.impact || w.whyItMatters)}\n`;
+        if (w.priority) md += `- **Priority:** ${w.priority}\n`;
+        md += `\n`;
       });
     } else {
-      md += `*No critical architectural vulnerabilities or operational bottlenecks were explicitly flagged in the provided proposal content.*\n\n`;
+      md += `*No explicit weaknesses were documented in this file.*\n\n`;
     }
 
-    // 4. Recommended Improvements
     md += `### 4. Recommended Improvements\n\n`;
     if (improvements.length > 0) {
       improvements.forEach((imp, idx) => {
-        const title = imp.title || `Technical Improvement ${idx + 1}`;
-        const suggested = imp.suggestedImprovement || imp.what || imp.title || 'Adopt decoupled microservices pattern.';
-        const how = imp.implementation || imp.how || 'Implement resilient microservices with automated horizontal autoscaling.';
-        const benefits = imp.expectedBenefit || imp.benefits || 'Enhanced fault isolation, sub-second latency, and horizontal scalability.';
-
+        if (typeof imp === 'string') {
+          md += `- ${stripPageReferences(imp)}\n`;
+          return;
+        }
+        const title = imp.title || `Recommendation ${idx + 1}`;
         md += `**Recommendation ${idx + 1} — ${stripPageReferences(title)}**\n`;
-        md += `- **Suggested improvement:** ${stripPageReferences(suggested)}\n`;
-        md += `- **Implementation:** ${stripPageReferences(how)}\n`;
-        md += `- **Expected benefit:** ${stripPageReferences(benefits)}\n\n`;
+        if (imp.existingLimitation) md += `- **Existing limitation:** ${stripPageReferences(imp.existingLimitation)}\n`;
+        if (imp.whyItMatters) md += `- **Why it matters:** ${stripPageReferences(imp.whyItMatters)}\n`;
+        if (imp.suggestedImprovement || imp.what) md += `- **Suggested improvement:** ${stripPageReferences(imp.suggestedImprovement || imp.what)}\n`;
+        if (imp.implementation || imp.how) md += `- **Implementation:** ${stripPageReferences(imp.implementation || imp.how)}\n`;
+        if (imp.expectedBenefit || imp.benefits) md += `- **Expected benefit:** ${stripPageReferences(imp.expectedBenefit || imp.benefits)}\n`;
+        if (imp.complexity) md += `- **Complexity:** ${imp.complexity}\n`;
+        md += `\n`;
       });
     } else {
-      md += `*Practical optimizations should align with microservice scalability guidelines and redundant load balancing.*\n\n`;
+      md += `*No specific technical improvements required beyond clarifying unspecified details.*\n\n`;
     }
 
-    // 5. Overall Assessment
-    md += `### 5. Overall Assessment\n`;
+    if (missing.length > 0) {
+      md += `### Missing Information\n`;
+      missing.forEach((m) => (md += `- ${stripPageReferences(m)}\n`));
+      md += `\n`;
+    }
+
     if (assessment) {
-      md += `${stripPageReferences(assessment)}\n`;
-    } else {
-      md += `The project proposal presents a structured design foundation with defined service tiers. Implementing the recommended resilience and decoupled messaging patterns will ensure production-grade scalability, fault isolation, and uninterrupted uptime.\n`;
+      md += `### 5. Overall Assessment\n${stripPageReferences(assessment)}\n`;
     }
 
-    return md.trim();
+    return finalize(md);
   }
 
-  // 6. SUMMARIZATION (e.g. "Summarize this PDF.")
+  // 19. SUMMARIZATION
   if (
     requestIntent === 'SUMMARIZATION' ||
     primaryDoc.summarization ||
     /summarize/i.test(reqLower)
   ) {
     const summ = primaryDoc.summarization || {};
-    md += `## Document Summary: ${primaryDoc.filename || 'Uploaded Document'}\n\n`;
-    md += `### Document Analysis\n`;
-    md += `**Document:** ${primaryDoc.filename || 'Uploaded Document'} (\`${primaryDoc.fileType || 'DOCUMENT'}\`)\n`;
-    md += `Executive summary and core document findings.\n\n`;
-    md += `---\n\n`;
-
-    md += `### 1. Executive Summary\n`;
-    md += `${stripPageReferences(summ.mainSubject || primaryDoc.summary || 'Summary overview of the uploaded document.')}\n\n`;
-
-    md += `### 2. Main Points\n`;
+    const requestedCount = summ.requestedPointCount || primaryDoc.directives?.pointCount || null;
     const points = summ.importantPoints || primaryDoc.factualFindings || [];
+
+    if (requestedCount) {
+      md += `## Document Summary (${requestedCount} Key Points)\n\n`;
+      points.slice(0, requestedCount).forEach((p, idx) => {
+        const text = typeof p === 'string' ? p : (p.point || p.fact || p);
+        md += `${idx + 1}. ${stripPageReferences(text)}\n`;
+      });
+      return finalize(md);
+    }
+
+    md += `## Document Summary: ${primaryDoc.filename || 'Uploaded Document'}\n\n`;
+    md += `### 1. Executive Summary\n`;
+    md += `${stripPageReferences(summ.mainSubject || primaryDoc.summary || 'Summary of the uploaded document.')}\n\n`;
+
     if (points.length > 0) {
+      md += `### 2. Main Points\n`;
       points.slice(0, 6).forEach((p) => {
         const text = typeof p === 'string' ? p : (p.point || p.fact || p);
         md += `- ${stripPageReferences(text)}\n`;
       });
-    } else {
-      md += `- Document parsed successfully with structured content catalogued.\n`;
+      md += `\n`;
     }
-    md += `\n`;
 
-    md += `### 3. Important Findings\n`;
     const findings = summ.keyFindings || primaryDoc.keyRequirements || [];
     if (findings.length > 0) {
+      md += `### 3. Important Findings\n`;
       findings.slice(0, 5).forEach((f) => {
         const text = typeof f === 'string' ? f : (f.finding || f.claim || f);
         md += `- ${stripPageReferences(text)}\n`;
       });
-    } else {
-      md += `- Key metrics and specifications catalogued without discrepancies.\n`;
+      md += `\n`;
     }
 
-    return md.trim();
+    if (summ.conclusion) {
+      md += `${stripPageReferences(summ.conclusion)}\n`;
+    }
 
-    return md.trim();
+    return finalize(md);
   }
 
-  // 7. DATES_EXTRACTION
+  // 20. DATES_EXTRACTION
   if (
     requestIntent === 'DATES_EXTRACTION' ||
     primaryDoc.datesExtraction ||
@@ -1293,37 +1623,26 @@ export function buildDocumentAnalysisResponse(docs, crossDocAnalysis, task, user
   ) {
     const dates = primaryDoc.datesExtraction?.dates || [];
     md += `## Important Dates & Deadlines: ${primaryDoc.filename || 'Document'}\n\n`;
-    md += `### Document Analysis\n`;
-    md += `**Document:** ${primaryDoc.filename || 'Document'} (\`${primaryDoc.fileType || 'DOCUMENT'}\`)\n`;
-    md += `Timeline milestones and scheduled deadlines extracted from the document.\n\n`;
-    md += `---\n\n`;
-
     if (dates.length > 0) {
-      md += `| Date | Associated Event / Milestone | Reference |\n`;
-      md += `| :--- | :--- | :--- |\n`;
+      md += `| Date | Associated Event / Milestone |\n`;
+      md += `| :--- | :--- |\n`;
       dates.forEach((d) => {
-        md += `| **${stripPageReferences(d.date) || 'TBD'}** | ${stripPageReferences(d.event) || 'Project Milestone'} | Project Milestone |\n`;
+        md += `| **${stripPageReferences(d.date) || 'TBD'}** | ${stripPageReferences(d.event) || 'Milestone'} |\n`;
       });
     } else {
-      md += `*No explicit calendar dates were detected in the text layer of this document.*\n`;
+      md += `The uploaded document does not specify explicit dates, deadlines, or timelines.\n`;
     }
-
-    return md.trim();
+    return finalize(md);
   }
 
-  // 8. REQUIREMENTS_EXTRACTION
+  // 21. REQUIREMENTS_EXTRACTION
   if (
     requestIntent === 'REQUIREMENTS_EXTRACTION' ||
     primaryDoc.requirementsExtraction ||
-    /(technical requirements?|requirements?|specs?|specifications?)/i.test(reqLower)
+    /\b(technical\s+requirements?|functional\s+requirements?|requirements?|specs?|specifications?)\b/i.test(reqLower)
   ) {
     const reqs = primaryDoc.requirementsExtraction?.requirements || primaryDoc.keyRequirements || [];
     md += `## Technical Requirements: ${primaryDoc.filename || 'Document'}\n\n`;
-    md += `### Document Analysis\n`;
-    md += `**Document:** ${primaryDoc.filename || 'Document'} (\`${primaryDoc.fileType || 'DOCUMENT'}\`)\n`;
-    md += `Core technical specifications, infrastructure prerequisites, and performance criteria.\n\n`;
-    md += `---\n\n`;
-
     if (reqs.length > 0) {
       reqs.forEach((r) => {
         if (typeof r === 'string') {
@@ -1335,13 +1654,12 @@ export function buildDocumentAnalysisResponse(docs, crossDocAnalysis, task, user
         }
       });
     } else {
-      md += `*No explicit technical requirements were extracted from the document.*\n`;
+      md += `The uploaded document does not contain explicit technical requirements.\n`;
     }
-
-    return md.trim();
+    return finalize(md);
   }
 
-  // 9. SLIDE_EXPLANATION
+  // 22. SLIDE_EXPLANATION
   if (
     requestIntent === 'SLIDE_EXPLANATION' ||
     primaryDoc.slideExplanation ||
@@ -1349,24 +1667,35 @@ export function buildDocumentAnalysisResponse(docs, crossDocAnalysis, task, user
   ) {
     const slideInfo = primaryDoc.slideExplanation || {};
     const slideNum = slideInfo.slideNumber || 1;
+    if (slideInfo.foundInDocument === false) {
+      md += `## Slide ${slideNum} Not Found\n\n`;
+      md += `${stripPageReferences(slideInfo.explanation || `The uploaded document does not contain Slide ${slideNum}.`)}\n`;
+      return finalize(md);
+    }
+
     md += `## Slide ${slideNum} Explanation: ${stripPageReferences(slideInfo.slideTitle) || primaryDoc.filename || 'Presentation'}\n\n`;
-    md += `${stripPageReferences(slideInfo.explanation) || `Overview of Slide ${slideNum} extracted from the presentation.`}\n\n`;
+    md += `${stripPageReferences(slideInfo.explanation) || ''}\n\n`;
 
     if (slideInfo.keyTakeaways && slideInfo.keyTakeaways.length > 0) {
       md += `### Key Takeaways\n`;
       slideInfo.keyTakeaways.forEach((t) => (md += `- ${stripPageReferences(t)}\n`));
     }
 
-    return md.trim();
+    return finalize(md);
   }
 
-  // 10. SPECIFIC QUESTION / FOCUSED FOLLOW-UP
+  // 23. SPECIFIC QUESTION / ARBITRARY QUERY (Clean Direct Answer — NO Double Header Spam)
   if (primaryDoc.specificAnswer) {
     const ans = primaryDoc.specificAnswer;
-    md += `## Document Analysis: ${primaryDoc.filename || 'Uploaded File'}\n\n`;
-    md += `### Document Analysis\n`;
-    md += `**Document:** ${primaryDoc.filename || 'Uploaded File'} (\`${primaryDoc.fileType || 'DOCUMENT'}\`)\n\n`;
-    md += `---\n\n`;
+    if (ans.foundInDocument === false) {
+      md += `### Information Not Found in Document\n\n`;
+      md += `${stripPageReferences(ans.directAnswer)}\n\n`;
+      if (ans.missingInformation?.length > 0) {
+        md += `**Missing Information:**\n`;
+        ans.missingInformation.forEach((m) => (md += `- ${stripPageReferences(m)}\n`));
+      }
+      return finalize(md);
+    }
 
     md += `${stripPageReferences(ans.directAnswer)}\n\n`;
 
@@ -1379,28 +1708,32 @@ export function buildDocumentAnalysisResponse(docs, crossDocAnalysis, task, user
       md += `\n`;
     }
 
-    if (ans.recommendations && ans.recommendations.length > 0) {
-      md += `### Practical Next Steps\n`;
-      ans.recommendations.forEach((r) => (md += `- 💡 ${stripPageReferences(r)}\n`));
+    if (ans.technicalAnalysis) {
+      md += `### Technical Analysis\n${stripPageReferences(ans.technicalAnalysis)}\n\n`;
+    }
+
+    if (ans.missingInformation && ans.missingInformation.length > 0) {
+      md += `### Missing Information\n`;
+      ans.missingInformation.forEach((m) => (md += `- ${stripPageReferences(m)}\n`));
       md += `\n`;
     }
 
-    return md.trim();
+    if (ans.recommendations && ans.recommendations.length > 0) {
+      md += `### Recommendations\n`;
+      ans.recommendations.forEach((r) => (md += `- ${stripPageReferences(typeof r === 'string' ? r : r.suggestedImprovement || r.title || '')}\n`));
+      md += `\n`;
+    }
+
+    return finalize(md);
   }
 
-  // 11. GENERAL DOCUMENT REPORT FALLBACK
-  md += `## Document Analysis: ${primaryDoc.filename || 'Uploaded File'}\n\n`;
-  md += `### Document Analysis\n`;
-  md += `**Document:** ${primaryDoc.filename || 'Uploaded File'} (\`${primaryDoc.fileType || 'DOCUMENT'}\`)\n`;
-  md += `Overview of document structure and extracted factual findings.\n\n`;
-  md += `---\n\n`;
-
+  // 24. GENERAL DOCUMENT FALLBACK
   if (primaryDoc.summary) {
-    md += `### Executive Summary\n${stripPageReferences(primaryDoc.summary)}\n\n`;
+    md += `${stripPageReferences(primaryDoc.summary)}\n\n`;
   }
 
   if (primaryDoc.factualFindings && primaryDoc.factualFindings.length > 0) {
-    md += `### Grounded Factual Findings\n`;
+    md += `### Key Details\n`;
     primaryDoc.factualFindings.forEach((f) => {
       const text = typeof f === 'string' ? f : (f.fact || f.claim || f);
       md += `- ${stripPageReferences(text)}\n`;
@@ -1408,16 +1741,13 @@ export function buildDocumentAnalysisResponse(docs, crossDocAnalysis, task, user
     md += `\n`;
   }
 
-  if (primaryDoc.recommendations && primaryDoc.recommendations.length > 0) {
-    md += `### Recommendations\n`;
-    primaryDoc.recommendations.forEach((r) => {
-      const text = typeof r === 'string' ? r : (r.title || r.what || JSON.stringify(r));
-      md += `- 💡 ${stripPageReferences(text)}\n`;
-    });
+  if (primaryDoc.missingInformation && primaryDoc.missingInformation.length > 0) {
+    md += `### Missing Information\n`;
+    primaryDoc.missingInformation.forEach((m) => (md += `- ${stripPageReferences(m)}\n`));
     md += `\n`;
   }
 
-  return md.trim();
+  return finalize(md);
 }
 
 function buildDocumentSection(docs, crossDocAnalysis, userRequest) {

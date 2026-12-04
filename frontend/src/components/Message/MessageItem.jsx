@@ -260,7 +260,7 @@ const MessageItem = ({ message, activeTask }) => {
                       disabled={isSending}
                       title="Edit / Update this question and regenerate the answer"
                     >
-                      <Edit3 size={12} />
+                      <Edit3 size={12} aria-hidden="true" />
                       <span>Update</span>
                     </button>
                   )}
@@ -281,8 +281,8 @@ const MessageItem = ({ message, activeTask }) => {
     <div className="doera-msg-ai-row">
       <div className="doera-msg-ai-container">
         {/* 4-Point Glowing Neural Star Avatar */}
-        <div className="doera-msg-ai-avatar">
-          <svg viewBox="0 0 24 24" className="doera-ai-star-icon" fill="currentColor">
+        <div className="doera-msg-ai-avatar" aria-hidden="true">
+          <svg viewBox="0 0 24 24" className="doera-ai-star-icon" fill="currentColor" aria-hidden="true">
             <path d="M12 2C12 7.52285 7.52285 12 2 12C7.52285 12 12 16.4771 12 22C12 16.4771 16.4771 12 22 12C16.4771 12 12 7.52285 12 2Z" />
           </svg>
         </div>
@@ -294,28 +294,28 @@ const MessageItem = ({ message, activeTask }) => {
             <div className="doera-msg-header-left">
               <span className="doera-msg-author-name">DOERA AI</span>
 
-              {/* Minimalist Inline Status Pill */}
-              {attachedTask && attachedTask.status === 'COMPLETED' && (
+              {/* Minimalist Inline Status Pill (Hidden for conversational Document Q&A unless failed) */}
+              {attachedTask && attachedTask.category !== 'DOCUMENT_ANALYSIS' && attachedTask.status === 'COMPLETED' && (
                 <span className="doera-inline-status completed">
-                  <CheckCircle2 size={12} />
+                  <CheckCircle2 size={12} aria-hidden="true" />
                   <span>Task completed</span>
                 </span>
               )}
-              {attachedTask && attachedTask.status === 'PARTIALLY_COMPLETED' && (
+              {attachedTask && attachedTask.category !== 'DOCUMENT_ANALYSIS' && attachedTask.status === 'PARTIALLY_COMPLETED' && (
                 <span className="doera-inline-status pending">
-                  <Clock size={12} />
+                  <Clock size={12} aria-hidden="true" />
                   <span>Completed with notes</span>
                 </span>
               )}
-              {attachedTask && ['AWAITING_APPROVAL', 'WAITING_FOR_APPROVAL', 'ACTION_REQUIRED'].includes(attachedTask.status) && (
+              {attachedTask && attachedTask.category !== 'DOCUMENT_ANALYSIS' && ['AWAITING_APPROVAL', 'WAITING_FOR_APPROVAL', 'ACTION_REQUIRED'].includes(attachedTask.status) && (
                 <span className="doera-inline-status pending">
-                  <Clock size={12} />
+                  <Clock size={12} aria-hidden="true" />
                   <span>Awaiting authorization</span>
                 </span>
               )}
               {attachedTask && attachedTask.status === 'FAILED' && (
                 <span className="doera-inline-status failed">
-                  <XCircle size={12} />
+                  <XCircle size={12} aria-hidden="true" />
                   <span>Task failed</span>
                 </span>
               )}
@@ -425,8 +425,10 @@ const MessageItem = ({ message, activeTask }) => {
             </div>
           )}
 
-          {/* Expandable Clean Execution Details Timeline */}
-          {attachedTask && ['COMPLETED', 'PARTIALLY_COMPLETED', 'FAILED'].includes(attachedTask.status) && (
+          {/* Expandable Clean Execution Details Timeline (Excluded for clean Document Q&A messages) */}
+          {attachedTask &&
+            attachedTask.category !== 'DOCUMENT_ANALYSIS' &&
+            ['COMPLETED', 'PARTIALLY_COMPLETED', 'FAILED'].includes(attachedTask.status) && (
             <ErrorBoundary>
               <ExecutionDetails task={attachedTask} />
             </ErrorBoundary>

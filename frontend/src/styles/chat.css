@@ -106,6 +106,8 @@
   justify-content: flex-end;
   gap: 10px;
   margin-top: 5px;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .doera-user-meta-row .doera-msg-timestamp {
@@ -124,6 +126,8 @@
   font-size: 11px;
   font-weight: 500;
   cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
   transition: all 0.16s ease;
 }
 
@@ -283,6 +287,8 @@
   justify-content: space-between;
   margin-bottom: 10px;
   min-height: 26px;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .doera-msg-header-left {
@@ -307,6 +313,8 @@
   padding: 2.5px 8px;
   border-radius: 999px;
   letter-spacing: 0.02em;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .doera-inline-status.completed {
@@ -676,6 +684,8 @@ ol.doera-prose-list {
   border-radius: 12px;
   background: var(--bg-surface, #151018);
   overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .doera-execution-toggle-btn {

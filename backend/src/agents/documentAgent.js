@@ -312,8 +312,8 @@ class DocumentAgent {
 
     // 5. Requirements & Specifications Extraction
     if (
-      /(technical requirements?|functional requirements?|requirements?|specs?|specifications?|prerequisites?|deliverables?)/i.test(lower) &&
-      !/(architecture|weakness|problem\s+statement|proposed\s+solution|strengths?)/i.test(lower)
+      /\b(technical\s+requirements?|functional\s+requirements?|requirements?|specs?|specifications?|prerequisites?|deliverables?)\b/i.test(lower) &&
+      !/(architecture|weakness|problem\s+statement|proposed\s+solution|strengths?|pricing|cost|tier|budget)/i.test(lower)
     ) {
       return 'REQUIREMENTS_EXTRACTION';
     }
@@ -326,10 +326,11 @@ class DocumentAgent {
     const hasImprovementWord = /(recommend improvements?|recommended improvements?|suggest improvements?|what improvements|how can i improve|improvements?|recommendations?|optimize|optimizations?)/i.test(lower);
     const hasWorkflow = /(workflow|application workflow|request flow|data flow|execution flow|system workflow)/i.test(lower);
 
-    // 6. Comprehensive Project Proposal Analysis (Full multi-area proposal prompt OR asks for problem/solution/strengths alongside arch/weaknesses)
+    // 6. Comprehensive Project Proposal Analysis (Full multi-area proposal prompt OR asks for problem/solution alongside arch/weaknesses)
     if (
       /(complete\s+(?:project\s+)?proposal\s+analysis|full\s+(?:project\s+)?proposal\s+analysis|comprehensive\s+(?:project\s+)?proposal\s+analysis|complete\s+technical\s+analysis|full\s+analysis\s+of\s+this\s+proposal)/i.test(lower) ||
-      ((hasProblem || hasSolution || hasStrength) && (hasArchWord || hasWeakness || hasImprovementWord || hasWorkflow)) ||
+      ((hasProblem || hasSolution) && (hasArchWord || hasWeakness || hasImprovementWord || hasWorkflow)) ||
+      (hasStrength && hasWeakness && (hasArchWord || hasWorkflow || hasImprovementWord)) ||
       (hasProblem && hasSolution)
     ) {
       return 'COMPREHENSIVE_PROPOSAL_ANALYSIS';

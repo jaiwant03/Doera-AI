@@ -142,7 +142,12 @@ const MarkdownRenderer = ({ content, isStreaming = false }) => {
 
   const normalizedContent = useMemo(() => {
     try {
-      return normalizeMathDelimiters(content);
+      const cleaned = String(content)
+        .replace(/<svg\b[^>]*>[\s\S]*?<\/svg>/gi, (match) =>
+          /<svg\b[^>]*(?:viewBox|data-chart|diagram)/i.test(match) ? match : ''
+        )
+        .replace(/\b(?:svgUpdate|svgTask\s*completed|svgCopy)\b/gi, '');
+      return normalizeMathDelimiters(cleaned);
     } catch {
       return content;
     }

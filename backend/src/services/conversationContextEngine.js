@@ -762,8 +762,9 @@ class ConversationContextEngine {
     // 3. Document Follow-ups (Proposal, solution, features, tech stack, advantages, architecture, slides, comparison)
     const isUnrelatedStandaloneQuery =
       !/(doc|document|pdf|ppt|pptx|presentation|slide|page|file|proposal|paper|report|uploaded|mentioned)/i.test(lower) &&
-      /\b(?:weather\s+in|time\s+in|exchange\s+rate|stock\s+price|write\s+a\s+(?:python|javascript|c\+\+|java)\s+(?:program|script|function)|who\s+won\s+the)\b/i.test(
-        lower
+      (
+        /\b(?:weather\s+in|time\s+in|exchange\s+rate|stock\s+price|write\s+a\s+(?:python|javascript|c\+\+|java)\s+(?:program|script|function)|who\s+won\s+the|capital\s+of|boiling\s+point|tell\s+me\s+a\s+joke)\b/i.test(lower) ||
+        /^(?:what\s+is\s+(?:photosynthesis|gravity|quantum\s+computing|artificial\s+intelligence|machine\s+learning|blockchain|capitalism|evolution|mitosis|dns|http)|who\s+(?:invented|wrote|discovered|is\s+the\s+president))\b/i.test(lower)
       );
 
     const docNamesList = [
@@ -780,13 +781,28 @@ class ConversationContextEngine {
     });
 
     const isExplicitDocFollowUpPattern =
-      /(proposed\s+solution|problem\s+statement|explain\s+(?:the\s+)?architecture|system\s+architecture|technical\s+architecture|system\s+design|workflow|data\s+flow|key\s+features?|features?\b|technologies(\s+used)?|tech\s+stack|tools?\s+used|frameworks?\b|advantages?|benefits?|disadvantages?|weakness|weaknesses|what\s+are\s+the\s+weaknesses|vulnerabilit|risks?\b|limitations?|how\s+can\s+i\s+improve|improve\s+the\s+backend|(?:first|second|third)\s+recommendation|recommendations?|proposed\s+architecture|improved\s+architecture|explain\s+(?:this\s+)?in\s+simple\s+terms|in\s+simple\s+terms|explain\s+(?:this|that)\s+simply|explain\s+slide|explain\s+page|slide\s*\d+|page\s*\d+|technical\s+requirements?|important\s+dates?|deadlines?|milestones?|methodology|objectives?|conclusion|findings?|results?|summarize(\s+it)?(\s+again)?|summary|overview|compare\s+(?:this|these|both|all|the\s+(?:two|docs?|documents?|files?))|which\s+(?:document|proposal|file)\s+is\s+better|in\s+this\s+(?:proposal|doc|document|pdf|ppt|pptx|presentation|paper|report|file)|about\s+this\s+(?:proposal|doc|document|pdf|ppt|pptx|presentation|paper|report|file)|from\s+(?:this|the)\s+(?:doc|document|pdf|ppt|pptx|presentation|file)|(?:first|second|third|1st|2nd|3rd|latest|last)\s+(?:doc|document|file|pdf|ppt|pptx|presentation|proposal))/i.test(
+      /(proposed\s+solution|problem\s+statement|explain\s+(?:the\s+)?architecture|system\s+architecture|technical\s+architecture|system\s+design|workflow|application\s+workflow|data\s+flow|key\s+features?|features?\b|technologies(\s+used)?|tech\s+stack|tools?\s+used|frameworks?\b|advantages?|benefits?|strengths?|disadvantages?|weakness|weaknesses|what\s+are\s+the\s+weaknesses|vulnerabilit|risks?\b|limitations?|how\s+can\s+i\s+improve|improve\s+the\s+backend|(?:first|second|third)\s+recommendation|recommendations?|proposed\s+architecture|improved\s+architecture|explain\s+(?:this\s+)?in\s+simple\s+(?:terms|english)|in\s+simple\s+(?:terms|english)|explain\s+(?:this|that)\s+simply|explain\s+slide|explain\s+page|slide[\s-]+by[\s-]+slide|every\s+slide|each\s+slide|slide\s*\d+|page\s*\d+|technical\s+requirements?|important\s+dates?|deadlines?|milestones?|methodology|objectives?|conclusion|findings?|results?|summarize(?:\s+it|\s+this|\s+that)?(?:\s+again)?|in\s+(?:\d+|five|three|four|six)\s+points?|summary|overview|compare\s+(?:this|these|both|all|the\s+(?:two|docs?|documents?|files?))|which\s+(?:document|proposal|file)\s+is\s+better|in\s+this\s+(?:proposal|doc|document|pdf|ppt|pptx|presentation|paper|report|file)|about\s+this\s+(?:proposal|doc|document|pdf|ppt|pptx|presentation|paper|report|file)|from\s+(?:this|the)\s+(?:doc|document|pdf|ppt|pptx|presentation|file)|(?:first|second|third|1st|2nd|3rd|latest|last)\s+(?:doc|document|file|pdf|ppt|pptx|presentation|proposal))/i.test(
         lower
       );
+
+    // For arbitrary open questions in an active document session, require either explicit doc cues/pronouns or lexical overlap with the document
+    const hasDocContextualCue = /\b(it|its|this|that|these|those|there|above|mentioned|author|authors|section|chapter|table|diagram|deck)\b/i.test(lower);
+    const activeDocTokens = lower
+      .replace(/[^a-z0-9\s]/g, ' ')
+      .split(/\s+/)
+      .filter((t) => t.length >= 4 && !/^(what|where|when|which|that|this|these|those|with|from|into|about|does|have|been|were|will|would|could|should|explain|tell|give|show|make|more|some)$/i.test(t));
+    const docCorpusLower = (lastDocumentAnalysis?.documents || [])
+      .map((d) => `${d.filename || ''} ${d.summary || ''} ${(d.extractedText || '').slice(0, 12000)}`)
+      .join(' ')
+      .toLowerCase();
+    const hasLexicalDocOverlap =
+      Boolean(docCorpusLower) &&
+      activeDocTokens.some((tok) => docCorpusLower.includes(tok));
 
     const isActiveDocSessionQuestion =
       activeCategory === 'DOCUMENT_ANALYSIS' &&
       text.trim().length > 2 &&
+      (hasDocContextualCue || hasLexicalDocOverlap) &&
       (/(what|why|how|who|where|when|which|explain|describe|list|extract|give|show|tell|clarify|elaborate|summarize|compare|outline|break\s*down|rephrase|simplify|can\s+you)/i.test(
         lower
       ) ||
@@ -1246,7 +1262,7 @@ class ConversationContextEngine {
 
     // Never hijack obvious standalone non-document questions
     if (
-      /^(start a new|new topic|what is quantum computing|what is artificial intelligence|what is machine learning|who is the president|what is the weather)/i.test(
+      /^(start a new|new topic|what is quantum computing|what is artificial intelligence|what is machine learning|what is photosynthesis|what is gravity|what is blockchain|who is the president|what is the weather|what is the capital of|how does dns work|tell me a joke)/i.test(
         lower
       )
     ) {
