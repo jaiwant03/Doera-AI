@@ -642,6 +642,27 @@ function buildTravelSection(route, locationData) {
  * Strictly zero unrequested visual asset profile, zero unrequested contrast index tables,
  * zero fake verification dimensions, zero unrelated next steps or "Authorize & Execute".
  */
+function sanitizeVisionOutputText(text, userRequest = '') {
+  if (!text || typeof text !== 'string') return '';
+  const askedForSvg = /\bsvg\b/i.test(String(userRequest || ''));
+  let out = text;
+  if (!askedForSvg) {
+    out = out
+      .replace(/<svg\b[^>]*>[\s\S]*?<\/svg>/gi, '')
+      .replace(/\b(?:svgUpdate|svgTask\s*completed|svgCopy)\b/gi, '')
+      .replace(/(?:^|\n)\s*svg\s*(?=\n|$)/gi, '\n');
+  }
+  out = out
+    .replace(/\bMSN-[A-Z0-9]+-[A-Z0-9]+\b/g, '')
+    .replace(/(^|\n)(#{1,4}\s+[^\n]+)\n+\2\b/gi, '$1$2')
+    .replace(/[ \t]{2,}/g, ' ')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+  return removeEmptyMarkdownHeadings(out)
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+}
+
 export function buildVisionResponse(task, userRequest = '') {
   const req = userRequest || task.userRequest || '';
   const visionData = task.discoveredData?.vision || task.visionResult?.images || [];
@@ -651,20 +672,17 @@ export function buildVisionResponse(task, userRequest = '') {
     task.discoveredData?.visionResult?.formattedAnswer ||
     task.visionResult?.formattedAnswer ||
     task.directAnswer;
-  const intentType =
-    task.discoveredData?.visionIntentType ||
-    task.discoveredData?.visionResult?.intentType ||
-    task.visionResult?.intentType ||
-    'GENERAL_IMAGE_DESCRIPTION';
+
+  const finalizeVision = (raw) => sanitizeVisionOutputText(raw, req);
 
   // 1. Direct formatted answer from Vision Agent (Primary, clean, question-specific)
   if (directAnswer && typeof directAnswer === 'string' && directAnswer.trim().length > 0) {
-    return directAnswer.trim();
+    return finalizeVision(directAnswer.trim());
   }
 
   // 2. Multi-image comparison
   if (visionComparison) {
-    if (visionComparison.formattedAnswer) return visionComparison.formattedAnswer.trim();
+    if (visionComparison.formattedAnswer) return finalizeVision(visionComparison.formattedAnswer.trim());
     let md = '';
     if (visionComparison.summary) md += `${visionComparison.summary}\n\n`;
     if (visionComparison.keyDifferences?.length > 0) {
@@ -677,16 +695,25 @@ export function buildVisionResponse(task, userRequest = '') {
     if (visionComparison.recommendation) {
       md += `> 💡 ${visionComparison.recommendation}\n\n`;
     }
-    return md.trim();
+    return finalizeVision(md.trim());
   }
 
-  // 3. Fallback from individual images
+  // 3. Individual images (prefer formattedAnswer; otherwise render full structured dossier when telemetry/observations exist)
   const imgList = Array.isArray(visionData) ? visionData : [];
   if (imgList.length > 0) {
     const primary = imgList[0];
-    if (primary.formattedAnswer) return primary.formattedAnswer.trim();
-    if (primary.detailedExplanation) return primary.detailedExplanation.trim();
-    if (primary.summary) return primary.summary.trim();
+    if (primary.formattedAnswer) return finalizeVision(primary.formattedAnswer.trim());
+    const hasStructuredDossier = Boolean(
+      (Array.isArray(primary.observations) && primary.observations.length > 0) ||
+      (Array.isArray(primary.identifiedIssues) && primary.identifiedIssues.length > 0) ||
+      (Array.isArray(primary.recommendations) && primary.recommendations.length > 0) ||
+      primary.visualMetrics
+    );
+    if (hasStructuredDossier) {
+      return finalizeVision(buildVisionSection(imgList, visionComparison, req));
+    }
+    if (primary.detailedExplanation) return finalizeVision(primary.detailedExplanation.trim());
+    if (primary.summary) return finalizeVision(primary.summary.trim());
   }
 
   return 'I have inspected the uploaded image and answered your inquiry.';

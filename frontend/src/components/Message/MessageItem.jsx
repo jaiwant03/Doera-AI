@@ -294,20 +294,20 @@ const MessageItem = ({ message, activeTask }) => {
             <div className="doera-msg-header-left">
               <span className="doera-msg-author-name">DOERA AI</span>
 
-              {/* Minimalist Inline Status Pill (Hidden for conversational Document Q&A unless failed) */}
-              {attachedTask && attachedTask.category !== 'DOCUMENT_ANALYSIS' && attachedTask.status === 'COMPLETED' && (
+              {/* Minimalist Inline Status Pill (Hidden for conversational Document & Image Q&A unless failed) */}
+              {attachedTask && !['DOCUMENT_ANALYSIS', 'IMAGE_ANALYSIS'].includes(attachedTask.category) && attachedTask.status === 'COMPLETED' && (
                 <span className="doera-inline-status completed">
                   <CheckCircle2 size={12} aria-hidden="true" />
                   <span>Task completed</span>
                 </span>
               )}
-              {attachedTask && attachedTask.category !== 'DOCUMENT_ANALYSIS' && attachedTask.status === 'PARTIALLY_COMPLETED' && (
+              {attachedTask && !['DOCUMENT_ANALYSIS', 'IMAGE_ANALYSIS'].includes(attachedTask.category) && attachedTask.status === 'PARTIALLY_COMPLETED' && (
                 <span className="doera-inline-status pending">
                   <Clock size={12} aria-hidden="true" />
                   <span>Completed with notes</span>
                 </span>
               )}
-              {attachedTask && attachedTask.category !== 'DOCUMENT_ANALYSIS' && ['AWAITING_APPROVAL', 'WAITING_FOR_APPROVAL', 'ACTION_REQUIRED'].includes(attachedTask.status) && (
+              {attachedTask && !['DOCUMENT_ANALYSIS', 'IMAGE_ANALYSIS'].includes(attachedTask.category) && ['AWAITING_APPROVAL', 'WAITING_FOR_APPROVAL', 'ACTION_REQUIRED'].includes(attachedTask.status) && (
                 <span className="doera-inline-status pending">
                   <Clock size={12} aria-hidden="true" />
                   <span>Awaiting authorization</span>
@@ -425,9 +425,9 @@ const MessageItem = ({ message, activeTask }) => {
             </div>
           )}
 
-          {/* Expandable Clean Execution Details Timeline (Excluded for clean Document Q&A messages) */}
+          {/* Expandable Clean Execution Details Timeline (Excluded for clean Document & Image Q&A messages) */}
           {attachedTask &&
-            attachedTask.category !== 'DOCUMENT_ANALYSIS' &&
+            !['DOCUMENT_ANALYSIS', 'IMAGE_ANALYSIS'].includes(attachedTask.category) &&
             ['COMPLETED', 'PARTIALLY_COMPLETED', 'FAILED'].includes(attachedTask.status) && (
             <ErrorBoundary>
               <ExecutionDetails task={attachedTask} />

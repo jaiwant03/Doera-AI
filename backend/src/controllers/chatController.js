@@ -382,6 +382,12 @@ export const streamMessage = async (req, res) => {
         intent.missionType = 'DOCUMENT_ANALYSIS';
         intent.requiredAgents = ['Document', 'Verification'];
       }
+      if (contextPayload.followUpType === 'IMAGE_INSPECTION') {
+        intent.isActionTask = true;
+        intent.primaryCategory = 'IMAGE_ANALYSIS';
+        intent.missionType = 'IMAGE_ANALYSIS';
+        intent.requiredAgents = ['Vision'];
+      }
       if (
         contextPayload.followUpType === 'LOCAL_RESEARCH_FOLLOW_UP' ||
         contextPayload.followUpType === 'LOCAL_RESEARCH_CONTINUATION'
@@ -1150,6 +1156,12 @@ export const sendMessage = async (req, res, next) => {
         intent.primaryCategory = 'DOCUMENT_ANALYSIS';
         intent.missionType = 'DOCUMENT_ANALYSIS';
         intent.requiredAgents = ['Document', 'Verification'];
+      }
+      if (contextPayload.followUpType === 'IMAGE_INSPECTION') {
+        intent.isActionTask = true;
+        intent.primaryCategory = 'IMAGE_ANALYSIS';
+        intent.missionType = 'IMAGE_ANALYSIS';
+        intent.requiredAgents = ['Vision'];
       }
       if (
         contextPayload.followUpType === 'LOCAL_RESEARCH_FOLLOW_UP' ||

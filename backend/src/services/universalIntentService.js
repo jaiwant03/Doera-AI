@@ -49,8 +49,9 @@ class UniversalIntentService {
       /(summarize|analyze|review|extract|read|explain|examine)\s+(this|the|my)?\s*(pdf|document|file|doc|docx|ppt|pptx|presentation|slides?|deck|report|invoice|paper|proposal)/i.test(lower) ||
       /(slide[\s-]+by[\s-]+slide|explain\s+slide\s*\d+|project\s+proposal\s+ppt)/i.test(lower);
 
-    const isDataAnalysis = hasSpreadsheetAttachment || (!isDocAnalysis && isStatisticalCalculation) || (
+    const isDataAnalysis = hasSpreadsheetAttachment || (!isDocAnalysis && !hasImageAttachment && isStatisticalCalculation) || (
       !isDocAnalysis &&
+      !hasImageAttachment &&
       /(analyze|analysis|trend|distribution|correlation|dataset|csv|excel|spreadsheet|sheet|metrics|statistics|table|data|chart|expenses?|spending|sales|revenue|profit|cost|price|transactions?|columns?|rows?|top\s*\d+|lowest|highest|average|mean|median|mode|variance|variation|standard\s*deviation|std\s*dev|stdev|coefficient\s*of\s*variation|\bcv\b|skewness|kurtosis|quartiles?|iqr|interquartile|covariance|range|sum|total|rank|growth|outliers?|anomalies|spread|middle\s*value|most\s*frequent|how\s*much\s*variation)/i.test(lower) &&
       (hasSpreadsheetAttachment || /(dataset|dataframe|spreadsheet|numbers|rows|columns|expenses?|sales|table|chart|amount|day|year|month|values|records)/i.test(lower) || Boolean(historyContext))
     );
@@ -253,18 +254,22 @@ User Personalized Context: ${memoryContext || 'None'}`;
     const requiredAgents = new Set(parsed.requiredAgents || ['Planner']);
     requiredAgents.add('Planner');
 
-    const isActionTask = (categories.includes(CATEGORIES.PRODUCT_COMPARISON) || categories.includes(CATEGORIES.SERVICE_COMPARISON) || categories.includes(CATEGORIES.DATA_ANALYSIS))
+    const isActionTask = (hasImageAttachment || categories.includes(CATEGORIES.IMAGE_ANALYSIS) || categories.includes(CATEGORIES.PRODUCT_COMPARISON) || categories.includes(CATEGORIES.SERVICE_COMPARISON) || categories.includes(CATEGORIES.DATA_ANALYSIS))
       ? true
       : (parsed.isActionTask !== undefined
           ? Boolean(parsed.isActionTask)
-          : (primaryCategory !== CATEGORIES.GENERAL_QUESTION && primaryCategory !== CATEGORIES.IMAGE_ANALYSIS));
+          : (primaryCategory !== CATEGORIES.GENERAL_QUESTION));
 
-    if (isActionTask) {
+    if (isActionTask && !(primaryCategory === CATEGORIES.IMAGE_ANALYSIS && categories.length === 1)) {
       requiredAgents.add('Verification');
     }
 
     if (categories.includes(CATEGORIES.IMAGE_ANALYSIS) || hasImageAttachment) {
       requiredAgents.add('Vision');
+      if (primaryCategory === CATEGORIES.IMAGE_ANALYSIS && categories.length === 1) {
+        requiredAgents.delete('Planner');
+        requiredAgents.delete('Verification');
+      }
       // Enforce image understanding only: vision requests are analysis tasks, not external booking/outreach
       const lowerText = text.toLowerCase();
       const hasExplicitOutreach = /send\s+email|contact\s+them\s+directly|reach\s+out\s+via/i.test(lowerText);
@@ -508,8 +513,8 @@ User Personalized Context: ${memoryContext || 'None'}`;
       requiredAgents.add('Verification');
     } else if (flags.hasImageAttachment) {
       categories.push(CATEGORIES.IMAGE_ANALYSIS);
+      requiredAgents.delete('Planner');
       requiredAgents.add('Vision');
-      requiredAgents.add('Verification');
     } else if (flags.hasSpreadsheetAttachment || flags.isDataAnalysis) {
       categories.push(CATEGORIES.DATA_ANALYSIS);
       requiredAgents.delete('Planner');

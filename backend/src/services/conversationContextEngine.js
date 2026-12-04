@@ -835,7 +835,7 @@ class ConversationContextEngine {
       };
     }
 
-    // 4. Image / Vision Follow-ups (Phases 7, 8, 9)
+    // 4. Image / Vision Follow-ups (strictly scoped so new unrelated uploads are never mixed with stale images)
     const hasImageAttachments = Boolean(
       (hasEffectiveAttachments &&
         Array.isArray(effectiveAttachments) &&
@@ -846,21 +846,34 @@ class ConversationContextEngine {
         activeCategory === 'IMAGE_ANALYSIS'
     );
 
+    const wantsCrossUploadComparison =
+      /(?:compare.*(?:previous|earlier)|compare\s+(?:it|this)\s+with|compare\s+(?:these|both|two)\s+(?:images?|screenshots?))/i.test(lower);
+
     const isImageQueryPattern =
-      /(headline|hero section|design|ui|ux|color|font|typography|spacing|alignment|button|cta|top-right|top-left|bottom|diagram|flowchart|chart|graph|screenshot|image|photo|picture|visible|what is written|who is in|what objects|first image|second image|first screenshot|second screenshot)/i.test(
+      /(headline|hero\s+section|design|ui\b|ux\b|color|palette|font|typography|spacing|alignment|button|cta|top-right|top-left|bottom|diagram|flowchart|architecture\s+diagram|chart|graph|screenshot|image|photo|picture|visible|what\s+is\s+written|who\s+is\s+in|what\s+objects|first\s+image|second\s+image|first\s+screenshot|second\s+screenshot|illustration|logo|brand|background|navigation|nav\b|menu|footer|improvements?|suggest|weakness|strengths?|contrast|accessibility|responsive|icon|what\s+does\s+.*(?:represent|mean|show))/i.test(
         lower
       );
 
+    const isActiveImageSessionFollowUp =
+      activeCategory === 'IMAGE_ANALYSIS' &&
+      !isUnrelatedStandaloneQuery &&
+      text.trim().length > 2 &&
+      (/\b(it|its|this|that|there|the\s+(?:site|website|page|screen|ui|design|illustration|logo|button|photo|image))\b/i.test(lower) ||
+        isImageQueryPattern);
+
     const isVisionFollowUp =
-      (activeCategory === 'IMAGE_ANALYSIS' && (hasImageAttachments || isImageQueryPattern)) ||
-      (hasImageAttachments && isImageQueryPattern) ||
-      /(fix the (spacing|alignment|contrast|font) issue|alignment issue|spacing issue|better color combination|suggest colors|compare (it|this) with the previous screenshot|ui feedback|what does the headline mean|is the design professional|how to improve the hero section)/i.test(
-        lower
-      );
+      (!hasIncomingAttachments || wantsCrossUploadComparison) &&
+      !isUnrelatedStandaloneQuery &&
+      !isExplicitDomainSwitch &&
+      (isActiveImageSessionFollowUp ||
+        (hasImageAttachments && isImageQueryPattern) ||
+        /(fix the (spacing|alignment|contrast|font) issue|alignment issue|spacing issue|better color combination|suggest colors|compare (it|this) with the previous screenshot|ui feedback|what does the headline mean|is the design professional|how to improve the hero section)/i.test(
+          lower
+        ));
 
     if (isVisionFollowUp && hasImageAttachments) {
       let instructionType = 'SPECIFIC_VISUAL_QUESTION';
-      if (/improvements?|how\s+(?:can|to)\s+improve/i.test(lower)) instructionType = 'UI_IMPROVEMENT_SUGGESTIONS';
+      if (/improvements?|how\s+(?:can|to)\s+improve|suggest/i.test(lower)) instructionType = 'UI_IMPROVEMENT_SUGGESTIONS';
       else if (/critique|review|professional|ui\s+feedback/i.test(lower)) instructionType = 'UI_DESIGN_REVIEW';
       else if (/extract\s+text|read\s+text|ocr/i.test(lower)) instructionType = 'IMAGE_TEXT_EXTRACTION';
       else if (/diagram|flowchart/i.test(lower)) instructionType = 'DIAGRAM_EXPLANATION';
@@ -1095,12 +1108,41 @@ class ConversationContextEngine {
           }
         }
       }
+      const compactVisionImages = (imgs = []) =>
+        (Array.isArray(imgs) ? imgs : []).map((img) => {
+          const hasDiskRef = Boolean(img?.storagePath || img?.fileId);
+          return {
+            filename: img.filename,
+            storagePath: img.storagePath || null,
+            fileId: img.fileId || null,
+            url: img.url || null,
+            format: img.format,
+            mimeType: img.mimeType,
+            fileSize: img.fileSize,
+            dimensions: img.dimensions,
+            visualMetrics: img.visualMetrics,
+            layoutZones: img.layoutZones,
+            detectedType: img.detectedType,
+            ocr: img.ocr,
+            summary: img.summary,
+            detectedText: img.detectedText,
+            visionProvider: img.visionProvider || null,
+            visionModel: img.visionModel || null,
+            // Preserve inline dataUrl only if there is no disk reference to avoid exceeding MongoDB 16MB doc size
+            ...(hasDiskRef ? {} : { dataUrl: img.dataUrl || null }),
+          };
+        });
+
       if (visionAnalysis) {
-        conversation.lastVisionAnalysis = visionAnalysis;
+        conversation.lastVisionAnalysis = {
+          ...visionAnalysis,
+          images: compactVisionImages(visionAnalysis.images),
+        };
       } else if (taskDoc?.discoveredData?.visionResult || taskDoc?.discoveredData?.vision) {
-        conversation.lastVisionAnalysis = taskDoc.discoveredData.visionResult || {
-          images: taskDoc.discoveredData.vision,
-          comparison: taskDoc.discoveredData.visionComparison || null,
+        const vr = taskDoc.discoveredData.visionResult || {};
+        conversation.lastVisionAnalysis = {
+          images: compactVisionImages(vr.images || taskDoc.discoveredData.vision),
+          comparison: taskDoc.discoveredData.visionComparison || vr.comparison || null,
           formattedAnswer: taskDoc.discoveredData.visionFormattedAnswer || taskDoc.directAnswer,
           intentType: taskDoc.discoveredData.visionIntentType || 'GENERAL_IMAGE_DESCRIPTION',
         };
