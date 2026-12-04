@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import {
   ResponsiveContainer,
   BarChart,
@@ -81,8 +81,13 @@ const SpreadsheetChart = ({ chartConfig }) => {
   }
 
   // Active chart type switcher state (bar, horizontal_bar, line, area, pie, doughnut, scatter)
-  const initialType = (chartConfig.chartType || 'bar').toLowerCase();
+  const initialType = (chartConfig.chartType || chartConfig.type || 'bar').toLowerCase();
   const [currentType, setCurrentType] = useState(initialType);
+
+  useEffect(() => {
+    const nextType = (chartConfig.chartType || chartConfig.type || 'bar').toLowerCase();
+    setCurrentType(nextType);
+  }, [chartConfig.chartType, chartConfig.type]);
   const [showDataTable, setShowDataTable] = useState(false);
   const [isExported, setIsExported] = useState(false);
 

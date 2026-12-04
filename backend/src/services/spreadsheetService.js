@@ -1,5 +1,6 @@
 import * as XLSX from 'xlsx';
 import statisticalService from './statisticalService.js';
+import { extractSpreadsheetFilter } from './nlp/constraintExtractor.js';
 import { logger } from '../utils/logger.js';
 
 class SpreadsheetService {
@@ -512,7 +513,39 @@ class SpreadsheetService {
       };
     }
 
-    const { headers, rows, columnSchema } = targetSheet;
+    let { headers, rows, columnSchema } = targetSheet;
+
+    // Apply deterministic row filter if requested (e.g., "Filter only Category 2", "Filter where Category = Marketing")
+    let appliedFilter = null;
+    const filterSpec = extractSpreadsheetFilter(query);
+    if (filterSpec && filterSpec.value && rows.length > 0) {
+      const targetVal = filterSpec.value.toLowerCase();
+      const catCodeMatch = targetVal.match(/^category\s*(\d+)$/i);
+      const colCandidates = filterSpec.columnHint
+        ? headers.filter((h) => h.toLowerCase().includes(filterSpec.columnHint.toLowerCase()))
+        : headers;
+      const searchCols = colCandidates.length > 0 ? colCandidates : headers;
+
+      const filteredRows = rows.filter((row) =>
+        searchCols.some((col) => {
+          const cellVal = row[col];
+          if (cellVal === null || cellVal === undefined) return false;
+          const cellStr = String(cellVal).trim().toLowerCase();
+          if (cellStr === targetVal || cellStr.includes(targetVal)) return true;
+          if (catCodeMatch && /^\d+$/.test(cellStr) && cellStr === catCodeMatch[1] && /cat|code|type|group/i.test(col)) {
+            return true;
+          }
+          return false;
+        })
+      );
+
+      if (filteredRows.length > 0) {
+        rows = filteredRows;
+        appliedFilter = { ...filterSpec, matchedRows: filteredRows.length };
+      } else {
+        appliedFilter = { ...filterSpec, matchedRows: 0, noMatch: true };
+      }
+    }
 
     // Check if query is naming two column headers (e.g. "Amount and Day") for covariance/correlation
     const matchingHeaders = headers.filter((h) => {
@@ -523,7 +556,7 @@ class SpreadsheetService {
 
     // Check for Specific Statistical Query (Phase 7 Exact Intent Routing)
     const isStatisticalQuery = (
-      /(mean|median|mode|average|avg|middle\s*value|most\s*frequent|occurs?\s*most|variance|\bvar\b|variation|standard\s*deviation|std\s*dev|stdev|coefficient\s*of\s*variation|\bcv\b|range|spread|quartile|quartiles|q1|q2|q3|iqr|interquartile|five[\s-]number|skew|skewness|kurtosis|outlier|outliers|anomalies|anomalous|correlation|spearman|pearson|covariance|statistical\s*(summary|analysis|profile|measures?|results?)|full\s*statistics|all\s*statistics)/i.test(queryLower) ||
+      /(mean|median|mode|average|avg|middle\s*value|most\s*frequent|occurs?\s*most|variance|\bvar\b|variation|standard\s*deviation|std\s*dev|stdev|coefficient\s*of\s*variation|\bcv\b|\brange\b|\bspread\b|quartile|quartiles|q1|q2|q3|iqr|interquartile|five[\s-]number|skew|skewness|kurtosis|outlier|outliers|anomalies|anomalous|correlation|spearman|pearson|covariance|statistical\s*(summary|analysis|profile|measures?|results?)|full\s*statistics|all\s*statistics)/i.test(queryLower) ||
       isTwoColumnQuery
     ) && !/(bar\s*chart|pie\s*chart|highest\s*spending\s*category|lowest\s*spending\s*category)/i.test(queryLower);
 
@@ -678,14 +711,17 @@ class SpreadsheetService {
     return {
       success: true,
       sheetName: targetSheet.name,
-      rowCount: targetSheet.rowCount,
+      rowCount: rows.length,
       columnCount: targetSheet.columnCount,
       headers,
       columnSchema,
       detectedOperation: operation,
       metricColumn: metricCol,
       dimensionColumn: dimensionCol,
-      calculation: calcResult,
+      appliedFilter,
+      calculation: appliedFilter
+        ? { ...calcResult, appliedFilter, totalRowsAnalyzed: rows.length }
+        : calcResult,
       chartConfig,
     };
   }
