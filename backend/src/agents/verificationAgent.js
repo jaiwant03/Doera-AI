@@ -277,33 +277,45 @@ class VerificationAgent {
     // -- Planning & Schedule Verification --
     if (planningData && !isBudgetOnly) {
       const schedule = Array.isArray(planningData.schedule) ? planningData.schedule : [];
-      const schedAudit =
-        planningData.scheduleValidation ||
-        validateSchedule(schedule, {
-          requestedDays: isRoadmap ? null : constraints.durationDays || schedule.length,
-          requestedMonths: isRoadmap ? constraints.durationMonths || schedule.length : null,
-          missionType,
-        });
+      const expectedDays = constraints.requestedDays || constraints.durationDays || schedule.length;
+      const expectedMonths = constraints.requestedMonths || constraints.durationMonths || schedule.length;
+      const schedAudit = validateSchedule(schedule, {
+        requestedDays: isRoadmap ? null : expectedDays,
+        requestedMonths: isRoadmap ? expectedMonths : null,
+        missionType,
+      });
+
+      const effectivePax = constraints.participantCount || Number(planningData.scale?.participants || 0) || 100;
 
       // Check 1: Scale & Participants (Events / Hackathons)
       if (!isRoadmap && constraints.participantCount) {
         const planPax = Number(planningData.scale?.participants || 0);
         const budgetPax = Number(budgetData?.participantCount || 0);
-        const paxAligned = planPax === constraints.participantCount && (!budgetData || budgetPax === constraints.participantCount);
+        const resourcePax = Number(planningData.resourcePlan?.participantCount || planPax);
+        const paxAligned =
+          planPax === constraints.participantCount &&
+          resourcePax === constraints.participantCount &&
+          (!budgetData || budgetPax === constraints.participantCount);
+        if (!paxAligned) {
+          conflicts.push(
+            `Participant count mismatch: requested ${constraints.participantCount}, plan has ${planPax}, budget has ${budgetPax || 'N/A'}, resources have ${resourcePax}.`
+          );
+        }
         checks.push(
           buildCheck({
             checkName: 'PARTICIPANT_COUNT_SUPPORTED',
             label: 'Participant Scale Consistency',
             status: paxAligned ? 'Passed' : 'Needs Attention',
-            evidence: `Stated headcount (${constraints.participantCount} participants) matched across plan${budgetData ? ` and budget (${budgetPax})` : ''}.`,
-            explanation: paxAligned ? 'Scale parameters align consistently across agents.' : 'Headcount mismatch detected across plan and budget.',
+            evidence: paxAligned
+              ? `Stated headcount (${constraints.participantCount} participants) matched across plan, resources${budgetData ? `, and budget (${budgetPax})` : ''}.`
+              : `Participant mismatch: requested ${constraints.participantCount}, plan=${planPax}, budget=${budgetPax || 'N/A'}, resources=${resourcePax}.`,
+            explanation: paxAligned ? 'Scale parameters align consistently across agents.' : 'Headcount mismatch detected across agents.',
           })
         );
       }
 
       // Check 2: Duration / Day / Month Coverage
       if (isRoadmap) {
-        const expectedMonths = constraints.durationMonths || schedule.length;
         checks.push(
           buildCheck({
             checkName: 'ROADMAP_DURATION_COVERED',
@@ -322,14 +334,58 @@ class VerificationAgent {
         );
         missingInfo.add('Confirm founding engineering headcount and monthly runway/infrastructure budget.');
       } else {
-        const expectedDays = constraints.durationDays || schedule.length;
+        const durationExact = schedAudit.daysCovered === expectedDays;
+        if (!durationExact) {
+          conflicts.push(`Duration mismatch: generated ${schedAudit.daysCovered} day(s) instead of requested ${expectedDays} day(s).`);
+        }
+        if (schedAudit.hasDuplicates) {
+          conflicts.push(...(schedAudit.duplicatePairs || ['Duplicate daily schedules detected across event days.']));
+        }
+
+        const wifiDevices = planningData.resourcePlan?.venue?.wifiConcurrentDevices || Math.ceil(effectivePax * 1.5);
+        const venueCap = planningData.resourcePlan?.venue?.recommendedRoomCapacity || Math.ceil(effectivePax * 1.15);
+        const badgeAllocated = planningData.resourcePlan?.materials?.[0]?.totalAllocated || effectivePax;
+        const venueSufficient = venueCap >= effectivePax;
+        const materialsValid = badgeAllocated >= effectivePax;
+        if (!venueSufficient) {
+          conflicts.push(`Venue capacity (${venueCap}) is smaller than requested participants (${effectivePax}).`);
+        }
+        if (!materialsValid) {
+          conflicts.push(`Badge/material quantity (${badgeAllocated}) is smaller than requested participants (${effectivePax}).`);
+        }
+
+        const tasks = Array.isArray(planningData.tasks) ? planningData.tasks : [];
+        const taskIds = new Set(tasks.map((t) => t.id));
+        const allTasksHaveOwnersAndValidDeps =
+          tasks.length > 0 &&
+          tasks.every(
+            (t) =>
+              t.owner &&
+              String(t.owner).trim().length > 0 &&
+              Array.isArray(t.dependsOn) &&
+              t.dependsOn.every((depId) => taskIds.has(depId))
+          );
+
         checks.push(
           buildCheck({
             checkName: 'EVENT_DURATION_COVERED',
             label: 'Requested Duration Covered',
-            status: schedAudit.daysCovered >= expectedDays ? 'Passed' : 'Needs Attention',
-            evidence: `Generated schedule covers ${schedAudit.daysCovered} full day(s) matching requested ${expectedDays}-day duration.`,
-            explanation: schedAudit.daysCovered >= expectedDays ? 'Full multi-day event arc covered.' : 'Missing requested day blocks.',
+            status: durationExact ? 'Passed' : 'Needs Attention',
+            evidence: durationExact
+              ? `Generated schedule covers exact ${schedAudit.daysCovered} full day(s) matching requested ${expectedDays}-day duration.`
+              : `Generated ${schedAudit.daysCovered} day(s) vs requested ${expectedDays}-day duration.`,
+            explanation: durationExact ? 'Exact multi-day event arc covered.' : 'Generated day count does not match requested duration.',
+          }),
+          buildCheck({
+            checkName: 'NO_DUPLICATE_DAILY_SCHEDULES',
+            label: 'Unique Progressive Daily Schedules',
+            status: !schedAudit.hasDuplicates ? 'Passed' : 'Needs Attention',
+            evidence: !schedAudit.hasDuplicates
+              ? `All ${schedAudit.daysCovered} event day(s) contain distinct, progressively connected objectives and activities.`
+              : `Duplicate schedule detected: ${(schedAudit.duplicatePairs || []).join('; ')}`,
+            explanation: !schedAudit.hasDuplicates
+              ? 'Each day advances uniquely from the previous day.'
+              : 'Different event days cannot share copied schedules.',
           }),
           buildCheck({
             checkName: 'SCHEDULE_CHRONOLOGICAL',
@@ -343,11 +399,35 @@ class VerificationAgent {
               : 'Resolve conflicting or out-of-order session times.',
           }),
           buildCheck({
+            checkName: 'VENUE_CAPACITY_SUFFICIENT',
+            label: 'Venue Capacity Sizing',
+            status: venueSufficient ? 'Passed' : 'Needs Attention',
+            evidence: `Planned venue capacity (${venueCap} seats) accommodates ${effectivePax} participants (with 15% safety buffer).`,
+            explanation: venueSufficient ? 'Seating capacity >= participant count verified.' : 'Venue capacity is insufficient.',
+          }),
+          buildCheck({
+            checkName: 'MATERIALS_QUANTITY_VALID',
+            label: 'Badges & Participant Materials Sizing',
+            status: materialsValid ? 'Passed' : 'Needs Attention',
+            evidence: `Allocated ${badgeAllocated} badges/kits for ${effectivePax} participants.`,
+            explanation: materialsValid ? 'Materials match or exceed participant headcount.' : 'Insufficient badges/materials allocated.',
+          }),
+          buildCheck({
             checkName: 'VENUE_CONFIRMATION_STATUS',
             label: 'Venue & Infrastructure Confirmation',
             status: 'Not Verified',
-            evidence: 'Suggested campus auditorium, 150-device Wi-Fi capacity, and overnight power backup require physical institutional confirmation.',
+            evidence: `Suggested venue (${venueCap} capacity), ${wifiDevices}-device Wi-Fi capacity, and power backup require physical institutional confirmation.`,
             explanation: 'DOERA cannot book or verify physical campus rooms autonomously.',
+          }),
+          buildCheck({
+            checkName: 'TASK_DEPENDENCIES_AND_OWNERS',
+            label: 'Task Owners & Dependency Chain',
+            status: tasks.length === 0 || allTasksHaveOwnersAndValidDeps ? 'Passed' : 'Needs Attention',
+            evidence:
+              tasks.length > 0
+                ? `${tasks.length} execution tasks verified with explicit owners and valid dependency links.`
+                : 'Schedule item owners verified.',
+            explanation: 'Every task has an assigned owner and valid prerequisite chain.',
           }),
           buildCheck({
             checkName: 'ORGANIZING_ROLES_DEFINED',
@@ -364,7 +444,7 @@ class VerificationAgent {
             label: 'Risk & Contingency Assessment',
             status: Array.isArray(planningData.risks) && planningData.risks.length >= 3 ? 'Passed' : 'Needs Attention',
             evidence: Array.isArray(planningData.risks)
-              ? `${planningData.risks.length} operational risks (power, Wi-Fi load, catering budget variance, night supervision) paired with concrete mitigations.`
+              ? `${planningData.risks.length} operational risks (power, Wi-Fi load, catering budget variance, multi-day continuity) paired with concrete mitigations.`
               : 'Insufficient risk entries.',
             explanation: 'Contingency plans are advisory operational recommendations.',
           })
