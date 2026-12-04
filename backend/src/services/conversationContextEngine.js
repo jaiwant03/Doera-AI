@@ -702,14 +702,18 @@ class ConversationContextEngine {
     }
 
     const isChartFollowUp =
-      /(in this chart|interpret this chart|explain (the|this|that) chart|about this chart|this chart|the chart|change (it|the chart) to (a )?(pie|bar|line|doughnut|area)|convert (it|the chart)|switch to (pie|bar|line)|what does the chart show)/i.test(lower) ||
-      (Boolean(lastChartConfig || lastCalculation) && /(which category|highest spending|lowest spending|compare monthly|contributes the highest percentage|highest percentage|total expenses|transactions)/i.test(lower));
+      /(in this chart|interpret this chart|explain (the|this|that) chart|about this chart|this chart|the chart|change (it|the chart) to (a )?(pie|bar|line|doughnut|area)|convert (it|the chart)|switch to (pie|bar|line|doughnut|area)|show (?:the same data|it) as a (pie|bar|line|doughnut|area|chart)|show it as a chart|what does the chart show)/i.test(lower) ||
+      (Boolean(lastChartConfig || lastCalculation || hasSpreadsheetAttachment) &&
+        /(which category|highest spending|lowest spending|compare (?:the )?categories|compare monthly|contributes the highest percentage|highest percentage|total expenses?|calculate the total|calculate the average|monthly spending|transactions|filter\s+(?:only|by|where)|only\s+[a-z0-9_ ]+)/i.test(lower));
 
     if (isChartFollowUp) {
       let instructionType = 'CHART_EXPLANATION';
       if (/pie|doughnut|donut/i.test(lower)) instructionType = 'CONVERT_TO_PIE';
+      else if (/horizontal\s*bar/i.test(lower)) instructionType = 'CONVERT_TO_HORIZONTAL_BAR';
       else if (/bar/i.test(lower)) instructionType = 'CONVERT_TO_BAR';
       else if (/line/i.test(lower)) instructionType = 'CONVERT_TO_LINE';
+      else if (/area/i.test(lower)) instructionType = 'CONVERT_TO_AREA';
+      else if (/filter/i.test(lower)) instructionType = 'FILTER_DATASET';
       else if (/highest|top/i.test(lower)) instructionType = 'QUERY_HIGHEST';
       else if (/percentage/i.test(lower)) instructionType = 'QUERY_PERCENTAGE';
 
@@ -968,26 +972,62 @@ class ConversationContextEngine {
       };
     }
 
-    // 6. Email Assistant Follow-ups (More professional, add date/venue, show final version)
+    // 6. Email Assistant Follow-ups (More professional, formal, friendly, shorten subject/body, add date/venue, send)
+    const isEmailRevisionDomainSwitch =
+      /^(?:find\s+(?:recent\s+)?research|find\s+\d+|plan\s+a|organize\s+a)/i.test(lower) ||
+      Boolean(hasIncomingAttachments);
+
     const isEmailFollowUp =
-      !isExplicitDomainSwitch &&
-      (activeCategory === 'COMMUNICATION' &&
-        /(make it|revise|tone|add the|shorter|longer|formal|politer|final version|final draft|update the email)/i.test(lower)) ||
-      /(make it more professional|more professional|add the (date|venue|timing|agenda)|revise the email|show me the final version|final draft|change tone to)/i.test(lower);
+      !isEmailRevisionDomainSwitch &&
+      (((activeCategory === 'COMMUNICATION' || Boolean(lastDraft)) &&
+        /(make (?:it|this(?: email)?)|revise|rewrite|tone|add (?:the|a)|shorten|short(?:er)?|longer|formal|friendly|warm|polite|concise|final version|final draft|update the email|subject|send (?:this|the) email|dispatch)/i.test(lower)) ||
+        /(make (?:it|this email) more (?:professional|formal|friendly|concise)|shorten (?:this email|the subject)|more professional|add the (date|venue|timing|agenda)|revise the email|show me the final version|final draft|change tone to)/i.test(lower));
 
     if (isEmailFollowUp) {
+      let instructionType = 'ADD_DETAILS';
+      if (/subject/i.test(lower)) instructionType = 'SUBJECT_REVISION';
+      else if (/(send|dispatch)/i.test(lower) && !/\bdraft\b/i.test(lower)) instructionType = 'SEND_DISPATCH_REQUEST';
+      else if (/(professional|formal|friendly|warm|shorter|concise|tone)/i.test(lower)) instructionType = 'TONE_REVISION';
+
       return {
         isFollowUp: true,
         followUpType: 'EMAIL_REVISION',
         resolvedCategory: 'COMMUNICATION',
         referencedArtifact: { draft: lastDraft },
-        instructionType: /(professional|tone)/i.test(lower) ? 'TONE_REVISION' : 'ADD_DETAILS',
+        instructionType,
       };
     }
 
-    // 7. General Anaphoric Reference ("Explain this", "Make it shorter", "What about option B", "Continue")
-    const isGeneralReference = /(explain (this|that)|make it (shorter|longer|clearer)|elaborate|continue|tell me more|details on (it|that)|why is that)/i.test(lower);
+    // 7. General Anaphoric Reference ("Explain this further", "Make it shorter", "What about the second option?", "Continue")
+    const isGeneralReference = /(explain (?:this|that)(?:\s+further|\s+more|\s+simply|\s+in simple terms)?|make (?:it|this) (?:shorter|longer|clearer|simpler|concise)|elaborate|continue(?:\s+with)?|tell me more|details on (?:it|that)|why is that|what about (?:the\s+)?(?:second|2nd|third|3rd|other|next)\s+option)/i.test(lower);
     if (isGeneralReference) {
+      if (activeCategory === 'COMMUNICATION' || lastDraft) {
+        return {
+          isFollowUp: true,
+          followUpType: 'EMAIL_REVISION',
+          resolvedCategory: 'COMMUNICATION',
+          referencedArtifact: { draft: lastDraft },
+          instructionType: 'TONE_REVISION',
+        };
+      }
+      if (activeCategory === 'DATA_ANALYSIS' || lastCalculation || lastChartConfig) {
+        return {
+          isFollowUp: true,
+          followUpType: 'CHART_INSPECTION',
+          resolvedCategory: 'DATA_ANALYSIS',
+          referencedArtifact: { chart: lastChartConfig, calculation: lastCalculation },
+          instructionType: 'CHART_EXPLANATION',
+        };
+      }
+      if (activeCategory === 'MISSION_PLANNING' || lastPlan || lastBudget) {
+        return {
+          isFollowUp: true,
+          followUpType: 'MISSION_PLANNING_CONTINUATION',
+          resolvedCategory: 'MISSION_PLANNING',
+          referencedArtifact: { plan: lastPlan, budget: lastBudget },
+          instructionType: 'SCHEDULE_OR_ROLES',
+        };
+      }
       return {
         isFollowUp: true,
         followUpType: 'GENERAL_ELABORATION',
