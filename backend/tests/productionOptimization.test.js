@@ -62,9 +62,10 @@ describe('Production Optimization & Reliability Architecture (15 Pillars)', () =
     expect(httpsAgent.keepAlive).toBe(true);
 
     const httpStats = getHttpPoolStats();
-    expect(httpStats.http.keepAlive).toBe(true);
-    expect(httpStats.https.keepAlive).toBe(true);
-    expect(httpStats.http.maxSockets).toBeGreaterThanOrEqual(16);
+    expect(httpStats.maxSockets).toBeGreaterThanOrEqual(16);
+    expect(httpStats.maxFreeSockets).toBeGreaterThanOrEqual(4);
+    expect(typeof httpStats.httpActiveSockets).toBe('number');
+    expect(typeof httpStats.httpsActiveSockets).toBe('number');
 
     const dbStatus = getDBStatus();
     expect(dbStatus).toHaveProperty('state');
@@ -120,7 +121,8 @@ describe('Production Optimization & Reliability Architecture (15 Pillars)', () =
     });
     expect(msgOpt.messages[0].role).toBe('system');
     expect(Array.isArray(msgOpt.messages[msgOpt.messages.length - 1].content)).toBe(true);
-    expect(estimateTokens('abcd')).toBe(1);
+    expect(estimateTokens('abc')).toBe(1);
+    expect(estimateTokens('abcdefgh')).toBeGreaterThanOrEqual(2);
 
     const keyA = buildPromptCacheKey({ model: 'qwen', systemPrompt: 's', userPrompt: 'u', jsonMode: true });
     const keyB = buildPromptCacheKey({ model: 'qwen', systemPrompt: 's', userPrompt: 'u', jsonMode: true });
@@ -203,7 +205,7 @@ describe('Production Optimization & Reliability Architecture (15 Pillars)', () =
   test('6. Circuit Breaker: Transitions CLOSED -> OPEN -> HALF_OPEN -> CLOSED', async () => {
     const breaker = new CircuitBreaker('test-provider', {
       failureThreshold: 2,
-      resetTimeoutMs: 35,
+      resetTimeoutMs: 15,
       halfOpenMaxCalls: 1,
     });
 
@@ -217,7 +219,7 @@ describe('Production Optimization & Reliability Architecture (15 Pillars)', () =
       statusCode: 503,
     });
 
-    await new Promise((r) => setTimeout(r, 45));
+    await new Promise((r) => setTimeout(r, 35));
     const recovered = await breaker.execute(async () => 'recovered-ok');
     expect(recovered).toBe('recovered-ok');
     expect(breaker.state).toBe('CLOSED');

@@ -29,6 +29,7 @@ import { getTokenOptimizationStats } from './utils/tokenOptimizer.js';
 import { getDeduplicationStats } from './middleware/requestDeduplicator.js';
 
 setLoggerErrorHook((msg) => {
+  if (typeof msg === 'string' && msg.startsWith('Unhandled error at ')) return;
   monitoringService.recordError({
     source: 'logger',
     statusCode: 500,

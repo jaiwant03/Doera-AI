@@ -8,6 +8,7 @@ import { destroyHttpPools } from './utils/resilience.js';
 import { logger, setLoggerErrorHook } from './utils/logger.js';
 
 setLoggerErrorHook((msg) => {
+  if (typeof msg === 'string' && msg.startsWith('Unhandled error at ')) return;
   monitoringService.recordError({
     source: 'worker_logger',
     statusCode: 500,
