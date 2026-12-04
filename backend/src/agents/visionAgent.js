@@ -552,7 +552,7 @@ class VisionAgent {
       };
     }
 
-    if (status === 429 || /rate_limit|rate limit|too many requests|tokens per minute|requests per minute/.test(lower)) {
+    if (status === 429 || /\b429\b|rate_limit|rate limit|too many requests|tokens per minute|requests per minute/.test(lower)) {
       const retrySecHeader = Number(err?.response?.headers?.['retry-after'] || 0);
       const matchSec = cleanMsg.match(/try again in\s+(\d+(?:\.\d+)?)s/i);
       const parsedSec = matchSec ? Number(matchSec[1]) : retrySecHeader;
@@ -897,7 +897,7 @@ Output valid JSON only with keys:
     { "category": "Visual Aspect", "observation": "Concrete observation grounded in the image" }
   ],
   "identifiedIssues": ["Optional concrete visual issues if UI/design critique requested, else []"],
-  "recommendations": ["Optional actionable visual improvements if requested, else []"],
+  "recommendations": ["For UI/design/accessibility review or improvement intents, include 2-4 concrete grounded visual improvements; [] for plain description/OCR intents"],
   "limitations": ["Note any blurry, cropped, obscured, or unverified details, else []"]
 }`;
   }
@@ -1017,7 +1017,7 @@ Output valid JSON only with keys:
               type: 'image_url',
               image_url: {
                 url: imageUrl,
-                detail: isGroq ? 'auto' : 'high',
+                detail: 'high',
               },
             },
           ],
@@ -1074,6 +1074,26 @@ Output valid JSON only with keys:
       throw new Error(`${providerLabel} returned unusable or non-visual response`);
     }
     logger.info(`[Vision Agent] ${providerLabel} succeeded (${model}) for "${processed.filename}".`);
+    if (
+      ['UI_DESIGN_REVIEW', 'UI_IMPROVEMENT_SUGGESTIONS', 'ACCESSIBILITY_OBSERVATIONS'].includes(intentType) &&
+      (!Array.isArray(parsed.recommendations) || parsed.recommendations.length === 0)
+    ) {
+      const recSection = String(parsed.formattedAnswer || '').match(
+        /(?:improvement|recommend|next\s+step|suggestion)[^\n]*\n+((?:[-*\d.]+\s+[^\n]+\n?)+)/i
+      );
+      if (recSection?.[1]) {
+        parsed.recommendations = recSection[1]
+          .split('\n')
+          .map((l) => l.replace(/^[-*\d.)\s]+/, '').trim())
+          .filter(Boolean)
+          .slice(0, 5);
+      }
+      if (!Array.isArray(parsed.recommendations) || parsed.recommendations.length === 0) {
+        parsed.recommendations = [
+          'Verify visual contrast and interactive target sizing directly across desktop and mobile viewports based on the observed layout.',
+        ];
+      }
+    }
     return { ...parsed, visionProvider: providerLabel, visionModel: model };
   }
 
