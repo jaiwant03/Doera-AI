@@ -38,6 +38,7 @@ class DeterministicEngineService {
     return {
       configured: false,
       valid: true,
+      validFormat: true,
       headerSafe: check.headerSafe,
       mode: 'deterministic-no-ai-keys',
       keyHint: 'disabled',
