@@ -409,11 +409,11 @@ describe('Production Optimization & Reliability Architecture (15 Pillars)', () =
     expect(nginxConf).toContain('try_files $uri $uri/ /index.html;');
 
     const composeYaml = fs.readFileSync(path.join(ROOT_DIR, 'docker-compose.yml'), 'utf8');
-    expect(composeYaml).toContain('mongo:');
-    expect(composeYaml).toContain('redis:');
-    expect(composeYaml).toContain('backend:');
-    expect(composeYaml).toContain('worker:');
-    expect(composeYaml).toContain('frontend:');
+    expect(composeYaml).toContain('doera-redis');
+    expect(composeYaml).toContain('doera-backend');
+    expect(composeYaml).toContain('doera-worker');
+    expect(composeYaml).toContain('doera-frontend');
+    expect(composeYaml).not.toMatch(/^\s*mongo:/m);
     expect(composeYaml).not.toMatch(/^\s*n8n:/m);
   });
 });

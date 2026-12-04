@@ -1,23 +1,11 @@
 # ==============================================================================
-# DOERA AI — Full-Stack Docker Compose Stack
-# NOTE: External n8n automation runs outside this repository via N8N_WEBHOOK_URL.
+# DOERA AI — Docker Compose Configuration
+# Preserves external MongoDB Atlas (from ./backend/.env) and external n8n.
+# Does not touch Vercel/Render live deployment configurations or DukaanAI.
 # ==============================================================================
-services:
-  mongo:
-    image: mongo:7
-    container_name: doera-mongo
-    restart: unless-stopped
-    volumes:
-      - doera_mongo_data:/data/db
-    ports:
-      - "${MONGO_PORT:-27017}:27017"
-    healthcheck:
-      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
-      interval: 15s
-      timeout: 5s
-      retries: 5
-      start_period: 15s
+name: doera-ai
 
+services:
   redis:
     image: redis:7-alpine
     container_name: doera-redis
@@ -25,8 +13,8 @@ services:
     command: ["redis-server", "--appendonly", "yes", "--maxmemory", "128mb", "--maxmemory-policy", "allkeys-lru"]
     volumes:
       - doera_redis_data:/data
-    ports:
-      - "${REDIS_PORT:-6379}:6379"
+    networks:
+      - doera-network
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
       interval: 10s
@@ -38,17 +26,17 @@ services:
     build:
       context: ./backend
       dockerfile: Dockerfile
+    image: doera-backend:latest
     container_name: doera-backend
     restart: unless-stopped
+    init: true
+    stop_grace_period: 15s
     env_file:
-      - path: ./backend/.env
-        required: false
+      - ./backend/.env
     environment:
       NODE_ENV: production
       PORT: 5000
-      MONGODB_URI: ${MONGODB_URI:-mongodb://mongo:27017/doera-ai}
-      REDIS_URL: ${REDIS_URL:-redis://redis:6379}
-      FRONTEND_URL: ${FRONTEND_URL:-http://localhost:5173}
+      REDIS_URL: redis://redis:6379
       MONGO_MAX_POOL_SIZE: ${MONGO_MAX_POOL_SIZE:-10}
       MONGO_MIN_POOL_SIZE: ${MONGO_MIN_POOL_SIZE:-2}
       MAX_CONCURRENT_HEAVY_TASKS: ${MAX_CONCURRENT_HEAVY_TASKS:-3}
@@ -59,9 +47,9 @@ services:
       - doera_uploads:/app/uploads
     ports:
       - "${BACKEND_PORT:-5000}:5000"
+    networks:
+      - doera-network
     depends_on:
-      mongo:
-        condition: service_healthy
       redis:
         condition: service_healthy
     healthcheck:
@@ -69,32 +57,47 @@ services:
       interval: 20s
       timeout: 5s
       retries: 5
-      start_period: 20s
+      start_period: 25s
 
   worker:
     build:
       context: ./backend
       dockerfile: Dockerfile
+    image: doera-backend:latest
     container_name: doera-worker
     restart: unless-stopped
+    init: true
+    stop_grace_period: 15s
     command: ["npm", "run", "start:worker"]
     env_file:
-      - path: ./backend/.env
-        required: false
+      - ./backend/.env
     environment:
       NODE_ENV: production
-      MONGODB_URI: ${MONGODB_URI:-mongodb://mongo:27017/doera-ai}
-      REDIS_URL: ${REDIS_URL:-redis://redis:6379}
+      REDIS_URL: redis://redis:6379
       MONGO_MAX_POOL_SIZE: ${MONGO_MAX_POOL_SIZE:-6}
       MONGO_MIN_POOL_SIZE: ${MONGO_MIN_POOL_SIZE:-1}
       MAX_CONCURRENT_HEAVY_TASKS: ${MAX_CONCURRENT_HEAVY_TASKS:-3}
     volumes:
       - doera_uploads:/app/uploads
+    networks:
+      - doera-network
     depends_on:
-      mongo:
-        condition: service_healthy
       redis:
         condition: service_healthy
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "const fs=require('fs');const alive=fs.readdirSync('/proc').some(d=>/^\\d+$/.test(d)&&(()=>{try{return fs.readFileSync('/proc/'+d+'/cmdline','utf8').includes('src/worker.js')}catch{return false}})());process.exit(alive?0:1)"
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
 
   frontend:
     build:
@@ -102,11 +105,16 @@ services:
       dockerfile: Dockerfile
       args:
         VITE_API_URL: /api
-        VITE_WS_URL: ""
+        VITE_WS_URL: ws://localhost:5000
+    image: doera-frontend:latest
     container_name: doera-frontend
     restart: unless-stopped
+    init: true
+    stop_grace_period: 10s
     ports:
       - "${FRONTEND_PORT:-5173}:80"
+    networks:
+      - doera-network
     depends_on:
       backend:
         condition: service_healthy
@@ -117,7 +125,10 @@ services:
       retries: 3
       start_period: 10s
 
+networks:
+  doera-network:
+    driver: bridge
+
 volumes:
-  doera_mongo_data:
   doera_redis_data:
   doera_uploads:
