@@ -2,7 +2,7 @@ import Conversation from '../models/Conversation.js';
 import Message from '../models/Message.js';
 import FileMetadata from '../models/FileMetadata.js';
 import fileStorageService from './fileStorageService.js';
-import llmService from './llmService.js';
+import { tokenize, scoreBm25Passage } from './nlp/index.js';
 import { logger } from '../utils/logger.js';
 
 const SPREADSHEET_EXT_RE = /\.(csv|tsv|xlsx|xls)$/i;
@@ -1346,40 +1346,29 @@ class ConversationContextEngine {
       }
     }
 
-    // 2. AI semantic intent classification (short-timeout guarded so offline tests never block)
+    // 2. Deterministic lexical & BM25 document-continuity scoring (zero AI calls)
     try {
-      const docPreviews = (storedDocs || [])
-        .slice(0, 3)
-        .map((d, i) => `Doc ${i + 1}: "${d.filename}" (${d.fileType || 'DOC'}) - ${(d.summary || (d.extractedText || '').slice(0, 400)).replace(/\s+/g, ' ')}`)
-        .join('\n');
-
-      const llmPromise = llmService.generate({
-        systemPrompt: `You classify whether a user's follow-up message in an active conversation refers to previously uploaded document(s) or is a completely unrelated new task.
-Output strict JSON ONLY: {"relatesToDocument": true|false}`,
-        userPrompt: `Uploaded document(s): ${docNames || 'None'}
-${docPreviews}
-Recent Conversation History:
-${(historyContext || '').slice(-1000)}
-
-New User Message: "${cleanText}"
-
-Does this message ask about, follow up on, or clarify content from the uploaded document(s)?`,
-        jsonMode: true,
-        temperature: 0,
-      });
-
-      const timeoutPromise = new Promise((_, reject) =>
-        setTimeout(() => reject(new Error('Follow-up classifier timeout')), 2500)
-      );
-      const parsed = await Promise.race([llmPromise, timeoutPromise]);
-      if (parsed && typeof parsed.relatesToDocument === 'boolean') {
-        return {
-          relatesToDocument: parsed.relatesToDocument,
-          instructionType: parsed.relatesToDocument ? 'DOCUMENT_QUERY' : null,
-        };
+      const queryTokens = tokenize(cleanText, { removeStopwords: true, minLength: 3 });
+      if (queryTokens.length > 0 && Array.isArray(storedDocs) && storedDocs.length > 0) {
+        const docCorpus = storedDocs
+          .slice(0, 5)
+          .map((d) => `${d.filename || ''} ${d.summary || ''} ${(d.extractedText || '').slice(0, 6000)}`)
+          .join('\n');
+        const lexicalScore = scoreBm25Passage(queryTokens, docCorpus);
+        const explicitlyUnrelatedNewTask =
+          /\b(find\s+\d*\s*(?:repair|clinic|restaurant|cafe|hotel|plumber|electrician)|organize\s+a\s+hackathon|weather\s+in|convert\s+\d+\s+\w+\s+to)\b/i.test(
+            cleanText
+          );
+        if (!explicitlyUnrelatedNewTask && lexicalScore >= 1.1) {
+          return {
+            relatesToDocument: true,
+            instructionType: 'DOCUMENT_QUERY',
+            deterministicScore: lexicalScore,
+          };
+        }
       }
-    } catch (_) {
-      // Safe fallback when LLM unavailable
+    } catch (err) {
+      logger.warn(`[ContextEngine] Deterministic continuity check notice: ${err.message}`);
     }
 
     return { relatesToDocument: false };
