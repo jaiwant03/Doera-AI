@@ -133,17 +133,22 @@ class DataAnalysisAgent {
       const prevCalc = taskContext.lastCalculation;
       let prevChart = taskContext.lastChartConfig ? JSON.parse(JSON.stringify(taskContext.lastChartConfig)) : null;
 
-      // Check if user is asking to convert chart type (e.g. pie, bar, line, doughnut)
+      // Check if user is asking to convert chart type (e.g. pie, bar, line, horizontal bar, area, doughnut)
       if (prevChart) {
-        if (/pie|doughnut|donut/i.test(userRequest)) {
-          prevChart.type = /doughnut|donut/i.test(userRequest) ? 'doughnut' : 'pie';
-          prevChart.title = `${prevChart.title || 'Data'} (Pie Distribution)`;
-        } else if (/line/i.test(userRequest)) {
-          prevChart.type = 'line';
-        } else if (/bar/i.test(userRequest)) {
-          prevChart.type = 'bar';
-        } else if (/area/i.test(userRequest)) {
-          prevChart.type = 'area';
+        let nextType = null;
+        if (/doughnut|donut/i.test(userRequest)) nextType = 'doughnut';
+        else if (/pie/i.test(userRequest)) nextType = 'pie';
+        else if (/horizontal\s*bar/i.test(userRequest)) nextType = 'horizontal_bar';
+        else if (/line/i.test(userRequest)) nextType = 'line';
+        else if (/area/i.test(userRequest)) nextType = 'area';
+        else if (/bar/i.test(userRequest)) nextType = 'bar';
+
+        if (nextType) {
+          prevChart.type = nextType;
+          prevChart.chartType = nextType;
+          const label = nextType.replace('_', ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+          const baseTitle = String(prevChart.title || 'Data').replace(/\s*\([^)]*Chart[^)]*\)$/i, '').replace(/\s*\(Pie Distribution\)$/i, '').trim();
+          prevChart.title = `${baseTitle} (${label} View)`;
         }
       }
 
@@ -156,6 +161,23 @@ class DataAnalysisAgent {
         chartConfig: prevChart,
       };
       logger.info(`[Data Analysis Agent] Successfully reused prior calculation & chart context (${analysisResult.rowCount} rows).`);
+    } else {
+      return {
+        agentName: this.name,
+        status: 'completed',
+        analysis: {
+          noDatasetAttached: true,
+          datasetSummary: 'No CSV or Excel dataset was attached or found in this conversation.',
+          headers: [],
+          sampleRows: [],
+          rowCount: 0,
+          calculation: null,
+          chartConfig: null,
+        },
+        chartConfig: null,
+        startedAt,
+        completedAt: new Date(),
+      };
     }
 
     const calc = analysisResult?.calculation || taskContext.lastCalculation || null;

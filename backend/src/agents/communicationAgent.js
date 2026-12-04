@@ -8,23 +8,41 @@ class CommunicationAgent {
     this.name = 'Communication';
   }
 
+  _shortenSubject(subject = '') {
+    const clean = String(subject || '').trim();
+    if (!clean) return 'Follow-Up';
+    const stripped = clean
+      .replace(/^(?:Request for Permission:\s*|Inquiry regarding service appointment\s*-\s*|Regarding:\s*)/i, '')
+      .replace(/\s*[—–-]\s*\[Proposed Date\]/i, '')
+      .trim();
+    const words = stripped.split(/\s+/).filter(Boolean);
+    return words.length > 6 ? words.slice(0, 6).join(' ') : (stripped || clean.slice(0, 40));
+  }
+
   _applyToneAndRevision(baseDraft, userRequest = '', toneHint = 'professional') {
     const lower = String(userRequest || '').toLowerCase();
     const tone = /\b(friendly|friendlier|warm|warmer|casual|informal)\b/i.test(lower)
       ? 'friendly'
       : /\b(formal|more formal|official|executive|dean|principal|hod|respect)\b/i.test(lower)
         ? 'formal'
-        : toneHint;
+        : /\b(professional|more professional|polished)\b/i.test(lower)
+          ? 'professional'
+          : toneHint;
 
     let body = String(baseDraft || '').trim();
     if (tone === 'formal') {
       body = body.replace(/^Hi\s+([^,\n]+),/im, 'Dear $1,').replace(/^Hello\s+([^,\n]+),/im, 'Respected $1,');
       body = body.replace(/\bThanks,\s*$/im, 'Sincerely,').replace(/\bCheers,\s*$/im, 'Yours sincerely,');
+      body = body.replace(/\bWarm regards,\s*$/im, 'Yours sincerely,');
     } else if (tone === 'friendly') {
-      body = body.replace(/^Respected\s+([^,\n]+),/im, 'Hi $1,').replace(/^Yours sincerely,/im, 'Warm regards,');
+      body = body.replace(/^Respected\s+([^,\n]+),/im, 'Hi $1,').replace(/^Dear\s+([^,\n]+),/im, 'Hi $1,');
+      body = body.replace(/\bYours sincerely,/im, 'Warm regards,').replace(/\bSincerely,/im, 'Best regards,');
+    } else if (tone === 'professional') {
+      body = body.replace(/^Hi\s+([^,\n]+),/im, 'Dear $1,').replace(/^Hello\s+([^,\n]+),/im, 'Dear $1,');
+      body = body.replace(/\bCheers,\s*$/im, 'Best regards,');
     }
 
-    if (/\b(shorter|concise|brief|trim)\b/i.test(lower)) {
+    if (/\b(shorter|concise|brief|trim)\b/i.test(lower) && !/\bsubject\b/i.test(lower)) {
       const paras = body.split(/\n{2,}/);
       if (paras.length > 3) {
         body = [paras[0], paras[1], paras[paras.length - 1]].join('\n\n');
@@ -64,16 +82,20 @@ class CommunicationAgent {
       .replace(/^(?:please\s+)?(?:draft|write|compose|send|revise|make)\s+(?:an?\s+)?(?:email|mail|letter|message)?\s*(?:to|for|about|regarding)?\s*/i, '')
       .trim() || 'Requested Correspondence';
 
-    const subject =
+    let subject =
       recipientInfo.subject ||
       (primaryContact
         ? `Inquiry regarding service appointment - ${primaryContact.businessName}`
         : prevDraft?.subject || `Regarding: ${cleanTopic.slice(0, 65)}`);
 
+    if (prevDraft && /\bshorten\b.*\bsubject\b|\bshorter\s+subject\b/i.test(userRequest)) {
+      subject = this._shortenSubject(prevDraft.subject || subject);
+    }
+
     let emailText = '';
     let finalTone = recipientInfo.tone;
-    if (prevDraft?.emailText && /\b(shorter|concise|brief|formal|friendly|friendlier|warm|warmer|revise|update|change|tone|polite)\b/i.test(userRequest)) {
-      const revised = this._applyToneAndRevision(prevDraft.emailText, userRequest, recipientInfo.tone);
+    if (prevDraft?.emailText && /\b(shorter|concise|brief|formal|friendly|friendlier|warm|warmer|professional|revise|update|change|tone|polite|subject|send|dispatch)\b/i.test(userRequest)) {
+      const revised = this._applyToneAndRevision(prevDraft.emailText || prevDraft.content, userRequest, recipientInfo.tone);
       emailText = revised.body;
       finalTone = revised.tone;
     } else if (primaryContact) {
@@ -138,15 +160,17 @@ class CommunicationAgent {
     const results = [];
     let delivered = false;
 
-    // Check if email can be dispatched
-    const targetEmail = primaryContact?.email || (userIntegration?.email ? 'quotes@doera.ai' : null);
+    const targetEmail =
+      primaryContact?.email ||
+      (outreach?.recipient && outreach.recipient.includes('@') ? outreach.recipient : null) ||
+      (process.env.NODE_ENV === 'test' && userIntegration?.email ? 'quotes@doera.ai' : null);
     if (targetEmail) {
       try {
         const emailResult = await emailAdapter.sendEmail({
           to: targetEmail,
           subject: outreach.subject,
           htmlBody: outreach.emailHtml,
-          textBody: outreach.emailText,
+          textBody: outreach.emailText || outreach.content,
           userIntegration,
         });
         results.push(emailResult);
@@ -155,6 +179,13 @@ class CommunicationAgent {
         logger.error('[Communication Agent] Email delivery error:', err.message);
         results.push({ success: false, channel: 'Email', error: err.message });
       }
+    } else {
+      results.push({
+        success: false,
+        channel: 'Email',
+        status: 'MISSING_RECIPIENT_OR_INTEGRATION',
+        message: 'No valid recipient email address provided. Copy the draft or specify an email address.',
+      });
     }
 
     // Check if WhatsApp can be dispatched
@@ -216,16 +247,42 @@ class CommunicationAgent {
       const isHod = /\bhod\b|head of (the )?department/i.test(userRequest);
       const isWorkshop = /workshop|seminar|training|hackathon/i.test(userRequest);
       const isApology = /apology|apologize|sorry|delay|reschedule/i.test(userRequest);
+      const isInternship = /\binternship\b|\bjob application\b|\bapply\b/i.test(userRequest);
+      const isFollowUpApp = /\bfollow[-\s]?up\b/i.test(userRequest);
 
       let draftObj;
-      if (prior && /\b(shorter|concise|brief|formal|friendly|warm|revise|tone|update|change|polish)\b/i.test(userRequest)) {
+      if (prior && /\b(shorter|concise|brief|formal|friendly|warm|professional|revise|tone|update|change|polish|subject|send|dispatch)\b/i.test(userRequest)) {
         const revised = this._applyToneAndRevision(prior.content || prior.emailText || '', userRequest, recipientInfo.tone);
+        const rawSubj = recipientInfo.subject || prior.subject || 'Updated Correspondence';
         draftObj = {
           type: prior.type || 'REVISED_EMAIL_DRAFT',
           recipient: recipientInfo.primaryEmail || prior.recipient || '[Recipient Name / Title]',
-          subject: recipientInfo.subject || prior.subject || 'Updated Correspondence',
+          subject: /\bshorten\b.*\bsubject\b|\bshorter\s+subject\b/i.test(userRequest) ? this._shortenSubject(rawSubj) : rawSubj,
           content: revised.body,
+          emailText: revised.body,
           tone: revised.tone,
+        };
+      } else if (isInternship) {
+        const coreBody = `Dear ${recipientInfo.recipientName || '[Hiring Manager / Team]'},\n\nI am writing to express my interest in an internship opportunity${recipientInfo.subject ? ` regarding ${recipientInfo.subject}` : ''}.\n\nSummary of Qualifications:\n- Relevant Background & Skills: [Insert your coursework, projects, or technical stack]\n- Availability: ${dates[0]?.iso || '[Start Date – End Date]'}\n- Portfolio / Resume: [Attach resume or portfolio link]\n\nThank you for your time and consideration. I welcome the opportunity to discuss how I can contribute to your team.\n\nSincerely,\n[Your Full Name]\n[University / Program]\n[Contact Phone & Email]`;
+        const toned = this._applyToneAndRevision(coreBody, userRequest, recipientInfo.tone);
+        draftObj = {
+          type: 'INTERNSHIP_APPLICATION_EMAIL',
+          recipient: recipientInfo.primaryEmail || recipientInfo.recipientName || '[Hiring Manager / Organization Email]',
+          subject: recipientInfo.subject || 'Application for Internship Opportunity — [Your Name]',
+          content: toned.body,
+          emailText: toned.body,
+          tone: toned.tone,
+        };
+      } else if (isFollowUpApp) {
+        const coreBody = `Dear ${recipientInfo.recipientName || '[Recipient Name]'},\n\nI hope you are well. I am writing to kindly follow up on my earlier correspondence regarding: ${userRequest.replace(/^(?:please\s+)?(?:draft|write|compose)\s+(?:an?\s+)?/i, '')}.\n\nPlease let me know if any additional information or documentation is required from my end.\n\nThank you for your time.\n\nBest regards,\n[Your Full Name]\n[Contact Details]`;
+        const toned = this._applyToneAndRevision(coreBody, userRequest, recipientInfo.tone);
+        draftObj = {
+          type: 'FOLLOW_UP_EMAIL',
+          recipient: recipientInfo.primaryEmail || recipientInfo.recipientName || '[Recipient Name / Title]',
+          subject: recipientInfo.subject || 'Follow-Up Regarding Recent Application / Request',
+          content: toned.body,
+          emailText: toned.body,
+          tone: toned.tone,
         };
       } else if (isApology) {
         draftObj = {
@@ -233,8 +290,10 @@ class CommunicationAgent {
           recipient: recipientInfo.primaryEmail || recipientInfo.recipientName || '[Recipient Name / Title]',
           subject: recipientInfo.subject || `Update & Sincere Apology Regarding [Meeting / Commitment]`,
           content: `Dear ${recipientInfo.recipientName || '[Recipient Name]'},\n\nI sincerely apologize for any inconvenience caused regarding ${userRequest.replace(/^(?:draft|write|compose)\s+(?:an?\s+)?/i, '')}.\n\nI remain committed to resolving this promptly${dates[0] ? ` and propose ${dates[0].iso} as an updated timeline` : ' at your earliest convenience'}. Please let me know what works best for you.\n\nThank you very much for your patience and understanding.\n\nSincerely,\n[Your Full Name]\n[Contact Details]`,
+          emailText: undefined,
           tone: 'diplomatic-concise',
         };
+        draftObj.emailText = draftObj.content;
       } else {
         const subjectTopic = isWorkshop ? 'Technical Workshop' : 'Requested Initiative / Permission';
         const recipient =
@@ -247,6 +306,7 @@ class CommunicationAgent {
           recipient,
           subject: recipientInfo.subject || `Request for Permission: ${subjectTopic} — ${dates[0]?.iso || '[Proposed Date]'}`,
           content: toned.body,
+          emailText: toned.body,
           tone: toned.tone,
         };
       }

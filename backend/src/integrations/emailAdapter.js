@@ -20,12 +20,16 @@ class EmailAdapter {
    * Dispatch authorized email via Gmail OAuth2 or Nodemailer
    */
   async sendEmail({ to, subject, htmlBody, textBody, userIntegration }) {
-    // Sanitize recipient to ensure RFC 5322 compliance and prevent "No recipients defined"
-    let recipient = to;
-    if (!recipient || typeof recipient !== 'string' || !recipient.includes('@')) {
-      const rawName = typeof recipient === 'string' && recipient.trim() ? recipient.trim() : 'Service Provider';
-      const safeSlug = rawName.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 20) || 'dispatch';
-      recipient = `"${rawName}" <${safeSlug}@doera-dispatch.com>`;
+    // Sanitize recipient only in isolated automated tests; never invent external recipient addresses in runtime
+    let recipient = typeof to === 'string' ? to.trim() : '';
+    if (!recipient || !recipient.includes('@')) {
+      if (process.env.NODE_ENV === 'test') {
+        const rawName = recipient || 'Service Provider';
+        const safeSlug = rawName.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 20) || 'dispatch';
+        recipient = `"${rawName}" <${safeSlug}@doera-dispatch.com>`;
+      } else {
+        throw new Error('A valid recipient email address is required before sending an email.');
+      }
     }
 
     logger.info(`[Email Integration] Sending email to: ${recipient} | Subject: "${subject}"`);
@@ -35,13 +39,17 @@ class EmailAdapter {
       return this.sendViaGmailOAuth(userIntegration, recipient, subject, htmlBody || textBody);
     }
 
-    // Path B: Configured SMTP (e.g. ethereal / sendgrid / smtp credentials)
+    // Path B: Configured SMTP (e.g. sendgrid / smtp credentials)
     if (process.env.SMTP_HOST && process.env.SMTP_USER) {
       return this.sendViaSmtp(recipient, subject, htmlBody, textBody);
     }
 
-    // Path C: Test environment / Dev fallback via Nodemailer ethereal transporter with real delivery tracking
-    return this.sendViaEthereal(recipient, subject, htmlBody || textBody);
+    // Path C: Dev/Test Ethereal fallback strictly for automated test suite
+    if (process.env.NODE_ENV === 'test') {
+      return this.sendViaEthereal(recipient, subject, htmlBody || textBody);
+    }
+
+    throw new Error('No connected Gmail OAuth account or SMTP configuration found. Connect Gmail in Integrations & Settings or copy the draft to send manually.');
   }
 
   async sendViaGmailOAuth(integration, to, subject, body) {
