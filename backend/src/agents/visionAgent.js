@@ -120,7 +120,16 @@ class VisionAgent {
       return 'IMAGE_TEXT_EXTRACTION';
     }
 
-    // 3. UI improvement recommendations
+    // 3. UI / UX Design Review (takes priority when explicit review/audit/critique/hierarchy is requested)
+    if (
+      /(?:(?:ui|ux|design)\s*(?:&|and|\/)?\s*(?:ux|ui)?\s*(?:review|audit|critique)|review\s+(?:this|the)\s+(?:ui|ux|design|interface)|critique\s+(?:this|the)\s+(?:ui|ux|design|interface)|evaluate\s+(?:this\s+)?(?:ui|design)|visual\s+hierarchy|analyze\s+this\s+(?:website\s+)?ui|is\s+(?:the\s+)?design\s+professional)/i.test(
+        lower
+      )
+    ) {
+      return 'UI_DESIGN_REVIEW';
+    }
+
+    // 4. UI improvement recommendations
     if (
       /(?:suggest\s+(?:ui\s+|ux\s+|design\s+)?improvements?|what\s+improvements?\s+(?:would|do)\s+you\s+suggest|how\s+(?:can|to)\s+improve|improve\s+(?:the\s+|this\s+)?(?:ui|ux|design|hero|layout|page|website|section|screen)|recommendations?\s+for\s+(?:improvement|design)|what\s+weaknesses|design\s+weaknesses|how\s+to\s+fix)/i.test(
         lower
@@ -129,21 +138,11 @@ class VisionAgent {
       return 'UI_IMPROVEMENT_SUGGESTIONS';
     }
 
-    // 4. Accessibility & contrast review
+    // 5. Accessibility & contrast review
     if (
-      /(?:accessibility|wcag|contrast\s+ratio|color\s+contrast|readability|touch\s+target)/i.test(lower) &&
-      !/(?:review\s+(?:this|the)\s+ui|design\s+review)/i.test(lower)
+      /(?:accessibility|wcag|contrast\s+ratio|color\s+contrast|readability|touch\s+target)/i.test(lower)
     ) {
       return 'ACCESSIBILITY_OBSERVATIONS';
-    }
-
-    // 5. UI / UX Design Review (including "Analyze this website UI and inspect visual hierarchy...")
-    if (
-      /(?:(?:ui|ux|design)\s*(?:&|and|\/)?\s*(?:ux|ui)?\s*(?:review|audit|critique)|review\s+(?:this|the)\s+(?:ui|ux|design|interface)|critique\s+(?:this|the)\s+(?:ui|ux|design|interface)|evaluate\s+(?:this\s+)?(?:ui|design)|visual\s+hierarchy|analyze\s+this\s+(?:website\s+)?ui|is\s+(?:the\s+)?design\s+professional)/i.test(
-        lower
-      )
-    ) {
-      return 'UI_DESIGN_REVIEW';
     }
 
     // 6. Architecture Diagram Analysis
