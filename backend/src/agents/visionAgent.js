@@ -886,18 +886,18 @@ Inspect the attached image directly pixel-by-pixel and answer the user's request
 User Request: "${userRequest}"
 ${instruction}
 
-Output valid JSON only with keys:
+Output valid JSON only (concise arrays: max 4 keyElements, max 3 observations) with keys:
 {
-  "formattedAnswer": "Clean markdown response directly answering the user's exact request without artifact tokens or unrequested templates.",
+  "formattedAnswer": "Clean, complete markdown response (concise ~120-240 words so nothing truncates mid-sentence) directly answering the user's exact request without artifact tokens or unrequested templates.",
   "summary": "Concise 1-2 sentence accurate summary grounded strictly in what is visible.",
   "detectedType": "WEBSITE_UI | APP_SCREENSHOT | CHART_GRAPH | DIAGRAM_FLOWCHART | ARCHITECTURE_DIAGRAM | TABLE_DOCUMENT | PHOTOGRAPH | ILLUSTRATION | UNCLEAR",
-  "detectedText": "Exact visible text observed in the image in reading order (empty string if none)",
-  "keyElements": ["Only genuinely observed visible elements/subjects"],
+  "detectedText": "Key visible text observed in the image in reading order (empty string if none)",
+  "keyElements": ["Up to 4 genuinely observed visible elements/subjects"],
   "observations": [
-    { "category": "Visual Aspect", "observation": "Concrete observation grounded in the image" }
+    { "category": "Visual Aspect", "observation": "Concise observation grounded in the image" }
   ],
   "identifiedIssues": ["Optional concrete visual issues if UI/design critique requested, else []"],
-  "recommendations": ["For UI/design/accessibility review or improvement intents, include 2-4 concrete grounded visual improvements; [] for plain description/OCR intents"],
+  "recommendations": ["For UI/design/accessibility review or improvement intents, include 2-3 concrete grounded visual improvements; [] for plain description/OCR intents"],
   "limitations": ["Note any blurry, cropped, obscured, or unverified details, else []"]
 }`;
   }
@@ -1001,6 +1001,7 @@ Output valid JSON only with keys:
     const isGroq =
       String(providerLabel || '').toLowerCase().includes('groq') ||
       String(baseUrl || '').toLowerCase().includes('groq.com');
+    const isGroqQwenReasoning = isGroq && /qwen/i.test(String(model || ''));
     const endpoint = `${baseUrl.replace(/\/+$/, '')}/chat/completions`;
     const payload = {
       model,
@@ -1024,8 +1025,10 @@ Output valid JSON only with keys:
         },
       ],
       temperature: 0.1,
-      max_tokens: isGroq ? 820 : 1400,
-      response_format: { type: 'json_object' },
+      max_tokens: isGroq ? 510 : 1400,
+      ...(isGroqQwenReasoning
+        ? { reasoning_effort: 'none' }
+        : { response_format: { type: 'json_object' } }),
     };
 
     let res = null;
@@ -1085,7 +1088,7 @@ Output valid JSON only with keys:
         parsed.recommendations = recSection[1]
           .split('\n')
           .map((l) => l.replace(/^[-*\d.)\s]+/, '').trim())
-          .filter(Boolean)
+          .filter((l) => l.length > 0 && !/^\*{0,2}Strength\b/i.test(l))
           .slice(0, 5);
       }
       if (!Array.isArray(parsed.recommendations) || parsed.recommendations.length === 0) {
@@ -1584,8 +1587,8 @@ Output valid JSON only with keys:
                 },
               ],
               temperature: 0.1,
-              max_tokens: 680,
-              response_format: { type: 'json_object' },
+              max_tokens: 480,
+              ...(/qwen/i.test(candidate.id) ? { reasoning_effort: 'none' } : { response_format: { type: 'json_object' } }),
             },
             { headers: { Authorization: `Bearer ${config.groqApiKey}`, 'Content-Type': 'application/json' }, timeout: 35000 }
           );
@@ -1768,14 +1771,43 @@ Output valid JSON only with keys:
           }
         } catch (_) {}
       }
+      // Graceful extraction if a truncated JSON response still contains formattedAnswer
+      const partialAnswerMatch = stripped.match(/"formattedAnswer"\s*:\s*"((?:\\.|[^"\\])*)(?:"|$)/);
+      if (partialAnswerMatch && partialAnswerMatch[1]) {
+        const recovered = partialAnswerMatch[1]
+          .replace(/\\n/g, '\n')
+          .replace(/\\"/g, '"')
+          .replace(/\\\\/g, '\\')
+          .trim();
+        const partialTypeMatch = stripped.match(/"detectedType"\s*:\s*"([^"]+)"/);
+        const partialSummaryMatch = stripped.match(/"summary"\s*:\s*"((?:\\.|[^"\\])*)"/);
+        if (recovered.length > 20) {
+          return {
+            summary: partialSummaryMatch?.[1]
+              ? partialSummaryMatch[1].replace(/\\"/g, '"').trim()
+              : recovered.slice(0, 280),
+            formattedAnswer: recovered,
+            detectedType: partialTypeMatch?.[1] || undefined,
+            observations: [],
+            detectedText: '',
+            detailedExplanation: recovered,
+            keyElements: [],
+            identifiedIssues: [],
+            recommendations: [],
+            limitations: [],
+          };
+        }
+      }
     }
+    const cleanFallbackText = stripped.trim().startsWith('{') ? '' : stripped;
+    if (!cleanFallbackText) return null;
     return {
-      summary: stripped.slice(0, 300),
-      formattedAnswer: stripped,
-      detectedType: 'GENERAL_PHOTOGRAPH',
+      summary: cleanFallbackText.slice(0, 300),
+      formattedAnswer: cleanFallbackText,
+      detectedType: undefined,
       observations: [],
       detectedText: '',
-      detailedExplanation: stripped,
+      detailedExplanation: cleanFallbackText,
       keyElements: [],
       identifiedIssues: [],
       recommendations: [],
