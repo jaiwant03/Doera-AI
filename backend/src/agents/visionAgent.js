@@ -777,6 +777,9 @@ ${strictGrounding}`;
       case 'ACCESSIBILITY_OBSERVATIONS': {
         const contrastEst = processed.visualMetrics?.estimatedWcagContrast || 'Sampled estimate unavailable';
         const isLight = theme.toLowerCase().includes('light');
+        const localAudit = Array.isArray(cv.localContrastAudit) ? cv.localContrastAudit : [];
+        const lowContrastItems = localAudit.filter((c) => !c.passesWcagAA);
+        const regions = Array.isArray(cv.detectedRegions) ? cv.detectedRegions : [];
 
         if ((processed.visualMetrics?.contrastIndex || 0) < 35) {
           identifiedIssues.push({
@@ -784,6 +787,14 @@ ${strictGrounding}`;
             severity: 'Medium',
             location: 'Overall Canvas',
             visualEvidence: `Measured luminance spread (${processed.visualMetrics.contrastIndex}) suggests foreground/background separation may feel flat in places.`,
+          });
+        }
+        if (lowContrastItems.length > 0) {
+          identifiedIssues.push({
+            title: 'Low Local Text-to-Background WCAG Contrast',
+            severity: 'Medium',
+            location: lowContrastItems[0].region,
+            visualEvidence: `"${lowContrastItems[0].text}" measured ~${lowContrastItems[0].contrastRatio}:1 (${lowContrastItems[0].foregroundHex} on ${lowContrastItems[0].backgroundHex}), below 4.5:1 AA threshold.`,
           });
         }
         if ((cv.meanEdgeDensity || 0) > 65) {
@@ -795,23 +806,47 @@ ${strictGrounding}`;
           });
         }
 
+        if (lowContrastItems.length > 0) {
+          recommendations.push(
+            `Increase luminance contrast on "${lowContrastItems[0].text}" (${lowContrastItems[0].foregroundHex} vs ${lowContrastItems[0].backgroundHex} at ${lowContrastItems[0].contrastRatio}:1) to reach >= 4.5:1 WCAG AA.`
+          );
+        } else {
+          recommendations.push(
+            'Maintain >= 4.5:1 contrast across interactive labels, placeholders, and secondary captions on smaller viewports.'
+          );
+        }
+        if (cv.alignmentSummary && cv.alignmentSummary.includes('tightly packed')) {
+          recommendations.push(`Increase vertical breathing room where ${cv.alignmentSummary}.`);
+        }
         recommendations.push(
-          'Verify exact foreground/background color contrast on primary headings and action buttons to meet WCAG AA (>= 4.5:1).',
           'Validate responsive layout wrapping and tap-target spacing on mobile viewports independently of this static screenshot.'
         );
+
+        const contrastLines =
+          localAudit.length > 0
+            ? localAudit
+                .slice(0, 4)
+                .map(
+                  (c) =>
+                    `  - \`${c.text}\` (${c.region}): **${c.contrastRatio}:1** (${c.foregroundHex} on ${c.backgroundHex}) — ${c.passesWcagAA ? 'Meets WCAG AA (>= 4.5:1)' : 'Below WCAG AA (< 4.5:1)'}`
+                )
+                .join('\n')
+            : null;
 
         formattedAnswer = `### UI & Design Review (${processed.filename})\n\n` +
           `**Measured Layout & Canvas**: **${processed.filename}** presents a **${theme}** (${isLight ? 'high-key' : 'low-key'} luminance ${processed.visualMetrics?.luminance}/255) ` +
           `${processed.dimensions.orientation.toLowerCase()} layout (${processed.dimensions.width} × ${processed.dimensions.height} px) with sampled palette: ${colorSummary}.\n\n` +
           `**Visual Hierarchy & Structural Regions**:\n` +
           `- **Detected Structure**: ${processed.layoutZones?.layoutStructure || 'Visual Canvas'}\n` +
-          `- **Highest Edge Focus**: ${cv.densestEdgeRegion || 'center'} quadrant (Sobel edge density ${cv.meanEdgeDensity ?? 0})\n` +
+          `- **Edge-Detected Regions**: ${regions.length} UI region/block(s) detected via Sobel contours${regions.length > 0 ? ` (${regions.slice(0, 4).map((r) => `${r.kind} @ ${Math.round(r.xPct * 100)}%,${Math.round(r.yPct * 100)}%`).join('; ')})` : ''}\n` +
+          `- **Alignment & Spacing Telemetry**: ${cv.alignmentSummary || 'Measured across canvas'} (highest edge focus: ${cv.densestEdgeRegion || 'center'}, density ${cv.meanEdgeDensity ?? 0})\n` +
           (topLines.length > 0 ? `- **Top Elements (OCR)**: ${topLines.join(' · ')}\n` : '') +
           (middleLines.length > 0 ? `- **Primary Content Copy (OCR)**: ${middleLines.slice(0, 6).join(' · ')}\n` : '') +
           (bottomLines.length > 0 ? `- **Lower Region Copy (OCR)**: ${bottomLines.join(' · ')}\n` : '') +
           `\n**Contrast & Accessibility**:\n` +
-          `- **Contrast Estimate**: ${contrastEst} *(computed directly from sampled pixel clusters)*.\n` +
-          `- **Responsive Note**: Single static capture shows desktop proportions only; check narrower breakpoints directly.\n\n` +
+          `- **Palette Cluster Estimate**: ${contrastEst}\n` +
+          (contrastLines ? `- **Local Text-to-Background WCAG Samples**:\n${contrastLines}\n` : '') +
+          `- **Responsive Note**: Single static capture shows uploaded frame proportions only; inspect breakpoints directly.\n\n` +
           `**Recommended Improvements**:\n` +
           recommendations.map((r, idx) => `${idx + 1}. ${r}`).join('\n');
         break;

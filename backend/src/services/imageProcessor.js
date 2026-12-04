@@ -189,8 +189,8 @@ class ImageProcessor {
     // 7. Spatial Layout Zone Analysis (grounded in pixel geometry + bottom/top OCR evidence)
     const layoutZones = await this.analyzeLayoutZones(imgBuffer, width, height, luminance, ocrResult.spatialLines || []);
 
-    // 7b. Classical Computer Vision Metrics (Sobel edge density, sharpness, chart bar column heights)
-    const cvMetrics = await this.extractClassicalCvMetrics(imgBuffer, width, height, theme);
+    // 7b. Classical Computer Vision Metrics (Sobel edge density, sharpness, UI regions, chart bars, local WCAG contrast)
+    const cvMetrics = await this.extractClassicalCvMetrics(imgBuffer, width, height, theme, ocrResult.spatialLines || []);
 
     // 8. Heuristic Visual Category Classification
     const detectedType = this.classifyVisualType({
@@ -505,6 +505,12 @@ class ImageProcessor {
         .map((l) => {
           const text = (l.text || '').replace(/\s+/g, ' ').trim();
           const bbox = l.bbox || { x0: 0, y0: 0, x1: 0, y1: 0 };
+          const normBox = {
+            x0: Number((bbox.x0 / effW).toFixed(3)),
+            y0: Number((bbox.y0 / effH).toFixed(3)),
+            x1: Number((bbox.x1 / effW).toFixed(3)),
+            y1: Number((bbox.y1 / effH).toFixed(3)),
+          };
           const xPct = Number(((bbox.x0 + bbox.x1) / 2 / effW).toFixed(2));
           const yPct = Number(((bbox.y0 + bbox.y1) / 2 / effH).toFixed(2));
           const vZone = yPct < 0.18 ? 'top' : yPct > 0.82 ? 'bottom' : 'middle';
@@ -514,6 +520,7 @@ class ImageProcessor {
             confidence: Math.round(l.confidence || confidence),
             xPct,
             yPct,
+            bboxPct: normBox,
             region: `${vZone}-${hZone}`,
           };
         })
@@ -593,7 +600,7 @@ class ImageProcessor {
    * - Laplacian variance sharpness estimate (flags heavily blurred images honestly)
    * - Vertical bar/column foreground projection (approximates trend in simple bar charts)
    */
-  async extractClassicalCvMetrics(imgBuffer, origWidth, origHeight, theme = 'Dark Theme') {
+  async extractClassicalCvMetrics(imgBuffer, origWidth, origHeight, theme = 'Dark Theme', spatialLines = []) {
     const sampleW = 160;
     const sampleH = 120;
     try {
@@ -605,6 +612,7 @@ class ImageProcessor {
 
       const at = (x, y) => data[Math.max(0, Math.min(sampleH - 1, y)) * sampleW + Math.max(0, Math.min(sampleW - 1, x))];
       const quadrants = { topLeft: 0, topRight: 0, bottomLeft: 0, bottomRight: 0 };
+      const highEdgeGrid = new Uint8Array(sampleW * sampleH);
       let edgeSum = 0;
       let lapSum = 0;
       let lapSqSum = 0;
@@ -626,6 +634,7 @@ class ImageProcessor {
           count++;
 
           if (mag > 85) {
+            highEdgeGrid[y * sampleW + x] = 1;
             const qKey =
               (y < sampleH / 2 ? 'top' : 'bottom') +
               (x < sampleW / 2 ? 'Left' : 'Right');
@@ -638,6 +647,141 @@ class ImageProcessor {
       const meanLap = count > 0 ? lapSum / count : 0;
       const laplacianVariance = count > 0 ? Number((lapSqSum / count - meanLap * meanLap).toFixed(2)) : 0;
       const isPotentiallyBlurry = laplacianVariance < 45 && meanEdgeDensity < 18;
+
+      // Connected component bounding-box detection on 160x120 Sobel edge mask
+      const visited = new Uint8Array(sampleW * sampleH);
+      const detectedRegions = [];
+      for (let sy = 2; sy < sampleH - 2; sy += 2) {
+        for (let sx = 2; sx < sampleW - 2; sx += 2) {
+          const idx = sy * sampleW + sx;
+          if (!highEdgeGrid[idx] || visited[idx]) continue;
+          const queue = [sx, sy];
+          visited[idx] = 1;
+          let minX = sx, maxX = sx, minY = sy, maxY = sy, area = 0;
+          while (queue.length > 0 && area < 3000) {
+            const cy = queue.pop();
+            const cx = queue.pop();
+            area += 1;
+            if (cx < minX) minX = cx;
+            if (cx > maxX) maxX = cx;
+            if (cy < minY) minY = cy;
+            if (cy > maxY) maxY = cy;
+            for (let dy = -2; dy <= 2; dy += 2) {
+              for (let dx = -2; dx <= 2; dx += 2) {
+                const nx = cx + dx;
+                const ny = cy + dy;
+                if (nx > 0 && nx < sampleW - 1 && ny > 0 && ny < sampleH - 1) {
+                  const nIdx = ny * sampleW + nx;
+                  if (highEdgeGrid[nIdx] && !visited[nIdx]) {
+                    visited[nIdx] = 1;
+                    queue.push(nx, ny);
+                  }
+                }
+              }
+            }
+          }
+          const wPct = (maxX - minX + 1) / sampleW;
+          const hPct = (maxY - minY + 1) / sampleH;
+          if (wPct >= 0.04 && hPct >= 0.03 && area >= 6) {
+            let kind = 'ui-block';
+            if (minY / sampleH <= 0.16 && wPct >= 0.35 && hPct <= 0.2) kind = 'header-strip';
+            else if (hPct > wPct * 2.2 && wPct <= 0.16) kind = 'vertical-bar-or-divider';
+            else if (wPct >= 0.08 && wPct <= 0.28 && hPct <= 0.1) kind = 'button-sized-element';
+            else if (wPct >= 0.22 && hPct >= 0.15) kind = 'content-container';
+            detectedRegions.push({
+              kind,
+              xPct: Number((minX / sampleW).toFixed(2)),
+              yPct: Number((minY / sampleH).toFixed(2)),
+              wPct: Number(wPct.toFixed(2)),
+              hPct: Number(hPct.toFixed(2)),
+            });
+          }
+        }
+      }
+
+      // Local WCAG 2.1 text-to-background contrast sampling around detected OCR lines
+      const localContrastAudit = [];
+      if (Array.isArray(spatialLines) && spatialLines.length > 0) {
+        try {
+          const { data: rgbData, info: rgbInfo } = await sharp(imgBuffer)
+            .removeAlpha()
+            .resize(240, null, { fit: 'inside' })
+            .raw()
+            .toBuffer({ resolveWithObject: true });
+
+          const rW = rgbInfo.width;
+          const rH = rgbInfo.height;
+          const getRgb = (px, py) => {
+            const x = Math.max(0, Math.min(rW - 1, px));
+            const y = Math.max(0, Math.min(rH - 1, py));
+            const off = (y * rW + x) * 3;
+            return { r: rgbData[off], g: rgbData[off + 1], b: rgbData[off + 2] };
+          };
+          const lum = (c) => 0.299 * c.r + 0.587 * c.g + 0.114 * c.b;
+          const isDark = theme.toLowerCase().includes('dark');
+
+          for (const line of spatialLines.slice(0, 6)) {
+            if (!line.bboxPct) continue;
+            const x0 = Math.max(0, Math.floor(line.bboxPct.x0 * rW));
+            const y0 = Math.max(0, Math.floor(line.bboxPct.y0 * rH));
+            const x1 = Math.min(rW - 1, Math.ceil(line.bboxPct.x1 * rW));
+            const y1 = Math.min(rH - 1, Math.ceil(line.bboxPct.y1 * rH));
+            if (x1 <= x0 || y1 <= y0) continue;
+
+            const borderColors = [];
+            for (let x = x0; x <= x1; x += Math.max(1, Math.floor((x1 - x0) / 6))) {
+              borderColors.push(getRgb(x, Math.max(0, y0 - 2)), getRgb(x, Math.min(rH - 1, y1 + 2)));
+            }
+            const insideSamples = [];
+            for (let y = y0; y <= y1; y++) {
+              for (let x = x0; x <= x1; x += Math.max(1, Math.floor((x1 - x0) / 10))) {
+                insideSamples.push(getRgb(x, y));
+              }
+            }
+            if (!borderColors.length || !insideSamples.length) continue;
+
+            const bgAvg = {
+              r: Math.round(borderColors.reduce((s, c) => s + c.r, 0) / borderColors.length),
+              g: Math.round(borderColors.reduce((s, c) => s + c.g, 0) / borderColors.length),
+              b: Math.round(borderColors.reduce((s, c) => s + c.b, 0) / borderColors.length),
+            };
+            const bgLum = lum(bgAvg);
+            const fgColor = insideSamples.reduce((best, cur) =>
+              Math.abs(lum(cur) - bgLum) > Math.abs(lum(best) - bgLum) ? cur : best
+            , insideSamples[0]);
+
+            const ratio = Number(wcagContrastRatio(fgColor, bgAvg).toFixed(2));
+            if (Math.abs(lum(fgColor) - bgLum) > 10 || isDark !== (bgLum < 128) || ratio >= 1) {
+              localContrastAudit.push({
+                text: line.text.slice(0, 40),
+                region: line.region,
+                foregroundHex: toHex(fgColor.r, fgColor.g, fgColor.b),
+                backgroundHex: toHex(bgAvg.r, bgAvg.g, bgAvg.b),
+                contrastRatio: ratio,
+                passesWcagAA: ratio >= 4.5,
+              });
+            }
+          }
+        } catch (_) {}
+      }
+
+      // Spatial spacing & alignment consistency across detected OCR lines
+      let alignmentSummary = 'Insufficient text lines for layout alignment measurement';
+      if (Array.isArray(spatialLines) && spatialLines.length >= 3) {
+        const leftEdges = spatialLines.filter((l) => l.bboxPct).map((l) => l.bboxPct.x0);
+        const yCenters = spatialLines.map((l) => l.yPct).sort((a, b) => a - b);
+        const verticalGaps = [];
+        for (let i = 1; i < yCenters.length; i++) {
+          const diff = Number((yCenters[i] - yCenters[i - 1]).toFixed(3));
+          if (diff > 0.015) verticalGaps.push(diff);
+        }
+        const clusteredLeftCount = new Set(leftEdges.map((x) => Math.round(x * 12))).size;
+        const avgGap = verticalGaps.length ? (verticalGaps.reduce((a, b) => a + b, 0) / verticalGaps.length) : 0;
+        const crampedGaps = verticalGaps.filter((g) => g < 0.03).length;
+        alignmentSummary = `${clusteredLeftCount} distinct left-margin column(s) across ${spatialLines.length} OCR blocks` +
+          (verticalGaps.length > 0 ? `; avg vertical line spacing ${(avgGap * 100).toFixed(1)}% of viewport` : '') +
+          (crampedGaps > 0 ? ` (${crampedGaps} tightly packed row pair(s) < 3% height)` : '');
+      }
 
       // Foreground projection by vertical slice (10 columns) to estimate chart/column rise or fall
       const bgRef = theme.toLowerCase().includes('light') ? 240 : 20;
@@ -674,6 +818,9 @@ class ImageProcessor {
         edgeQuadrants: quadrants,
         densestEdgeRegion: maxQuad,
         spatialTrendHint,
+        detectedRegions: detectedRegions.slice(0, 12),
+        localContrastAudit,
+        alignmentSummary,
       };
     } catch {
       return {
@@ -683,6 +830,9 @@ class ImageProcessor {
         edgeQuadrants: { topLeft: 0, topRight: 0, bottomLeft: 0, bottomRight: 0 },
         densestEdgeRegion: 'unknown',
         spatialTrendHint: 'Unavailable',
+        detectedRegions: [],
+        localContrastAudit: [],
+        alignmentSummary: 'Unavailable',
       };
     }
   }
