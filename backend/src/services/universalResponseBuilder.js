@@ -254,7 +254,10 @@ export const buildUniversalResponse = (taskOrPayload) => {
     md += buildNextStepsSection(status, isConfirmed, contacts, pendingApproval);
   }
 
-  return md.trim();
+  return md
+    .replace(/\b(?:svgUpdate|svgTask\s*completed|svgCopy)\b/gi, '')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
 };
 
 /**
@@ -3167,6 +3170,18 @@ function buildMissionPlanningSection(planningWrapper, budgetWrapper, commWrapper
     md += `\n`;
   }
 
+  const combinedConflicts = [
+    ...(Array.isArray(plan?.conflicts) ? plan.conflicts : []),
+    ...(Array.isArray(budget?.conflicts) ? budget.conflicts : []),
+  ];
+  if (combinedConflicts.length > 0) {
+    md += `#### ${sectionNum++}. Constraint Conflicts Requiring Attention\n\n`;
+    combinedConflicts.forEach((c) => {
+      md += `- **${c.type || 'CONFLICT'}**: ${c.message || String(c)}\n`;
+    });
+    md += `\n`;
+  }
+
   // 11. Missing Details & Assumptions
   const combinedMissing = Array.from(
     new Set([
@@ -3184,12 +3199,14 @@ function buildMissionPlanningSection(planningWrapper, budgetWrapper, commWrapper
 
   // 12. Recommended Next Steps (Tailored to Mission Type)
   md += `#### ${sectionNum}. Recommended Next Steps\n\n`;
-  if (isBudgetOnly) {
-    md += `1. Request written quotations from local caterers, stationery vendors, and AV teams to replace indicative planning estimates.\n2. Confirm whether campus hall usage incurs zero internal rental charges.\n3. Reserve the stated contingency fund for day-of overruns or participant headcount changes.\n`;
+  if (missionType === 'PERSONAL_SCHEDULE') {
+    md += `1. Review any time conflicts flagged above and confirm priority task order.\n2. Begin the first scheduled block on time and adjust buffer windows if tasks run long.\n`;
+  } else if (isBudgetOnly) {
+    md += `1. Request written vendor or supplier quotations to replace indicative planning estimates.\n2. Confirm whether venue or facility usage incurs internal rental charges.\n3. Reserve the stated contingency fund for unexpected cost variances.\n`;
   } else if (isRoadmap) {
-    md += `1. Confirm core engineering & design team headcount alongside target launch date to lock sprint calendars.\n2. Execute Month 1 discovery interviews and clickable prototype validation before committing multi-month build capacity.\n3. Establish unit-cost limits and inference latency benchmarks prior to Month 4 closed beta.\n`;
+    md += `1. Confirm core engineering & design team headcount alongside target launch date to lock sprint calendars.\n2. Execute Month 1 discovery interviews and clickable prototype validation before committing multi-month build capacity.\n3. Establish unit-cost limits and API performance benchmarks prior to Month 4 closed beta.\n`;
   } else {
-    md += `1. Confirm exact event dates, auditorium/lab availability, and overnight supervision approval from the institution.\n2. Complete the \`[Placeholders]\` in the draft Institutional Approval Letter before submission.\n3. Request written vendor quotations for meals and printing to verify the budget estimates.\n4. Assign named coordinators to each organizing committee role before opening registration.\n`;
+    md += `1. Confirm exact event dates, venue/hall availability, and stakeholder approval.\n2. Complete the \`[Placeholders]\` in any draft communications before submission.\n3. Request written vendor quotations for catering, AV, and printing to verify budget estimates.\n4. Assign named coordinators to each organizing committee role before opening registration.\n`;
   }
 
   return md;

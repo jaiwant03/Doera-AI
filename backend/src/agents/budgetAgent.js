@@ -226,126 +226,108 @@ class BudgetAgent {
    */
   buildDeterministicBudget({ userRequest = '', totalBudget = 50000, participantCount = 100, missionType = MISSION_TYPES.HACKATHON_OR_EVENT } = {}) {
     const lower = String(userRequest).toLowerCase();
-    const isWorkshop = /workshop|seminar|bootcamp|training/i.test(lower);
-    const pax = Math.max(1, Number(participantCount) || 100);
+    const isHackathon = /\bhackathon\b|\bcoding/i.test(lower);
+    const isWorkshop = /workshop|seminar|bootcamp|training/i.test(lower) && !isHackathon;
+    const isConference = /conference|symposium|summit|conclave/i.test(lower) && !isHackathon;
+    const isFest = /fest|festival|cultural|carnival|concert|music/i.test(lower);
+    const pax = Math.max(1, Number(participantCount) || (isWorkshop ? 60 : isConference ? 150 : isFest ? 300 : 100));
     const budget = Math.max(1000, Number(totalBudget) || 50000);
 
-    if (isWorkshop || missionType === MISSION_TYPES.BUDGET_PLANNING) {
-      const foodUnit = Math.floor((budget * 0.36) / pax);
-      const foodAmount = foodUnit * pax;
-
-      const kitsUnit = Math.floor((budget * 0.16) / pax);
-      const kitsAmount = kitsUnit * pax;
-
-      const speakerAmount = Math.round(budget * 0.22);
-      const venueAvAmount = Math.round(budget * 0.18);
-      const contingencyAmount = budget - (foodAmount + kitsAmount + speakerAmount + venueAvAmount);
-
+    const buildAllocatedRows = (weights, fixedEntries, suggestions) => {
+      const varRows = weights.map((w) => {
+        const unitCost = Math.max(0, Math.floor((budget * w.share) / pax));
+        return {
+          category: w.category,
+          item: w.item.replace('{pax}', String(pax)),
+          unitCost,
+          quantity: pax,
+          amount: unitCost * pax,
+        };
+      });
+      const fixedRows = fixedEntries.map((f) => {
+        const amt = Math.round(budget * f.share);
+        return { category: f.category, item: f.item, unitCost: amt, quantity: 1, amount: amt };
+      });
+      const allocatedSoFar = [...varRows, ...fixedRows].reduce((s, r) => s + r.amount, 0);
+      const contingency = Math.max(0, budget - allocatedSoFar);
       return {
         totalBudget: budget,
         currency: 'INR',
         participantCount: pax,
         lineItems: [
-          {
-            category: 'Refreshments & Working Meals (Estimate)',
-            item: 'Working lunch, tea/coffee breaks & drinking water',
-            unitCost: foodUnit,
-            quantity: pax,
-            amount: foodAmount,
-          },
-          {
-            category: 'Materials, Handouts & Certificates (Estimate)',
-            item: 'Printed workbooks, participant folders, name badges & certificates',
-            unitCost: kitsUnit,
-            quantity: pax,
-            amount: kitsAmount,
-          },
-          {
-            category: 'Speaker Honorarium & Mementos (Estimate)',
-            item: 'Resource person / instructor honorarium & travel allowance',
-            unitCost: speakerAmount,
-            quantity: 1,
-            amount: speakerAmount,
-          },
-          {
-            category: 'Venue & A/V Logistics (Estimate)',
-            item: 'Seminar hall A/V setup, projector, banners & stationery',
-            unitCost: venueAvAmount,
-            quantity: 1,
-            amount: venueAvAmount,
-          },
-          {
-            category: 'Contingency Reserve',
-            item: 'Emergency unallocated buffer',
-            unitCost: contingencyAmount,
-            quantity: 1,
-            amount: contingencyAmount,
-          },
+          ...varRows,
+          ...fixedRows,
+          { category: 'Contingency Buffer', item: 'Emergency operational reserve', unitCost: contingency, quantity: 1, amount: contingency },
         ],
-        costSavingSuggestions: [
+        costSavingSuggestions: suggestions,
+      };
+    };
+
+    if (isWorkshop || missionType === MISSION_TYPES.BUDGET_PLANNING) {
+      return buildAllocatedRows(
+        [
+          { share: 0.36, category: 'Refreshments & Working Meals (Estimate)', item: 'Working lunch, tea/coffee breaks & drinking water ({pax} attendees)' },
+          { share: 0.16, category: 'Materials, Handouts & Certificates (Estimate)', item: 'Printed workbooks, participant folders, name badges & certificates' },
+        ],
+        [
+          { share: 0.22, category: 'Speaker Honorarium & Mementos (Estimate)', item: 'Resource person / instructor honorarium & travel allowance' },
+          { share: 0.18, category: 'Venue & A/V Logistics (Estimate)', item: 'Seminar hall A/V setup, projector, banners & stationery' },
+        ],
+        [
           'Use an institutional campus auditorium/seminar hall to waive commercial venue rental.',
           'Issue digital certificates via email to trim printing overhead and increase the contingency buffer.',
-        ],
-      };
+        ]
+      );
     }
 
-    // Standard Hackathon / Multi-Day Competition exact arithmetic allocation
-    const foodUnit = Math.floor((budget * 0.44) / pax);
-    const foodAmount = foodUnit * pax;
+    if (isConference) {
+      return buildAllocatedRows(
+        [
+          { share: 0.34, category: 'Catering & Networking Refreshments (Estimate)', item: 'Morning tea, networking lunch & delegate water stations ({pax} delegates)' },
+          { share: 0.12, category: 'Delegate Kits & Badges (Estimate)', item: 'Conference lanyards, printed schedule cards & delegate passes' },
+        ],
+        [
+          { share: 0.24, category: 'Keynote & Panel Logistics (Estimate)', item: 'Speaker hospitality, mementos, travel reimbursement & awards' },
+          { share: 0.20, category: 'Hall Staging, A/V & Branding (Estimate)', item: 'Stage backdrop, wireless microphones, photography & standees' },
+        ],
+        [
+          'Secure institutional auditorium access and partner student clubs for volunteer logistics.',
+          'Provide QR-code digital brochures instead of multi-page printed proceedings booklets.',
+        ]
+      );
+    }
 
-    const kitsUnit = Math.floor((budget * 0.09) / pax);
-    const kitsAmount = kitsUnit * pax;
+    if (isFest || (!isHackathon && missionType === MISSION_TYPES.EVENT_PLANNING)) {
+      return buildAllocatedRows(
+        [
+          { share: 0.32, category: 'Refreshments & Guest Hospitality (Estimate)', item: 'Event refreshments, performer/volunteer meals & drinking water ({pax} attendees)' },
+          { share: 0.10, category: 'Badges, Passes & Signage (Estimate)', item: 'Event passes, directional banners & completion certificates' },
+        ],
+        [
+          { share: 0.30, category: 'Stage Production, Sound & Lighting (Estimate)', item: 'Main stage audio rig, lighting, power backup & AV operators' },
+          { share: 0.18, category: 'Program Activities & Recognition (Estimate)', item: 'Activity supplies, trophies, prizes & guest facilitation' },
+        ],
+        [
+          'Negotiate package sound/lighting rates and use modular reusable stage banners.',
+          'Use digital ticketing/QR check-in to eliminate physical booklet printing.',
+        ]
+      );
+    }
 
-    const prizeAmount = Math.round(budget * 0.34);
-    const opsAmount = Math.round(budget * 0.07);
-    const contingencyAmount = budget - (foodAmount + kitsAmount + prizeAmount + opsAmount);
-
-    return {
-      totalBudget: budget,
-      currency: 'INR',
-      participantCount: pax,
-      lineItems: [
-        {
-          category: 'Food & Refreshments (Estimate)',
-          item: `Meals & refreshments across event duration for ${pax} participants (campus dining assumption)`,
-          unitCost: foodUnit,
-          quantity: pax,
-          amount: foodAmount,
-        },
-        {
-          category: 'Prizes & Awards (Estimate)',
-          item: 'Winner & runner-up cash pool + trophies/medals',
-          unitCost: prizeAmount,
-          quantity: 1,
-          amount: prizeAmount,
-        },
-        {
-          category: 'Badges, Kits & Printing (Estimate)',
-          item: 'Printed ID badges, lanyards, certificates & banners',
-          unitCost: kitsUnit,
-          quantity: pax,
-          amount: kitsAmount,
-        },
-        {
-          category: 'Technical & Stage Operations (Estimate)',
-          item: 'Power strips, network extension hardware, A/V supplies',
-          unitCost: opsAmount,
-          quantity: 1,
-          amount: opsAmount,
-        },
-        {
-          category: 'Contingency Buffer',
-          item: 'Emergency operational reserve',
-          unitCost: contingencyAmount,
-          quantity: 1,
-          amount: contingencyAmount,
-        },
+    return buildAllocatedRows(
+      [
+        { share: 0.44, category: 'Food & Refreshments (Estimate)', item: 'Meals & refreshments across event duration for {pax} participants (campus dining assumption)' },
+        { share: 0.09, category: 'Badges, Kits & Printing (Estimate)', item: 'Printed ID badges, lanyards, certificates & banners' },
       ],
-      costSavingSuggestions: [
+      [
+        { share: 0.34, category: 'Prizes & Awards (Estimate)', item: 'Winner & runner-up cash pool + trophies/medals' },
+        { share: 0.07, category: 'Technical & Stage Operations (Estimate)', item: 'Power strips, network extension hardware, A/V supplies' },
+      ],
+      [
         'Partner with tech sponsors for in-kind API credits or software licenses to supplement cash prizes.',
         'Lock campus canteen bulk rates early to protect per-participant meal margins.',
-      ],
-    };
+      ]
+    );
   }
 }
 
