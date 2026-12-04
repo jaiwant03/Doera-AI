@@ -290,7 +290,7 @@ class ImageProcessor {
         existing.count += 1;
         existing.rSum += r;
         existing.gSum += g;
-        existing.bSum += g * 0 + b;
+        existing.bSum += b;
         buckets.set(key, existing);
 
         const hueLabel = classifyPixelHue(r, g, b);
@@ -459,12 +459,16 @@ class ImageProcessor {
       let ret = await recognizeSafe(buffer);
       let rawText = (ret?.data?.text || '').replace(/\r\n/g, '\n').trim();
       let linesRaw = ret?.data?.lines || [];
+      let ocrW = Math.max(1, width || 1000);
+      let ocrH = Math.max(1, height || 1000);
 
       // If sparse text detected on high-contrast/dark UI, retry with normalized upscaled grayscale
       if (rawText.split(/\s+/).filter(Boolean).length < 4) {
         try {
+          const targetW = Math.max(width || 0, 1200);
+          const scaleFactor = width > 0 ? targetW / width : 1;
           const enhancedBuf = await sharp(buffer)
-            .resize(Math.max(width, 1200), null, { fit: 'inside', withoutEnlargement: false })
+            .resize(targetW, null, { fit: 'inside', withoutEnlargement: false })
             .greyscale()
             .normalize()
             .png()
@@ -475,6 +479,10 @@ class ImageProcessor {
             ret = retryRet;
             rawText = retryText;
             linesRaw = retryRet?.data?.lines || [];
+            if (width > 0 && height > 0) {
+              ocrW = Math.max(1, Math.round(width * scaleFactor));
+              ocrH = Math.max(1, Math.round(height * scaleFactor));
+            }
           }
         } catch (_) {}
       }
@@ -482,8 +490,8 @@ class ImageProcessor {
       await worker.terminate().catch(() => {});
 
       const confidence = Math.round(ret?.data?.confidence || 0);
-      const effW = Math.max(width || 1, ret?.data?.width || width || 1);
-      const effH = Math.max(height || 1, ret?.data?.height || height || 1);
+      const effW = ocrW;
+      const effH = ocrH;
 
       const spatialLines = (linesRaw || [])
         .map((l) => {
