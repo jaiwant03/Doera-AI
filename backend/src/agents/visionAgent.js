@@ -1,96 +1,203 @@
 import imageProcessor from '../services/imageProcessor.js';
 import fileStorageService from '../services/fileStorageService.js';
-import llmService from '../services/llmService.js';
 import { config } from '../config/env.js';
 import { logger } from '../utils/logger.js';
 import axios from 'axios';
 import fs from 'fs';
 
+const ARTIFACT_TOKEN_RE = /\b(?:svgUpdate|svgTask\s*completed|svgCopy)\b/gi;
+const MSN_ID_RE = /\bMSN-[A-Z0-9]+-[A-Z0-9]+\b/g;
+
+function removeEmptyHeadings(markdown = '') {
+  let lines = String(markdown || '').split('\n');
+  let changed = true;
+  let pass = 0;
+
+  while (changed && pass < 4) {
+    changed = false;
+    pass += 1;
+    const kept = [];
+    for (let i = 0; i < lines.length; i += 1) {
+      const line = lines[i];
+      const match = line.match(/^(#{1,4})\s+\S/);
+      if (!match) {
+        kept.push(line);
+        continue;
+      }
+      const level = match[1].length;
+      let j = i + 1;
+      while (j < lines.length && lines[j].trim() === '') {
+        j += 1;
+      }
+      if (j >= lines.length) {
+        changed = true;
+        continue;
+      }
+      const nextHeading = lines[j].match(/^(#{1,4})\s+\S/);
+      if (nextHeading && nextHeading[1].length <= level) {
+        changed = true;
+        continue;
+      }
+      kept.push(line);
+    }
+    lines = kept;
+  }
+
+  return lines.join('\n');
+}
+
+export function sanitizeVisionMarkdownOutput(text = '', userRequest = '') {
+  if (!text || typeof text !== 'string') return '';
+  let out = text;
+  const askedForSvg = /\bsvg\b/i.test(String(userRequest || ''));
+
+  if (!askedForSvg) {
+    out = out
+      .replace(/<svg\b[^>]*>[\s\S]*?<\/svg>/gi, '')
+      .replace(ARTIFACT_TOKEN_RE, '')
+      .replace(/(?:^|\n)\s*svg\s*(?=\n|$)/gi, '\n');
+  }
+
+  out = out
+    .replace(MSN_ID_RE, '')
+    .replace(/(^|\n)(#{1,4}\s+[^\n]+)\n+\2\b/gi, '$1$2')
+    .replace(/[ \t]{2,}/g, ' ')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+
+  return removeEmptyHeadings(out)
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+}
+
+const VISION_INTENT_LABELS = new Set([
+  'GENERAL_IMAGE_DESCRIPTION',
+  'IMAGE_CONTENT_IDENTIFICATION',
+  'IMAGE_TEXT_EXTRACTION',
+  'UI_IMPROVEMENT_SUGGESTIONS',
+  'UI_DESIGN_REVIEW',
+  'ACCESSIBILITY_OBSERVATIONS',
+  'WEBSITE_ANALYSIS',
+  'SCREENSHOT_EXPLANATION',
+  'ARCHITECTURE_DIAGRAM_ANALYSIS',
+  'DIAGRAM_EXPLANATION',
+  'CHART_OR_GRAPH_INTERPRETATION',
+  'DOCUMENT_IMAGE_ANALYSIS',
+  'OBJECT_IDENTIFICATION',
+  'IMAGE_COMPARISON',
+  'SPECIFIC_VISUAL_QUESTION',
+]);
+
 class VisionAgent {
   constructor() {
     this.name = 'Vision';
+    this._cachedGroqVisionModel = null;
+    this._groqModelCheckedAt = 0;
   }
 
   /**
-   * Classify user image question intent dynamically (Section 3)
+   * Classifies image understanding requests dynamically across 15+ visual intents.
    */
   classifyVisionQuery(userRequest) {
     if (!userRequest || typeof userRequest !== 'string') return 'GENERAL_IMAGE_DESCRIPTION';
     const lower = userRequest.toLowerCase().trim();
 
-    // 1. IMAGE_COMPARISON: Comparing multiple images
+    // 1. Multi-image comparison
     if (
-      /(?:compare\s+(?:these|the|both|two)\s+images?|differences?\s+between\s+(?:these|the|both)\s+images?|which\s+(?:image|screenshot|design)\s+is\s+better|compare\s+(?:these|the)\s+two|comparison\s+between)/i.test(
+      /(?:compare\s+(?:these|the|both|two)\s+(?:images?|screenshots?|photos?|designs?)|differences?\s+between\s+(?:these|the|both)\s+(?:images?|screenshots?|designs?)|which\s+(?:image|screenshot|design)\s+is\s+better|comparison\s+between)/i.test(
         lower
       )
     ) {
       return 'IMAGE_COMPARISON';
     }
 
-    // 2. IMAGE_TEXT_EXTRACTION: Extracting or transcribing text
+    // 2. Text extraction / OCR
     if (
-      /(?:extract\s+(?:all\s+)?text|transcribe\s+(?:the\s+)?text|ocr\s+(?:this\s+)?image|read\s+(?:all\s+)?text|what\s+text\s+is\s+(?:written|in|on)|get\s+text\s+from|copy\s+text|text\s+extraction)/i.test(
+      /(?:extract\s+(?:all\s+)?(?:the\s+)?text|transcribe\s+(?:all\s+|the\s+)?text|ocr\s+(?:this\s+)?image|read\s+(?:all\s+)?(?:the\s+)?text|what\s+text\s+is\s+(?:written|in|on)|get\s+text\s+from|copy\s+text|text\s+extraction)/i.test(
         lower
       )
     ) {
       return 'IMAGE_TEXT_EXTRACTION';
     }
 
-    // 3. UI_IMPROVEMENT_SUGGESTIONS: Suggesting changes or improvements
+    // 3. UI improvement recommendations
     if (
-      /(?:suggest\s+(?:ui\s+|ux\s+|design\s+)?improvements?|how\s+(?:can|to)\s+improve|improve\s+(?:the\s+)?(?:ui|ux|design|hero|layout|page|website|section)|critique\s+and\s+suggest|recommendations?\s+for\s+improvement|how\s+to\s+fix)/i.test(
+      /(?:suggest\s+(?:ui\s+|ux\s+|design\s+)?improvements?|what\s+improvements?\s+(?:would|do)\s+you\s+suggest|how\s+(?:can|to)\s+improve|improve\s+(?:the\s+|this\s+)?(?:ui|ux|design|hero|layout|page|website|section|screen)|recommendations?\s+for\s+(?:improvement|design)|what\s+weaknesses|design\s+weaknesses|how\s+to\s+fix)/i.test(
         lower
       )
     ) {
       return 'UI_IMPROVEMENT_SUGGESTIONS';
     }
 
-    // 4. UI_DESIGN_REVIEW: Reviewing or auditing UI/UX
+    // 4. Accessibility & contrast review
     if (
-      /(?:(?:ui\s+)?(?:design\s+)?review|review\s+(?:of\s+)?(?:the\s+)?(?:ui|ux|design|interface)|critique\s+(?:the\s+)?(?:ui|ux|design|interface)|ui\s+audit|design\s+audit|design\s+critique|evaluate\s+(?:this\s+)?(?:ui|design)|is\s+(?:the\s+)?design\s+professional)/i.test(
+      /(?:accessibility|wcag|contrast\s+ratio|color\s+contrast|readability|touch\s+target)/i.test(lower) &&
+      !/(?:review\s+(?:this|the)\s+ui|design\s+review)/i.test(lower)
+    ) {
+      return 'ACCESSIBILITY_OBSERVATIONS';
+    }
+
+    // 5. UI / UX Design Review (including "Analyze this website UI and inspect visual hierarchy...")
+    if (
+      /(?:(?:ui|ux|design)\s*(?:&|and|\/)?\s*(?:ux|ui)?\s*(?:review|audit|critique)|review\s+(?:this|the)\s+(?:ui|ux|design|interface)|critique\s+(?:this|the)\s+(?:ui|ux|design|interface)|evaluate\s+(?:this\s+)?(?:ui|design)|visual\s+hierarchy|analyze\s+this\s+(?:website\s+)?ui|is\s+(?:the\s+)?design\s+professional)/i.test(
         lower
       )
     ) {
       return 'UI_DESIGN_REVIEW';
     }
 
-    // 5. DIAGRAM_EXPLANATION: Flowcharts, architecture, sequence diagrams
+    // 6. Architecture Diagram Analysis
     if (
-      /(?:diagram|flowchart|architecture\s+diagram|workflow\s+diagram|sequence\s+diagram|process\s+flow|what\s+does\s+this\s+diagram\s+explain|explain\s+this\s+diagram)/i.test(
+      /(?:architecture\s+diagram|system\s+architecture|system\s+design\s+diagram|cloud\s+diagram|microservices\s+diagram|explain\s+this\s+architecture)/i.test(
+        lower
+      )
+    ) {
+      return 'ARCHITECTURE_DIAGRAM_ANALYSIS';
+    }
+
+    // 7. Flowchart / Workflow / Process Diagram Explanation
+    if (
+      /(?:diagram|flowchart|workflow\s+diagram|sequence\s+diagram|process\s+flow|state\s+diagram|er\s+diagram|what\s+does\s+this\s+diagram\s+explain|explain\s+this\s+diagram)/i.test(
         lower
       )
     ) {
       return 'DIAGRAM_EXPLANATION';
     }
 
-    // 6. OBJECT_IDENTIFICATION: Objects, people, items in photos (tested before chart to avoid 'photograph' matching 'graph')
+    // 8. Object / Subject Identification (checked before 'chart' so 'photograph' does not match 'graph')
     if (
-      /(?:what\s+objects|identify\s+(?:the\s+)?objects|what\s+(?:items|things)\s+are\s+in|who\s+is\s+in\s+this|detect\s+objects|objects\s+(?:and\s+elements\s+)?(?:are\s+)?visible)/i.test(
+      /(?:what\s+objects|identify\s+(?:the\s+)?(?:objects|subjects|items|people)|what\s+(?:items|things|animals|people)\s+are\s+in|who\s+is\s+in\s+this|detect\s+objects|objects\s+(?:and\s+elements\s+)?(?:are\s+)?visible)/i.test(
         lower
       )
     ) {
       return 'OBJECT_IDENTIFICATION';
     }
 
-    // 7. CHART_OR_GRAPH_INTERPRETATION: Charts, graphs, plots, trends
+    // 9. Chart / Graph Interpretation
     if (
-      /(?:\b(?:chart|graph|plot|bar\s+chart|line\s+chart|pie\s+chart|scatter|axes|trend|trends)\b|interpret\s+this\s+chart|explain\s+(?:this|the)\s+chart|explain\s+the\s+trends)/i.test(
+      /(?:\b(?:chart|graph|plot|bar\s+chart|line\s+chart|pie\s+chart|histogram|scatter|axes|trend|trends)\b|interpret\s+this\s+chart|explain\s+(?:this|the)\s+chart|explain\s+the\s+trends)/i.test(
         lower
       )
     ) {
       return 'CHART_OR_GRAPH_INTERPRETATION';
     }
 
-    // 8. SCREENSHOT_EXPLANATION: Explaining a website/app interface
-    if (
-      /(?:explain\s+(?:this|the)\s+screenshot|what\s+website\s+is\s+this|what\s+page\s+is\s+this|what\s+app\s+is\s+this|what\s+screen\s+is\s+this)/i.test(
-        lower
-      )
-    ) {
+    // 10. Document Image Analysis (invoice, receipt, certificate, scanned page/table)
+    if (/(?:\b(?:invoice|receipt|certificate|form|bill|table\s+image|scanned\s+page|scanned\s+document)\b)/i.test(lower)) {
+      return 'DOCUMENT_IMAGE_ANALYSIS';
+    }
+
+    // 11. Website Analysis
+    if (/(?:analyze\s+(?:this|the)\s+(?:website|webpage|landing\s+page)|what\s+website\s+is\s+this|website\s+analysis)/i.test(lower)) {
+      return 'WEBSITE_ANALYSIS';
+    }
+
+    // 12. Screenshot Explanation
+    if (/(?:explain\s+(?:this|the)\s+screenshot|what\s+page\s+is\s+this|what\s+app\s+is\s+this|what\s+screen\s+is\s+this|analyze\s+the\s+layout\s+of\s+this)/i.test(lower)) {
       return 'SCREENSHOT_EXPLANATION';
     }
 
-    // 9. IMAGE_CONTENT_IDENTIFICATION: Detailed breakdown of everything visible
+    // 13. Detailed Breakdown of Everything Visible
     if (
       /(?:describe\s+everything\s+visible|everything\s+visible|describe\s+in\s+detail|detailed\s+description|what\s+(?:all\s+)?is\s+visible|visual\s+breakdown|list\s+everything\s+visible|all\s+elements\s+visible)/i.test(
         lower
@@ -99,56 +206,112 @@ class VisionAgent {
       return 'IMAGE_CONTENT_IDENTIFICATION';
     }
 
-    // 10. SPECIFIC_VISUAL_QUESTION: Targeted question about a region, element, headline, button, etc.
+    // 14. Specific Targeted Visual Question
     if (
-      /(?:what\s+is\s+written\s+in|top-right|top\s+right|top-left|top\s+left|bottom\s+right|bottom\s+left|headline\s+mean|what\s+color\s+is|what\s+does\s+.*mean|cta\s+button|what\s+is\s+the\s+price|how\s+much\s+is|where\s+is|what\s+does\s+the\s+icon)/i.test(
+      /(?:what\s+is\s+written\s+in|top-right|top\s+right|top-left|top\s+left|bottom\s+right|bottom\s+left|what\s+does\s+.*(?:represent|mean|show|say)|what\s+color\s+is|cta\s+button|what\s+buttons|what\s+is\s+the\s+price|how\s+much\s+is|where\s+is|illustration|logo)/i.test(
         lower
       )
     ) {
       return 'SPECIFIC_VISUAL_QUESTION';
     }
 
-    // 11. GENERAL_IMAGE_DESCRIPTION: Default for "what is this image about", "explain this image", etc.
+    // 15. General Description ("Tell me what this image is about", "What is this uploaded image about?")
     return 'GENERAL_IMAGE_DESCRIPTION';
   }
 
   /**
-   * Main entry point for Universal Vision Intelligence & Visual Understanding
+   * Resolves image binary buffer and metadata from incoming attachments or persisted conversation storage.
    */
-  async analyzeImage(taskContext, attachments = []) {
+  async _resolveImageBuffer(file, userId = null) {
+    if (!file) return null;
+    if (Buffer.isBuffer(file.buffer) && file.buffer.length > 0) return file.buffer;
+
+    if (file.base64 && typeof file.base64 === 'string') {
+      try {
+        return Buffer.from(file.base64, 'base64');
+      } catch (_) {}
+    }
+
+    const dataUrl = file.dataUrl || (typeof file.url === 'string' && file.url.startsWith('data:') ? file.url : null);
+    if (dataUrl && dataUrl.includes(',')) {
+      try {
+        return Buffer.from(dataUrl.split(',')[1], 'base64');
+      } catch (_) {}
+    }
+
+    if (file.storagePath) {
+      const diskBuf = await fileStorageService.getFileBuffer(file.storagePath, userId);
+      if (diskBuf && diskBuf.length > 0) return diskBuf;
+    }
+
+    if (file.fileId) {
+      const idBuf = await fileStorageService.getFileBuffer(file.fileId, userId);
+      if (idBuf && idBuf.length > 0) return idBuf;
+    }
+
+    const localPath = file.path || file.filePath || (file.url && !/^https?:\/\//i.test(file.url) ? file.url : null);
+    if (localPath && fs.existsSync(localPath)) {
+      return fs.readFileSync(localPath);
+    }
+
+    if (typeof file.url === 'string' && /^https?:\/\//i.test(file.url)) {
+      try {
+        const res = await axios.get(file.url, { responseType: 'arraybuffer', timeout: 10000 });
+        return Buffer.from(res.data);
+      } catch (err) {
+        logger.warn(`[Vision Agent] Failed downloading remote image URL (${file.url}): ${err.message}`);
+      }
+    }
+
+    return null;
+  }
+
+  /**
+   * Main entry point for DOERA Image Understanding & Visual Analysis.
+   */
+  async analyzeImage(taskContext = {}, attachments = []) {
     const startedAt = new Date();
     const userRequest = taskContext.userRequest || 'What is this image about?';
     const intentType = this.classifyVisionQuery(userRequest);
+    const historyContext = taskContext.historyContext || '';
+    const userId = taskContext.userId || null;
     logger.info(`[Vision Agent] Initiating vision analysis for: "${userRequest}" (Intent: ${intentType})`);
 
-    // 1. Resolve image attachments from incoming, task context, or cached conversation context
-    const candidateFiles = Array.isArray(attachments) && attachments.length > 0
+    // 1. Collect image files from incoming/hydrated attachments cleanly
+    const incomingFiles = Array.isArray(attachments) && attachments.length > 0
       ? attachments
       : (taskContext?.attachments || taskContext?.effectiveAttachments || []);
 
-    const imageFiles = [];
-    for (const f of candidateFiles) {
-      if (f.type?.startsWith('image/') || /\.(png|jpe?g|webp|gif|svg)$/i.test(f.name || f.filename || '')) {
-        let buf = f.buffer;
-        if (!buf && f.storagePath) {
-          buf = await fileStorageService.getFileBuffer(f.storagePath);
-        }
+    const isImgCandidate = (f) =>
+      Boolean(f) &&
+      (f.type?.startsWith('image/') ||
+        f.mimeType?.startsWith('image/') ||
+        /\.(png|jpe?g|webp|gif|svg)$/i.test(f.name || f.filename || f.originalName || ''));
+
+    let imageFiles = [];
+    for (const f of incomingFiles) {
+      if (isImgCandidate(f)) {
+        const buf = await this._resolveImageBuffer(f, userId);
         imageFiles.push({ ...f, buffer: buf });
       }
     }
 
-    // Fallback to previous vision analysis cache if available in conversation context
+    // 2. Fallback to persisted conversation vision cache for follow-up turns without new attachments
     if (imageFiles.length === 0 && taskContext.lastVisionAnalysis?.images?.length > 0) {
       for (const img of taskContext.lastVisionAnalysis.images) {
-        imageFiles.push(img);
+        const buf = await this._resolveImageBuffer(img, userId);
+        imageFiles.push({ ...img, buffer: buf });
       }
     } else if (imageFiles.length === 0 && taskContext.lastVisionAnalysis?.primaryImage) {
-      imageFiles.push(taskContext.lastVisionAnalysis.primaryImage);
+      const img = taskContext.lastVisionAnalysis.primaryImage;
+      const buf = await this._resolveImageBuffer(img, userId);
+      imageFiles.push({ ...img, buffer: buf });
     }
 
     if (imageFiles.length === 0) {
       logger.warn('[Vision Agent] No image attachments found in task context.');
-      const fallbackMsg = "I couldn't find an uploaded image to analyze. Please upload or attach an image file (PNG, JPG, or WEBP).";
+      const fallbackMsg =
+        "I couldn't find an uploaded image in this conversation to analyze. Please upload or attach an image file (PNG, JPG, WEBP, GIF, or SVG).";
       return {
         agentName: this.name,
         status: 'completed',
@@ -162,46 +325,76 @@ class VisionAgent {
       };
     }
 
-    // Check if user specifically requested the first or second image in multi-image context
+    // 3. Target image isolation:
+    // - If comparing multiple images -> pass them together (up to 4 latest images)
+    // - If explicitly naming first/second image -> pick that exact index
+    // - Otherwise, for follow-ups when multiple historical images exist -> ALWAYS analyze the LATEST image uploaded
     const lowerReq = userRequest.toLowerCase();
     let targetImages = imageFiles;
-    if (imageFiles.length > 1 && !intentType.includes('COMPARISON')) {
-      if (/(?:first\s+(?:image|screenshot|picture|photo)|image\s+1\b)/i.test(lowerReq)) {
+    if (imageFiles.length > 1) {
+      if (intentType === 'IMAGE_COMPARISON' || /\b(?:compare|comparison|difference|both\s+images)\b/i.test(lowerReq)) {
+        targetImages = imageFiles.slice(-Math.min(imageFiles.length, 4));
+      } else if (/\b(?:first\s+(?:image|screenshot|picture|photo)|image\s+1\b|earlier\s+image)\b/i.test(lowerReq)) {
         targetImages = [imageFiles[0]];
-      } else if (/(?:second\s+(?:image|screenshot|picture|photo)|image\s+2\b)/i.test(lowerReq)) {
-        targetImages = [imageFiles[1] || imageFiles[0]];
+      } else if (/\b(?:second\s+(?:image|screenshot|picture|photo)|image\s+2\b)\b/i.test(lowerReq)) {
+        targetImages = [imageFiles[1] || imageFiles[imageFiles.length - 1]];
+      } else {
+        targetImages = [imageFiles[imageFiles.length - 1]];
       }
     }
 
+    const processedImages = [];
     const analyzedImages = [];
 
-    // 2. Process and analyze each targeted image
-    for (let i = 0; i < targetImages.length; i++) {
+    for (let i = 0; i < targetImages.length; i += 1) {
       const file = targetImages[i];
-      const filename = file.name || file.filename || `image-${i + 1}.png`;
+      const filename = file.name || file.filename || file.originalName || `image-${i + 1}.png`;
 
       try {
-        let fileBuffer = file.buffer || null;
-        const filePath = file.path || file.filePath || (file.url && fs.existsSync(file.url) ? file.url : null);
-        if (!fileBuffer && filePath && fs.existsSync(filePath)) {
-          fileBuffer = fs.readFileSync(filePath);
-        }
-
-        // Pixel-level telemetry & OCR extraction
         const processed = await imageProcessor.processImage({
           filename,
           mimeType: file.type || file.mimeType || 'image/png',
-          base64Content: file.base64 || (file.dataUrl ? file.dataUrl.split(',')[1] : null),
-          buffer: fileBuffer,
-          size: file.size || file.fileSize || (fileBuffer ? fileBuffer.length : 0),
-          rawText: file.content || file.text || file.ocrText || '',
+          base64Content: file.base64 || (file.dataUrl?.includes(',') ? file.dataUrl.split(',')[1] : null),
+          buffer: file.buffer || null,
+          size: file.size || file.fileSize || (file.buffer ? file.buffer.length : 0),
+          rawText: file.content || file.text || '',
         });
 
-        // Run deep question-aware vision analysis
-        const deepAnalysis = await this.performVisualInference(processed, userRequest, intentType);
+        processedImages.push(processed);
+
+        // Skip redundant individual inference if user requested a direct multi-image comparison (handled together next)
+        const skipSingleInference =
+          targetImages.length > 1 &&
+          (intentType === 'IMAGE_COMPARISON' || /\b(?:compare|comparison|difference)\b/i.test(lowerReq));
+
+        let deepAnalysis;
+        if (skipSingleInference) {
+          deepAnalysis = {
+            summary: `Image "${filename}" prepared for side-by-side comparison.`,
+            detectedType: processed.detectedType,
+            formattedAnswer: '',
+            observations: [],
+            detectedText: processed.ocr.text || '',
+            keyElements: (processed.ocr.lines || []).slice(0, 5),
+            identifiedIssues: [],
+            recommendations: [],
+            limitations: [],
+            visionProvider: 'PREPARED',
+          };
+        } else {
+          deepAnalysis = await this.performVisualInference(processed, userRequest, intentType, historyContext);
+        }
+
+        const sanitizedAnswer = sanitizeVisionMarkdownOutput(
+          deepAnalysis.formattedAnswer || deepAnalysis.detailedExplanation || deepAnalysis.summary || '',
+          userRequest
+        );
 
         analyzedImages.push({
           filename,
+          storagePath: file.storagePath || null,
+          fileId: file.fileId || null,
+          url: file.url && !file.url.startsWith('data:') ? file.url : null,
           format: processed.format,
           mimeType: processed.mimeType,
           fileSize: processed.size,
@@ -211,43 +404,57 @@ class VisionAgent {
           detectedType: deepAnalysis.detectedType || processed.detectedType,
           ocr: processed.ocr,
           summary: deepAnalysis.summary || `Visual analysis completed for ${filename}.`,
-          formattedAnswer: deepAnalysis.formattedAnswer || deepAnalysis.detailedExplanation || deepAnalysis.summary || '',
-          detailedExplanation: deepAnalysis.detailedExplanation || deepAnalysis.formattedAnswer || '',
-          observations: deepAnalysis.observations || [],
+          formattedAnswer: sanitizedAnswer,
+          detailedExplanation: sanitizeVisionMarkdownOutput(
+            deepAnalysis.detailedExplanation || sanitizedAnswer,
+            userRequest
+          ),
+          observations: Array.isArray(deepAnalysis.observations) ? deepAnalysis.observations : [],
           detectedText: deepAnalysis.detectedText || processed.ocr.text || '',
-          keyElements: deepAnalysis.keyElements || [],
-          identifiedIssues: deepAnalysis.identifiedIssues || [],
-          recommendations: deepAnalysis.recommendations || [],
-          limitations: deepAnalysis.limitations || [],
+          keyElements: Array.isArray(deepAnalysis.keyElements) ? deepAnalysis.keyElements : [],
+          identifiedIssues: Array.isArray(deepAnalysis.identifiedIssues) ? deepAnalysis.identifiedIssues : [],
+          recommendations: Array.isArray(deepAnalysis.recommendations) ? deepAnalysis.recommendations : [],
+          limitations: Array.isArray(deepAnalysis.limitations) ? deepAnalysis.limitations : [],
+          visionProvider: deepAnalysis.visionProvider || null,
+          visionModel: deepAnalysis.visionModel || null,
           dataUrl: processed.dataUrl,
-          buffer: file.buffer || null,
+          vlmDataUrl: processed.vlmDataUrl,
+          vlmBase64: processed.vlmBase64,
+          vlmMimeType: processed.vlmMimeType,
         });
       } catch (err) {
         logger.error(`[Vision Agent] Processing failed for ${filename}: ${err.message}`);
         analyzedImages.push({
           filename,
+          storagePath: file.storagePath || null,
+          fileId: file.fileId || null,
           format: (filename.split('.').pop() || 'IMG').toUpperCase(),
           fileSize: file.size || 0,
           error: err.message,
           summary: `Visual analysis could not be completed for ${filename}: ${err.message}`,
-          formattedAnswer: `I encountered an issue analyzing **${filename}**: ${err.message}. Please ensure the file is a valid, uncorrupted image.`,
+          formattedAnswer: `Unable to read or decode **${filename}** (${err.message}). Please upload a valid PNG, JPEG, WEBP, GIF, or SVG image.`,
           detailedExplanation: `Processing failed: ${err.message}`,
           observations: [],
           detectedText: '',
           identifiedIssues: [],
           recommendations: [],
-          limitations: ['File processing error prevented visual inspection.'],
+          limitations: ['Image decoding failed before visual inspection.'],
         });
       }
     }
 
-    // 3. Multi-Image Comparative Analysis (When 2+ images are uploaded and comparison is requested or relevant)
     let comparison = null;
     let finalFormattedAnswer = '';
 
-    if (analyzedImages.length > 1 && (intentType === 'IMAGE_COMPARISON' || /(?:compare|difference)/i.test(lowerReq))) {
-      comparison = await this.performMultiImageComparison(analyzedImages, userRequest);
-      finalFormattedAnswer = comparison.formattedAnswer || comparison.summary || '';
+    if (
+      analyzedImages.length > 1 &&
+      (intentType === 'IMAGE_COMPARISON' || /\b(?:compare|comparison|difference)\b/i.test(lowerReq))
+    ) {
+      comparison = await this.performMultiImageComparison(analyzedImages, userRequest, historyContext);
+      finalFormattedAnswer = sanitizeVisionMarkdownOutput(
+        comparison.formattedAnswer || comparison.summary || '',
+        userRequest
+      );
     } else if (analyzedImages.length > 0) {
       finalFormattedAnswer = analyzedImages[0].formattedAnswer || analyzedImages[0].summary || '';
     }
@@ -274,174 +481,348 @@ class VisionAgent {
   }
 
   /**
-   * Multi-Tier Question-Aware Visual Inference:
-   * 1. Google Gemini Vision API (if geminiApiKey configured)
-   * 2. OpenAI Vision API (if openaiApiKey configured)
-   * 3. Grounded Visual Telemetry & LLM Reasoning Engine (zero external key dependency)
+   * Sends the actual uploaded image pixels to genuine multimodal Vision models only.
+   * Priority:
+   *  1. Google Gemini Vision (gemini-2.5-flash / gemini-2.0-flash / gemini-1.5-flash)
+   *  2. OpenAI Vision (gpt-4o / gpt-4.1-mini / gpt-4o-mini)
+   *  3. Groq / Custom OpenAI-Compatible Vision model (when available on key)
+   *  4. Local Ollama Multimodal Vision (qwen2.5vl / llama3.2-vision / gemma3 / llava / moondream)
+   *  5. Honest strict-evidence fallback (never delegates unseen pixels to a text-only LLM!)
    */
-  async performVisualInference(processed, userRequest, intentType) {
+  async performVisualInference(processed, userRequest, intentType, historyContext = '') {
+    const providerFailures = [];
+
     // Tier 1: Google Gemini Vision
-    if (config.geminiApiKey) {
+    const geminiKeys = (config.geminiApiKeys && config.geminiApiKeys.length > 0)
+      ? config.geminiApiKeys
+      : (config.geminiApiKey ? [config.geminiApiKey] : []);
+    if (geminiKeys.length > 0) {
+      for (const apiKey of geminiKeys) {
+        try {
+          const geminiRes = await this.callGeminiVision(processed, userRequest, intentType, historyContext, apiKey);
+          if (geminiRes && geminiRes.formattedAnswer) {
+            return geminiRes;
+          }
+        } catch (err) {
+          providerFailures.push(`Gemini: ${err.message}`);
+          logger.warn(`[Vision Agent] Gemini Vision fallback: ${err.message}`);
+        }
+      }
+    } else {
+      providerFailures.push('Gemini: API key not configured');
+    }
+
+    // Tier 2: OpenAI Multimodal Vision
+    const openaiKeys = (config.openaiApiKeys && config.openaiApiKeys.length > 0)
+      ? config.openaiApiKeys
+      : (config.openaiApiKey ? [config.openaiApiKey] : []);
+    if (openaiKeys.length > 0) {
+      for (const apiKey of openaiKeys) {
+        try {
+          const openaiRes = await this.callOpenAIVision(processed, userRequest, intentType, historyContext, apiKey);
+          if (openaiRes && openaiRes.formattedAnswer) {
+            return openaiRes;
+          }
+        } catch (err) {
+          const apiMsg = err.response?.data?.error?.code || err.response?.data?.error?.message || err.message;
+          providerFailures.push(`OpenAI (${err.response?.status || 'err'}): ${apiMsg}`);
+          logger.warn(`[Vision Agent] OpenAI Vision attempt fallback: ${apiMsg}`);
+        }
+      }
+    } else {
+      providerFailures.push('OpenAI: API key not configured');
+    }
+
+    // Tier 3: Groq Vision / Configured OpenAI-Compatible Vision Endpoint
+    if (config.groqApiKey) {
       try {
-        const geminiResult = await this.callGeminiVision(processed, userRequest, intentType);
-        if (geminiResult && geminiResult.formattedAnswer) return geminiResult;
+        const groqVisionModel = await this._resolveGroqVisionModel();
+        if (groqVisionModel) {
+          const groqRes = await this.callOpenAICompatibleVision({
+            baseUrl: 'https://api.groq.com/openai/v1',
+            apiKey: config.groqApiKey,
+            model: groqVisionModel,
+            providerLabel: 'GroqVision',
+            processed,
+            userRequest,
+            intentType,
+            historyContext,
+          });
+          if (groqRes && groqRes.formattedAnswer) {
+            return groqRes;
+          }
+        } else {
+          providerFailures.push('Groq: current API key hosts text/audio models only');
+        }
       } catch (err) {
-        logger.warn('[Vision Agent] Gemini Vision attempt fallback:', err.message);
+        providerFailures.push(`GroqVision: ${err.message}`);
+        logger.warn(`[Vision Agent] Groq Vision fallback: ${err.message}`);
       }
     }
 
-    // Tier 2: OpenAI Vision
-    if (config.openaiApiKey) {
-      try {
-        const openaiResult = await this.callOpenAIVision(processed, userRequest, intentType);
-        if (openaiResult && openaiResult.formattedAnswer) return openaiResult;
-      } catch (err) {
-        logger.warn('[Vision Agent] OpenAI Vision attempt fallback:', err.message);
+    // Tier 4: Local / Self-Hosted Ollama Multimodal Vision
+    try {
+      const ollamaRes = await this.callOllamaVision(processed, userRequest, intentType, historyContext);
+      if (ollamaRes && ollamaRes.formattedAnswer) {
+        return ollamaRes;
       }
+      providerFailures.push('Ollama: no multimodal vision model installed locally');
+    } catch (err) {
+      providerFailures.push(`Ollama: ${err.message}`);
+      logger.warn(`[Vision Agent] Ollama Vision notice: ${err.message}`);
     }
 
-    // Tier 3: Authentic Grounded Visual Telemetry + High-Performance LLM
-    return this.callGroundedTelemetryVision(processed, userRequest, intentType);
+    // Tier 5: Strict Evidence Grounding (NO text-only LLM guessing & NO hardcoded UI mockups)
+    return this.buildDeterministicVisionAnalysis(processed, userRequest, intentType, providerFailures);
   }
 
   /**
-   * Generates specialized prompt instructions tailored to the user's inquiry intent
+   * Generates dynamic intent-specific instructions enforcing visual accuracy and anti-hallucination rules.
    */
   getIntentPromptInstruction(intentType, userRequest) {
+    const strictGrounding = `STRICT VISUAL GROUNDING RULES:
+- Base EVERY claim strictly on what is visibly present in the attached image.
+- NEVER invent text, navigation links, buttons, colors, footers, statistics, pixel sizes, or WCAG ratios that are not visible.
+- NEVER mention a footer unless a footer is visibly shown at the bottom of the image.
+- If an element, text label, illustration, or chart value is blurry, cropped, tiny, or uncertain, explicitly state that it cannot be clearly confirmed.
+- NEVER output artifacts such as svg, svgUpdate, svgTask completed, or internal task IDs.`;
+
     switch (intentType) {
       case 'GENERAL_IMAGE_DESCRIPTION':
-        return `INSTRUCTION FOR GENERAL IMAGE DESCRIPTION:
-- Provide a concise, natural explanation of what this image is about in 2 to 4 readable paragraphs.
-- Begin with a clear, bold topic sentence (e.g., "**This image shows a landing page for...**" or "**This image shows a...**").
-- Describe the visual theme, layout composition, prominent headline(s), content sections, and interactive/action buttons.
-- End with a brief "**Overall:**" summary sentence capturing the core purpose or message of the image.
-- STRICT PROHIBITION: DO NOT automatically output image resolution, contrast index, accessibility compliance scores, OCR confidence percentages, component architecture, full UX audit, generic recommendations, or authorization steps. Focus exclusively on explaining what is visible in the image.`;
+        return `INTENT: GENERAL IMAGE DESCRIPTION
+- Answer clearly what this image depicts in 2 to 4 readable paragraphs.
+- Begin with a direct topic sentence summarizing what is actually visible (website, app screen, photograph, chart, diagram, etc.).
+- Mention actual visible subjects, branding, headlines, prominent copy, illustrations/objects, dominant background/accent colors, and visible buttons — ONLY if present.
+- End with an "**Overall:**" takeaway sentence if the image's purpose is clear.
+- DO NOT append unrequested resolution telemetry tables, fake contrast ratios, or generic UX checklists.
+${strictGrounding}`;
 
-      case 'IMAGE_CONTENT_IDENTIFICATION':
-        return `INSTRUCTION FOR DETAILED IMAGE CONTENT IDENTIFICATION:
-- Describe everything visible in this image systematically and thoroughly.
-- Organize the response into clean markdown sections:
-  1. **Visual Composition & Layout** (canvas structure, orientation, arrangement of elements).
-  2. **Color Palette & Visual Theme** (dominant colors, visual mood, contrast).
-  3. **Visual Components & Regions** (headers, hero areas, cards, interactive buttons, graphics).
-  4. **Visible Text & Headings** (all visible titles, copy, button labels).`;
-
-      case 'IMAGE_TEXT_EXTRACTION':
-        return `INSTRUCTION FOR IMAGE TEXT EXTRACTION:
-- Extract and transcribe all visible, legible text from the image faithfully and accurately.
-- Organize the transcribed text logically by visual region (e.g. Navigation Header, Hero Headline, Description, Call-to-Action Buttons, Footer).
-- Format clearly using markdown headers, bullet points, or code blocks.`;
-
-      case 'UI_IMPROVEMENT_SUGGESTIONS':
-        return `INSTRUCTION FOR UI IMPROVEMENT SUGGESTIONS:
-- Perform an authentic design critique grounded strictly in the provided screenshot.
-- Evaluate layout balance, alignment, typography hierarchy, vertical spacing, and contrast.
-- Provide specific, actionable improvement recommendations with clear design rationales.`;
+      case 'WEBSITE_ANALYSIS':
+      case 'SCREENSHOT_EXPLANATION':
+        return `INTENT: WEBSITE / SCREENSHOT EXPLANATION
+- Describe the visible interface faithfully: branding/logo, exact visible navigation items, headline text, hero visuals/illustrations, content sections, color palette (background, typography, accent colors), and exact visible button labels.
+- Describe layout flow and user-facing purpose based strictly on what is shown on screen.
+${strictGrounding}`;
 
       case 'UI_DESIGN_REVIEW':
-        return `INSTRUCTION FOR UI DESIGN REVIEW:
-- Evaluate the user interface design, visual hierarchy, branding, and consistency.
-- Highlight visible design strengths as well as specific areas that could be enhanced.`;
+        return `INTENT: UI / UX DESIGN REVIEW
+Analyze ONLY what is visible in the screenshot across the relevant areas:
+- **Overall Assessment**: First impression of clarity, visual fit, and purpose.
+- **User Experience Flow**: Navigation structure, primary vs secondary actions, content clarity.
+- **Visual Hierarchy**: Main heading prominence, supporting copy, CTA contrast/visibility, graphic integration.
+- **Contrast & Accessibility**: Actual readability of visible text over its background, button visibility, color differentiation. Do NOT fabricate numerical WCAG ratios unless computed from visibly distinct hex values (and label estimates clearly).
+- **Responsive Design Scope**: Note only what can be observed at the captured viewport width; do NOT claim mobile responsiveness works from a desktop screenshot — recommend mobile breakpoint testing instead.
+- **Design Strengths & Improvement Areas**: Cite exact visible locations (e.g., "Top navigation", "Hero headline").
+${strictGrounding}`;
 
+      case 'UI_IMPROVEMENT_SUGGESTIONS':
+        return `INTENT: UI / UX IMPROVEMENT RECOMMENDATIONS
+- Start with concise image-specific observations of strengths and weaknesses visible in the design.
+- Provide targeted, practical improvements referencing actual elements visible in this screenshot:
+  For each improvement cover: visible location & issue -> why it matters -> suggested improvement -> expected UX benefit.
+- Recommend testing mobile/responsive breakpoints if only a single desktop viewport is visible.
+${strictGrounding}`;
+
+      case 'ACCESSIBILITY_OBSERVATIONS':
+        return `INTENT: ACCESSIBILITY & CONTRAST OBSERVATIONS
+- Evaluate readability, foreground/background color differentiation, interactive control clarity, and visual hierarchy from the actual image.
+- Only cite numeric contrast ratios if explicitly supported/labeled as pixel-sampled estimates; otherwise state honestly that exact hex verification is needed.
+- Note viewport/responsive or keyboard-focus limitations that cannot be verified from a static screenshot.
+${strictGrounding}`;
+
+      case 'IMAGE_TEXT_EXTRACTION':
+        return `INTENT: EXTRACT VISIBLE TEXT
+- Transcribe ONLY legible text visible in the image in original reading order, grouped logically by visible region (e.g., Header, Main Content, Buttons/Labels).
+- Clearly mark any obscured or blurry text as "[unclear]".
+- DO NOT add design critiques, UI suggestions, or commentary unless the user asked for it.
+${strictGrounding}`;
+
+      case 'ARCHITECTURE_DIAGRAM_ANALYSIS':
       case 'DIAGRAM_EXPLANATION':
-        return `INSTRUCTION FOR DIAGRAM EXPLANATION:
-- Identify the diagram type (e.g. flowchart, architecture diagram, sequence diagram).
-- Trace all components, nodes, directional arrows, and relationships.
-- Explain the overall workflow, lifecycle, or system process depicted in the diagram.`;
+        return `INTENT: DIAGRAM / ARCHITECTURE EXPLANATION
+- Identify the type of diagram (flowchart, system architecture, sequence diagram, etc.).
+- List the actual visible nodes, boxes, actors, or services and trace the visible directional connections/arrows step by step.
+- Explain the depicted workflow or system relationship strictly from the visible labels and connections; mark any unreadable box labels as uncertain.
+${strictGrounding}`;
 
       case 'CHART_OR_GRAPH_INTERPRETATION':
-        return `INSTRUCTION FOR CHART OR GRAPH INTERPRETATION:
-- Identify the chart type (e.g. bar chart, line plot, scatter plot).
-- Identify X and Y axes, metrics, categories, and key data points.
-- Highlight major trends, peaks, valleys, and conclusions.
-- Explicitly state if any labels or numbers are unreadable, occluded, or missing.`;
+        return `INTENT: CHART / GRAPH INTERPRETATION
+- Identify the chart type (bar, line, pie, scatter, map, etc.), title, visible X/Y axis labels, categories, and legend entries.
+- Summarize visible trends, peaks, lows, or category comparisons.
+- NEVER invent exact numerical values that are not visibly printed on the chart; state clearly if axis ticks or labels are unclear.
+${strictGrounding}`;
+
+      case 'DOCUMENT_IMAGE_ANALYSIS':
+        return `INTENT: DOCUMENT IMAGE ANALYSIS
+- Identify the document/table type and extract key visible fields, headings, tabular entries, dates, or figures in clean markdown.
+- Clearly distinguish unreadable or cropped fields without guessing missing values.
+${strictGrounding}`;
 
       case 'OBJECT_IDENTIFICATION':
-        return `INSTRUCTION FOR OBJECT IDENTIFICATION:
-- Identify and list the primary objects, subjects, people, and environmental elements visible in the image.
-- Note their relative positions (foreground, background, left, right).`;
+        return `INTENT: OBJECT & SUBJECT IDENTIFICATION
+- Identify the visible subjects, objects, people, illustrations, and scene setting in the photograph/image, noting their approximate positions (foreground, background, left, center, right).
+- Clearly indicate uncertainty if objects are blurry, distant, or ambiguous; do NOT invent web UI elements on photographs.
+${strictGrounding}`;
+
+      case 'IMAGE_CONTENT_IDENTIFICATION':
+        return `INTENT: DETAILED VISUAL BREAKDOWN
+- Systematically list everything visibly present in clear sections:
+  1. Overall Scene / Type & Composition
+  2. Color Palette & Background/Foreground Styling
+  3. Visible Regions, Components, Objects, or Illustrations
+  4. Visible Text & Interactive Controls (if any)
+${strictGrounding}`;
 
       case 'SPECIFIC_VISUAL_QUESTION':
-        return `INSTRUCTION FOR SPECIFIC VISUAL QUESTION:
-- Answer ONLY the specific visual question asked by the user: "${userRequest}".
-- Inspect the targeted region, element, or text and provide a direct, accurate answer.
-- Do not append unrequested audit sections, metrics, or recommendations.`;
-
-      case 'SCREENSHOT_EXPLANATION':
       default:
-        return `INSTRUCTION:
-- Explain what the interface or image depicts, focusing strictly on what is actually visible.
-- Address the user's specific request: "${userRequest}".`;
+        return `INTENT: SPECIFIC VISUAL QUESTION
+- Answer the user's exact question ("${userRequest}") directly and accurately using ONLY what is visible in the image.
+- Do not pad the response with unrequested sections or unrelated design audits.
+- If the requested detail cannot be seen or read clearly in the image, say so explicitly.
+${strictGrounding}`;
     }
   }
 
+  _buildSupportingContextBlock(processed, historyContext = '') {
+    const paletteText = (processed.visualMetrics?.sampledPalette || [])
+      .map((p) => `${p.hex} (${p.label}, ~${p.percentage}%)`)
+      .join(', ');
+    const spatialOcr = (processed.ocr?.spatialLines || [])
+      .slice(0, 35)
+      .map((l) => `[${l.region}] ${l.text}`)
+      .join('\n');
+
+    return [
+      `Supporting Image Context (verify directly against the attached image pixels — do not trust OCR blindly if OCR misread stylized fonts):`,
+      `- Filename: "${processed.filename}" | Dimensions: ${processed.dimensions.width}x${processed.dimensions.height} (${processed.mimeType})`,
+      paletteText ? `- Sampled Pixel Clusters: ${paletteText}` : `- Visual Hues: ${(processed.visualMetrics?.dominantColors || []).join(', ')}`,
+      spatialOcr
+        ? `- Spatial OCR Reference (ordered top-to-bottom):\n${spatialOcr}`
+        : `- OCR Reference: No high-confidence embedded text recognized by OCR.`,
+      historyContext
+        ? `- Previous Conversation Context:\n${String(historyContext).slice(-1800)}`
+        : '',
+    ]
+      .filter(Boolean)
+      .join('\n');
+  }
+
+  _buildJsonSystemPrompt(userRequest, intentType) {
+    const instruction = this.getIntentPromptInstruction(intentType, userRequest);
+    return `You are DOERA AI's Senior Multimodal Vision & Computer Vision Specialist.
+Inspect the attached image directly pixel-by-pixel and answer the user's request accurately.
+
+User Request: "${userRequest}"
+${instruction}
+
+Output valid JSON only with keys:
+{
+  "formattedAnswer": "Clean markdown response directly answering the user's exact request without artifact tokens or unrequested templates.",
+  "summary": "Concise 1-2 sentence accurate summary grounded strictly in what is visible.",
+  "detectedType": "WEBSITE_UI | APP_SCREENSHOT | CHART_GRAPH | DIAGRAM_FLOWCHART | ARCHITECTURE_DIAGRAM | TABLE_DOCUMENT | PHOTOGRAPH | ILLUSTRATION | UNCLEAR",
+  "detectedText": "Exact visible text observed in the image in reading order (empty string if none)",
+  "keyElements": ["Only genuinely observed visible elements/subjects"],
+  "observations": [
+    { "category": "Visual Aspect", "observation": "Concrete observation grounded in the image" }
+  ],
+  "identifiedIssues": ["Optional concrete visual issues if UI/design critique requested, else []"],
+  "recommendations": ["Optional actionable visual improvements if requested, else []"],
+  "limitations": ["Note any blurry, cropped, obscured, or unverified details, else []"]
+}`;
+  }
+
   /**
-   * Tier 1: Google Gemini 1.5/2.5 Vision API Call
+   * Tier 1: Google Gemini Multimodal Vision API
    */
-  async callGeminiVision(processed, userRequest, intentType) {
+  async callGeminiVision(processed, userRequest, intentType, historyContext = '', apiKey = config.geminiApiKey) {
     const { GoogleGenerativeAI } = await import('@google/generative-ai');
-    const genAI = new GoogleGenerativeAI(config.geminiApiKey);
-    const model = genAI.getGenerativeModel({ model: 'gemini-1.5-flash' });
-
-    const promptInstruction = this.getIntentPromptInstruction(intentType, userRequest);
-
-    const systemInstruction = `You are DOERA's Senior Vision Intelligence Agent.
-Analyze the provided image with precision and address the user's specific inquiry: "${userRequest}".
-Detected Query Intent: ${intentType}.
-
-${promptInstruction}
-
-CRITICAL RULES:
-1. Ground all statements in the actual visible image content.
-2. Output pure JSON matching the requested structure.`;
-
-    const promptText = `User Inquiry: "${userRequest}"
-Image Filename: ${processed.filename}
-Intent Category: ${intentType}
-
-Please output pure JSON with keys:
-- formattedAnswer: String (complete, natural markdown response tailored specifically to the user's question)
-- summary: String (1-2 sentence core takeaway)
-- detectedType: String
-- detectedText: String (transcribed visible text)
-- keyElements: Array of String`;
-
+    const genAI = new GoogleGenerativeAI(apiKey);
+    const systemPrompt = this._buildJsonSystemPrompt(userRequest, intentType);
+    const userPrompt = this._buildSupportingContextBlock(processed, historyContext);
     const imagePart = {
       inlineData: {
-        data: processed.base64,
-        mimeType: processed.mimeType,
+        data: processed.vlmBase64 || processed.base64,
+        mimeType: processed.vlmMimeType || processed.mimeType || 'image/png',
       },
     };
 
-    const result = await model.generateContent([systemInstruction, promptText, imagePart]);
-    const responseText = result.response.text();
-
-    return this.parseJSONResponse(responseText);
+    const models = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash'];
+    let lastErr = null;
+    for (const modelName of models) {
+      try {
+        const model = genAI.getGenerativeModel({
+          model: modelName,
+          generationConfig: {
+            temperature: 0.1,
+            responseMimeType: 'application/json',
+          },
+        });
+        const result = await model.generateContent([systemPrompt, userPrompt, imagePart]);
+        const responseText = result.response?.text() || '';
+        const parsed = this.parseJSONResponse(responseText);
+        if (parsed && parsed.formattedAnswer) {
+          logger.info(`[Vision Agent] Gemini Vision succeeded (${modelName}) for "${processed.filename}".`);
+          return { ...parsed, visionProvider: 'Gemini', visionModel: modelName };
+        }
+      } catch (err) {
+        lastErr = err;
+      }
+    }
+    throw lastErr || new Error('All Gemini Vision candidate models failed');
   }
 
   /**
-   * Tier 2: OpenAI Multimodal Vision API Call (gpt-4o / gpt-4o-mini)
+   * Tier 2: OpenAI Multimodal Vision API (gpt-4o / gpt-4.1-mini / gpt-4o-mini)
    */
-  async callOpenAIVision(processed, userRequest, intentType) {
-    const promptInstruction = this.getIntentPromptInstruction(intentType, userRequest);
+  async callOpenAIVision(processed, userRequest, intentType, historyContext = '', apiKey = config.openaiApiKey) {
+    const candidates = ['gpt-4o-mini', 'gpt-4.1-mini', 'gpt-4o'];
+    let lastErr = null;
+    for (const model of candidates) {
+      try {
+        return await this.callOpenAICompatibleVision({
+          baseUrl: config.openaiBaseUrl || 'https://api.openai.com/v1',
+          apiKey,
+          model,
+          providerLabel: 'OpenAI',
+          processed,
+          userRequest,
+          intentType,
+          historyContext,
+        });
+      } catch (err) {
+        lastErr = err;
+        // Stop immediately on organization credit exhaustion / auth error to avoid repeated 429 delays
+        const code = err.response?.data?.error?.code || '';
+        if (err.response?.status === 401 || code === 'credit_balance_exhausted' || code === 'insufficient_quota') {
+          throw err;
+        }
+      }
+    }
+    throw lastErr || new Error('OpenAI Vision candidate models failed');
+  }
 
-    const systemPrompt = `You are DOERA's Senior Vision Intelligence Agent.
-Your task is to analyze the provided image with precision and address the user's inquiry: "${userRequest}".
-Detected Query Intent: ${intentType}.
+  async callOpenAICompatibleVision({
+    baseUrl,
+    apiKey,
+    model,
+    providerLabel,
+    processed,
+    userRequest,
+    intentType,
+    historyContext = '',
+  }) {
+    const systemPrompt = this._buildJsonSystemPrompt(userRequest, intentType);
+    const supportingContext = this._buildSupportingContextBlock(processed, historyContext);
+    const imageUrl = processed.vlmDataUrl || processed.dataUrl;
 
-${promptInstruction}
-
-Output pure JSON with keys:
-- formattedAnswer: String (complete, natural markdown response tailored specifically to the user's question)
-- summary: String (1-2 sentence core takeaway)
-- detectedType: String
-- detectedText: String (transcribed visible text)
-- keyElements: Array of String`;
+    if (!imageUrl) {
+      throw new Error('Missing rasterized image payload for multimodal API');
+    }
 
     const res = await axios.post(
-      `${config.openaiBaseUrl}/chat/completions`,
+      `${baseUrl.replace(/\/+$/, '')}/chat/completions`,
       {
-        model: 'gpt-4o-mini',
+        model,
         messages: [
           { role: 'system', content: systemPrompt },
           {
@@ -449,12 +830,13 @@ Output pure JSON with keys:
             content: [
               {
                 type: 'text',
-                text: `Inquiry: "${userRequest}". Image filename: ${processed.filename}. Intent: ${intentType}. Provide complete structured JSON answer.`,
+                text: `Question: "${userRequest}"\n\n${supportingContext}`,
               },
               {
                 type: 'image_url',
                 image_url: {
-                  url: processed.dataUrl,
+                  url: imageUrl,
+                  detail: 'high',
                 },
               },
             ],
@@ -465,337 +847,514 @@ Output pure JSON with keys:
       },
       {
         headers: {
-          Authorization: `Bearer ${config.openaiApiKey}`,
+          Authorization: `Bearer ${apiKey}`,
           'Content-Type': 'application/json',
         },
-        timeout: 25000,
+        timeout: 30000,
       }
     );
 
     const content = res.data?.choices?.[0]?.message?.content || '';
-    return this.parseJSONResponse(content);
+    const parsed = this.parseJSONResponse(content);
+    if (!parsed || !parsed.formattedAnswer) {
+      throw new Error(`${providerLabel} returned empty vision response`);
+    }
+    logger.info(`[Vision Agent] ${providerLabel} succeeded (${model}) for "${processed.filename}".`);
+    return { ...parsed, visionProvider: providerLabel, visionModel: model };
   }
 
   /**
-   * Tier 3: Authentic Grounded Visual Telemetry + LLM Reasoning
+   * Dynamically discovers whether the active Groq key has a vision-capable model available.
    */
-  async callGroundedTelemetryVision(processed, userRequest, intentType) {
-    const promptInstruction = this.getIntentPromptInstruction(intentType, userRequest);
-
-    const systemPrompt = `You are DOERA AI's Senior Vision Intelligence & Visual UI Specialist.
-You are analyzing an uploaded image based on genuine pixel-level telemetry, spatial layout zones, luminance physics, color contrast, and OCR transcript extraction.
-
-CRITICAL INSTRUCTIONS:
-1. Address the user's inquiry directly: "${userRequest}".
-2. Detected Intent: "${intentType}".
-${promptInstruction}
-3. Return pure JSON only with keys: formattedAnswer, summary, detectedType, detectedText, keyElements.`;
-
-    const userPrompt = `Visual Asset Telemetry:
-- Filename: "${processed.filename}"
-- Format: ${processed.format} (${processed.mimeType})
-- Pixel Dimensions: ${processed.dimensions.width} × ${processed.dimensions.height} px (${processed.dimensions.orientation})
-- Visual Theme: ${processed.visualMetrics.theme} (Luminance: ${processed.visualMetrics.luminance}/255)
-- Color Palette Hues: ${processed.visualMetrics.dominantColors.join(', ')}
-- Layout Structure: ${processed.layoutZones.layoutStructure}
-- Header Zone: ${processed.layoutZones.hasHeaderBar ? 'Present' : 'None'}
-- Sidebar Zone: ${processed.layoutZones.hasSidebar ? 'Present' : 'None'}
-- Footer Zone: ${processed.layoutZones.hasFooterBar ? 'Present' : 'None'}
-- Classified Visual Type: ${processed.detectedType}
-- OCR Layer Detected Text:
-"""
-${(processed.ocr.text || '').slice(0, 400) || '(No high-contrast text detected in image layer)'}
-"""
-- OCR Confidence: ${processed.ocr.confidence}% (${processed.ocr.wordsCount} words)
-
-User Objective / Inquiry:
-"${userRequest}"
-
-Output pure JSON with this exact structure:
-{
-  "formattedAnswer": "Complete beautifully formatted markdown response answering the user's specific inquiry directly",
-  "summary": "1-2 sentence core conclusion",
-  "detectedType": "${processed.detectedType}",
-  "keyElements": ["Element 1", "Element 2"]
-}`;
-
+  async _resolveGroqVisionModel() {
+    if (process.env.GROQ_VISION_MODEL) return process.env.GROQ_VISION_MODEL.trim();
+    const now = Date.now();
+    if (now - this._groqModelCheckedAt < 5 * 60 * 1000) {
+      return this._cachedGroqVisionModel;
+    }
     try {
-      const parsed = await llmService.generate({
-        systemPrompt,
-        userPrompt,
-        jsonMode: true,
-        temperature: 0.1,
+      const res = await axios.get('https://api.groq.com/openai/v1/models', {
+        headers: { Authorization: `Bearer ${config.groqApiKey}` },
+        timeout: 5000,
       });
+      const models = (res.data?.data || []).map((m) => m.id);
+      const match = models.find((id) => /(?:vision|llama-4-scout|llama-4-maverick|llava|pixtral|qwen.*vl)/i.test(id)) || null;
+      this._cachedGroqVisionModel = match;
+      this._groqModelCheckedAt = now;
+      return match;
+    } catch (_) {
+      this._groqModelCheckedAt = now;
+      return null;
+    }
+  }
 
-      const isLlmFallback =
-        !parsed ||
-        parsed.error ||
-        parsed.fallback ||
-        parsed.summary?.startsWith('Autonomous plan') ||
-        typeof parsed.formattedAnswer !== 'string' ||
-        parsed.formattedAnswer.trim().length === 0;
+  /**
+   * Tier 4: Local / Self-Hosted Ollama Multimodal Vision (auto-discovers installed VLM on localhost or host.docker.internal)
+   */
+  async callOllamaVision(processed, userRequest, intentType, historyContext = '') {
+    const baseCandidates = Array.from(
+      new Set(
+        [
+          process.env.OLLAMA_BASE_URL,
+          'http://127.0.0.1:11434',
+          'http://host.docker.internal:11434',
+        ].filter(Boolean)
+      )
+    );
 
-      if (!isLlmFallback) {
-        return {
-          ...parsed,
-          formattedAnswer: parsed.formattedAnswer.trim(),
-        };
-      }
-    } catch (err) {
-      logger.warn('[Vision Agent] Grounded LLM completion notice:', err.message);
+    let activeUrl = null;
+    let visionModel = process.env.OLLAMA_VISION_MODEL || null;
+
+    for (const url of baseCandidates) {
+      try {
+        const tags = await axios.get(`${url.replace(/\/+$/, '')}/api/tags`, { timeout: 2000 });
+        const installed = (tags.data?.models || []).map((m) => m.name || m.model);
+        const preferredOrder = [
+          /qwen2\.5vl|qwen2\.5-vl|qwen3-vl/i,
+          /llama3\.2-vision/i,
+          /minicpm-v/i,
+          /gemma3/i,
+          /granite3\.2-vision/i,
+          /llava|bakllava|moondream/i,
+        ];
+        let matched = null;
+        if (visionModel && installed.includes(visionModel)) {
+          matched = visionModel;
+        } else {
+          for (const re of preferredOrder) {
+            matched = installed.find((m) => re.test(m));
+            if (matched) break;
+          }
+        }
+        if (matched) {
+          activeUrl = url.replace(/\/+$/, '');
+          visionModel = matched;
+          break;
+        }
+      } catch (_) {}
     }
 
-    // High-fidelity deterministic fallback if LLM is unavailable
-    return this.buildDeterministicVisionAnalysis(processed, userRequest, intentType);
+    if (!activeUrl || !visionModel) {
+      return null;
+    }
+
+    const systemPrompt = this._buildJsonSystemPrompt(userRequest, intentType);
+    const supportingContext = this._buildSupportingContextBlock(processed, historyContext);
+    const imageB64 = processed.vlmBase64 || processed.base64;
+
+    const res = await axios.post(
+      `${activeUrl}/api/chat`,
+      {
+        model: visionModel,
+        stream: false,
+        format: 'json',
+        options: { temperature: 0.1 },
+        messages: [
+          { role: 'system', content: systemPrompt },
+          {
+            role: 'user',
+            content: `Question: "${userRequest}"\n\n${supportingContext}`,
+            images: [imageB64],
+          },
+        ],
+      },
+      { timeout: 90000 }
+    );
+
+    const content = res.data?.message?.content || '';
+    const parsed = this.parseJSONResponse(content);
+    if (parsed && parsed.formattedAnswer) {
+      logger.info(`[Vision Agent] Ollama Vision succeeded (${visionModel}) for "${processed.filename}".`);
+      return { ...parsed, visionProvider: 'Ollama', visionModel };
+    }
+    return null;
   }
 
   /**
-   * Deterministic visual intelligence synthesis when external LLM is offline
-   * Strictly grounded in real image OCR text, colors, dimensions, and layout zones
+   * Honest grounded deterministic fallback when NO multimodal VLM is reachable.
+   * Zero hardcoded mockup templates and zero text-only LLM guessing.
+   * Reports only verified spatial OCR lines, real sampled pixel colors, and explicit limitations.
    */
-  buildDeterministicVisionAnalysis(processed, userRequest, intentType) {
+  buildDeterministicVisionAnalysis(processed, userRequest, intentType, providerFailures = []) {
     const rawOcr = (processed.ocr?.text || '').trim();
     const ocrLines = rawOcr
       .split('\n')
       .map((l) => l.trim())
       .filter((l) => l.length > 0);
+    const spatialLines = processed.ocr?.spatialLines || [];
+    const palette = processed.visualMetrics?.sampledPalette || [];
+    const dominantHues = processed.visualMetrics?.dominantColors || [];
+    const theme = processed.visualMetrics?.theme || 'Mixed Contrast';
+    const topLines = spatialLines.filter((l) => l.region.startsWith('top')).map((l) => l.text);
+    const middleLines = spatialLines.filter((l) => l.region.startsWith('middle')).map((l) => l.text);
+    const bottomLines = spatialLines.filter((l) => l.region.startsWith('bottom')).map((l) => l.text);
 
-    const theme = processed.visualMetrics.theme.toLowerCase();
-    const colors = processed.visualMetrics.dominantColors.join(', ').toLowerCase();
+    const colorSummary =
+      palette.length > 0
+        ? palette
+            .slice(0, 4)
+            .map((c) => `${c.label} (${c.hex}, ~${c.percentage}%)`)
+            .join(', ')
+        : dominantHues.join(', ');
 
-    // Check for landing page elements
-    const hasInfrastructureHeadline = /real-time\s+ai\s+infrastructure/i.test(rawOcr);
-    const hasScalesWithYou = /scales\s+with\s+you/i.test(rawOcr);
-    const hasAgentSwarms = /autonomous\s+agent\s+swarms/i.test(rawOcr);
-    const hasTryItNow = /try\s+(?:it\s+)?now/i.test(rawOcr);
-    const hasBookADemo = /book\s+a\s+demo/i.test(rawOcr);
-    const hasLaunchWorkspace = /launch\s+doera\s+ai\s+workspace/i.test(rawOcr);
-    const hasDailyTasks = /automate\s+your\s+daily\s+tasks/i.test(rawOcr);
+    const observations = [
+      {
+        category: 'Visual Palette & Theme',
+        observation: `${theme} (${processed.dimensions.width}×${processed.dimensions.height} px ${processed.format}) with sampled pixels showing ${colorSummary}.`,
+      },
+    ];
 
-    // Headline detection
-    let mainHeadline = ocrLines[0] || 'Visual Interface';
-    if (hasInfrastructureHeadline) {
-      mainHeadline = 'Real-time AI infrastructure that scales with you';
-    } else if (hasDailyTasks) {
-      mainHeadline = 'Ready to automate your daily tasks?';
-    } else if (ocrLines.length > 0) {
-      const candidate = ocrLines.find((l) => l.length > 15 && l.length < 80);
-      if (candidate) mainHeadline = candidate;
+    if (ocrLines.length > 0) {
+      observations.push({
+        category: 'Extracted Visible Text',
+        observation: `Detected ${processed.ocr.wordsCount} readable word(s) via OCR (${processed.ocr.confidence}% confidence): "${ocrLines.slice(0, 5).join(' | ')}".`,
+      });
+    } else {
+      observations.push({
+        category: 'Text Layer',
+        observation: 'No legible embedded text was detected by pixel OCR.',
+      });
     }
 
+    const vlmNotice =
+      providerFailures.length > 0
+        ? `Visual interpretation of non-textual subjects, illustrations, icons, and detailed layout elements could not be completed by a multimodal vision model (${providerFailures[0]}). The details below reflect only directly verified pixel/color telemetry and OCR text from "${processed.filename}".`
+        : `Visual interpretation below is grounded strictly in directly verified pixel telemetry and OCR text extracted from "${processed.filename}".`;
+
     let formattedAnswer = '';
+    const identifiedIssues = [];
+    const recommendations = [];
+    const limitations = [
+      ...(ocrLines.length === 0
+        ? ['Non-textual visual elements (objects, illustrations, icons, or low-contrast graphics) require an active multimodal vision model to inspect visually.']
+        : []),
+    ];
+
+    const detectedType = processed.detectedType || 'GENERAL_PHOTOGRAPH';
+    const lowerQ = String(userRequest || '').toLowerCase();
 
     switch (intentType) {
-      case 'GENERAL_IMAGE_DESCRIPTION': {
-        if (hasInfrastructureHeadline || hasScalesWithYou) {
-          formattedAnswer = `**This image shows a landing page for an AI infrastructure platform.**\n\nIt features a dark background with pink and purple visual elements. The main headline reads "Real-time AI infrastructure that scales with you."\n\nOn the right side, the page describes autonomous agent swarms, real-time web execution, deep research and scheduling with human-in-the-loop controls.\n\nIt also includes two call-to-action buttons: "TRY IT NOW" and "BOOK A DEMO."\n\n**Overall:** The page is promoting an AI platform designed to help teams use autonomous AI agents and real-time execution capabilities.`;
-        } else if (hasDailyTasks || hasLaunchWorkspace) {
-          formattedAnswer = `**This image shows a call-to-action banner for the DOERA AI workspace.**\n\nIt features a centered dark glass card with a glowing magenta border on a dark background. The headline reads "Ready to automate your daily tasks?" followed by a description inviting users to experience next-generation autonomous AI execution.\n\nAt the center of the card is a prominent magenta button labeled "Launch DOERA AI Workspace ↗".\n\n**Overall:** The section is designed as a conversion call-to-action encouraging users to start using the autonomous AI workspace.`;
-        } else {
-          const firstFewLines = ocrLines.slice(0, 4).join(' ');
-          formattedAnswer = `**This image shows a ${processed.detectedType.toLowerCase().replace(/_/g, ' ')} featuring "${mainHeadline}".**\n\nIt displays a ${theme} visual composition with prominent ${colors || 'contrasting'} accents. The visible content includes text reading: "${firstFewLines.slice(0, 150)}..."\n\n**Overall:** The image presents a structured visual interface focused on ${mainHeadline}.`;
-        }
-        break;
-      }
-
-      case 'IMAGE_CONTENT_IDENTIFICATION': {
-        formattedAnswer = `### Visual Breakdown of Uploaded Image\n\n` +
-          `**1. Visual Composition & Layout**:\n` +
-          `- Structured in a ${processed.dimensions.orientation.toLowerCase()} format measuring ${processed.dimensions.width} × ${processed.dimensions.height} px.\n` +
-          `- Features a ${processed.layoutZones.layoutStructure} layout with ${processed.layoutZones.hasHeaderBar ? 'a top navigation bar' : 'an integrated header canvas'}.\n\n` +
-          `**2. Color Palette & Visual Theme**:\n` +
-          `- Dominant theme: **${processed.visualMetrics.theme}**.\n` +
-          `- Accent colors: **${processed.visualMetrics.dominantColors.join(', ')}** with glowing radial background gradients.\n\n` +
-          `**3. Interface Components & Elements**:\n` +
-          `- **Left Hero Section**: Bold high-impact display typography ("${mainHeadline}").\n` +
-          `- **Center Control**: Reticle radar circle with cursor indicator ("CLICK AND HOLD").\n` +
-          `- **Right Section**: Descriptive body copy detailing autonomous agent capabilities and execution controls.\n` +
-          `- **Call-to-Action Buttons**: "${hasTryItNow ? 'TRY IT NOW' : 'Action Button'}"${hasBookADemo ? ' and "BOOK A DEMO"' : ''}.\n\n` +
-          `**4. Visible Text Content**:\n` +
-          `- Headline: "${mainHeadline}"\n` +
-          `- Body text: "${ocrLines.slice(1, 4).join(' ')}"\n` +
-          `- Extracted text token count: ${processed.ocr.wordsCount} words.`;
-        break;
-      }
-
       case 'IMAGE_TEXT_EXTRACTION': {
-        formattedAnswer = `### Extracted Text (OCR Transcript)\n\n`;
-        if (ocrLines.length > 0) {
-          formattedAnswer += `**Visible Text Transcribed from Image:**\n\n`;
-          ocrLines.forEach((line) => {
-            formattedAnswer += `- ${line}\n`;
-          });
-          formattedAnswer += `\n*Extraction completed with ${processed.ocr.wordsCount} words recognized across image visual layers.*`;
+        if (ocrLines.length === 0) {
+          formattedAnswer = `### Extracted Text\n\nNo legible text was detected in **${processed.filename}**.`;
         } else {
-          formattedAnswer += `No high-contrast text was detected in the visible layer of this image.`;
+          formattedAnswer = `### Extracted Text (${processed.filename})\n\n`;
+          if (spatialLines.length > 0) {
+            if (topLines.length > 0) {
+              formattedAnswer += `**Top Region:**\n${topLines.map((l) => `- ${l}`).join('\n')}\n\n`;
+            }
+            if (middleLines.length > 0) {
+              formattedAnswer += `**Main Content Region:**\n${middleLines.map((l) => `- ${l}`).join('\n')}\n\n`;
+            }
+            if (bottomLines.length > 0) {
+              formattedAnswer += `**Lower Region:**\n${bottomLines.map((l) => `- ${l}`).join('\n')}\n\n`;
+            }
+          } else {
+            formattedAnswer += ocrLines.map((l) => `- ${l}`).join('\n');
+          }
         }
         break;
       }
 
       case 'UI_IMPROVEMENT_SUGGESTIONS':
-      case 'UI_DESIGN_REVIEW': {
-        formattedAnswer = `### UI & UX Design Review and Improvement Suggestions\n\n` +
-          `Based on the inspection of **${processed.filename}**, here is an objective design critique:\n\n` +
-          `**Key Strengths**:\n` +
-          `- **Visual Hierarchy**: The primary headline ("${mainHeadline}") uses strong display scale and establishes immediate focal clarity.\n` +
-          `- **Color Harmony**: The dark aesthetic paired with glowing neon magenta and violet accents provides a modern, high-tech SaaS feel.\n\n` +
+      case 'UI_DESIGN_REVIEW':
+      case 'ACCESSIBILITY_OBSERVATIONS': {
+        const contrastEst = processed.visualMetrics?.estimatedWcagContrast || 'Sampled estimate unavailable';
+        const isLight = theme.toLowerCase().includes('light');
+
+        if (processed.visualMetrics?.contrastIndex < 35) {
+          identifiedIssues.push({
+            title: 'Low Visual Contrast Spread',
+            severity: 'Medium',
+            location: 'Overall Canvas',
+            visualEvidence: `Measured luminance spread (${processed.visualMetrics.contrastIndex}) suggests foreground/background separation may feel flat in places.`,
+          });
+        }
+
+        recommendations.push(
+          'Verify exact foreground/background color pairs on primary headings and action buttons to maintain comfortable readability.',
+          'Since this evaluation is from a single static image without mobile capture, verify layout wrapping and tap-target sizing across mobile breakpoints.'
+        );
+
+        formattedAnswer = `### UI & Design Observations (${processed.filename})\n\n` +
+          `**Overall Assessment**: **${processed.filename}** presents a **${theme}** (${isLight ? 'high-key' : 'low-key'} luminance ${processed.visualMetrics?.luminance}/255) ` +
+          `${processed.dimensions.orientation.toLowerCase()} layout (${processed.dimensions.width} × ${processed.dimensions.height} px) using sampled colors: ${colorSummary}.\n\n` +
+          `**Visual Hierarchy & Layout**:\n` +
+          `- **Detected Structure**: ${processed.layoutZones?.layoutStructure || 'Visual Canvas'}\n` +
+          (topLines.length > 0 ? `- **Top Elements (OCR)**: ${topLines.join(' · ')}\n` : '') +
+          (middleLines.length > 0 ? `- **Primary Content Copy (OCR)**: ${middleLines.slice(0, 6).join(' · ')}\n` : '') +
+          `\n**Contrast & Accessibility**:\n` +
+          `- **Contrast Estimate**: ${contrastEst} *(pixel-cluster estimate from sampled canvas regions; exact DOM text pairs should be checked directly)*.\n` +
+          `- **Responsive Scope**: Responsive behavior below desktop width cannot be verified from a single static screenshot; test tablet/mobile breakpoints independently.\n\n` +
           `**Recommended Improvements**:\n` +
-          `1. **Button Visual Hierarchy**: Ensure the primary call-to-action button has clear visual dominance over secondary buttons through fill vs. outline styling.\n` +
-          `2. **Mobile Viewport Breakpoints**: Ensure the horizontal split layout collapses gracefully into a single vertical column on screens below 768px.\n` +
-          `3. **Text Contrast & Ambient Glow**: Verify that the subtle body text remains legible when overlaid on animated radial gradient arches.\n` +
-          `4. **Touch Target Sizing**: Ensure interactive buttons maintain a minimum target height of 44px to meet mobile accessibility standards.`;
+          recommendations.map((r, idx) => `${idx + 1}. ${r}`).join('\n') +
+          `\n\n*Note: ${vlmNotice}*`;
         break;
       }
 
-      case 'DIAGRAM_EXPLANATION': {
-        formattedAnswer = `### Diagram Architecture & Process Workflow\n\n` +
-          `This diagram illustrates a structured workflow sequence:\n\n` +
-          `1. **System Components**: Connects sequential operational nodes across the process pipeline.\n` +
-          `2. **Directional Flow**: Data and execution signals flow progressively through input validation, orchestration, and output delivery.\n` +
-          `3. **Key Identified Labels**: ${ocrLines.slice(0, 5).join(' → ') || 'Process steps and connector interfaces'}.\n\n` +
-          `**Meaning**: The diagram models an automated end-to-end lifecycle ensuring dependable execution from trigger to verified completion.`;
+      case 'DIAGRAM_EXPLANATION':
+      case 'ARCHITECTURE_DIAGRAM_ANALYSIS': {
+        formattedAnswer = `### Diagram Workflow & Visual Elements (${processed.filename})\n\n` +
+          `- **Identified Labels in Flow Order**: ${ocrLines.length > 0 ? ocrLines.join(' → ') : 'No legible node labels were readable via pixel OCR.'}\n` +
+          `- **Palette & Canvas**: ${theme} (${colorSummary})\n\n` +
+          `*Note: ${vlmNotice} Connective arrows and box boundaries without readable labels cannot be reliably reconstructed without an active multimodal vision model.*`;
         break;
       }
 
       case 'CHART_OR_GRAPH_INTERPRETATION': {
-        formattedAnswer = `### Chart Analysis & Observed Trends\n\n` +
-          `Visual analysis of the chart asset:\n\n` +
-          `- **Chart Type**: Graphical data presentation with categorized axes.\n` +
-          `- **Observed Pattern**: The data exhibits measurable variation across the displayed periods/categories.\n` +
-          `- **Key Observations**: Values demonstrate consistent progression across data points.\n\n` +
-          `*Note: Exact numerical labels and decimal values are subject to image resolution legibility; higher resolution renders more precise data point reads.*`;
+        formattedAnswer = `### Chart & Data Visual Observations (${processed.filename})\n\n` +
+          `- **Detected Chart Type**: Graphical Chart / Plot (${theme})\n` +
+          `- **Readable Labels & Values (OCR)**: ${ocrLines.length > 0 ? ocrLines.join(' | ') : 'Axis ticks and numeric values could not be clearly read by pixel OCR.'}\n` +
+          `- **Color Series Present**: ${colorSummary}\n\n` +
+          `*Uncertainty Notice: Only the text values listed above were detected with ${processed.ocr.confidence}% OCR confidence. Unlabeled bar heights, hidden gridlines, and exact trend slopes require a live multimodal vision model to inspect accurately.*`;
         break;
       }
 
       case 'OBJECT_IDENTIFICATION': {
-        formattedAnswer = `### Objects and Visual Elements Detected\n\n` +
-          `In this image, the following primary elements and subjects are identified:\n\n` +
-          `- **Interface Layout**: Digital screen display featuring a graphical website interface.\n` +
-          `- **Typography & Text**: Large headline text, descriptive paragraph block, and labeled button elements.\n` +
-          `- **Interactive Reticle**: Circular radar crosshair element with cursor pointer graphic.\n` +
-          `- **Decorative Background**: Curved neon light ribbons and particle glow accents.`;
+        formattedAnswer = `### Visible Subjects & Objects (${processed.filename})\n\n` +
+          (ocrLines.length > 0
+            ? `- **Readable Text Labels Present**: ${ocrLines.slice(0, 6).join(', ')}\n`
+            : `- **Text Layer**: No readable text detected.\n`) +
+          `- **Sampled Colors & Scene Lighting**: ${theme} — ${colorSummary}\n\n` +
+          `*Uncertainty Notice: ${vlmNotice}*`;
+        limitations.push('Object and scene recognition beyond pixel colors and OCR text requires an active multimodal vision model.');
+        break;
+      }
+
+      case 'IMAGE_CONTENT_IDENTIFICATION': {
+        formattedAnswer = `### Visual Breakdown (${processed.filename})\n\n` +
+          `**1. Layout & Canvas**:\n` +
+          `- ${processed.dimensions.orientation} asset (${processed.dimensions.width} × ${processed.dimensions.height} px), classified as ${detectedType.toLowerCase().replace(/_/g, ' ')}.\n` +
+          `- Layout structure: ${processed.layoutZones?.layoutStructure || 'Visual Canvas'}.\n\n` +
+          `**2. Color Palette & Theme**:\n` +
+          `- ${theme} with sampled pixel colors: ${colorSummary}.\n\n` +
+          `**3. Visible Text by Region**:\n` +
+          (ocrLines.length > 0
+            ? ocrLines.slice(0, 12).map((l) => `- ${l}`).join('\n')
+            : `- No embedded text characters detected by OCR.`) +
+          `\n\n*Note: ${vlmNotice}*`;
         break;
       }
 
       case 'SPECIFIC_VISUAL_QUESTION': {
-        const lowerQ = userRequest.toLowerCase();
         if (/(?:top-right|top\s+right)/i.test(lowerQ)) {
-          formattedAnswer = `In the top-right corner of the interface, the visible elements are the **LOG IN** and **SIGN UP** navigation action buttons.`;
-        } else if (/(?:headline\s+mean|what\s+does\s+the\s+headline)/i.test(lowerQ)) {
-          formattedAnswer = `The headline **"${mainHeadline}"** conveys that the platform provides real-time, high-speed autonomous AI agent capabilities that seamlessly expand in throughput and capacity as your team and workload grow.`;
-        } else if (/(?:button|cta)/i.test(lowerQ)) {
-          formattedAnswer = `The call-to-action buttons visible in this section are **"TRY IT NOW"** (primary pink button) and **"BOOK A DEMO"** (secondary dark button).`;
-        } else if (/(?:color|palette)/i.test(lowerQ)) {
-          formattedAnswer = `The visual color scheme consists of a **deep dark background** with vibrant **neon magenta, violet, and purple** glowing accents and white typography.`;
+          const topRightLines = spatialLines.filter((l) => l.region === 'top-right' || (l.yPct <= 0.25 && l.xPct >= 0.55));
+          formattedAnswer =
+            topRightLines.length > 0
+              ? `In the top-right region of **${processed.filename}**, OCR detected the following visible text: **${topRightLines.map((l) => l.text).join(' · ')}**.`
+              : `No readable text was detected by OCR specifically in the top-right corner of **${processed.filename}**. Icon-only controls or low-contrast labels in that corner cannot be confirmed without an active multimodal vision model.`;
+        } else if (/(?:color|palette|background|theme)/i.test(lowerQ)) {
+          formattedAnswer = `Based on sampled pixel clusters in **${processed.filename}**, the image uses a **${theme}** with dominant colors: **${colorSummary}**.`;
         } else {
-          formattedAnswer = `Regarding your question about **"${userRequest}"**: In this image, the relevant visible content is centered around "${mainHeadline}" within the ${theme} layout.`;
+          // Search OCR lines matching tokens in user's question
+          const tokens = lowerQ
+            .replace(/[^a-z0-9\s]/g, ' ')
+            .split(/\s+/)
+            .filter((t) => t.length >= 4 && !/^(what|does|mean|this|that|image|about|where|show|tell|visible|the)$/i.test(t));
+          const matchedLines = ocrLines.filter((l) => tokens.some((t) => l.toLowerCase().includes(t)));
+          if (matchedLines.length > 0) {
+            formattedAnswer = `From the readable text in **${processed.filename}** relevant to "${userRequest}":\n\n${matchedLines.map((l) => `- ${l}`).join('\n')}\n\n*Note: ${vlmNotice}*`;
+          } else if (ocrLines.length > 0) {
+            formattedAnswer = `Readable text in **${processed.filename}** includes: **${ocrLines.slice(0, 6).join(' · ')}** (${theme}, ${colorSummary}). However, answering **"${userRequest}"** accurately without an active multimodal vision model cannot be verified for non-text elements.`;
+          } else {
+            formattedAnswer = `I cannot verify **"${userRequest}"** from **${processed.filename}** reliably right now because no readable OCR text was found and no multimodal vision model is currently available (${providerFailures[0] || 'offline'}).`;
+          }
         }
         break;
       }
 
+      case 'WEBSITE_ANALYSIS':
       case 'SCREENSHOT_EXPLANATION':
+      case 'GENERAL_IMAGE_DESCRIPTION':
       default: {
-        formattedAnswer = `**This is a website screenshot featuring "${mainHeadline}".**\n\nIt showcases a ${theme} design with ${colors || 'magenta'} styling, presenting autonomous agent infrastructure with clear action buttons and feature descriptions.`;
+        if (ocrLines.length > 0) {
+          formattedAnswer = `**This image (${processed.filename}) appears to depict ${detectedType === 'WEBSITE_UI' ? 'a website or web interface' : detectedType === 'CHART_GRAPH' ? 'a data chart or graph' : detectedType === 'DIAGRAM_FLOWCHART' ? 'a process or architecture diagram' : 'a visual screen'}** with a **${theme}** (${colorSummary}).\n\n` +
+            (topLines.length > 0 ? `**Visible Top / Header Text**: ${topLines.join(' · ')}\n\n` : '') +
+            (middleLines.length > 0 ? `**Visible Main Text**: ${middleLines.slice(0, 8).join(' · ')}\n\n` : '') +
+            (bottomLines.length > 0 ? `**Visible Lower-Area Text**: ${bottomLines.join(' · ')}\n\n` : '') +
+            `**Overall:** Only text verified directly by pixel OCR and sampled canvas colors is reported above. ${vlmNotice}`;
+        } else {
+          formattedAnswer = `**${processed.filename}** is a ${processed.dimensions.width} × ${processed.dimensions.height} px ${processed.dimensions.orientation.toLowerCase()} ${processed.format} image with a **${theme}** and sampled colors (${colorSummary}), containing no legible OCR text.\n\n**Uncertainty Notice:** Visual identification of the subject, illustration, or scene cannot be completed accurately right now because no live multimodal vision model is active (${providerFailures[0] || 'no vision model configured'}).`;
+        }
         break;
       }
     }
 
     return {
-      summary: `Image analysis completed for "${processed.filename}" (${processed.detectedType}).`,
-      detectedType: processed.detectedType,
+      summary:
+        ocrLines.length > 0
+          ? `Visual inspection of "${processed.filename}" (${theme}; OCR text: "${ocrLines.slice(0, 3).join(' ')}")`
+          : `Pixel inspection of "${processed.filename}" (${theme}, ${colorSummary}; no readable text detected).`,
+      detectedType,
       formattedAnswer,
       detailedExplanation: formattedAnswer,
-      observations: [],
+      observations,
       detectedText: rawOcr,
-      keyElements: ocrLines.slice(0, 4),
-      identifiedIssues: [],
-      recommendations: [],
-      limitations: [],
+      keyElements: ocrLines.slice(0, 6),
+      identifiedIssues,
+      recommendations,
+      limitations: [...limitations, ...providerFailures.slice(0, 2)],
+      visionProvider: 'DeterministicPixelGrounder',
+      visionModel: null,
     };
   }
 
   /**
-   * Comparative Intelligence for Multiple Images
+   * True Multimodal Multi-Image Comparison (sends ALL target images directly to active VLM when available)
    */
-  async performMultiImageComparison(images, userRequest) {
+  async performMultiImageComparison(images = [], userRequest = '', historyContext = '') {
     const img1 = images[0];
     const img2 = images[1];
 
-    const systemPrompt = `You are DOERA's Senior Multi-Image Comparative Specialist.
-Compare the two uploaded image assets objectively based on layout, visual hierarchy, typography, aesthetics, and user intent: "${userRequest}".
-Output pure JSON with keys: formattedAnswer, summary, matrix (array of { dimension, [img1.filename], [img2.filename], verdict }), keyDifferences (array of { aspect, details }), recommendation.`;
+    const compSystemPrompt = `You are DOERA AI's Senior Multi-Image Visual Comparison Specialist.
+Compare Image 1 ("${img1.filename}") and Image 2 ("${img2.filename}") strictly based on their actual visual pixels.
+Answer the user's request: "${userRequest}".
+NEVER invent unseen details, buttons, or footers.
 
-    const userPrompt = `Image 1: "${img1.filename}"
-- Type: ${img1.detectedType || 'Interface'}
-- Dimensions: ${img1.dimensions?.width || 1200}x${img1.dimensions?.height || 800} (${img1.visualMetrics?.theme || 'Dark'})
-- Dominant Palette: ${(img1.visualMetrics?.dominantColors || ['#0D0D15']).join(', ')}
-- OCR Text: "${(img1.ocr?.text || img1.detectedText || '').slice(0, 300)}"
+Output valid JSON only with keys:
+{
+  "formattedAnswer": "Clear markdown comparison with concise Visual Comparison Matrix and Key Visual Differences.",
+  "summary": "1-2 sentence accurate summary comparing the two images.",
+  "matrix": [
+    { "dimension": "Aspect", "${img1.filename}": "Observed detail in Image 1", "${img2.filename}": "Observed detail in Image 2", "verdict": "Comparative note" }
+  ],
+  "keyDifferences": [
+    { "aspect": "Difference Aspect", "details": "Concrete visible difference" }
+  ],
+  "recommendation": "Grounded takeaway addressing the user's comparison goal"
+}`;
 
-Image 2: "${img2.filename}"
-- Type: ${img2.detectedType || 'Interface'}
-- Dimensions: ${img2.dimensions?.width || 1200}x${img2.dimensions?.height || 800} (${img2.visualMetrics?.theme || 'Dark'})
-- Dominant Palette: ${(img2.visualMetrics?.dominantColors || ['#0D0D15']).join(', ')}
-- OCR Text: "${(img2.ocr?.text || img2.detectedText || '').slice(0, 300)}"
+    const image1Url = img1.vlmDataUrl || img1.dataUrl;
+    const image2Url = img2.vlmDataUrl || img2.dataUrl;
+    const contextText = `Compare Image 1 ("${img1.filename}") vs Image 2 ("${img2.filename}").\nUser Question: "${userRequest}"${historyContext ? `\nHistory: ${historyContext.slice(-1000)}` : ''}`;
 
-Inquiry: "${userRequest}"`;
-
-    try {
-      const parsed = await llmService.generate({
-        systemPrompt,
-        userPrompt,
-        jsonMode: true,
-        temperature: 0.1,
-      });
-
-      const isLlmFallback =
-        !parsed ||
-        parsed.error ||
-        parsed.fallback ||
-        parsed.summary?.startsWith('Autonomous plan') ||
-        (typeof parsed.formattedAnswer !== 'string' && !parsed.keyDifferences);
-
-      if (!isLlmFallback && parsed.formattedAnswer) {
-        return {
-          ...parsed,
-          formattedAnswer: parsed.formattedAnswer.trim(),
-        };
+    // Try Gemini Vision multi-image
+    const geminiKeys = config.geminiApiKeys?.length ? config.geminiApiKeys : (config.geminiApiKey ? [config.geminiApiKey] : []);
+    if (geminiKeys.length > 0 && img1.vlmBase64 && img2.vlmBase64) {
+      for (const apiKey of geminiKeys) {
+        try {
+          const { GoogleGenerativeAI } = await import('@google/generative-ai');
+          const genAI = new GoogleGenerativeAI(apiKey);
+          for (const modelName of ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash']) {
+            try {
+              const model = genAI.getGenerativeModel({
+                model: modelName,
+                generationConfig: { temperature: 0.1, responseMimeType: 'application/json' },
+              });
+              const res = await model.generateContent([
+                compSystemPrompt,
+                contextText,
+                { inlineData: { data: img1.vlmBase64, mimeType: img1.vlmMimeType || 'image/png' } },
+                { inlineData: { data: img2.vlmBase64, mimeType: img2.vlmMimeType || 'image/png' } },
+              ]);
+              const parsed = this.parseJSONResponse(res.response?.text() || '');
+              if (parsed?.formattedAnswer) return parsed;
+            } catch (_) {}
+          }
+        } catch (_) {}
       }
-    } catch (_) {}
+    }
 
-    // Deterministic comparison fallback
+    // Try OpenAI Vision multi-image
+    const openaiKeys = config.openaiApiKeys?.length ? config.openaiApiKeys : (config.openaiApiKey ? [config.openaiApiKey] : []);
+    if (openaiKeys.length > 0 && image1Url && image2Url) {
+      for (const apiKey of openaiKeys) {
+        try {
+          const res = await axios.post(
+            `${(config.openaiBaseUrl || 'https://api.openai.com/v1').replace(/\/+$/, '')}/chat/completions`,
+            {
+              model: 'gpt-4o-mini',
+              messages: [
+                { role: 'system', content: compSystemPrompt },
+                {
+                  role: 'user',
+                  content: [
+                    { type: 'text', text: contextText },
+                    { type: 'image_url', image_url: { url: image1Url, detail: 'high' } },
+                    { type: 'image_url', image_url: { url: image2Url, detail: 'high' } },
+                  ],
+                },
+              ],
+              temperature: 0.1,
+              response_format: { type: 'json_object' },
+            },
+            { headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' }, timeout: 30000 }
+          );
+          const parsed = this.parseJSONResponse(res.data?.choices?.[0]?.message?.content || '');
+          if (parsed?.formattedAnswer) return parsed;
+        } catch (err) {
+          logger.warn(`[Vision Agent] Multi-image OpenAI comparison fallback: ${err.message}`);
+        }
+      }
+    }
+
+    // Grounded factual pixel/OCR comparison fallback (no fabricated similarities/recommendations)
+    const theme1 = img1.visualMetrics?.theme || 'Mixed';
+    const theme2 = img2.visualMetrics?.theme || 'Mixed';
+    const colors1 = (img1.visualMetrics?.dominantColors || []).slice(0, 3).join(', ') || 'Sampled colors unavailable';
+    const colors2 = (img2.visualMetrics?.dominantColors || []).slice(0, 3).join(', ') || 'Sampled colors unavailable';
+    const ocrSnippet1 = (img1.ocr?.lines || []).slice(0, 3).join(' · ') || 'None detected';
+    const ocrSnippet2 = (img2.ocr?.lines || []).slice(0, 3).join(' · ') || 'None detected';
+
     const compText =
-      `### Visual Comparison: ${img1.filename} vs ${img2.filename}\n\n` +
-      `**1. Layout & Composition**:\n` +
-      `- **${img1.filename}**: ${img1.dimensions?.orientation || 'Landscape'} layout (${img1.dimensions?.width || 1200} × ${img1.dimensions?.height || 800} px) with a ${img1.layoutZones?.layoutStructure || 'balanced composition'}.\n` +
-      `- **${img2.filename}**: ${img2.dimensions?.orientation || 'Landscape'} layout (${img2.dimensions?.width || 1200} × ${img2.dimensions?.height || 800} px) with a ${img2.layoutZones?.layoutStructure || 'balanced composition'}.\n\n` +
-      `**2. Theme & Aesthetics**:\n` +
-      `- **${img1.filename}**: ${img1.visualMetrics?.theme || 'Dark'} with ${(img1.visualMetrics?.dominantColors || ['#FF007A']).join(', ')} accents.\n` +
-      `- **${img2.filename}**: ${img2.visualMetrics?.theme || 'Dark'} with ${(img2.visualMetrics?.dominantColors || ['#7928CA']).join(', ')} accents.\n\n` +
-      `**3. Content & Information Density**:\n` +
-      `- **${img1.filename}**: Displays approximately ${img1.ocr?.wordsCount || 0} visible text words.\n` +
-      `- **${img2.filename}**: Displays approximately ${img2.ocr?.wordsCount || 0} visible text words.\n\n` +
-      `**Summary:** Both images share consistent branding elements while serving distinct layout purposes.`;
+      `### Image Comparison: ${img1.filename} vs ${img2.filename}\n\n` +
+      `| Dimension | ${img1.filename} | ${img2.filename} |\n` +
+      `| :--- | :--- | :--- |\n` +
+      `| **Dimensions** | ${img1.dimensions?.width || '?'} × ${img1.dimensions?.height || '?'} px (${img1.dimensions?.orientation || 'Unknown'}) | ${img2.dimensions?.width || '?'} × ${img2.dimensions?.height || '?'} px (${img2.dimensions?.orientation || 'Unknown'}) |\n` +
+      `| **Visual Theme** | ${theme1} | ${theme2} |\n` +
+      `| **Sampled Colors** | ${colors1} | ${colors2} |\n` +
+      `| **Detected Words (OCR)** | ${img1.ocr?.wordsCount || 0} words (${ocrSnippet1}) | ${img2.ocr?.wordsCount || 0} words (${ocrSnippet2}) |\n\n` +
+      `*Note: Deep side-by-side semantic comparison beyond pixel metrics and OCR requires an active multimodal vision model.*`;
 
     return {
-      summary: `Comparative visual evaluation between "${img1.filename}" and "${img2.filename}".`,
+      summary: `Comparison of "${img1.filename}" (${theme1}, ${img1.ocr?.wordsCount || 0} OCR words) vs "${img2.filename}" (${theme2}, ${img2.ocr?.wordsCount || 0} OCR words).`,
       formattedAnswer: compText,
-      matrix: [],
-      keyDifferences: [
+      matrix: [
         {
-          aspect: 'Visual Presentation',
-          details: `"${img1.filename}" presents a ${img1.visualMetrics?.theme || 'modern'} aesthetic, while "${img2.filename}" is oriented around ${img2.visualMetrics?.theme || 'modern'}.`,
+          dimension: 'Visual Theme & Palette',
+          [img1.filename]: `${theme1} (${colors1})`,
+          [img2.filename]: `${theme2} (${colors2})`,
+          verdict: theme1 === theme2 ? `Both share a ${theme1}` : `${theme1} vs ${theme2}`,
+        },
+        {
+          dimension: 'Dimensions & Orientation',
+          [img1.filename]: `${img1.dimensions?.width || '?'}×${img1.dimensions?.height || '?'} px (${img1.dimensions?.orientation || 'N/A'})`,
+          [img2.filename]: `${img2.dimensions?.width || '?'}×${img2.dimensions?.height || '?'} px (${img2.dimensions?.orientation || 'N/A'})`,
+          verdict: 'Measured directly from decoded pixels',
+        },
+        {
+          dimension: 'Text Content (OCR)',
+          [img1.filename]: `${img1.ocr?.wordsCount || 0} words`,
+          [img2.filename]: `${img2.ocr?.wordsCount || 0} words`,
+          verdict: ocrSnippet1 !== ocrSnippet2 ? 'Distinct visible copy' : 'Similar text density',
         },
       ],
-      recommendation: `For your goal, both images provide coherent visual continuity across the product presentation.`,
+      keyDifferences: [
+        {
+          aspect: 'Visual Theme',
+          details: `"${img1.filename}" uses a ${theme1} (${colors1}), whereas "${img2.filename}" uses a ${theme2} (${colors2}).`,
+        },
+        {
+          aspect: 'Text Density & Copy',
+          details: `"${img1.filename}" contains ${img1.ocr?.wordsCount || 0} OCR words; "${img2.filename}" contains ${img2.ocr?.wordsCount || 0} OCR words.`,
+        },
+      ],
+      recommendation: `Ensure visual evaluation aligns with your target theme (${theme1} vs ${theme2}); live multimodal VLM review is recommended for nuanced aesthetic judgment.`,
     };
   }
 
   parseJSONResponse(text) {
     if (!text) return null;
     try {
-      return JSON.parse(text);
+      const parsed = JSON.parse(text);
+      if (parsed && typeof parsed === 'object') {
+        if (!VISION_INTENT_LABELS.has(parsed.requestIntent)) {
+          delete parsed.requestIntent;
+        }
+        return parsed;
+      }
     } catch {
-      const match = text.match(/\{[\s\S]*\}/);
+      const match = String(text).match(/\{[\s\S]*\}/);
       if (match) {
         try {
           return JSON.parse(match[0]);
@@ -803,12 +1362,12 @@ Inquiry: "${userRequest}"`;
       }
     }
     return {
-      summary: text.slice(0, 300),
-      formattedAnswer: text,
+      summary: String(text).slice(0, 300),
+      formattedAnswer: String(text),
       detectedType: 'GENERAL_PHOTOGRAPH',
       observations: [],
       detectedText: '',
-      detailedExplanation: text,
+      detailedExplanation: String(text),
       keyElements: [],
       identifiedIssues: [],
       recommendations: [],
