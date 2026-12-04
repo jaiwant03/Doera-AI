@@ -64,14 +64,14 @@ function classifyPixelHue(r, g, b) {
   hue = Math.round(hue * 60);
   if (hue < 0) hue += 360;
 
-  if (hue >= 340 || hue < 15) return lum < 120 ? 'Deep Red / Crimson' : 'Red / Coral';
-  if (hue >= 15 && hue < 38) return 'Orange / Amber';
-  if (hue >= 38 && hue < 65) return lum < 155 ? 'Gold / Warm Yellow' : 'Bright Yellow / Gold';
-  if (hue >= 65 && hue < 160) return lum < 120 ? 'Forest / Dark Green' : 'Green / Emerald';
-  if (hue >= 160 && hue < 200) return 'Cyan / Teal';
-  if (hue >= 200 && hue < 255) return lum < 120 ? 'Navy / Dark Blue' : 'Blue / Sky';
-  if (hue >= 255 && hue < 295) return 'Purple / Violet';
-  return 'Pink / Magenta';
+  if (hue >= 340 || hue < 15) return lum < 68 ? 'Dark Maroon / Crimson' : (lum < 120 ? 'Deep Red / Crimson' : 'Red / Coral');
+  if (hue >= 15 && hue < 38) return lum < 75 ? 'Dark Bronze / Brown' : 'Orange / Amber';
+  if (hue >= 38 && hue < 65) return lum < 110 ? 'Olive / Dark Gold' : (lum < 175 ? 'Gold / Warm Yellow' : 'Bright Yellow / Gold');
+  if (hue >= 65 && hue < 160) return lum < 75 ? 'Deep Forest Green' : 'Green / Emerald';
+  if (hue >= 160 && hue < 200) return lum < 75 ? 'Deep Teal' : 'Cyan / Teal';
+  if (hue >= 200 && hue < 255) return lum < 75 ? 'Deep Navy / Dark Blue' : 'Blue / Sky';
+  if (hue >= 255 && hue < 295) return lum < 68 ? 'Dark Violet / Aubergine' : 'Purple / Violet';
+  return lum < 68 ? 'Dark Plum / Deep Magenta' : 'Pink / Magenta';
 }
 
 function toHex(r, g, b) {
@@ -184,7 +184,7 @@ class ImageProcessor {
     }
 
     // 6. OCR Text Extraction with Spatial Bounding Boxes & Reading Order
-    const ocrResult = await this.runOCR(imgBuffer, filename, width, height);
+    const ocrResult = await this.runOCR(imgBuffer, filename, width, height, luminance);
 
     // 7. Spatial Layout Zone Analysis (grounded in pixel geometry + bottom/top OCR evidence)
     const layoutZones = await this.analyzeLayoutZones(imgBuffer, width, height, luminance, ocrResult.spatialLines || []);
@@ -443,42 +443,65 @@ class ImageProcessor {
 
   /**
    * Run OCR via Tesseract with spatial bounding boxes and reading order.
-   * Uses a grayscale normalized pass if initial recognition yields sparse text on UI assets.
+   * Enhances dark-mode / low-word images using normalized upscaled grayscale (+ negation when dark).
    */
-  async runOCR(buffer, filename, width = 1000, height = 1000) {
+  async runOCR(buffer, filename, width = 1000, height = 1000, luminance = 128) {
     if (!buffer || buffer.length === 0) return { text: '', confidence: 0, lines: [], spatialLines: [] };
+
+    const flattenLines = (data) => {
+      if (!data) return [];
+      if (Array.isArray(data.lines) && data.lines.length > 0) return data.lines;
+      if (Array.isArray(data.blocks)) {
+        const collected = [];
+        for (const block of data.blocks) {
+          for (const para of block.paragraphs || []) {
+            for (const line of para.lines || []) {
+              collected.push(line);
+            }
+          }
+        }
+        return collected;
+      }
+      return [];
+    };
+
     try {
       const { createWorker } = await import('tesseract.js');
       const worker = await createWorker('eng');
       const recognizeSafe = async (buf) =>
         Promise.race([
-          worker.recognize(buf),
+          worker.recognize(buf, {}, { blocks: true, text: true }),
           new Promise((_, reject) => setTimeout(() => reject(new Error('OCR Timeout')), 18000)),
         ]);
 
       let ret = await recognizeSafe(buffer);
       let rawText = (ret?.data?.text || '').replace(/\r\n/g, '\n').trim();
-      let linesRaw = ret?.data?.lines || [];
+      let linesRaw = flattenLines(ret?.data);
       let ocrW = Math.max(1, width || 1000);
       let ocrH = Math.max(1, height || 1000);
+      const baseWords = rawText.split(/\s+/).filter(Boolean).length;
+      const baseConf = Math.round(ret?.data?.confidence || 0);
 
-      // If sparse text detected on high-contrast/dark UI, retry with normalized upscaled grayscale
-      if (rawText.split(/\s+/).filter(Boolean).length < 4) {
+      // Enhance dark UI contrast or sparse text with upscaled grayscale (+ negation for dark backgrounds)
+      if (baseWords < 6 || (luminance < 110 && (baseConf < 72 || baseWords < 20))) {
         try {
-          const targetW = Math.max(width || 0, 1200);
+          const targetW = Math.max(width || 0, 1400);
           const scaleFactor = width > 0 ? targetW / width : 1;
-          const enhancedBuf = await sharp(buffer)
+          let pipeline = sharp(buffer)
             .resize(targetW, null, { fit: 'inside', withoutEnlargement: false })
-            .greyscale()
-            .normalize()
-            .png()
-            .toBuffer();
+            .greyscale();
+          if (luminance < 110) {
+            pipeline = pipeline.negate();
+          }
+          const enhancedBuf = await pipeline.normalize().png().toBuffer();
           const retryRet = await recognizeSafe(enhancedBuf);
           const retryText = (retryRet?.data?.text || '').replace(/\r\n/g, '\n').trim();
-          if (retryText.split(/\s+/).filter(Boolean).length > rawText.split(/\s+/).filter(Boolean).length) {
+          const retryWords = retryText.split(/\s+/).filter(Boolean).length;
+          const retryConf = Math.round(retryRet?.data?.confidence || 0);
+          if (retryWords * Math.max(retryConf, 1) > baseWords * Math.max(baseConf, 1) || (baseWords < 4 && retryWords > baseWords)) {
             ret = retryRet;
             rawText = retryText;
-            linesRaw = retryRet?.data?.lines || [];
+            linesRaw = flattenLines(retryRet?.data);
             if (width > 0 && height > 0) {
               ocrW = Math.max(1, Math.round(width * scaleFactor));
               ocrH = Math.max(1, Math.round(height * scaleFactor));
@@ -509,7 +532,7 @@ class ImageProcessor {
             region: `${vZone}-${hZone}`,
           };
         })
-        .filter((l) => l.text.length > 0 && l.confidence >= 30)
+        .filter((l) => l.text.length >= 2 && l.confidence >= 25)
         .sort((a, b) => (Math.abs(a.yPct - b.yPct) > 0.03 ? a.yPct - b.yPct : a.xPct - b.xPct));
 
       const cleanLines = spatialLines.length > 0

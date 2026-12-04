@@ -104,7 +104,7 @@ class VisionAgent {
 
     // 1. Multi-image comparison
     if (
-      /(?:compare\s+(?:these|the|both|two)\s+(?:images?|screenshots?|photos?|designs?)|differences?\s+between\s+(?:these|the|both)\s+(?:images?|screenshots?|designs?)|which\s+(?:image|screenshot|design)\s+is\s+better|comparison\s+between)/i.test(
+      /(?:compare\s+(?:[a-z0-9-]+\s+){0,3}(?:images?|screenshots?|photos?|pictures?|designs?|interfaces?|versions?)|differences?\s+between\s+(?:[a-z0-9-]+\s+){0,3}(?:images?|screenshots?|designs?|interfaces?)|which\s+(?:image|screenshot|design|version)\s+is\s+better|comparison\s+between)/i.test(
         lower
       )
     ) {
@@ -986,8 +986,9 @@ Output valid JSON only with keys:
     const dominantHues = processed.visualMetrics?.dominantColors || [];
     const theme = processed.visualMetrics?.theme || 'Mixed Contrast';
     const topLines = spatialLines.filter((l) => l.region.startsWith('top')).map((l) => l.text);
-    const middleLines = spatialLines.filter((l) => l.region.startsWith('middle')).map((l) => l.text);
+    const middleRaw = spatialLines.filter((l) => l.region.startsWith('middle')).map((l) => l.text);
     const bottomLines = spatialLines.filter((l) => l.region.startsWith('bottom')).map((l) => l.text);
+    const middleLines = middleRaw.length > 0 ? middleRaw : (topLines.length === 0 && bottomLines.length === 0 ? ocrLines : []);
 
     const colorSummary =
       palette.length > 0
