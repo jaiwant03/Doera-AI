@@ -227,7 +227,7 @@ class MonitoringService {
       `doera_cache_misses_total ${snap.cache.misses || 0}`,
       '# HELP doera_tokens_saved_total Estimated tokens saved via prompt compaction and cache',
       '# TYPE doera_tokens_saved_total counter',
-      `doera_tokens_saved_total ${(snap.tokenOptimization.estimatedTokensSavedByCompaction || 0) + (snap.tokenOptimization.estimatedTokensSavedByCache || 0)}`,
+      `doera_tokens_saved_total ${snap.tokenOptimization.estimatedTokensSaved || 0}`,
       '# HELP doera_db_connected MongoDB connection ready (1 or 0)',
       '# TYPE doera_db_connected gauge',
       `doera_db_connected ${snap.database.readyState === 1 ? 1 : 0}`,
