@@ -848,17 +848,24 @@ ${strictGrounding}`;
     const paletteText = (processed.visualMetrics?.sampledPalette || [])
       .map((p) => `${p.hex} (${p.label}, ~${p.percentage}%)`)
       .join(', ');
-    const spatialOcr = (processed.ocr?.spatialLines || [])
-      .slice(0, 35)
-      .map((l) => `[${l.region}] ${l.text}`)
-      .join('\n');
+    const allSpatial = processed.ocr?.spatialLines || [];
+    const highConfSpatial = allSpatial.filter(
+      (l) => (l.confidence === undefined || Number(l.confidence) >= 60) && l.text && l.text.trim().length > 1
+    );
+    const chosenSpatial =
+      highConfSpatial.length > 0
+        ? highConfSpatial.slice(0, 18)
+        : allSpatial
+            .filter((l) => (l.confidence === undefined || Number(l.confidence) >= 45) && l.text && l.text.trim().length > 2)
+            .slice(0, 10);
+    const spatialOcr = chosenSpatial.map((l) => `[${l.region}] ${l.text}`).join('\n');
 
     return [
       `Supporting Image Context (verify directly against the attached image pixels — do not trust OCR blindly if OCR misread stylized fonts):`,
       `- Filename: "${processed.filename}" | Dimensions: ${processed.dimensions.width}x${processed.dimensions.height} (${processed.mimeType})`,
       paletteText ? `- Sampled Pixel Clusters: ${paletteText}` : `- Visual Hues: ${(processed.visualMetrics?.dominantColors || []).join(', ')}`,
       spatialOcr
-        ? `- Spatial OCR Reference (ordered top-to-bottom):\n${spatialOcr}`
+        ? `- Spatial OCR Reference (high-confidence lines, top-to-bottom):\n${spatialOcr}`
         : `- OCR Reference: No high-confidence embedded text recognized by OCR.`,
       historyContext
         ? `- Previous Conversation Context:\n${String(historyContext).slice(-1800)}`
@@ -933,12 +940,16 @@ Output valid JSON only with keys:
   }
 
   /**
-   * Tier 2: OpenAI Multimodal Vision API (gpt-4o / gpt-4.1-mini / gpt-4o-mini)
+   * OpenAI Multimodal Vision API (gpt-4o / gpt-4o-mini)
    */
   async callOpenAIVision(processed, userRequest, intentType, historyContext = '', apiKey = config.openaiApiKey) {
-    const candidates = ['gpt-4o-mini', 'gpt-4.1-mini', 'gpt-4o'];
+    const configuredModel = process.env.OPENAI_VISION_MODEL?.trim();
+    const candidates = configuredModel && modelManager.isVisionCapableModel(configuredModel)
+      ? [configuredModel, 'gpt-4o', 'gpt-4o-mini']
+      : ['gpt-4o', 'gpt-4o-mini'];
+    const uniqueCandidates = Array.from(new Set(candidates));
     let lastErr = null;
-    for (const model of candidates) {
+    for (const model of uniqueCandidates) {
       try {
         return await this.callOpenAICompatibleVision({
           baseUrl: config.openaiBaseUrl || 'https://api.openai.com/v1',
@@ -952,9 +963,9 @@ Output valid JSON only with keys:
         });
       } catch (err) {
         lastErr = err;
-        // Stop immediately on organization credit exhaustion / auth error to avoid repeated 429 delays
-        const code = err.response?.data?.error?.code || '';
-        if (err.response?.status === 401 || code === 'credit_balance_exhausted' || code === 'insufficient_quota') {
+        const classified = this._classifyProviderError(err, 'OpenAI');
+        // Stop immediately on auth or quota exhaustion to avoid repeated futile calls
+        if (classified.category === 'auth_error' || classified.category === 'quota_error') {
           throw err;
         }
       }
@@ -972,6 +983,10 @@ Output valid JSON only with keys:
     intentType,
     historyContext = '',
   }) {
+    if (!modelManager.isVisionCapableModel(model) && !String(providerLabel).toLowerCase().includes('custom')) {
+      throw new Error(`Refused to dispatch image input to non-vision model "${model}"`);
+    }
+
     const systemPrompt = this._buildJsonSystemPrompt(userRequest, intentType);
     const supportingContext = this._buildSupportingContextBlock(processed, historyContext);
     const imageUrl = processed.vlmDataUrl || processed.dataUrl;
@@ -980,73 +995,144 @@ Output valid JSON only with keys:
       throw new Error('Missing rasterized image payload for multimodal API');
     }
 
-    const res = await axios.post(
-      `${baseUrl.replace(/\/+$/, '')}/chat/completions`,
-      {
-        model,
-        messages: [
-          { role: 'system', content: systemPrompt },
-          {
-            role: 'user',
-            content: [
-              {
-                type: 'text',
-                text: `Question: "${userRequest}"\n\n${supportingContext}`,
+    const isGroq =
+      String(providerLabel || '').toLowerCase().includes('groq') ||
+      String(baseUrl || '').toLowerCase().includes('groq.com');
+    const endpoint = `${baseUrl.replace(/\/+$/, '')}/chat/completions`;
+    const payload = {
+      model,
+      messages: [
+        { role: 'system', content: systemPrompt },
+        {
+          role: 'user',
+          content: [
+            {
+              type: 'text',
+              text: `Question: "${userRequest}"\n\n${supportingContext}`,
+            },
+            {
+              type: 'image_url',
+              image_url: {
+                url: imageUrl,
+                detail: isGroq ? 'auto' : 'high',
               },
-              {
-                type: 'image_url',
-                image_url: {
-                  url: imageUrl,
-                  detail: 'high',
-                },
-              },
-            ],
-          },
-        ],
-        temperature: 0.1,
-        response_format: { type: 'json_object' },
-      },
-      {
-        headers: {
-          Authorization: `Bearer ${apiKey}`,
-          'Content-Type': 'application/json',
+            },
+          ],
         },
-        timeout: 30000,
-      }
-    );
+      ],
+      temperature: 0.1,
+      max_tokens: isGroq ? 680 : 1400,
+      response_format: { type: 'json_object' },
+    };
 
-    const content = res.data?.choices?.[0]?.message?.content || '';
+    let res = null;
+    for (let attempt = 0; attempt < 2; attempt += 1) {
+      try {
+        res = await axios.post(endpoint, payload, {
+          headers: {
+            Authorization: `Bearer ${apiKey}`,
+            'Content-Type': 'application/json',
+          },
+          timeout: 35000,
+        });
+        break;
+      } catch (err) {
+        const classified = this._classifyProviderError(err, providerLabel);
+        if (attempt === 0 && classified.retryable && classified.retryAfterMs > 0) {
+          logger.warn(
+            `[Vision Agent] ${providerLabel} (${model}) hit transient rate_limit; retrying in ${classified.retryAfterMs}ms.`
+          );
+          await new Promise((resolve) => setTimeout(resolve, classified.retryAfterMs));
+          continue;
+        }
+        throw err;
+      }
+    }
+
+    const content = res?.data?.choices?.[0]?.message?.content || '';
     const parsed = this.parseJSONResponse(content);
-    if (!parsed || !parsed.formattedAnswer) {
-      throw new Error(`${providerLabel} returned empty vision response`);
+    if (
+      !parsed ||
+      !parsed.formattedAnswer ||
+      /(?:cannot see (?:the )?image|no image (?:was )?attached|text-only model)/i.test(parsed.formattedAnswer)
+    ) {
+      throw new Error(`${providerLabel} returned unusable or non-visual response`);
     }
     logger.info(`[Vision Agent] ${providerLabel} succeeded (${model}) for "${processed.filename}".`);
     return { ...parsed, visionProvider: providerLabel, visionModel: model };
   }
 
   /**
-   * Dynamically discovers whether the active Groq key has a vision-capable model available.
+   * Dynamically discovers all genuinely image-capable models hosted on the active Groq API key.
+   * Rejects text-only models (e.g. openai/gpt-oss-120b, openai/gpt-oss-20b, llama-3.3-70b-versatile).
    */
-  async _resolveGroqVisionModel() {
-    if (process.env.GROQ_VISION_MODEL) return process.env.GROQ_VISION_MODEL.trim();
-    const now = Date.now();
-    if (now - this._groqModelCheckedAt < 5 * 60 * 1000) {
-      return this._cachedGroqVisionModel;
+  async _resolveGroqVisionModels() {
+    const activeKey = String(config.groqApiKey || '').trim();
+    if (!activeKey) {
+      return {
+        models: [],
+        lookupError: { provider: 'Groq', category: 'auth_error', reason: 'Groq: API key not configured' },
+      };
     }
+
+    const envOverride = process.env.GROQ_VISION_MODEL ? process.env.GROQ_VISION_MODEL.trim() : '';
+    if (envOverride) {
+      if (modelManager.isVisionCapableModel(envOverride)) {
+        return { models: [envOverride], lookupError: null };
+      }
+      logger.warn(`[Vision Agent] Ignoring non-vision GROQ_VISION_MODEL override: "${envOverride}"`);
+    }
+
+    const now = Date.now();
+    if (
+      this._groqCacheKey === activeKey &&
+      Array.isArray(this._cachedGroqVisionModels) &&
+      now - this._groqModelCheckedAt < 5 * 60 * 1000
+    ) {
+      return { models: this._cachedGroqVisionModels, lookupError: null };
+    }
+
     try {
       const res = await axios.get('https://api.groq.com/openai/v1/models', {
-        headers: { Authorization: `Bearer ${config.groqApiKey}` },
-        timeout: 5000,
+        headers: { Authorization: `Bearer ${activeKey}` },
+        timeout: 6000,
       });
-      const models = (res.data?.data || []).map((m) => m.id);
-      const match = models.find((id) => /(?:vision|llama-4-scout|llama-4-maverick|llava|pixtral|qwen.*vl)/i.test(id)) || null;
-      this._cachedGroqVisionModel = match;
+      const rawModels = Array.isArray(res.data?.data) ? res.data.data : [];
+      const visionModels = rawModels
+        .filter((m) => {
+          if (!m || !m.id || m.active === false) return false;
+          if (Array.isArray(m.input_modalities)) {
+            return m.input_modalities.includes('image');
+          }
+          return modelManager.isVisionCapableModel(m.id, m);
+        })
+        .map((m) => m.id);
+
+      // Prefer known verified vision models in deterministic order
+      visionModels.sort((a, b) => {
+        const rank = (id) => {
+          if (id === 'qwen/qwen3.8-27b') return 0;
+          if (/llama-4-(?:scout|maverick)/i.test(id)) return 1;
+          if (/qwen.*(?:vl|3\.8)/i.test(id)) return 2;
+          return 3;
+        };
+        return rank(a) - rank(b);
+      });
+
+      this._groqCacheKey = activeKey;
+      this._cachedGroqVisionModels = visionModels;
+      this._cachedGroqVisionModel = visionModels[0] || null;
       this._groqModelCheckedAt = now;
-      return match;
-    } catch (_) {
-      this._groqModelCheckedAt = now;
-      return null;
+      return { models: visionModels, lookupError: null };
+    } catch (err) {
+      const classified = this._classifyProviderError(err, 'Groq');
+      return { models: [], lookupError: classified };
     }
+  }
+
+  async _resolveGroqVisionModel() {
+    const result = await this._resolveGroqVisionModels();
+    return result.models[0] || null;
   }
 
   /**
@@ -1136,7 +1222,20 @@ Output valid JSON only with keys:
    * Zero hardcoded mockup templates and zero text-only LLM guessing.
    * Reports only verified spatial OCR lines, real sampled pixel colors, and explicit limitations.
    */
-  buildDeterministicVisionAnalysis(processed, userRequest, intentType, providerFailures = []) {
+  /**
+   * Honest grounded deterministic fallback when NO multimodal VLM is reachable.
+   * Zero hardcoded mockup templates and zero text-only LLM guessing.
+   * Clearly marks visionProviderFailed = true and never mentions unconfigured Gemini.
+   */
+  buildDeterministicVisionAnalysis(processed, userRequest, intentType, providerFailures = [], providerErrors = []) {
+    const filteredFailures = (Array.isArray(providerFailures) ? providerFailures : []).filter(
+      (msg) => !/^Gemini:\s*API key not configured/i.test(String(msg || '').trim()) && !/^Ollama:/i.test(String(msg || '').trim())
+    );
+    const failureSummary =
+      filteredFailures.length > 0
+        ? filteredFailures.slice(0, 3).join('; ')
+        : 'Configured Groq/OpenAI vision providers could not complete multimodal inference.';
+
     const rawOcr = (processed.ocr?.text || '').trim();
     const ocrLines = rawOcr
       .split('\n')
@@ -1178,10 +1277,7 @@ Output valid JSON only with keys:
       });
     }
 
-    const vlmNotice =
-      providerFailures.length > 0
-        ? `Visual interpretation of non-textual subjects, illustrations, icons, and detailed layout elements could not be completed by a multimodal vision model (${providerFailures[0]}). The details below reflect only directly verified pixel/color telemetry and OCR text from "${processed.filename}".`
-        : `Visual interpretation below is grounded strictly in directly verified pixel telemetry and OCR text extracted from "${processed.filename}".`;
+    const vlmNotice = `Visual interpretation of non-textual subjects, illustrations, icons, and detailed layout elements could not be completed by a multimodal vision model (${failureSummary}). The fallback details below reflect only limited OCR text and sampled pixel telemetry from "${processed.filename}".`;
 
     let formattedAnswer = '';
     const identifiedIssues = [];
