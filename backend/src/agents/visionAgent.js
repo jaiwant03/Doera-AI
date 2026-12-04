@@ -1415,7 +1415,7 @@ Output valid JSON only with keys:
           } else if (ocrLines.length > 0) {
             formattedAnswer = `Readable text in **${processed.filename}** includes: **${ocrLines.slice(0, 6).join(' · ')}** (${theme}, ${colorSummary}). However, answering **"${userRequest}"** accurately without an active multimodal vision model cannot be verified for non-text elements.`;
           } else {
-            formattedAnswer = `I cannot verify **"${userRequest}"** from **${processed.filename}** reliably right now because no readable OCR text was found and no multimodal vision model is currently available (${providerFailures[0] || 'offline'}).`;
+            formattedAnswer = `I cannot verify **"${userRequest}"** from **${processed.filename}** reliably right now because no readable OCR text was found and no multimodal vision model completed inference (${failureSummary}).`;
           }
         }
         break;
@@ -1432,17 +1432,24 @@ Output valid JSON only with keys:
             (bottomLines.length > 0 ? `**Visible Lower-Area Text**: ${bottomLines.join(' · ')}\n\n` : '') +
             `**Overall:** Only text verified directly by pixel OCR and sampled canvas colors is reported above. ${vlmNotice}`;
         } else {
-          formattedAnswer = `**${processed.filename}** is a ${processed.dimensions.width} × ${processed.dimensions.height} px ${processed.dimensions.orientation.toLowerCase()} ${processed.format} image with a **${theme}** and sampled colors (${colorSummary}), containing no legible OCR text.\n\n**Uncertainty Notice:** Visual identification of the subject, illustration, or scene cannot be completed accurately right now because no live multimodal vision model is active (${providerFailures[0] || 'no vision model configured'}).`;
+          formattedAnswer = `**${processed.filename}** is a ${processed.dimensions.width} × ${processed.dimensions.height} px ${processed.dimensions.orientation.toLowerCase()} ${processed.format} image with a **${theme}** and sampled colors (${colorSummary}), containing no legible OCR text.\n\n**Uncertainty Notice:** Visual identification of the subject, illustration, or scene cannot be completed accurately right now because multimodal vision inference failed (${failureSummary}).`;
         }
         break;
       }
     }
 
+    if (intentType !== 'IMAGE_TEXT_EXTRACTION' && formattedAnswer) {
+      formattedAnswer =
+        `> ⚠️ **Visual Analysis Unavailable** (${failureSummary})\n` +
+        `> *Showing Limited OCR & Pixel Fallback only — non-textual subjects, illustrations, and full visual semantics could not be interpreted.*\n\n` +
+        formattedAnswer;
+    }
+
     return {
       summary:
         ocrLines.length > 0
-          ? `Visual inspection of "${processed.filename}" (${theme}; OCR text: "${ocrLines.slice(0, 3).join(' ')}")`
-          : `Pixel inspection of "${processed.filename}" (${theme}, ${colorSummary}; no readable text detected).`,
+          ? `Limited OCR & pixel fallback for "${processed.filename}" (${theme}; OCR text: "${ocrLines.slice(0, 3).join(' ')}") — multimodal vision unavailable.`
+          : `Limited pixel fallback for "${processed.filename}" (${theme}, ${colorSummary}; multimodal vision unavailable).`,
       detectedType,
       formattedAnswer,
       detailedExplanation: formattedAnswer,
@@ -1451,14 +1458,18 @@ Output valid JSON only with keys:
       keyElements: ocrLines.slice(0, 6),
       identifiedIssues,
       recommendations,
-      limitations: [...limitations, ...providerFailures.slice(0, 2)],
-      visionProvider: 'DeterministicPixelGrounder',
+      limitations: [...limitations, ...filteredFailures.slice(0, 3)],
+      visionProvider: 'LimitedOcrPixelFallback',
       visionModel: null,
+      visionProviderFailed: true,
+      providerErrors,
+      providerFailureSummary: failureSummary,
     };
   }
 
   /**
    * True Multimodal Multi-Image Comparison (sends ALL target images directly to active VLM when available)
+   * Priority follows configured providers (Groq <-> OpenAI first; Gemini only if explicitly configured).
    */
   async performMultiImageComparison(images = [], userRequest = '', historyContext = '') {
     const img1 = images[0];
@@ -1486,65 +1497,148 @@ Output valid JSON only with keys:
     const image2Url = img2.vlmDataUrl || img2.dataUrl;
     const contextText = `Compare Image 1 ("${img1.filename}") vs Image 2 ("${img2.filename}").\nUser Question: "${userRequest}"${historyContext ? `\nHistory: ${historyContext.slice(-1000)}` : ''}`;
 
-    // Try Gemini Vision multi-image
+    const providerFailures = [];
+    const providerErrors = [];
+
+    const openaiKeys = config.openaiApiKeys?.length ? config.openaiApiKeys : (config.openaiApiKey ? [config.openaiApiKey] : []);
     const geminiKeys = config.geminiApiKeys?.length ? config.geminiApiKeys : (config.geminiApiKey ? [config.geminiApiKey] : []);
-    if (geminiKeys.length > 0 && img1.vlmBase64 && img2.vlmBase64) {
-      for (const apiKey of geminiKeys) {
-        try {
-          const { GoogleGenerativeAI } = await import('@google/generative-ai');
-          const genAI = new GoogleGenerativeAI(apiKey);
-          for (const modelName of ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash']) {
-            try {
-              const model = genAI.getGenerativeModel({
-                model: modelName,
-                generationConfig: { temperature: 0.1, responseMimeType: 'application/json' },
-              });
-              const res = await model.generateContent([
-                compSystemPrompt,
-                contextText,
-                { inlineData: { data: img1.vlmBase64, mimeType: img1.vlmMimeType || 'image/png' } },
-                { inlineData: { data: img2.vlmBase64, mimeType: img2.vlmMimeType || 'image/png' } },
-              ]);
-              const parsed = this.parseJSONResponse(res.response?.text() || '');
-              if (parsed?.formattedAnswer) return parsed;
-            } catch (_) {}
-          }
-        } catch (_) {}
+
+    let groqVisionDiscovery = { models: [], lookupError: null };
+    if (config.groqApiKey) {
+      groqVisionDiscovery = await this._resolveGroqVisionModels();
+      if (groqVisionDiscovery.lookupError) {
+        providerErrors.push(groqVisionDiscovery.lookupError);
+        providerFailures.push(groqVisionDiscovery.lookupError.reason);
+      } else if (groqVisionDiscovery.models.length === 0) {
+        const msg = 'Groq: configured account hosts text/audio models only';
+        providerErrors.push({ provider: 'Groq', category: 'unsupported_model', reason: msg });
+        providerFailures.push(msg);
       }
     }
 
-    // Try OpenAI Vision multi-image
-    const openaiKeys = config.openaiApiKeys?.length ? config.openaiApiKeys : (config.openaiApiKey ? [config.openaiApiKey] : []);
-    if (openaiKeys.length > 0 && image1Url && image2Url) {
-      for (const apiKey of openaiKeys) {
+    const route = modelManager.selectVisionModelRoute({
+      preferredProvider: config.llmProvider || 'groq',
+      availableProviders: {
+        groq: Boolean(config.groqApiKey) && groqVisionDiscovery.models.length > 0,
+        openai: openaiKeys.length > 0,
+        gemini: geminiKeys.length > 0,
+      },
+      groqVisionModels: groqVisionDiscovery.models,
+    });
+
+    const attempted = new Set();
+    for (const candidate of route.candidates) {
+      if (candidate.provider === 'groq' && !attempted.has(`groq:${candidate.id}`) && image1Url && image2Url) {
+        attempted.add(`groq:${candidate.id}`);
         try {
           const res = await axios.post(
-            `${(config.openaiBaseUrl || 'https://api.openai.com/v1').replace(/\/+$/, '')}/chat/completions`,
+            'https://api.groq.com/openai/v1/chat/completions',
             {
-              model: 'gpt-4o-mini',
+              model: candidate.id,
               messages: [
                 { role: 'system', content: compSystemPrompt },
                 {
                   role: 'user',
                   content: [
                     { type: 'text', text: contextText },
-                    { type: 'image_url', image_url: { url: image1Url, detail: 'high' } },
-                    { type: 'image_url', image_url: { url: image2Url, detail: 'high' } },
+                    { type: 'image_url', image_url: { url: image1Url, detail: 'auto' } },
+                    { type: 'image_url', image_url: { url: image2Url, detail: 'auto' } },
                   ],
                 },
               ],
               temperature: 0.1,
+              max_tokens: 680,
               response_format: { type: 'json_object' },
             },
-            { headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' }, timeout: 30000 }
+            { headers: { Authorization: `Bearer ${config.groqApiKey}`, 'Content-Type': 'application/json' }, timeout: 35000 }
           );
           const parsed = this.parseJSONResponse(res.data?.choices?.[0]?.message?.content || '');
-          if (parsed?.formattedAnswer) return parsed;
+          if (parsed?.formattedAnswer) {
+            return { ...parsed, visionProvider: 'Groq', visionModel: candidate.id };
+          }
         } catch (err) {
-          logger.warn(`[Vision Agent] Multi-image OpenAI comparison fallback: ${err.message}`);
+          const classified = this._classifyProviderError(err, 'Groq');
+          providerErrors.push(classified);
+          providerFailures.push(classified.reason);
+          logger.warn(`[Vision Agent] Multi-image Groq comparison fallback: ${classified.reason}`);
+        }
+      } else if (candidate.provider === 'openai' && !attempted.has(`openai:${candidate.id}`) && image1Url && image2Url) {
+        attempted.add(`openai:${candidate.id}`);
+        for (const apiKey of openaiKeys) {
+          try {
+            const res = await axios.post(
+              `${(config.openaiBaseUrl || 'https://api.openai.com/v1').replace(/\/+$/, '')}/chat/completions`,
+              {
+                model: candidate.id,
+                messages: [
+                  { role: 'system', content: compSystemPrompt },
+                  {
+                    role: 'user',
+                    content: [
+                      { type: 'text', text: contextText },
+                      { type: 'image_url', image_url: { url: image1Url, detail: 'high' } },
+                      { type: 'image_url', image_url: { url: image2Url, detail: 'high' } },
+                    ],
+                  },
+                ],
+                temperature: 0.1,
+                max_tokens: 1400,
+                response_format: { type: 'json_object' },
+              },
+              { headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' }, timeout: 35000 }
+            );
+            const parsed = this.parseJSONResponse(res.data?.choices?.[0]?.message?.content || '');
+            if (parsed?.formattedAnswer) {
+              return { ...parsed, visionProvider: 'OpenAI', visionModel: candidate.id };
+            }
+          } catch (err) {
+            const classified = this._classifyProviderError(err, 'OpenAI');
+            providerErrors.push(classified);
+            providerFailures.push(classified.reason);
+            logger.warn(`[Vision Agent] Multi-image OpenAI comparison fallback: ${classified.reason}`);
+            if (classified.category === 'auth_error' || classified.category === 'quota_error') {
+              attempted.add('openai:gpt-4o');
+              attempted.add('openai:gpt-4o-mini');
+              break;
+            }
+          }
+        }
+      } else if (candidate.provider === 'gemini' && !attempted.has('gemini') && geminiKeys.length > 0 && img1.vlmBase64 && img2.vlmBase64) {
+        attempted.add('gemini');
+        for (const apiKey of geminiKeys) {
+          try {
+            const { GoogleGenerativeAI } = await import('@google/generative-ai');
+            const genAI = new GoogleGenerativeAI(apiKey);
+            for (const modelName of ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash']) {
+              try {
+                const model = genAI.getGenerativeModel({
+                  model: modelName,
+                  generationConfig: { temperature: 0.1, responseMimeType: 'application/json' },
+                });
+                const res = await model.generateContent([
+                  compSystemPrompt,
+                  contextText,
+                  { inlineData: { data: img1.vlmBase64, mimeType: img1.vlmMimeType || 'image/png' } },
+                  { inlineData: { data: img2.vlmBase64, mimeType: img2.vlmMimeType || 'image/png' } },
+                ]);
+                const parsed = this.parseJSONResponse(res.response?.text() || '');
+                if (parsed?.formattedAnswer) {
+                  return { ...parsed, visionProvider: 'Gemini', visionModel: modelName };
+                }
+              } catch (gErr) {
+                const classified = this._classifyProviderError(gErr, 'Gemini');
+                providerErrors.push(classified);
+                providerFailures.push(classified.reason);
+              }
+            }
+          } catch (_) {}
         }
       }
     }
+
+    const failureSummary =
+      providerFailures.filter((m) => !/^Gemini:\s*API key not configured/i.test(String(m || ''))).slice(0, 3).join('; ') ||
+      'Configured Groq/OpenAI vision providers could not complete multi-image comparison.';
 
     // Grounded factual pixel/OCR comparison fallback (no fabricated similarities/recommendations)
     const theme1 = img1.visualMetrics?.theme || 'Mixed';
@@ -1555,6 +1649,8 @@ Output valid JSON only with keys:
     const ocrSnippet2 = (img2.ocr?.lines || []).slice(0, 3).join(' · ') || 'None detected';
 
     const compText =
+      `> ⚠️ **Visual Comparison Unavailable** (${failureSummary})\n` +
+      `> *Showing Limited OCR & Pixel Fallback Comparison only — full side-by-side semantic comparison requires an active multimodal vision model.*\n\n` +
       `### Image Comparison: ${img1.filename} vs ${img2.filename}\n\n` +
       `| Dimension | ${img1.filename} | ${img2.filename} |\n` +
       `| :--- | :--- | :--- |\n` +
@@ -1562,10 +1658,10 @@ Output valid JSON only with keys:
       `| **Visual Theme** | ${theme1} | ${theme2} |\n` +
       `| **Sampled Colors** | ${colors1} | ${colors2} |\n` +
       `| **Detected Words (OCR)** | ${img1.ocr?.wordsCount || 0} words (${ocrSnippet1}) | ${img2.ocr?.wordsCount || 0} words (${ocrSnippet2}) |\n\n` +
-      `*Note: Deep side-by-side semantic comparison beyond pixel metrics and OCR requires an active multimodal vision model.*`;
+      `*Note: Deep side-by-side semantic comparison beyond pixel metrics and OCR failed (${failureSummary}).*`;
 
     return {
-      summary: `Comparison of "${img1.filename}" (${theme1}, ${img1.ocr?.wordsCount || 0} OCR words) vs "${img2.filename}" (${theme2}, ${img2.ocr?.wordsCount || 0} OCR words).`,
+      summary: `Limited OCR & pixel comparison of "${img1.filename}" vs "${img2.filename}" (multimodal vision unavailable).`,
       formattedAnswer: compText,
       matrix: [
         {
@@ -1597,7 +1693,12 @@ Output valid JSON only with keys:
           details: `"${img1.filename}" contains ${img1.ocr?.wordsCount || 0} OCR words; "${img2.filename}" contains ${img2.ocr?.wordsCount || 0} OCR words.`,
         },
       ],
-      recommendation: `Ensure visual evaluation aligns with your target theme (${theme1} vs ${theme2}); live multimodal VLM review is recommended for nuanced aesthetic judgment.`,
+      recommendation: `Ensure visual evaluation aligns with your target theme (${theme1} vs ${theme2}); live multimodal VLM review is required for nuanced aesthetic judgment.`,
+      visionProvider: 'LimitedOcrPixelFallback',
+      visionModel: null,
+      visionProviderFailed: true,
+      providerErrors,
+      providerFailureSummary: failureSummary,
     };
   }
 
