@@ -189,6 +189,9 @@ class ImageProcessor {
     // 7. Spatial Layout Zone Analysis (grounded in pixel geometry + bottom/top OCR evidence)
     const layoutZones = await this.analyzeLayoutZones(imgBuffer, width, height, luminance, ocrResult.spatialLines || []);
 
+    // 7b. Classical Computer Vision Metrics (Sobel edge density, sharpness, chart bar column heights)
+    const cvMetrics = await this.extractClassicalCvMetrics(imgBuffer, width, height, theme);
+
     // 8. Heuristic Visual Category Classification
     const detectedType = this.classifyVisualType({
       ocrText: ocrResult.text,
@@ -204,22 +207,6 @@ class ImageProcessor {
     const canonicalMime = FORMAT_TO_MIME[detectedFmt] || mimeType || 'image/png';
     const base64Encoded = imgBuffer.toString('base64');
     const dataUrl = `data:${canonicalMime};base64,${base64Encoded}`;
-
-    // Prepare VLM-compatible raster payload (converts SVGs to PNG and caps edge at 2048px)
-    let vlmMimeType = canonicalMime === 'image/svg+xml' ? 'image/png' : canonicalMime;
-    let vlmBase64 = base64Encoded;
-    let vlmDataUrl = dataUrl;
-    try {
-      if (canonicalMime === 'image/svg+xml' || width > 2048 || height > 2048) {
-        const normalizedBuf = await sharp(imgBuffer)
-          .resize(2048, 2048, { fit: 'inside', withoutEnlargement: true })
-          .png()
-          .toBuffer();
-        vlmMimeType = 'image/png';
-        vlmBase64 = normalizedBuf.toString('base64');
-        vlmDataUrl = `data:image/png;base64,${vlmBase64}`;
-      }
-    } catch (_) {}
 
     return {
       filename,
@@ -243,6 +230,7 @@ class ImageProcessor {
         estimatedWcagContrast: sampledContrastEstimate || (contrastIndex > 45 ? 'Estimated adequate (> 4.5:1 between main clusters)' : 'Borderline / Low contrast variance'),
       },
       layoutZones,
+      cvMetrics,
       detectedType,
       ocr: {
         hasText: ocrResult.text.length > 3,
@@ -254,9 +242,6 @@ class ImageProcessor {
       },
       base64: base64Encoded,
       dataUrl,
-      vlmMimeType,
-      vlmBase64,
-      vlmDataUrl,
       limitations: [],
     };
   }
@@ -600,6 +585,106 @@ class ImageProcessor {
 
     // 7. General Photograph / Graphic
     return 'GENERAL_PHOTOGRAPH';
+  }
+
+  /**
+   * Classical non-AI computer vision feature extraction:
+   * - Sobel edge density per quadrant (visual clutter / focal region concentration)
+   * - Laplacian variance sharpness estimate (flags heavily blurred images honestly)
+   * - Vertical bar/column foreground projection (approximates trend in simple bar charts)
+   */
+  async extractClassicalCvMetrics(imgBuffer, origWidth, origHeight, theme = 'Dark Theme') {
+    const sampleW = 160;
+    const sampleH = 120;
+    try {
+      const { data } = await sharp(imgBuffer)
+        .resize(sampleW, sampleH, { fit: 'fill' })
+        .greyscale()
+        .raw()
+        .toBuffer({ resolveWithObject: true });
+
+      const at = (x, y) => data[Math.max(0, Math.min(sampleH - 1, y)) * sampleW + Math.max(0, Math.min(sampleW - 1, x))];
+      const quadrants = { topLeft: 0, topRight: 0, bottomLeft: 0, bottomRight: 0 };
+      let edgeSum = 0;
+      let lapSum = 0;
+      let lapSqSum = 0;
+      let count = 0;
+
+      for (let y = 1; y < sampleH - 1; y++) {
+        for (let x = 1; x < sampleW - 1; x++) {
+          const gx =
+            -at(x - 1, y - 1) - 2 * at(x - 1, y) - at(x - 1, y + 1) +
+            at(x + 1, y - 1) + 2 * at(x + 1, y) + at(x + 1, y + 1);
+          const gy =
+            -at(x - 1, y - 1) - 2 * at(x, y - 1) - at(x + 1, y - 1) +
+            at(x - 1, y + 1) + 2 * at(x, y + 1) + at(x + 1, y + 1);
+          const mag = Math.sqrt(gx * gx + gy * gy);
+          edgeSum += mag;
+          const lap = 4 * at(x, y) - at(x - 1, y) - at(x + 1, y) - at(x, y - 1) - at(x, y + 1);
+          lapSum += lap;
+          lapSqSum += lap * lap;
+          count++;
+
+          if (mag > 85) {
+            const qKey =
+              (y < sampleH / 2 ? 'top' : 'bottom') +
+              (x < sampleW / 2 ? 'Left' : 'Right');
+            quadrants[qKey] += 1;
+          }
+        }
+      }
+
+      const meanEdgeDensity = count > 0 ? Number((edgeSum / count).toFixed(2)) : 0;
+      const meanLap = count > 0 ? lapSum / count : 0;
+      const laplacianVariance = count > 0 ? Number((lapSqSum / count - meanLap * meanLap).toFixed(2)) : 0;
+      const isPotentiallyBlurry = laplacianVariance < 45 && meanEdgeDensity < 18;
+
+      // Foreground projection by vertical slice (10 columns) to estimate chart/column rise or fall
+      const bgRef = theme.toLowerCase().includes('light') ? 240 : 20;
+      const sliceCount = 10;
+      const sliceWidth = Math.floor(sampleW / sliceCount);
+      const columnInk = [];
+      for (let s = 0; s < sliceCount; s++) {
+        let fgPixels = 0;
+        for (let x = s * sliceWidth; x < (s + 1) * sliceWidth; x++) {
+          for (let y = Math.floor(sampleH * 0.15); y < Math.floor(sampleH * 0.85); y++) {
+            if (Math.abs(at(x, y) - bgRef) > 38) fgPixels++;
+          }
+        }
+        columnInk.push(fgPixels);
+      }
+
+      const activeSlices = columnInk.filter((v) => v > 15);
+      let spatialTrendHint = 'Balanced distribution';
+      if (activeSlices.length >= 4) {
+        const firstHalf = activeSlices.slice(0, Math.floor(activeSlices.length / 2));
+        const secondHalf = activeSlices.slice(Math.floor(activeSlices.length / 2));
+        const avg1 = firstHalf.reduce((a, b) => a + b, 0) / firstHalf.length;
+        const avg2 = secondHalf.reduce((a, b) => a + b, 0) / secondHalf.length;
+        if (avg2 > avg1 * 1.18) spatialTrendHint = 'Higher foreground ink/feature density toward right half (possible upward trend or right-heavy layout)';
+        else if (avg1 > avg2 * 1.18) spatialTrendHint = 'Higher foreground ink/feature density toward left half (left-aligned hero or downward progression)';
+      }
+
+      const maxQuad = Object.entries(quadrants).sort((a, b) => b[1] - a[1])[0]?.[0] || 'topLeft';
+
+      return {
+        meanEdgeDensity,
+        laplacianVariance,
+        isPotentiallyBlurry,
+        edgeQuadrants: quadrants,
+        densestEdgeRegion: maxQuad,
+        spatialTrendHint,
+      };
+    } catch {
+      return {
+        meanEdgeDensity: 0,
+        laplacianVariance: 0,
+        isPotentiallyBlurry: false,
+        edgeQuadrants: { topLeft: 0, topRight: 0, bottomLeft: 0, bottomRight: 0 },
+        densestEdgeRegion: 'unknown',
+        spatialTrendHint: 'Unavailable',
+      };
+    }
   }
 }
 
