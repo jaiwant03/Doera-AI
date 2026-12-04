@@ -29,8 +29,8 @@ export const getIntegrations = async (req, res, next) => {
       integrations: {
         gmail: integrationMap.gmail || { connected: false },
         googlePlaces: { configured: !!config.googlePlacesApiKey },
-        workflows: { engine: 'Native Node.js Autonomous Engine', status: 'active' },
-        llm: { provider: config.llmProvider, model: 'llama-3.3-70b-versatile' },
+        workflows: { engine: 'Native Node.js Deterministic Engine', status: 'active' },
+        llm: { provider: 'doera-native', mode: config.intelligenceMode || 'deterministic', model: 'doera-deterministic-v1' },
       },
     });
   } catch (error) {
