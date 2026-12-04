@@ -1059,7 +1059,10 @@ Output structured JSON:
             continue;
           }
           if (capturing) {
-            if (/^(?:problem\s+statement|existing\s+system|proposed\s+solution|proposed\s+system|system\s+architecture|architecture|tech\s*stack|technologies\s+used|workflow|application\s+workflow|key\s+features|strengths|advantages|weaknesses|limitations|risks|conclusion|future\s+scope|references|timeline|dates)[:\s]*$/i.test(line)) {
+            if (
+              /^(?:problem\s+statement|existing\s+system|proposed\s+solution|proposed\s+system|system\s+architecture|architecture|tech\s*stack|technologies\s+used|workflow|application\s+workflow|key\s+features|strengths|advantages|weaknesses|limitations|risks|conclusion|future\s+scope|references|timeline|dates)[:\s]*$/i.test(line) ||
+              /^\d+\.\s*(?:api\s+documentation|er\s+diagram|database\s+schema|architecture\s+diagram|conclusion|future\s+scope|testing)\b/i.test(line)
+            ) {
               capturing = false;
               continue;
             }
@@ -1072,33 +1075,46 @@ Output structured JSON:
       return collected;
     };
 
-    const findWithCitation = (keywords) => {
-      for (const sp of slidesOrPages) {
-        const spText = sp.text || '';
-        for (const kw of keywords) {
-          if (new RegExp(`\\b${kw}\\b`, 'i').test(spText)) {
-            const cit = citLabel(sp.pageNumber);
-            const line =
-              spText
-                .split('\n')
-                .map(cleanExtractedLine)
-                .find((l) => new RegExp(`\\b${kw}\\b`, 'i').test(l)) || `${kw}`;
-            return { match: line, citation: cit };
+    const findWithCitation = (keywords, maxMatches = 1) => {
+      const results = [];
+      const seenLines = new Set();
+      for (const kw of keywords) {
+        const kwRe = new RegExp(`\\b${kw}\\b`, 'i');
+        for (const sp of slidesOrPages) {
+          const spLines = String(sp.text || '')
+            .split('\n')
+            .map(cleanExtractedLine)
+            .filter(Boolean);
+          for (const line of spLines) {
+            if (kwRe.test(line) && !seenLines.has(line)) {
+              seenLines.add(line);
+              results.push({ match: line, citation: citLabel(sp.pageNumber) });
+              if (results.length >= maxMatches) {
+                return maxMatches === 1 ? results[0] : results;
+              }
+            }
           }
         }
       }
-      return null;
+      if (maxMatches === 1) return results[0] || null;
+      return results;
     };
 
     const extractTechMap = () => {
       const techMap = {};
       const lines = text.split(/\r?\n/).map(cleanExtractedLine).filter(Boolean);
       for (const l of lines) {
-        const m = l.match(
-          /^(Frontend|Client|Backend|Server|Database|Storage|Auth|Authentication|File Storage|Email|AI|LLM|APIs?\s*(?:&|and)?\s*Integrations?|Communication|Deployment|Hosting)\s*[:\-]\s*(.+)$/i
-        );
+        const m =
+          l.match(
+            /^(Frontend|Client|Backend|Server|Database|Storage|Auth|Authentication|File Storage|Email|AI|LLM|APIs?\s*(?:&|and)?\s*Integrations?|Communication|Deployment|Hosting)\s*[:\-]\s*(.+)$/i
+          ) ||
+          l.match(
+            /^(Frontend|Backend|Database|File Storage|Authentication|Auth|Deployment|Hosting|Email)\s+([A-Z0-9][^\n]{4,})$/i
+          );
         if (m) {
           const rawKey = m[1].toLowerCase();
+          const val = m[2].trim();
+          if (/^schema\s*:/i.test(val) || /^included in/i.test(val)) continue;
           const normKey = rawKey.includes('front') || rawKey === 'client'
             ? 'frontend'
             : rawKey.includes('back') || rawKey === 'server'
@@ -1106,7 +1122,11 @@ Output structured JSON:
             : rawKey.includes('database') || rawKey === 'storage'
             ? 'database'
             : rawKey;
-          if (!techMap[normKey]) techMap[normKey] = m[2].trim();
+          if (!techMap[normKey]) {
+            techMap[normKey] = val;
+          } else if (!techMap[normKey].includes(val)) {
+            techMap[normKey] = `${techMap[normKey]} | ${val}`;
+          }
         }
       }
       return techMap;
@@ -1268,6 +1288,12 @@ Output structured JSON:
 
       if (!hasTesting) {
         missingInfo.push('Testing strategy, error recovery, and validation benchmarks are not specified in the document.');
+        inferredRisks.push({
+          title: 'Undocumented Testing Strategy & Error Recovery',
+          basis: 'The uploaded document describes system workflows without specifying automated testing coverage, validation benchmarks, or failure-recovery paths.',
+          impact: 'Uncovered edge cases or external service interruptions may go undetected without documented fallback handling.',
+          isInference: true,
+        });
         recommendations.push({
           title: 'Establish Automated Validation & Integration Testing',
           existingLimitation: 'The document does not describe automated verification or failure-handling tests.',
@@ -1391,15 +1417,24 @@ Output structured JSON:
 
     // --- 5. TECHNICAL_ARCHITECTURE_EXPLANATION (Preserves # Technical Architecture contract cleanly) ---
     if (requestIntent === 'TECHNICAL_ARCHITECTURE_EXPLANATION') {
-      const feMatch =
-        techMap.frontend ||
-        findWithCitation(['frontend', 'react', 'next\\.js', 'vue', 'angular', 'web client', 'mobile app', 'tailwind', 'ui'])?.match;
-      const beMatch =
-        techMap.backend ||
-        findWithCitation(['backend', 'node\\.js', 'express', 'python', 'fastapi', 'django', 'flask', 'spring boot', 'api gateway'])?.match;
-      const dbMatch =
-        techMap.database ||
-        findWithCitation(['database', 'postgresql', 'postgres', 'mongodb', 'mysql', 'redis', 'supabase', 'firebase', 'sqlite'])?.match;
+      const feHits = findWithCitation(['react 18', 'next\\.js', 'react', 'vue', 'angular', 'tailwind', 'frontend', 'web client'], 2);
+      const beHits = findWithCitation(['express 4', 'express', 'node\\.js', 'fastapi', 'django', 'flask', 'spring boot', 'backend'], 2);
+      const dbHits = findWithCitation(['mongodb atlas', 'mongodb', 'postgresql', 'postgres', 'mysql', 'redis', 'supabase', 'sqlite', 'database'], 2);
+
+      const combineTier = (mapped, hits) => {
+        const parts = [];
+        if (mapped) parts.push(mapped);
+        for (const h of hits || []) {
+          if (h?.match && !parts.some((p) => p.includes(h.match) || h.match.includes(p))) {
+            parts.push(h.match);
+          }
+        }
+        return parts.join(' | ') || null;
+      };
+
+      const feMatch = combineTier(techMap.frontend, feHits);
+      const beMatch = combineTier(techMap.backend, beHits);
+      const dbMatch = combineTier(techMap.database, dbHits);
 
       const extParts = [];
       if (techMap['file storage'] || techMap['storage']) extParts.push(`File Storage: ${techMap['file storage'] || techMap['storage']}`);
@@ -1407,8 +1442,10 @@ Output structured JSON:
       if (techMap.email) extParts.push(`Email: ${techMap.email}`);
       if (techMap.deployment || techMap.hosting) extParts.push(`Deployment: ${techMap.deployment || techMap.hosting}`);
       if (extParts.length === 0) {
-        const extCit = findWithCitation(['apis?', 'rest', 'graphql', 'stripe', 'sendgrid', 'jwt', 'oauth', 'supabase', 'render', 'vercel', 'groq', 'openai', 'gemini']);
-        if (extCit) extParts.push(extCit.match);
+        const extHits = findWithCitation(['supabase', 'vercel', 'render', 'nodemailer', 'smtp', 'stripe', 'oauth', 'jwt', 'groq', 'openai', 'gemini'], 3);
+        for (const h of extHits) {
+          if (h?.match) extParts.push(h.match);
+        }
       }
 
       const notSpecified = 'The document does not specify this implementation detail.';

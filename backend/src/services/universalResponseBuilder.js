@@ -1125,6 +1125,7 @@ export function buildDocumentAnalysisResponse(docs, crossDocAnalysis, task, user
   if (requestIntent === 'COMPREHENSIVE_PROPOSAL_ANALYSIS' && primaryDoc.proposalAnalysis) {
     const p = primaryDoc.proposalAnalysis;
     md += `## Project Proposal Analysis: ${primaryDoc.filename || 'Uploaded Proposal'}\n\n`;
+    md += `**Document:** ${primaryDoc.filename || 'Uploaded Proposal'} (\`${primaryDoc.fileType || 'DOCUMENT'}\`)\n\n`;
 
     let secNum = 1;
     const addSec = (title, body) => {
@@ -1495,7 +1496,10 @@ export function buildDocumentAnalysisResponse(docs, crossDocAnalysis, task, user
     const arch = primaryDoc.architectureAnalysis || {};
     const weaknesses = primaryDoc.identifiedWeaknesses || [];
     const improvements = primaryDoc.recommendations || [];
-    const assessment = primaryDoc.overallAssessment || primaryDoc.summary || '';
+    const assessment =
+      primaryDoc.overallAssessment ||
+      primaryDoc.summary ||
+      `Assessment synthesized strictly from the documented system architecture, ${weaknesses.length} identified weakness(es), and ${improvements.length} targeted improvement(s) above.`;
     const execSummary = arch.summary || primaryDoc.summary || `Grounded overview of "${primaryDoc.filename || 'Uploaded Proposal'}".`;
     const missing = primaryDoc.missingInformation || [];
 
