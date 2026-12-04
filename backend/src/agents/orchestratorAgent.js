@@ -1,5 +1,4 @@
 import universalIntentService, { CATEGORIES } from '../services/universalIntentService.js';
-import llmService from '../services/llmService.js';
 import { logger } from '../utils/logger.js';
 
 class OrchestratorAgent {
@@ -23,53 +22,8 @@ class OrchestratorAgent {
       : (intent.requiredAgents || ['Planner', 'Research', 'Verification']);
     const missionType = taskContext.missionType || '';
 
-    // 2. Formulate subtasks dynamically (skip extra LLM round-trip for structured workflows)
-    let subtasks = [];
-    const skipLlmSubtaskPlanning =
-      intent.primaryCategory === CATEGORIES.MISSION_PLANNING ||
-      intent.primaryCategory === CATEGORIES.COMMUNICATION ||
-      missionType === 'ACADEMIC_RESEARCH' ||
-      missionType === 'BUDGET_PLANNING' ||
-      missionType === 'EMAIL_DRAFT_ONLY' ||
-      requiredAgents.includes('DataAnalysis') ||
-      requiredAgents.includes('Vision') ||
-      requiredAgents.includes('Planning') ||
-      requiredAgents.includes('Budget');
-
-    if (!skipLlmSubtaskPlanning) {
-      try {
-        const systemPrompt = `You are DOERA AI's Supervisor & Planner Agent.
-Formulate a minimal, efficient list of subtasks for: "${userRequest}".
-Activated Agents: ${requiredAgents.join(', ')}.
-Available Agents: Planner, Research, Location, Comparison, Communication, Execution, Verification, Document, DataAnalysis, Vision, FollowUp.
-
-Output pure JSON:
-{
-  "summary": "Clear 1-sentence execution directive",
-  "subtasks": [
-    { "id": "sub_1", "title": "Analyze and plan request", "agent": "Planner", "status": "completed", "dependencies": [] },
-    { "id": "sub_2", "title": "Task title", "agent": "AgentName", "status": "pending", "dependencies": ["sub_1"] }
-  ]
-}`;
-
-        const planResult = await llmService.generate({
-          systemPrompt,
-          userPrompt: `Category: ${intent.primaryCategory}\nRequest: "${userRequest}"`,
-          jsonMode: true,
-          temperature: 0.1,
-        });
-
-        if (planResult && Array.isArray(planResult.subtasks) && planResult.subtasks.length > 0) {
-          subtasks = planResult.subtasks;
-        }
-      } catch (err) {
-        logger.warn('[Supervisor/Planner Agent] Subtask LLM formulation notice, using structured defaults:', err.message);
-      }
-    }
-
-    if (subtasks.length === 0) {
-      subtasks = this.buildDefaultSubtasks(userRequest, requiredAgents, { intent, missionType });
-    }
+    // 2. Formulate subtasks via pure deterministic workflow builder (zero LLM calls)
+    const subtasks = this.buildDefaultSubtasks(userRequest, requiredAgents, { intent, missionType });
 
     const isNonLocalMission =
       missionType === 'ACADEMIC_RESEARCH' ||
