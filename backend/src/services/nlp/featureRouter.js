@@ -82,16 +82,17 @@ export function routeIntent({
     }
     requiredAgents.add('Verification');
     expectedOutput = isEvent ? 'EVENT_EXECUTION_PLAN' : 'ROADMAP_PLAN';
-  } else if (flags.isEmailDraftOnly || flags.isOutreach) {
+  } else if (flags.isEmailDraftOnly || flags.isEmailSendExplicit || flags.isOutreach) {
     categories.push(CATEGORIES.COMMUNICATION);
-    missionType = MISSION_TYPES.EMAIL_DRAFT_ONLY;
+    const wantsSend = Boolean(flags.isEmailSendExplicit || (/\bsend\b/i.test(cleanText) && !/\bdraft\b/i.test(cleanText)));
+    missionType = wantsSend ? null : MISSION_TYPES.EMAIL_DRAFT_ONLY;
     primaryCategory = CATEGORIES.COMMUNICATION;
     requiredAgents.add('Communication');
-    if (/\bsend\b/i.test(cleanText) && !/\bdraft\b/i.test(cleanText)) {
+    if (wantsSend) {
       requiredAgents.add('Execution');
     }
     requiredAgents.add('Verification');
-    expectedOutput = 'EMAIL_DRAFT';
+    expectedOutput = wantsSend ? 'EMAIL_APPROVAL_REQUEST' : 'EMAIL_DRAFT';
   } else if (flags.isBudgetOnly) {
     categories.push(CATEGORIES.MISSION_PLANNING);
     missionType = MISSION_TYPES.BUDGET_PLANNING;
@@ -155,7 +156,7 @@ export function routeIntent({
 
   const requiresExternalDispatch =
     categories.includes(CATEGORIES.COMMUNICATION) &&
-    (/\bsend\b/i.test(cleanText) && !/\bdraft\s+only|just\s+draft|prepare\s+draft/i.test(cleanText));
+    (flags.isEmailSendExplicit || (/\bsend\b/i.test(cleanText) && !/\bdraft\s+only|just\s+draft|prepare\s+draft/i.test(cleanText)));
 
   return {
     primaryObjective: cleanText,

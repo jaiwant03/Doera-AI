@@ -191,6 +191,7 @@ export function extractSignalFlags(text = '', attachments = [], hasDocumentConte
     isImageAnalysis,
     isDataAnalysis,
     isStatisticalCalculation,
+    isEmailSendExplicit,
     isEmailDraftOnly,
     isPersonalSchedule,
     isAcademicPaperResearch,

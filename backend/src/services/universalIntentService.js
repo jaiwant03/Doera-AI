@@ -3,6 +3,7 @@ import { MISSION_TYPES } from './missionContextService.js';
 import {
   extractConstraints,
   extractLocation as nlpExtractLocation,
+  canonicalizeSpelling,
 } from './nlp/index.js';
 
 export const CATEGORIES = {
@@ -31,7 +32,7 @@ class UniversalIntentService {
    */
   async understandRequest(userRequest, attachments = [], memoryContext = '', historyContext = '') {
     const text = (userRequest || '').trim();
-    const lower = text.toLowerCase();
+    const lower = canonicalizeSpelling(text).toLowerCase();
 
     // 1. Rule-based heuristic signal detection
     const hasAttachments = Array.isArray(attachments) && attachments.length > 0;
@@ -52,32 +53,47 @@ class UniversalIntentService {
       /(summarize|analyze|review|extract|read|explain|examine)\s+(this|the|my)?\s*(pdf|document|file|doc|docx|ppt|pptx|presentation|slides?|deck|report|invoice|paper|proposal)/i.test(lower) ||
       /(slide[\s-]+by[\s-]+slide|explain\s+slide\s*\d+|project\s+proposal\s+ppt)/i.test(lower);
 
-    const isDataAnalysis = hasSpreadsheetAttachment || (!isDocAnalysis && !hasImageAttachment && isStatisticalCalculation) || (
+    const isImageTextRequest =
+      /\b(?:review|analyze|inspect|explain|describe)\s+(?:this|the|my)?\s*(?:ui\s+design\s+)?(?:screenshot|image|photo|picture|diagram|interface)\b/i.test(lower) ||
+      /\b(?:what\s+is\s+(?:this|the)\s+(?:image|screenshot)\s+about|extract\s+text\s+from\s+(?:this\s+)?image)\b/i.test(lower);
+
+    const isDataAnalysis = hasSpreadsheetAttachment || (!isDocAnalysis && !hasImageAttachment && !isImageTextRequest && isStatisticalCalculation) || (
       !isDocAnalysis &&
       !hasImageAttachment &&
-      /(analyze|analysis|trend|distribution|correlation|dataset|csv|excel|spreadsheet|sheet|metrics|statistics|table|data|chart|expenses?|spending|sales|revenue|profit|cost|price|transactions?|columns?|rows?|top\s*\d+|lowest|highest|average|mean|median|mode|variance|variation|standard\s*deviation|std\s*dev|stdev|coefficient\s*of\s*variation|\bcv\b|skewness|kurtosis|quartiles?|iqr|interquartile|covariance|range|sum|total|rank|growth|outliers?|anomalies|spread|middle\s*value|most\s*frequent|how\s*much\s*variation)/i.test(lower) &&
+      !isImageTextRequest &&
+      /(analyze|analysis|trend|distribution|correlation|dataset|csv|excel|spreadsheet|sheet|metrics|statistics|table|data|chart|expenses?|spending|sales|revenue|profit|cost|price|transactions?|columns?|rows?|top\s*\d+|lowest|highest|average|mean|median|mode|variance|variation|standard\s*deviation|std\s*dev|stdev|coefficient\s*of\s*variation|\bcv\b|skewness|kurtosis|quartiles?|iqr|interquartile|covariance|range|sum|total|rank|growth|outliers?|anomalies|spread|middle\s*value|most\s*frequent|how\s*much\s*variation|filter\s+(?:only|by|where))/i.test(lower) &&
       (hasSpreadsheetAttachment || /(dataset|dataframe|spreadsheet|numbers|rows|columns|expenses?|sales|table|chart|amount|day|year|month|values|records)/i.test(lower) || Boolean(historyContext))
     );
+    const isEmailSendExplicit =
+      !hasSpreadsheetAttachment &&
+      !isDocAnalysis &&
+      !hasImageAttachment &&
+      /\b(?:send|dispatch)\s+(?:this|the|an?)?\s*(?:[a-z]+\s+){0,2}(?:email|mail)\b/i.test(lower) &&
+      !/\b(?:draft\s+only|just\s+draft|prepare\s+draft|before\s+sending|not\s+send)\b/i.test(lower);
     const isEmailDraftOnly =
       !hasSpreadsheetAttachment &&
       !isDataAnalysis &&
       !isDocAnalysis &&
-      /(?:^\s*(?:please\s+)?(?:draft|write|compose|prepare)\s+(?:a|an)?\s*(?:formal|professional|official|polite|brief)?\s*(?:email|mail|letter|permission\s+letter|request\s+email)|\bdraft\s+(?:an?\s+)?email\b)/i.test(lower) &&
-      !/\b(execution\s*plan|complete\s*plan|hackathon|send\s+now|dispatch\s+now|automatically\s+send)\b/i.test(lower);
+      !isEmailSendExplicit &&
+      /(?:^\s*(?:please\s+)?(?:draft|write|compose|prepare|shorten|rewrite)\s+(?:a|an|the)?\s*(?:formal|professional|friendly|warm|concise|official|polite|brief)?\s*(?:email|mail|letter|subject|permission\s+letter|request\s+email)|\b(?:draft|write|compose)\s+(?:a|an)?\s*(?:[a-z]+\s+){0,2}(?:email|mail|letter)\b)/i.test(lower) &&
+      !/\b(execution\s*plan|complete\s*plan|hackathon)\b/i.test(lower);
     const isBudgetOnly =
       !hasSpreadsheetAttachment &&
       !isDataAnalysis &&
       !isDocAnalysis &&
       !isEmailDraftOnly &&
+      !isEmailSendExplicit &&
       /\b(budget|cost\s+breakdown|expense\s+plan)\b/i.test(lower) &&
       /(prepare|calculate|create|estimate|plan|breakdown|make|for)/i.test(lower) &&
       !/\b(schedule|timeline|itinerary|agenda|roadmap|execution\s*plan|complete\s*plan|organize|host)\b/i.test(lower);
     const isMissionPlanning =
       !isEmailDraftOnly &&
+      !isEmailSendExplicit &&
       !isBudgetOnly &&
       (
-        /(organize|plan|host|conduct|manage|execution\s*plan|complete\s*plan)\s+(?:a|an)?\s*(?:two-day|2-day|\d+-day)?\s*(?:[a-z0-9_-]+\s+){0,4}(?:hackathon|event|symposium|conference|workshop|fest|competition|championship|bootcamp|seminar)/i.test(lower) ||
-        ((/hackathon|symposium|conference|fest|workshop/i.test(lower) || /\borganize\b/i.test(lower)) && /budget|participants|schedule|plan/i.test(lower))
+        /(organize|plan|host|conduct|manage|set\s+up|execution\s*plan|complete\s*plan)\s+(?:a|an|the|my|our)?\s*(?:two-day|2-day|\d+-day)?\s*(?:[a-z0-9_-]+\s+){0,4}(?:hackathon|event|symposium|conference|workshop|fest|competition|championship|bootcamp|seminar|meetup|wedding|ceremony)/i.test(lower) ||
+        /\bcreate\s+(?:a|an|the|my)?\s*(?:schedule|execution\s+plan|plan)\s+for\s+(?:a|an|the|my)?\s*(?:[a-z0-9_-]+\s+){0,3}(?:hackathon|event|conference|workshop|fest|project)/i.test(lower) ||
+        ((/hackathon|symposium|conference|fest|workshop|meetup/i.test(lower) || /\borganize\b/i.test(lower)) && /budget|participants|schedule|plan/i.test(lower))
       );
     const isRoadmapPlanning =
       !isDataAnalysis &&
@@ -92,7 +108,7 @@ class UniversalIntentService {
       /\b(research\s+papers?|academic\s+papers?|scientific\s+papers?|papers?\s+(?:on|about)|literature\s+review|arxiv|citations?)\b/i.test(lower);
 
     const isTravel = /(plan a trip|travel to|itinerary|route from|trip to|driving to|visit.*for \d+ days|flight|road trip)/i.test(lower) && !isMissionPlanning && !isRoadmapPlanning;
-    const isOutreach = /(contact|inquir|send email|email them|whatsapp|reach out|get quote|quotation|call them|message them)/i.test(lower) && !isMissionPlanning && !isEmailDraftOnly && !isStatisticalCalculation;
+    const isOutreach = (isEmailSendExplicit || /(contact|inquir|send\s+(?:an?\s+)?email|email them|whatsapp|reach out|get quote|quotation|call them|message them)/i.test(lower)) && !isMissionPlanning && !isEmailDraftOnly && !isStatisticalCalculation;
     const isBooking = /(book|appointment|slot|reserve|schedule)/i.test(lower) && !isMissionPlanning && !isRoadmapPlanning && !isEmailDraftOnly && !isStatisticalCalculation;
     const isComparison = /(compare|difference between|vs\b|versus|pros and cons|best (among|of|option)|which is better)/i.test(lower);
     const isLocation = /(?:(?:near|around)\s+(?:me|here|[a-z]+)|(?:in|at|near)\s+(?:coimbatore|chennai|bangalore|bengaluru|mumbai|delhi|hyderabad|kolkata|pune|ooty|tirupur|salem|madurai|calicut|kochi)|local\s+(?:businesses?|services?|shops?|stores?)|cinema|theatre|theater|multiplex|hospital|clinic|electrician|plumber|mechanic|restaurant|cafe|repair|printing\s+shop)/i.test(lower) &&
@@ -116,12 +132,13 @@ class UniversalIntentService {
       isLocation ||
       isTravel ||
       isDocAnalysis ||
-      hasImageAttachment
+      hasImageAttachment ||
+      isImageTextRequest
     ) {
       return this.deterministicClassify(text, {
         hasAttachments,
         hasSpreadsheetAttachment,
-        hasImageAttachment,
+        hasImageAttachment: hasImageAttachment || isImageTextRequest,
         isDocAnalysis,
         isDataAnalysis: hasSpreadsheetAttachment || isStatisticalCalculation,
         isAcademicPaperResearch,
@@ -573,7 +590,10 @@ class UniversalIntentService {
       requiresHumanApproval: flags.isOutreach || flags.isBooking,
       expectedOutput: flags.isComparison ? 'COMPARISON_TABLE' : (flags.isTravel ? 'TRAVEL_ITINERARY' : 'STRUCTURED_RESPONSE'),
       missingInformation: extracted.missingInformation,
-      clarificationNeeded: extracted.missingInformation.length > 0 ? extracted.missingInformation.join('; ') : null,
+      clarificationNeeded:
+        primaryCategory === CATEGORIES.LOCATION_DISCOVERY || primaryCategory === CATEGORIES.COMMUNICATION
+          ? null
+          : (extracted.missingInformation.length > 0 ? extracted.missingInformation.join('; ') : null),
       requiredAgents: Array.from(requiredAgents),
     };
   }
