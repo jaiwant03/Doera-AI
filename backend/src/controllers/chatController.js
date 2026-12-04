@@ -2,6 +2,7 @@ import { v4 as uuidv4 } from 'uuid';
 import Conversation from '../models/Conversation.js';
 import Message from '../models/Message.js';
 import Task from '../models/Task.js';
+import TaskEvent from '../models/TaskEvent.js';
 import AgentExecution from '../models/AgentExecution.js';
 import User from '../models/User.js';
 import Memory from '../models/Memory.js';
@@ -92,6 +93,116 @@ const enrichLocationData = async (task) => {
   }
   return null;
 };
+
+/**
+ * Shared deterministic follow-up override mapper across streamMessage and sendMessage.
+ * Preserves feature continuity without cross-conversation contamination.
+ */
+function applyFollowUpIntentOverrides(intent, contextPayload, message = '') {
+  if (!contextPayload?.isFollowUp || !contextPayload?.resolvedCategory) return;
+
+  intent.primaryCategory = contextPayload.resolvedCategory;
+  if (!Array.isArray(intent.categories)) intent.categories = [];
+  if (!intent.categories.includes(contextPayload.resolvedCategory)) {
+    intent.categories.unshift(contextPayload.resolvedCategory);
+  }
+
+  const fType = contextPayload.followUpType;
+  if (
+    fType === 'CHART_INSPECTION' ||
+    fType === 'STATISTICAL_INSPECTION' ||
+    fType === 'MISSION_PLANNING_CONTINUATION' ||
+    fType === 'DOCUMENT_INSPECTION' ||
+    fType === 'LOCAL_RESEARCH_FOLLOW_UP' ||
+    fType === 'LOCAL_RESEARCH_CONTINUATION' ||
+    fType === 'EMAIL_REVISION'
+  ) {
+    intent.isActionTask = true;
+  }
+
+  if (fType === 'CHART_INSPECTION' || fType === 'STATISTICAL_INSPECTION') {
+    intent.primaryCategory = 'DATA_ANALYSIS';
+    intent.missionType = 'DATA_ANALYTICS';
+    intent.requiredAgents = ['DataAnalysis', 'Verification'];
+  } else if (
+    fType === 'DOCUMENT_INSPECTION' ||
+    (fType === 'GENERAL_ELABORATION' && contextPayload.resolvedCategory === 'DOCUMENT_ANALYSIS')
+  ) {
+    intent.isActionTask = true;
+    intent.primaryCategory = 'DOCUMENT_ANALYSIS';
+    intent.missionType = 'DOCUMENT_ANALYSIS';
+    intent.requiredAgents = ['Document', 'Verification'];
+  } else if (fType === 'IMAGE_INSPECTION') {
+    intent.isActionTask = true;
+    intent.primaryCategory = 'IMAGE_ANALYSIS';
+    intent.missionType = 'IMAGE_ANALYSIS';
+    intent.requiredAgents = ['Vision'];
+  } else if (fType === 'LOCAL_RESEARCH_FOLLOW_UP' || fType === 'LOCAL_RESEARCH_CONTINUATION') {
+    if (!intent.requiredAgents.includes('LocalService')) intent.requiredAgents.push('LocalService');
+    if (!intent.requiredAgents.includes('Verification')) intent.requiredAgents.push('Verification');
+  } else if (fType === 'EMAIL_REVISION') {
+    const wantsSend = contextPayload.instructionType === 'SEND_DISPATCH_REQUEST';
+    intent.primaryCategory = 'COMMUNICATION';
+    intent.missionType = wantsSend ? null : 'EMAIL_DRAFT_ONLY';
+    intent.requiredAgents = wantsSend
+      ? ['Communication', 'Execution', 'Verification']
+      : ['Communication', 'Verification'];
+    intent.requiresHumanApproval = wantsSend;
+  } else if (fType === 'MISSION_PLANNING_CONTINUATION') {
+    const lowerMsg = String(message || '').toLowerCase();
+    const revAgents = [];
+    if (/\b(schedule|timeline|itinerary|agenda|roadmap|day|session|phase|adjust|update)\b/i.test(lowerMsg) || contextPayload.lastPlan) {
+      revAgents.push('Planning');
+    }
+    if (/\b(budget|cost|reduce|increase|cut|trim|rs|inr|₹|allocation|fund)\b/i.test(lowerMsg) || contextPayload.lastBudget) {
+      revAgents.push('Budget');
+    }
+    if (/\b(email|letter|draft|announcement|sponsor|hod|principal)\b/i.test(lowerMsg)) {
+      revAgents.push('Communication');
+    }
+    if (revAgents.length === 0) revAgents.push('Planning');
+    revAgents.push('Verification');
+    intent.requiredAgents = Array.from(new Set(revAgents));
+  } else if (
+    fType === 'GENERAL_ELABORATION' &&
+    contextPayload.resolvedCategory === 'GENERAL_QUESTION' &&
+    !contextPayload.lastPlan &&
+    !contextPayload.lastDraft &&
+    !contextPayload.lastCalculation &&
+    !contextPayload.hasStoredDocuments &&
+    !contextPayload.lastVisionAnalysis &&
+    !contextPayload.lastResearchResults
+  ) {
+    intent.clarificationNeeded =
+      'I need a bit more context before continuing. Could you specify which topic, uploaded file, plan, or email draft you would like me to elaborate on or shorten?';
+  }
+}
+
+async function recordInitialMissionLifecycle(taskId, effectiveMessage, category, agents = []) {
+  if (!taskId) return;
+  const now = Date.now();
+  const entries = [
+    {
+      taskId,
+      eventType: 'MISSION_RECEIVED',
+      agentName: 'Orchestrator',
+      agent: 'Orchestrator',
+      action: `Request Received: "${String(effectiveMessage || '').slice(0, 90)}"`,
+      message: 'Request Received',
+      timestamp: new Date(now),
+    },
+    {
+      taskId,
+      eventType: 'UNDERSTANDING_REQUEST',
+      agentName: 'Planner',
+      agent: 'Planner',
+      action: `Understanding Request & Identifying Capability: ${category} (${(agents || []).join(', ') || 'Core'})`,
+      message: 'Identifying Capability',
+      timestamp: new Date(now + 1),
+    },
+  ];
+  await TaskEvent.insertMany(entries, { ordered: false }).catch(() => {});
+}
 
 // 1. GET AVAILABLE CONFIGURED MODELS
 export const getModels = async (req, res) => {
@@ -357,61 +468,7 @@ export const streamMessage = async (req, res) => {
     );
 
     // If contextEngine identified an ongoing continuation or follow-up, enforce category
-    if (contextPayload.isFollowUp && contextPayload.resolvedCategory) {
-      intent.primaryCategory = contextPayload.resolvedCategory;
-      if (!intent.categories.includes(contextPayload.resolvedCategory)) {
-        intent.categories.unshift(contextPayload.resolvedCategory);
-      }
-      if (
-        contextPayload.followUpType === 'CHART_INSPECTION' ||
-        contextPayload.followUpType === 'MISSION_PLANNING_CONTINUATION' ||
-        contextPayload.followUpType === 'STATISTICAL_INSPECTION' ||
-        contextPayload.followUpType === 'DOCUMENT_INSPECTION' ||
-        contextPayload.followUpType === 'LOCAL_RESEARCH_FOLLOW_UP' ||
-        contextPayload.followUpType === 'LOCAL_RESEARCH_CONTINUATION'
-      ) {
-        intent.isActionTask = true;
-      }
-      if (
-        contextPayload.followUpType === 'DOCUMENT_INSPECTION' ||
-        (contextPayload.followUpType === 'GENERAL_ELABORATION' &&
-          contextPayload.resolvedCategory === 'DOCUMENT_ANALYSIS')
-      ) {
-        intent.isActionTask = true;
-        intent.primaryCategory = 'DOCUMENT_ANALYSIS';
-        intent.missionType = 'DOCUMENT_ANALYSIS';
-        intent.requiredAgents = ['Document', 'Verification'];
-      }
-      if (contextPayload.followUpType === 'IMAGE_INSPECTION') {
-        intent.isActionTask = true;
-        intent.primaryCategory = 'IMAGE_ANALYSIS';
-        intent.missionType = 'IMAGE_ANALYSIS';
-        intent.requiredAgents = ['Vision'];
-      }
-      if (
-        contextPayload.followUpType === 'LOCAL_RESEARCH_FOLLOW_UP' ||
-        contextPayload.followUpType === 'LOCAL_RESEARCH_CONTINUATION'
-      ) {
-        if (!intent.requiredAgents.includes('LocalService')) intent.requiredAgents.push('LocalService');
-        if (!intent.requiredAgents.includes('Verification')) intent.requiredAgents.push('Verification');
-      }
-      if (contextPayload.followUpType === 'MISSION_PLANNING_CONTINUATION') {
-        const lowerMsg = message.toLowerCase();
-        const revAgents = [];
-        if (/\b(schedule|timeline|itinerary|agenda|roadmap|day|session|phase|adjust|update)\b/i.test(lowerMsg) || contextPayload.lastPlan) {
-          revAgents.push('Planning');
-        }
-        if (/\b(budget|cost|reduce|increase|cut|trim|rs|inr|₹|allocation|fund)\b/i.test(lowerMsg) || contextPayload.lastBudget) {
-          revAgents.push('Budget');
-        }
-        if (/\b(email|letter|draft|announcement|sponsor|hod|principal)\b/i.test(lowerMsg)) {
-          revAgents.push('Communication');
-        }
-        if (revAgents.length === 0) revAgents.push('Planning');
-        revAgents.push('Verification');
-        intent.requiredAgents = Array.from(new Set(revAgents));
-      }
-    }
+    applyFollowUpIntentOverrides(intent, contextPayload, effectiveMessage);
 
     logger.info(
       `[DOERA Router] Intent: ${intent.primaryCategory} | Feature: ${contextPayload.followUpType || 'Standard'} | Agents: ${(intent.requiredAgents || []).join(', ')} | Dataset: ${effectiveAttachments[0]?.name || 'N/A'} | Request: "${message.slice(0, 80)}"`
@@ -475,6 +532,7 @@ export const streamMessage = async (req, res) => {
       });
 
       // Run execution through LangGraph dynamic agent workflow
+      await recordInitialMissionLifecycle(taskId, effectiveMessage, intent.primaryCategory, isolatedCtx.selectedAgents);
       let resultState = null;
       try {
         const initialState = {
@@ -1124,61 +1182,7 @@ export const sendMessage = async (req, res, next) => {
     );
 
     // If contextEngine identified an ongoing continuation or follow-up, enforce category
-    if (contextPayload.isFollowUp && contextPayload.resolvedCategory) {
-      intent.primaryCategory = contextPayload.resolvedCategory;
-      if (!intent.categories.includes(contextPayload.resolvedCategory)) {
-        intent.categories.unshift(contextPayload.resolvedCategory);
-      }
-      if (
-        contextPayload.followUpType === 'CHART_INSPECTION' ||
-        contextPayload.followUpType === 'MISSION_PLANNING_CONTINUATION' ||
-        contextPayload.followUpType === 'STATISTICAL_INSPECTION' ||
-        contextPayload.followUpType === 'DOCUMENT_INSPECTION' ||
-        contextPayload.followUpType === 'LOCAL_RESEARCH_FOLLOW_UP' ||
-        contextPayload.followUpType === 'LOCAL_RESEARCH_CONTINUATION'
-      ) {
-        intent.isActionTask = true;
-      }
-      if (
-        contextPayload.followUpType === 'DOCUMENT_INSPECTION' ||
-        (contextPayload.followUpType === 'GENERAL_ELABORATION' &&
-          contextPayload.resolvedCategory === 'DOCUMENT_ANALYSIS')
-      ) {
-        intent.isActionTask = true;
-        intent.primaryCategory = 'DOCUMENT_ANALYSIS';
-        intent.missionType = 'DOCUMENT_ANALYSIS';
-        intent.requiredAgents = ['Document', 'Verification'];
-      }
-      if (contextPayload.followUpType === 'IMAGE_INSPECTION') {
-        intent.isActionTask = true;
-        intent.primaryCategory = 'IMAGE_ANALYSIS';
-        intent.missionType = 'IMAGE_ANALYSIS';
-        intent.requiredAgents = ['Vision'];
-      }
-      if (
-        contextPayload.followUpType === 'LOCAL_RESEARCH_FOLLOW_UP' ||
-        contextPayload.followUpType === 'LOCAL_RESEARCH_CONTINUATION'
-      ) {
-        if (!intent.requiredAgents.includes('LocalService')) intent.requiredAgents.push('LocalService');
-        if (!intent.requiredAgents.includes('Verification')) intent.requiredAgents.push('Verification');
-      }
-      if (contextPayload.followUpType === 'MISSION_PLANNING_CONTINUATION') {
-        const lowerMsg = message.toLowerCase();
-        const revAgents = [];
-        if (/\b(schedule|timeline|itinerary|agenda|roadmap|day|session|phase|adjust|update)\b/i.test(lowerMsg) || contextPayload.lastPlan) {
-          revAgents.push('Planning');
-        }
-        if (/\b(budget|cost|reduce|increase|cut|trim|rs|inr|₹|allocation|fund)\b/i.test(lowerMsg) || contextPayload.lastBudget) {
-          revAgents.push('Budget');
-        }
-        if (/\b(email|letter|draft|announcement|sponsor|hod|principal)\b/i.test(lowerMsg)) {
-          revAgents.push('Communication');
-        }
-        if (revAgents.length === 0) revAgents.push('Planning');
-        revAgents.push('Verification');
-        intent.requiredAgents = Array.from(new Set(revAgents));
-      }
-    }
+    applyFollowUpIntentOverrides(intent, contextPayload, effectiveMessage);
 
     logger.info(
       `[DOERA Router] Intent: ${intent.primaryCategory} | Feature: ${contextPayload.followUpType || 'Standard'} | Agents: ${(intent.requiredAgents || []).join(', ')} | Dataset: ${effectiveAttachments[0]?.name || 'N/A'} | Request: "${message.slice(0, 80)}"`
@@ -1253,6 +1257,7 @@ export const sendMessage = async (req, res, next) => {
       });
 
       // Run execution through LangGraph dynamic agent workflow
+      await recordInitialMissionLifecycle(taskId, effectiveMessage, intent.primaryCategory, isolatedCtx.selectedAgents);
       let resultState = null;
       try {
         const initialState = {

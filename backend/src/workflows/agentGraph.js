@@ -580,12 +580,17 @@ const budgetNode = async (state) => {
  * 5. HUMAN APPROVAL GATE NODE
  */
 const approvalGateNode = async (state) => {
-  const primaryContact = state.externalContacts?.[0];
-  if (!primaryContact) {
+  const primaryContact = state.externalContacts?.[0] || null;
+  const isDirectEmailSend =
+    state.category === 'COMMUNICATION' &&
+    state.requiredAgents?.includes('Execution') &&
+    state.missionType !== MISSION_TYPES.EMAIL_DRAFT_ONLY;
+
+  if (!primaryContact && !isDirectEmailSend) {
     return { currentAgent: 'Verification' };
   }
 
-  // Draft the message
+  // Draft the message (either provider inquiry or direct user email dispatch)
   const outreachDraft = await communicationAgent.prepareOutreach(state, primaryContact);
 
   // If already authorized by user, proceed to communication
@@ -595,8 +600,12 @@ const approvalGateNode = async (state) => {
       currentAgent: 'Communication',
       currentAction: 'Authorization verified. Executing outreach...',
       pendingApproval: null,
+      communicationDrafts: [outreachDraft.draft || outreachDraft],
     };
   }
+
+  const targetName = primaryContact?.businessName || outreachDraft.recipientName || outreachDraft.recipient || 'Intended Recipient';
+  const targetDest = primaryContact?.email || primaryContact?.phone || primaryContact?.address || (outreachDraft.recipient?.includes('@') ? outreachDraft.recipient : 'Pending Recipient Email');
 
   // Create or retrieve persistent Approval Request
   let approvalRecord = null;
@@ -612,32 +621,34 @@ const approvalGateNode = async (state) => {
         approvalRecord = await approvalService.createApproval({
           userId: state.userId,
           taskId: state.taskId,
-          actionTitle: `Inquiry Outreach to ${primaryContact.businessName}`,
+          actionTitle: primaryContact ? `Inquiry Outreach to ${targetName}` : `Send Email: ${outreachDraft.subject}`,
           actionType: 'SEND_OUTREACH',
           actionPayload: outreachDraft,
           requestingAgent: 'Communication Agent',
-          purpose: `Inquire about service availability, earliest appointment slots, and pricing quotations for: "${state.userRequest}".`,
+          purpose: primaryContact
+            ? `Inquire about service availability, earliest appointment slots, and pricing quotations for: "${state.userRequest}".`
+            : `Send user-reviewed email (${outreachDraft.subject}) for: "${state.userRequest}".`,
           target: {
-            name: primaryContact.businessName,
-            destination: primaryContact.email || primaryContact.phone || primaryContact.address || 'Direct Provider Channel',
-            channel: outreachDraft.channel || (primaryContact.email ? 'Email' : 'WhatsApp / Phone'),
-            address: primaryContact.address || null,
-            phone: primaryContact.phone || null,
-            email: primaryContact.email || null,
+            name: targetName,
+            destination: targetDest,
+            channel: outreachDraft.channel || 'Email',
+            address: primaryContact?.address || null,
+            phone: primaryContact?.phone || null,
+            email: primaryContact?.email || (outreachDraft.recipient?.includes('@') ? outreachDraft.recipient : null),
           },
-          dataDisclosure: [
-            'Client Name (DOERA AI User)',
-            'Service Inquiry Directive',
-            'Target Service Location / City',
-            'Preferred Appointment Availability Window',
-          ],
-          estimatedCost: primaryContact.price || 0,
+          dataDisclosure: primaryContact
+            ? [
+                'Client Name (DOERA AI User)',
+                'Service Inquiry Directive',
+                'Target Service Location / City',
+                'Preferred Appointment Availability Window',
+              ]
+            : ['Email Subject & Body', 'Intended Recipient Address'],
+          estimatedCost: primaryContact?.price || 0,
           currency: 'INR',
           riskLevel: 'MEDIUM',
-          riskExplanation: config.demoMode
-            ? 'SIMULATED EXECUTION — NO REAL EXTERNAL ACTION PERFORMED. Sandbox verified dispatch.'
-            : 'Dispatches an authorized external message to a verified third-party provider.',
-          evidence: (primaryContact.sourceUrl || primaryContact.source) ? [
+          riskExplanation: 'Dispatches an authorized external email only after explicit human approval.',
+          evidence: (primaryContact?.sourceUrl || primaryContact?.source) ? [
             {
               title: primaryContact.businessName,
               url: primaryContact.sourceUrl || null,
@@ -645,10 +656,12 @@ const approvalGateNode = async (state) => {
               verifiedAt: primaryContact.verifiedAt || new Date(),
             },
           ] : [],
-          executionService: config.demoMode
-            ? (primaryContact.email ? 'Gmail Sandbox (Simulated)' : 'WhatsApp Sandbox (Simulated)')
-            : (primaryContact.email ? 'Gmail / SMTP Dispatch' : (primaryContact.phone ? 'WhatsApp Cloud Gateway' : 'n8n Master Orchestrator')),
-          expectedResult: 'Provider receives inquiry and responds with consultation fees and appointment availability.',
+          executionService: primaryContact?.phone && !primaryContact?.email
+            ? 'WhatsApp Cloud Gateway'
+            : 'Gmail OAuth2 / SMTP Dispatch',
+          expectedResult: primaryContact
+            ? 'Provider receives inquiry and responds with consultation fees and appointment availability.'
+            : 'Approved email is sent via your connected Gmail/SMTP integration.',
         });
       }
     } catch (apprErr) {
@@ -659,11 +672,11 @@ const approvalGateNode = async (state) => {
   const pendingData = {
     approvalId: approvalRecord?._id || null,
     actionType: 'SEND_OUTREACH',
-    description: `Authorize sending inquiry message to ${primaryContact.businessName}`,
+    description: `Authorize sending email to ${targetName} (${targetDest})`,
     details: outreachDraft,
     actionVersion: approvalRecord?.actionVersion || 1,
     riskLevel: approvalRecord?.riskLevel || 'MEDIUM',
-    target: approvalRecord?.target || { name: primaryContact.businessName },
+    target: approvalRecord?.target || { name: targetName, destination: targetDest },
     requestedAt: approvalRecord?.requestedAt || new Date(),
   };
 
@@ -671,7 +684,7 @@ const approvalGateNode = async (state) => {
     state,
     'APPROVAL_REQUEST',
     'Communication',
-    `Paused awaiting your authorization to dispatch inquiry to ${primaryContact.businessName}.`,
+    `Paused awaiting your authorization to send email to ${targetName}.`,
     { approval: pendingData }
   );
 
@@ -681,6 +694,15 @@ const approvalGateNode = async (state) => {
     currentAgent: 'Communication',
     currentAction: 'Paused awaiting human authorization.',
     pendingApproval: pendingData,
+    communicationDrafts: [
+      {
+        type: 'EMAIL_APPROVAL_DRAFT',
+        recipient: outreachDraft.recipient,
+        subject: outreachDraft.subject,
+        content: outreachDraft.emailText,
+        lintReport: outreachDraft.lintReport,
+      },
+    ],
   };
 };
 

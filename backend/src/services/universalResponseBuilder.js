@@ -142,10 +142,11 @@ export const buildUniversalResponse = (taskOrPayload) => {
       qualityAudit,
     });
     renderedIntegratedVerificationAndNextSteps = true;
-  } else if (isEmailDraftOnly && !isMissionPlanning && !isLocalResearch) {
+  } else if ((isEmailDraftOnly || (category === 'COMMUNICATION' && commData)) && !isMissionPlanning && !isLocalResearch) {
     md += buildStandaloneEmailDraftSection(commData, userRequest, {
       missionId,
       status,
+      pendingApproval,
       verificationDimensions,
       missingInformation,
       qualityAudit,
@@ -2443,6 +2444,10 @@ function buildFullStatisticalReport(statResult, formatCurrency, formatRaw) {
 }
 
 function buildDataAnalysisResponse(analysis, task, userRequest) {
+  if (analysis?.noDatasetAttached) {
+    return `### Dataset Required\n\nI couldn't find an uploaded spreadsheet (\`.csv\`, \`.xlsx\`, or \`.xls\`) in this conversation to analyze. Please attach your dataset using the paperclip button and resend your question.`;
+  }
+
   // If this was a statistical analysis, route directly to the clean dedicated statistical response
   const statResult = analysis?.statisticalResult || analysis?.calculation?.statisticalResult || task?.statisticalResult || null;
   if (statResult || analysis?.isStatisticalAnalysis) {
@@ -2532,6 +2537,15 @@ function buildDataAnalysisResponse(analysis, task, userRequest) {
       md += `- **Percentage of Total ${isCountBased ? 'Records' : 'Spending'}**: **${highest.percentage ?? 0}%**\n`;
     }
     md += `- **Number of Transactions Analyzed**: **${totalRows.toLocaleString()}** records\n\n`;
+  }
+
+  // Note for Applied Dataset Filter
+  if (calc?.appliedFilter) {
+    if (calc.appliedFilter.noMatch) {
+      md += `> **Filter Notice**: No rows matched \`${calc.appliedFilter.value}\`. Showing calculations across all **${totalRows.toLocaleString()}** rows.\n\n`;
+    } else {
+      md += `> **Applied Filter**: \`${calc.appliedFilter.value}\` (**${calc.appliedFilter.matchedRows.toLocaleString()}** matching rows analyzed)\n\n`;
+    }
   }
 
   // Note for Category Codes without Mapping
@@ -2923,13 +2937,16 @@ function buildAcademicResearchSection(researchWrapper, userRequest, opts = {}) {
 function buildStandaloneEmailDraftSection(commWrapper, userRequest, opts = {}) {
   const comm = Array.isArray(commWrapper) ? { drafts: commWrapper } : (commWrapper?.drafts ? commWrapper : (commWrapper?.output || {}));
   const drafts = Array.isArray(comm.drafts) ? comm.drafts : [];
-  const { missionId, status, verificationDimensions, missingInformation, qualityAudit } = opts;
+  const { missionId, status, pendingApproval, verificationDimensions, missingInformation, qualityAudit } = opts;
+  const isApprovalPending = Boolean(pendingApproval) || status === 'WAITING_FOR_APPROVAL' || status === 'AWAITING_APPROVAL';
 
   let md = `### Communication Draft Assistant\n\n`;
   if (missionId) {
-    md += `> **Mission ID**: \`${missionId}\` | **Delivery Status**: \`Draft Only — Email Not Sent\` | **Active Agents**: \`Communication Agent\` ➔ \`Verification Agent\`\n\n`;
+    md += `> **Mission ID**: \`${missionId}\` | **Delivery Status**: \`${isApprovalPending ? 'Awaiting Human Approval — Email Not Sent' : 'Draft Only — Email Not Sent'}\` | **Active Agents**: \`Communication Agent\` ➔ \`Verification Agent\`\n\n`;
   }
-  md += `> **Important Notice**: This is a prepared draft template only. No email has been dispatched externally.\n\n`;
+  md += isApprovalPending
+    ? `> **Approval Required**: This email has been queued in the **Approval Center** for your review. No email will be sent until you explicitly approve it.\n\n`
+    : `> **Important Notice**: This is a prepared draft template only. No email has been dispatched externally.\n\n`;
 
   drafts.forEach((d, idx) => {
     if (drafts.length > 1) {
@@ -2937,8 +2954,8 @@ function buildStandaloneEmailDraftSection(commWrapper, userRequest, opts = {}) {
     }
     md += `- **Recipient**: \`${d.recipient || '[Recipient]'}\`\n`;
     md += `- **Subject**: *${d.subject || 'Subject'}*\n`;
-    md += `- **Status**: \`Draft Only — Not Sent\`\n\n`;
-    md += `\`\`\`text\n${d.content || ''}\n\`\`\`\n\n`;
+    md += `- **Status**: \`${isApprovalPending ? 'Awaiting Approval — Not Sent' : 'Draft Only — Not Sent'}\`\n\n`;
+    md += `\`\`\`text\n${d.content || d.emailText || ''}\n\`\`\`\n\n`;
 
     if (Array.isArray(d.missingPlaceholders) && d.missingPlaceholders.length > 0) {
       md += `**Fields to Replace Before Sending**: ${d.missingPlaceholders.map((p) => `\`[${p}]\``).join(', ')}\n\n`;
