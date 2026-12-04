@@ -1,6 +1,9 @@
-import llmService from './llmService.js';
 import { logger } from '../utils/logger.js';
 import { MISSION_TYPES } from './missionContextService.js';
+import {
+  extractConstraints,
+  extractLocation as nlpExtractLocation,
+} from './nlp/index.js';
 
 export const CATEGORIES = {
   RESEARCH: 'RESEARCH',
@@ -137,67 +140,7 @@ class UniversalIntentService {
       });
     }
 
-    // 2. Structured LLM prompt for rich semantic understanding
-    const systemPrompt = `You are DOERA AI's Universal Intent Understanding Engine.
-Analyze the user request and classify it precisely into one or more categories:
-- RESEARCH: Factual topic research, academic paper discovery, market or background investigation.
-- LOCATION_DISCOVERY: Finding local physical businesses, places, clinics, service providers.
-- PRODUCT_COMPARISON: Comparing physical/digital products, software, hardware, pricing, specs.
-- SERVICE_COMPARISON: Comparing professional services, contractors, agencies, or rates.
-- TRAVEL_PLANNING: Multi-day itineraries, routes, travel destinations, transit.
-- APPOINTMENT_COORDINATION: Coordinating dates, time slots, scheduling with external providers.
-- COMMUNICATION: Drafting emails, permission letters, or dispatching external messages.
-- DOCUMENT_ANALYSIS: Analyzing uploaded documents, extracting text, summarizing files.
-- IMAGE_ANALYSIS: Visual understanding of uploaded images, screenshots, website UIs, diagrams.
-- TECHNICAL_ASSISTANCE: Technical explanations, code solutions, debugging, architectural advice.
-- DATA_ANALYSIS: Analyzing datasets, statistics, distributions, trends, CSV data.
-- MISSION_PLANNING: Organizing events/hackathons/workshops, building project roadmaps, formulating business strategy, or budget planning.
-- TASK_AUTOMATION: Creating multi-step automated workflows.
-- GENERAL_QUESTION: Pure informational/conceptual questions without multi-agent workflows.
-- MULTI_STEP_TASK: Combining multiple domains.
-
-ONLY select strictly needed agents from: ['Planner', 'Research', 'Planning', 'Budget', 'Location', 'LocalService', 'Comparison', 'Communication', 'Execution', 'Verification', 'Document', 'DataAnalysis', 'Vision', 'FollowUp'].
-Never include LocalService or Location unless the request asks about physical local businesses/places.
-Never include Budget unless costs, pricing, or budget planning are asked.
-Never include Execution unless sending/booking externally right now is requested.
-
-Determine:
-1. primaryObjective: Concise summary of what the user wants.
-2. categories: Array of matched categories.
-3. primaryCategory: Dominant category.
-4. isActionTask: True if it requires multi-agent coordination, external tools, discovery or tasks. False if it is a general knowledge question or purely conversational technical explanation.
-5. location: Mentioned city/neighborhood or null.
-6. constraints: Extracted user constraints (budget, timing, rating, criteria).
-7. requestedComparisons: Array of entities to compare if any.
-8. requestedExternalActions: Array of external operations (e.g. ['SEND_EMAIL', 'BOOK_APPOINTMENT']) if requested.
-9. missingInformation: Array of missing essential details if any.
-10. clarificationNeeded: Set this ONLY if the user request is fundamentally ambiguous or incomplete such that NO initial research, discovery, or explanation can even begin (e.g. user says only "book it" or "find options" with zero context, subject, or location). If the user provided a topic, service, location, or question (e.g. "Find electricians in Coimbatore" or "Compare three cloud platforms" or "Explain how transformers work"), DO NOT ask clarification upfront—proceed with execution and set clarificationNeeded to null.
-11. requiredAgents: Array of agents to activate from: ['Planner', 'Research', 'Location', 'Comparison', 'Communication', 'Execution', 'Verification', 'Document', 'DataAnalysis', 'Vision', 'FollowUp'].
-
-JSON format ONLY.`;
-
-    const userPrompt = `User Request: "${text}"
-Has Attachments: ${hasAttachments}
-Attachments: ${JSON.stringify(attachments.map(a => ({ name: a.name, type: a.type, size: a.size })))}
-Recent History: ${historyContext ? historyContext.slice(-600) : 'None'}
-User Personalized Context: ${memoryContext || 'None'}`;
-
-    try {
-      const parsed = await llmService.generate({
-        systemPrompt,
-        userPrompt,
-        jsonMode: true,
-        temperature: 0.1,
-      });
-
-      if (parsed && parsed.primaryCategory) {
-        return this.normalizeIntent(parsed, text, hasAttachments, hasSpreadsheetAttachment, hasImageAttachment);
-      }
-    } catch (err) {
-      logger.warn(`[UniversalIntent] LLM classification notice, using deterministic classifier: ${err.message}`);
-    }
-
-    // 3. Robust Deterministic Fallback Classifier
+    // 2. Pure 100% Deterministic Rule & NLP Intent Classifier (zero external/local AI calls)
     return this.deterministicClassify(text, {
       hasAttachments,
       hasSpreadsheetAttachment,
@@ -498,6 +441,36 @@ User Personalized Context: ${memoryContext || 'None'}`;
       };
     }
 
+    const isPersonalSchedule =
+      /\b(daily\s+schedule|study\s+plan|routine|time[-\s]?block|personal\s+schedule|schedule\s+my\s+day|organize\s+my\s+(?:day|tasks?|week))\b/i.test(text) ||
+      (/\b(?:am|pm|\d{1,2}:\d{2})\b/i.test(text) && /\b(schedule|plan|slot|meeting|study|gym|call)\b/i.test(text) && !/\b(hackathon|conference|symposium)\b/i.test(text));
+
+    if (isPersonalSchedule && !flags.hasAttachments && !flags.isLocation) {
+      categories.push(CATEGORIES.MISSION_PLANNING);
+      requiredAgents.delete('Planner');
+      requiredAgents.add('Planning');
+      requiredAgents.add('Verification');
+      const extracted = extractConstraints(text, { intentCategory: CATEGORIES.MISSION_PLANNING });
+      return {
+        primaryObjective: text,
+        categories,
+        primaryCategory: CATEGORIES.MISSION_PLANNING,
+        missionType: MISSION_TYPES.PERSONAL_SCHEDULE || MISSION_TYPES.EVENT_PLANNING,
+        isActionTask: true,
+        location: extracted.location,
+        constraints: extracted.constraints,
+        parsedConstraints: extracted,
+        conflicts: extracted.conflicts,
+        requestedComparisons: [],
+        requestedExternalActions: [],
+        requiresHumanApproval: false,
+        expectedOutput: 'PERSONAL_SCHEDULE',
+        missingInformation: extracted.missingInformation,
+        clarificationNeeded: null,
+        requiredAgents: Array.from(requiredAgents),
+      };
+    }
+
     if (flags.isMissionPlanning) {
       const lowerText = text.toLowerCase();
       categories.push(CATEGORIES.MISSION_PLANNING);
@@ -584,36 +557,29 @@ User Personalized Context: ${memoryContext || 'None'}`;
     const primaryCategory = categories[0];
     const isActionTask = primaryCategory !== CATEGORIES.GENERAL_QUESTION &&
       !(primaryCategory === CATEGORIES.TECHNICAL_ASSISTANCE && !flags.isOutreach && !flags.isBooking && !flags.isLocation);
+    const extracted = extractConstraints(text, { intentCategory: primaryCategory });
 
     return {
       primaryObjective: text,
       categories,
       primaryCategory,
       isActionTask,
-      location: this.extractLocation(text),
-      constraints: [],
+      location: extracted.location || this.extractLocation(text),
+      constraints: extracted.constraints,
+      parsedConstraints: extracted,
+      conflicts: extracted.conflicts,
       requestedComparisons: flags.isComparison ? ['Discovered Options'] : [],
       requestedExternalActions: flags.isOutreach ? ['SEND_OUTREACH'] : (flags.isBooking ? ['BOOK_APPOINTMENT'] : []),
       requiresHumanApproval: flags.isOutreach || flags.isBooking,
       expectedOutput: flags.isComparison ? 'COMPARISON_TABLE' : (flags.isTravel ? 'TRAVEL_ITINERARY' : 'STRUCTURED_RESPONSE'),
-      missingInformation: [],
-      clarificationNeeded: null,
+      missingInformation: extracted.missingInformation,
+      clarificationNeeded: extracted.missingInformation.length > 0 ? extracted.missingInformation.join('; ') : null,
       requiredAgents: Array.from(requiredAgents),
     };
   }
 
   extractLocation(text) {
-    const match = text.match(/\b(in|near|at|around|from|to)\s+([A-Z][a-zA-Z]+(?:\s+[A-Z][a-zA-Z]+)?)/);
-    if (match) return match[2].trim();
-
-    const commonCities = ['chennai', 'coimbatore', 'bangalore', 'bengaluru', 'mumbai', 'delhi', 'hyderabad', 'ooty', 'madurai', 'kochi'];
-    const lower = text.toLowerCase();
-    for (const city of commonCities) {
-      if (lower.includes(city)) {
-        return city.charAt(0).toUpperCase() + city.slice(1);
-      }
-    }
-    return null;
+    return nlpExtractLocation(text);
   }
 }
 
