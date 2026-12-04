@@ -40,6 +40,44 @@ export function detectScheduleConflicts(tasks = []) {
   return conflicts;
 }
 
+export function extractSpreadsheetFilter(text = '') {
+  const src = String(text || '').trim();
+  if (!src) return null;
+
+  // Patterns:
+  // "Filter only Category 2" / "Filter only Marketing"
+  // "Filter where Category = Marketing" / "Filter by Category is Food"
+  // "Show only Category 2" / "Only Marketing rows"
+  const whereMatch = src.match(
+    /\bfilter(?:\s+(?:rows|records|data))?\s+(?:where|by)\s+([a-z0-9_ ]+?)\s*(?:=|is|:|equals?)\s*["']?([^"'\n,;]+)["']?/i
+  );
+  if (whereMatch) {
+    return {
+      columnHint: whereMatch[1].trim(),
+      value: whereMatch[2].trim(),
+      raw: whereMatch[0],
+    };
+  }
+
+  const onlyMatch = src.match(
+    /\b(?:filter(?:\s+(?:for|to|by))?\s+only|filter\s+(?:for|to|by)|show\s+only|keep\s+only|only\s+show)\s+["']?([a-z0-9_ &-]{2,50})["']?$/i
+  ) || src.match(
+    /\b(?:filter(?:\s+(?:for|to|by))?\s+only|filter\s+(?:for|to|by)|show\s+only)\s+["']?((?:category\s*\d+|[a-z0-9_&-]+(?:\s+[a-z0-9_&-]+){0,2}))["']?/i
+  );
+  if (onlyMatch) {
+    const val = onlyMatch[1].trim().replace(/\s+(?:rows|entries|records|data|transactions)$/i, '').trim();
+    if (val && !/^(?:within|top|first|last|these|those|the)$/i.test(val)) {
+      return {
+        columnHint: null,
+        value: val,
+        raw: onlyMatch[0],
+      };
+    }
+  }
+
+  return null;
+}
+
 export function extractConstraints(text = '', { intentCategory = null, hasLocationCoords = false } = {}) {
   const src = String(text || '');
   const lower = src.toLowerCase();
@@ -167,5 +205,6 @@ export function extractConstraints(text = '', { intentCategory = null, hasLocati
 
 export default {
   detectScheduleConflicts,
+  extractSpreadsheetFilter,
   extractConstraints,
 };

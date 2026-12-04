@@ -3,6 +3,8 @@
  * Classifies prompts without any AI model into primary/secondary intents and detects conversational follow-ups.
  */
 
+import { canonicalizeSpelling } from './textNormalizer.js';
+
 export const CATEGORIES = {
   RESEARCH: 'RESEARCH',
   LOCATION_DISCOVERY: 'LOCATION_DISCOVERY',
@@ -36,7 +38,7 @@ export const MISSION_TYPES = {
 };
 
 export function extractSignalFlags(text = '', attachments = [], hasDocumentContext = false, hasVisionContext = false) {
-  const lower = String(text || '').toLowerCase();
+  const lower = canonicalizeSpelling(text || '').toLowerCase();
 
   const hasImageAttachment = attachments.some(
     (att) =>
@@ -85,23 +87,28 @@ export function extractSignalFlags(text = '', attachments = [], hasDocumentConte
     );
 
   const isStatisticalCalculation =
-    /\b(mean|median|mode|variance|standard deviation|std\s*dev|correlation|pearson|regression|quartile|percentile|skewness|outlier|iqr|anova|t-test|hypothesis test|linear regression|chart|plot|graph|histogram|scatter|dataset|csv|excel|spreadsheet)\b/i.test(
+    /\b(mean|median|mode|variance|\bvar\b|variation|standard\s*deviation|std\s*dev|stdev|coefficient\s*of\s*variation|\bcv\b|range|spread|quartile|quartiles|q1|q2|q3|iqr|interquartile|five[\s-]number|skew|skewness|kurtosis|outlier|outliers|anomalies|anomalous|correlation|spearman|pearson|covariance|statistical\s*(summary|analysis|profile|measures?|results?)|full\s*statistics|all\s*statistics|chart|plot|graph|histogram|scatter|dataset|csv|excel|spreadsheet|total\s+expense|total\s+spending|highest\s+spending|lowest\s+spending|monthly\s+spending|average\s+amount|compare\s+(?:the\s+)?categories|filter\s+(?:only|by|where))\b/i.test(
       lower
     ) && !hasImageAttachment;
 
   const isDataAnalysis = hasSpreadsheetAttachment || (isStatisticalCalculation && !isImageAnalysis);
 
+  const isEmailSendExplicit =
+    /\b(?:send|dispatch)\s+(?:this|the|an?)?\s*(?:[a-z]+\s+){0,2}(?:email|mail)\b/i.test(lower) &&
+    !/\b(?:draft\s+only|just\s+draft|prepare\s+draft|before\s+sending|not\s+send)\b/i.test(lower);
+
   const isEmailDraftOnly =
-    /\b(draft|write|compose|generate|create|prepare|rewrite|polish|fix|improve|make it)\s+(?:an?\s+)?(?:formal|informal|friendly|urgent|apology|persuasive|polite|concise|follow-up|cold|invitation|permission|request|sponsorship|announcement)?\s*(?:email|mail|letter|message|notice)\b/i.test(
+    !isEmailSendExplicit &&
+    (/\b(draft|write|compose|generate|create|prepare|rewrite|polish|fix|improve|shorten|make it)\s+(?:an?\s+)?(?:formal|informal|professional|friendly|warm|urgent|apology|persuasive|polite|concise|brief|short|follow-up|cold|invitation|permission|request|internship|sponsorship|announcement)?\s*(?:email|mail|letter|subject|message|notice)\b/i.test(
       lower
     ) ||
-    /\b(email|mail)\s+(?:to|for)\b/i.test(lower);
+      /\b(email|mail)\s+(?:to|for|draft)\b/i.test(lower));
 
   const isPersonalSchedule =
     /\b(daily\s+schedule|study\s+plan|routine|time\s+block|time-block|personal\s+schedule|my\s+(?:tasks?|day|week|appointments?|todo|to-do)|schedule\s+my\s+day|organize\s+my\s+(?:day|tasks?|week))\b/i.test(
       lower
     ) ||
-    (/\b(?:am|pm|\d{1,2}:\d{2})\b/i.test(lower) && /\b(schedule|plan|slot|meeting|study|gym|call)\b/i.test(lower) && !/\b(hackathon|conference|symposium)\b/i.test(lower));
+    (/\b(?:am|pm|\d{1,2}:\d{2})\b/i.test(lower) && /\b(schedule|plan|slot|meeting|study|gym|call)\b/i.test(lower) && !/\b(hackathon|conference|symposium|event)\b/i.test(lower));
 
   const isAcademicPaperResearch =
     /\b(research\s+papers?|academic\s+papers?|arxiv|ieee|scholar|citations?|literature\s+review|bibliography|journal\s+articles?)\b/i.test(
@@ -110,10 +117,13 @@ export function extractSignalFlags(text = '', attachments = [], hasDocumentConte
 
   const isBudgetOnly =
     /\b(budget|cost\s+breakdown|expense\s+plan|cost\s+estimate|allocate|allocation)\b/i.test(lower) &&
-    !/\b(hackathon|event|conference|workshop|symposium|roadmap|plan\s+a|organize)\b/i.test(lower);
+    !/\b(hackathon|event|conference|workshop|symposium|roadmap|plan\s+a|organize|dataset|spreadsheet|expense\s+spreadsheet)\b/i.test(lower);
 
   const isMissionPlanning =
-    /\b(organize|plan|host|conduct|manage|design|launch|run)\s+(?:a|an|the)?\s*(?:[a-z0-9-]+\s+){0,3}(?:hackathon|event|conference|workshop|symposium|fest|competition|bootcamp|seminar|meetup|project|product|startup|campaign)\b/i.test(
+    /\b(organize|plan|host|conduct|manage|design|launch|run|set\s+up)\s+(?:a|an|the|my|our)?\s*(?:[a-z0-9-]+\s+){0,4}(?:hackathon|event|conference|workshop|symposium|fest|competition|bootcamp|seminar|meetup|wedding|ceremony|project|product|startup|campaign)\b/i.test(
+      lower
+    ) ||
+    /\bcreate\s+(?:a|an|the|my)?\s*(?:schedule|execution\s+plan|plan)\s+(?:for)\s+(?:a|an|the|my)?\s*(?:[a-z0-9-]+\s+){0,3}(?:hackathon|event|conference|workshop|fest|project|program)\b/i.test(
       lower
     ) ||
     /\b(project\s+roadmap|implementation\s+plan|execution\s+plan|business\s+strategy|go[-\s]?to[-\s]?market|gtm\s+strategy|sprint\s+plan|milestone\s+plan)\b/i.test(

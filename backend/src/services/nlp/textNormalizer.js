@@ -20,6 +20,35 @@ export function normalizeWhitespace(text = '') {
   return String(text || '').replace(/\r\n/g, '\n').replace(/[ \t]+/g, ' ').trim();
 }
 
+const SPELLING_NORMALIZATIONS = [
+  [/\bhackth?on[e]?\b/gi, 'hackathon'],
+  [/\b(?:scedule|shedule|schedual)\b/gi, 'schedule'],
+  [/\b(?:sumarize|summarze|summery)\b/gi, 'summarize'],
+  [/\b(?:analize|analyz|anaylze|analse)\b/gi, 'analyze'],
+  [/\b(?:caluclate|calulate|calculat)\b/gi, 'calculate'],
+  [/\b(?:screnshot|screensht|screanshot)\b/gi, 'screenshot'],
+  [/\b(?:emial|emal|e-mail)\b/gi, 'email'],
+  [/\b(?:documnet|documet|documnt)\b/gi, 'document'],
+  [/\b(?:spradsheet|spredsheet|spreasheet|exel)\b/gi, 'spreadsheet'],
+  [/\b(?:centres|centeres)\b/gi, 'centers'],
+  [/\bcentre\b/gi, 'center'],
+  [/\b(?:organise)\b/gi, 'organize'],
+  [/\b(?:visualise|visualis)\b/gi, 'visualize'],
+  [/\b(?:reccomend|recomend)\b/gi, 'recommend'],
+];
+
+/**
+ * Normalizes common misspellings and UK/US variants strictly for matching/routing,
+ * keeping original user text untouched for display.
+ */
+export function canonicalizeSpelling(text = '') {
+  let out = normalizeWhitespace(text);
+  for (const [pattern, replacement] of SPELLING_NORMALIZATIONS) {
+    out = out.replace(pattern, replacement);
+  }
+  return out;
+}
+
 export function normalizeForMatching(text = '') {
   return String(text || '')
     .toLowerCase()
@@ -92,6 +121,7 @@ export function scoreBm25Passage(queryTokens = [], passageText = '', avgDocLen =
 export default {
   STOPWORDS,
   normalizeWhitespace,
+  canonicalizeSpelling,
   normalizeForMatching,
   tokenize,
   splitSentences,
