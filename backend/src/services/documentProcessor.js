@@ -3,7 +3,7 @@ import mammoth from 'mammoth';
 import * as XLSX from 'xlsx';
 import AdmZip from 'adm-zip';
 import imageProcessor from './imageProcessor.js';
-import llmService from './llmService.js';
+import { extractTopSentences } from './nlp/index.js';
 import { logger } from '../utils/logger.js';
 
 const require = createRequire(import.meta.url);
@@ -124,17 +124,11 @@ class DocumentProcessor {
     } else if (extraction.metadata.isScanned && text.length < 50) {
       summary = `Scanned or rasterized document "${filename}" (${extraction.metadata.pageCount} pages). Direct text layer was not present; visual inspection registered.`;
     } else if (text.length > 0) {
-      try {
-        const snippet = text.slice(0, 4000);
-        summary = await llmService.generate({
-          systemPrompt:
-            'You are DOERA Document Intelligence. Provide a concise, professional 2-3 sentence executive summary of this document based strictly on the provided content.',
-          userPrompt: `Filename: ${filename}\nPage/Scope: ${extraction.metadata.pageCount || 1} pages/slides/sheets\n\nContent:\n${snippet}`,
-          temperature: 0.1,
-        });
-      } catch (err) {
-        summary = `Processed ${filename} (${extraction.metadata.pageCount || 1} pages/slides, ${extraction.metadata.wordCount} words). Extracted structured knowledge ready for contextual queries.`;
-      }
+      const extractive = extractTopSentences(text, filename, { limit: 3 });
+      summary =
+        extractive.length > 0
+          ? extractive.join(' ')
+          : `Processed ${filename} (${extraction.metadata.pageCount || 1} pages/slides, ${extraction.metadata.wordCount} words). Extracted structured knowledge ready for contextual queries.`;
     } else {
       summary = `Processed ${filename}. No readable textual characters were extracted.`;
     }

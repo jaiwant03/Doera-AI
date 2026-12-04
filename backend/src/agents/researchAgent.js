@@ -1,7 +1,7 @@
-import llmService from '../services/llmService.js';
 import academicSearchService from '../services/academicSearchService.js';
 import wikipediaService from '../services/wikipediaService.js';
 import researchService from '../services/researchService.js';
+import { extractKeywords } from '../services/nlp/index.js';
 import { logger } from '../utils/logger.js';
 import { MISSION_TYPES } from '../services/missionContextService.js';
 
@@ -76,25 +76,15 @@ class ResearchAgent {
 
       let synthesisSummary = '';
       if (papers.length > 0) {
-        try {
-          const llmRes = await llmService.generate({
-            systemPrompt: `You synthesize retrieved academic papers into a concise, accurate overview WITHOUT inventing papers, authors, DOIs, or statistics.
-Output JSON only:
-{ "summary": "2-4 sentence synthesis referencing the real retrieved papers", "keyThemes": ["Theme 1", "Theme 2", "Theme 3"] }`,
-            userPrompt: `Topic: "${cleanTopic}"\nRetrieved Papers:\n${papers.slice(0, 5).map((p, i) => `${i + 1}. ${p.title} (${p.publishedYear}, ${p.source}) - ${String(p.abstract || '').slice(0, 220)}`).join('\n')}`,
-            jsonMode: true,
-            temperature: 0.1,
-          });
-          if (llmRes && typeof llmRes.summary === 'string' && llmRes.summary.length > 20) {
-            synthesisSummary = llmRes.summary;
-          }
-        } catch (_) {}
-      }
-
-      if (!synthesisSummary) {
-        synthesisSummary = papers.length > 0
-          ? `Retrieved ${papers.length} verified scholarly works on "${cleanTopic}" from open academic registries (arXiv, OpenAlex, and Crossref). Key themes span multi-agent coordination protocols, tool-use planning, role specialization, memory sharing, and verification mechanisms.`
-          : `Live scholarly search engines (arXiv, OpenAlex, Crossref) did not return accessible records within the network window for "${cleanTopic}".`;
+        const abstractsText = papers
+          .slice(0, 8)
+          .map((p) => `${p.title || ''} ${p.abstract || ''}`)
+          .join(' ');
+        const topThemes = extractKeywords(abstractsText, { limit: 4, includeBigrams: false }).map((k) => k.term);
+        const sourcesUsed = Array.from(new Set(papers.map((p) => p.source).filter(Boolean))).join(', ');
+        synthesisSummary = `Retrieved ${papers.length} scholarly records on "${cleanTopic}" from open academic registries (${sourcesUsed || 'arXiv, OpenAlex, Crossref'}).${topThemes.length ? ` Dominant indexed themes: ${topThemes.join(', ')}.` : ''}`;
+      } else {
+        synthesisSummary = `Live scholarly search engines (arXiv, OpenAlex, Crossref) did not return accessible records within the network window for "${cleanTopic}".`;
       }
 
       const completedAt = new Date();
@@ -161,28 +151,6 @@ Output JSON only:
       });
     }
 
-    let structuredResearch = null;
-    try {
-      const llmRes = await llmService.generate({
-        systemPrompt: `You are DOERA AI's Domain Research Agent.
-Analyze the user's request strictly within its actual domain (${missionType}).
-NEVER mention local repair directories, unrelated businesses, or claim facts are externally verified unless present in the Retrieved Reference Snippets below.
-Distinguish verified external findings from general operational recommendations.
-Output JSON only:
-{
-  "summary": "Clear domain synthesis",
-  "requirements": ["Requirement or infrastructure consideration 1", "..."],
-  "generalSuggestions": ["Operational best practice 1", "..."]
-}`,
-        userPrompt: `Request: "${userRequest}"\nMission Type: ${missionType}\nRetrieved Reference Snippets: ${researchedFacts.length > 0 ? JSON.stringify(researchedFacts) : 'None available offline — label insights as general operational best practices only.'}`,
-        jsonMode: true,
-        temperature: 0.1,
-      });
-      if (llmRes && typeof llmRes.summary === 'string' && !llmRes.error) {
-        structuredResearch = llmRes;
-      }
-    } catch (_) {}
-
     const domainDefaults = this._buildDomainOperationalDefaults(userRequest, missionType);
     const completedAt = new Date();
 
@@ -192,14 +160,13 @@ Output JSON only:
       missionType,
       externalResearchPerformed: realSources.length > 0,
       externalSourcesCount: realSources.length,
-      summary: structuredResearch?.summary || domainDefaults.summary,
+      summary:
+        researchedFacts.length > 0
+          ? `${domainDefaults.summary} Verified external reference: ${researchedFacts[0]}`
+          : domainDefaults.summary,
       researchedFacts,
-      requirements: Array.isArray(structuredResearch?.requirements) && structuredResearch.requirements.length > 0
-        ? structuredResearch.requirements
-        : domainDefaults.requirements,
-      generalSuggestions: Array.isArray(structuredResearch?.generalSuggestions) && structuredResearch.generalSuggestions.length > 0
-        ? structuredResearch.generalSuggestions
-        : domainDefaults.generalSuggestions,
+      requirements: domainDefaults.requirements,
+      generalSuggestions: domainDefaults.generalSuggestions,
       keyFindings: [
         ...researchedFacts,
         ...(domainDefaults.requirements || []),
