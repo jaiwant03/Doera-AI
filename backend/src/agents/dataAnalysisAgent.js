@@ -1,4 +1,3 @@
-import llmService from '../services/llmService.js';
 import spreadsheetService from '../services/spreadsheetService.js';
 import fileStorageService from '../services/fileStorageService.js';
 import { logger } from '../utils/logger.js';
@@ -166,116 +165,55 @@ class DataAnalysisAgent {
     const rowCount = parsedSpreadsheet?.summary?.totalRows || calc?.totalRowsAnalyzed || sampleRows.length || 0;
 
     // 4. Grounded Business Interpretation via LLM
-    const systemPrompt = `You are DOERA's Senior Data Analysis & Business Intelligence Agent.
-You are evaluating verified mathematical calculations from the user's uploaded spreadsheet.
-CRITICAL RULES:
-- The total rows analyzed is EXACTLY ${rowCount}. Never state or imply that only a preview or sample rows were evaluated. The entire dataset of ${rowCount} rows was processed deterministically.
-- Never fabricate raw numbers or conflict with the provided calculations.
-- Use the exact calculated totals, averages, percentages, rankings, and outliers provided below.
-- If category codes (e.g. Category 1, Category 2) are used without a mapping table, do not invent names (e.g. Food, Travel).
-- Provide strategic, actionable business interpretations based on the verified facts.
-
-Output pure JSON:
-{
-  "datasetSummary": "Concise 1-2 sentence overview of rows, columns, and analytical scope",
-  "keyMetrics": [
-    { "metric": "Metric name", "value": "Exact calculated value", "significance": "Concrete takeaway" }
-  ],
-  "trendsAndPatterns": [
-    "Verified pattern or growth observation 1",
-    "Verified pattern or growth observation 2"
-  ],
-  "anomaliesOrOutliers": [
-    "Observed anomaly, missing data, or statistical outlier"
-  ],
-  "actionableInsights": [
-    "High-impact recommendation based on the data 1",
-    "High-impact recommendation based on the data 2"
-  ]
-}`;
-
-    const userPrompt = `Inquiry: "${userRequest}"
-Spreadsheet: ${parsedSpreadsheet ? parsedSpreadsheet.filename : 'Data Context'}
-Total Rows: ${rowCount} | Columns: ${headers.join(', ')}
-Executed Calculation Operation: ${calc?.operation || 'Data Aggregation'}
-Formula / Logic: ${calc?.formula || 'N/A'}
-Calculation Summary: ${calc?.summary || 'N/A'}
-Calculation Items (Top 8): ${JSON.stringify(calc?.items?.slice(0, 8) || [])}
-Highest Item: ${JSON.stringify(calc?.highest || null)}
-Lowest Item: ${JSON.stringify(calc?.lowest || null)}
-Total Sum: ${calc?.totalSum !== undefined ? calc?.totalSum : 'N/A'}
-Average: ${calc?.overallAverage !== undefined ? calc?.overallAverage : 'N/A'}`;
-
-    try {
-      const llmParsed = await llmService.generate({
-        systemPrompt,
-        userPrompt,
-        jsonMode: true,
-        temperature: 0.1,
-      });
-
-      const finalAnalysis = {
-        datasetSummary: llmParsed?.datasetSummary || calc?.summary || `Evaluated ${rowCount} rows across ${headers.length} attributes.`,
-        keyMetrics: llmParsed?.keyMetrics && llmParsed.keyMetrics.length > 0
-          ? llmParsed.keyMetrics
-          : [
-              ...(calc?.totalSum !== undefined ? [{ metric: 'Total Aggregate', value: calc.totalSum.toLocaleString(), significance: 'Total calculated volume' }] : []),
-              ...(calc?.overallAverage !== undefined ? [{ metric: 'Average Mean', value: calc.overallAverage.toLocaleString(), significance: 'Mean value per segment' }] : []),
-              ...(calc?.highest ? [{ metric: `Top (${calc.highest.label})`, value: calc.highest.value.toLocaleString(), significance: 'Highest performing category' }] : []),
-            ],
-        trendsAndPatterns: llmParsed?.trendsAndPatterns || ['Correlations evaluated against problem constraints.'],
-        anomaliesOrOutliers: llmParsed?.anomaliesOrOutliers || (calc?.outliers?.length > 0 ? [`Identified ${calc.outliers.length} anomalous records exceeding threshold.`] : []),
-        actionableInsights: llmParsed?.actionableInsights || ['Optimize discretionary expenditures to balance capital efficiency.'],
-        headers,
-        sampleRows,
-        rowCount,
-        calculation: calc,
-        chartConfig,
-        spreadsheetSummary: parsedSpreadsheet?.summary || null,
-        isStatisticalAnalysis: Boolean(analysisResult?.isStatisticalAnalysis || calc?.isStatisticalAnalysis),
-        statisticalResult: analysisResult?.statisticalResult || calc?.statisticalResult || null,
-      };
-
-      return {
-        agentName: this.name,
-        status: 'completed',
-        analysis: finalAnalysis,
-        chartConfig,
-        startedAt,
-        completedAt: new Date(),
-      };
-    } catch (err) {
-      logger.warn(`[Data Analysis Agent] LLM synthesis fallback notice: ${err.message}`);
-
-      const fallbackAnalysis = {
-        datasetSummary: calc?.summary || `Processed ${rowCount} rows across ${headers.length} attributes.`,
-        keyMetrics: [
-          ...(calc?.totalSum !== undefined ? [{ metric: 'Total Aggregate', value: calc.totalSum.toLocaleString(), significance: 'Sum of selected metric' }] : []),
-          ...(calc?.overallAverage !== undefined ? [{ metric: 'Average Mean', value: calc.overallAverage.toLocaleString(), significance: 'Mean average value' }] : []),
-          ...(calc?.highest ? [{ metric: `Leading (${calc.highest.label})`, value: calc.highest.value.toLocaleString(), significance: 'Highest segment' }] : []),
-        ],
-        trendsAndPatterns: ['Mathematical aggregations computed directly on verified dataset rows.'],
-        anomaliesOrOutliers: calc?.outliers?.length ? [`Detected ${calc.outliers.length} outliers.`] : [],
-        actionableInsights: ['Review primary variance drivers to improve resource allocations.'],
-        headers,
-        sampleRows,
-        rowCount,
-        calculation: calc,
-        chartConfig,
-        spreadsheetSummary: parsedSpreadsheet?.summary || null,
-        isStatisticalAnalysis: Boolean(analysisResult?.isStatisticalAnalysis || calc?.isStatisticalAnalysis),
-        statisticalResult: analysisResult?.statisticalResult || calc?.statisticalResult || null,
-      };
-
-      return {
-        agentName: this.name,
-        status: 'completed',
-        analysis: fallbackAnalysis,
-        chartConfig,
-        startedAt,
-        completedAt: new Date(),
-      };
+    const computedInsights = [];
+    const trendsAndPatterns = [calc?.summary || `Mathematical aggregations computed deterministically on ${rowCount} verified dataset rows.`];
+    if (calc?.statisticalResult?.trend) {
+      trendsAndPatterns.push(`Observed trend direction: ${calc.statisticalResult.trend}.`);
     }
+    if (calc?.statisticalResult?.pearsonR !== undefined) {
+      trendsAndPatterns.push(`Computed Pearson r = ${calc.statisticalResult.pearsonR}.`);
+    }
+    if (calc?.highest && calc?.lowest) {
+      computedInsights.push(
+        `Range spans from ${calc.lowest.label} (${calc.lowest.value.toLocaleString()}) to ${calc.highest.label} (${calc.highest.value.toLocaleString()}).`
+      );
+    }
+    if (calc?.outliers?.length > 0) {
+      computedInsights.push(`Investigate the ${calc.outliers.length} detected statistical outlier record(s) exceeding statistical thresholds.`);
+    }
+    if (computedInsights.length === 0) {
+      computedInsights.push('Review primary variance drivers and segment shares directly from the computed metrics table.');
+    }
+
+    const finalAnalysis = {
+      datasetSummary: calc?.summary || `Evaluated ${rowCount} rows across ${headers.length} attributes.`,
+      keyMetrics: [
+        ...(calc?.totalSum !== undefined ? [{ metric: 'Total Aggregate', value: calc.totalSum.toLocaleString(), significance: 'Total calculated volume' }] : []),
+        ...(calc?.overallAverage !== undefined ? [{ metric: 'Average Mean', value: calc.overallAverage.toLocaleString(), significance: 'Mean value per segment' }] : []),
+        ...(calc?.highest ? [{ metric: `Top (${calc.highest.label})`, value: calc.highest.value.toLocaleString(), significance: 'Highest performing category' }] : []),
+        ...(calc?.lowest ? [{ metric: `Lowest (${calc.lowest.label})`, value: calc.lowest.value.toLocaleString(), significance: 'Lowest performing category' }] : []),
+      ],
+      trendsAndPatterns,
+      anomaliesOrOutliers: calc?.outliers?.length > 0 ? [`Identified ${calc.outliers.length} anomalous record(s) exceeding statistical thresholds.`] : [],
+      actionableInsights: computedInsights,
+      headers,
+      sampleRows,
+      rowCount,
+      calculation: calc,
+      chartConfig,
+      spreadsheetSummary: parsedSpreadsheet?.summary || null,
+      isStatisticalAnalysis: Boolean(analysisResult?.isStatisticalAnalysis || calc?.isStatisticalAnalysis),
+      statisticalResult: analysisResult?.statisticalResult || calc?.statisticalResult || null,
+    };
+
+    return {
+      agentName: this.name,
+      status: 'completed',
+      analysis: finalAnalysis,
+      chartConfig,
+      startedAt,
+      completedAt: new Date(),
+    };
   }
 }
 
