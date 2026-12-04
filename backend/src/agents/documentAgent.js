@@ -1,6 +1,6 @@
 import documentProcessor from '../services/documentProcessor.js';
 import fileStorageService from '../services/fileStorageService.js';
-import llmService from '../services/llmService.js';
+import { scoreBm25Passage, tokenize, extractKeywords } from '../services/nlp/index.js';
 import { logger } from '../utils/logger.js';
 
 const NUMBER_WORD_MAP = {
@@ -483,63 +483,7 @@ class DocumentAgent {
       };
     }
 
-    const intentInstructions = this._buildIntentPromptSchema(requestIntent, userRequest, directives, processed);
-
-    const systemPrompt = `You are DOERA's Document Intelligence Architect.
-Answer the user's exact inquiry strictly using the uploaded document's actual content.
-
-STRICT DOCUMENT GROUNDING & ANTI-HALLUCINATION RULES:
-1. Treat the uploaded document as the authoritative primary source. Preserve its exact terminology, stack names, modules, and workflows.
-2. NEVER invent architecture components, services, APIs, databases, weaknesses, or recommendations that are not grounded in the document.
-3. NEVER inject boilerplate like "API Gateway Single Point of Failure", "Synchronous Inter-Service Coupling", "Kubernetes HPA", "Apache Kafka", "RabbitMQ", "gRPC", "microservices", "99.99% availability", or "sub-50ms latency" UNLESS the document explicitly discusses them or its stated scale/failures directly establish them.
-4. Distinguish clearly between:
-   - Documented Information (facts stated explicitly in the document)
-   - Technical Analysis (reasonable engineering inferences derived strictly from documented facts, labeled as analysis/inference)
-   - Missing Information (requested details not found anywhere in the document — state explicitly instead of guessing)
-5. Never inject empty headings, internal execution IDs (MSN-*), or HTML/SVG tags unless asked for SVG.
-6. Record internal [Slide X] or [Page Y] references in metadata fields only, keeping explanatory prose clean.
-
-${intentInstructions}
-
-Output pure JSON ONLY.`;
-
-    const userPrompt = `Document: ${processed.filename} (${processed.fileType}, ${processed.metadata?.pageCount || 1} pages/slides)
-User Request: "${userRequest}"
-User Directives: ${JSON.stringify(directives)}
-Conversation History Context: ${historyContext ? historyContext.slice(-1500) : 'None'}
-
-Extracted Document Content:
-${textSnippet}`;
-
-    try {
-      const parsed = await llmService.generate({
-        systemPrompt,
-        userPrompt,
-        jsonMode: true,
-        temperature: 0.1,
-        taskType: 'synthesis',
-        complexity: requestIntent === 'COMPREHENSIVE_PROPOSAL_ANALYSIS' || requestIntent === 'ARCHITECTURE_ANALYSIS' ? 'high' : 'medium',
-        maxInputTokens: 9500,
-      });
-
-      if (
-        parsed &&
-        !parsed.error &&
-        !parsed.plan &&
-        !parsed.toolsRequired &&
-        this._isValidParsedResult(parsed)
-      ) {
-        const cleaned = this._postProcessParsedResult(parsed, processed, userRequest, requestIntent, directives);
-        return {
-          ...cleaned,
-          requestIntent,
-          directives,
-        };
-      }
-    } catch (err) {
-      logger.warn(`[Document Agent] LLM analysis notice: ${err.message}`);
-    }
-
+    // Pure 100% Deterministic Grounded Extraction & Retrieval (zero external/local AI models)
     return this.deterministicDocumentExtraction(processed, userRequest, requestIntent, directives);
   }
 
