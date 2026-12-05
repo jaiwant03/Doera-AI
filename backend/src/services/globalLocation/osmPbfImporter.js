@@ -18,7 +18,9 @@ import {
 import { openOsmPbf, readOsmPbfBlocks } from './pbfElementStream.js';
 
 const WRITE_BATCH_SIZE = 500;
-const NODE_LOOKUP_BATCH_SIZE = 1000;
+const NODE_LOOKUP_BATCH_SIZE = 5000;
+const WAY_BUILD_BATCH_SIZE = 200;
+const MAX_WAY_REFS_PER_BATCH = 50000;
 const MAX_WAY_NODE_REFS = 100000;
 const MAX_RELATION_WAYS = 10000;
 const MAX_RELATION_COORDINATES = 200000;
@@ -435,8 +437,8 @@ async function runNodeResolutionPhase(filePath, job) {
   );
 }
 
-async function getWayCoordinates(jobId, refs) {
-  if (!Array.isArray(refs) || refs.length < 2 || refs.length > MAX_WAY_NODE_REFS) return null;
+async function getWayCoordinates(jobId, ways) {
+  const refs = [...new Set(ways.flatMap((way) => way.refs))];
   const nodeMap = new Map();
   for (let offset = 0; offset < refs.length; offset += NODE_LOOKUP_BATCH_SIZE) {
     const nodeIds = refs.slice(offset, offset + NODE_LOOKUP_BATCH_SIZE);
@@ -450,8 +452,10 @@ async function getWayCoordinates(jobId, refs) {
       nodeMap.set(node.nodeId, [node.longitude, node.latitude]);
     }
   }
-  const coordinates = refs.map((ref) => nodeMap.get(ref));
-  return coordinates.every(Boolean) ? coordinates : null;
+  return new Map(ways.map((way) => {
+    const coordinates = way.refs.map((ref) => nodeMap.get(ref));
+    return [way.wayId, coordinates.every(Boolean) ? coordinates : null];
+  }));
 }
 
 function isClosedRing(refs) {
@@ -459,7 +463,9 @@ function isClosedRing(refs) {
 }
 
 async function buildWayGeometries(job, extractId, datasetVersion) {
-  const cursor = GlobalOsmWayStage.find({ jobId: job._id, refs: { $ne: [] } }).lean().cursor();
+  const cursor = GlobalOsmWayStage.find({ jobId: job._id, refs: { $ne: [] } })
+    .lean()
+    .cursor({ batchSize: WAY_BUILD_BATCH_SIZE });
   const summary = {
     insertedPlaces: 0,
     updatedPlaces: 0,
@@ -467,66 +473,98 @@ async function buildWayGeometries(job, extractId, datasetVersion) {
     rejected: 0,
     geometryErrors: 0,
   };
-  const placeOperations = [];
-  const membershipOperations = [];
-  const geometryOperations = [];
+  let wayBatch = [];
+  let batchReferenceCount = 0;
   let processed = 0;
+  const buildBatch = async (ways) => {
+    if (!ways.length) return;
+    const coordinatesByWay = await getWayCoordinates(job._id, ways);
+    const wayOperations = [];
+    const placeOperations = [];
+    const membershipOperations = [];
+    const geometryOperations = [];
+
+    for (const way of ways) {
+      const coordinates = coordinatesByWay.get(way.wayId);
+      if (!coordinates || coordinates.length < 2) {
+        if (way.categoryKey) summary.rejected += 1;
+        processed += 1;
+        continue;
+      }
+      const lineGeometry = { type: 'LineString', coordinates };
+      wayOperations.push(stageOperation(
+        GlobalOsmWayStage,
+        { _id: way._id },
+        { geometry: lineGeometry }
+      ));
+      if (!way.categoryKey) {
+        processed += 1;
+        continue;
+      }
+
+      const areaCandidate = isClosedRing(way.refs) && way.tags?.area !== 'no';
+      const geometry = areaCandidate
+        ? { type: 'Polygon', coordinates: [coordinates] }
+        : lineGeometry;
+      const transformed = transformGlobalOsmElement({
+        type: 'way',
+        id: way.wayId,
+        tags: way.tags,
+        geometry,
+        timestamp: way.timestamp?.toISOString?.() || null,
+      }, { extractId, datasetVersion });
+      if (transformed?.kind === 'place') {
+        summary.importedPlaces += 1;
+        placeOperations.push(placeOperation(transformed.place));
+        membershipOperations.push(membershipOperation(
+          transformed.place,
+          job,
+          Boolean(transformed.areaGeometry)
+        ));
+        const geometryOperation = areaGeometryOperation(transformed.place, transformed.areaGeometry, job);
+        if (geometryOperation) geometryOperations.push(geometryOperation);
+        if (areaCandidate && !transformed.areaGeometry) summary.geometryErrors += 1;
+      } else {
+        summary.rejected += 1;
+      }
+      processed += 1;
+    }
+
+    const result = await writeInBatches(GlobalOsmWayStage, wayOperations);
+    const placeResult = await writeInBatches(GlobalPlace, placeOperations);
+    await writeInBatches(GlobalPlaceDatasetMembership, membershipOperations);
+    await writeInBatches(GlobalPlaceGeometry, geometryOperations);
+    summary.insertedPlaces += placeResult.upserted;
+    summary.updatedPlaces += placeResult.modified;
+    await refreshImportLock(job);
+    if (job.onProgress) {
+      await job.onProgress({
+        phase: 'GEOMETRY_BUILD',
+        processedWays: processed,
+        stagedWaysUpdated: result.modified,
+      });
+    }
+  };
+
   for await (const way of cursor) {
-    const coordinates = await getWayCoordinates(job._id, way.refs);
-    if (!coordinates) {
+    if (way.refs.length > MAX_WAY_NODE_REFS) {
       if (way.categoryKey) summary.rejected += 1;
+      summary.geometryErrors += 1;
+      processed += 1;
       continue;
     }
-    const lineGeometry = { type: 'LineString', coordinates };
-    await GlobalOsmWayStage.updateOne(
-      { _id: way._id },
-      { $set: { geometry: lineGeometry } }
-    );
-
-    if (!way.categoryKey || !String(way.tags?.name || way.tags?.['name:en'] || '').trim()) continue;
-    const areaCandidate = isClosedRing(way.refs) && way.tags?.area !== 'no';
-    const geometry = areaCandidate
-      ? { type: 'Polygon', coordinates: [coordinates] }
-      : lineGeometry;
-    const transformed = transformGlobalOsmElement({
-      type: 'way',
-      id: way.wayId,
-      tags: way.tags,
-      geometry,
-      timestamp: way.timestamp?.toISOString?.() || null,
-    }, { extractId, datasetVersion });
-    if (transformed?.kind === 'place') {
-      summary.importedPlaces += 1;
-      placeOperations.push(placeOperation(transformed.place));
-      membershipOperations.push(membershipOperation(
-        transformed.place,
-        job,
-        Boolean(transformed.areaGeometry)
-      ));
-      const geometryOperation = areaGeometryOperation(transformed.place, transformed.areaGeometry, job);
-      if (geometryOperation) geometryOperations.push(geometryOperation);
-      if (areaCandidate && !transformed.areaGeometry) summary.geometryErrors += 1;
-    } else {
-      summary.rejected += 1;
+    if (wayBatch.length && (
+      wayBatch.length >= WAY_BUILD_BATCH_SIZE ||
+      batchReferenceCount + way.refs.length > MAX_WAY_REFS_PER_BATCH
+    )) {
+      await buildBatch(wayBatch);
+      wayBatch = [];
+      batchReferenceCount = 0;
     }
-    processed += 1;
-    if (placeOperations.length >= WRITE_BATCH_SIZE) {
-      const result = await writeInBatches(GlobalPlace, placeOperations.splice(0));
-      await writeInBatches(GlobalPlaceDatasetMembership, membershipOperations.splice(0));
-      await writeInBatches(GlobalPlaceGeometry, geometryOperations.splice(0));
-      summary.insertedPlaces += result.upserted;
-      summary.updatedPlaces += result.modified;
-    }
-    if (processed % 100 === 0) await refreshImportLock(job);
-    if (processed % 100 === 0 && job.onProgress) {
-      await job.onProgress({ phase: 'GEOMETRY_BUILD', processedWays: processed });
-    }
+    wayBatch.push(way);
+    batchReferenceCount += way.refs.length;
   }
-  const result = await writeInBatches(GlobalPlace, placeOperations);
-  await writeInBatches(GlobalPlaceDatasetMembership, membershipOperations);
-  await writeInBatches(GlobalPlaceGeometry, geometryOperations);
-  summary.insertedPlaces += result.upserted;
-  summary.updatedPlaces += result.modified;
+  await buildBatch(wayBatch);
   return summary;
 }
 
@@ -546,6 +584,8 @@ function pointInRing(point, ring) {
 export function stitchRings(members, wayMap, nestedGeometries = new Map()) {
   const segments = [];
   for (const member of members) {
+    if (member.type === 'node') continue;
+    if (member.role && !['outer', 'inner'].includes(member.role)) continue;
     if (member.type === 'way') {
       const way = wayMap.get(member.ref);
       if (!way?.geometry?.coordinates) return null;
@@ -573,7 +613,7 @@ export function stitchRings(members, wayMap, nestedGeometries = new Map()) {
         }
       }
     } else {
-      return null;
+      continue;
     }
   }
   if (!segments.length || segments.length > MAX_RELATION_WAYS) return null;
@@ -781,60 +821,42 @@ async function importRelations(job, extractId, datasetVersion) {
 }
 
 async function associatePlacesWithBoundaries(extractId, importId, job) {
-  const cursor = GlobalPlaceDatasetMembership.find({ extractId, importId }).lean().cursor();
-  const operations = [];
-  for await (const membership of cursor) {
-    const identity = {
-      source: membership.source,
-      sourceObjectType: membership.sourceObjectType,
-      sourceObjectId: membership.sourceObjectId,
-    };
-    const place = await GlobalPlace.findOne(identity).select('location').lean();
-    if (!place?.location) continue;
+  const cursor = GeographicRegion.find({
+    coverageExtractIds: extractId,
+    boundaryStatus: 'IMPORTED',
+    geometry: { $exists: true, $ne: null },
+  })
+    .select('regionId name regionType countryCode geometry')
+    .lean()
+    .cursor({ batchSize: WRITE_BATCH_SIZE });
+  let processedRegions = 0;
+  for await (const region of cursor) {
+    const setFields = {};
+    if (region.regionType === 'country') {
+      setFields.country = region.name;
+      if (region.countryCode) setFields.countryCode = region.countryCode;
+    } else if (['state', 'province'].includes(region.regionType)) {
+      setFields.stateOrProvince = region.name;
+    } else if (['city', 'town', 'village', 'locality'].includes(region.regionType)) {
+      setFields.city = region.name;
+    }
 
-    const regions = await GeographicRegion.find({
-      boundaryStatus: 'IMPORTED',
-      geometry: { $geoIntersects: { $geometry: place.location } },
-    })
-      .select('regionId name regionType countryCode subdivisionCode adminLevel')
-      .sort({ adminLevel: 1 })
-      .limit(32)
-      .lean();
-    if (!regions.length) continue;
-
-    const orderedRegions = regions.sort((left, right) =>
-      Number(left.adminLevel || 0) - Number(right.adminLevel || 0)
-    );
-    const country = orderedRegions.find((region) => region.regionType === 'country');
-    const state = orderedRegions.find((region) =>
-      ['state', 'province'].includes(region.regionType)
-    );
-    const locality = orderedRegions.find((region) =>
-      ['city', 'town', 'village', 'locality'].includes(region.regionType)
-    );
-    const regionIds = orderedRegions.map((region) => region.regionId);
-    operations.push({
-      updateOne: {
-        filter: identity,
-        update: {
-          $set: {
-            regionIds,
-            ...(country ? { country: country.name, countryCode: country.countryCode } : {}),
-            ...(state ? { stateOrProvince: state.name } : {}),
-            ...(locality ? { city: locality.name } : {}),
-          },
-        },
-      },
-    });
-    if (operations.length >= WRITE_BATCH_SIZE) {
-      await writeInBatches(GlobalPlace, operations.splice(0));
-      await refreshImportLock(job);
-      if (job.onProgress) {
-        await job.onProgress({ phase: 'ADMIN_ASSOCIATION', processedPlaces: WRITE_BATCH_SIZE });
+    await GlobalPlace.updateMany(
+      { location: { $geoWithin: { $geometry: region.geometry } } },
+      {
+        $addToSet: { regionIds: region.regionId },
+        ...(Object.keys(setFields).length ? { $set: setFields } : {}),
       }
+    );
+    processedRegions += 1;
+    if (processedRegions % 100 === 0) await refreshImportLock(job);
+    if (job.onProgress && processedRegions % 100 === 0) {
+      await job.onProgress({ phase: 'ADMIN_ASSOCIATION', processedRegions });
     }
   }
-  if (operations.length) await writeInBatches(GlobalPlace, operations);
+  if (job.onProgress) {
+    await job.onProgress({ phase: 'ADMIN_ASSOCIATION', processedRegions, extractId, importId });
+  }
 }
 
 async function reconcileStaleMemberships(extractId, importId) {

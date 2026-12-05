@@ -18,6 +18,7 @@ import {
   readOsmPbfBlocks,
 } from '../src/services/globalLocation/pbfElementStream.js';
 import { parseGlobalLocationRequest } from '../src/services/globalLocation/requestParser.js';
+import { normalizeLocationName } from '../src/services/globalLocation/normalization.js';
 import { searchGlobalPlaces } from '../src/services/globalLocation/searchService.js';
 import GeographicRegion from '../src/models/GeographicRegion.js';
 import GlobalPlace from '../src/models/GlobalPlace.js';
@@ -125,6 +126,11 @@ describe('global location request parsing', () => {
 });
 
 describe('global OSM element transformation', () => {
+  test('normalizes Tamil and Hindi names without discarding their scripts', () => {
+    expect(normalizeLocationName('கோயம்புத்தூர்')).toBe('கோயம்புத்தூர்');
+    expect(normalizeLocationName('चेन्नई')).toBe('चेन्नई');
+  });
+
   test('preserves longitude-latitude order and leaves OSM data unverified', () => {
     const transformed = transformGlobalOsmElement({
       type: 'node',
@@ -147,6 +153,8 @@ describe('global OSM element transformation', () => {
       id: 18,
       tags: {
         name: 'Concave Region',
+        'name:ta': 'தமிழ் பகுதி',
+        'name:hi': 'हिंदी क्षेत्र',
         boundary: 'administrative',
         admin_level: '4',
         'ISO3166-2': 'US-CA',
@@ -171,6 +179,9 @@ describe('global OSM element transformation', () => {
       subdivisionCode: 'US-CA',
       boundaryStatus: 'IMPORTED',
     });
+    expect(transformed.region.aliases).toEqual(
+      expect.arrayContaining(['தமிழ் பகுதி', 'हिंदी क्षेत्र'])
+    );
     expect(longitude).toBeGreaterThanOrEqual(0);
     expect(longitude).toBeLessThanOrEqual(4);
     expect(latitude).toBeGreaterThanOrEqual(0);
@@ -212,6 +223,22 @@ describe('global OSM element transformation', () => {
     expect(isValidAreaGeometry({
       type: 'Polygon',
       coordinates: [[[0, 0], [1, 0], [1, 1], [0, 1]]],
+    })).toBe(false);
+  });
+
+  test('rejects self-intersecting polygons and duplicate edges between holes', () => {
+    expect(isValidAreaGeometry({
+      type: 'Polygon',
+      coordinates: [[[0, 0], [4, 4], [0, 4], [3, 0], [0, 0]]],
+    })).toBe(false);
+
+    expect(isValidAreaGeometry({
+      type: 'Polygon',
+      coordinates: [
+        [[0, 0], [4, 0], [4, 4], [0, 4], [0, 0]],
+        [[1, 1], [2, 1], [2, 2], [1, 2], [1, 1]],
+        [[2, 1], [3, 1], [3, 2], [2, 2], [2, 1]],
+      ],
     })).toBe(false);
   });
 
@@ -259,6 +286,22 @@ describe('global OSM element transformation', () => {
     ]));
     expect(nested.type).toBe('MultiPolygon');
     expect(nested.coordinates).toHaveLength(2);
+  });
+
+  test('ignores non-geometric relation members when assembling administrative boundaries', () => {
+    const ring = [[0, 0], [4, 0], [4, 4], [0, 4], [0, 0]];
+    const geometry = stitchRings([
+      { type: 'node', ref: 'centre', role: 'admin_centre' },
+      { type: 'relation', ref: 'subarea', role: 'subarea' },
+      { type: 'way', ref: 'outer', role: 'outer' },
+    ], new Map([
+      ['outer', {
+        refs: ['1', '2', '3', '4', '1'],
+        geometry: { type: 'LineString', coordinates: ring },
+      }],
+    ]));
+
+    expect(geometry).toEqual({ type: 'Polygon', coordinates: [ring] });
   });
 });
 
@@ -586,6 +629,272 @@ describe('global place search isolation and geographic constraints', () => {
       expect(nearbyResults.results[0].distanceMeters).toBeLessThan(800);
     });
 
+    test('searches isolated India and international city fixtures across boundaries and languages', async () => {
+      const fixtureDatasetIds = {
+        india: 'phase3-fixture-india',
+        singapore: 'phase3-fixture-singapore',
+        london: 'phase3-fixture-london',
+      };
+      const cities = [
+        {
+          slug: 'coimbatore',
+          name: 'Coimbatore',
+          center: [76.9558, 11.0168],
+          countryCode: 'IN',
+          extractId: fixtureDatasetIds.india,
+          placeName: 'Coimbatore Fixture Cafe',
+          categoryKey: 'restaurants',
+          nameTa: 'கோயம்புத்தூர்',
+          nameHi: 'कोयंबटूर',
+        },
+        {
+          slug: 'chennai',
+          name: 'Chennai',
+          center: [80.2707, 13.0827],
+          countryCode: 'IN',
+          extractId: fixtureDatasetIds.india,
+          placeName: 'Chennai Fixture Hospital',
+          categoryKey: 'hospitals',
+          nameTa: 'சென்னை',
+          nameHi: 'चेन्नई',
+        },
+        {
+          slug: 'bengaluru',
+          name: 'Bengaluru',
+          center: [77.5946, 12.9716],
+          countryCode: 'IN',
+          extractId: fixtureDatasetIds.india,
+          placeName: 'Bengaluru Fixture Museum',
+          categoryKey: 'museums',
+          nameHi: 'बेंगलुरु',
+        },
+        {
+          slug: 'mumbai',
+          name: 'Mumbai',
+          center: [72.8777, 19.076],
+          countryCode: 'IN',
+          extractId: fixtureDatasetIds.india,
+          placeName: 'Mumbai Fixture Monument',
+          categoryKey: 'tourist_attractions',
+          nameHi: 'मुंबई',
+        },
+        {
+          slug: 'delhi',
+          name: 'Delhi',
+          center: [77.209, 28.6139],
+          countryCode: 'IN',
+          extractId: fixtureDatasetIds.india,
+          placeName: 'Delhi Fixture Park',
+          categoryKey: 'parks',
+          nameHi: 'दिल्ली',
+        },
+        {
+          slug: 'singapore',
+          name: 'Singapore',
+          center: [103.8198, 1.3521],
+          countryCode: 'SG',
+          extractId: fixtureDatasetIds.singapore,
+          placeName: 'Singapore Fixture Restaurant',
+          categoryKey: 'restaurants',
+          altName: 'Singapura',
+        },
+        {
+          slug: 'london',
+          name: 'London',
+          center: [-0.1276, 51.5072],
+          countryCode: 'GB',
+          extractId: fixtureDatasetIds.london,
+          placeName: 'London Fixture Hospital',
+          categoryKey: 'hospitals',
+          altName: 'London City',
+        },
+      ];
+      const polygonAround = ([longitude, latitude], delta) => [[
+        [longitude - delta, latitude - delta],
+        [longitude + delta, latitude - delta],
+        [longitude + delta, latitude + delta],
+        [longitude - delta, latitude + delta],
+        [longitude - delta, latitude - delta],
+      ]];
+      const makeRegion = (id, name, geometry, tags, extractId) => {
+        const transformed = transformGlobalOsmElement({
+          type: 'relation',
+          id,
+          tags: { name, boundary: 'administrative', ...tags },
+          geometry: { type: 'Polygon', coordinates: geometry },
+        });
+        expect(transformed?.kind).toBe('region');
+        return {
+          ...transformed.region,
+          coverageExtractIds: [extractId],
+        };
+      };
+      const indiaBoundary = [[
+        [68, 6], [97, 6], [97, 37], [68, 37], [68, 6],
+      ]];
+      const regions = [
+        makeRegion(
+          'phase3-india-country',
+          'India',
+          indiaBoundary,
+          { admin_level: '2', 'ISO3166-1:alpha2': 'IN', 'name:hi': 'भारत' },
+          fixtureDatasetIds.india
+        ),
+        ...cities.map((city, index) => makeRegion(
+          `phase3-${city.slug}`,
+          city.name,
+          polygonAround(city.center, 0.1),
+          {
+            admin_level: '8',
+            place: 'city',
+            'ISO3166-1:alpha2': city.countryCode,
+            ...(city.nameTa ? { 'name:ta': city.nameTa } : {}),
+            ...(city.nameHi ? { 'name:hi': city.nameHi } : {}),
+            ...(city.altName ? { alt_name: city.altName } : {}),
+          },
+          city.extractId
+        )),
+      ];
+      await GeographicRegion.create(regions);
+      await GlobalDatasetCoverage.create([
+        {
+          extractId: fixtureDatasetIds.india,
+          name: 'India test fixture',
+          countryCodes: ['IN'],
+          datasetUrl: 'https://download.geofabrik.de/fixture/india.osm.pbf',
+          indexUrl: 'https://download.geofabrik.de/index-v1-nogeom.json',
+          indexSeenAt: new Date(),
+          availableInCurrentIndex: true,
+          importStatus: 'IMPORTED',
+          availableCategories: ['restaurants', 'hospitals', 'museums', 'parks', 'tourist_attractions'],
+          importedPlaceCount: 8,
+        },
+        {
+          extractId: fixtureDatasetIds.singapore,
+          name: 'Singapore test fixture',
+          countryCodes: ['SG'],
+          datasetUrl: 'https://download.geofabrik.de/fixture/singapore.osm.pbf',
+          indexUrl: 'https://download.geofabrik.de/index-v1-nogeom.json',
+          indexSeenAt: new Date(),
+          availableInCurrentIndex: true,
+          importStatus: 'IMPORTED',
+          availableCategories: ['restaurants'],
+          importedPlaceCount: 1,
+        },
+        {
+          extractId: fixtureDatasetIds.london,
+          name: 'London test fixture',
+          countryCodes: ['GB'],
+          datasetUrl: 'https://download.geofabrik.de/fixture/london.osm.pbf',
+          indexUrl: 'https://download.geofabrik.de/index-v1-nogeom.json',
+          indexSeenAt: new Date(),
+          availableInCurrentIndex: true,
+          importStatus: 'IMPORTED',
+          availableCategories: ['hospitals'],
+          importedPlaceCount: 1,
+        },
+      ]);
+
+      const placeFixtures = [];
+      const addPlace = (city, name, categoryKey, coordinates, sourceObjectType = 'node', suffix = 'main', localizedNames = {}) => {
+        const sourceObjectId = `phase3-fixture-${city.slug}-${suffix}`;
+        placeFixtures.push({
+          source: 'TEST_FIXTURE',
+          sourceObjectType,
+          sourceObjectId,
+          categoryKey,
+          name,
+          normalizedName: normalizeLocationName(name),
+          localizedNames,
+          alternativeNames: Object.values(localizedNames),
+          categoryStatus: 'SOURCE_TAG_CONFIRMED',
+          location: { type: 'Point', coordinates },
+          sourceTags: { test_fixture: 'phase3' },
+          sourceUrl: `https://example.test/phase3-fixture/${sourceObjectId}`,
+          datasetExtractId: city.extractId,
+          datasetVersion: 'fixture-only',
+          verificationStatus: 'NOT_INDEPENDENTLY_VERIFIED',
+        });
+      };
+      const coimbatore = cities[0];
+      const cafeCoordinates = [coimbatore.center[0] + 0.002, coimbatore.center[1] + 0.001];
+      addPlace(coimbatore, coimbatore.placeName, 'restaurants', cafeCoordinates, 'node', 'cafe', {
+        ta: 'கோவை உணவகம்',
+        hi: 'कोयंबटूर कैफे',
+      });
+      addPlace(
+        coimbatore,
+        coimbatore.placeName,
+        'restaurants',
+        [cafeCoordinates[0] + 0.000001, cafeCoordinates[1]],
+        'way',
+        'duplicate'
+      );
+      addPlace(
+        coimbatore,
+        'Distant Fixture Cafe',
+        'restaurants',
+        [coimbatore.center[0] + 0.08, coimbatore.center[1] + 0.08],
+        'node',
+        'distant'
+      );
+      addPlace(cities[1], cities[1].placeName, 'hospitals', [80.272, 13.0837], 'node', 'hospital');
+      addPlace(cities[1], 'Chennai Fixture Restaurant', 'restaurants', [80.273, 13.084], 'node', 'restaurant');
+      addPlace(cities[2], cities[2].placeName, 'museums', [77.5966, 12.9726]);
+      addPlace(cities[3], cities[3].placeName, 'tourist_attractions', [72.8797, 19.077]);
+      addPlace(cities[4], cities[4].placeName, 'parks', [77.211, 28.6149]);
+      addPlace(cities[5], cities[5].placeName, 'restaurants', [103.8218, 1.3531]);
+      addPlace(cities[6], cities[6].placeName, 'hospitals', [-0.1256, 51.5082]);
+      await GlobalPlace.create(placeFixtures);
+
+      const queries = [
+        ['Find restaurants in கோயம்புத்தூர்', 'Coimbatore', 'Coimbatore Fixture Cafe'],
+        ['Find hospitals in சென்னை', 'Chennai', 'Chennai Fixture Hospital'],
+        ['Find museums in Bengaluru', 'Bengaluru', 'Bengaluru Fixture Museum'],
+        ['Find tourist attractions in Mumbai', 'Mumbai', 'Mumbai Fixture Monument'],
+        ['Find parks in Delhi', 'Delhi', 'Delhi Fixture Park'],
+        ['Find restaurants in Singapore', 'Singapore', 'Singapore Fixture Restaurant'],
+        ['Find hospitals in London City', 'London', 'London Fixture Hospital'],
+      ];
+      for (const [query, regionName, placeName] of queries) {
+        const result = await searchGlobalPlaces(query);
+        expect(result.status).toBe('OK');
+        expect(result.location).toMatchObject({
+          name: regionName,
+          boundaryStatus: 'IMPORTED',
+        });
+        expect(result.coverage.status).toBe('EXTRACT_IMPORTED');
+        expect(result.results.some((place) => place.name === placeName)).toBe(true);
+      }
+
+      const hindiCountrySearch = await searchGlobalPlaces('Find restaurants in भारत');
+      expect(hindiCountrySearch.status).toBe('OK');
+      expect(hindiCountrySearch.location.name).toBe('India');
+      expect(hindiCountrySearch.coverage).toMatchObject({
+        status: 'EXTRACT_IMPORTED',
+        extractId: fixtureDatasetIds.india,
+      });
+      expect(hindiCountrySearch.coverage.availableCategories).toContain('restaurants');
+      expect(hindiCountrySearch.coverage.availableCategories).not.toContain('hotels');
+      expect(hindiCountrySearch.results.filter((place) => place.name === coimbatore.placeName)).toHaveLength(1);
+
+      const chennaiRestaurants = await searchGlobalPlaces('Find restaurants in Chennai');
+      expect(chennaiRestaurants.results.map((place) => place.category)).toEqual(['restaurants']);
+      expect(chennaiRestaurants.results.map((place) => place.name)).toEqual(['Chennai Fixture Restaurant']);
+
+      const nearby = await searchGlobalPlaces('Find restaurants near me within 1 km', {
+        coordinates: { longitude: coimbatore.center[0], latitude: coimbatore.center[1] },
+      });
+      expect(nearby.results.map((place) => place.name)).toEqual([coimbatore.placeName]);
+      expect(nearby.results[0].distanceMeters).toBeGreaterThan(200);
+      expect(nearby.results[0].distanceMeters).toBeLessThan(300);
+
+      const cityRadius = await searchGlobalPlaces('Find restaurants in Coimbatore within 1 km');
+      expect(cityRadius.results.map((place) => place.name)).toEqual([coimbatore.placeName]);
+      expect(cityRadius.results[0].distanceMeters).toBeGreaterThan(200);
+      expect(cityRadius.results[0].distanceMeters).toBeLessThan(300);
+    });
+
     test('global search HTTP endpoint validates and returns imported POIs', async () => {
       const app = express();
       app.use(express.json());
@@ -658,6 +967,7 @@ describe('global place search isolation and geographic constraints', () => {
           'tourism',
           'attraction',
           'Nested Attraction',
+          'Invalid Attraction',
         ];
         const ids = new Map(strings.map((value, index) => [value, index]));
         const table = strings.map(encode);
@@ -729,6 +1039,14 @@ describe('global place search isolation and geographic constraints', () => {
                   ids.get('attraction'),
                 ],
               },
+              {
+                id: 32,
+                memids: [11, 10],
+                roles_sid: [ids.get('outer'), ids.get('inner')],
+                types: [1, 1],
+                keys: [ids.get('name'), ids.get('tourism')],
+                vals: [ids.get('Invalid Attraction'), ids.get('attraction')],
+              },
             ],
           }],
         });
@@ -742,8 +1060,8 @@ describe('global place search isolation and geographic constraints', () => {
           status: 'VALIDATED',
           nodes: 5,
           ways: 2,
-          relations: 3,
-          categories: { hospitals: 2, tourist_attractions: 1 },
+          relations: 4,
+          categories: { hospitals: 2, tourist_attractions: 2 },
         });
 
         const boundaryWrite = jest.spyOn(GeographicRegion, 'bulkWrite')
@@ -772,6 +1090,7 @@ describe('global place search isolation and geographic constraints', () => {
           status: 'COMPLETED',
           resumed: true,
           importedBoundaries: 1,
+          geometryErrors: 1,
           categories: ['hospitals', 'tourist_attractions'],
         });
         const area = await GlobalPlaceGeometry.findOne({

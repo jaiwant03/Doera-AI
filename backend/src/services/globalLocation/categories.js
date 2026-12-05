@@ -44,7 +44,10 @@ const CATEGORY_DEFINITIONS = [
     key: 'restaurants',
     label: 'Restaurants and cafes',
     aliases: ['restaurants', 'restaurant', 'cafes', 'cafe', 'food places', 'eateries'],
-    tags: [['amenity', 'restaurant'], ['amenity', 'cafe'], ['amenity', 'fast_food'], ['amenity', 'food_court']],
+    tags: [
+      ['amenity', 'restaurant'], ['amenity', 'cafe'], ['amenity', 'fast_food'],
+      ['amenity', 'food_court'],
+    ],
   },
   {
     key: 'hotels',
@@ -55,11 +58,16 @@ const CATEGORY_DEFINITIONS = [
   {
     key: 'hospitals',
     label: 'Hospitals and healthcare',
-    aliases: ['hospitals', 'hospital', 'healthcare', 'clinics', 'clinic', 'medical centres', 'medical centers'],
+    aliases: ['hospitals', 'hospital'],
+    tags: [['amenity', 'hospital'], ['healthcare', 'hospital']],
+  },
+  {
+    key: 'clinics',
+    label: 'Clinics and doctors',
+    aliases: ['clinics', 'clinic', 'doctors', 'medical centres', 'medical centers', 'healthcare'],
     tags: [
-      ['amenity', 'hospital'], ['amenity', 'clinic'], ['amenity', 'doctors'],
-      ['healthcare', 'hospital'], ['healthcare', 'clinic'], ['healthcare', 'doctor'],
-      ['healthcare', 'health_centre'], ['healthcare', 'health_post'],
+      ['amenity', 'clinic'], ['amenity', 'doctors'], ['healthcare', 'clinic'],
+      ['healthcare', 'doctor'], ['healthcare', 'health_centre'], ['healthcare', 'health_post'],
     ],
   },
   {
@@ -101,7 +109,10 @@ const CATEGORY_DEFINITIONS = [
   {
     key: 'shops',
     label: 'Shops and shopping centres',
-    aliases: ['shopping centres', 'shopping centers', 'shopping malls', 'malls', 'shops', 'stores'],
+    aliases: [
+      'shopping centres', 'shopping centers', 'shopping malls', 'malls', 'shops', 'stores',
+      'supermarkets', 'supermarket',
+    ],
     tags: [['shop', '*']],
   },
   {
@@ -141,6 +152,27 @@ const CATEGORY_DEFINITIONS = [
   },
 ];
 
+const CLASSIFICATION_PRIORITY = [
+  'laptop_repair',
+  'mobile_repair',
+  'clinics',
+  'hospitals',
+  'restaurants',
+  'hotels',
+  'salons',
+  'education',
+  'public_facilities',
+  'tourist_attractions',
+  'museums',
+  'parks',
+  'pharmacies',
+  'banks',
+  'atms',
+  'fuel_stations',
+  'gyms',
+  'shops',
+];
+const CATEGORY_BY_KEY = new Map(CATEGORY_DEFINITIONS.map((category) => [category.key, category]));
 const escapedAlias = (alias) => alias.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+');
 
 export function extractGlobalCategory(text = '') {
@@ -170,6 +202,20 @@ export function categoryMatchesTags(category, tags = {}) {
   return category.tags.some(([key, value]) => (
     typeof tags[key] === 'string' && (value === '*' || tags[key] === value)
   ));
+}
+
+export function classifyGlobalCategoryFromTags(tags = {}) {
+  for (const key of CLASSIFICATION_PRIORITY) {
+    const category = CATEGORY_BY_KEY.get(key);
+    if (categoryMatchesTags(category, tags)) return category.key;
+  }
+  return null;
+}
+
+export function isGlobalAttractionTag(tags = {}) {
+  return ['tourist_attractions', 'museums'].some((key) =>
+    categoryMatchesTags(CATEGORY_BY_KEY.get(key), tags)
+  );
 }
 
 export default CATEGORY_DEFINITIONS;

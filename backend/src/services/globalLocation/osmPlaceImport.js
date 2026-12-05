@@ -1,75 +1,10 @@
-import { categoryMatchesTags } from './categories.js';
+import {
+  categoryMatchesTags,
+  classifyGlobalCategoryFromTags,
+  isGlobalAttractionTag,
+} from './categories.js';
 import { normalizeLocationName } from './normalization.js';
 
-const CATEGORY_TAGS = [
-  [['craft', 'computer_repair'], 'laptop_repair'],
-  [['service:computer', 'repair'], 'laptop_repair'],
-  [['craft', 'mobile_phone_repair'], 'mobile_repair'],
-  [['service:mobile_phone', 'repair'], 'mobile_repair'],
-  [['amenity', 'hospital'], 'hospitals'],
-  [['amenity', 'clinic'], 'hospitals'],
-  [['amenity', 'doctors'], 'hospitals'],
-  [['healthcare', 'hospital'], 'hospitals'],
-  [['healthcare', 'clinic'], 'hospitals'],
-  [['healthcare', 'doctor'], 'hospitals'],
-  [['healthcare', 'health_centre'], 'hospitals'],
-  [['healthcare', 'health_post'], 'hospitals'],
-  [['amenity', 'restaurant'], 'restaurants'],
-  [['amenity', 'cafe'], 'restaurants'],
-  [['amenity', 'fast_food'], 'restaurants'],
-  [['amenity', 'food_court'], 'restaurants'],
-  [['tourism', 'hotel'], 'hotels'],
-  [['tourism', 'guest_house'], 'hotels'],
-  [['tourism', 'hostel'], 'hotels'],
-  [['tourism', 'motel'], 'hotels'],
-  [['tourism', 'resort'], 'hotels'],
-  [['shop', 'beauty'], 'salons'],
-  [['shop', 'hairdresser'], 'salons'],
-  [['shop', 'barber'], 'salons'],
-  [['amenity', 'barber'], 'salons'],
-  [['amenity', 'school'], 'education'],
-  [['amenity', 'university'], 'education'],
-  [['amenity', 'college'], 'education'],
-  [['amenity', 'kindergarten'], 'education'],
-  [['amenity', 'post_office'], 'public_facilities'],
-  [['amenity', 'police'], 'public_facilities'],
-  [['amenity', 'fire_station'], 'public_facilities'],
-  [['amenity', 'library'], 'public_facilities'],
-  [['amenity', 'townhall'], 'public_facilities'],
-  [['amenity', 'community_centre'], 'public_facilities'],
-  [['amenity', 'toilets'], 'public_facilities'],
-  [['tourism', 'attraction'], 'tourist_attractions'],
-  [['tourism', 'gallery'], 'tourist_attractions'],
-  [['tourism', 'viewpoint'], 'tourist_attractions'],
-  [['tourism', 'artwork'], 'tourist_attractions'],
-  [['tourism', 'zoo'], 'tourist_attractions'],
-  [['tourism', 'aquarium'], 'tourist_attractions'],
-  [['historic', 'castle'], 'tourist_attractions'],
-  [['historic', 'monument'], 'tourist_attractions'],
-  [['historic', 'memorial'], 'tourist_attractions'],
-  [['historic', 'archaeological_site'], 'tourist_attractions'],
-  [['historic', 'ruins'], 'tourist_attractions'],
-  [['historic', 'fort'], 'tourist_attractions'],
-  [['leisure', 'theme_park'], 'tourist_attractions'],
-  [['leisure', 'water_park'], 'tourist_attractions'],
-  [['natural', 'peak'], 'tourist_attractions'],
-  [['natural', 'cave_entrance'], 'tourist_attractions'],
-  [['natural', 'waterfall'], 'tourist_attractions'],
-  [['natural', 'hot_spring'], 'tourist_attractions'],
-  [['natural', 'beach'], 'tourist_attractions'],
-  [['tourism', 'museum'], 'museums'],
-  [['leisure', 'park'], 'parks'],
-  [['amenity', 'pharmacy'], 'pharmacies'],
-  [['healthcare', 'pharmacy'], 'pharmacies'],
-  [['shop', 'chemist'], 'pharmacies'],
-  [['amenity', 'bank'], 'banks'],
-  [['amenity', 'atm'], 'atms'],
-  [['amenity', 'fuel'], 'fuel_stations'],
-  [['leisure', 'fitness_centre'], 'gyms'],
-  [['leisure', 'sports_centre'], 'gyms'],
-];
-
-const SHOP_EXCLUSIONS = new Set(['beauty', 'hairdresser', 'barber']);
 const ALTERNATIVE_NAME_KEYS = ['alt_name', 'official_name', 'short_name'];
 const NON_ATTRACTION_PLACE_TYPES = new Set([
   'city', 'town', 'village', 'hamlet', 'suburb', 'neighbourhood', 'neighborhood',
@@ -88,10 +23,7 @@ const NON_ATTRACTION_HIGHWAYS = new Set([
 ]);
 
 export function categoryFromOsmTags(tags) {
-  const sourceClassifiesAttraction = CATEGORY_TAGS.some(([[key, value], categoryKey]) =>
-    ['tourist_attractions', 'museums'].includes(categoryKey) && tags[key] === value
-  );
-  if (sourceClassifiesAttraction && (
+  if (isGlobalAttractionTag(tags) && (
     tags.boundary === 'administrative' ||
     NON_ATTRACTION_PLACE_TYPES.has(tags.place) ||
     NON_ATTRACTION_AMENITIES.has(tags.amenity) ||
@@ -101,11 +33,7 @@ export function categoryFromOsmTags(tags) {
   )) {
     return null;
   }
-  for (const [[key, value], categoryKey] of CATEGORY_TAGS) {
-    if (tags[key] === value) return categoryKey;
-  }
-  if (typeof tags.shop === 'string' && !SHOP_EXCLUSIONS.has(tags.shop)) return 'shops';
-  return null;
+  return classifyGlobalCategoryFromTags(tags);
 }
 
 function coordinatesFromGeoJson(geometry) {
@@ -275,16 +203,130 @@ function validRing(ring) {
   return Math.abs(twiceArea) > Number.EPSILON;
 }
 
+function pointInRing(point, ring) {
+  let inside = false;
+  for (let index = 0, previous = ring.length - 1; index < ring.length; previous = index, index += 1) {
+    const [x1, y1] = ring[index];
+    const [x2, y2] = ring[previous];
+    if ((y1 > point[1]) !== (y2 > point[1]) &&
+        point[0] < ((x2 - x1) * (point[1] - y1)) / (y2 - y1) + x1) {
+      inside = !inside;
+    }
+  }
+  return inside;
+}
+
+function segmentsIntersect(first, second) {
+  const cross = (a, b, c) =>
+    ((b[0] - a[0]) * (c[1] - a[1])) - ((b[1] - a[1]) * (c[0] - a[0]));
+  const onSegment = (a, b, point) =>
+    point[0] >= Math.min(a[0], b[0]) - 1e-12 &&
+    point[0] <= Math.max(a[0], b[0]) + 1e-12 &&
+    point[1] >= Math.min(a[1], b[1]) - 1e-12 &&
+    point[1] <= Math.max(a[1], b[1]) + 1e-12;
+  const a = first.start;
+  const b = first.end;
+  const c = second.start;
+  const d = second.end;
+  const abC = cross(a, b, c);
+  const abD = cross(a, b, d);
+  const cdA = cross(c, d, a);
+  const cdB = cross(c, d, b);
+  if (((abC > 0 && abD < 0) || (abC < 0 && abD > 0)) &&
+      ((cdA > 0 && cdB < 0) || (cdA < 0 && cdB > 0))) return true;
+  return (Math.abs(abC) <= 1e-12 && onSegment(a, b, c)) ||
+    (Math.abs(abD) <= 1e-12 && onSegment(a, b, d)) ||
+    (Math.abs(cdA) <= 1e-12 && onSegment(c, d, a)) ||
+    (Math.abs(cdB) <= 1e-12 && onSegment(c, d, b));
+}
+
+function hasIntersectingRings(polygons) {
+  const edges = [];
+  const edgeKeys = new Set();
+  for (let polygonIndex = 0; polygonIndex < polygons.length; polygonIndex += 1) {
+    for (let ringIndex = 0; ringIndex < polygons[polygonIndex].length; ringIndex += 1) {
+      const ring = polygons[polygonIndex][ringIndex];
+      for (let edgeIndex = 0; edgeIndex < ring.length - 1; edgeIndex += 1) {
+        const start = ring[edgeIndex].map(Number);
+        const end = ring[edgeIndex + 1].map(Number);
+        const startKey = `${start[0]},${start[1]}`;
+        const endKey = `${end[0]},${end[1]}`;
+        const edgeKey = startKey < endKey ? `${startKey}|${endKey}` : `${endKey}|${startKey}`;
+        if (edgeKeys.has(edgeKey)) return true;
+        edgeKeys.add(edgeKey);
+        edges.push({
+          start,
+          end,
+          minX: Math.min(start[0], end[0]),
+          maxX: Math.max(start[0], end[0]),
+          minY: Math.min(start[1], end[1]),
+          maxY: Math.max(start[1], end[1]),
+          polygonIndex,
+          ringIndex,
+          edgeIndex,
+          edgeCount: ring.length - 1,
+        });
+      }
+    }
+  }
+  if (edges.length > 200000) return true;
+
+  edges.sort((left, right) => left.minX - right.minX || left.maxX - right.maxX);
+  let active = [];
+  let comparisons = 0;
+  for (const edge of edges) {
+    active = active.filter((candidate) => candidate.maxX >= edge.minX);
+    for (const candidate of active) {
+      comparisons += 1;
+      if (comparisons > 200000) return true;
+      if (candidate.maxY < edge.minY || candidate.minY > edge.maxY) continue;
+      const sameRing = candidate.polygonIndex === edge.polygonIndex &&
+        candidate.ringIndex === edge.ringIndex;
+      const adjacent = sameRing && (
+        Math.abs(candidate.edgeIndex - edge.edgeIndex) === 1 ||
+        Math.abs(candidate.edgeIndex - edge.edgeIndex) === candidate.edgeCount - 1
+      );
+      if (adjacent) continue;
+      if (segmentsIntersect(candidate, edge)) return true;
+    }
+    active.push(edge);
+  }
+  return false;
+}
+
 export function isValidAreaGeometry(geometry) {
   if (!geometry || !['Polygon', 'MultiPolygon'].includes(geometry.type)) return false;
   const polygons = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates;
-  return Array.isArray(polygons) &&
+  if (!(Array.isArray(polygons) &&
     polygons.length > 0 &&
     polygons.every((polygon) =>
       Array.isArray(polygon) &&
       polygon.length > 0 &&
       polygon.every(validRing)
-    );
+    ))) return false;
+
+  for (const polygon of polygons) {
+    const [outer, ...holes] = polygon;
+    if (holes.some((hole) => !pointInRing(hole[0], outer))) return false;
+    for (let index = 0; index < holes.length; index += 1) {
+      for (let otherIndex = index + 1; otherIndex < holes.length; otherIndex += 1) {
+        if (pointInRing(holes[index][0], holes[otherIndex]) ||
+            pointInRing(holes[otherIndex][0], holes[index])) return false;
+      }
+    }
+  }
+  for (let index = 0; index < polygons.length; index += 1) {
+    for (let otherIndex = index + 1; otherIndex < polygons.length; otherIndex += 1) {
+      const firstPoint = polygons[index][0][0];
+      const secondPoint = polygons[otherIndex][0][0];
+      const firstInsideSecond = pointInRing(firstPoint, polygons[otherIndex][0]) &&
+        !polygons[otherIndex].slice(1).some((ring) => pointInRing(firstPoint, ring));
+      const secondInsideFirst = pointInRing(secondPoint, polygons[index][0]) &&
+        !polygons[index].slice(1).some((ring) => pointInRing(secondPoint, ring));
+      if (firstInsideSecond || secondInsideFirst) return false;
+    }
+  }
+  return !hasIntersectingRings(polygons);
 }
 
 function localizedNames(tags) {
@@ -316,11 +358,16 @@ export function transformGlobalOsmElement(element, { extractId, datasetVersion }
   const tags = element.tags && typeof element.tags === 'object' ? element.tags : {};
 
   if (tags.boundary === 'administrative' && element.type === 'relation') {
-    const name = String(tags.name || tags['name:en'] || '').trim();
+    const name = primaryName(tags);
     if (!name || !element.geometry || !['Polygon', 'MultiPolygon'].includes(element.geometry.type)) return null;
     const normalizedName = normalizeLocationName(name);
+    const regionAliases = [...new Set(
+      alternativeNames(tags, name, localizedNames(tags))
+        .map(normalizeLocationName)
+        .filter((alias) => alias && alias !== normalizedName)
+    )];
     const placeType = tags.place;
-    const regionType = ['city', 'town', 'village', 'locality', 'state', 'province'].includes(placeType)
+    const regionType = ['city', 'town', 'village', 'locality', 'state', 'province', 'district'].includes(placeType)
       ? placeType
       : 'admin';
     const subdivisionCode = String(tags['ISO3166-2'] || tags['iso3166-2'] || '').toUpperCase() || null;
@@ -340,7 +387,7 @@ export function transformGlobalOsmElement(element, { extractId, datasetVersion }
         regionId: isCountry && countryCode ? `iso3166-1:${countryCode}` : `osm:relation:${sourceObjectId}`,
         name,
         normalizedName,
-        aliases: alternativeNames(tags, name).map(normalizeLocationName),
+        aliases: regionAliases,
         regionType: isCountry ? 'country' : regionType,
         parentRegionId: isCountry || !countryCode ? null : `iso3166-1:${countryCode}`,
         countryCode,
