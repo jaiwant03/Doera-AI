@@ -6,9 +6,20 @@ const GlobalPlaceSchema = new mongoose.Schema(
     sourceObjectType: { type: String, enum: ['node', 'way', 'relation'], required: true },
     sourceObjectId: { type: String, required: true },
     categoryKey: { type: String, required: true, index: true },
-    name: { type: String, required: true },
-    normalizedName: { type: String, required: true, index: true },
+    name: { type: String, default: '' },
+    normalizedName: { type: String, default: '', index: true },
     alternativeNames: { type: [String], default: [] },
+    localizedNames: { type: Map, of: String, default: {} },
+    categoryStatus: {
+      type: String,
+      enum: ['SOURCE_TAG_CONFIRMED'],
+      default: 'SOURCE_TAG_CONFIRMED',
+    },
+    locationKind: {
+      type: String,
+      enum: ['OSM_NODE', 'AREA_REPRESENTATIVE_POINT', 'GEOMETRY_REPRESENTATIVE_POINT'],
+      default: 'OSM_NODE',
+    },
     location: {
       type: {
         type: String,

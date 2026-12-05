@@ -39,27 +39,58 @@ const CATEGORY_TAGS = [
   [['amenity', 'community_centre'], 'public_facilities'],
   [['amenity', 'toilets'], 'public_facilities'],
   [['tourism', 'attraction'], 'tourist_attractions'],
-  [['tourism', 'museum'], 'tourist_attractions'],
+  [['tourism', 'gallery'], 'tourist_attractions'],
   [['tourism', 'viewpoint'], 'tourist_attractions'],
-  [['tourism', 'theme_park'], 'tourist_attractions'],
+  [['tourism', 'artwork'], 'tourist_attractions'],
   [['tourism', 'zoo'], 'tourist_attractions'],
+  [['tourism', 'aquarium'], 'tourist_attractions'],
   [['historic', 'castle'], 'tourist_attractions'],
   [['historic', 'monument'], 'tourist_attractions'],
   [['historic', 'memorial'], 'tourist_attractions'],
   [['historic', 'archaeological_site'], 'tourist_attractions'],
   [['historic', 'ruins'], 'tourist_attractions'],
   [['historic', 'fort'], 'tourist_attractions'],
+  [['leisure', 'theme_park'], 'tourist_attractions'],
+  [['leisure', 'water_park'], 'tourist_attractions'],
   [['natural', 'peak'], 'tourist_attractions'],
   [['natural', 'cave_entrance'], 'tourist_attractions'],
   [['natural', 'waterfall'], 'tourist_attractions'],
   [['natural', 'hot_spring'], 'tourist_attractions'],
   [['natural', 'beach'], 'tourist_attractions'],
+  [['tourism', 'museum'], 'museums'],
+  [['leisure', 'park'], 'parks'],
+  [['amenity', 'pharmacy'], 'pharmacies'],
+  [['healthcare', 'pharmacy'], 'pharmacies'],
+  [['shop', 'chemist'], 'pharmacies'],
+  [['amenity', 'bank'], 'banks'],
+  [['amenity', 'atm'], 'atms'],
+  [['amenity', 'fuel'], 'fuel_stations'],
+  [['leisure', 'fitness_centre'], 'gyms'],
+  [['leisure', 'sports_centre'], 'gyms'],
 ];
 
 const SHOP_EXCLUSIONS = new Set(['beauty', 'hairdresser', 'barber']);
-const ALTERNATIVE_NAME_KEYS = ['alt_name', 'official_name', 'short_name', 'name:en', 'name:local'];
+const ALTERNATIVE_NAME_KEYS = ['alt_name', 'official_name', 'short_name'];
+const NON_ATTRACTION_PLACE_TYPES = new Set([
+  'city', 'town', 'village', 'hamlet', 'suburb', 'neighbourhood', 'neighborhood',
+  'quarter', 'borough', 'locality', 'municipality', 'administrative',
+]);
+const NON_ATTRACTION_AMENITIES = new Set([
+  'school', 'university', 'college', 'kindergarten',
+]);
 
 export function categoryFromOsmTags(tags) {
+  const sourceClassifiesAttraction = CATEGORY_TAGS.some(([[key, value], categoryKey]) =>
+    ['tourist_attractions', 'museums'].includes(categoryKey) && tags[key] === value
+  );
+  if (sourceClassifiesAttraction && (
+    tags.boundary === 'administrative' ||
+    NON_ATTRACTION_PLACE_TYPES.has(tags.place) ||
+    NON_ATTRACTION_AMENITIES.has(tags.amenity) ||
+    tags.tourism === 'information'
+  )) {
+    return null;
+  }
   for (const [[key, value], categoryKey] of CATEGORY_TAGS) {
     if (tags[key] === value) return categoryKey;
   }
@@ -210,13 +241,64 @@ function validPoint(point) {
     coordinates[1] <= 90;
 }
 
-function alternativeNames(tags, name) {
-  return [...new Set(
-    ALTERNATIVE_NAME_KEYS
-      .flatMap((key) => String(tags[key] || '').split(';'))
-      .map((value) => value.trim())
-      .filter((value) => value && value !== name)
-  )];
+function validCoordinate(coordinate) {
+  return Array.isArray(coordinate) &&
+    coordinate.length >= 2 &&
+    Number.isFinite(Number(coordinate[0])) &&
+    Number(coordinate[0]) >= -180 &&
+    Number(coordinate[0]) <= 180 &&
+    Number.isFinite(Number(coordinate[1])) &&
+    Number(coordinate[1]) >= -90 &&
+    Number(coordinate[1]) <= 90;
+}
+
+function validRing(ring) {
+  if (!Array.isArray(ring) || ring.length < 4 || !ring.every(validCoordinate)) return false;
+  const first = ring[0];
+  const last = ring[ring.length - 1];
+  if (Number(first[0]) !== Number(last[0]) || Number(first[1]) !== Number(last[1])) return false;
+  let twiceArea = 0;
+  for (let index = 0; index < ring.length - 1; index += 1) {
+    twiceArea += (Number(ring[index][0]) * Number(ring[index + 1][1])) -
+      (Number(ring[index + 1][0]) * Number(ring[index][1]));
+  }
+  return Math.abs(twiceArea) > Number.EPSILON;
+}
+
+export function isValidAreaGeometry(geometry) {
+  if (!geometry || !['Polygon', 'MultiPolygon'].includes(geometry.type)) return false;
+  const polygons = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates;
+  return Array.isArray(polygons) &&
+    polygons.length > 0 &&
+    polygons.every((polygon) =>
+      Array.isArray(polygon) &&
+      polygon.length > 0 &&
+      polygon.every(validRing)
+    );
+}
+
+function localizedNames(tags) {
+  return Object.fromEntries(
+    Object.entries(tags)
+      .filter(([key, value]) => key.startsWith('name:') && String(value).trim())
+      .map(([key, value]) => [key.slice(5), String(value).trim()])
+  );
+}
+
+function primaryName(tags) {
+  const preferred = [tags.name, tags['name:en'], tags['name:local']];
+  const fallback = Object.entries(tags)
+    .filter(([key]) => key.startsWith('name:'))
+    .map(([, value]) => value);
+  return [...preferred, ...fallback].map((value) => String(value || '').trim()).find(Boolean) || '';
+}
+
+function alternativeNames(tags, name, namesByLanguage) {
+  const values = [
+    ...Object.values(namesByLanguage),
+    ...ALTERNATIVE_NAME_KEYS.flatMap((key) => String(tags[key] || '').split(';')),
+  ];
+  return [...new Set(values.map((value) => String(value).trim()).filter((value) => value && value !== name))];
 }
 
 export function transformGlobalOsmElement(element, { extractId, datasetVersion } = {}) {
@@ -265,12 +347,14 @@ export function transformGlobalOsmElement(element, { extractId, datasetVersion }
   }
 
   const categoryKey = categoryFromOsmTags(tags);
-  const name = String(tags.name || tags['name:en'] || '').trim();
-  if (!categoryKey || !name) return null;
+  const name = primaryName(tags);
+  if (!categoryKey) return null;
 
   const location = pointFromElement(element);
   if (!validPoint(location)) return null;
 
+  const namesByLanguage = localizedNames(tags);
+  const areaGeometry = isValidAreaGeometry(element.geometry) ? element.geometry : null;
   const sourceObjectId = String(element.id);
   const taggedCountry = String(tags['addr:country'] || '').trim();
   const countryCode = /^[a-z]{2}$/i.test(taggedCountry) ? taggedCountry.toUpperCase() : null;
@@ -282,8 +366,15 @@ export function transformGlobalOsmElement(element, { extractId, datasetVersion }
       sourceObjectId,
       categoryKey,
       name,
-      normalizedName: normalizeLocationName(name),
-      alternativeNames: alternativeNames(tags, name),
+      normalizedName: name ? normalizeLocationName(name) : '',
+      alternativeNames: alternativeNames(tags, name, namesByLanguage),
+      localizedNames: namesByLanguage,
+      categoryStatus: 'SOURCE_TAG_CONFIRMED',
+      locationKind: element.type === 'node'
+        ? 'OSM_NODE'
+        : areaGeometry
+          ? 'AREA_REPRESENTATIVE_POINT'
+          : 'GEOMETRY_REPRESENTATIVE_POINT',
       location,
       countryCode,
       country: tags['addr:country:name'] || (countryCode ? '' : taggedCountry),
@@ -300,6 +391,7 @@ export function transformGlobalOsmElement(element, { extractId, datasetVersion }
       datasetVersion,
       verificationStatus: 'NOT_INDEPENDENTLY_VERIFIED',
     },
+    areaGeometry,
   };
 }
 

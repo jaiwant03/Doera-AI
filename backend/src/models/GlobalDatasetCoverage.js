@@ -21,6 +21,8 @@ const GlobalDatasetCoverageSchema = new mongoose.Schema(
     lastSuccessfulImportId: { type: mongoose.Schema.Types.ObjectId, default: null },
     availableCategories: { type: [String], default: [] },
     importedPlaceCount: { type: Number, default: 0, min: 0 },
+    importLockToken: { type: String, default: null },
+    importLockExpiresAt: { type: Date, default: null },
   },
   { timestamps: true, collection: 'global_dataset_coverage' }
 );

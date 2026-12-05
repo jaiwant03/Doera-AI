@@ -6,6 +6,7 @@ const GlobalOsmRelationStageSchema = new mongoose.Schema(
     relationId: { type: String, required: true },
     tags: { type: mongoose.Schema.Types.Mixed, default: {} },
     members: { type: [mongoose.Schema.Types.Mixed], default: [] },
+    timestamp: { type: Date, default: null },
     categoryKey: { type: String, default: null },
     isAdministrativeBoundary: { type: Boolean, default: false },
   },
