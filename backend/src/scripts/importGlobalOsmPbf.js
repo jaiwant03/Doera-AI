@@ -46,18 +46,41 @@ try {
     if (!coverage) {
       throw new Error(`Extract "${extractId}" is not present in the synchronized Geofabrik index.`);
     }
+    const datasetType = coverage.datasetType || 'GEOFABRIK';
     const sourceUrl = new URL(coverage.datasetUrl);
-    if (sourceUrl.protocol !== 'https:' || sourceUrl.hostname !== 'download.geofabrik.de') {
+    if (
+      sourceUrl.protocol !== 'https:' ||
+      sourceUrl.username ||
+      sourceUrl.password ||
+      (datasetType === 'GEOFABRIK' && sourceUrl.hostname !== 'download.geofabrik.de')
+    ) {
       throw new Error('The saved extract URL is not an approved Geofabrik HTTPS URL.');
     }
+    if (
+      datasetType === 'CUSTOM' &&
+      (!coverage.fileSha256 || coverage.fileSizeBytes !== fileInfo.size || !coverage.coverageGeometry)
+    ) {
+      throw new Error('The local file does not match the registered custom dataset metadata.');
+    }
 
-    const datasetVersion = requestedVersion || `${fileInfo.size}-${fileInfo.mtimeMs}`;
+    const datasetVersion = requestedVersion ||
+      (datasetType === 'CUSTOM' ? coverage.datasetVersion : `${fileInfo.size}-${fileInfo.mtimeMs}`);
     const result = await importOsmPbfExtract({
       filePath,
       extractId,
       datasetVersion,
       fileSizeBytes: fileInfo.size,
       sourceUrl: coverage.datasetUrl,
+      datasetType,
+      sourceProvider: coverage.sourceProvider || 'Geofabrik',
+      sourceDatasetId: coverage.sourceDatasetId,
+      sourceDatasetVersion: coverage.sourceDatasetVersion,
+      sourceSnapshotDate: coverage.sourceSnapshotDate,
+      scope: coverage.scope,
+      scopeRegionId: coverage.scopeRegionId,
+      attribution: coverage.attribution,
+      license: coverage.license,
+      expectedFileSha256: datasetType === 'CUSTOM' ? coverage.fileSha256 : null,
       onProgress: (progress) => logger.info(`[Global OSM Import] ${JSON.stringify(progress)}`),
     });
     logger.info(`[Global OSM Import] ${JSON.stringify(result)}`);

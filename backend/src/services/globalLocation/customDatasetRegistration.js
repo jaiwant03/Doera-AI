@@ -107,6 +107,9 @@ export function validateCustomDatasetManifest(manifest) {
         requiredText(code, 'subdivisionCodes[]', 20).toUpperCase()
       ))]
     : [];
+  if (manifest.subdivisionCodes != null && !Array.isArray(manifest.subdivisionCodes)) {
+    throw new TypeError('subdivisionCodes must be an array of ISO 3166-2 codes.');
+  }
   const attribution = requiredText(manifest.attribution, 'attribution', 500);
   if (!/openstreetmap/i.test(attribution)) {
     throw new TypeError('Attribution must credit OpenStreetMap contributors.');
@@ -114,6 +117,11 @@ export function validateCustomDatasetManifest(manifest) {
   const license = requiredText(manifest.license, 'license', 100);
   if (license !== 'ODbL-1.0') {
     throw new TypeError('OpenStreetMap dataset manifests must declare the ODbL-1.0 license.');
+  }
+
+  const datasetVersion = requiredText(manifest.datasetVersion, 'datasetVersion', 100);
+  if (!DATASET_VERSION.test(datasetVersion)) {
+    throw new TypeError('datasetVersion may contain only letters, digits, ".", "_" and "-".');
   }
 
   return {
@@ -130,7 +138,7 @@ export function validateCustomDatasetManifest(manifest) {
     sourceDatasetId: requiredText(manifest.sourceDatasetId, 'sourceDatasetId', 200),
     sourceDatasetVersion: requiredText(manifest.sourceDatasetVersion, 'sourceDatasetVersion', 100),
     sourceSnapshotDate: new Date(snapshotTime),
-    datasetVersion: requiredText(manifest.datasetVersion, 'datasetVersion', 100),
+    datasetVersion,
     datasetUrl: parsedUrl.toString(),
     indexUrl: null,
     clippingMetadata: {

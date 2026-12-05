@@ -44,6 +44,21 @@ function displayCountryName(code) {
   return name && name !== code ? name : null;
 }
 
+function getGeofabrikScope(properties) {
+  const countryCodes = getCodeArray(properties['iso3166-1:alpha2']);
+  const subdivisionCodes = getCodeArray(properties['iso3166-2']);
+  if (!properties.parent && CONTINENT_NAMES.has(normalizeLocationName(properties.name))) {
+    return { scope: 'CONTINENT', scopeRegionId: `geofabrik:${properties.id}` };
+  }
+  if (countryCodes.length === 1 && subdivisionCodes.length === 0) {
+    return { scope: 'COUNTRY', scopeRegionId: `iso3166-1:${countryCodes[0]}` };
+  }
+  if (countryCodes.length === 1 && subdivisionCodes.length === 1) {
+    return { scope: 'STATE', scopeRegionId: `iso3166-2:${subdivisionCodes[0]}` };
+  }
+  return { scope: 'MULTI_REGION', scopeRegionId: null };
+}
+
 function buildCoverageOperation(feature, seenAt) {
   const properties = feature.properties || {};
   const extractId = properties.id;
@@ -52,6 +67,7 @@ function buildCoverageOperation(feature, seenAt) {
   if (typeof extractId !== 'string' || !extractId || typeof name !== 'string' || !name || typeof pbfUrl !== 'string') {
     throw new Error('The Geofabrik index contains an entry missing id, name, or PBF URL.');
   }
+  const { scope, scopeRegionId } = getGeofabrikScope(properties);
 
   return {
     updateOne: {
@@ -59,6 +75,10 @@ function buildCoverageOperation(feature, seenAt) {
       update: {
         $set: {
           name,
+          datasetType: 'GEOFABRIK',
+          sourceProvider: 'Geofabrik',
+          scope,
+          scopeRegionId,
           parentExtractId: typeof properties.parent === 'string' ? properties.parent : null,
           countryCodes: getCodeArray(properties['iso3166-1:alpha2']),
           subdivisionCodes: getCodeArray(properties['iso3166-2']),
@@ -250,7 +270,11 @@ export async function syncGeofabrikIndex({
     ? await GeographicRegion.bulkWrite(regionOperations, { ordered: false })
     : null;
   const staleWrite = await GlobalDatasetCoverage.updateMany(
-    { availableInCurrentIndex: true, indexSeenAt: { $lt: now } },
+    {
+      availableInCurrentIndex: true,
+      indexSeenAt: { $lt: now },
+      $or: [{ datasetType: 'GEOFABRIK' }, { datasetType: { $exists: false } }],
+    },
     { $set: { availableInCurrentIndex: false } }
   );
 

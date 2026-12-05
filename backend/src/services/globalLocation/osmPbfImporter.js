@@ -921,6 +921,16 @@ export async function importOsmPbfExtract({
   datasetVersion,
   fileSizeBytes,
   sourceUrl,
+  datasetType = 'GEOFABRIK',
+  sourceProvider = 'Geofabrik',
+  sourceDatasetId = null,
+  sourceDatasetVersion = null,
+  sourceSnapshotDate = null,
+  scope = 'MULTI_REGION',
+  scopeRegionId = null,
+  attribution = '© OpenStreetMap contributors',
+  license = 'ODbL-1.0',
+  expectedFileSha256 = null,
   onProgress,
 }) {
   if (
@@ -931,18 +941,21 @@ export async function importOsmPbfExtract({
     fileSizeBytes < 1 ||
     typeof sourceUrl !== 'string'
   ) {
-    throw new TypeError('A PBF path, extract ID, dataset version, Geofabrik URL, and positive file size are required.');
+    throw new TypeError('A PBF path, dataset ID, dataset version, HTTPS source URL, and positive file size are required.');
   }
   const parsedSourceUrl = new URL(sourceUrl);
   if (
     parsedSourceUrl.protocol !== 'https:' ||
-    parsedSourceUrl.hostname !== 'download.geofabrik.de' ||
     parsedSourceUrl.username ||
     parsedSourceUrl.password ||
     (parsedSourceUrl.port && parsedSourceUrl.port !== '443') ||
-    !parsedSourceUrl.pathname.endsWith('.osm.pbf')
+    !parsedSourceUrl.pathname.endsWith('.osm.pbf') ||
+    !['GEOFABRIK', 'CUSTOM'].includes(datasetType) ||
+    (datasetType === 'GEOFABRIK' && parsedSourceUrl.hostname !== 'download.geofabrik.de') ||
+    typeof sourceProvider !== 'string' ||
+    !sourceProvider.trim()
   ) {
-    throw new Error('Only verified Geofabrik HTTPS PBF URLs can be imported.');
+    throw new Error('The PBF source metadata is invalid or does not match the registered dataset type.');
   }
   const fileInfo = await stat(filePath);
   if (!fileInfo.isFile() || fileInfo.size !== fileSizeBytes) {
@@ -950,6 +963,9 @@ export async function importOsmPbfExtract({
   }
   const validation = await validateOsmPbfExtract(filePath, { onProgress });
   const fileSha256 = await getFileSha256(filePath);
+  if (expectedFileSha256 && expectedFileSha256 !== fileSha256) {
+    throw new Error('The local PBF SHA-256 does not match the registered custom dataset.');
+  }
   await Promise.all(IMPORT_MODELS.map((Model) => Model.createIndexes()));
   const jobKey = `${extractId}:${datasetVersion}:${fileSha256}`;
   const job = await GlobalDatasetImport.findOneAndUpdate(
@@ -958,7 +974,16 @@ export async function importOsmPbfExtract({
       $setOnInsert: {
         jobKey,
         extractId,
-        source: 'Geofabrik',
+        source: sourceProvider,
+        datasetType,
+        sourceProvider,
+        sourceDatasetId,
+        sourceDatasetVersion,
+        sourceSnapshotDate,
+        scope,
+        scopeRegionId,
+        attribution,
+        license,
         sourceUrl,
         datasetVersion,
         fileSha256,
@@ -973,7 +998,9 @@ export async function importOsmPbfExtract({
   if (
     job.fileSizeBytes !== fileSizeBytes ||
     job.fileSha256 !== fileSha256 ||
-    job.sourceUrl !== sourceUrl
+    job.sourceUrl !== sourceUrl ||
+    (job.datasetType && job.datasetType !== datasetType) ||
+    (job.sourceProvider && job.sourceProvider !== sourceProvider)
   ) {
     throw new Error('The saved import checkpoint does not match the provided dataset metadata.');
   }
@@ -1078,6 +1105,10 @@ export async function importOsmPbfExtract({
         $set: {
           importStatus: 'IMPORTED',
           lastSuccessfulImportId: job._id,
+          latestImportedVersion: datasetVersion,
+          importedAt: completedAt,
+          processedElementCount: validation.nodes + validation.ways + validation.relations,
+          rejectedGeometryCount: waySummary.geometryErrors + relationSummary.geometryErrors,
           availableCategories: categories,
           importedPlaceCount,
           importLockToken: null,

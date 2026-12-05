@@ -11,6 +11,7 @@
     "dev": "node --watch-path=src src/server.js",
     "import:osm": "node src/scripts/importOsmPlaces.js",
     "import:global-osm": "node src/scripts/importGlobalOsmPbf.js",
+    "register:global-osm": "node src/scripts/registerGlobalOsmDataset.js",
     "sync:global-coverage": "node src/scripts/syncGeofabrikIndex.js",
     "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand --detectOpenHandles --forceExit"
   },
