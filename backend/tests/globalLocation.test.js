@@ -96,13 +96,31 @@ describe('global location request parsing', () => {
 
   test('uses source tags to separate tourist places from institutions and tourism facilities', () => {
     expect(categoryFromOsmTags({ tourism: 'attraction' })).toBe('tourist_attractions');
+    expect(categoryFromOsmTags({ tourism: 'gallery' })).toBe('tourist_attractions');
+    expect(categoryFromOsmTags({ tourism: 'artwork' })).toBe('tourist_attractions');
     expect(categoryFromOsmTags({ tourism: 'museum' })).toBe('museums');
     expect(categoryFromOsmTags({ tourism: 'hotel', historic: 'castle' })).toBeNull();
+    expect(categoryFromOsmTags({ tourism: 'guest_house', historic: 'monument' })).toBeNull();
     expect(categoryFromOsmTags({ tourism: 'information', historic: 'monument' })).toBeNull();
     expect(categoryFromOsmTags({ tourism: 'attraction', place: 'city' })).toBeNull();
+    expect(categoryFromOsmTags({ tourism: 'attraction', boundary: 'administrative' })).toBeNull();
+    expect(categoryFromOsmTags({ tourism: 'attraction', highway: 'residential' })).toBeNull();
     expect(categoryFromOsmTags({ tourism: 'museum', amenity: 'university' })).toBeNull();
     expect(categoryFromOsmTags({ amenity: 'school', name: 'Art Institute' })).toBe('education');
     expect(categoryFromOsmTags({ name: 'Art Institute' })).toBeNull();
+  });
+
+  test('maps supported business and public-service categories from explicit OSM tags', () => {
+    expect(categoryFromOsmTags({ amenity: 'restaurant' })).toBe('restaurants');
+    expect(categoryFromOsmTags({ tourism: 'hotel' })).toBe('hotels');
+    expect(categoryFromOsmTags({ healthcare: 'hospital' })).toBe('hospitals');
+    expect(categoryFromOsmTags({ shop: 'chemist' })).toBe('pharmacies');
+    expect(categoryFromOsmTags({ amenity: 'bank' })).toBe('banks');
+    expect(categoryFromOsmTags({ amenity: 'atm' })).toBe('atms');
+    expect(categoryFromOsmTags({ amenity: 'fuel' })).toBe('fuel_stations');
+    expect(categoryFromOsmTags({ leisure: 'fitness_centre' })).toBe('gyms');
+    expect(categoryFromOsmTags({ leisure: 'park' })).toBe('parks');
+    expect(categoryFromOsmTags({ shop: 'books' })).toBe('shops');
   });
 });
 

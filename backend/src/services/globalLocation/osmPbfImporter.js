@@ -158,6 +158,8 @@ function areaGeometryOperation(place, areaGeometry, job) {
         source: place.source,
         sourceObjectType: place.sourceObjectType,
         sourceObjectId: place.sourceObjectId,
+        datasetExtractId: job.extractId,
+        importId: job._id,
       },
       update: {
         $set: {
@@ -168,6 +170,7 @@ function areaGeometryOperation(place, areaGeometry, job) {
           representativePoint: place.location,
           datasetExtractId: job.extractId,
           datasetVersion: job.datasetVersion,
+          importId: job._id,
           sourceUrl: place.sourceUrl,
         },
       },
@@ -309,10 +312,11 @@ async function runDiscoveryPhase(filePath, job, extractId, datasetVersion) {
             jobId: job._id,
             relationId: String(element.id),
             tags,
-            members: element.members || [],
+            members: element.members?.length <= MAX_RELATION_WAYS ? element.members : [],
             timestamp: timestampDate(element.timestamp),
             categoryKey,
             isAdministrativeBoundary: administrativeBoundary,
+            oversized: (element.members?.length || 0) > MAX_RELATION_WAYS,
           }
         ));
       }
@@ -640,6 +644,7 @@ async function buildRelationGeometry(relation, jobId, context, depth = 0) {
     depth > MAX_RELATION_DEPTH ||
     context.active.has(relation.relationId) ||
     context.remainingMembers <= 0 ||
+    relation.oversized ||
     !Array.isArray(relation.members) ||
     relation.members.length > MAX_RELATION_WAYS
   ) {
@@ -844,6 +849,18 @@ async function reconcileStaleMemberships(extractId, importId) {
     await GlobalPlaceDatasetMembership.deleteMany({
       _id: { $in: staleBatch.map((membership) => membership._id) },
     });
+    const staleAreas = staleBatch.filter((membership) => membership.hasAreaGeometry);
+    if (staleAreas.length) {
+      await GlobalPlaceGeometry.deleteMany({
+        $or: staleAreas.map((membership) => ({
+          source: membership.source,
+          sourceObjectType: membership.sourceObjectType,
+          sourceObjectId: membership.sourceObjectId,
+          datasetExtractId: membership.extractId,
+          importId: membership.importId,
+        })),
+      });
+    }
     const identities = staleBatch.map((membership) => ({
       source: membership.source,
       sourceObjectType: membership.sourceObjectType,
@@ -864,18 +881,6 @@ async function reconcileStaleMemberships(extractId, importId) {
         GlobalPlaceGeometry.deleteMany({ $or: removable }),
       ]);
     }
-    const noLongerAreas = identities.filter((identity) => {
-      const key = `${identity.source}:${identity.sourceObjectType}:${identity.sourceObjectId}`;
-      return !removable.some((candidate) =>
-        `${candidate.source}:${candidate.sourceObjectType}:${candidate.sourceObjectId}` === key
-      ) && !remaining.some((membership) =>
-        membership.source === identity.source &&
-        membership.sourceObjectType === identity.sourceObjectType &&
-        membership.sourceObjectId === identity.sourceObjectId &&
-        membership.hasAreaGeometry
-      );
-    });
-    if (noLongerAreas.length) await GlobalPlaceGeometry.deleteMany({ $or: noLongerAreas });
   };
 
   for await (const membership of cursor) {

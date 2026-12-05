@@ -63,7 +63,7 @@ try {
     logger.info(`[Global OSM Import] ${JSON.stringify(result)}`);
   }
 } catch (error) {
-  logger.error('[Global OSM Import] Failed:', error);
+  logger.error(`[Global OSM Import] Failed: ${error instanceof Error ? error.message : String(error)}`);
   process.exitCode = 1;
 } finally {
   await disconnectDB();
