@@ -614,10 +614,16 @@ class LocalServiceResearcher {
     const locationPhrase = text.match(/\b(?:near\s+me|nearby|around\s+me|in\s+[^.,;]+|at\s+[^.,;]+|within\s+\d+(?:\.\d+)?\s*(?:km|m|meters?|metres?)\b[^.,;]*)/i);
     let nameCandidate = text
       .replace(/^\s*(?:please\s+)?(?:find|search(?:\s+for)?|locate|show(?:\s+me)?|tell\s+me(?:\s+where)?|where\s+is|give\s+me)\s*/i, '')
+      .replace(/^\s*(?:now\s+)?(?:please\s+)?(?:tell\s+me\s+(?:about\s+)?|show\s+(?:me\s+)?|find\s+|search\s+(?:for\s+)?)\s*/i, '')
+      .replace(/^\s*(?:now|also|again)\s+/i, '')
       .replace(/\b(?:find|search|locate|show|tell|me|please)\b/gi, '')
       .replace(/\b(?:one|two|three|four|five|six|seven|eight|nine|ten|\d+)\b/gi, '')
       .replace(locationPhrase?.[0] || '$^', '')
       .replace(/[?.!,;]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+    nameCandidate = nameCandidate
+      .replace(/\b(?:the|a|an|some|any|best|top)\b/gi, ' ')
       .replace(/\s+/g, ' ')
       .trim();
 
