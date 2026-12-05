@@ -32,6 +32,9 @@ import {
  * Geocodes missing contact coordinates and creates structured locationData for interactive maps
  */
 const enrichLocationData = async (task) => {
+  // Step 12: If locationData was explicitly set to null by the presenter, return null immediately
+  if (task.locationData === null) return null;
+
   // If task or discoveredData explicitly indicates showMap === false, do NOT enrich or return a map
   const showMap = task.showMap ?? task.discoveredData?.localService?.presentationMode?.showMap;
   const isFollowUp = task.isFollowUp || task.discoveredData?.localService?.isFollowUp;

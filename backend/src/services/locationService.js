@@ -60,7 +60,18 @@ class LocationService {
             city: cityName,
             state: address.state || null,
             country: address.country || null,
+            osmId: place.osm_id ? String(place.osm_id) : null,
+            osmType: place.osm_type || null,
+            placeId: place.place_id ? String(place.place_id) : null,
           };
+
+          // Extract boundingbox: Nominatim returns [south_lat, north_lat, west_lng, east_lng]
+          if (Array.isArray(place.boundingbox) && place.boundingbox.length === 4) {
+            const [south, north, west, east] = place.boundingbox.map(Number);
+            if (Number.isFinite(south) && Number.isFinite(north) && Number.isFinite(west) && Number.isFinite(east)) {
+              result.boundingBox = { minLat: south, maxLat: north, minLng: west, maxLng: east };
+            }
+          }
 
           // Cache valid geocode for 24 hours
           await cacheService.set(cacheKey, result, 86400);

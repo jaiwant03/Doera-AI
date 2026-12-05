@@ -449,7 +449,7 @@ export function buildLocalServiceResearchResponse(task, userRequest) {
   }
 
   if (searchState === 'PARTIAL_RESULTS' || providers.length < requestedCount) {
-    md += `*Note: Only ${providers.length} ${categoryTitle.toLowerCase()} were found within the ${searchRadius} search radius.*\n\n`;
+    md += `*Note: Only ${providers.length} ${categoryTitle.toLowerCase()} were found within the ${searchRadius} search area. The requested ${requestedCount} could not be reached without including unverified or out-of-area results.*\n\n`;
   }
 
   // Search results
@@ -469,7 +469,7 @@ export function buildLocalServiceResearchResponse(task, userRequest) {
       : (c.ratingVerificationLabel || 'Rating unavailable');
     md += `   - **Rating & Reviews**: ${ratingStr}\n`;
 
-    const phoneStr = c.phone ? c.phone : (c.contactVerificationLabel || 'Contact information unavailable');
+    const phoneStr = (c.phone ?? null) ? c.phone : (c.contactVerificationLabel || 'Contact information unavailable');
     md += `   - **Contact**: ${phoneStr}\n`;
 
     if (c.cuisine) {
@@ -480,7 +480,7 @@ export function buildLocalServiceResearchResponse(task, userRequest) {
       md += `   - **Facilities**: ${c.facilities}\n`;
     }
 
-    if (c.openingHours) {
+    if (c.openingHours ?? null) {
       md += `   - **Opening Hours**: ${c.openingHours}\n`;
     }
 
@@ -488,7 +488,7 @@ export function buildLocalServiceResearchResponse(task, userRequest) {
       md += `   - **Category Status**: ${c.categoryVerificationLabel}\n`;
     }
 
-    if (c.website) {
+    if (c.website ?? null) {
       md += `   - **Website**: [${c.website.replace(/^https?:\/\//, '')}](${c.website})\n`;
     } else {
       md += `   - **Website**: Website not listed\n`;
@@ -522,6 +522,21 @@ export function buildLocalServiceResearchResponse(task, userRequest) {
 
   // Anti-transaction guarantee note
   md += `*Research completed. No business was contacted and no booking or transaction was made.*`;
+
+  // Step 10: Append unverified candidates section if present
+  const unverifiedCandidates = localServiceData.unverifiedCandidates;
+  if (Array.isArray(unverifiedCandidates) && unverifiedCandidates.length > 0) {
+    const catLabel = categoryTitle.toLowerCase();
+    md += `\n\n---\n\n**Other nearby places (not confirmed as ${catLabel}):**\n\n`;
+    md += `*These results matched the search area but could not be confirmed as ${catLabel} from source tags. Verify before visiting.*\n\n`;
+    unverifiedCandidates.forEach((c, idx) => {
+      md += `${idx + 1}. **${c.businessName || c.name || 'Place'}**`;
+      const distVal = c.distanceKm || c.distance;
+      if (distVal) md += ` — ${distVal}`;
+      if (c.address) md += `\n   - **Address**: ${c.address}`;
+      md += `\n`;
+    });
+  }
 
   return md.trim();
 }

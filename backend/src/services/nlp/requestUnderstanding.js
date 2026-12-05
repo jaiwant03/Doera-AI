@@ -19,6 +19,21 @@ const CATEGORY_ALIASES = [
   { key: 'hotels', label: 'hotel', aliases: ['hotels', 'hotel', 'lodges', 'lodge', 'resorts', 'resort'] },
   { key: 'shopping_malls', label: 'shopping mall', aliases: ['shopping malls', 'shopping malls', 'shopping centres', 'shopping centers', 'mall', 'malls'] },
   { key: 'supermarkets', label: 'supermarket', aliases: ['supermarkets', 'supermarket', 'grocery stores', 'grocery store'] },
+  // Step 2 — New categories mirroring LOCAL_CATEGORY_CATALOG additions
+  { key: 'tourist_attractions', label: 'tourist attraction', aliases: ['tourist attractions', 'tourist places', 'tourist spots', 'places of interest', 'attractions', 'places to visit'] },
+  { key: 'museums', label: 'museum', aliases: ['museums', 'museum'] },
+  { key: 'historical_monuments', label: 'historical monument', aliases: ['historical monuments', 'monuments', 'historic sites', 'heritage sites'] },
+  { key: 'viewpoints', label: 'viewpoint', aliases: ['viewpoints', 'scenic spots', 'lookout points'] },
+  { key: 'zoos', label: 'zoo', aliases: ['zoos', 'zoo', 'wildlife parks', 'animal parks'] },
+  { key: 'nature_reserves', label: 'nature reserve', aliases: ['nature reserves', 'nature reserve', 'wildlife reserves', 'sanctuaries', 'national parks'] },
+  { key: 'galleries', label: 'gallery', aliases: ['galleries', 'gallery', 'art galleries', 'art gallery'] },
+  { key: 'theme_parks', label: 'theme park', aliases: ['theme parks', 'theme park', 'amusement parks', 'amusement park'] },
+  { key: 'dental_clinics', label: 'dental clinic', aliases: ['dental clinics', 'dental clinic', 'dentists', 'dentist', 'dental hospitals'] },
+  { key: 'atms', label: 'ATM', aliases: ['atms', 'atm', 'cash machines', 'cash machine'] },
+  { key: 'libraries', label: 'library', aliases: ['libraries', 'library', 'public libraries'] },
+  { key: 'schools', label: 'school', aliases: ['schools', 'school', 'primary schools', 'secondary schools', 'high schools'] },
+  { key: 'colleges', label: 'college', aliases: ['colleges', 'college'] },
+  { key: 'universities', label: 'university', aliases: ['universities', 'university', 'higher education institutions'] },
 ];
 
 const COUNT_WORDS = {

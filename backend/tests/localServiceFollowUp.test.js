@@ -1,4 +1,5 @@
 import assert from 'assert';
+import { describe, test } from '@jest/globals';
 import localServiceResearcher from '../src/services/localServiceResearcher.js';
 import { buildUniversalResponse } from '../src/services/universalResponseBuilder.js';
 import conversationContextEngine from '../src/services/conversationContextEngine.js';

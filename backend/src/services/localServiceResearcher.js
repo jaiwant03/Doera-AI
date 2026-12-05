@@ -253,6 +253,199 @@ export const LOCAL_CATEGORY_CATALOG = [
     matchPattern: /\b(service\s*cent(?:re|er)s?|repair\s*(?:cent(?:re|er)s?|shops?))\b/i,
     rejectPattern: /\b(hospital|clinic|park|cinema|restaurant|barber)\b/i,
   },
+  // STEP 1 — New categories added for tourist places, healthcare, education, and ATMs
+  {
+    key: 'tourist_attractions',
+    serviceCategory: 'Tourist Attractions',
+    categoryTitle: 'Tourist Attractions',
+    searchTerms: ['tourist attraction', 'tourist place', 'attraction', 'place of interest', 'places to visit'],
+    osmTags: ['[tourism=attraction]', '[tourism=museum]', '[tourism=viewpoint]', '[tourism=zoo]', '[tourism=gallery]', '[tourism=theme_park]', '[historic=monument]', '[historic=memorial]', '[historic=castle]', '[historic=archaeological_site]', '[historic=fort]'],
+    allowedOsmTypes: ['attraction', 'museum', 'viewpoint', 'zoo', 'gallery', 'theme_park', 'monument', 'memorial', 'castle', 'archaeological_site', 'fort'],
+    rejectOsmTypes: ['hospital', 'clinic', 'fuel', 'hairdresser', 'restaurant', 'fast_food', 'supermarket', 'mall'],
+    positiveNamePattern: /\b(monument|memorial|museum|fort|palace|temple|shrine|archaeological|heritage|viewpoint|observatory|waterfall|lake|beach|garden|botanical|zoo|gallery|art\s*gallery|nature\s*reserve|wildlife|national\s*park|attraction|landmark|historic|ruins|castle)\b/i,
+    matchPattern: /\b(tourist\s*(?:attraction|place|spot|site|destination)s?|places?\s*(?:of\s*interest|to\s*visit)|attractions?|(?:heritage|historic)\s*sites?|sightseeing|landmarks?)\b/i,
+    rejectPattern: /\b(hospital|clinic|pharmacy|laptop|computer|mobile|repair|petrol|fuel|barber|salon|supermarket|grocery|restaurant|cafe|fast\s*food|mall|office|administrative|police)\b/i,
+  },
+  {
+    key: 'museums',
+    serviceCategory: 'Museums',
+    categoryTitle: 'Museums',
+    searchTerms: ['museum'],
+    osmTags: ['[tourism=museum]'],
+    allowedOsmTypes: ['museum'],
+    rejectOsmTypes: ['hospital', 'clinic', 'fuel', 'hairdresser', 'restaurant', 'fast_food'],
+    positiveNamePattern: /\b(museum|gallery|exhibition|archive|heritage|artefact)\b/i,
+    matchPattern: /\b(museums?)\b/i,
+    rejectPattern: /\b(hospital|clinic|pharmacy|laptop|mobile|repair|petrol|barber|salon|restaurant|office)\b/i,
+  },
+  {
+    key: 'historical_monuments',
+    serviceCategory: 'Historical Monuments',
+    categoryTitle: 'Historical Monuments',
+    searchTerms: ['historical monument', 'monument', 'historic site', 'heritage site'],
+    osmTags: ['[historic=monument]', '[historic=memorial]', '[historic=castle]', '[historic=fort]', '[historic=archaeological_site]', '[historic=ruins]'],
+    allowedOsmTypes: ['monument', 'memorial', 'castle', 'fort', 'archaeological_site', 'ruins'],
+    rejectOsmTypes: ['hospital', 'clinic', 'fuel', 'hairdresser', 'restaurant', 'fast_food', 'supermarket'],
+    positiveNamePattern: /\b(monument|memorial|fort|castle|ruins|archaeological|heritage|historic|war\s*memorial|pillar|arch|stupa|cenotaph)\b/i,
+    matchPattern: /\b(historical?\s*monuments?|monuments?|(?:heritage|historic)\s*sites?|(?:historic|heritage)\s*monuments?)\b/i,
+    rejectPattern: /\b(hospital|clinic|pharmacy|laptop|mobile|repair|petrol|barber|salon|restaurant|office|administrative|police)\b/i,
+  },
+  {
+    key: 'viewpoints',
+    serviceCategory: 'Viewpoints',
+    categoryTitle: 'Viewpoints',
+    searchTerms: ['viewpoint', 'scenic spot', 'lookout point'],
+    osmTags: ['[tourism=viewpoint]'],
+    allowedOsmTypes: ['viewpoint'],
+    rejectOsmTypes: ['hospital', 'clinic', 'fuel', 'hairdresser', 'restaurant', 'fast_food'],
+    positiveNamePattern: /\b(viewpoint|view\s*point|scenic|lookout|overlook|hilltop|summit|peak|vista)\b/i,
+    matchPattern: /\b(viewpoints?|view\s*points?|scenic\s*spots?|lookout\s*points?|scenic\s*views?)\b/i,
+    rejectPattern: /\b(hospital|clinic|pharmacy|laptop|mobile|repair|petrol|barber|salon|restaurant|office)\b/i,
+  },
+  {
+    key: 'zoos',
+    serviceCategory: 'Zoos',
+    categoryTitle: 'Zoos & Wildlife Parks',
+    searchTerms: ['zoo', 'wildlife park', 'animal park'],
+    osmTags: ['[tourism=zoo]'],
+    allowedOsmTypes: ['zoo'],
+    rejectOsmTypes: ['hospital', 'clinic', 'fuel', 'hairdresser', 'restaurant', 'fast_food'],
+    positiveNamePattern: /\b(zoo|zoological|wildlife|safari|animal\s*park|aviaries?|aquarium)\b/i,
+    matchPattern: /\b(zoos?|zoological\s*(?:gardens?|parks?)|wildlife\s*(?:parks?|reserves?)|animal\s*parks?)\b/i,
+    rejectPattern: /\b(hospital|clinic|pharmacy|laptop|mobile|repair|petrol|barber|salon|restaurant|office)\b/i,
+  },
+  {
+    key: 'nature_reserves',
+    serviceCategory: 'Nature Reserves',
+    categoryTitle: 'Nature Reserves & Sanctuaries',
+    searchTerms: ['nature reserve', 'wildlife reserve', 'sanctuary', 'national park'],
+    osmTags: ['[leisure=nature_reserve]'],
+    allowedOsmTypes: ['nature_reserve'],
+    rejectOsmTypes: ['hospital', 'clinic', 'fuel', 'hairdresser', 'restaurant', 'fast_food'],
+    positiveNamePattern: /\b(nature\s*reserve|wildlife\s*sanctuary|national\s*park|bird\s*sanctuary|tiger\s*reserve|biosphere|protected\s*area|reserve\s*forest)\b/i,
+    matchPattern: /\b(nature\s*reserves?|wildlife\s*(?:reserves?|sanctuaries?)|sanctuaries?|national\s*parks?|biosphere\s*reserves?)\b/i,
+    rejectPattern: /\b(hospital|clinic|pharmacy|laptop|mobile|repair|petrol|barber|salon|restaurant|office)\b/i,
+  },
+  {
+    key: 'galleries',
+    serviceCategory: 'Art Galleries',
+    categoryTitle: 'Art Galleries',
+    searchTerms: ['gallery', 'art gallery'],
+    osmTags: ['[tourism=gallery]'],
+    allowedOsmTypes: ['gallery'],
+    rejectOsmTypes: ['hospital', 'clinic', 'fuel', 'hairdresser', 'restaurant', 'fast_food'],
+    positiveNamePattern: /\b(gallery|art\s*gallery|exhibition|studio|artspace|arts?\s*centre)\b/i,
+    matchPattern: /\b(gallerys?|galleries|art\s*gallerys?|art\s*galleries)\b/i,
+    rejectPattern: /\b(hospital|clinic|pharmacy|laptop|mobile|repair|petrol|barber|salon|restaurant|office)\b/i,
+  },
+  {
+    key: 'theme_parks',
+    serviceCategory: 'Theme Parks',
+    categoryTitle: 'Theme Parks & Amusement Parks',
+    searchTerms: ['theme park', 'amusement park'],
+    osmTags: ['[leisure=theme_park]'],
+    allowedOsmTypes: ['theme_park'],
+    rejectOsmTypes: ['hospital', 'clinic', 'fuel', 'hairdresser', 'restaurant', 'fast_food'],
+    positiveNamePattern: /\b(theme\s*park|amusement\s*park|fun\s*park|water\s*park|adventure\s*park|entertainment\s*park|funland|wonderland)\b/i,
+    matchPattern: /\b(theme\s*parks?|amusement\s*parks?|fun\s*parks?|water\s*parks?|adventure\s*parks?)\b/i,
+    rejectPattern: /\b(hospital|clinic|pharmacy|laptop|mobile|repair|petrol|barber|salon|restaurant|office)\b/i,
+  },
+  {
+    key: 'dental_clinics',
+    serviceCategory: 'Dental Clinics',
+    categoryTitle: 'Dental Clinics',
+    searchTerms: ['dental clinic', 'dentist', 'dental hospital'],
+    osmTags: ['[healthcare=dentist]', '[amenity=dentist]'],
+    allowedOsmTypes: ['dentist'],
+    rejectOsmTypes: ['cinema', 'theatre', 'restaurant', 'park', 'mall', 'fuel', 'hairdresser'],
+    positiveNamePattern: /\b(dental|dentist|orthodontic|oral|teeth|tooth|smile|maxillofacial)\b/i,
+    matchPattern: /\b(dental\s*clinics?|dentists?|dental\s*hospitals?|orthodontists?|oral\s*clinics?)\b/i,
+    rejectPattern: /\b(cinema|theatre|laptop|mobile|park|mall|petrol|barber|restaurant|salon)\b/i,
+  },
+  {
+    key: 'atms',
+    serviceCategory: 'ATMs',
+    categoryTitle: 'ATMs',
+    searchTerms: ['atm', 'cash machine'],
+    osmTags: ['[amenity=atm]'],
+    allowedOsmTypes: ['atm'],
+    rejectOsmTypes: ['cinema', 'theatre', 'restaurant', 'park', 'mall', 'fuel', 'hairdresser'],
+    positiveNamePattern: /\b(atm|cash\s*machine|automated\s*teller|sbi|hdfc|icici|axis|canara)\b/i,
+    matchPattern: /\b(atms?|cash\s*machines?|automated\s*tellers?)\b/i,
+    rejectPattern: /\b(cinema|theatre|laptop|mobile|park|restaurant|hospital|barber)\b/i,
+  },
+  {
+    key: 'libraries',
+    serviceCategory: 'Libraries',
+    categoryTitle: 'Libraries',
+    searchTerms: ['library', 'public library'],
+    osmTags: ['[amenity=library]'],
+    allowedOsmTypes: ['library'],
+    rejectOsmTypes: ['cinema', 'theatre', 'restaurant', 'park', 'mall', 'fuel', 'hairdresser'],
+    positiveNamePattern: /\b(library|libraries|public\s*library|reading\s*room|book\s*centre|bibliotheca)\b/i,
+    matchPattern: /\b(librar(?:y|ies)|public\s*librar(?:y|ies))\b/i,
+    rejectPattern: /\b(cinema|theatre|laptop|mobile|park|restaurant|hospital|barber)\b/i,
+  },
+  {
+    key: 'schools',
+    serviceCategory: 'Schools',
+    categoryTitle: 'Schools',
+    searchTerms: ['school', 'primary school', 'secondary school'],
+    osmTags: ['[amenity=school]'],
+    allowedOsmTypes: ['school'],
+    rejectOsmTypes: ['cinema', 'theatre', 'restaurant', 'park', 'mall', 'fuel', 'hairdresser', 'hospital'],
+    positiveNamePattern: /\b(school|primary|secondary|high\s*school|cbse|matriculation|convent|vidyalaya)\b/i,
+    matchPattern: /\b(schools?|primary\s*schools?|secondary\s*schools?|high\s*schools?|matriculation\s*schools?)\b/i,
+    rejectPattern: /\b(cinema|theatre|laptop|mobile|park|restaurant|hospital|barber|university|college)\b/i,
+  },
+  {
+    key: 'colleges',
+    serviceCategory: 'Colleges',
+    categoryTitle: 'Colleges',
+    searchTerms: ['college'],
+    osmTags: ['[amenity=college]'],
+    allowedOsmTypes: ['college'],
+    rejectOsmTypes: ['cinema', 'theatre', 'restaurant', 'park', 'mall', 'fuel', 'hairdresser', 'hospital'],
+    positiveNamePattern: /\b(college|polytechnic|arts\s*college|science\s*college|engineering\s*college)\b/i,
+    matchPattern: /\b(colleges?|polytechnics?)\b/i,
+    rejectPattern: /\b(cinema|theatre|laptop|mobile|park|restaurant|hospital|barber|university|school)\b/i,
+  },
+  {
+    key: 'universities',
+    serviceCategory: 'Universities',
+    categoryTitle: 'Universities',
+    searchTerms: ['university', 'higher education'],
+    osmTags: ['[amenity=university]'],
+    allowedOsmTypes: ['university'],
+    rejectOsmTypes: ['cinema', 'theatre', 'restaurant', 'park', 'mall', 'fuel', 'hairdresser', 'hospital'],
+    positiveNamePattern: /\b(university|deemed\s*university|institute\s*of\s*technology|iit|nit|iim|autonomous\s*college)\b/i,
+    matchPattern: /\b(universities?|(?:deemed\s*)?universities?|(?:institutes?\s+of\s+technology)|iits?|nits?)\b/i,
+    rejectPattern: /\b(cinema|theatre|laptop|mobile|park|restaurant|hospital|barber|school|college)\b/i,
+  },
+  {
+    key: 'resorts',
+    serviceCategory: 'Resorts',
+    categoryTitle: 'Resorts',
+    searchTerms: ['resort', 'resort hotel'],
+    osmTags: ['[tourism=resort]'],
+    allowedOsmTypes: ['resort'],
+    rejectOsmTypes: ['hospital', 'clinic', 'fuel', 'park', 'hairdresser'],
+    positiveNamePattern: /\b(resort|eco\s*resort|beach\s*resort|hill\s*resort|spa\s*resort|wildlife\s*resort|luxury\s*resort)\b/i,
+    matchPattern: /\b(resorts?)\b/i,
+    rejectPattern: /\b(hospital|clinic|laptop|mobile|repair|park|petrol|barber|hotel)\b/i,
+  },
+  {
+    key: 'guest_houses',
+    serviceCategory: 'Guest Houses',
+    categoryTitle: 'Guest Houses',
+    searchTerms: ['guest house', 'guesthouse', 'homestay'],
+    osmTags: ['[tourism=guest_house]'],
+    allowedOsmTypes: ['guest_house'],
+    rejectOsmTypes: ['hospital', 'clinic', 'fuel', 'park', 'hairdresser'],
+    positiveNamePattern: /\b(guest\s*house|guesthouse|home\s*stay|homestay|b\s*&\s*b|bed\s*and\s*breakfast|inn|lodge)\b/i,
+    matchPattern: /\b(guest\s*houses?|guesthouses?|home\s*stays?|homestays?)\b/i,
+    rejectPattern: /\b(hospital|clinic|laptop|mobile|repair|park|petrol|barber|hotel)\b/i,
+  },
 ];
 
 /**
@@ -303,6 +496,21 @@ class LocalServiceResearcher {
     this.userAgent = 'DOERA-AI-Local-Research/3.0 (contact@doera.ai)';
     this.conversationResultsCache = new Map();
     this.inFlightSearches = new Map();
+  }
+
+  /**
+   * Step 9: Compute a stable deduplication key for a parsed provider.
+   * Uses osmId when available, falls back to coordinate+name hash.
+   */
+  getProviderDedupeKey(parsed) {
+    if (!parsed) return null;
+    if (parsed.osmId) return String(parsed.osmId);
+    if (parsed.location?.lat != null && parsed.location?.lng != null) {
+      const coordKey = `${Math.round(parsed.location.lat * 10000)},${Math.round(parsed.location.lng * 10000)}`;
+      const nameKey = (parsed.businessName || '').slice(0, 15).toLowerCase().replace(/\s+/g, '');
+      return `${coordKey}_${nameKey}`;
+    }
+    return (parsed.businessName || '').toLowerCase();
   }
 
   buildSearchCacheKey(params, userRequest = '') {
@@ -565,8 +773,10 @@ class LocalServiceResearcher {
     const providerError = discoveryResult.error || null;
     const providerHttpStatus = discoveryResult.httpStatus || 200;
 
-    // 3. Evaluate service suitability and evidence
-    const evaluatedProviders = await this.evaluateProviders(rawProviders, params);
+    // 3. Evaluate service suitability and evidence (Step 10: returns { confirmed, unverifiedCandidates })
+    const evaluationResult = await this.evaluateProviders(rawProviders, params);
+    const evaluatedProviders = evaluationResult.confirmed;
+    const unverifiedCandidates = evaluationResult.unverifiedCandidates;
 
     // 4. Generate structured recommendation & summary
     const recommendation = this.buildRecommendation(evaluatedProviders, params);
@@ -648,6 +858,7 @@ class LocalServiceResearcher {
       showBusinessList: true,
       providers: evaluatedProviders,
       businesses: evaluatedProviders,
+      unverifiedCandidates,
       providersFound: evaluatedProviders.length,
       requestedCount: params.targetCount,
       recommendation,
@@ -676,7 +887,7 @@ class LocalServiceResearcher {
     // Check if user requested "near me" (excluding phrases like "near Gandhipuram")
     const isNearMe =
       /\b(near me|nearby|close to me|closest|nearest|around me|within \d+\s*(?:km|kilometers?|kilometres?|m|meters?|metres?)|near here)\b/i.test(lower) &&
-      !/\b(?:near|of)\s+(?!me\b|here\b|my\b)[a-z0-9]/i.test(lower);
+      !/\bnear\s+(?!me\b|here\b|my\b)[a-zA-Z]/i.test(lower);
 
     // Parse requested result count
     let targetCount = null;
@@ -872,6 +1083,11 @@ class LocalServiceResearcher {
           locationSourceLabel = locationPrecision === 'precise' ? 'User-specified address' : 'Approximate locality';
           targetLocation = geo.displayName ? geo.displayName.split(',').slice(0, 3).join(',').trim() : extractedPlace;
           if (geo.city) targetCity = geo.city;
+          if (geo.boundingBox) {
+            // Store for Overpass bounding box and Nominatim viewbox usage (Step 6)
+            // Will be attached to params after return
+            center._boundingBox = geo.boundingBox;
+          }
         } else {
           targetLocation = extractedPlace;
         }
@@ -954,26 +1170,8 @@ class LocalServiceResearcher {
           searchTerms,
         };
       }
-    } else if (validateCoordinates(userLocation?.lat, userLocation?.lng).valid) {
-      // 3. Fall back to active userLocation if available in session
-      const fallbackCoordinates = validateCoordinates(userLocation.lat, userLocation.lng);
-      center = { lat: fallbackCoordinates.lat, lng: fallbackCoordinates.lng };
-      locationSource = userLocation.source || 'approximate';
-      const accuracy = Number(userLocation.accuracy);
-      locationPrecision = locationSource === 'browser_geolocation' && Number.isFinite(accuracy) && accuracy <= 100
-        ? 'precise'
-        : 'approximate';
-      locationSourceLabel = locationPrecision === 'precise' ? 'Device location' : 'Approximate location';
-      try {
-        const rev = await locationService.reverseGeocode(center.lat, center.lng);
-        if (rev?.city) targetCity = rev.city;
-        targetLocation = rev?.displayName ? rev.displayName.split(',').slice(0, 3).join(',').trim() : (rev?.city || `${center.lat.toFixed(4)}, ${center.lng.toFixed(4)}`);
-      } catch (_) {
-        targetLocation = `${center.lat.toFixed(4)}, ${center.lng.toFixed(4)}`;
-      }
-      targetLocationLabel = `${targetLocation} (${locationSourceLabel})`;
     } else {
-      // 4. Prompt for city or area
+      // 3 & 4. No explicit location and no near-me intent — location is unspecified; never default to any city
       return {
         isLocationRequired: true,
         searchState: 'LOCATION_REQUIRED',
@@ -1019,6 +1217,8 @@ class LocalServiceResearcher {
         ? userLocation.accuracy
         : null,
       targetLocationLabel,
+      // Step 6: boundingBox from geocode for geographic boundary enforcement
+      boundingBox: center?._boundingBox || null,
     };
   }
 
@@ -1028,7 +1228,7 @@ class LocalServiceResearcher {
   async discoverProviders(params, taskContext = {}) {
     const { center, targetLocation, targetCity, searchTerms, brandQuery, radiusKm, targetCount } = params;
     const candidates = [];
-    const seenNames = new Set();
+    const seenIds = new Set();
     let brandNotFoundNotice = null;
     let providerError = null;
     let providerHttpStatus = 200;
@@ -1063,14 +1263,20 @@ class LocalServiceResearcher {
     }
 
     // Calculate viewbox bounding box around center coordinates
+    // Step 6: use Nominatim boundingBox when available; fall back to center±delta
     let viewboxStr = null;
     if (center && typeof center.lat === 'number' && typeof center.lng === 'number') {
-      const delta = radiusKm / 111.0; // Approx 111 km per latitude degree
-      const minLng = center.lng - delta;
-      const maxLat = center.lat + delta;
-      const maxLng = center.lng + delta;
-      const minLat = center.lat - delta;
-      viewboxStr = `${minLng},${maxLat},${maxLng},${minLat}`;
+      if (params.boundingBox) {
+        const { minLng, maxLat, maxLng, minLat } = params.boundingBox;
+        viewboxStr = `${minLng},${maxLat},${maxLng},${minLat}`;
+      } else {
+        const delta = radiusKm / 111.0; // Approx 111 km per latitude degree
+        const minLng = center.lng - delta;
+        const maxLat = center.lat + delta;
+        const maxLng = center.lng + delta;
+        const minLat = center.lat - delta;
+        viewboxStr = `${minLng},${maxLat},${maxLng},${minLat}`;
+      }
     }
 
     // Diagnostics Point 7: Business search request parameters
@@ -1081,9 +1287,9 @@ class LocalServiceResearcher {
     try {
       const catalogPlaces = await this.searchBusinessCatalog(params);
       for (const place of catalogPlaces) {
-        const key = place.businessName.toLowerCase();
-        if (!seenNames.has(key)) {
-          seenNames.add(key);
+        const key = this.getProviderDedupeKey(place);
+        if (key && !seenIds.has(key)) {
+          seenIds.add(key);
           candidates.push(place);
         }
       }
@@ -1130,13 +1336,16 @@ class LocalServiceResearcher {
           if (Array.isArray(res.data) && res.data.length > 0) {
             for (const p of res.data) {
               const parsed = this.parseNominatimPlace(p, center, params.categoryTitle);
-              if (parsed && !seenNames.has(parsed.businessName.toLowerCase())) {
-                seenNames.add(parsed.businessName.toLowerCase());
-                parsed.isBrandMatch = isExactBusinessNameMatch(
-                  parsed.businessName,
-                  params.exactBusinessName || brandQuery
-                );
-                candidates.push(parsed);
+              if (parsed) {
+                const dedupeKey = this.getProviderDedupeKey(parsed);
+                if (dedupeKey && !seenIds.has(dedupeKey)) {
+                  seenIds.add(dedupeKey);
+                  parsed.isBrandMatch = isExactBusinessNameMatch(
+                    parsed.businessName,
+                    params.exactBusinessName || brandQuery
+                  );
+                  candidates.push(parsed);
+                }
               }
             }
           }
@@ -1159,14 +1368,17 @@ class LocalServiceResearcher {
           const feats = res.data?.features || [];
           for (const f of feats) {
             const parsed = this.parsePhotonPlace(f, center, params.categoryTitle);
-            if (parsed && !seenNames.has(parsed.businessName.toLowerCase())) {
-              seenNames.add(parsed.businessName.toLowerCase());
-              parsed.isBrandMatch = isExactBusinessNameMatch(
-                parsed.businessName,
-                params.exactBusinessName || brandQuery
-              );
-              candidates.push(parsed);
-              break;
+            if (parsed) {
+              const dedupeKey = this.getProviderDedupeKey(parsed);
+              if (dedupeKey && !seenIds.has(dedupeKey)) {
+                seenIds.add(dedupeKey);
+                parsed.isBrandMatch = isExactBusinessNameMatch(
+                  parsed.businessName,
+                  params.exactBusinessName || brandQuery
+                );
+                candidates.push(parsed);
+                break;
+              }
             }
           }
         } catch (pErr) {
@@ -1184,8 +1396,9 @@ class LocalServiceResearcher {
           networkSuccess = true;
           providerHttpStatus = 200;
           for (const op of overpassResults) {
-            if (!seenNames.has(op.businessName.toLowerCase())) {
-              seenNames.add(op.businessName.toLowerCase());
+            const dedupeKey = this.getProviderDedupeKey(op);
+            if (dedupeKey && !seenIds.has(dedupeKey)) {
+              seenIds.add(dedupeKey);
               op.isBrandMatch = isExactBusinessNameMatch(
                 op.businessName,
                 params.exactBusinessName || brandQuery
@@ -1199,11 +1412,9 @@ class LocalServiceResearcher {
       }
     }
 
-    // 3. Discover category businesses using structured OSM tags + viewbox / coordinates via Nominatim
-    const nominatimQueries = [
-      ...(Array.isArray(params.osmTags) ? params.osmTags : []),
-      ...searchTerms,
-    ];
+    // 3. Discover category businesses via Nominatim text search (plain searchTerms only —
+    //    OSM tag expressions like '[amenity=hospital]' must NOT be sent to Nominatim's text endpoint)
+    const nominatimQueries = [...searchTerms];
     for (const term of (catalogSufficient ? [] : nominatimQueries)) {
       if (candidates.length >= targetCount + 5) break;
 
@@ -1223,9 +1434,12 @@ class LocalServiceResearcher {
         if (Array.isArray(res.data) && res.data.length > 0) {
           for (const p of res.data) {
             const parsed = this.parseNominatimPlace(p, center, params.categoryTitle);
-            if (parsed && !seenNames.has(parsed.businessName.toLowerCase())) {
-              seenNames.add(parsed.businessName.toLowerCase());
-              candidates.push(parsed);
+            if (parsed) {
+              const dedupeKey = this.getProviderDedupeKey(parsed);
+              if (dedupeKey && !seenIds.has(dedupeKey)) {
+                seenIds.add(dedupeKey);
+                candidates.push(parsed);
+              }
             }
           }
         }
@@ -1249,9 +1463,12 @@ class LocalServiceResearcher {
         if (Array.isArray(res.data)) {
           for (const p of res.data) {
             const parsed = this.parseNominatimPlace(p, center, params.categoryTitle);
-            if (parsed && !seenNames.has(parsed.businessName.toLowerCase())) {
-              seenNames.add(parsed.businessName.toLowerCase());
-              candidates.push(parsed);
+            if (parsed) {
+              const dedupeKey = this.getProviderDedupeKey(parsed);
+              if (dedupeKey && !seenIds.has(dedupeKey)) {
+                seenIds.add(dedupeKey);
+                candidates.push(parsed);
+              }
             }
           }
         }
@@ -1262,7 +1479,10 @@ class LocalServiceResearcher {
 
     // 5. Resilient Fallback: Photon OpenStreetMap Geocoding & POI API (handles rate limits & Varnish 629 blocks)
     if (!catalogSufficient && candidates.length < targetCount) {
-      const maxAllowedDist = center ? Math.max(radiusKm * 2.5, 35) : null;
+      // STEP 4: When hasExplicitRadius is true, use radiusKm exactly; otherwise allow 20% buffer only
+      const maxAllowedDist = center
+        ? (params.hasExplicitRadius ? radiusKm : radiusKm * 1.2)
+        : null;
       for (const term of searchTerms) {
         if (candidates.length >= targetCount + 5) break;
         try {
@@ -1277,9 +1497,12 @@ class LocalServiceResearcher {
           const feats = res.data?.features || [];
           for (const f of feats) {
             const parsed = this.parsePhotonPlace(f, center, params.categoryTitle, maxAllowedDist);
-            if (parsed && !seenNames.has(parsed.businessName.toLowerCase())) {
-              seenNames.add(parsed.businessName.toLowerCase());
-              candidates.push(parsed);
+            if (parsed) {
+              const dedupeKey = this.getProviderDedupeKey(parsed);
+              if (dedupeKey && !seenIds.has(dedupeKey)) {
+                seenIds.add(dedupeKey);
+                candidates.push(parsed);
+              }
             }
           }
         } catch (pErr) {
@@ -1300,9 +1523,12 @@ class LocalServiceResearcher {
             const feats = res.data?.features || [];
             for (const f of feats) {
               const parsed = this.parsePhotonPlace(f, center, params.categoryTitle, maxAllowedDist);
-              if (parsed && !seenNames.has(parsed.businessName.toLowerCase())) {
-                seenNames.add(parsed.businessName.toLowerCase());
-                candidates.push(parsed);
+              if (parsed) {
+                const dedupeKey = this.getProviderDedupeKey(parsed);
+                if (dedupeKey && !seenIds.has(dedupeKey)) {
+                  seenIds.add(dedupeKey);
+                  candidates.push(parsed);
+                }
               }
             }
           } catch (_) {}
@@ -1325,17 +1551,27 @@ class LocalServiceResearcher {
       .filter((c) => this.isProviderRelevantToCategory(c, params))
       .map((c) => this.annotateVerificationLabels(c, params));
 
-    // Distance filtering: strict when user requested "within X km", otherwise filter excessively far results if local options exist
+    // Distance filtering: STEP 4 — single strict rule with narrow buffer for non-explicit radius
+    // Never use Math.max(radiusKm * 1.5, 25); never pass through null-distance results
     let finalPool = relevantCandidates;
-    if (params.hasExplicitRadius && center) {
-      finalPool = finalPool.filter(
-        (c) => Number.isFinite(c.distanceKmNum) && c.distanceKmNum <= radiusKm
-      );
-    } else if (center && finalPool.some((c) => c.distanceKmNum !== null && c.distanceKmNum <= radiusKm * 1.5)) {
-      const maxAllowedDist = Math.max(radiusKm * 1.5, 25);
-      const filtered = finalPool.filter((c) => c.distanceKmNum === null || c.distanceKmNum <= maxAllowedDist || c.isBrandMatch);
-      if (filtered.length >= targetCount) {
-        finalPool = filtered;
+    if (center) {
+      // Always reject null-distance results
+      const withDistance = finalPool.filter((c) => Number.isFinite(c.distanceKmNum));
+      const noDistance = finalPool.filter((c) => !Number.isFinite(c.distanceKmNum));
+      // null-distance results are rejected entirely per step 4
+      void noDistance; // explicitly discarded
+
+      if (params.hasExplicitRadius) {
+        // Strict cap: only results at or within the requested radius
+        finalPool = withDistance.filter((c) => c.distanceKmNum <= radiusKm);
+      } else {
+        // No explicit radius: apply radiusKm as cap; if zero results, allow 20% buffer
+        const withinRadius = withDistance.filter((c) => c.distanceKmNum <= radiusKm);
+        if (withinRadius.length === 0) {
+          finalPool = withDistance.filter((c) => c.distanceKmNum <= radiusKm * 1.2);
+        } else {
+          finalPool = withinRadius;
+        }
       }
     }
 
@@ -1419,7 +1655,8 @@ class LocalServiceResearcher {
   }
 
   /**
-   * Separates location verification, category verification, contact verification, and rating verification.
+   * Step 10: Three-state category verification.
+   * Sets categoryVerificationStatus: 'verified_match' | 'unverified_candidate' | 'rejected'
    */
   annotateVerificationLabels(candidate, params = {}) {
     const osmType = String(candidate.osmType || '').toLowerCase();
@@ -1427,11 +1664,25 @@ class LocalServiceResearcher {
     const osmTagMatch = Boolean(osmType && allowedOsm.includes(osmType));
     const hasCoords = Boolean(candidate.location && typeof candidate.location.lat === 'number' && typeof candidate.location.lng === 'number');
 
+    // Determine three-state category verification status
+    let categoryVerificationStatus;
+    if (osmTagMatch) {
+      categoryVerificationStatus = 'verified_match';
+    } else if (params.positiveNamePattern && params.positiveNamePattern.test(`${candidate.businessName || ''} ${candidate.description || ''}`)) {
+      categoryVerificationStatus = 'unverified_candidate';
+    } else if (params.rejectPattern && params.rejectPattern.test(`${candidate.businessName || ''} ${candidate.description || ''}`)) {
+      categoryVerificationStatus = 'rejected';
+    } else {
+      // No positive pattern or no match — treat as unverified candidate if passed relevance filter
+      categoryVerificationStatus = 'unverified_candidate';
+    }
+
     return {
       ...candidate,
       locationVerified: hasCoords || Boolean(candidate.address),
       locationVerificationLabel: hasCoords || candidate.address ? 'Location source available' : 'Location unconfirmed',
       categoryVerified: osmTagMatch,
+      categoryVerificationStatus,
       categoryVerificationLabel: osmTagMatch
         ? 'Category confirmed by source'
         : 'Category unconfirmed by source tag (matched by name)',
@@ -1479,9 +1730,10 @@ class LocalServiceResearcher {
         for (const el of elements) {
           const parsed = this.parseOverpassElement(el, center, params);
           if (parsed && this.isProviderRelevantToCategory(parsed, params)) {
-            const key = parsed.businessName.toLowerCase();
-            if (!seen.has(key)) {
-              seen.add(key);
+            // Step 9: use osmId-based deduplication
+            const dedupeKey = this.getProviderDedupeKey(parsed);
+            if (dedupeKey && !seen.has(dedupeKey)) {
+              seen.add(dedupeKey);
               collected.push(parsed);
             }
           }
@@ -1539,6 +1791,7 @@ class LocalServiceResearcher {
       location: { lat, lng },
       osmClass,
       osmType,
+      osmId: String(el.id),
       openingHours: tags.opening_hours || null,
       cuisine: tags.cuisine || null,
       facilities: facilityList.length > 0 ? facilityList.join(', ') : null,
@@ -1625,6 +1878,7 @@ class LocalServiceResearcher {
       location: { lat, lng },
       osmClass: props.osm_key || null,
       osmType: props.osm_value || props.type || null,
+      osmId: props.osm_type && props.osm_id ? `${props.osm_type}${props.osm_id}` : null,
       openingHours: null,
       distanceKmNum,
       distanceKm,
@@ -1700,6 +1954,7 @@ class LocalServiceResearcher {
       location: { lat, lng },
       osmClass: place.class || null,
       osmType: place.type || null,
+      osmId: place.place_id ? String(place.place_id) : (place.osm_id ? String(place.osm_id) : null),
       openingHours,
       distanceKmNum,
       distanceKm,
@@ -1717,17 +1972,32 @@ class LocalServiceResearcher {
   }
 
   /**
-   * Evaluates service suitability
+   * Step 10: Evaluates service suitability and splits into confirmed vs unverifiedCandidates.
+   * Only 'verified_match' results enter the confirmed list.
    */
   async evaluateProviders(providers, params) {
-    return providers.map((p, idx) => ({
-      ...p,
-      id: `prov-${idx + 1}`,
-      index: idx + 1,
-      suitability: 'CONFIRMED',
-      suitabilityAnalysis: `Verified establishment matching "${params.serviceCategory}" in ${params.targetLocation}.`,
-      verificationStatus: p.verificationStatus || VERIFICATION_STATUSES.CONFIRMED,
-    }));
+    const confirmed = [];
+    const unverifiedCandidates = [];
+
+    providers.forEach((p, idx) => {
+      const annotated = {
+        ...p,
+        id: `prov-${idx + 1}`,
+        index: idx + 1,
+        suitability: 'CONFIRMED',
+        suitabilityAnalysis: `Verified establishment matching "${params.serviceCategory}" in ${params.targetLocation}.`,
+        verificationStatus: p.verificationStatus || VERIFICATION_STATUSES.CONFIRMED,
+      };
+
+      if (annotated.categoryVerificationStatus === 'verified_match') {
+        confirmed.push(annotated);
+      } else if (annotated.categoryVerificationStatus === 'unverified_candidate') {
+        unverifiedCandidates.push(annotated);
+      }
+      // 'rejected' status is discarded
+    });
+
+    return { confirmed, unverifiedCandidates };
   }
 
   /**
@@ -2104,14 +2374,14 @@ class LocalServiceResearcher {
       targetFocused = namedBusiness;
 
       if (/(directions?|how\s+to\s+get|navigation|route)/i.test(lower)) {
-        answer = `Here are the directions to **${namedBusiness.businessName}**:\n\n- **Address**: ${namedBusiness.address}\n- **Distance**: ${namedBusiness.distance || namedBusiness.distanceKm}\n- **Directions**: [Get Directions](${namedBusiness.directionsUrl})`;
+        answer = `Here are the directions to **${namedBusiness.businessName}**:\n\n- **Address**: ${namedBusiness.address}\n- **Distance**: ${namedBusiness.distanceKm || namedBusiness.distance || 'Distance unavailable from source'}\n- **Directions**: [Get Directions](${namedBusiness.directionsUrl})`;
       } else if (/(address)/i.test(lower)) {
-        answer = `The address of **${namedBusiness.businessName}** is:\n\n**${namedBusiness.address}**\n\n- **Distance**: ${namedBusiness.distance || namedBusiness.distanceKm}\n- **Directions**: [Get Directions](${namedBusiness.directionsUrl})`;
+        answer = `The address of **${namedBusiness.businessName}** is:\n\n**${namedBusiness.address}**\n\n- **Distance**: ${namedBusiness.distanceKm || namedBusiness.distance || 'Distance unavailable from source'}\n- **Directions**: [Get Directions](${namedBusiness.directionsUrl})`;
       } else if (/(phone|contact|number|call)/i.test(lower)) {
         const phoneStr = namedBusiness.phone ? `**${namedBusiness.phone}**` : 'not publicly listed in the open directory';
-        answer = `The contact number for **${namedBusiness.businessName}** is: ${phoneStr}.\n\n- **Address**: ${namedBusiness.address}\n- **Distance**: ${namedBusiness.distance || namedBusiness.distanceKm}\n- **Directions**: [Get Directions](${namedBusiness.directionsUrl})`;
+        answer = `The contact number for **${namedBusiness.businessName}** is: ${phoneStr}.\n\n- **Address**: ${namedBusiness.address}\n- **Distance**: ${namedBusiness.distanceKm || namedBusiness.distance || 'Distance unavailable from source'}\n- **Directions**: [Get Directions](${namedBusiness.directionsUrl})`;
       } else {
-        answer = `### ${namedBusiness.businessName}\n\n- **Address**: ${namedBusiness.address}\n- **Distance**: ${namedBusiness.distance || namedBusiness.distanceKm}\n- **Directions**: [Get Directions](${namedBusiness.directionsUrl})\n- **Contact**: ${namedBusiness.phone || 'Not publicly listed in open directory'}\n- **Rating**: ${namedBusiness.rating ? `★ ${namedBusiness.rating}` : 'Not publicly listed in open directory'}`;
+        answer = `### ${namedBusiness.businessName}\n\n- **Address**: ${namedBusiness.address}\n- **Distance**: ${namedBusiness.distanceKm || namedBusiness.distance || 'Distance unavailable from source'}\n- **Directions**: [Get Directions](${namedBusiness.directionsUrl})\n- **Contact**: ${namedBusiness.phone || 'Not publicly listed in open directory'}\n- **Rating**: ${namedBusiness.rating ? `★ ${namedBusiness.rating}` : 'Not publicly listed in open directory'}`;
       }
     } else if (/(second|2nd)\s+closest/i.test(lower)) {
       resolvedIntent = 'SECOND_CLOSEST';
@@ -2119,7 +2389,7 @@ class LocalServiceResearcher {
       resolvedReferenceText = second.businessName;
       targetFocused = second;
 
-      answer = `**${second.businessName} is the second closest among the ${countText} ${categoryTitle.toLowerCase()} found.**\n\n- **Distance**: ${second.distance || second.distanceKm}\n- **Address**: ${second.address}\n- **Directions**: [Get Directions](${second.directionsUrl})`;
+      answer = `**${second.businessName} is the second closest among the ${countText} ${categoryTitle.toLowerCase()} found.**\n\n- **Distance**: ${second.distanceKm || second.distance || 'Distance unavailable from source'}\n- **Address**: ${second.address}\n- **Directions**: [Get Directions](${second.directionsUrl})`;
       if (second.phone) answer += `\n- **Contact**: ${second.phone}`;
     } else if (/(third|3rd)\s+closest/i.test(lower)) {
       resolvedIntent = 'THIRD_CLOSEST';
@@ -2127,7 +2397,7 @@ class LocalServiceResearcher {
       resolvedReferenceText = third.businessName;
       targetFocused = third;
 
-      answer = `**${third.businessName} is the third closest among the ${countText} ${categoryTitle.toLowerCase()} found.**\n\n- **Distance**: ${third.distance || third.distanceKm}\n- **Address**: ${third.address}\n- **Directions**: [Get Directions](${third.directionsUrl})`;
+      answer = `**${third.businessName} is the third closest among the ${countText} ${categoryTitle.toLowerCase()} found.**\n\n- **Distance**: ${third.distanceKm || third.distance || 'Distance unavailable from source'}\n- **Address**: ${third.address}\n- **Directions**: [Get Directions](${third.directionsUrl})`;
     } else if (/\b(?:closest|nearest|top)\s+(one|two|three|four|five|\d+)\b/i.test(lower)) {
       resolvedIntent = 'CLOSEST_N';
       const wordMap = { one: 1, two: 2, three: 3, four: 4, five: 5 };
@@ -2139,14 +2409,14 @@ class LocalServiceResearcher {
 
       answer = `### Closest ${sliced.length} ${categoryTitle}\n\nHere are the **${sliced.length}** closest ${categoryTitle.toLowerCase()} from your previous results:\n\n`;
       sliced.forEach((p, idx) => {
-        answer += `${idx + 1}. **${p.businessName}** — ${p.distance || p.distanceKm || 'Distance available on map'}\n   - **Address**: ${p.address}\n   - **Directions**: [Get Directions](${p.directionsUrl})\n\n`;
+        answer += `${idx + 1}. **${p.businessName}** — ${p.distanceKm || p.distance || 'Distance unavailable from source'}\n   - **Address**: ${p.address}\n   - **Directions**: [Get Directions](${p.directionsUrl})\n\n`;
       });
     } else if (/(closely\s*near|closest|nearest|closer\b|which.*near)/i.test(lower)) {
       resolvedIntent = 'CLOSEST';
       resolvedReferenceText = closest.businessName;
       targetFocused = closest;
 
-      answer = `**${closest.businessName} is the closest among the ${countText} ${categoryTitle.toLowerCase()} you found.**\n\n- **Distance**: ${closest.distance || closest.distanceKm}\n- **Address**: ${closest.address}\n- **Directions**: [Get Directions](${closest.directionsUrl})`;
+      answer = `**${closest.businessName} is the closest among the ${countText} ${categoryTitle.toLowerCase()} you found.**\n\n- **Distance**: ${closest.distanceKm || closest.distance || 'Distance unavailable from source'}\n- **Address**: ${closest.address}\n- **Directions**: [Get Directions](${closest.directionsUrl})`;
       if (closest.phone) answer += `\n- **Contact**: ${closest.phone}`;
       if (closest.website) answer += `\n- **Website**: [Visit Website](${closest.website})`;
     } else if (/(highest\s*rating|best\s*rating|top\s*rating|reviews?)/i.test(lower)) {
@@ -2157,7 +2427,7 @@ class LocalServiceResearcher {
         withRating.sort((a, b) => b.rating - a.rating);
         const best = withRating[0];
         targetFocused = best;
-        answer = `**${best.businessName}** has the highest rating among the retrieved options with a rating of ★ **${best.rating}** (${best.reviewsCount || 0} reviews).\n\n- **Distance**: ${best.distance || best.distanceKm}\n- **Address**: ${best.address}\n- **Directions**: [Get Directions](${best.directionsUrl})`;
+        answer = `**${best.businessName}** has the highest rating among the retrieved options with a rating of ★ **${best.rating}** (${best.reviewsCount || 0} reviews).\n\n- **Distance**: ${best.distanceKm || best.distance || 'Distance unavailable from source'}\n- **Address**: ${best.address}\n- **Directions**: [Get Directions](${best.directionsUrl})`;
       } else {
         answer = `The previously retrieved ${categoryTitle.toLowerCase()} from the OpenStreetMap open directory do not contain public customer review ratings. None of the ${countText} options listed has a verified rating record in the public directory.`;
       }
@@ -2175,7 +2445,7 @@ class LocalServiceResearcher {
       if (filtered.length > 0) {
         answer = `### Verified ${categoryTitle} Within ${maxDist} km\n\nFound **${filtered.length}** centre(s) within ${maxDist} km of your location:\n\n`;
         filtered.forEach((p, idx) => {
-          answer += `${idx + 1}. **${p.businessName}** — ${p.distance || p.distanceKm}\n   - **Address**: ${p.address}\n   - **Directions**: [Get Directions](${p.directionsUrl})\n\n`;
+          answer += `${idx + 1}. **${p.businessName}** — ${p.distanceKm || p.distance || 'Distance unavailable from source'}\n   - **Address**: ${p.address}\n   - **Directions**: [Get Directions](${p.directionsUrl})\n\n`;
         });
       } else {
         answer = `None of the previously retrieved ${categoryTitle.toLowerCase()} are within ${maxDist} km of your location. The closest verified option is **${sortedByDist[0].businessName}** at ${sortedByDist[0].distance || sortedByDist[0].distanceKm}.`;
@@ -2195,7 +2465,7 @@ class LocalServiceResearcher {
       answer = `### Comparison: 1. ${p1.businessName} vs 2. ${p2.businessName}\n\n`;
       answer += `| Attribute | ${p1.businessName} | ${p2.businessName} |\n`;
       answer += `| :--- | :--- | :--- |\n`;
-      answer += `| **Distance** | ${p1.distance || p1.distanceKm} | ${p2.distance || p2.distanceKm} |\n`;
+      answer += `| **Distance** | ${p1.distanceKm || p1.distance || 'Distance unavailable from source'} | ${p2.distanceKm || p2.distance || 'Distance unavailable from source'} |\n`;
       answer += `| **Address** | ${p1.address} | ${p2.address} |\n`;
       answer += `| **Directions** | [Get Directions](${p1.directionsUrl}) | [Get Directions](${p2.directionsUrl}) |\n`;
       answer += `| **Rating** | ${p1.rating ? `★ ${p1.rating}` : 'Not publicly listed'} | ${p2.rating ? `★ ${p2.rating}` : 'Not publicly listed'} |\n`;
@@ -2207,13 +2477,13 @@ class LocalServiceResearcher {
       const ref = lastResearchResults.lastFocusedBusiness || closest;
       resolvedReferenceText = ref.businessName;
       targetFocused = ref;
-      answer = `The address of **${ref.businessName}** is:\n\n**${ref.address}**\n\n- **Distance**: ${ref.distance || ref.distanceKm}\n- **Directions**: [Get Directions](${ref.directionsUrl})`;
+      answer = `The address of **${ref.businessName}** is:\n\n**${ref.address}**\n\n- **Distance**: ${ref.distanceKm || ref.distance || 'Distance unavailable from source'}\n- **Directions**: [Get Directions](${ref.directionsUrl})`;
     } else if (/(give\s+me\s+directions\s+to\s+that|directions\s+to\s+that\s+centre|directions\s+to\s+that|directions\s+to\s+the\s+closest)/i.test(lower)) {
       resolvedIntent = 'DIRECTIONS';
       const ref = lastResearchResults.lastFocusedBusiness || closest;
       resolvedReferenceText = ref.businessName;
       targetFocused = ref;
-      answer = `Here are the directions to **${ref.businessName}**:\n\n- **Address**: ${ref.address}\n- **Distance**: ${ref.distance || ref.distanceKm}\n- **Navigation Link**: [Open Google Maps Directions](${ref.directionsUrl})`;
+      answer = `Here are the directions to **${ref.businessName}**:\n\n- **Address**: ${ref.address}\n- **Distance**: ${ref.distanceKm || ref.distance || 'Distance unavailable from source'}\n- **Navigation Link**: [Open Google Maps Directions](${ref.directionsUrl})`;
     } else if (/(address\s+of\s+the|address\s+of)/i.test(lower) || /(first|second|third|fourth|fifth|1st|2nd|3rd|4th|5th)/i.test(lower)) {
       resolvedIntent = 'ORDINAL_INSPECTION';
       let targetIndex = 0;
@@ -2231,12 +2501,12 @@ class LocalServiceResearcher {
         targetFocused = target;
 
         if (/(address)/i.test(lower)) {
-          answer = `The address of **${target.businessName}** (${ordinalWord} centre) is:\n\n**${target.address}**\n\n- **Distance**: ${target.distance || target.distanceKm}\n- **Directions**: [Get Directions](${target.directionsUrl})`;
+          answer = `The address of **${target.businessName}** (${ordinalWord} centre) is:\n\n**${target.address}**\n\n- **Distance**: ${target.distanceKm || target.distance || 'Distance unavailable from source'}\n- **Directions**: [Get Directions](${target.directionsUrl})`;
         } else if (/(phone|contact|number|call)/i.test(lower)) {
           const phoneStr = target.phone ? `**${target.phone}**` : 'not publicly listed in the OpenStreetMap open directory';
-          answer = `The contact number for **${target.businessName}** (${ordinalWord} centre) is: ${phoneStr}.\n\n- **Address**: ${target.address}\n- **Distance**: ${target.distance || target.distanceKm}\n- **Directions**: [Get Directions](${target.directionsUrl})`;
+          answer = `The contact number for **${target.businessName}** (${ordinalWord} centre) is: ${phoneStr}.\n\n- **Address**: ${target.address}\n- **Distance**: ${target.distanceKm || target.distance || 'Distance unavailable from source'}\n- **Directions**: [Get Directions](${target.directionsUrl})`;
         } else {
-          answer = `### ${target.businessName} (${ordinalWord} result)\n\n- **Address**: ${target.address}\n- **Distance**: ${target.distance || target.distanceKm}\n- **Directions**: [Get Directions](${target.directionsUrl})\n- **Contact**: ${target.phone || 'Not publicly listed in open directory'}\n- **Rating**: ${target.rating ? `★ ${target.rating}` : 'Not publicly listed in open directory'}`;
+          answer = `### ${target.businessName} (${ordinalWord} result)\n\n- **Address**: ${target.address}\n- **Distance**: ${target.distanceKm || target.distance || 'Distance unavailable from source'}\n- **Directions**: [Get Directions](${target.directionsUrl})\n- **Contact**: ${target.phone || 'Not publicly listed in open directory'}\n- **Rating**: ${target.rating ? `★ ${target.rating}` : 'Not publicly listed in open directory'}`;
         }
       }
     } else if (responseType === 'MAP_REQUEST' || /(map|locations?)/i.test(lower)) {
@@ -2244,7 +2514,7 @@ class LocalServiceResearcher {
       resolvedReferenceText = 'all locations on map';
       answer = `### Verified ${categoryTitle} Locations on Map\n\nHere are the locations of the **${providers.length}** verified ${categoryTitle.toLowerCase()} from your search displayed on the interactive map below:\n\n`;
       providers.forEach((p, idx) => {
-        answer += `${idx + 1}. **${p.businessName}** — ${p.distance || p.distanceKm}\n   - **Address**: ${p.address}\n   - **Directions**: [Get Directions](${p.directionsUrl})\n`;
+        answer += `${idx + 1}. **${p.businessName}** — ${p.distanceKm || p.distance || 'Distance unavailable from source'}\n   - **Address**: ${p.address}\n   - **Directions**: [Get Directions](${p.directionsUrl})\n`;
       });
       answer += `\n*Interactive map rendered below with verified coordinate markers.* 📍`;
     } else if (/(opening\s+hours|what\s+are\s+their\s+(?:opening\s+)?hours|which.*open\s+now|open\s+now)/i.test(lower)) {
@@ -2265,13 +2535,13 @@ class LocalServiceResearcher {
       resolvedIntent = 'BEST_AVAILABLE';
       resolvedReferenceText = closest.businessName;
       targetFocused = closest;
-      answer = `Based on the verified open directory records, **${closest.businessName}** is the recommended option as it is the closest verified centre (${closest.distance || closest.distanceKm} away) with confirmed address records.`;
+      answer = `Based on the verified open directory records, **${closest.businessName}** is the recommended option as it is the closest verified centre (${closest.distanceKm || closest.distance || 'Distance unavailable from source'} away) with confirmed address records.`;
     } else {
       // General fall-through: default to closest with full summary
       resolvedIntent = 'GENERAL_FOLLOW_UP';
       resolvedReferenceText = closest.businessName;
       targetFocused = closest;
-      answer = `**${closest.businessName}** is the closest verified option (${closest.distance || closest.distanceKm} away) among your ${countText} results.\n\n- **Address**: ${closest.address}\n- **Directions**: [Get Directions](${closest.directionsUrl})`;
+      answer = `**${closest.businessName}** is the closest verified option (${closest.distanceKm || closest.distance || 'Distance unavailable from source'} away) among your ${countText} results.\n\n- **Address**: ${closest.address}\n- **Directions**: [Get Directions](${closest.directionsUrl})`;
     }
 
     // Append strict research guarantee

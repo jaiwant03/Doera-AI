@@ -175,8 +175,13 @@ class PlacesAdapter {
   /**
    * Real Live Web Directory Search for domain-specific verified entities
    * Uses DuckDuckGo HTML to retrieve actual institutions, clinics, hospitals, or service providers.
+   * STEP 8: Only executes for Tamil Nadu / Coimbatore locations to avoid fabricated addresses.
    */
   async searchLiveWebDirectory(query, location, category) {
+    // Step 8: location guard — only run DuckDuckGo scraping for Tamil Nadu / Coimbatore searches
+    if (!/coimbatore|tamil\s*nadu|kovai/i.test(String(location || ''))) {
+      return [];
+    }
     try {
       logger.info(`[Places Adapter] Performing live web directory lookup for: "${query} ${location}"`);
       const isMedical = /clinic|hospital|doctor|cardiolog|dermatolog/i.test(`${query} ${category}`);
@@ -246,7 +251,8 @@ class PlacesAdapter {
 
         results.push({
           businessName,
-          address: `${location}, Tamil Nadu, India`,
+          address: location,
+          addressVerified: false,
           rating: null, // Only include if verifiable
           reviewsCount: null,
           location: null,
