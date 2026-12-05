@@ -189,18 +189,6 @@ class LocationService {
       logger.warn(`[Location Service] Photon reverse geocoding fallback failed for (${lat}, ${lng}):`, err.message);
     }
 
-    // 3. Fallback for known regional coordinates if remote services timeout/fail
-    if (lat >= 10.85 && lat <= 11.25 && lng >= 76.80 && lng <= 77.15) {
-      return {
-        lat: parseFloat(lat),
-        lng: parseFloat(lng),
-        name: 'Coimbatore',
-        displayName: 'Coimbatore, Tamil Nadu, India',
-        city: 'Coimbatore',
-        state: 'Tamil Nadu',
-      };
-    }
-
     return null;
   }
 

@@ -781,11 +781,11 @@ class LocalServiceResearcher {
         };
       }
 
-      const hasCoords = userLocation && typeof userLocation.lat === 'number' && typeof userLocation.lng === 'number';
+      const preciseCoordinates = validateCoordinates(userLocation?.lat, userLocation?.lng);
       const hasLocName = userLocation?.name && !/detected location|current location|your location|live gps position|unknown/i.test(userLocation.name);
 
-      if (hasCoords) {
-        center = { lat: Number(userLocation.lat), lng: Number(userLocation.lng) };
+      if (preciseCoordinates.valid) {
+        center = { lat: preciseCoordinates.lat, lng: preciseCoordinates.lng };
         locationSource = userLocation.source || 'browser_geolocation';
         locationSourceLabel = userLocation.source === 'manual_entry' || userLocation.source === 'user_selected' || userLocation.source === 'manual'
           ? 'User Specified'
@@ -832,9 +832,10 @@ class LocalServiceResearcher {
           searchTerms,
         };
       }
-    } else if (userLocation && typeof userLocation.lat === 'number' && typeof userLocation.lng === 'number') {
+    } else if (validateCoordinates(userLocation?.lat, userLocation?.lng).valid) {
       // 3. Fall back to active userLocation if available in session
-      center = { lat: Number(userLocation.lat), lng: Number(userLocation.lng) };
+      const fallbackCoordinates = validateCoordinates(userLocation.lat, userLocation.lng);
+      center = { lat: fallbackCoordinates.lat, lng: fallbackCoordinates.lng };
       locationSource = userLocation.source || 'approximate';
       locationSourceLabel = locationSource === 'approximate' ? 'Approximate' : 'Device Location';
       try {
@@ -1751,11 +1752,14 @@ class LocalServiceResearcher {
         dataSource: p.dataSource,
       }));
 
-    let center = params.center || { lat: 11.0168, lng: 76.9558 };
-    if (validPlaces.length > 0 && (!params.center || !params.center.lat)) {
+    let center = params.center && validateCoordinates(params.center.lat, params.center.lng).valid
+      ? params.center
+      : null;
+    if (!center && validPlaces.length > 0) {
       const avgLat = validPlaces.reduce((sum, p) => sum + p.lat, 0) / validPlaces.length;
       const avgLng = validPlaces.reduce((sum, p) => sum + p.lng, 0) / validPlaces.length;
-      center = { lat: avgLat, lng: avgLng };
+      const average = validateCoordinates(avgLat, avgLng);
+      if (average.valid) center = { lat: average.lat, lng: average.lng };
     }
 
     return {
