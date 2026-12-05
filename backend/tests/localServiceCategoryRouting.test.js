@@ -1,6 +1,7 @@
 import { describe, test, expect, jest, beforeEach, afterEach } from '@jest/globals';
 import axios from 'axios';
 import localServiceResearcher, { extractLocalCategory } from '../src/services/localServiceResearcher.js';
+import { universalIntentService } from '../src/services/universalIntentService.js';
 import { conversationContextEngine } from '../src/services/conversationContextEngine.js';
 import { buildUniversalResponse } from '../src/services/universalResponseBuilder.js';
 import locationService from '../src/services/locationService.js';
@@ -326,5 +327,217 @@ describe('Local Service Research — Category Switching, Context & Relevance Reg
     expect(extractLocalCategory('Find 5 shopping malls near me').categoryTitle).toBe('Shopping Malls');
     expect(extractLocalCategory('Find five parks near me').categoryTitle).toBe('Parks');
     expect(extractLocalCategory('Find five laptop repair centres near me that provide Dell display replacement').categoryTitle).toBe('Laptop Repair Centres');
+  });
+
+  test('Test A: Natural-language intent routing recognizes "Tell me the nearby barber shop." and variations', async () => {
+    const queries = [
+      'Tell me the nearby barber shop.',
+      'Find barber shops near me.',
+      'Show nearby barbers.',
+      'Where can I get a haircut nearby?',
+      "Find a men's grooming salon near me.",
+      'I need a haircut. Find nearby places.',
+      'Show the closest hair salons.',
+      'Nearby barber shop.',
+      'Best restaurants nearby.',
+      'Nearest hospitals.',
+    ];
+    for (const q of queries) {
+      const intent = await universalIntentService.analyzeIntent(q);
+      expect(intent.primaryCategory).toBe('LOCATION_DISCOVERY');
+      expect(intent.requiredAgents).toContain('LocalService');
+    }
+  });
+
+  test('Test B: "Tell me 5 barber shop near me." rejects vegetable, biryani, photocopy, butcher, and The Body Shop', async () => {
+    axiosGetSpy.mockImplementation(async () => ({
+      status: 200,
+      data: [
+        {
+          place_id: 'b-1',
+          lat: '11.020',
+          lon: '76.960',
+          name: 'P.M.S.Ponmani Vegetable Shop',
+          display_name: 'P.M.S.Ponmani Vegetable Shop, RS Puram, Coimbatore',
+          class: 'shop',
+          type: 'greengrocer',
+        },
+        {
+          place_id: 'b-2',
+          lat: '11.021',
+          lon: '76.961',
+          name: 'Venu Briyani shop',
+          display_name: 'Venu Briyani shop, RS Puram, Coimbatore',
+          class: 'amenity',
+          type: 'restaurant',
+        },
+        {
+          place_id: 'b-3',
+          lat: '11.022',
+          lon: '76.962',
+          name: 'photocopy shop',
+          display_name: 'photocopy shop, RS Puram, Coimbatore',
+          class: 'shop',
+          type: 'copyshop',
+        },
+        {
+          place_id: 'b-4',
+          lat: '11.023',
+          lon: '76.963',
+          name: 'corporation butcher shop',
+          display_name: 'corporation butcher shop, RS Puram, Coimbatore',
+          class: 'shop',
+          type: 'butcher',
+        },
+        {
+          place_id: 'b-5',
+          lat: '11.024',
+          lon: '76.964',
+          name: 'The Body Shop',
+          display_name: 'The Body Shop, Brookefields, Coimbatore',
+          class: 'shop',
+          type: 'cosmetics',
+        },
+        {
+          place_id: 'b-6',
+          lat: '11.019',
+          lon: '76.958',
+          name: 'Classic Mens Barber Shop',
+          display_name: 'Classic Mens Barber Shop, RS Puram, Coimbatore',
+          class: 'shop',
+          type: 'hairdresser',
+          extratags: { opening_hours: '09:00-21:00' },
+        },
+        {
+          place_id: 'b-7',
+          lat: '11.025',
+          lon: '76.965',
+          name: 'Naturals Hair Salon',
+          display_name: 'Naturals Hair Salon, Race Course, Coimbatore',
+          class: 'shop',
+          type: 'hairdresser',
+        },
+      ],
+    }));
+
+    const res = await localServiceResearcher.researchLocalServices({
+      userRequest: 'Tell me 5 barber shop near me.',
+      userLocation: COIMBATORE_USER_LOC,
+      conversationId: 'conv-barber-b',
+    });
+
+    expect(res.params.categoryTitle).toBe('Barber Shops & Hair Salons');
+    expect(res.providers.map((p) => p.businessName)).toEqual([
+      'Classic Mens Barber Shop',
+      'Naturals Hair Salon',
+    ]);
+    expect(res.providers[0].categoryVerified).toBe(true);
+    expect(res.providers[0].categoryVerificationLabel).toBe('Category confirmed by source');
+    expect(res.providers[0].locationVerificationLabel).toBe('Location source available');
+
+    const md = buildUniversalResponse({
+      taskId: 'T-BARBER-B',
+      status: 'COMPLETED',
+      category: 'LOCATION_DISCOVERY',
+      userRequest: 'Tell me 5 barber shop near me.',
+      discoveredData: { localService: res },
+    });
+    expect(md).not.toContain('Vegetable Shop');
+    expect(md).not.toContain('Briyani');
+    expect(md).not.toContain('photocopy');
+    expect(md).not.toContain('butcher');
+    expect(md).not.toContain('The Body Shop');
+    expect(md).toContain('Only 2 barber shops & hair salons were found');
+    expect(md).not.toMatch(/\bsvg(?:Geographic\s*Map|Dark|Directions)\b/i);
+  });
+
+  test('Test F: "Find the closest three barber shops within 5 km." enforces radius and nearest-first sorting', async () => {
+    axiosGetSpy.mockImplementation(async () => ({
+      status: 200,
+      data: [
+        { place_id: 'bf-1', lat: '11.020', lon: '76.959', name: 'Near Barber 1', display_name: 'Near Barber 1, Coimbatore', class: 'shop', type: 'hairdresser' },
+        { place_id: 'bf-2', lat: '11.030', lon: '76.965', name: 'Near Barber 2', display_name: 'Near Barber 2, Coimbatore', class: 'shop', type: 'hairdresser' },
+        { place_id: 'bf-3', lat: '11.040', lon: '76.970', name: 'Near Barber 3', display_name: 'Near Barber 3, Coimbatore', class: 'shop', type: 'hairdresser' },
+        { place_id: 'bf-4', lat: '11.150', lon: '77.050', name: 'Far Barber 18km', display_name: 'Far Barber, Coimbatore', class: 'shop', type: 'hairdresser' },
+      ],
+    }));
+
+    const res = await localServiceResearcher.researchLocalServices({
+      userRequest: 'Find the closest three barber shops within 5 km.',
+      userLocation: COIMBATORE_USER_LOC,
+      conversationId: 'conv-barber-f',
+    });
+
+    expect(res.params.targetCount).toBe(3);
+    expect(res.params.radiusKm).toBe(5);
+    expect(res.providers).toHaveLength(3);
+    expect(res.providers.every((p) => p.distanceKmNum <= 5)).toBe(true);
+    expect(res.providers.every((p) => p.businessName !== 'Far Barber 18km')).toBe(true);
+  });
+
+  test('Test G, I, J: Barber -> Parks switch, Chennai location switch, and unavailable location prompt', async () => {
+    axiosGetSpy.mockImplementation(async (url) => {
+      const q = decodeURIComponent(String(url));
+      if (/park|garden/i.test(q)) {
+        return {
+          status: 200,
+          data: makeFakeProviders('park', ['VOC Park', 'Bharathi Park', 'Race Course Park', 'Gandhi Park', 'Botanical Garden']),
+        };
+      }
+      if (/chennai/i.test(q) || /hairdresser|barber/i.test(q)) {
+        const isChennai = /13\.08/.test(String(url)) || /chennai/i.test(q);
+        return {
+          status: 200,
+          data: [
+            {
+              place_id: 'cb-1',
+              lat: isChennai ? '13.085' : '11.020',
+              lon: isChennai ? '80.275' : '76.959',
+              name: isChennai ? 'Chennai Classic Hair Studio' : 'Coimbatore Classic Barber',
+              display_name: isChennai ? 'Chennai Classic Hair Studio, Anna Nagar, Chennai' : 'Coimbatore Classic Barber, RS Puram, Coimbatore',
+              class: 'shop',
+              type: 'hairdresser',
+            },
+          ],
+        };
+      }
+      return { status: 200, data: [] };
+    });
+
+    // Test G: Barber -> Parks
+    const rBarber = await localServiceResearcher.researchLocalServices({
+      userRequest: 'Find five barber shops near me',
+      userLocation: COIMBATORE_USER_LOC,
+      conversationId: 'conv-barber-g',
+    });
+    expect(rBarber.params.categoryTitle).toBe('Barber Shops & Hair Salons');
+
+    const rParks = await localServiceResearcher.researchLocalServices({
+      userRequest: 'Now find five parks near me.',
+      userLocation: COIMBATORE_USER_LOC,
+      conversationId: 'conv-barber-g',
+      lastResearchResults: rBarber,
+    });
+    expect(rParks.params.categoryTitle).toBe('Parks');
+    expect(rParks.providers.every((p) => !/Barber/i.test(p.businessName))).toBe(true);
+
+    // Test I: Chennai location switch
+    const rChennai = await localServiceResearcher.researchLocalServices({
+      userRequest: 'Find barber shops in Chennai.',
+      userLocation: COIMBATORE_USER_LOC,
+      conversationId: 'conv-barber-i',
+    });
+    expect(rChennai.params.targetCity).toBe('Chennai');
+    expect(rChennai.providers[0].businessName).toBe('Chennai Classic Hair Studio');
+
+    // Test J: Location permission unavailable
+    const rNoLoc = await localServiceResearcher.researchLocalServices({
+      userRequest: 'Find nearby barber shops',
+      userLocation: { denied: true, source: 'denied' },
+      conversationId: 'conv-barber-j',
+    });
+    expect(rNoLoc.status).toBe('LOCATION_REQUIRED');
+    expect(rNoLoc.locationRequired).toBe(true);
+    expect(rNoLoc.providers).toHaveLength(0);
   });
 });
