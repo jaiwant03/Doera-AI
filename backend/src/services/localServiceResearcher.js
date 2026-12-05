@@ -39,6 +39,36 @@ function isExactBusinessNameMatch(candidateName, requestedName) {
   return candidate.includes(requested) || requested.includes(candidate);
 }
 
+function getOsmTagPairs(expressions = []) {
+  return expressions.flatMap((expression) => {
+    const match = String(expression).match(/^\[([a-z0-9_:-]+)=([a-z0-9_:-]+|\*)\]$/i);
+    return match ? [{ key: match[1], value: match[2] }] : [];
+  });
+}
+
+function matchesOsmTags(tags, expressions) {
+  return getOsmTagPairs(expressions).some(({ key, value }) => (
+    typeof tags?.[key] === 'string' && (value === '*' || tags[key] === value)
+  ));
+}
+
+function hasMatchingOsmCategory(candidate, params) {
+  if (params.rejectNamePattern?.test(candidate.businessName || '')) return false;
+  if (matchesOsmTags(candidate.sourceTags, params.rejectOsmTags)) return false;
+
+  const allowedTags = getOsmTagPairs(params.osmTags);
+  if (!allowedTags.length) return false;
+
+  const sourceTags = candidate.sourceTags;
+  if (sourceTags && typeof sourceTags === 'object') {
+    return matchesOsmTags(sourceTags, params.osmTags);
+  }
+
+  const osmClass = String(candidate.osmClass || '').toLowerCase();
+  const osmType = String(candidate.osmType || '').toLowerCase();
+  return allowedTags.some(({ key, value }) => key === osmClass && value === osmType);
+}
+
 export const LOCAL_CATEGORY_CATALOG = [
   {
     key: 'beauty_salon',
@@ -265,6 +295,18 @@ export const LOCAL_CATEGORY_CATALOG = [
     positiveNamePattern: /\b(monument|memorial|museum|fort|palace|temple|shrine|archaeological|heritage|viewpoint|observatory|waterfall|lake|beach|garden|botanical|zoo|gallery|art\s*gallery|nature\s*reserve|wildlife|national\s*park|attraction|landmark|historic|ruins|castle)\b/i,
     matchPattern: /\b(tourist\s*(?:attraction|place|spot|site|destination)s?|places?\s*(?:of\s*interest|to\s*visit)|attractions?|(?:heritage|historic)\s*sites?|sightseeing|landmarks?)\b/i,
     rejectPattern: /\b(hospital|clinic|pharmacy|laptop|computer|mobile|repair|petrol|fuel|barber|salon|supermarket|grocery|restaurant|cafe|fast\s*food|mall|office|administrative|police)\b/i,
+    rejectOsmTags: [
+      '[office=*]',
+      '[amenity=police]',
+      '[amenity=school]',
+      '[amenity=college]',
+      '[amenity=university]',
+      '[place=city]',
+      '[place=town]',
+      '[place=village]',
+      '[place=suburb]',
+    ],
+    rejectNamePattern: /\b(?:placement\s+cell|police(?:\s+(?:check\s*post|station))?|check\s*post|office|administrative|school|college|university|institute)\b/i,
   },
   {
     key: 'museums',
@@ -610,6 +652,7 @@ class LocalServiceResearcher {
         location: { lat, lng },
         osmClass: place.osmType ? 'OSM' : null,
         osmType: place.osmType,
+        sourceTags: place.tags || {},
         distanceKmNum,
         distanceKm: formatDistanceLabel(distanceKmNum),
         distance: distanceKmNum === null ? 'Distance unavailable' : `${formatDistanceLabel(distanceKmNum)} away`,
@@ -1416,9 +1459,12 @@ class LocalServiceResearcher {
       if (candidates.length >= targetCount + 5) break;
 
       try {
+        const categoryQuery = targetCity
+          ? `${term} in ${targetCity}`
+          : term;
         const url = viewboxStr
-          ? `${this.nominatimBase}/search?format=json&q=${encodeURIComponent(term)}&viewbox=${viewboxStr}&bounded=1&addressdetails=1&extratags=1&limit=15`
-          : `${this.nominatimBase}/search?format=json&q=${encodeURIComponent(term + ' in ' + targetLocation)}&addressdetails=1&extratags=1&limit=15`;
+          ? `${this.nominatimBase}/search?format=json&q=${encodeURIComponent(categoryQuery)}&viewbox=${viewboxStr}&bounded=1&addressdetails=1&extratags=1&limit=15`
+          : `${this.nominatimBase}/search?format=json&q=${encodeURIComponent(categoryQuery)}&addressdetails=1&extratags=1&limit=15`;
 
         const res = await axios.get(url, {
           headers: { 'User-Agent': this.userAgent, Accept: 'application/json' },
@@ -1626,21 +1672,13 @@ class LocalServiceResearcher {
   isProviderRelevantToCategory(candidate, params = {}) {
     if (!candidate) return false;
     const osmType = String(candidate.osmType || '').toLowerCase();
-    const osmClass = String(candidate.osmClass || '').toLowerCase();
-    const allowedOsm = Array.isArray(params.allowedOsmTypes) ? params.allowedOsmTypes : [];
     const rejectedOsm = Array.isArray(params.rejectOsmTypes) ? params.rejectOsmTypes : [];
 
     if (osmType && rejectedOsm.includes(osmType)) {
       return false;
     }
 
-    const osmTagMatch = Boolean(osmType && allowedOsm.includes(osmType));
-    if (osmTagMatch) return true;
-
-    // A source record with no matching OSM category value is never promoted to
-    // a confirmed match, even if its name or address contains category words.
-    if ((params.exactBusinessName || params.brandQuery) && candidate.isBrandMatch) return true;
-    return false;
+    return hasMatchingOsmCategory(candidate, params);
   }
 
   /**
@@ -1648,15 +1686,12 @@ class LocalServiceResearcher {
    * Sets categoryVerificationStatus: 'verified_match' | 'unverified_candidate' | 'rejected'
    */
   annotateVerificationLabels(candidate, params = {}) {
-    const osmType = String(candidate.osmType || '').toLowerCase();
-    const allowedOsm = Array.isArray(params.allowedOsmTypes) ? params.allowedOsmTypes : [];
-    const osmTagMatch = Boolean(osmType && allowedOsm.includes(osmType));
-    const exactNameMatch = Boolean(candidate.isBrandMatch && (params.exactBusinessName || params.brandQuery));
+    const osmTagMatch = hasMatchingOsmCategory(candidate, params);
     const hasCoords = Boolean(candidate.location && typeof candidate.location.lat === 'number' && typeof candidate.location.lng === 'number');
 
     // Determine three-state category verification status
     let categoryVerificationStatus;
-    if (osmTagMatch || exactNameMatch) {
+    if (osmTagMatch) {
       categoryVerificationStatus = 'verified_match';
     } else if (params.positiveNamePattern && params.positiveNamePattern.test(`${candidate.businessName || ''} ${candidate.description || ''}`)) {
       categoryVerificationStatus = 'unverified_candidate';
@@ -1671,13 +1706,11 @@ class LocalServiceResearcher {
       ...candidate,
       locationVerified: hasCoords || Boolean(candidate.address),
       locationVerificationLabel: hasCoords || candidate.address ? 'Location source available' : 'Location unconfirmed',
-      categoryVerified: osmTagMatch || exactNameMatch,
+      categoryVerified: osmTagMatch,
       categoryVerificationStatus,
       categoryVerificationLabel: osmTagMatch
         ? 'Category confirmed by source'
-        : exactNameMatch
-        ? 'Exact business name confirmed by source'
-        : 'Category unconfirmed by source tag (matched by name)',
+        : 'Category unverified by source tags',
       contactVerificationLabel: candidate.phone ? 'Contact verified by source' : 'Contact information unavailable',
       ratingVerificationLabel: candidate.rating ? 'Rating available from source' : 'Rating unavailable',
     };
@@ -1783,6 +1816,7 @@ class LocalServiceResearcher {
       location: { lat, lng },
       osmClass,
       osmType,
+      sourceTags: tags,
       osmId: String(el.id),
       openingHours: tags.opening_hours || null,
       cuisine: tags.cuisine || null,
@@ -1946,6 +1980,10 @@ class LocalServiceResearcher {
       location: { lat, lng },
       osmClass: place.class || null,
       osmType: place.type || null,
+      sourceTags: {
+        ...(place.extratags || {}),
+        ...(place.class && place.type ? { [place.class]: place.type } : {}),
+      },
       osmId: place.place_id ? String(place.place_id) : (place.osm_id ? String(place.osm_id) : null),
       openingHours,
       distanceKmNum,

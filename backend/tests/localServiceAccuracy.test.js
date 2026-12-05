@@ -10,10 +10,12 @@ describe('Local Service category and geography accuracy', () => {
     const params = getCategory('tourist_attractions');
     expect(localServiceResearcher.isProviderRelevantToCategory({
       businessName: 'Gandhi Park',
+      osmClass: 'tourism',
       osmType: 'attraction',
     }, params)).toBe(true);
     expect(localServiceResearcher.isProviderRelevantToCategory({
       businessName: 'Placement Cell',
+      osmClass: 'office',
       osmType: 'office',
     }, params)).toBe(false);
   });
@@ -26,6 +28,7 @@ describe('Local Service category and geography accuracy', () => {
     }, params)).toBe(false);
     expect(localServiceResearcher.isProviderRelevantToCategory({
       businessName: 'Tourist Place Police Check Post',
+      osmClass: 'amenity',
       osmType: 'police',
     }, params)).toBe(false);
   });
@@ -34,10 +37,12 @@ describe('Local Service category and geography accuracy', () => {
     const params = getCategory('hospitals');
     expect(localServiceResearcher.isProviderRelevantToCategory({
       businessName: 'City Hospital',
+      osmClass: 'amenity',
       osmType: 'hospital',
     }, params)).toBe(true);
     expect(localServiceResearcher.isProviderRelevantToCategory({
       businessName: 'City Medical Shop',
+      osmClass: 'amenity',
       osmType: 'pharmacy',
     }, params)).toBe(false);
   });
@@ -69,6 +74,7 @@ describe('Local Service category and geography accuracy', () => {
     const params = getCategory('tourist_attractions');
     const verified = localServiceResearcher.annotateVerificationLabels({
       businessName: 'Historic Fort',
+      osmClass: 'historic',
       osmType: 'fort',
       location: { lat: 11.01, lng: 76.95 },
     }, params);
@@ -76,9 +82,40 @@ describe('Local Service category and geography accuracy', () => {
 
     const unverified = localServiceResearcher.annotateVerificationLabels({
       businessName: 'Historic Building',
+      osmClass: 'amenity',
       osmType: 'office',
       location: { lat: 11.01, lng: 76.95 },
     }, params);
     expect(unverified.categoryVerificationStatus).not.toBe('verified_match');
+  });
+
+  test('requires a category key and value pair, not a matching value under another OSM class', () => {
+    const params = getCategory('tourist_attractions');
+    expect(localServiceResearcher.isProviderRelevantToCategory({
+      businessName: 'Shivanjali Art Institute',
+      osmClass: 'amenity',
+      osmType: 'gallery',
+    }, params)).toBe(false);
+    expect(localServiceResearcher.isProviderRelevantToCategory({
+      businessName: 'Art Gallery',
+      osmClass: 'tourism',
+      osmType: 'gallery',
+    }, params)).toBe(true);
+    expect(localServiceResearcher.isProviderRelevantToCategory({
+      businessName: 'Imported Art Gallery',
+      sourceTags: { tourism: 'gallery' },
+    }, params)).toBe(true);
+    expect(localServiceResearcher.isProviderRelevantToCategory({
+      businessName: 'Shivanjali Art Institute',
+      sourceTags: { tourism: 'gallery' },
+    }, params)).toBe(false);
+    expect(localServiceResearcher.isProviderRelevantToCategory({
+      businessName: 'Placement Cell',
+      sourceTags: { tourism: 'attraction', office: 'educational_institution' },
+    }, params)).toBe(false);
+    expect(localServiceResearcher.isProviderRelevantToCategory({
+      businessName: 'Coimbatore',
+      sourceTags: { tourism: 'attraction', place: 'city' },
+    }, params)).toBe(false);
   });
 });

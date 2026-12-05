@@ -15,14 +15,21 @@ const COIMBATORE_USER_LOC = {
 };
 
 function makeFakeProviders(prefix, names, baseLat = 11.0168, baseLng = 76.9558) {
+  const sourceCategories = {
+    park: { class: 'leisure', type: 'park' },
+    restaurant: { class: 'amenity', type: 'restaurant' },
+    hospital: { class: 'amenity', type: 'hospital' },
+    mall: { class: 'shop', type: 'mall' },
+    laptop: { class: 'shop', type: 'computer' },
+  };
+  const sourceCategory = sourceCategories[prefix] || { class: 'amenity', type: prefix };
   return names.map((name, idx) => ({
     place_id: `${prefix}-${idx}`,
     lat: String(baseLat + (idx + 1) * 0.005),
     lon: String(baseLng + (idx + 1) * 0.005),
     name,
     display_name: `${name}, RS Puram, Coimbatore, Tamil Nadu, 641002, India`,
-    class: 'amenity',
-    type: prefix,
+    ...sourceCategory,
   }));
 }
 
