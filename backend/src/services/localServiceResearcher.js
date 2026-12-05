@@ -3,7 +3,11 @@ import { logger } from '../utils/logger.js';
 import { config } from '../config/env.js';
 import locationService from './locationService.js';
 import { classifyLocalRequest } from './nlp/requestUnderstanding.js';
-import { validateCoordinates } from './nlp/geoUtils.js';
+import {
+  validateCoordinates,
+  haversineDistance as calculateHaversineDistance,
+  formatDistance,
+} from './nlp/geoUtils.js';
 import BusinessPlace from '../models/BusinessPlace.js';
 import LocationSearchCache from '../models/LocationSearchCache.js';
 
@@ -14,23 +18,7 @@ export const VERIFICATION_STATUSES = {
   NOT_AVAILABLE: 'NOT_AVAILABLE',
 };
 
-/**
- * Calculates genuine Haversine great-circle distance between two coordinates in kilometers.
- */
-function haversineDistance(lat1, lon1, lat2, lon2) {
-  if (lat1 === undefined || lon1 === undefined || lat2 === undefined || lon2 === undefined) return null;
-  const R = 6371; // Earth's mean radius in km
-  const dLat = ((lat2 - lat1) * Math.PI) / 180;
-  const dLon = ((lon2 - lon1) * Math.PI) / 180;
-  const a =
-    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-    Math.cos((lat1 * Math.PI) / 180) *
-      Math.cos((lat2 * Math.PI) / 180) *
-      Math.sin(dLon / 2) *
-      Math.sin(dLon / 2);
-  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-  return Math.round(R * c * 10) / 10; // Rounded to 1 decimal place (e.g. 2.4 km)
-}
+const formatDistanceLabel = (distanceKm) => formatDistance(distanceKm)?.label || null;
 
 function normalizeBusinessName(name = '') {
   return String(name)
@@ -397,7 +385,7 @@ class LocalServiceResearcher {
       if (!Array.isArray(coordinates) || coordinates.length !== 2) return [];
       const [lng, lat] = coordinates;
       if (!validateCoordinates(lat, lng).valid) return [];
-      const distanceKmNum = center.valid ? haversineDistance(center.lat, center.lng, lat, lng) : null;
+      const distanceKmNum = center.valid ? calculateHaversineDistance(center.lat, center.lng, lat, lng) : null;
       return [{
         businessName: place.name,
         category: params.categoryTitle,
@@ -407,8 +395,8 @@ class LocalServiceResearcher {
         osmClass: place.osmType ? 'OSM' : null,
         osmType: place.osmType,
         distanceKmNum,
-        distanceKm: distanceKmNum === null ? null : `${distanceKmNum} km`,
-        distance: distanceKmNum === null ? 'Distance unavailable' : `${distanceKmNum} km away`,
+        distanceKm: formatDistanceLabel(distanceKmNum),
+        distance: distanceKmNum === null ? 'Distance unavailable' : `${formatDistanceLabel(distanceKmNum)} away`,
         phone: place.phone || null,
         website: place.website || null,
         rating: null,
@@ -1526,8 +1514,8 @@ class LocalServiceResearcher {
     const lng = el.lon !== undefined ? parseFloat(el.lon) : parseFloat(el.center?.lon);
     if (isNaN(lat) || isNaN(lng)) return null;
 
-    const distanceKmNum = center ? haversineDistance(center.lat, center.lng, lat, lng) : null;
-    const distanceKm = distanceKmNum !== null ? `${distanceKmNum} km` : null;
+    const distanceKmNum = center ? calculateHaversineDistance(center.lat, center.lng, lat, lng) : null;
+    const distanceKm = formatDistanceLabel(distanceKmNum);
 
     const addrParts = [
       tags['addr:housename'],
@@ -1600,8 +1588,8 @@ class LocalServiceResearcher {
         let distanceKmNum = null;
         let distanceKm = null;
         if (center && typeof center.lat === 'number' && typeof center.lng === 'number' && lat && lng) {
-          distanceKmNum = haversineDistance(center.lat, center.lng, lat, lng);
-          distanceKm = distanceKmNum !== null ? `${distanceKmNum} km` : null;
+          distanceKmNum = calculateHaversineDistance(center.lat, center.lng, lat, lng);
+          distanceKm = formatDistanceLabel(distanceKmNum);
         }
 
         results.push({
@@ -1674,11 +1662,11 @@ class LocalServiceResearcher {
     let distanceKmNum = null;
     let distanceKm = null;
     if (center && typeof center.lat === 'number' && typeof center.lng === 'number') {
-      distanceKmNum = haversineDistance(center.lat, center.lng, lat, lng);
+      distanceKmNum = calculateHaversineDistance(center.lat, center.lng, lat, lng);
       if (maxDistanceKm !== null && distanceKmNum !== null && distanceKmNum > maxDistanceKm) {
         return null;
       }
-      distanceKm = distanceKmNum !== null ? `${distanceKmNum} km` : null;
+      distanceKm = formatDistanceLabel(distanceKmNum);
     }
 
     const addressParts = [
@@ -1761,8 +1749,8 @@ class LocalServiceResearcher {
     let distanceKmNum = null;
     let distanceKm = null;
     if (center && typeof center.lat === 'number' && typeof center.lng === 'number' && !isNaN(lat) && !isNaN(lng)) {
-      distanceKmNum = haversineDistance(center.lat, center.lng, lat, lng);
-      distanceKm = distanceKmNum !== null ? `${distanceKmNum} km` : null;
+      distanceKmNum = calculateHaversineDistance(center.lat, center.lng, lat, lng);
+      distanceKm = formatDistanceLabel(distanceKmNum);
     }
 
     const phone = place.extratags?.phone || place.extratags?.['contact:phone'] || null;
