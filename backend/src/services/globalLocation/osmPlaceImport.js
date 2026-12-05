@@ -13,6 +13,7 @@ const CATEGORY_TAGS = [
   [['healthcare', 'clinic'], 'hospitals'],
   [['healthcare', 'doctor'], 'hospitals'],
   [['healthcare', 'health_centre'], 'hospitals'],
+  [['healthcare', 'health_post'], 'hospitals'],
   [['amenity', 'restaurant'], 'restaurants'],
   [['amenity', 'cafe'], 'restaurants'],
   [['amenity', 'fast_food'], 'restaurants'],
@@ -93,6 +94,56 @@ function coordinatesFromGeoJson(geometry) {
       points.reduce((sum, point) => sum + Number(point[1]), 0) / points.length,
     ];
   };
+  const isInsideRing = (point, ring) => {
+    let inside = false;
+    for (let index = 0, previous = ring.length - 1; index < ring.length; previous = index, index += 1) {
+      const [x1, y1] = ring[index];
+      const [x2, y2] = ring[previous];
+      if ((y1 > point[1]) !== (y2 > point[1]) &&
+          point[0] < ((x2 - x1) * (point[1] - y1)) / (y2 - y1) + x1) {
+        inside = !inside;
+      }
+    }
+    return inside;
+  };
+  const isInsidePolygon = (point, polygon) =>
+    Boolean(polygon[0] && isInsideRing(point, polygon[0])) &&
+    !(polygon.slice(1).some((ring) => isInsideRing(point, ring)));
+  const pointOnSurface = (polygon, centroid) => {
+    if (centroid && isInsidePolygon(centroid.coordinates, polygon)) return centroid.coordinates;
+    const outer = polygon[0];
+    if (!outer?.length) return null;
+    let minLongitude = Infinity;
+    let maxLongitude = -Infinity;
+    let minLatitude = Infinity;
+    let maxLatitude = -Infinity;
+    for (const [longitude, latitude] of outer) {
+      minLongitude = Math.min(minLongitude, longitude);
+      maxLongitude = Math.max(maxLongitude, longitude);
+      minLatitude = Math.min(minLatitude, latitude);
+      maxLatitude = Math.max(maxLatitude, latitude);
+    }
+
+    for (let step = 0; step <= 64; step += 1) {
+      const latitude = minLatitude + ((maxLatitude - minLatitude) * step / 64);
+      const intersections = [];
+      for (const ring of polygon) {
+        for (let index = 0; index < ring.length - 1; index += 1) {
+          const [x1, y1] = ring[index];
+          const [x2, y2] = ring[index + 1];
+          if ((y1 > latitude) !== (y2 > latitude)) {
+            intersections.push(x1 + ((latitude - y1) * (x2 - x1)) / (y2 - y1));
+          }
+        }
+      }
+      intersections.sort((left, right) => left - right);
+      for (let index = 0; index < intersections.length - 1; index += 1) {
+        const point = [(intersections[index] + intersections[index + 1]) / 2, latitude];
+        if (isInsidePolygon(point, polygon)) return point;
+      }
+    }
+    return isInsidePolygon(outer[0], polygon) ? outer[0] : null;
+  };
 
   let coordinates = null;
   if (geometry.type === 'LineString' || geometry.type === 'MultiLineString') {
@@ -100,16 +151,14 @@ function coordinatesFromGeoJson(geometry) {
     coordinates = pointAverage(lines.flat().filter((point) => Array.isArray(point) && point.length >= 2));
   } else {
     const polygons = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates;
-    let weightedLongitude = 0;
-    let weightedLatitude = 0;
-    let totalArea = 0;
-    const allPoints = [];
-
+    let largestPolygon = null;
     for (const polygon of polygons || []) {
+      let weightedLongitude = 0;
+      let weightedLatitude = 0;
+      let totalArea = 0;
       for (let index = 0; index < (polygon || []).length; index += 1) {
         const ring = polygon[index];
         if (!Array.isArray(ring)) continue;
-        allPoints.push(...ring);
         const centroid = ringCentroid(ring);
         if (!centroid) continue;
         const area = centroid.area * (index === 0 ? 1 : -1);
@@ -117,11 +166,19 @@ function coordinatesFromGeoJson(geometry) {
         weightedLatitude += centroid.coordinates[1] * area;
         totalArea += area;
       }
+      if (totalArea <= 0) continue;
+      const centroid = {
+        area: totalArea,
+        coordinates: [weightedLongitude / totalArea, weightedLatitude / totalArea],
+      };
+      if (!largestPolygon || totalArea > largestPolygon.area) {
+        largestPolygon = {
+          area: totalArea,
+          coordinates: pointOnSurface(polygon, centroid),
+        };
+      }
     }
-
-    coordinates = Math.abs(totalArea) > Number.EPSILON
-      ? [weightedLongitude / totalArea, weightedLatitude / totalArea]
-      : pointAverage(allPoints);
+    coordinates = largestPolygon?.coordinates || null;
   }
   if (!coordinates) return null;
   return {

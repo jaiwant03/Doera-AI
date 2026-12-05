@@ -2,10 +2,12 @@ import mongoose from 'mongoose';
 
 const GlobalDatasetImportSchema = new mongoose.Schema(
   {
+    jobKey: { type: String, required: true, unique: true },
     extractId: { type: String, required: true, index: true },
     source: { type: String, required: true, default: 'Geofabrik' },
     sourceUrl: { type: String, required: true },
     datasetVersion: { type: String, required: true },
+    fileSha256: { type: String, required: true },
     fileSizeBytes: { type: Number, required: true, min: 0 },
     status: {
       type: String,

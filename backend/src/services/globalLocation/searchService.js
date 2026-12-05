@@ -55,6 +55,29 @@ function mapPlace(place, distanceMeters = null) {
   };
 }
 
+function deduplicationStages(includeDistance) {
+  const stages = [{
+    $group: {
+      _id: {
+        category: '$categoryKey',
+        name: '$normalizedName',
+        longitude: { $round: [{ $arrayElemAt: ['$location.coordinates', 0] }, 5] },
+        latitude: { $round: [{ $arrayElemAt: ['$location.coordinates', 1] }, 5] },
+      },
+      place: { $first: '$$ROOT' },
+      ...(includeDistance ? { distanceMeters: { $min: '$distanceMeters' } } : {}),
+    },
+  }];
+  stages.push({
+    $replaceRoot: {
+      newRoot: includeDistance
+        ? { $mergeObjects: ['$place', { distanceMeters: '$distanceMeters' }] }
+        : '$place',
+    },
+  });
+  return stages;
+}
+
 function haversineDistanceMeters(start, end) {
   const toRadians = (degrees) => degrees * Math.PI / 180;
   const [startLongitude, startLatitude] = start;
@@ -125,6 +148,9 @@ export async function searchGlobalPlaces(query, {
   if (!Number.isInteger(page) || page < 1) {
     throw new RangeError('Page must be a positive integer.');
   }
+  if (pageSize !== undefined && (!Number.isInteger(pageSize) || pageSize < 1 || pageSize > MAX_PAGE_SIZE)) {
+    throw new RangeError(`Page size must be an integer from 1 to ${MAX_PAGE_SIZE}.`);
+  }
 
   const requestedSize = parsed.count || pageSize || DEFAULT_PAGE_SIZE;
   const limit = Math.min(Math.max(1, Number(requestedSize) || DEFAULT_PAGE_SIZE), MAX_PAGE_SIZE);
@@ -175,7 +201,6 @@ export async function searchGlobalPlaces(query, {
       };
     }
 
-    filter.location = { $geoWithin: { $geometry: region.geometry } };
     coverageStatus = coverage?.importStatus === 'IMPORTED'
       ? 'EXTRACT_IMPORTED'
       : 'BOUNDARY_IMPORTED_PLACE_COVERAGE_UNKNOWN';
@@ -197,8 +222,8 @@ export async function searchGlobalPlaces(query, {
       };
     }
 
-    if (parsed.radius) {
-      const aggregation = await PlaceModel.aggregate([
+    const pipeline = parsed.radius
+      ? [
         {
           $geoNear: {
             near: { type: 'Point', coordinates: centerCoordinates },
@@ -210,36 +235,41 @@ export async function searchGlobalPlaces(query, {
           },
         },
         { $match: { location: { $geoWithin: { $geometry: region.geometry } } } },
-        { $sort: { distanceMeters: 1, _id: 1 } },
-        { $skip: skip },
-        { $limit: limit + 1 },
-      ]);
-      places = aggregation;
-    } else {
-      places = await PlaceModel.find(filter)
-        .sort({ _id: 1 })
-        .skip(skip)
-        .limit(limit + 1)
-        .lean();
-    }
+      ]
+      : [{ $match: { ...filter, location: { $geoWithin: { $geometry: region.geometry } } } }];
+    pipeline.push(
+      ...deduplicationStages(Boolean(parsed.radius)),
+      { $sort: parsed.radius ? { distanceMeters: 1, _id: 1 } : { _id: 1 } },
+      { $skip: skip },
+      { $limit: limit + 1 }
+    );
+    const aggregation = PlaceModel.aggregate(pipeline);
+    aggregation.allowDiskUse?.(true);
+    places = await aggregation;
   } else if (parsed.location.mode === 'NEAR_ME') {
     if (!isValidCoordinates(coordinates)) {
       throw new TypeError('Valid browser-provided coordinates are required for near-me searches.');
     }
     centerCoordinates = [coordinates.longitude, coordinates.latitude];
     const radius = parsed.radius?.metres || DEFAULT_NEARBY_RADIUS_METRES;
-    places = await PlaceModel.find({
-      categoryKey: parsed.category.key,
-      location: {
-        $nearSphere: {
-          $geometry: { type: 'Point', coordinates: centerCoordinates },
-          $maxDistance: radius,
+    const aggregation = PlaceModel.aggregate([
+      {
+        $geoNear: {
+          near: { type: 'Point', coordinates: centerCoordinates },
+          key: 'location',
+          distanceField: 'distanceMeters',
+          maxDistance: radius,
+          spherical: true,
+          query: { categoryKey: parsed.category.key },
         },
       },
-    })
-      .skip(skip)
-      .limit(limit + 1)
-      .lean();
+      ...deduplicationStages(true),
+      { $sort: { distanceMeters: 1, _id: 1 } },
+      { $skip: skip },
+      { $limit: limit + 1 },
+    ]);
+    aggregation.allowDiskUse?.(true);
+    places = await aggregation;
   }
 
   const hasMore = places.length > limit;

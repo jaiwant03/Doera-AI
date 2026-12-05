@@ -68,7 +68,12 @@ function decodeDenseNodes(dense, stringTable, settings) {
       tags[key] = value;
       tagIndex += 2;
     }
-    if (keyValues.length > 0) tagIndex += 1;
+    if (keyValues.length > 0) {
+      if (keyValues[tagIndex] !== 0) {
+        throw new Error('Malformed OSM PBF dense-node tag list is missing a node separator.');
+      }
+      tagIndex += 1;
+    }
 
     if (dense.denseinfo?.timestamp) timestamp += dense.denseinfo.timestamp[index] || 0;
     const parsedTimestamp = dense.denseinfo?.timestamp
@@ -78,13 +83,16 @@ function decodeDenseNodes(dense, stringTable, settings) {
     elements.push({
       type: 'node',
       id: String(id),
-      lon: settings.lon_offset + (longitude / settings.granularity),
-      lat: settings.lat_offset + (latitude / settings.granularity),
+      lon: settings.lon_offset + ((longitude * settings.granularity) / 1e9),
+      lat: settings.lat_offset + ((latitude * settings.granularity) / 1e9),
       tags,
       timestamp: parsedTimestamp,
     });
   }
 
+  if (tagIndex !== keyValues.length) {
+    throw new Error('Malformed OSM PBF dense-node tag list has trailing entries.');
+  }
   return elements;
 }
 
@@ -95,16 +103,19 @@ export function decodeOsmPbfBlock(block) {
 
   const stringTable = decodeStringTable(block.stringtable);
   const settings = {
-    granularity: block.granularity || 100,
-    dateGranularity: block.date_granularity || 1000,
-    lat_offset: block.lat_offset || 0,
-    lon_offset: block.lon_offset || 0,
+    granularity: block.granularity ?? 100,
+    dateGranularity: block.date_granularity ?? 1000,
+    lat_offset: block.lat_offset ?? 0,
+    lon_offset: block.lon_offset ?? 0,
   };
   if (!Number.isFinite(settings.granularity) || settings.granularity <= 0) {
     throw new Error('OSM PBF block has an invalid coordinate granularity.');
   }
   if (!Number.isFinite(settings.dateGranularity) || settings.dateGranularity <= 0) {
     throw new Error('OSM PBF block has an invalid timestamp granularity.');
+  }
+  if (!Number.isFinite(settings.lat_offset) || !Number.isFinite(settings.lon_offset)) {
+    throw new Error('OSM PBF block has an invalid coordinate offset.');
   }
 
   const elements = [];
@@ -113,8 +124,8 @@ export function decodeOsmPbfBlock(block) {
       elements.push({
         type: 'node',
         id: String(node.id),
-        lon: settings.lon_offset + (node.lon / settings.granularity),
-        lat: settings.lat_offset + (node.lat / settings.granularity),
+        lon: settings.lon_offset + ((node.lon * settings.granularity) / 1e9),
+        lat: settings.lat_offset + ((node.lat * settings.granularity) / 1e9),
         tags: decodeTags(node.keys, node.vals, stringTable),
         timestamp: decodeTimestamp(node.info, settings.dateGranularity),
       });

@@ -35,10 +35,11 @@ function extractRadius(text) {
 
 function extractExplicitLocation(text) {
   const match = String(text).match(
-    /\b(?:in|within|at|around|near)\s+(?!me\b|here\b|my\s+(?:current\s+)?location\b)(.+?)(?=\s+within\s+\d+(?:\.\d+)?\s*(?:km|kilometers?|kilometres?|m|meters?|metres?)\b|[?.!,;]|$)/i
+    /\b(?:in|within|at|around|near)\s+(?!me\b|here\b|my\s+(?:current\s+)?location\b|\d+(?:\.\d+)?\s*(?:km|kilometers?|kilometres?|m|meters?|metres?)\b)(.+?)(?=\s+within\s+\d+(?:\.\d+)?\s*(?:km|kilometers?|kilometres?|m|meters?|metres?)\b|[?.!,;]|$)/i
   );
   if (!match) return null;
   return match[1]
+    .replace(/\b(?:near|around)\s+(?:me|here)\b/gi, ' ')
     .replace(/\b(?:please|find|search|show|me|some|the|nearby|closest|nearest)\b/gi, ' ')
     .replace(/\s+/g, ' ')
     .trim();
@@ -51,7 +52,7 @@ export function parseGlobalLocationRequest(text) {
 
   const category = extractGlobalCategory(text);
   const explicitLocation = extractExplicitLocation(text);
-  const nearMe = /\b(?:near|around)\s+(?:me|here)\b|\bclose\s+to\s+me\b|\bmy\s+(?:current\s+)?location\b/i.test(text);
+  const nearMe = /\b(?:near|around)\s+(?:me|here)\b|\bnearby\b|\bclosest?\s+to\s+me\b|\bmy\s+(?:current\s+)?location\b/i.test(text);
   const location = explicitLocation
     ? { mode: 'EXPLICIT', query: explicitLocation }
     : nearMe

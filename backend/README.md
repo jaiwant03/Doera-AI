@@ -104,3 +104,36 @@ npm run import:osm -- C:\data\overpass.json
 ```
 
 Run this from the backend directory with `MONGODB_URI` configured. The importer does not fetch extracts; it validates coordinates and maps recognized OSM tags to supported categories before upserting records. Geographic coordinates are stored in GeoJSON order `[longitude, latitude]`. OpenStreetMap data is licensed under ODbL; preserve source attribution and links when redistributing it. Imported listings can be stale and are not independently confirmed as currently operating.
+
+## Global location foundation
+
+The separate global catalog uses `geographic_regions`, `global_places`, `global_dataset_coverage`, and `global_dataset_imports`. It does not read or write the `BusinessPlace` catalog used by Local Service Research.
+
+1. Synchronize extract metadata from the official Geofabrik index (this does not download PBF files):
+
+   ```bash
+   npm run sync:global-coverage
+   ```
+
+2. Obtain an extract manually from its verified Geofabrik URL, then import that local file by its index extract ID:
+
+   ```bash
+   npm run import:global-osm -- <extract-id> C:\data\region.osm.pbf [dataset-version]
+   ```
+
+   The importer streams the PBF in bounded blocks, records resumable import checkpoints, stages only categorized ways and relevant relation/node geometry, and never downloads datasets automatically. Use a separate worker/host with sufficient MongoDB Atlas storage for large extracts; do not run large imports inside Vercel functions. Geometry too large or incomplete to assemble is rejected rather than presented as a valid boundary.
+
+3. Search imported data:
+
+   ```http
+   POST /api/global-location/search
+   Content-Type: application/json
+
+   {"query":"Find hospitals in Japan"}
+   ```
+
+   Explicit locations use imported administrative boundaries and take priority over coordinates in the request. Near-me searches require coordinates sent by a client only after browser geolocation permission; the default radius is 5 km. The endpoint returns recognized-but-not-imported coverage separately from place results, includes actual `[longitude, latitude]` coordinates and OpenStreetMap attribution, and marks imported records as not independently verified. “Popular” ranking is unavailable without a reliable popularity source.
+
+The frontend exposes `searchGlobalLocations` and a `GlobalLocationMap` adapter for this response. They are intentionally not wired into the existing chat/Local Service Research flow in this foundation phase.
+
+Geofabrik's index identifies available extracts, not complete place coverage. A region can be recognized before its boundary or places have been imported. OpenStreetMap data is licensed under ODbL; preserve attribution and source links and review ODbL obligations before redistributing derived databases.

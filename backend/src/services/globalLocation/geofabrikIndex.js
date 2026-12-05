@@ -21,7 +21,14 @@ function getCodeArray(value) {
 
 function validatePbfUrl(rawUrl) {
   const url = new URL(rawUrl);
-  if (url.protocol !== 'https:' || url.hostname !== GEOFABRIK_HOST || !url.pathname.endsWith('.osm.pbf')) {
+  if (
+    url.protocol !== 'https:' ||
+    url.hostname !== GEOFABRIK_HOST ||
+    (url.port && url.port !== '443') ||
+    url.username ||
+    url.password ||
+    !url.pathname.endsWith('.osm.pbf')
+  ) {
     throw new Error(`The Geofabrik index contains an unexpected PBF URL: ${rawUrl}`);
   }
   return url.toString();
@@ -72,75 +79,136 @@ function buildCoverageOperation(feature, seenAt) {
 }
 
 function buildRegionOperations(features) {
-  const operations = [];
+  const regionOperations = new Map();
+  const addRegion = ({ regionId, fields, extractId, priority = 0 }) => {
+    const existing = regionOperations.get(regionId);
+    if (!existing) {
+      regionOperations.set(regionId, {
+        priority,
+        fields,
+        extractIds: new Set(extractId ? [extractId] : []),
+      });
+      return;
+    }
+    if (priority >= existing.priority) {
+      existing.priority = priority;
+      existing.fields = fields;
+    }
+    if (extractId) existing.extractIds.add(extractId);
+  };
 
   for (const feature of features) {
     const properties = feature.properties || {};
+    const extractId = properties.id;
     const parentRegionId = properties.parent ? `geofabrik:${properties.parent}` : null;
     const countryCodes = getCodeArray(properties['iso3166-1:alpha2']);
+    const subdivisionCodes = getCodeArray(properties['iso3166-2']);
 
     if (!properties.parent) {
-      const regionId = `geofabrik:${properties.id}`;
+      const regionId = `geofabrik:${extractId}`;
       const normalizedName = normalizeLocationName(properties.name);
-      operations.push({
-        updateOne: {
-          filter: { regionId },
-          update: {
-            $set: {
-              name: properties.name,
-              normalizedName,
-              aliases: [normalizedName],
-              regionType: regionTypeForRoot(properties.name),
-              parentRegionId: null,
-              countryCode: null,
-              source: 'Geofabrik',
-            },
-            $setOnInsert: {
-              geometry: null,
-              representativePoint: null,
-              coverageExtractIds: [],
-              boundaryStatus: 'NOT_IMPORTED',
-            },
-          },
-          upsert: true,
+      addRegion({
+        regionId,
+        fields: {
+          name: properties.name,
+          normalizedName,
+          aliases: [normalizedName],
+          regionType: regionTypeForRoot(properties.name),
+          parentRegionId: null,
+          countryCode: null,
+          source: 'Geofabrik',
         },
+        extractId: null,
       });
     }
 
     for (const code of countryCodes) {
-      const countryName = countryCodes.length === 1 ? properties.name : displayCountryName(code);
+      const countryName = displayCountryName(code) || (countryCodes.length === 1 ? properties.name : null);
       if (!countryName) continue;
 
       const regionId = `iso3166-1:${code}`;
       const normalizedName = normalizeLocationName(countryName);
-      operations.push({
-        updateOne: {
-          filter: { regionId },
-          update: {
-            $set: {
-              name: countryName,
-              normalizedName,
-              aliases: [...new Set([normalizedName, code.toLowerCase()])],
-              regionType: 'country',
-              parentRegionId,
-              countryCode: code,
-              source: 'Geofabrik',
-            },
-            $addToSet: { coverageExtractIds: properties.id },
-            $setOnInsert: {
-              geometry: null,
-              representativePoint: null,
-              coverageExtractIds: [],
-              boundaryStatus: 'NOT_IMPORTED',
-            },
-          },
-          upsert: true,
+      const countryAliases = [
+        normalizedName,
+        code.toLowerCase(),
+        ...(countryCodes.length === 1 && subdivisionCodes.length === 0
+          ? [normalizeLocationName(properties.name)]
+          : []),
+      ];
+      addRegion({
+        regionId,
+        fields: {
+          name: countryName,
+          normalizedName,
+          aliases: [...new Set(countryAliases)],
+          regionType: 'country',
+          parentRegionId,
+          countryCode: code,
+          source: 'Geofabrik',
         },
+        extractId,
+        priority: countryCodes.length === 1 && subdivisionCodes.length === 0 ? 2 : 1,
+      });
+    }
+
+    for (const code of subdivisionCodes) {
+      const countryCode = code.slice(0, 2);
+      const name = subdivisionCodes.length === 1 ? properties.name : code;
+      if (!name || !countryCodes.includes(countryCode)) continue;
+      const normalizedName = normalizeLocationName(name);
+      addRegion({
+        regionId: `iso3166-2:${code}`,
+        fields: {
+          name,
+          normalizedName,
+          aliases: [...new Set([normalizedName, code.toLowerCase()])],
+          regionType: 'province',
+          parentRegionId: `iso3166-1:${countryCode}`,
+          countryCode,
+          subdivisionCode: code,
+          source: 'Geofabrik',
+        },
+        extractId,
+        priority: subdivisionCodes.length === 1 && countryCodes.length === 1 ? 2 : 1,
+      });
+    }
+
+    if (properties.parent && countryCodes.length !== 1) {
+      const regionId = `geofabrik:${extractId}`;
+      const normalizedName = normalizeLocationName(properties.name);
+      addRegion({
+        regionId,
+        fields: {
+          name: properties.name,
+          normalizedName,
+          aliases: [normalizedName],
+          regionType: 'macro_region',
+          parentRegionId,
+          countryCode: null,
+          source: 'Geofabrik',
+        },
+        extractId,
       });
     }
   }
 
-  return operations;
+  return [...regionOperations].map(([regionId, region]) => ({
+    updateOne: {
+      filter: { regionId },
+      update: {
+        $set: region.fields,
+        ...(region.extractIds.size
+          ? { $addToSet: { coverageExtractIds: { $each: [...region.extractIds] } } }
+          : {}),
+        $setOnInsert: {
+          geometry: null,
+          representativePoint: null,
+          boundaryStatus: 'NOT_IMPORTED',
+        },
+      },
+      upsert: true,
+    },
+  }));
 }
 
 export async function syncGeofabrikIndex({
