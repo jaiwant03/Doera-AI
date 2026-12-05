@@ -35,12 +35,16 @@ class LocationAgent {
 
         if (originGeocode && destGeocode) {
           const routeRes = await locationService.calculateRoute({
-            originLat: originGeocode.lat,
-            originLng: originGeocode.lng,
-            originName: originGeocode.name || originQuery,
-            destLat: destGeocode.lat,
-            destLng: destGeocode.lng,
-            destName: destGeocode.name || destQuery,
+            origin: {
+              lat: originGeocode.lat,
+              lng: originGeocode.lng,
+              name: originGeocode.name || originQuery,
+            },
+            destination: {
+              lat: destGeocode.lat,
+              lng: destGeocode.lng,
+              name: destGeocode.name || destQuery,
+            },
           });
 
           if (routeRes) {

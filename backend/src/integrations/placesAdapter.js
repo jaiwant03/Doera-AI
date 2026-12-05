@@ -3,7 +3,7 @@ import { logger } from '../utils/logger.js';
 
 class PlacesAdapter {
   /**
-   * Search for real businesses and service providers using genuine data sources.
+   * Search for source-listed businesses and service providers using public data sources.
    * Priority:
    * 1. OpenStreetMap Nominatim with address details and extratags
    * 2. Live Web Directory Search (DuckDuckGo HTML) for specialty entities (doctors, clinics, tradesmen)
@@ -15,8 +15,12 @@ class PlacesAdapter {
    * - If contact info or price is unavailable, explicitly set to null.
    * - Record source URL and retrieval timestamp for every entry.
    */
-  async searchServices({ query, location = 'Chennai', radiusMeters = 5000, category = '' }) {
-    logger.info(`[Discovery Integration] Searching verified real-world providers for: "${query}" in "${location}"`);
+  async searchServices({ query, location, category = '' }) {
+    if (!location || !String(location).trim()) {
+      logger.warn(`[Places Adapter] Skipping discovery without a resolved location for "${query}".`);
+      return [];
+    }
+    logger.info(`[Discovery Integration] Searching public directory listings for: "${query}" in "${location}"`);
 
     // 1. OpenStreetMap Nominatim (structured geospatial directory)
     const osmResults = await this.searchOpenStreetMap(query, location);

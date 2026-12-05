@@ -320,6 +320,7 @@ class LocalServiceResearcher {
       count: params?.targetCount ?? null,
       locationSource: params?.locationSource || 'unknown',
       locationPrecision: params?.locationPrecision || 'unknown',
+      locationAccuracyMeters: params?.locationAccuracyMeters ?? null,
       serviceRequirement: params?.serviceRequirement || null,
     });
   }

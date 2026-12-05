@@ -11,7 +11,7 @@ Production-grade Node.js, Express, LangGraph, and MongoDB execution engine power
 Coordinated using `@langchain/langgraph` state graphs with human-in-the-loop checkpoints:
 
 1. **Orchestrator Agent** (`orchestratorAgent.js`): Understands user requests, categorizes tasks (`LOCAL_SERVICE`, `REPAIR`, `DONATION`, `COMPLAINT`, `EDUCATION`), determines required toolsets, and establishes execution plans.
-2. **Discovery Agent** (`discoveryAgent.js`): Discovers legitimate service providers, addresses, ratings, and phone numbers via Google Places API and OpenStreetMap Nominatim/Overpass live API fallback.
+2. **Discovery Agent** (`discoveryAgent.js`): Finds source-listed providers using the MongoDB geospatial catalog and public OpenStreetMap data. No paid Google Places API or demo-provider fallback is used for location results.
 3. **Communication Agent** (`communicationAgent.js`): Formulates professional outreach, prepares drafts, checks human approval gates, and dispatches via Gmail OAuth2 or WhatsApp Business Cloud API.
 4. **Quotation Agent** (`quotationAgent.js`): Normalizes pricing, compares provider rate cards, and computes inspection and hourly fees without fabricating values.
 5. **Scheduling Agent** (`schedulingAgent.js`): Intersects calendar free/busy slots with provider availability, locks appointment windows, and generates booking reference IDs.
@@ -22,7 +22,7 @@ Coordinated using `@langchain/langgraph` state graphs with human-in-the-loop che
 
 ## 2. Real-World Integrations
 
-- **Local Business Discovery**: Dual engine (Google Places + OpenStreetMap Overpass).
+- **Local Business Discovery**: MongoDB 2dsphere catalog with OpenStreetMap Nominatim/Overpass fallback.
 - **Email**: Gmail API OAuth 2.0 with AES-256-GCM token encryption and Nodemailer transport.
 - **WhatsApp**: Official Meta WhatsApp Business Cloud API v21.0.
 - **Calendar**: Google Calendar API OAuth 2.0 with free/busy conflict checking.
@@ -94,3 +94,13 @@ Run the complete test suite:
 ```bash
 npm test
 ```
+
+## OpenStreetMap business catalog
+
+The optional `BusinessPlace` catalog stores source IDs, import timestamps, and GeoJSON points with a `2dsphere` index. To load named places from a local Overpass JSON extract:
+
+```bash
+npm run import:osm -- C:\data\overpass.json
+```
+
+Run this from the backend directory with `MONGODB_URI` configured. The importer does not fetch extracts; it validates coordinates and maps recognized OSM tags to supported categories before upserting records. Geographic coordinates are stored in GeoJSON order `[longitude, latitude]`. OpenStreetMap data is licensed under ODbL; preserve source attribution and links when redistributing it. Imported listings can be stale and are not independently confirmed as currently operating.

@@ -18,7 +18,7 @@ class DiscoveryAgent {
     const query = this.extractSearchQuery(taskContext.userRequest);
     const location = this.extractLocation(taskContext.userRequest);
 
-    // Call real Places / OpenStreetMap / Web Directory adapter
+    // Query only a resolved location; the fallback research flow requests one when absent.
     let discovered = await placesAdapter.searchServices({
       query,
       location,
@@ -26,7 +26,12 @@ class DiscoveryAgent {
     });
 
     if (!discovered || discovered.length === 0) {
-      const researchRes = await localServiceResearcher.researchLocalServices(taskContext).catch(() => null);
+      let researchRes = null;
+      try {
+        researchRes = await localServiceResearcher.researchLocalServices(taskContext);
+      } catch (error) {
+        logger.warn('[Discovery Agent] Local service research failed:', error.message);
+      }
       if (researchRes && Array.isArray(researchRes.providers) && researchRes.providers.length > 0) {
         discovered = researchRes.providers;
       }
@@ -35,7 +40,7 @@ class DiscoveryAgent {
     const completedAt = new Date();
 
     if (!discovered || discovered.length === 0) {
-      logger.warn(`[Discovery Agent] No verified service providers found for "${query}" in ${location}.`);
+      logger.warn(`[Discovery Agent] No source-listed service providers found for "${query}" in ${location || 'a resolved location'}.`);
       return {
         agentName: this.name,
         taskId: taskContext.taskId,
@@ -44,7 +49,9 @@ class DiscoveryAgent {
         output: {
           providersFound: 0,
           contacts: [],
-          message: `No public service providers could be verified for "${query}" in ${location}.`,
+          message: location
+            ? `No public directory listings were found for "${query}" in ${location}.`
+            : `Please provide an area or enable location access to search for "${query}".`,
         },
         evidence: [],
         sourceReferences: [],
@@ -140,7 +147,7 @@ class DiscoveryAgent {
         return loc;
       }
     }
-    return 'Chennai'; // Default locale
+    return '';
   }
 }
 

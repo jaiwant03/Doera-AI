@@ -48,3 +48,12 @@ Copy `.env.example` to `.env`:
 VITE_API_URL=http://localhost:5000
 VITE_WS_URL=ws://localhost:5000
 ```
+
+Optional map tile configuration:
+
+```env
+VITE_MAP_TILE_URL=https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png
+VITE_MAP_TILE_ATTRIBUTION=&copy; OpenStreetMap contributors
+```
+
+The default map uses OpenStreetMap tiles and displays contributor attribution. If you choose another tile provider, configure its URL and required attribution according to that provider's terms.

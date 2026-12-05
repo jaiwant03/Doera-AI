@@ -67,6 +67,44 @@ describe('Deterministic natural-language and geospatial utilities', () => {
       'Find five parks near me'
     );
     expect(key1).not.toBe(key2);
+    expect(localServiceResearcher.buildSearchCacheKey(base, 'Find five barbers around me'))
+      .toBe(localServiceResearcher.buildSearchCacheKey(base, 'Show five barbers nearby'));
+  });
+
+  test('map payload excludes invalid coordinates and exposes the actual search origin and radius', () => {
+    const mapData = localServiceResearcher.buildLocationMapData(
+      [
+        {
+          id: 'valid-place',
+          businessName: 'Nearby Cafe',
+          address: '1 Main Street',
+          location: { lat: 11.01, lng: 76.95 },
+          distanceKm: '500 m',
+          source: 'OpenStreetMap',
+        },
+        {
+          businessName: 'Invalid Place',
+          location: { lat: 91, lng: 76.95 },
+        },
+      ],
+      {
+        center: { lat: 11, lng: 76.95 },
+        targetLocationLabel: 'Approximate locality',
+        locationPrecision: 'approximate',
+        locationAccuracyMeters: null,
+        radiusKm: 2,
+        categoryTitle: 'Restaurants',
+      }
+    );
+
+    expect(mapData.places).toHaveLength(1);
+    expect(mapData.searchOrigin).toMatchObject({
+      lat: 11,
+      lng: 76.95,
+      label: 'Approximate locality',
+      precision: 'approximate',
+    });
+    expect(mapData.searchRadiusKm).toBe(2);
   });
 
   test('extracts exact business with alternatives', () => {

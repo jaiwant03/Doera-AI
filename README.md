@@ -60,7 +60,7 @@ flowchart TD
     Verification -.->|Failure Loop| Recovery
     
     subgraph ExternalIntegrations [Real Modular Adapters]
-        Places[Google Places & OpenStreetMap Overpass]
+        Places[OpenStreetMap catalog & public data]
         Gmail[Gmail OAuth2 & SMTP]
         WhatsApp[WhatsApp Business Cloud API]
         Calendar[Google Calendar API]
@@ -190,7 +190,7 @@ All unit, agent, authentication, and task lifecycle tests run against an in-memo
 | Agent | Responsibility | Real Integration Used |
 | :--- | :--- | :--- |
 | **1. Orchestrator** | Request comprehension, task categorization (`LOCAL_SERVICE`, `REPAIR`, `DONATION`, `COMPLAINT`, `EDUCATION`), toolset selection, multi-step planning. | LLM / Groq Llama-3.3-70B |
-| **2. Discovery** | Search real businesses, contact info, ratings, and operating hours. Never fabricates entries. | Google Places API & OpenStreetMap Nominatim/Overpass live API fallback |
+| **2. Discovery** | Search source-listed businesses and show location provenance; missing details remain unavailable. | MongoDB geospatial catalog & OpenStreetMap public data |
 | **3. Communication** | Personalized draft generation, checks human approval gate, dispatches verified outreach. | Gmail OAuth 2.0 (Google APIs) & WhatsApp Business Cloud API v21.0 |
 | **4. Quotation** | Extracts real price benchmarks, normalizes visitation fees and hourly rates. | Rate normalizer & structured comparisons |
 | **5. Scheduling** | Checks user availability against conflicts, reserves confirmed time slots, issues reference codes. | Google Calendar OAuth 2.0 Free/Busy API & Event Insert |
@@ -236,9 +236,11 @@ DOERA AI is designed for seamless cloud deployment on platforms like Render, Rai
   ```
 - **Intelligent Autonomous Fallback**: If no external LLM key is configured, DOERA AI automatically executes using its built-in rule planner — ensuring zero crashes during testing or deployment!
 
-### 3. Google Places API & OpenStreetMap
-- If `GOOGLE_PLACES_API_KEY` is provided, DOERA queries Google Places.
-- If unconfigured, the Discovery Agent automatically switches to the live public **OpenStreetMap Nominatim / Overpass API** — ensuring verified search functionality with real physical businesses out of the box!
+### 3. OpenStreetMap location data
+- Local-business search uses public OpenStreetMap sources and an optional MongoDB catalog; it does not call paid Google Places APIs or substitute demo businesses.
+- Imported catalog records retain OSM element IDs, source timestamps, and links. Source listings are not a guarantee that a business is currently operating.
+- OSM data is available under the Open Database License (ODbL). Keep attribution and source links when redistributing imported data.
+- See `backend/README.md` for importing a local Overpass JSON extract. Map tiles default to OpenStreetMap and include contributor attribution.
 
 ### 4. Gmail & Google Calendar OAuth 2.0
 1. Create a project in [Google Cloud Console](https://console.cloud.google.com).

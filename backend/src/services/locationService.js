@@ -39,32 +39,34 @@ class LocationService {
         const place = res.data[0];
         const address = place.address || {};
         const coordinates = validateCoordinates(parseFloat(place.lat), parseFloat(place.lon));
-        if (!coordinates.valid) return null;
-        const cityName =
-          address.city ||
-          address.town ||
-          address.village ||
-          address.suburb ||
-          address.county ||
-          address.state_district ||
-          clean;
+        if (coordinates.valid) {
+          const cityName =
+            address.city ||
+            address.town ||
+            address.village ||
+            address.suburb ||
+            address.county ||
+            address.state_district ||
+            clean;
 
-        const result = {
-          lat: coordinates.lat,
-          lng: coordinates.lng,
-          precision: ['house', 'building', 'address'].includes(place.addresstype || place.type) || Boolean(address.house_number)
-            ? 'precise'
-            : 'approximate',
-          name: place.name || clean,
-          displayName: place.display_name,
-          city: cityName,
-          state: address.state || null,
-          country: address.country || null,
-        };
+          const result = {
+            lat: coordinates.lat,
+            lng: coordinates.lng,
+            precision: ['house', 'building', 'address'].includes(place.addresstype || place.type) || Boolean(address.house_number)
+              ? 'precise'
+              : 'approximate',
+            name: place.name || clean,
+            displayName: place.display_name,
+            city: cityName,
+            state: address.state || null,
+            country: address.country || null,
+          };
 
-        // Cache valid geocode for 24 hours
-        await cacheService.set(cacheKey, result, 86400);
-        return result;
+          // Cache valid geocode for 24 hours
+          await cacheService.set(cacheKey, result, 86400);
+          return result;
+        }
+        logger.warn(`[Location Service] Nominatim returned invalid coordinates for "${query}".`);
       }
     } catch (err) {
       logger.warn(`[Location Service] Nominatim geocoding notice for "${query}":`, err.message);
@@ -195,19 +197,11 @@ class LocationService {
    */
   async calculateRoute({ origin, destination, mode = 'driving' }) {
     if (!origin || !destination) return null;
-    const originLat = origin.lat;
-    const originLng = origin.lng;
-    const destLat = destination.lat;
-    const destLng = destination.lng;
-
-    if (
-      originLat === undefined ||
-      originLng === undefined ||
-      destLat === undefined ||
-      destLng === undefined
-    ) {
-      return null;
-    }
+    const originCoordinates = validateCoordinates(origin.lat, origin.lng);
+    const destinationCoordinates = validateCoordinates(destination.lat, destination.lng);
+    if (!originCoordinates.valid || !destinationCoordinates.valid) return null;
+    const { lat: originLat, lng: originLng } = originCoordinates;
+    const { lat: destLat, lng: destLng } = destinationCoordinates;
 
     const safeMode = ['driving', 'walking', 'cycling'].includes(mode) ? mode : 'driving';
     const routeCacheKey = cacheService.buildLookupKey(
@@ -443,7 +437,7 @@ class LocationService {
         dataSource: p.dataSource || 'REAL SOURCE-BASED LOCATION',
         distanceKm: p.distanceKm || null,
         travelTime: p.travelTime || null,
-      })).filter(p => typeof p.lat === 'number' && typeof p.lng === 'number');
+      })).filter(p => validateCoordinates(p.lat, p.lng).valid);
 
       let center = null;
       if (places.length > 0) {
