@@ -5,7 +5,7 @@ import { searchLiveGlobalPlaces } from './liveSearchService.js';
 
 const NON_GLOBAL_SERVICE_CATEGORIES = new Set(['laptop_repair', 'mobile_repair']);
 const ACTION_OR_SERVICE_REQUEST =
-  /\b(book|reserve|appointment|compare|cheapest|price|quote|call|contact|hire|repair|fix|service provider)\b/i;
+  /\b(book|reserve|appointment|compare|cheapest|price|quote|call|contact|hire|repair|fix|service provider|plan|trip|itinerary|email|draft|send|invite|analy[sz]e|chart|spreadsheet|excel|report|visuali[sz]e)\b/i;
 const MORE_RESULTS_REQUEST =
   /^(?:please\s+)?(?:(?:show|find|give|list|see)\s+(?:me\s+)?(?:\d+\s+)?(?:the\s+)?(?:more|next|additional|other|another)(?:\s+(?:results|places|ones|options))?|(?:more|next|additional|other|another)(?:\s+(?:results|places|ones|options))?)\b[?.!]*$/i;
 
@@ -64,13 +64,23 @@ function formatDistance(distanceMeters) {
     : `${(distanceMeters / 1000).toFixed(1)} km`;
 }
 
+function escapeMarkdownText(value) {
+  return String(value ?? '')
+    .replace(/[\u0000-\u001f\u007f]/g, ' ')
+    .replace(/[\\`*_{}[\]()#+.!|~-]/g, '\\$&')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
 export function formatGlobalPoiResponse(result) {
   if (result.status === 'NEEDS_CLARIFICATION') {
     const suggestions = (result.suggestions || [])
-      .map((suggestion, index) => `${index + 1}. ${suggestion.displayName || suggestion.name}`)
+      .map((suggestion, index) =>
+        `${index + 1}. ${escapeMarkdownText(suggestion.displayName || suggestion.name)}`
+      )
       .join('\n');
     return [
-      `## Which location did you mean by "${result.query}"?`,
+      `## Which location did you mean by "${escapeMarkdownText(result.query)}"?`,
       suggestions,
       'Please specify a city, state, or country so I can search the intended area.',
     ].filter(Boolean).join('\n\n');
@@ -79,7 +89,7 @@ export function formatGlobalPoiResponse(result) {
     return '## Location needed\nAllow location access or name a city, town, or other search area.';
   }
   if (result.status === 'LOCATION_NOT_FOUND') {
-    return `## Location not found\nI could not resolve "${result.query}" to a geographic search area. Try adding its state or country.`;
+    return `## Location not found\nI could not resolve "${escapeMarkdownText(result.query)}" to a geographic search area. Try adding its state or country.`;
   }
   if (result.status === 'AREA_TOO_LARGE') {
     return `## Search area too large\n${result.message}`;
@@ -89,7 +99,7 @@ export function formatGlobalPoiResponse(result) {
   }
 
   const categoryLabel = result.parsed.category.label;
-  const locationName = result.location.name;
+  const locationName = escapeMarkdownText(result.location.name);
   const lines = [
     `## ${categoryLabel} near ${locationName}`,
     `Found **${result.resultCount}** result${result.resultCount === 1 ? '' : 's'}${result.resultCount < result.requestedCount ? ` (requested ${result.requestedCount})` : ''}.`,
@@ -101,14 +111,14 @@ export function formatGlobalPoiResponse(result) {
   ];
 
   result.results.forEach((place, index) => {
-    lines.push(`${index + 1}. **${place.name || `Unnamed ${categoryLabel.toLowerCase()} place`}**`);
+    lines.push(`${index + 1}. **${escapeMarkdownText(place.name || `Unnamed ${categoryLabel.toLowerCase()} place`)}**`);
     lines.push(`   - Category: ${place.categoryLabel} (matched from OSM source tags)`);
-    if (place.address) lines.push(`   - Address: ${place.address}`);
+    if (place.address) lines.push(`   - Address: ${escapeMarkdownText(place.address)}`);
     const distance = formatDistance(place.distanceMeters);
     if (distance) lines.push(`   - Straight-line distance from search origin: ${distance}`);
     lines.push(`   - Coordinates: ${place.coordinates.latitude}, ${place.coordinates.longitude}`);
     lines.push(`   - OSM object: ${place.osmType}/${place.osmId}`);
-    lines.push(`   - Source tags: \`${JSON.stringify(place.sourceTags)}\``);
+    lines.push(`   - Source tags: \`${JSON.stringify(place.sourceTags).replace(/`/g, '\\u0060')}\``);
     lines.push(`   - Source: [OpenStreetMap](${place.sourceUrl})`);
   });
 
@@ -159,7 +169,8 @@ export function createGlobalPoiChatHandler({
     attachments = [],
     userLocation = null,
   }) {
-    const intent = classifyGlobalPoiIntent(effectiveMessage, {
+    const requestText = String(message || effectiveMessage || '');
+    const intent = classifyGlobalPoiIntent(requestText, {
       attachments,
       previousContext: conversation?.globalPoiContext,
     });
@@ -207,7 +218,7 @@ export function createGlobalPoiChatHandler({
     await contextEngine.updateConversationContext({
       conversationId: conversation._id,
       category: 'GLOBAL_POI_SEARCH',
-      userMessage: effectiveMessage,
+      userMessage: requestText,
       aiResponse: content,
     });
 

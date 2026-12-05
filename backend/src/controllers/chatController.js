@@ -237,7 +237,7 @@ export const streamMessage = async (req, res) => {
   const idempotencyKey = req.headers['idempotency-key'] || null;
   const testDate = req.headers['x-test-date'] || null;
 
-  logger.info(`[DIAGNOSTICS][Point 4] Backend stream request body [${requestId}]: userLocation=${JSON.stringify(userLocation || null)}`);
+  logger.info(`[DIAGNOSTICS][Point 4] Backend stream request body [${requestId}]: userLocationProvided=${Boolean(userLocation)}`);
 
   try {
     // Atomic quota reservation
@@ -912,7 +912,7 @@ export const sendMessage = async (req, res, next) => {
   const idempotencyKey = req.headers['idempotency-key'] || null;
   const testDate = req.headers['x-test-date'] || null;
 
-  logger.info(`[DIAGNOSTICS][Point 4] Backend REST request body [${requestId}]: userLocation=${JSON.stringify(userLocation || null)}`);
+  logger.info(`[DIAGNOSTICS][Point 4] Backend REST request body [${requestId}]: userLocationProvided=${Boolean(userLocation)}`);
 
   try {
     // Atomic quota reservation
@@ -975,7 +975,6 @@ export const sendMessage = async (req, res, next) => {
       if (targetIdx === 0 && message?.trim()) {
         conversation.title = message.length > 40 ? `${message.substring(0, 37)}...` : message;
         conversation.historyContext = '';
-        conversation.globalPoiContext = null;
         conversation.lastDocumentAnalysis = null;
         conversation.lastVisionAnalysis = null;
         conversation.lastPlan = null;
@@ -985,6 +984,7 @@ export const sendMessage = async (req, res, next) => {
         conversation.lastCalculation = null;
         conversation.lastResearchResults = null;
       }
+      conversation.globalPoiContext = null;
       conversation.lastMessageAt = new Date();
       if (model) conversation.selectedModel = model;
       await conversation.save();

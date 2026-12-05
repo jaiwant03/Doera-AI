@@ -12,7 +12,7 @@ import { parseGlobalLocationRequest } from './requestParser.js';
 const NOMINATIM_URL = 'https://nominatim.openstreetmap.org/search';
 const PHOTON_URL = 'https://photon.komoot.io/api/';
 const OVERPASS_URL = 'https://overpass-api.de/api/interpreter';
-const USER_AGENT = 'DoeraAI-GlobalPOI/1.0 (+https://doera.ai)';
+const USER_AGENT = 'DoeraAI-GlobalPOI/1.0 (+https://doera-ai.vercel.app)';
 const DEFAULT_RADIUS_METRES = 5000;
 const MAX_RADIUS_METRES = 100000;
 const MAX_QUERY_AREA_KM2 = 2500000;
@@ -76,6 +76,10 @@ function isValidPoint(point) {
 }
 
 function parseCoordinates(input) {
+  if (Array.isArray(input)) {
+    const point = [Number(input[0]), Number(input[1])];
+    return isValidPoint(point) ? point : null;
+  }
   if (!input || typeof input !== 'object') return null;
   const longitude = Number(input.longitude ?? input.lng);
   const latitude = Number(input.latitude ?? input.lat);
@@ -141,22 +145,46 @@ function countryCodeFromAddress(address = {}) {
 }
 
 function isAmbiguous(candidates, query) {
-  if (String(query).includes(',')) return false;
+  const matchingNames = candidates.filter((candidate) => candidateMatchesQuery(candidate, query));
+  if (matchingNames.length === 1) return false;
   const normalizedQuery = normalizeLocationName(query);
   const exact = candidates.filter((candidate) =>
     normalizeLocationName(candidate.name || '') === normalizedQuery
   );
-  return new Set(exact.map((candidate) => [
+  const ambiguityCandidates = matchingNames.length > 0 ? matchingNames : exact;
+  const qualified = ambiguityCandidates.filter((candidate) =>
+    [candidate.address?.state, candidate.address?.county, candidate.country]
+      .filter(Boolean)
+      .some((value) => {
+        const normalizedRegion = normalizeLocationName(value);
+        return normalizedRegion !== normalizeLocationName(candidate.name || '') &&
+          normalizedQuery.includes(normalizedRegion);
+      })
+  );
+  if (qualified.length === 1) return false;
+  return new Set(ambiguityCandidates.map((candidate) => [
     candidate.countryCode || candidate.country || 'unknown',
     candidate.address?.state || candidate.address?.county || '',
+    candidate.regionType || '',
     candidate.coordinates.map((coordinate) => coordinate.toFixed(1)).join(','),
   ].join('|'))).size > 1;
+}
+
+function candidateMatchesQuery(candidate, query) {
+  const queryTokens = normalizeLocationName(query).split(' ').filter(Boolean);
+  const candidateName = normalizeLocationName(`${candidate.name || ''} ${candidate.displayName || ''}`);
+  return queryTokens.every((token) => candidateName.includes(token));
 }
 
 function toNominatimCandidate(item, query) {
   const point = [Number(item.lon), Number(item.lat)];
   if (!isValidPoint(point)) return null;
-  const geometry = isValidAreaGeometry(item.geojson) ? item.geojson : null;
+  const isAdministrativeBoundary =
+    (item.class === 'boundary' || item.category === 'boundary') &&
+    item.type === 'administrative';
+  const geometry = isAdministrativeBoundary && isValidAreaGeometry(item.geojson)
+    ? item.geojson
+    : null;
   return {
     name: String(item.name || item.display_name?.split(',')[0] || query).trim(),
     displayName: String(item.display_name || item.name || query).trim(),
@@ -165,6 +193,7 @@ function toNominatimCandidate(item, query) {
     geometrySource: geometry ? 'Nominatim GeoJSON' : null,
     osmType: item.osm_type || null,
     osmId: item.osm_id == null ? null : String(item.osm_id),
+    boundaryType: isAdministrativeBoundary ? item.type : null,
     regionType: item.addresstype || item.type || null,
     address: item.address || {},
     country: item.address?.country || null,
@@ -247,13 +276,17 @@ function deduplicatePlaces(places) {
   const seenIds = new Set();
   const seenNames = new Set();
   return places.filter((place) => {
-    const sourceId = `${place.sourceObjectType}/${place.sourceObjectId}`;
+    const sourceId = `${place.sourceObjectType || place.osmType}/${place.sourceObjectId || place.osmId}`;
     if (seenIds.has(sourceId)) return false;
     seenIds.add(sourceId);
-    if (!place.normalizedName) return true;
-    const coordinates = place.location.coordinates;
+    const normalizedName = place.normalizedName || normalizeLocationName(place.name || '');
+    if (!normalizedName) return true;
+    const coordinates = place.location?.coordinates || [
+      place.coordinates.longitude,
+      place.coordinates.latitude,
+    ];
     const rounded = `${coordinates[0].toFixed(5)},${coordinates[1].toFixed(5)}`;
-    const nameKey = `${place.categoryKey}:${place.normalizedName}:${rounded}`;
+    const nameKey = `${place.categoryKey}:${normalizedName}:${rounded}`;
     if (seenNames.has(nameKey)) return false;
     seenNames.add(nameKey);
     return true;
@@ -407,17 +440,22 @@ function createLiveGlobalLocationService({
 
   async function resolveLocation(query) {
     const cacheKey = `live-global-poi:geocode:${normalizeLocationName(query)}`;
-    const nominatimCandidates = await cache.getOrSet(
-      cacheKey,
-      () => searchNominatim(query),
+    const photonCacheKey = `live-global-poi:photon:${normalizeLocationName(query)}`;
+    const searchPhotonCached = () => cache.getOrSet(
+      photonCacheKey,
+      () => searchPhoton(query),
       GEOCODE_CACHE_TTL_SECONDS
-    ).catch(async (nominatimError) => {
+    );
+    let nominatimCandidates;
+    try {
+      nominatimCandidates = await cache.getOrSet(
+        cacheKey,
+        () => searchNominatim(query),
+        GEOCODE_CACHE_TTL_SECONDS
+      );
+    } catch (nominatimError) {
       try {
-        return await cache.getOrSet(
-          `live-global-poi:photon:${normalizeLocationName(query)}`,
-          () => searchPhoton(query),
-          GEOCODE_CACHE_TTL_SECONDS
-        );
+        return { provider: 'Photon', candidates: await searchPhotonCached() };
       } catch (photonError) {
         throw new LiveLocationProviderError(
           'Geocoding providers',
@@ -425,16 +463,12 @@ function createLiveGlobalLocationService({
           { code: 'GEOCODING_UNAVAILABLE' }
         );
       }
-    });
+    }
 
     if (!nominatimCandidates.length) {
       return {
         provider: 'Photon',
-        candidates: await cache.getOrSet(
-          `live-global-poi:photon:${normalizeLocationName(query)}`,
-          () => searchPhoton(query),
-          GEOCODE_CACHE_TTL_SECONDS
-        ),
+        candidates: await searchPhotonCached(),
       };
     }
     return { provider: 'Nominatim', candidates: nominatimCandidates };
@@ -442,7 +476,15 @@ function createLiveGlobalLocationService({
 
   async function resolveExplicitLocation(query) {
     const resolution = await resolveLocation(query);
-    const candidates = resolution.candidates;
+    let candidates = resolution.candidates.filter((candidate) => candidateMatchesQuery(candidate, query));
+    if (candidates.length === 0 && resolution.provider === 'Nominatim') {
+      candidates = await cache.getOrSet(
+        `live-global-poi:photon:${normalizeLocationName(query)}`,
+        () => searchPhoton(query),
+        GEOCODE_CACHE_TTL_SECONDS
+      );
+      candidates = candidates.filter((candidate) => candidateMatchesQuery(candidate, query));
+    }
     if (candidates.length === 0) {
       return { status: 'LOCATION_NOT_FOUND', query, suggestions: [] };
     }
@@ -459,7 +501,13 @@ function createLiveGlobalLocationService({
         })),
       };
     }
-    const chosen = candidates[0];
+    const normalizedQuery = normalizeLocationName(query);
+    const matchingNames = candidates.filter((candidate) => candidateMatchesQuery(candidate, query));
+    const chosen = (matchingNames.length === 1 ? matchingNames[0] : null) || candidates.find((candidate) =>
+      normalizeLocationName(candidate.name || '') === normalizedQuery && candidate.geometry
+    ) || candidates.find((candidate) =>
+      normalizeLocationName(candidate.name || '') === normalizedQuery
+    ) || candidates.find((candidate) => candidate.geometry) || candidates[0];
     const bounds = chosen.geometry
       ? getGeometryBounds(chosen.geometry)
       : chosen.bounds || null;
@@ -645,7 +693,6 @@ function createLiveGlobalLocationService({
         }
         return isPointWithinAreaGeometry(point, searchArea.geometry);
       });
-
     const uniquePlaces = deduplicatePlaces(transformed);
     if (['RADIUS', 'APPROXIMATE_RADIUS'].includes(searchArea.type)) {
       uniquePlaces.sort((left, right) => left.distanceMeters - right.distanceMeters);

@@ -2,10 +2,12 @@ import { afterEach, describe, expect, jest, test } from '@jest/globals';
 import { isPointWithinAreaGeometry } from '../src/services/globalLocation/osmPlaceImport.js';
 import {
   createLiveGlobalLocationService,
+  LiveLocationProviderError,
 } from '../src/services/globalLocation/liveSearchService.js';
 import {
   classifyGlobalPoiIntent,
   createGlobalPoiChatHandler,
+  formatGlobalPoiResponse,
 } from '../src/services/globalLocation/globalPoiChat.js';
 
 const boundary = {
@@ -26,6 +28,8 @@ const cityResult = {
   lon: '0',
   osm_type: 'relation',
   osm_id: 100,
+  class: 'boundary',
+  type: 'administrative',
   addresstype: 'city',
   address: {
     city: 'Testville',
@@ -219,6 +223,31 @@ describe('live global location search', () => {
     expect(fetchImpl).toHaveBeenCalledTimes(1);
   });
 
+  test('asks for clarification between same-named administrative levels', async () => {
+    const fetchImpl = jest.fn().mockResolvedValue(response([
+      {
+        ...cityResult,
+        name: 'Springfield',
+        display_name: 'Springfield, Test State, Testland',
+        address: { city: 'Springfield', state: 'Test State', country: 'Testland', country_code: 'tt' },
+        geojson: null,
+      },
+      {
+        ...cityResult,
+        name: 'Springfield',
+        display_name: 'Springfield District, Test State, Testland',
+        addresstype: 'district',
+        address: { county: 'Springfield', state: 'Test State', country: 'Testland', country_code: 'tt' },
+        geojson: null,
+      },
+    ]));
+    const service = createService(fetchImpl);
+    const result = await service.searchLiveGlobalPlaces('Find museums in Springfield');
+
+    expect(result.status).toBe('NEEDS_CLARIFICATION');
+    expect(result.suggestions).toHaveLength(2);
+  });
+
   test('uses Photon only after Nominatim fails, and labels its fallback radius approximate', async () => {
     const fetchImpl = jest.fn()
       .mockResolvedValueOnce(response({}, 503))
@@ -256,12 +285,53 @@ describe('live global location search', () => {
       .mockResolvedValueOnce(response({}, 429));
     const service = createService(fetchImpl);
 
-    await expect(service.searchLiveGlobalPlaces('Find museums in Testville'))
-      .rejects.toMatchObject({
-        name: 'LiveLocationProviderError',
+    const error = await service.searchLiveGlobalPlaces('Find museums in Testville').catch((caught) => caught);
+    expect(error).toBeInstanceOf(LiveLocationProviderError);
+    expect(error).toMatchObject({ provider: 'overpass', code: 'HTTP_429' });
+  });
+
+  test('caches identical live searches and avoids repeated provider requests', async () => {
+    const fetchImpl = jest.fn()
+      .mockResolvedValueOnce(response([cityResult]))
+      .mockResolvedValueOnce(response({
+        elements: [{
+          type: 'node',
+          id: 30,
+          lat: 0,
+          lon: 0,
+          tags: { name: 'Test Museum', tourism: 'museum' },
+        }],
+      }));
+    const service = createService(fetchImpl);
+    const query = 'Find museums in Testville';
+
+    const first = await service.searchLiveGlobalPlaces(query);
+    const second = await service.searchLiveGlobalPlaces(query);
+
+    expect(second).toEqual(first);
+    expect(fetchImpl).toHaveBeenCalledTimes(2);
+  });
+
+  test('opens the Overpass circuit after repeated upstream failures', async () => {
+    const fetchImpl = jest.fn(async (url) =>
+      String(url).includes('nominatim')
+        ? response([cityResult])
+        : response({}, 503)
+    );
+    const service = createService(fetchImpl);
+    const query = 'Find museums in Testville';
+
+    for (let attempt = 0; attempt < 3; attempt += 1) {
+      await expect(service.searchLiveGlobalPlaces(query)).rejects.toMatchObject({
         provider: 'overpass',
-        code: 'HTTP_429',
+        code: 'HTTP_503',
       });
+    }
+    await expect(service.searchLiveGlobalPlaces(query)).rejects.toMatchObject({
+      provider: 'overpass',
+      code: 'CIRCUIT_OPEN',
+    });
+    expect(fetchImpl.mock.calls.filter(([url]) => String(url).includes('overpass-api.de'))).toHaveLength(3);
   });
 
   test('returns a clear location requirement when browser coordinates are missing', async () => {
@@ -287,6 +357,8 @@ describe('isolated global POI chat route', () => {
     'Find plumbers near me',
     'Find laptop repair centres in Delhi',
     'Book an appointment at a clinic in Paris',
+    'Find museums in London and draft an email',
+    'Plan a trip around museums in Paris',
   ])('does not intercept protected or action request "%s"', (message) => {
     expect(classifyGlobalPoiIntent(message)).toBeNull();
   });
@@ -366,6 +438,33 @@ describe('isolated global POI chat route', () => {
     expect(classifyGlobalPoiIntent('Find parks in Chennai', {
       attachments: [{ name: 'map.pdf' }],
     })).toBeNull();
+  });
+
+  test('escapes external place text in the formatted response', () => {
+    const text = formatGlobalPoiResponse({
+      status: 'OK',
+      parsed: { category: { label: 'Museums' } },
+      location: { name: '<img src=x>' },
+      resultCount: 1,
+      requestedCount: 1,
+      results: [{
+        name: '<script>alert(1)</script>',
+        categoryLabel: 'Museum',
+        address: '`unsafe`',
+        coordinates: { latitude: 0, longitude: 0 },
+        osmType: 'node',
+        osmId: '1',
+        sourceTags: { name: '`museum`' },
+        sourceUrl: 'https://www.openstreetmap.org/node/1',
+      }],
+      searchArea: { type: 'RADIUS', radiusMeters: 5000 },
+      coverage: { message: 'Not exhaustive.' },
+      attribution: '© OpenStreetMap contributors',
+    });
+
+    expect(text).toContain('&lt;script&gt;');
+    expect(text).not.toContain('<script>');
+    expect(text).toContain('\\`unsafe\\`');
   });
 });
 

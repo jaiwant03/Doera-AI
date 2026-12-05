@@ -294,7 +294,12 @@ function hasIntersectingRings(polygons) {
   return false;
 }
 
+const areaGeometryValidityCache = new WeakMap();
+
 export function isValidAreaGeometry(geometry) {
+  if (geometry && typeof geometry === 'object' && areaGeometryValidityCache.has(geometry)) {
+    return areaGeometryValidityCache.get(geometry);
+  }
   if (!geometry || !['Polygon', 'MultiPolygon'].includes(geometry.type)) return false;
   const polygons = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates;
   if (!(Array.isArray(polygons) &&
@@ -326,7 +331,9 @@ export function isValidAreaGeometry(geometry) {
       if (firstInsideSecond || secondInsideFirst) return false;
     }
   }
-  return !hasIntersectingRings(polygons);
+  const isValid = !hasIntersectingRings(polygons);
+  areaGeometryValidityCache.set(geometry, isValid);
+  return isValid;
 }
 
 export function isPointWithinAreaGeometry(point, geometry) {
