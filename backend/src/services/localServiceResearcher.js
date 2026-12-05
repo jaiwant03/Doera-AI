@@ -2,9 +2,9 @@ import axios from 'axios';
 import { logger } from '../utils/logger.js';
 import { config } from '../config/env.js';
 import locationService from './locationService.js';
-import { getOsmVerifiedPlaces } from '../config/osmVerifiedDirectory.js';
 import { classifyLocalRequest } from './nlp/requestUnderstanding.js';
 import { validateCoordinates } from './nlp/geoUtils.js';
+import BusinessPlace from '../models/BusinessPlace.js';
 import LocationSearchCache from '../models/LocationSearchCache.js';
 
 export const VERIFICATION_STATUSES = {
@@ -321,17 +321,19 @@ class LocalServiceResearcher {
     const origin = params?.center
       ? `${Number(params.center.lat).toFixed(5)},${Number(params.center.lng).toFixed(5)}`
       : 'NO_COORDINATES';
-    return [
-      'local-search',
-      String(params?.categoryKey || 'local_services'),
-      String(params?.exactBusinessName || params?.brandQuery || 'ANY'),
-      String(params?.targetLocation || 'NO_LOCATION'),
+    return JSON.stringify({
+      version: 2,
+      category: params?.categoryKey || 'local_services',
+      exactName: params?.exactBusinessName || params?.brandQuery || null,
+      locality: params?.targetLocation || 'NO_LOCATION',
       origin,
-      String(params?.radiusKm ?? 'NO_RADIUS'),
-      String(params?.targetCount ?? 'NO_COUNT'),
-      String(params?.locationSource || 'unknown'),
-      String(userRequest.toLowerCase().trim()),
-    ].join('|');
+      radiusKm: params?.radiusKm ?? null,
+      explicitRadius: Boolean(params?.hasExplicitRadius),
+      count: params?.targetCount ?? null,
+      locationSource: params?.locationSource || 'unknown',
+      locationPrecision: params?.locationPrecision || 'unknown',
+      serviceRequirement: params?.serviceRequirement || null,
+    });
   }
 
   async getMongoSearchCache(cacheKey) {
@@ -342,7 +344,8 @@ class LocalServiceResearcher {
         expiresAt: { $gt: new Date() },
       }).lean();
       return record?.payload || null;
-    } catch (_) {
+    } catch (error) {
+      logger.warn('[Local Service Researcher] Mongo search-cache read failed:', error.message);
       return null;
     }
   }
@@ -355,7 +358,72 @@ class LocalServiceResearcher {
         { $set: { payload, expiresAt: new Date(Date.now() + ttlSeconds * 1000) } },
         { upsert: true, new: true, setDefaultsOnInsert: true }
       );
-    } catch (_) {}
+    } catch (error) {
+      logger.warn('[Local Service Researcher] Mongo search-cache write failed:', error.message);
+    }
+  }
+
+  async searchBusinessCatalog(params) {
+    if (BusinessPlace.db?.readyState !== 1 || !params?.categoryKey || params.categoryKey === 'local_services') {
+      return [];
+    }
+
+    const categoryQuery = { categoryKey: params.categoryKey };
+    const center = validateCoordinates(params.center?.lat, params.center?.lng);
+    if (center.valid) {
+      categoryQuery.location = {
+        $near: {
+          $geometry: {
+            type: 'Point',
+            coordinates: [center.lng, center.lat],
+          },
+          $maxDistance: Math.max(0, Number(params.radiusKm) || 0) * 1000,
+        },
+      };
+    } else if (params.targetCity) {
+      categoryQuery.city = new RegExp(
+        `^${String(params.targetCity).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`,
+        'i'
+      );
+    } else {
+      return [];
+    }
+
+    const requestedCount = Math.max(1, Math.min(Number(params.targetCount) || 5, 20));
+    const places = await BusinessPlace.find(categoryQuery).limit(requestedCount * 10).lean();
+
+    return places.flatMap((place) => {
+      const coordinates = place.location?.coordinates;
+      if (!Array.isArray(coordinates) || coordinates.length !== 2) return [];
+      const [lng, lat] = coordinates;
+      if (!validateCoordinates(lat, lng).valid) return [];
+      const distanceKmNum = center.valid ? haversineDistance(center.lat, center.lng, lat, lng) : null;
+      return [{
+        businessName: place.name,
+        category: params.categoryTitle,
+        address: place.address || [place.locality, place.city].filter(Boolean).join(', ') || place.name,
+        city: place.city || params.targetCity || '',
+        location: { lat, lng },
+        osmClass: place.osmType ? 'OSM' : null,
+        osmType: place.osmType,
+        distanceKmNum,
+        distanceKm: distanceKmNum === null ? null : `${distanceKmNum} km`,
+        distance: distanceKmNum === null ? 'Distance unavailable' : `${distanceKmNum} km away`,
+        phone: place.phone || null,
+        website: place.website || null,
+        rating: null,
+        reviewsCount: null,
+        source: place.source,
+        sourceUrl: place.sourceUrl,
+        dataSource: 'OPENSTREETMAP',
+        retrievedAt: place.sourceUpdatedAt || place.updatedAt || place.importedAt,
+        verificationStatus: VERIFICATION_STATUSES.NOT_INDEPENDENTLY_VERIFIED,
+        isBrandMatch: isExactBusinessNameMatch(
+          place.name,
+          params.exactBusinessName || params.brandQuery
+        ),
+      }];
+    });
   }
 
   /**
