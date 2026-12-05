@@ -31,6 +31,18 @@ function haversineDistance(lat1, lon1, lat2, lon2) {
 
 export const LOCAL_CATEGORY_CATALOG = [
   {
+    key: 'beauty_salon',
+    serviceCategory: 'Beauty Salon',
+    categoryTitle: 'Beauty Salons & Parlours',
+    searchTerms: ['beauty salon', 'beauty parlour', 'hairdresser'],
+    osmTags: ['[shop=beauty]', '[shop=hairdresser]'],
+    allowedOsmTypes: ['beauty', 'hairdresser', 'spa'],
+    rejectOsmTypes: ['greengrocer', 'supermarket', 'butcher', 'copyshop', 'fast_food', 'restaurant', 'hospital', 'fuel'],
+    positiveNamePattern: /\b(beauty|parlou?r|salon|saloon|spa|makeover|bridal|naturals|green\s+trends)\b/i,
+    matchPattern: /\b(beauty\s*parlou?rs?|beauty\s*salons?|ladies\s*salons?)\b/i,
+    rejectPattern: /\b(vegetable|biryani|briyani|photocopy|butcher|body\s*shop|grocery|hardware|laptop|mobile|petrol|hospital)\b/i,
+  },
+  {
     key: 'barber_shop',
     serviceCategory: 'Barber / Hairdresser',
     categoryTitle: 'Barber Shops & Hair Salons',
@@ -44,20 +56,8 @@ export const LOCAL_CATEGORY_CATALOG = [
       'clinic', 'pharmacy', 'fuel', 'mall', 'park', 'cinema', 'theatre',
     ],
     positiveNamePattern: /\b(barber|hair|salon|saloon|haircut|grooming|unisex|cuts|trims|shave|gents|men'?s\s+parlou?r|hairdresser|naturals|green\s+trends|toni|jawed)\b/i,
-    matchPattern: /\b(barber\s*shops?|barbershops?|barbers?|hair\s*cuts?|haircuts?|hair\s*salons?|hairdressers?|men'?s\s*(?:grooming|salons?|parlou?rs?)|grooming\s+salons?)\b/i,
+    matchPattern: /\b(barber\s*shops?|barbershops?|barbers?|hair\s*cuts?|haircuts?|hair\s*salons?|hairdressers?|men'?s\s*(?:grooming|salons?|parlou?rs?)|grooming\s+salons?|salons?|saloons?)\b/i,
     rejectPattern: /\b(vegetable|veg\b|biryani|briyani|photocopy|xerox|butcher|meat|mutton|chicken|body\s*shop|cosmetic|grocery|kirana|supermarket|provision|bakery|sweet|hotel|restaurant|cafe|hospital|clinic|medical|pharma|laptop|computer|mobile|phone|petrol|fuel|park|garden|cinema|theatre)\b/i,
-  },
-  {
-    key: 'beauty_salon',
-    serviceCategory: 'Beauty Salon',
-    categoryTitle: 'Beauty Salons & Parlours',
-    searchTerms: ['beauty salon', 'beauty parlour', 'hairdresser'],
-    osmTags: ['[shop=beauty]', '[shop=hairdresser]'],
-    allowedOsmTypes: ['beauty', 'hairdresser', 'spa'],
-    rejectOsmTypes: ['greengrocer', 'supermarket', 'butcher', 'copyshop', 'fast_food', 'restaurant', 'hospital', 'fuel'],
-    positiveNamePattern: /\b(beauty|parlou?r|salon|saloon|spa|makeover|bridal|naturals|green\s+trends)\b/i,
-    matchPattern: /\b(beauty\s*parlou?rs?|beauty\s*salons?|ladies\s*salons?)\b/i,
-    rejectPattern: /\b(vegetable|biryani|briyani|photocopy|butcher|body\s*shop|grocery|hardware|laptop|mobile|petrol|hospital)\b/i,
   },
   {
     key: 'parks',
@@ -164,7 +164,7 @@ export const LOCAL_CATEGORY_CATALOG = [
     allowedOsmTypes: ['mobile_phone', 'electronics', 'electronics_repair'],
     rejectOsmTypes: ['hospital', 'clinic', 'park', 'restaurant', 'cafe', 'cinema', 'mall', 'fuel', 'hairdresser', 'greengrocer', 'butcher'],
     positiveNamePattern: /\b(mobile|phone|smartphone|cell|telecom|communications|apple|samsung|vivo|oppo|realme|oneplus|xiaomi|mi|service|repair)\b/i,
-    matchPattern: /\b(mobile|phone|smartphone|iphone|android|cell\s*phone)\b/i,
+    matchPattern: /\b(mobile|phone(?!\s*numbers?\b)|smartphone|iphone|android|cell\s*phone)\b/i,
     rejectPattern: /\b(hospital|clinic|dispensary|doctor|pharma|medical|health|park|garden|cinema|theatre|restaurant|mall|petrol|barber|salon)\b/i,
   },
   {

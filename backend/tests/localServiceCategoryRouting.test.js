@@ -28,11 +28,13 @@ function makeFakeProviders(prefix, names, baseLat = 11.0168, baseLng = 76.9558) 
 
 describe('Local Service Research — Category Switching, Context & Relevance Regression Suite', () => {
   let axiosGetSpy;
+  let axiosPostSpy;
   let reverseGeoSpy;
   let geocodeSpy;
 
   beforeEach(() => {
     localServiceResearcher.conversationResultsCache.clear();
+    axiosPostSpy = jest.spyOn(axios, 'post').mockResolvedValue({ status: 200, data: { elements: [] } });
     reverseGeoSpy = jest.spyOn(locationService, 'reverseGeocode').mockResolvedValue({
       city: 'Coimbatore',
       displayName: 'RS Puram, Coimbatore, Tamil Nadu, India',
@@ -111,6 +113,7 @@ describe('Local Service Research — Category Switching, Context & Relevance Reg
 
   afterEach(() => {
     axiosGetSpy.mockRestore();
+    axiosPostSpy.mockRestore();
     reverseGeoSpy.mockRestore();
     geocodeSpy.mockRestore();
   });
