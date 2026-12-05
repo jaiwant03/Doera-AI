@@ -1,0 +1,7 @@
+{
+  "task_id": "task-local-service-accuracy",
+  "task_description": "Fix DOERA AI Local Service Research: incorrect category classification, out-of-radius results, missing categories (tourist attractions, museums, etc.), Nominatim misuse for tag-based queries, geographic boundary enforcement, source-data integrity, and map pin accuracy. Covers all supported categories. Five protected features (Document Intelligence, Data Analytics, Image Understanding, Multi-Agent Planning, Email Assistant) must not be touched.",
+  "status": "pending",
+  "feature_order": ["FEAT-001", "FEAT-002"],
+  "blocked_reason": null
+}

@@ -1,0 +1,51 @@
+{
+  "id": "FEAT-002",
+  "type": "test",
+  "description": "Create fixture-based unit test suite for the Local Service Research pipeline. This feature is independent of FEAT-001 in authoring but must be implemented after FEAT-001 completes, because the test assertions verify the corrected behaviour introduced in FEAT-001. All tests use Jest mocking — no live API calls, no MongoDB connection required.",
+  "status": "pending",
+  "steps": [
+    "STEP 1 — Create backend/tests/localServiceResearchUnit.test.js. Use jest.mock('axios') to intercept all axios.get and axios.post calls. The file must import from '../src/services/localServiceResearcher.js' and '../src/services/nlp/geoUtils.js' using ESM-compatible dynamic import or top-level import. All database models (BusinessPlace, LocationSearchCache) must be mocked with jest.mock('../src/models/BusinessPlace.js') etc., returning empty results by default.",
+
+    "STEP 2 — Write test: Radius filter hard cap. Set up a mock Overpass response returning 3 results: one at 8 km, one at 15 km exactly, one at 28.2 km. radiusKm=15, hasExplicitRadius=true. Assert result.providers contains exactly 2 entries (8 km and 15 km), not the 28.2 km result.",
+
+    "STEP 3 — Write test: null-distance rejection. Mock a Nominatim response returning a result with no lat/lon fields. Assert the result does not appear in result.providers.",
+
+    "STEP 4 — Write test: Category verification — verified_match. Mock an Overpass response with an element that has tags.amenity='hospital'. Call researchLocalServices with category hospitals. Assert the returned provider has categoryVerificationStatus='verified_match'.",
+
+    "STEP 5 — Write test: Category verification — unverified_candidate isolation. Mock a Nominatim response returning a result with place.type='administrative' and place.name='Hospital Road Complex'. Assert this result does NOT appear in result.providers. Assert it appears in result.unverifiedCandidates (or is simply absent if unverifiedCandidates is not exposed; in that case assert result.providers does not contain it).",
+
+    "STEP 6 — Write test: New category tourist_attractions. Call extractLocalCategory('Find tourist attractions near me'). Assert the returned object has key='tourist_attractions' and osmTags is an array containing '[tourism=attraction]'.",
+
+    "STEP 7 — Write test: New category museums. Call extractLocalCategory('Show me museums in Paris'). Assert key='museums'.",
+
+    "STEP 8 — Write test: New category ATMs. Call extractLocalCategory('Find ATMs near me'). Assert key='atms'.",
+
+    "STEP 9 — Write test: Explicit location overrides device GPS. Mock locationService.geocode to return { lat: 51.5074, lng: -0.1278, boundingBox: { minLat: 51.28, maxLat: 51.69, minLng: -0.51, maxLng: 0.33 } } for 'London'. Call extractResearchParameters('Find hospitals in London', { lat: 11.0168, lng: 76.9558, source: 'browser_geolocation' }). Assert params.center.lat is approximately 51.5074 (not 11.0168).",
+
+    "STEP 10 — Write test: Near-me uses device GPS. Call extractResearchParameters('Find hospitals near me', { lat: 11.0168, lng: 76.9558, source: 'browser_geolocation', accuracy: 15 }). Assert params.center.lat is approximately 11.0168.",
+
+    "STEP 11 — Write test: Partial result message. Use taskContext.simulatePartialResults=true with mockProviders of 3 items and targetCount=5. Assert result.searchState==='PARTIAL_RESULTS' and result.providers.length===3.",
+
+    "STEP 12 — Write test: Zero result message. Use taskContext.simulateZeroResults=true. Assert result.searchState==='NO_RESULTS' and result.providers.length===0 and result.message is a non-empty string.",
+
+    "STEP 13 — Write test: Haversine distance correctness. Import haversineDistance from '../src/services/nlp/geoUtils.js'. Assert haversineDistance(11.0168, 76.9558, 11.0342, 76.9274) is between 2.5 and 3.5. Assert haversineDistance(0, 0, 0, 1) is approximately 111.19 (±0.5).",
+
+    "STEP 14 — Write test: OSM-ID deduplication. Construct two mock Overpass elements with the same id (e.g., id: 12345) but different names. Run them through parseOverpassElement and the seenIds Set logic (or run full discoverProviders with two mock results sharing the same OSM id). Assert only one entry appears in the candidate pool.",
+
+    "STEP 15 — Write test: DuckDuckGo fallback returns [] for non-Tamil-Nadu location. Mock axios.get to return a sample DuckDuckGo HTML response. Call placesAdapter.searchLiveWebDirectory('hospital', 'London', ''). Assert the returned array is [] (location guard blocks execution).",
+
+    "STEP 16 — Write test: enrichLocationData returns null when task.locationData is explicitly null. Import enrichLocationData or test via chatController. Set task.locationData = null, task.externalContacts = [{ businessName: 'Test', address: 'Test', location: { lat: 1, lng: 1 } }]. Assert enrichLocationData(task) returns null without calling locationService.geocode."
+  ],
+  "acceptance_criteria": [
+    "All 15 unit tests pass with no live API calls",
+    "node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand --detectOpenHandles --forceExit --testPathPattern=localServiceResearchUnit exits with code 0",
+    "Test output shows 0 failed tests",
+    "No test makes a real HTTP request (axios mock intercepts all calls)",
+    "No test requires a MongoDB connection (all models mocked)"
+  ],
+  "verification": [
+    "cd 'd:\\Dev\\Projects\\Doera AI\\backend' && node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand --detectOpenHandles --forceExit --testPathPattern=localServiceResearchUnit"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}

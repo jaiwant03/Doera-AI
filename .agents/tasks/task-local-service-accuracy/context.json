@@ -1,0 +1,32 @@
+{
+  "project_type": "Node.js/Express backend + React/Vite frontend, ESM modules throughout",
+  "language": "JavaScript (ESM, no TypeScript)",
+  "build_system": "No build step for backend (pure ESM Node). Frontend uses Vite. Backend uses npm workspaces; root package.json is at d:\\Dev\\Projects\\Doera AI\\backend\\package.json",
+  "test_framework": "Jest 29 with --experimental-vm-modules (ESM support). Test files live in d:\\Dev\\Projects\\Doera AI\\backend\\tests\\. Test match pattern: **/tests/**/*.test.js",
+  "build_command": "No explicit compile step. Backend runs directly with 'node src/server.js'.",
+  "test_command": "cd 'd:\\Dev\\Projects\\Doera AI\\backend' && node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand --detectOpenHandles --forceExit",
+  "verification_instructions": "1. Run the full test suite from backend/: node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand --detectOpenHandles --forceExit. 2. For targeted tests: add --testPathPattern=<filename-without-.test.js>. 3. No build/compile step required before tests.",
+  "snapshot_or_generated_files": null,
+  "environment_constraints": "Windows (pwsh). All absolute paths use d:\\Dev\\Projects\\Doera AI\\. Backend is ESM ('type': 'module' in package.json) — all imports must use .js extensions. Jest requires --experimental-vm-modules for ESM. MongoDB and Redis are NOT available during unit tests; use jest.mock() for all DB/network calls in unit tests.",
+  "contribution_requirements": "Do not touch: documentAgent.js, dataAnalysisAgent.js, visionAgent.js, planningAgent.js, communicationAgent.js, or any universalIntentService.js routing outside of LOCAL_RESEARCH/LOCATION_DISCOVERY categories. Never introduce paid APIs or mandatory API keys. Never fabricate business names, addresses, ratings, phone numbers, or coordinates.",
+  "key_patterns": "1. Category catalog is LOCAL_CATEGORY_CATALOG in localServiceResearcher.js (key, serviceCategory, categoryTitle, searchTerms, osmTags as '[key=value]' strings, allowedOsmTypes, rejectOsmTypes, positiveNamePattern regex, matchPattern regex, rejectPattern regex). 2. Overpass queries use 'nwr(around:METERS,LAT,LNG)[\"key\"=\"value\"];' syntax posted to https://overpass-api.de/api/interpreter. 3. Nominatim calls use axios.get with User-Agent header 'DOERA-AI-Local-Research/3.0 (contact@doera.ai)'. 4. Haversine is in geoUtils.js as haversineDistance(lat1,lon1,lat2,lon2) returning km. 5. validateCoordinates(lat,lng) returns {valid,lat,lng}. 6. All new categories must also appear in CATEGORY_ALIASES in requestUnderstanding.js. 7. Test files import from '../src/...' relative to backend/tests/. 8. The seenNames Set in discoverProviders() is keyed by businessName.toLowerCase() — this must become OSM-ID keyed. 9. Overpass 'searchOverpassProgressive' already exists and works; extend it, don't rewrite it. 10. The static fallback cache 'osmVerifiedDirectory.js' is Coimbatore-only; leave its structure intact.",
+  "relevant_files": [
+    "backend/src/services/localServiceResearcher.js",
+    "backend/src/services/nlp/requestUnderstanding.js",
+    "backend/src/services/nlp/geoUtils.js",
+    "backend/src/services/locationService.js",
+    "backend/src/integrations/placesAdapter.js",
+    "backend/src/controllers/chatController.js",
+    "backend/src/services/universalResponseBuilder.js",
+    "backend/src/config/osmVerifiedDirectory.js",
+    "backend/src/services/globalLocation/categories.js",
+    "backend/tests/localServiceResearch.test.js",
+    "backend/tests/localServiceCategoryRouting.test.js",
+    "backend/tests/localServiceFollowUp.test.js",
+    "backend/tests/localServiceOverpassAndLocality.test.js",
+    "frontend/src/components/Map/LocationMap.jsx",
+    "frontend/src/components/Map/LocationResult.jsx",
+    "frontend/src/components/Map/MapMarker.js"
+  ],
+  "directory_structure": "backend/src/agents/ — one agent class per file; backend/src/services/ — business logic services; backend/src/services/nlp/ — NLP utilities (geoUtils.js, requestUnderstanding.js, etc.); backend/src/services/globalLocation/ — PBF import pipeline (separate from live-search path); backend/src/integrations/ — external API adapters; backend/src/config/ — static config and seed data; backend/src/models/ — Mongoose models; backend/src/controllers/ — Express route handlers; backend/tests/ — Jest test files; frontend/src/components/Map/ — Leaflet map and result card components"
+}
