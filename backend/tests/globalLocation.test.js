@@ -1,5 +1,7 @@
 import { afterEach, describe, expect, jest, test } from '@jest/globals';
 import mongoose from 'mongoose';
+import express from 'express';
+import request from 'supertest';
 import { MongoMemoryServer } from 'mongodb-memory-server';
 import { mkdtemp, rm, stat, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -31,6 +33,7 @@ import {
 } from '../src/services/globalLocation/osmPbfImporter.js';
 import GlobalPlaceGeometry from '../src/models/GlobalPlaceGeometry.js';
 import GlobalPlaceDatasetMembership from '../src/models/GlobalPlaceDatasetMembership.js';
+import globalLocationRoutes from '../src/routes/globalLocationRoutes.js';
 import {
   GEOFABRIK_INDEX_URL,
   syncGeofabrikIndex,
@@ -563,6 +566,46 @@ describe('global place search isolation and geographic constraints', () => {
       expect(nearbyResults.results[0].name).toBe('Inside Boundary Clinic');
       expect(nearbyResults.results[0].distanceMeters).toBeGreaterThan(600);
       expect(nearbyResults.results[0].distanceMeters).toBeLessThan(800);
+    });
+
+    test('global search HTTP endpoint validates and returns imported POIs', async () => {
+      const app = express();
+      app.use(express.json());
+      app.use('/search', globalLocationRoutes);
+
+      const invalid = await request(app).post('/search/search').send({ query: ' ' });
+      expect(invalid.status).toBe(400);
+      expect(invalid.body.error).toMatch(/query/i);
+
+      await GeographicRegion.create({
+        regionId: 'fixture:endpoint',
+        name: 'Endpoint Region',
+        normalizedName: 'endpoint region',
+        regionType: 'admin',
+        source: 'OpenStreetMap',
+        geometry: {
+          type: 'Polygon',
+          coordinates: [[[0, 0], [1, 0], [1, 1], [0, 0]]],
+        },
+        representativePoint: { type: 'Point', coordinates: [0.5, 0.3] },
+        boundaryStatus: 'IMPORTED',
+      });
+      await GlobalPlace.create({
+        sourceObjectType: 'node',
+        sourceObjectId: 'endpoint-place',
+        categoryKey: 'museums',
+        name: 'Endpoint Museum',
+        normalizedName: 'endpoint museum',
+        location: { type: 'Point', coordinates: [0.2, 0.2] },
+        sourceUrl: 'https://www.openstreetmap.org/node/endpoint-place',
+        datasetExtractId: 'endpoint',
+        datasetVersion: 'test',
+      });
+      const response = await request(app)
+        .post('/search/search')
+        .send({ query: 'Find museums in Endpoint Region' });
+      expect(response.status).toBe(200);
+      expect(response.body.results.map((place) => place.name)).toContain('Endpoint Museum');
     });
 
     test('imports a local fixture PBF through node, way and administrative relation phases', async () => {

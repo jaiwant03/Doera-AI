@@ -7,6 +7,7 @@ import {
   importOsmPbfExtract,
   validateOsmPbfExtract,
 } from '../services/globalLocation/osmPbfImporter.js';
+import { getIsolatedGlobalPoiTestDatabaseUri } from './globalPoiTestDatabase.js';
 import { logger } from '../utils/logger.js';
 
 const args = process.argv.slice(2);
@@ -32,16 +33,8 @@ try {
     });
     logger.info(`[Global OSM Dry Run] ${JSON.stringify(validation)}`);
   } else {
-    const testMongoUri = process.env.GLOBAL_POI_MONGODB_URI;
-    if (!testMongoUri) {
-      throw new Error('Set GLOBAL_POI_MONGODB_URI to an isolated test MongoDB database before importing.');
-    }
-    const databaseName = decodeURIComponent(new URL(testMongoUri).pathname.replace(/^\/+/, '').split('/')[0] || '');
-    if (!/(^|[-_])(test|sandbox)([-_]|$)/i.test(databaseName)) {
-      throw new Error('The importer only accepts an isolated database whose name contains "test" or "sandbox".');
-    }
-
-    await connectDB(testMongoUri);
+    const { uri, databaseName } = getIsolatedGlobalPoiTestDatabaseUri();
+    await connectDB(uri);
     if (mongoose.connection.readyState !== 1 || mongoose.connection.name !== databaseName) {
       throw new Error('The isolated MongoDB test connection could not be verified; the PBF import cannot start.');
     }

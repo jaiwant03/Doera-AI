@@ -15,7 +15,7 @@ const GlobalPlaceDatasetMembershipSchema = new mongoose.Schema(
 );
 
 GlobalPlaceDatasetMembershipSchema.index(
-  { source: 1, sourceObjectType: 1, sourceObjectId: 1, extractId: 1 },
+  { source: 1, sourceObjectType: 1, sourceObjectId: 1, extractId: 1, importId: 1 },
   { unique: true, name: 'global_place_extract_membership' }
 );
 GlobalPlaceDatasetMembershipSchema.index({ extractId: 1, importId: 1, categoryKey: 1 });

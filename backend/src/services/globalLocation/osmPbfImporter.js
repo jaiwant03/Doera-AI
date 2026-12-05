@@ -135,6 +135,7 @@ function membershipOperation(place, job, hasAreaGeometry = false) {
         sourceObjectType: place.sourceObjectType,
         sourceObjectId: place.sourceObjectId,
         extractId: job.extractId,
+        importId: job._id,
       },
       update: {
         $set: {
@@ -747,6 +748,7 @@ async function importRelations(job, extractId, datasetVersion) {
           sourceObjectType: transformed.place.sourceObjectType,
           sourceObjectId: transformed.place.sourceObjectId,
           extractId,
+          importId: job._id,
         },
         {
           $set: {
