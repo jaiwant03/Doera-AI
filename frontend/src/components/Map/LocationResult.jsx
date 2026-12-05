@@ -42,12 +42,12 @@ const LocationResult = ({ place, index, isSelected, onSelect }) => {
               borderRadius: '4px',
               letterSpacing: '0.4px',
               textTransform: 'uppercase',
-              background: place.dataSource === 'DEMO DATA' ? 'rgba(156, 82, 232, 0.15)' : 'rgba(16, 185, 129, 0.15)',
-              color: place.dataSource === 'DEMO DATA' ? '#C084FC' : '#34D399',
-              border: `1px solid ${place.dataSource === 'DEMO DATA' ? 'rgba(156, 82, 232, 0.35)' : 'rgba(16, 185, 129, 0.35)'}`,
+              background: 'rgba(16, 185, 129, 0.15)',
+              color: '#34D399',
+              border: '1px solid rgba(16, 185, 129, 0.35)',
             }}
           >
-            {place.dataSource === 'DEMO DATA' ? 'DEMO DATA' : 'REAL SOURCE-BASED LOCATION'}
+            {place.source || 'Public directory listing'}
           </span>
 
           {place.suitability && (
@@ -74,7 +74,7 @@ const LocationResult = ({ place, index, isSelected, onSelect }) => {
               {place.reviewsCount ? ` (${place.reviewsCount})` : ''}
             </span>
           ) : (
-            <span style={{ color: '#887491', fontSize: '10.5px' }}>OSM Verified</span>
+            <span style={{ color: '#887491', fontSize: '10.5px' }}>No rating from source</span>
           )}
 
           {place.distanceKm && (

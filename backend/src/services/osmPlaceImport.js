@@ -8,7 +8,7 @@ const CATEGORY_BY_TAG = new Map([
   ['shop=mall', 'shopping_malls'],
   ['shop=department_store', 'shopping_malls'],
   ['amenity=fuel', 'petrol_pumps'],
-  ['amenity=cinema', 'cinema_theatres'],
+  ['amenity=cinema', 'cinemas'],
   ['amenity=hospital', 'hospitals'],
   ['amenity=clinic', 'hospitals'],
   ['amenity=doctors', 'hospitals'],
@@ -22,11 +22,12 @@ const CATEGORY_BY_TAG = new Map([
   ['amenity=bank', 'banks_atms'],
   ['amenity=atm', 'banks_atms'],
   ['leisure=fitness_centre', 'gyms'],
+  ['leisure=sports_centre', 'gyms'],
   ['shop=supermarket', 'supermarkets'],
   ['shop=convenience', 'supermarkets'],
   ['shop=computer', 'laptop_repair'],
   ['craft=electronics_repair', 'laptop_repair'],
-  ['shop=mobile_phone', 'mobile_service'],
+  ['shop=mobile_phone', 'mobile_repair'],
   ['craft=electrician', 'electricians'],
   ['craft=plumber', 'plumbers'],
 ]);
@@ -36,6 +37,8 @@ const normalizeName = (name) => String(name || '')
   .replace(/[\u0300-\u036f]/g, '')
   .toLowerCase()
   .replace(/[^a-z0-9]+/g, ' ')
+  .replace(/\b(?:the|shop|store|salon|parlour|parlor|centre|center)\b/g, ' ')
+  .replace(/\s+/g, ' ')
   .trim();
 
 export function transformOsmElement(element) {
@@ -64,12 +67,13 @@ export function transformOsmElement(element) {
     tags['addr:postcode'],
   ].filter(Boolean).join(', ');
   const sourceId = `osm:${element.type}:${element.id}`;
+  const parsedTimestamp = element.timestamp ? new Date(element.timestamp) : null;
 
   return {
     sourceId,
     source: 'OpenStreetMap',
     sourceUrl: `https://www.openstreetmap.org/${element.type}/${element.id}`,
-    sourceUpdatedAt: element.timestamp ? new Date(element.timestamp) : null,
+    sourceUpdatedAt: parsedTimestamp && Number.isFinite(parsedTimestamp.getTime()) ? parsedTimestamp : null,
     categoryKey,
     name,
     nameNormalized: normalizeName(name),

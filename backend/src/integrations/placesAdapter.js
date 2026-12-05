@@ -1,19 +1,12 @@
 import axios from 'axios';
-import { config } from '../config/env.js';
 import { logger } from '../utils/logger.js';
-import { getDemoFallbackPlaces } from '../config/demoSeedData.js';
 
 class PlacesAdapter {
-  constructor() {
-    this.apiKey = config.googlePlacesApiKey;
-  }
-
   /**
    * Search for real businesses and service providers using genuine data sources.
    * Priority:
-   * 1. Google Places API (if configured)
-   * 2. OpenStreetMap Nominatim with address details and extratags
-   * 3. Live Web Directory Search (DuckDuckGo HTML) for specialty entities (doctors, clinics, tradesmen)
+   * 1. OpenStreetMap Nominatim with address details and extratags
+   * 2. Live Web Directory Search (DuckDuckGo HTML) for specialty entities (doctors, clinics, tradesmen)
    *
    * STRICT ANTI-HALLUCINATION POLICY:
    * - Never invent business names (no "Hub", "Center", "Apex Services" concatenations).
@@ -25,81 +18,20 @@ class PlacesAdapter {
   async searchServices({ query, location = 'Chennai', radiusMeters = 5000, category = '' }) {
     logger.info(`[Discovery Integration] Searching verified real-world providers for: "${query}" in "${location}"`);
 
-    // 1. Google Places API (if API key available)
-    if (this.apiKey) {
-      try {
-        const googleResults = await this.searchGooglePlaces(query, location, radiusMeters);
-        if (googleResults && googleResults.length > 0) {
-          return googleResults;
-        }
-      } catch (err) {
-        logger.warn('[Places Adapter] Google Places search failed, falling back to OSM:', err.message);
-      }
-    }
-
-    // 2. OpenStreetMap Nominatim (structured geospatial directory)
+    // 1. OpenStreetMap Nominatim (structured geospatial directory)
     const osmResults = await this.searchOpenStreetMap(query, location);
     if (osmResults && osmResults.length > 0) {
       return osmResults.map((r) => ({ ...r, dataSource: 'REAL SOURCE-BASED LOCATION' }));
     }
 
-    // 3. Live Web Directory Search for domain-specific providers
+    // 2. Live Web Directory Search for domain-specific providers
     const webResults = await this.searchLiveWebDirectory(query, location, category);
     if (webResults && webResults.length > 0) {
       return webResults.map((r) => ({ ...r, dataSource: 'REAL SOURCE-BASED LOCATION' }));
     }
 
-    // 4. Safe Hackathon Demo Fallback Dataset (Explicitly labeled DEMO DATA)
-    const fallbackPlaces = getDemoFallbackPlaces(query, location);
-    if (fallbackPlaces && fallbackPlaces.length > 0) {
-      logger.info(`[Places Adapter] Falling back to structured Hackathon Demo Dataset for "${query}" in "${location}".`);
-      return fallbackPlaces.map((f) => ({
-        ...f,
-        dataSource: 'DEMO DATA',
-        source: 'DOERA Hackathon Seeded Dataset (Safe Fallback)',
-      }));
-    }
-
     logger.info(`[Places Adapter] No public directory providers found for "${query}" in "${location}".`);
     return [];
-  }
-
-  /**
-   * Real Google Places API Search
-   */
-  async searchGooglePlaces(query, location, radiusMeters) {
-    try {
-      const textSearchUrl = `https://maps.googleapis.com/maps/api/place/textsearch/json?query=${encodeURIComponent(
-        `${query} in ${location}`
-      )}&key=${this.apiKey}`;
-
-      const res = await axios.get(textSearchUrl, { timeout: 10000 });
-      if (res.data.status !== 'OK' && res.data.status !== 'ZERO_RESULTS') {
-        logger.warn(`[Google Places] Status: ${res.data.status}`, res.data.error_message);
-        return [];
-      }
-
-      return (res.data.results || []).slice(0, 5).map((p) => ({
-        businessName: p.name,
-        address: p.formatted_address || `${p.name}, ${location}`,
-        rating: p.rating || null,
-        reviewsCount: p.user_ratings_total || null,
-        location: {
-          lat: p.geometry?.location?.lat || null,
-          lng: p.geometry?.location?.lng || null,
-        },
-        placeId: p.place_id,
-        source: 'Google Places API',
-        sourceUrl: `https://www.google.com/maps/place/?q=place_id:${p.place_id}`,
-        phone: null, // Phone requires Place Details call or inquiry
-        email: null,
-        status: 'DISCOVERED',
-        retrievedAt: new Date().toISOString(),
-      }));
-    } catch (err) {
-      logger.error('[Google Places] Error querying Google Places API:', err.message);
-      return [];
-    }
   }
 
   /**

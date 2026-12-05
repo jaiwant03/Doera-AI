@@ -105,6 +105,7 @@ export const buildPopupContent = (place) => {
       </div>
       ${phoneHtml}
       ${place.source ? `<div class="doera-popup-address">Source: ${escapeHtml(place.source)}</div>` : ''}
+      ${place.verificationStatus === 'NOT_INDEPENDENTLY_VERIFIED' ? '<div class="doera-popup-address">Source-listed; not independently verified</div>' : ''}
       <a href="${directionsUrl}" target="_blank" rel="noopener noreferrer" class="doera-popup-directions-btn">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
           <polygon points="3 11 22 2 13 21 11 13 3 11"/>

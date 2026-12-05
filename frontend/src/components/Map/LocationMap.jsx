@@ -233,6 +233,14 @@ const LocationMap = ({ locationData, userLocation, defaultTileMode = 'standard' 
   const mapTitle = hasRoute
     ? `Route: ${route.originName || 'Origin'} ➔ ${route.destinationName || 'Destination'}`
     : `${places.length} Location Result${places.length === 1 ? '' : 's'} Found`;
+  const searchRadiusKm = Number(locationData?.searchRadiusKm);
+  const originDetails = locationData?.searchOrigin
+    ? [
+        locationData.searchOrigin.label,
+        locationData.searchOrigin.precision === 'precise' ? 'precise origin' : 'approximate origin',
+        Number.isFinite(searchRadiusKm) && searchRadiusKm > 0 ? `${searchRadiusKm} km radius` : null,
+      ].filter(Boolean).join(' · ')
+    : null;
 
   return (
     <div className={`doera-map-container ${tileMode === 'dark' ? 'theme-dark' : 'theme-light'} ${isFullscreen ? 'fullscreen' : ''}`}>
@@ -246,6 +254,11 @@ const LocationMap = ({ locationData, userLocation, defaultTileMode = 'standard' 
           <h4 className="doera-map-title" title={mapTitle}>
             {mapTitle}
           </h4>
+          {originDetails && (
+            <div className="doera-map-title" style={{ fontSize: '10px', opacity: 0.75 }} title={originDetails}>
+              {originDetails}
+            </div>
+          )}
         </div>
 
         <div className="doera-map-controls">

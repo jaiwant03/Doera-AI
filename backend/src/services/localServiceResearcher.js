@@ -1,6 +1,5 @@
 import axios from 'axios';
 import { logger } from '../utils/logger.js';
-import { config } from '../config/env.js';
 import locationService from './locationService.js';
 import { classifyLocalRequest } from './nlp/requestUnderstanding.js';
 import {
@@ -22,6 +21,8 @@ const formatDistanceLabel = (distanceKm) => formatDistance(distanceKm)?.label ||
 
 function normalizeBusinessName(name = '') {
   return String(name)
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, ' ')
     .replace(/\b(?:the|shop|store|salon|parlour|parlor|centre|center)\b/g, '')
@@ -299,7 +300,6 @@ class LocalServiceResearcher {
     this.nominatimBase = 'https://nominatim.openstreetmap.org';
     this.photonBase = 'https://photon.komoot.io';
     this.overpassBase = 'https://overpass-api.de/api/interpreter';
-    this.googlePlacesApiKey = config.googlePlacesApiKey || '';
     this.userAgent = 'DOERA-AI-Local-Research/3.0 (contact@doera.ai)';
     this.conversationResultsCache = new Map();
     this.inFlightSearches = new Map();
@@ -378,7 +378,14 @@ class LocalServiceResearcher {
     }
 
     const requestedCount = Math.max(1, Math.min(Number(params.targetCount) || 5, 20));
-    const places = await BusinessPlace.find(categoryQuery).limit(requestedCount * 10).lean();
+    const exactName = normalizeBusinessName(params.exactBusinessName || params.brandQuery || '');
+    const exactPlaces = exactName
+      ? await BusinessPlace.find({ ...categoryQuery, nameNormalized: exactName }).limit(requestedCount).lean()
+      : [];
+    const categoryPlaces = await BusinessPlace.find(categoryQuery).limit(requestedCount * 10).lean();
+    const places = [
+      ...new Map([...exactPlaces, ...categoryPlaces].map((place) => [place.sourceId, place])).values(),
+    ];
 
     return places.flatMap((place) => {
       const coordinates = place.location?.coordinates;
@@ -1091,25 +1098,7 @@ class LocalServiceResearcher {
       candidates.length >= targetCount &&
       (!(params.exactBusinessName || brandQuery) || catalogHasRequestedMatch);
 
-    // 1. Google Places API (if API Key is configured in environment)
-    if (!catalogSufficient && this.googlePlacesApiKey) {
-      try {
-        const googleResults = await this.searchGooglePlaces(params);
-        if (googleResults && googleResults.length > 0) {
-          for (const g of googleResults) {
-            if (!seenNames.has(g.businessName.toLowerCase())) {
-              seenNames.add(g.businessName.toLowerCase());
-              candidates.push(g);
-            }
-          }
-          networkSuccess = true;
-        }
-      } catch (gErr) {
-        logger.warn(`[Local Service Researcher] Google Places search notice:`, gErr.message);
-      }
-    }
-
-    // 2. If user requested a specific brand (e.g. "KG Cinemas", "Dell")
+    // 1. If user requested a specific brand (e.g. "KG Cinemas", "Dell")
     if (!catalogSufficient && brandQuery && !candidates.some((c) => c.isBrandMatch)) {
       const brandVariants = [
         brandQuery,
@@ -1560,67 +1549,6 @@ class LocalServiceResearcher {
       dataSource: 'Location source available',
       retrievedAt: new Date().toISOString(),
     };
-  }
-
-  /**
-   * Search real businesses via Google Places API (when API key is configured)
-   */
-  async searchGooglePlaces(params) {
-    if (!this.googlePlacesApiKey) return [];
-    const { center, targetLocation, targetCity, searchTerms, brandQuery, radiusKm } = params;
-    const query = brandQuery || `${searchTerms[0]} in ${targetCity || targetLocation}`;
-    const radiusMeters = (radiusKm || 15) * 1000;
-    
-    let url = `https://maps.googleapis.com/maps/api/place/textsearch/json?query=${encodeURIComponent(query)}&key=${this.googlePlacesApiKey}`;
-    if (center && typeof center.lat === 'number' && typeof center.lng === 'number') {
-      url += `&location=${center.lat},${center.lng}&radius=${radiusMeters}`;
-    }
-
-    try {
-      const res = await axios.get(url, { timeout: 8000 });
-      if (res.data.status !== 'OK' && res.data.status !== 'ZERO_RESULTS') {
-        logger.warn(`[Local Service Researcher] Google Places API status: ${res.data.status}`, res.data.error_message);
-        return [];
-      }
-
-      const results = [];
-      for (const p of res.data.results || []) {
-        const lat = p.geometry?.location?.lat;
-        const lng = p.geometry?.location?.lng;
-        let distanceKmNum = null;
-        let distanceKm = null;
-        if (center && typeof center.lat === 'number' && typeof center.lng === 'number' && lat && lng) {
-          distanceKmNum = calculateHaversineDistance(center.lat, center.lng, lat, lng);
-          distanceKm = formatDistanceLabel(distanceKmNum);
-        }
-
-        results.push({
-          businessName: p.name,
-          address: p.formatted_address || p.name,
-          location: { lat, lng },
-          distanceKmNum,
-          distanceKm,
-          phone: null,
-          website: null,
-          rating: p.rating || null,
-          reviewsCount: p.user_ratings_total || null,
-          isBrandMatch: isExactBusinessNameMatch(
-            p.name,
-            params.exactBusinessName || params.brandQuery
-          ),
-          directionsUrl: `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`,
-          source: 'Google Places API',
-          sourceUrl: `https://www.google.com/maps/place/?q=place_id:${p.place_id}`,
-          verificationStatus: VERIFICATION_STATUSES.CONFIRMED,
-          dataSource: 'REAL SOURCE-BASED LOCATION',
-          retrievedAt: new Date().toISOString(),
-        });
-      }
-      return results;
-    } catch (err) {
-      logger.warn(`[Local Service Researcher] Google Places request error:`, err.message);
-      return [];
-    }
   }
 
   /**

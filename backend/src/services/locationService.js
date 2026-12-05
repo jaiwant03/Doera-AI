@@ -19,11 +19,11 @@ class LocationService {
     if (!query || typeof query !== 'string') return null;
 
     const clean = query.trim().replace(/^in\s+|^near\s+|^around\s+/i, '');
-    const cacheKey = cacheService.buildLookupKey('geocode', clean);
+    const cacheKey = cacheService.buildLookupKey('geocode-v2', clean);
 
     const cached = await cacheService.get(cacheKey);
-    if (cached) {
-      return cached;
+    if (cached && validateCoordinates(cached.lat, cached.lng).valid) {
+      return { ...cached, precision: cached.precision || 'approximate' };
     }
 
     // 1. Try OpenStreetMap Nominatim
