@@ -714,6 +714,10 @@ class LocalServiceResearcher {
       exactBusinessName = understanding.businessName;
       brandQuery = understanding.businessName;
       if (!hasExplicitCount) targetCount = 1;
+    } else if (!kgMatch && !dellMatch) {
+      exactBusinessName = null;
+      brandQuery = null;
+      if (!hasExplicitCount) targetCount = understanding.count || 5;
     }
     let serviceRequirement = null;
     const reqMatch = text.match(/\b(?:that\s+(?:provide|offer|do|have)|for|with)\s+([A-Za-z0-9\s-]{4,50})(?:[.,;]|$)/i);

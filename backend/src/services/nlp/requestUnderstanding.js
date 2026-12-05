@@ -92,6 +92,7 @@ export function extractBusinessName(text = '', category = null) {
     .replace(/\b(?:and\s+)?other(?:\s+\w+)?/gi, '')
     .replace(/[?.!,;]/g, ' ')
     .replace(/\b(?:find|search|locate|show|tell|me|please|my|location|current)\b/gi, ' ')
+    .replace(/\b(?:now|again|also|nearest|closest|some)\b/gi, ' ')
     .replace(/\s+/g, ' ')
     .trim();
   candidate = candidate.split(/\s+and\s+/i)[0].trim();
@@ -99,6 +100,27 @@ export function extractBusinessName(text = '', category = null) {
   candidate = candidate.replace(/\b(?:the|a|an|some|any|other|nearby|best|top)\b/gi, ' ').replace(/\s+/g, ' ').trim();
 
   if (!candidate || /^(?:near|in|at|around|within|me|here|location)$/i.test(candidate)) return null;
+  if (category) {
+    const candidateLower = candidate.toLowerCase();
+    const categoryAliases = CATEGORY_ALIASES.find((cat) => cat.key === category.key)?.aliases || [];
+    for (const alias of categoryAliases) {
+      if (candidateLower === alias) return null;
+      const aliasIndex = candidateLower.indexOf(alias);
+      if (aliasIndex === 0) return null;
+      if (aliasIndex > 0) {
+        const prefix = candidateLower.slice(0, aliasIndex).trim();
+        const suffix = candidateLower.slice(aliasIndex + alias.length).trim();
+        if (!prefix || /^(?:near|in|at|around|within|current|location)\b/i.test(prefix)) return null;
+        if (!suffix) {
+          // "Spartans Salon" is a name; "find salon" has no meaningful prefix.
+          return candidate
+            .split(/\s+/)
+            .map((word) => /^[a-z]/i.test(word) ? word.charAt(0).toUpperCase() + word.slice(1).toLowerCase() : word)
+            .join(' ');
+        }
+      }
+    }
+  }
   if (CATEGORY_ALIASES.some((cat) => cat.aliases.some((alias) => candidate.toLowerCase() === alias))) return null;
   return candidate
     .split(/\s+/)
