@@ -29,6 +29,176 @@ function haversineDistance(lat1, lon1, lat2, lon2) {
   return Math.round(R * c * 10) / 10; // Rounded to 1 decimal place (e.g. 2.4 km)
 }
 
+export const LOCAL_CATEGORY_CATALOG = [
+  {
+    key: 'parks',
+    serviceCategory: 'Parks',
+    categoryTitle: 'Parks',
+    searchTerms: ['park', 'public park', 'garden'],
+    matchPattern: /\b(parks?|gardens?|botanical\s+gardens?|playgrounds?)\b/i,
+    rejectPattern: /\b(laptop|computer|mobile|phone|repair|hospital|clinic|cinema|theatre|theater|multiplex|restaurant|cafe|petrol|fuel|mall)\b/i,
+  },
+  {
+    key: 'shopping_malls',
+    serviceCategory: 'Shopping Malls',
+    categoryTitle: 'Shopping Malls',
+    searchTerms: ['shopping mall', 'mall', 'shopping center'],
+    matchPattern: /\b(shopping\s*malls?|malls?|shopping\s*cent(?:re|er)s?)\b/i,
+    rejectPattern: /\b(park|garden|hospital|clinic|laptop\s*repair|mobile\s*repair|petrol|fuel)\b/i,
+  },
+  {
+    key: 'petrol_pumps',
+    serviceCategory: 'Petrol Pumps',
+    categoryTitle: 'Petrol Pumps',
+    searchTerms: ['petrol pump', 'fuel station', 'gas station'],
+    matchPattern: /\b(petrol\s*pumps?|petrol\s*stations?|gas\s*stations?|fuel\s*stations?|petrol\s*bunks?)\b/i,
+    rejectPattern: /\b(park|garden|laptop|computer|mobile|hospital|clinic|cinema|theatre|restaurant|mall)\b/i,
+  },
+  {
+    key: 'cinemas',
+    serviceCategory: 'Cinema Theatres',
+    categoryTitle: 'Cinema Theatres',
+    searchTerms: ['cinema', 'theatre', 'multiplex'],
+    matchPattern: /\b(cinemas?|theatres?|theaters?|multiplex(?:es)?|movies?|films?)\b/i,
+    rejectPattern: /\b(hospital|clinic|dispensary|doctor|pharma|medical|health|laptop|computer|park|petrol)\b/i,
+  },
+  {
+    key: 'hospitals',
+    serviceCategory: 'Hospitals',
+    categoryTitle: 'Hospitals',
+    searchTerms: ['hospital', 'clinic'],
+    matchPattern: /\b(hospitals?|clinics?|doctors?|cardiolog\w*|dermatolog\w*|medical\s*cent(?:re|er)s?|healthcare|dentists?)\b/i,
+    rejectPattern: /\b(cinema|theatre|theater|multiplex|phone|laptop|computer|restaurant|park|mall|petrol)\b/i,
+  },
+  {
+    key: 'restaurants',
+    serviceCategory: 'Restaurants',
+    categoryTitle: 'Restaurants',
+    searchTerms: ['restaurant', 'cafe'],
+    matchPattern: /\b(restaurants?|din(?:e|ing)|cafes?|food\s*courts?|bistros?|dhabas?|eater(?:y|ies))\b/i,
+    rejectPattern: /\b(hospital|clinic|dispensary|theatre|cinema|laptop|mobile|park|petrol)\b/i,
+  },
+  {
+    key: 'hotels',
+    serviceCategory: 'Hotels',
+    categoryTitle: 'Hotels',
+    searchTerms: ['hotel', 'lodge', 'resort'],
+    matchPattern: /\b(hotels?|lodges?|resorts?)\b/i,
+    rejectPattern: /\b(hospital|clinic|laptop|mobile|repair|park|petrol)\b/i,
+  },
+  {
+    key: 'laptop_repair',
+    serviceCategory: 'Laptop Repair Centres',
+    categoryTitle: 'Laptop Repair Centres',
+    searchTerms: ['laptop repair', 'computer repair', 'computer shop', 'computer service', 'laptop store'],
+    matchPattern: /\b(laptop|computer|dell\s*repair|pc\s*repair)\b/i,
+    rejectPattern: /\b(hospital|clinic|dispensary|doctor|pharma|medical|health|park|garden|cinema|theatre|restaurant|mall|petrol)\b/i,
+  },
+  {
+    key: 'mobile_repair',
+    serviceCategory: 'Mobile Phone Service Centres',
+    categoryTitle: 'Mobile Phone Service Centres',
+    searchTerms: ['mobile repair', 'mobile service', 'phone repair', 'mobiles', 'electronics repair'],
+    matchPattern: /\b(mobile|phone|smartphone|iphone|android|cell\s*phone)\b/i,
+    rejectPattern: /\b(hospital|clinic|dispensary|doctor|pharma|medical|health|park|garden|cinema|theatre|restaurant|mall|petrol)\b/i,
+  },
+  {
+    key: 'pharmacies',
+    serviceCategory: 'Pharmacies',
+    categoryTitle: 'Pharmacies',
+    searchTerms: ['pharmacy', 'medical shop', 'chemist'],
+    matchPattern: /\b(pharmac(?:y|ies)|medical\s*shops?|chemists?)\b/i,
+    rejectPattern: /\b(cinema|theatre|laptop|mobile|park|mall|petrol)\b/i,
+  },
+  {
+    key: 'banks_atms',
+    serviceCategory: 'Banks & ATMs',
+    categoryTitle: 'Banks & ATMs',
+    searchTerms: ['bank', 'atm'],
+    matchPattern: /\b(atms?|banks?)\b/i,
+    rejectPattern: /\b(cinema|theatre|laptop|mobile|park|restaurant|hospital)\b/i,
+  },
+  {
+    key: 'gyms',
+    serviceCategory: 'Gyms & Fitness Centres',
+    categoryTitle: 'Gyms & Fitness Centres',
+    searchTerms: ['gym', 'fitness center'],
+    matchPattern: /\b(gyms?|fitness\s*(?:cent(?:re|er)s?|clubs?))\b/i,
+    rejectPattern: /\b(cinema|theatre|laptop|mobile|hospital|petrol)\b/i,
+  },
+  {
+    key: 'supermarkets',
+    serviceCategory: 'Supermarkets',
+    categoryTitle: 'Supermarkets',
+    searchTerms: ['supermarket', 'grocery store'],
+    matchPattern: /\b(supermarkets?|grocery\s*stores?|grocer(?:y|ies)|hypermarkets?)\b/i,
+    rejectPattern: /\b(hospital|clinic|laptop|mobile|cinema|petrol)\b/i,
+  },
+  {
+    key: 'electricians',
+    serviceCategory: 'Electricians',
+    categoryTitle: 'Electricians',
+    searchTerms: ['electrician'],
+    matchPattern: /\b(electricians?|electrical)\b/i,
+    rejectPattern: /\b(hospital|clinic|park|cinema|restaurant)\b/i,
+  },
+  {
+    key: 'plumbers',
+    serviceCategory: 'Plumbers',
+    categoryTitle: 'Plumbers',
+    searchTerms: ['plumber'],
+    matchPattern: /\b(plumbers?|plumbing)\b/i,
+    rejectPattern: /\b(hospital|clinic|park|cinema|restaurant)\b/i,
+  },
+  {
+    key: 'service_centres',
+    serviceCategory: 'Service Centres',
+    categoryTitle: 'Service Centres',
+    searchTerms: ['service center', 'repair shop'],
+    matchPattern: /\b(service\s*cent(?:re|er)s?|repair\s*(?:cent(?:re|er)s?|shops?))\b/i,
+    rejectPattern: /\b(hospital|clinic|park|cinema|restaurant)\b/i,
+  },
+];
+
+/**
+ * Extracts the explicit local place/service category from user text.
+ * Returns null if no category is mentioned (e.g., pure follow-up like "Show the closest three").
+ */
+export function extractLocalCategory(text = '') {
+  const lower = String(text || '').toLowerCase().trim();
+  if (!lower) return null;
+
+  for (const cat of LOCAL_CATEGORY_CATALOG) {
+    if (cat.matchPattern.test(lower)) {
+      return { ...cat };
+    }
+  }
+
+  // Generic noun-phrase extraction for any other explicit place search (e.g. "5 bookstores near me")
+  const genericMatch = lower.match(
+    /\b(?:find|search(?:\s+for)?|look\s+for|locate|show(?:\s+me)?|tell\s+me(?:\s+the)?|give\s+me(?:\s+the)?|list)\s+(?:the\s+)?(?:nearest\s+|closest\s+|top\s+|best\s+)?(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten)?\s*([a-z][a-z\s]{2,28}?)\s+(?:near\s+me|nearby|around\s+me|in\s+[a-z]|at\s+[a-z])/i
+  );
+  if (genericMatch && genericMatch[1]) {
+    const rawNoun = genericMatch[1].trim();
+    const stopWords = new Set(['more', 'other', 'another', 'ones', 'results', 'options', 'places', 'centres', 'centers', 'locations', 'closest', 'nearest', 'first', 'second', 'third']);
+    if (!stopWords.has(rawNoun) && rawNoun.length >= 3) {
+      const titled = rawNoun
+        .split(/\s+/)
+        .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+        .join(' ');
+      return {
+        key: `custom:${rawNoun}`,
+        serviceCategory: titled,
+        categoryTitle: titled,
+        searchTerms: [rawNoun],
+        rejectPattern: null,
+      };
+    }
+  }
+
+  return null;
+}
+
 class LocalServiceResearcher {
   constructor() {
     this.name = 'LocalServiceResearcher';
@@ -64,11 +234,25 @@ class LocalServiceResearcher {
       this.conversationResultsCache.get(conversationId) ||
       null;
 
-    const isFollowUp = Boolean(
-      taskContext.isFollowUp ||
-      taskContext.followUpType === 'LOCAL_RESEARCH_FOLLOW_UP' ||
-      this.isFollowUpQuery(userRequest, lastResearchResults)
-    );
+    // Explicit new category or explicit new city ALWAYS overrides stale follow-up flags
+    const explicitCategory = extractLocalCategory(userRequest);
+    const prevCategoryKey =
+      lastResearchResults?.categoryKey ||
+      extractLocalCategory(lastResearchResults?.serviceCategory || lastResearchResults?.categoryTitle || '')?.key ||
+      null;
+    const categoryChanged = Boolean(explicitCategory && prevCategoryKey && explicitCategory.key !== prevCategoryKey);
+    const hasExplicitNewPlace =
+      /\b(?:in|at)\s+(?!me\b|here\b)[a-z]{3,}/i.test(userRequest) &&
+      !/\b(?:within|less than)\s+\d+/i.test(userRequest);
+
+    const isFollowUp =
+      !categoryChanged &&
+      !hasExplicitNewPlace &&
+      Boolean(
+        taskContext.isFollowUp ||
+        taskContext.followUpType === 'LOCAL_RESEARCH_FOLLOW_UP' ||
+        this.isFollowUpQuery(userRequest, lastResearchResults)
+      );
 
     if (isFollowUp) {
       logger.info(`[Local Service Researcher] Follow-up detected for "${userRequest}". Answering from conversation memory without external API call.`);
@@ -81,10 +265,22 @@ class LocalServiceResearcher {
       });
     }
 
+    // Preserve valid userLocation across "near me" category switches if caller didn't re-attach it
+    const effectiveLocation =
+      userLocation ||
+      (/\bnear\s+me\b|\bnearby\b|\baround\s+me\b/i.test(userRequest) && lastResearchResults?.center
+        ? {
+            lat: lastResearchResults.center.lat,
+            lng: lastResearchResults.center.lng,
+            name: lastResearchResults.searchLocation,
+            source: lastResearchResults.locationSource || 'browser_geolocation',
+          }
+        : null);
+
     logger.info(`[Local Service Researcher] Initiating verified research for: "${userRequest}"`);
 
     // 1. Understand request entities, location, requirements, and target count
-    const params = await this.extractResearchParameters(userRequest, userLocation);
+    const params = await this.extractResearchParameters(userRequest, effectiveLocation);
 
     // If location is required ("near me") but user denied or location is missing
     if (params.isLocationRequired) {
@@ -155,6 +351,7 @@ class LocalServiceResearcher {
         conversationId,
         missionId: taskContext.taskId || taskContext.missionId || requestId,
         originalQuery: userRequest,
+        categoryKey: params.categoryKey,
         serviceCategory: params.serviceCategory,
         categoryTitle: params.categoryTitle,
         searchLocation: params.targetLocation,
@@ -248,22 +445,23 @@ class LocalServiceResearcher {
     // Parse requested result count
     let targetCount = 5;
     const countMatch = text.match(
-      /\b(one|two|three|four|five|six|seven|eight|nine|ten|\d+)\s+(?:top|best|nearby|verified|different)?\s*(?:cinema|theatre|theater|movie|multiplex|hospital|clinic|doctor|restaurant|cafe|laptop|computer|mobile|phone|repair|service|provider|business|shop)s?\b/i
+      /\b(one|two|three|four|five|six|seven|eight|nine|ten|\d+)\s+(?:top|best|nearby|verified|different|closest|nearest)?\s*[a-z]{3,}/i
     );
     if (countMatch && countMatch[1]) {
       const wordMap = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10 };
       const parsed = parseInt(countMatch[1], 10);
-      targetCount = isNaN(parsed) ? (wordMap[countMatch[1].toLowerCase()] || 5) : parsed;
+      const val = isNaN(parsed) ? (wordMap[countMatch[1].toLowerCase()] || 5) : parsed;
+      if (val >= 1 && val <= 20) targetCount = val;
     }
 
-    // Parse search radius (default: 15km for cinemas/hospitals, 10km for restaurants)
+    // Parse search radius (default: 15km, 10km for restaurants/parks)
     let radiusKm = 15;
     const radiusMatch = text.match(/within\s+(\d+)\s*(?:km|kilometers?)/i);
     if (radiusMatch) {
       radiusKm = parseInt(radiusMatch[1], 10) || 15;
     }
 
-    // Identify specific brand requested (e.g., "KG Cinemas", "Dell", etc.)
+    // Identify specific brand or service requirement (e.g., "KG Cinemas", "Dell display replacement")
     let brandQuery = null;
     const kgMatch = text.match(/\b(KG\s*Cinemas?|KG\s*Big\s*Cinema)\b/i);
     if (kgMatch) {
@@ -273,45 +471,21 @@ class LocalServiceResearcher {
     if (dellMatch) {
       brandQuery = 'Dell';
     }
+    let serviceRequirement = null;
+    const reqMatch = text.match(/\b(?:that\s+(?:provide|offer|do|have)|for|with)\s+([A-Za-z0-9\s-]{4,50})(?:[.,;]|$)/i);
+    if (reqMatch && reqMatch[1] && !/^(?:me|near me|you|all)$/i.test(reqMatch[1].trim())) {
+      serviceRequirement = reqMatch[1].trim();
+    }
 
-    // Determine category and search keywords
-    let serviceCategory = 'Local Services';
-    let categoryTitle = 'Cinema Theatres'; // Default to Cinema Theatres if context indicates cinema/theatre
-    let searchTerms = ['services'];
-
-    if (/cinema|theatre|theater|multiplex|movie|film/i.test(lower)) {
-      serviceCategory = 'Cinema Theatres';
-      categoryTitle = 'Cinema Theatres';
-      searchTerms = ['cinema', 'theatre', 'multiplex'];
-    } else if (/hospital|clinic|doctor|cardiolog|dermatolog|medical|healthcare/i.test(lower)) {
-      serviceCategory = 'Hospitals';
-      categoryTitle = 'Hospitals';
-      searchTerms = ['hospital', 'clinic'];
-    } else if (/restaurant|dine|dining|cafe|food|bistro|dhaba|hotel/i.test(lower)) {
-      serviceCategory = 'Restaurants';
-      categoryTitle = 'Restaurants';
-      searchTerms = ['restaurant', 'cafe'];
-      if (!radiusMatch) radiusKm = 10;
-    } else if (/laptop|computer|dell\s*repair|pc\s*repair/i.test(lower)) {
-      serviceCategory = 'Laptop Repair Centres';
-      categoryTitle = 'Laptop Repair Centres';
-      searchTerms = ['laptop repair', 'computer repair', 'computer shop', 'computer service', 'laptop store'];
-    } else if (/mobile|phone|smartphone|iphone|android|cell\s*phone/i.test(lower)) {
-      serviceCategory = 'Mobile Phone Service Centres';
-      categoryTitle = 'Mobile Phone Service Centres';
-      searchTerms = ['mobile repair', 'mobile service', 'phone repair', 'mobiles', 'electronics repair'];
-    } else if (/electrician|electrical/i.test(lower)) {
-      serviceCategory = 'Electricians';
-      categoryTitle = 'Electricians';
-      searchTerms = ['electrician'];
-    } else if (/plumber|plumbing/i.test(lower)) {
-      serviceCategory = 'Plumbers';
-      categoryTitle = 'Plumbers';
-      searchTerms = ['plumber'];
-    } else if (/service\s*cent(?:re|er)|repair/i.test(lower)) {
-      serviceCategory = 'Service Centres';
-      categoryTitle = 'Service Centres';
-      searchTerms = ['service center', 'repair shop'];
+    // Determine category and search keywords dynamically (never hardcode Cinema Theatres as fallback)
+    const extractedCat = extractLocalCategory(text);
+    const categoryKey = extractedCat?.key || 'local_services';
+    const serviceCategory = extractedCat?.serviceCategory || 'Local Services';
+    const categoryTitle = extractedCat?.categoryTitle || 'Local Services';
+    const searchTerms = extractedCat?.searchTerms || ['services'];
+    const rejectPattern = extractedCat?.rejectPattern || null;
+    if (!radiusMatch && (categoryKey === 'restaurants' || categoryKey === 'parks' || categoryKey === 'petrol_pumps')) {
+      radiusKm = 10;
     }
 
     // Location Resolution
@@ -455,8 +629,11 @@ class LocalServiceResearcher {
       isLocationRequired: false,
       searchState: 'LOCATION_RESOLVED',
       isNearMe,
+      categoryKey,
       serviceCategory,
       categoryTitle,
+      serviceRequirement,
+      rejectPattern,
       targetCount,
       radiusKm,
       brandQuery,
@@ -783,18 +960,21 @@ class LocalServiceResearcher {
       };
     }
 
+    // Category relevance filtering: reject results that belong to an unrelated category
+    const relevantCandidates = candidates.filter((c) => this.isProviderRelevantToCategory(c, params));
+
     // Distance filtering: filter out excessively far results if local options exist
-    if (center && candidates.some((c) => c.distanceKmNum !== null && c.distanceKmNum <= radiusKm * 1.5)) {
+    let finalPool = relevantCandidates;
+    if (center && finalPool.some((c) => c.distanceKmNum !== null && c.distanceKmNum <= radiusKm * 1.5)) {
       const maxAllowedDist = Math.max(radiusKm * 1.5, 25);
-      const filtered = candidates.filter((c) => c.distanceKmNum === null || c.distanceKmNum <= maxAllowedDist || c.isBrandMatch);
+      const filtered = finalPool.filter((c) => c.distanceKmNum === null || c.distanceKmNum <= maxAllowedDist || c.isBrandMatch);
       if (filtered.length >= targetCount) {
-        candidates.length = 0;
-        candidates.push(...filtered);
+        finalPool = filtered;
       }
     }
 
     // Sort by distance ascending when distance is available (brand matches prioritized)
-    candidates.sort((a, b) => {
+    finalPool.sort((a, b) => {
       if (a.isBrandMatch && !b.isBrandMatch) return -1;
       if (!a.isBrandMatch && b.isBrandMatch) return 1;
       if (a.distanceKmNum !== null && b.distanceKmNum !== null) {
@@ -805,11 +985,11 @@ class LocalServiceResearcher {
 
     params.brandNotFoundNotice = brandNotFoundNotice;
 
-    // Slice to requested count
-    const retained = candidates.slice(0, targetCount);
+    // Slice to requested count (never backfill with unrelated places)
+    const retained = finalPool.slice(0, targetCount);
 
     // Diagnostics Point 8: Business search result count
-    logger.info(`[DIAGNOSTICS][Point 8] Business search result count: ${retained.length} providers found (candidates: ${candidates.length}, requested: ${targetCount})`);
+    logger.info(`[DIAGNOSTICS][Point 8] Business search result count: ${retained.length} providers found (candidates: ${finalPool.length}, requested: ${targetCount})`);
 
     let searchState = 'RESULTS_FOUND';
     if (retained.length === 0) {
@@ -824,6 +1004,33 @@ class LocalServiceResearcher {
       error: null,
       httpStatus: 200,
     };
+  }
+
+  /**
+   * Validates that a candidate business/place matches the requested category
+   * and does not belong to an unrelated category.
+   */
+  isProviderRelevantToCategory(candidate, params = {}) {
+    if (!candidate) return false;
+    const text = `${candidate.businessName || ''} ${candidate.category || ''} ${candidate.description || ''}`.toLowerCase();
+    if (!text.trim()) return false;
+
+    if (params.rejectPattern && params.rejectPattern.test(text)) {
+      // Allow only if the business name itself explicitly contains one of the target search terms
+      const matchesTarget = (params.searchTerms || []).some((t) => text.includes(String(t).toLowerCase()));
+      if (!matchesTarget) return false;
+    }
+
+    if (params.categoryKey === 'parks') {
+      if (/\b(laptop|computer|mobile|phone|repair|hospital|clinic|cinema|theatre|mall|petrol|fuel|restaurant|cafe)\b/i.test(text) && !/\b(park|garden|botanical|playground|grounds)\b/i.test(text)) {
+        return false;
+      }
+    } else if (params.categoryKey === 'laptop_repair') {
+      if (/\b(park|garden|playground|restaurant|cafe|hospital|clinic|cinema|theatre|mall|petrol|fuel)\b/i.test(text) && !/\b(laptop|computer|dell|hp|lenovo|asus|acer|pc|repair|service)\b/i.test(text)) {
+        return false;
+      }
+    }
+    return true;
   }
 
   /**
@@ -1256,17 +1463,21 @@ class LocalServiceResearcher {
 
     // Check if user requests a new search or more results explicitly
     if (
-      /^(?:find|search|look for|locate)\s+(?:\d+|more|other|another|new)\s+/i.test(lower) ||
+      /^(?:now\s+)?(?:find|search(?:\s+for)?|look\s+for|locate|tell\s+me(?:\s+the)?|show\s+me(?:\s+the)?|give\s+me(?:\s+the)?|list)\s+(?:the\s+)?(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten|more|other|another|new)\s+(?!more\b|closest\b|nearest\b)/i.test(lower) ||
       /\b(?:find|search\s+for|show\s+me)\s+(?:5|five|10|ten|\d+)\s+more\b/i.test(lower) ||
-      /\b(?:in|at)\s+(?:chennai|bangalore|bengaluru|mumbai|delhi|hyderabad|kolkata|pune|ooty|tirupur|salem|madurai|calicut|kochi)\b/i.test(lower)
+      (/\b(?:in|at)\s+(?!me\b|here\b)[a-z]{3,}/i.test(lower) && !/\b(?:within|less than)\s+\d+/i.test(lower))
     ) {
       return false;
     }
 
-    // Check if category changed (e.g. mobile centres -> laptop repair) when previous results exist
+    // Check if category changed (e.g. laptop repair -> parks, hospitals -> restaurants) when previous results exist
     if (lastResearchResults) {
-      const prevCategory = (lastResearchResults.serviceCategory || lastResearchResults.categoryTitle || '').toLowerCase();
-      if (this.detectCategoryChange(lower, prevCategory)) {
+      if (this.detectCategoryChange(lower, lastResearchResults)) {
+        return false;
+      }
+
+      // If the user explicitly names a category + "near me" / "nearby", treat as a new search
+      if (extractLocalCategory(lower) && /\b(near\s+me|nearby|around\s+me)\b/i.test(lower)) {
         return false;
       }
 
@@ -1279,8 +1490,9 @@ class LocalServiceResearcher {
 
     // Check for follow-up inquiry patterns
     const followUpPatterns = [
-      /\b(?:among\s+(?:all\s+)?(?:these|the|those)|which\s+(?:one|centre|center|theatre|theater|cinema|hospital|restaurant|shop|place)\s+is)\b/i,
+      /\b(?:among\s+(?:all\s+)?(?:these|the|those)|which\s+(?:one|centre|center|theatre|theater|cinema|hospital|restaurant|park|mall|shop|place)\s+is)\b/i,
       /\b(?:which\s+(?:is|one\s+is)\s+(?:closely\s*near|closest|closer|nearest|second\s*closest|third\s*closest|cheapest|best|highest|top))\b/i,
+      /\b(?:(?:show|give|tell)(?:\s+me)?(?:\s+only)?\s+(?:the\s+)?(?:closest|nearest|top)\s+(?:\d+|one|two|three|four|five))\b/i,
       /\b(?:which\s+of\s+these\s+is|closest\s+(?:one|to\s+me)|nearest\s+(?:one|to\s+me)|second\s+closest|third\s+closest)\b/i,
       /\b(?:(?:address|phone|contact|directions?|details)\s+of\s+(?:the\s+)?(?:first|second|third|fourth|fifth|1st|2nd|3rd|4th|5th|that|closest))\b/i,
       /\b(?:show\s+me\s+its\s+address|give\s+me\s+its\s+address|give\s+me\s+directions\s+to\s+that|directions\s+to\s+that\s+centre)\b/i,
@@ -1297,23 +1509,19 @@ class LocalServiceResearcher {
   }
 
   /**
-   * Detect if the query switches to a different business category
+   * Detect if the query switches to a different business or place category
    */
-  detectCategoryChange(lower, prevCategory) {
-    if (!prevCategory) return false;
-    const isMobile = /mobile|phone/i.test(prevCategory);
-    const isLaptop = /laptop|computer/i.test(prevCategory);
-    const isCinema = /cinema|theatre|theater|movie/i.test(prevCategory);
-    const isHospital = /hospital|clinic|doctor/i.test(prevCategory);
-    const isRestaurant = /restaurant|cafe|food/i.test(prevCategory);
+  detectCategoryChange(lower, prevContextOrCategory) {
+    if (!prevContextOrCategory) return false;
+    const prevKey = typeof prevContextOrCategory === 'string'
+      ? extractLocalCategory(prevContextOrCategory)?.key || null
+      : (prevContextOrCategory.categoryKey ||
+          extractLocalCategory(prevContextOrCategory.serviceCategory || prevContextOrCategory.categoryTitle || '')?.key ||
+          null);
 
-    if (isMobile && /\b(laptop|computer|cinema|theatre|theater|hospital|clinic|restaurant|cafe)\b/i.test(lower)) return true;
-    if (isLaptop && /\b(mobile|phone|cinema|theatre|theater|hospital|clinic|restaurant|cafe)\b/i.test(lower)) return true;
-    if (isCinema && /\b(mobile|phone|laptop|computer|hospital|clinic|restaurant|cafe)\b/i.test(lower)) return true;
-    if (isHospital && /\b(mobile|phone|laptop|computer|cinema|theatre|theater|restaurant|cafe)\b/i.test(lower)) return true;
-    if (isRestaurant && /\b(mobile|phone|laptop|computer|cinema|theatre|theater|hospital|clinic)\b/i.test(lower)) return true;
-
-    return false;
+    const newCat = extractLocalCategory(lower);
+    if (!newCat || !prevKey) return false;
+    return newCat.key !== prevKey;
   }
 
   /**
@@ -1419,6 +1627,19 @@ class LocalServiceResearcher {
       targetFocused = third;
 
       answer = `**${third.businessName} is the third closest among the ${countText} ${categoryTitle.toLowerCase()} found.**\n\n- **Distance**: ${third.distance || third.distanceKm}\n- **Address**: ${third.address}\n- **Directions**: [Get Directions](${third.directionsUrl})`;
+    } else if (/\b(?:closest|nearest|top)\s+(one|two|three|four|five|\d+)\b/i.test(lower)) {
+      resolvedIntent = 'CLOSEST_N';
+      const wordMap = { one: 1, two: 2, three: 3, four: 4, five: 5 };
+      const nMatch = lower.match(/\b(?:closest|nearest|top)\s+(one|two|three|four|five|\d+)\b/i);
+      const n = nMatch ? (wordMap[nMatch[1].toLowerCase()] || parseInt(nMatch[1], 10) || 3) : 3;
+      const sliced = sortedByDist.slice(0, n);
+      resolvedReferenceText = `closest ${sliced.length} ${categoryTitle.toLowerCase()}`;
+      targetFocused = sliced[0] || closest;
+
+      answer = `### Closest ${sliced.length} ${categoryTitle}\n\nHere are the **${sliced.length}** closest ${categoryTitle.toLowerCase()} from your previous results:\n\n`;
+      sliced.forEach((p, idx) => {
+        answer += `${idx + 1}. **${p.businessName}** — ${p.distance || p.distanceKm || 'Distance available on map'}\n   - **Address**: ${p.address}\n   - **Directions**: [Get Directions](${p.directionsUrl})\n\n`;
+      });
     } else if (/(closely\s*near|closest|nearest|closer\b|which.*near)/i.test(lower)) {
       resolvedIntent = 'CLOSEST';
       resolvedReferenceText = closest.businessName;

@@ -4,6 +4,7 @@ import FileMetadata from '../models/FileMetadata.js';
 import fileStorageService from './fileStorageService.js';
 import { tokenize, scoreBm25Passage } from './nlp/index.js';
 import { logger } from '../utils/logger.js';
+import { extractLocalCategory } from './localServiceResearcher.js';
 
 const SPREADSHEET_EXT_RE = /\.(csv|tsv|xlsx|xls)$/i;
 const IMAGE_EXT_RE = /\.(png|jpe?g|webp|gif|svg)$/i;
@@ -906,24 +907,25 @@ class ConversationContextEngine {
           : false)
     );
 
-    // Check if user is asking for a brand new search in another category
-    const prevCategory = (lastResearchResults?.serviceCategory || lastResearchResults?.categoryTitle || '').toLowerCase();
-    const isNewCategorySearch =
-      (/\b(laptop|computer)\b/i.test(lower) && !/laptop|computer/i.test(prevCategory)) ||
-      (/\b(cinema|theatre|theater|multiplex|movie)\b/i.test(lower) && !/cinema|theatre|theater|movie/i.test(prevCategory)) ||
-      (/\b(hospital|clinic|doctor)\b/i.test(lower) && !/hospital|clinic/i.test(prevCategory)) ||
-      (/\b(restaurant|cafe|food)\b/i.test(lower) && !/restaurant|cafe/i.test(prevCategory)) ||
-      (/\b(mobile|phone)\s*(?:repair|service|centre|center|shop)?/i.test(lower) && !/mobile|phone/i.test(prevCategory));
+    // Check if user is asking for a brand new search in another category or location
+    const prevCategoryKey =
+      lastResearchResults?.categoryKey ||
+      extractLocalCategory(lastResearchResults?.serviceCategory || lastResearchResults?.categoryTitle || '')?.key ||
+      null;
+    const currentCategory = extractLocalCategory(userMessage);
+    const isNewCategorySearch = Boolean(currentCategory && (!prevCategoryKey || currentCategory.key !== prevCategoryKey));
 
-    // Check if user explicitly requests more or another search
+    // Check if user explicitly requests a new search (e.g. "Now tell me the 5 parks near me", "Find shopping malls in Chennai")
     const isExplicitNewSearch =
-      /^(?:find|search|look for|locate)\s+(?:\d+|more|other|another|new)\s+/i.test(lower) ||
+      /^(?:now\s+)?(?:find|search(?:\s+for)?|look\s+for|locate|tell\s+me(?:\s+the)?|show\s+me(?:\s+the)?|give\s+me(?:\s+the)?|list)\s+(?:the\s+)?(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten|more|other|another|new)\s+(?!more\b|closest\b|nearest\b)/i.test(lower) ||
       /\b(?:find|search\s+for|show\s+me)\s+(?:5|five|10|ten|\d+)\s+more\b/i.test(lower) ||
-      /\b(?:in|at)\s+(?:chennai|bangalore|bengaluru|mumbai|delhi|hyderabad|kolkata|pune|ooty|tirupur|salem|madurai|calicut|kochi)\b/i.test(lower);
+      Boolean(currentCategory && /\b(near\s+me|nearby|around\s+me)\b/i.test(lower)) ||
+      (/\b(?:in|at)\s+(?!me\b|here\b)[a-z]{3,}/i.test(lower) && !/\b(?:within|less than)\s+\d+/i.test(lower));
 
     // Check for explicit follow-up indicators
     const isLocalFollowUpPattern =
-      /(?:among\s+(?:all\s+)?(?:these|the|those)|which\s+(?:one|centre|center|theatre|theater|cinema|hospital|restaurant|shop|place)\s+is|which\s+(?:is|one\s+is)\s+(?:closely\s*near|closest|closer|nearest|second\s*closest|third\s*closest|cheapest|best|highest|top)|which\s+of\s+these\s+is|which\s+(?:ones?\s+)?are\s+within|closest\s+(?:one|to\s+me)|nearest\s+(?:one|to\s+me)|second\s+closest|third\s+closest)/i.test(lower) ||
+      /(?:among\s+(?:all\s+)?(?:these|the|those)|which\s+(?:one|centre|center|theatre|theater|cinema|hospital|restaurant|park|mall|shop|place)\s+is|which\s+(?:is|one\s+is)\s+(?:closely\s*near|closest|closer|nearest|second\s*closest|third\s*closest|cheapest|best|highest|top)|which\s+of\s+these\s+is|which\s+(?:ones?\s+)?are\s+within|closest\s+(?:one|to\s+me)|nearest\s+(?:one|to\s+me)|second\s+closest|third\s+closest)/i.test(lower) ||
+      /(?:(?:show|give|tell)(?:\s+me)?(?:\s+only)?\s+(?:the\s+)?(?:closest|nearest|top)\s+(?:\d+|one|two|three|four|five))/i.test(lower) ||
       /(?:(?:address|phone|contact|directions?|details)\s+of\s+(?:the\s+)?(?:first|second|third|fourth|fifth|1st|2nd|3rd|4th|5th|that|closest)|show\s+me\s+its\s+address|give\s+me\s+its\s+address|give\s+me\s+directions\s+to\s+that)/i.test(lower) ||
       /(?:highest\s*rating|best\s*rating|which\s+has\s+the\s+highest\s*rating|cheapest|lowest\s*cost|within\s+\d+\s*(?:km|kilometers?)|less\s+than\s+\d+\s*(?:km|kilometers?)|centres?\s+within\s+\d+)/i.test(lower) ||
       /(?:compare\s+(?:the\s+)?(?:first|second|third|1st|2nd|3rd|these|all|both)|compare\s+.*and\s+.*)/i.test(lower) ||
