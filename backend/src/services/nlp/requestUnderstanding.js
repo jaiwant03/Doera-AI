@@ -84,6 +84,7 @@ export function extractBusinessName(text = '', category = null) {
   if (!src) return null;
   let candidate = src
     .replace(/^\s*(?:please\s+)?(?:find|search(?:\s+for)?|locate|show(?:\s+me)?|tell\s+me(?:\s+where)?|where\s+is|is)\s*/i, '')
+    .split(/\s+and\s+/i)[0]
     .replace(/\b(?:near\s+(?:me|here)|around\s+(?:me|here)|close\s+to\s+me)\b/gi, '')
     .replace(/\b(?:near|at|in)\s+[A-Za-z0-9][A-Za-z0-9 ,'-]{2,80}$/gi, '')
     .replace(/\bwithin\s+\d+(?:\.\d+)?\s*(?:km|kilometers?|kilometres?|m|meters?|metres?)\b/gi, '')
