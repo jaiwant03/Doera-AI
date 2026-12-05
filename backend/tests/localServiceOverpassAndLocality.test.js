@@ -321,7 +321,18 @@ describe('Local Service Research — Overpass Spatial POI, Progressive Radius & 
     expect(md).toContain('Only 1 barber shops & hair salons were found');
   });
 
-  test('Test 8: Location disabled or unresolved relative reference ("opposite my house" / "around my college") prompts for location', async () => {
+  test('Test 8: "Spartans Salon near me" is an exact-business lookup with a single requested result', async () => {
+    const res = await localServiceResearcher.researchLocalServices({
+      userRequest: 'Spartans Salon near me.',
+      userLocation: DEVICE_LOC,
+      conversationId: 'overpass-exact-name',
+    });
+    expect(res.params.exactBusinessName).toBe('Spartans Salon');
+    expect(res.params.brandQuery).toBe('Spartans Salon');
+    expect(res.params.targetCount).toBe(1);
+  });
+
+  test('Test 9: Location disabled or unresolved relative reference ("opposite my house" / "around my college") prompts for location', async () => {
     const rDisabled = await localServiceResearcher.researchLocalServices({
       userRequest: 'Tell me the nearby barber shop.',
       userLocation: { denied: true, source: 'denied' },
