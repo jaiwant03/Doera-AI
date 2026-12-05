@@ -23,8 +23,15 @@ import {
 import { drawRouteOnMap } from './RouteVisualization';
 import NearbyPlaces from './NearbyPlaces';
 
-// 100% Free, keyless, and watermark-free OpenStreetMap tile layer
-const TILE_URL = 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png';
+const TILE_URL = import.meta.env.VITE_MAP_TILE_URL || 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png';
+const TILE_ATTRIBUTION = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>';
+const isValidCoordinate = (lat, lng) =>
+  Number.isFinite(Number(lat)) &&
+  Number.isFinite(Number(lng)) &&
+  Number(lat) >= -90 &&
+  Number(lat) <= 90 &&
+  Number(lng) >= -180 &&
+  Number(lng) <= 180;
 
 const LocationMap = ({ locationData, userLocation, defaultTileMode = 'standard' }) => {
   const mapContainerRef = useRef(null);
@@ -38,7 +45,9 @@ const LocationMap = ({ locationData, userLocation, defaultTileMode = 'standard' 
   const [selectedPlaceId, setSelectedPlaceId] = useState(null);
 
   const places = useMemo(() => {
-    return Array.isArray(locationData?.places) ? locationData.places : [];
+    return Array.isArray(locationData?.places)
+      ? locationData.places.filter((place) => isValidCoordinate(place?.lat, place?.lng))
+      : [];
   }, [locationData]);
 
   const route = useMemo(() => {
@@ -52,26 +61,19 @@ const LocationMap = ({ locationData, userLocation, defaultTileMode = 'standard' 
     if (!mapContainerRef.current) return;
     if (mapInstanceRef.current) return; // Prevent double init
 
-    const initialCenter = locationData?.center
-      ? [locationData.center.lat, locationData.center.lng]
-      : [11.0168, 76.9558]; // Default Coimbatore fallback
-
-    const initialZoom = locationData?.zoom || (hasRoute ? 10 : places.length > 1 ? 12 : 14);
-
     const map = L.map(mapContainerRef.current, {
-      center: initialCenter,
-      zoom: initialZoom,
+      center: [20, 0],
+      zoom: 2,
       zoomControl: false,
-      attributionControl: false,
     });
 
     // Custom Luxury Zoom Control at top right
     L.control.zoom({ position: 'topright' }).addTo(map);
 
-    // Initial Tile Layer using OpenStreetMap (zero watermark, no API key needed)
     const tileLayer = L.tileLayer(TILE_URL, {
       maxZoom: 19,
       subdomains: 'abc',
+      attribution: TILE_ATTRIBUTION,
     }).addTo(map);
 
     tileLayerRef.current = tileLayer;
@@ -104,17 +106,20 @@ const LocationMap = ({ locationData, userLocation, defaultTileMode = 'standard' 
 
     const bounds = [];
 
+    const origin = locationData?.searchOrigin;
+    const hasSearchOrigin = origin && isValidCoordinate(origin.lat, origin.lng);
+
     // 1. Draw Polyline Route if available
     if (hasRoute && route.coordinates) {
       const drawn = drawRouteOnMap(map, route.coordinates);
       routeRef.current = drawn;
-      route.coordinates.forEach((coord) => bounds.push(coord));
+      route.coordinates.forEach((coord) => {
+        if (Array.isArray(coord) && isValidCoordinate(coord[0], coord[1])) bounds.push(coord);
+      });
     }
 
     // 2. Draw Place / Waypoint Markers
     places.forEach((place, index) => {
-      if (typeof place.lat !== 'number' || typeof place.lng !== 'number') return;
-
       const isStart = place.category === 'START' || place.index === 'A';
       const isFinish = place.category === 'FINISH' || place.index === 'B';
 
@@ -143,32 +148,52 @@ const LocationMap = ({ locationData, userLocation, defaultTileMode = 'standard' 
       bounds.push([place.lat, place.lng]);
     });
 
-    // 3. User Current Location Marker
-    if (userLocation && typeof userLocation.lat === 'number' && typeof userLocation.lng === 'number') {
-      const userMarker = L.marker([userLocation.lat, userLocation.lng], {
+    // Use the origin that produced this result set; do not mix it with a different
+    // device location that may have changed since the search was run.
+    if (hasSearchOrigin) {
+      const userMarker = L.marker([Number(origin.lat), Number(origin.lng)], {
         icon: createUserLocationIcon(),
       }).addTo(map);
       userMarker.bindPopup(
-        `<div class="doera-popup-card"><div class="doera-popup-title">📍 Your Location</div><div class="doera-popup-address">${userLocation.name || 'Current Device Position'}</div></div>`,
+        `<div class="doera-popup-card"><div class="doera-popup-title">Search origin</div><div class="doera-popup-address">${String(origin.label || 'Search origin').replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char])}</div></div>`,
         { closeButton: false }
       );
       markersRef.current.push(userMarker);
-      bounds.push([userLocation.lat, userLocation.lng]);
+      bounds.push([Number(origin.lat), Number(origin.lng)]);
+    } else if (userLocation && isValidCoordinate(userLocation.lat, userLocation.lng) && hasRoute) {
+      const userMarker = L.marker([Number(userLocation.lat), Number(userLocation.lng)], {
+        icon: createUserLocationIcon(),
+      }).addTo(map);
+      markersRef.current.push(userMarker);
+      bounds.push([Number(userLocation.lat), Number(userLocation.lng)]);
+    }
+
+    const radiusKm = Number(locationData?.searchRadiusKm);
+    if (hasSearchOrigin && Number.isFinite(radiusKm) && radiusKm > 0) {
+      const radius = L.circle([Number(origin.lat), Number(origin.lng)], {
+        radius: radiusKm * 1000,
+        color: '#F12D98',
+        weight: 1.5,
+        fillColor: '#F12D98',
+        fillOpacity: 0.08,
+      }).addTo(map);
+      markersRef.current.push(radius);
+      bounds.push(radius.getBounds().getSouthWest(), radius.getBounds().getNorthEast());
     }
 
     // Fit bounds automatically with padding
     if (bounds.length > 0) {
-      try {
-        map.fitBounds(bounds, { padding: [40, 40], maxZoom: 15 });
-      } catch (_) {}
+      map.fitBounds(bounds, { padding: [40, 40], maxZoom: 15 });
+    } else if (locationData?.center && isValidCoordinate(locationData.center.lat, locationData.center.lng)) {
+      map.setView([Number(locationData.center.lat), Number(locationData.center.lng)], locationData.zoom || 12);
     }
-  }, [places, hasRoute, route, userLocation, selectedPlaceId]);
+  }, [places, hasRoute, route, userLocation, selectedPlaceId, locationData]);
 
   // Handle place selection from cards below
   const handleSelectPlace = (place) => {
     setSelectedPlaceId(place.id);
     const map = mapInstanceRef.current;
-    if (!map || !place.lat || !place.lng) return;
+    if (!map || !isValidCoordinate(place.lat, place.lng)) return;
 
     map.flyTo([place.lat, place.lng], Math.max(map.getZoom(), 14), {
       duration: 0.8,
@@ -184,7 +209,10 @@ const LocationMap = ({ locationData, userLocation, defaultTileMode = 'standard' 
   const handleRecenter = () => {
     const map = mapInstanceRef.current;
     if (!map) return;
-    const bounds = places.map((p) => [p.lat, p.lng]);
+    const bounds = places.map((p) => [Number(p.lat), Number(p.lng)]);
+    if (locationData?.searchOrigin && isValidCoordinate(locationData.searchOrigin.lat, locationData.searchOrigin.lng)) {
+      bounds.push([Number(locationData.searchOrigin.lat), Number(locationData.searchOrigin.lng)]);
+    }
     if (bounds.length > 0) {
       map.fitBounds(bounds, { padding: [40, 40] });
     }

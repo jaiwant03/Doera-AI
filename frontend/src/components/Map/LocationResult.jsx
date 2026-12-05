@@ -79,7 +79,7 @@ const LocationResult = ({ place, index, isSelected, onSelect }) => {
 
           {place.distanceKm && (
             <span className="doera-place-dist">
-              🚗 {place.distanceKm} km
+              {place.distanceKm} straight-line
             </span>
           )}
         </div>
