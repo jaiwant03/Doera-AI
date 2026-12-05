@@ -159,7 +159,7 @@ export const LOCAL_CATEGORY_CATALOG = [
     categoryTitle: 'Laptop Repair Centres',
     searchTerms: ['laptop repair', 'computer repair', 'computer shop', 'computer service', 'laptop store'],
     osmTags: ['[shop=computer]', '[craft=electronics_repair]'],
-    allowedOsmTypes: ['computer', 'electronics', 'electronics_repair', 'it'],
+    allowedOsmTypes: ['computer', 'electronics', 'electronics_repair', 'it', 'laptop'],
     rejectOsmTypes: ['hospital', 'clinic', 'park', 'restaurant', 'cafe', 'cinema', 'mall', 'fuel', 'hairdresser', 'greengrocer', 'butcher'],
     positiveNamePattern: /\b(laptop|computer|pc|dell|hp|lenovo|asus|acer|macbook|apple|tech|systems|infotech|solutions|service|repair)\b/i,
     matchPattern: /\b(laptop|computer|dell\s*repair|pc\s*repair)\b/i,
