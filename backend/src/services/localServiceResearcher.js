@@ -723,8 +723,8 @@ class LocalServiceResearcher {
     }
 
     if (relativeLocationMatch && !extractedPlace) {
-      const hasCoords = userLocation && typeof userLocation.lat === 'number' && typeof userLocation.lng === 'number';
-      if (!hasCoords) {
+      const relativeCoordinates = validateCoordinates(userLocation?.lat, userLocation?.lng);
+      if (!relativeCoordinates.valid) {
         return {
           isLocationRequired: true,
           searchState: 'LOCATION_REQUIRED',
