@@ -1,0 +1,136 @@
+const CATEGORY_DEFINITIONS = [
+  {
+    key: 'tourist_attractions',
+    label: 'Tourist attractions',
+    aliases: ['tourist attractions', 'tourist places', 'tourist spots', 'attractions', 'places to visit', 'landmarks'],
+    tags: [
+      ['tourism', 'attraction'],
+      ['tourism', 'museum'],
+      ['tourism', 'viewpoint'],
+      ['tourism', 'theme_park'],
+      ['tourism', 'zoo'],
+      ['historic', 'castle'],
+      ['historic', 'monument'],
+      ['historic', 'memorial'],
+      ['historic', 'archaeological_site'],
+      ['historic', 'ruins'],
+      ['historic', 'fort'],
+      ['natural', 'peak'],
+      ['natural', 'cave_entrance'],
+      ['natural', 'waterfall'],
+      ['natural', 'hot_spring'],
+      ['natural', 'beach'],
+    ],
+  },
+  {
+    key: 'restaurants',
+    label: 'Restaurants',
+    aliases: ['restaurants', 'restaurant', 'cafes', 'cafe', 'food places', 'eateries'],
+    tags: [['amenity', 'restaurant'], ['amenity', 'cafe'], ['amenity', 'fast_food'], ['amenity', 'food_court']],
+  },
+  {
+    key: 'hotels',
+    label: 'Hotels and accommodation',
+    aliases: ['hotels', 'hotel', 'accommodation', 'guest houses', 'guest house', 'hostels', 'resorts'],
+    tags: [['tourism', 'hotel'], ['tourism', 'guest_house'], ['tourism', 'hostel'], ['tourism', 'motel'], ['tourism', 'resort']],
+  },
+  {
+    key: 'hospitals',
+    label: 'Hospitals and healthcare',
+    aliases: ['hospitals', 'hospital', 'healthcare', 'clinics', 'clinic', 'medical centres', 'medical centers'],
+    tags: [
+      ['amenity', 'hospital'],
+      ['amenity', 'clinic'],
+      ['amenity', 'doctors'],
+      ['healthcare', 'hospital'],
+      ['healthcare', 'clinic'],
+      ['healthcare', 'doctor'],
+      ['healthcare', 'health_centre'],
+      ['healthcare', 'health_post'],
+    ],
+  },
+  {
+    key: 'salons',
+    label: 'Salons and barbers',
+    aliases: ['salons', 'salon', 'beauty salons', 'barbers', 'barber shops', 'hairdressers'],
+    tags: [['shop', 'beauty'], ['shop', 'hairdresser'], ['shop', 'barber'], ['amenity', 'barber']],
+  },
+  {
+    key: 'shops',
+    label: 'Shops and shopping centres',
+    aliases: ['shopping centres', 'shopping centers', 'shopping malls', 'malls', 'shops', 'stores'],
+    tags: [['shop', '*'], ['shop', 'mall']],
+  },
+  {
+    key: 'laptop_repair',
+    label: 'Laptop and computer repair',
+    aliases: ['laptop repair centres', 'laptop repair centers', 'laptop repair', 'computer repair'],
+    tags: [['shop', 'computer']],
+  },
+  {
+    key: 'mobile_repair',
+    label: 'Mobile phone repair',
+    aliases: ['mobile repair centres', 'mobile repair centers', 'mobile repair', 'phone repair'],
+    tags: [['shop', 'mobile_phone']],
+  },
+  {
+    key: 'education',
+    label: 'Educational institutions',
+    aliases: ['educational institutions', 'schools', 'school', 'universities', 'university', 'colleges', 'college'],
+    tags: [['amenity', 'school'], ['amenity', 'university'], ['amenity', 'college'], ['amenity', 'kindergarten']],
+  },
+  {
+    key: 'public_facilities',
+    label: 'Public facilities',
+    aliases: ['public facilities', 'public facility', 'public services'],
+    tags: [
+      ['amenity', 'post_office'],
+      ['amenity', 'police'],
+      ['amenity', 'fire_station'],
+      ['amenity', 'library'],
+      ['amenity', 'townhall'],
+      ['amenity', 'community_centre'],
+      ['amenity', 'toilets'],
+    ],
+  },
+  {
+    key: 'popular_places',
+    label: 'Popular places',
+    aliases: ['popular places', 'popular attractions', 'best places'],
+    tags: [],
+    rankingRequired: true,
+  },
+];
+
+const escapedAlias = (alias) => alias.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+');
+
+export function extractGlobalCategory(text = '') {
+  const source = String(text).toLowerCase();
+  let match = null;
+
+  for (const category of CATEGORY_DEFINITIONS) {
+    for (const alias of category.aliases) {
+      const regex = new RegExp(`(?:^|\\b)${escapedAlias(alias)}(?:\\b|$)`, 'i');
+      if (regex.test(source) && (!match || alias.length > match.alias.length)) {
+        match = { category, alias };
+      }
+    }
+  }
+
+  if (!match) return null;
+  return {
+    key: match.category.key,
+    label: match.category.label,
+    tags: match.category.tags,
+    rankingRequired: Boolean(match.category.rankingRequired),
+  };
+}
+
+export function categoryMatchesTags(category, tags = {}) {
+  if (!category || !Array.isArray(category.tags)) return false;
+  return category.tags.some(([key, value]) => (
+    typeof tags[key] === 'string' && (value === '*' || tags[key] === value)
+  ));
+}
+
+export default CATEGORY_DEFINITIONS;

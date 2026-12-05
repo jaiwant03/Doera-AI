@@ -1,0 +1,38 @@
+import mongoose from 'mongoose';
+
+const GlobalDatasetImportSchema = new mongoose.Schema(
+  {
+    extractId: { type: String, required: true, index: true },
+    source: { type: String, required: true, default: 'Geofabrik' },
+    sourceUrl: { type: String, required: true },
+    datasetVersion: { type: String, required: true },
+    fileSizeBytes: { type: Number, required: true, min: 0 },
+    status: {
+      type: String,
+      enum: ['QUEUED', 'RUNNING', 'COMPLETED', 'FAILED'],
+      default: 'QUEUED',
+      index: true,
+    },
+    phase: { type: String, default: 'VALIDATING' },
+    lastCompletedBlock: { type: Number, default: -1, min: -1 },
+    processedBlocks: { type: Number, default: 0, min: 0 },
+    processedNodes: { type: Number, default: 0, min: 0 },
+    processedWays: { type: Number, default: 0, min: 0 },
+    processedRelations: { type: Number, default: 0, min: 0 },
+    insertedPlaces: { type: Number, default: 0, min: 0 },
+    updatedPlaces: { type: Number, default: 0, min: 0 },
+    importedBoundaries: { type: Number, default: 0, min: 0 },
+    rejectedElements: { type: Number, default: 0, min: 0 },
+    errorCount: { type: Number, default: 0, min: 0 },
+    lastError: { type: String, default: null },
+    startedAt: { type: Date, default: null },
+    completedAt: { type: Date, default: null },
+  },
+  { timestamps: true, collection: 'global_dataset_imports' }
+);
+
+GlobalDatasetImportSchema.index({ extractId: 1, createdAt: -1 });
+GlobalDatasetImportSchema.index({ status: 1, updatedAt: -1 });
+
+export default mongoose.models.GlobalDatasetImport ||
+  mongoose.model('GlobalDatasetImport', GlobalDatasetImportSchema);
