@@ -56,7 +56,7 @@ const CATEGORY_TAGS = [
 const SHOP_EXCLUSIONS = new Set(['computer', 'mobile_phone', 'beauty', 'hairdresser', 'barber']);
 const ALTERNATIVE_NAME_KEYS = ['alt_name', 'official_name', 'short_name', 'name:en', 'name:local'];
 
-function categoryFromTags(tags) {
+export function categoryFromOsmTags(tags) {
   for (const [[key, value], categoryKey] of CATEGORY_TAGS) {
     if (tags[key] === value) return categoryKey;
   }
@@ -154,7 +154,7 @@ export function transformGlobalOsmElement(element, { extractId, datasetVersion }
     };
   }
 
-  const categoryKey = categoryFromTags(tags);
+  const categoryKey = categoryFromOsmTags(tags);
   const name = String(tags.name || tags['name:en'] || '').trim();
   if (!categoryKey || !name) return null;
 

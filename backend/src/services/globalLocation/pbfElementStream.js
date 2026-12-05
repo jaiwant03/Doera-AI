@@ -36,6 +36,7 @@ function decodeDenseNodes(dense, stringTable, settings) {
   let id = 0;
   let latitude = 0;
   let longitude = 0;
+  let timestamp = 0;
   let tagIndex = 0;
   const keyValues = dense.keys_vals || [];
 
@@ -56,13 +57,18 @@ function decodeDenseNodes(dense, stringTable, settings) {
     }
     if (keyValues.length > 0) tagIndex += 1;
 
+    if (dense.denseinfo?.timestamp) timestamp += dense.denseinfo.timestamp[index] || 0;
+    const parsedTimestamp = dense.denseinfo?.timestamp
+      ? new Date(timestamp * settings.dateGranularity).toISOString()
+      : null;
+
     elements.push({
       type: 'node',
       id: String(id),
       lon: settings.lon_offset + (longitude / settings.granularity),
       lat: settings.lat_offset + (latitude / settings.granularity),
       tags,
-      timestamp: null,
+      timestamp: parsedTimestamp,
     });
   }
 
@@ -147,7 +153,7 @@ export function decodeOsmPbfBlock(block) {
   return elements;
 }
 
-export async function* readOsmPbfBlocks(filePath) {
+export async function openOsmPbf(filePath) {
   const input = createReadStream(filePath);
   try {
     const { header, blocks } = await readOsmPbf(input);
@@ -158,12 +164,26 @@ export async function* readOsmPbfBlocks(filePath) {
       throw new Error(`Unsupported required OSM PBF features: ${unsupported.join(', ')}.`);
     }
 
-    let blockIndex = 0;
-    for await (const block of blocks) {
-      yield { index: blockIndex, elements: decodeOsmPbfBlock(block) };
-      blockIndex += 1;
+    async function* decodedBlocks() {
+      try {
+        let blockIndex = 0;
+        for await (const block of blocks) {
+          yield { index: blockIndex, elements: decodeOsmPbfBlock(block) };
+          blockIndex += 1;
+        }
+      } finally {
+        input.destroy();
+      }
     }
-  } finally {
+
+    return { header, blocks: decodedBlocks() };
+  } catch (error) {
     input.destroy();
+    throw error;
   }
+}
+
+export async function* readOsmPbfBlocks(filePath) {
+  const { blocks } = await openOsmPbf(filePath);
+  yield* blocks;
 }

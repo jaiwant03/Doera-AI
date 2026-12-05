@@ -13,6 +13,8 @@ const GeographicRegionSchema = new mongoose.Schema(
     },
     parentRegionId: { type: String, default: null, index: true },
     countryCode: { type: String, default: null, index: true },
+    subdivisionCode: { type: String, default: null, index: true },
+    adminLevel: { type: Number, default: null },
     coverageExtractIds: { type: [String], default: [] },
     source: { type: String, enum: ['OpenStreetMap', 'Geofabrik'], required: true },
     sourceObjectType: { type: String, default: null },
