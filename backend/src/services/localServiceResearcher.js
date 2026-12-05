@@ -1011,9 +1011,6 @@ class LocalServiceResearcher {
     const rejectOsmTypes = extractedCat?.rejectOsmTypes || [];
     const positiveNamePattern = extractedCat?.positiveNamePattern || null;
     const rejectPattern = extractedCat?.rejectPattern || null;
-    if (!hasExplicitRadius && (categoryKey === 'restaurants' || categoryKey === 'parks' || categoryKey === 'petrol_pumps' || categoryKey === 'barber_shop')) {
-      radiusKm = 10;
-    }
 
     // Check for unresolved relative locations ("opposite my house", "around my college", "beside the bus stand")
     const relativeLocationMatch = text.match(
@@ -1551,27 +1548,32 @@ class LocalServiceResearcher {
       .filter((c) => this.isProviderRelevantToCategory(c, params))
       .map((c) => this.annotateVerificationLabels(c, params));
 
-    // Distance filtering: STEP 4 — single strict rule with narrow buffer for non-explicit radius
-    // Never use Math.max(radiusKm * 1.5, 25); never pass through null-distance results
+    // Geographic and distance filtering. Explicit city/country boundaries are
+    // respected independently of a nearby-radius search.
     let finalPool = relevantCandidates;
-    if (center) {
-      // Always reject null-distance results
-      const withDistance = finalPool.filter((c) => Number.isFinite(c.distanceKmNum));
-      const noDistance = finalPool.filter((c) => !Number.isFinite(c.distanceKmNum));
-      // null-distance results are rejected entirely per step 4
-      void noDistance; // explicitly discarded
+    if (params.boundingBox) {
+      const { minLat, maxLat, minLng, maxLng } = params.boundingBox;
+      finalPool = finalPool.filter((c) => {
+        const lat = c.location?.lat;
+        const lng = c.location?.lng;
+        return Number.isFinite(lat) &&
+          Number.isFinite(lng) &&
+          lat >= minLat &&
+          lat <= maxLat &&
+          lng >= minLng &&
+          lng <= maxLng;
+      });
+    }
 
+    if (center) {
+      const withDistance = finalPool.filter((c) => Number.isFinite(c.distanceKmNum));
+      const hasBoundaryOnlySearch = Boolean(params.boundingBox && !params.hasExplicitRadius);
       if (params.hasExplicitRadius) {
-        // Strict cap: only results at or within the requested radius
+        finalPool = withDistance.filter((c) => c.distanceKmNum <= radiusKm);
+      } else if (!hasBoundaryOnlySearch) {
         finalPool = withDistance.filter((c) => c.distanceKmNum <= radiusKm);
       } else {
-        // No explicit radius: apply radiusKm as cap; if zero results, allow 20% buffer
-        const withinRadius = withDistance.filter((c) => c.distanceKmNum <= radiusKm);
-        if (withinRadius.length === 0) {
-          finalPool = withDistance.filter((c) => c.distanceKmNum <= radiusKm * 1.2);
-        } else {
-          finalPool = withinRadius;
-        }
+        finalPool = withDistance;
       }
     }
 
@@ -1623,35 +1625,22 @@ class LocalServiceResearcher {
    */
   isProviderRelevantToCategory(candidate, params = {}) {
     if (!candidate) return false;
-    const nameText = `${candidate.businessName || ''} ${candidate.description || ''}`.toLowerCase();
-    const fullText = `${nameText} ${candidate.category || ''}`.toLowerCase();
-    if (!fullText.trim()) return false;
-
     const osmType = String(candidate.osmType || '').toLowerCase();
+    const osmClass = String(candidate.osmClass || '').toLowerCase();
     const allowedOsm = Array.isArray(params.allowedOsmTypes) ? params.allowedOsmTypes : [];
     const rejectedOsm = Array.isArray(params.rejectOsmTypes) ? params.rejectOsmTypes : [];
 
-    // 1. Explicit OSM tag rejection (e.g., greengrocer/butcher/copyshop/cosmetics for barber search)
     if (osmType && rejectedOsm.includes(osmType)) {
       return false;
     }
 
-    // 2. Explicit OSM tag confirmation
     const osmTagMatch = Boolean(osmType && allowedOsm.includes(osmType));
+    if (osmTagMatch) return true;
 
-    // 3. Reject unrelated business names unless explicitly tagged as target category
-    if (!osmTagMatch && params.rejectPattern && params.rejectPattern.test(nameText)) {
-      return false;
-    }
-
-    // 4. Positive category evidence check: either confirmed OSM tag OR positive category keyword in name/description
-    if (params.positiveNamePattern) {
-      if (!osmTagMatch && !params.positiveNamePattern.test(fullText)) {
-        return false;
-      }
-    }
-
-    return true;
+    // A source record with no matching OSM category value is never promoted to
+    // a confirmed match, even if its name or address contains category words.
+    if ((params.exactBusinessName || params.brandQuery) && candidate.isBrandMatch) return true;
+    return false;
   }
 
   /**
@@ -1662,11 +1651,12 @@ class LocalServiceResearcher {
     const osmType = String(candidate.osmType || '').toLowerCase();
     const allowedOsm = Array.isArray(params.allowedOsmTypes) ? params.allowedOsmTypes : [];
     const osmTagMatch = Boolean(osmType && allowedOsm.includes(osmType));
+    const exactNameMatch = Boolean(candidate.isBrandMatch && (params.exactBusinessName || params.brandQuery));
     const hasCoords = Boolean(candidate.location && typeof candidate.location.lat === 'number' && typeof candidate.location.lng === 'number');
 
     // Determine three-state category verification status
     let categoryVerificationStatus;
-    if (osmTagMatch) {
+    if (osmTagMatch || exactNameMatch) {
       categoryVerificationStatus = 'verified_match';
     } else if (params.positiveNamePattern && params.positiveNamePattern.test(`${candidate.businessName || ''} ${candidate.description || ''}`)) {
       categoryVerificationStatus = 'unverified_candidate';
@@ -1681,10 +1671,12 @@ class LocalServiceResearcher {
       ...candidate,
       locationVerified: hasCoords || Boolean(candidate.address),
       locationVerificationLabel: hasCoords || candidate.address ? 'Location source available' : 'Location unconfirmed',
-      categoryVerified: osmTagMatch,
+      categoryVerified: osmTagMatch || exactNameMatch,
       categoryVerificationStatus,
       categoryVerificationLabel: osmTagMatch
         ? 'Category confirmed by source'
+        : exactNameMatch
+        ? 'Exact business name confirmed by source'
         : 'Category unconfirmed by source tag (matched by name)',
       contactVerificationLabel: candidate.phone ? 'Contact verified by source' : 'Contact information unavailable',
       ratingVerificationLabel: candidate.rating ? 'Rating available from source' : 'Rating unavailable',
@@ -2073,7 +2065,13 @@ class LocalServiceResearcher {
             accuracyMeters: params.locationAccuracyMeters,
           }
         : null,
-      searchRadiusKm: params.center ? params.radiusKm : null,
+      searchRadiusKm: params.center &&
+        (params.locationSource === 'near_me' ||
+          params.locationSource === 'browser_geolocation' ||
+          params.locationSource === 'device_location' ||
+          params.hasExplicitRadius)
+        ? params.radiusKm
+        : null,
       category: params.categoryTitle,
       locationSource: params.locationSource,
       locationPrecision: params.locationPrecision || 'approximate',

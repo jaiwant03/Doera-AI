@@ -296,7 +296,6 @@ const LocationMap = ({ locationData, userLocation, defaultTileMode = 'standard' 
             title={tileMode === 'dark' ? 'Switch to Standard OpenStreetMap' : 'Switch to Dark Luxury Map'}
           >
             {tileMode === 'dark' ? <Sun size={13} aria-hidden="true" /> : <Moon size={13} aria-hidden="true" />}
-            <span style={{ fontSize: '11px' }}>{tileMode === 'dark' ? 'Light' : 'Dark'}</span>
           </button>
 
           <button
