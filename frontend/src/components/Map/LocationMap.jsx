@@ -26,6 +26,10 @@ import NearbyPlaces from './NearbyPlaces';
 const TILE_URL = import.meta.env.VITE_MAP_TILE_URL || 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png';
 const TILE_ATTRIBUTION = import.meta.env.VITE_MAP_TILE_ATTRIBUTION ||
   '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>';
+const DARK_TILE_URL = import.meta.env.VITE_MAP_DARK_TILE_URL ||
+  'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png';
+const DARK_TILE_ATTRIBUTION = import.meta.env.VITE_MAP_DARK_TILE_ATTRIBUTION ||
+  '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> &copy; <a href="https://carto.com/attributions">CARTO</a>';
 const isValidCoordinate = (lat, lng) =>
   Number.isFinite(Number(lat)) &&
   Number.isFinite(Number(lng)) &&
@@ -55,7 +59,14 @@ const LocationMap = ({ locationData, userLocation, defaultTileMode = 'standard' 
     return locationData?.route || null;
   }, [locationData]);
 
-  const hasRoute = Boolean(route && Array.isArray(route.coordinates) && route.coordinates.length > 0);
+  const routeCoordinates = useMemo(
+    () => Array.isArray(route?.coordinates)
+      ? route.coordinates.filter((coordinate) =>
+          Array.isArray(coordinate) && isValidCoordinate(coordinate[0], coordinate[1]))
+      : [],
+    [route]
+  );
+  const hasRoute = routeCoordinates.length > 0;
 
   // Initialize Leaflet Map
   useEffect(() => {
@@ -71,13 +82,6 @@ const LocationMap = ({ locationData, userLocation, defaultTileMode = 'standard' 
     // Custom Luxury Zoom Control at top right
     L.control.zoom({ position: 'topright' }).addTo(map);
 
-    const tileLayer = L.tileLayer(TILE_URL, {
-      maxZoom: 19,
-      subdomains: 'abc',
-      attribution: TILE_ATTRIBUTION,
-    }).addTo(map);
-
-    tileLayerRef.current = tileLayer;
     mapInstanceRef.current = map;
 
     return () => {
@@ -85,6 +89,18 @@ const LocationMap = ({ locationData, userLocation, defaultTileMode = 'standard' 
       mapInstanceRef.current = null;
     };
   }, []);
+
+  useEffect(() => {
+    const map = mapInstanceRef.current;
+    if (!map) return;
+
+    tileLayerRef.current?.remove();
+    tileLayerRef.current = L.tileLayer(tileMode === 'dark' ? DARK_TILE_URL : TILE_URL, {
+      maxZoom: 19,
+      subdomains: tileMode === 'dark' ? 'abcd' : 'abc',
+      attribution: tileMode === 'dark' ? DARK_TILE_ATTRIBUTION : TILE_ATTRIBUTION,
+    }).addTo(map);
+  }, [tileMode]);
 
   // Render Markers and Polyline
   useEffect(() => {
@@ -111,12 +127,10 @@ const LocationMap = ({ locationData, userLocation, defaultTileMode = 'standard' 
     const hasSearchOrigin = origin && isValidCoordinate(origin.lat, origin.lng);
 
     // 1. Draw Polyline Route if available
-    if (hasRoute && route.coordinates) {
-      const drawn = drawRouteOnMap(map, route.coordinates);
+    if (hasRoute) {
+      const drawn = drawRouteOnMap(map, routeCoordinates);
       routeRef.current = drawn;
-      route.coordinates.forEach((coord) => {
-        if (Array.isArray(coord) && isValidCoordinate(coord[0], coord[1])) bounds.push(coord);
-      });
+      routeCoordinates.forEach((coord) => bounds.push(coord));
     }
 
     // 2. Draw Place / Waypoint Markers
@@ -199,7 +213,7 @@ const LocationMap = ({ locationData, userLocation, defaultTileMode = 'standard' 
     } else if (locationData?.center && isValidCoordinate(locationData.center.lat, locationData.center.lng)) {
       map.setView([Number(locationData.center.lat), Number(locationData.center.lng)], locationData.zoom || 12);
     }
-  }, [places, hasRoute, route, userLocation, selectedPlaceId, locationData]);
+  }, [places, hasRoute, route, routeCoordinates, userLocation, selectedPlaceId, locationData]);
 
   // Handle place selection from cards below
   const handleSelectPlace = (place) => {
@@ -207,7 +221,7 @@ const LocationMap = ({ locationData, userLocation, defaultTileMode = 'standard' 
     const map = mapInstanceRef.current;
     if (!map || !isValidCoordinate(place.lat, place.lng)) return;
 
-    map.flyTo([place.lat, place.lng], Math.max(map.getZoom(), 14), {
+    map.flyTo([Number(place.lat), Number(place.lng)], Math.max(map.getZoom(), 14), {
       duration: 0.8,
     });
 
@@ -224,6 +238,19 @@ const LocationMap = ({ locationData, userLocation, defaultTileMode = 'standard' 
     const bounds = places.map((p) => [Number(p.lat), Number(p.lng)]);
     if (locationData?.searchOrigin && isValidCoordinate(locationData.searchOrigin.lat, locationData.searchOrigin.lng)) {
       bounds.push([Number(locationData.searchOrigin.lat), Number(locationData.searchOrigin.lng)]);
+    }
+    const radiusKm = Number(locationData?.searchRadiusKm);
+    if (
+      locationData?.searchOrigin &&
+      isValidCoordinate(locationData.searchOrigin.lat, locationData.searchOrigin.lng) &&
+      Number.isFinite(radiusKm) &&
+      radiusKm > 0
+    ) {
+      const radiusBounds = L.circle(
+        [Number(locationData.searchOrigin.lat), Number(locationData.searchOrigin.lng)],
+        { radius: radiusKm * 1000 }
+      ).getBounds();
+      bounds.push(radiusBounds.getSouthWest(), radiusBounds.getNorthEast());
     }
     if (bounds.length > 0) {
       map.fitBounds(bounds, { padding: [40, 40] });

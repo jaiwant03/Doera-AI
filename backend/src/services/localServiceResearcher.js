@@ -1094,9 +1094,12 @@ class LocalServiceResearcher {
       logger.warn('[Local Service Researcher] Mongo business catalog query failed:', error.message);
     }
 
-    const catalogHasRequestedMatch = candidates.some((candidate) => candidate.isBrandMatch);
+    const relevantCatalogCandidates = candidates.filter((candidate) =>
+      this.isProviderRelevantToCategory(candidate, params)
+    );
+    const catalogHasRequestedMatch = relevantCatalogCandidates.some((candidate) => candidate.isBrandMatch);
     const catalogSufficient =
-      candidates.length >= targetCount &&
+      relevantCatalogCandidates.length >= targetCount &&
       (!(params.exactBusinessName || brandQuery) || catalogHasRequestedMatch);
 
     // 1. If user requested a specific brand (e.g. "KG Cinemas", "Dell")
@@ -1325,7 +1328,9 @@ class LocalServiceResearcher {
     // Distance filtering: strict when user requested "within X km", otherwise filter excessively far results if local options exist
     let finalPool = relevantCandidates;
     if (params.hasExplicitRadius && center) {
-      finalPool = finalPool.filter((c) => c.distanceKmNum === null || c.distanceKmNum <= radiusKm);
+      finalPool = finalPool.filter(
+        (c) => Number.isFinite(c.distanceKmNum) && c.distanceKmNum <= radiusKm
+      );
     } else if (center && finalPool.some((c) => c.distanceKmNum !== null && c.distanceKmNum <= radiusKm * 1.5)) {
       const maxAllowedDist = Math.max(radiusKm * 1.5, 25);
       const filtered = finalPool.filter((c) => c.distanceKmNum === null || c.distanceKmNum <= maxAllowedDist || c.isBrandMatch);

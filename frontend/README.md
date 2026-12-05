@@ -54,6 +54,8 @@ Optional map tile configuration:
 ```env
 VITE_MAP_TILE_URL=https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png
 VITE_MAP_TILE_ATTRIBUTION=&copy; OpenStreetMap contributors
+VITE_MAP_DARK_TILE_URL=https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png
+VITE_MAP_DARK_TILE_ATTRIBUTION=&copy; OpenStreetMap contributors &copy; CARTO
 ```
 
 The default map uses OpenStreetMap tiles and displays contributor attribution. If you choose another tile provider, configure its URL and required attribution according to that provider's terms.
