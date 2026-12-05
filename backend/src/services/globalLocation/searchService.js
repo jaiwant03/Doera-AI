@@ -35,9 +35,15 @@ function mapPlace(place, distanceMeters = null) {
   const [longitude, latitude] = place.location.coordinates;
   return {
     id: String(place._id),
-    name: place.name,
+    name: String(place.name || '').trim() ||
+      `Unnamed ${String(place.categoryKey || 'place').replace(/_/g, ' ')}`,
     alternativeNames: place.alternativeNames || [],
+    localizedNames: place.localizedNames instanceof Map
+      ? Object.fromEntries(place.localizedNames)
+      : place.localizedNames || {},
     category: place.categoryKey,
+    categoryStatus: place.categoryStatus || 'SOURCE_TAG_CONFIRMED',
+    locationKind: place.locationKind || 'OSM_NODE',
     coordinates: [longitude, latitude],
     lat: latitude,
     lng: longitude,
@@ -60,7 +66,13 @@ function deduplicationStages(includeDistance) {
     $group: {
       _id: {
         category: '$categoryKey',
-        name: '$normalizedName',
+        name: {
+          $cond: [
+            { $eq: ['$normalizedName', ''] },
+            { sourceObjectType: '$sourceObjectType', sourceObjectId: '$sourceObjectId' },
+            '$normalizedName',
+          ],
+        },
         longitude: { $round: [{ $arrayElemAt: ['$location.coordinates', 0] }, 5] },
         latitude: { $round: [{ $arrayElemAt: ['$location.coordinates', 1] }, 5] },
       },

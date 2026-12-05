@@ -24,6 +24,17 @@ const MAX_RELATION_WAYS = 10000;
 const MAX_RELATION_COORDINATES = 200000;
 const MAX_RELATION_DEPTH = 8;
 const IMPORT_LOCK_MS = 30 * 60 * 1000;
+const IMPORT_MODELS = [
+  GlobalDatasetCoverage,
+  GlobalDatasetImport,
+  GeographicRegion,
+  GlobalPlace,
+  GlobalPlaceDatasetMembership,
+  GlobalPlaceGeometry,
+  GlobalOsmNodeStage,
+  GlobalOsmWayStage,
+  GlobalOsmRelationStage,
+];
 
 async function getFileSha256(filePath) {
   const hash = createHash('sha256');
@@ -34,6 +45,62 @@ async function getFileSha256(filePath) {
 function timestampDate(timestamp) {
   const parsed = timestamp ? Date.parse(timestamp) : NaN;
   return Number.isFinite(parsed) ? new Date(parsed) : null;
+}
+
+function hasOsmName(tags = {}) {
+  return Boolean([
+    tags.name,
+    tags['name:en'],
+    tags['name:local'],
+    ...Object.entries(tags)
+      .filter(([key]) => key.startsWith('name:'))
+      .map(([, value]) => value),
+  ].some((value) => String(value || '').trim()));
+}
+
+export async function validateOsmPbfExtract(filePath, { onProgress } = {}) {
+  const fileInfo = await stat(filePath);
+  if (!fileInfo.isFile() || !filePath.toLowerCase().endsWith('.osm.pbf')) {
+    throw new TypeError('The input must be an existing local .osm.pbf file.');
+  }
+  const { header, blocks } = await openOsmPbf(filePath);
+  const summary = {
+    status: 'VALIDATED',
+    fileSizeBytes: fileInfo.size,
+    requiredFeatures: header.required_features || [],
+    blocks: 0,
+    nodes: 0,
+    ways: 0,
+    relations: 0,
+    categorizedElements: 0,
+    missingNames: 0,
+    invalidNodeCoordinates: 0,
+    categories: {},
+  };
+  for await (const block of blocks) {
+    summary.blocks += 1;
+    for (const element of block.elements) {
+      summary[`${element.type}s`] += 1;
+      const tags = element.tags || {};
+      const categoryKey = categoryFromOsmTags(tags);
+      if (!categoryKey) continue;
+      summary.categorizedElements += 1;
+      summary.categories[categoryKey] = (summary.categories[categoryKey] || 0) + 1;
+      if (!hasOsmName(tags)) summary.missingNames += 1;
+      if (element.type === 'node' && (
+        !Number.isFinite(Number(element.lon)) ||
+        !Number.isFinite(Number(element.lat)) ||
+        Number(element.lon) < -180 || Number(element.lon) > 180 ||
+        Number(element.lat) < -90 || Number(element.lat) > 90
+      )) {
+        summary.invalidNodeCoordinates += 1;
+      }
+    }
+    if (onProgress && summary.blocks % 100 === 0) {
+      await onProgress({ phase: 'VALIDATING', blocks: summary.blocks });
+    }
+  }
+  return summary;
 }
 
 async function writeInBatches(Model, operations) {
@@ -109,13 +176,16 @@ function areaGeometryOperation(place, areaGeometry, job) {
 }
 
 function regionOperation(region) {
-  const { aliases = [], ...fields } = region;
+  const { aliases = [], coverageExtractIds = [], ...fields } = region;
   return {
     updateOne: {
       filter: { regionId: region.regionId },
       update: {
         $set: fields,
-        $addToSet: { aliases: { $each: aliases } },
+        $addToSet: {
+          aliases: { $each: aliases },
+          coverageExtractIds: { $each: coverageExtractIds },
+        },
       },
       upsert: true,
     },
@@ -286,7 +356,6 @@ async function runWayResolutionPhase(filePath, job) {
         {
           $match: {
             jobId: job._id,
-            $or: [{ isAdministrativeBoundary: true }, { categoryKey: { $ne: null } }],
             'members.type': 'way',
             'members.ref': { $in: wayIds },
           },
@@ -320,7 +389,7 @@ async function runWayResolutionPhase(filePath, job) {
   }
 
   await GlobalDatasetImport.updateOne(
-    { _id: job._id },
+    { _id: job._id, lockToken: job.lockToken },
     { $set: { phase: 'NODE_RESOLUTION', lastCompletedBlock: -1 } }
   );
 }
@@ -353,7 +422,7 @@ async function runNodeResolutionPhase(filePath, job) {
   }
 
   await GlobalDatasetImport.updateOne(
-    { _id: job._id },
+    { _id: job._id, lockToken: job.lockToken },
     { $set: { phase: 'GEOMETRY_BUILD', lastCompletedBlock: -1 } }
   );
 }
@@ -383,7 +452,13 @@ function isClosedRing(refs) {
 
 async function buildWayGeometries(job, extractId, datasetVersion) {
   const cursor = GlobalOsmWayStage.find({ jobId: job._id, refs: { $ne: [] } }).lean().cursor();
-  const summary = { insertedPlaces: 0, updatedPlaces: 0, rejected: 0, geometryErrors: 0 };
+  const summary = {
+    insertedPlaces: 0,
+    updatedPlaces: 0,
+    importedPlaces: 0,
+    rejected: 0,
+    geometryErrors: 0,
+  };
   const placeOperations = [];
   const membershipOperations = [];
   const geometryOperations = [];
@@ -413,6 +488,7 @@ async function buildWayGeometries(job, extractId, datasetVersion) {
       timestamp: way.timestamp?.toISOString?.() || null,
     }, { extractId, datasetVersion });
     if (transformed?.kind === 'place') {
+      summary.importedPlaces += 1;
       placeOperations.push(placeOperation(transformed.place));
       membershipOperations.push(membershipOperation(
         transformed.place,
@@ -456,7 +532,7 @@ function pointInRing(point, ring) {
   return inside;
 }
 
-function stitchRings(members, wayMap, nestedGeometries = new Map()) {
+export function stitchRings(members, wayMap, nestedGeometries = new Map()) {
   const segments = [];
   for (const member of members) {
     if (member.type === 'way') {
@@ -507,7 +583,7 @@ function stitchRings(members, wayMap, nestedGeometries = new Map()) {
         const head = refs[0];
         const index = unused.findIndex((segment) =>
           segment.refs?.[0] === tail ||
-          segment.refs[segment.refs.length - 1] === tail ||
+          segment.refs?.[segment.refs.length - 1] === tail ||
           segment.refs?.[segment.refs.length - 1] === head ||
           segment.refs?.[0] === head
         );
@@ -552,32 +628,91 @@ function stitchRings(members, wayMap, nestedGeometries = new Map()) {
   return isValidAreaGeometry(geometry) ? geometry : null;
 }
 
+async function buildRelationGeometry(relation, jobId, context, depth = 0) {
+  if (
+    depth > MAX_RELATION_DEPTH ||
+    context.active.has(relation.relationId) ||
+    context.remainingMembers <= 0 ||
+    !Array.isArray(relation.members) ||
+    relation.members.length > MAX_RELATION_WAYS
+  ) {
+    return null;
+  }
+  const cached = context.cache.get(relation.relationId);
+  if (cached) return cached;
+
+  context.remainingMembers -= relation.members.length;
+  context.active.add(relation.relationId);
+  try {
+    const wayIds = [...new Set(
+      relation.members.filter((member) => member.type === 'way').map((member) => member.ref)
+    )];
+    const relationIds = [...new Set(
+      relation.members.filter((member) => member.type === 'relation').map((member) => member.ref)
+    )];
+    if (wayIds.length + relationIds.length > MAX_RELATION_WAYS) return null;
+
+    const ways = wayIds.length
+      ? await GlobalOsmWayStage.find({
+          jobId,
+          wayId: { $in: wayIds },
+          geometry: { $ne: null },
+        })
+        .select('wayId refs geometry')
+        .lean()
+      : [];
+    const wayMap = new Map(ways.map((way) => [way.wayId, way]));
+    const nestedGeometries = new Map();
+    if (relationIds.length) {
+      const nestedRelations = await GlobalOsmRelationStage.find({
+        jobId,
+        relationId: { $in: relationIds },
+      }).lean();
+      const nestedById = new Map(nestedRelations.map((child) => [child.relationId, child]));
+      for (const relationId of relationIds) {
+        const child = nestedById.get(relationId);
+        if (!child) return null;
+        const geometry = await buildRelationGeometry(child, jobId, context, depth + 1);
+        if (!geometry) return null;
+        nestedGeometries.set(relationId, geometry);
+      }
+    }
+
+    const geometry = stitchRings(relation.members, wayMap, nestedGeometries);
+    if (geometry) {
+      if (context.cache.size >= 128) context.cache.delete(context.cache.keys().next().value);
+      context.cache.set(relation.relationId, geometry);
+    }
+    return geometry;
+  } finally {
+    context.active.delete(relation.relationId);
+  }
+}
+
 async function importRelations(job, extractId, datasetVersion) {
   const cursor = GlobalOsmRelationStage.find({
     jobId: job._id,
     $or: [{ isAdministrativeBoundary: true }, { categoryKey: { $ne: null } }],
   }).lean().cursor();
-  const summary = { importedPlaces: 0, insertedPlaces: 0, updatedPlaces: 0, importedBoundaries: 0, rejected: 0 };
+  const summary = {
+    importedPlaces: 0,
+    insertedPlaces: 0,
+    updatedPlaces: 0,
+    importedBoundaries: 0,
+    rejected: 0,
+    geometryErrors: 0,
+  };
+  let processed = 0;
 
   for await (const relation of cursor) {
-    const wayIds = [...new Set(
-      relation.members.filter((member) => member.type === 'way').map((member) => member.ref)
-    )];
-    if (!wayIds.length || wayIds.length > MAX_RELATION_WAYS) {
-      summary.rejected += 1;
-      continue;
-    }
-    const ways = await GlobalOsmWayStage.find({
-      jobId: job._id,
-      wayId: { $in: wayIds },
-      geometry: { $ne: null },
-    })
-      .select('wayId refs geometry')
-      .lean();
-    const wayMap = new Map(ways.map((way) => [way.wayId, way]));
-    const geometry = stitchRings(relation.members, wayMap);
+    const geometry = await buildRelationGeometry(relation, job._id, {
+      active: new Set(),
+      cache: new Map(),
+      remainingMembers: MAX_RELATION_WAYS,
+    });
     if (!geometry) {
       summary.rejected += 1;
+      summary.geometryErrors += 1;
       continue;
     }
 
@@ -589,24 +724,153 @@ async function importRelations(job, extractId, datasetVersion) {
       geometry,
     }, { extractId, datasetVersion });
     if (transformed?.kind === 'region') {
-      await GeographicRegion.bulkWrite([regionOperation(transformed.region)]);
+      await GeographicRegion.bulkWrite([regionOperation({
+        ...transformed.region,
+        coverageExtractIds: [extractId],
+      })]);
       summary.importedBoundaries += 1;
     } else if (transformed?.kind === 'place') {
-      const result = await GlobalPlace.updateOne(
+      const result = await GlobalPlace.updateOne({
+        source: transformed.place.source,
+        sourceObjectType: transformed.place.sourceObjectType,
+        sourceObjectId: transformed.place.sourceObjectId,
+      }, { $set: transformed.place }, { upsert: true });
+      await GlobalPlaceDatasetMembership.updateOne(
         {
           source: transformed.place.source,
           sourceObjectType: transformed.place.sourceObjectType,
           sourceObjectId: transformed.place.sourceObjectId,
+          extractId,
         },
-        { $set: transformed.place },
+        {
+          $set: {
+            datasetVersion,
+            importId: job._id,
+            categoryKey: transformed.place.categoryKey,
+            hasAreaGeometry: Boolean(transformed.areaGeometry),
+          },
+        },
         { upsert: true }
       );
+      const geometryOperation = areaGeometryOperation(transformed.place, transformed.areaGeometry, job);
+      if (geometryOperation) await GlobalPlaceGeometry.bulkWrite([geometryOperation]);
       summary.importedPlaces += 1;
       summary.insertedPlaces += result.upsertedCount || 0;
       summary.updatedPlaces += result.modifiedCount || 0;
     }
+    processed += 1;
+    if (processed % 100 === 0) await refreshImportLock(job);
   }
   return summary;
+}
+
+async function associatePlacesWithBoundaries(extractId, importId, job) {
+  const cursor = GlobalPlaceDatasetMembership.find({ extractId, importId }).lean().cursor();
+  const operations = [];
+  for await (const membership of cursor) {
+    const identity = {
+      source: membership.source,
+      sourceObjectType: membership.sourceObjectType,
+      sourceObjectId: membership.sourceObjectId,
+    };
+    const place = await GlobalPlace.findOne(identity).select('location').lean();
+    if (!place?.location) continue;
+
+    const regions = await GeographicRegion.find({
+      boundaryStatus: 'IMPORTED',
+      geometry: { $geoIntersects: { $geometry: place.location } },
+    })
+      .select('regionId name regionType countryCode subdivisionCode adminLevel')
+      .limit(32)
+      .lean();
+    if (!regions.length) continue;
+
+    const orderedRegions = regions.sort((left, right) =>
+      Number(left.adminLevel || 0) - Number(right.adminLevel || 0)
+    );
+    const country = orderedRegions.find((region) => region.regionType === 'country');
+    const state = orderedRegions.find((region) =>
+      ['state', 'province'].includes(region.regionType)
+    );
+    const locality = orderedRegions.find((region) =>
+      ['city', 'town', 'village', 'locality'].includes(region.regionType)
+    );
+    const regionIds = orderedRegions.map((region) => region.regionId);
+    operations.push({
+      updateOne: {
+        filter: identity,
+        update: {
+          $set: {
+            regionIds,
+            ...(country ? { country: country.name, countryCode: country.countryCode } : {}),
+            ...(state ? { stateOrProvince: state.name } : {}),
+            ...(locality ? { city: locality.name } : {}),
+          },
+        },
+      },
+    });
+    if (operations.length >= WRITE_BATCH_SIZE) {
+      await writeInBatches(GlobalPlace, operations.splice(0));
+      await refreshImportLock(job);
+    }
+  }
+  if (operations.length) await writeInBatches(GlobalPlace, operations);
+}
+
+async function reconcileStaleMemberships(extractId, importId) {
+  const cursor = GlobalPlaceDatasetMembership.find({
+    extractId,
+    importId: { $ne: importId },
+  }).lean().cursor();
+  let batch = [];
+
+  const reconcileBatch = async (staleBatch) => {
+    if (!staleBatch.length) return;
+    await GlobalPlaceDatasetMembership.deleteMany({
+      _id: { $in: staleBatch.map((membership) => membership._id) },
+    });
+    const identities = staleBatch.map((membership) => ({
+      source: membership.source,
+      sourceObjectType: membership.sourceObjectType,
+      sourceObjectId: membership.sourceObjectId,
+    }));
+    const remaining = await GlobalPlaceDatasetMembership.find({ $or: identities })
+      .select('source sourceObjectType sourceObjectId hasAreaGeometry')
+      .lean();
+    const remainingKeys = new Set(remaining.map((membership) =>
+      `${membership.source}:${membership.sourceObjectType}:${membership.sourceObjectId}`
+    ));
+    const removable = identities.filter((identity) =>
+      !remainingKeys.has(`${identity.source}:${identity.sourceObjectType}:${identity.sourceObjectId}`)
+    );
+    if (removable.length) {
+      await Promise.all([
+        GlobalPlace.deleteMany({ $or: removable }),
+        GlobalPlaceGeometry.deleteMany({ $or: removable }),
+      ]);
+    }
+    const noLongerAreas = identities.filter((identity) => {
+      const key = `${identity.source}:${identity.sourceObjectType}:${identity.sourceObjectId}`;
+      return !removable.some((candidate) =>
+        `${candidate.source}:${candidate.sourceObjectType}:${candidate.sourceObjectId}` === key
+      ) && !remaining.some((membership) =>
+        membership.source === identity.source &&
+        membership.sourceObjectType === identity.sourceObjectType &&
+        membership.sourceObjectId === identity.sourceObjectId &&
+        membership.hasAreaGeometry
+      );
+    });
+    if (noLongerAreas.length) await GlobalPlaceGeometry.deleteMany({ $or: noLongerAreas });
+  };
+
+  for await (const membership of cursor) {
+    batch.push(membership);
+    if (batch.length >= WRITE_BATCH_SIZE) {
+      await reconcileBatch(batch);
+      batch = [];
+    }
+  }
+  await reconcileBatch(batch);
 }
 
 export async function importOsmPbfExtract({
@@ -615,6 +879,7 @@ export async function importOsmPbfExtract({
   datasetVersion,
   fileSizeBytes,
   sourceUrl,
+  onProgress,
 }) {
   if (
     !filePath ||
@@ -641,6 +906,7 @@ export async function importOsmPbfExtract({
   if (!fileInfo.isFile() || fileInfo.size !== fileSizeBytes) {
     throw new Error('The local PBF file size does not match the import metadata.');
   }
+  const validation = await validateOsmPbfExtract(filePath, { onProgress });
   const fileSha256 = await getFileSha256(filePath);
   const jobKey = `${extractId}:${datasetVersion}:${fileSha256}`;
   const job = await GlobalDatasetImport.findOneAndUpdate(
@@ -669,13 +935,43 @@ export async function importOsmPbfExtract({
     throw new Error('The saved import checkpoint does not match the provided dataset metadata.');
   }
   if (job.status === 'COMPLETED') return { jobId: String(job._id), status: job.status, resumed: false };
+  const resumed = job.status === 'FAILED' || job.phase !== 'DISCOVERY' || job.lastCompletedBlock >= 0;
 
-  await GlobalDatasetImport.updateOne(
-    { _id: job._id },
-    { $set: { status: 'RUNNING', startedAt: job.startedAt || new Date(), lastError: null } }
+  const lockToken = randomUUID();
+  const now = new Date();
+  const lockExpiresAt = new Date(now.getTime() + IMPORT_LOCK_MS);
+  const coverageLock = await GlobalDatasetCoverage.findOneAndUpdate(
+    {
+      extractId,
+      availableInCurrentIndex: true,
+      $or: [
+        { importLockExpiresAt: null },
+        { importLockExpiresAt: { $lt: now } },
+      ],
+    },
+    { $set: { importLockToken: lockToken, importLockExpiresAt: lockExpiresAt } },
+    { new: true }
   );
+  if (!coverageLock) {
+    throw new Error(`Extract "${extractId}" is missing from the current index or is already being imported.`);
+  }
+  job.lockToken = lockToken;
 
   try {
+    await Promise.all(IMPORT_MODELS.map((Model) => Model.createIndexes()));
+    await GlobalDatasetImport.updateOne(
+      { _id: job._id },
+      {
+        $set: {
+          status: 'RUNNING',
+          lockToken,
+          lockExpiresAt,
+          startedAt: job.startedAt || now,
+          lastError: null,
+        },
+      }
+    );
+    if (onProgress) await onProgress({ phase: 'VALIDATED', ...validation });
     if (job.phase === 'DISCOVERY') {
       await runDiscoveryPhase(filePath, job, extractId, datasetVersion);
       job.phase = 'WAY_RESOLUTION';
@@ -692,33 +988,37 @@ export async function importOsmPbfExtract({
     }
 
     await GlobalDatasetImport.updateOne(
-      { _id: job._id },
+      { _id: job._id, lockToken },
       { $set: { phase: 'GEOMETRY_BUILD', lastCompletedBlock: -1 } }
     );
     const waySummary = await buildWayGeometries(job, extractId, datasetVersion);
     const relationSummary = await importRelations(job, extractId, datasetVersion);
-    const categories = await GlobalPlace.distinct('categoryKey', { datasetExtractId: extractId });
-    const importedPlaceCount = await GlobalPlace.countDocuments({ datasetExtractId: extractId });
+    await associatePlacesWithBoundaries(extractId, job._id, job);
+    await reconcileStaleMemberships(extractId, job._id);
+    const categoryCounts = await GlobalPlaceDatasetMembership.aggregate([
+      { $match: { extractId, importId: job._id } },
+      { $group: { _id: '$categoryKey', count: { $sum: 1 } } },
+      { $sort: { _id: 1 } },
+    ]);
+    const categories = categoryCounts.map(({ _id }) => _id);
+    const importedPlaceCount = await GlobalPlaceDatasetMembership.countDocuments({
+      extractId,
+      importId: job._id,
+    });
     const completedAt = new Date();
 
-    await GlobalDatasetCoverage.updateOne(
-      { extractId },
-      {
-        $set: {
-          importStatus: 'IMPORTED',
-          lastSuccessfulImportId: job._id,
-          availableCategories: categories,
-          importedPlaceCount,
-        },
-      }
-    );
-    await GlobalDatasetImport.updateOne(
-      { _id: job._id },
+    const completed = await GlobalDatasetImport.updateOne(
+      { _id: job._id, lockToken },
       {
         $set: {
           status: 'COMPLETED',
           phase: 'COMPLETED',
           importedBoundaries: relationSummary.importedBoundaries,
+          importedPlaceCount,
+          acceptedWays: waySummary.importedPlaces,
+          acceptedRelations: relationSummary.importedPlaces,
+          geometryErrorCount: waySummary.geometryErrors + relationSummary.geometryErrors,
+          categoryCounts: Object.fromEntries(categoryCounts.map(({ _id, count }) => [_id, count])),
           completedAt,
         },
         $inc: {
@@ -728,28 +1028,69 @@ export async function importOsmPbfExtract({
         },
       }
     );
+    if (!completed.matchedCount) throw new Error('Global POI import lock was lost before finalization.');
+    const coverageUpdated = await GlobalDatasetCoverage.updateOne(
+      { extractId, importLockToken: lockToken },
+      {
+        $set: {
+          importStatus: 'IMPORTED',
+          lastSuccessfulImportId: job._id,
+          availableCategories: categories,
+          importedPlaceCount,
+          importLockToken: null,
+          importLockExpiresAt: null,
+        },
+      }
+    );
+    if (!coverageUpdated.matchedCount) {
+      throw new Error('Global POI coverage lock was lost before finalization.');
+    }
+    await GlobalDatasetImport.updateOne(
+      { _id: job._id, lockToken },
+      { $set: { lockToken: null, lockExpiresAt: null } }
+    );
 
-    await Promise.all([
-      GlobalOsmNodeStage.deleteMany({ jobId: job._id }),
-      GlobalOsmWayStage.deleteMany({ jobId: job._id }),
-      GlobalOsmRelationStage.deleteMany({ jobId: job._id }),
-    ]);
+    let cleanupWarning = null;
+    try {
+      await Promise.all([
+        GlobalOsmNodeStage.deleteMany({ jobId: job._id }),
+        GlobalOsmWayStage.deleteMany({ jobId: job._id }),
+        GlobalOsmRelationStage.deleteMany({ jobId: job._id }),
+      ]);
+    } catch (cleanupError) {
+      cleanupWarning = cleanupError.message;
+      await GlobalDatasetImport.updateOne(
+        { _id: job._id, status: 'COMPLETED' },
+        { $set: { lastError: `Staging cleanup failed: ${cleanupError.message}` }, $inc: { errorCount: 1 } }
+      );
+    }
     return {
       jobId: String(job._id),
       status: 'COMPLETED',
+      resumed,
       importedPlaceCount,
       importedBoundaries: relationSummary.importedBoundaries,
       rejectedElements: waySummary.rejected + relationSummary.rejected,
       categories,
+      categoryCounts: Object.fromEntries(categoryCounts.map(({ _id, count }) => [_id, count])),
+      validation,
+      geometryErrors: waySummary.geometryErrors + relationSummary.geometryErrors,
+      cleanupWarning,
     };
   } catch (error) {
     await GlobalDatasetImport.updateOne(
-      { _id: job._id },
-      { $set: { status: 'FAILED', lastError: error.message } }
+      { _id: job._id, lockToken },
+      { $set: { status: 'FAILED', lastError: error.message, lockToken: null, lockExpiresAt: null } }
     );
     await GlobalDatasetCoverage.updateOne(
-      { extractId, lastSuccessfulImportId: null },
-      { $set: { importStatus: 'FAILED' } }
+      { extractId, importLockToken: lockToken },
+      {
+        $set: {
+          importStatus: coverageLock.lastSuccessfulImportId ? 'IMPORTED' : 'FAILED',
+          importLockToken: null,
+          importLockExpiresAt: null,
+        },
+      }
     );
     throw error;
   }

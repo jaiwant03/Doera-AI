@@ -73,10 +73,18 @@ const SHOP_EXCLUSIONS = new Set(['beauty', 'hairdresser', 'barber']);
 const ALTERNATIVE_NAME_KEYS = ['alt_name', 'official_name', 'short_name'];
 const NON_ATTRACTION_PLACE_TYPES = new Set([
   'city', 'town', 'village', 'hamlet', 'suburb', 'neighbourhood', 'neighborhood',
-  'quarter', 'borough', 'locality', 'municipality', 'administrative',
+  'quarter', 'borough', 'locality', 'municipality', 'administrative', 'street', 'road',
 ]);
 const NON_ATTRACTION_AMENITIES = new Set([
   'school', 'university', 'college', 'kindergarten',
+]);
+const NON_ATTRACTION_TOURISM = new Set([
+  'hotel', 'guest_house', 'hostel', 'motel', 'resort', 'chalet', 'alpine_hut',
+  'camp_site', 'caravan_site', 'camp_pitch', 'information',
+]);
+const NON_ATTRACTION_HIGHWAYS = new Set([
+  'road', 'motorway', 'trunk', 'primary', 'secondary', 'tertiary',
+  'residential', 'living_street', 'service', 'pedestrian',
 ]);
 
 export function categoryFromOsmTags(tags) {
@@ -87,7 +95,9 @@ export function categoryFromOsmTags(tags) {
     tags.boundary === 'administrative' ||
     NON_ATTRACTION_PLACE_TYPES.has(tags.place) ||
     NON_ATTRACTION_AMENITIES.has(tags.amenity) ||
-    tags.tourism === 'information'
+    NON_ATTRACTION_TOURISM.has(tags.tourism) ||
+    tags.office === 'educational_institution' ||
+    NON_ATTRACTION_HIGHWAYS.has(tags.highway)
   )) {
     return null;
   }
@@ -293,7 +303,7 @@ function primaryName(tags) {
   return [...preferred, ...fallback].map((value) => String(value || '').trim()).find(Boolean) || '';
 }
 
-function alternativeNames(tags, name, namesByLanguage) {
+function alternativeNames(tags, name, namesByLanguage = {}) {
   const values = [
     ...Object.values(namesByLanguage),
     ...ALTERNATIVE_NAME_KEYS.flatMap((key) => String(tags[key] || '').split(';')),

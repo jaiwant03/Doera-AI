@@ -24,6 +24,7 @@ const GlobalDatasetImportSchema = new mongoose.Schema(
     insertedPlaces: { type: Number, default: 0, min: 0 },
     updatedPlaces: { type: Number, default: 0, min: 0 },
     importedBoundaries: { type: Number, default: 0, min: 0 },
+    importedPlaceCount: { type: Number, default: 0, min: 0 },
     rejectedElements: { type: Number, default: 0, min: 0 },
     errorCount: { type: Number, default: 0, min: 0 },
     acceptedNodes: { type: Number, default: 0, min: 0 },

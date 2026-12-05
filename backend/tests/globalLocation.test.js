@@ -7,8 +7,10 @@ import path from 'node:path';
 import { osmBlockToPbfBlobBytes } from '@osmix/pbf';
 import {
   categoryFromOsmTags,
+  isValidAreaGeometry,
   transformGlobalOsmElement,
 } from '../src/services/globalLocation/osmPlaceImport.js';
+import { extractGlobalCategory } from '../src/services/globalLocation/categories.js';
 import {
   decodeOsmPbfBlock,
   readOsmPbfBlocks,
@@ -22,7 +24,13 @@ import GlobalDatasetImport from '../src/models/GlobalDatasetImport.js';
 import GlobalOsmNodeStage from '../src/models/GlobalOsmNodeStage.js';
 import GlobalOsmRelationStage from '../src/models/GlobalOsmRelationStage.js';
 import GlobalOsmWayStage from '../src/models/GlobalOsmWayStage.js';
-import { importOsmPbfExtract } from '../src/services/globalLocation/osmPbfImporter.js';
+import {
+  importOsmPbfExtract,
+  stitchRings,
+  validateOsmPbfExtract,
+} from '../src/services/globalLocation/osmPbfImporter.js';
+import GlobalPlaceGeometry from '../src/models/GlobalPlaceGeometry.js';
+import GlobalPlaceDatasetMembership from '../src/models/GlobalPlaceDatasetMembership.js';
 import {
   GEOFABRIK_INDEX_URL,
   syncGeofabrikIndex,
@@ -68,6 +76,30 @@ describe('global location request parsing', () => {
   test('uses precise OSM repair tags rather than treating electronics shops as repair centres', () => {
     expect(categoryFromOsmTags({ shop: 'computer' })).toBe('shops');
     expect(categoryFromOsmTags({ craft: 'computer_repair' })).toBe('laptop_repair');
+  });
+
+  test.each([
+    ['Find tourist places near me', 'tourist_attractions'],
+    ['Find museums in France', 'museums'],
+    ['Find parks in Australia', 'parks'],
+    ['Find pharmacies in Chennai', 'pharmacies'],
+    ['Find banks in Singapore', 'banks'],
+    ['Find ATMs in London', 'atms'],
+    ['Find fuel stations in Andorra', 'fuel_stations'],
+    ['Find gyms in London', 'gyms'],
+  ])('recognizes supported global category query "%s"', (query, category) => {
+    expect(extractGlobalCategory(query).key).toBe(category);
+  });
+
+  test('uses source tags to separate tourist places from institutions and tourism facilities', () => {
+    expect(categoryFromOsmTags({ tourism: 'attraction' })).toBe('tourist_attractions');
+    expect(categoryFromOsmTags({ tourism: 'museum' })).toBe('museums');
+    expect(categoryFromOsmTags({ tourism: 'hotel', historic: 'castle' })).toBeNull();
+    expect(categoryFromOsmTags({ tourism: 'information', historic: 'monument' })).toBeNull();
+    expect(categoryFromOsmTags({ tourism: 'attraction', place: 'city' })).toBeNull();
+    expect(categoryFromOsmTags({ tourism: 'museum', amenity: 'university' })).toBeNull();
+    expect(categoryFromOsmTags({ amenity: 'school', name: 'Art Institute' })).toBe('education');
+    expect(categoryFromOsmTags({ name: 'Art Institute' })).toBeNull();
   });
 });
 
@@ -123,6 +155,89 @@ describe('global OSM element transformation', () => {
     expect(latitude).toBeGreaterThanOrEqual(0);
     expect(latitude).toBeLessThanOrEqual(4);
     expect(longitude > 1 && latitude > 1).toBe(false);
+  });
+
+  test('preserves multilingual names and valid polygon area geometry separately from its point', () => {
+    const geometry = {
+      type: 'Polygon',
+      coordinates: [[[0, 0], [4, 0], [4, 4], [0, 4], [0, 0]]],
+    };
+    const transformed = transformGlobalOsmElement({
+      type: 'way',
+      id: 19,
+      tags: {
+        tourism: 'attraction',
+        'name:ta': 'தமிழ் பெயர்',
+        'name:hi': 'हिंदी नाम',
+        'name:en': 'English Name',
+        alt_name: 'Alt Name',
+        official_name: 'Official Name',
+        short_name: 'Short Name',
+      },
+      geometry,
+    }, { extractId: 'andorra', datasetVersion: 'fixture' });
+
+    expect(transformed.place).toMatchObject({
+      name: 'English Name',
+      localizedNames: { ta: 'தமிழ் பெயர்', hi: 'हिंदी नाम', en: 'English Name' },
+      locationKind: 'AREA_REPRESENTATIVE_POINT',
+      categoryStatus: 'SOURCE_TAG_CONFIRMED',
+    });
+    expect(transformed.place.alternativeNames).toEqual(
+      expect.arrayContaining(['தமிழ் பெயர்', 'हिंदी नाम', 'Alt Name', 'Official Name', 'Short Name'])
+    );
+    expect(transformed.areaGeometry).toEqual(geometry);
+    expect(isValidAreaGeometry(geometry)).toBe(true);
+    expect(isValidAreaGeometry({
+      type: 'Polygon',
+      coordinates: [[[0, 0], [1, 0], [1, 1], [0, 1]]],
+    })).toBe(false);
+  });
+
+  test('accepts supported categorized POIs without names and rejects invalid coordinates', () => {
+    const unnamed = transformGlobalOsmElement({
+      type: 'node',
+      id: 20,
+      lon: 1,
+      lat: 1,
+      tags: { amenity: 'hospital' },
+    }, { extractId: 'andorra', datasetVersion: 'fixture' });
+    expect(unnamed.place.name).toBe('');
+    expect(unnamed.place.normalizedName).toBe('');
+    expect(transformGlobalOsmElement({
+      type: 'node',
+      id: 21,
+      lon: 181,
+      lat: 1,
+      tags: { amenity: 'hospital' },
+    }, { extractId: 'andorra', datasetVersion: 'fixture' })).toBeNull();
+  });
+
+  test('stitches polygon holes and bounded nested multipolygon members', () => {
+    const ring = (left, bottom, right, top) => [
+      [left, bottom], [right, bottom], [right, top], [left, top], [left, bottom],
+    ];
+    const wayMap = new Map([
+      ['1', { refs: ['1', '2', '3', '4', '1'], geometry: { coordinates: ring(0, 0, 5, 5) } }],
+      ['2', { refs: ['5', '6', '7', '8', '5'], geometry: { coordinates: ring(1, 1, 2, 2) } }],
+    ]);
+    const polygon = stitchRings([
+      { type: 'way', ref: '1', role: 'outer' },
+      { type: 'way', ref: '2', role: 'inner' },
+    ], wayMap);
+    expect(polygon).toMatchObject({ type: 'Polygon' });
+    expect(polygon.coordinates).toEqual(expect.arrayContaining([ring(0, 0, 5, 5), ring(1, 1, 2, 2)]));
+
+    const nested = stitchRings([
+      { type: 'relation', ref: 'child', role: 'outer' },
+    ], new Map(), new Map([
+      ['child', {
+        type: 'MultiPolygon',
+        coordinates: [[ring(0, 0, 1, 1)], [ring(2, 2, 3, 3)]],
+      }],
+    ]));
+    expect(nested.type).toBe('MultiPolygon');
+    expect(nested.coordinates).toHaveLength(2);
   });
 });
 
@@ -357,6 +472,8 @@ describe('global place search isolation and geographic constraints', () => {
       await mongoose.connect(mongoServer.getUri());
       await Promise.all([
         GlobalPlace.createIndexes(),
+        GlobalPlaceGeometry.createIndexes(),
+        GlobalPlaceDatasetMembership.createIndexes(),
         GeographicRegion.createIndexes(),
         GlobalDatasetCoverage.createIndexes(),
         GlobalDatasetImport.createIndexes(),
@@ -475,6 +592,11 @@ describe('global place search isolation and geographic constraints', () => {
           'ISO3166-2',
           'US-CA',
           'outer',
+          'type',
+          'multipolygon',
+          'tourism',
+          'attraction',
+          'Nested Attraction',
         ];
         const ids = new Map(strings.map((value, index) => [value, index]));
         const table = strings.map(encode);
@@ -505,24 +627,48 @@ describe('global place search isolation and geographic constraints', () => {
               },
               { id: 11, refs: [101, 1, 1, 1, -3], keys: [], vals: [] },
             ],
-            relations: [{
-              id: 20,
-              memids: [11],
-              roles_sid: [ids.get('outer')],
-              types: [1],
-              keys: [
-                ids.get('name'),
-                ids.get('boundary'),
-                ids.get('admin_level'),
-                ids.get('ISO3166-2'),
-              ],
-              vals: [
-                ids.get('Fixture Region'),
-                ids.get('administrative'),
-                ids.get('4'),
-                ids.get('US-CA'),
-              ],
-            }],
+            relations: [
+              {
+                id: 20,
+                memids: [11],
+                roles_sid: [ids.get('outer')],
+                types: [1],
+                keys: [
+                  ids.get('name'),
+                  ids.get('boundary'),
+                  ids.get('admin_level'),
+                  ids.get('ISO3166-2'),
+                ],
+                vals: [
+                  ids.get('Fixture Region'),
+                  ids.get('administrative'),
+                  ids.get('4'),
+                  ids.get('US-CA'),
+                ],
+              },
+              {
+                id: 30,
+                memids: [11],
+                roles_sid: [ids.get('outer')],
+                types: [1],
+                keys: [ids.get('type')],
+                vals: [ids.get('multipolygon')],
+              },
+              {
+                id: 31,
+                memids: [30],
+                roles_sid: [ids.get('outer')],
+                types: [2],
+                keys: [
+                  ids.get('name'),
+                  ids.get('tourism'),
+                ],
+                vals: [
+                  ids.get('Nested Attraction'),
+                  ids.get('attraction'),
+                ],
+              },
+            ],
           }],
         });
         const header = await osmBlockToPbfBlobBytes({
@@ -530,6 +676,28 @@ describe('global place search isolation and geographic constraints', () => {
         });
         await writeFile(filePath, Buffer.concat([Buffer.from(header), Buffer.from(data)]));
         const { size } = await stat(filePath);
+        const validation = await validateOsmPbfExtract(filePath);
+        expect(validation).toMatchObject({
+          status: 'VALIDATED',
+          nodes: 5,
+          ways: 2,
+          relations: 3,
+          categories: { hospitals: 2, tourist_attractions: 1 },
+        });
+
+        const boundaryWrite = jest.spyOn(GeographicRegion, 'bulkWrite')
+          .mockRejectedValueOnce(new Error('simulated relation write failure'));
+        await expect(importOsmPbfExtract({
+          filePath,
+          extractId: 'fixture-region',
+          datasetVersion: 'fixture-v1',
+          fileSizeBytes: size,
+          sourceUrl: 'https://download.geofabrik.de/fixture-region-latest.osm.pbf',
+        })).rejects.toThrow('simulated relation write failure');
+        boundaryWrite.mockRestore();
+        const failedJob = await GlobalDatasetImport.findOne({ extractId: 'fixture-region' }).lean();
+        expect(failedJob.status).toBe('FAILED');
+        expect(await GlobalOsmWayStage.countDocuments({ jobId: failedJob._id })).toBeGreaterThan(0);
 
         const result = await importOsmPbfExtract({
           filePath,
@@ -541,9 +709,82 @@ describe('global place search isolation and geographic constraints', () => {
 
         expect(result).toMatchObject({
           status: 'COMPLETED',
+          resumed: true,
           importedBoundaries: 1,
-          categories: ['hospitals'],
+          categories: ['hospitals', 'tourist_attractions'],
         });
+        const area = await GlobalPlaceGeometry.findOne({
+          sourceObjectType: 'way',
+          sourceObjectId: '10',
+        }).lean();
+        expect(area.geometry.type).toBe('Polygon');
+        const memberships = await GlobalPlaceDatasetMembership.countDocuments({
+          extractId: 'fixture-region',
+          importId: failedJob._id,
+        });
+        expect(memberships).toBe(3);
+        const relationArea = await GlobalPlaceGeometry.findOne({
+          sourceObjectType: 'relation',
+          sourceObjectId: '31',
+        }).lean();
+        expect(relationArea.geometry.type).toBe('Polygon');
+        expect(await GlobalPlace.countDocuments({
+          sourceObjectType: 'way',
+          sourceObjectId: '10',
+        })).toBe(1);
+
+        const duplicateResult = await importOsmPbfExtract({
+          filePath,
+          extractId: 'fixture-region',
+          datasetVersion: 'fixture-v1',
+          fileSizeBytes: size,
+          sourceUrl: 'https://download.geofabrik.de/fixture-region-latest.osm.pbf',
+        });
+        expect(duplicateResult.resumed).toBe(false);
+        expect(await GlobalPlaceDatasetMembership.countDocuments({
+          extractId: 'fixture-region',
+        })).toBe(3);
+
+        await GlobalDatasetCoverage.create({
+          extractId: 'fixture-overlap',
+          name: 'Fixture Overlap',
+          datasetUrl: 'https://download.geofabrik.de/fixture-overlap-latest.osm.pbf',
+          indexUrl: 'https://download.geofabrik.de/index-v1-nogeom.json',
+          indexSeenAt: new Date(),
+          availableInCurrentIndex: true,
+        });
+        await importOsmPbfExtract({
+          filePath,
+          extractId: 'fixture-overlap',
+          datasetVersion: 'fixture-v1',
+          fileSizeBytes: size,
+          sourceUrl: 'https://download.geofabrik.de/fixture-overlap-latest.osm.pbf',
+        });
+
+        const emptyFilePath = path.join(directory, 'empty.osm.pbf');
+        await writeFile(emptyFilePath, Buffer.from(header));
+        const emptyFile = await stat(emptyFilePath);
+        await importOsmPbfExtract({
+          filePath: emptyFilePath,
+          extractId: 'fixture-region',
+          datasetVersion: 'fixture-v2',
+          fileSizeBytes: emptyFile.size,
+          sourceUrl: 'https://download.geofabrik.de/fixture-region-latest.osm.pbf',
+        });
+        expect(await GlobalPlaceDatasetMembership.countDocuments({
+          extractId: 'fixture-region',
+        })).toBe(0);
+        expect(await GlobalPlaceDatasetMembership.countDocuments({
+          extractId: 'fixture-overlap',
+        })).toBe(3);
+        expect(await GlobalPlace.countDocuments({
+          sourceObjectType: 'way',
+          sourceObjectId: '10',
+        })).toBe(1);
+        expect(await GlobalPlaceGeometry.countDocuments({
+          sourceObjectType: 'way',
+          sourceObjectId: '10',
+        })).toBe(1);
         const region = await GeographicRegion.findOne({ normalizedName: 'fixture region' }).lean();
         expect(region).toMatchObject({
           countryCode: 'US',
