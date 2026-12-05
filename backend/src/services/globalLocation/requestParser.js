@@ -14,7 +14,11 @@ const NUMBER_WORDS = {
 };
 
 function extractCount(text) {
-  const match = String(text).match(/\b(one|two|three|four|five|six|seven|eight|nine|ten|\d{1,2})\b/i);
+  const withoutRadius = String(text).replace(
+    /\bwithin\s+\d+(?:\.\d+)?\s*(?:km|kilometers?|kilometres?|m|meters?|metres?)\b/gi,
+    ' '
+  );
+  const match = withoutRadius.match(/\b(one|two|three|four|five|six|seven|eight|nine|ten|\d{1,2})\b/i);
   if (!match) return null;
   const value = NUMBER_WORDS[match[1].toLowerCase()] || Number(match[1]);
   return Number.isInteger(value) && value >= 1 && value <= 100 ? value : null;

@@ -2,8 +2,10 @@ import { categoryMatchesTags } from './categories.js';
 import { normalizeLocationName } from './normalization.js';
 
 const CATEGORY_TAGS = [
-  [['shop', 'computer'], 'laptop_repair'],
-  [['shop', 'mobile_phone'], 'mobile_repair'],
+  [['craft', 'computer_repair'], 'laptop_repair'],
+  [['service:computer', 'repair'], 'laptop_repair'],
+  [['craft', 'mobile_phone_repair'], 'mobile_repair'],
+  [['service:mobile_phone', 'repair'], 'mobile_repair'],
   [['amenity', 'hospital'], 'hospitals'],
   [['amenity', 'clinic'], 'hospitals'],
   [['amenity', 'doctors'], 'hospitals'],
@@ -53,7 +55,7 @@ const CATEGORY_TAGS = [
   [['natural', 'beach'], 'tourist_attractions'],
 ];
 
-const SHOP_EXCLUSIONS = new Set(['computer', 'mobile_phone', 'beauty', 'hairdresser', 'barber']);
+const SHOP_EXCLUSIONS = new Set(['beauty', 'hairdresser', 'barber']);
 const ALTERNATIVE_NAME_KEYS = ['alt_name', 'official_name', 'short_name', 'name:en', 'name:local'];
 
 export function categoryFromOsmTags(tags) {
@@ -66,25 +68,62 @@ export function categoryFromOsmTags(tags) {
 
 function coordinatesFromGeoJson(geometry) {
   if (!geometry || !['LineString', 'MultiLineString', 'Polygon', 'MultiPolygon'].includes(geometry.type)) return null;
-  const points = [];
-  const visit = (value) => {
-    if (!Array.isArray(value)) return;
-    if (
-      value.length >= 2 &&
-      Number.isFinite(Number(value[0])) &&
-      Number.isFinite(Number(value[1]))
-    ) {
-      points.push([Number(value[0]), Number(value[1])]);
-      return;
+  const ringCentroid = (ring) => {
+    let crossSum = 0;
+    let longitudeSum = 0;
+    let latitudeSum = 0;
+    for (let index = 0; index < ring.length - 1; index += 1) {
+      const [x1, y1] = ring[index];
+      const [x2, y2] = ring[index + 1];
+      const cross = (x1 * y2) - (x2 * y1);
+      crossSum += cross;
+      longitudeSum += (x1 + x2) * cross;
+      latitudeSum += (y1 + y2) * cross;
     }
-    value.forEach(visit);
+    if (Math.abs(crossSum) < Number.EPSILON) return null;
+    return {
+      area: Math.abs(crossSum / 2),
+      coordinates: [longitudeSum / (3 * crossSum), latitudeSum / (3 * crossSum)],
+    };
   };
-  visit(geometry.coordinates);
-  if (!points.length) return null;
-  const coordinates = [
-    points.reduce((sum, point) => sum + point[0], 0) / points.length,
-    points.reduce((sum, point) => sum + point[1], 0) / points.length,
-  ];
+  const pointAverage = (points) => {
+    if (!points.length) return null;
+    return [
+      points.reduce((sum, point) => sum + Number(point[0]), 0) / points.length,
+      points.reduce((sum, point) => sum + Number(point[1]), 0) / points.length,
+    ];
+  };
+
+  let coordinates = null;
+  if (geometry.type === 'LineString' || geometry.type === 'MultiLineString') {
+    const lines = geometry.type === 'LineString' ? [geometry.coordinates] : geometry.coordinates;
+    coordinates = pointAverage(lines.flat().filter((point) => Array.isArray(point) && point.length >= 2));
+  } else {
+    const polygons = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates;
+    let weightedLongitude = 0;
+    let weightedLatitude = 0;
+    let totalArea = 0;
+    const allPoints = [];
+
+    for (const polygon of polygons || []) {
+      for (let index = 0; index < (polygon || []).length; index += 1) {
+        const ring = polygon[index];
+        if (!Array.isArray(ring)) continue;
+        allPoints.push(...ring);
+        const centroid = ringCentroid(ring);
+        if (!centroid) continue;
+        const area = centroid.area * (index === 0 ? 1 : -1);
+        weightedLongitude += centroid.coordinates[0] * area;
+        weightedLatitude += centroid.coordinates[1] * area;
+        totalArea += area;
+      }
+    }
+
+    coordinates = Math.abs(totalArea) > Number.EPSILON
+      ? [weightedLongitude / totalArea, weightedLatitude / totalArea]
+      : pointAverage(allPoints);
+  }
+  if (!coordinates) return null;
   return {
     type: 'Point',
     coordinates,
@@ -132,23 +171,37 @@ export function transformGlobalOsmElement(element, { extractId, datasetVersion }
     if (!name || !element.geometry || !['Polygon', 'MultiPolygon'].includes(element.geometry.type)) return null;
     const normalizedName = normalizeLocationName(name);
     const placeType = tags.place;
-    const regionType = ['city', 'town', 'village', 'locality'].includes(placeType) ? placeType : 'admin';
-    const countryCode = String(tags['ISO3166-1:alpha2'] || tags['iso3166-1:alpha2'] || '').toUpperCase() || null;
+    const regionType = ['city', 'town', 'village', 'locality', 'state', 'province'].includes(placeType)
+      ? placeType
+      : 'admin';
+    const subdivisionCode = String(tags['ISO3166-2'] || tags['iso3166-2'] || '').toUpperCase() || null;
+    const countryCode = String(
+      tags['ISO3166-1:alpha2'] ||
+      tags['iso3166-1:alpha2'] ||
+      subdivisionCode?.slice(0, 2) ||
+      ''
+    ).toUpperCase() || null;
+    const adminLevel = Number.isInteger(Number(tags.admin_level)) ? Number(tags.admin_level) : null;
+    const isCountry = adminLevel === 2;
+    const sourceObjectId = String(element.id);
 
     return {
       kind: 'region',
       region: {
-        regionId: `osm:relation:${String(element.id)}`,
+        regionId: isCountry && countryCode ? `iso3166-1:${countryCode}` : `osm:relation:${sourceObjectId}`,
         name,
         normalizedName,
         aliases: alternativeNames(tags, name).map(normalizeLocationName),
-        regionType,
-        parentRegionId: null,
+        regionType: isCountry ? 'country' : regionType,
+        parentRegionId: isCountry || !countryCode ? null : `iso3166-1:${countryCode}`,
         countryCode,
+        subdivisionCode,
+        adminLevel,
         source: 'OpenStreetMap',
         sourceObjectType: 'relation',
-        sourceObjectId: String(element.id),
+        sourceObjectId,
         geometry: element.geometry,
+        representativePoint: coordinatesFromGeoJson(element.geometry),
         boundaryStatus: 'IMPORTED',
       },
     };
@@ -162,6 +215,8 @@ export function transformGlobalOsmElement(element, { extractId, datasetVersion }
   if (!validPoint(location)) return null;
 
   const sourceObjectId = String(element.id);
+  const taggedCountry = String(tags['addr:country'] || '').trim();
+  const countryCode = /^[a-z]{2}$/i.test(taggedCountry) ? taggedCountry.toUpperCase() : null;
   return {
     kind: 'place',
     place: {
@@ -173,8 +228,8 @@ export function transformGlobalOsmElement(element, { extractId, datasetVersion }
       normalizedName: normalizeLocationName(name),
       alternativeNames: alternativeNames(tags, name),
       location,
-      countryCode: String(tags['addr:country'] || '').toUpperCase() || null,
-      country: tags['addr:country:name'] || '',
+      countryCode,
+      country: tags['addr:country:name'] || (countryCode ? '' : taggedCountry),
       stateOrProvince: tags['addr:state'] || '',
       city: tags['addr:city'] || tags['addr:town'] || tags['addr:village'] || '',
       locality: tags['addr:suburb'] || tags['addr:neighbourhood'] || tags['addr:district'] || '',

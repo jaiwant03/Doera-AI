@@ -31,7 +31,20 @@ function decodeTimestamp(info, dateGranularity) {
   return Number.isFinite(date.getTime()) ? date.toISOString() : null;
 }
 
+function decodeDenseTimestamp(timestamp, dateGranularity) {
+  if (!Number.isFinite(timestamp) || !Number.isFinite(dateGranularity) || dateGranularity <= 0) return null;
+  const date = new Date(timestamp * dateGranularity);
+  return Number.isFinite(date.getTime()) ? date.toISOString() : null;
+}
+
 function decodeDenseNodes(dense, stringTable, settings) {
+  if (
+    dense.lat.length !== dense.id.length ||
+    dense.lon.length !== dense.id.length ||
+    (dense.denseinfo?.timestamp && dense.denseinfo.timestamp.length !== dense.id.length)
+  ) {
+    throw new Error('Malformed OSM PBF dense-node fields have different lengths.');
+  }
   const elements = [];
   let id = 0;
   let latitude = 0;
@@ -59,7 +72,7 @@ function decodeDenseNodes(dense, stringTable, settings) {
 
     if (dense.denseinfo?.timestamp) timestamp += dense.denseinfo.timestamp[index] || 0;
     const parsedTimestamp = dense.denseinfo?.timestamp
-      ? new Date(timestamp * settings.dateGranularity).toISOString()
+      ? decodeDenseTimestamp(timestamp, settings.dateGranularity)
       : null;
 
     elements.push({
@@ -89,6 +102,9 @@ export function decodeOsmPbfBlock(block) {
   };
   if (!Number.isFinite(settings.granularity) || settings.granularity <= 0) {
     throw new Error('OSM PBF block has an invalid coordinate granularity.');
+  }
+  if (!Number.isFinite(settings.dateGranularity) || settings.dateGranularity <= 0) {
+    throw new Error('OSM PBF block has an invalid timestamp granularity.');
   }
 
   const elements = [];

@@ -65,13 +65,13 @@ const CATEGORY_DEFINITIONS = [
     key: 'laptop_repair',
     label: 'Laptop and computer repair',
     aliases: ['laptop repair centres', 'laptop repair centers', 'laptop repair', 'computer repair'],
-    tags: [['shop', 'computer']],
+    tags: [['craft', 'computer_repair'], ['service:computer', 'repair']],
   },
   {
     key: 'mobile_repair',
     label: 'Mobile phone repair',
     aliases: ['mobile repair centres', 'mobile repair centers', 'mobile repair', 'phone repair'],
-    tags: [['shop', 'mobile_phone']],
+    tags: [['craft', 'mobile_phone_repair'], ['service:mobile_phone', 'repair']],
   },
   {
     key: 'education',
