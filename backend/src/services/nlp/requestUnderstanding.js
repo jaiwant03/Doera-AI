@@ -93,6 +93,7 @@ export function extractBusinessName(text = '', category = null) {
     .replace(/\b(?:find|search|locate|show|tell|me|please|my|location|current)\b/gi, ' ')
     .replace(/\s+/g, ' ')
     .trim();
+  candidate = candidate.split(/\s+and\s+/i)[0].trim();
 
   candidate = candidate.replace(/\b(?:the|a|an|some|any|other|nearby|best|top)\b/gi, ' ').replace(/\s+/g, ' ').trim();
 

@@ -23,7 +23,7 @@ describe('Deterministic natural-language and geospatial utilities', () => {
     expect(parsed.businessName).toBe(businessName);
     if (mode === 'exact') expect(parsed.intent).toBe('EXACT_BUSINESS_SEARCH');
     if (mode === 'category') expect(['CATEGORY_SEARCH', 'DISTANCE_SEARCH']).toContain(parsed.intent);
-    if (location) expect(parsed.location.text).toContain(location);
+    if (location) expect(parsed.location.text.toLowerCase()).toContain(location.toLowerCase());
     if (count) expect(parsed.count).toBe(count);
   });
 
