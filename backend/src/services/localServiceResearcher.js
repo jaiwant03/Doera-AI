@@ -29,6 +29,24 @@ function haversineDistance(lat1, lon1, lat2, lon2) {
   return Math.round(R * c * 10) / 10; // Rounded to 1 decimal place (e.g. 2.4 km)
 }
 
+function normalizeBusinessName(name = '') {
+  return String(name)
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, ' ')
+    .replace(/\b(?:the|shop|store|salon|parlour|parlor|centre|center)\b/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function isExactBusinessNameMatch(candidateName, requestedName) {
+  if (!candidateName || !requestedName) return false;
+  const candidate = normalizeBusinessName(candidateName);
+  const requested = normalizeBusinessName(requestedName);
+  if (!candidate || !requested) return false;
+  if (candidate === requested) return true;
+  return candidate.includes(requested) || requested.includes(candidate);
+}
+
 export const LOCAL_CATEGORY_CATALOG = [
   {
     key: 'beauty_salon',
@@ -807,6 +825,8 @@ class LocalServiceResearcher {
       hasExplicitRadius,
       radiusLabel,
       brandQuery,
+      exactBusinessName,
+      hasExplicitCount,
       searchTerms,
       center,
       targetLocation,
