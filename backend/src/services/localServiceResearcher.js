@@ -532,7 +532,8 @@ class LocalServiceResearcher {
       !/\b(?:near|of)\s+(?!me\b|here\b|my\b)[a-z0-9]/i.test(lower);
 
     // Parse requested result count
-    let targetCount = 5;
+    let targetCount = null;
+    let hasExplicitCount = false;
     const countMatch = text.match(
       /\b(one|two|three|four|five|six|seven|eight|nine|ten|\d+)\s+(?:top|best|nearby|verified|different|closest|nearest)?\s*[a-z]{3,}/i
     );
@@ -541,6 +542,7 @@ class LocalServiceResearcher {
       const parsed = parseInt(countMatch[1], 10);
       const val = isNaN(parsed) ? (wordMap[countMatch[1].toLowerCase()] || 5) : parsed;
       if (val >= 1 && val <= 20) targetCount = val;
+      hasExplicitCount = true;
     }
 
     // Parse search radius in km or metres (e.g. "within 500 metres", "within 2 km")
@@ -560,15 +562,46 @@ class LocalServiceResearcher {
       radiusLabel = meters >= 1000 ? `${radiusKm} km` : `${meters} m`;
     }
 
+    // Determine category and search keywords dynamically before extracting an exact business name.
+    const extractedCat = extractLocalCategory(text);
+
     // Identify specific brand or service requirement (e.g., "KG Cinemas", "Dell display replacement")
     let brandQuery = null;
+    let exactBusinessName = null;
     const kgMatch = text.match(/\b(KG\s*Cinemas?|KG\s*Big\s*Cinema)\b/i);
-    if (kgMatch) {
-      brandQuery = 'KG Cinemas';
-    }
+    if (kgMatch) brandQuery = 'KG Cinemas';
     const dellMatch = text.match(/\b(Dell(?:\s+(?:laptop|service|repair|centre|center))?)\b/i);
-    if (dellMatch) {
-      brandQuery = 'Dell';
+    if (dellMatch) brandQuery = 'Dell';
+
+    // Extract a specific business name only when the rest of the query is not
+    // merely a category phrase (for example "find some salons near me").
+    const locationPhrase = text.match(/\b(?:near\s+me|nearby|around\s+me|in\s+[^.,;]+|at\s+[^.,;]+|within\s+\d+(?:\.\d+)?\s*(?:km|m|meters?|metres?)\b[^.,;]*)/i);
+    let nameCandidate = text
+      .replace(/^\s*(?:please\s+)?(?:find|search(?:\s+for)?|locate|show(?:\s+me)?|tell\s+me(?:\s+where)?|where\s+is|give\s+me)\s*/i, '')
+      .replace(/\b(?:find|search|locate|show|tell|me|please)\b/gi, '')
+      .replace(/\b(?:one|two|three|four|five|six|seven|eight|nine|ten|\d+)\b/gi, '')
+      .replace(locationPhrase?.[0] || '$^', '')
+      .replace(/[?.!,;]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+
+    if (nameCandidate) {
+      const genericCategoryText = extractedCat
+        ? `${extractedCat.searchTerms.join(' ')} ${extractedCat.categoryTitle} ${extractedCat.serviceCategory}`.toLowerCase()
+        : '';
+      const candidateLower = nameCandidate.toLowerCase();
+      const isGenericCategory = /\b(?:shops?|stores?|centres?|centers?|places?|locations?|options?|results?|nearby|nearest|closest)\b/i.test(candidateLower)
+        && (genericCategoryText.includes(candidateLower) ||
+            Boolean(extractedCat?.matchPattern?.test(candidateLower)) ||
+            extractedCat?.searchTerms?.some((term) => candidateLower === term.toLowerCase()));
+      if (!isGenericCategory && nameCandidate.split(/\s+/).length >= 1 && nameCandidate.length <= 80) {
+        exactBusinessName = nameCandidate
+          .replace(/\b(?:the|a|an|some|any|best|top)\b/gi, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+        brandQuery = brandQuery || exactBusinessName;
+        if (!hasExplicitCount) targetCount = 1;
+      }
     }
     let serviceRequirement = null;
     const reqMatch = text.match(/\b(?:that\s+(?:provide|offer|do|have)|for|with)\s+([A-Za-z0-9\s-]{4,50})(?:[.,;]|$)/i);
@@ -577,7 +610,6 @@ class LocalServiceResearcher {
     }
 
     // Determine category and search keywords dynamically (never hardcode Cinema Theatres as fallback)
-    const extractedCat = extractLocalCategory(text);
     const categoryKey = extractedCat?.key || 'local_services';
     const serviceCategory = extractedCat?.serviceCategory || 'Local Services';
     const categoryTitle = extractedCat?.categoryTitle || 'Local Services';
@@ -635,6 +667,8 @@ class LocalServiceResearcher {
           hasExplicitRadius,
           radiusLabel,
           brandQuery,
+          exactBusinessName,
+          hasExplicitCount,
           searchTerms,
         };
       }
