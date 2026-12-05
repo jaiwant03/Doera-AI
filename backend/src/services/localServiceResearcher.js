@@ -334,6 +334,28 @@ class LocalServiceResearcher {
     ].join('|');
   }
 
+  async getMongoSearchCache(cacheKey) {
+    try {
+      const record = await LocationSearchCache.findOne({
+        key: cacheKey,
+        expiresAt: { $gt: new Date() },
+      }).lean();
+      return record?.payload || null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  async setMongoSearchCache(cacheKey, payload, ttlSeconds = 21600) {
+    try {
+      await LocationSearchCache.findOneAndUpdate(
+        { key: cacheKey },
+        { $set: { payload, expiresAt: new Date(Date.now() + ttlSeconds * 1000) } },
+        { upsert: true, new: true, setDefaultsOnInsert: true }
+      );
+    } catch (_) {}
+  }
+
   /**
    * Main entry point: Performs comprehensive local service research
    * STRICT ANTI-TRANSACTION POLICY:
@@ -452,8 +474,26 @@ class LocalServiceResearcher {
       };
     }
 
-    // 2. Discover authentic providers from Nominatim using coordinates & bounding viewbox
-    const discoveryResult = await this.discoverProviders(params, taskContext);
+    // 2. Discover authentic providers with Mongo-backed cache and in-process deduplication
+    const searchCacheKey = this.buildSearchCacheKey(params, userRequest);
+    let cachedDiscovery = await this.getMongoSearchCache(searchCacheKey);
+    let discoveryResult = null;
+    if (cachedDiscovery?.providers) {
+      discoveryResult = cachedDiscovery;
+    } else if (this.inFlightSearches.has(searchCacheKey)) {
+      discoveryResult = await this.inFlightSearches.get(searchCacheKey);
+    } else {
+      const searchPromise = this.discoverProviders(params, taskContext);
+      this.inFlightSearches.set(searchCacheKey, searchPromise);
+      try {
+        discoveryResult = await searchPromise;
+        if (discoveryResult && discoveryResult.searchState !== 'SEARCH_FAILED') {
+          await this.setMongoSearchCache(searchCacheKey, discoveryResult);
+        }
+      } finally {
+        this.inFlightSearches.delete(searchCacheKey);
+      }
+    }
     const rawProviders = discoveryResult.providers || [];
     const searchState = discoveryResult.searchState;
     const providerError = discoveryResult.error || null;
