@@ -563,6 +563,7 @@ class LocalServiceResearcher {
    */
   async extractResearchParameters(text, userLocation) {
     const lower = text.toLowerCase();
+    const understanding = classifyLocalRequest(text);
 
     // Check if user requested "near me" (excluding phrases like "near Gandhipuram")
     const isNearMe =
@@ -575,6 +576,10 @@ class LocalServiceResearcher {
     const countMatch = text.match(
       /\b(one|two|three|four|five|six|seven|eight|nine|ten|\d+)\s+(?:top|best|nearby|verified|different|closest|nearest)?\s*[a-z]{3,}/i
     );
+    if (understanding.count) {
+      targetCount = understanding.count;
+      hasExplicitCount = true;
+    }
     if (countMatch && countMatch[1]) {
       const wordMap = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10 };
       const parsed = parseInt(countMatch[1], 10);
@@ -598,6 +603,11 @@ class LocalServiceResearcher {
       radiusKm = Math.max(0.1, Math.round((meters / 1000) * 100) / 100);
       hasExplicitRadius = true;
       radiusLabel = meters >= 1000 ? `${radiusKm} km` : `${meters} m`;
+    }
+    if (understanding.radius) {
+      radiusKm = understanding.radius.valueKm;
+      hasExplicitRadius = true;
+      radiusLabel = understanding.radius.label;
     }
 
     // Determine category and search keywords dynamically before extracting an exact business name.
@@ -656,6 +666,11 @@ class LocalServiceResearcher {
         if (!hasExplicitCount) targetCount = 1;
       }
     }
+    if (understanding.businessName) {
+      exactBusinessName = understanding.businessName;
+      brandQuery = understanding.businessName;
+      if (!hasExplicitCount) targetCount = 1;
+    }
     let serviceRequirement = null;
     const reqMatch = text.match(/\b(?:that\s+(?:provide|offer|do|have)|for|with)\s+([A-Za-z0-9\s-]{4,50})(?:[.,;]|$)/i);
     if (reqMatch && reqMatch[1] && !/^(?:me|near me|you|all)$/i.test(reqMatch[1].trim())) {
@@ -702,6 +717,9 @@ class LocalServiceResearcher {
       if (!blacklist.includes(candidate.toLowerCase()) && !/^my\s+/i.test(candidate) && candidate.length > 2) {
         extractedPlace = candidate;
       }
+    }
+    if (understanding.location.mode === 'USER_SPECIFIED' && understanding.location.text) {
+      extractedPlace = understanding.location.text;
     }
 
     if (relativeLocationMatch && !extractedPlace) {
