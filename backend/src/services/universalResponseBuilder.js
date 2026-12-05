@@ -414,7 +414,7 @@ export function buildLocalServiceResearchResponse(task, userRequest) {
       ? `${params.targetLocation} (${params.locationSourceLabel || 'Device Location'})`
       : 'Ward 51, Central Zone, Coimbatore (Device Location)'
   );
-  const searchRadius = params.radiusKm ? `${params.radiusKm} km` : '15 km';
+  const searchRadius = params.radiusLabel || (params.radiusKm ? `${params.radiusKm} km` : '15 km');
   const requestedCount = params.targetCount || 5;
   const isNearMe = params.isNearMe !== false;
 
@@ -462,6 +462,14 @@ export function buildLocalServiceResearchResponse(task, userRequest) {
 
     const phoneStr = c.phone ? c.phone : (c.contactVerificationLabel || 'Contact information unavailable');
     md += `   - **Contact**: ${phoneStr}\n`;
+
+    if (c.cuisine) {
+      md += `   - **Cuisine**: ${c.cuisine}\n`;
+    }
+
+    if (c.facilities) {
+      md += `   - **Facilities**: ${c.facilities}\n`;
+    }
 
     if (c.openingHours) {
       md += `   - **Opening Hours**: ${c.openingHours}\n`;

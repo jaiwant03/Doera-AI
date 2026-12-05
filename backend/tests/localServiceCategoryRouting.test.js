@@ -292,13 +292,11 @@ describe('Local Service Research — Category Switching, Context & Relevance Reg
   test('Test 7: Insufficient results (only 2 relevant parks available; unrelated businesses rejected honestly)', async () => {
     axiosGetSpy.mockImplementation(async () => ({
       status: 200,
-      data: makeFakeProviders('park', [
-        'VOC Park',
-        'Bharathi Park',
-        'The Laptop Store',
-        'Dell Exclusive Computer Shop',
-        'Mobile Repair Hub',
-      ]),
+      data: [
+        ...makeFakeProviders('park', ['VOC Park', 'Bharathi Park']),
+        ...makeFakeProviders('computer', ['The Laptop Store', 'Dell Exclusive Computer Shop']),
+        ...makeFakeProviders('mobile_phone', ['Mobile Repair Hub']),
+      ],
     }));
 
     const res = await localServiceResearcher.researchLocalServices({
@@ -343,7 +341,7 @@ describe('Local Service Research — Category Switching, Context & Relevance Reg
       'Nearest hospitals.',
     ];
     for (const q of queries) {
-      const intent = await universalIntentService.analyzeIntent(q);
+      const intent = await universalIntentService.understandRequest(q);
       expect(intent.primaryCategory).toBe('LOCATION_DISCOVERY');
       expect(intent.requiredAgents).toContain('LocalService');
     }

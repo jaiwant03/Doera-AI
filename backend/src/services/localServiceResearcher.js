@@ -289,6 +289,7 @@ class LocalServiceResearcher {
     this.name = 'LocalServiceResearcher';
     this.nominatimBase = 'https://nominatim.openstreetmap.org';
     this.photonBase = 'https://photon.komoot.io';
+    this.overpassBase = 'https://overpass-api.de/api/interpreter';
     this.googlePlacesApiKey = config.googlePlacesApiKey || '';
     this.userAgent = 'DOERA-AI-Local-Research/3.0 (contact@doera.ai)';
     this.conversationResultsCache = new Map();
@@ -367,10 +368,13 @@ class LocalServiceResearcher {
     // 1. Understand request entities, location, requirements, and target count
     const params = await this.extractResearchParameters(userRequest, effectiveLocation);
 
-    // If location is required ("near me") but user denied or location is missing
+    // If location is required ("near me") or relative reference cannot be resolved
     if (params.isLocationRequired) {
       const completedAt = new Date();
-      const locationPrompt = `I couldn't determine your current location. Please enter your area or city so I can find nearby ${params.categoryTitle.toLowerCase()}.`;
+      const locationPrompt =
+        params.locationReason === 'RELATIVE_LOCATION_UNRESOLVED'
+          ? `I need a specific street, neighbourhood, or landmark address for "${params.relativeReference || 'your location'}" (or device location permission) so I can find genuinely nearby ${params.categoryTitle.toLowerCase()}.`
+          : `I couldn't determine your current location. Please enter your area or city so I can find nearby ${params.categoryTitle.toLowerCase()}.`;
       logger.info(
         `[Local Service Researcher] Location required for "${userRequest}" but not available (${params.locationReason}). Prompting user.`
       );
@@ -524,8 +528,8 @@ class LocalServiceResearcher {
 
     // Check if user requested "near me" (excluding phrases like "near Gandhipuram")
     const isNearMe =
-      /\b(near me|nearby|close to me|closest|nearest|around me|within \d+\s*(?:km|miles?)|near here)\b/i.test(lower) &&
-      !/\bnear\s+(?!me\b|here\b)[a-z0-9]/i.test(lower);
+      /\b(near me|nearby|close to me|closest|nearest|around me|within \d+\s*(?:km|kilometers?|kilometres?|m|meters?|metres?)|near here)\b/i.test(lower) &&
+      !/\b(?:near|of)\s+(?!me\b|here\b|my\b)[a-z0-9]/i.test(lower);
 
     // Parse requested result count
     let targetCount = 5;
@@ -539,11 +543,21 @@ class LocalServiceResearcher {
       if (val >= 1 && val <= 20) targetCount = val;
     }
 
-    // Parse search radius (default: 15km, 10km for restaurants/parks)
+    // Parse search radius in km or metres (e.g. "within 500 metres", "within 2 km")
     let radiusKm = 15;
-    const radiusMatch = text.match(/within\s+(\d+)\s*(?:km|kilometers?)/i);
-    if (radiusMatch) {
-      radiusKm = parseInt(radiusMatch[1], 10) || 15;
+    let hasExplicitRadius = false;
+    let radiusLabel = null;
+    const radiusKmMatch = text.match(/\bwithin\s+(\d+(?:\.\d+)?)\s*(?:km|kilometers?|kilometres?)\b/i);
+    const radiusMeterMatch = text.match(/\bwithin\s+(\d+)\s*(?:m|meters?|metres?)\b/i);
+    if (radiusKmMatch) {
+      radiusKm = parseFloat(radiusKmMatch[1]) || 15;
+      hasExplicitRadius = true;
+      radiusLabel = `${radiusKm} km`;
+    } else if (radiusMeterMatch) {
+      const meters = parseInt(radiusMeterMatch[1], 10) || 500;
+      radiusKm = Math.max(0.1, Math.round((meters / 1000) * 100) / 100);
+      hasExplicitRadius = true;
+      radiusLabel = meters >= 1000 ? `${radiusKm} km` : `${meters} m`;
     }
 
     // Identify specific brand or service requirement (e.g., "KG Cinemas", "Dell display replacement")
@@ -573,9 +587,14 @@ class LocalServiceResearcher {
     const rejectOsmTypes = extractedCat?.rejectOsmTypes || [];
     const positiveNamePattern = extractedCat?.positiveNamePattern || null;
     const rejectPattern = extractedCat?.rejectPattern || null;
-    if (!radiusMatch && (categoryKey === 'restaurants' || categoryKey === 'parks' || categoryKey === 'petrol_pumps' || categoryKey === 'barber_shop')) {
+    if (!hasExplicitRadius && (categoryKey === 'restaurants' || categoryKey === 'parks' || categoryKey === 'petrol_pumps' || categoryKey === 'barber_shop')) {
       radiusKm = 10;
     }
+
+    // Check for unresolved relative locations ("opposite my house", "around my college", "beside the bus stand")
+    const relativeLocationMatch = text.match(
+      /\b(?:opposite|beside|next\s+to|behind|in\s+front\s+of|near|around)\s+(my\s+(?:house|home|place|college|school|university|office|workplace|hostel|apartment|flat)|the\s+(?:bus\s+stand|railway\s+station|train\s+station|metro\s+station|airport|junction))\b/i
+    );
 
     // Location Resolution
     let center = null;
@@ -585,17 +604,39 @@ class LocalServiceResearcher {
     let locationSourceLabel = 'Device Location';
     let targetLocationLabel = '';
 
-    // Check for explicit city / area / landmark in text (e.g. "in Coimbatore", "near Gandhipuram, Coimbatore")
-    const placeMatch = text.match(
-      /\b(?:in|at|near|around)\s+(?!me\b|here\b)([A-Za-z0-9\s,-]+?)(?:[.,;]|\s+that|\s+which|\s+providing|\s+with|\s+and|\s+for|\s*$)/i
-    );
-    const blacklist = ['me', 'here', 'a', 'the', 'specified location', 'specified city', 'my location', 'verified', 'google'];
+    // Check for explicit city / area / landmark in text (e.g. "in Idayarpalayam, Coimbatore", "within 2 km of Idayarpalayam")
+    const placeMatch =
+      text.match(/\bwithin\s+\d+(?:\.\d+)?\s*(?:km|kilometers?|kilometres?|m|meters?|metres?)\s+(?:of|from)\s+([A-Za-z0-9\s,-]+?)(?:[.,;]|\s+that|\s+which|\s+providing|\s+with|\s+and|\s+for|\s*$)/i) ||
+      text.match(/\b(?:in|at|near|around)\s+(?!me\b|here\b|my\b)([A-Za-z0-9\s,-]+?)(?:[.,;]|\s+that|\s+which|\s+providing|\s+with|\s+and|\s+for|\s*$)/i);
+    const blacklist = ['me', 'here', 'a', 'the', 'specified location', 'specified city', 'my location', 'current location', 'my current location', 'verified', 'google'];
 
     let extractedPlace = null;
     if (placeMatch && placeMatch[1]) {
       const candidate = placeMatch[1].trim();
-      if (!blacklist.includes(candidate.toLowerCase()) && candidate.length > 2) {
+      if (!blacklist.includes(candidate.toLowerCase()) && !/^my\s+/i.test(candidate) && candidate.length > 2) {
         extractedPlace = candidate;
+      }
+    }
+
+    if (relativeLocationMatch && !extractedPlace) {
+      const hasCoords = userLocation && typeof userLocation.lat === 'number' && typeof userLocation.lng === 'number';
+      if (!hasCoords) {
+        return {
+          isLocationRequired: true,
+          searchState: 'LOCATION_REQUIRED',
+          locationReason: 'RELATIVE_LOCATION_UNRESOLVED',
+          relativeReference: relativeLocationMatch[1],
+          locationSource: 'unresolved_relative',
+          categoryKey,
+          serviceCategory,
+          categoryTitle,
+          targetCount,
+          radiusKm,
+          hasExplicitRadius,
+          radiusLabel,
+          brandQuery,
+          searchTerms,
+        };
       }
     }
 
@@ -729,7 +770,8 @@ class LocalServiceResearcher {
       rejectPattern,
       targetCount,
       radiusKm,
-      hasExplicitRadius: Boolean(radiusMatch),
+      hasExplicitRadius,
+      radiusLabel,
       brandQuery,
       searchTerms,
       center,
@@ -883,6 +925,25 @@ class LocalServiceResearcher {
 
       if (!candidates.some((c) => c.isBrandMatch)) {
         brandNotFoundNotice = `I couldn't verify a ${brandQuery} location within the selected search radius. However, I found these other ${params.categoryTitle.toLowerCase()} near your location:`;
+      }
+    }
+
+    // 2.5 Spatial Nearby POI Discovery via OpenStreetMap Overpass API (Progressive 500m -> 1km -> 2km -> 5km -> 10km)
+    if (center && typeof center.lat === 'number' && typeof center.lng === 'number' && Array.isArray(params.osmTags) && params.osmTags.length > 0) {
+      try {
+        const overpassResults = await this.searchOverpassProgressive(params);
+        if (overpassResults.length > 0) {
+          networkSuccess = true;
+          providerHttpStatus = 200;
+          for (const op of overpassResults) {
+            if (!seenNames.has(op.businessName.toLowerCase())) {
+              seenNames.add(op.businessName.toLowerCase());
+              candidates.push(op);
+            }
+          }
+        }
+      } catch (opErr) {
+        logger.warn(`[Local Service Researcher] Overpass spatial search notice:`, opErr.message);
       }
     }
 
@@ -1165,6 +1226,123 @@ class LocalServiceResearcher {
         : 'Category unconfirmed by source tag (matched by name)',
       contactVerificationLabel: candidate.phone ? 'Contact verified by source' : 'Contact information unavailable',
       ratingVerificationLabel: candidate.rating ? 'Rating available from source' : 'Rating unavailable',
+    };
+  }
+
+  /**
+   * Progressive spatial POI search using OpenStreetMap Overpass API:
+   * 500m -> 1km -> 2km -> 5km -> 10km (strictly capped at user-specified radius when provided).
+   */
+  async searchOverpassProgressive(params) {
+    const { center, osmTags = [], targetCount = 5, radiusKm = 10, hasExplicitRadius = false } = params;
+    if (!center || !osmTags.length) return [];
+
+    const maxMeters = Math.round(radiusKm * 1000);
+    const baseSteps = [500, 1000, 2000, 5000, 10000];
+    const radiusSteps = hasExplicitRadius
+      ? Array.from(new Set([...baseSteps.filter((m) => m <= maxMeters), maxMeters])).sort((a, b) => a - b)
+      : baseSteps.filter((m) => m <= Math.max(maxMeters, 10000));
+
+    const collected = [];
+    const seen = new Set();
+
+    for (const meters of radiusSteps) {
+      const clauses = osmTags
+        .map((tagExpr) => {
+          const m = String(tagExpr).match(/^\[([a-z0-9_:-]+)=([a-z0-9_:-]+)\]$/i);
+          if (!m) return null;
+          return `nwr(around:${meters},${center.lat},${center.lng})["${m[1]}"="${m[2]}"];`;
+        })
+        .filter(Boolean)
+        .join('\n');
+
+      if (!clauses) break;
+      const ql = `[out:json][timeout:6];\n(\n${clauses}\n);\nout center tags 30;`;
+
+      try {
+        const res = await axios.post(this.overpassBase, ql, {
+          headers: { 'Content-Type': 'text/plain', 'User-Agent': this.userAgent },
+          timeout: 6500,
+        });
+        const elements = Array.isArray(res.data?.elements) ? res.data.elements : [];
+        for (const el of elements) {
+          const parsed = this.parseOverpassElement(el, center, params);
+          if (parsed && this.isProviderRelevantToCategory(parsed, params)) {
+            const key = parsed.businessName.toLowerCase();
+            if (!seen.has(key)) {
+              seen.add(key);
+              collected.push(parsed);
+            }
+          }
+        }
+        if (collected.length >= targetCount) {
+          break;
+        }
+      } catch (err) {
+        logger.warn(`[Local Service Researcher] Overpass ${meters}m query notice:`, err.message);
+        break;
+      }
+    }
+
+    return collected.sort((a, b) => (a.distanceKmNum ?? 9999) - (b.distanceKmNum ?? 9999));
+  }
+
+  /**
+   * Parses an OpenStreetMap Overpass element (node/way/relation) into a normalized provider record.
+   */
+  parseOverpassElement(el, center, params = {}) {
+    if (!el || !el.tags) return null;
+    const tags = el.tags;
+    const businessName = tags.name || tags['name:en'] || tags.brand || null;
+    if (!businessName) return null;
+
+    const lat = el.lat !== undefined ? parseFloat(el.lat) : parseFloat(el.center?.lat);
+    const lng = el.lon !== undefined ? parseFloat(el.lon) : parseFloat(el.center?.lon);
+    if (isNaN(lat) || isNaN(lng)) return null;
+
+    const distanceKmNum = center ? haversineDistance(center.lat, center.lng, lat, lng) : null;
+    const distanceKm = distanceKmNum !== null ? `${distanceKmNum} km` : null;
+
+    const addrParts = [
+      tags['addr:housename'],
+      tags['addr:housenumber'],
+      tags['addr:street'],
+      tags['addr:suburb'] || tags['addr:neighbourhood'],
+      tags['addr:city'] || params.targetCity,
+      tags['addr:postcode'],
+    ].filter(Boolean);
+    const address = addrParts.length > 0 ? `${businessName}, ${addrParts.join(', ')}` : `${businessName}, ${params.targetLocation || ''}`.trim();
+
+    const osmType = tags.shop || tags.amenity || tags.leisure || tags.tourism || tags.craft || null;
+    const osmClass = tags.shop ? 'shop' : tags.amenity ? 'amenity' : tags.leisure ? 'leisure' : tags.tourism ? 'tourism' : tags.craft ? 'craft' : null;
+    const facilityList = [
+      tags.playground ? 'Playground' : null,
+      tags.sport ? `Sports (${tags.sport})` : null,
+      tags.wheelchair === 'yes' ? 'Wheelchair accessible' : null,
+      tags.lit === 'yes' ? 'Evening lighting' : null,
+    ].filter(Boolean);
+
+    return {
+      businessName,
+      address,
+      location: { lat, lng },
+      osmClass,
+      osmType,
+      openingHours: tags.opening_hours || null,
+      cuisine: tags.cuisine || null,
+      facilities: facilityList.length > 0 ? facilityList.join(', ') : null,
+      distanceKmNum,
+      distanceKm,
+      phone: tags.phone || tags['contact:phone'] || null,
+      website: tags.website || tags['contact:website'] || null,
+      rating: null,
+      reviewsCount: null,
+      directionsUrl: `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`,
+      source: 'OpenStreetMap Overpass',
+      sourceUrl: `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lng}`,
+      verificationStatus: VERIFICATION_STATUSES.CONFIRMED,
+      dataSource: 'Location source available',
+      retrievedAt: new Date().toISOString(),
     };
   }
 
@@ -1603,11 +1781,20 @@ class LocalServiceResearcher {
     if (!userRequest || typeof userRequest !== 'string') return false;
     const lower = userRequest.toLowerCase().trim();
 
-    // Check if user requests a new search or more results explicitly
+    // Named business from previous results (e.g., "Give me directions to The Mobile Junction.") is ALWAYS a follow-up
+    if (lastResearchResults) {
+      const prevProviders = lastResearchResults.providers || (Array.isArray(lastResearchResults) ? lastResearchResults : []);
+      if (Array.isArray(prevProviders) && prevProviders.some((p) => p.businessName && lower.includes(p.businessName.toLowerCase()))) {
+        return true;
+      }
+    }
+
+    // Check if user requests a new search or explicitly names a business/place category (without referencing prior results)
     if (
       /^(?:now\s+)?(?:find|search(?:\s+for)?|look\s+for|locate|tell\s+me(?:\s+the)?|show\s+me(?:\s+the)?|give\s+me(?:\s+the)?|list)\s+(?:the\s+)?(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten|more|other|another|new)\s+(?!more\b|closest\b|nearest\b)/i.test(lower) ||
       /\b(?:find|search\s+for|show\s+me)\s+(?:5|five|10|ten|\d+)\s+more\b/i.test(lower) ||
-      (/\b(?:in|at)\s+(?!me\b|here\b)[a-z]{3,}/i.test(lower) && !/\b(?:within|less than)\s+\d+/i.test(lower))
+      (/\b(?:in|at)\s+(?!me\b|here\b)[a-z]{3,}/i.test(lower) && !/\b(?:within|less than)\s+\d+/i.test(lower)) ||
+      (extractLocalCategory(lower) && !/\b(?:these|those|among\s+(?:all\s+)?(?:these|the|those)|which\s+of\s+these|compare)\b/i.test(lower))
     ) {
       return false;
     }
@@ -1644,7 +1831,7 @@ class LocalServiceResearcher {
       /\b(?:give\s+me\s+directions\s+to\s+(?:that|the\s+closest|the\s+first|the\s+second|the\s+third)|show\s+me\s+directions\s+to\s+the\s+closest)\b/i,
       /(?:(?:show|display|view|render|put)\s+(?:me\s+)?(?:all\s+)?(?:these|the|those|\d+|one|two|three|four|five)?\s*(?:locations?|places?|centres?|centers?|theatres?|cinemas?|shops?|spots?|results?)?\s*(?:on\s+(?:the\s+)?map|on\s+map)|(?:show|display|view)\s+(?:the\s+)?map|where\s+(?:are\s+)?(?:these|those|all\s+(?:the|these))\s+(?:businesses|centres|locations)\s+located|map\s+(?:the\s+)?(?:closest|all|\d+|these|those)|can\s+you\s+show\s+(?:those|these|the|all)?\s*locations\s+on\s+(?:the\s+)?map|show\s+(?:those\s+|these\s+)?locations\s+on\s+map)/i,
       /\b(?:which\s+(?:one\s+)?is\s+best\s+based\s+on\s+(?:the\s+)?available\s+information|which\s+is\s+the\s+best\s+option)\b/i,
-      /\b(?:which\s+of\s+these\s+are\s+open\s+now)\b/i,
+      /\b(?:which\s+of\s+these\s+are\s+open\s+now|opening\s+hours|what\s+are\s+their\s+(?:opening\s+)?hours|show\s+their\s+phone\s+numbers?)\b/i,
     ];
 
     return followUpPatterns.some((pattern) => pattern.test(lower));
@@ -1888,10 +2075,20 @@ class LocalServiceResearcher {
         answer += `${idx + 1}. **${p.businessName}** — ${p.distance || p.distanceKm}\n   - **Address**: ${p.address}\n   - **Directions**: [Get Directions](${p.directionsUrl})\n`;
       });
       answer += `\n*Interactive map rendered below with verified coordinate markers.* 📍`;
-    } else if (/(which.*open\s+now|open\s+now)/i.test(lower)) {
+    } else if (/(opening\s+hours|what\s+are\s+their\s+(?:opening\s+)?hours|which.*open\s+now|open\s+now)/i.test(lower)) {
       resolvedIntent = 'OPENING_HOURS_CHECK';
       resolvedReferenceText = 'operating hours inspection';
-      answer = `Standard operating hours for these ${categoryTitle.toLowerCase()} typically run from 9:30 AM to 8:30 PM. Live real-time occupancy and holiday schedules are not tracked in the open directory. Please check the directions link before visiting.`;
+      answer = `### Opening Hours (${categoryTitle})\n\n`;
+      providers.forEach((p, idx) => {
+        answer += `${idx + 1}. **${p.businessName}** — ${p.openingHours ? p.openingHours : 'Opening hours unavailable in source'}\n`;
+      });
+    } else if (/\b(?:show|give|list)\s+(?:their|all)\s+(?:phone|contact)\s*(?:numbers?)?\b/i.test(lower)) {
+      resolvedIntent = 'PHONE_NUMBERS_LIST';
+      resolvedReferenceText = 'contact numbers';
+      answer = `### Contact Numbers (${categoryTitle})\n\n`;
+      providers.forEach((p, idx) => {
+        answer += `${idx + 1}. **${p.businessName}** — ${p.phone ? p.phone : 'Contact information unavailable'}\n`;
+      });
     } else if (/(best\s*based\s*on|best\s*option|which\s*is\s*best)/i.test(lower)) {
       resolvedIntent = 'BEST_AVAILABLE';
       resolvedReferenceText = closest.businessName;
