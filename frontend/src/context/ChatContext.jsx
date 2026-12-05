@@ -407,18 +407,47 @@ export const ChatProvider = ({ children }) => {
 
   // Delete conversation
   const deleteConversation = async (conversationId) => {
+    const targetId = String(conversationId);
+    const previousConversations = conversations;
+    const deletedConversation = previousConversations.find(
+      (c) => String(c._id || c.id) === targetId
+    );
+    const activeConversation = currentConversationRef.current;
+    const wasActive = String(activeConversation?._id || activeConversation?.id || '') === targetId;
+    const previousMessages = messages;
+    const previousActiveTask = activeTask;
+    const previousTasks = tasks;
+
+    setConversations((prev) => prev.filter((c) => String(c._id || c.id) !== targetId));
+    if (wasActive) {
+      createNewConversation();
+      setTasks({});
+    }
+
     try {
       await api.delete(`/chat/conversations/${conversationId}`);
-      setConversations(prev => prev.filter(c => (c._id || c.id) !== conversationId));
-      const savedConvId = typeof window !== 'undefined' ? localStorage.getItem(ACTIVE_CONV_STORAGE_KEY) : null;
-      if (
-        (currentConversation && (currentConversation._id || currentConversation.id) === conversationId) ||
-        String(savedConvId) === String(conversationId)
-      ) {
-        createNewConversation();
-      }
+      return true;
     } catch (err) {
       console.error('[DOERA Chat] Failed to delete conversation:', err);
+      if (deletedConversation) {
+        setConversations((prev) => {
+          if (prev.some((c) => String(c._id || c.id) === targetId)) return prev;
+          return [...prev, deletedConversation].sort(
+            (a, b) => new Date(b.updatedAt || b.createdAt || 0) - new Date(a.updatedAt || a.createdAt || 0)
+          );
+        });
+      }
+      if (wasActive && !currentConversationRef.current) {
+        currentConversationRef.current = activeConversation;
+        setCurrentConversation(activeConversation);
+        setMessages(previousMessages);
+        setActiveTask(previousActiveTask);
+        setTasks(previousTasks);
+        if (typeof window !== 'undefined') {
+          localStorage.setItem(ACTIVE_CONV_STORAGE_KEY, targetId);
+        }
+      }
+      throw err;
     }
   };
 

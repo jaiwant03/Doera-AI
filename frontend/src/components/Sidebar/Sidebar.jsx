@@ -43,6 +43,7 @@ const Sidebar = ({ isOpen, onToggle, onClose }) => {
   const [editingId, setEditingId] = useState(null);
   const [editingTitle, setEditingTitle] = useState('');
   const [activeMenuId, setActiveMenuId] = useState(null);
+  const [deleteError, setDeleteError] = useState('');
   const [isMobile, setIsMobile] = useState(() => {
     return typeof window !== 'undefined' ? window.innerWidth <= 1024 : false;
   });
@@ -188,7 +189,12 @@ const Sidebar = ({ isOpen, onToggle, onClose }) => {
   const handleDelete = async (id, e) => {
     e.stopPropagation();
     if (window.confirm('Delete this conversation history?')) {
-      await deleteConversation(id);
+      setDeleteError('');
+      try {
+        await deleteConversation(id);
+      } catch (_) {
+        setDeleteError('Could not delete this conversation. Please try again.');
+      }
     }
     setActiveMenuId(null);
   };
@@ -264,6 +270,7 @@ const Sidebar = ({ isOpen, onToggle, onClose }) => {
 
         {/* 4. CONVERSATION HISTORY LIST */}
         <div className="doera-sidebar-history">
+          {deleteError && <div className="doera-history-delete-error" role="alert">{deleteError}</div>}
           {filteredConversations.length === 0 ? (
             <div className="doera-history-empty">
               <MessageSquare size={20} style={{ opacity: 0.4, marginBottom: 6 }} />

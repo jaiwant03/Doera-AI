@@ -220,6 +220,12 @@
   padding: 4px 10px 14px;
 }
 
+.doera-history-delete-error {
+  margin: 4px 8px 10px;
+  color: var(--status-error, #EF4444);
+  font-size: 12px;
+}
+
 .doera-history-empty {
   display: flex;
   flex-direction: column;
