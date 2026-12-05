@@ -73,6 +73,20 @@ export const ChatProvider = ({ children }) => {
           const lat = pos.coords.latitude;
           const lng = pos.coords.longitude;
           const accuracy = pos.coords.accuracy;
+          if (!Number.isFinite(lat) || lat < -90 || lat > 90 || !Number.isFinite(lng) || lng < -180 || lng > 180) {
+            const errLoc = {
+              status: 'error',
+              lat: null,
+              lng: null,
+              name: 'Unable to detect location',
+              error: 'The browser returned invalid geographic coordinates.',
+              source: 'unavailable',
+            };
+            setUserLocation(errLoc);
+            setIsDetectingLocation(false);
+            resolve(errLoc);
+            return;
+          }
 
           // Reverse geocode coordinates via backend API for human-readable locality
           let resolvedName = `${lat.toFixed(4)}, ${lng.toFixed(4)}`;
@@ -161,7 +175,15 @@ export const ChatProvider = ({ children }) => {
 
     try {
       const geoRes = await api.get(`/location/geocode?q=${encodeURIComponent(clean)}`);
-      if (geoRes.data && typeof geoRes.data.lat === 'number' && typeof geoRes.data.lng === 'number') {
+      if (
+        geoRes.data &&
+        Number.isFinite(geoRes.data.lat) &&
+        geoRes.data.lat >= -90 &&
+        geoRes.data.lat <= 90 &&
+        Number.isFinite(geoRes.data.lng) &&
+        geoRes.data.lng >= -180 &&
+        geoRes.data.lng <= 180
+      ) {
         const g = geoRes.data;
         const resolvedName = g.city && g.state ? `${g.city}, ${g.state}` : (g.name || clean);
         const loc = {
@@ -169,6 +191,7 @@ export const ChatProvider = ({ children }) => {
           lat: g.lat,
           lng: g.lng,
           accuracy: null,
+          precision: g.precision === 'precise' ? 'precise' : 'approximate',
           name: resolvedName,
           displayName: g.displayName || clean,
           source: 'manual_entry',

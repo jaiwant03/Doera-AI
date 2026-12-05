@@ -870,7 +870,7 @@ class LocalServiceResearcher {
       } catch (_) {
         targetLocation = extractedPlace;
       }
-      targetLocationLabel = `${targetLocation} (User Specified)`;
+      targetLocationLabel = `${targetLocation} (${locationSourceLabel})`;
     } else if (isNearMe) {
       // 2. "near me" requested
       if (userLocation?.denied || userLocation?.source === 'denied') {
@@ -1007,7 +1007,9 @@ class LocalServiceResearcher {
       locationSource,
       locationSourceLabel,
       locationPrecision,
-      locationAccuracyMeters: Number.isFinite(Number(userLocation?.accuracy)) ? Number(userLocation.accuracy) : null,
+      locationAccuracyMeters: typeof userLocation?.accuracy === 'number' && Number.isFinite(userLocation.accuracy)
+        ? userLocation.accuracy
+        : null,
       targetLocationLabel,
     };
   }
@@ -1801,16 +1803,16 @@ class LocalServiceResearcher {
     if (providers.length === 0) {
       return {
         topPick: null,
-        rationale: `No verified establishments found matching "${params.serviceCategory}" within ${params.radiusKm} km of ${params.targetLocation}.`,
+        rationale: `No listed establishments were found matching "${params.serviceCategory}" within ${params.radiusKm} km of ${params.targetLocation}.`,
       };
     }
 
     const closest = providers[0];
     let rationale = '';
     if (closest.distanceKm) {
-      rationale = `**${closest.businessName}** is the closest verified option (${closest.distanceKm} away) based on your coordinates.`;
+      rationale = `**${closest.businessName}** is the closest source-listed option (${closest.distanceKm} straight-line) based on the displayed search origin.`;
     } else {
-      rationale = `**${closest.businessName}** is verified with confirmed street address records in ${params.targetLocation}.`;
+      rationale = `**${closest.businessName}** is listed in public directory data for ${params.targetLocation}; its current operation was not independently verified.`;
     }
 
     return {
@@ -1824,14 +1826,15 @@ class LocalServiceResearcher {
    */
   buildLocationMapData(providers, params) {
     const validPlaces = providers
-      .filter((p) => p.location && typeof p.location.lat === 'number' && typeof p.location.lng === 'number')
+      .filter((p) => p.location && validateCoordinates(p.location.lat, p.location.lng).valid)
       .map((p, idx) => ({
         id: p.id || `place-${idx + 1}`,
         index: idx + 1,
         name: p.businessName,
         address: p.address,
-        lat: p.location.lat,
-        lng: p.location.lng,
+        lat: Number(p.location.lat),
+        lng: Number(p.location.lng),
+        category: p.category || params.categoryTitle,
         phone: p.phone,
         rating: p.rating,
         reviewsCount: p.reviewsCount,
@@ -1840,6 +1843,7 @@ class LocalServiceResearcher {
         source: p.source,
         sourceUrl: p.sourceUrl,
         dataSource: p.dataSource,
+        verificationStatus: p.verificationStatus,
       }));
 
     let center = params.center && validateCoordinates(params.center.lat, params.center.lng).valid
@@ -1856,6 +1860,19 @@ class LocalServiceResearcher {
       type: 'places',
       places: validPlaces,
       center,
+      searchOrigin: params.center
+        ? {
+            lat: params.center.lat,
+            lng: params.center.lng,
+            label: params.targetLocationLabel || params.targetLocation || 'Search origin',
+            precision: params.locationPrecision || 'approximate',
+            accuracyMeters: params.locationAccuracyMeters,
+          }
+        : null,
+      searchRadiusKm: params.center ? params.radiusKm : null,
+      category: params.categoryTitle,
+      locationSource: params.locationSource,
+      locationPrecision: params.locationPrecision || 'approximate',
       zoom: validPlaces.length > 1 ? 13 : 14,
     };
   }
@@ -1866,8 +1883,8 @@ class LocalServiceResearcher {
   buildResearchLimitations(params) {
     return [
       'Research-only mandate: DOERA AI did not contact, call, message, book, or execute any transaction with any provider.',
-      'Distance & location: Distances are calculated using direct Haversine coordinates from your specified geographic location to the establishment.',
-      'Public directory data: Operating hours, phone listings, and websites reflect publicly registered OpenStreetMap records; unlisted attributes are marked as "Not publicly listed".',
+      'Distance & location: Distances are straight-line Haversine estimates, not road distances. Device accuracy or approximate locality is identified on the map when available.',
+      'Public directory data: Listings and contact details are from public source records and are not a guarantee that a business is currently operating; unlisted attributes are marked as "Not publicly listed".',
       'Independent decision: Contact information and directions are presented strictly for your evaluation; users decide independently whether to contact or visit any business.',
     ];
   }

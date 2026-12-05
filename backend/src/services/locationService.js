@@ -397,7 +397,7 @@ class LocationService {
     if (!text || typeof text !== 'string') return { center: null, places: [] };
 
     // 1. Extract target location
-    let location = userLocation?.city || '';
+    let location = userLocation?.city || userLocation?.name || '';
     const inMatch = text.match(/\b(?:in|at|near|around|for)\s+([A-Za-z]+(?:\s+[A-Za-z]+)?)\b/i);
     if (inMatch && inMatch[1]) {
       const candidate = inMatch[1].trim();
@@ -406,9 +406,7 @@ class LocationService {
         location = candidate;
       }
     }
-    if (!location) {
-      location = 'Coimbatore'; // Default fallback city
-    }
+    if (!location) return { center: null, places: [] };
 
     // 2. Extract service / place query
     let query = 'services';

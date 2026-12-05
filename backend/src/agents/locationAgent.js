@@ -1,4 +1,5 @@
 import locationService from '../services/locationService.js';
+import { validateCoordinates } from '../services/nlp/geoUtils.js';
 import LocationResult from '../models/LocationResult.js';
 import { logger } from '../utils/logger.js';
 
@@ -76,7 +77,7 @@ class LocationAgent {
     // 2. Discover nearby places / service locations if not a pure point-to-point route
     if (!routeData) {
       try {
-        const searchRes = await locationService.searchPlacesFromPrompt(userRequest);
+        const searchRes = await locationService.searchPlacesFromPrompt(userRequest, taskContext.userLocation);
         if (searchRes && Array.isArray(searchRes.places) && searchRes.places.length > 0) {
           places = searchRes.places;
         }
@@ -88,11 +89,11 @@ class LocationAgent {
     // 3. Persist verified locations to MongoDB LocationResult collection
     if (taskContext.taskId && taskContext.userId && places.length > 0) {
       for (const p of places) {
-        if (typeof p.lat === 'number' && typeof p.lng === 'number') {
+        if (validateCoordinates(p.lat, p.lng).valid) {
           await LocationResult.create({
             taskId: taskContext.taskId,
             userId: taskContext.userId,
-            name: p.name || 'Verified Location',
+            name: p.name || 'Location',
             address: p.address || 'Address on record',
             latitude: p.lat,
             longitude: p.lng,
@@ -104,8 +105,10 @@ class LocationAgent {
             sourceUrl: p.sourceUrl || null,
             distanceKm: p.distanceKm || null,
             travelTime: p.travelTime || null,
-            verificationStatus: 'VERIFIED',
-          }).catch(() => {});
+            verificationStatus: 'UNVERIFIED',
+          }).catch((error) => {
+            logger.warn('[Location Agent] Failed to persist a location result:', error.message);
+          });
         }
       }
     }
@@ -116,8 +119,8 @@ class LocationAgent {
       type: routeData ? 'route' : 'places',
       places,
       route: routeData,
-      center: places.length > 0 ? { lat: places[0].lat, lng: places[0].lng } : { lat: 11.0168, lng: 76.9558 },
-      zoom: routeData ? 10 : places.length > 1 ? 12 : 14,
+      center: places.length > 0 ? { lat: places[0].lat, lng: places[0].lng } : null,
+      zoom: routeData ? 10 : places.length > 1 ? 12 : places.length === 1 ? 14 : 2,
       retrievedAt: completedAt,
     };
 

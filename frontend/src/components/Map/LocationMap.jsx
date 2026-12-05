@@ -24,7 +24,8 @@ import { drawRouteOnMap } from './RouteVisualization';
 import NearbyPlaces from './NearbyPlaces';
 
 const TILE_URL = import.meta.env.VITE_MAP_TILE_URL || 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png';
-const TILE_ATTRIBUTION = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>';
+const TILE_ATTRIBUTION = import.meta.env.VITE_MAP_TILE_ATTRIBUTION ||
+  '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>';
 const isValidCoordinate = (lat, lng) =>
   Number.isFinite(Number(lat)) &&
   Number.isFinite(Number(lng)) &&
@@ -179,6 +180,17 @@ const LocationMap = ({ locationData, userLocation, defaultTileMode = 'standard' 
       }).addTo(map);
       markersRef.current.push(radius);
       bounds.push(radius.getBounds().getSouthWest(), radius.getBounds().getNorthEast());
+    }
+    const accuracyMeters = Number(origin?.accuracyMeters);
+    if (hasSearchOrigin && Number.isFinite(accuracyMeters) && accuracyMeters > 0) {
+      const accuracyCircle = L.circle([Number(origin.lat), Number(origin.lng)], {
+        radius: accuracyMeters,
+        color: '#3B82F6',
+        weight: 1,
+        fillColor: '#3B82F6',
+        fillOpacity: 0.12,
+      }).addTo(map);
+      markersRef.current.push(accuracyCircle);
     }
 
     // Fit bounds automatically with padding
