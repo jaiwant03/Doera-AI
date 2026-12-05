@@ -420,6 +420,9 @@ export function buildLocalServiceResearchResponse(task, userRequest) {
 
   // Case 3: Search succeeded but genuinely found no matching businesses
   if (searchState === 'NO_RESULTS' || providers.length === 0) {
+    if (params.brandNotFoundNotice) {
+      return `**Exact match status:** ${params.brandNotFoundNotice}\n\nI searched for ${categoryTitle.toLowerCase()} around ${targetLocation} within ${searchRadius}, but couldn't confirm an exact match or any relevant alternatives.`;
+    }
     return `I searched for ${categoryTitle.toLowerCase()} around ${targetLocation} within ${searchRadius}, but couldn't find matching results. You can try a wider search radius or another area.`;
   }
 

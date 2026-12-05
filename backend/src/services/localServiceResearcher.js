@@ -626,11 +626,18 @@ class LocalServiceResearcher {
         ? `${extractedCat.searchTerms.join(' ')} ${extractedCat.categoryTitle} ${extractedCat.serviceCategory}`.toLowerCase()
         : '';
       const candidateLower = nameCandidate.toLowerCase();
+      const categoryAliases = new Set([
+        'park', 'parks', 'garden', 'gardens', 'restaurant', 'restaurants', 'cafe', 'cafes',
+        'hospital', 'hospitals', 'clinic', 'clinics', 'pharmacy', 'pharmacies', 'salon',
+        'salons', 'beauty salon', 'hairdresser', 'hairdressers', 'barber', 'barbers',
+        'barber shop', 'barber shops', 'laptop repair', 'laptop repair shops',
+        'laptop repair centres', 'mobile repair', 'mobile repair centres',
+      ]);
       const isGenericCategory =
-        (Boolean(extractedCat?.matchPattern?.test(candidateLower)) ||
-          /\b(?:shops?|stores?|centres?|centers?|places?|locations?|options?|results?|nearby|nearest|closest)\b/i.test(candidateLower)) &&
-        (genericCategoryText.includes(candidateLower) ||
-            extractedCat?.searchTerms?.some((term) => candidateLower === term.toLowerCase()));
+        /\b(?:nearby|nearest|closest|shops?|stores?|centres?|centers?|places?|locations?|options?|results?|some|any)\b/i.test(candidateLower) ||
+        categoryAliases.has(candidateLower) ||
+        (extractedCat?.searchTerms?.some((term) => candidateLower === term.toLowerCase())) ||
+        genericCategoryText.includes(candidateLower);
       if (!isGenericCategory && nameCandidate.split(/\s+/).length >= 1 && nameCandidate.length <= 80) {
         exactBusinessName = nameCandidate
           .replace(/\b(?:the|a|an|some|any|best|top)\b/gi, ' ')
