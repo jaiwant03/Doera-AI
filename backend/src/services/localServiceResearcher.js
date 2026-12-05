@@ -473,6 +473,7 @@ class LocalServiceResearcher {
     if (conversationId && searchState !== 'SEARCH_FAILED' && evaluatedProviders.length > 0) {
       this.conversationResultsCache.set(conversationId, {
         conversationId,
+        searchCacheKey: this.buildSearchCacheKey(params, userRequest),
         missionId: taskContext.taskId || taskContext.missionId || requestId,
         originalQuery: userRequest,
         categoryKey: params.categoryKey,
