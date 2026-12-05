@@ -105,8 +105,6 @@ export const ChatProvider = ({ children }) => {
             source: 'browser_geolocation',
           };
 
-          console.log('[DIAGNOSTICS][Point 2] Browser geolocation result:', loc);
-
           setUserLocation(loc);
           setIsDetectingLocation(false);
           resolve(loc);
@@ -599,11 +597,6 @@ export const ChatProvider = ({ children }) => {
       setMessages((prev) => [...prev, optimisticMsg]);
 
       const effectiveLocation = _resolveEffectiveLocation(overrideLocation);
-      console.log('[DIAGNOSTICS][Point 3] Chat submission payload:', {
-        message: content,
-        userLocation: effectiveLocation,
-      });
-
       const res = await api.post('/chat/message', {
         conversationId: currentConversation ? (currentConversation._id || currentConversation.id) : null,
         message: content,

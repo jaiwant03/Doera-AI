@@ -5,6 +5,7 @@ import locationService from './locationService.js';
 import { getOsmVerifiedPlaces } from '../config/osmVerifiedDirectory.js';
 import { classifyLocalRequest } from './nlp/requestUnderstanding.js';
 import { validateCoordinates } from './nlp/geoUtils.js';
+import LocationSearchCache from '../models/LocationSearchCache.js';
 
 export const VERIFICATION_STATUSES = {
   CONFIRMED: 'CONFIRMED',
@@ -313,6 +314,7 @@ class LocalServiceResearcher {
     this.googlePlacesApiKey = config.googlePlacesApiKey || '';
     this.userAgent = 'DOERA-AI-Local-Research/3.0 (contact@doera.ai)';
     this.conversationResultsCache = new Map();
+    this.inFlightSearches = new Map();
   }
 
   buildSearchCacheKey(params, userRequest = '') {

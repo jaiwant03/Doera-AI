@@ -249,9 +249,6 @@ const ChatInput = ({ onSendMessage, isSending, initialValue = '' }) => {
       /\b(near me|nearby|closest|nearest|around me|within \d+\s*(?:km|miles?)|near here)\b/i.test(trimmed) &&
       !/\bnear\s+(?!me\b|here\b)[a-z0-9]/i.test(trimmed);
 
-    // Diagnostics Point 1: Location chip state
-    console.log('[DIAGNOSTICS][Point 1] Location chip state:', userLocation);
-
     let locationToPass = null;
 
     if (isNearMe) {
