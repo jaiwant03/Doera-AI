@@ -618,7 +618,7 @@ class LocalServiceResearcher {
       .replace(/^\s*(?:now|also|again)\s+/i, '')
       .replace(/\b(?:find|search|locate|show|tell|me|please)\b/gi, '')
       .replace(/\b(?:one|two|three|four|five|six|seven|eight|nine|ten|\d+)\b/gi, '')
-      .replace(/\b(?:near\s+me|nearby|around\s+me)\b/gi, '')
+      .replace(/\b(?:near\s+me|nearby|around\s+me|near|around)\b/gi, '')
       .replace(locationPhrase?.[0] || '$^', '')
       .replace(/[?.!,;]/g, ' ')
       .replace(/\s+/g, ' ')
