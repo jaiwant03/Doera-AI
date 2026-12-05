@@ -256,7 +256,7 @@ export const buildUniversalResponse = (taskOrPayload) => {
   }
 
   return md
-    .replace(/\b(?:svgUpdate|svgTask\s*completed|svgCopy)\b/gi, '')
+    .replace(/\b(?:svgUpdate|svgTask\s*completed|svgCopy|svgGeographic\s*Map|svgDark|svgLight|svgDirections|svgMap|svgRoute)\b/gi, '')
     .replace(/\n{3,}/g, '\n\n')
     .trim();
 };
@@ -457,11 +457,19 @@ export function buildLocalServiceResearchResponse(task, userRequest) {
     }
     const ratingStr = c.rating
       ? `★ ${c.rating}${c.reviewsCount ? ` (${c.reviewsCount} reviews)` : ''}`
-      : 'Not publicly listed in open directory';
+      : (c.ratingVerificationLabel || 'Rating unavailable');
     md += `   - **Rating & Reviews**: ${ratingStr}\n`;
 
-    const phoneStr = c.phone ? c.phone : 'Not publicly listed in open directory';
+    const phoneStr = c.phone ? c.phone : (c.contactVerificationLabel || 'Contact information unavailable');
     md += `   - **Contact**: ${phoneStr}\n`;
+
+    if (c.openingHours) {
+      md += `   - **Opening Hours**: ${c.openingHours}\n`;
+    }
+
+    if (c.categoryVerificationLabel) {
+      md += `   - **Category Status**: ${c.categoryVerificationLabel}\n`;
+    }
 
     if (c.website) {
       md += `   - **Website**: [${c.website.replace(/^https?:\/\//, '')}](${c.website})\n`;

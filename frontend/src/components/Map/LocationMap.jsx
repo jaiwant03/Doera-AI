@@ -192,7 +192,7 @@ const LocationMap = ({ locationData, userLocation, defaultTileMode = 'standard' 
 
   const mapTitle = hasRoute
     ? `Route: ${route.originName || 'Origin'} ➔ ${route.destinationName || 'Destination'}`
-    : `${places.length} Verified Location${places.length === 1 ? '' : 's'} Discovered`;
+    : `${places.length} Location Result${places.length === 1 ? '' : 's'} Found`;
 
   return (
     <div className={`doera-map-container ${tileMode === 'dark' ? 'theme-dark' : 'theme-light'} ${isFullscreen ? 'fullscreen' : ''}`}>
@@ -200,7 +200,7 @@ const LocationMap = ({ locationData, userLocation, defaultTileMode = 'standard' 
       <div className="doera-map-header">
         <div className="doera-map-title-wrap">
           <span className="doera-map-badge">
-            <MapPin size={12} />
+            <MapPin size={12} aria-hidden="true" />
             {hasRoute ? 'Live Route' : 'Geographic Map'}
           </span>
           <h4 className="doera-map-title" title={mapTitle}>
@@ -215,7 +215,7 @@ const LocationMap = ({ locationData, userLocation, defaultTileMode = 'standard' 
             onClick={() => setTileMode((prev) => (prev === 'dark' ? 'standard' : 'dark'))}
             title={tileMode === 'dark' ? 'Switch to Standard OpenStreetMap' : 'Switch to Dark Luxury Map'}
           >
-            {tileMode === 'dark' ? <Sun size={13} /> : <Moon size={13} />}
+            {tileMode === 'dark' ? <Sun size={13} aria-hidden="true" /> : <Moon size={13} aria-hidden="true" />}
             <span style={{ fontSize: '11px' }}>{tileMode === 'dark' ? 'Light' : 'Dark'}</span>
           </button>
 
@@ -225,7 +225,7 @@ const LocationMap = ({ locationData, userLocation, defaultTileMode = 'standard' 
             onClick={handleRecenter}
             title="Recenter Map View"
           >
-            <Compass size={13} />
+            <Compass size={13} aria-hidden="true" />
           </button>
 
           <button
@@ -239,7 +239,7 @@ const LocationMap = ({ locationData, userLocation, defaultTileMode = 'standard' 
             }}
             title={isFullscreen ? 'Exit Fullscreen' : 'Expand Fullscreen'}
           >
-            {isFullscreen ? <Minimize2 size={13} /> : <Maximize2 size={13} />}
+            {isFullscreen ? <Minimize2 size={13} aria-hidden="true" /> : <Maximize2 size={13} aria-hidden="true" />}
           </button>
         </div>
       </div>

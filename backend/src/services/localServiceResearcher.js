@@ -729,6 +729,7 @@ class LocalServiceResearcher {
       rejectPattern,
       targetCount,
       radiusKm,
+      hasExplicitRadius: Boolean(radiusMatch),
       brandQuery,
       searchTerms,
       center,
@@ -885,9 +886,13 @@ class LocalServiceResearcher {
       }
     }
 
-    // 3. Discover category businesses using viewbox / coordinates via Nominatim
-    for (const term of searchTerms) {
-      if (candidates.length >= targetCount + 3) break;
+    // 3. Discover category businesses using structured OSM tags + viewbox / coordinates via Nominatim
+    const nominatimQueries = [
+      ...(Array.isArray(params.osmTags) ? params.osmTags : []),
+      ...searchTerms,
+    ];
+    for (const term of nominatimQueries) {
+      if (candidates.length >= targetCount + 5) break;
 
       try {
         const url = viewboxStr
@@ -1054,11 +1059,15 @@ class LocalServiceResearcher {
     }
 
     // Category relevance filtering: reject results that belong to an unrelated category
-    const relevantCandidates = candidates.filter((c) => this.isProviderRelevantToCategory(c, params));
+    const relevantCandidates = candidates
+      .filter((c) => this.isProviderRelevantToCategory(c, params))
+      .map((c) => this.annotateVerificationLabels(c, params));
 
-    // Distance filtering: filter out excessively far results if local options exist
+    // Distance filtering: strict when user requested "within X km", otherwise filter excessively far results if local options exist
     let finalPool = relevantCandidates;
-    if (center && finalPool.some((c) => c.distanceKmNum !== null && c.distanceKmNum <= radiusKm * 1.5)) {
+    if (params.hasExplicitRadius && center) {
+      finalPool = finalPool.filter((c) => c.distanceKmNum === null || c.distanceKmNum <= radiusKm);
+    } else if (center && finalPool.some((c) => c.distanceKmNum !== null && c.distanceKmNum <= radiusKm * 1.5)) {
       const maxAllowedDist = Math.max(radiusKm * 1.5, 25);
       const filtered = finalPool.filter((c) => c.distanceKmNum === null || c.distanceKmNum <= maxAllowedDist || c.isBrandMatch);
       if (filtered.length >= targetCount) {
@@ -1101,29 +1110,62 @@ class LocalServiceResearcher {
 
   /**
    * Validates that a candidate business/place matches the requested category
-   * and does not belong to an unrelated category.
+   * using OSM tags, business description, and positive/negative name rules.
+   * Never accepts unrelated shops merely because they contain "shop" or "store".
    */
   isProviderRelevantToCategory(candidate, params = {}) {
     if (!candidate) return false;
-    const text = `${candidate.businessName || ''} ${candidate.category || ''} ${candidate.description || ''}`.toLowerCase();
-    if (!text.trim()) return false;
+    const nameText = `${candidate.businessName || ''} ${candidate.description || ''}`.toLowerCase();
+    const fullText = `${nameText} ${candidate.category || ''}`.toLowerCase();
+    if (!fullText.trim()) return false;
 
-    if (params.rejectPattern && params.rejectPattern.test(text)) {
-      // Allow only if the business name itself explicitly contains one of the target search terms
-      const matchesTarget = (params.searchTerms || []).some((t) => text.includes(String(t).toLowerCase()));
-      if (!matchesTarget) return false;
+    const osmType = String(candidate.osmType || '').toLowerCase();
+    const allowedOsm = Array.isArray(params.allowedOsmTypes) ? params.allowedOsmTypes : [];
+    const rejectedOsm = Array.isArray(params.rejectOsmTypes) ? params.rejectOsmTypes : [];
+
+    // 1. Explicit OSM tag rejection (e.g., greengrocer/butcher/copyshop/cosmetics for barber search)
+    if (osmType && rejectedOsm.includes(osmType)) {
+      return false;
     }
 
-    if (params.categoryKey === 'parks') {
-      if (/\b(laptop|computer|mobile|phone|repair|hospital|clinic|cinema|theatre|mall|petrol|fuel|restaurant|cafe)\b/i.test(text) && !/\b(park|garden|botanical|playground|grounds)\b/i.test(text)) {
-        return false;
-      }
-    } else if (params.categoryKey === 'laptop_repair') {
-      if (/\b(park|garden|playground|restaurant|cafe|hospital|clinic|cinema|theatre|mall|petrol|fuel)\b/i.test(text) && !/\b(laptop|computer|dell|hp|lenovo|asus|acer|pc|repair|service)\b/i.test(text)) {
+    // 2. Explicit OSM tag confirmation
+    const osmTagMatch = Boolean(osmType && allowedOsm.includes(osmType));
+
+    // 3. Reject unrelated business names unless explicitly tagged as target category
+    if (!osmTagMatch && params.rejectPattern && params.rejectPattern.test(nameText)) {
+      return false;
+    }
+
+    // 4. Positive category evidence check: either confirmed OSM tag OR positive category keyword in name/description
+    if (params.positiveNamePattern) {
+      if (!osmTagMatch && !params.positiveNamePattern.test(fullText)) {
         return false;
       }
     }
+
     return true;
+  }
+
+  /**
+   * Separates location verification, category verification, contact verification, and rating verification.
+   */
+  annotateVerificationLabels(candidate, params = {}) {
+    const osmType = String(candidate.osmType || '').toLowerCase();
+    const allowedOsm = Array.isArray(params.allowedOsmTypes) ? params.allowedOsmTypes : [];
+    const osmTagMatch = Boolean(osmType && allowedOsm.includes(osmType));
+    const hasCoords = Boolean(candidate.location && typeof candidate.location.lat === 'number' && typeof candidate.location.lng === 'number');
+
+    return {
+      ...candidate,
+      locationVerified: hasCoords || Boolean(candidate.address),
+      locationVerificationLabel: hasCoords || candidate.address ? 'Location source available' : 'Location unconfirmed',
+      categoryVerified: osmTagMatch,
+      categoryVerificationLabel: osmTagMatch
+        ? 'Category confirmed by source'
+        : 'Category unconfirmed by source tag (matched by name)',
+      contactVerificationLabel: candidate.phone ? 'Contact verified by source' : 'Contact information unavailable',
+      ratingVerificationLabel: candidate.rating ? 'Rating available from source' : 'Rating unavailable',
+    };
   }
 
   /**
@@ -1249,6 +1291,9 @@ class LocalServiceResearcher {
       businessName,
       address: address || businessName,
       location: { lat, lng },
+      osmClass: props.osm_key || null,
+      osmType: props.osm_value || props.type || null,
+      openingHours: null,
       distanceKmNum,
       distanceKm,
       phone: null,
@@ -1259,7 +1304,7 @@ class LocalServiceResearcher {
       source: 'OpenStreetMap Nominatim', // Consistent source attribution format
       sourceUrl,
       verificationStatus: VERIFICATION_STATUSES.CONFIRMED,
-      dataSource: 'REAL SOURCE-BASED LOCATION',
+      dataSource: 'Location source available',
       retrievedAt: new Date().toISOString(),
     };
   }
@@ -1314,12 +1359,16 @@ class LocalServiceResearcher {
 
     const phone = place.extratags?.phone || place.extratags?.['contact:phone'] || null;
     const website = place.extratags?.website || place.extratags?.['contact:website'] || null;
+    const openingHours = place.extratags?.opening_hours || null;
     const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`;
 
     return {
       businessName,
       address: place.display_name || `${businessName}, ${place.address?.city || ''}`,
       location: { lat, lng },
+      osmClass: place.class || null,
+      osmType: place.type || null,
+      openingHours,
       distanceKmNum,
       distanceKm,
       phone,
@@ -1330,7 +1379,7 @@ class LocalServiceResearcher {
       source: 'OpenStreetMap Nominatim',
       sourceUrl: `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lng}`,
       verificationStatus: VERIFICATION_STATUSES.CONFIRMED,
-      dataSource: 'REAL SOURCE-BASED LOCATION',
+      dataSource: 'Location source available',
       retrievedAt: new Date().toISOString(),
     };
   }
