@@ -608,9 +608,10 @@ class LocalServiceResearcher {
         ? `${extractedCat.searchTerms.join(' ')} ${extractedCat.categoryTitle} ${extractedCat.serviceCategory}`.toLowerCase()
         : '';
       const candidateLower = nameCandidate.toLowerCase();
-      const isGenericCategory = /\b(?:shops?|stores?|centres?|centers?|places?|locations?|options?|results?|nearby|nearest|closest)\b/i.test(candidateLower)
-        && (genericCategoryText.includes(candidateLower) ||
-            Boolean(extractedCat?.matchPattern?.test(candidateLower)) ||
+      const isGenericCategory =
+        (Boolean(extractedCat?.matchPattern?.test(candidateLower)) ||
+          /\b(?:shops?|stores?|centres?|centers?|places?|locations?|options?|results?|nearby|nearest|closest)\b/i.test(candidateLower)) &&
+        (genericCategoryText.includes(candidateLower) ||
             extractedCat?.searchTerms?.some((term) => candidateLower === term.toLowerCase()));
       if (!isGenericCategory && nameCandidate.split(/\s+/).length >= 1 && nameCandidate.length <= 80) {
         exactBusinessName = nameCandidate
