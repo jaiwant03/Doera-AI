@@ -2,6 +2,7 @@ import axios from 'axios';
 import placesAdapter from '../integrations/placesAdapter.js';
 import cacheService from './cacheService.js';
 import { logger } from '../utils/logger.js';
+import { validateCoordinates } from './nlp/geoUtils.js';
 
 class LocationService {
   constructor() {
@@ -37,6 +38,8 @@ class LocationService {
       if (res.data && res.data.length > 0) {
         const place = res.data[0];
         const address = place.address || {};
+        const coordinates = validateCoordinates(parseFloat(place.lat), parseFloat(place.lon));
+        if (!coordinates.valid) return null;
         const cityName =
           address.city ||
           address.town ||
@@ -47,8 +50,11 @@ class LocationService {
           clean;
 
         const result = {
-          lat: parseFloat(place.lat),
-          lng: parseFloat(place.lon),
+          lat: coordinates.lat,
+          lng: coordinates.lng,
+          precision: ['house', 'building', 'address'].includes(place.addresstype || place.type) || Boolean(address.house_number)
+            ? 'precise'
+            : 'approximate',
           name: place.name || clean,
           displayName: place.display_name,
           city: cityName,
@@ -72,6 +78,8 @@ class LocationService {
       if (feat && feat.geometry?.coordinates) {
         const props = feat.properties || {};
         const [lng, lat] = feat.geometry.coordinates;
+        const coordinates = validateCoordinates(Number(lat), Number(lng));
+        if (!coordinates.valid) return null;
         const cityName = props.city || props.district || props.county || props.state || clean;
         const displayName = [props.name, props.street, cityName, props.state, props.country]
           .filter(Boolean)
@@ -79,8 +87,9 @@ class LocationService {
           .join(', ');
 
         return {
-          lat: parseFloat(lat),
-          lng: parseFloat(lng),
+          lat: coordinates.lat,
+          lng: coordinates.lng,
+          precision: props.housenumber && props.street ? 'precise' : 'approximate',
           name: props.name || clean,
           displayName: displayName || clean,
           city: cityName,
@@ -90,19 +99,6 @@ class LocationService {
       }
     } catch (err) {
       logger.warn(`[Location Service] Photon geocoding fallback failed for "${query}":`, err.message);
-    }
-
-    // 3. Fallback for known regional coordinates if remote services timeout/fail
-    if (/coimbatore|kovai/i.test(clean)) {
-      return {
-        lat: 11.0168,
-        lng: 76.9558,
-        name: 'Coimbatore',
-        displayName: 'Coimbatore, Tamil Nadu, India',
-        city: 'Coimbatore',
-        state: 'Tamil Nadu',
-        country: 'India',
-      };
     }
 
     return null;
@@ -116,6 +112,7 @@ class LocationService {
 
     const latNum = parseFloat(lat);
     const lngNum = parseFloat(lng);
+    if (!validateCoordinates(latNum, lngNum).valid) return null;
     if (!Number.isNaN(latNum) && !Number.isNaN(lngNum)) {
       const cacheKey = cacheService.buildLookupKey('revgeo', `${latNum.toFixed(4)}:${lngNum.toFixed(4)}`);
       const cached = await cacheService.get(cacheKey);

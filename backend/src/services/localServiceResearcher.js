@@ -819,6 +819,7 @@ class LocalServiceResearcher {
     let targetCity = '';
     let locationSource = 'unknown';
     let locationSourceLabel = 'Device Location';
+    let locationPrecision = 'approximate';
     let targetLocationLabel = '';
 
     // Check for explicit city / area / landmark in text (e.g. "in Idayarpalayam, Coimbatore", "within 2 km of Idayarpalayam")
@@ -866,11 +867,13 @@ class LocalServiceResearcher {
     if (extractedPlace) {
       targetCity = extractedPlace;
       locationSource = 'user_specified';
-      locationSourceLabel = 'User Specified';
+      locationSourceLabel = 'Approximate locality';
       try {
         const geo = await locationService.geocode(extractedPlace);
         if (geo && typeof geo.lat === 'number' && typeof geo.lng === 'number') {
           center = { lat: geo.lat, lng: geo.lng };
+          locationPrecision = geo.precision === 'precise' ? 'precise' : 'approximate';
+          locationSourceLabel = locationPrecision === 'precise' ? 'User-specified address' : 'Approximate locality';
           targetLocation = geo.displayName ? geo.displayName.split(',').slice(0, 3).join(',').trim() : extractedPlace;
           if (geo.city) targetCity = geo.city;
         } else {
@@ -903,9 +906,13 @@ class LocalServiceResearcher {
       if (preciseCoordinates.valid) {
         center = { lat: preciseCoordinates.lat, lng: preciseCoordinates.lng };
         locationSource = userLocation.source || 'browser_geolocation';
+        const accuracy = Number(userLocation.accuracy);
+        locationPrecision = locationSource === 'browser_geolocation' && Number.isFinite(accuracy) && accuracy <= 100
+          ? 'precise'
+          : 'approximate';
         locationSourceLabel = userLocation.source === 'manual_entry' || userLocation.source === 'user_selected' || userLocation.source === 'manual'
-          ? 'User Specified'
-          : (locationSource === 'approximate' ? 'Approximate' : 'Device Location');
+          ? (userLocation.precision === 'precise' ? 'User-specified address' : 'Approximate locality')
+          : (locationPrecision === 'precise' ? 'Device location' : 'Approximate device location');
 
         if (hasLocName) {
           targetLocation = userLocation.name;
@@ -924,11 +931,14 @@ class LocalServiceResearcher {
         // Section 5: Support city/area location even if GPS coordinates are missing
         targetLocation = userLocation.name;
         locationSource = userLocation.source || 'user_selected';
-        locationSourceLabel = 'Selected Area';
+        locationSourceLabel = 'Approximate locality';
+        locationPrecision = 'approximate';
         try {
           const geo = await locationService.geocode(userLocation.name);
           if (geo && typeof geo.lat === 'number' && typeof geo.lng === 'number') {
             center = { lat: geo.lat, lng: geo.lng };
+            locationPrecision = geo.precision === 'precise' ? 'precise' : 'approximate';
+            locationSourceLabel = locationPrecision === 'precise' ? 'Selected address' : 'Approximate locality';
             targetLocation = geo.displayName ? geo.displayName.split(',').slice(0, 3).join(',').trim() : userLocation.name;
             if (geo.city) targetCity = geo.city;
           }
@@ -953,7 +963,11 @@ class LocalServiceResearcher {
       const fallbackCoordinates = validateCoordinates(userLocation.lat, userLocation.lng);
       center = { lat: fallbackCoordinates.lat, lng: fallbackCoordinates.lng };
       locationSource = userLocation.source || 'approximate';
-      locationSourceLabel = locationSource === 'approximate' ? 'Approximate' : 'Device Location';
+      const accuracy = Number(userLocation.accuracy);
+      locationPrecision = locationSource === 'browser_geolocation' && Number.isFinite(accuracy) && accuracy <= 100
+        ? 'precise'
+        : 'approximate';
+      locationSourceLabel = locationPrecision === 'precise' ? 'Device location' : 'Approximate location';
       try {
         const rev = await locationService.reverseGeocode(center.lat, center.lng);
         if (rev?.city) targetCity = rev.city;
@@ -1004,6 +1018,8 @@ class LocalServiceResearcher {
       targetCity,
       locationSource,
       locationSourceLabel,
+      locationPrecision,
+      locationAccuracyMeters: Number.isFinite(Number(userLocation?.accuracy)) ? Number(userLocation.accuracy) : null,
       targetLocationLabel,
     };
   }
