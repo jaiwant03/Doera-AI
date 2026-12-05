@@ -1064,8 +1064,29 @@ class LocalServiceResearcher {
 
     let networkSuccess = false;
 
+    try {
+      const catalogPlaces = await this.searchBusinessCatalog(params);
+      for (const place of catalogPlaces) {
+        const key = place.businessName.toLowerCase();
+        if (!seenNames.has(key)) {
+          seenNames.add(key);
+          candidates.push(place);
+        }
+      }
+      if (catalogPlaces.length > 0) {
+        logger.info(`[Local Service Researcher] Loaded ${catalogPlaces.length} imported OpenStreetMap catalog records.`);
+      }
+    } catch (error) {
+      logger.warn('[Local Service Researcher] Mongo business catalog query failed:', error.message);
+    }
+
+    const catalogHasRequestedMatch = candidates.some((candidate) => candidate.isBrandMatch);
+    const catalogSufficient =
+      candidates.length >= targetCount &&
+      (!(params.exactBusinessName || brandQuery) || catalogHasRequestedMatch);
+
     // 1. Google Places API (if API Key is configured in environment)
-    if (this.googlePlacesApiKey) {
+    if (!catalogSufficient && this.googlePlacesApiKey) {
       try {
         const googleResults = await this.searchGooglePlaces(params);
         if (googleResults && googleResults.length > 0) {
@@ -1083,7 +1104,7 @@ class LocalServiceResearcher {
     }
 
     // 2. If user requested a specific brand (e.g. "KG Cinemas", "Dell")
-    if (brandQuery && !candidates.some((c) => c.isBrandMatch)) {
+    if (!catalogSufficient && brandQuery && !candidates.some((c) => c.isBrandMatch)) {
       const brandVariants = [
         brandQuery,
         `${brandQuery} ${targetCity || ''}`.trim(),
@@ -1157,7 +1178,7 @@ class LocalServiceResearcher {
     }
 
     // 2.5 Spatial Nearby POI Discovery via OpenStreetMap Overpass API (Progressive 500m -> 1km -> 2km -> 5km -> 10km)
-    if (center && typeof center.lat === 'number' && typeof center.lng === 'number' && Array.isArray(params.osmTags) && params.osmTags.length > 0) {
+    if (!catalogSufficient && center && typeof center.lat === 'number' && typeof center.lng === 'number' && Array.isArray(params.osmTags) && params.osmTags.length > 0) {
       try {
         const overpassResults = await this.searchOverpassProgressive(params);
         if (overpassResults.length > 0) {
@@ -1184,7 +1205,7 @@ class LocalServiceResearcher {
       ...(Array.isArray(params.osmTags) ? params.osmTags : []),
       ...searchTerms,
     ];
-    for (const term of nominatimQueries) {
+    for (const term of (catalogSufficient ? [] : nominatimQueries)) {
       if (candidates.length >= targetCount + 5) break;
 
       try {
@@ -1217,7 +1238,7 @@ class LocalServiceResearcher {
     }
 
     // 4. Fallback: If viewbox bounded search was too strict, search with locality via Nominatim
-    if (candidates.length < targetCount && targetLocation) {
+    if (!catalogSufficient && candidates.length < targetCount && targetLocation) {
       try {
         const fallbackTerm = searchTerms[0] || 'service';
         const url = `${this.nominatimBase}/search?format=json&q=${encodeURIComponent(fallbackTerm + ' in ' + targetLocation)}&addressdetails=1&extratags=1&limit=15`;
@@ -1241,7 +1262,7 @@ class LocalServiceResearcher {
     }
 
     // 5. Resilient Fallback: Photon OpenStreetMap Geocoding & POI API (handles rate limits & Varnish 629 blocks)
-    if (candidates.length < targetCount) {
+    if (!catalogSufficient && candidates.length < targetCount) {
       const maxAllowedDist = center ? Math.max(radiusKm * 2.5, 35) : null;
       for (const term of searchTerms) {
         if (candidates.length >= targetCount + 5) break;
@@ -1287,57 +1308,6 @@ class LocalServiceResearcher {
             }
           } catch (_) {}
         }
-      }
-    }
-
-    // 6. Resilient Verified OpenStreetMap Directory Layer (ensures authentic results when public API edges are rate-limited / offline)
-    if (candidates.length < targetCount) {
-      try {
-        const verifiedPlaces = getOsmVerifiedPlaces({
-          serviceCategory: params.serviceCategory,
-          center,
-          targetCity,
-          targetLocation,
-        });
-
-        if (verifiedPlaces && verifiedPlaces.length > 0) {
-          for (const vp of verifiedPlaces) {
-            if (candidates.length >= targetCount + 5) break;
-            const dist = center
-              ? haversineDistance(center.lat, center.lng, vp.location.lat, vp.location.lng)
-              : null;
-
-            const isBrandMatch = brandQuery
-              ? new RegExp(brandQuery.replace(/s\b/gi, ''), 'i').test(vp.businessName)
-              : false;
-
-            if (!seenNames.has(vp.businessName.toLowerCase())) {
-              seenNames.add(vp.businessName.toLowerCase());
-              candidates.push({
-                businessName: vp.businessName,
-                category: params.categoryTitle,
-                address: vp.address,
-                city: targetCity || 'Coimbatore',
-                location: vp.location,
-                distanceKmNum: dist,
-                distanceKm: dist !== null ? `${dist} km` : null,
-                distance: dist !== null ? `${dist} km away` : 'Within search area',
-                rating: null,
-                reviewCount: 0,
-                phone: vp.phone || null,
-                website: vp.website || null,
-                directionsUrl: `https://www.google.com/maps/dir/?api=1&destination=${vp.location.lat},${vp.location.lng}`,
-                source: vp.source || 'OpenStreetMap Nominatim',
-                sourceUrl: vp.sourceUrl,
-                verificationStatus: VERIFICATION_STATUSES.CONFIRMED,
-                isBrandMatch,
-              });
-              networkSuccess = true;
-            }
-          }
-        }
-      } catch (dirErr) {
-        logger.warn('[Local Service Researcher] Verified directory layer notice:', dirErr.message);
       }
     }
 
