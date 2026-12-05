@@ -941,7 +941,10 @@ class LocalServiceResearcher {
               const parsed = this.parseNominatimPlace(p, center, params.categoryTitle);
               if (parsed && !seenNames.has(parsed.businessName.toLowerCase())) {
                 seenNames.add(parsed.businessName.toLowerCase());
-                parsed.isBrandMatch = true;
+                parsed.isBrandMatch = isExactBusinessNameMatch(
+                  parsed.businessName,
+                  params.exactBusinessName || brandQuery
+                );
                 candidates.push(parsed);
               }
             }
@@ -967,7 +970,10 @@ class LocalServiceResearcher {
             const parsed = this.parsePhotonPlace(f, center, params.categoryTitle);
             if (parsed && !seenNames.has(parsed.businessName.toLowerCase())) {
               seenNames.add(parsed.businessName.toLowerCase());
-              parsed.isBrandMatch = true;
+              parsed.isBrandMatch = isExactBusinessNameMatch(
+                parsed.businessName,
+                params.exactBusinessName || brandQuery
+              );
               candidates.push(parsed);
               break;
             }
@@ -992,6 +998,10 @@ class LocalServiceResearcher {
           for (const op of overpassResults) {
             if (!seenNames.has(op.businessName.toLowerCase())) {
               seenNames.add(op.businessName.toLowerCase());
+              op.isBrandMatch = isExactBusinessNameMatch(
+                op.businessName,
+                params.exactBusinessName || brandQuery
+              );
               candidates.push(op);
             }
           }
