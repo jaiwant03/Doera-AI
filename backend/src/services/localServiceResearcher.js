@@ -3,6 +3,8 @@ import { logger } from '../utils/logger.js';
 import { config } from '../config/env.js';
 import locationService from './locationService.js';
 import { getOsmVerifiedPlaces } from '../config/osmVerifiedDirectory.js';
+import { classifyLocalRequest } from './nlp/requestUnderstanding.js';
+import { validateCoordinates } from './nlp/geoUtils.js';
 
 export const VERIFICATION_STATUSES = {
   CONFIRMED: 'CONFIRMED',

@@ -6,6 +6,7 @@ import {
   extractLocation as nlpExtractLocation,
   canonicalizeSpelling,
 } from './nlp/index.js';
+import { classifyLocalRequest } from './nlp/requestUnderstanding.js';
 
 export const CATEGORIES = {
   RESEARCH: 'RESEARCH',
@@ -34,6 +35,7 @@ class UniversalIntentService {
   async understandRequest(userRequest, attachments = [], memoryContext = '', historyContext = '') {
     const text = (userRequest || '').trim();
     const lower = canonicalizeSpelling(text).toLowerCase();
+    const localUnderstanding = classifyLocalRequest(text);
 
     // 1. Rule-based heuristic signal detection
     const hasAttachments = Array.isArray(attachments) && attachments.length > 0;
@@ -112,7 +114,9 @@ class UniversalIntentService {
     const isOutreach = (isEmailSendExplicit || /(contact|inquir|send\s+(?:an?\s+)?email|email them|whatsapp|reach out|get quote|quotation|call them|message them)/i.test(lower)) && !isMissionPlanning && !isEmailDraftOnly && !isStatisticalCalculation;
     const isBooking = /(book|appointment|slot|reserve|schedule)/i.test(lower) && !isMissionPlanning && !isRoadmapPlanning && !isEmailDraftOnly && !isStatisticalCalculation;
     const isComparison = /(compare|difference between|vs\b|versus|pros and cons|best (among|of|option)|which is better)/i.test(lower);
-    const hasLocalPlaceCategory = Boolean(extractLocalCategory(text));
+    const hasLocalPlaceCategory = Boolean(extractLocalCategory(text)) ||
+      Boolean(localUnderstanding.category) ||
+      Boolean(localUnderstanding.businessName);
     const hasLocalProximity = /\b(?:near\s+me|nearby|close\s+to\s+me|around\s+me|closest|nearest)\b/i.test(lower);
     const isLocation =
       (hasLocalPlaceCategory &&

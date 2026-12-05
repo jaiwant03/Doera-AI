@@ -27,6 +27,8 @@ import featureRouter from './featureRouter.js';
 import ruleEngine from './ruleEngine.js';
 import executionValidator from './executionValidator.js';
 import responseBuilder from './responseBuilder.js';
+import requestUnderstanding from './requestUnderstanding.js';
+import geoUtils from './geoUtils.js';
 
 export const nlpEngine = {
   ...textNormalizer,
@@ -40,6 +42,8 @@ export const nlpEngine = {
   ...ruleEngine,
   ...executionValidator,
   ...responseBuilder,
+  ...requestUnderstanding,
+  ...geoUtils,
 };
 
 export default nlpEngine;
