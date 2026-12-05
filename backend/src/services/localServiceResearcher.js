@@ -983,9 +983,6 @@ class LocalServiceResearcher {
         }
       }
 
-      if (!candidates.some((c) => c.isBrandMatch)) {
-        brandNotFoundNotice = `I couldn't verify a ${brandQuery} location within the selected search radius. However, I found these other ${params.categoryTitle.toLowerCase()} near your location:`;
-      }
     }
 
     // 2.5 Spatial Nearby POI Discovery via OpenStreetMap Overpass API (Progressive 500m -> 1km -> 2km -> 5km -> 10km)
@@ -1210,6 +1207,14 @@ class LocalServiceResearcher {
       return 0;
     });
 
+    if (params.exactBusinessName || brandQuery) {
+      const exactName = params.exactBusinessName || brandQuery;
+      if (!finalPool.some((c) => c.isBrandMatch)) {
+        brandNotFoundNotice =
+          `I couldn't verify an exact **${exactName}** location within the selected search radius. ` +
+          `The results below are clearly labelled alternatives only; they are not presented as ${exactName}.`;
+      }
+    }
     params.brandNotFoundNotice = brandNotFoundNotice;
 
     // Slice to requested count (never backfill with unrelated places)
