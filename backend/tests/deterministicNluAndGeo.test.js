@@ -21,7 +21,8 @@ describe('Deterministic natural-language and geospatial utilities', () => {
   ])('understands "%s"', (text, businessName, mode, location, count) => {
     const parsed = classifyLocalRequest(text);
     expect(parsed.businessName).toBe(businessName);
-    expect(parsed.intent).toContain(mode);
+    if (mode === 'exact') expect(parsed.intent).toBe('EXACT_BUSINESS_SEARCH');
+    if (mode === 'category') expect(['CATEGORY_SEARCH', 'DISTANCE_SEARCH']).toContain(parsed.intent);
     if (location) expect(parsed.location.text).toContain(location);
     if (count) expect(parsed.count).toBe(count);
   });

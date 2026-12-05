@@ -94,12 +94,6 @@ export function extractBusinessName(text = '', category = null) {
     .replace(/\s+/g, ' ')
     .trim();
 
-  if (category?.label) {
-    for (const alias of CATEGORY_ALIASES.find((c) => c.key === category.key)?.aliases || []) {
-      const escaped = alias.replace(/\s+/g, '\\s+');
-      candidate = candidate.replace(new RegExp(`(?:^|\\s)${escaped}(?:\\s|$)`, 'ig'), ' ').trim();
-    }
-  }
   candidate = candidate.replace(/\b(?:the|a|an|some|any|other|nearby|best|top)\b/gi, ' ').replace(/\s+/g, ' ').trim();
 
   if (!candidate || /^(?:near|in|at|around|within|me|here|location)$/i.test(candidate)) return null;
