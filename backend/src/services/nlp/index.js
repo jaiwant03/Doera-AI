@@ -13,6 +13,8 @@ export * from './featureRouter.js';
 export * from './ruleEngine.js';
 export * from './executionValidator.js';
 export * from './responseBuilder.js';
+export * from './requestUnderstanding.js';
+export * from './geoUtils.js';
 
 import textNormalizer from './textNormalizer.js';
 import keywordExtractor from './keywordExtractor.js';
