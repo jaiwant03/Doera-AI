@@ -3,6 +3,7 @@ import GeographicRegion from '../../models/GeographicRegion.js';
 import GlobalDatasetCoverage from '../../models/GlobalDatasetCoverage.js';
 import GlobalDatasetImport from '../../models/GlobalDatasetImport.js';
 import GlobalPlace from '../../models/GlobalPlace.js';
+import GlobalPlaceDatasetMembership from '../../models/GlobalPlaceDatasetMembership.js';
 import cacheService from '../cacheService.js';
 import { normalizeLocationName } from './normalization.js';
 import { parseGlobalLocationRequest } from './requestParser.js';
@@ -18,6 +19,16 @@ const LOCATION_ALIASES = new Map([
   ['usa', ['united states', 'united states of america', 'usa', 'us']],
   ['uk', ['united kingdom', 'uk', 'great britain', 'britain']],
   ['great britain', ['united kingdom', 'uk', 'great britain', 'britain']],
+]);
+const REGION_QUALIFIERS = new Map([
+  ['city', ['city']],
+  ['district', ['district']],
+  ['state', ['state', 'province']],
+  ['province', ['state', 'province']],
+  ['country', ['country']],
+  ['continent', ['continent']],
+  ['town', ['town']],
+  ['village', ['village']],
 ]);
 
 function isValidCoordinates(coordinates) {
@@ -107,12 +118,20 @@ function haversineDistanceMeters(start, end) {
 }
 
 async function findRegion(query, RegionModel) {
-  const candidates = getLocationCandidates(query);
+  const qualifierMatch = String(query).trim().match(/\s+(city|district|state|province|country|continent|town|village)$/i);
+  const locationName = qualifierMatch
+    ? String(query).trim().slice(0, qualifierMatch.index).trim()
+    : query;
+  const candidates = getLocationCandidates(locationName);
+  const regionTypes = qualifierMatch
+    ? REGION_QUALIFIERS.get(qualifierMatch[1].toLowerCase())
+    : null;
   const matches = await RegionModel.find({
     $or: [
       { normalizedName: { $in: candidates } },
       { aliases: { $in: candidates } },
     ],
+    ...(regionTypes ? { regionType: { $in: regionTypes } } : {}),
   })
     .limit(6)
     .lean();
@@ -130,10 +149,155 @@ async function getCoverage(region, CoverageModel) {
   if (region.countryCode) {
     coverageFilters.push({ countryCodes: region.countryCode });
   }
-  if (!coverageFilters.length) return null;
-  return CoverageModel.findOne({ $or: coverageFilters })
-    .sort({ importStatus: 1, updatedAt: -1 })
-    .lean();
+  if (region.regionId) coverageFilters.push({ scopeRegionId: region.regionId });
+  if (region.geometry) {
+    coverageFilters.push({
+      coverageGeometry: { $geoIntersects: { $geometry: region.geometry } },
+    });
+  }
+  if (!coverageFilters.length) return [];
+  return CoverageModel.find({ $or: coverageFilters }).lean();
+}
+
+function isCompleteCoverage(region, coverage) {
+  if (coverage.scopeRegionId && coverage.scopeRegionId === region.regionId) return true;
+  if (
+    coverage.scope === 'COUNTRY' &&
+    region.countryCode &&
+    coverage.countryCodes?.includes(region.countryCode)
+  ) return true;
+  if (
+    coverage.scope === 'STATE' &&
+    region.subdivisionCode &&
+    coverage.subdivisionCodes?.includes(region.subdivisionCode)
+  ) return true;
+
+  const legacyWholeCountry = !coverage.scope &&
+    coverage.countryCodes?.length === 1 &&
+    coverage.subdivisionCodes?.length === 0;
+  return legacyWholeCountry &&
+    region.regionType === 'country' &&
+    coverage.countryCodes.includes(region.countryCode);
+}
+
+function summarizeCoverage(region, records) {
+  const imported = records.filter((record) =>
+    record.importStatus === 'IMPORTED' && record.lastSuccessfulImportId
+  );
+  const status = imported.some((record) => isCompleteCoverage(region, record))
+    ? 'IMPORTED'
+    : imported.length
+      ? 'PARTIALLY_IMPORTED'
+      : 'NOT_IMPORTED';
+  return {
+    status,
+    imported,
+    availableCategories: [...new Set(imported.flatMap((record) => record.availableCategories || []))].sort(),
+  };
+}
+
+function datasetMembershipStages(coverage, MembershipModel) {
+  const extractIds = [...new Set(coverage.imported.map(({ extractId }) => extractId))];
+  const importIds = [...new Set(coverage.imported
+    .map(({ lastSuccessfulImportId }) => lastSuccessfulImportId)
+    .filter(Boolean))];
+  if (!extractIds.length || !importIds.length) return [];
+  return [
+    {
+      $lookup: {
+        from: MembershipModel.collection?.name || 'global_place_dataset_memberships',
+        let: {
+          placeSource: '$source',
+          placeType: '$sourceObjectType',
+          placeId: '$sourceObjectId',
+          placeExtractId: '$datasetExtractId',
+          placeVersion: '$datasetVersion',
+        },
+        pipeline: [
+          {
+            $match: {
+              $expr: {
+                $and: [
+                  { $eq: ['$source', '$$placeSource'] },
+                  { $eq: ['$sourceObjectType', '$$placeType'] },
+                  { $eq: ['$sourceObjectId', '$$placeId'] },
+                  { $eq: ['$extractId', '$$placeExtractId'] },
+                  { $eq: ['$datasetVersion', '$$placeVersion'] },
+                  { $in: ['$extractId', extractIds] },
+                  { $in: ['$importId', importIds] },
+                ],
+              },
+            },
+          },
+          { $limit: 1 },
+          { $project: { _id: 1 } },
+        ],
+        as: '_coverageMembership',
+      },
+    },
+    { $match: { '_coverageMembership.0': { $exists: true } } },
+    { $unset: '_coverageMembership' },
+  ];
+}
+
+function successfulDatasetMembershipStages(CoverageModel, MembershipModel) {
+  return [
+    {
+      $lookup: {
+        from: MembershipModel.collection?.name || 'global_place_dataset_memberships',
+        let: {
+          placeSource: '$source',
+          placeType: '$sourceObjectType',
+          placeId: '$sourceObjectId',
+          placeExtractId: '$datasetExtractId',
+          placeVersion: '$datasetVersion',
+        },
+        pipeline: [
+          {
+            $match: {
+              $expr: {
+                $and: [
+                  { $eq: ['$source', '$$placeSource'] },
+                  { $eq: ['$sourceObjectType', '$$placeType'] },
+                  { $eq: ['$sourceObjectId', '$$placeId'] },
+                  { $eq: ['$extractId', '$$placeExtractId'] },
+                  { $eq: ['$datasetVersion', '$$placeVersion'] },
+                ],
+              },
+            },
+          },
+          {
+            $lookup: {
+              from: CoverageModel.collection?.name || 'global_dataset_coverage',
+              let: { extractId: '$extractId', importId: '$importId' },
+              pipeline: [
+                {
+                  $match: {
+                    importStatus: 'IMPORTED',
+                    $expr: {
+                      $and: [
+                        { $eq: ['$extractId', '$$extractId'] },
+                        { $eq: ['$lastSuccessfulImportId', '$$importId'] },
+                      ],
+                    },
+                  },
+                },
+                { $limit: 1 },
+                { $project: { _id: 1 } },
+              ],
+              as: '_successfulDataset',
+            },
+          },
+          { $match: { '_successfulDataset.0': { $exists: true } } },
+          { $limit: 1 },
+          { $project: { _id: 1 } },
+        ],
+        as: '_successfulMembership',
+      },
+    },
+    { $match: { '_successfulMembership.0': { $exists: true } } },
+    { $unset: '_successfulMembership' },
+  ];
 }
 
 async function searchGlobalPlacesUncached(query, {
@@ -143,6 +307,7 @@ async function searchGlobalPlacesUncached(query, {
   RegionModel = GeographicRegion,
   PlaceModel = GlobalPlace,
   CoverageModel = GlobalDatasetCoverage,
+  MembershipModel = GlobalPlaceDatasetMembership,
 } = {}) {
   const parsed = parseGlobalLocationRequest(query);
   if (parsed.needsClarification) {
@@ -174,7 +339,7 @@ async function searchGlobalPlacesUncached(query, {
   let places;
   let region = null;
   let coverage = null;
-  let coverageStatus = 'DATABASE_IMPORTS_ONLY';
+  let coverageStatus = 'NOT_IMPORTED';
   let centerCoordinates = null;
 
   if (parsed.location.mode === 'EXPLICIT') {
@@ -194,7 +359,8 @@ async function searchGlobalPlacesUncached(query, {
     }
 
     region = resolution.region;
-    coverage = await getCoverage(region, CoverageModel);
+    const coverageRecords = await getCoverage(region, CoverageModel);
+    coverage = summarizeCoverage(region, coverageRecords);
     if (region.boundaryStatus !== 'IMPORTED' || !region.geometry) {
       return {
         status: 'BOUNDARY_NOT_IMPORTED',
@@ -204,21 +370,47 @@ async function searchGlobalPlacesUncached(query, {
           regionType: region.regionType,
           countryCode: region.countryCode,
         },
-        coverage: coverage
-          ? {
-              extractId: coverage.extractId,
-              importStatus: coverage.importStatus,
-              availableCategories: coverage.availableCategories,
-            }
-          : null,
+        message: 'A verified geographic boundary is not available for this location yet.',
+        coverage: {
+          status: coverage.status,
+          datasets: coverageRecords.map(({ extractId, importStatus, scope }) => ({
+            extractId,
+            importStatus,
+            scope,
+          })),
+          availableCategories: coverage.availableCategories,
+        },
         parsed,
         results: [],
       };
     }
 
-    coverageStatus = coverage?.importStatus === 'IMPORTED'
-      ? 'EXTRACT_IMPORTED'
-      : 'BOUNDARY_IMPORTED_PLACE_COVERAGE_UNKNOWN';
+    coverageStatus = coverage.status;
+    if (coverage.imported.length === 0) {
+      return {
+        status: 'OK',
+        message: 'No imported POI dataset currently covers this location.',
+        location: {
+          regionId: region.regionId,
+          name: region.name,
+          regionType: region.regionType,
+          boundaryStatus: region.boundaryStatus,
+        },
+        coverage: {
+          status: coverageStatus,
+          extractId: null,
+          importStatus: null,
+          availableCategories: coverage.availableCategories,
+          datasets: coverageRecords.map(({ extractId, importStatus, scope }) => ({
+            extractId,
+            importStatus,
+            scope,
+          })),
+        },
+        parsed,
+        results: [],
+      };
+    }
     const representative = region.representativePoint?.coordinates;
     centerCoordinates = Array.isArray(representative) && representative.length === 2
       ? representative
@@ -253,6 +445,7 @@ async function searchGlobalPlacesUncached(query, {
       ]
       : [{ $match: { ...filter, location: { $geoWithin: { $geometry: region.geometry } } } }];
     pipeline.push(
+      ...datasetMembershipStages(coverage, MembershipModel),
       ...deduplicationStages(Boolean(parsed.radius)),
       { $sort: parsed.radius ? { distanceMeters: 1, _id: 1 } : { _id: 1 } },
       { $skip: skip },
@@ -278,6 +471,7 @@ async function searchGlobalPlacesUncached(query, {
           query: { categoryKey: parsed.category.key },
         },
       },
+      ...successfulDatasetMembershipStages(CoverageModel, MembershipModel),
       ...deduplicationStages(true),
       { $sort: { distanceMeters: 1, _id: 1 } },
       { $skip: skip },
@@ -285,6 +479,17 @@ async function searchGlobalPlacesUncached(query, {
     ]);
     aggregation.allowDiskUse?.(true);
     places = await aggregation;
+    const pointCoverage = typeof CoverageModel.exists === 'function'
+      ? await CoverageModel.exists({
+          importStatus: 'IMPORTED',
+          coverageGeometry: {
+            $geoIntersects: {
+              $geometry: { type: 'Point', coordinates: centerCoordinates },
+            },
+          },
+        })
+      : false;
+    coverageStatus = places.length || pointCoverage ? 'PARTIALLY_IMPORTED' : 'NOT_IMPORTED';
   }
 
   const hasMore = places.length > limit;
@@ -313,9 +518,23 @@ async function searchGlobalPlacesUncached(query, {
         },
     coverage: {
       status: coverageStatus,
-      extractId: coverage?.extractId || null,
-      importStatus: coverage?.importStatus || null,
-      availableCategories: coverage?.availableCategories || [],
+      extractId: region && coverage.imported.length === 1 ? coverage.imported[0].extractId : null,
+      importStatus: region && coverage.imported.length
+        ? 'IMPORTED'
+        : null,
+      availableCategories: region ? coverage.availableCategories : [],
+      ...(region ? {
+        datasets: coverage.imported.map(({ extractId, scope, scopeRegionId }) => ({
+          extractId,
+          scope,
+          scopeRegionId,
+        })),
+      } : {}),
+      ...(coverageStatus === 'PARTIALLY_IMPORTED'
+        ? { message: 'Imported POI data covers only part of the requested geographic area.' }
+        : !region
+          ? { message: 'No verified imported coverage extent is known for these coordinates.' }
+          : {}),
     },
     attribution: '© OpenStreetMap contributors',
     page,
@@ -330,6 +549,7 @@ export async function searchGlobalPlaces(query, options = {}) {
     RegionModel = GeographicRegion,
     PlaceModel = GlobalPlace,
     CoverageModel = GlobalDatasetCoverage,
+    MembershipModel = GlobalPlaceDatasetMembership,
     page = 1,
     pageSize,
   } = options;
@@ -341,15 +561,25 @@ export async function searchGlobalPlaces(query, options = {}) {
     RegionModel !== GeographicRegion ||
     PlaceModel !== GlobalPlace ||
     CoverageModel !== GlobalDatasetCoverage
+    || MembershipModel !== GlobalPlaceDatasetMembership
   ) {
     return searchGlobalPlacesUncached(query, options);
   }
 
-  const latestImport = await GlobalDatasetImport.findOne({ status: 'COMPLETED' })
-    .sort({ completedAt: -1, _id: -1 })
-    .select('jobKey')
-    .lean();
-  const catalogVersion = latestImport?.jobKey || 'no-completed-import';
+  const [latestImport, latestCoverage] = await Promise.all([
+    GlobalDatasetImport.findOne({ status: 'COMPLETED' })
+      .sort({ completedAt: -1, _id: -1 })
+      .select('jobKey')
+      .lean(),
+    GlobalDatasetCoverage.findOne()
+      .sort({ updatedAt: -1, _id: -1 })
+      .select('updatedAt')
+      .lean(),
+  ]);
+  const catalogVersion = [
+    latestImport?.jobKey || 'no-completed-import',
+    latestCoverage?.updatedAt?.toISOString() || 'no-coverage-updates',
+  ].join(':');
   const cacheInput = [
     catalogVersion,
     normalizeLocationName(query),

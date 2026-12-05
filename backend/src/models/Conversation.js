@@ -80,6 +80,10 @@ const ConversationSchema = new mongoose.Schema(
       type: mongoose.Schema.Types.Mixed,
       default: null,
     },
+    globalPoiContext: {
+      type: mongoose.Schema.Types.Mixed,
+      default: null,
+    },
     lastDocumentAnalysis: {
       type: mongoose.Schema.Types.Mixed,
       default: null,

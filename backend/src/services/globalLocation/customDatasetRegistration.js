@@ -84,7 +84,11 @@ export function validateCustomDatasetManifest(manifest) {
   if (countryCode && !/^[A-Z]{2}$/.test(countryCode)) {
     throw new TypeError('countryCode must be a two-letter ISO 3166-1 alpha-2 code.');
   }
-  const snapshotTime = Date.parse(manifest.sourceSnapshotDate);
+  const snapshotDate = requiredText(manifest.sourceSnapshotDate, 'sourceSnapshotDate', 40);
+  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/i.test(snapshotDate)) {
+    throw new TypeError('sourceSnapshotDate must be a valid ISO-8601 timestamp.');
+  }
+  const snapshotTime = Date.parse(snapshotDate);
   if (!Number.isFinite(snapshotTime)) {
     throw new TypeError('sourceSnapshotDate must be a valid ISO-8601 date.');
   }
@@ -169,7 +173,8 @@ export async function registerCustomDataset({
   if (!CoverageModel) throw new TypeError('CoverageModel is required.');
   const normalized = validateCustomDatasetManifest(manifest);
   const fileInfo = await stat(filePath);
-  if (!fileInfo.isFile() || !filePath.toLowerCase().endsWith('.osm.pbf')) {
+  if (!fileInfo.isFile() || !Number.isSafeInteger(fileInfo.size) ||
+      !filePath.toLowerCase().endsWith('.osm.pbf')) {
     throw new TypeError('The custom dataset input must be an existing local .osm.pbf file.');
   }
   const validation = await validatePbf(filePath);

@@ -329,6 +329,15 @@ export function isValidAreaGeometry(geometry) {
   return !hasIntersectingRings(polygons);
 }
 
+export function isPointWithinAreaGeometry(point, geometry) {
+  if (!validCoordinate(point) || !isValidAreaGeometry(geometry)) return false;
+  const polygons = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates;
+  return polygons.some((polygon) =>
+    pointInRing(point, polygon[0]) &&
+    !polygon.slice(1).some((hole) => pointInRing(point, hole))
+  );
+}
+
 function localizedNames(tags) {
   return Object.fromEntries(
     Object.entries(tags)

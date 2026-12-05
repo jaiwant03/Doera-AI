@@ -1,0 +1,746 @@
+import { createHash, randomUUID } from 'node:crypto';
+import { acquireDistributedLock, getRedisClient, isRedisAvailable, releaseDistributedLock } from '../../config/redis.js';
+import { cacheService } from '../cacheService.js';
+import {
+  isPointWithinAreaGeometry,
+  isValidAreaGeometry,
+  transformGlobalOsmElement,
+} from './osmPlaceImport.js';
+import { normalizeLocationName } from './normalization.js';
+import { parseGlobalLocationRequest } from './requestParser.js';
+
+const NOMINATIM_URL = 'https://nominatim.openstreetmap.org/search';
+const PHOTON_URL = 'https://photon.komoot.io/api/';
+const OVERPASS_URL = 'https://overpass-api.de/api/interpreter';
+const USER_AGENT = 'DoeraAI-GlobalPOI/1.0 (+https://doera.ai)';
+const DEFAULT_RADIUS_METRES = 5000;
+const MAX_RADIUS_METRES = 100000;
+const MAX_QUERY_AREA_KM2 = 2500000;
+const OVERPASS_RESULT_CAP = 100;
+const DEFAULT_PAGE_SIZE = 10;
+const MAX_PAGE_SIZE = 100;
+const CACHE_TTL_SECONDS = 300;
+const GEOCODE_CACHE_TTL_SECONDS = 86400;
+const EARTH_RADIUS_METRES = 6371008.8;
+const PROVIDER_POLICIES = {
+  nominatim: { minIntervalMs: 1100, timeoutMs: 10000 },
+  photon: { minIntervalMs: 500, timeoutMs: 10000 },
+  overpass: { minIntervalMs: 2000, timeoutMs: 30000 },
+};
+
+export class LiveLocationProviderError extends Error {
+  constructor(provider, message, { status = 503, code = 'PROVIDER_UNAVAILABLE' } = {}) {
+    super(message);
+    this.name = 'LiveLocationProviderError';
+    this.provider = provider;
+    this.status = status;
+    this.code = code;
+  }
+}
+
+class ProviderCircuit {
+  constructor(now) {
+    this.now = now;
+    this.failures = 0;
+    this.openUntil = 0;
+  }
+
+  assertAvailable(provider) {
+    if (this.openUntil > this.now()) {
+      throw new LiveLocationProviderError(provider, `${provider} is temporarily unavailable. Please try again shortly.`, {
+        code: 'CIRCUIT_OPEN',
+      });
+    }
+  }
+
+  success() {
+    this.failures = 0;
+    this.openUntil = 0;
+  }
+
+  failure() {
+    this.failures += 1;
+    if (this.failures >= 3) this.openUntil = this.now() + 30000;
+  }
+}
+
+function isValidPoint(point) {
+  return Array.isArray(point) &&
+    point.length === 2 &&
+    Number.isFinite(point[0]) &&
+    point[0] >= -180 &&
+    point[0] <= 180 &&
+    Number.isFinite(point[1]) &&
+    point[1] >= -90 &&
+    point[1] <= 90;
+}
+
+function parseCoordinates(input) {
+  if (!input || typeof input !== 'object') return null;
+  const longitude = Number(input.longitude ?? input.lng);
+  const latitude = Number(input.latitude ?? input.lat);
+  const point = [longitude, latitude];
+  return isValidPoint(point) ? point : null;
+}
+
+function haversineDistanceMeters(start, end) {
+  const toRadians = (degrees) => degrees * Math.PI / 180;
+  const latitudeDelta = toRadians(end[1] - start[1]);
+  const longitudeDelta = toRadians(end[0] - start[0]);
+  const a = Math.sin(latitudeDelta / 2) ** 2 +
+    Math.cos(toRadians(start[1])) *
+    Math.cos(toRadians(end[1])) *
+    Math.sin(longitudeDelta / 2) ** 2;
+  return 2 * EARTH_RADIUS_METRES * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+function getGeometryBounds(geometry) {
+  if (!isValidAreaGeometry(geometry)) return null;
+  const coordinates = [];
+  const visit = (value) => {
+    if (!Array.isArray(value)) return;
+    if (
+      value.length >= 2 &&
+      Number.isFinite(Number(value[0])) &&
+      Number.isFinite(Number(value[1]))
+    ) {
+      coordinates.push([Number(value[0]), Number(value[1])]);
+      return;
+    }
+    value.forEach(visit);
+  };
+  visit(geometry.coordinates);
+  if (coordinates.length === 0) return null;
+  return coordinates.reduce((bounds, [longitude, latitude]) => ({
+    west: Math.min(bounds.west, longitude),
+    south: Math.min(bounds.south, latitude),
+    east: Math.max(bounds.east, longitude),
+    north: Math.max(bounds.north, latitude),
+  }), {
+    west: Infinity,
+    south: Infinity,
+    east: -Infinity,
+    north: -Infinity,
+  });
+}
+
+function estimateBoundsAreaKm2(bounds) {
+  const middleLatitude = (bounds.south + bounds.north) / 2;
+  const heightKm = (bounds.north - bounds.south) * 110.574;
+  const widthKm = (bounds.east - bounds.west) * 111.32 * Math.cos(middleLatitude * Math.PI / 180);
+  return Math.abs(heightKm * widthKm);
+}
+
+function locationDisplayName(location) {
+  return location.name || location.displayName?.split(',')[0]?.trim() || location.query;
+}
+
+function countryCodeFromAddress(address = {}) {
+  const code = String(address.country_code || '').trim();
+  return /^[a-z]{2}$/i.test(code) ? code.toUpperCase() : null;
+}
+
+function isAmbiguous(candidates, query) {
+  if (String(query).includes(',')) return false;
+  const normalizedQuery = normalizeLocationName(query);
+  const exact = candidates.filter((candidate) =>
+    normalizeLocationName(candidate.name || '') === normalizedQuery
+  );
+  return new Set(exact.map((candidate) => [
+    candidate.countryCode || candidate.country || 'unknown',
+    candidate.address?.state || candidate.address?.county || '',
+    candidate.coordinates.map((coordinate) => coordinate.toFixed(1)).join(','),
+  ].join('|'))).size > 1;
+}
+
+function toNominatimCandidate(item, query) {
+  const point = [Number(item.lon), Number(item.lat)];
+  if (!isValidPoint(point)) return null;
+  const geometry = isValidAreaGeometry(item.geojson) ? item.geojson : null;
+  return {
+    name: String(item.name || item.display_name?.split(',')[0] || query).trim(),
+    displayName: String(item.display_name || item.name || query).trim(),
+    coordinates: point,
+    geometry,
+    geometrySource: geometry ? 'Nominatim GeoJSON' : null,
+    osmType: item.osm_type || null,
+    osmId: item.osm_id == null ? null : String(item.osm_id),
+    regionType: item.addresstype || item.type || null,
+    address: item.address || {},
+    country: item.address?.country || null,
+    countryCode: countryCodeFromAddress(item.address),
+    provider: 'Nominatim',
+  };
+}
+
+function toPhotonCandidate(feature, query) {
+  const properties = feature?.properties || {};
+  const coordinates = parseCoordinates({
+    longitude: feature?.geometry?.coordinates?.[0],
+    latitude: feature?.geometry?.coordinates?.[1],
+  });
+  if (!coordinates) return null;
+  const displayName = [
+    properties.name,
+    properties.city,
+    properties.state,
+    properties.country,
+  ].filter(Boolean).join(', ');
+  const extent = Array.isArray(properties.extent) && properties.extent.length === 4
+    ? {
+        west: Number(properties.extent[0]),
+        south: Number(properties.extent[1]),
+        east: Number(properties.extent[2]),
+        north: Number(properties.extent[3]),
+      }
+    : null;
+  return {
+    name: String(properties.name || properties.city || properties.state || query).trim(),
+    displayName: displayName || query,
+    coordinates,
+    geometry: null,
+    geometrySource: null,
+    bounds: extent,
+    osmType: properties.osm_type || null,
+    osmId: properties.osm_id == null ? null : String(properties.osm_id),
+    regionType: properties.type || properties.osm_value || null,
+    address: {
+      city: properties.city,
+      state: properties.state,
+      country: properties.country,
+      country_code: properties.countrycode,
+    },
+    country: properties.country || null,
+    countryCode: countryCodeFromAddress({ country_code: properties.countrycode }),
+    provider: 'Photon',
+  };
+}
+
+function formatOsmFilter([key, value]) {
+  return value === '*' ? `["${key}"]` : `["${key}"="${value}"]`;
+}
+
+function buildOverpassQuery(category, searchArea) {
+  const isRadiusSearch = ['RADIUS', 'APPROXIMATE_RADIUS'].includes(searchArea.type);
+  const filter = isRadiusSearch
+    ? `(around:${Math.round(searchArea.radiusMeters)},${searchArea.center[1]},${searchArea.center[0]})`
+    : `(${searchArea.bounds.south},${searchArea.bounds.west},${searchArea.bounds.north},${searchArea.bounds.east})`;
+  const selectors = category.tags
+    .map((tag) => `nwr${formatOsmFilter(tag)}${filter};`)
+    .join('\n');
+  return `[out:json][timeout:25];\n(\n${selectors}\n);\nout center tags geom ${OVERPASS_RESULT_CAP};`;
+}
+
+function composeAddress(tags = {}) {
+  const streetLine = [tags['addr:housenumber'], tags['addr:street']].filter(Boolean).join(' ');
+  return [
+    streetLine,
+    tags['addr:suburb'] || tags['addr:neighbourhood'],
+    tags['addr:city'] || tags['addr:town'] || tags['addr:village'],
+    tags['addr:state'],
+    tags['addr:postcode'],
+    tags['addr:country'],
+  ].filter(Boolean).join(', ') || null;
+}
+
+function deduplicatePlaces(places) {
+  const seenIds = new Set();
+  const seenNames = new Set();
+  return places.filter((place) => {
+    const sourceId = `${place.sourceObjectType}/${place.sourceObjectId}`;
+    if (seenIds.has(sourceId)) return false;
+    seenIds.add(sourceId);
+    if (!place.normalizedName) return true;
+    const coordinates = place.location.coordinates;
+    const rounded = `${coordinates[0].toFixed(5)},${coordinates[1].toFixed(5)}`;
+    const nameKey = `${place.categoryKey}:${place.normalizedName}:${rounded}`;
+    if (seenNames.has(nameKey)) return false;
+    seenNames.add(nameKey);
+    return true;
+  });
+}
+
+function createAbortSignal(timeoutMs) {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), timeoutMs);
+  timeout.unref?.();
+  return { signal: controller.signal, clearTimeout: () => clearTimeout(timeout) };
+}
+
+function createLiveGlobalLocationService({
+  fetchImpl = globalThis.fetch,
+  cache = cacheService,
+  now = Date.now,
+  providerPolicies = PROVIDER_POLICIES,
+} = {}) {
+  if (typeof fetchImpl !== 'function') throw new TypeError('A fetch implementation is required.');
+
+  const circuits = new Map(
+    Object.keys(providerPolicies).map((provider) => [provider, new ProviderCircuit(now)])
+  );
+  const localLastStartedAt = new Map();
+  const localPendingCounts = new Map();
+
+  async function runProviderRequest(provider, operation) {
+    const policy = providerPolicies[provider];
+    const circuit = circuits.get(provider);
+    circuit.assertAvailable(provider);
+    const pending = localPendingCounts.get(provider) || 0;
+    if (pending >= 5) {
+      throw new LiveLocationProviderError(provider, `${provider} is busy. Please try again shortly.`, {
+        code: 'PROVIDER_QUEUE_FULL',
+      });
+    }
+    localPendingCounts.set(provider, pending + 1);
+    const lockKey = `global-poi-provider:${provider}`;
+    const ownerId = `${process.pid}:${randomUUID()}`;
+    let lockAcquired = false;
+    try {
+      const lockDeadline = now() + 15000;
+      while (!lockAcquired && now() <= lockDeadline) {
+        lockAcquired = await acquireDistributedLock(lockKey, Math.ceil((policy.timeoutMs + 5000) / 1000), ownerId);
+        if (!lockAcquired) await new Promise((resolve) => setTimeout(resolve, 100));
+      }
+      if (!lockAcquired) {
+        throw new LiveLocationProviderError(provider, `${provider} is busy. Please try again shortly.`, {
+          code: 'PROVIDER_QUEUE_TIMEOUT',
+        });
+      }
+
+      const redis = isRedisAvailable() ? getRedisClient() : null;
+      const lastRequestKey = `global-poi-provider-last:${provider}`;
+      const lastStartedAt = redis
+        ? Number(await redis.get(lastRequestKey)) || 0
+        : localLastStartedAt.get(provider) || 0;
+      const waitMs = Math.max(0, lastStartedAt + policy.minIntervalMs - now());
+      if (waitMs > 0) await new Promise((resolve) => setTimeout(resolve, waitMs));
+      const startedAt = now();
+      if (redis) {
+        await redis.set(lastRequestKey, String(startedAt), 'PX', Math.max(policy.minIntervalMs * 10, 10000));
+      } else {
+        localLastStartedAt.set(provider, startedAt);
+      }
+      const response = await operation(policy.timeoutMs);
+      circuit.success();
+      return response;
+    } catch (error) {
+      if (!(error instanceof LiveLocationProviderError) || !['PROVIDER_QUEUE_FULL', 'PROVIDER_QUEUE_TIMEOUT'].includes(error.code)) {
+        circuit.failure();
+      }
+      throw error;
+    } finally {
+      if (lockAcquired) await releaseDistributedLock(lockKey, ownerId);
+      localPendingCounts.set(provider, Math.max(0, (localPendingCounts.get(provider) || 1) - 1));
+    }
+  }
+
+  async function fetchJson(provider, url, init = {}) {
+    return runProviderRequest(provider, async (timeoutMs) => {
+      const timeout = createAbortSignal(timeoutMs);
+      try {
+        const response = await fetchImpl(url, {
+          ...init,
+          headers: {
+            Accept: 'application/json',
+            'User-Agent': USER_AGENT,
+            ...(init.headers || {}),
+          },
+          signal: timeout.signal,
+        });
+        if (!response.ok) {
+          throw new LiveLocationProviderError(provider, `${provider} returned HTTP ${response.status}.`, {
+            status: response.status === 429 ? 503 : 502,
+            code: `HTTP_${response.status}`,
+          });
+        }
+        try {
+          return await response.json();
+        } catch {
+          throw new LiveLocationProviderError(provider, `${provider} returned invalid JSON.`, {
+            status: 502,
+            code: 'INVALID_RESPONSE',
+          });
+        }
+      } catch (error) {
+        if (error instanceof LiveLocationProviderError) throw error;
+        throw new LiveLocationProviderError(provider, `${provider} request failed or timed out.`, {
+          code: error?.name === 'AbortError' ? 'TIMEOUT' : 'NETWORK_ERROR',
+        });
+      } finally {
+        timeout.clearTimeout();
+      }
+    });
+  }
+
+  async function searchNominatim(query) {
+    const url = new URL(NOMINATIM_URL);
+    url.search = new URLSearchParams({
+      q: query,
+      format: 'jsonv2',
+      addressdetails: '1',
+      polygon_geojson: '1',
+      polygon_threshold: '0.001',
+      limit: '5',
+    }).toString();
+    const data = await fetchJson('nominatim', url.toString());
+    if (!Array.isArray(data)) {
+      throw new LiveLocationProviderError('Nominatim', 'Nominatim returned an invalid location list.', {
+        status: 502,
+        code: 'INVALID_RESPONSE',
+      });
+    }
+    return data.map((item) => toNominatimCandidate(item, query)).filter(Boolean);
+  }
+
+  async function searchPhoton(query) {
+    const url = new URL(PHOTON_URL);
+    url.search = new URLSearchParams({ q: query, limit: '5' }).toString();
+    const data = await fetchJson('photon', url.toString());
+    if (!Array.isArray(data?.features)) {
+      throw new LiveLocationProviderError('Photon', 'Photon returned an invalid location list.', {
+        status: 502,
+        code: 'INVALID_RESPONSE',
+      });
+    }
+    return data.features.map((feature) => toPhotonCandidate(feature, query)).filter(Boolean);
+  }
+
+  async function resolveLocation(query) {
+    const cacheKey = `live-global-poi:geocode:${normalizeLocationName(query)}`;
+    const nominatimCandidates = await cache.getOrSet(
+      cacheKey,
+      () => searchNominatim(query),
+      GEOCODE_CACHE_TTL_SECONDS
+    ).catch(async (nominatimError) => {
+      try {
+        return await cache.getOrSet(
+          `live-global-poi:photon:${normalizeLocationName(query)}`,
+          () => searchPhoton(query),
+          GEOCODE_CACHE_TTL_SECONDS
+        );
+      } catch (photonError) {
+        throw new LiveLocationProviderError(
+          'Geocoding providers',
+          `Location could not be resolved because Nominatim and Photon were unavailable (${nominatimError.code || 'error'}; ${photonError.code || 'error'}).`,
+          { code: 'GEOCODING_UNAVAILABLE' }
+        );
+      }
+    });
+
+    if (!nominatimCandidates.length) {
+      return {
+        provider: 'Photon',
+        candidates: await cache.getOrSet(
+          `live-global-poi:photon:${normalizeLocationName(query)}`,
+          () => searchPhoton(query),
+          GEOCODE_CACHE_TTL_SECONDS
+        ),
+      };
+    }
+    return { provider: 'Nominatim', candidates: nominatimCandidates };
+  }
+
+  async function resolveExplicitLocation(query) {
+    const resolution = await resolveLocation(query);
+    const candidates = resolution.candidates;
+    if (candidates.length === 0) {
+      return { status: 'LOCATION_NOT_FOUND', query, suggestions: [] };
+    }
+    if (isAmbiguous(candidates, query)) {
+      return {
+        status: 'NEEDS_CLARIFICATION',
+        query,
+        suggestions: candidates.slice(0, 5).map((candidate) => ({
+          name: candidate.name,
+          displayName: candidate.displayName,
+          country: candidate.country,
+          countryCode: candidate.countryCode,
+          coordinates: candidate.coordinates,
+        })),
+      };
+    }
+    const chosen = candidates[0];
+    const bounds = chosen.geometry
+      ? getGeometryBounds(chosen.geometry)
+      : chosen.bounds || null;
+    return {
+      status: 'RESOLVED',
+      ...chosen,
+      bounds,
+      query,
+    };
+  }
+
+  async function searchOverpass(category, searchArea) {
+    const keyData = JSON.stringify({ category: category.key, searchArea });
+    const digest = createHash('sha256').update(keyData).digest('hex');
+    return cache.getOrSet(`live-global-poi:overpass:${digest}`, async () => {
+      const query = buildOverpassQuery(category, searchArea);
+      const data = await fetchJson('overpass', OVERPASS_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' },
+        body: new URLSearchParams({ data: query }).toString(),
+      });
+      if (!Array.isArray(data?.elements)) {
+        throw new LiveLocationProviderError('Overpass API', 'Overpass returned an invalid element list.', {
+          status: 502,
+          code: 'INVALID_RESPONSE',
+        });
+      }
+      return data.elements;
+    }, CACHE_TTL_SECONDS);
+  }
+
+  async function searchUncached(query, { coordinates, page, pageSize }) {
+    const parsed = parseGlobalLocationRequest(query);
+    const radiusRequest = String(query).match(
+      /\bwithin\s+(\d+(?:\.\d+)?)\s*(km|kilometers?|kilometres?|m|meters?|metres?)\b/i
+    );
+    if (radiusRequest && !parsed.radius) {
+      throw new RangeError(`Live search radius must be greater than 0 and no more than ${MAX_RADIUS_METRES / 1000} km.`);
+    }
+    if (!parsed.category || parsed.location.mode === 'UNSPECIFIED') {
+      return {
+        status: 'NEEDS_CLARIFICATION',
+        parsed,
+        results: [],
+        message: 'Specify a place or ask for results near your current location.',
+      };
+    }
+    if (
+      parsed.category.rankingRequired ||
+      /\b(best|top|popular|highest[- ]rated|most popular)\b/i.test(query)
+    ) {
+      return {
+        status: 'RANKING_DATA_UNAVAILABLE',
+        parsed,
+        results: [],
+        message: 'OpenStreetMap does not provide verified popularity rankings.',
+      };
+    }
+
+    const requestedPageSize = pageSize || parsed.count || DEFAULT_PAGE_SIZE;
+    if (!Number.isInteger(requestedPageSize) || requestedPageSize < 1 || requestedPageSize > MAX_PAGE_SIZE) {
+      throw new RangeError(`Page size must be an integer from 1 to ${MAX_PAGE_SIZE}.`);
+    }
+    if (!Number.isInteger(page) || page < 1) throw new RangeError('Page must be a positive integer.');
+    const radiusMeters = parsed.radius?.metres || DEFAULT_RADIUS_METRES;
+    if (radiusMeters > MAX_RADIUS_METRES) {
+      throw new RangeError(`Live search radius cannot exceed ${MAX_RADIUS_METRES / 1000} km.`);
+    }
+
+    let location;
+    let center;
+    let searchArea;
+    if (parsed.location.mode === 'NEAR_ME') {
+      center = parseCoordinates(coordinates);
+      if (!center) {
+        return {
+          status: 'LOCATION_REQUIRED',
+          parsed,
+          results: [],
+          message: 'Allow location access or provide a city to search.',
+        };
+      }
+      location = {
+        name: 'Your current location',
+        coordinates: center,
+        provider: 'Browser location',
+        country: null,
+        countryCode: null,
+      };
+      searchArea = {
+        type: 'RADIUS',
+        radiusMeters,
+        center,
+      };
+    } else {
+      const resolved = await resolveExplicitLocation(parsed.location.query);
+      if (resolved.status !== 'RESOLVED') {
+        return { ...resolved, parsed, results: [] };
+      }
+      location = resolved;
+      center = resolved.coordinates;
+      if (parsed.radius) {
+        searchArea = { type: 'RADIUS', radiusMeters, center };
+      } else if (resolved.geometry && resolved.bounds) {
+        const areaKm2 = estimateBoundsAreaKm2(resolved.bounds);
+        if (areaKm2 > MAX_QUERY_AREA_KM2) {
+          return {
+            status: 'AREA_TOO_LARGE',
+            parsed,
+            location: {
+              name: locationDisplayName(resolved),
+              regionType: resolved.regionType,
+              countryCode: resolved.countryCode,
+            },
+            results: [],
+            message: 'That administrative area is too large for a responsible live public-Overpass query. Specify a city or radius instead.',
+          };
+        }
+        searchArea = {
+          type: 'ADMINISTRATIVE_BOUNDARY',
+          geometry: resolved.geometry,
+          bounds: resolved.bounds,
+          areaKm2,
+          boundarySource: resolved.geometrySource,
+          boundaryOsmType: resolved.osmType,
+          boundaryOsmId: resolved.osmId,
+        };
+      } else {
+        searchArea = {
+          type: 'APPROXIMATE_RADIUS',
+          radiusMeters: DEFAULT_RADIUS_METRES,
+          center,
+          bounds: null,
+        };
+      }
+    }
+
+    const elements = await searchOverpass(parsed.category, searchArea);
+    const transformed = elements
+      .filter((element) =>
+        ['node', 'way', 'relation'].includes(element?.type) &&
+        Number.isSafeInteger(Number(element.id)) &&
+        element.tags &&
+        typeof element.tags === 'object'
+      )
+      .map((element) => transformGlobalOsmElement(element, {
+        extractId: 'live-openstreetmap',
+        datasetVersion: 'live',
+      }))
+      .filter((transformedPlace) =>
+        transformedPlace?.kind === 'place' &&
+        transformedPlace.place.categoryKey === parsed.category.key
+      )
+      .map(({ place }) => {
+        const point = place.location.coordinates;
+        const distanceMeters = ['RADIUS', 'APPROXIMATE_RADIUS'].includes(searchArea.type)
+          ? haversineDistanceMeters(searchArea.center, point)
+          : null;
+        return {
+          id: `osm:${place.sourceObjectType}:${place.sourceObjectId}`,
+          source: 'OpenStreetMap',
+          osmType: place.sourceObjectType,
+          osmId: place.sourceObjectId,
+          name: place.name || null,
+          categoryKey: place.categoryKey,
+          categoryLabel: parsed.category.label,
+          categoryStatus: place.categoryStatus,
+          coordinates: { longitude: point[0], latitude: point[1] },
+          localizedNames: place.localizedNames,
+          alternativeNames: place.alternativeNames,
+          address: composeAddress(place.sourceTags),
+          distanceMeters,
+          distanceKm: distanceMeters == null ? null : distanceMeters / 1000,
+          sourceTags: place.sourceTags,
+          sourceUrl: place.sourceUrl,
+          verificationStatus: place.verificationStatus,
+        };
+      })
+      .filter((place) => {
+        const point = [place.coordinates.longitude, place.coordinates.latitude];
+        if (['RADIUS', 'APPROXIMATE_RADIUS'].includes(searchArea.type)) {
+          return place.distanceMeters <= searchArea.radiusMeters;
+        }
+        return isPointWithinAreaGeometry(point, searchArea.geometry);
+      });
+
+    const uniquePlaces = deduplicatePlaces(transformed);
+    if (['RADIUS', 'APPROXIMATE_RADIUS'].includes(searchArea.type)) {
+      uniquePlaces.sort((left, right) => left.distanceMeters - right.distanceMeters);
+    } else {
+      uniquePlaces.sort((left, right) =>
+        (left.name || '').localeCompare(right.name || '') ||
+        left.osmType.localeCompare(right.osmType) ||
+        left.osmId.localeCompare(right.osmId)
+      );
+    }
+
+    const start = (page - 1) * requestedPageSize;
+    const results = uniquePlaces.slice(start, start + requestedPageSize);
+    const resultCapReached = elements.length >= OVERPASS_RESULT_CAP;
+    const hasMore = uniquePlaces.length > start + requestedPageSize || resultCapReached;
+    return {
+      status: 'OK',
+      provider: 'Overpass API',
+      parsed,
+      location: {
+        name: locationDisplayName(location),
+        query: parsed.location.query || null,
+        coordinates: { longitude: center[0], latitude: center[1] },
+        provider: location.provider,
+        regionType: location.regionType || null,
+        country: location.country || null,
+        countryCode: location.countryCode || null,
+        boundary: searchArea.type === 'ADMINISTRATIVE_BOUNDARY'
+          ? {
+              type: searchArea.geometry.type,
+              source: searchArea.boundarySource,
+              osmType: searchArea.boundaryOsmType,
+              osmId: searchArea.boundaryOsmId,
+              bounds: searchArea.bounds,
+            }
+          : null,
+      },
+      searchArea: {
+        type: searchArea.type,
+        radiusMeters: searchArea.radiusMeters || null,
+        areaKm2: searchArea.areaKm2 || null,
+        resultCap: OVERPASS_RESULT_CAP,
+      },
+      coverage: {
+        status: 'LIVE_QUERY',
+        exhaustive: false,
+        message: resultCapReached
+          ? 'Live results are capped; this is not a complete catalog of the area.'
+          : 'Results are limited to this live query and do not imply imported or complete geographic coverage.',
+      },
+      attribution: '© OpenStreetMap contributors',
+      license: 'Open Database License (ODbL) 1.0',
+      resultCount: results.length,
+      requestedCount: requestedPageSize,
+      page,
+      hasMore,
+      results,
+    };
+  }
+
+  async function searchLiveGlobalPlaces(query, options = {}) {
+    if (typeof query !== 'string' || !query.trim()) {
+      throw new TypeError('A non-empty search query is required.');
+    }
+    const page = options.page ?? 1;
+    const pageSize = options.pageSize;
+    const coordinates = parseCoordinates(options.coordinates);
+    if (!Number.isInteger(page) || page < 1) throw new RangeError('Page must be a positive integer.');
+    if (pageSize !== undefined && (!Number.isInteger(pageSize) || pageSize < 1 || pageSize > MAX_PAGE_SIZE)) {
+      throw new RangeError(`Page size must be an integer from 1 to ${MAX_PAGE_SIZE}.`);
+    }
+    const digest = createHash('sha256')
+      .update(JSON.stringify({
+        query: normalizeLocationName(query),
+        coordinates,
+        page,
+        pageSize: pageSize || null,
+      }))
+      .digest('hex');
+    return cache.getOrSet(
+      `live-global-poi:search:${digest}`,
+      () => searchUncached(query, { coordinates, page, pageSize }),
+      CACHE_TTL_SECONDS
+    );
+  }
+
+  return {
+    searchLiveGlobalPlaces,
+    resolveLocation,
+    searchOverpass,
+  };
+}
+
+const liveGlobalLocationService = createLiveGlobalLocationService();
+
+export const searchLiveGlobalPlaces = liveGlobalLocationService.searchLiveGlobalPlaces;
+export { createLiveGlobalLocationService };
+export default liveGlobalLocationService;

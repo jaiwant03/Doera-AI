@@ -3,7 +3,8 @@ import mongoose from 'mongoose';
 import express from 'express';
 import request from 'supertest';
 import { MongoMemoryServer } from 'mongodb-memory-server';
-import { mkdtemp, rm, stat, writeFile } from 'node:fs/promises';
+import { mkdtemp, readFile, rm, stat, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { osmBlockToPbfBlobBytes } from '@osmix/pbf';
@@ -39,6 +40,8 @@ import {
   GEOFABRIK_INDEX_URL,
   syncGeofabrikIndex,
 } from '../src/services/globalLocation/geofabrikIndex.js';
+import { registerCustomDataset } from '../src/services/globalLocation/customDatasetRegistration.js';
+import { getIsolatedGlobalPoiTestDatabaseUri } from '../src/scripts/globalPoiTestDatabase.js';
 
 const encode = (value) => new TextEncoder().encode(value);
 
@@ -53,6 +56,58 @@ function queryChain(value) {
     skip() { return this; },
     lean() { return Promise.resolve(value); },
   };
+}
+
+async function createImportedDataset({
+  extractId,
+  name = extractId,
+  scope = 'COUNTRY',
+  scopeRegionId = null,
+  countryCodes = [],
+  availableCategories = [],
+  coverageGeometry = null,
+}) {
+  const importRecord = await GlobalDatasetImport.create({
+    jobKey: `${extractId}:fixture-import`,
+    extractId,
+    source: 'Test fixture',
+    sourceUrl: `https://download.geofabrik.de/fixtures/${extractId}.osm.pbf`,
+    datasetVersion: 'fixture-v1',
+    fileSha256: '0'.repeat(64),
+    fileSizeBytes: 0,
+    status: 'COMPLETED',
+    completedAt: new Date(),
+  });
+  await GlobalDatasetCoverage.create({
+    extractId,
+    name,
+    datasetType: scope === 'CUSTOM_BOUNDARY' ? 'CUSTOM' : 'GEOFABRIK',
+    sourceProvider: 'Test fixture',
+    scope,
+    scopeRegionId,
+    countryCodes,
+    coverageGeometry,
+    datasetUrl: `https://download.geofabrik.de/fixtures/${extractId}.osm.pbf`,
+    indexUrl: scope === 'CUSTOM_BOUNDARY' ? null : 'https://download.geofabrik.de/index-v1-nogeom.json',
+    indexSeenAt: new Date(),
+    availableInCurrentIndex: true,
+    importStatus: 'IMPORTED',
+    lastSuccessfulImportId: importRecord._id,
+    availableCategories,
+  });
+  return importRecord;
+}
+
+async function createDatasetMemberships(places, importsByExtractId) {
+  await GlobalPlaceDatasetMembership.create(places.map((place) => ({
+    source: place.source || 'OpenStreetMap',
+    sourceObjectType: place.sourceObjectType,
+    sourceObjectId: place.sourceObjectId,
+    extractId: place.datasetExtractId,
+    datasetVersion: place.datasetVersion,
+    importId: importsByExtractId.get(place.datasetExtractId)._id,
+    categoryKey: place.categoryKey,
+  })));
 }
 
 describe('global location request parsing', () => {
@@ -122,6 +177,163 @@ describe('global location request parsing', () => {
     expect(categoryFromOsmTags({ leisure: 'fitness_centre' })).toBe('gyms');
     expect(categoryFromOsmTags({ leisure: 'park' })).toBe('parks');
     expect(categoryFromOsmTags({ shop: 'books' })).toBe('shops');
+  });
+
+  test('maps additional source-tagged tourist destinations without relying on names', () => {
+    expect(categoryFromOsmTags({ tourism: 'viewpoint' })).toBe('tourist_attractions');
+    expect(categoryFromOsmTags({ historic: 'monument' })).toBe('tourist_attractions');
+    expect(categoryFromOsmTags({ historic: 'memorial' })).toBe('tourist_attractions');
+    expect(categoryFromOsmTags({ historic: 'archaeological_site' })).toBe('tourist_attractions');
+    expect(categoryFromOsmTags({ leisure: 'water_park' })).toBe('tourist_attractions');
+    expect(categoryFromOsmTags({ tourism: 'zoo' })).toBe('tourist_attractions');
+    expect(categoryFromOsmTags({ tourism: 'aquarium' })).toBe('tourist_attractions');
+    expect(categoryFromOsmTags({ tourism: 'information' })).toBeNull();
+    expect(categoryFromOsmTags({ place: 'neighbourhood', name: 'Historic Monument' })).toBeNull();
+  });
+});
+
+describe('custom dataset registration and import isolation', () => {
+  test('registers validated custom extract metadata without overwriting an existing dataset', async () => {
+    const directory = await mkdtemp(path.join(tmpdir(), 'doera-global-registration-'));
+    const filePath = path.join(directory, 'coimbatore.osm.pbf');
+    const bytes = Buffer.from('synthetic PBF fixture');
+    await writeFile(filePath, bytes);
+    const coverageGeometry = {
+      type: 'Polygon',
+      coordinates: [[[76.8, 10.9], [77.1, 10.9], [77.1, 11.2], [76.8, 10.9]]],
+    };
+    const manifest = {
+      datasetId: 'custom-coimbatore-test',
+      name: 'Synthetic Coimbatore test extract',
+      sourceProvider: 'Synthetic test fixture',
+      sourceUrl: 'https://example.test/coimbatore.osm.pbf',
+      sourceDatasetId: 'geofabrik/asia/india',
+      sourceDatasetVersion: 'india-fixture-v1',
+      sourceSnapshotDate: '2026-01-01T00:00:00.000Z',
+      datasetVersion: 'coimbatore-fixture-v1',
+      scope: 'CITY',
+      scopeRegionId: 'osm:relation:coimbatore-fixture',
+      countryCode: 'IN',
+      coverageGeometry,
+      sha256: createHash('sha256').update(bytes).digest('hex'),
+      clippingMetadata: {
+        method: 'Osmium extract',
+        strategy: 'complete_ways',
+        boundarySource: 'Synthetic test polygon',
+        boundaryReference: 'fixture-only',
+      },
+      attribution: '© OpenStreetMap contributors',
+      license: 'ODbL-1.0',
+    };
+    const validatePbf = jest.fn(async () => ({
+      status: 'VALIDATED',
+      nodes: 12,
+      ways: 4,
+      relations: 2,
+      categorizedElements: 3,
+      categories: { museums: 1, parks: 2 },
+    }));
+    const CoverageModel = {
+      exists: jest.fn(async () => false),
+      create: jest.fn(async (document) => document),
+    };
+
+    try {
+      const registered = await registerCustomDataset({
+        manifest,
+        filePath,
+        CoverageModel,
+        validatePbf,
+        now: new Date('2026-01-02T00:00:00.000Z'),
+      });
+
+      expect(validatePbf).toHaveBeenCalledWith(filePath);
+      expect(CoverageModel.exists).toHaveBeenCalledWith({ extractId: manifest.datasetId });
+      expect(CoverageModel.create).toHaveBeenCalledTimes(1);
+      expect(registered).toMatchObject({
+        extractId: manifest.datasetId,
+        datasetType: 'CUSTOM',
+        scope: 'CITY',
+        scopeRegionId: manifest.scopeRegionId,
+        countryCodes: ['IN'],
+        fileSizeBytes: bytes.length,
+        fileSha256: manifest.sha256,
+        importStatus: 'NOT_IMPORTED',
+        processedElementCount: 0,
+        validationSummary: {
+          nodes: 12,
+          ways: 4,
+          relations: 2,
+          categories: { museums: 1, parks: 2 },
+        },
+      });
+    } finally {
+      await rm(directory, { recursive: true, force: true });
+    }
+  });
+
+  test('rejects duplicate dataset registration without changing the existing record', async () => {
+    const directory = await mkdtemp(path.join(tmpdir(), 'doera-global-duplicate-registration-'));
+    const filePath = path.join(directory, 'duplicate.osm.pbf');
+    await writeFile(filePath, 'synthetic PBF fixture');
+    const CoverageModel = {
+      exists: jest.fn(async () => true),
+      create: jest.fn(),
+    };
+    const manifest = {
+      datasetId: 'custom-duplicate-test',
+      name: 'Duplicate fixture',
+      sourceProvider: 'Synthetic test fixture',
+      sourceUrl: 'https://example.test/duplicate.osm.pbf',
+      sourceDatasetId: 'test-source',
+      sourceDatasetVersion: 'v1',
+      sourceSnapshotDate: '2026-01-01T00:00:00.000Z',
+      datasetVersion: 'v1',
+      scope: 'CUSTOM_BOUNDARY',
+      coverageGeometry: {
+        type: 'Polygon',
+        coordinates: [[[0, 0], [1, 0], [1, 1], [0, 0]]],
+      },
+      clippingMetadata: {
+        method: 'Osmium extract',
+        strategy: 'smart',
+        boundarySource: 'Synthetic boundary',
+        boundaryReference: 'fixture-only',
+      },
+      attribution: '© OpenStreetMap contributors',
+      license: 'ODbL-1.0',
+    };
+    try {
+      await expect(registerCustomDataset({
+        manifest,
+        filePath,
+        CoverageModel,
+        validatePbf: async () => ({
+          status: 'VALIDATED',
+          nodes: 1,
+          ways: 0,
+          relations: 0,
+        }),
+      })).rejects.toThrow(/already registered/i);
+      expect(CoverageModel.create).not.toHaveBeenCalled();
+    } finally {
+      await rm(directory, { recursive: true, force: true });
+    }
+  });
+
+  test('accepts only the exact isolated MongoDB test database', () => {
+    const previousUri = process.env.GLOBAL_POI_MONGODB_URI;
+    try {
+      process.env.GLOBAL_POI_MONGODB_URI = 'mongodb://localhost/doera_poi_test';
+      expect(getIsolatedGlobalPoiTestDatabaseUri().databaseName).toBe('doera_poi_test');
+      process.env.GLOBAL_POI_MONGODB_URI = 'mongodb://localhost/doera-ai';
+      expect(() => getIsolatedGlobalPoiTestDatabaseUri()).toThrow(/test|sandbox/i);
+      process.env.GLOBAL_POI_MONGODB_URI = 'mongodb://localhost/doera-ai-test';
+      expect(() => getIsolatedGlobalPoiTestDatabaseUri()).toThrow(/doera_poi_test/i);
+    } finally {
+      if (previousUri === undefined) delete process.env.GLOBAL_POI_MONGODB_URI;
+      else process.env.GLOBAL_POI_MONGODB_URI = previousUri;
+    }
   });
 });
 
@@ -489,6 +701,30 @@ describe('streaming OSM PBF block decoding', () => {
 });
 
 describe('global place search isolation and geographic constraints', () => {
+  test('uses region qualifiers to disambiguate city, district and country names', async () => {
+    const region = {
+      regionId: 'osm:relation:district',
+      name: 'Coimbatore',
+      regionType: 'district',
+      countryCode: 'IN',
+      boundaryStatus: 'NOT_IMPORTED',
+    };
+    const find = jest.fn(() => queryChain([region]));
+    const result = await searchGlobalPlaces('Find hospitals in Coimbatore district', {
+      RegionModel: { find },
+      CoverageModel: { find: () => queryChain([]) },
+      PlaceModel: { aggregate: jest.fn(async () => []) },
+    });
+
+    expect(find).toHaveBeenCalledWith(expect.objectContaining({
+      regionType: { $in: ['district'] },
+      $or: expect.arrayContaining([
+        { normalizedName: { $in: ['coimbatore'] } },
+      ]),
+    }));
+    expect(result.status).toBe('BOUNDARY_NOT_IMPORTED');
+  });
+
   test('uses an explicit region boundary even if device coordinates are supplied', async () => {
     const region = {
       regionId: 'osm:relation:1',
@@ -512,7 +748,16 @@ describe('global place search isolation and geographic constraints', () => {
       coordinates: { longitude: 76.95, latitude: 11.02 },
       RegionModel: { find: () => queryChain([region]) },
       PlaceModel: { aggregate },
-      CoverageModel: { findOne: () => queryChain(null) },
+      CoverageModel: {
+        find: () => queryChain([{
+          extractId: 'fixture-london',
+          scope: 'MULTI_REGION',
+          countryCodes: ['GB'],
+          importStatus: 'IMPORTED',
+          lastSuccessfulImportId: 'fixture-import-id',
+          availableCategories: ['restaurants'],
+        }]),
+      },
     });
 
     const pipeline = aggregate.mock.calls[0][0];
@@ -526,6 +771,7 @@ describe('global place search isolation and geographic constraints', () => {
       coordinates: [0.2, 0.2],
       distanceMeters: null,
     });
+    expect(result.coverage.status).toBe('PARTIALLY_IMPORTED');
   });
 
   describe('MongoDB geospatial search integration', () => {
@@ -552,13 +798,28 @@ describe('global place search isolation and geographic constraints', () => {
       await mongoServer?.stop();
     });
 
+    beforeEach(async () => {
+      await Promise.all([
+        GlobalPlace.deleteMany({}),
+        GlobalPlaceGeometry.deleteMany({}),
+        GlobalPlaceDatasetMembership.deleteMany({}),
+        GeographicRegion.deleteMany({}),
+        GlobalDatasetCoverage.deleteMany({}),
+        GlobalDatasetImport.deleteMany({}),
+        GlobalOsmNodeStage.deleteMany({}),
+        GlobalOsmRelationStage.deleteMany({}),
+        GlobalOsmWayStage.deleteMany({}),
+      ]);
+    });
+
     test('2dsphere queries enforce explicit polygon boundaries and near-me radii', async () => {
       const boundary = {
         type: 'Polygon',
         coordinates: [[[-1, 51], [1, 51], [1, 52], [-1, 52], [-1, 51]]],
       };
+      const regionId = 'fixture:london';
       await GeographicRegion.create({
-        regionId: 'fixture:london',
+        regionId,
         name: 'London',
         normalizedName: 'london',
         aliases: ['london'],
@@ -568,7 +829,14 @@ describe('global place search isolation and geographic constraints', () => {
         representativePoint: { type: 'Point', coordinates: [0, 51.5] },
         boundaryStatus: 'IMPORTED',
       });
-      await GlobalPlace.create([
+      const importedDataset = await createImportedDataset({
+        extractId: 'fixture',
+        scope: 'CUSTOM_BOUNDARY',
+        scopeRegionId: regionId,
+        availableCategories: ['hospitals', 'restaurants'],
+        coverageGeometry: boundary,
+      });
+      const places = await GlobalPlace.create([
         {
           sourceObjectType: 'node',
           sourceObjectId: 'fixture-inside',
@@ -614,6 +882,7 @@ describe('global place search isolation and geographic constraints', () => {
           datasetVersion: 'test',
         },
       ]);
+      await createDatasetMemberships(places, new Map([['fixture', importedDataset]]));
 
       const explicitResults = await searchGlobalPlaces('Find hospitals in London');
       expect(explicitResults.results.map((place) => place.name)).toEqual(['Inside Boundary Clinic']);
@@ -756,50 +1025,35 @@ describe('global place search isolation and geographic constraints', () => {
         )),
       ];
       await GeographicRegion.create(regions);
-      await GlobalDatasetCoverage.create([
-        {
+      const importedDatasets = new Map([
+        [fixtureDatasetIds.india, await createImportedDataset({
           extractId: fixtureDatasetIds.india,
-          name: 'India test fixture',
+          name: 'India synthetic fixture only',
+          scopeRegionId: 'iso3166-1:IN',
           countryCodes: ['IN'],
-          datasetUrl: 'https://download.geofabrik.de/fixture/india.osm.pbf',
-          indexUrl: 'https://download.geofabrik.de/index-v1-nogeom.json',
-          indexSeenAt: new Date(),
-          availableInCurrentIndex: true,
-          importStatus: 'IMPORTED',
           availableCategories: ['restaurants', 'hospitals', 'museums', 'parks', 'tourist_attractions'],
-          importedPlaceCount: 8,
-        },
-        {
+        })],
+        [fixtureDatasetIds.singapore, await createImportedDataset({
           extractId: fixtureDatasetIds.singapore,
-          name: 'Singapore test fixture',
+          name: 'Singapore synthetic fixture only',
+          scopeRegionId: 'iso3166-1:SG',
           countryCodes: ['SG'],
-          datasetUrl: 'https://download.geofabrik.de/fixture/singapore.osm.pbf',
-          indexUrl: 'https://download.geofabrik.de/index-v1-nogeom.json',
-          indexSeenAt: new Date(),
-          availableInCurrentIndex: true,
-          importStatus: 'IMPORTED',
           availableCategories: ['restaurants'],
-          importedPlaceCount: 1,
-        },
-        {
+        })],
+        [fixtureDatasetIds.london, await createImportedDataset({
           extractId: fixtureDatasetIds.london,
-          name: 'London test fixture',
+          name: 'London synthetic fixture only',
+          scopeRegionId: 'iso3166-1:GB',
           countryCodes: ['GB'],
-          datasetUrl: 'https://download.geofabrik.de/fixture/london.osm.pbf',
-          indexUrl: 'https://download.geofabrik.de/index-v1-nogeom.json',
-          indexSeenAt: new Date(),
-          availableInCurrentIndex: true,
-          importStatus: 'IMPORTED',
           availableCategories: ['hospitals'],
-          importedPlaceCount: 1,
-        },
+        })],
       ]);
 
       const placeFixtures = [];
       const addPlace = (city, name, categoryKey, coordinates, sourceObjectType = 'node', suffix = 'main', localizedNames = {}) => {
         const sourceObjectId = `phase3-fixture-${city.slug}-${suffix}`;
         placeFixtures.push({
-          source: 'TEST_FIXTURE',
+          source: 'OpenStreetMap',
           sourceObjectType,
           sourceObjectId,
           categoryKey,
@@ -846,6 +1100,7 @@ describe('global place search isolation and geographic constraints', () => {
       addPlace(cities[5], cities[5].placeName, 'restaurants', [103.8218, 1.3531]);
       addPlace(cities[6], cities[6].placeName, 'hospitals', [-0.1256, 51.5082]);
       await GlobalPlace.create(placeFixtures);
+      await createDatasetMemberships(placeFixtures, importedDatasets);
 
       const queries = [
         ['Find restaurants in கோயம்புத்தூர்', 'Coimbatore', 'Coimbatore Fixture Cafe'],
@@ -863,7 +1118,7 @@ describe('global place search isolation and geographic constraints', () => {
           name: regionName,
           boundaryStatus: 'IMPORTED',
         });
-        expect(result.coverage.status).toBe('EXTRACT_IMPORTED');
+        expect(result.coverage.status).toBe('IMPORTED');
         expect(result.results.some((place) => place.name === placeName)).toBe(true);
       }
 
@@ -871,7 +1126,7 @@ describe('global place search isolation and geographic constraints', () => {
       expect(hindiCountrySearch.status).toBe('OK');
       expect(hindiCountrySearch.location.name).toBe('India');
       expect(hindiCountrySearch.coverage).toMatchObject({
-        status: 'EXTRACT_IMPORTED',
+        status: 'IMPORTED',
         extractId: fixtureDatasetIds.india,
       });
       expect(hindiCountrySearch.coverage.availableCategories).toContain('restaurants');
@@ -904,20 +1159,29 @@ describe('global place search isolation and geographic constraints', () => {
       expect(invalid.status).toBe(400);
       expect(invalid.body.error).toMatch(/query/i);
 
+      const boundary = {
+        type: 'Polygon',
+        coordinates: [[[0, 0], [1, 0], [1, 1], [0, 0]]],
+      };
       await GeographicRegion.create({
         regionId: 'fixture:endpoint',
         name: 'Endpoint Region',
         normalizedName: 'endpoint region',
+        coverageExtractIds: ['endpoint'],
         regionType: 'admin',
         source: 'OpenStreetMap',
-        geometry: {
-          type: 'Polygon',
-          coordinates: [[[0, 0], [1, 0], [1, 1], [0, 0]]],
-        },
+        geometry: boundary,
         representativePoint: { type: 'Point', coordinates: [0.5, 0.3] },
         boundaryStatus: 'IMPORTED',
       });
-      await GlobalPlace.create({
+      const importedDataset = await createImportedDataset({
+        extractId: 'endpoint',
+        scope: 'CUSTOM_BOUNDARY',
+        scopeRegionId: 'fixture:endpoint',
+        coverageGeometry: boundary,
+        availableCategories: ['museums'],
+      });
+      const place = await GlobalPlace.create({
         sourceObjectType: 'node',
         sourceObjectId: 'endpoint-place',
         categoryKey: 'museums',
@@ -928,6 +1192,7 @@ describe('global place search isolation and geographic constraints', () => {
         datasetExtractId: 'endpoint',
         datasetVersion: 'test',
       });
+      await createDatasetMemberships([place], new Map([['endpoint', importedDataset]]));
       const response = await request(app)
         .post('/search/search')
         .send({ query: 'Find museums in Endpoint Region' });
@@ -1092,6 +1357,7 @@ describe('global place search isolation and geographic constraints', () => {
           importedBoundaries: 1,
           geometryErrors: 1,
           categories: ['hospitals', 'tourist_attractions'],
+          categoryCounts: { hospitals: 2, tourist_attractions: 1 },
         });
         const area = await GlobalPlaceGeometry.findOne({
           sourceObjectType: 'way',
@@ -1141,6 +1407,66 @@ describe('global place search isolation and geographic constraints', () => {
           sourceUrl: 'https://download.geofabrik.de/fixture-overlap-latest.osm.pbf',
         });
 
+        const fileSha256 = createHash('sha256').update(await readFile(filePath)).digest('hex');
+        await GlobalDatasetCoverage.create({
+          extractId: 'custom-fixture-area',
+          name: 'Synthetic custom boundary fixture',
+          datasetType: 'CUSTOM',
+          sourceProvider: 'Synthetic test fixture',
+          scope: 'CUSTOM_BOUNDARY',
+          scopeRegionId: 'osm:relation:20',
+          sourceDatasetId: 'synthetic-source',
+          sourceDatasetVersion: 'fixture-v1',
+          sourceSnapshotDate: new Date('2026-01-01T00:00:00.000Z'),
+          datasetVersion: 'custom-fixture-v1',
+          fileSha256,
+          fileSizeBytes: size,
+          clippingMetadata: {
+            method: 'Osmium extract',
+            strategy: 'complete_ways',
+            boundarySource: 'Synthetic fixture boundary',
+            boundaryReference: 'fixture-only',
+          },
+          attribution: '© OpenStreetMap contributors',
+          license: 'ODbL-1.0',
+          coverageGeometry: {
+            type: 'Polygon',
+            coordinates: [[[0, 0], [1, 0], [1, 1], [0, 0]]],
+          },
+          datasetUrl: 'https://example.test/custom-fixture-area.osm.pbf',
+          indexSeenAt: new Date(),
+          availableInCurrentIndex: true,
+        });
+        const customResult = await importOsmPbfExtract({
+          filePath,
+          extractId: 'custom-fixture-area',
+          datasetVersion: 'custom-fixture-v1',
+          fileSizeBytes: size,
+          sourceUrl: 'https://example.test/custom-fixture-area.osm.pbf',
+          datasetType: 'CUSTOM',
+          sourceProvider: 'Synthetic test fixture',
+          sourceDatasetId: 'synthetic-source',
+          sourceDatasetVersion: 'fixture-v1',
+          sourceSnapshotDate: new Date('2026-01-01T00:00:00.000Z'),
+          scope: 'CUSTOM_BOUNDARY',
+          scopeRegionId: 'osm:relation:20',
+          expectedFileSha256: fileSha256,
+        });
+        expect(customResult.status).toBe('COMPLETED');
+        expect(await GlobalPlaceDatasetMembership.countDocuments({
+          extractId: 'custom-fixture-area',
+        })).toBe(3);
+        const customImport = await GlobalDatasetImport.findOne({
+          extractId: 'custom-fixture-area',
+          status: 'COMPLETED',
+        }).lean();
+        expect(customImport).toMatchObject({
+          datasetType: 'CUSTOM',
+          sourceProvider: 'Synthetic test fixture',
+          sourceDatasetId: 'synthetic-source',
+          scope: 'CUSTOM_BOUNDARY',
+        });
+
         const emptyFilePath = path.join(directory, 'empty.osm.pbf');
         await writeFile(emptyFilePath, Buffer.from(header));
         const emptyFile = await stat(emptyFilePath);
@@ -1157,6 +1483,9 @@ describe('global place search isolation and geographic constraints', () => {
         expect(await GlobalPlaceDatasetMembership.countDocuments({
           extractId: 'fixture-overlap',
         })).toBe(3);
+        expect(await GlobalPlaceDatasetMembership.countDocuments({
+          extractId: 'custom-fixture-area',
+        })).toBe(3);
         expect(await GlobalPlace.countDocuments({
           sourceObjectType: 'way',
           sourceObjectId: '10',
@@ -1164,7 +1493,7 @@ describe('global place search isolation and geographic constraints', () => {
         expect(await GlobalPlaceGeometry.countDocuments({
           sourceObjectType: 'way',
           sourceObjectId: '10',
-        })).toBe(1);
+        })).toBe(2);
         const region = await GeographicRegion.findOne({ normalizedName: 'fixture region' }).lean();
         expect(region).toMatchObject({
           countryCode: 'US',
@@ -1193,6 +1522,7 @@ describe('global place search isolation and geographic constraints', () => {
     const result = await searchGlobalPlaces('Find hospitals near me within 2 km', {
       coordinates: { longitude: -0.12, latitude: 51.5 },
       PlaceModel: { aggregate },
+      CoverageModel: { exists: async () => false },
     });
 
     expect(aggregate.mock.calls[0][0][0]).toMatchObject({
@@ -1230,7 +1560,7 @@ describe('global place search isolation and geographic constraints', () => {
         }]),
       },
       PlaceModel: { aggregate },
-      CoverageModel: { findOne: () => queryChain(null) },
+      CoverageModel: { find: () => queryChain([]) },
     });
     expect(recognized.status).toBe('BOUNDARY_NOT_IMPORTED');
     expect(aggregate).not.toHaveBeenCalled();

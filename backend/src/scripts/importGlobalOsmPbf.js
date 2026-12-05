@@ -52,9 +52,10 @@ try {
       sourceUrl.protocol !== 'https:' ||
       sourceUrl.username ||
       sourceUrl.password ||
+      !['GEOFABRIK', 'CUSTOM'].includes(datasetType) ||
       (datasetType === 'GEOFABRIK' && sourceUrl.hostname !== 'download.geofabrik.de')
     ) {
-      throw new Error('The saved extract URL is not an approved Geofabrik HTTPS URL.');
+      throw new Error('The saved extract URL or dataset type is not valid for an approved import.');
     }
     if (
       datasetType === 'CUSTOM' &&

@@ -123,6 +123,15 @@ The separate global catalog uses `geographic_regions`, `global_places`, `global_
 
    The importer streams the PBF in bounded blocks, records resumable import checkpoints, stages only categorized ways and relevant relation/node geometry, and never downloads datasets automatically. Use a separate worker/host with sufficient MongoDB Atlas storage for large extracts; do not run large imports inside Vercel functions. Geometry too large or incomplete to assemble is rejected rather than presented as a valid boundary.
 
+   Custom clipped extracts can be registered without downloading or importing them. Provide a JSON manifest with a unique, version-specific `datasetId`, `name`, `sourceProvider`, public HTTPS `sourceUrl`, `sourceDatasetId`, `sourceDatasetVersion`, ISO-8601 `sourceSnapshotDate`, `datasetVersion`, `scope` (`CITY`, `DISTRICT`, `STATE`, `COUNTRY`, `CONTINENT`, or `CUSTOM_BOUNDARY`), optional `scopeRegionId` and ISO country/subdivision codes, a GeoJSON Polygon/MultiPolygon `coverageGeometry`, and `clippingMetadata` (`method`, `strategy`, `boundarySource`, `boundaryReference`). Manifests must also declare OpenStreetMap attribution and `ODbL-1.0`; an optional SHA-256 is checked against the local PBF. Register the local file as metadata only:
+
+   ```bash
+   npm run register:global-osm -- <manifest.json> C:\data\custom-region.osm.pbf
+   npm run import:global-osm -- <custom-dataset-id> C:\data\custom-region.osm.pbf
+   ```
+
+   Both commands require `GLOBAL_POI_MONGODB_URI` to point exactly to the isolated `doera_poi_test` database. Registration validates the PBF, records its checksum and extent, and never overwrites an existing dataset ID. Use a new version-specific ID for a different clipped file. The importer rechecks the registered size and checksum before writing.
+
 3. Search imported data:
 
    ```http
@@ -132,8 +141,19 @@ The separate global catalog uses `geographic_regions`, `global_places`, `global_
    {"query":"Find hospitals in Japan"}
    ```
 
-   Explicit locations use imported administrative boundaries and take priority over coordinates in the request. Near-me searches require coordinates sent by a client only after browser geolocation permission; the default radius is 5 km. The endpoint returns recognized-but-not-imported coverage separately from place results, includes actual `[longitude, latitude]` coordinates and OpenStreetMap attribution, and marks imported records as not independently verified. “Popular” ranking is unavailable without a reliable popularity source.
+   Explicit locations use imported administrative boundaries and take priority over coordinates in the request. Near-me searches require coordinates sent by a client only after browser geolocation permission; the default radius is 5 km. Coverage is reported conservatively as `IMPORTED`, `PARTIALLY_IMPORTED`, or `NOT_IMPORTED`; an imported dataset is not evidence that every category or place is present. Search results are limited to POIs belonging to the successful import version associated with each record. Results include actual `[longitude, latitude]` coordinates and OpenStreetMap attribution, and imported records remain marked as not independently verified. “Popular” ranking is unavailable without a reliable popularity source.
 
-The frontend exposes `searchGlobalLocations` and a `GlobalLocationMap` adapter for this response. They are intentionally not wired into the existing chat/Local Service Research flow in this foundation phase.
+The frontend exposes `searchGlobalLocations` for imported records and `searchLiveGlobalLocations` for a user-triggered public OpenStreetMap query. The imported-data `/search` endpoint remains unchanged; live queries use a separate endpoint:
+
+   ```http
+   POST /api/global-location/live-search
+   Content-Type: application/json
+
+   {"query":"Find museums in Singapore"}
+   ```
+
+Live search resolves explicit locations with Nominatim (Photon is used only if Nominatim is unavailable), then uses one bounded Overpass query for the requested OSM tags. Near-me searches require coordinates sent only after browser geolocation permission. Provider requests are cached, rate-limited, timed out, and circuit-broken; results are capped and explicitly marked non-exhaustive. The chat has a narrow deterministic route for general POI requests and follow-up “more” queries. Repair/service-provider, booking, and attachment requests continue through the existing chat routing and Local Service Research pipeline.
+
+Live search is not an offline catalog and does not imply imported coverage. Place classification is based on actual OSM tags; provider results are not independently verified. Preserve `© OpenStreetMap contributors` attribution and ODbL 1.0 obligations.
 
 Geofabrik's index identifies available extracts, not complete place coverage. A region can be recognized before its boundary or places have been imported. OpenStreetMap data is licensed under ODbL; preserve attribution and source links and review ODbL obligations before redistributing derived databases.

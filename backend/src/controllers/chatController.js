@@ -20,6 +20,7 @@ import { createIsolatedMissionContext } from '../services/missionContextService.
 import fileStorageService from '../services/fileStorageService.js';
 import heavyTaskLimiter from '../utils/concurrencyLimiter.js';
 import { logger } from '../utils/logger.js';
+import { handleGlobalPoiChatSearch } from '../services/globalLocation/globalPoiChat.js';
 import {
   evaluateInputGuardrail,
   sanitizeLlmOutput,
@@ -348,6 +349,32 @@ export const streamMessage = async (req, res) => {
           resetAt: quota.resetAt,
           resetsIn: quota.resetsIn,
         },
+      });
+      res.end();
+      return;
+    }
+
+    const globalPoiTurn = await handleGlobalPoiChatSearch({
+      message,
+      effectiveMessage,
+      userId,
+      conversation,
+      attachments: effectiveAttachments,
+      userLocation,
+    });
+    if (globalPoiTurn) {
+      await usageService.completeQuota(requestId);
+      sendEvent('token', {
+        messageId: globalPoiTurn.aiMessage._id,
+        token: globalPoiTurn.aiMessage.content,
+        fullText: globalPoiTurn.aiMessage.content,
+      });
+      sendEvent('done', {
+        conversationId: conversation._id,
+        aiMessage: globalPoiTurn.aiMessage,
+        task: null,
+        locationData: globalPoiTurn.locationData,
+        usage: { used: quota.used, limit: quota.limit, remaining: quota.remaining },
       });
       res.end();
       return;
@@ -948,6 +975,7 @@ export const sendMessage = async (req, res, next) => {
       if (targetIdx === 0 && message?.trim()) {
         conversation.title = message.length > 40 ? `${message.substring(0, 37)}...` : message;
         conversation.historyContext = '';
+        conversation.globalPoiContext = null;
         conversation.lastDocumentAnalysis = null;
         conversation.lastVisionAnalysis = null;
         conversation.lastPlan = null;
@@ -1054,6 +1082,39 @@ export const sendMessage = async (req, res, next) => {
         chartConfig: null,
         guardrailTriggered: true,
         guardrailCategory: chatGuardrail.category,
+        usage: {
+          plan: quota.plan,
+          dailyLimit: quota.dailyLimit,
+          used: quota.used,
+          limit: quota.dailyLimit,
+          remaining: quota.remaining,
+          resetAt: quota.resetAt,
+          resetsIn: quota.resetsIn,
+        },
+      });
+    }
+
+    const globalPoiTurn = await handleGlobalPoiChatSearch({
+      message,
+      effectiveMessage,
+      userId,
+      conversation,
+      attachments: effectiveAttachments,
+      userLocation,
+    });
+    if (globalPoiTurn) {
+      await usageService.completeQuota(requestId);
+      return res.status(200).json({
+        conversation,
+        userMessage,
+        aiMessage: {
+          ...globalPoiTurn.aiMessage.toObject(),
+          task: null,
+          locationData: globalPoiTurn.locationData,
+        },
+        task: null,
+        locationData: globalPoiTurn.locationData,
+        chartConfig: null,
         usage: {
           plan: quota.plan,
           dailyLimit: quota.dailyLimit,
