@@ -627,6 +627,7 @@ class LocalServiceResearcher {
     if (reqMatch && reqMatch[1] && !/^(?:me|near me|you|all)$/i.test(reqMatch[1].trim())) {
       serviceRequirement = reqMatch[1].trim();
     }
+    if (targetCount === null) targetCount = 5;
 
     // Determine category and search keywords dynamically (never hardcode Cinema Theatres as fallback)
     const categoryKey = extractedCat?.key || 'local_services';
@@ -1458,6 +1459,10 @@ class LocalServiceResearcher {
           website: null,
           rating: p.rating || null,
           reviewsCount: p.user_ratings_total || null,
+          isBrandMatch: isExactBusinessNameMatch(
+            p.name,
+            params.exactBusinessName || params.brandQuery
+          ),
           directionsUrl: `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`,
           source: 'Google Places API',
           sourceUrl: `https://www.google.com/maps/place/?q=place_id:${p.place_id}`,
