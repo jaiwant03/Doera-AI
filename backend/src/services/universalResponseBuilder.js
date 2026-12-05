@@ -439,6 +439,12 @@ export function buildLocalServiceResearchResponse(task, userRequest) {
   md += `**Search radius:** ${searchRadius}\n\n`;
   md += `**Results:** ${providers.length} ${categoryTitle.toLowerCase()} found\n\n`;
 
+  if (params.brandNotFoundNotice) {
+    md += `**Exact match status:** ${params.brandNotFoundNotice}\n\n`;
+  } else if (params.exactBusinessName || params.brandQuery) {
+    md += `**Exact match status:** Confirmed exact business match found.\n\n`;
+  }
+
   if (searchState === 'PARTIAL_RESULTS' || providers.length < requestedCount) {
     md += `*Note: Only ${providers.length} ${categoryTitle.toLowerCase()} were found within the ${searchRadius} search radius.*\n\n`;
   }

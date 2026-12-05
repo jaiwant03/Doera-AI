@@ -313,6 +313,23 @@ class LocalServiceResearcher {
     this.conversationResultsCache = new Map();
   }
 
+  buildSearchCacheKey(params, userRequest = '') {
+    const origin = params?.center
+      ? `${Number(params.center.lat).toFixed(5)},${Number(params.center.lng).toFixed(5)}`
+      : 'NO_COORDINATES';
+    return [
+      'local-search',
+      String(params?.categoryKey || 'local_services'),
+      String(params?.exactBusinessName || params?.brandQuery || 'ANY'),
+      String(params?.targetLocation || 'NO_LOCATION'),
+      origin,
+      String(params?.radiusKm ?? 'NO_RADIUS'),
+      String(params?.targetCount ?? 'NO_COUNT'),
+      String(params?.locationSource || 'unknown'),
+      String(userRequest.toLowerCase().trim()),
+    ].join('|');
+  }
+
   /**
    * Main entry point: Performs comprehensive local service research
    * STRICT ANTI-TRANSACTION POLICY:
