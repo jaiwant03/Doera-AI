@@ -126,7 +126,7 @@ describe('Local Service Research — Category Switching, Context & Relevance Reg
     expect(res1.params.categoryTitle).toBe('Laptop Repair Centres');
     expect(res1.providers.some((p) => /Laptop/i.test(p.businessName))).toBe(true);
 
-    const followUpCheck = conversationContextEngine.detectFollowUpIntent('Now tell me the 5 parks near me.', {
+    const followUpCheck = conversationContextEngine.analyzeFollowUpIntent('Now tell me the 5 parks near me.', {
       lastResearchResults: res1,
     });
     expect(followUpCheck.isFollowUp).toBe(false);
@@ -164,7 +164,7 @@ describe('Local Service Research — Category Switching, Context & Relevance Reg
     });
     expect(res1.params.categoryTitle).toBe('Hospitals');
 
-    const followUpCheck = conversationContextEngine.detectFollowUpIntent('Now find five restaurants near me.', {
+    const followUpCheck = conversationContextEngine.analyzeFollowUpIntent('Now find five restaurants near me.', {
       lastResearchResults: res1,
     });
     expect(followUpCheck.isFollowUp).toBe(false);
@@ -191,7 +191,7 @@ describe('Local Service Research — Category Switching, Context & Relevance Reg
     });
     expect(res1.providers).toHaveLength(5);
 
-    const followUpCheck = conversationContextEngine.detectFollowUpIntent('Show me the closest three.', {
+    const followUpCheck = conversationContextEngine.analyzeFollowUpIntent('Show me the closest three.', {
       lastResearchResults: { ...res1, categoryKey: 'parks', categoryTitle: 'Parks', serviceCategory: 'Parks' },
     });
     expect(followUpCheck.isFollowUp).toBe(true);
@@ -221,7 +221,7 @@ describe('Local Service Research — Category Switching, Context & Relevance Reg
       conversationId: convId,
     });
 
-    const followUpCheck = conversationContextEngine.detectFollowUpIntent('Show only those within 5 km.', {
+    const followUpCheck = conversationContextEngine.analyzeFollowUpIntent('Show only those within 5 km.', {
       lastResearchResults: { ...res1, categoryKey: 'laptop_repair', categoryTitle: 'Laptop Repair Centres', serviceCategory: 'Laptop Repair Centres' },
     });
     expect(followUpCheck.isFollowUp).toBe(true);

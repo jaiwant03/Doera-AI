@@ -912,7 +912,7 @@ class ConversationContextEngine {
       lastResearchResults?.categoryKey ||
       extractLocalCategory(lastResearchResults?.serviceCategory || lastResearchResults?.categoryTitle || '')?.key ||
       null;
-    const currentCategory = extractLocalCategory(userMessage);
+    const currentCategory = extractLocalCategory(text);
     const isNewCategorySearch = Boolean(currentCategory && (!prevCategoryKey || currentCategory.key !== prevCategoryKey));
 
     // Check if user explicitly requests a new search (e.g. "Now tell me the 5 parks near me", "Find shopping malls in Chennai")
