@@ -228,6 +228,9 @@ async function recordBlock(job, phase, blockIndex, counters = {}) {
   );
   if (!updated.matchedCount) throw new Error('Global POI import lock was lost.');
   await refreshImportLock(job);
+  if (job.onProgress && (blockIndex + 1) % 100 === 0) {
+    await job.onProgress({ phase, block: blockIndex + 1, ...counters });
+  }
 }
 
 async function refreshImportLock(job) {
@@ -510,6 +513,9 @@ async function buildWayGeometries(job, extractId, datasetVersion) {
       summary.updatedPlaces += result.modified;
     }
     if (processed % 100 === 0) await refreshImportLock(job);
+    if (processed % 100 === 0 && job.onProgress) {
+      await job.onProgress({ phase: 'GEOMETRY_BUILD', processedWays: processed });
+    }
   }
   const result = await writeInBatches(GlobalPlace, placeOperations);
   await writeInBatches(GlobalPlaceDatasetMembership, membershipOperations);
@@ -759,7 +765,10 @@ async function importRelations(job, extractId, datasetVersion) {
       summary.updatedPlaces += result.modifiedCount || 0;
     }
     processed += 1;
-    if (processed % 100 === 0) await refreshImportLock(job);
+    if (processed % 100 === 0) {
+      await refreshImportLock(job);
+      if (job.onProgress) await job.onProgress({ phase: 'RELATION_BUILD', processedRelations: processed });
+    }
   }
   return summary;
 }
@@ -781,6 +790,7 @@ async function associatePlacesWithBoundaries(extractId, importId, job) {
       geometry: { $geoIntersects: { $geometry: place.location } },
     })
       .select('regionId name regionType countryCode subdivisionCode adminLevel')
+      .sort({ adminLevel: 1 })
       .limit(32)
       .lean();
     if (!regions.length) continue;
@@ -812,6 +822,9 @@ async function associatePlacesWithBoundaries(extractId, importId, job) {
     if (operations.length >= WRITE_BATCH_SIZE) {
       await writeInBatches(GlobalPlace, operations.splice(0));
       await refreshImportLock(job);
+      if (job.onProgress) {
+        await job.onProgress({ phase: 'ADMIN_ASSOCIATION', processedPlaces: WRITE_BATCH_SIZE });
+      }
     }
   }
   if (operations.length) await writeInBatches(GlobalPlace, operations);
@@ -908,6 +921,7 @@ export async function importOsmPbfExtract({
   }
   const validation = await validateOsmPbfExtract(filePath, { onProgress });
   const fileSha256 = await getFileSha256(filePath);
+  await Promise.all(IMPORT_MODELS.map((Model) => Model.createIndexes()));
   const jobKey = `${extractId}:${datasetVersion}:${fileSha256}`;
   const job = await GlobalDatasetImport.findOneAndUpdate(
     { jobKey },
@@ -956,9 +970,9 @@ export async function importOsmPbfExtract({
     throw new Error(`Extract "${extractId}" is missing from the current index or is already being imported.`);
   }
   job.lockToken = lockToken;
+  job.onProgress = onProgress;
 
   try {
-    await Promise.all(IMPORT_MODELS.map((Model) => Model.createIndexes()));
     await GlobalDatasetImport.updateOne(
       { _id: job._id },
       {

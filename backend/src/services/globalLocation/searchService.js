@@ -1,6 +1,9 @@
+import { createHash } from 'node:crypto';
 import GeographicRegion from '../../models/GeographicRegion.js';
 import GlobalDatasetCoverage from '../../models/GlobalDatasetCoverage.js';
+import GlobalDatasetImport from '../../models/GlobalDatasetImport.js';
 import GlobalPlace from '../../models/GlobalPlace.js';
+import cacheService from '../cacheService.js';
 import { normalizeLocationName } from './normalization.js';
 import { parseGlobalLocationRequest } from './requestParser.js';
 
@@ -133,7 +136,7 @@ async function getCoverage(region, CoverageModel) {
     .lean();
 }
 
-export async function searchGlobalPlaces(query, {
+async function searchGlobalPlacesUncached(query, {
   coordinates,
   page = 1,
   pageSize,
@@ -320,6 +323,45 @@ export async function searchGlobalPlaces(query, {
     hasMore,
     results,
   };
+}
+
+export async function searchGlobalPlaces(query, options = {}) {
+  const {
+    RegionModel = GeographicRegion,
+    PlaceModel = GlobalPlace,
+    CoverageModel = GlobalDatasetCoverage,
+    page = 1,
+    pageSize,
+  } = options;
+  const parsed = parseGlobalLocationRequest(query);
+  if (
+    parsed.needsClarification ||
+    parsed.location.mode !== 'EXPLICIT' ||
+    parsed.category.rankingRequired ||
+    RegionModel !== GeographicRegion ||
+    PlaceModel !== GlobalPlace ||
+    CoverageModel !== GlobalDatasetCoverage
+  ) {
+    return searchGlobalPlacesUncached(query, options);
+  }
+
+  const latestImport = await GlobalDatasetImport.findOne({ status: 'COMPLETED' })
+    .sort({ completedAt: -1, _id: -1 })
+    .select('jobKey')
+    .lean();
+  const catalogVersion = latestImport?.jobKey || 'no-completed-import';
+  const cacheInput = [
+    catalogVersion,
+    normalizeLocationName(query),
+    page,
+    pageSize ?? 'default',
+  ].join(':');
+  const digest = createHash('sha256').update(cacheInput).digest('hex');
+  return cacheService.getOrSet(
+    `global-location:${digest}`,
+    () => searchGlobalPlacesUncached(query, options),
+    300
+  );
 }
 
 export default { searchGlobalPlaces };
