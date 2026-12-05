@@ -335,6 +335,7 @@ class LocalServiceResearcher {
   }
 
   async getMongoSearchCache(cacheKey) {
+    if (LocationSearchCache.db?.readyState !== 1) return null;
     try {
       const record = await LocationSearchCache.findOne({
         key: cacheKey,
@@ -347,6 +348,7 @@ class LocalServiceResearcher {
   }
 
   async setMongoSearchCache(cacheKey, payload, ttlSeconds = 21600) {
+    if (LocationSearchCache.db?.readyState !== 1) return;
     try {
       await LocationSearchCache.findOneAndUpdate(
         { key: cacheKey },
