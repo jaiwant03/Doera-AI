@@ -4,7 +4,7 @@ const CATEGORY_DEFINITIONS = [
     label: 'Tourist attractions',
     aliases: [
       'tourist attractions', 'tourist attraction', 'tourist places', 'tourist spots',
-      'attractions', 'places to visit', 'landmarks', 'things to do',
+      'attractions', 'places to visit', 'landmarks', 'things to do', 'sightseeing',
     ],
     tags: [
       ['tourism', 'attraction'],
@@ -27,6 +27,58 @@ const CATEGORY_DEFINITIONS = [
       ['leisure', 'theme_park'],
       ['leisure', 'water_park'],
     ],
+  },
+  {
+    key: 'historical_monuments',
+    label: 'Historical monuments',
+    aliases: ['historical monuments', 'historical monument', 'monuments', 'monument', 'historic sites', 'historic site'],
+    tags: [['historic', 'monument'], ['historic', 'memorial'], ['historic', 'castle'], ['historic', 'fort'], ['historic', 'archaeological_site']],
+  },
+  {
+    key: 'national_parks',
+    label: 'National parks',
+    aliases: ['national parks', 'national park'],
+    tags: [['boundary', 'national_park'], ['leisure', 'nature_reserve']],
+  },
+  {
+    key: 'beaches',
+    label: 'Beaches',
+    aliases: ['beaches', 'beach'],
+    tags: [['natural', 'beach']],
+  },
+  {
+    key: 'waterfalls',
+    label: 'Waterfalls',
+    aliases: ['waterfalls', 'waterfall'],
+    tags: [['waterway', 'waterfall'], ['natural', 'waterfall']],
+  },
+  {
+    key: 'playgrounds',
+    label: 'Playgrounds',
+    aliases: ['playgrounds', 'playground'],
+    tags: [['leisure', 'playground']],
+  },
+  {
+    key: 'libraries',
+    label: 'Libraries',
+    aliases: ['libraries', 'library'],
+    tags: [['amenity', 'library']],
+  },
+  {
+    key: 'airports',
+    label: 'Airports',
+    aliases: ['airports', 'airport', 'aerodromes', 'aerodrome'],
+    tags: [['aeroway', 'aerodrome']],
+  },
+  {
+    key: 'public_transport',
+    label: 'Public transport stations',
+    aliases: [
+      'public transport stations', 'public transport', 'transport stations',
+      'railway stations', 'railway station', 'train stations', 'train station',
+      'metro stations', 'metro station', 'bus stations', 'bus station',
+    ],
+    tags: [['railway', 'station'], ['amenity', 'bus_station'], ['public_transport', 'station']],
   },
   {
     key: 'museums',
@@ -68,13 +120,13 @@ const CATEGORY_DEFINITIONS = [
   {
     key: 'hospitals',
     label: 'Hospitals and healthcare',
-    aliases: ['hospitals', 'hospital'],
+    aliases: ['government hospitals', 'government hospital', 'hospitals', 'hospital'],
     tags: [['amenity', 'hospital'], ['healthcare', 'hospital']],
   },
   {
     key: 'clinics',
     label: 'Clinics and doctors',
-    aliases: ['clinics', 'clinic', 'doctors', 'medical centres', 'medical centers', 'healthcare'],
+    aliases: ['medical facilities', 'medical facility', 'clinics', 'clinic', 'doctors', 'medical centres', 'medical centers', 'healthcare'],
     tags: [
       ['amenity', 'clinic'], ['amenity', 'doctors'], ['healthcare', 'clinic'],
       ['healthcare', 'doctor'], ['healthcare', 'health_centre'], ['healthcare', 'health_post'],
@@ -117,10 +169,16 @@ const CATEGORY_DEFINITIONS = [
     tags: [['shop', 'beauty'], ['shop', 'hairdresser'], ['shop', 'barber'], ['amenity', 'barber']],
   },
   {
+    key: 'shopping_malls',
+    label: 'Shopping centres and malls',
+    aliases: ['shopping centres', 'shopping centers', 'shopping centre', 'shopping center', 'shopping malls', 'shopping mall', 'malls', 'mall'],
+    tags: [['shop', 'mall'], ['shop', 'department_store']],
+  },
+  {
     key: 'shops',
-    label: 'Shops and shopping centres',
+    label: 'Shops and stores',
     aliases: [
-      'shopping centres', 'shopping centers', 'shopping malls', 'malls', 'shops', 'stores',
+      'shops', 'stores',
       'supermarkets', 'supermarket',
     ],
     tags: [['shop', '*']],
@@ -138,9 +196,15 @@ const CATEGORY_DEFINITIONS = [
     tags: [['craft', 'mobile_phone_repair'], ['service:mobile_phone', 'repair']],
   },
   {
+    key: 'universities',
+    label: 'Universities',
+    aliases: ['universities', 'university', 'colleges', 'college'],
+    tags: [['amenity', 'university'], ['amenity', 'college']],
+  },
+  {
     key: 'education',
     label: 'Educational institutions',
-    aliases: ['educational institutions', 'schools', 'school', 'universities', 'university', 'colleges', 'college'],
+    aliases: ['educational institutions', 'schools', 'school'],
     tags: [['amenity', 'school'], ['amenity', 'university'], ['amenity', 'college'], ['amenity', 'kindergarten']],
   },
   {
@@ -170,9 +234,18 @@ const CLASSIFICATION_PRIORITY = [
   'restaurants',
   'hotels',
   'salons',
+  'universities',
   'education',
+  'libraries',
   'public_facilities',
+  'airports',
+  'public_transport',
   'tourist_attractions',
+  'historical_monuments',
+  'beaches',
+  'waterfalls',
+  'national_parks',
+  'playgrounds',
   'museums',
   'parks',
   'pharmacies',
@@ -180,6 +253,7 @@ const CLASSIFICATION_PRIORITY = [
   'atms',
   'fuel_stations',
   'gyms',
+  'shopping_malls',
   'shops',
 ];
 const CATEGORY_BY_KEY = new Map(CATEGORY_DEFINITIONS.map((category) => [category.key, category]));

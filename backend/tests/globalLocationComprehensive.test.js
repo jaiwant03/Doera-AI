@@ -1,0 +1,260 @@
+import { describe, test, expect, jest } from '@jest/globals';
+import { createLiveGlobalLocationService } from '../src/services/globalLocation/liveSearchService.js';
+import { parseGlobalLocationRequest } from '../src/services/globalLocation/requestParser.js';
+import { formatGlobalPoiResponse } from '../src/services/globalLocation/globalPoiChat.js';
+
+function makeMemoryCache() {
+  const store = new Map();
+  return {
+    async get(key) {
+      return store.has(key) ? store.get(key) : null;
+    },
+    async set(key, value) {
+      store.set(key, value);
+    },
+    async getOrSet(key, factory) {
+      if (store.has(key)) return store.get(key);
+      const val = await factory();
+      store.set(key, val);
+      return val;
+    },
+  };
+}
+
+function makeFakeFetch({ overpassElements = null, overpassStatus = 200, overpassError = null, nominatimOverrides = {} } = {}) {
+  return jest.fn(async (url) => {
+    const u = String(url);
+    if (u.includes('nominatim.openstreetmap.org')) {
+      const q = new URL(u).searchParams.get('q') || '';
+      if (nominatimOverrides[q]) {
+        return { ok: true, status: 200, json: async () => nominatimOverrides[q] };
+      }
+      if (/springfield/i.test(q)) {
+        return {
+          ok: true,
+          status: 200,
+          json: async () => [
+            { name: 'Springfield', display_name: 'Springfield, Illinois, United States', lat: '39.78', lon: '-89.65', address: { state: 'Illinois', country: 'United States', country_code: 'us' }, addresstype: 'city' },
+            { name: 'Springfield', display_name: 'Springfield, Massachusetts, United States', lat: '42.10', lon: '-72.58', address: { state: 'Massachusetts', country: 'United States', country_code: 'us' }, addresstype: 'city' },
+          ],
+        };
+      }
+      if (/remote_desert_village/i.test(q)) {
+        return {
+          ok: true,
+          status: 200,
+          json: async () => [
+            { name: 'Remote Desert Village', display_name: 'Remote Desert Village, Region', lat: '24.5', lon: '15.2', address: { country: 'Libya', country_code: 'ly' }, addresstype: 'village' },
+          ],
+        };
+      }
+      return {
+        ok: true,
+        status: 200,
+        json: async () => [
+          {
+            name: q,
+            display_name: `${q}, Test Country`,
+            lat: '11.0168',
+            lon: '76.9558',
+            osm_type: 'relation',
+            osm_id: '12345',
+            class: 'boundary',
+            type: 'administrative',
+            geojson: {
+              type: 'Polygon',
+              coordinates: [[[76.85, 10.9], [77.05, 10.9], [77.05, 11.1], [76.85, 11.1], [76.85, 10.9]]],
+            },
+            address: { country: 'Test Country', country_code: 'in' },
+            addresstype: 'city',
+          },
+        ],
+      };
+    }
+
+    if (u.includes('overpass-api.de')) {
+      if (overpassError === 'TIMEOUT') {
+        const err = new Error('The operation was aborted.');
+        err.name = 'AbortError';
+        throw err;
+      }
+      if (overpassStatus !== 200) {
+        return { ok: false, status: overpassStatus, json: async () => ({}) };
+      }
+      if (typeof overpassElements === 'function') {
+        return { ok: true, status: 200, json: async () => ({ elements: overpassElements(u) }) };
+      }
+      return {
+        ok: true,
+        status: 200,
+        json: async () => ({
+          elements: overpassElements || [
+            { type: 'node', id: 1, lat: 11.017, lon: 76.956, tags: { name: 'VOC Park', leisure: 'park', wheelchair: 'yes' } },
+            { type: 'node', id: 2, lat: 11.018, lon: 76.957, tags: { name: 'Ganga Hospital', amenity: 'hospital', 'operator:type': 'government' } },
+            { type: 'node', id: 3, lat: 11.019, lon: 76.958, tags: { name: 'Annapoorna', amenity: 'restaurant' } },
+            { type: 'node', id: 4, lat: 11.020, lon: 76.959, tags: { name: 'Gedee Car Museum', tourism: 'museum' } },
+            { type: 'node', id: 5, lat: 11.021, lon: 76.960, tags: { name: 'Marudhamalai Temple', tourism: 'attraction' } },
+            { type: 'node', id: 6, lat: 11.022, lon: 76.961, tags: { name: 'Brookefields Mall', shop: 'mall' } },
+            { type: 'node', id: 7, lat: 11.023, lon: 76.962, tags: { name: 'Kovai Medical Clinic', amenity: 'clinic' } },
+            { type: 'node', id: 8, lat: 11.024, lon: 76.963, tags: { name: 'Marina Beach', natural: 'beach' } },
+            { type: 'node', id: 9, lat: 11.025, lon: 76.964, tags: { name: 'Jim Corbett National Park', boundary: 'national_park' } },
+            { type: 'node', id: 10, lat: 11.026, lon: 76.965, tags: { name: 'Athirappilly Falls', waterway: 'waterfall' } },
+            { type: 'node', id: 11, lat: 11.027, lon: 76.966, tags: { name: 'Oxford University', amenity: 'university' } },
+            { type: 'node', id: 12, lat: 11.028, lon: 76.967, tags: { name: 'NY Public Library', amenity: 'library' } },
+            { type: 'node', id: 13, lat: 11.029, lon: 76.968, tags: { name: 'IGI Airport', aeroway: 'aerodrome' } },
+            { type: 'node', id: 14, lat: 11.030, lon: 76.969, tags: { name: 'Tokyo Station', railway: 'station' } },
+            { type: 'node', id: 15, lat: 11.031, lon: 76.970, tags: { name: 'Children Playground', leisure: 'playground' } },
+            { type: 'node', id: 16, lat: 11.032, lon: 76.971, tags: { name: 'Eiffel Monument', historic: 'monument' } },
+          ],
+        }),
+      };
+    }
+    return { ok: true, status: 200, json: async () => ({ features: [] }) };
+  });
+}
+
+describe('Phase 12 — Global Location Intelligence 25-Scenario Verification Suite', () => {
+  test('Scenarios 1-4: Nearby searches (parks, hospitals, restaurants, tourist attractions)', async () => {
+    const svc = createLiveGlobalLocationService({ fetchImpl: makeFakeFetch(), cache: makeMemoryCache() });
+    const coords = { latitude: 11.0168, longitude: 76.9558 };
+
+    for (const [q, expectedKey] of [
+      ['Find 5 parks near me.', 'parks'],
+      ['Find 5 hospitals near me.', 'hospitals'],
+      ['Find 5 restaurants near me.', 'restaurants'],
+      ['Find 5 tourist attractions near me.', 'tourist_attractions'],
+    ]) {
+      const res = await svc.searchLiveGlobalPlaces(q, { coordinates: coords });
+      expect(res.status).toBe('OK');
+      expect(res.parsed.category.key).toBe(expectedKey);
+      expect(res.results.length).toBeGreaterThanOrEqual(1);
+    }
+  });
+
+  test('Scenarios 5-12: Named cities, states, and countries (Coimbatore, Chennai, Bengaluru, London, Tamil Nadu, India, Singapore, Australia)', async () => {
+    const svc = createLiveGlobalLocationService({ fetchImpl: makeFakeFetch(), cache: makeMemoryCache() });
+
+    for (const [q, expectedKey] of [
+      ['Find 5 parks in Coimbatore.', 'parks'],
+      ['Find 5 tourist attractions in Chennai.', 'tourist_attractions'],
+      ['Find 5 restaurants in Bengaluru.', 'restaurants'],
+      ['Find 5 hospitals in London.', 'hospitals'],
+      ['Find tourist attractions in Tamil Nadu.', 'tourist_attractions'],
+      ['Find national parks in India.', 'national_parks'],
+      ['Find museums in Singapore.', 'museums'],
+      ['Find beaches in Australia.', 'beaches'],
+    ]) {
+      const res = await svc.searchLiveGlobalPlaces(q);
+      expect(res.status).toBe('OK');
+      expect(res.parsed.category.key).toBe(expectedKey);
+      expect(res.results.length).toBeGreaterThanOrEqual(1);
+    }
+  });
+
+  test('Scenarios 13-14: Continent searches (Europe, North America) use bounded sample hubs & disclose partial coverage', async () => {
+    const svc = createLiveGlobalLocationService({ fetchImpl: makeFakeFetch(), cache: makeMemoryCache() });
+
+    const rEurope = await svc.searchLiveGlobalPlaces('Find famous tourist attractions in Europe.');
+    expect(rEurope.status).toBe('OK');
+    expect(rEurope.coverage.message).toContain('partial coverage');
+    expect(rEurope.coverage.message).toContain('OpenStreetMap does not provide verified popularity ratings');
+
+    const rNA = await svc.searchLiveGlobalPlaces('Find national parks in North America.');
+    expect(rNA.status).toBe('OK');
+    expect(rNA.coverage.message).toContain('partial coverage');
+  });
+
+  test('Scenarios 15-18: Natural-language variations (good parks, medical facilities, sightseeing in Goa, shopping centres within 5 km, wheelchair)', async () => {
+    const svc = createLiveGlobalLocationService({ fetchImpl: makeFakeFetch(), cache: makeMemoryCache() });
+    const coords = { latitude: 11.0168, longitude: 76.9558 };
+
+    const r15 = await svc.searchLiveGlobalPlaces('Show me some good parks around my current location.', { coordinates: coords });
+    expect(r15.status).toBe('OK');
+    expect(r15.parsed.category.key).toBe('parks');
+
+    const r16 = await svc.searchLiveGlobalPlaces('I need nearby medical facilities.', { coordinates: coords });
+    expect(r16.status).toBe('OK');
+    expect(r16.parsed.category.key).toBe('clinics');
+
+    const r17 = await svc.searchLiveGlobalPlaces('Where can I visit for sightseeing in Goa?');
+    expect(r17.status).toBe('OK');
+    expect(r17.parsed.category.key).toBe('tourist_attractions');
+
+    const r18 = await svc.searchLiveGlobalPlaces('List shopping centres within 5 km.', { coordinates: coords });
+    expect(r18.status).toBe('OK');
+    expect(r18.parsed.category.key).toBe('shopping_malls');
+    expect(r18.searchArea.radiusMeters).toBe(5000);
+
+    const parsedWheelchair = parseGlobalLocationRequest('Show wheelchair-accessible parks near me.');
+    expect(parsedWheelchair.filters.wheelchairAccessible).toBe(true);
+  });
+
+  test('Scenarios 19-25: Unknown category, ambiguous place, invalid coordinates, poor OSM coverage, Overpass timeout, HTTP 429, empty response', async () => {
+    const fastPolicies = {
+      nominatim: { minIntervalMs: 0, timeoutMs: 500 },
+      photon: { minIntervalMs: 0, timeoutMs: 500 },
+      overpass: { minIntervalMs: 0, timeoutMs: 500, maxAttempts: 2, retryBaseDelayMs: 10 },
+    };
+
+    // 19. Unknown category
+    const svcOk = createLiveGlobalLocationService({ fetchImpl: makeFakeFetch(), cache: makeMemoryCache(), providerPolicies: fastPolicies });
+    const r19 = await svcOk.searchLiveGlobalPlaces('Find quantum teleporters near me.', { coordinates: { latitude: 11.0168, longitude: 76.9558 } });
+    expect(r19.status).toBe('NEEDS_CLARIFICATION');
+
+    // 20. Ambiguous place name
+    const r20 = await svcOk.searchLiveGlobalPlaces('Find museums in Springfield.');
+    expect(r20.status).toBe('NEEDS_CLARIFICATION');
+    expect(r20.suggestions.length).toBeGreaterThanOrEqual(2);
+
+    // 21. Invalid coordinates
+    const r21 = await svcOk.searchLiveGlobalPlaces('Find parks near 999, 999.');
+    expect(r21.status).toBe('INVALID_COORDINATES');
+    expect(formatGlobalPoiResponse(r21)).toContain('Invalid coordinates');
+
+    // 22 & 25. Empty provider response / poor OSM coverage
+    const svcEmpty = createLiveGlobalLocationService({
+      fetchImpl: makeFakeFetch({ overpassElements: [] }),
+      cache: makeMemoryCache(),
+      providerPolicies: fastPolicies,
+    });
+    const r22 = await svcEmpty.searchLiveGlobalPlaces('Find parks in remote_desert_village.');
+    expect(r22.status).toBe('OK');
+    expect(r22.results).toHaveLength(0);
+    expect(r22.resultClassification).toBe('EMPTY_RESULTS');
+
+    // 23. Simulated Overpass timeout
+    const svcTimeout = createLiveGlobalLocationService({
+      fetchImpl: makeFakeFetch({ overpassError: 'TIMEOUT' }),
+      cache: makeMemoryCache(),
+      providerPolicies: fastPolicies,
+    });
+    await expect(svcTimeout.searchLiveGlobalPlaces('Find 5 parks near me.', { coordinates: { latitude: 11.0168, longitude: 76.9558 } }))
+      .rejects.toMatchObject({ kind: 'TIMEOUT' });
+
+    // 24. Simulated HTTP 429
+    const svc429 = createLiveGlobalLocationService({
+      fetchImpl: makeFakeFetch({ overpassStatus: 429 }),
+      cache: makeMemoryCache(),
+      providerPolicies: fastPolicies,
+    });
+    await expect(svc429.searchLiveGlobalPlaces('Find 5 parks near me.', { coordinates: { latitude: 11.0168, longitude: 76.9558 } }))
+      .rejects.toMatchObject({ kind: 'RATE_LIMITED' });
+  });
+
+  test('New categories (waterfalls, libraries, airports, public transport, playgrounds, monuments) parse and filter cleanly', async () => {
+    const svc = createLiveGlobalLocationService({ fetchImpl: makeFakeFetch(), cache: makeMemoryCache() });
+    for (const [q, key] of [
+      ['Find waterfalls in Kerala.', 'waterfalls'],
+      ['Find libraries in New York.', 'libraries'],
+      ['Find airports in India.', 'airports'],
+      ['Find public transport stations in Tokyo.', 'public_transport'],
+      ['Find playgrounds near me.', 'playgrounds'],
+      ['Find historical monuments in Europe.', 'historical_monuments'],
+    ]) {
+      const res = await svc.searchLiveGlobalPlaces(q, { coordinates: { latitude: 11.0168, longitude: 76.9558 } });
+      expect(res.status).toBe('OK');
+      expect(res.parsed.category.key).toBe(key);
+      expect(res.results.length).toBeGreaterThanOrEqual(1);
+    }
+  });
+});

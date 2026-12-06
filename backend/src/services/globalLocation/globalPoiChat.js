@@ -32,7 +32,7 @@ export function classifyGlobalPoiIntent(message, {
   const parsed = parseGlobalLocationRequest(message);
   if (NON_GLOBAL_SERVICE_CATEGORIES.has(parsed.category?.key)) return null;
   const explicitSearch = parsed.category &&
-    ['EXPLICIT', 'NEAR_ME'].includes(parsed.location.mode);
+    ['EXPLICIT', 'NEAR_ME', 'COORDINATES', 'INVALID_COORDINATES'].includes(parsed.location.mode);
   if (explicitSearch) {
     return {
       query: message,
@@ -85,6 +85,9 @@ export function formatGlobalPoiResponse(result) {
       suggestions,
       'Please specify a city, state, or country so I can search the intended area.',
     ].filter(Boolean).join('\n\n');
+  }
+  if (result.status === 'INVALID_COORDINATES') {
+    return `## Invalid coordinates\n${escapeMarkdownText(result.message || 'Please provide valid latitude (-90 to 90) and longitude (-180 to 180).')}`;
   }
   if (result.status === 'LOCATION_REQUIRED') {
     return '## Location needed\nAllow location access or name a city, town, or other search area.';

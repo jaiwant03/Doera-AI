@@ -1,6 +1,7 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { acquireDistributedLock, getRedisClient, isRedisAvailable, releaseDistributedLock } from '../../config/redis.js';
 import { cacheService } from '../cacheService.js';
+import { categoryMatchesTags } from './categories.js';
 import {
   isPointWithinAreaGeometry,
   isValidAreaGeometry,
@@ -12,7 +13,7 @@ import { parseGlobalLocationRequest } from './requestParser.js';
 const NOMINATIM_URL = 'https://nominatim.openstreetmap.org/search';
 const PHOTON_URL = 'https://photon.komoot.io/api/';
 const OVERPASS_URL = 'https://overpass-api.de/api/interpreter';
-const USER_AGENT = 'DoeraAI-GlobalPOI/1.0 (+https://doera-ai.vercel.app)';
+const USER_AGENT = 'DOERA-AI-GlobalPOI/1.0 (contact@doera.ai)';
 const DEFAULT_RADIUS_METRES = 5000;
 const MAX_RADIUS_METRES = 100000;
 const MAX_QUERY_AREA_KM2 = 2500000;
@@ -23,15 +24,51 @@ const CACHE_TTL_SECONDS = 300;
 const STALE_CACHE_TTL_SECONDS = 1800;
 const GEOCODE_CACHE_TTL_SECONDS = 86400;
 const EARTH_RADIUS_METRES = 6371008.8;
+const OVERPASS_MAX_SIZE_BYTES = 4194304;
 const PROVIDER_POLICIES = {
   nominatim: { minIntervalMs: 1100, timeoutMs: 10000 },
   photon: { minIntervalMs: 500, timeoutMs: 10000 },
   overpass: {
-    minIntervalMs: 2000,
+    minIntervalMs: 1500,
     timeoutMs: 12000,
-    maxAttempts: 3,
-    retryBaseDelayMs: 2000,
+    maxAttempts: 2,
+    retryBaseDelayMs: 1500,
   },
+};
+
+const CONTINENT_SAMPLE_HUBS = {
+  europe: [
+    { name: 'London, United Kingdom', coordinates: [-0.1276, 51.5072] },
+    { name: 'Paris, France', coordinates: [2.3522, 48.8566] },
+    { name: 'Rome, Italy', coordinates: [12.4964, 41.9028] },
+  ],
+  'north america': [
+    { name: 'New York, United States', coordinates: [-74.006, 40.7128] },
+    { name: 'Toronto, Canada', coordinates: [-79.3832, 43.6532] },
+    { name: 'Mexico City, Mexico', coordinates: [-99.1332, 19.4326] },
+  ],
+  asia: [
+    { name: 'Singapore', coordinates: [103.8198, 1.3521] },
+    { name: 'Tokyo, Japan', coordinates: [139.6917, 35.6895] },
+    { name: 'New Delhi, India', coordinates: [77.209, 28.6139] },
+  ],
+  africa: [
+    { name: 'Cairo, Egypt', coordinates: [31.2357, 30.0444] },
+    { name: 'Nairobi, Kenya', coordinates: [36.8219, -1.2921] },
+    { name: 'Cape Town, South Africa', coordinates: [18.4241, -33.9249] },
+  ],
+  'south america': [
+    { name: 'São Paulo, Brazil', coordinates: [-46.6333, -23.5505] },
+    { name: 'Buenos Aires, Argentina', coordinates: [-58.3816, -34.6037] },
+  ],
+  oceania: [
+    { name: 'Sydney, Australia', coordinates: [151.2093, -33.8688] },
+    { name: 'Auckland, New Zealand', coordinates: [174.7633, -36.8485] },
+  ],
+  australia: [
+    { name: 'Sydney, Australia', coordinates: [151.2093, -33.8688] },
+    { name: 'Melbourne, Australia', coordinates: [144.9631, -37.8136] },
+  ],
 };
 
 function classifyProviderError(code) {
@@ -268,13 +305,14 @@ function formatOsmFilter([key, value]) {
 
 function buildOverpassQuery(category, searchArea) {
   const isRadiusSearch = ['RADIUS', 'APPROXIMATE_RADIUS'].includes(searchArea.type);
+  const timeoutSec = isRadiusSearch ? 12 : 15;
   const filter = isRadiusSearch
     ? `(around:${Math.round(searchArea.radiusMeters)},${searchArea.center[1]},${searchArea.center[0]})`
     : `(${searchArea.bounds.south},${searchArea.bounds.west},${searchArea.bounds.north},${searchArea.bounds.east})`;
   const selectors = category.tags
     .map((tag) => `nwr${formatOsmFilter(tag)}${filter};`)
     .join('\n');
-  return `[out:json][timeout:10];\n(\n${selectors}\n);\nout center tags ${OVERPASS_RESULT_CAP};`;
+  return `[out:json][timeout:${timeoutSec}][maxsize:${OVERPASS_MAX_SIZE_BYTES}];\n(\n${selectors}\n);\nout center tags ${OVERPASS_RESULT_CAP};`;
 }
 
 function composeAddress(tags = {}) {
@@ -338,6 +376,7 @@ function createLiveGlobalLocationService({
   );
   const localLastStartedAt = new Map();
   const localPendingCounts = new Map();
+  const inFlightSearches = new Map();
 
   async function runProviderRequest(provider, operation) {
     const policy = providerPolicies[provider];
@@ -393,10 +432,11 @@ function createLiveGlobalLocationService({
           return response;
         } catch (error) {
           if (!isRetryableProviderError(error) || attempt === maxAttempts - 1) throw error;
+          const jitterMs = Math.floor(Math.random() * 400);
           const backoffMs = Math.max(
             policy.minIntervalMs,
             (Number(policy.retryBaseDelayMs) || 1000) * (2 ** attempt)
-          );
+          ) + jitterMs;
           await new Promise((resolve) => setTimeout(resolve, backoffMs));
         }
       }
@@ -421,7 +461,7 @@ function createLiveGlobalLocationService({
         const response = await fetchImpl(url, {
           ...init,
           headers: {
-            Accept: 'application/json',
+            Accept: 'application/json, */*',
             'User-Agent': USER_AGENT,
             ...(init.headers || {}),
           },
@@ -605,10 +645,15 @@ function createLiveGlobalLocationService({
         message: 'Specify a place or ask for results near your current location.',
       };
     }
-    if (
-      parsed.category.rankingRequired ||
-      /\b(best|top|popular|highest[- ]rated|most popular)\b/i.test(query)
-    ) {
+    if (parsed.location.mode === 'INVALID_COORDINATES') {
+      return {
+        status: 'INVALID_COORDINATES',
+        parsed,
+        results: [],
+        message: `Invalid coordinates "${parsed.location.query}". Latitude must be -90..90 and longitude -180..180.`,
+      };
+    }
+    if (parsed.category.rankingRequired) {
       return {
         status: 'RANKING_DATA_UNAVAILABLE',
         parsed,
@@ -630,6 +675,7 @@ function createLiveGlobalLocationService({
     let location;
     let center;
     let searchArea;
+    let broadHubs = null;
     if (parsed.location.mode === 'NEAR_ME') {
       center = parseCoordinates(coordinates);
       if (!center) {
@@ -652,6 +698,38 @@ function createLiveGlobalLocationService({
         radiusMeters,
         center,
       };
+    } else if (parsed.location.mode === 'COORDINATES') {
+      center = parsed.location.coordinates;
+      location = {
+        name: `${center[1].toFixed(4)}, ${center[0].toFixed(4)}`,
+        coordinates: center,
+        provider: 'User coordinates',
+        country: null,
+        countryCode: null,
+      };
+      searchArea = {
+        type: 'RADIUS',
+        radiusMeters,
+        center,
+      };
+    } else if (parsed.location.isContinent && CONTINENT_SAMPLE_HUBS[parsed.location.query.toLowerCase()]) {
+      const hubs = CONTINENT_SAMPLE_HUBS[parsed.location.query.toLowerCase()];
+      center = hubs[0].coordinates;
+      location = {
+        name: parsed.location.query,
+        coordinates: center,
+        provider: 'Continental sample hubs',
+        regionType: 'continent',
+        country: null,
+        countryCode: null,
+      };
+      broadHubs = hubs;
+      searchArea = {
+        type: 'APPROXIMATE_RADIUS',
+        radiusMeters: 25000,
+        center,
+        bounds: null,
+      };
     } else {
       const resolved = await resolveExplicitLocation(parsed.location.query);
       if (resolved.status !== 'RESOLVED') {
@@ -664,27 +742,28 @@ function createLiveGlobalLocationService({
       } else if (resolved.geometry && resolved.bounds) {
         const areaKm2 = estimateBoundsAreaKm2(resolved.bounds);
         if (areaKm2 > MAX_QUERY_AREA_KM2) {
-          return {
-            status: 'AREA_TOO_LARGE',
-            parsed,
-            location: {
-              name: locationDisplayName(resolved),
-              regionType: resolved.regionType,
-              countryCode: resolved.countryCode,
-            },
-            results: [],
-            message: 'That administrative area is too large for a responsible live public-Overpass query. Specify a city or radius instead.',
+          const countryHubs = CONTINENT_SAMPLE_HUBS[normalizeLocationName(resolved.name || parsed.location.query)] || [
+            { name: locationDisplayName(resolved), coordinates: center },
+          ];
+          broadHubs = countryHubs;
+          searchArea = {
+            type: 'APPROXIMATE_RADIUS',
+            radiusMeters: 30000,
+            center,
+            bounds: resolved.bounds,
+            areaKm2,
+          };
+        } else {
+          searchArea = {
+            type: 'ADMINISTRATIVE_BOUNDARY',
+            geometry: resolved.geometry,
+            bounds: resolved.bounds,
+            areaKm2,
+            boundarySource: resolved.geometrySource,
+            boundaryOsmType: resolved.osmType,
+            boundaryOsmId: resolved.osmId,
           };
         }
-        searchArea = {
-          type: 'ADMINISTRATIVE_BOUNDARY',
-          geometry: resolved.geometry,
-          bounds: resolved.bounds,
-          areaKm2,
-          boundarySource: resolved.geometrySource,
-          boundaryOsmType: resolved.osmType,
-          boundaryOsmId: resolved.osmId,
-        };
       } else {
         searchArea = {
           type: 'APPROXIMATE_RADIUS',
@@ -695,8 +774,21 @@ function createLiveGlobalLocationService({
       }
     }
 
-    const overpassResult = await searchOverpass(parsed.category, searchArea);
-    const { elements, partial } = overpassResult;
+    let elements = [];
+    let partial = false;
+    if (broadHubs) {
+      for (const hub of broadHubs.slice(0, 3)) {
+        const hubArea = { type: 'APPROXIMATE_RADIUS', radiusMeters: searchArea.radiusMeters, center: hub.coordinates };
+        const res = await searchOverpass(parsed.category, hubArea);
+        elements.push(...(res.elements || []));
+        if (res.partial) partial = true;
+      }
+      partial = true;
+    } else {
+      const overpassResult = await searchOverpass(parsed.category, searchArea);
+      elements = overpassResult.elements;
+      partial = overpassResult.partial;
+    }
     const transformed = elements
       .filter((element) =>
         ['node', 'way', 'relation'].includes(element?.type) &&
@@ -710,7 +802,8 @@ function createLiveGlobalLocationService({
       }))
       .filter((transformedPlace) =>
         transformedPlace?.kind === 'place' &&
-        transformedPlace.place.categoryKey === parsed.category.key
+        (transformedPlace.place.categoryKey === parsed.category.key ||
+          categoryMatchesTags(parsed.category, transformedPlace.place.sourceTags))
       )
       .map(({ place }) => {
         const point = place.location.coordinates;
@@ -738,6 +831,10 @@ function createLiveGlobalLocationService({
         };
       })
       .filter((place) => {
+        if (parsed.filters?.wheelchairAccessible && place.sourceTags?.wheelchair !== 'yes') {
+          return false;
+        }
+        if (broadHubs) return true;
         const point = [place.coordinates.longitude, place.coordinates.latitude];
         if (['RADIUS', 'APPROXIMATE_RADIUS'].includes(searchArea.type)) {
           return place.distanceMeters <= searchArea.radiusMeters;
@@ -759,13 +856,19 @@ function createLiveGlobalLocationService({
     const results = uniquePlaces.slice(start, start + requestedPageSize);
     const resultCapReached = elements.length >= OVERPASS_RESULT_CAP;
     const hasMore = uniquePlaces.length > start + requestedPageSize || resultCapReached;
-    const coverageMessage = partial && resultCapReached
+    const rankingNote = parsed.filters?.wantsRanking
+      ? ' OpenStreetMap does not provide verified popularity ratings or rankings; results are ordered by relevance/proximity.'
+      : '';
+    const scopeNote = broadHubs
+      ? `Broad regional/continental sample across ${broadHubs.slice(0, 3).map((h) => h.name).join(', ')}; partial coverage only.${rankingNote}`
+      : null;
+    const coverageMessage = (scopeNote || (partial && resultCapReached
       ? 'The live provider returned partial results and the result cap was reached; additional places may be missing.'
       : partial
         ? 'The live provider returned partial results; additional matching places may be missing.'
         : resultCapReached
           ? 'Live results are capped; this is not a complete catalog of the area.'
-          : 'Results are limited to this live query and do not imply imported or complete geographic coverage.';
+          : 'Results are limited to this live query and do not imply imported or complete geographic coverage.')) + (scopeNote ? '' : rankingNote);
     return {
       status: 'OK',
       provider: 'Overpass API',
@@ -843,11 +946,18 @@ function createLiveGlobalLocationService({
     }
 
     try {
-      const result = await cache.getOrSet(
-        cacheKey,
-        () => searchUncached(query, { coordinates, page, pageSize }),
-        CACHE_TTL_SECONDS
-      );
+      let pendingSearch = inFlightSearches.get(cacheKey);
+      if (!pendingSearch) {
+        pendingSearch = cache.getOrSet(
+          cacheKey,
+          () => searchUncached(query, { coordinates, page, pageSize }),
+          CACHE_TTL_SECONDS
+        ).finally(() => {
+          inFlightSearches.delete(cacheKey);
+        });
+        inFlightSearches.set(cacheKey, pendingSearch);
+      }
+      const result = await pendingSearch;
       if (result.status === 'OK') {
         await cache.set(staleCacheKey, result, STALE_CACHE_TTL_SECONDS);
         return { ...result, cacheStatus: 'LIVE' };

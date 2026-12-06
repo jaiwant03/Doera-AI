@@ -33,9 +33,31 @@ function extractRadius(text) {
   return { metres, kilometres: metres / 1000 };
 }
 
+const CONTINENTS = new Set(['europe', 'north america', 'south america', 'asia', 'africa', 'australia', 'oceania', 'antarctica']);
+
+function extractCoordinatePair(text) {
+  const match = String(text).match(/\b(-?\d{1,3}(?:\.\d+)?)\s*,\s*(-?\d{1,3}(?:\.\d+)?)\b/);
+  if (!match) return null;
+  const lat = Number(match[1]);
+  const lng = Number(match[2]);
+  if (!Number.isFinite(lat) || !Number.isFinite(lng) || lat < -90 || lat > 90 || lng < -180 || lng > 180) {
+    return { invalid: true, raw: match[0] };
+  }
+  return { invalid: false, coordinates: [lng, lat], raw: match[0] };
+}
+
+function extractFilters(text) {
+  const lower = String(text).toLowerCase();
+  return {
+    wheelchairAccessible: /\bwheelchair[-\s]?accessible\b/i.test(lower),
+    governmentOnly: /\bgovernment\b/i.test(lower),
+    wantsRanking: /\b(best|top|popular|highest[- ]rated|most popular|famous)\b/i.test(lower),
+  };
+}
+
 function extractExplicitLocation(text) {
   const match = String(text).match(
-    /\b(?:in|within|at|around|near)\s+(?!me\b|here\b|my\s+(?:current\s+)?location\b|\d+(?:\.\d+)?\s*(?:km|kilometers?|kilometres?|m|meters?|metres?)\b)(.+?)(?=\s+within\s+\d+(?:\.\d+)?\s*(?:km|kilometers?|kilometres?|m|meters?|metres?)\b|[?.!,;]|$)/i
+    /\b(?:in|within|at|around|near)\s+(?!me\b|here\b|my\s+(?:current\s+)?location\b|\d+(?:\.\d+)?\s*(?:km|kilometers?|kilometres?|m|meters?|metres?)\b)(-?\d{1,3}(?:\.\d+)?\s*,\s*-?\d{1,3}(?:\.\d+)?|.+?)(?=\s+within\s+\d+(?:\.\d+)?\s*(?:km|kilometers?|kilometres?|m|meters?|metres?)\b|[?.!,;]|$)/i
   );
   if (!match) return null;
   return match[1]
@@ -51,20 +73,32 @@ export function parseGlobalLocationRequest(text) {
   }
 
   const category = extractGlobalCategory(text);
-  const explicitLocation = extractExplicitLocation(text);
-  const nearMe = /\b(?:near|around)\s+(?:me|here)\b|\bnearby\b|\bclosest?\s+to\s+me\b|\bmy\s+(?:current\s+)?location\b/i.test(text);
-  const location = explicitLocation
-    ? { mode: 'EXPLICIT', query: explicitLocation }
-    : nearMe
-      ? { mode: 'NEAR_ME', query: null }
-      : { mode: 'UNSPECIFIED', query: null };
+  const coordInfo = extractCoordinatePair(text);
+  const explicitLocation = coordInfo ? null : extractExplicitLocation(text);
+  const nearMe = !coordInfo && !explicitLocation && /\b(?:near|around)\s+(?:me|here)\b|\bnearby\b|\bclosest?\s+to\s+me\b|\bmy\s+(?:current\s+)?location\b|\bwithin\s+\d+(?:\.\d+)?\s*(?:km|kilometers?|kilometres?|m|meters?|metres?)\b/i.test(text);
+  const filters = extractFilters(text);
+
+  let location;
+  if (coordInfo?.invalid) {
+    location = { mode: 'INVALID_COORDINATES', query: coordInfo.raw, coordinates: null };
+  } else if (coordInfo) {
+    location = { mode: 'COORDINATES', query: coordInfo.raw, coordinates: coordInfo.coordinates };
+  } else if (explicitLocation) {
+    const isContinent = CONTINENTS.has(explicitLocation.toLowerCase());
+    location = { mode: 'EXPLICIT', query: explicitLocation, isContinent };
+  } else if (nearMe) {
+    location = { mode: 'NEAR_ME', query: null };
+  } else {
+    location = { mode: 'UNSPECIFIED', query: null };
+  }
 
   return {
     category,
     count: extractCount(text),
     radius: extractRadius(text),
+    filters,
     location,
-    needsClarification: !category || (!explicitLocation && !nearMe),
+    needsClarification: !category || ['UNSPECIFIED', 'INVALID_COORDINATES'].includes(location.mode),
   };
 }
 
