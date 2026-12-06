@@ -259,4 +259,53 @@ describe('Phase 12 — Global Location Intelligence 25-Scenario Verification Sui
       expect(res.results.length).toBeGreaterThanOrEqual(1);
     }
   });
+
+  test('Global POI Chat falls back to Nominatim/Photon when Overpass fails (e.g. find park near me)', async () => {
+    const spy = jest.spyOn(localServiceResearcher, 'researchLocalServices').mockResolvedValueOnce({
+      status: 'completed',
+      searchState: 'RESULTS_FOUND',
+      params: {
+        categoryTitle: 'Parks',
+        targetLocation: 'Coimbatore, Tamil Nadu',
+        targetCount: 5,
+        radiusKm: 10,
+        isNearMe: true,
+      },
+      providers: [
+        {
+          businessName: 'VOC Park',
+          address: 'VOC Park, Coimbatore, Tamil Nadu',
+          distanceKm: '1.2 km',
+          location: { lat: 11.005, lng: 76.968 },
+          directionsUrl: 'https://www.google.com/maps/dir/?api=1&destination=11.005,76.968',
+          source: 'OpenStreetMap Nominatim',
+          sourceUrl: 'https://www.openstreetmap.org/?mlat=11.005&mlon=76.968',
+        },
+      ],
+      locationData: { type: 'places', places: [{ name: 'VOC Park', lat: 11.005, lng: 76.968 }] },
+    });
+
+    const MessageModel = {
+      create: jest.fn(async (msg) => ({ ...msg, _id: 'msg-fallback', toObject: () => msg })),
+    };
+    const conversation = { _id: 'conv-fallback', save: jest.fn(async () => {}) };
+    const handle = createGlobalPoiChatHandler({
+      search: jest.fn().mockRejectedValue(new LiveLocationProviderError('overpass', 'overpass request failed or timed out.', { code: 'TIMEOUT' })),
+      MessageModel,
+      contextEngine: { updateConversationContext: jest.fn(async () => {}) },
+      allowGeocoderFallback: true,
+    });
+
+    const res = await handle({
+      message: 'find park near me',
+      userId: 'u1',
+      conversation,
+      userLocation: { lat: 11.0168, lng: 76.9558 },
+    });
+
+    expect(res.aiMessage.content).toContain('VOC Park');
+    expect(res.aiMessage.content).not.toContain('temporarily unavailable');
+    expect(res.locationData).toBeTruthy();
+    spy.mockRestore();
+  });
 });
