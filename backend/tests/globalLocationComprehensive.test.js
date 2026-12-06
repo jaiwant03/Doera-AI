@@ -281,4 +281,24 @@ describe('Phase 12 — Global Location Intelligence 25-Scenario Verification Sui
     expect(res.aiMessage.content).not.toContain('overpass request failed');
     expect(res.locationData).toBeNull();
   });
+
+  test('HTTP 200 XHTML/HTML error response from Overpass is classified as INVALID_RESPONSE, never an empty result', async () => {
+    const xhtmlFetch = jest.fn(async () => ({
+      ok: true,
+      status: 200,
+      headers: { get: (k) => (k.toLowerCase() === 'content-type' ? 'text/html; charset=utf-8' : null) },
+      json: async () => { throw new Error('Should not parse HTML as JSON'); },
+    }));
+    const svc = createLiveGlobalLocationService({
+      fetchImpl: xhtmlFetch,
+      cache: makeMemoryCache(),
+      providerPolicies: {
+        nominatim: { minIntervalMs: 0, timeoutMs: 500 },
+        photon: { minIntervalMs: 0, timeoutMs: 500 },
+        overpass: { minIntervalMs: 0, timeoutMs: 500, maxAttempts: 1, retryBaseDelayMs: 10 },
+      },
+    });
+    await expect(svc.searchLiveGlobalPlaces('Find 5 parks near me.', { coordinates: { latitude: 11.0168, longitude: 76.9558 } }))
+      .rejects.toMatchObject({ code: 'INVALID_RESPONSE', kind: 'INVALID_RESPONSE' });
+  });
 });
