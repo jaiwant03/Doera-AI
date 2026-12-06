@@ -1,7 +1,5 @@
 import Message from '../../models/Message.js';
 import conversationContextEngine from '../conversationContextEngine.js';
-import localServiceResearcher from '../localServiceResearcher.js';
-import { buildLocalServiceResearchResponse } from '../universalResponseBuilder.js';
 import { logger } from '../../utils/logger.js';
 import { parseGlobalLocationRequest } from './requestParser.js';
 import { LiveLocationProviderError, searchLiveGlobalPlaces } from './liveSearchService.js';
@@ -176,7 +174,6 @@ export function createGlobalPoiChatHandler({
   search = searchLiveGlobalPlaces,
   MessageModel = Message,
   contextEngine = conversationContextEngine,
-  allowGeocoderFallback = false,
 } = {}) {
   return async function handleGlobalPoiChatSearch({
     message,
@@ -204,46 +201,6 @@ export function createGlobalPoiChatHandler({
     } catch (error) {
       if (!(error instanceof LiveLocationProviderError)) throw error;
       logger.warn(`[Global POI Chat] ${error.provider} provider failed (${error.kind}).`);
-      if (allowGeocoderFallback && !intent.isFollowUp && ['NEAR_ME', 'EXPLICIT'].includes(parsed.location.mode)) {
-        try {
-          const fallbackRes = await localServiceResearcher.researchLocalServices({
-            userRequest: requestText,
-            userLocation,
-            conversationId: conversation._id?.toString(),
-          });
-          if (fallbackRes && Array.isArray(fallbackRes.providers) && fallbackRes.providers.length > 0) {
-            const fallbackContent = buildLocalServiceResearchResponse({
-              userRequest: requestText,
-              status: fallbackRes.status || 'completed',
-              discoveredData: { localService: fallbackRes },
-              output: fallbackRes,
-            }, requestText);
-            const aiMessage = await MessageModel.create({
-              conversationId: conversation._id,
-              userId,
-              sender: 'assistant',
-              content: fallbackContent,
-              locationData: fallbackRes.locationData || null,
-              showMap: Boolean(fallbackRes.locationData),
-              responseType: 'GLOBAL_POI_FALLBACK',
-              metadata: { intent: 'GLOBAL_POI_SEARCH', fallbackProvider: 'Nominatim/Photon' },
-              status: 'complete',
-            });
-            conversation.globalPoiContext = null;
-            await conversation.save();
-            await contextEngine.updateConversationContext({
-              conversationId: conversation._id,
-              category: 'LOCATION_DISCOVERY',
-              userMessage: requestText,
-              aiResponse: fallbackContent,
-              lastResearchResults: fallbackRes,
-            });
-            return { intent, result: fallbackRes, aiMessage, locationData: fallbackRes.locationData || null };
-          }
-        } catch (fallbackErr) {
-          logger.warn('[Global POI Chat] Nominatim/Photon fallback notice:', fallbackErr.message);
-        }
-      }
       result = {
         status: 'PROVIDER_UNAVAILABLE',
         parsed,
@@ -299,4 +256,4 @@ export function createGlobalPoiChatHandler({
   };
 }
 
-export const handleGlobalPoiChatSearch = createGlobalPoiChatHandler({ allowGeocoderFallback: true });
+export const handleGlobalPoiChatSearch = createGlobalPoiChatHandler();

@@ -26,7 +26,7 @@ const LocationResult = ({ place, index, isSelected, onSelect }) => {
           </p>
           {place.phone && (
             <p style={{ fontSize: '11px', color: '#FF7BD5', marginTop: '3px', display: 'flex', alignItems: 'center', gap: '4px' }}>
-              <Phone size={11} /> {place.phone}
+              <Phone size={11} aria-hidden="true" /> {place.phone}
             </p>
           )}
         </div>
@@ -69,7 +69,7 @@ const LocationResult = ({ place, index, isSelected, onSelect }) => {
 
           {place.rating ? (
             <span style={{ color: '#FBBF24', display: 'flex', alignItems: 'center', gap: '3px', fontWeight: 600 }}>
-              <Star size={12} fill="#FBBF24" />
+              <Star size={12} fill="#FBBF24" aria-hidden="true" />
               {place.rating}
               {place.reviewsCount ? ` (${place.reviewsCount})` : ''}
             </span>
@@ -91,7 +91,7 @@ const LocationResult = ({ place, index, isSelected, onSelect }) => {
           className="doera-directions-link"
           onClick={(e) => e.stopPropagation()}
         >
-          <Navigation size={12} />
+          <Navigation size={12} aria-hidden="true" />
           Directions
         </a>
       </div>
