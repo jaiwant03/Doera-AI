@@ -70,11 +70,13 @@ export async function validateOsmPbfExtract(filePath, { onProgress } = {}) {
     status: 'VALIDATED',
     fileSizeBytes: fileInfo.size,
     requiredFeatures: header.required_features || [],
+    headerBbox: header.bbox || null,
     blocks: 0,
     nodes: 0,
     ways: 0,
     relations: 0,
     categorizedElements: 0,
+    administrativeBoundaries: 0,
     missingNames: 0,
     invalidNodeCoordinates: 0,
     categories: {},
@@ -84,6 +86,9 @@ export async function validateOsmPbfExtract(filePath, { onProgress } = {}) {
     for (const element of block.elements) {
       summary[`${element.type}s`] += 1;
       const tags = element.tags || {};
+      if (tags.boundary === 'administrative' && hasOsmName(tags)) {
+        summary.administrativeBoundaries += 1;
+      }
       const categoryKey = categoryFromOsmTags(tags);
       if (!categoryKey) continue;
       summary.categorizedElements += 1;
