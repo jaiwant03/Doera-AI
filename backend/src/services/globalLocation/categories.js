@@ -234,7 +234,6 @@ const CATEGORY_DEFINITIONS = [
 
 const CLASSIFICATION_PRIORITY = [
   'laptop_repair',
-  'computer_shops',
   'mobile_repair',
   'clinics',
   'hospitals',
@@ -262,6 +261,7 @@ const CLASSIFICATION_PRIORITY = [
   'gyms',
   'shopping_malls',
   'shops',
+  'computer_shops',
 ];
 const CATEGORY_BY_KEY = new Map(CATEGORY_DEFINITIONS.map((category) => [category.key, category]));
 const escapedAlias = (alias) => alias.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+');

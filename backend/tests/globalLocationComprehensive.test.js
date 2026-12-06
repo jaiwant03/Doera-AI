@@ -73,7 +73,7 @@ function makeFakeFetch({ overpassElements = null, overpassStatus = 200, overpass
       };
     }
 
-    if (u.includes('overpass-api.de')) {
+    if (u.includes('overpass-api.de') || u.includes('overpass.private.coffee')) {
       if (overpassError === 'TIMEOUT') {
         const err = new Error('The operation was aborted.');
         err.name = 'AbortError';
