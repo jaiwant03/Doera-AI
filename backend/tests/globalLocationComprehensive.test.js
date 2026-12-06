@@ -3,6 +3,7 @@ import { createLiveGlobalLocationService } from '../src/services/globalLocation/
 import { parseGlobalLocationRequest } from '../src/services/globalLocation/requestParser.js';
 import { formatGlobalPoiResponse, buildGlobalPoiLocationData, createGlobalPoiChatHandler } from '../src/services/globalLocation/globalPoiChat.js';
 import { searchGlobalPlaces, getGlobalCoverageReport } from '../src/services/globalLocation/searchService.js';
+import { transformGlobalOsmElement } from '../src/services/globalLocation/osmPlaceImport.js';
 import { LiveLocationProviderError, classifyFetchTransportError } from '../src/services/globalLocation/liveSearchService.js';
 
 function makeMemoryCache() {
@@ -430,5 +431,80 @@ describe('Phase 12 — Global Location Intelligence 25-Scenario Verification Sui
   test('getGlobalCoverageReport returns DB_UNAVAILABLE cleanly when Mongoose is disconnected', async () => {
     const report = await getGlobalCoverageReport();
     expect(report).toMatchObject({ status: 'DB_UNAVAILABLE', totalDatasets: 0, totalImportedPlaces: 0 });
+  });
+
+  test('transformGlobalOsmElement classifies admin_level 5, 6, and 8 accurately from OSM source tags', () => {
+    const poly = { type: 'Polygon', coordinates: [[[78.1, 9.9], [78.2, 9.9], [78.2, 10.0], [78.1, 10.0], [78.1, 9.9]]] };
+    const district = transformGlobalOsmElement({
+      type: 'relation',
+      id: '1819275',
+      tags: { boundary: 'administrative', admin_level: '5', name: 'Madurai', official_name: 'Madurai District' },
+      geometry: poly,
+    }, { extractId: 'custom-india-tamil-nadu', datasetVersion: '2026-11-29' });
+    expect(district.region.regionType).toBe('district');
+    expect(district.region.adminLevel).toBe(5);
+
+    const subdistrict = transformGlobalOsmElement({
+      type: 'relation',
+      id: '10322213',
+      tags: { boundary: 'administrative', admin_level: '6', name: 'Salem' },
+      geometry: poly,
+    }, { extractId: 'custom-india-tamil-nadu', datasetVersion: '2026-11-29' });
+    expect(subdistrict.region.regionType).toBe('subdistrict');
+    expect(subdistrict.region.adminLevel).toBe(6);
+
+    const cityCorp = transformGlobalOsmElement({
+      type: 'relation',
+      id: '11268397',
+      tags: { boundary: 'administrative', admin_level: '8', name: 'Madurai', official_name: 'Corporation of Madurai' },
+      geometry: poly,
+    }, { extractId: 'custom-india-tamil-nadu', datasetVersion: '2026-11-29' });
+    expect(cityCorp.region.regionType).toBe('city');
+
+    const nonUrban8 = transformGlobalOsmElement({
+      type: 'relation',
+      id: '7887791',
+      tags: { boundary: 'administrative', admin_level: '8', name: 'Cantonment Board' },
+      geometry: poly,
+    }, { extractId: 'custom-india-tamil-nadu', datasetVersion: '2026-11-29' });
+    expect(nonUrban8.region.regionType).toBe('admin');
+  });
+
+  test('searchGlobalPlaces disambiguates city/subdistrict vs district when sharing a name, while keeping multi-city names ambiguous', async () => {
+    const poly = { type: 'Polygon', coordinates: [[[78.1, 9.9], [78.2, 9.9], [78.2, 10.0], [78.1, 10.0], [78.1, 9.9]]] };
+    const regions = [
+      { regionId: 'r-city', name: 'Madurai', normalizedName: 'madurai', aliases: [], regionType: 'city', boundaryStatus: 'IMPORTED', geometry: poly, coverageExtractIds: ['ex1'] },
+      { regionId: 'r-dist', name: 'Madurai', normalizedName: 'madurai', aliases: [], regionType: 'district', boundaryStatus: 'IMPORTED', geometry: poly, coverageExtractIds: ['ex1'] },
+      { regionId: 'r-sp1', name: 'Springfield', normalizedName: 'springfield', aliases: [], regionType: 'city', boundaryStatus: 'IMPORTED', geometry: poly, coverageExtractIds: ['ex1'] },
+      { regionId: 'r-sp2', name: 'Springfield', normalizedName: 'springfield', aliases: [], regionType: 'city', boundaryStatus: 'IMPORTED', geometry: poly, coverageExtractIds: ['ex1'] },
+    ];
+    const RegionModel = {
+      find: (query) => ({
+        limit: () => ({
+          lean: async () => regions.filter((r) => {
+            const names = query.$or.flatMap((c) => c.normalizedName?.$in || c.aliases?.$in || []);
+            const nameOk = names.includes(r.normalizedName);
+            const typeOk = !query.regionType || query.regionType.$in.includes(r.regionType);
+            return nameOk && typeOk;
+          }),
+        }),
+      }),
+    };
+    const CoverageModel = {
+      find: () => ({ lean: async () => [{ extractId: 'ex1', importStatus: 'IMPORTED', lastSuccessfulImportId: 'imp1', scope: 'STATE', scopeRegionId: 'r-dist', availableCategories: ['tourist_attractions'] }] }),
+    };
+    const PlaceModel = { aggregate: async () => [] };
+    const MembershipModel = { collection: { name: 'global_place_dataset_memberships' } };
+
+    const madurai = await searchGlobalPlaces('Find 5 tourist attractions in Madurai', { RegionModel, PlaceModel, CoverageModel, MembershipModel });
+    expect(madurai.status).toBe('OK');
+    expect(madurai.location.regionId).toBe('r-city');
+
+    const maduraiDist = await searchGlobalPlaces('Find 5 tourist attractions in Madurai district', { RegionModel, PlaceModel, CoverageModel, MembershipModel });
+    expect(maduraiDist.status).toBe('OK');
+    expect(maduraiDist.location.regionId).toBe('r-dist');
+
+    const springfield = await searchGlobalPlaces('Find 5 tourist attractions in Springfield', { RegionModel, PlaceModel, CoverageModel, MembershipModel });
+    expect(springfield.status).toBe('AMBIGUOUS');
   });
 });
