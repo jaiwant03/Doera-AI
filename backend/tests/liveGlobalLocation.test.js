@@ -48,24 +48,50 @@ const response = (data, status = 200) => ({
 
 function createMemoryCache() {
   const values = new Map();
+  const pending = new Map();
   return {
-    getOrSet: jest.fn(async (key, factory) => {
-      if (values.has(key)) return values.get(key);
-      const value = await factory();
+    get: async (key) => values.get(key) ?? null,
+    set: async (key, value) => {
       values.set(key, value);
-      return value;
-    }),
+      return true;
+    },
+    getOrSet: async (key, factory) => {
+      const cached = values.get(key);
+      if (cached !== undefined) return cached;
+      if (pending.has(key)) return pending.get(key);
+      const load = (async () => {
+        const value = await factory();
+        values.set(key, value);
+        return value;
+      })();
+      pending.set(key, load);
+      try {
+        return await load;
+      } finally {
+        pending.delete(key);
+      }
+    },
+    clearFreshSearches: () => {
+      for (const key of values.keys()) {
+        if (
+          key.startsWith('live-global-poi:overpass:') ||
+          (key.startsWith('live-global-poi:search:') && !key.endsWith(':stale'))
+        ) {
+          values.delete(key);
+        }
+      }
+    },
   };
 }
 
-function createService(fetchImpl) {
+function createService(fetchImpl, { cache = createMemoryCache(), overpassPolicy = {} } = {}) {
   return createLiveGlobalLocationService({
     fetchImpl,
-    cache: createMemoryCache(),
+    cache,
     providerPolicies: {
       nominatim: { minIntervalMs: 0, timeoutMs: 1000 },
       photon: { minIntervalMs: 0, timeoutMs: 1000 },
-      overpass: { minIntervalMs: 0, timeoutMs: 1000 },
+      overpass: { minIntervalMs: 0, timeoutMs: 1000, ...overpassPolicy },
     },
   });
 }
@@ -158,6 +184,48 @@ describe('live global location search', () => {
     const overpassQuery = new URLSearchParams(overpassOptions.body).get('data');
     expect(overpassQuery).toContain('nwr["tourism"="attraction"]');
     expect(overpassQuery).toContain('(-1,-1,1,1)');
+    expect(overpassQuery).toContain('out center tags 50;');
+    expect(overpassQuery).not.toContain('geom');
+  });
+
+  test('queries park-specific OSM tags and keeps way/relation center coordinates', async () => {
+    const fetchImpl = jest.fn().mockResolvedValue(response({
+      elements: [
+        {
+          type: 'way',
+          id: 40,
+          center: { lat: 11.01, lon: 76.96 },
+          tags: { name: 'City Park', leisure: 'park' },
+        },
+        {
+          type: 'relation',
+          id: 41,
+          center: { lat: 11.02, lon: 76.97 },
+          tags: { name: 'Botanical Garden', leisure: 'garden' },
+        },
+        {
+          type: 'node',
+          id: 42,
+          lat: 11.03,
+          lon: 76.98,
+          tags: { name: 'Library', amenity: 'library' },
+        },
+      ],
+    }));
+    const service = createService(fetchImpl);
+    const result = await service.searchLiveGlobalPlaces('Find 5 park near me', {
+      coordinates: { latitude: 11, longitude: 76.95 },
+    });
+
+    expect(result.resultCount).toBe(2);
+    expect(result.results.map((place) => place.name)).toEqual(['City Park', 'Botanical Garden']);
+    expect(result.results.every((place) =>
+      Number.isFinite(place.coordinates.latitude) && Number.isFinite(place.coordinates.longitude)
+    )).toBe(true);
+    const query = new URLSearchParams(fetchImpl.mock.calls[0][1].body).get('data');
+    expect(query).toContain('nwr["leisure"="park"]');
+    expect(query).toContain('nwr["leisure"="garden"]');
+    expect(query).not.toContain('amenity');
   });
 
   test('uses the supplied origin for radius filtering and straight-line distances', async () => {
@@ -287,7 +355,56 @@ describe('live global location search', () => {
 
     const error = await service.searchLiveGlobalPlaces('Find museums in Testville').catch((caught) => caught);
     expect(error).toBeInstanceOf(LiveLocationProviderError);
-    expect(error).toMatchObject({ provider: 'overpass', code: 'HTTP_429' });
+    expect(error).toMatchObject({ provider: 'overpass', code: 'HTTP_429', kind: 'RATE_LIMITED' });
+  });
+
+  test('retries transient Overpass failures a bounded number of times', async () => {
+    const fetchImpl = jest.fn()
+      .mockResolvedValueOnce(response({}, 503))
+      .mockResolvedValueOnce(response({
+        elements: [{
+          type: 'node',
+          id: 43,
+          lat: 11.01,
+          lon: 76.96,
+          tags: { name: 'Retry Park', leisure: 'park' },
+        }],
+      }));
+    const service = createService(fetchImpl, {
+      overpassPolicy: { maxAttempts: 3, retryBaseDelayMs: 1 },
+    });
+    const result = await service.searchLiveGlobalPlaces('Find parks near me', {
+      coordinates: { latitude: 11, longitude: 76.95 },
+    });
+
+    expect(result.resultCount).toBe(1);
+    expect(fetchImpl).toHaveBeenCalledTimes(2);
+  });
+
+  test('retries an Overpass timeout once before returning a live result', async () => {
+    const timeoutError = new Error('aborted');
+    timeoutError.name = 'AbortError';
+    const fetchImpl = jest.fn()
+      .mockRejectedValueOnce(timeoutError)
+      .mockResolvedValueOnce(response({
+        elements: [{
+          type: 'node',
+          id: 46,
+          lat: 11.01,
+          lon: 76.96,
+          tags: { name: 'Recovered Park', leisure: 'park' },
+        }],
+      }));
+    const service = createService(fetchImpl, {
+      overpassPolicy: { maxAttempts: 2, retryBaseDelayMs: 1 },
+    });
+
+    const result = await service.searchLiveGlobalPlaces('Find parks near me', {
+      coordinates: { latitude: 11, longitude: 76.95 },
+    });
+
+    expect(result.results[0].name).toBe('Recovered Park');
+    expect(fetchImpl).toHaveBeenCalledTimes(2);
   });
 
   test('caches identical live searches and avoids repeated provider requests', async () => {
@@ -308,8 +425,79 @@ describe('live global location search', () => {
     const first = await service.searchLiveGlobalPlaces(query);
     const second = await service.searchLiveGlobalPlaces(query);
 
-    expect(second).toEqual(first);
+    expect(second.results).toEqual(first.results);
+    expect(first.cacheStatus).toBe('LIVE');
+    expect(second.cacheStatus).toBe('CACHED');
     expect(fetchImpl).toHaveBeenCalledTimes(2);
+  });
+
+  test('coalesces simultaneous identical searches into one provider request', async () => {
+    const fetchImpl = jest.fn(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 10));
+      return response({ elements: [] });
+    });
+    const service = createService(fetchImpl);
+    const options = { coordinates: { latitude: 11, longitude: 76 } };
+
+    const results = await Promise.all([
+      service.searchLiveGlobalPlaces('Find parks near me', options),
+      service.searchLiveGlobalPlaces('Find parks near me', options),
+    ]);
+
+    expect(results).toHaveLength(2);
+    expect(results[0].resultClassification).toBe('EMPTY_RESULTS');
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
+  });
+
+  test('uses the last successful result as clearly marked stale cache after provider failure', async () => {
+    const cache = createMemoryCache();
+    const fetchImpl = jest.fn()
+      .mockResolvedValueOnce(response({
+        elements: [{
+          type: 'node',
+          id: 44,
+          lat: 11.01,
+          lon: 76.96,
+          tags: { name: 'Cached Park', leisure: 'park' },
+        }],
+      }));
+    const service = createService(fetchImpl, { cache });
+    const options = { coordinates: { latitude: 11, longitude: 76.95 } };
+    const liveResult = await service.searchLiveGlobalPlaces('Find parks near me', options);
+    cache.clearFreshSearches();
+    fetchImpl.mockResolvedValueOnce(response({}, 503));
+
+    const staleResult = await service.searchLiveGlobalPlaces('Find parks near me', options);
+
+    expect(liveResult.cacheStatus).toBe('LIVE');
+    expect(staleResult.cacheStatus).toBe('STALE_CACHE');
+    expect(staleResult.results[0].name).toBe('Cached Park');
+    expect(staleResult.coverage.message).toMatch(/cached results may be out of date/i);
+  });
+
+  test('labels Overpass partial responses and empty results distinctly', async () => {
+    const partialService = createService(jest.fn().mockResolvedValue(response({
+      elements: [{
+        type: 'node',
+        id: 45,
+        lat: 11.01,
+        lon: 76.96,
+        tags: { name: 'Partial Park', leisure: 'park' },
+      }],
+      remark: 'runtime limit reached',
+    })));
+    const partial = await partialService.searchLiveGlobalPlaces('Find parks near me', {
+      coordinates: { latitude: 11, longitude: 76.95 },
+    });
+    expect(partial.coverage.status).toBe('PARTIAL');
+    expect(partial.coverage.message).toMatch(/partial results/i);
+
+    const emptyService = createService(jest.fn().mockResolvedValue(response({ elements: [] })));
+    const empty = await emptyService.searchLiveGlobalPlaces('Find parks near me', {
+      coordinates: { latitude: 11, longitude: 76.95 },
+    });
+    expect(empty.resultClassification).toBe('EMPTY_RESULTS');
+    expect(empty.resultCount).toBe(0);
   });
 
   test('opens the Overpass circuit after repeated upstream failures', async () => {
@@ -465,6 +653,38 @@ describe('isolated global POI chat route', () => {
     expect(text).toContain('&lt;script&gt;');
     expect(text).not.toContain('<script>');
     expect(text).toContain('\\`unsafe\\`');
+  });
+
+  test('returns a user-safe chatbot message for provider timeouts', async () => {
+    const MessageModel = {
+      create: jest.fn(async (message) => ({
+        ...message,
+        _id: 'assistant-message',
+        toObject() { return { ...this }; },
+      })),
+    };
+    const conversation = { _id: 'conversation-timeout', save: jest.fn(async () => {}) };
+    const handle = createGlobalPoiChatHandler({
+      search: jest.fn().mockRejectedValue(new LiveLocationProviderError(
+        'Overpass API',
+        'overpass request failed or timed out.',
+        { code: 'TIMEOUT' }
+      )),
+      MessageModel,
+      contextEngine: { updateConversationContext: jest.fn(async () => {}) },
+    });
+
+    const result = await handle({
+      message: 'Find 5 parks near me',
+      userId: 'user-timeout',
+      conversation,
+      userLocation: { latitude: 11, longitude: 76 },
+    });
+
+    expect(result.aiMessage.content).toMatch(/temporarily unavailable/i);
+    expect(result.aiMessage.content).not.toContain('overpass request failed');
+    expect(result.locationData).toBeNull();
+    expect(conversation.globalPoiContext).toBeNull();
   });
 });
 

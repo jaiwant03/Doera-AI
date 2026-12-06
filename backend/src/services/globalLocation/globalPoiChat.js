@@ -1,7 +1,8 @@
 import Message from '../../models/Message.js';
 import conversationContextEngine from '../conversationContextEngine.js';
+import { logger } from '../../utils/logger.js';
 import { parseGlobalLocationRequest } from './requestParser.js';
-import { searchLiveGlobalPlaces } from './liveSearchService.js';
+import { LiveLocationProviderError, searchLiveGlobalPlaces } from './liveSearchService.js';
 
 const NON_GLOBAL_SERVICE_CATEGORIES = new Set(['laptop_repair', 'mobile_repair']);
 const ACTION_OR_SERVICE_REQUEST =
@@ -91,6 +92,9 @@ export function formatGlobalPoiResponse(result) {
   if (result.status === 'LOCATION_NOT_FOUND') {
     return `## Location not found\nI could not resolve "${escapeMarkdownText(result.query)}" to a geographic search area. Try adding its state or country.`;
   }
+  if (result.status === 'PROVIDER_UNAVAILABLE') {
+    return '## Live place search temporarily unavailable\nThe live place service is temporarily unavailable. Please try again shortly.';
+  }
   if (result.status === 'AREA_TOO_LARGE') {
     return `## Search area too large\n${result.message}`;
   }
@@ -107,6 +111,9 @@ export function formatGlobalPoiResponse(result) {
       ? `${result.location.boundary?.type} administrative boundary${result.location.boundary?.osmType && result.location.boundary?.osmId ? ` (OSM ${result.location.boundary.osmType}/${result.location.boundary.osmId})` : ''}`
       : `within ${(result.searchArea.radiusMeters / 1000).toFixed(1)} km${result.searchArea.type === 'APPROXIMATE_RADIUS' ? ' approximate radius around the resolved location' : ''}`}.`,
     result.coverage.message,
+    result.cacheStatus === 'CACHED'
+      ? 'Showing recently cached results; they may be up to five minutes old.'
+      : null,
     '',
   ];
 
@@ -122,7 +129,11 @@ export function formatGlobalPoiResponse(result) {
     lines.push(`   - Source: [OpenStreetMap](${place.sourceUrl})`);
   });
 
-  if (result.results.length === 0) lines.push('No matching places were returned for this search area.');
+  if (result.results.length === 0) {
+    lines.push(result.resultClassification === 'EMPTY_PAGE'
+      ? 'No additional matching places were returned on this page.'
+      : 'No matching places were returned for this search area.');
+  }
   if (result.hasMore) lines.push('\nAsk for more results to continue within the same search area.');
   lines.push('\n© OpenStreetMap contributors · Open Database License (ODbL) 1.0');
   return lines.join('\n');
@@ -177,11 +188,25 @@ export function createGlobalPoiChatHandler({
     if (!intent) return null;
 
     const parsed = parseGlobalLocationRequest(intent.query);
-    const result = await search(intent.query, {
-      coordinates: isValidLocationDataCoordinates(userLocation) ? userLocation : undefined,
-      page: intent.page,
-      pageSize: intent.pageSize,
-    });
+    let result;
+    try {
+      result = await search(intent.query, {
+        coordinates: isValidLocationDataCoordinates(userLocation) ? userLocation : undefined,
+        page: intent.page,
+        pageSize: intent.pageSize,
+      });
+    } catch (error) {
+      if (!(error instanceof LiveLocationProviderError)) throw error;
+      logger.warn(`[Global POI Chat] ${error.provider} provider failed (${error.kind}).`);
+      result = {
+        status: 'PROVIDER_UNAVAILABLE',
+        parsed,
+        resultCount: 0,
+        requestedCount: intent.pageSize || parsed.count || 10,
+        results: [],
+        errorKind: error.kind,
+      };
+    }
     const content = formatGlobalPoiResponse(result);
     const locationData = buildGlobalPoiLocationData(result);
     const aiMessage = await MessageModel.create({
@@ -197,6 +222,8 @@ export function createGlobalPoiChatHandler({
         provider: result.provider || null,
         searchArea: result.searchArea || null,
         coverage: result.coverage || null,
+        cacheStatus: result.cacheStatus || null,
+        resultClassification: result.resultClassification || null,
       },
       status: 'complete',
     });

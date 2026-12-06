@@ -65,11 +65,10 @@ router.post('/live-search', locationLimiter, async (req, res) => {
       return res.status(400).json({ error: error.message });
     }
     if (error instanceof LiveLocationProviderError) {
-      logger.warn(`[Global Location Routes] ${error.provider} request failed (${error.code}).`);
+      logger.warn(`[Global Location Routes] ${error.provider} request failed (${error.kind}).`);
       return res.status(error.status).json({
-        error: error.message,
-        provider: error.provider,
-        code: error.code,
+        error: 'The live place service is temporarily unavailable. Please try again shortly.',
+        code: error.kind,
       });
     }
     logger.error('[Global Location Routes] Live search failed:', error.message);

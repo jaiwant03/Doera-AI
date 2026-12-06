@@ -37,8 +37,18 @@ const CATEGORY_DEFINITIONS = [
   {
     key: 'parks',
     label: 'Parks',
-    aliases: ['parks', 'park', 'public parks'],
-    tags: [['leisure', 'park']],
+    aliases: [
+      'parks', 'park', 'public parks', 'gardens', 'garden',
+      'nature reserves', 'nature reserve', 'recreation grounds', 'recreation ground',
+    ],
+    tags: [
+      ['leisure', 'park'],
+      ['leisure', 'garden'],
+      ['leisure', 'nature_reserve'],
+      ['leisure', 'recreation_ground'],
+      ['leisure', 'common'],
+      ['landuse', 'recreation_ground'],
+    ],
   },
   {
     key: 'restaurants',

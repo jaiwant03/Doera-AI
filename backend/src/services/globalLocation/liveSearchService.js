@@ -16,17 +16,33 @@ const USER_AGENT = 'DoeraAI-GlobalPOI/1.0 (+https://doera-ai.vercel.app)';
 const DEFAULT_RADIUS_METRES = 5000;
 const MAX_RADIUS_METRES = 100000;
 const MAX_QUERY_AREA_KM2 = 2500000;
-const OVERPASS_RESULT_CAP = 100;
+const OVERPASS_RESULT_CAP = 50;
 const DEFAULT_PAGE_SIZE = 10;
 const MAX_PAGE_SIZE = 100;
 const CACHE_TTL_SECONDS = 300;
+const STALE_CACHE_TTL_SECONDS = 1800;
 const GEOCODE_CACHE_TTL_SECONDS = 86400;
 const EARTH_RADIUS_METRES = 6371008.8;
 const PROVIDER_POLICIES = {
   nominatim: { minIntervalMs: 1100, timeoutMs: 10000 },
   photon: { minIntervalMs: 500, timeoutMs: 10000 },
-  overpass: { minIntervalMs: 2000, timeoutMs: 30000 },
+  overpass: {
+    minIntervalMs: 2000,
+    timeoutMs: 12000,
+    maxAttempts: 3,
+    retryBaseDelayMs: 2000,
+  },
 };
+
+function classifyProviderError(code) {
+  if (code === 'TIMEOUT') return 'TIMEOUT';
+  if (code === 'HTTP_429') return 'RATE_LIMITED';
+  if (String(code).startsWith('HTTP_')) return 'HTTP_ERROR';
+  if (code === 'NETWORK_ERROR') return 'NETWORK_ERROR';
+  if (code === 'PROVIDER_QUEUE_FULL' || code === 'PROVIDER_QUEUE_TIMEOUT') return 'BUSY';
+  if (code === 'CIRCUIT_OPEN') return 'UNAVAILABLE';
+  return 'PROVIDER_ERROR';
+}
 
 export class LiveLocationProviderError extends Error {
   constructor(provider, message, { status = 503, code = 'PROVIDER_UNAVAILABLE' } = {}) {
@@ -35,6 +51,7 @@ export class LiveLocationProviderError extends Error {
     this.provider = provider;
     this.status = status;
     this.code = code;
+    this.kind = classifyProviderError(code);
   }
 }
 
@@ -257,7 +274,7 @@ function buildOverpassQuery(category, searchArea) {
   const selectors = category.tags
     .map((tag) => `nwr${formatOsmFilter(tag)}${filter};`)
     .join('\n');
-  return `[out:json][timeout:25];\n(\n${selectors}\n);\nout center tags geom ${OVERPASS_RESULT_CAP};`;
+  return `[out:json][timeout:10];\n(\n${selectors}\n);\nout center tags ${OVERPASS_RESULT_CAP};`;
 }
 
 function composeAddress(tags = {}) {
@@ -300,6 +317,14 @@ function createAbortSignal(timeoutMs) {
   return { signal: controller.signal, clearTimeout: () => clearTimeout(timeout) };
 }
 
+function isRetryableProviderError(error) {
+  return error instanceof LiveLocationProviderError && (
+    error.kind === 'TIMEOUT' ||
+    error.kind === 'NETWORK_ERROR' ||
+    ['HTTP_500', 'HTTP_502', 'HTTP_503', 'HTTP_504'].includes(error.code)
+  );
+}
+
 function createLiveGlobalLocationService({
   fetchImpl = globalThis.fetch,
   cache = cacheService,
@@ -318,6 +343,13 @@ function createLiveGlobalLocationService({
     const policy = providerPolicies[provider];
     const circuit = circuits.get(provider);
     circuit.assertAvailable(provider);
+    const maxAttempts = Math.max(1, Number(policy.maxAttempts) || 1);
+    const retryDelayBudgetMs = maxAttempts > 1
+      ? (Number(policy.retryBaseDelayMs) || 1000) * (2 ** (maxAttempts - 1) - 1)
+      : 0;
+    const lockTtlSeconds = Math.ceil(
+      (policy.timeoutMs * maxAttempts + retryDelayBudgetMs + 5000) / 1000
+    );
     const pending = localPendingCounts.get(provider) || 0;
     if (pending >= 5) {
       throw new LiveLocationProviderError(provider, `${provider} is busy. Please try again shortly.`, {
@@ -331,7 +363,7 @@ function createLiveGlobalLocationService({
     try {
       const lockDeadline = now() + 15000;
       while (!lockAcquired && now() <= lockDeadline) {
-        lockAcquired = await acquireDistributedLock(lockKey, Math.ceil((policy.timeoutMs + 5000) / 1000), ownerId);
+        lockAcquired = await acquireDistributedLock(lockKey, lockTtlSeconds, ownerId);
         if (!lockAcquired) await new Promise((resolve) => setTimeout(resolve, 100));
       }
       if (!lockAcquired) {
@@ -340,22 +372,37 @@ function createLiveGlobalLocationService({
         });
       }
 
-      const redis = isRedisAvailable() ? getRedisClient() : null;
-      const lastRequestKey = `global-poi-provider-last:${provider}`;
-      const lastStartedAt = redis
-        ? Number(await redis.get(lastRequestKey)) || 0
-        : localLastStartedAt.get(provider) || 0;
-      const waitMs = Math.max(0, lastStartedAt + policy.minIntervalMs - now());
-      if (waitMs > 0) await new Promise((resolve) => setTimeout(resolve, waitMs));
-      const startedAt = now();
-      if (redis) {
-        await redis.set(lastRequestKey, String(startedAt), 'PX', Math.max(policy.minIntervalMs * 10, 10000));
-      } else {
-        localLastStartedAt.set(provider, startedAt);
+      for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
+        const redis = isRedisAvailable() ? getRedisClient() : null;
+        const lastRequestKey = `global-poi-provider-last:${provider}`;
+        const lastStartedAt = redis
+          ? Number(await redis.get(lastRequestKey)) || 0
+          : localLastStartedAt.get(provider) || 0;
+        const waitMs = Math.max(0, lastStartedAt + policy.minIntervalMs - now());
+        if (waitMs > 0) await new Promise((resolve) => setTimeout(resolve, waitMs));
+        const startedAt = now();
+        if (redis) {
+          await redis.set(lastRequestKey, String(startedAt), 'PX', Math.max(policy.minIntervalMs * 10, 10000));
+        } else {
+          localLastStartedAt.set(provider, startedAt);
+        }
+
+        try {
+          const response = await operation(policy.timeoutMs);
+          circuit.success();
+          return response;
+        } catch (error) {
+          if (!isRetryableProviderError(error) || attempt === maxAttempts - 1) throw error;
+          const backoffMs = Math.max(
+            policy.minIntervalMs,
+            (Number(policy.retryBaseDelayMs) || 1000) * (2 ** attempt)
+          );
+          await new Promise((resolve) => setTimeout(resolve, backoffMs));
+        }
       }
-      const response = await operation(policy.timeoutMs);
-      circuit.success();
-      return response;
+      throw new LiveLocationProviderError(provider, `${provider} request failed.`, {
+        code: 'PROVIDER_UNAVAILABLE',
+      });
     } catch (error) {
       if (!(error instanceof LiveLocationProviderError) || !['PROVIDER_QUEUE_FULL', 'PROVIDER_QUEUE_TIMEOUT'].includes(error.code)) {
         circuit.failure();
@@ -382,7 +429,7 @@ function createLiveGlobalLocationService({
         });
         if (!response.ok) {
           throw new LiveLocationProviderError(provider, `${provider} returned HTTP ${response.status}.`, {
-            status: response.status === 429 ? 503 : 502,
+            status: response.status === 429 || response.status >= 500 ? 503 : 502,
             code: `HTTP_${response.status}`,
           });
         }
@@ -522,7 +569,7 @@ function createLiveGlobalLocationService({
   async function searchOverpass(category, searchArea) {
     const keyData = JSON.stringify({ category: category.key, searchArea });
     const digest = createHash('sha256').update(keyData).digest('hex');
-    return cache.getOrSet(`live-global-poi:overpass:${digest}`, async () => {
+    return cache.getOrSet(`live-global-poi:overpass:v2:${digest}`, async () => {
       const query = buildOverpassQuery(category, searchArea);
       const data = await fetchJson('overpass', OVERPASS_URL, {
         method: 'POST',
@@ -535,7 +582,10 @@ function createLiveGlobalLocationService({
           code: 'INVALID_RESPONSE',
         });
       }
-      return data.elements;
+      return {
+        elements: data.elements,
+        partial: Boolean(data.remark),
+      };
     }, CACHE_TTL_SECONDS);
   }
 
@@ -645,7 +695,8 @@ function createLiveGlobalLocationService({
       }
     }
 
-    const elements = await searchOverpass(parsed.category, searchArea);
+    const overpassResult = await searchOverpass(parsed.category, searchArea);
+    const { elements, partial } = overpassResult;
     const transformed = elements
       .filter((element) =>
         ['node', 'way', 'relation'].includes(element?.type) &&
@@ -708,6 +759,13 @@ function createLiveGlobalLocationService({
     const results = uniquePlaces.slice(start, start + requestedPageSize);
     const resultCapReached = elements.length >= OVERPASS_RESULT_CAP;
     const hasMore = uniquePlaces.length > start + requestedPageSize || resultCapReached;
+    const coverageMessage = partial && resultCapReached
+      ? 'The live provider returned partial results and the result cap was reached; additional places may be missing.'
+      : partial
+        ? 'The live provider returned partial results; additional matching places may be missing.'
+        : resultCapReached
+          ? 'Live results are capped; this is not a complete catalog of the area.'
+          : 'Results are limited to this live query and do not imply imported or complete geographic coverage.';
     return {
       status: 'OK',
       provider: 'Overpass API',
@@ -737,11 +795,9 @@ function createLiveGlobalLocationService({
         resultCap: OVERPASS_RESULT_CAP,
       },
       coverage: {
-        status: 'LIVE_QUERY',
+        status: partial ? 'PARTIAL' : resultCapReached ? 'CAPPED' : 'LIVE_QUERY',
         exhaustive: false,
-        message: resultCapReached
-          ? 'Live results are capped; this is not a complete catalog of the area.'
-          : 'Results are limited to this live query and do not imply imported or complete geographic coverage.',
+        message: coverageMessage,
       },
       attribution: '© OpenStreetMap contributors',
       license: 'Open Database License (ODbL) 1.0',
@@ -749,6 +805,11 @@ function createLiveGlobalLocationService({
       requestedCount: requestedPageSize,
       page,
       hasMore,
+      resultClassification: uniquePlaces.length === 0
+        ? 'EMPTY_RESULTS'
+        : results.length === 0
+          ? 'EMPTY_PAGE'
+          : 'RESULTS_FOUND',
       results,
     };
   }
@@ -772,11 +833,42 @@ function createLiveGlobalLocationService({
         pageSize: pageSize || null,
       }))
       .digest('hex');
-    return cache.getOrSet(
-      `live-global-poi:search:${digest}`,
-      () => searchUncached(query, { coordinates, page, pageSize }),
-      CACHE_TTL_SECONDS
-    );
+    const cacheKey = `live-global-poi:search:v2:${digest}`;
+    const staleCacheKey = `${cacheKey}:stale`;
+    const cached = await cache.get(cacheKey);
+    if (cached !== null && cached !== undefined) {
+      return cached.status === 'OK'
+        ? { ...cached, cacheStatus: 'CACHED' }
+        : cached;
+    }
+
+    try {
+      const result = await cache.getOrSet(
+        cacheKey,
+        () => searchUncached(query, { coordinates, page, pageSize }),
+        CACHE_TTL_SECONDS
+      );
+      if (result.status === 'OK') {
+        await cache.set(staleCacheKey, result, STALE_CACHE_TTL_SECONDS);
+        return { ...result, cacheStatus: 'LIVE' };
+      }
+      return result;
+    } catch (error) {
+      if (error instanceof LiveLocationProviderError) {
+        const stale = await cache.get(staleCacheKey);
+        if (stale?.status === 'OK') {
+          return {
+            ...stale,
+            cacheStatus: 'STALE_CACHE',
+            coverage: {
+              ...stale.coverage,
+              message: `${stale.coverage.message} The live service could not refresh this search; these cached results may be out of date.`,
+            },
+          };
+        }
+      }
+      throw error;
+    }
   }
 
   return {
