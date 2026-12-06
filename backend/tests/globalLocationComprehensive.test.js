@@ -3,7 +3,7 @@ import { createLiveGlobalLocationService } from '../src/services/globalLocation/
 import { parseGlobalLocationRequest } from '../src/services/globalLocation/requestParser.js';
 import { formatGlobalPoiResponse, buildGlobalPoiLocationData, createGlobalPoiChatHandler } from '../src/services/globalLocation/globalPoiChat.js';
 import { searchGlobalPlaces, getGlobalCoverageReport } from '../src/services/globalLocation/searchService.js';
-import { transformGlobalOsmElement } from '../src/services/globalLocation/osmPlaceImport.js';
+import { transformGlobalOsmElement, parseOsmPolyToGeoJson } from '../src/services/globalLocation/osmPlaceImport.js';
 import { LiveLocationProviderError, classifyFetchTransportError } from '../src/services/globalLocation/liveSearchService.js';
 
 function makeMemoryCache() {
@@ -506,5 +506,24 @@ describe('Phase 12 — Global Location Intelligence 25-Scenario Verification Sui
 
     const springfield = await searchGlobalPlaces('Find 5 tourist attractions in Springfield', { RegionModel, PlaceModel, CoverageModel, MembershipModel });
     expect(springfield.status).toBe('AMBIGUOUS');
+  });
+
+  test('parseOsmPolyToGeoJson deduplicates consecutive vertices, closes rings, and validates GeoJSON', () => {
+    const poly = [
+      'polygon',
+      '1',
+      '   76.21   11.58',
+      '   77.00   11.58',
+      '   77.00   11.58',
+      '   77.00   12.00',
+      '   76.21   12.00',
+      'END',
+      'END',
+    ].join('\n');
+    const parsed = parseOsmPolyToGeoJson(poly);
+    expect(parsed.geometry.type).toBe('Polygon');
+    expect(parsed.geometry.coordinates[0]).toHaveLength(5);
+    expect(parsed.geometry.coordinates[0][0]).toEqual(parsed.geometry.coordinates[0][4]);
+    expect(parsed.representativePoint.type).toBe('Point');
   });
 });
