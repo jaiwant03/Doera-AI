@@ -1,7 +1,9 @@
 import { describe, test, expect, jest } from '@jest/globals';
 import { createLiveGlobalLocationService } from '../src/services/globalLocation/liveSearchService.js';
 import { parseGlobalLocationRequest } from '../src/services/globalLocation/requestParser.js';
-import { formatGlobalPoiResponse } from '../src/services/globalLocation/globalPoiChat.js';
+import { formatGlobalPoiResponse, createGlobalPoiChatHandler } from '../src/services/globalLocation/globalPoiChat.js';
+import { LiveLocationProviderError } from '../src/services/globalLocation/liveSearchService.js';
+import localServiceResearcher from '../src/services/localServiceResearcher.js';
 
 function makeMemoryCache() {
   const store = new Map();

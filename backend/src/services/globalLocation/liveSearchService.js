@@ -13,7 +13,7 @@ import { parseGlobalLocationRequest } from './requestParser.js';
 const NOMINATIM_URL = 'https://nominatim.openstreetmap.org/search';
 const PHOTON_URL = 'https://photon.komoot.io/api/';
 const OVERPASS_URL = 'https://overpass-api.de/api/interpreter';
-const USER_AGENT = 'DOERA-AI-GlobalPOI/1.0 (contact@doera.ai)';
+const USER_AGENT = 'DoeraAI-GlobalPOI/1.0 (contact@doera.ai)';
 const DEFAULT_RADIUS_METRES = 5000;
 const MAX_RADIUS_METRES = 100000;
 const MAX_QUERY_AREA_KM2 = 2500000;
