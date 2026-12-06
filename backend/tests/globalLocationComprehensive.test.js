@@ -1,7 +1,8 @@
 import { describe, test, expect, jest } from '@jest/globals';
 import { createLiveGlobalLocationService } from '../src/services/globalLocation/liveSearchService.js';
 import { parseGlobalLocationRequest } from '../src/services/globalLocation/requestParser.js';
-import { formatGlobalPoiResponse, createGlobalPoiChatHandler } from '../src/services/globalLocation/globalPoiChat.js';
+import { formatGlobalPoiResponse, buildGlobalPoiLocationData, createGlobalPoiChatHandler } from '../src/services/globalLocation/globalPoiChat.js';
+import { searchGlobalPlaces, getGlobalCoverageReport } from '../src/services/globalLocation/searchService.js';
 import { LiveLocationProviderError, classifyFetchTransportError } from '../src/services/globalLocation/liveSearchService.js';
 
 function makeMemoryCache() {
@@ -349,5 +350,69 @@ describe('Phase 12 — Global Location Intelligence 25-Scenario Verification Sui
     });
     expect(diag.providers.find((p) => p.provider === 'nominatim')).toMatchObject({ provider: 'nominatim', ok: true });
     expect(diag.providers.find((p) => p.provider === 'photon')).toMatchObject({ provider: 'photon', ok: true });
+  });
+
+  test('Global POI Chat defaults to searchGlobalPlaces (no public API calls) and formats missing coverage cleanly', async () => {
+    const MessageModel = {
+      create: jest.fn(async (msg) => ({ ...msg, _id: 'msg-db-1', toObject: () => msg })),
+    };
+    const conversation = { _id: 'conv-db-1', save: jest.fn(async () => {}) };
+    const handle = createGlobalPoiChatHandler({
+      MessageModel,
+      contextEngine: { updateConversationContext: jest.fn(async () => {}) },
+    });
+
+    const res = await handle({
+      message: 'Find 5 parks in Coimbatore',
+      userId: 'u1',
+      conversation,
+    });
+    expect(res.aiMessage.metadata.provider).toBe('doera_mongodb');
+    expect(res.aiMessage.content).toContain("Location data is not currently available for this area in DOERA's geographic database.");
+    expect(res.locationData).toBeNull();
+  });
+
+  test('formatGlobalPoiResponse and buildGlobalPoiLocationData format DB results without inventing missing fields', () => {
+    const mockDbResult = {
+      status: 'OK',
+      parsed: parseGlobalLocationRequest('Find 2 parks near 11.0168, 76.9558'),
+      location: { mode: 'COORDINATES', coordinates: [76.9558, 11.0168], radiusMeters: 5000 },
+      coverage: { status: 'PARTIALLY_IMPORTED', message: 'Imported POI data covers only part of the requested geographic area.' },
+      attribution: '© OpenStreetMap contributors',
+      page: 1,
+      pageSize: 2,
+      hasMore: false,
+      results: [
+        {
+          id: 'p1',
+          name: 'VOC Park',
+          category: 'park',
+          lat: 11.0055,
+          lng: 76.9661,
+          distanceMeters: 1680,
+          address: { formatted: 'Avinashi Road, Coimbatore, Tamil Nadu' },
+          website: null,
+          phone: null,
+          openingHours: '06:00-20:00',
+          sourceUrl: 'https://www.openstreetmap.org/node/12345',
+          sourceTags: { leisure: 'park', name: 'VOC Park', opening_hours: '06:00-20:00' },
+        },
+      ],
+    };
+    const md = formatGlobalPoiResponse(mockDbResult);
+    expect(md).toContain('VOC Park');
+    expect(md).toContain('Website: Not available in source data');
+    expect(md).toContain('Contact: Not available in source data');
+    expect(md).toContain('Opening Hours: 06:00-20:00');
+    expect(md).toContain('Get Directions');
+    const mapData = buildGlobalPoiLocationData(mockDbResult);
+    expect(mapData.source).toBe('DOERA Geographic Database (OpenStreetMap)');
+    expect(mapData.places).toHaveLength(1);
+    expect(mapData.places[0]).toMatchObject({ name: 'VOC Park', lat: 11.0055, lng: 76.9661 });
+  });
+
+  test('getGlobalCoverageReport returns DB_UNAVAILABLE cleanly when Mongoose is disconnected', async () => {
+    const report = await getGlobalCoverageReport();
+    expect(report).toMatchObject({ status: 'DB_UNAVAILABLE', totalDatasets: 0, totalImportedPlaces: 0 });
   });
 });
