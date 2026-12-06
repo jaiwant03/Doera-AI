@@ -2,7 +2,7 @@ import Message from '../../models/Message.js';
 import conversationContextEngine from '../conversationContextEngine.js';
 import { logger } from '../../utils/logger.js';
 import { parseGlobalLocationRequest } from './requestParser.js';
-import { LiveLocationProviderError, searchLiveGlobalPlaces } from './liveSearchService.js';
+import { searchGlobalPlaces } from './searchService.js';
 
 const NON_GLOBAL_SERVICE_CATEGORIES = new Set(['laptop_repair', 'mobile_repair']);
 const ACTION_OR_SERVICE_REQUEST =
@@ -75,15 +75,33 @@ function escapeMarkdownText(value) {
 
 export function formatGlobalPoiResponse(result) {
   if (result.status === 'NEEDS_CLARIFICATION') {
+    if (result.parsed?.location?.mode === 'INVALID_COORDINATES') {
+      return '## Invalid coordinates\nPlease provide valid latitude (-90 to 90) and longitude (-180 to 180).';
+    }
+    if (result.parsed?.location?.mode === 'UNSPECIFIED') {
+      return '## Location needed\nAllow location access or name a city, town, or other search area.';
+    }
     const suggestions = (result.suggestions || [])
       .map((suggestion, index) =>
         `${index + 1}. ${escapeMarkdownText(suggestion.displayName || suggestion.name)}`
       )
       .join('\n');
     return [
-      `## Which location did you mean by "${escapeMarkdownText(result.query)}"?`,
+      `## Which location did you mean${result.query ? ` by "${escapeMarkdownText(result.query)}"` : ''}?`,
       suggestions,
       'Please specify a city, state, or country so I can search the intended area.',
+    ].filter(Boolean).join('\n\n');
+  }
+  if (result.status === 'AMBIGUOUS') {
+    const suggestions = (result.suggestions || [])
+      .map((suggestion, index) =>
+        `${index + 1}. ${escapeMarkdownText([suggestion.name, suggestion.regionType, suggestion.countryCode].filter(Boolean).join(', '))}`
+      )
+      .join('\n');
+    return [
+      `## Which location did you mean by "${escapeMarkdownText(result.locationQuery || result.query || '')}"?`,
+      suggestions,
+      'Please specify the state or country so I can search the intended area.',
     ].filter(Boolean).join('\n\n');
   }
   if (result.status === 'INVALID_COORDINATES') {
@@ -92,8 +110,15 @@ export function formatGlobalPoiResponse(result) {
   if (result.status === 'LOCATION_REQUIRED') {
     return '## Location needed\nAllow location access or name a city, town, or other search area.';
   }
-  if (result.status === 'LOCATION_NOT_FOUND') {
-    return `## Location not found\nI could not resolve "${escapeMarkdownText(result.query)}" to a geographic search area. Try adding its state or country.`;
+  if (
+    result.status === 'NOT_RECOGNIZED' ||
+    result.status === 'LOCATION_NOT_FOUND' ||
+    result.status === 'BOUNDARY_NOT_IMPORTED'
+  ) {
+    return "## Geographic data unavailable\nLocation data is not currently available for this area in DOERA's geographic database.";
+  }
+  if (result.status === 'DB_UNAVAILABLE') {
+    return `## Geographic database temporarily unavailable\n${escapeMarkdownText(result.message || "DOERA's geographic database is temporarily unavailable. Please try again shortly.")}`;
   }
   if (result.status === 'PROVIDER_UNAVAILABLE') {
     return '## Live place search temporarily unavailable\nThe live place service is temporarily unavailable. Please try again shortly.';
@@ -104,38 +129,76 @@ export function formatGlobalPoiResponse(result) {
   if (result.status === 'RANKING_DATA_UNAVAILABLE') {
     return `## Ranking unavailable\n${result.message}`;
   }
+  if (result.status === 'RADIUS_CENTER_UNAVAILABLE') {
+    return '## Radius search unavailable\nA representative center point is not available for this geographic boundary.';
+  }
 
-  const categoryLabel = result.parsed.category.label;
-  const locationName = escapeMarkdownText(result.location.name);
+  const results = Array.isArray(result.results) ? result.results : [];
+  if (results.length === 0 && result.coverage?.status === 'NOT_IMPORTED') {
+    return "## Geographic data unavailable\nLocation data is not currently available for this area in DOERA's geographic database.";
+  }
+
+  const categoryLabel = result.parsed?.category?.label || 'Places';
+  const locationName = result.location?.name
+    ? escapeMarkdownText(result.location.name)
+    : result.location?.mode === 'COORDINATES'
+      ? 'your specified coordinates'
+      : 'your location';
+  const resultCount = result.resultCount ?? results.length;
+  const requestedCount = result.requestedCount ?? result.parsed?.count ?? result.pageSize ?? 20;
+  const radiusMeters = result.searchArea?.radiusMeters ?? result.location?.radiusMeters ?? result.parsed?.radius?.metres;
+  const searchAreaLine = result.searchArea?.type === 'ADMINISTRATIVE_BOUNDARY'
+    ? `${result.location.boundary?.type} administrative boundary${result.location.boundary?.osmType && result.location.boundary?.osmId ? ` (OSM ${result.location.boundary.osmType}/${result.location.boundary.osmId})` : ''}`
+    : Number.isFinite(radiusMeters)
+      ? `within ${(radiusMeters / 1000).toFixed(1)} km`
+      : `within ${locationName}`;
+
   const lines = [
-    `## ${categoryLabel} near ${locationName}`,
-    `Found **${result.resultCount}** result${result.resultCount === 1 ? '' : 's'}${result.resultCount < result.requestedCount ? ` (requested ${result.requestedCount})` : ''}.`,
-    `Search area: ${result.searchArea.type === 'ADMINISTRATIVE_BOUNDARY'
-      ? `${result.location.boundary?.type} administrative boundary${result.location.boundary?.osmType && result.location.boundary?.osmId ? ` (OSM ${result.location.boundary.osmType}/${result.location.boundary.osmId})` : ''}`
-      : `within ${(result.searchArea.radiusMeters / 1000).toFixed(1)} km${result.searchArea.type === 'APPROXIMATE_RADIUS' ? ' approximate radius around the resolved location' : ''}`}.`,
-    result.coverage.message,
+    `# ${categoryLabel} near ${locationName}`,
+    `Search location: ${locationName}`,
+    `Search radius / area: ${searchAreaLine}`,
+    `Results: **${resultCount}** verified ${categoryLabel.toLowerCase()} match${resultCount === 1 ? '' : 'es'} found${resultCount < requestedCount ? ` (requested ${requestedCount})` : ''}`,
+    result.coverage?.message || null,
     result.cacheStatus === 'CACHED'
-      ? 'Showing recently cached results; they may be up to five minutes old.'
+      ? 'Showing cached results from DOERA geographic database.'
       : null,
     '',
-  ];
+  ].filter((line) => line !== null);
 
-  result.results.forEach((place, index) => {
-    lines.push(`${index + 1}. **${escapeMarkdownText(place.name || `Unnamed ${categoryLabel.toLowerCase()} place`)}**`);
-    lines.push(`   - Category: ${place.categorySubtype || place.categoryLabel} (${place.matchType === 'RELATED_MATCH' ? 'related OSM tag' : 'matched from OSM source tags'})`);
-    if (place.address) lines.push(`   - Address: ${escapeMarkdownText(place.address)}`);
+  results.forEach((place, index) => {
+    const lat = place.lat ?? place.coordinates?.latitude ?? (Array.isArray(place.coordinates) ? place.coordinates[1] : null);
+    const lng = place.lng ?? place.coordinates?.longitude ?? (Array.isArray(place.coordinates) ? place.coordinates[0] : null);
+    const formattedAddress = typeof place.address === 'string'
+      ? place.address
+      : place.address?.formatted || [
+          place.address?.locality,
+          place.address?.city,
+          place.address?.stateOrProvince,
+          place.address?.country,
+        ].filter(Boolean).join(', ');
     const distance = formatDistance(place.distanceMeters);
-    if (distance) lines.push(`   - Straight-line distance from search origin: ${distance}`);
-    lines.push(`   - Coordinates: ${place.coordinates.latitude}, ${place.coordinates.longitude}`);
-    lines.push(`   - OSM object: ${place.osmType}/${place.osmId}`);
-    lines.push(`   - Source tags: \`${JSON.stringify(place.sourceTags).replace(/`/g, '\\u0060')}\``);
-    lines.push(`   - Source: [OpenStreetMap](${place.sourceUrl})`);
+
+    lines.push(`${index + 1}. **${escapeMarkdownText(place.name || `Unnamed ${categoryLabel.toLowerCase()} place`)}**`);
+    lines.push(`   - Address: ${formattedAddress ? escapeMarkdownText(formattedAddress) : 'Not available in source data'}`);
+    if (distance) lines.push(`   - Distance: ${distance}`);
+    if (Number.isFinite(lat) && Number.isFinite(lng)) {
+      lines.push(`   - Coordinates: ${lat}, ${lng}`);
+      lines.push(`   - Directions: [Get Directions](https://www.google.com/maps/dir/?api=1&destination=${lat},${lng})`);
+    }
+    lines.push(`   - Website: ${place.website ? escapeMarkdownText(place.website) : 'Not available in source data'}`);
+    lines.push(`   - Contact: ${place.phone ? escapeMarkdownText(place.phone) : 'Not available in source data'}`);
+    lines.push(`   - Opening Hours: ${place.openingHours ? escapeMarkdownText(place.openingHours) : 'Not available in source data'}`);
+    if (place.sourceUrl) {
+      lines.push(`   - Source: [OpenStreetMap](${place.sourceUrl})`);
+    } else {
+      lines.push('   - Source: OpenStreetMap (DOERA Geographic Database)');
+    }
   });
 
-  if (result.results.length === 0) {
+  if (results.length === 0) {
     lines.push(result.resultClassification === 'EMPTY_PAGE'
-      ? 'No additional matching places were returned on this page.'
-      : 'No matching places were returned for this search area.');
+      ? 'No additional matching places were found on this page.'
+      : 'No matching places were found in DOERA\'s geographic database for this search area.');
   }
   if (result.hasMore) lines.push('\nAsk for more results to continue within the same search area.');
   lines.push('\n© OpenStreetMap contributors · Open Database License (ODbL) 1.0');
@@ -144,34 +207,65 @@ export function formatGlobalPoiResponse(result) {
 
 export function buildGlobalPoiLocationData(result) {
   if (!result.results?.length) return null;
-  const center = result.location.coordinates;
+  const rawCenter = result.location?.coordinates;
+  let centerLat = null;
+  let centerLng = null;
+  if (Array.isArray(rawCenter) && rawCenter.length === 2) {
+    centerLng = rawCenter[0];
+    centerLat = rawCenter[1];
+  } else if (rawCenter && typeof rawCenter === 'object') {
+    centerLat = rawCenter.latitude ?? rawCenter.lat ?? null;
+    centerLng = rawCenter.longitude ?? rawCenter.lng ?? null;
+  }
+  const first = result.results[0];
+  const firstLat = first.lat ?? first.coordinates?.latitude ?? (Array.isArray(first.coordinates) ? first.coordinates[1] : null);
+  const firstLng = first.lng ?? first.coordinates?.longitude ?? (Array.isArray(first.coordinates) ? first.coordinates[0] : null);
+
   return {
     type: 'places',
-    source: 'OpenStreetMap Overpass API',
-    attribution: result.attribution,
+    source: 'DOERA Geographic Database (OpenStreetMap)',
+    attribution: result.attribution || '© OpenStreetMap contributors',
     center: {
-      lat: center.latitude,
-      lng: center.longitude,
+      lat: Number.isFinite(centerLat) ? centerLat : firstLat,
+      lng: Number.isFinite(centerLng) ? centerLng : firstLng,
     },
-    searchArea: result.searchArea,
-    places: result.results.map((place, index) => ({
-      id: place.id,
-      index: index + 1,
-      name: place.name || `Unnamed ${place.categoryLabel.toLowerCase()} place`,
-      address: place.address,
-      lat: place.coordinates.latitude,
-      lng: place.coordinates.longitude,
-      category: place.categoryKey,
-      source: 'OpenStreetMap',
-      sourceUrl: place.sourceUrl,
-      distanceKm: place.distanceKm,
-      tags: place.sourceTags,
-    })),
+    searchArea: result.searchArea || null,
+    places: result.results
+      .map((place, index) => {
+        const lat = place.lat ?? place.coordinates?.latitude ?? (Array.isArray(place.coordinates) ? place.coordinates[1] : null);
+        const lng = place.lng ?? place.coordinates?.longitude ?? (Array.isArray(place.coordinates) ? place.coordinates[0] : null);
+        if (!Number.isFinite(lat) || !Number.isFinite(lng)) return null;
+        const address = typeof place.address === 'string'
+          ? place.address
+          : place.address?.formatted || [
+              place.address?.locality,
+              place.address?.city,
+              place.address?.stateOrProvince,
+              place.address?.country,
+            ].filter(Boolean).join(', ');
+        return {
+          id: place.id,
+          index: index + 1,
+          name: place.name || `Unnamed ${(place.categoryLabel || place.category || 'place').toLowerCase()} place`,
+          address: address || 'Not available in source data',
+          lat,
+          lng,
+          category: place.categoryKey || place.category,
+          website: place.website || null,
+          phone: place.phone || null,
+          openingHours: place.openingHours || null,
+          source: 'OpenStreetMap',
+          sourceUrl: place.sourceUrl,
+          distanceKm: place.distanceKm ?? (Number.isFinite(place.distanceMeters) ? Number((place.distanceMeters / 1000).toFixed(2)) : null),
+          tags: place.sourceTags || {},
+        };
+      })
+      .filter(Boolean),
   };
 }
 
 export function createGlobalPoiChatHandler({
-  search = searchLiveGlobalPlaces,
+  search = searchGlobalPlaces,
   MessageModel = Message,
   contextEngine = conversationContextEngine,
 } = {}) {
@@ -194,21 +288,35 @@ export function createGlobalPoiChatHandler({
     let result;
     try {
       result = await search(intent.query, {
-        coordinates: isValidLocationDataCoordinates(userLocation) ? userLocation : undefined,
+        coordinates: isValidLocationDataCoordinates(userLocation)
+          ? {
+              longitude: Number(userLocation.longitude ?? userLocation.lng),
+              latitude: Number(userLocation.latitude ?? userLocation.lat),
+            }
+          : undefined,
         page: intent.page,
         pageSize: intent.pageSize,
       });
     } catch (error) {
-      if (!(error instanceof LiveLocationProviderError)) throw error;
-      logger.warn(`[Global POI Chat] ${error.provider} provider failed (${error.kind}).`);
-      result = {
-        status: 'PROVIDER_UNAVAILABLE',
-        parsed,
-        resultCount: 0,
-        requestedCount: intent.pageSize || parsed.count || 10,
-        results: [],
-        errorKind: error.kind,
-      };
+      if (error instanceof TypeError && /coordinates/i.test(error.message)) {
+        result = {
+          status: 'LOCATION_REQUIRED',
+          parsed,
+          resultCount: 0,
+          requestedCount: intent.pageSize || parsed.count || 10,
+          results: [],
+        };
+      } else {
+        logger.warn(`[Global POI Chat] Geographic database search failed: ${error.message}`);
+        result = {
+          status: 'DB_UNAVAILABLE',
+          message: "DOERA's geographic database is temporarily unavailable. Please try again shortly.",
+          parsed,
+          resultCount: 0,
+          requestedCount: intent.pageSize || parsed.count || 10,
+          results: [],
+        };
+      }
     }
     const content = formatGlobalPoiResponse(result);
     const locationData = buildGlobalPoiLocationData(result);
@@ -222,7 +330,7 @@ export function createGlobalPoiChatHandler({
       responseType: 'GLOBAL_POI_SEARCH',
       metadata: {
         intent: 'GLOBAL_POI_SEARCH',
-        provider: result.provider || null,
+        provider: 'doera_mongodb',
         searchArea: result.searchArea || null,
         coverage: result.coverage || null,
         cacheStatus: result.cacheStatus || null,
@@ -235,10 +343,10 @@ export function createGlobalPoiChatHandler({
       conversation.globalPoiContext = {
         query: intent.query,
         page: result.page,
-        pageSize: result.requestedCount,
+        pageSize: result.requestedCount || result.pageSize || intent.pageSize || 20,
         hasMore: result.hasMore,
         categoryKey: parsed.category?.key || null,
-        locationName: result.location.name,
+        locationName: result.location?.name || 'your location',
         updatedAt: new Date(),
       };
     } else {

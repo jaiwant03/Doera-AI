@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import mongoose from 'mongoose';
 import GeographicRegion from '../../models/GeographicRegion.js';
 import GlobalDatasetCoverage from '../../models/GlobalDatasetCoverage.js';
 import GlobalDatasetImport from '../../models/GlobalDatasetImport.js';
@@ -45,8 +46,25 @@ function getLocationCandidates(query) {
   return [...new Set(LOCATION_ALIASES.get(normalized) || [normalized])];
 }
 
+function extractStreetAddress(place) {
+  const tags = place.sourceTags && typeof place.sourceTags === 'object' ? place.sourceTags : {};
+  if (tags['addr:full']) return String(tags['addr:full']).trim();
+  const street = [tags['addr:housenumber'], tags['addr:street']].filter(Boolean).join(' ').trim();
+  const parts = [
+    street,
+    tags['addr:suburb'] || place.locality,
+    tags['addr:city'] || place.city,
+    tags['addr:state'] || place.stateOrProvince,
+    tags['addr:postcode'],
+    tags['addr:country'] || place.country,
+  ].map((v) => String(v || '').trim()).filter(Boolean);
+  return [...new Set(parts)].join(', ');
+}
+
 function mapPlace(place, distanceMeters = null) {
   const [longitude, latitude] = place.location.coordinates;
+  const tags = place.sourceTags && typeof place.sourceTags === 'object' ? place.sourceTags : {};
+  const streetAddress = extractStreetAddress(place);
   return {
     id: String(place._id),
     name: String(place.name || '').trim() ||
@@ -58,17 +76,25 @@ function mapPlace(place, distanceMeters = null) {
     category: place.categoryKey,
     categoryStatus: place.categoryStatus || 'SOURCE_TAG_CONFIRMED',
     locationKind: place.locationKind || 'OSM_NODE',
+    osmType: place.sourceObjectType,
+    osmId: place.sourceObjectId,
     coordinates: [longitude, latitude],
     lat: latitude,
     lng: longitude,
     distanceMeters,
+    distanceKm: Number.isFinite(distanceMeters) ? Number((distanceMeters / 1000).toFixed(2)) : null,
     address: {
       country: place.country,
       countryCode: place.countryCode,
       stateOrProvince: place.stateOrProvince,
       city: place.city,
       locality: place.locality,
+      formatted: streetAddress || null,
     },
+    website: tags.website || tags['contact:website'] || tags.url || null,
+    phone: tags.phone || tags['contact:phone'] || tags['contact:mobile'] || null,
+    openingHours: tags.opening_hours || null,
+    sourceTags: tags,
     source: place.source,
     sourceUrl: place.sourceUrl,
     verificationStatus: place.verificationStatus,
@@ -332,6 +358,19 @@ async function searchGlobalPlacesUncached(query, {
     throw new RangeError(`Page size must be an integer from 1 to ${MAX_PAGE_SIZE}.`);
   }
 
+  if (
+    PlaceModel === GlobalPlace &&
+    RegionModel === GeographicRegion &&
+    mongoose.connection &&
+    mongoose.connection.readyState !== 1
+  ) {
+    return {
+      status: 'DB_UNAVAILABLE',
+      message: "DOERA's geographic database is temporarily unavailable. Please try again shortly.",
+      parsed,
+      results: [],
+    };
+  }
   const requestedSize = parsed.count || pageSize || DEFAULT_PAGE_SIZE;
   const limit = Math.min(Math.max(1, Number(requestedSize) || DEFAULT_PAGE_SIZE), MAX_PAGE_SIZE);
   const skip = (page - 1) * limit;
@@ -454,11 +493,14 @@ async function searchGlobalPlacesUncached(query, {
     const aggregation = PlaceModel.aggregate(pipeline);
     aggregation.allowDiskUse?.(true);
     places = await aggregation;
-  } else if (parsed.location.mode === 'NEAR_ME') {
-    if (!isValidCoordinates(coordinates)) {
+  } else if (parsed.location.mode === 'NEAR_ME' || parsed.location.mode === 'COORDINATES') {
+    const targetCoords = parsed.location.mode === 'COORDINATES'
+      ? { longitude: parsed.location.coordinates[0], latitude: parsed.location.coordinates[1] }
+      : coordinates;
+    if (!isValidCoordinates(targetCoords)) {
       throw new TypeError('Valid browser-provided coordinates are required for near-me searches.');
     }
-    centerCoordinates = [coordinates.longitude, coordinates.latitude];
+    centerCoordinates = [targetCoords.longitude, targetCoords.latitude];
     const radius = parsed.radius?.metres || DEFAULT_NEARBY_RADIUS_METRES;
     const aggregation = PlaceModel.aggregate([
       {
@@ -494,7 +536,7 @@ async function searchGlobalPlacesUncached(query, {
 
   const hasMore = places.length > limit;
   const pagePlaces = places.slice(0, limit);
-  const includeDistance = parsed.location.mode === 'NEAR_ME' || Boolean(parsed.radius);
+  const includeDistance = parsed.location.mode === 'NEAR_ME' || parsed.location.mode === 'COORDINATES' || Boolean(parsed.radius);
   const results = pagePlaces.map((place) => {
     const distanceMeters = centerCoordinates && includeDistance
       ? haversineDistanceMeters(centerCoordinates, place.location.coordinates)
@@ -594,4 +636,61 @@ export async function searchGlobalPlaces(query, options = {}) {
   );
 }
 
-export default { searchGlobalPlaces };
+export async function getGlobalCoverageReport({
+  CoverageModel = GlobalDatasetCoverage,
+  RegionModel = GeographicRegion,
+} = {}) {
+  if (
+    CoverageModel === GlobalDatasetCoverage &&
+    mongoose.connection &&
+    mongoose.connection.readyState !== 1
+  ) {
+    return {
+      status: 'DB_UNAVAILABLE',
+      totalDatasets: 0,
+      importedDatasets: 0,
+      totalImportedPlaces: 0,
+      importedRegions: 0,
+      availableCategories: [],
+      datasets: [],
+    };
+  }
+
+  const [datasets, importedRegionsCount] = await Promise.all([
+    CoverageModel.find({ importStatus: 'IMPORTED' })
+      .sort({ importedAt: -1, name: 1 })
+      .select('extractId name scope scopeRegionId countryCodes subdivisionCodes importStatus importedPlaceCount availableCategories importedAt sourceProvider datasetVersion latestImportedVersion attribution license')
+      .lean(),
+    RegionModel.countDocuments({ boundaryStatus: 'IMPORTED' }),
+  ]);
+
+  const totalImportedPlaces = datasets.reduce((sum, d) => sum + (Number(d.importedPlaceCount) || 0), 0);
+  const availableCategories = [...new Set(datasets.flatMap((d) => d.availableCategories || []))].sort();
+
+  return {
+    status: 'OK',
+    totalDatasets: datasets.length,
+    importedDatasets: datasets.length,
+    totalImportedPlaces,
+    importedRegions: importedRegionsCount,
+    availableCategories,
+    datasets: datasets.map((d) => ({
+      extractId: d.extractId,
+      name: d.name,
+      scope: d.scope,
+      scopeRegionId: d.scopeRegionId,
+      countryCodes: d.countryCodes || [],
+      subdivisionCodes: d.subdivisionCodes || [],
+      importStatus: d.importStatus,
+      importedPlaceCount: d.importedPlaceCount || 0,
+      availableCategories: d.availableCategories || [],
+      importedAt: d.importedAt || null,
+      sourceProvider: d.sourceProvider || 'Geofabrik',
+      datasetVersion: d.latestImportedVersion || d.datasetVersion || null,
+      attribution: d.attribution || '© OpenStreetMap contributors',
+      license: d.license || 'ODbL-1.0',
+    })),
+  };
+}
+
+export default { searchGlobalPlaces, getGlobalCoverageReport };

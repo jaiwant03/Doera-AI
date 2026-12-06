@@ -337,12 +337,17 @@ describe('Phase 12 — Global Location Intelligence 25-Scenario Verification Sui
       },
     });
     const diag = await svc.runProviderDiagnostics();
-    expect(diag).toHaveProperty('timestamp');
-    expect(diag).toHaveProperty('cache');
-    expect(diag).toHaveProperty('providers.overpass');
-    expect(diag.providers.overpass.ok).toBe(true);
-    expect(diag.providers.overpass.elementCount).toBe(1);
-    expect(diag).toHaveProperty('providers.nominatim');
-    expect(diag).toHaveProperty('providers.photon');
+    expect(typeof diag.mongoConnected).toBe('boolean');
+    expect(Array.isArray(diag.providers)).toBe(true);
+    const overpassDiag = diag.providers.find((p) => p.provider === 'overpass');
+    expect(overpassDiag).toMatchObject({
+      provider: 'overpass',
+      hostname: 'overpass-api.de',
+      dnsOk: true,
+      ok: true,
+      validJson: true,
+    });
+    expect(diag.providers.find((p) => p.provider === 'nominatim')).toMatchObject({ provider: 'nominatim', ok: true });
+    expect(diag.providers.find((p) => p.provider === 'photon')).toMatchObject({ provider: 'photon', ok: true });
   });
 });

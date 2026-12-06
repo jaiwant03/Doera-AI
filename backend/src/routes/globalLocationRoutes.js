@@ -1,7 +1,7 @@
 import express from 'express';
 import { logger } from '../utils/logger.js';
 import { locationLimiter } from '../middleware/rateLimiter.js';
-import { searchGlobalPlaces } from '../services/globalLocation/searchService.js';
+import { searchGlobalPlaces, getGlobalCoverageReport } from '../services/globalLocation/searchService.js';
 import {
   LiveLocationProviderError,
   searchLiveGlobalPlaces,
@@ -74,6 +74,16 @@ router.post('/live-search', locationLimiter, async (req, res) => {
     }
     logger.error('[Global Location Routes] Live search failed:', error.message);
     res.status(500).json({ error: 'Live global location search failed.' });
+  }
+});
+
+router.get('/coverage', async (_req, res) => {
+  try {
+    const coverage = await getGlobalCoverageReport();
+    res.json(coverage);
+  } catch (error) {
+    logger.error('[Global Location Routes] Coverage report failed:', error.message);
+    res.status(500).json({ error: 'Global location coverage report failed.' });
   }
 });
 
