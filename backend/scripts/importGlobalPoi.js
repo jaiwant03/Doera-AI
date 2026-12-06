@@ -174,6 +174,9 @@ async function main() {
     sourceDatasetVersion: args.datasetVersion,
     sourceSnapshotDate: args.snapshotDate ? new Date(args.snapshotDate) : new Date(`${args.datasetVersion}T00:32:10Z`),
     expectedFileSha256,
+    onProgress: (info) => {
+      console.error(JSON.stringify({ progress: info, timestamp: new Date().toISOString() }));
+    },
   });
 
   console.log(JSON.stringify({ mode: 'IMPORT', database: dbName, result }, null, 2));

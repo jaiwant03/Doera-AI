@@ -383,9 +383,27 @@ export function transformGlobalOsmElement(element, { extractId, datasetVersion }
         .filter((alias) => alias && alias !== normalizedName)
     )];
     const placeType = tags.place;
-    const regionType = ['city', 'town', 'village', 'locality', 'state', 'province', 'district'].includes(placeType)
-      ? placeType
-      : 'admin';
+    const adminLevel = Number.isInteger(Number(tags.admin_level)) ? Number(tags.admin_level) : null;
+    const isCountry = adminLevel === 2;
+    let regionType = 'admin';
+    if (isCountry) {
+      regionType = 'country';
+    } else if (['city', 'town', 'village', 'locality', 'state', 'province', 'district', 'subdistrict'].includes(placeType)) {
+      regionType = placeType;
+    } else if (adminLevel === 4) {
+      regionType = 'state';
+    } else if (adminLevel === 5) {
+      regionType = 'district';
+    } else if (adminLevel === 6) {
+      regionType = 'subdistrict';
+    } else if (adminLevel === 8) {
+      const urbanHint = [tags.operator, tags.official_name, tags['official_name:en'], tags.description, tags.name]
+        .filter(Boolean)
+        .join(' ');
+      if (/\b(corporation|municipality|municipal|managaratchi|metropolitan|city)\b/i.test(urbanHint) || tags.capital) {
+        regionType = 'city';
+      }
+    }
     const subdivisionCode = String(tags['ISO3166-2'] || tags['iso3166-2'] || '').toUpperCase() || null;
     const countryCode = String(
       tags['ISO3166-1:alpha2'] ||
@@ -393,8 +411,6 @@ export function transformGlobalOsmElement(element, { extractId, datasetVersion }
       subdivisionCode?.slice(0, 2) ||
       ''
     ).toUpperCase() || null;
-    const adminLevel = Number.isInteger(Number(tags.admin_level)) ? Number(tags.admin_level) : null;
-    const isCountry = adminLevel === 2;
     const sourceObjectId = String(element.id);
 
     return {
@@ -404,7 +420,7 @@ export function transformGlobalOsmElement(element, { extractId, datasetVersion }
         name,
         normalizedName,
         aliases: regionAliases,
-        regionType: isCountry ? 'country' : regionType,
+        regionType,
         parentRegionId: isCountry || !countryCode ? null : `iso3166-1:${countryCode}`,
         countryCode,
         subdivisionCode,

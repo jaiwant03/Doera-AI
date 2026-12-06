@@ -24,6 +24,7 @@ const LOCATION_ALIASES = new Map([
 const REGION_QUALIFIERS = new Map([
   ['city', ['city']],
   ['district', ['district']],
+  ['subdistrict', ['subdistrict']],
   ['state', ['state', 'province']],
   ['province', ['state', 'province']],
   ['country', ['country']],
@@ -163,8 +164,21 @@ async function findRegion(query, RegionModel) {
     .lean();
 
   if (!matches.length) return { status: 'NOT_RECOGNIZED', matches: [] };
-  if (matches.length > 1) return { status: 'AMBIGUOUS', matches };
-  return { status: 'RESOLVED', region: matches[0] };
+  if (matches.length === 1) return { status: 'RESOLVED', region: matches[0] };
+
+  // When no qualifier was given and multiple admin levels share the exact same name
+  // (e.g. a city/subdistrict and a district), prefer the single urban/city or subdistrict match.
+  if (!qualifierMatch) {
+    const cityMatches = matches.filter((m) => m.regionType === 'city');
+    if (cityMatches.length === 1 && matches.every((m) => ['city', 'district', 'subdistrict', 'admin'].includes(m.regionType))) {
+      return { status: 'RESOLVED', region: cityMatches[0] };
+    }
+    const subdistrictMatches = matches.filter((m) => m.regionType === 'subdistrict');
+    if (subdistrictMatches.length === 1 && matches.every((m) => ['subdistrict', 'district'].includes(m.regionType))) {
+      return { status: 'RESOLVED', region: subdistrictMatches[0] };
+    }
+  }
+  return { status: 'AMBIGUOUS', matches };
 }
 
 async function getCoverage(region, CoverageModel) {

@@ -8,7 +8,7 @@ const GeographicRegionSchema = new mongoose.Schema(
     aliases: { type: [String], default: [] },
     regionType: {
       type: String,
-      enum: ['continent', 'macro_region', 'country', 'state', 'province', 'district', 'city', 'town', 'village', 'locality', 'admin'],
+      enum: ['continent', 'macro_region', 'country', 'state', 'province', 'district', 'subdistrict', 'city', 'town', 'village', 'locality', 'admin'],
       required: true,
     },
     parentRegionId: { type: String, default: null, index: true },

@@ -25,6 +25,8 @@ const MAX_WAY_NODE_REFS = 100000;
 const MAX_RELATION_WAYS = 10000;
 const MAX_RELATION_COORDINATES = 200000;
 const MAX_RELATION_DEPTH = 8;
+const MAX_IN_MEMORY_NODES = 1500000;
+const MAX_CACHED_NESTED_RELATIONS = 50000;
 const IMPORT_LOCK_MS = 30 * 60 * 1000;
 const IMPORT_MODELS = [
   GlobalDatasetCoverage,
@@ -265,6 +267,12 @@ async function runDiscoveryPhase(filePath, job, extractId, datasetVersion) {
   let nodeCount = 0;
   let wayCount = 0;
   let relationCount = 0;
+  let stagedWayCount = 0;
+  let stagedRelationCount = 0;
+  const neededNestedRelationIds = new Set();
+  const stagedRelationIds = new Set();
+  const deferredNestedRelations = new Map();
+
   for await (const block of readOsmPbfBlocks(filePath)) {
     if (block.index <= job.lastCompletedBlock) continue;
 
@@ -295,6 +303,7 @@ async function runDiscoveryPhase(filePath, job, extractId, datasetVersion) {
       } else if (element.type === 'way') {
         wayCount += 1;
         if (!isCategorized(element.tags || {})) continue;
+        stagedWayCount += 1;
         wayOperations.push(stageOperation(
           GlobalOsmWayStage,
           { jobId: job._id, wayId: String(element.id) },
@@ -312,20 +321,39 @@ async function runDiscoveryPhase(filePath, job, extractId, datasetVersion) {
         const tags = element.tags || {};
         const categoryKey = isCategorized(tags) ? categoryFromOsmTags(tags) : null;
         const administrativeBoundary = isAdministrativeRelation(tags);
-        relationOperations.push(stageOperation(
-          GlobalOsmRelationStage,
-          { jobId: job._id, relationId: String(element.id) },
-          {
-            jobId: job._id,
-            relationId: String(element.id),
-            tags,
-            members: element.members?.length <= MAX_RELATION_WAYS ? element.members : [],
-            timestamp: timestampDate(element.timestamp),
-            categoryKey,
-            isAdministrativeBoundary: administrativeBoundary,
-            oversized: (element.members?.length || 0) > MAX_RELATION_WAYS,
+        const relId = String(element.id);
+        const members = element.members?.length <= MAX_RELATION_WAYS ? element.members : [];
+        const oversized = (element.members?.length || 0) > MAX_RELATION_WAYS;
+
+        if (categoryKey || administrativeBoundary) {
+          stagedRelationIds.add(relId);
+          stagedRelationCount += 1;
+          for (const m of members) {
+            if (m.type === 'relation') neededNestedRelationIds.add(String(m.ref));
           }
-        ));
+          relationOperations.push(stageOperation(
+            GlobalOsmRelationStage,
+            { jobId: job._id, relationId: relId },
+            {
+              jobId: job._id,
+              relationId: relId,
+              tags,
+              members,
+              timestamp: timestampDate(element.timestamp),
+              categoryKey,
+              isAdministrativeBoundary: administrativeBoundary,
+              oversized,
+            }
+          ));
+        } else if (deferredNestedRelations.size < MAX_CACHED_NESTED_RELATIONS) {
+          deferredNestedRelations.set(relId, {
+            relationId: relId,
+            tags,
+            members,
+            timestamp: timestampDate(element.timestamp),
+            oversized,
+          });
+        }
       }
     }
 
@@ -333,16 +361,67 @@ async function runDiscoveryPhase(filePath, job, extractId, datasetVersion) {
     await writeInBatches(GlobalPlaceDatasetMembership, membershipOperations);
     await writeInBatches(GlobalOsmWayStage, wayOperations);
     await writeInBatches(GlobalOsmRelationStage, relationOperations);
-    await recordBlock(job, 'DISCOVERY', block.index, {
-      processedBlocks: 1,
-      processedNodes: block.elements.filter((element) => element.type === 'node').length,
-      processedWays: block.elements.filter((element) => element.type === 'way').length,
-      processedRelations: block.elements.filter((element) => element.type === 'relation').length,
-      insertedPlaces: placeSummary.upserted,
-      updatedPlaces: placeSummary.modified,
-      rejectedElements,
-      rejectedInvalidCoordinates,
-      acceptedNodes: placeOperations.length,
+    if (
+      placeOperations.length ||
+      wayOperations.length ||
+      relationOperations.length ||
+      block.index % 100 === 0
+    ) {
+      await recordBlock(job, 'DISCOVERY', block.index, {
+        processedBlocks: 1,
+        processedNodes: block.elements.filter((element) => element.type === 'node').length,
+        processedWays: block.elements.filter((element) => element.type === 'way').length,
+        processedRelations: block.elements.filter((element) => element.type === 'relation').length,
+        insertedPlaces: placeSummary.upserted,
+        updatedPlaces: placeSummary.modified,
+        rejectedElements,
+        rejectedInvalidCoordinates,
+        acceptedNodes: placeOperations.length,
+      });
+    }
+  }
+
+  // Stage any nested child relations referenced by relevant administrative/categorized relations
+  const nestedOps = [];
+  const queue = [...neededNestedRelationIds].filter((id) => !stagedRelationIds.has(id));
+  while (queue.length) {
+    const childId = queue.pop();
+    if (stagedRelationIds.has(childId)) continue;
+    const child = deferredNestedRelations.get(childId);
+    if (!child) continue;
+    stagedRelationIds.add(childId);
+    stagedRelationCount += 1;
+    for (const m of child.members) {
+      if (m.type === 'relation' && !stagedRelationIds.has(String(m.ref))) {
+        queue.push(String(m.ref));
+      }
+    }
+    nestedOps.push(stageOperation(
+      GlobalOsmRelationStage,
+      { jobId: job._id, relationId: child.relationId },
+      {
+        jobId: job._id,
+        relationId: child.relationId,
+        tags: child.tags,
+        members: child.members,
+        timestamp: child.timestamp,
+        categoryKey: null,
+        isAdministrativeBoundary: false,
+        oversized: child.oversized,
+      }
+    ));
+  }
+  deferredNestedRelations.clear();
+  if (nestedOps.length) await writeInBatches(GlobalOsmRelationStage, nestedOps);
+
+  if (job.onProgress) {
+    await job.onProgress({
+      phase: 'DISCOVERY_COMPLETE',
+      nodeCount,
+      wayCount,
+      relationCount,
+      stagedWayCount,
+      stagedRelationCount,
     });
   }
 
@@ -350,57 +429,57 @@ async function runDiscoveryPhase(filePath, job, extractId, datasetVersion) {
     { _id: job._id, lockToken: job.lockToken },
     { $set: { phase: 'WAY_RESOLUTION', lastCompletedBlock: -1 } }
   );
-  return { nodeCount, wayCount, relationCount };
+  return { nodeCount, wayCount, relationCount, stagedWayCount, stagedRelationCount };
 }
 
 async function runWayResolutionPhase(filePath, job) {
+  const [existingWays, stagedRelations] = await Promise.all([
+    GlobalOsmWayStage.find({ jobId: job._id }).select('wayId').lean(),
+    GlobalOsmRelationStage.find({ jobId: job._id }).select('members').lean(),
+  ]);
+  const candidateIds = new Set(existingWays.map((w) => w.wayId));
+  const referencedIds = new Set();
+  for (const rel of stagedRelations) {
+    for (const m of rel.members || []) {
+      if (m.type === 'way') referencedIds.add(String(m.ref));
+    }
+  }
+
+  let stagedReferencedWays = 0;
   for await (const block of readOsmPbfBlocks(filePath)) {
     if (block.index <= job.lastCompletedBlock) continue;
-    const ways = block.elements.filter((element) => element.type === 'way');
-    const wayIds = ways.map((way) => String(way.id));
-    const candidates = wayIds.length
-      ? await GlobalOsmWayStage.find({ jobId: job._id, wayId: { $in: wayIds } })
-        .select('wayId categoryKey')
-        .lean()
-      : [];
-    const candidateIds = new Set(candidates.map((way) => way.wayId));
-
-    const referencedIds = new Set();
-    if (wayIds.length) {
-      const members = await GlobalOsmRelationStage.aggregate([
-        {
-          $match: {
-            jobId: job._id,
-            'members.type': 'way',
-            'members.ref': { $in: wayIds },
-          },
-        },
-        { $unwind: '$members' },
-        { $match: { 'members.type': 'way', 'members.ref': { $in: wayIds } } },
-        { $project: { _id: 0, wayId: '$members.ref' } },
-      ]);
-      for (const member of members) referencedIds.add(member.wayId);
-    }
-
     const operations = [];
-    for (const way of ways) {
-      const wayId = String(way.id);
+    for (const element of block.elements) {
+      if (element.type !== 'way') continue;
+      const wayId = String(element.id);
       if (!candidateIds.has(wayId) && !referencedIds.has(wayId)) continue;
+      if (!candidateIds.has(wayId)) stagedReferencedWays += 1;
       operations.push(stageOperation(
         GlobalOsmWayStage,
         { jobId: job._id, wayId },
         {
           jobId: job._id,
           wayId,
-          refs: way.refs.map(String),
-          tags: way.tags || {},
-          categoryKey: categoryFromOsmTags(way.tags || {}) || null,
-          timestamp: timestampDate(way.timestamp),
+          refs: element.refs.map(String),
+          tags: element.tags || {},
+          categoryKey: categoryFromOsmTags(element.tags || {}) || null,
+          timestamp: timestampDate(element.timestamp),
         }
       ));
     }
-    await writeInBatches(GlobalOsmWayStage, operations);
-    await recordBlock(job, 'WAY_RESOLUTION', block.index, {});
+    if (operations.length) {
+      await writeInBatches(GlobalOsmWayStage, operations);
+      await recordBlock(job, 'WAY_RESOLUTION', block.index, {});
+    } else if (block.index % 200 === 0) {
+      await recordBlock(job, 'WAY_RESOLUTION', block.index, {});
+    }
+  }
+
+  if (job.onProgress) {
+    await job.onProgress({
+      phase: 'WAY_RESOLUTION_COMPLETE',
+      totalStagedWays: candidateIds.size + stagedReferencedWays,
+    });
   }
 
   await GlobalDatasetImport.updateOne(
@@ -410,43 +489,86 @@ async function runWayResolutionPhase(filePath, job) {
 }
 
 async function runNodeResolutionPhase(filePath, job) {
+  const neededNodeIds = new Set();
+  const wayCursor = GlobalOsmWayStage.find({ jobId: job._id, refs: { $ne: [] } })
+    .select('refs')
+    .lean()
+    .cursor({ batchSize: 1000 });
+  for await (const way of wayCursor) {
+    for (const ref of way.refs || []) neededNodeIds.add(ref);
+  }
+
+  const nodeCoordMap = new Map();
+  let overflowOperations = [];
+  let spilledToMongo = 0;
+
   for await (const block of readOsmPbfBlocks(filePath)) {
-    if (block.index <= job.lastCompletedBlock) continue;
-    const nodes = block.elements.filter((element) => element.type === 'node');
-    const nodeIds = nodes.map((node) => String(node.id));
-    const referencedNodeIds = nodeIds.length
-      ? new Set(await GlobalOsmWayStage.distinct('refs', {
-          jobId: job._id,
-          refs: { $in: nodeIds },
-        }))
-      : new Set();
-    const operations = nodes
-      .filter((node) => referencedNodeIds.has(String(node.id)))
-      .map((node) => stageOperation(
-        GlobalOsmNodeStage,
-        { jobId: job._id, nodeId: String(node.id) },
-        {
-          jobId: job._id,
-          nodeId: String(node.id),
-          longitude: node.lon,
-          latitude: node.lat,
+    let sawNonNode = false;
+    for (const element of block.elements) {
+      if (element.type !== 'node') {
+        sawNonNode = true;
+        continue;
+      }
+      const nodeId = String(element.id);
+      if (!neededNodeIds.has(nodeId)) continue;
+      if (nodeCoordMap.size < MAX_IN_MEMORY_NODES) {
+        nodeCoordMap.set(nodeId, [element.lon, element.lat]);
+      } else {
+        spilledToMongo += 1;
+        overflowOperations.push(stageOperation(
+          GlobalOsmNodeStage,
+          { jobId: job._id, nodeId },
+          {
+            jobId: job._id,
+            nodeId,
+            longitude: element.lon,
+            latitude: element.lat,
+          }
+        ));
+        if (overflowOperations.length >= WRITE_BATCH_SIZE) {
+          await writeInBatches(GlobalOsmNodeStage, overflowOperations);
+          overflowOperations = [];
         }
-      ));
-    await writeInBatches(GlobalOsmNodeStage, operations);
-    await recordBlock(job, 'NODE_RESOLUTION', block.index, {});
+      }
+    }
+    if (sawNonNode || (neededNodeIds.size > 0 && nodeCoordMap.size + spilledToMongo >= neededNodeIds.size)) {
+      break;
+    }
+    if (block.index % 200 === 0) {
+      await refreshImportLock(job);
+    }
+  }
+  if (overflowOperations.length) {
+    await writeInBatches(GlobalOsmNodeStage, overflowOperations);
+  }
+
+  if (job.onProgress) {
+    await job.onProgress({
+      phase: 'NODE_RESOLUTION_COMPLETE',
+      neededNodes: neededNodeIds.size,
+      inMemoryNodes: nodeCoordMap.size,
+      spilledNodes: spilledToMongo,
+    });
   }
 
   await GlobalDatasetImport.updateOne(
     { _id: job._id, lockToken: job.lockToken },
     { $set: { phase: 'GEOMETRY_BUILD', lastCompletedBlock: -1 } }
   );
+  return nodeCoordMap;
 }
 
-async function getWayCoordinates(jobId, ways) {
+async function getWayCoordinates(jobId, ways, nodeCoordMap = null) {
   const refs = [...new Set(ways.flatMap((way) => way.refs))];
   const nodeMap = new Map();
-  for (let offset = 0; offset < refs.length; offset += NODE_LOOKUP_BATCH_SIZE) {
-    const nodeIds = refs.slice(offset, offset + NODE_LOOKUP_BATCH_SIZE);
+  const missingRefs = [];
+  for (const ref of refs) {
+    const inMem = nodeCoordMap?.get(ref);
+    if (inMem) nodeMap.set(ref, inMem);
+    else missingRefs.push(ref);
+  }
+  for (let offset = 0; offset < missingRefs.length; offset += NODE_LOOKUP_BATCH_SIZE) {
+    const nodeIds = missingRefs.slice(offset, offset + NODE_LOOKUP_BATCH_SIZE);
     const nodes = await GlobalOsmNodeStage.find({
       jobId,
       nodeId: { $in: nodeIds },
@@ -467,7 +589,7 @@ function isClosedRing(refs) {
   return refs.length >= 4 && refs[0] === refs[refs.length - 1];
 }
 
-async function buildWayGeometries(job, extractId, datasetVersion) {
+async function buildWayGeometries(job, extractId, datasetVersion, nodeCoordMap = null) {
   const cursor = GlobalOsmWayStage.find({ jobId: job._id, refs: { $ne: [] } })
     .lean()
     .cursor({ batchSize: WAY_BUILD_BATCH_SIZE });
@@ -483,7 +605,7 @@ async function buildWayGeometries(job, extractId, datasetVersion) {
   let processed = 0;
   const buildBatch = async (ways) => {
     if (!ways.length) return;
-    const coordinatesByWay = await getWayCoordinates(job._id, ways);
+    const coordinatesByWay = await getWayCoordinates(job._id, ways, nodeCoordMap);
     const wayOperations = [];
     const placeOperations = [];
     const membershipOperations = [];
@@ -1057,8 +1179,9 @@ export async function importOsmPbfExtract({
       job.phase = 'NODE_RESOLUTION';
       job.lastCompletedBlock = -1;
     }
-    if (job.phase === 'NODE_RESOLUTION') {
-      await runNodeResolutionPhase(filePath, job);
+    let nodeCoordMap = null;
+    if (job.phase === 'NODE_RESOLUTION' || job.phase === 'GEOMETRY_BUILD') {
+      nodeCoordMap = await runNodeResolutionPhase(filePath, job);
       job.phase = 'GEOMETRY_BUILD';
     }
 
@@ -1066,7 +1189,8 @@ export async function importOsmPbfExtract({
       { _id: job._id, lockToken },
       { $set: { phase: 'GEOMETRY_BUILD', lastCompletedBlock: -1 } }
     );
-    const waySummary = await buildWayGeometries(job, extractId, datasetVersion);
+    const waySummary = await buildWayGeometries(job, extractId, datasetVersion, nodeCoordMap);
+    if (nodeCoordMap) nodeCoordMap.clear();
     const relationSummary = await importRelations(job, extractId, datasetVersion);
     await associatePlacesWithBoundaries(extractId, job._id, job);
     await reconcileStaleMemberships(extractId, job._id);
