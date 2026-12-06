@@ -122,7 +122,7 @@ export function formatGlobalPoiResponse(result) {
 
   result.results.forEach((place, index) => {
     lines.push(`${index + 1}. **${escapeMarkdownText(place.name || `Unnamed ${categoryLabel.toLowerCase()} place`)}**`);
-    lines.push(`   - Category: ${place.categoryLabel} (matched from OSM source tags)`);
+    lines.push(`   - Category: ${place.categorySubtype || place.categoryLabel} (${place.matchType === 'RELATED_MATCH' ? 'related OSM tag' : 'matched from OSM source tags'})`);
     if (place.address) lines.push(`   - Address: ${escapeMarkdownText(place.address)}`);
     const distance = formatDistance(place.distanceMeters);
     if (distance) lines.push(`   - Straight-line distance from search origin: ${distance}`);

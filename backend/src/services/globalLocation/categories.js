@@ -186,8 +186,14 @@ const CATEGORY_DEFINITIONS = [
   {
     key: 'laptop_repair',
     label: 'Laptop and computer repair',
-    aliases: ['laptop repair centres', 'laptop repair centers', 'laptop repair', 'computer repair'],
+    aliases: ['laptop repair centres', 'laptop repair centers', 'laptop repair', 'computer repair', 'computer repair shops', 'computer repair shop'],
     tags: [['craft', 'computer_repair'], ['service:computer', 'repair']],
+  },
+  {
+    key: 'computer_shops',
+    label: 'Computer shops',
+    aliases: ['computer shops', 'computer shop', 'computer stores', 'computer store', 'laptop stores', 'laptop store'],
+    tags: [['shop', 'computer']],
   },
   {
     key: 'mobile_repair',
@@ -228,6 +234,7 @@ const CATEGORY_DEFINITIONS = [
 
 const CLASSIFICATION_PRIORITY = [
   'laptop_repair',
+  'computer_shops',
   'mobile_repair',
   'clinics',
   'hospitals',

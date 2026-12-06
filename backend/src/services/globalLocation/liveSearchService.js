@@ -1,6 +1,8 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { acquireDistributedLock, getRedisClient, isRedisAvailable, releaseDistributedLock } from '../../config/redis.js';
 import { cacheService } from '../cacheService.js';
+import { mongoPoiCacheAdapter } from '../../models/GlobalPoiCache.js';
+import { logger } from '../../utils/logger.js';
 import { categoryMatchesTags } from './categories.js';
 import {
   isPointWithinAreaGeometry,
@@ -13,6 +15,24 @@ import { parseGlobalLocationRequest } from './requestParser.js';
 const NOMINATIM_URL = 'https://nominatim.openstreetmap.org/search';
 const PHOTON_URL = 'https://photon.komoot.io/api/';
 const OVERPASS_URL = 'https://overpass-api.de/api/interpreter';
+export const OVERPASS_PROVIDER_REGISTRY = [
+  {
+    id: 'overpass-de',
+    name: 'Overpass API Main (DE)',
+    url: OVERPASS_URL,
+    coverage: 'global',
+    priority: 1,
+    policy: 'Public OSM Overpass instance; rate-limited per IP',
+  },
+  {
+    id: 'overpass-private-coffee',
+    name: 'Overpass API Mirror (private.coffee)',
+    url: 'https://overpass.private.coffee/api/interpreter',
+    coverage: 'global',
+    priority: 2,
+    policy: 'Public OSM Overpass mirror; used only on primary timeout/5xx failover',
+  },
+];
 const USER_AGENT = 'DoeraAI-GlobalPOI/1.0 (contact@doera.ai)';
 const DEFAULT_RADIUS_METRES = 5000;
 const MAX_RADIUS_METRES = 100000;
@@ -348,6 +368,28 @@ function deduplicatePlaces(places) {
   });
 }
 
+function classifySubtypeMatch(category, sourceTags = {}) {
+  if (category?.key === 'parks') {
+    if (sourceTags.leisure === 'park') return { matchType: 'EXACT_MATCH', categorySubtype: 'Public park' };
+    if (sourceTags.leisure === 'garden') return { matchType: 'RELATED_MATCH', categorySubtype: 'Garden (related green space)' };
+    if (sourceTags.leisure === 'nature_reserve') return { matchType: 'RELATED_MATCH', categorySubtype: 'Nature reserve (related)' };
+    if (sourceTags.leisure === 'recreation_ground' || sourceTags.landuse === 'recreation_ground') {
+      return { matchType: 'RELATED_MATCH', categorySubtype: 'Recreation ground (related)' };
+    }
+    return { matchType: 'RELATED_MATCH', categorySubtype: 'Green space (related)' };
+  }
+  if (category?.key === 'tourist_attractions') {
+    if (sourceTags.tourism === 'attraction') return { matchType: 'EXACT_MATCH', categorySubtype: 'Tourist attraction' };
+    if (sourceTags.tourism) return { matchType: 'EXACT_MATCH', categorySubtype: `Tourism (${sourceTags.tourism})` };
+    if (sourceTags.historic) return { matchType: 'RELATED_MATCH', categorySubtype: `Historic ${sourceTags.historic} (related)` };
+    if (sourceTags.natural) return { matchType: 'RELATED_MATCH', categorySubtype: `Natural ${sourceTags.natural} (related)` };
+  }
+  if (category?.key === 'computer_shops') {
+    return { matchType: 'EXACT_MATCH', categorySubtype: 'Computer shop' };
+  }
+  return { matchType: 'EXACT_MATCH', categorySubtype: category?.label || 'Verified place' };
+}
+
 function createAbortSignal(timeoutMs) {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), timeoutMs);
@@ -427,10 +469,13 @@ function createLiveGlobalLocationService({
         }
 
         try {
-          const response = await operation(policy.timeoutMs);
+          const startedReqAt = now();
+          const response = await operation(policy.timeoutMs, attempt);
           circuit.success();
+          logger.info(`[GlobalPOI] Provider ${provider} succeeded (attempt ${attempt + 1}/${maxAttempts}, ${now() - startedReqAt}ms).`);
           return response;
         } catch (error) {
+          logger.warn(`[GlobalPOI] Provider ${provider} attempt ${attempt + 1}/${maxAttempts} failed (${error.code || error.message}).`);
           if (!isRetryableProviderError(error) || attempt === maxAttempts - 1) throw error;
           const jitterMs = Math.floor(Math.random() * 400);
           const backoffMs = Math.max(
@@ -454,11 +499,12 @@ function createLiveGlobalLocationService({
     }
   }
 
-  async function fetchJson(provider, url, init = {}) {
-    return runProviderRequest(provider, async (timeoutMs) => {
+  async function fetchJson(provider, urlOrResolver, init = {}) {
+    return runProviderRequest(provider, async (timeoutMs, attempt = 0) => {
+      const targetUrl = typeof urlOrResolver === 'function' ? urlOrResolver(attempt) : urlOrResolver;
       const timeout = createAbortSignal(timeoutMs);
       try {
-        const response = await fetchImpl(url, {
+        const response = await fetchImpl(targetUrl, {
           ...init,
           headers: {
             Accept: 'application/json, */*',
@@ -606,27 +652,55 @@ function createLiveGlobalLocationService({
     };
   }
 
+  async function persistentCacheGet(key) {
+    const fast = await cache.get(key);
+    if (fast !== null && fast !== undefined) return fast;
+    const persisted = await mongoPoiCacheAdapter.get(key);
+    if (persisted !== null && persisted !== undefined) {
+      await cache.set(key, persisted, CACHE_TTL_SECONDS);
+      return persisted;
+    }
+    return null;
+  }
+
+  async function persistentCacheSet(key, val, ttlSeconds, meta = {}) {
+    await cache.set(key, val, ttlSeconds);
+    await mongoPoiCacheAdapter.set(key, val, ttlSeconds, meta);
+  }
+
   async function searchOverpass(category, searchArea) {
     const keyData = JSON.stringify({ category: category.key, searchArea });
     const digest = createHash('sha256').update(keyData).digest('hex');
-    return cache.getOrSet(`live-global-poi:overpass:v2:${digest}`, async () => {
-      const query = buildOverpassQuery(category, searchArea);
-      const data = await fetchJson('overpass', OVERPASS_URL, {
+    const cacheKey = `live-global-poi:overpass:v2:${digest}`;
+    const cached = await persistentCacheGet(cacheKey);
+    if (cached) return cached;
+
+    const query = buildOverpassQuery(category, searchArea);
+    const data = await fetchJson(
+      'overpass',
+      (attempt) => OVERPASS_PROVIDER_REGISTRY[Math.min(attempt, OVERPASS_PROVIDER_REGISTRY.length - 1)].url,
+      {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' },
         body: new URLSearchParams({ data: query }).toString(),
-      });
-      if (!Array.isArray(data?.elements)) {
-        throw new LiveLocationProviderError('Overpass API', 'Overpass returned an invalid element list.', {
-          status: 502,
-          code: 'INVALID_RESPONSE',
-        });
       }
-      return {
-        elements: data.elements,
-        partial: Boolean(data.remark),
-      };
-    }, CACHE_TTL_SECONDS);
+    );
+    if (!Array.isArray(data?.elements)) {
+      throw new LiveLocationProviderError('Overpass API', 'Overpass returned an invalid element list.', {
+        status: 502,
+        code: 'INVALID_RESPONSE',
+      });
+    }
+    const result = {
+      elements: data.elements,
+      partial: Boolean(data.remark),
+    };
+    await persistentCacheSet(cacheKey, result, CACHE_TTL_SECONDS, {
+      kind: 'overpass',
+      categoryKey: category.key,
+      scope: searchArea.type,
+    });
+    return result;
   }
 
   async function searchUncached(query, { coordinates, page, pageSize }) {
@@ -810,6 +884,7 @@ function createLiveGlobalLocationService({
         const distanceMeters = ['RADIUS', 'APPROXIMATE_RADIUS'].includes(searchArea.type)
           ? haversineDistanceMeters(searchArea.center, point)
           : null;
+        const subtype = classifySubtypeMatch(parsed.category, place.sourceTags);
         return {
           id: `osm:${place.sourceObjectType}:${place.sourceObjectId}`,
           source: 'OpenStreetMap',
@@ -818,6 +893,8 @@ function createLiveGlobalLocationService({
           name: place.name || null,
           categoryKey: place.categoryKey,
           categoryLabel: parsed.category.label,
+          categorySubtype: subtype.categorySubtype,
+          matchType: subtype.matchType,
           categoryStatus: place.categoryStatus,
           coordinates: { longitude: point[0], latitude: point[1] },
           localizedNames: place.localizedNames,
@@ -938,8 +1015,9 @@ function createLiveGlobalLocationService({
       .digest('hex');
     const cacheKey = `live-global-poi:search:v2:${digest}`;
     const staleCacheKey = `${cacheKey}:stale`;
-    const cached = await cache.get(cacheKey);
+    const cached = await persistentCacheGet(cacheKey);
     if (cached !== null && cached !== undefined) {
+      logger.info(`[GlobalPOI] Cache hit for query (${cached.searchArea?.type || 'unknown'}).`);
       return cached.status === 'OK'
         ? { ...cached, cacheStatus: 'CACHED' }
         : cached;
@@ -959,13 +1037,22 @@ function createLiveGlobalLocationService({
       }
       const result = await pendingSearch;
       if (result.status === 'OK') {
-        await cache.set(staleCacheKey, result, STALE_CACHE_TTL_SECONDS);
+        await persistentCacheSet(cacheKey, result, CACHE_TTL_SECONDS, {
+          kind: 'search',
+          categoryKey: result.parsed?.category?.key,
+          scope: result.searchArea?.type,
+        });
+        await persistentCacheSet(staleCacheKey, result, STALE_CACHE_TTL_SECONDS, {
+          kind: 'stale',
+          categoryKey: result.parsed?.category?.key,
+          scope: result.searchArea?.type,
+        });
         return { ...result, cacheStatus: 'LIVE' };
       }
       return result;
     } catch (error) {
       if (error instanceof LiveLocationProviderError) {
-        const stale = await cache.get(staleCacheKey);
+        const stale = await persistentCacheGet(staleCacheKey);
         if (stale?.status === 'OK') {
           return {
             ...stale,
