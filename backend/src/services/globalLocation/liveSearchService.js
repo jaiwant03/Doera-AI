@@ -99,7 +99,7 @@ function classifyProviderError(code) {
   return 'PROVIDER_ERROR';
 }
 
-function classifyFetchTransportError(error) {
+export function classifyFetchTransportError(error) {
   const causeCode = error?.cause?.code || error?.code || null;
   const name = error?.name || 'Error';
   if (name === 'AbortError' || name === 'TimeoutError' || causeCode === 'UND_ERR_CONNECT_TIMEOUT' || causeCode === 'ETIMEDOUT') {
