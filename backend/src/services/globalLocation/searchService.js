@@ -358,19 +358,6 @@ async function searchGlobalPlacesUncached(query, {
     throw new RangeError(`Page size must be an integer from 1 to ${MAX_PAGE_SIZE}.`);
   }
 
-  if (
-    PlaceModel === GlobalPlace &&
-    RegionModel === GeographicRegion &&
-    mongoose.connection &&
-    mongoose.connection.readyState !== 1
-  ) {
-    return {
-      status: 'DB_UNAVAILABLE',
-      message: "DOERA's geographic database is temporarily unavailable. Please try again shortly.",
-      parsed,
-      results: [],
-    };
-  }
   const requestedSize = parsed.count || pageSize || DEFAULT_PAGE_SIZE;
   const limit = Math.min(Math.max(1, Number(requestedSize) || DEFAULT_PAGE_SIZE), MAX_PAGE_SIZE);
   const skip = (page - 1) * limit;
@@ -382,6 +369,18 @@ async function searchGlobalPlacesUncached(query, {
   let centerCoordinates = null;
 
   if (parsed.location.mode === 'EXPLICIT') {
+    if (
+      RegionModel === GeographicRegion &&
+      mongoose.connection &&
+      mongoose.connection.readyState !== 1
+    ) {
+      return {
+        status: 'DB_UNAVAILABLE',
+        message: "DOERA's geographic database is temporarily unavailable. Please try again shortly.",
+        parsed,
+        results: [],
+      };
+    }
     const resolution = await findRegion(parsed.location.query, RegionModel);
     if (resolution.status !== 'RESOLVED') {
       return {
@@ -499,6 +498,18 @@ async function searchGlobalPlacesUncached(query, {
       : coordinates;
     if (!isValidCoordinates(targetCoords)) {
       throw new TypeError('Valid browser-provided coordinates are required for near-me searches.');
+    }
+    if (
+      PlaceModel === GlobalPlace &&
+      mongoose.connection &&
+      mongoose.connection.readyState !== 1
+    ) {
+      return {
+        status: 'DB_UNAVAILABLE',
+        message: "DOERA's geographic database is temporarily unavailable. Please try again shortly.",
+        parsed,
+        results: [],
+      };
     }
     centerCoordinates = [targetCoords.longitude, targetCoords.latitude];
     const radius = parsed.radius?.metres || DEFAULT_NEARBY_RADIUS_METRES;

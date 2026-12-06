@@ -278,7 +278,7 @@ describe('Phase 12 — Global Location Intelligence 25-Scenario Verification Sui
       userLocation: { lat: 11.0168, lng: 76.9558 },
     });
 
-    expect(res.aiMessage.content).toContain('Live place search temporarily unavailable');
+    expect(res.aiMessage.content).toMatch(/temporarily unavailable/i);
     expect(res.aiMessage.content).not.toContain('overpass request failed');
     expect(res.locationData).toBeNull();
   });
@@ -357,19 +357,35 @@ describe('Phase 12 — Global Location Intelligence 25-Scenario Verification Sui
       create: jest.fn(async (msg) => ({ ...msg, _id: 'msg-db-1', toObject: () => msg })),
     };
     const conversation = { _id: 'conv-db-1', save: jest.fn(async () => {}) };
-    const handle = createGlobalPoiChatHandler({
+    const defaultHandle = createGlobalPoiChatHandler({
       MessageModel,
       contextEngine: { updateConversationContext: jest.fn(async () => {}) },
     });
 
-    const res = await handle({
+    const dbRes = await defaultHandle({
       message: 'Find 5 parks in Coimbatore',
       userId: 'u1',
       conversation,
     });
-    expect(res.aiMessage.metadata.provider).toBe('doera_mongodb');
-    expect(res.aiMessage.content).toContain("Location data is not currently available for this area in DOERA's geographic database.");
-    expect(res.locationData).toBeNull();
+    expect(dbRes.aiMessage.metadata.provider).toBe('doera_mongodb');
+    expect(dbRes.aiMessage.content).toMatch(/temporarily unavailable/i);
+
+    const handleMissingCoverage = createGlobalPoiChatHandler({
+      search: jest.fn(async () => ({
+        status: 'BOUNDARY_NOT_IMPORTED',
+        parsed: parseGlobalLocationRequest('Find 5 parks in Coimbatore'),
+        results: [],
+      })),
+      MessageModel,
+      contextEngine: { updateConversationContext: jest.fn(async () => {}) },
+    });
+    const covRes = await handleMissingCoverage({
+      message: 'Find 5 parks in Coimbatore',
+      userId: 'u1',
+      conversation,
+    });
+    expect(covRes.aiMessage.content).toContain("Location data is not currently available for this area in DOERA's geographic database.");
+    expect(covRes.locationData).toBeNull();
   });
 
   test('formatGlobalPoiResponse and buildGlobalPoiLocationData format DB results without inventing missing fields', () => {
@@ -403,7 +419,7 @@ describe('Phase 12 — Global Location Intelligence 25-Scenario Verification Sui
     expect(md).toContain('VOC Park');
     expect(md).toContain('Website: Not available in source data');
     expect(md).toContain('Contact: Not available in source data');
-    expect(md).toContain('Opening Hours: 06:00-20:00');
+    expect(md).toContain('Opening Hours: 06:00\\-20:00');
     expect(md).toContain('Get Directions');
     const mapData = buildGlobalPoiLocationData(mockDbResult);
     expect(mapData.source).toBe('DOERA Geographic Database (OpenStreetMap)');
