@@ -22,15 +22,8 @@ export const OVERPASS_PROVIDER_REGISTRY = [
     url: OVERPASS_URL,
     coverage: 'global',
     priority: 1,
-    policy: 'Public OSM Overpass instance; rate-limited per IP',
-  },
-  {
-    id: 'overpass-private-coffee',
-    name: 'Overpass API Mirror (private.coffee)',
-    url: 'https://overpass.private.coffee/api/interpreter',
-    coverage: 'global',
-    priority: 2,
-    policy: 'Public OSM Overpass mirror; used only on primary timeout/5xx failover',
+    verified: true,
+    policy: 'Official public OSM Overpass instance; rate-limited per IP',
   },
 ];
 const USER_AGENT = 'DoeraAI-GlobalPOI/1.0 (contact@doera.ai)';
@@ -94,6 +87,7 @@ const CONTINENT_SAMPLE_HUBS = {
 function classifyProviderError(code) {
   if (code === 'TIMEOUT') return 'TIMEOUT';
   if (code === 'HTTP_429') return 'RATE_LIMITED';
+  if (code === 'INVALID_RESPONSE') return 'INVALID_RESPONSE';
   if (String(code).startsWith('HTTP_')) return 'HTTP_ERROR';
   if (code === 'NETWORK_ERROR') return 'NETWORK_ERROR';
   if (code === 'PROVIDER_QUEUE_FULL' || code === 'PROVIDER_QUEUE_TIMEOUT') return 'BUSY';
@@ -519,8 +513,19 @@ function createLiveGlobalLocationService({
             code: `HTTP_${response.status}`,
           });
         }
+        const contentType = String(response.headers?.get?.('content-type') || '').toLowerCase();
+        if (contentType && /\b(text\/html|application\/xhtml|text\/xml|application\/xml)\b/i.test(contentType)) {
+          throw new LiveLocationProviderError(provider, `${provider} returned HTML/XML instead of JSON (${contentType}).`, {
+            status: 502,
+            code: 'INVALID_RESPONSE',
+          });
+        }
         try {
-          return await response.json();
+          const parsedJson = await response.json();
+          if (!parsedJson || typeof parsedJson !== 'object') {
+            throw new Error('Empty or non-object JSON payload');
+          }
+          return parsedJson;
         } catch {
           throw new LiveLocationProviderError(provider, `${provider} returned invalid JSON.`, {
             status: 502,
@@ -676,9 +681,10 @@ function createLiveGlobalLocationService({
     if (cached) return cached;
 
     const query = buildOverpassQuery(category, searchArea);
+    const activeEndpoints = OVERPASS_PROVIDER_REGISTRY.filter((ep) => ep.verified);
     const data = await fetchJson(
       'overpass',
-      (attempt) => OVERPASS_PROVIDER_REGISTRY[Math.min(attempt, OVERPASS_PROVIDER_REGISTRY.length - 1)].url,
+      (attempt) => activeEndpoints[Math.min(attempt, activeEndpoints.length - 1)].url,
       {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' },
