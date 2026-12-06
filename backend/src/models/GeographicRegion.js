@@ -16,7 +16,7 @@ const GeographicRegionSchema = new mongoose.Schema(
     subdivisionCode: { type: String, default: null, index: true },
     adminLevel: { type: Number, default: null },
     coverageExtractIds: { type: [String], default: [] },
-    source: { type: String, enum: ['OpenStreetMap', 'Geofabrik'], required: true },
+    source: { type: String, enum: ['OpenStreetMap', 'Geofabrik', 'OpenStreetMap France extract polygon'], required: true },
     sourceObjectType: { type: String, default: null },
     sourceObjectId: { type: String, default: null },
     geometry: { type: mongoose.Schema.Types.Mixed, default: null },

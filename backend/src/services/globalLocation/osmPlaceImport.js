@@ -487,3 +487,67 @@ export function transformGlobalOsmElement(element, { extractId, datasetVersion }
 export function isGlobalCategoryMatch(category, tags) {
   return categoryMatchesTags(category, tags);
 }
+
+export function parseOsmPolyToGeoJson(polyText) {
+  if (typeof polyText !== 'string' || !polyText.trim()) {
+    throw new TypeError('Non-empty .poly content is required.');
+  }
+  const lines = polyText.split(/\r?\n/);
+  const rings = [];
+  let currentRing = null;
+  let currentIsHole = false;
+
+  for (let i = 1; i < lines.length; i += 1) {
+    const t = lines[i].trim();
+    if (!t) continue;
+    if (t === 'END') {
+      if (currentRing) {
+        if (currentRing.length >= 3) {
+          const first = currentRing[0];
+          const last = currentRing[currentRing.length - 1];
+          if (first[0] !== last[0] || first[1] !== last[1]) {
+            currentRing.push([...first]);
+          }
+          rings.push({ isHole: currentIsHole, ring: currentRing });
+        }
+        currentRing = null;
+      } else {
+        break;
+      }
+      continue;
+    }
+    if (!currentRing) {
+      currentIsHole = t.startsWith('!');
+      currentRing = [];
+      continue;
+    }
+    const parts = t.split(/\s+/);
+    if (parts.length >= 2) {
+      const lon = Number(parts[0]);
+      const lat = Number(parts[1]);
+      if (!Number.isFinite(lon) || !Number.isFinite(lat) || lon < -180 || lon > 180 || lat < -90 || lat > 90) {
+        throw new RangeError(`Invalid .poly coordinate: ${t}`);
+      }
+      const prev = currentRing[currentRing.length - 1];
+      if (!prev || prev[0] !== lon || prev[1] !== lat) {
+        currentRing.push([lon, lat]);
+      }
+    }
+  }
+
+  const outers = rings.filter((r) => !r.isHole).map((r) => r.ring);
+  const inners = rings.filter((r) => r.isHole).map((r) => r.ring);
+  if (!outers.length) {
+    throw new TypeError('No outer polygon rings found in .poly content.');
+  }
+
+  const geometry = outers.length === 1
+    ? { type: 'Polygon', coordinates: [outers[0], ...inners] }
+    : { type: 'MultiPolygon', coordinates: outers.map((outer, idx) => (idx === 0 ? [outer, ...inners] : [outer])) };
+
+  if (!isValidAreaGeometry(geometry)) {
+    throw new TypeError('Parsed .poly geometry failed area geometry validation.');
+  }
+  const representativePoint = coordinatesFromGeoJson(geometry);
+  return { geometry, representativePoint };
+}
