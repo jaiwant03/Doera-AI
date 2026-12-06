@@ -1,4 +1,6 @@
 import { createHash, randomUUID } from 'node:crypto';
+import https from 'node:https';
+import dns from 'node:dns/promises';
 import { acquireDistributedLock, getRedisClient, isRedisAvailable, releaseDistributedLock } from '../../config/redis.js';
 import { cacheService } from '../cacheService.js';
 import { mongoPoiCacheAdapter } from '../../models/GlobalPoiCache.js';
@@ -89,20 +91,90 @@ function classifyProviderError(code) {
   if (code === 'HTTP_429') return 'RATE_LIMITED';
   if (code === 'INVALID_RESPONSE') return 'INVALID_RESPONSE';
   if (String(code).startsWith('HTTP_')) return 'HTTP_ERROR';
-  if (code === 'NETWORK_ERROR') return 'NETWORK_ERROR';
+  if (['DNS_ERROR', 'TLS_ERROR', 'CONNECTION_RESET', 'CONNECTION_REFUSED', 'NETWORK_UNREACHABLE', 'NETWORK_ERROR'].includes(code)) {
+    return code;
+  }
   if (code === 'PROVIDER_QUEUE_FULL' || code === 'PROVIDER_QUEUE_TIMEOUT') return 'BUSY';
   if (code === 'CIRCUIT_OPEN') return 'UNAVAILABLE';
   return 'PROVIDER_ERROR';
 }
 
+function classifyFetchTransportError(error) {
+  const causeCode = error?.cause?.code || error?.code || null;
+  const name = error?.name || 'Error';
+  if (name === 'AbortError' || name === 'TimeoutError' || causeCode === 'UND_ERR_CONNECT_TIMEOUT' || causeCode === 'ETIMEDOUT') {
+    return { code: 'TIMEOUT', causeCode };
+  }
+  if (causeCode === 'ENOTFOUND' || causeCode === 'EAI_AGAIN') {
+    return { code: 'DNS_ERROR', causeCode };
+  }
+  if (String(causeCode || '').startsWith('CERT_') || /ssl|tls|certificate/i.test(String(error?.cause?.message || error?.message || ''))) {
+    return { code: 'TLS_ERROR', causeCode };
+  }
+  if (causeCode === 'ECONNRESET' || causeCode === 'EPIPE') {
+    return { code: 'CONNECTION_RESET', causeCode };
+  }
+  if (causeCode === 'ECONNREFUSED') {
+    return { code: 'CONNECTION_REFUSED', causeCode };
+  }
+  if (causeCode === 'ENETUNREACH' || causeCode === 'EHOSTUNREACH') {
+    return { code: 'NETWORK_UNREACHABLE', causeCode };
+  }
+  return { code: 'NETWORK_ERROR', causeCode };
+}
+
+function httpsJsonIpv4(targetUrl, init = {}, timeoutMs = 10000) {
+  return new Promise((resolve, reject) => {
+    const u = new URL(targetUrl);
+    const req = https.request(
+      {
+        hostname: u.hostname,
+        port: u.port || 443,
+        path: `${u.pathname}${u.search}`,
+        method: init.method || 'GET',
+        family: 4,
+        timeout: timeoutMs,
+        headers: {
+          Accept: 'application/json, */*',
+          'User-Agent': USER_AGENT,
+          ...(init.headers || {}),
+          ...(init.body ? { 'Content-Length': Buffer.byteLength(init.body) } : {}),
+        },
+      },
+      (res) => {
+        const chunks = [];
+        res.on('data', (c) => chunks.push(c));
+        res.on('end', () => {
+          const bodyText = Buffer.concat(chunks).toString('utf8');
+          resolve({
+            ok: res.statusCode >= 200 && res.statusCode < 300,
+            status: res.statusCode,
+            headers: { get: (k) => res.headers[String(k).toLowerCase()] || null },
+            json: async () => JSON.parse(bodyText),
+          });
+        });
+      }
+    );
+    req.on('timeout', () => {
+      const err = new Error('IPv4 HTTPS request timed out');
+      err.name = 'TimeoutError';
+      req.destroy(err);
+    });
+    req.on('error', reject);
+    if (init.body) req.write(init.body);
+    req.end();
+  });
+}
+
 export class LiveLocationProviderError extends Error {
-  constructor(provider, message, { status = 503, code = 'PROVIDER_UNAVAILABLE' } = {}) {
+  constructor(provider, message, { status = 503, code = 'PROVIDER_UNAVAILABLE', details = null } = {}) {
     super(message);
     this.name = 'LiveLocationProviderError';
     this.provider = provider;
     this.status = status;
     this.code = code;
     this.kind = classifyProviderError(code);
+    this.details = details;
   }
 }
 
@@ -394,7 +466,7 @@ function createAbortSignal(timeoutMs) {
 function isRetryableProviderError(error) {
   return error instanceof LiveLocationProviderError && (
     error.kind === 'TIMEOUT' ||
-    error.kind === 'NETWORK_ERROR' ||
+    ['NETWORK_ERROR', 'NETWORK_UNREACHABLE', 'CONNECTION_RESET', 'CONNECTION_REFUSED', 'DNS_ERROR'].includes(error.kind) ||
     ['HTTP_500', 'HTTP_502', 'HTTP_503', 'HTTP_504'].includes(error.code)
   );
 }
@@ -496,21 +568,78 @@ function createLiveGlobalLocationService({
   async function fetchJson(provider, urlOrResolver, init = {}) {
     return runProviderRequest(provider, async (timeoutMs, attempt = 0) => {
       const targetUrl = typeof urlOrResolver === 'function' ? urlOrResolver(attempt) : urlOrResolver;
+      const hostname = (() => { try { return new URL(targetUrl).hostname; } catch { return 'unknown'; } })();
+      const reqStart = now();
       const timeout = createAbortSignal(timeoutMs);
       try {
-        const response = await fetchImpl(targetUrl, {
-          ...init,
-          headers: {
-            Accept: 'application/json, */*',
-            'User-Agent': USER_AGENT,
-            ...(init.headers || {}),
-          },
-          signal: timeout.signal,
-        });
+        let response;
+        try {
+          response = await fetchImpl(targetUrl, {
+            ...init,
+            headers: {
+              Accept: 'application/json, */*',
+              'User-Agent': USER_AGENT,
+              ...(init.headers || {}),
+            },
+            signal: timeout.signal,
+          });
+        } catch (fetchErr) {
+          const transport = classifyFetchTransportError(fetchErr);
+          logger.warn('[GlobalPOI] Primary fetch transport failure', {
+            provider,
+            hostname,
+            attempt: attempt + 1,
+            elapsedMs: now() - reqStart,
+            errorName: fetchErr?.name || 'Error',
+            errorCode: transport.causeCode || transport.code,
+            errorMessage: fetchErr?.cause?.message || fetchErr?.message || 'fetch failed',
+          });
+          // On IPv6/network transport errors in production globalThis.fetch, retry once over explicit IPv4 node:https
+          if (
+            fetchImpl === globalThis.fetch &&
+            ['NETWORK_UNREACHABLE', 'CONNECTION_RESET', 'TIMEOUT', 'NETWORK_ERROR'].includes(transport.code)
+          ) {
+            try {
+              response = await httpsJsonIpv4(targetUrl, init, timeoutMs);
+            } catch (ipv4Err) {
+              const ipv4Transport = classifyFetchTransportError(ipv4Err);
+              logger.warn('[GlobalPOI] IPv4 HTTPS fallback failure', {
+                provider,
+                hostname,
+                elapsedMs: now() - reqStart,
+                errorName: ipv4Err?.name || 'Error',
+                errorCode: ipv4Transport.causeCode || ipv4Transport.code,
+                errorMessage: ipv4Err?.cause?.message || ipv4Err?.message || 'ipv4 request failed',
+              });
+              throw new LiveLocationProviderError(provider, `${provider} request failed (${ipv4Transport.code}).`, {
+                code: ipv4Transport.code,
+                details: {
+                  hostname,
+                  elapsedMs: now() - reqStart,
+                  errorName: ipv4Err?.name || 'Error',
+                  causeCode: ipv4Transport.causeCode,
+                  causeMessage: ipv4Err?.cause?.message || ipv4Err?.message || null,
+                },
+              });
+            }
+          } else {
+            throw new LiveLocationProviderError(provider, `${provider} request failed (${transport.code}).`, {
+              code: transport.code,
+              details: {
+                hostname,
+                elapsedMs: now() - reqStart,
+                errorName: fetchErr?.name || 'Error',
+                causeCode: transport.causeCode,
+                causeMessage: fetchErr?.cause?.message || fetchErr?.message || null,
+              },
+            });
+          }
+        }
         if (!response.ok) {
           throw new LiveLocationProviderError(provider, `${provider} returned HTTP ${response.status}.`, {
             status: response.status === 429 || response.status >= 500 ? 503 : 502,
             code: `HTTP_${response.status}`,
+            details: { hostname, httpStatus: response.status, elapsedMs: now() - reqStart },
           });
         }
         const contentType = String(response.headers?.get?.('content-type') || '').toLowerCase();
@@ -518,6 +647,7 @@ function createLiveGlobalLocationService({
           throw new LiveLocationProviderError(provider, `${provider} returned HTML/XML instead of JSON (${contentType}).`, {
             status: 502,
             code: 'INVALID_RESPONSE',
+            details: { hostname, httpStatus: response.status, contentType, elapsedMs: now() - reqStart },
           });
         }
         try {
@@ -530,12 +660,15 @@ function createLiveGlobalLocationService({
           throw new LiveLocationProviderError(provider, `${provider} returned invalid JSON.`, {
             status: 502,
             code: 'INVALID_RESPONSE',
+            details: { hostname, httpStatus: response.status, contentType, elapsedMs: now() - reqStart },
           });
         }
       } catch (error) {
         if (error instanceof LiveLocationProviderError) throw error;
+        const transport = classifyFetchTransportError(error);
         throw new LiveLocationProviderError(provider, `${provider} request failed or timed out.`, {
-          code: error?.name === 'AbortError' ? 'TIMEOUT' : 'NETWORK_ERROR',
+          code: transport.code,
+          details: { hostname, elapsedMs: now() - reqStart, causeCode: transport.causeCode },
         });
       } finally {
         timeout.clearTimeout();
@@ -1074,15 +1207,75 @@ function createLiveGlobalLocationService({
     }
   }
 
+  async function runProviderDiagnostics() {
+    const hosts = [
+      { provider: 'overpass', url: OVERPASS_URL },
+      { provider: 'nominatim', url: `${NOMINATIM_URL}?q=Coimbatore&format=jsonv2&limit=1` },
+      { provider: 'photon', url: `${PHOTON_URL}?q=Coimbatore&limit=1` },
+    ];
+    const results = [];
+    for (const h of hosts) {
+      const hostname = new URL(h.url).hostname;
+      let dnsOk = false;
+      let addresses = [];
+      try {
+        const lookedUp = await dns.lookup(hostname, { all: true });
+        dnsOk = lookedUp.length > 0;
+        addresses = lookedUp.map((a) => `${a.family}:${a.address}`);
+      } catch (dnsErr) {
+        results.push({ provider: h.provider, hostname, dnsOk: false, errorCode: dnsErr.code || dnsErr.message });
+        continue;
+      }
+      const start = now();
+      try {
+        const init = h.provider === 'overpass'
+          ? {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' },
+              body: new URLSearchParams({ data: '[out:json][timeout:5];node(around:500,11.0168,76.9558)["leisure"="park"];out 1;' }).toString(),
+            }
+          : { method: 'GET' };
+        const data = await fetchJson(h.provider, h.url, init);
+        results.push({
+          provider: h.provider,
+          hostname,
+          dnsOk,
+          addresses,
+          ok: true,
+          elapsedMs: now() - start,
+          validJson: Boolean(data && typeof data === 'object'),
+        });
+      } catch (err) {
+        results.push({
+          provider: h.provider,
+          hostname,
+          dnsOk,
+          addresses,
+          ok: false,
+          elapsedMs: now() - start,
+          code: err.code || 'ERROR',
+          kind: err.kind || 'PROVIDER_ERROR',
+          details: err.details || null,
+        });
+      }
+    }
+    return {
+      mongoConnected: mongoPoiCacheAdapter.isConnected(),
+      providers: results,
+    };
+  }
+
   return {
     searchLiveGlobalPlaces,
     resolveLocation,
     searchOverpass,
+    runProviderDiagnostics,
   };
 }
 
 const liveGlobalLocationService = createLiveGlobalLocationService();
 
 export const searchLiveGlobalPlaces = liveGlobalLocationService.searchLiveGlobalPlaces;
+export const runGlobalLocationDiagnostics = liveGlobalLocationService.runProviderDiagnostics;
 export { createLiveGlobalLocationService };
 export default liveGlobalLocationService;

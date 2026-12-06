@@ -2,7 +2,7 @@ import { describe, test, expect, jest } from '@jest/globals';
 import { createLiveGlobalLocationService } from '../src/services/globalLocation/liveSearchService.js';
 import { parseGlobalLocationRequest } from '../src/services/globalLocation/requestParser.js';
 import { formatGlobalPoiResponse, createGlobalPoiChatHandler } from '../src/services/globalLocation/globalPoiChat.js';
-import { LiveLocationProviderError } from '../src/services/globalLocation/liveSearchService.js';
+import { LiveLocationProviderError, classifyFetchTransportError } from '../src/services/globalLocation/liveSearchService.js';
 
 function makeMemoryCache() {
   const store = new Map();
@@ -300,5 +300,49 @@ describe('Phase 12 — Global Location Intelligence 25-Scenario Verification Sui
     });
     await expect(svc.searchLiveGlobalPlaces('Find 5 parks near me.', { coordinates: { latitude: 11.0168, longitude: 76.9558 } }))
       .rejects.toMatchObject({ code: 'INVALID_RESPONSE', kind: 'INVALID_RESPONSE' });
+  });
+
+  test('classifyFetchTransportError distinguishes DNS, connection reset, unreachable, and connect timeout causes', () => {
+    const dnsErr = Object.assign(new TypeError('fetch failed'), {
+      cause: Object.assign(new Error('getaddrinfo ENOTFOUND overpass-api.de'), { code: 'ENOTFOUND' }),
+    });
+    expect(classifyFetchTransportError(dnsErr)).toMatchObject({ code: 'DNS_ERROR', causeCode: 'ENOTFOUND' });
+
+    const resetErr = Object.assign(new TypeError('fetch failed'), {
+      cause: Object.assign(new Error('Client network socket disconnected'), { code: 'ECONNRESET' }),
+    });
+    expect(classifyFetchTransportError(resetErr)).toMatchObject({ code: 'CONNECTION_RESET', causeCode: 'ECONNRESET' });
+
+    const unreachErr = Object.assign(new TypeError('fetch failed'), {
+      cause: Object.assign(new Error('connect ENETUNREACH'), { code: 'ENETUNREACH' }),
+    });
+    expect(classifyFetchTransportError(unreachErr)).toMatchObject({ code: 'NETWORK_UNREACHABLE', causeCode: 'ENETUNREACH' });
+
+    const timeoutErr = Object.assign(new TypeError('fetch failed'), {
+      cause: Object.assign(new Error('Connect Timeout Error'), { code: 'UND_ERR_CONNECT_TIMEOUT' }),
+    });
+    expect(classifyFetchTransportError(timeoutErr)).toMatchObject({ code: 'TIMEOUT', causeCode: 'UND_ERR_CONNECT_TIMEOUT' });
+  });
+
+  test('runProviderDiagnostics reports DNS, provider probe results, and cache state', async () => {
+    const svc = createLiveGlobalLocationService({
+      fetchImpl: makeFakeFetch({
+        overpassElements: [{ type: 'node', id: 1, lat: 11.01, lon: 76.95, tags: { name: 'VOC Park', leisure: 'park' } }],
+      }),
+      cache: makeMemoryCache(),
+      providerPolicies: {
+        nominatim: { minIntervalMs: 0, timeoutMs: 500 },
+        photon: { minIntervalMs: 0, timeoutMs: 500 },
+        overpass: { minIntervalMs: 0, timeoutMs: 500, maxAttempts: 1, retryBaseDelayMs: 10 },
+      },
+    });
+    const diag = await svc.runProviderDiagnostics();
+    expect(diag).toHaveProperty('timestamp');
+    expect(diag).toHaveProperty('cache');
+    expect(diag).toHaveProperty('providers.overpass');
+    expect(diag.providers.overpass.ok).toBe(true);
+    expect(diag.providers.overpass.elementCount).toBe(1);
+    expect(diag).toHaveProperty('providers.nominatim');
+    expect(diag).toHaveProperty('providers.photon');
   });
 });

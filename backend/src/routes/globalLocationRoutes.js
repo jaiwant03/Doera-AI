@@ -5,6 +5,7 @@ import { searchGlobalPlaces } from '../services/globalLocation/searchService.js'
 import {
   LiveLocationProviderError,
   searchLiveGlobalPlaces,
+  runGlobalLocationDiagnostics,
 } from '../services/globalLocation/liveSearchService.js';
 
 const router = express.Router();
@@ -73,6 +74,16 @@ router.post('/live-search', locationLimiter, async (req, res) => {
     }
     logger.error('[Global Location Routes] Live search failed:', error.message);
     res.status(500).json({ error: 'Live global location search failed.' });
+  }
+});
+
+router.get('/diagnostics', locationLimiter, async (_req, res) => {
+  try {
+    const diagnostics = await runGlobalLocationDiagnostics();
+    res.json(diagnostics);
+  } catch (error) {
+    logger.error('[Global Location Routes] Diagnostics failed:', error.message);
+    res.status(500).json({ error: 'Global location diagnostics failed.' });
   }
 });
 
