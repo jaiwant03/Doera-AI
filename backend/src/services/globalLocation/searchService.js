@@ -608,6 +608,14 @@ export async function searchGlobalPlaces(query, options = {}) {
     return searchGlobalPlacesUncached(query, options);
   }
 
+  if (
+    PlaceModel === GlobalPlace &&
+    RegionModel === GeographicRegion &&
+    mongoose.connection &&
+    mongoose.connection.readyState !== 1
+  ) {
+    return searchGlobalPlacesUncached(query, options);
+  }
   const [latestImport, latestCoverage] = await Promise.all([
     GlobalDatasetImport.findOne({ status: 'COMPLETED' })
       .sort({ completedAt: -1, _id: -1 })
