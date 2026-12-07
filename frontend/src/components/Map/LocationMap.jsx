@@ -27,12 +27,16 @@ import {
   createUserLocationIcon,
   buildPopupContent,
 } from './MapMarker';
-import { drawRouteOnMap } from './RouteVisualization';
+import {
+  drawRouteOnMap,
+  drawMultiRoutesOnMap,
+} from './RouteVisualization';
 import NearbyPlaces from './NearbyPlaces';
 import {
   TRAVEL_MODES,
   isValidCoordinate,
   fetchRoadRoute,
+  fetchRoutesForDestinations,
   buildExternalDirectionsUrls,
 } from '../../services/routeNavigationService';
 
@@ -62,29 +66,64 @@ const MODE_ICON_MAP = {
 };
 
 function getInitialDeviceLocation(userLocation) {
+  const isManualSelection =
+    userLocation?.status === 'manual' ||
+    userLocation?.source === 'manual';
   const isDeviceSource =
     userLocation?.source === 'browser_geolocation' ||
-    userLocation?.source === 'device_location';
-  if (isDeviceSource && isValidCoordinate(userLocation?.lat, userLocation?.lng)) {
+    userLocation?.source === 'device_location' ||
+    userLocation?.status === 'resolved';
+
+  if (isManualSelection && isValidCoordinate(userLocation?.lat, userLocation?.lng)) {
     return {
       status: 'granted',
+      originType: 'selected',
+      label: userLocation.name || userLocation.city || 'Selected location',
       lat: Number(userLocation.lat),
       lng: Number(userLocation.lng),
-      accuracy: Number.isFinite(Number(userLocation.accuracy)) ? Number(userLocation.accuracy) : null,
+      accuracy: null,
       error: null,
     };
   }
-  if (userLocation?.denied || userLocation?.source === 'denied') {
+  if (isDeviceSource && isValidCoordinate(userLocation?.lat, userLocation?.lng)) {
+    return {
+      status: 'granted',
+      originType: 'device',
+      label: userLocation.name || null,
+      lat: Number(userLocation.lat),
+      lng: Number(userLocation.lng),
+      accuracy: Number.isFinite(Number(userLocation.accuracy)) && Number(userLocation.accuracy) > 0
+        ? Number(userLocation.accuracy)
+        : null,
+      error: null,
+    };
+  }
+  if (userLocation?.denied || userLocation?.source === 'denied' || userLocation?.status === 'denied') {
     return {
       status: 'denied',
+      originType: null,
+      label: null,
       lat: null,
       lng: null,
       accuracy: null,
-      error: 'Location permission was denied. Enable browser location access to calculate routes from your position.',
+      error: 'Location permission was denied. Enable browser location or select a starting location to view road routes.',
+    };
+  }
+  if (userLocation?.unavailable || userLocation?.source === 'unavailable' || userLocation?.status === 'error') {
+    return {
+      status: 'unavailable',
+      originType: null,
+      label: null,
+      lat: null,
+      lng: null,
+      accuracy: null,
+      error: 'Current location is unavailable. Enable location access or select a starting location to view road routes.',
     };
   }
   return {
     status: 'idle',
+    originType: null,
+    label: null,
     lat: null,
     lng: null,
     accuracy: null,
@@ -105,30 +144,17 @@ const LocationMap = ({ locationData, userLocation, defaultTileMode = 'standard' 
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [selectedPlaceId, setSelectedPlaceId] = useState(null);
   const [travelMode, setTravelMode] = useState('driving');
+  const [showAllRoutes, setShowAllRoutes] = useState(true);
   const [deviceLocation, setDeviceLocation] = useState(() => getInitialDeviceLocation(userLocation));
   const [routeState, setRouteState] = useState(INITIAL_ROUTE_STATE);
+  const [routesByPlaceId, setRoutesByPlaceId] = useState({});
+  const [batchRoutingStatus, setBatchRoutingStatus] = useState('idle');
 
-  // Sync deviceLocation when parent updates genuine browser GPS coordinates
+  // Sync deviceLocation when parent updates genuine browser GPS coordinates or selected location chip
   useEffect(() => {
-    const isDeviceSource =
-      userLocation?.source === 'browser_geolocation' ||
-      userLocation?.source === 'device_location';
-    if (isDeviceSource && isValidCoordinate(userLocation?.lat, userLocation?.lng)) {
-      setDeviceLocation({
-        status: 'granted',
-        lat: Number(userLocation.lat),
-        lng: Number(userLocation.lng),
-        accuracy: Number.isFinite(Number(userLocation.accuracy)) ? Number(userLocation.accuracy) : null,
-        error: null,
-      });
-    } else if (userLocation?.denied || userLocation?.source === 'denied') {
-      setDeviceLocation((prev) => ({
-        ...prev,
-        status: 'denied',
-        lat: null,
-        lng: null,
-        error: 'Location permission was denied. Destination markers remain available.',
-      }));
+    const next = getInitialDeviceLocation(userLocation);
+    if (next.status !== 'idle') {
+      setDeviceLocation(next);
     }
   }, [userLocation]);
 
@@ -158,10 +184,14 @@ const LocationMap = ({ locationData, userLocation, defaultTileMode = 'standard' 
     [backendRoute]
   );
   const hasBackendRoute = backendRouteCoordinates.length > 0;
+  const resolvedMultiRoutes = useMemo(
+    () => Object.values(routesByPlaceId).filter((r) => r && r.status === 'success' && Array.isArray(r.coordinates) && r.coordinates.length > 1),
+    [routesByPlaceId]
+  );
   const hasInteractiveRoute =
     routeState.status === 'success' && Array.isArray(routeState.coordinates) && routeState.coordinates.length > 1;
   const activeRouteCoordinates = hasInteractiveRoute ? routeState.coordinates : backendRouteCoordinates;
-  const hasRoute = activeRouteCoordinates.length > 0;
+  const hasRoute = activeRouteCoordinates.length > 0 || resolvedMultiRoutes.length > 0;
 
   // Request actual browser device geolocation (never fabricates fallback coordinates)
   const requestDeviceLocation = useCallback(() => {
@@ -201,9 +231,11 @@ const LocationMap = ({ locationData, userLocation, defaultTileMode = 'standard' 
           }
           const grantedState = {
             status: 'granted',
+            originType: 'device',
+            label: null,
             lat: Number(lat),
             lng: Number(lng),
-            accuracy,
+            accuracy: Number.isFinite(accuracy) && accuracy > 0 ? accuracy : null,
             error: null,
           };
           setDeviceLocation(grantedState);
@@ -234,6 +266,53 @@ const LocationMap = ({ locationData, userLocation, defaultTileMode = 'standard' 
       routeAbortRef.current?.abort();
     };
   }, []);
+
+  // Automatically fetch road routes asynchronously from origin to all valid destinations
+  useEffect(() => {
+    if (hasBackendRoute || places.length === 0) {
+      setRoutesByPlaceId({});
+      setBatchRoutingStatus('idle');
+      return;
+    }
+    if (deviceLocation.status !== 'granted' || !isValidCoordinate(deviceLocation.lat, deviceLocation.lng)) {
+      setRoutesByPlaceId({});
+      setBatchRoutingStatus('idle');
+      return;
+    }
+
+    const controller = new AbortController();
+    setRoutesByPlaceId({});
+    setBatchRoutingStatus('loading');
+
+    const origin = { lat: deviceLocation.lat, lng: deviceLocation.lng };
+    fetchRoutesForDestinations({
+      origin,
+      destinations: places,
+      mode: travelMode,
+      signal: controller.signal,
+      onRouteResolved: (destId, entry) => {
+        if (controller.signal.aborted) return;
+        setRoutesByPlaceId((prev) => ({ ...prev, [destId]: entry }));
+      },
+    }).then((resultsMap) => {
+      if (controller.signal.aborted) return;
+      const entries = Array.from(resultsMap.values());
+      const okCount = entries.filter((e) => e.status === 'success').length;
+      if (entries.length === 0) {
+        setBatchRoutingStatus('idle');
+      } else if (okCount === entries.length) {
+        setBatchRoutingStatus('ready');
+      } else if (okCount > 0) {
+        setBatchRoutingStatus('partial');
+      } else {
+        setBatchRoutingStatus('error');
+      }
+    });
+
+    return () => {
+      controller.abort();
+    };
+  }, [hasBackendRoute, places, deviceLocation.status, deviceLocation.lat, deviceLocation.lng, travelMode]);
 
   // Calculate OSRM road route from actual device location to selected destination
   const calculateRoute = useCallback(
@@ -405,8 +484,41 @@ const LocationMap = ({ locationData, userLocation, defaultTileMode = 'standard' 
     const origin = locationData?.searchOrigin;
     const hasSearchOrigin = origin && isValidCoordinate(origin.lat, origin.lng);
 
-    // 1. Draw Route Polyline (interactive OSRM route or backend route)
-    if (hasRoute) {
+    // 1. Draw Route Polylines (multi-destination OSRM routes, single interactive route, or backend route)
+    if (hasBackendRoute) {
+      const drawn = drawRouteOnMap(map, backendRouteCoordinates);
+      routeRef.current = drawn;
+      backendRouteCoordinates.forEach((coord) => bounds.push(coord));
+    } else if (resolvedMultiRoutes.length > 0) {
+      const drawn = drawMultiRoutesOnMap(map, resolvedMultiRoutes, {
+        selectedId: selectedPlaceId,
+        showAllRoutes,
+        onSelectRoute: (destId) => {
+          const target = places.find((p) => p.id === destId);
+          if (target) {
+            setSelectedPlaceId(target.id);
+            const cached = routesByPlaceId[target.id];
+            if (cached?.status === 'success') {
+              setRouteState({
+                status: 'success',
+                destinationId: target.id,
+                destinationName: target.name,
+                mode: cached.mode,
+                coordinates: cached.coordinates,
+                distanceLabel: cached.distanceLabel,
+                durationFormatted: cached.durationFormatted,
+                errorMessage: null,
+              });
+            }
+          }
+        },
+      });
+      routeRef.current = drawn;
+      const routesToBound = showAllRoutes || !selectedPlaceId
+        ? resolvedMultiRoutes
+        : resolvedMultiRoutes.filter((r) => r.destinationId === selectedPlaceId);
+      routesToBound.forEach((r) => r.coordinates.forEach((coord) => bounds.push(coord)));
+    } else if (hasInteractiveRoute) {
       const drawn = drawRouteOnMap(map, activeRouteCoordinates);
       routeRef.current = drawn;
       activeRouteCoordinates.forEach((coord) => bounds.push(coord));
@@ -449,17 +561,22 @@ const LocationMap = ({ locationData, userLocation, defaultTileMode = 'standard' 
         icon: createUserLocationIcon(),
         zIndexOffset: 500,
       }).addTo(map);
-      const accText = Number.isFinite(deviceLocation.accuracy)
-        ? `Accuracy: ±${Math.round(deviceLocation.accuracy)} m`
-        : 'Browser device location';
+      const isSelectedOrigin = deviceLocation.originType === 'selected';
+      const popupTitle = isSelectedOrigin ? 'Selected starting location' : 'Your current location';
+      const popupSub = isSelectedOrigin
+        ? (deviceLocation.label || 'Selected location')
+        : (Number.isFinite(deviceLocation.accuracy) && deviceLocation.accuracy > 0
+            ? `Accuracy: ±${Math.round(deviceLocation.accuracy)} m`
+            : 'Browser device location');
+      const safePopupSub = String(popupSub).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
       deviceMarker.bindPopup(
-        `<div class="doera-popup-card"><div class="doera-popup-title">My Current Location</div><div class="doera-popup-address">${accText}</div></div>`,
+        `<div class="doera-popup-card"><div class="doera-popup-title">${popupTitle}</div><div class="doera-popup-address">${safePopupSub}</div></div>`,
         { closeButton: false }
       );
       markersRef.current.push(deviceMarker);
       bounds.push([deviceLocation.lat, deviceLocation.lng]);
 
-      if (Number.isFinite(deviceLocation.accuracy) && deviceLocation.accuracy > 0) {
+      if (!isSelectedOrigin && Number.isFinite(deviceLocation.accuracy) && deviceLocation.accuracy > 0) {
         const accuracyCircle = L.circle([deviceLocation.lat, deviceLocation.lng], {
           radius: deviceLocation.accuracy,
           color: '#3B82F6',
@@ -512,6 +629,10 @@ const LocationMap = ({ locationData, userLocation, defaultTileMode = 'standard' 
     hasRoute,
     hasInteractiveRoute,
     activeRouteCoordinates,
+    backendRouteCoordinates,
+    resolvedMultiRoutes,
+    routesByPlaceId,
+    showAllRoutes,
     routeState.coordinates,
     deviceLocation,
     selectedPlaceId,
@@ -603,6 +724,18 @@ const LocationMap = ({ locationData, userLocation, defaultTileMode = 'standard' 
         </div>
 
         <div className="doera-map-controls">
+          {places.length > 1 && resolvedMultiRoutes.length > 0 && !hasBackendRoute && (
+            <button
+              type="button"
+              className={`doera-map-btn ${showAllRoutes ? 'active' : ''}`}
+              onClick={() => setShowAllRoutes((prev) => !prev)}
+              title={showAllRoutes ? 'Show selected route only' : 'Show all destination routes'}
+              aria-label={showAllRoutes ? 'Show selected route only' : 'Show all destination routes'}
+            >
+              <span>{showAllRoutes ? `All Routes (${resolvedMultiRoutes.length})` : 'Selected Only'}</span>
+            </button>
+          )}
+
           <button
             type="button"
             className={`doera-map-btn ${deviceLocation.status === 'granted' ? 'active-blue' : ''}`}
@@ -654,12 +787,18 @@ const LocationMap = ({ locationData, userLocation, defaultTileMode = 'standard' 
         </div>
       </div>
 
-      {/* Geolocation Error Notice (non-blocking; markers remain interactive) */}
+      {/* Geolocation or Routing Error Notice (non-blocking; markers remain interactive) */}
       {(deviceLocation.status === 'denied' || deviceLocation.status === 'unavailable' || deviceLocation.status === 'timeout') &&
         !selectedPlace && (
         <div className="doera-nav-alert" role="status">
           <AlertCircle size={13} aria-hidden="true" />
           <span>{deviceLocation.error}</span>
+        </div>
+      )}
+      {batchRoutingStatus === 'error' && !selectedPlace && deviceLocation.status === 'granted' && (
+        <div className="doera-nav-alert" role="status">
+          <AlertCircle size={13} aria-hidden="true" />
+          <span>Road routing is temporarily unavailable. Destination markers and external Directions remain available.</span>
         </div>
       )}
 
@@ -795,6 +934,7 @@ const LocationMap = ({ locationData, userLocation, defaultTileMode = 'standard' 
           onSelectPlace={handleSelectPlace}
           userOrigin={grantedOriginForCards}
           travelMode={travelMode}
+          routesByPlaceId={routesByPlaceId}
         />
       )}
     </div>
