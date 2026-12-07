@@ -26,6 +26,18 @@ export const drawRouteOnMap = (map, coordinates = []) => {
     lineJoin: 'round',
   }).addTo(map);
 
+  return {
+    glowLine,
+    coreLine,
+    remove: () => {
+      try {
+        map.removeLayer(glowLine);
+        map.removeLayer(coreLine);
+      } catch (_) {}
+    },
+  };
+};
+
 const SECONDARY_ROUTE_COLORS = ['#38BDF8', '#A855F7', '#2DD4BF', '#FB923C', '#818CF8'];
 
 /**
