@@ -145,6 +145,10 @@ export function extractBusinessName(text = '', category = null) {
         const suffix = candidateLower.slice(aliasIndex + alias.length).trim();
         if (!prefix || /^(?:near|in|at|around|within|current|location)\b/i.test(prefix)) return null;
         if (!suffix) {
+          // Plural category phrases (e.g. "five Dell laptop repair centres") are category/specialization searches, not a single named business.
+          if (/(?:centres|centers|shops|clinics|hospitals|restaurants|parks|pumps|salons|services|garages|pharmacies|hotels|malls|banks)$/i.test(candidateLower)) {
+            return null;
+          }
           // "Spartans Salon" is a name; "find salon" has no meaningful prefix.
           return candidate
             .split(/\s+/)
