@@ -997,7 +997,7 @@ export async function searchGlobalPlaces(query, options = {}) {
   if (
     parsed.needsClarification ||
     parsed.location.mode !== 'EXPLICIT' ||
-    parsed.category.rankingRequired ||
+    parsed.category?.rankingRequired ||
     RegionModel !== GeographicRegion ||
     PlaceModel !== GlobalPlace ||
     CoverageModel !== GlobalDatasetCoverage
