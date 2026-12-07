@@ -21,6 +21,7 @@ import fileStorageService from '../services/fileStorageService.js';
 import heavyTaskLimiter from '../utils/concurrencyLimiter.js';
 import { logger } from '../utils/logger.js';
 import { handleGlobalPoiChatSearch } from '../services/globalLocation/globalPoiChat.js';
+import { resolveLocationWorkflowRoute } from '../services/chatLocationRouter.js';
 import {
   evaluateInputGuardrail,
   sanitizeLlmOutput,
@@ -354,14 +355,21 @@ export const streamMessage = async (req, res) => {
       return;
     }
 
-    const globalPoiTurn = await handleGlobalPoiChatSearch({
+    const locationRoute = resolveLocationWorkflowRoute({
       message,
-      effectiveMessage,
-      userId,
-      conversation,
       attachments: effectiveAttachments,
-      userLocation,
+      conversation,
     });
+    const globalPoiTurn = locationRoute.route === 'GLOBAL_POI'
+      ? await handleGlobalPoiChatSearch({
+          message,
+          effectiveMessage,
+          userId,
+          conversation,
+          attachments: effectiveAttachments,
+          userLocation,
+        })
+      : null;
     if (globalPoiTurn) {
       await usageService.completeQuota(requestId);
       sendEvent('token', {
@@ -499,6 +507,11 @@ export const streamMessage = async (req, res) => {
 
     // If contextEngine identified an ongoing continuation or follow-up, enforce category
     applyFollowUpIntentOverrides(intent, contextPayload, effectiveMessage);
+    if (locationRoute.route === 'LOCAL_SERVICE') {
+      intent.isActionTask = true;
+      intent.primaryCategory = 'LOCAL_RESEARCH';
+      intent.requiredAgents = Array.from(new Set(['LocalService', 'Verification', ...(intent.requiredAgents || [])]));
+    }
 
     logger.info(
       `[DOERA Router] Intent: ${intent.primaryCategory} | Feature: ${contextPayload.followUpType || 'Standard'} | Agents: ${(intent.requiredAgents || []).join(', ')} | Dataset: ${effectiveAttachments[0]?.name || 'N/A'} | Request: "${message.slice(0, 80)}"`
@@ -1094,14 +1107,21 @@ export const sendMessage = async (req, res, next) => {
       });
     }
 
-    const globalPoiTurn = await handleGlobalPoiChatSearch({
+    const locationRoute = resolveLocationWorkflowRoute({
       message,
-      effectiveMessage,
-      userId,
-      conversation,
       attachments: effectiveAttachments,
-      userLocation,
+      conversation,
     });
+    const globalPoiTurn = locationRoute.route === 'GLOBAL_POI'
+      ? await handleGlobalPoiChatSearch({
+          message,
+          effectiveMessage,
+          userId,
+          conversation,
+          attachments: effectiveAttachments,
+          userLocation,
+        })
+      : null;
     if (globalPoiTurn) {
       await usageService.completeQuota(requestId);
       return res.status(200).json({
@@ -1247,6 +1267,11 @@ export const sendMessage = async (req, res, next) => {
 
     // If contextEngine identified an ongoing continuation or follow-up, enforce category
     applyFollowUpIntentOverrides(intent, contextPayload, effectiveMessage);
+    if (locationRoute.route === 'LOCAL_SERVICE') {
+      intent.isActionTask = true;
+      intent.primaryCategory = 'LOCAL_RESEARCH';
+      intent.requiredAgents = Array.from(new Set(['LocalService', 'Verification', ...(intent.requiredAgents || [])]));
+    }
 
     logger.info(
       `[DOERA Router] Intent: ${intent.primaryCategory} | Feature: ${contextPayload.followUpType || 'Standard'} | Agents: ${(intent.requiredAgents || []).join(', ')} | Dataset: ${effectiveAttachments[0]?.name || 'N/A'} | Request: "${message.slice(0, 80)}"`
