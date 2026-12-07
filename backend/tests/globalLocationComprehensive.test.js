@@ -1,7 +1,7 @@
 import { describe, test, expect, jest } from '@jest/globals';
 import { createLiveGlobalLocationService } from '../src/services/globalLocation/liveSearchService.js';
 import { parseGlobalLocationRequest } from '../src/services/globalLocation/requestParser.js';
-import { formatGlobalPoiResponse, buildGlobalPoiLocationData, createGlobalPoiChatHandler } from '../src/services/globalLocation/globalPoiChat.js';
+import { formatGlobalPoiResponse, buildGlobalPoiLocationData, classifyGlobalPoiIntent, createGlobalPoiChatHandler } from '../src/services/globalLocation/globalPoiChat.js';
 import { searchGlobalPlaces, getGlobalCoverageReport } from '../src/services/globalLocation/searchService.js';
 import { transformGlobalOsmElement, parseOsmPolyToGeoJson } from '../src/services/globalLocation/osmPlaceImport.js';
 import { LiveLocationProviderError, classifyFetchTransportError } from '../src/services/globalLocation/liveSearchService.js';
@@ -631,5 +631,92 @@ describe('Phase 12 — Global Location Intelligence 25-Scenario Verification Sui
     // 14: Tokyo returns NOT_RECOGNIZED
     const tokyoRes = await searchGlobalPlaces('Find 5 parks in Tokyo', { RegionModel, PlaceModel: { aggregate: async () => [] }, CoverageModel, MembershipModel });
     expect(tokyoRes.status).toBe('NOT_RECOGNIZED');
+  });
+
+  test.each([
+    ['Find one good park near me', { cat: 'parks', count: 1, mode: 'NEAR_ME', queryType: 'CATEGORY_SEARCH', intentMode: 'BEST' }],
+    ['Show me three malls nearby', { cat: 'shopping_malls', count: 3, mode: 'NEAR_ME', queryType: 'CATEGORY_SEARCH', intentMode: 'ORDINARY' }],
+    ['Where is the nearest hospital?', { cat: 'hospitals', count: 1, mode: 'NEAR_ME', queryType: 'CATEGORY_SEARCH', intentMode: 'NEAREST' }],
+    ['Find the best five restaurants in Chennai', { cat: 'restaurants', count: 5, mode: 'EXPLICIT', queryType: 'CATEGORY_SEARCH', intentMode: 'BEST' }],
+    ['Any good tourist places around Coimbatore?', { cat: 'tourist_attractions', count: null, mode: 'EXPLICIT', queryType: 'CATEGORY_SEARCH', intentMode: 'BEST' }],
+    ['Show me parks within 5 kilometres.', { cat: 'parks', count: null, mode: 'NEAR_ME', queryType: 'CATEGORY_SEARCH', radiusKm: 5 }],
+    ['Where is VOC Park?', { cat: 'parks', count: 1, queryType: 'NAMED_PLACE', namedEntity: 'VOC Park' }],
+    ['Tell me about Apollo Hospital', { cat: 'hospitals', count: 1, queryType: 'NAMED_PLACE', namedEntity: 'Apollo Hospital' }],
+    ['Directions to Chennai Central Railway Station', { cat: 'public_transport', count: 1, queryType: 'DIRECTIONS', namedEntity: 'Chennai Central Railway Station', wantsDirections: true }],
+    ['Where is Black Thunder?', { cat: null, count: 1, queryType: 'NAMED_PLACE', namedEntity: 'Black Thunder' }],
+  ])('Universal NLU table-driven parser: %s', (query, expected) => {
+    const parsed = parseGlobalLocationRequest(query);
+    if (expected.cat === null) expect(parsed.category).toBeNull();
+    else expect(parsed.category?.key).toBe(expected.cat);
+    if ('count' in expected) expect(parsed.count).toBe(expected.count);
+    if ('mode' in expected) expect(parsed.location.mode).toBe(expected.mode);
+    if ('queryType' in expected) expect(parsed.queryType).toBe(expected.queryType);
+    if ('intentMode' in expected) expect(parsed.intentMode).toBe(expected.intentMode);
+    if ('namedEntity' in expected) expect(parsed.namedEntity).toBe(expected.namedEntity);
+    if ('wantsDirections' in expected) expect(parsed.wantsDirections).toBe(expected.wantsDirections);
+    if ('radiusKm' in expected) expect(parsed.radius?.kilometres).toBe(expected.radiusKm);
+  });
+
+  test('Non-location and protected queries are never intercepted by Global POI intent classifier', () => {
+    expect(classifyGlobalPoiIntent('Tell me about photosynthesis')).toBeNull();
+    expect(classifyGlobalPoiIntent('Draft a formal email to hr@acme.example')).toBeNull();
+    expect(classifyGlobalPoiIntent('Analyze this spreadsheet and chart revenue')).toBeNull();
+    expect(classifyGlobalPoiIntent('Find laptop repair centres near me')).toBeNull();
+    expect(classifyGlobalPoiIntent('Where is VOC Park?')).not.toBeNull();
+    expect(classifyGlobalPoiIntent('Where is Black Thunder?')).not.toBeNull();
+  });
+
+  test('Universal named-place search and multi-turn follow-up flow preserve context and map markers', async () => {
+    const docs = [
+      { _id: 'n1', categoryKey: 'hospitals', name: 'Apollo Hospital', normalizedName: 'apollo hospital', location: { type: 'Point', coordinates: [80.251, 13.063] }, sourceTags: { amenity: 'hospital', name: 'Apollo Hospital' }, source: 'OpenStreetMap', sourceUrl: 'https://osm.org/n1' },
+      { _id: 'n2', categoryKey: 'hospitals', name: 'Apollo Speciality Clinic', normalizedName: 'apollo speciality clinic', location: { type: 'Point', coordinates: [80.26, 13.07] }, sourceTags: { amenity: 'hospital' }, source: 'OpenStreetMap', sourceUrl: 'https://osm.org/n2' },
+    ];
+    const CoverageModel = { find: () => ({ lean: async () => [] }), exists: async () => true };
+    const namedRes = await searchGlobalPlaces('Where is Apollo Hospital?', {
+      coordinates: { latitude: 13.06, longitude: 80.25 },
+      PlaceModel: { aggregate: async () => docs },
+      CoverageModel,
+      MembershipModel: { collection: { name: 'global_place_dataset_memberships' } },
+    });
+    expect(namedRes.status).toBe('OK');
+    expect(namedRes.results).toHaveLength(1);
+    expect(namedRes.results[0].name).toBe('Apollo Hospital');
+
+    const MessageModel = { create: jest.fn(async (msg) => ({ ...msg, _id: 'm-fu', toObject: () => msg })) };
+    const conversation = { _id: 'conv-fu', save: jest.fn(async () => {}) };
+    const initialResults = [
+      { id: 'r1', name: 'Alpha Diner', category: 'restaurants', lat: 11.01, lng: 76.95, distanceMeters: 1200, sourceUrl: 'https://osm.org/1' },
+      { id: 'r2', name: 'Beta Cafe', category: 'restaurants', lat: 11.02, lng: 76.96, distanceMeters: 400, sourceUrl: 'https://osm.org/2' },
+      { id: 'r3', name: 'Gamma Mess', category: 'restaurants', lat: 11.03, lng: 76.97, distanceMeters: 2100, sourceUrl: 'https://osm.org/3' },
+    ];
+    const handle = createGlobalPoiChatHandler({
+      search: jest.fn(async () => ({
+        status: 'OK',
+        parsed: parseGlobalLocationRequest('Find 3 restaurants in Coimbatore'),
+        location: { name: 'Coimbatore', coordinates: [76.95, 11.01] },
+        coverage: { status: 'IMPORTED' },
+        attribution: '© OpenStreetMap contributors',
+        page: 1,
+        pageSize: 3,
+        requestedCount: 3,
+        hasMore: false,
+        results: initialResults,
+      })),
+      MessageModel,
+      contextEngine: { updateConversationContext: jest.fn(async () => {}) },
+    });
+
+    const t1 = await handle({ message: 'Find 3 restaurants in Coimbatore', userId: 'u1', conversation });
+    expect(t1.locationData.places).toHaveLength(3);
+
+    const t2 = await handle({ message: 'Show only two', userId: 'u1', conversation });
+    expect(t2.locationData.places.map((p) => p.name)).toEqual(['Alpha Diner', 'Beta Cafe']);
+
+    const t3 = await handle({ message: 'Which one is nearest?', userId: 'u1', conversation });
+    expect(t3.locationData.places.map((p) => p.name)).toEqual(['Beta Cafe']);
+
+    const t4 = await handle({ message: 'Show its directions', userId: 'u1', conversation });
+    expect(t4.aiMessage.content).toContain('Get Directions');
+    expect(t4.locationData.places).toHaveLength(1);
   });
 });
