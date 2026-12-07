@@ -75,10 +75,11 @@ export const createUserLocationIcon = () => {
 /**
  * Builds HTML string for Leaflet Popup
  */
-export const buildPopupContent = (place) => {
-  const hasValidCoords = Number.isFinite(place.lat) && Number.isFinite(place.lng);
+export const buildPopupContent = (place, userOrigin = null) => {
+  const hasValidCoords = Number.isFinite(Number(place.lat)) && Number.isFinite(Number(place.lng));
+  const hasOrigin = userOrigin && Number.isFinite(Number(userOrigin.lat)) && Number.isFinite(Number(userOrigin.lng));
   const directionsUrl = hasValidCoords
-    ? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${place.lat},${place.lng}`)}`
+    ? `https://www.google.com/maps/dir/?api=1&${hasOrigin ? `origin=${encodeURIComponent(`${userOrigin.lat},${userOrigin.lng}`)}&` : ''}destination=${encodeURIComponent(`${place.lat},${place.lng}`)}`
     : null;
 
   const ratingHtml = place.rating

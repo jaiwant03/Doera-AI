@@ -1,13 +1,18 @@
 import React from 'react';
 import { Navigation, Star, Phone, ExternalLink } from 'lucide-react';
+import { buildExternalDirectionsUrls } from '../../services/routeNavigationService';
 
-const LocationResult = ({ place, index, isSelected, onSelect }) => {
+const LocationResult = ({ place, index, isSelected, onSelect, userOrigin = null, travelMode = 'driving' }) => {
   if (!place) return null;
 
-  const hasValidCoords = Number.isFinite(place.lat) && Number.isFinite(place.lng);
-  const directionsUrl = hasValidCoords
-    ? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${place.lat},${place.lng}`)}`
-    : null;
+  const hasValidCoords = Number.isFinite(Number(place.lat)) && Number.isFinite(Number(place.lng));
+  const { googleMapsUrl: directionsUrl } = hasValidCoords
+    ? buildExternalDirectionsUrls({
+        origin: userOrigin,
+        destination: { lat: Number(place.lat), lng: Number(place.lng) },
+        mode: travelMode,
+      })
+    : { googleMapsUrl: null };
   const safeWebsite = place.website && /^https?:\/\//i.test(String(place.website).trim())
     ? String(place.website).trim()
     : null;

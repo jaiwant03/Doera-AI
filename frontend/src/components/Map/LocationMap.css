@@ -510,3 +510,242 @@
   background: #2A143D;
   color: #FFF;
 }
+
+/* Interactive Current-Location Navigation Panel & Controls */
+.doera-map-btn.active-blue {
+  border-color: #3B82F6;
+  color: #60A5FA;
+  box-shadow: 0 0 10px rgba(59, 130, 246, 0.35);
+}
+
+.doera-spin {
+  animation: doeraSpin 1s linear infinite;
+}
+
+@keyframes doeraSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.doera-nav-alert {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: rgba(245, 158, 11, 0.12);
+  border-bottom: 1px solid rgba(245, 158, 11, 0.3);
+  color: #FCD34D;
+  font-size: 12px;
+}
+
+.doera-nav-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 16px;
+  background: linear-gradient(135deg, #160A21 0%, #110819 100%);
+  border-bottom: 1px solid #2E173B;
+}
+
+.doera-nav-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.doera-nav-endpoints {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #ECE0EF;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.doera-nav-origin {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  color: #93C5FD;
+}
+
+.doera-dot-blue {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #3B82F6;
+  box-shadow: 0 0 8px #3B82F6;
+  display: inline-block;
+}
+
+.doera-nav-arrow {
+  color: #F12D98;
+  font-weight: 700;
+}
+
+.doera-nav-dest {
+  font-weight: 700;
+  color: #FFF;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 240px;
+}
+
+.doera-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.doera-mode-pills {
+  display: inline-flex;
+  align-items: center;
+  background: #0E0713;
+  border: 1px solid #30193D;
+  border-radius: 8px;
+  padding: 2px;
+  gap: 2px;
+}
+
+.doera-mode-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 9px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #B8A5C2;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.doera-mode-pill:hover {
+  color: #FFF;
+}
+
+.doera-mode-pill.active {
+  background: linear-gradient(135deg, #F12D98 0%, #9C52E8 100%);
+  color: #FFF;
+}
+
+.doera-clear-route-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 9px;
+  border-radius: 7px;
+  border: 1px solid #3A1E4A;
+  background: #1C0F28;
+  color: #CDBECF;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.doera-clear-route-btn:hover {
+  background: #2A143D;
+  color: #FFF;
+}
+
+.doera-nav-status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.doera-nav-metrics {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: #D9C9DF;
+}
+
+.doera-nav-metric {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.doera-nav-metric strong {
+  color: #FF7BD5;
+}
+
+.doera-nav-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+}
+
+.doera-nav-status.loading {
+  color: #C084FC;
+}
+
+.doera-nav-status.error {
+  color: #FCA5A5;
+}
+
+.doera-nav-ext-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.doera-nav-directions-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #F12D98 0%, #BD2275 100%);
+  color: #FFF !important;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.doera-nav-directions-btn:hover {
+  filter: brightness(1.12);
+}
+
+.doera-nav-osm-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 11px;
+  color: #B8A5C2 !important;
+  text-decoration: none;
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid #30193D;
+}
+
+.doera-nav-osm-link:hover {
+  color: #FFF !important;
+  border-color: #9C52E8;
+}
+
+@media (max-width: 640px) {
+  .doera-nav-panel {
+    padding: 8px 12px;
+  }
+  .doera-nav-dest {
+    max-width: 160px;
+  }
+  .doera-mode-pill span {
+    display: none;
+  }
+}
