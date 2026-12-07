@@ -1,5 +1,6 @@
 import { canonicalizeSpelling } from './textNormalizer.js';
-import { extractConstraints, extractLocation } from './constraintExtractor.js';
+import { extractConstraints } from './constraintExtractor.js';
+import { extractLocation } from './entityExtractor.js';
 import { classifyLocalRequest } from './requestUnderstanding.js';
 
 const MONTHS_PATTERN =
@@ -119,7 +120,7 @@ export function analyzeNaturalLanguageRequest(userRequest, {
   const isDocumentIntent = att.hasDocument || (docMention && docVerb) || /\b(?:slide[\s-]+by[\s-]+slide|explain\s+slide\s*\d+|based\s+on\s+the\s+(?:uploaded\s+)?(?:document|pdf|file))\b/i.test(lower);
 
   // 2. Data Analytics & Visualization signals
-  const dataArtifactMention = /\b(?:excel|spreadsheet|sheet|csv|tsv|dataset|data\s*set|dataframe|monthly\s+expenses?|expenses?|spending|sales|revenue|profit|transactions?|missing\s+values|duplicate\s+records|bar\s+chart|line\s+chart|pie\s+chart|chart|graph|data\s+reveals?)\b/i.test(lower);
+  const dataArtifactMention = /\b(?:excel|spreadsheet|sheet|csv|tsv|dataset|data\s*set|dataframe|monthly\s+expenses?|expenses?|spending|sales|revenue|profit|transactions?|missing\s+values|duplicate\s+records|bar\s+chart|line\s+chart|pie\s+chart|chart|graph|data\s+reveals?|financial\s+figures|financial\s+data|its\s+data)\b/i.test(lower);
   const dataActionMention = /\b(?:analy[sz]e|examine|what\s+(?:information|this\s+data)\s+(?:contains|reveals)|important\s+patterns|complete\s+analysis|calculate|average|mean|median|mode|variance|standard\s+deviation|highest\s+(?:spending|performing)|lowest|compare|trends?|conclusions?|missing\s+values|duplicate\s+records|create\s+(?:a\s+)?chart|explain\s+(?:this\s+)?(?:graph|chart)|financial\s+figures)\b/i.test(lower);
   const isDataAnalyticsIntent = att.hasSpreadsheet || (dataArtifactMention && dataActionMention);
 

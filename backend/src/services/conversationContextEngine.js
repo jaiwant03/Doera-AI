@@ -856,7 +856,7 @@ class ConversationContextEngine {
       /(?:compare.*(?:previous|earlier)|compare\s+(?:it|this)\s+with|compare\s+(?:these|both|two)\s+(?:images?|screenshots?))/i.test(lower);
 
     const isImageQueryPattern =
-      /(headline|hero\s+section|design|ui\b|ux\b|color|palette|font|typography|spacing|alignment|button|cta|top-right|top-left|bottom|diagram|flowchart|architecture\s+diagram|chart|graph|screenshot|image|photo|picture|visible|what\s+is\s+written|who\s+is\s+in|what\s+objects|first\s+image|second\s+image|first\s+screenshot|second\s+screenshot|illustration|logo|brand|background|navigation|nav\b|menu|footer|improvements?|suggest|weakness|strengths?|contrast|accessibility|responsive|icon|what\s+does\s+.*(?:represent|mean|show))/i.test(
+      /(headline|hero\s+section|design|ui\b|ux\b|color|palette|font|typography|spacing|alignment|button|cta|top-right|top-left|bottom|diagram|flowchart|architecture\s+diagram|chart|graph|screenshot|image|photo|picture|visible|what\s+is\s+written|who\s+is\s+in|what\s+objects|first\s+image|second\s+image|first\s+screenshot|second\s+screenshot|illustration|logo|brand|background|navigation|nav\b|menu|footer|improvements?|suggest|weakness|strengths?|contrast|accessibility|responsive|icon|component|database|module|layer|what\s+does\s+.*(?:represent|mean|show|do))/i.test(
         lower
       );
 

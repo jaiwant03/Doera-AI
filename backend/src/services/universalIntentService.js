@@ -232,6 +232,7 @@ class UniversalIntentService {
         isGeneralKnowledge,
         isTechnical,
         isFollowUp,
+        nlu,
       });
     }
 
@@ -255,6 +256,7 @@ class UniversalIntentService {
       isGeneralKnowledge,
       isTechnical,
       isFollowUp,
+      nlu,
     });
   }
 
@@ -609,7 +611,7 @@ class UniversalIntentService {
       requiredAgents.add('Verification');
     }
 
-    if (flags.isComparison) {
+    if (flags.isComparison && !categories.includes(CATEGORIES.DATA_ANALYSIS) && !categories.includes(CATEGORIES.DOCUMENT_ANALYSIS) && !categories.includes(CATEGORIES.IMAGE_ANALYSIS)) {
       if (flags.isLocation) {
         categories.push(CATEGORIES.SERVICE_COMPARISON);
         requiredAgents.add('LocalService');
@@ -653,6 +655,7 @@ class UniversalIntentService {
     const isActionTask = primaryCategory !== CATEGORIES.GENERAL_QUESTION &&
       !(primaryCategory === CATEGORIES.TECHNICAL_ASSISTANCE && !flags.isOutreach && !flags.isBooking && !flags.isLocation);
     const extracted = extractConstraints(text, { intentCategory: primaryCategory });
+    const nluInfo = flags.nlu || null;
 
     return {
       primaryObjective: text,
@@ -661,12 +664,14 @@ class UniversalIntentService {
       isActionTask,
       location: extracted.location || this.extractLocation(text),
       constraints: extracted.constraints,
-      parsedConstraints: extracted,
+      parsedConstraints: nluInfo?.entities || extracted,
       conflicts: extracted.conflicts,
       requestedComparisons: flags.isComparison ? ['Discovered Options'] : [],
       requestedExternalActions: flags.isOutreach ? ['SEND_OUTREACH'] : (flags.isBooking ? ['BOOK_APPOINTMENT'] : []),
       requiresHumanApproval: flags.isOutreach || flags.isBooking,
-      expectedOutput: flags.isComparison ? 'COMPARISON_TABLE' : (flags.isTravel ? 'TRAVEL_ITINERARY' : 'STRUCTURED_RESPONSE'),
+      expectedOutput: (nluInfo?.entities?.expectedOutput && nluInfo.entities.expectedOutput !== 'STRUCTURED_RESPONSE')
+        ? nluInfo.entities.expectedOutput
+        : (flags.isComparison ? 'COMPARISON_TABLE' : (flags.isTravel ? 'TRAVEL_ITINERARY' : 'STRUCTURED_RESPONSE')),
       missingInformation: extracted.missingInformation,
       clarificationNeeded:
         primaryCategory === CATEGORIES.LOCATION_DISCOVERY || primaryCategory === CATEGORIES.COMMUNICATION
