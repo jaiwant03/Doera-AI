@@ -2,7 +2,15 @@ import React from 'react';
 import { Navigation, Star, Phone, ExternalLink } from 'lucide-react';
 import { buildExternalDirectionsUrls } from '../../services/routeNavigationService';
 
-const LocationResult = ({ place, index, isSelected, onSelect, userOrigin = null, travelMode = 'driving' }) => {
+const LocationResult = ({
+  place,
+  index,
+  isSelected,
+  onSelect,
+  userOrigin = null,
+  travelMode = 'driving',
+  routeInfo = null,
+}) => {
   if (!place) return null;
 
   const hasValidCoords = Number.isFinite(Number(place.lat)) && Number.isFinite(Number(place.lng));
@@ -106,11 +114,16 @@ const LocationResult = ({ place, index, isSelected, onSelect, userOrigin = null,
             <span style={{ color: '#887491', fontSize: '10.5px' }}>No rating from source</span>
           ) : null}
 
-          {place.distanceKm && (
+          {routeInfo?.status === 'success' && routeInfo.distanceLabel ? (
+            <span className="doera-place-dist">
+              {routeInfo.distanceLabel} road
+              {routeInfo.durationFormatted ? ` · ${routeInfo.durationFormatted}` : ''}
+            </span>
+          ) : place.distanceKm ? (
             <span className="doera-place-dist">
               {place.distanceKm} straight-line
             </span>
-          )}
+          ) : null}
         </div>
 
         {directionsUrl && (

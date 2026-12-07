@@ -54,11 +54,11 @@ export function toLocationMapData(searchResult) {
   return places.length ? { places, showBusinessList: true } : null;
 }
 
-const GlobalLocationMap = ({ searchResult }) => {
+const GlobalLocationMap = ({ searchResult, userLocation = null }) => {
   const locationData = useMemo(() => toLocationMapData(searchResult), [searchResult]);
   if (!locationData) return null;
 
-  return <LocationMap locationData={locationData} userLocation={null} />;
+  return <LocationMap locationData={locationData} userLocation={userLocation} />;
 };
 
 export default GlobalLocationMap;

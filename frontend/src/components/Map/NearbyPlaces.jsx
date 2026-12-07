@@ -1,7 +1,14 @@
 import React from 'react';
 import LocationResult from './LocationResult';
 
-const NearbyPlaces = ({ places = [], selectedPlaceId, onSelectPlace, userOrigin = null, travelMode = 'driving' }) => {
+const NearbyPlaces = ({
+  places = [],
+  selectedPlaceId,
+  onSelectPlace,
+  userOrigin = null,
+  travelMode = 'driving',
+  routesByPlaceId = null,
+}) => {
   if (!places || places.length === 0) return null;
 
   return (
@@ -15,6 +22,7 @@ const NearbyPlaces = ({ places = [], selectedPlaceId, onSelectPlace, userOrigin 
           onSelect={onSelectPlace}
           userOrigin={userOrigin}
           travelMode={travelMode}
+          routeInfo={routesByPlaceId ? routesByPlaceId[place.id] || null : null}
         />
       ))}
     </div>
