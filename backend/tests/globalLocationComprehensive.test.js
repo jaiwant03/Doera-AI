@@ -359,6 +359,7 @@ describe('Phase 12 — Global Location Intelligence 25-Scenario Verification Sui
     };
     const conversation = { _id: 'conv-db-1', save: jest.fn(async () => {}) };
     const defaultHandle = createGlobalPoiChatHandler({
+      externalFallback: null,
       MessageModel,
       contextEngine: { updateConversationContext: jest.fn(async () => {}) },
     });
@@ -1211,7 +1212,7 @@ describe('Phase 12 — Global Location Intelligence 25-Scenario Verification Sui
       ['Find international airport in Chennai', 'airports'],
       ['Find transport facilities in Coimbatore', 'public_transport'],
       ['Find bank branches in Salem', 'banks'],
-      ['Find lodges in Ooty', 'hotels'],
+      ['Find lodges in Ooty', 'guest_houses'],
     ];
     for (const [q, expectedKey] of universalCategoryChecks) {
       const parsed = parseGlobalLocationRequest(q);

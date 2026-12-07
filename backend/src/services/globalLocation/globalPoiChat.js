@@ -481,7 +481,9 @@ export function buildGlobalPoiLocationData(result) {
 export function createGlobalPoiChatHandler({
   search = searchGlobalPlaces,
   liveFallbackSearch = search === searchGlobalPlaces ? searchLiveGlobalPlaces : null,
-  externalFallback = resolveWithExternalFallback,
+  externalFallback = (search === searchGlobalPlaces && liveFallbackSearch === searchLiveGlobalPlaces)
+    ? resolveWithExternalFallback
+    : null,
   MessageModel = Message,
   contextEngine = conversationContextEngine,
 } = {}) {
