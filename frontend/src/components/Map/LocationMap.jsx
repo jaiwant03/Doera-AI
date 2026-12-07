@@ -7,8 +7,6 @@ import {
   MapPin,
   Maximize2,
   Minimize2,
-  Sun,
-  Moon,
   Compass,
   Navigation,
   Clock,
@@ -43,10 +41,6 @@ import {
 const TILE_URL = import.meta.env.VITE_MAP_TILE_URL || 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png';
 const TILE_ATTRIBUTION = import.meta.env.VITE_MAP_TILE_ATTRIBUTION ||
   '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>';
-const DARK_TILE_URL = import.meta.env.VITE_MAP_DARK_TILE_URL ||
-  'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png';
-const DARK_TILE_ATTRIBUTION = import.meta.env.VITE_MAP_DARK_TILE_ATTRIBUTION ||
-  '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> &copy; <a href="https://carto.com/attributions">CARTO</a>';
 
 const INITIAL_ROUTE_STATE = {
   status: 'idle',
@@ -131,7 +125,7 @@ function getInitialDeviceLocation(userLocation) {
   };
 }
 
-const LocationMap = ({ locationData, userLocation, defaultTileMode = 'standard' }) => {
+const LocationMap = ({ locationData, userLocation }) => {
   const mapContainerRef = useRef(null);
   const mapInstanceRef = useRef(null);
   const tileLayerRef = useRef(null);
@@ -140,7 +134,6 @@ const LocationMap = ({ locationData, userLocation, defaultTileMode = 'standard' 
   const routeAbortRef = useRef(null);
   const routeRequestIdRef = useRef(0);
 
-  const [tileMode, setTileMode] = useState(defaultTileMode);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [selectedPlaceId, setSelectedPlaceId] = useState(null);
   const [travelMode, setTravelMode] = useState('driving');
@@ -409,6 +402,11 @@ const LocationMap = ({ locationData, userLocation, defaultTileMode = 'standard' 
     });
 
     L.control.zoom({ position: 'topright' }).addTo(map);
+    tileLayerRef.current = L.tileLayer(TILE_URL, {
+      maxZoom: 19,
+      subdomains: 'abc',
+      attribution: TILE_ATTRIBUTION,
+    }).addTo(map);
     mapInstanceRef.current = map;
 
     return () => {
@@ -416,18 +414,6 @@ const LocationMap = ({ locationData, userLocation, defaultTileMode = 'standard' 
       mapInstanceRef.current = null;
     };
   }, []);
-
-  useEffect(() => {
-    const map = mapInstanceRef.current;
-    if (!map) return;
-
-    tileLayerRef.current?.remove();
-    tileLayerRef.current = L.tileLayer(tileMode === 'dark' ? DARK_TILE_URL : TILE_URL, {
-      maxZoom: 19,
-      subdomains: tileMode === 'dark' ? 'abcd' : 'abc',
-      attribution: tileMode === 'dark' ? DARK_TILE_ATTRIBUTION : TILE_ATTRIBUTION,
-    }).addTo(map);
-  }, [tileMode]);
 
   const handleSelectPlace = useCallback(
     (place) => {
@@ -485,16 +471,14 @@ const LocationMap = ({ locationData, userLocation, defaultTileMode = 'standard' 
     const hasSearchOrigin = origin && isValidCoordinate(origin.lat, origin.lng);
 
     // 1. Draw Route Polylines (multi-destination OSRM routes, single interactive route, or backend route)
-    const isDark = tileMode === 'dark';
     if (hasBackendRoute) {
-      const drawn = drawRouteOnMap(map, backendRouteCoordinates, { isDark });
+      const drawn = drawRouteOnMap(map, backendRouteCoordinates);
       routeRef.current = drawn;
       backendRouteCoordinates.forEach((coord) => bounds.push(coord));
     } else if (resolvedMultiRoutes.length > 0) {
       const drawn = drawMultiRoutesOnMap(map, resolvedMultiRoutes, {
         selectedId: selectedPlaceId,
         showAllRoutes,
-        isDark,
         onSelectRoute: (destId) => {
           const target = places.find((p) => p.id === destId);
           if (target) {
@@ -521,7 +505,7 @@ const LocationMap = ({ locationData, userLocation, defaultTileMode = 'standard' 
         : resolvedMultiRoutes.filter((r) => r.destinationId === selectedPlaceId);
       routesToBound.forEach((r) => r.coordinates.forEach((coord) => bounds.push(coord)));
     } else if (hasInteractiveRoute) {
-      const drawn = drawRouteOnMap(map, activeRouteCoordinates, { isDark });
+      const drawn = drawRouteOnMap(map, activeRouteCoordinates);
       routeRef.current = drawn;
       activeRouteCoordinates.forEach((coord) => bounds.push(coord));
     }
@@ -646,7 +630,6 @@ const LocationMap = ({ locationData, userLocation, defaultTileMode = 'standard' 
     hasBackendRoute,
     calculateRoute,
     travelMode,
-    tileMode,
   ]);
 
   // Recenter on all results/route
@@ -711,7 +694,7 @@ const LocationMap = ({ locationData, userLocation, defaultTileMode = 'standard' 
       : null;
 
   return (
-    <div className={`doera-map-container ${tileMode === 'dark' ? 'theme-dark' : 'theme-light'} ${isFullscreen ? 'fullscreen' : ''}`}>
+    <div className={`doera-map-container theme-light ${isFullscreen ? 'fullscreen' : ''}`}>
       {/* Header Controls */}
       <div className="doera-map-header">
         <div className="doera-map-title-wrap">
@@ -754,16 +737,6 @@ const LocationMap = ({ locationData, userLocation, defaultTileMode = 'standard' 
             ) : (
               <LocateFixed size={13} aria-hidden="true" />
             )}
-          </button>
-
-          <button
-            type="button"
-            className="doera-map-btn"
-            onClick={() => setTileMode((prev) => (prev === 'dark' ? 'standard' : 'dark'))}
-            title={tileMode === 'dark' ? 'Switch to Standard OpenStreetMap' : 'Switch to Dark Luxury Map'}
-            aria-label="Toggle map theme"
-          >
-            {tileMode === 'dark' ? <Sun size={13} aria-hidden="true" /> : <Moon size={13} aria-hidden="true" />}
           </button>
 
           <button
