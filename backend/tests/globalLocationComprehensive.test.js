@@ -1055,4 +1055,102 @@ describe('Phase 12 — Global Location Intelligence 25-Scenario Verification Sui
     );
     expect(conversation.globalPoiContext.selectedLocation).toBe('Coimbatore');
   });
+
+  test('Universal POI name & category matching: abbreviations, OSM name:en/alt_name, all categories, and strict mall validation', async () => {
+    // 1. Parser recognizes named places across all supported POI categories
+    for (const [query, expectedEntity] of [
+      ['Prozone Shopping Centre', 'Prozone Shopping Centre'],
+      ['Botanical Garden', 'Botanical Garden'],
+      ['KG Hospital', 'KG Hospital'],
+      ['MedPlus Clinic', 'MedPlus Clinic'],
+      ['Annapoorna Restaurant', 'Annapoorna Restaurant'],
+      ['Taj Vivanta Hotel', 'Taj Vivanta Hotel'],
+      ['Aroma Cafe', 'Aroma Cafe'],
+      ['Brihadeeswarar Temple', 'Brihadeeswarar Temple'],
+      ['Anna University', 'Anna University'],
+      ['Coimbatore International Airport', 'Coimbatore International Airport'],
+      ['Coimbatore Junction Railway Station', 'Coimbatore Junction Railway Station'],
+      ['Gandhipuram Bus Terminal', 'Gandhipuram Bus Terminal'],
+      ['State Bank of India', 'State Bank of India'],
+      ['HDFC ATM', 'HDFC ATM'],
+      ['Apollo Pharmacy', 'Apollo Pharmacy'],
+    ]) {
+      const parsed = parseGlobalLocationRequest(query);
+      expect(parsed.queryType).toBe('NAMED_PLACE');
+      expect(parsed.namedEntity).toBe(expectedEntity);
+    }
+
+    // 2. OSM name:en, alt_name, official_name, short_name, and punctuation/abbreviation matching
+    const osmDocs = [
+      {
+        _id: 'kg-1',
+        categoryKey: 'hospitals',
+        name: 'KG Hospital',
+        normalizedName: 'kg hospital',
+        location: { type: 'Point', coordinates: [76.97, 11.01] },
+        sourceTags: { amenity: 'hospital', 'name:en': 'K.G. Hospital', alt_name: 'Kovai General Hospital' },
+        source: 'OpenStreetMap',
+        sourceUrl: 'https://osm.org/kg-1',
+      },
+      {
+        _id: 'st-1',
+        categoryKey: 'tourist_attractions',
+        name: "Saint Mary's Cathedral",
+        normalizedName: 'saint mary s cathedral',
+        location: { type: 'Point', coordinates: [76.96, 11.02] },
+        sourceTags: { amenity: 'place_of_worship', short_name: 'St Marys' },
+        source: 'OpenStreetMap',
+        sourceUrl: 'https://osm.org/st-1',
+      },
+      {
+        _id: 'univ-1',
+        categoryKey: 'universities',
+        name: 'PSG College of Technology',
+        normalizedName: 'psg college of technology',
+        location: { type: 'Point', coordinates: [77.00, 11.02] },
+        sourceTags: { amenity: 'university', 'name:en': 'P.S.G. College of Technology', short_name: 'PSG Tech' },
+        source: 'OpenStreetMap',
+        sourceUrl: 'https://osm.org/univ-1',
+      },
+    ];
+    const CoverageModel = { find: () => ({ lean: async () => [] }), exists: async () => true };
+    const MembershipModel = { collection: { name: 'global_place_dataset_memberships' } };
+    const PlaceModel = {
+      aggregate: async (pipeline) => {
+        const match = pipeline[0]?.$match || {};
+        const orList = match.$or || [];
+        return osmDocs.filter((d) =>
+          orList.some((cond) => {
+            if (cond.normalizedName instanceof RegExp) return cond.normalizedName.test(d.normalizedName);
+            if (Array.isArray(cond.normalizedName?.$in)) return cond.normalizedName.$in.includes(d.normalizedName);
+            if (cond['sourceTags.name:en'] instanceof RegExp) return cond['sourceTags.name:en'].test(d.sourceTags?.['name:en'] || '');
+            if (cond['sourceTags.alt_name'] instanceof RegExp) return cond['sourceTags.alt_name'].test(d.sourceTags?.alt_name || '');
+            if (cond['sourceTags.short_name'] instanceof RegExp) return cond['sourceTags.short_name'].test(d.sourceTags?.short_name || '');
+            return false;
+          })
+        );
+      },
+    };
+
+    const kgRes = await searchGlobalPlaces('K.G. Hospital', { PlaceModel, CoverageModel, MembershipModel });
+    expect(kgRes.status).toBe('OK');
+    expect(kgRes.results[0].name).toBe('KG Hospital');
+    expect(kgRes.namedEntity).toBe('K.G. Hospital');
+
+    const stRes = await searchGlobalPlaces("St. Mary's Cathedral", { PlaceModel, CoverageModel, MembershipModel });
+    expect(stRes.status).toBe('OK');
+    expect(stRes.results[0].name).toBe("Saint Mary's Cathedral");
+
+    const psgRes = await searchGlobalPlaces('PSG Tech', { PlaceModel, CoverageModel, MembershipModel });
+    expect(psgRes.status).toBe('OK');
+    expect(psgRes.results[0].name).toBe('PSG College of Technology');
+
+    // 3. Strict shopping_malls semantic validation (landuse=retail mall accepted; grocery/supermarket rejected)
+    const { isValidShoppingMallTags } = await import('../src/services/globalLocation/categories.js');
+    expect(isValidShoppingMallTags({ shop: 'mall' }, 'Any Plaza')).toBe(true);
+    expect(isValidShoppingMallTags({ landuse: 'retail' }, 'Grand Shopping Centre')).toBe(true);
+    expect(isValidShoppingMallTags({ landuse: 'retail', shop: 'supermarket' }, 'Kovai Pazhamudir Nilayam')).toBe(false);
+    expect(isValidShoppingMallTags({ landuse: 'retail', shop: 'convenience' }, 'Dhool Mart')).toBe(false);
+    expect(isValidShoppingMallTags({ landuse: 'retail' }, 'Lakshmi Grocery Store')).toBe(false);
+  });
 });
