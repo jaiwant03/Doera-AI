@@ -758,6 +758,15 @@ async function searchGlobalPlacesUncached(query, {
       MembershipModel,
     });
   }
+  if (!parsed.namedEntity && !parsed.category && parsed.queryType !== 'DISTANCE_BETWEEN' && selectedLocation) {
+    const cleanedFallback = String(query || '').trim();
+    if (cleanedFallback && cleanedFallback.split(/\s+/).length <= 5) {
+      return searchNamedPlace(
+        { ...parsed, queryType: 'NAMED_PLACE', namedEntity: cleanedFallback, needsClarification: false },
+        { coordinates, selectedLocation, page, pageSize, RegionModel, PlaceModel, CoverageModel, MembershipModel }
+      );
+    }
+  }
   if (
     parsed.location.mode === 'UNSPECIFIED' &&
     parsed.category &&

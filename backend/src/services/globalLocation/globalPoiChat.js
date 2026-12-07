@@ -585,7 +585,7 @@ export function createGlobalPoiChatHandler({
         hasMore: result.hasMore,
         categoryKey: parsed.category?.key || null,
         locationName: result.location?.name || 'your location',
-        selectedLocation: selectedLocation || result.location?.name || null,
+        ...(selectedLocation ? { selectedLocation } : {}),
         lastResults: (result.results || []).slice(0, 50),
         updatedAt: new Date(),
       };
