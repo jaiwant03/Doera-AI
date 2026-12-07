@@ -283,6 +283,7 @@ export function extractGlobalCategory(text = '') {
   return {
     key: match.category.key,
     label: match.category.label,
+    matchedAlias: match.alias,
     tags: match.category.tags,
     rankingRequired: Boolean(match.category.rankingRequired),
   };

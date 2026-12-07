@@ -29,9 +29,16 @@ const WANTS_ALL_PATTERN = /\b(?:show|find|list|get|display)\s+all\b|\ball\s+(?:t
 const NEAREST_PATTERN = /\b(?:nearest|closest)\b/i;
 const BEST_PATTERN = /\b(?:best|top|recommended|good)\b/i;
 const DIRECTIONS_PATTERN = /\b(?:directions?\s+to|how\s+(?:to|do\s+i)\s+(?:get|reach|go)\s+to|route\s+to|navigate\s+to)\b/i;
-const NAMED_LOOKUP_PREFIX = /^(?:please\s+)?(?:where\s+is|where\s+are|locate|tell\s+me\s+about|info\s+(?:about|on)|information\s+(?:about|on)|find\s+(?:the\s+)?location\s+of|directions?\s+to|how\s+(?:to|do\s+i)\s+(?:get|reach|go)\s+to|route\s+to|navigate\s+to|show\s+(?:me\s+)?(?:where\s+)?)\s+(?:the\s+)?(.+?)[?.!]*$/i;
-const GENERIC_MODIFIERS = /\b(?:nearest|closest|best|top|nearby|good|some|any|all|a|an|the|one|two|three|four|five|six|seven|eight|nine|ten)\b/i;
+const DISTANCE_PATTERN = /\b(?:how\s+far\s+(?:is|are)|distance\s+(?:to|from|between)|how\s+long\s+to\s+reach)\b/i;
+const DISTANCE_BETWEEN_PATTERN = /\bdistance\s+between\s+(.+?)\s+and\s+(.+?)[?.!]*$/i;
+
+const GENERIC_MODIFIERS_GLOBAL = new RegExp(
+  `\\b(?:nearest|closest|best|top|recommended|good|nearby|some|any|all|the|a|an|popular|famous|highest[- ]rated|most\\s+popular|wheelchair[- ]?accessible|government|please|find|search|show|tell|give|list|get|locate|me|more|${NUMBER_WORD_PATTERN}|\\d{1,3})\\b`,
+  'gi'
+);
 const GENERIC_PLURAL_NOUNS = /\b(?:malls|parks|hospitals|restaurants|cafes|pharmacies|schools|shops|hotels|banks|atms|gyms|salons|museums|attractions|places|stations|centres|centers|libraries|universities|colleges|playgrounds|waterfalls|beaches|airports|monuments)\b/i;
+
+const LANDMARK_OR_PLACE_HINT = /\b(?:tower|beach|temple|palace|fort|lake|dam|falls|hill|hills|peak|island|bridge|gate|square|plaza|stand|bus\s+stand|railway\s+station|station|airport|complex|centre|center|theatre|theater|cinema|stadium|zoo|garden|gardens|sanctuary|reserve|university|college|institute|hospital|clinic|mall|park|museum|hotel|restaurant|cafe|pharmacy|bank)\b/i;
 
 function normalizeInputText(text) {
   return String(text)
@@ -39,6 +46,10 @@ function normalizeInputText(text) {
     .replace(/[\u201C\u201D]/g, '"')
     .replace(/\s+/g, ' ')
     .trim();
+}
+
+function escapeRegex(value) {
+  return String(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
 function extractCount(text) {
@@ -86,7 +97,7 @@ function extractFilters(text) {
 
 function extractExplicitLocation(text) {
   const match = String(text).match(
-    /\b(?:in|within|at|around|near)\s+(?!me\b|here\b|my\s+(?:current\s+)?location\b|\d+(?:\.\d+)?\s*(?:km|kilometers?|kilometres?|m|meters?|metres?)\b)(-?\d{1,3}(?:\.\d+)?\s*,\s*-?\d{1,3}(?:\.\d+)?|.+?)(?=\s+within\s+\d+(?:\.\d+)?\s*(?:km|kilometers?|kilometres?|m|meters?|metres?)\b|[?.!,;]|$)/i
+    /\b(?:in|within|at|around|near)\s+(?!me\b|here\b|my\s+(?:current\s+)?location\b|\d+(?:\.\d+)?\s*(?:km|kilometers?|kilometres?|m|meters?|metres?)\b)(-?\d{1,3}(?:\.\d+)?\s*,\s*-?\d{1,3}(?:\.\d+)?|.+?)(?=\s+(?:within\s+\d+(?:\.\d+)?\s*(?:km|kilometers?|kilometres?|m|meters?|metres?)|from\s+(?:here|my\s+location))|[?.!,;]|$)/i
   );
   if (!match) return null;
   return match[1]
@@ -96,31 +107,71 @@ function extractExplicitLocation(text) {
     .trim();
 }
 
-function extractNamedPlace(text, category, explicitLocation) {
-  const lookupMatch = text.match(NAMED_LOOKUP_PREFIX);
-  if (!lookupMatch) return null;
-  let candidate = lookupMatch[1]
+function stripLeadingCommandAndTrailingLocation(text, explicitLocation) {
+  let core = String(text)
+    .replace(/[?.!]+$/g, '')
+    .replace(/^(?:please\s+)?(?:(?:can|could|would)\s+you\s+)?(?:find|search(?:\s+for)?|show(?:\s+me)?|tell\s+me(?:\s+about)?|give\s+me|list|get|locate|where\s+(?:is|are)|how\s+far\s+(?:is|are)|distance\s+(?:to|from)|directions?\s+to|how\s+(?:to|do\s+i)\s+(?:get|reach|go)\s+to|route\s+to|navigate\s+to|info\s+(?:about|on)|information\s+(?:about|on)|is\s+there\s+(?:a|an|any)?)\s+/i, '')
+    .replace(/\s+within\s+\d+(?:\.\d+)?\s*(?:km|kilometers?|kilometres?|m|meters?|metres?)\b/gi, '')
+    .replace(/\s+(?:near|around)\s+(?:me|here|my\s+(?:current\s+)?location)\b/gi, '')
+    .replace(/\s+(?:from\s+(?:here|my\s+(?:current\s+)?location)|nearby)\b/gi, '')
     .replace(/\s+on\s+(?:the\s+)?map$/i, '')
     .trim();
+
   if (explicitLocation) {
-    const locSuffix = new RegExp(`\\s+(?:in|at|near|around)\\s+${explicitLocation.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`, 'i');
-    candidate = candidate.replace(locSuffix, '').trim();
+    const locRegex = new RegExp(`\\s+(?:in|within|at|around|near)\\s+${escapeRegex(explicitLocation)}$`, 'i');
+    core = core.replace(locRegex, '').trim();
   }
-  candidate = candidate.replace(/\s+(?:near\s+me|nearby|around\s+here)$/i, '').trim();
-  if (!candidate || candidate.length < 2) return null;
-  if (/^(?:this\s+place|that\s+place|it|there|here|this|that)$/i.test(candidate)) return null;
-  if (GENERIC_PLURAL_NOUNS.test(candidate) && GENERIC_MODIFIERS.test(candidate)) return null;
+  return core.replace(/^(?:the|a|an)\s+/i, '').trim();
+}
 
-  // If the candidate starts with a generic modifier like "nearest hospital" or "best park", it's a category query, not a named entity
-  if (/^(?:nearest|closest|best|top|good|any|some|a|an|the)\s+/i.test(candidate) && category) {
-    return null;
+function extractNamedPlace(text, category, explicitLocation) {
+  if (/^(?:this\s+place|that\s+place|it|there|here|this|that)$/i.test(text.trim())) return null;
+  const core = stripLeadingCommandAndTrailingLocation(text, explicitLocation);
+  if (!core || core.length < 2) return null;
+  if (/^(?:this\s+place|that\s+place|it|there|here|this|that)$/i.test(core)) return null;
+
+  if (category) {
+    // Strip generic modifiers and the matched category alias/words to see if proper-name tokens remain
+    let remainder = core
+      .replace(GENERIC_MODIFIERS_GLOBAL, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (category.matchedAlias) {
+      const aliasRegex = new RegExp(`\\b${escapeRegex(category.matchedAlias)}\\b`, 'gi');
+      remainder = remainder.replace(aliasRegex, ' ').replace(/\s+/g, ' ').trim();
+    }
+    const labelWords = category.label.toLowerCase().split(/\s+/).filter((w) => w.length > 2 && w !== 'and');
+    for (const lw of labelWords) {
+      remainder = remainder.replace(new RegExp(`\\b${escapeRegex(lw)}\\b`, 'gi'), ' ');
+    }
+    remainder = remainder.replace(/\s+/g, ' ').trim();
+
+    // If no proper-name tokens remain, it is a generic category search (e.g. "parks near me", "nearest park", "best parks in coimbatore")
+    if (!remainder || remainder.length < 2) return null;
+
+    // Preserve the full entity phrase (excluding leading count/ranking modifiers)
+    const entity = core
+      .replace(new RegExp(`^(?:(?:${NUMBER_WORD_PATTERN}|\\d{1,2})\\s+)?(?:nearest|closest|best|top|good|some|any|the|a|an)\\s+`, 'i'), '')
+      .trim();
+    return entity || core;
   }
-  // If candidate is literally just the category alias itself (e.g. "Where is hospital" or "Locate parks"), treat as category query
-  if (category && candidate.toLowerCase() === category.label.toLowerCase()) return null;
-  const words = candidate.split(/\s+/);
-  if (category && words.length === 1) return null;
 
-  return candidate;
+  // No category matched: check if core is a plausible named place
+  const cleanedCore = core.replace(GENERIC_MODIFIERS_GLOBAL, ' ').replace(/\s+/g, ' ').trim();
+  if (!cleanedCore || cleanedCore.length < 2) return null;
+  const words = cleanedCore.split(/\s+/);
+  if (words.length > 7) return null;
+
+  const hasPlaceHint = LANDMARK_OR_PLACE_HINT.test(core);
+  const hasGeoOrLookupContext =
+    Boolean(explicitLocation) ||
+    /\b(?:where\s+is|where\s+are|locate|distance\s+to|how\s+far\s+is|directions?\s+to|how\s+(?:to|do\s+i)\s+(?:get|reach|go)\s+to|route\s+to|navigate\s+to|near\s+me|near\s+my\s+location|nearby|on\s+(?:the\s+)?map)\b/i.test(text);
+  const isTitleCaseProperNoun = words.length >= 2 && words.every((w) => /^[A-Z]/.test(w));
+
+  if (hasPlaceHint || hasGeoOrLookupContext || isTitleCaseProperNoun) {
+    return core;
+  }
+  return null;
 }
 
 export function parseGlobalLocationRequest(rawText) {
@@ -129,12 +180,33 @@ export function parseGlobalLocationRequest(rawText) {
   }
 
   const text = normalizeInputText(rawText);
+  const betweenMatch = text.match(DISTANCE_BETWEEN_PATTERN);
+  if (betweenMatch) {
+    return {
+      category: null,
+      queryType: 'DISTANCE_BETWEEN',
+      namedEntity: null,
+      distanceBetween: [betweenMatch[1].trim(), betweenMatch[2].trim()],
+      wantsDirections: false,
+      wantsDistance: true,
+      count: 1,
+      wantsAll: false,
+      includeUnnamed: false,
+      intentMode: 'ORDINARY',
+      radius: null,
+      filters: extractFilters(text),
+      location: { mode: 'EXPLICIT', query: betweenMatch[1].trim(), isContinent: false },
+      needsClarification: false,
+    };
+  }
+
   const category = extractGlobalCategory(text);
   const coordInfo = extractCoordinatePair(text);
   const explicitLocation = coordInfo ? null : extractExplicitLocation(text);
   const wantsDirections = DIRECTIONS_PATTERN.test(text);
+  const wantsDistance = DISTANCE_PATTERN.test(text);
   const namedEntity = !coordInfo ? extractNamedPlace(text, category, explicitLocation) : null;
-  const nearMe = !coordInfo && !explicitLocation && /\b(?:near|around)\s+(?:me|here)\b|\bnearby\b|\b(?:nearest|closest)\b|\bmy\s+(?:current\s+)?location\b|\bwithin\s+\d+(?:\.\d+)?\s*(?:km|kilometers?|kilometres?|m|meters?|metres?)\b/i.test(text);
+  const nearMe = !coordInfo && !explicitLocation && /\b(?:near|around)\s+(?:me|here|my\s+(?:current\s+)?location)\b|\bnearby\b|\b(?:nearest|closest)\b|\bfrom\s+(?:here|my\s+(?:current\s+)?location)\b|\bmy\s+(?:current\s+)?location\b|\bwithin\s+\d+(?:\.\d+)?\s*(?:km|kilometers?|kilometres?|m|meters?|metres?)\b/i.test(text);
   const filters = extractFilters(text);
   const wantsAll = !namedEntity && WANTS_ALL_PATTERN.test(text);
   const includeUnnamed = INCLUDE_UNNAMED_PATTERN.test(text);
@@ -148,8 +220,8 @@ export function parseGlobalLocationRequest(rawText) {
       : 'CATEGORY_SEARCH';
 
   let count = wantsAll ? null : extractCount(text);
-  if (count == null && !wantsAll && (isNearest || namedEntity || wantsDirections)) {
-    const hasPluralNoun = GENERIC_PLURAL_NOUNS.test(text);
+  if (count == null && !wantsAll && (isNearest || namedEntity || wantsDirections || wantsDistance)) {
+    const hasPluralNoun = !namedEntity && GENERIC_PLURAL_NOUNS.test(text);
     if (!hasPluralNoun) count = 1;
   }
 
@@ -175,7 +247,9 @@ export function parseGlobalLocationRequest(rawText) {
     category,
     queryType,
     namedEntity,
+    distanceBetween: null,
     wantsDirections,
+    wantsDistance,
     count,
     wantsAll,
     includeUnnamed,
