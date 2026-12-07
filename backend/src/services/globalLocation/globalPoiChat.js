@@ -9,6 +9,16 @@ const ACTION_OR_SERVICE_REQUEST =
   /\b(book|reserve|appointment|compare|cheapest|price|quote|call|contact|hire|repair|fix|service provider|plan|trip|itinerary|email|draft|send|invite|analy[sz]e|chart|spreadsheet|excel|report|visuali[sz]e)\b/i;
 const MORE_RESULTS_REQUEST =
   /^(?:please\s+)?(?:(?:show|find|give|list|see)\s+(?:me\s+)?(?:\d+\s+)?(?:the\s+)?(?:more|next|additional|other|another)(?:\s+(?:results|places|ones|options))?|(?:more|next|additional|other|another)(?:\s+(?:results|places|ones|options))?)\b[?.!]*$/i;
+const LIMIT_FOLLOWUP_REQUEST =
+  /^(?:please\s+)?(?:show|give|list|keep|only)\s+(?:me\s+)?(?:only\s+)?(one|two|three|four|five|six|seven|eight|nine|ten|\d{1,2})(?:\s+(?:results?|places?|ones?|options?))?[?.!]*$/i;
+const NEAREST_FOLLOWUP_REQUEST =
+  /\b(?:which\s+(?:one|place|restaurant|park|hospital|mall|pharmacy|hotel|school)\s+is\s+(?:the\s+)?(?:nearest|closest)|nearest\s+one|closest\s+one)\b/i;
+const DIRECTIONS_FOLLOWUP_REQUEST =
+  /^(?:please\s+)?(?:show|give|get)?\s*(?:me\s+)?(?:its|the|that\s+place'?s?)?\s*directions?(?:\s+(?:to\s+it|for\s+(?:it|that|the\s+first\s+one)))?[?.!]*$|^how\s+(?:do\s+i|to)\s+(?:get|reach|go)\s+there[?.!]*$/i;
+const DETAILS_FOLLOWUP_REQUEST =
+  /^(?:please\s+)?(?:tell\s+me\s+(?:more\s+)?about\s+(?:this\s+place|that\s+place|it|the\s+first\s+one)|more\s+(?:details|info|information)(?:\s+about\s+it)?)[?.!]*$/i;
+const EXPLICIT_LOCATION_OR_DIRECTIONS_VERB =
+  /\b(?:where\s+is|where\s+are|locate|directions?\s+to|how\s+(?:to|do\s+i)\s+(?:get|reach|go)\s+to|route\s+to|navigate\s+to|on\s+(?:the\s+)?map)\b/i;
 
 function isValidLocationDataCoordinates(userLocation) {
   if (!userLocation || typeof userLocation !== 'object') return false;
@@ -31,33 +41,78 @@ export function classifyGlobalPoiIntent(message, {
 
   const parsed = parseGlobalLocationRequest(message);
   if (NON_GLOBAL_SERVICE_CATEGORIES.has(parsed.category?.key)) return null;
-  const explicitSearch = parsed.category &&
+
+  if (previousContext?.query) {
+    const trimmed = message.trim();
+    if (MORE_RESULTS_REQUEST.test(trimmed)) {
+      return {
+        query: previousContext.query,
+        page: Math.max(1, Number(previousContext.page) || 1) + 1,
+        pageSize: parsed.count || previousContext.pageSize || undefined,
+        isFollowUp: true,
+        followUpAction: 'NEXT_PAGE',
+      };
+    }
+    const limitMatch = trimmed.match(LIMIT_FOLLOWUP_REQUEST);
+    if (limitMatch && Array.isArray(previousContext.lastResults) && previousContext.lastResults.length > 0) {
+      return {
+        query: previousContext.query,
+        page: 1,
+        pageSize: parsed.count || previousContext.pageSize || 5,
+        isFollowUp: true,
+        followUpAction: 'LIMIT_COUNT',
+      };
+    }
+    if (NEAREST_FOLLOWUP_REQUEST.test(trimmed) && Array.isArray(previousContext.lastResults) && previousContext.lastResults.length > 0) {
+      return {
+        query: previousContext.query,
+        page: 1,
+        pageSize: 1,
+        isFollowUp: true,
+        followUpAction: 'NEAREST_FROM_CONTEXT',
+      };
+    }
+    if (DIRECTIONS_FOLLOWUP_REQUEST.test(trimmed) && Array.isArray(previousContext.lastResults) && previousContext.lastResults.length > 0) {
+      return {
+        query: previousContext.query,
+        page: 1,
+        pageSize: 1,
+        isFollowUp: true,
+        followUpAction: 'DIRECTIONS_FROM_CONTEXT',
+      };
+    }
+    if (DETAILS_FOLLOWUP_REQUEST.test(trimmed) && Array.isArray(previousContext.lastResults) && previousContext.lastResults.length > 0) {
+      return {
+        query: previousContext.query,
+        page: 1,
+        pageSize: 1,
+        isFollowUp: true,
+        followUpAction: 'DETAILS_FROM_CONTEXT',
+      };
+    }
+  }
+
+  const namedPlaceSearch = Boolean(
+    parsed.namedEntity &&
+    (parsed.category || EXPLICIT_LOCATION_OR_DIRECTIONS_VERB.test(message))
+  );
+  const explicitSearch = namedPlaceSearch || (
+    parsed.category &&
     (
       ['EXPLICIT', 'NEAR_ME', 'COORDINATES', 'INVALID_COORDINATES'].includes(parsed.location.mode) ||
       (
         parsed.location.mode === 'UNSPECIFIED' &&
-        /\b(?:find|show|tell|list|give|search|nearby|nearest|closest|best)\b/i.test(message)
+        /\b(?:find|show|tell|list|give|search|nearby|nearest|closest|best|where|locate|directions)\b/i.test(message)
       )
-    );
+    )
+  );
   if (explicitSearch) {
     return {
       query: message,
       page: 1,
       pageSize: parsed.count || undefined,
       isFollowUp: false,
-    };
-  }
-
-  if (
-    previousContext?.query &&
-    MORE_RESULTS_REQUEST.test(message.trim())
-  ) {
-    const followUpCount = parsed.count;
-    return {
-      query: previousContext.query,
-      page: Math.max(1, Number(previousContext.page) || 1) + 1,
-      pageSize: followUpCount || previousContext.pageSize || undefined,
-      isFollowUp: true,
+      followUpAction: null,
     };
   }
 
@@ -144,6 +199,10 @@ export function formatGlobalPoiResponse(result) {
     return "## Geographic data unavailable\nLocation data is not currently available for this area in DOERA's geographic database.";
   }
 
+  if (result.status === 'OK' && result.resultClassification === 'NAMED_PLACE_NOT_FOUND') {
+    return `## Place not found\nI could not find "${escapeMarkdownText(result.namedEntity || result.query || 'that place')}" in DOERA's imported geographic database.`;
+  }
+
   const categoryLabel = result.parsed?.category?.label || 'Places';
   const singularCategory = categoryLabel.replace(/ies$/i, 'y').replace(/s$/i, '');
   const locationName = result.location?.name
@@ -154,11 +213,13 @@ export function formatGlobalPoiResponse(result) {
   const headingLocation = result.location?.name ? `Near ${locationName}` : 'Near You';
   const resultCount = result.resultCount ?? results.length;
   const requestedCount = result.requestedCount ?? result.parsed?.count ?? result.pageSize ?? 5;
-  const headingPrefix = result.parsed?.intentMode === 'BEST'
-    ? `Best ${requestedCount === 1 ? singularCategory : categoryLabel}`
-    : result.parsed?.intentMode === 'NEAREST'
-      ? `Nearest ${requestedCount === 1 ? singularCategory : categoryLabel}`
-      : categoryLabel;
+  const headingPrefix = result.namedEntity
+    ? `${escapeMarkdownText(result.namedEntity)}`
+    : result.parsed?.intentMode === 'BEST'
+      ? `Best ${requestedCount === 1 ? singularCategory : categoryLabel}`
+      : result.parsed?.intentMode === 'NEAREST'
+        ? `Nearest ${requestedCount === 1 ? singularCategory : categoryLabel}`
+        : categoryLabel;
   const radiusMeters = result.searchArea?.radiusMeters ?? result.location?.radiusMeters ?? result.parsed?.radius?.metres;
   const searchAreaLine = result.searchArea?.type === 'ADMINISTRATIVE_BOUNDARY'
     ? `${result.location.boundary?.type} administrative boundary${result.location.boundary?.osmType && result.location.boundary?.osmId ? ` (OSM ${result.location.boundary.osmType}/${result.location.boundary.osmId})` : ''}`
@@ -167,7 +228,7 @@ export function formatGlobalPoiResponse(result) {
       : `within ${locationName}`;
 
   const lines = [
-    `# ${headingPrefix} ${headingLocation}`,
+    result.namedEntity ? `# ${headingPrefix}` : `# ${headingPrefix} ${headingLocation}`,
     `Search location: ${locationName}`,
     `Search radius / area: ${searchAreaLine}`,
     `Results: **${resultCount}** verified ${categoryLabel.toLowerCase()} match${resultCount === 1 ? '' : 'es'} found${requestedCount && resultCount < requestedCount ? ` (only ${resultCount} matching record${resultCount === 1 ? '' : 's'} available for the requested ${requestedCount})` : ''}`,
@@ -305,36 +366,80 @@ export function createGlobalPoiChatHandler({
 
     const parsed = parseGlobalLocationRequest(intent.query);
     let result;
-    try {
-      result = await search(intent.query, {
-        coordinates: isValidLocationDataCoordinates(userLocation)
-          ? {
-              longitude: Number(userLocation.longitude ?? userLocation.lng),
-              latitude: Number(userLocation.latitude ?? userLocation.lat),
-            }
-          : undefined,
-        page: intent.page,
-        pageSize: intent.pageSize || (parsed.wantsAll ? undefined : 5),
-      });
-    } catch (error) {
-      if (error instanceof TypeError && /coordinates/i.test(error.message)) {
-        result = {
-          status: 'LOCATION_REQUIRED',
-          parsed,
-          resultCount: 0,
-          requestedCount: intent.pageSize || parsed.count || 10,
-          results: [],
-        };
-      } else {
-        logger.warn(`[Global POI Chat] Geographic database search failed: ${error.message}`);
-        result = {
-          status: 'DB_UNAVAILABLE',
-          message: "DOERA's geographic database is temporarily unavailable. Please try again shortly.",
-          parsed,
-          resultCount: 0,
-          requestedCount: intent.pageSize || parsed.count || 10,
-          results: [],
-        };
+    if (
+      intent.followUpAction &&
+      intent.followUpAction !== 'NEXT_PAGE' &&
+      Array.isArray(conversation?.globalPoiContext?.lastResults) &&
+      conversation.globalPoiContext.lastResults.length > 0
+    ) {
+      const cachedList = [...conversation.globalPoiContext.lastResults];
+      let selected = cachedList;
+      if (intent.followUpAction === 'LIMIT_COUNT') {
+        selected = cachedList.slice(0, Math.max(1, intent.pageSize || 1));
+      } else if (intent.followUpAction === 'NEAREST_FROM_CONTEXT') {
+        const sorted = [...cachedList].sort((a, b) => {
+          const da = Number.isFinite(a.distanceMeters) ? a.distanceMeters : Infinity;
+          const db = Number.isFinite(b.distanceMeters) ? b.distanceMeters : Infinity;
+          return da - db;
+        });
+        selected = sorted.slice(0, 1);
+      } else if (
+        intent.followUpAction === 'DIRECTIONS_FROM_CONTEXT' ||
+        intent.followUpAction === 'DETAILS_FROM_CONTEXT'
+      ) {
+        selected = cachedList.slice(0, 1);
+      }
+      result = {
+        status: 'OK',
+        parsed,
+        namedEntity: intent.followUpAction === 'DIRECTIONS_FROM_CONTEXT' || intent.followUpAction === 'DETAILS_FROM_CONTEXT'
+          ? selected[0]?.name || null
+          : null,
+        wantsDirections: intent.followUpAction === 'DIRECTIONS_FROM_CONTEXT',
+        location: {
+          name: conversation.globalPoiContext.locationName || 'your location',
+          coordinates: selected[0] ? [selected[0].lng, selected[0].lat] : null,
+        },
+        coverage: { status: 'IMPORTED' },
+        attribution: '© OpenStreetMap contributors',
+        page: 1,
+        pageSize: selected.length,
+        requestedCount: selected.length,
+        hasMore: false,
+        results: selected,
+      };
+    } else {
+      try {
+        result = await search(intent.query, {
+          coordinates: isValidLocationDataCoordinates(userLocation)
+            ? {
+                longitude: Number(userLocation.longitude ?? userLocation.lng),
+                latitude: Number(userLocation.latitude ?? userLocation.lat),
+              }
+            : undefined,
+          page: intent.page,
+          pageSize: intent.pageSize || (parsed.wantsAll ? undefined : 5),
+        });
+      } catch (error) {
+        if (error instanceof TypeError && /coordinates/i.test(error.message)) {
+          result = {
+            status: 'LOCATION_REQUIRED',
+            parsed,
+            resultCount: 0,
+            requestedCount: intent.pageSize || parsed.count || 10,
+            results: [],
+          };
+        } else {
+          logger.warn(`[Global POI Chat] Geographic database search failed: ${error.message}`);
+          result = {
+            status: 'DB_UNAVAILABLE',
+            message: "DOERA's geographic database is temporarily unavailable. Please try again shortly.",
+            parsed,
+            resultCount: 0,
+            requestedCount: intent.pageSize || parsed.count || 10,
+            results: [],
+          };
+        }
       }
     }
     const content = formatGlobalPoiResponse(result);
@@ -362,10 +467,11 @@ export function createGlobalPoiChatHandler({
       conversation.globalPoiContext = {
         query: intent.query,
         page: result.page,
-        pageSize: result.requestedCount || result.pageSize || intent.pageSize || 20,
+        pageSize: result.requestedCount || result.pageSize || intent.pageSize || 5,
         hasMore: result.hasMore,
         categoryKey: parsed.category?.key || null,
         locationName: result.location?.name || 'your location',
+        lastResults: (result.results || []).slice(0, 50),
         updatedAt: new Date(),
       };
     } else {
