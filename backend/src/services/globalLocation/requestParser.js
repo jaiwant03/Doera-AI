@@ -33,7 +33,7 @@ const DISTANCE_PATTERN = /\b(?:how\s+far\s+(?:is|are)|distance\s+(?:to|from|betw
 const DISTANCE_BETWEEN_PATTERN = /\bdistance\s+between\s+(.+?)\s+and\s+(.+?)[?.!]*$/i;
 
 const GENERIC_MODIFIERS_GLOBAL = new RegExp(
-  `\\b(?:nearest|closest|best|top|recommended|good|nearby|some|any|all|the|a|an|popular|famous|highest[- ]rated|most\\s+popular|wheelchair[- ]?accessible|government|please|find|search|show|tell|give|list|get|locate|me|more|${NUMBER_WORD_PATTERN}|\\d{1,3})\\b`,
+  `\\b(?:nearest|closest|best|top|recommended|good|nearby|some|any|all|the|a|an|popular|famous|highest[- ]rated|most\\s+popular|wheelchair[- ]?accessible|government|please|find|search|show|tell|give|list|get|locate|me|more|place|places|spot|spots|${NUMBER_WORD_PATTERN}|\\d{1,3})\\b`,
   'gi'
 );
 const GENERIC_PLURAL_NOUNS = /\b(?:malls|parks|hospitals|restaurants|cafes|pharmacies|schools|shops|hotels|banks|atms|gyms|salons|museums|attractions|places|stations|centres|centers|libraries|universities|colleges|playgrounds|waterfalls|beaches|airports|monuments)\b/i;
@@ -163,12 +163,15 @@ function extractNamedPlace(text, category, explicitLocation) {
   if (words.length > 7) return null;
 
   const hasPlaceHint = LANDMARK_OR_PLACE_HINT.test(core);
+  const isSingleUncategorizedWord = words.length === 1 && !hasPlaceHint;
+  if (isSingleUncategorizedWord) return null;
+
   const hasGeoOrLookupContext =
     Boolean(explicitLocation) ||
     /\b(?:where\s+is|where\s+are|locate|distance\s+to|how\s+far\s+is|directions?\s+to|how\s+(?:to|do\s+i)\s+(?:get|reach|go)\s+to|route\s+to|navigate\s+to|near\s+me|near\s+my\s+location|nearby|on\s+(?:the\s+)?map)\b/i.test(text);
   const isTitleCaseProperNoun = words.length >= 2 && words.every((w) => /^[A-Z]/.test(w));
 
-  if (hasPlaceHint || hasGeoOrLookupContext || isTitleCaseProperNoun) {
+  if (hasPlaceHint || (hasGeoOrLookupContext && words.length >= 2) || isTitleCaseProperNoun) {
     return core;
   }
   return null;
