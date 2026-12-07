@@ -530,7 +530,7 @@ export function createGlobalPoiChatHandler({
                 latitude: Number(userLocation.latitude ?? userLocation.lat),
               }
             : undefined,
-          selectedLocation,
+          ...(selectedLocation ? { selectedLocation } : {}),
           page: intent.page,
           pageSize: intent.pageSize || (parsed.wantsAll ? undefined : 5),
         });
