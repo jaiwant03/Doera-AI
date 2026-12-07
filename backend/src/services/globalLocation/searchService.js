@@ -6,9 +6,9 @@ import GlobalDatasetImport from '../../models/GlobalDatasetImport.js';
 import GlobalPlace from '../../models/GlobalPlace.js';
 import GlobalPlaceDatasetMembership from '../../models/GlobalPlaceDatasetMembership.js';
 import cacheService from '../cacheService.js';
-import { normalizeLocationName } from './normalization.js';
+import { normalizeLocationName, expandNameVariants } from './normalization.js';
 import { parseGlobalLocationRequest } from './requestParser.js';
-import { categoryMatchesTags } from './categories.js';
+import { categoryMatchesTags, isValidShoppingMallTags } from './categories.js';
 
 const EARTH_RADIUS_METRES = 6371008.8;
 const DEFAULT_NEARBY_RADIUS_METRES = 5000;
@@ -23,14 +23,30 @@ export function isMissingOrPlaceholderName(name) {
 }
 
 function buildPlaceFilter(category, includeUnnamed = false) {
-  const filter = { categoryKey: category.key };
-  const nonWildcardTags = (category.tags || []).filter(([, value]) => value !== '*');
-  if (nonWildcardTags.length > 0 && nonWildcardTags.length === (category.tags || []).length) {
-    const tagKeys = [...new Set(nonWildcardTags.map(([key]) => key))];
-    filter.$or = [
-      Object.fromEntries(tagKeys.map((key) => [`sourceTags.${key}`, { $exists: false }])),
-      ...nonWildcardTags.map(([key, value]) => ({ [`sourceTags.${key}`]: value })),
-    ];
+  let filter;
+  if (category.key === 'shopping_malls') {
+    const mallNameRx = /\b(?:mall|shopping\s+(?:cent(?:re|er)|complex|plaza|arcade)|galleria|megamall|city\s+cent(?:re|er))\b/i;
+    filter = {
+      $or: [
+        { categoryKey: 'shopping_malls', 'sourceTags.shop': { $in: ['mall', 'shopping_centre', null] } },
+        { categoryKey: 'shopping_malls', 'sourceTags.shop': { $exists: false } },
+        { 'sourceTags.shop': 'mall' },
+        { 'sourceTags.building': 'mall' },
+        { 'sourceTags.amenity': 'shopping_centre' },
+        { 'sourceTags.landuse': 'retail', name: mallNameRx },
+        { 'sourceTags.building': 'retail', name: mallNameRx },
+      ],
+    };
+  } else {
+    filter = { categoryKey: category.key };
+    const nonWildcardTags = (category.tags || []).filter(([, value]) => value !== '*');
+    if (nonWildcardTags.length > 0 && nonWildcardTags.length === (category.tags || []).length) {
+      const tagKeys = [...new Set(nonWildcardTags.map(([key]) => key))];
+      filter.$or = [
+        Object.fromEntries(tagKeys.map((key) => [`sourceTags.${key}`, { $exists: false }])),
+        ...nonWildcardTags.map(([key, value]) => ({ [`sourceTags.${key}`]: value })),
+      ];
+    }
   }
   if (!includeUnnamed) {
     filter.name = {
@@ -603,12 +619,23 @@ async function searchNamedPlace(parsed, {
   }
 
   const normalizedEntity = normalizeLocationName(effectiveNamedEntity);
-  const regex = new RegExp(escapeRegex(normalizedEntity), 'i');
+  const nameVariants = expandNameVariants(effectiveNamedEntity);
+  const variantRegexes = nameVariants.map((v) => new RegExp(escapeRegex(v), 'i'));
+  const rawRegex = new RegExp(escapeRegex(String(effectiveNamedEntity || '').trim()), 'i');
   const nameFilter = {
     $or: [
-      { normalizedName: normalizedEntity },
-      { normalizedName: regex },
-      { alternativeNames: regex },
+      { normalizedName: { $in: nameVariants } },
+      ...variantRegexes.flatMap((rx) => [
+        { normalizedName: rx },
+        { alternativeNames: rx },
+        { 'sourceTags.name:en': rx },
+        { 'sourceTags.alt_name': rx },
+        { 'sourceTags.official_name': rx },
+        { 'sourceTags.short_name': rx },
+        { 'sourceTags.loc_name': rx },
+      ]),
+      { 'sourceTags.name:en': rawRegex },
+      { name: rawRegex },
     ],
   };
   const matchStage = region
@@ -626,14 +653,40 @@ async function searchNamedPlace(parsed, {
   let rawPlaces = await aggregation;
   let usedFuzzy = false;
 
+  const getCandidateNameForms = (c) => {
+    const tags = c?.sourceTags && typeof c.sourceTags === 'object' ? c.sourceTags : {};
+    const rawForms = [
+      c?.name,
+      tags['name:en'],
+      tags.alt_name,
+      tags.official_name,
+      tags.short_name,
+      tags.loc_name,
+      ...(Array.isArray(c?.alternativeNames) ? c.alternativeNames : []),
+    ].filter((v) => typeof v === 'string' && v.trim());
+    const forms = new Set();
+    if (c?.normalizedName) forms.add(c.normalizedName);
+    for (const r of rawForms) {
+      for (const v of expandNameVariants(r)) forms.add(v);
+    }
+    return [...forms];
+  };
+
   if (!rawPlaces?.length) {
-    const allTokens = normalizedEntity.split(/\s+/).filter((t) => t.length >= 3);
+    const allTokens = [...new Set(nameVariants.flatMap((v) => v.split(/\s+/)))].filter((t) => t.length >= 3);
     const specificTokens = allTokens.filter((t) => !GENERIC_PLACE_WORDS.has(t));
     const tokens = specificTokens.length > 0 ? specificTokens : allTokens;
     if (tokens.length) {
-      const tokenRegexes = tokens.map((t) => new RegExp(escapeRegex(t.slice(0, Math.min(4, t.length))), 'i'));
+      const tokenRegexes = tokens.slice(0, 6).map((t) => new RegExp(escapeRegex(t.slice(0, Math.min(4, t.length))), 'i'));
       const fuzzyMatch = {
-        $or: tokenRegexes.flatMap((rx) => [{ normalizedName: rx }, { alternativeNames: rx }]),
+        $or: tokenRegexes.flatMap((rx) => [
+          { normalizedName: rx },
+          { alternativeNames: rx },
+          { 'sourceTags.name:en': rx },
+          { 'sourceTags.alt_name': rx },
+          { 'sourceTags.official_name': rx },
+          { 'sourceTags.short_name': rx },
+        ]),
         ...(region ? { location: { $geoWithin: { $geometry: region.geometry } } } : {}),
       };
       const fuzzyPipeline = [
@@ -646,16 +699,18 @@ async function searchNamedPlace(parsed, {
       fuzzyAgg.allowDiskUse?.(true);
       const candidates = await fuzzyAgg;
       rawPlaces = (candidates || []).filter((c) => {
-        const normCandidate = normalizeLocationName(c.name);
-        if (levenshteinSimilarity(normCandidate, normalizedEntity) >= 0.72) {
-          return true;
-        }
-        if (allTokens.length === 1 && normalizedEntity.length >= 5) {
-          return normCandidate
-            .split(/\s+/)
-            .some((word) => word.length >= 4 && levenshteinSimilarity(word, normalizedEntity) >= 0.72);
-        }
-        return false;
+        const candidateForms = getCandidateNameForms(c);
+        return candidateForms.some((form) =>
+          nameVariants.some((variant) => {
+            if (levenshteinSimilarity(form, variant) >= 0.72) return true;
+            if (variant.split(/\s+/).length === 1 && variant.length >= 5) {
+              return form
+                .split(/\s+/)
+                .some((word) => word.length >= 4 && levenshteinSimilarity(word, variant) >= 0.72);
+            }
+            return false;
+          })
+        );
       });
       if (rawPlaces.length) usedFuzzy = true;
     }
@@ -673,14 +728,25 @@ async function searchNamedPlace(parsed, {
     .map((place) => {
       const distanceMeters = originCoords ? haversineDistanceMeters(originCoords, place.location.coordinates) : null;
       const mapped = mapPlace(place, distanceMeters);
-      const norm = normalizeLocationName(mapped.name);
-      const sim = levenshteinSimilarity(norm, normalizedEntity);
-      let score = 0;
-      if (norm === normalizedEntity) score += 100;
-      else if (norm.startsWith(normalizedEntity)) score += 60;
-      else if (norm.includes(normalizedEntity)) score += 40;
-      else score += Math.round(sim * 35);
-      if (parsed.category && place.categoryKey === parsed.category.key) score += 10;
+      const candidateForms = getCandidateNameForms(place);
+      let bestMatchScore = 0;
+      for (const form of candidateForms) {
+        for (const variant of nameVariants) {
+          const sim = levenshteinSimilarity(form, variant);
+          if (form === variant) bestMatchScore = Math.max(bestMatchScore, 100);
+          else if (form.startsWith(variant)) bestMatchScore = Math.max(bestMatchScore, 60);
+          else if (form.includes(variant)) bestMatchScore = Math.max(bestMatchScore, 40);
+          else bestMatchScore = Math.max(bestMatchScore, Math.round(sim * 35));
+        }
+      }
+      let score = bestMatchScore;
+      if (
+        parsed.category &&
+        (place.categoryKey === parsed.category.key ||
+          categoryMatchesTags(parsed.category, place.sourceTags || {}, { name: place.name }))
+      ) {
+        score += 10;
+      }
       if (Number.isFinite(distanceMeters)) score += 5 / (1 + distanceMeters / 1000);
       return { mapped: { ...mapped, matchQuality: usedFuzzy ? 'FUZZY_MATCH' : 'EXACT_OR_PARTIAL' }, score };
     })
@@ -995,8 +1061,13 @@ async function searchGlobalPlacesUncached(query, {
 
   const filteredPlaces = (places || []).filter((place) => {
     const tags = place?.sourceTags && typeof place.sourceTags === 'object' ? place.sourceTags : {};
+    if (parsed.category.key === 'shopping_malls' && Object.keys(tags).length > 0) {
+      if (!isValidShoppingMallTags(tags, place?.name)) {
+        return false;
+      }
+    }
     const hasCategoryTagKey = (parsed.category.tags || []).some(([key]) => typeof tags[key] === 'string');
-    if (hasCategoryTagKey && !categoryMatchesTags(parsed.category, tags)) {
+    if (hasCategoryTagKey && !categoryMatchesTags(parsed.category, tags, { name: place?.name })) {
       return false;
     }
     if (!parsed.includeUnnamed && isMissingOrPlaceholderName(place?.name)) {
