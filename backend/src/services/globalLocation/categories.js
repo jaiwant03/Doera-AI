@@ -160,7 +160,7 @@ const CATEGORY_DEFINITIONS = [
     label: 'Parks',
     aliases: [
       'parks', 'park', 'public parks', 'public park', 'city parks', 'city park',
-      'botanical gardens', 'botanical garden', 'gardens', 'garden',
+      'gardens', 'garden',
       'nature reserves', 'nature reserve', 'recreation grounds', 'recreation ground',
     ],
     tags: [

@@ -1200,7 +1200,7 @@ describe('Phase 12 — Global Location Intelligence 25-Scenario Verification Sui
       ['Find hospitals in Chennai', 'hospitals'],
       ['Find a health clinic in Chennai', 'clinics'],
       ['Find parks near me', 'parks'],
-      ['Find a botanical garden near me', 'parks'],
+      ['Find a public park near me', 'parks'],
       ['Find restaurants in Salem', 'restaurants'],
       ['Find eateries in Salem', 'restaurants'],
       ['Find pharmacies in Salem', 'pharmacies'],
