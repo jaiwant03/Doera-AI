@@ -55,6 +55,7 @@ const GLOBAL_POI_PURE_CATEGORY_KEYS = new Set([
   'gyms',
   'universities',
   'education',
+  'shops',
 ]);
 
 const LANDMARK_ANCHOR_PATTERN =

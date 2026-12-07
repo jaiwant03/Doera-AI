@@ -37,21 +37,23 @@ function buildPlaceFilter(category, includeUnnamed = false) {
         { 'sourceTags.building': 'retail', name: mallNameRx },
       ],
     };
+  } else if (new Set(['supermarkets', 'cinemas', 'amusement_parks', 'ev_charging', 'parking', 'places_of_worship', 'stadiums']).has(category.key)) {
+    const nonWildcardTags = (category.tags || []).filter(([, value]) => value !== '*');
+    filter = {
+      $or: [
+        { categoryKey: category.key },
+        ...nonWildcardTags.map(([key, value]) => ({ [`sourceTags.${key}`]: value })),
+      ],
+    };
   } else {
+    filter = { categoryKey: category.key };
     const nonWildcardTags = (category.tags || []).filter(([, value]) => value !== '*');
     if (nonWildcardTags.length > 0 && nonWildcardTags.length === (category.tags || []).length) {
       const tagKeys = [...new Set(nonWildcardTags.map(([key]) => key))];
-      filter = {
-        $or: [
-          {
-            categoryKey: category.key,
-            ...Object.fromEntries(tagKeys.map((key) => [`sourceTags.${key}`, { $exists: false }])),
-          },
-          ...nonWildcardTags.map(([key, value]) => ({ [`sourceTags.${key}`]: value })),
-        ],
-      };
-    } else {
-      filter = { categoryKey: category.key };
+      filter.$or = [
+        Object.fromEntries(tagKeys.map((key) => [`sourceTags.${key}`, { $exists: false }])),
+        ...nonWildcardTags.map(([key, value]) => ({ [`sourceTags.${key}`]: value })),
+      ];
     }
   }
   if (!includeUnnamed) {
