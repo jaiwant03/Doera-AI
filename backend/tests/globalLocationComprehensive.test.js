@@ -886,4 +886,170 @@ describe('Phase 12 — Global Location Intelligence 25-Scenario Verification Sui
     expect(distRes.distanceKm).toBeGreaterThan(400);
     expect(formatGlobalPoiResponse(distRes)).toContain('Straight-Line Distance Between Chennai and Coimbatore');
   });
+
+  test('Phase 14: Stage A/B geographic coverage separation, selectedLocation, trailing city, and Brookefields/brookfields fuzzy matching', async () => {
+    const coimbatoreRegion = {
+      regionId: 'in-tn-cbe',
+      name: 'Coimbatore',
+      normalizedName: 'coimbatore',
+      aliases: ['kovai'],
+      regionType: 'district',
+      countryCode: 'IN',
+      subdivisionCode: 'IN-TN',
+      boundaryStatus: 'IMPORTED',
+      geometry: { type: 'Polygon', coordinates: [[[76.8, 10.9], [77.1, 10.9], [77.1, 11.15], [76.8, 11.15], [76.8, 10.9]]] },
+      representativePoint: { type: 'Point', coordinates: [76.9558, 11.0168] },
+    };
+    const tokyoRegion = {
+      regionId: 'jp-tokyo',
+      name: 'Tokyo',
+      normalizedName: 'tokyo',
+      aliases: [],
+      regionType: 'city',
+      countryCode: 'JP',
+      subdivisionCode: 'JP-13',
+      boundaryStatus: 'IMPORTED',
+      geometry: { type: 'Polygon', coordinates: [[[139.5, 35.5], [139.9, 35.5], [139.9, 35.8], [139.5, 35.8], [139.5, 35.5]]] },
+      representativePoint: { type: 'Point', coordinates: [139.6917, 35.6895] },
+    };
+    const allRegions = [coimbatoreRegion, tokyoRegion];
+    const RegionModel = {
+      find: (q) => ({
+        limit: () => ({
+          lean: async () => {
+            const terms = q.$or.flatMap((c) => c.normalizedName?.$in || c.aliases?.$in || []);
+            return allRegions.filter((r) => terms.includes(r.normalizedName) || (r.aliases || []).some((a) => terms.includes(a)));
+          },
+        }),
+      }),
+    };
+    const CoverageModel = {
+      find: (q) => ({
+        lean: async () => {
+          if (q?.$or?.some((clause) => JSON.stringify(clause).includes('IN-TN') || JSON.stringify(clause).includes('in-tn-cbe'))) {
+            return [{
+              extractId: 'custom-india-tamil-nadu',
+              name: 'Tamil Nadu',
+              importStatus: 'IMPORTED',
+              availableCategories: ['shopping_malls', 'parks', 'hospitals', 'restaurants'],
+            }];
+          }
+          return [];
+        },
+      }),
+      exists: async () => true,
+    };
+    const MembershipModel = { collection: { name: 'global_place_dataset_memberships' } };
+    const brookeDoc = {
+      _id: 'brooke-1',
+      categoryKey: 'shopping_malls',
+      name: 'Brookefields Mall',
+      normalizedName: 'brookefields mall',
+      location: { type: 'Point', coordinates: [76.9593964, 11.0088739] },
+      sourceTags: { shop: 'mall', 'addr:street': 'Dr Krishnasamy Mudaliyar Road, Coimbatore, Tamil Nadu' },
+      source: 'OpenStreetMap',
+      sourceUrl: 'https://osm.org/brooke-1',
+    };
+
+    const makeFuzzyPlaceModel = (docs) => ({
+      aggregate: async (pipeline) => {
+        const match = pipeline[0]?.$match || {};
+        const orList = match.$or || [];
+        return docs.filter((d) =>
+          orList.some((cond) => {
+            if (cond.normalizedName instanceof RegExp) return cond.normalizedName.test(d.normalizedName);
+            if (typeof cond.normalizedName === 'string') return d.normalizedName === cond.normalizedName;
+            return false;
+          })
+        );
+      },
+    });
+
+    const PlaceModel = makeFuzzyPlaceModel([brookeDoc]);
+
+    // 1. "brookfields mall" with selectedLocation "Coimbatore, Tamil Nadu" -> resolves Coimbatore & Brookefields Mall
+    const res1 = await searchGlobalPlaces('brookfields mall', {
+      selectedLocation: 'Coimbatore, Tamil Nadu',
+      RegionModel,
+      PlaceModel,
+      CoverageModel,
+      MembershipModel,
+    });
+    expect(res1.status).toBe('OK');
+    expect(res1.location.name).toBe('Coimbatore');
+    expect(res1.coverage.status).toBe('IMPORTED');
+    expect(res1.results).toHaveLength(1);
+    expect(res1.results[0].name).toBe('Brookefields Mall');
+
+    // 2. "brookfields mall Coimbatore" without "in" or selectedLocation -> extracts Coimbatore & matches Brookefields Mall
+    const res2 = await searchGlobalPlaces('brookfields mall Coimbatore', {
+      RegionModel,
+      PlaceModel,
+      CoverageModel,
+      MembershipModel,
+    });
+    expect(res2.status).toBe('OK');
+    expect(res2.location.name).toBe('Coimbatore');
+    expect(res2.results).toHaveLength(1);
+    expect(res2.results[0].name).toBe('Brookefields Mall');
+
+    // 3. Single-token "brookfields" with selectedLocation -> token-level fuzzy match returns Brookefields Mall
+    const res3 = await searchGlobalPlaces('brookfields', {
+      selectedLocation: 'Coimbatore, Tamil Nadu',
+      RegionModel,
+      PlaceModel,
+      CoverageModel,
+      MembershipModel,
+    });
+    expect(res3.status).toBe('OK');
+    expect(res3.results).toHaveLength(1);
+    expect(res3.results[0].name).toBe('Brookefields Mall');
+
+    // 4. Covered region + missing named place -> place-not-found for Coimbatore, NEVER "worldwide"
+    const notFoundRes = await searchGlobalPlaces('xyznonexistentplace', {
+      selectedLocation: 'Coimbatore, Tamil Nadu',
+      RegionModel,
+      PlaceModel,
+      CoverageModel,
+      MembershipModel,
+    });
+    expect(notFoundRes.status).toBe('OK');
+    expect(notFoundRes.resultClassification).toBe('NAMED_PLACE_NOT_FOUND');
+    expect(notFoundRes.coverage.status).toBe('IMPORTED');
+    expect(notFoundRes.location.name).toBe('Coimbatore');
+    const notFoundText = formatGlobalPoiResponse(notFoundRes);
+    expect(notFoundText).toContain('Place not found in Coimbatore');
+    expect(notFoundText).not.toMatch(/worldwide/i);
+
+    // 5. Uncovered region ("malls in Tokyo") -> Geographic data unavailable
+    const tokyoRes = await searchGlobalPlaces('malls in Tokyo', {
+      RegionModel,
+      PlaceModel: makeFuzzyPlaceModel([]),
+      CoverageModel,
+      MembershipModel,
+    });
+    expect(tokyoRes.coverage.status).toBe('NOT_IMPORTED');
+    expect(formatGlobalPoiResponse(tokyoRes)).toContain('Geographic data unavailable');
+
+    // 6. Handler forwards selectedLocation from userLocation and preserves it in globalPoiContext
+    const fakeSearch = jest.fn(async () => res1);
+    const MessageModel = { create: jest.fn(async (msg) => ({ ...msg, _id: 'm-14', toObject: () => msg })) };
+    const conversation = { _id: 'c-14', save: jest.fn(async () => {}) };
+    const handler = createGlobalPoiChatHandler({
+      search: fakeSearch,
+      MessageModel,
+      contextEngine: { updateConversationContext: jest.fn(async () => {}) },
+    });
+    await handler({
+      message: 'brookfields mall',
+      userId: 'u-14',
+      conversation,
+      userLocation: { lat: 11.0168, lng: 76.9558, city: 'Coimbatore', name: 'Coimbatore, Tamil Nadu' },
+    });
+    expect(fakeSearch).toHaveBeenCalledWith(
+      'brookfields mall',
+      expect.objectContaining({ selectedLocation: 'Coimbatore' })
+    );
+    expect(conversation.globalPoiContext.selectedLocation).toBe('Coimbatore');
+  });
 });

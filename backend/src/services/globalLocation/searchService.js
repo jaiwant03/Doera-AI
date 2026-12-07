@@ -462,8 +462,36 @@ async function searchDistanceBetween(parsed, { RegionModel }) {
   };
 }
 
+const GENERIC_PLACE_WORDS = new Set([
+  'mall', 'malls', 'park', 'parks', 'hospital', 'hospitals', 'hotel', 'hotels',
+  'shop', 'shops', 'store', 'stores', 'bank', 'banks', 'school', 'schools',
+  'college', 'colleges', 'restaurant', 'restaurants', 'cafe', 'cafes',
+  'station', 'stand', 'airport', 'beach', 'temple', 'market', 'center', 'centre',
+  'pharmacy', 'cinema', 'theatre', 'theater', 'museum', 'library',
+  'road', 'street', 'nagar', 'puram', 'garden', 'lake', 'hills', 'fort', 'palace',
+]);
+
+async function resolveSelectedRegion(selectedLocation, RegionModel) {
+  if (!selectedLocation || typeof selectedLocation !== 'string') return null;
+  const trimmed = selectedLocation.trim();
+  if (!trimmed) return null;
+  const direct = await findRegion(trimmed, RegionModel);
+  if (direct.status === 'RESOLVED' && direct.region) {
+    return direct.region;
+  }
+  const parts = trimmed.split(',').map((p) => p.trim()).filter(Boolean);
+  for (const part of parts) {
+    const res = await findRegion(part, RegionModel);
+    if (res.status === 'RESOLVED' && res.region) {
+      return res.region;
+    }
+  }
+  return null;
+}
+
 async function searchNamedPlace(parsed, {
   coordinates,
+  selectedLocation = null,
   page = 1,
   pageSize,
   RegionModel,
@@ -488,6 +516,8 @@ async function searchNamedPlace(parsed, {
   let region = null;
   let coverage = null;
   let coverageStatus = 'PARTIALLY_IMPORTED';
+  let effectiveNamedEntity = parsed.namedEntity;
+
   if (parsed.location.mode === 'EXPLICIT') {
     const resolution = await findRegion(parsed.location.query, RegionModel);
     if (resolution.status !== 'RESOLVED') {
@@ -504,6 +534,25 @@ async function searchNamedPlace(parsed, {
       };
     }
     region = resolution.region;
+  } else {
+    // Try extracting a trailing city/region without "in" (e.g., "brookfields mall Coimbatore")
+    const entityWords = String(effectiveNamedEntity || '').trim().split(/\s+/).filter(Boolean);
+    if (entityWords.length >= 2) {
+      const lastWord = entityWords[entityWords.length - 1];
+      if (!GENERIC_PLACE_WORDS.has(lastWord.toLowerCase())) {
+        const trailingRes = await findRegion(lastWord, RegionModel);
+        if (trailingRes.status === 'RESOLVED' && trailingRes.region) {
+          region = trailingRes.region;
+          effectiveNamedEntity = entityWords.slice(0, -1).join(' ');
+        }
+      }
+    }
+    if (!region && selectedLocation) {
+      region = await resolveSelectedRegion(selectedLocation, RegionModel);
+    }
+  }
+
+  if (region) {
     const coverageRecords = await getCoverage(region, CoverageModel);
     coverage = summarizeCoverage(region, coverageRecords);
     if (region.boundaryStatus !== 'IMPORTED' || !region.geometry) {
@@ -525,7 +574,7 @@ async function searchNamedPlace(parsed, {
       return {
         status: 'OK',
         queryType: parsed.queryType,
-        namedEntity: parsed.namedEntity,
+        namedEntity: effectiveNamedEntity,
         wantsDirections: parsed.wantsDirections,
         message: 'No imported POI dataset currently covers this location.',
         location: { regionId: region.regionId, name: region.name, regionType: region.regionType, boundaryStatus: region.boundaryStatus },
@@ -534,9 +583,26 @@ async function searchNamedPlace(parsed, {
         results: [],
       };
     }
+  } else if (isValidCoordinates(coordinates) && typeof CoverageModel?.exists === 'function') {
+    try {
+      const coveredAtCoords = await CoverageModel.exists({
+        importStatus: 'IMPORTED',
+        coverageGeometry: {
+          $geoIntersects: {
+            $geometry: {
+              type: 'Point',
+              coordinates: [coordinates.longitude, coordinates.latitude],
+            },
+          },
+        },
+      });
+      coverageStatus = coveredAtCoords ? 'PARTIALLY_IMPORTED' : 'NOT_IMPORTED';
+    } catch {
+      coverageStatus = 'PARTIALLY_IMPORTED';
+    }
   }
 
-  const normalizedEntity = normalizeLocationName(parsed.namedEntity);
+  const normalizedEntity = normalizeLocationName(effectiveNamedEntity);
   const regex = new RegExp(escapeRegex(normalizedEntity), 'i');
   const nameFilter = {
     $or: [
@@ -561,11 +627,13 @@ async function searchNamedPlace(parsed, {
   let usedFuzzy = false;
 
   if (!rawPlaces?.length) {
-    const tokens = normalizedEntity.split(/\s+/).filter((t) => t.length >= 3);
+    const allTokens = normalizedEntity.split(/\s+/).filter((t) => t.length >= 3);
+    const specificTokens = allTokens.filter((t) => !GENERIC_PLACE_WORDS.has(t));
+    const tokens = specificTokens.length > 0 ? specificTokens : allTokens;
     if (tokens.length) {
-      const tokenRegexes = tokens.map((t) => new RegExp(escapeRegex(t.slice(0, Math.max(2, t.length - 1))), 'i'));
+      const tokenRegexes = tokens.map((t) => new RegExp(escapeRegex(t.slice(0, Math.min(4, t.length))), 'i'));
       const fuzzyMatch = {
-        $or: tokenRegexes.map((rx) => ({ normalizedName: rx })),
+        $or: tokenRegexes.flatMap((rx) => [{ normalizedName: rx }, { alternativeNames: rx }]),
         ...(region ? { location: { $geoWithin: { $geometry: region.geometry } } } : {}),
       };
       const fuzzyPipeline = [
@@ -578,8 +646,16 @@ async function searchNamedPlace(parsed, {
       fuzzyAgg.allowDiskUse?.(true);
       const candidates = await fuzzyAgg;
       rawPlaces = (candidates || []).filter((c) => {
-        const sim = levenshteinSimilarity(normalizeLocationName(c.name), normalizedEntity);
-        return sim >= 0.72;
+        const normCandidate = normalizeLocationName(c.name);
+        if (levenshteinSimilarity(normCandidate, normalizedEntity) >= 0.72) {
+          return true;
+        }
+        if (allTokens.length === 1 && normalizedEntity.length >= 5) {
+          return normCandidate
+            .split(/\s+/)
+            .some((word) => word.length >= 4 && levenshteinSimilarity(word, normalizedEntity) >= 0.72);
+        }
+        return false;
       });
       if (rawPlaces.length) usedFuzzy = true;
     }
@@ -624,7 +700,7 @@ async function searchNamedPlace(parsed, {
   return {
     status: 'OK',
     queryType: parsed.queryType,
-    namedEntity: parsed.namedEntity,
+    namedEntity: effectiveNamedEntity,
     wantsDirections: parsed.wantsDirections,
     wantsDistance: parsed.wantsDistance,
     userLocationMissing,
@@ -641,7 +717,7 @@ async function searchNamedPlace(parsed, {
         }
       : {
           mode: 'NAMED_PLACE',
-          name: parsed.namedEntity,
+          name: effectiveNamedEntity,
           coordinates: fallbackCenter,
         },
     coverage: {
@@ -658,6 +734,7 @@ async function searchNamedPlace(parsed, {
 
 async function searchGlobalPlacesUncached(query, {
   coordinates,
+  selectedLocation = null,
   page = 1,
   pageSize,
   RegionModel = GeographicRegion,
@@ -672,6 +749,7 @@ async function searchGlobalPlacesUncached(query, {
   if (parsed.namedEntity && (parsed.queryType === 'NAMED_PLACE' || parsed.queryType === 'DIRECTIONS')) {
     return searchNamedPlace(parsed, {
       coordinates,
+      selectedLocation,
       page,
       pageSize,
       RegionModel,
@@ -683,11 +761,15 @@ async function searchGlobalPlacesUncached(query, {
   if (
     parsed.location.mode === 'UNSPECIFIED' &&
     parsed.category &&
-    !parsed.category.rankingRequired &&
-    isValidCoordinates(coordinates)
+    !parsed.category.rankingRequired
   ) {
-    parsed.location = { mode: 'NEAR_ME', query: null };
-    parsed.needsClarification = false;
+    if (isValidCoordinates(coordinates)) {
+      parsed.location = { mode: 'NEAR_ME', query: null };
+      parsed.needsClarification = false;
+    } else if (selectedLocation && typeof selectedLocation === 'string' && selectedLocation.trim()) {
+      parsed.location = { mode: 'EXPLICIT', query: selectedLocation.split(',')[0].trim() };
+      parsed.needsClarification = false;
+    }
   }
   if (parsed.needsClarification) {
     return {

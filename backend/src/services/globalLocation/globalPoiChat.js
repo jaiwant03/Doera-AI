@@ -280,7 +280,15 @@ export function formatGlobalPoiResponse(result) {
   }
 
   if (result.status === 'OK' && result.resultClassification === 'NAMED_PLACE_NOT_FOUND') {
-    return `## Place not verified in imported dataset\nI could not verify "${escapeMarkdownText(result.namedEntity || result.query || 'that place')}" in DOERA's currently imported geographic database. This dataset does not cover all regions worldwide.`;
+    const entity = escapeMarkdownText(result.namedEntity || result.query || 'that place');
+    if (result.coverage?.status === 'NOT_IMPORTED') {
+      return `## Geographic data unavailable\nLocation data is not currently available for this area in DOERA's geographic database. This dataset does not cover all regions worldwide.`;
+    }
+    if (result.location?.regionId && result.location?.name) {
+      const regionLabel = escapeMarkdownText(result.location.name);
+      return `## Place not found in ${regionLabel}\n"${entity}" is within covered region ${regionLabel}, but no matching verified POI record was found in the available dataset for this area.`;
+    }
+    return `## Place not found in available dataset\nNo matching verified POI record for "${entity}" was found in the available dataset for this area.`;
   }
 
   const categoryLabel = result.parsed?.category?.label || 'Places';
@@ -461,6 +469,14 @@ export function createGlobalPoiChatHandler({
     });
     if (!intent) return null;
 
+    const selectedLocation =
+      (typeof userLocation?.city === 'string' && userLocation.city.trim())
+        ? userLocation.city.trim()
+        : (typeof userLocation?.name === 'string' && userLocation.name.trim())
+          ? userLocation.name.trim()
+          : (typeof conversation?.globalPoiContext?.selectedLocation === 'string' && conversation.globalPoiContext.selectedLocation.trim())
+            ? conversation.globalPoiContext.selectedLocation.trim()
+            : null;
     const parsed = parseGlobalLocationRequest(intent.query);
     let result;
     if (
@@ -514,6 +530,7 @@ export function createGlobalPoiChatHandler({
                 latitude: Number(userLocation.latitude ?? userLocation.lat),
               }
             : undefined,
+          selectedLocation,
           page: intent.page,
           pageSize: intent.pageSize || (parsed.wantsAll ? undefined : 5),
         });
@@ -568,6 +585,7 @@ export function createGlobalPoiChatHandler({
         hasMore: result.hasMore,
         categoryKey: parsed.category?.key || null,
         locationName: result.location?.name || 'your location',
+        selectedLocation: selectedLocation || result.location?.name || null,
         lastResults: (result.results || []).slice(0, 50),
         updatedAt: new Date(),
       };
