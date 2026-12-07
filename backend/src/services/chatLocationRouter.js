@@ -2,6 +2,7 @@ import { classifyGlobalPoiIntent } from './globalLocation/globalPoiChat.js';
 import { parseGlobalLocationRequest } from './globalLocation/requestParser.js';
 import localServiceResearcher, { extractLocalCategory } from './localServiceResearcher.js';
 import { classifyLocalRequest } from './nlp/requestUnderstanding.js';
+import { analyzeNaturalLanguageRequest } from './nlp/universalNlu.js';
 
 const NON_LOCATION_WORKFLOW_PATTERN =
   /\b(?:analy[sz]e|chart|plot|graph|spreadsheet|excel|csv|pdf|document|uploaded\s+file|image|photo|picture|email|draft|send|invite|plan\s+(?:a|an|the)|itinerary|budget|schedule|hackathon|workshop|trip\s+from|calculate|compute)\b/i;
@@ -87,6 +88,16 @@ export function resolveLocationWorkflowRoute({
 
   if (NON_LOCATION_WORKFLOW_PATTERN.test(text)) {
     return { route: 'NONE', reason: 'NON_LOCATION_WORKFLOW' };
+  }
+
+  const nlu = analyzeNaturalLanguageRequest(text, {
+    attachments,
+    activeCategory: conversation?.activeCategory || null,
+    hasHistory: Boolean(conversation?.lastPlan || conversation?.lastDraft || conversation?.lastChartConfig || conversation?.lastCalculation || conversation?.lastDocumentAnalysis || conversation?.lastVisionAnalysis),
+  });
+  const nonLocationFeatures = nlu.detectedFeatures.filter((f) => f !== 'LOCATION_DISCOVERY');
+  if (nonLocationFeatures.length > 0 && !nlu.detectedFeatures.includes('LOCATION_DISCOVERY')) {
+    return { route: 'NONE', reason: 'NLU_NON_LOCATION_WORKFLOW' };
   }
 
   const localCat = extractLocalCategory(text);

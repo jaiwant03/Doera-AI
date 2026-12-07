@@ -15,6 +15,7 @@ export * from './executionValidator.js';
 export * from './responseBuilder.js';
 export * from './requestUnderstanding.js';
 export * from './geoUtils.js';
+export * from './universalNlu.js';
 
 import textNormalizer from './textNormalizer.js';
 import keywordExtractor from './keywordExtractor.js';

@@ -703,7 +703,7 @@ class ConversationContextEngine {
     }
 
     const isChartFollowUp =
-      /(in this chart|interpret this chart|explain (the|this|that) chart|about this chart|this chart|the chart|change (it|the chart) to (a )?(pie|bar|line|doughnut|area)|convert (it|the chart)|switch to (pie|bar|line|doughnut|area)|show (?:the same data|it) as a (pie|bar|line|doughnut|area|chart)|show it as a chart|what does the chart show)/i.test(lower) ||
+      /(in this chart|interpret this chart|explain (the|this|that) chart|about this chart|this chart|the chart|second chart|change (it|the chart) to (a )?(pie|bar|line|doughnut|area)|convert (it|the chart)|switch to (pie|bar|line|doughnut|area)|show (?:the same data|it) as a (pie|bar|line|doughnut|area|chart)|show it as a chart|what does the chart show|compare its sales with|second[- ]best)/i.test(lower) ||
       (Boolean(lastChartConfig || lastCalculation || hasSpreadsheetAttachment) &&
         /(which category|highest spending|lowest spending|compare (?:the )?categories|compare monthly|contributes the highest percentage|highest percentage|total expenses?|calculate the total|calculate the average|monthly spending|transactions|filter\s+(?:only|by|where)|only\s+[a-z0-9_ ]+)/i.test(lower));
 
@@ -739,7 +739,7 @@ class ConversationContextEngine {
 
     // 2. Planning Follow-ups (Hackathon, Event, Budget Revision, Schedule Update)
     const isExplicitPlanModification =
-      /(reduce\s+(?:the\s+)?budget|increase\s+(?:the\s+)?budget|change\s+(?:the\s+)?budget|adjust\s+(?:the\s+)?budget|update\s+(?:the\s+)?schedule|revise\s+(?:the\s+)?schedule|revised\s+schedule|schedule\s+revision|update\s+(?:it\s+)?accordingly|responsibilities\s+of\s+each\s+volunteer|volunteer\s+responsibilities|organizing\s+committee|reallocate|cut\s+costs)/i.test(
+      /(reduce\s+(?:the\s+)?budget|increase\s+(?:the\s+)?budget|change\s+(?:the\s+)?budget|adjust\s+(?:the\s+)?budget|update\s+(?:the\s+)?schedule|revise\s+(?:the\s+)?schedule|revised\s+schedule|schedule\s+revision|update\s+(?:it\s+)?accordingly|responsibilities\s+of\s+each\s+volunteer|volunteer\s+responsibilities|organizing\s+committee|reallocate|cut\s+costs|move\s+.+\s+before\s+|add\s+(?:testing|one\s+more\s+requirement)|remove\s+(?:the\s+)?last\s+task)/i.test(
         lower
       );
     const isContextualPlanningContinue =
@@ -1000,8 +1000,8 @@ class ConversationContextEngine {
       };
     }
 
-    // 7. General Anaphoric Reference ("Explain this further", "Make it shorter", "What about the second option?", "Continue")
-    const isGeneralReference = /(explain (?:this|that)(?:\s+further|\s+more|\s+simply|\s+in simple terms)?|make (?:it|this) (?:shorter|longer|clearer|simpler|concise)|elaborate|continue(?:\s+with)?|tell me more|details on (?:it|that)|why is that|what about (?:the\s+)?(?:second|2nd|third|3rd|other|next)\s+option)/i.test(lower);
+    // 7. General Anaphoric Reference ("Explain this further", "Explain that again", "Make it more detailed", "Make it shorter", "Continue from where we stopped")
+    const isGeneralReference = /(explain (?:this|that)(?:\s+further|\s+more|\s+again|\s+simply|\s+in simple terms)?|make (?:it|this) (?:shorter|longer|clearer|simpler|concise|more\s+detailed|more\s+polite)|elaborate|continue(?:\s+(?:with|from\s+where\s+we\s+stopped))?|tell me more|details on (?:it|that)|why is that|what about (?:the\s+)?(?:second|2nd|third|3rd|other|next)\s+option)/i.test(lower);
     if (isGeneralReference) {
       if (activeCategory === 'COMMUNICATION' || lastDraft) {
         return {
@@ -1019,6 +1019,24 @@ class ConversationContextEngine {
           resolvedCategory: 'DATA_ANALYSIS',
           referencedArtifact: { chart: lastChartConfig, calculation: lastCalculation },
           instructionType: 'CHART_EXPLANATION',
+        };
+      }
+      if (activeCategory === 'DOCUMENT_ANALYSIS' || hasDocContext) {
+        return {
+          isFollowUp: true,
+          followUpType: 'DOCUMENT_INSPECTION',
+          resolvedCategory: 'DOCUMENT_ANALYSIS',
+          referencedArtifact: { documentAnalysis: lastDocumentAnalysis },
+          instructionType: 'DOCUMENT_QUERY',
+        };
+      }
+      if (activeCategory === 'IMAGE_ANALYSIS' || lastVisionAnalysis) {
+        return {
+          isFollowUp: true,
+          followUpType: 'IMAGE_INSPECTION',
+          resolvedCategory: 'IMAGE_ANALYSIS',
+          referencedArtifact: { visionAnalysis: lastVisionAnalysis },
+          instructionType: 'SPECIFIC_VISUAL_QUESTION',
         };
       }
       if (activeCategory === 'MISSION_PLANNING' || lastPlan || lastBudget) {

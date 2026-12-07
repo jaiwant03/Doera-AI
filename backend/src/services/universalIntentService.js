@@ -7,6 +7,7 @@ import {
   canonicalizeSpelling,
 } from './nlp/index.js';
 import { classifyLocalRequest } from './nlp/requestUnderstanding.js';
+import { analyzeNaturalLanguageRequest } from './nlp/universalNlu.js';
 
 export const CATEGORIES = {
   RESEARCH: 'RESEARCH',
@@ -36,6 +37,64 @@ class UniversalIntentService {
     const text = (userRequest || '').trim();
     const lower = canonicalizeSpelling(text).toLowerCase();
     const localUnderstanding = classifyLocalRequest(text);
+    const nlu = analyzeNaturalLanguageRequest(text, {
+      attachments,
+      hasHistory: Boolean(historyContext),
+    });
+
+    if (nlu.isContextlessAmbiguous) {
+      return {
+        primaryObjective: text,
+        categories: [CATEGORIES.GENERAL_QUESTION],
+        primaryCategory: CATEGORIES.GENERAL_QUESTION,
+        isActionTask: false,
+        location: null,
+        constraints: [],
+        parsedConstraints: nlu.entities,
+        requestedComparisons: [],
+        requestedExternalActions: [],
+        requiresHumanApproval: false,
+        expectedOutput: nlu.entities.expectedOutput || 'STRUCTURED_RESPONSE',
+        missingInformation: ['target_context'],
+        clarificationNeeded:
+          'Could you clarify what you would like me to check or work on? Please specify the task, or upload a document, spreadsheet, or image.',
+        requiredAgents: [],
+      };
+    }
+
+    if (nlu.isCrossFeature) {
+      const featureToAgent = {
+        DOCUMENT_ANALYSIS: 'Document',
+        DATA_ANALYSIS: 'DataAnalysis',
+        IMAGE_ANALYSIS: 'Vision',
+        LOCATION_DISCOVERY: 'LocalService',
+        MISSION_PLANNING: 'Planning',
+        COMMUNICATION: 'Communication',
+      };
+      const agents = new Set();
+      for (const feat of nlu.detectedFeatures) {
+        if (featureToAgent[feat]) agents.add(featureToAgent[feat]);
+      }
+      agents.add('Verification');
+      return {
+        primaryObjective: text,
+        categories: [...nlu.detectedFeatures],
+        primaryCategory: nlu.detectedFeatures[0],
+        missionType: nlu.detectedFeatures.includes('MISSION_PLANNING') ? MISSION_TYPES.PROJECT_ROADMAP : null,
+        isActionTask: true,
+        isCrossFeature: true,
+        location: nlu.entities.location || this.extractLocation(text),
+        constraints: nlu.entities.constraints || [],
+        parsedConstraints: nlu.entities,
+        requestedComparisons: [],
+        requestedExternalActions: [],
+        requiresHumanApproval: false,
+        expectedOutput: nlu.entities.expectedOutput || 'STRUCTURED_RESPONSE',
+        missingInformation: [],
+        clarificationNeeded: null,
+        requiredAgents: Array.from(agents),
+      };
+    }
 
     // 1. Rule-based heuristic signal detection
     const hasAttachments = Array.isArray(attachments) && attachments.length > 0;
@@ -53,14 +112,17 @@ class UniversalIntentService {
     const isStatisticalCalculation = /\b(range|interquartile|interquartile\s*range|iqr|covariance|mean|median|mode|variance|variation|standard\s*deviation|std\s*dev|stdev|coefficient\s*of\s*variation|\bcv\b|skewness|kurtosis|quartiles?|percentiles?|z-score|sum|total|correlation)\b/i.test(lower);
 
     const isDocAnalysis = (hasAttachments && !hasSpreadsheetAttachment && !hasImageAttachment) ||
+      nlu.detectedFeatures.includes('DOCUMENT_ANALYSIS') ||
       /(summarize|analyze|review|extract|read|explain|examine)\s+(this|the|my)?\s*(pdf|document|file|doc|docx|ppt|pptx|presentation|slides?|deck|report|invoice|paper|proposal)/i.test(lower) ||
       /(slide[\s-]+by[\s-]+slide|explain\s+slide\s*\d+|project\s+proposal\s+ppt)/i.test(lower);
 
     const isImageTextRequest =
+      nlu.detectedFeatures.includes('IMAGE_ANALYSIS') ||
       /\b(?:review|analyze|inspect|explain|describe)\s+(?:this|the|my)?\s*(?:ui\s+design\s+)?(?:screenshot|image|photo|picture|diagram|interface)\b/i.test(lower) ||
       /\b(?:what\s+is\s+(?:this|the)\s+(?:image|screenshot)\s+about|extract\s+text\s+from\s+(?:this\s+)?image)\b/i.test(lower);
 
-    const isDataAnalysis = hasSpreadsheetAttachment || (!isDocAnalysis && !hasImageAttachment && !isImageTextRequest && isStatisticalCalculation) || (
+    const isDataAnalysis = hasSpreadsheetAttachment ||
+      (!isDocAnalysis && !hasImageAttachment && !isImageTextRequest && (isStatisticalCalculation || nlu.detectedFeatures.includes('DATA_ANALYSIS'))) || (
       !isDocAnalysis &&
       !hasImageAttachment &&
       !isImageTextRequest &&
@@ -78,7 +140,8 @@ class UniversalIntentService {
       !isDataAnalysis &&
       !isDocAnalysis &&
       !isEmailSendExplicit &&
-      /(?:^\s*(?:please\s+)?(?:draft|write|compose|prepare|shorten|rewrite)\s+(?:a|an|the)?\s*(?:formal|professional|friendly|warm|concise|official|polite|brief)?\s*(?:email|mail|letter|subject|permission\s+letter|request\s+email)|\b(?:draft|write|compose)\s+(?:a|an)?\s*(?:[a-z]+\s+){0,2}(?:email|mail|letter)\b)/i.test(lower) &&
+      (nlu.detectedFeatures.includes('COMMUNICATION') ||
+        /(?:^\s*(?:please\s+)?(?:draft|write|compose|prepare|shorten|rewrite)\s+(?:a|an|the)?\s*(?:formal|professional|friendly|warm|concise|official|polite|brief)?\s*(?:email|mail|letter|subject|permission\s+letter|request\s+email)|\b(?:draft|write|compose)\s+(?:a|an)?\s*(?:[a-z]+\s+){0,2}(?:email|mail|letter)\b)/i.test(lower)) &&
       !/\b(execution\s*plan|complete\s*plan|hackathon)\b/i.test(lower);
     const isBudgetOnly =
       !hasSpreadsheetAttachment &&
@@ -94,6 +157,7 @@ class UniversalIntentService {
       !isEmailSendExplicit &&
       !isBudgetOnly &&
       (
+        nlu.detectedFeatures.includes('MISSION_PLANNING') ||
         /(organize|plan|host|conduct|manage|set\s+up|execution\s*plan|complete\s*plan)\s+(?:a|an|the|my|our)?\s*(?:two-day|2-day|\d+-day)?\s*(?:[a-z0-9_-]+\s+){0,4}(?:hackathon|event|symposium|conference|workshop|fest|competition|championship|bootcamp|seminar|meetup|wedding|ceremony)/i.test(lower) ||
         /\bcreate\s+(?:a|an|the|my)?\s*(?:schedule|execution\s+plan|plan)\s+for\s+(?:a|an|the|my)?\s*(?:[a-z0-9_-]+\s+){0,3}(?:hackathon|event|conference|workshop|fest|project)/i.test(lower) ||
         ((/hackathon|symposium|conference|fest|workshop|meetup/i.test(lower) || /\borganize\b/i.test(lower)) && /budget|participants|schedule|plan/i.test(lower))
@@ -130,9 +194,11 @@ class UniversalIntentService {
     const isFollowUp = /(second|first|third|previous|that|those|the other|again|same|furthermore|elaborate|details on|tell me more about (it|them))/i.test(lower);
 
     // Fast-path: Immediate deterministic bypass for unambiguous requests with strong keyword signatures
+    const isDataAnalysisResolved = hasSpreadsheetAttachment || isStatisticalCalculation || nlu.detectedFeatures.includes('DATA_ANALYSIS');
     if (
       hasSpreadsheetAttachment ||
       (isStatisticalCalculation && !isOutreach && !isBooking) ||
+      isDataAnalysisResolved ||
       isAcademicPaperResearch ||
       isMissionPlanning ||
       isRoadmapPlanning ||
@@ -152,7 +218,7 @@ class UniversalIntentService {
         hasSpreadsheetAttachment,
         hasImageAttachment: hasImageAttachment || isImageTextRequest,
         isDocAnalysis,
-        isDataAnalysis: hasSpreadsheetAttachment || isStatisticalCalculation,
+        isDataAnalysis: isDataAnalysisResolved,
         isAcademicPaperResearch,
         isMissionPlanning,
         isRoadmapPlanning,
