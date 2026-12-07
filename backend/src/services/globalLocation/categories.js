@@ -172,7 +172,7 @@ const CATEGORY_DEFINITIONS = [
     key: 'shopping_malls',
     label: 'Shopping centres and malls',
     aliases: ['shopping centres', 'shopping centers', 'shopping centre', 'shopping center', 'shopping malls', 'shopping mall', 'malls', 'mall'],
-    tags: [['shop', 'mall'], ['shop', 'department_store']],
+    tags: [['shop', 'mall']],
   },
   {
     key: 'shops',

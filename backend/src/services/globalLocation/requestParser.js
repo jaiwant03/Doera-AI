@@ -11,14 +11,31 @@ const NUMBER_WORDS = {
   eight: 8,
   nine: 9,
   ten: 10,
+  eleven: 11,
+  twelve: 12,
+  thirteen: 13,
+  fourteen: 14,
+  fifteen: 15,
+  sixteen: 16,
+  seventeen: 17,
+  eighteen: 18,
+  nineteen: 19,
+  twenty: 20,
 };
 
+const NUMBER_WORD_PATTERN = Object.keys(NUMBER_WORDS).join('|');
+const INCLUDE_UNNAMED_PATTERN = /\b(?:include\s+unnamed|all\s+mapped\s+objects|show\s+unnamed|with\s+unnamed)\b/i;
+const WANTS_ALL_PATTERN = /\b(?:show|find|list|get|display)\s+all\b|\ball\s+(?:the\s+)?(?:parks?|hospitals?|restaurants?|malls?|pharmacies|schools?|attractions?|places?|hotels?|banks?|atms?|gyms?|salons?|museums?)\b/i;
+const NEAREST_PATTERN = /\b(?:nearest|closest)\b/i;
+const BEST_PATTERN = /\b(?:best|top|recommended)\b/i;
+
 function extractCount(text) {
-  const withoutRadius = String(text).replace(
-    /\bwithin\s+\d+(?:\.\d+)?\s*(?:km|kilometers?|kilometres?|m|meters?|metres?)\b/gi,
-    ' '
-  );
-  const match = withoutRadius.match(/\b(one|two|three|four|five|six|seven|eight|nine|ten|\d{1,2})\b/i);
+  const withoutNoise = String(text)
+    .replace(/\bwithin\s+\d+(?:\.\d+)?\s*(?:km|kilometers?|kilometres?|m|meters?|metres?)\b/gi, ' ')
+    .replace(/\b-?\d{1,3}(?:\.\d+)?\s*,\s*-?\d{1,3}(?:\.\d+)?\b/g, ' ')
+    .replace(/\b\d{5,6}\b/g, ' ');
+  const regex = new RegExp(`\\b(${NUMBER_WORD_PATTERN}|\\d{1,2})\\b`, 'i');
+  const match = withoutNoise.match(regex);
   if (!match) return null;
   const value = NUMBER_WORDS[match[1].toLowerCase()] || Number(match[1]);
   return Number.isInteger(value) && value >= 1 && value <= 100 ? value : null;
@@ -51,7 +68,7 @@ function extractFilters(text) {
   return {
     wheelchairAccessible: /\bwheelchair[-\s]?accessible\b/i.test(lower),
     governmentOnly: /\bgovernment\b/i.test(lower),
-    wantsRanking: /\b(best|top|popular|highest[- ]rated|most popular|famous)\b/i.test(lower),
+    wantsRanking: /\b(popular|highest[- ]rated|most popular|famous)\b/i.test(lower),
   };
 }
 
@@ -75,8 +92,20 @@ export function parseGlobalLocationRequest(text) {
   const category = extractGlobalCategory(text);
   const coordInfo = extractCoordinatePair(text);
   const explicitLocation = coordInfo ? null : extractExplicitLocation(text);
-  const nearMe = !coordInfo && !explicitLocation && /\b(?:near|around)\s+(?:me|here)\b|\bnearby\b|\bclosest?\s+to\s+me\b|\bmy\s+(?:current\s+)?location\b|\bwithin\s+\d+(?:\.\d+)?\s*(?:km|kilometers?|kilometres?|m|meters?|metres?)\b/i.test(text);
+  const nearMe = !coordInfo && !explicitLocation && /\b(?:near|around)\s+(?:me|here)\b|\bnearby\b|\b(?:nearest|closest)\b|\bmy\s+(?:current\s+)?location\b|\bwithin\s+\d+(?:\.\d+)?\s*(?:km|kilometers?|kilometres?|m|meters?|metres?)\b/i.test(text);
   const filters = extractFilters(text);
+  const wantsAll = WANTS_ALL_PATTERN.test(text);
+  const includeUnnamed = INCLUDE_UNNAMED_PATTERN.test(text);
+  const isNearest = NEAREST_PATTERN.test(text);
+  const isBest = BEST_PATTERN.test(text);
+  const intentMode = isNearest ? 'NEAREST' : isBest ? 'BEST' : 'ORDINARY';
+
+  let count = wantsAll ? null : extractCount(text);
+  if (count == null && !wantsAll && isNearest) {
+    // Singular "the nearest mall" -> 1 result unless plural noun is used
+    const hasPluralNoun = /\b(?:malls|parks|hospitals|restaurants|cafes|pharmacies|schools|shops|hotels|banks|atms|gyms|salons|museums|attractions|places|stations|centres|centers)\b/i.test(text);
+    if (!hasPluralNoun) count = 1;
+  }
 
   let location;
   if (coordInfo?.invalid) {
@@ -94,7 +123,10 @@ export function parseGlobalLocationRequest(text) {
 
   return {
     category,
-    count: extractCount(text),
+    count,
+    wantsAll,
+    includeUnnamed,
+    intentMode,
     radius: extractRadius(text),
     filters,
     location,
