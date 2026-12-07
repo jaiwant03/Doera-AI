@@ -212,7 +212,7 @@ export function parseGlobalLocationRequest(rawText) {
   const wantsDirections = DIRECTIONS_PATTERN.test(text);
   const wantsDistance = DISTANCE_PATTERN.test(text);
   const namedEntity = !coordInfo ? extractNamedPlace(text, category, explicitLocation) : null;
-  const nearMe = !coordInfo && !explicitLocation && /\b(?:near|around)\s+(?:me|here|my\s+(?:current\s+)?location)\b|\bnearby\b|\b(?:nearest|closest)\b|\bfrom\s+(?:here|my\s+(?:current\s+)?location)\b|\bmy\s+(?:current\s+)?location\b|\bwithin\s+\d+(?:\.\d+)?\s*(?:km|kilometers?|kilometres?|m|meters?|metres?)\b/i.test(text);
+  const nearMe = !coordInfo && !explicitLocation && /\b(?:near|around|close\s+to)\s+(?:me|here|my\s+(?:current\s+)?location)\b|\b(?:nearby|close\s+by)\b|\b(?:nearest|closest)\b|\bfrom\s+(?:here|my\s+(?:current\s+)?location)\b|\bmy\s+(?:current\s+)?location\b|\bwithin\s+\d+(?:\.\d+)?\s*(?:km|kilometers?|kilometres?|m|meters?|metres?)\b/i.test(text);
   const filters = extractFilters(text);
   const wantsAll = !namedEntity && WANTS_ALL_PATTERN.test(text);
   const includeUnnamed = INCLUDE_UNNAMED_PATTERN.test(text);

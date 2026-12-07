@@ -331,16 +331,25 @@ const escapedAlias = (alias) => alias.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').rep
 
 export function extractGlobalCategory(text = '') {
   const source = String(text).toLowerCase();
-  let match = null;
+  const prefix = source
+    .replace(/[?.!,;]+/g, ' ')
+    .replace(/\s+(?:near|around|beside|opposite|in|at)\s+(?!me\b|here\b|my\b).+$/i, '')
+    .trim();
 
-  for (const category of CATEGORY_DEFINITIONS) {
-    for (const alias of category.aliases) {
-      const regex = new RegExp(`(?:^|\\b)${escapedAlias(alias)}(?:\\b|$)`, 'i');
-      if (regex.test(source) && (!match || alias.length > match.alias.length)) {
-        match = { category, alias };
+  const findBestIn = (str) => {
+    let best = null;
+    for (const category of CATEGORY_DEFINITIONS) {
+      for (const alias of category.aliases) {
+        const regex = new RegExp(`(?:^|\\b)${escapedAlias(alias)}(?:\\b|$)`, 'i');
+        if (regex.test(str) && (!best || alias.length > best.alias.length)) {
+          best = { category, alias };
+        }
       }
     }
-  }
+    return best;
+  };
+
+  const match = (prefix && prefix !== source ? findBestIn(prefix) : null) || findBestIn(source);
 
   if (!match) return null;
   return {
