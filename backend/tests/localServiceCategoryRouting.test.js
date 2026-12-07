@@ -548,4 +548,126 @@ describe('Local Service Research — Category Switching, Context & Relevance Reg
     expect(rNoLoc.locationRequired).toBe(true);
     expect(rNoLoc.providers).toHaveLength(0);
   });
+
+  test('Universal Local Service Research upgrade: landmark anchors, clean business names, specializations, unresolved landmarks, and follow-ups', async () => {
+    geocodeSpy.mockImplementation(async (place) => {
+      const p = String(place || '').toLowerCase();
+      if (p.includes('prozone')) return { lat: 11.0545, lng: 76.9942, displayName: 'Prozone Mall, Sivanandapuram, Coimbatore', city: 'Coimbatore', precision: 'precise' };
+      if (p.includes('voc park')) return { lat: 11.0074, lng: 76.9701, displayName: 'VOC Park, Coimbatore', city: 'Coimbatore', precision: 'precise' };
+      if (p.includes('coimbatore')) return { lat: 11.0168, lng: 76.9558, displayName: 'Coimbatore, Tamil Nadu', city: 'Coimbatore', precision: 'approximate' };
+      if (p.includes('chennai')) return { lat: 13.0827, lng: 80.2707, displayName: 'Chennai, Tamil Nadu', city: 'Chennai', precision: 'approximate' };
+      return null;
+    });
+
+    // 1. Landmark-anchored queries extract the service category (not the landmark's category) & center on landmark
+    const pLandmark1 = await localServiceResearcher.extractResearchParameters('Find laptop repair shops near Prozone Mall.', COIMBATORE_USER_LOC);
+    expect(pLandmark1.categoryKey).toBe('laptop_repair');
+    expect(pLandmark1.exactBusinessName).toBeNull();
+    expect(pLandmark1.center.lat).toBeCloseTo(11.0545, 3);
+
+    const pLandmark2 = await localServiceResearcher.extractResearchParameters('Find restaurants near VOC Park.', COIMBATORE_USER_LOC);
+    expect(pLandmark2.categoryKey).toBe('restaurants');
+    expect(pLandmark2.exactBusinessName).toBeNull();
+    expect(pLandmark2.center.lat).toBeCloseTo(11.0074, 3);
+
+    // 2. Unresolved landmark asks for clarification instead of silently falling back to userLocation
+    const unresolvedRes = await localServiceResearcher.researchLocalServices({
+      userRequest: 'Find laptop repair shops near NonExistentLandmarkXYZ.',
+      userLocation: COIMBATORE_USER_LOC,
+      conversationId: 'conv-unresolved-landmark',
+    });
+    expect(unresolvedRes.status).toBe('LOCATION_REQUIRED');
+    expect(unresolvedRes.locationReason).toBe('LANDMARK_NOT_RESOLVED');
+    expect(unresolvedRes.message).toMatch(/NonExistentLandmarkXYZ/);
+
+    // 3. Trailing-period city queries & modifiers do not leak into exactBusinessName
+    const pApollo = await localServiceResearcher.extractResearchParameters('Find Apollo Hospital in Coimbatore.', COIMBATORE_USER_LOC);
+    expect(pApollo.exactBusinessName).toBe('Apollo Hospital');
+    expect(pApollo.targetCity).toBe('Coimbatore');
+
+    const pDell = await localServiceResearcher.extractResearchParameters('Find five Dell laptop repair centres in Coimbatore.', COIMBATORE_USER_LOC);
+    expect(pDell.categoryKey).toBe('laptop_repair');
+    expect(pDell.exactBusinessName).toBeNull();
+    expect(pDell.targetCount).toBe(5);
+
+    const pSalons = await localServiceResearcher.extractResearchParameters('Find the best-rated salons nearby.', COIMBATORE_USER_LOC);
+    expect(pSalons.categoryKey).toBe('barber_shop');
+    expect(pSalons.exactBusinessName).toBeNull();
+
+    const pPetrol = await localServiceResearcher.extractResearchParameters('Find the nearest petrol pump.', COIMBATORE_USER_LOC);
+    expect(pPetrol.categoryKey).toBe('petrol_pumps');
+    expect(pPetrol.exactBusinessName).toBeNull();
+
+    // 4. Detailed service requirements use userLocation fallback and validate specialization evidence
+    const pSpec = await localServiceResearcher.extractResearchParameters('Find laptop repair centres that replace Dell displays.', COIMBATORE_USER_LOC);
+    expect(pSpec.isLocationRequired).toBeFalsy();
+    expect(pSpec.categoryKey).toBe('laptop_repair');
+    expect(pSpec.serviceRequirement).toMatch(/Dell displays/i);
+
+    const evalSpec = await localServiceResearcher.evaluateProviders([
+      {
+        businessName: 'Dell Exclusive Display Care',
+        address: 'RS Puram, Coimbatore',
+        categoryVerificationStatus: 'verified_match',
+        sourceTags: { shop: 'computer', brand: 'Dell' },
+      },
+      {
+        businessName: 'General PC Hub',
+        address: 'Gandhipuram, Coimbatore',
+        categoryVerificationStatus: 'verified_match',
+        sourceTags: { shop: 'computer' },
+      },
+    ], pSpec);
+    expect(evalSpec.confirmed).toHaveLength(2);
+    expect(evalSpec.confirmed[0].specializationVerified).toBe(true);
+    expect(evalSpec.confirmed[1].specializationVerified).toBe(false);
+    expect(evalSpec.confirmed[1].suitabilityAnalysis).toMatch(/not independently verified/i);
+
+    // 5. Follow-up queries: verified filter, contact details, more providers, and city switch inheritance
+    const prevCtx = {
+      categoryKey: 'laptop_repair',
+      serviceCategory: 'Laptop Repair Centres',
+      categoryTitle: 'Laptop Repair Centres',
+      searchLocation: 'Coimbatore',
+      center: { lat: 11.0168, lng: 76.9558 },
+      providers: [
+        { businessName: 'Alpha Laptops', distanceKmNum: 1.1, distanceKm: '1.1 km', phone: '+91 90000 11111', address: 'RS Puram', verificationStatus: 'CONFIRMED', categoryVerificationStatus: 'verified_match', directionsUrl: 'https://maps.google.com/?q=11.01,76.95' },
+        { businessName: 'Beta Tech', distanceKmNum: 2.5, distanceKm: '2.5 km', phone: null, address: 'Gandhipuram', verificationStatus: 'NOT_INDEPENDENTLY_VERIFIED', categoryVerificationStatus: 'unverified_candidate', directionsUrl: 'https://maps.google.com/?q=11.02,76.96' },
+      ],
+    };
+    const fuVerified = await localServiceResearcher.researchLocalServices({
+      userRequest: 'Only show verified providers.',
+      lastResearchResults: prevCtx,
+      conversationId: 'conv-fu-univ',
+    });
+    expect(fuVerified.isFollowUp).toBe(true);
+    expect(fuVerified.followUpAnswer).toContain('Alpha Laptops');
+
+    const fuContact = await localServiceResearcher.researchLocalServices({
+      userRequest: 'Show phone numbers.',
+      lastResearchResults: prevCtx,
+      conversationId: 'conv-fu-univ',
+    });
+    expect(fuContact.isFollowUp).toBe(true);
+    expect(fuContact.followUpAnswer).toContain('+91 90000 11111');
+    expect(fuContact.followUpAnswer).toContain('No verified contact information available');
+
+    const fuMore = await localServiceResearcher.researchLocalServices({
+      userRequest: 'Show five more.',
+      lastResearchResults: prevCtx,
+      conversationId: 'conv-fu-univ',
+    });
+    expect(fuMore.isFollowUp).toBe(true);
+    expect(fuMore.followUpAnswer).toContain('already displayed above');
+
+    // City switch without repeating category inherits previous category
+    axiosGetSpy.mockResolvedValue({ status: 200, data: makeFakeProviders('computer', ['Chennai Laptop Care']) });
+    const fuCity = await localServiceResearcher.researchLocalServices({
+      userRequest: 'Search in Chennai.',
+      lastResearchResults: prevCtx,
+      conversationId: 'conv-fu-univ',
+    });
+    expect(fuCity.params.categoryKey).toBe('laptop_repair');
+    expect(fuCity.params.targetCity).toBe('Chennai');
+  });
 });

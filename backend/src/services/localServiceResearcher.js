@@ -778,15 +778,23 @@ class LocalServiceResearcher {
     logger.info(`[Local Service Researcher] Initiating verified research for: "${userRequest}"`);
 
     // 1. Understand request entities, location, requirements, and target count
-    const params = await this.extractResearchParameters(userRequest, effectiveLocation);
+    const effectiveUserRequest =
+      hasExplicitNewPlace && !explicitCategory && lastResearchResults?.categoryTitle
+        ? `${lastResearchResults.categoryTitle} ${userRequest}`
+        : userRequest;
+    const params = await this.extractResearchParameters(effectiveUserRequest, effectiveLocation);
 
-    // If location is required ("near me") or relative reference cannot be resolved
+    // If location is required ("near me") or relative/landmark reference cannot be resolved
     if (params.isLocationRequired) {
       const completedAt = new Date();
       const locationPrompt =
-        params.locationReason === 'RELATIVE_LOCATION_UNRESOLVED'
-          ? `I need a specific street, neighbourhood, or landmark address for "${params.relativeReference || 'your location'}" (or device location permission) so I can find genuinely nearby ${params.categoryTitle.toLowerCase()}.`
-          : `I couldn't determine your current location. Please enter your area or city so I can find nearby ${params.categoryTitle.toLowerCase()}.`;
+        params.locationReason === 'LANDMARK_NOT_RESOLVED'
+          ? `I could not verify the landmark "${params.unresolvedLocation || 'that location'}" on the map. Please provide a city or a more specific area name so I can search nearby ${params.categoryTitle.toLowerCase()}.`
+          : params.locationReason === 'LOCATION_NOT_RESOLVED'
+            ? `I could not resolve the location "${params.unresolvedLocation || 'that area'}". Please specify a valid city, district, or locality name.`
+            : params.locationReason === 'RELATIVE_LOCATION_UNRESOLVED'
+              ? `I need a specific street, neighbourhood, or landmark address for "${params.relativeReference || 'your location'}" (or device location permission) so I can find genuinely nearby ${params.categoryTitle.toLowerCase()}.`
+              : `I couldn't determine your current location. Please enter your area or city so I can find nearby ${params.categoryTitle.toLowerCase()}.`;
       logger.info(
         `[Local Service Researcher] Location required for "${userRequest}" but not available (${params.locationReason}). Prompting user.`
       );
@@ -2061,14 +2069,40 @@ class LocalServiceResearcher {
   async evaluateProviders(providers, params) {
     const confirmed = [];
     const unverifiedCandidates = [];
+    const reqStop = new Set(['that', 'with', 'for', 'and', 'the', 'services', 'service', 'replace', 'support', 'provide', 'offer', 'have']);
+    const specTokens = params.serviceRequirement
+      ? String(params.serviceRequirement).toLowerCase().split(/\s+/).filter((t) => t.length >= 3 && !reqStop.has(t))
+      : [];
 
     providers.forEach((p, idx) => {
+      let specializationVerified = null;
+      let suitabilityAnalysis = `Verified establishment matching "${params.serviceCategory}" in ${params.targetLocation}.`;
+      if (specTokens.length > 0) {
+        const tagBlob = [
+          p.businessName,
+          p.address,
+          p.sourceTags?.brand,
+          p.sourceTags?.service,
+          p.sourceTags?.specialty,
+          p.sourceTags?.['healthcare:speciality'],
+          p.sourceTags?.description,
+        ]
+          .filter(Boolean)
+          .join(' ')
+          .toLowerCase();
+        specializationVerified = specTokens.some((tok) => tagBlob.includes(tok));
+        suitabilityAnalysis = specializationVerified
+          ? `Verified "${params.serviceCategory}" listing with source evidence matching "${params.serviceRequirement}".`
+          : `General "${params.serviceCategory}" listing in ${params.targetLocation}; "${params.serviceRequirement}" capability is not independently verified in source data.`;
+      }
+
       const annotated = {
         ...p,
         id: `prov-${idx + 1}`,
         index: idx + 1,
         suitability: 'CONFIRMED',
-        suitabilityAnalysis: `Verified establishment matching "${params.serviceCategory}" in ${params.targetLocation}.`,
+        ...(specializationVerified !== null ? { specializationVerified } : {}),
+        suitabilityAnalysis,
         verificationStatus: p.verificationStatus || VERIFICATION_STATUSES.CONFIRMED,
       };
 
@@ -2363,6 +2397,9 @@ class LocalServiceResearcher {
       /(?:(?:show|display|view|render|put)\s+(?:me\s+)?(?:all\s+)?(?:these|the|those|\d+|one|two|three|four|five)?\s*(?:locations?|places?|centres?|centers?|theatres?|cinemas?|shops?|spots?|results?)?\s*(?:on\s+(?:the\s+)?map|on\s+map)|(?:show|display|view)\s+(?:the\s+)?map|where\s+(?:are\s+)?(?:these|those|all\s+(?:the|these))\s+(?:businesses|centres|locations)\s+located|map\s+(?:the\s+)?(?:closest|all|\d+|these|those)|can\s+you\s+show\s+(?:those|these|the|all)?\s*locations\s+on\s+(?:the\s+)?map|show\s+(?:those\s+|these\s+)?locations\s+on\s+map)/i,
       /\b(?:which\s+(?:one\s+)?is\s+best\s+based\s+on\s+(?:the\s+)?available\s+information|which\s+is\s+the\s+best\s+option)\b/i,
       /\b(?:which\s+of\s+these\s+are\s+open\s+now|opening\s+hours|what\s+are\s+their\s+(?:opening\s+)?hours|show\s+their\s+phone\s+numbers?)\b/i,
+      /^(?:please\s+)?(?:only\s+(?:show\s+)?verified(?:\s+providers?)?|show\s+(?:only\s+)?verified(?:\s+providers?)?)[?.!]*$/i,
+      /^(?:please\s+)?(?:show|give|list)\s+(?:me\s+)?(?:their\s+)?(?:phone\s+numbers?|contact\s+(?:details|info|information|numbers?))[?.!]*$/i,
+      /^(?:please\s+)?(?:show|find|give)\s+(?:me\s+)?(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten)?\s*more(?:\s+providers?)?[?.!]*$/i,
     ];
 
     return followUpPatterns.some((pattern) => pattern.test(lower));
@@ -2606,6 +2643,32 @@ class LocalServiceResearcher {
         answer += `${idx + 1}. **${p.businessName}** — ${p.distanceKm || p.distance || 'Distance unavailable from source'}\n   - **Address**: ${p.address}\n   - **Directions**: [Get Directions](${p.directionsUrl})\n`;
       });
       answer += `\n*Interactive map rendered below with verified coordinate markers.* 📍`;
+    } else if (/^(?:please\s+)?(?:only\s+(?:show\s+)?verified|show\s+(?:only\s+)?verified)/i.test(lower)) {
+      resolvedIntent = 'VERIFIED_FILTER';
+      const verified = providers.filter((p) => p.categoryVerificationStatus === 'verified_match' || p.verificationStatus === VERIFICATION_STATUSES.CONFIRMED);
+      resolvedReferenceText = `${verified.length} verified providers`;
+      if (verified.length > 0) {
+        answer = `### Verified ${categoryTitle} (${verified.length})\n\n`;
+        verified.forEach((p, idx) => {
+          answer += `${idx + 1}. **${p.businessName}** — ${p.distanceKm || p.distance || 'Distance unavailable from source'}\n   - **Address**: ${p.address}\n`;
+        });
+      } else {
+        answer = `None of the previously listed ${categoryTitle.toLowerCase()} could be independently verified in the source directory.`;
+      }
+    } else if (/(?:phone\s+numbers?|contact\s+(?:details|info|information|numbers?))/i.test(lower)) {
+      resolvedIntent = 'CONTACT_DETAILS';
+      resolvedReferenceText = 'verified contact details';
+      answer = `### Contact Details for ${categoryTitle}\n\n`;
+      providers.forEach((p, idx) => {
+        const contactParts = [];
+        if (p.phone) contactParts.push(`Phone: **${p.phone}**`);
+        if (p.website) contactParts.push(`Website: ${p.website}`);
+        answer += `${idx + 1}. **${p.businessName}** — ${contactParts.length ? contactParts.join(' | ') : 'No verified contact information available in source data'}\n`;
+      });
+    } else if (/\bmore(?:\s+providers?)?[?.!]*$/i.test(lower)) {
+      resolvedIntent = 'MORE_RESULTS';
+      resolvedReferenceText = 'additional providers check';
+      answer = `All **${providers.length}** verified ${categoryTitle.toLowerCase()} found in the current search radius are already displayed above. Try increasing your search radius (e.g., "Search within 10 km") or specifying another area to discover additional providers.`;
     } else if (/(opening\s+hours|what\s+are\s+their\s+(?:opening\s+)?hours|which.*open\s+now|open\s+now)/i.test(lower)) {
       resolvedIntent = 'OPENING_HOURS_CHECK';
       resolvedReferenceText = 'operating hours inspection';
