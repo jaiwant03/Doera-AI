@@ -175,7 +175,7 @@ class UniversalIntentService {
       /\b(research\s+papers?|academic\s+papers?|scientific\s+papers?|papers?\s+(?:on|about)|literature\s+review|arxiv|citations?)\b/i.test(lower);
 
     const isTravel = /(plan a trip|travel to|itinerary|route from|trip to|driving to|visit.*for \d+ days|flight|road trip)/i.test(lower) && !isMissionPlanning && !isRoadmapPlanning;
-    const isOutreach = (isEmailSendExplicit || /(contact|inquir|send\s+(?:an?\s+)?email|email them|whatsapp|reach out|get quote|quotation|call them|message them)/i.test(lower)) && !isMissionPlanning && !isEmailDraftOnly && !isStatisticalCalculation;
+    const isOutreach = (isEmailSendExplicit || (/(\bcontact\b(?!\s+(?:info|information|details|numbers?)\b)|inquir|send\s+(?:an?\s+)?email|email them|whatsapp|reach out|get quote|quotation|call them|message them)/i.test(lower))) && !isMissionPlanning && !isEmailDraftOnly && !isStatisticalCalculation;
     const isBooking = /(book|appointment|slot|reserve|schedule)/i.test(lower) && !isMissionPlanning && !isRoadmapPlanning && !isEmailDraftOnly && !isStatisticalCalculation;
     const isComparison = /(compare|difference between|vs\b|versus|pros and cons|best (among|of|option)|which is better)/i.test(lower);
     const hasLocalPlaceCategory = Boolean(extractLocalCategory(text)) ||
@@ -183,12 +183,14 @@ class UniversalIntentService {
       Boolean(localUnderstanding.businessName);
     const hasLocalProximity = /\b(?:near\s+me|nearby|close\s+to\s+me|around\s+me|closest|nearest)\b/i.test(lower);
     const isLocation =
-      (hasLocalPlaceCategory &&
-        (hasLocalProximity ||
-          /\b(?:find|show|tell\s+me|search|locate|where|get|need|look\s+for|in|at|within\s+\d+|best|top)\b/i.test(lower) ||
-          /^\s*(?:nearby|nearest|closest|\d+|one|two|three|four|five)\b/i.test(lower))) ||
-      (/(?:(?:near|around)\s+(?:me|here|[a-z]+)|nearby|close\s+to\s+me|(?:in|at|near)\s+(?:coimbatore|chennai|bangalore|bengaluru|mumbai|delhi|hyderabad|kolkata|pune|ooty|tirupur|salem|madurai|calicut|kochi)|local\s+(?:businesses?|services?|shops?|stores?)|cinema|theatre|theater|multiplex|hospital|clinic|electrician|plumber|mechanic|restaurant|cafe|repair|printing\s+shop|barber|haircut|hair\s*salon|beauty\s*parlou?r|petrol\s*(?:pump|bunk|station)|shopping\s*mall)/i.test(lower) &&
-        !/at\s+(?:sea\s+level|home|work|all|first|last|least|once|random|present|night|noon)/i.test(lower));
+      !(hasAttachments || isDocAnalysis || isDataAnalysis || isImageTextRequest) &&
+      (nlu.detectedFeatures.includes('LOCATION_DISCOVERY') ||
+        (hasLocalPlaceCategory &&
+          (hasLocalProximity ||
+            /\b(?:find|show|tell\s+me|search|locate|where|get|need|look\s+for|in|at|within\s+\d+|best|top)\b/i.test(lower) ||
+            /^\s*(?:nearby|nearest|closest|\d+|one|two|three|four|five)\b/i.test(lower))) ||
+        (/(?:(?:near|around)\s+(?:me|here|[a-z]+)|nearby|close\s+to\s+me|(?:in|at|near)\s+(?:coimbatore|chennai|bangalore|bengaluru|mumbai|delhi|hyderabad|kolkata|pune|ooty|tirupur|salem|madurai|calicut|kochi)|local\s+(?:businesses?|services?|shops?|stores?)|cinema|theatre|theater|multiplex|hospital|clinic|electrician|plumber|mechanic|restaurant|cafe|repair|printing\s+shop|barber|haircut|hair\s*salon|beauty\s*parlou?r|petrol\s*(?:pump|bunk|station)|shopping\s*mall)/i.test(lower) &&
+          !/at\s+(?:sea\s+level|home|work|all|first|last|least|once|random|present|night|noon)/i.test(lower)));
     const isGeneralKnowledge = /^(what is|who is|explain|how (does|do|can)|why is|tell me about|history of|define|give me an overview)/i.test(lower) && !isOutreach && !isBooking && !isAcademicPaperResearch;
     const isTechnical = /(code|script|function|debug|algorithm|architecture|transformer|api|database|sql|python|javascript|react|node|docker|kubernetes)/i.test(lower) && !isOutreach && !isBooking && !isRoadmapPlanning;
     const isFollowUp = /(second|first|third|previous|that|those|the other|again|same|furthermore|elaborate|details on|tell me more about (it|them))/i.test(lower);
@@ -639,7 +641,10 @@ class UniversalIntentService {
       requiredAgents.add('Verification');
     }
 
-    if (categories.length > 1) {
+    const distinctTaskCats = categories.filter(
+      (c) => c !== CATEGORIES.SERVICE_COMPARISON && c !== CATEGORIES.PRODUCT_COMPARISON
+    );
+    if (distinctTaskCats.length > 1) {
       categories.unshift(CATEGORIES.MULTI_STEP_TASK);
     }
 

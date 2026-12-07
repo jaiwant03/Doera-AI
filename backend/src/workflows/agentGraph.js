@@ -117,8 +117,8 @@ const logMissionEvent = async (state, eventType, agentName, action, details = {}
 const orchestratorNode = async (state) => {
   logger.info(`[LangGraph Workflow] Supervisor/Planner Node analyzing: ${state.taskId}`);
 
-  // Pure statistical / data analysis short-circuit: Direct to DataAnalysis and Verification
-  if (state.category === 'DATA_ANALYSIS' || state.intentAnalysis?.primaryCategory === 'DATA_ANALYSIS') {
+  // Pure statistical / data analysis short-circuit: Direct to DataAnalysis and Verification (single-feature only)
+  if (!state.intentAnalysis?.isCrossFeature && (state.category === 'DATA_ANALYSIS' || state.intentAnalysis?.primaryCategory === 'DATA_ANALYSIS')) {
     logger.info(`[LangGraph Workflow] Data Analytics routing directly to DataAnalysis Agent for: ${state.taskId}`);
     const activeReq = ['DataAnalysis', 'Verification'];
     const steps = [
@@ -137,8 +137,8 @@ const orchestratorNode = async (state) => {
     };
   }
 
-  // Pure document intelligence short-circuit: Direct to Document and Verification
-  if (state.category === 'DOCUMENT_ANALYSIS' || state.intentAnalysis?.primaryCategory === 'DOCUMENT_ANALYSIS') {
+  // Pure document intelligence short-circuit: Direct to Document and Verification (single-feature only)
+  if (!state.intentAnalysis?.isCrossFeature && (state.category === 'DOCUMENT_ANALYSIS' || state.intentAnalysis?.primaryCategory === 'DOCUMENT_ANALYSIS')) {
     logger.info(`[LangGraph Workflow] Document Intelligence routing directly to Document Agent for: ${state.taskId}`);
     const activeReq = ['Document', 'Verification'];
     const steps = [
@@ -208,6 +208,18 @@ const orchestratorNode = async (state) => {
     state.missionType ||
     missionContextService.resolveMissionType(state.userRequest, plan.category, activeReq, state.attachments);
 
+  const crossFeatureSteps = state.intentAnalysis?.isCrossFeature
+    ? [
+        ...activeReq.map((agentName) => ({
+          id: agentName.toLowerCase(),
+          name: `Executing ${agentName} stage`,
+          agent: agentName,
+          status: 'pending',
+          timestamp: new Date(),
+        })),
+      ]
+    : updatedSteps;
+
   let nextAgent = 'Verification';
   if (activeReq.includes('Vision')) nextAgent = 'Vision';
   else if (activeReq.includes('Document')) nextAgent = 'Document';
@@ -221,12 +233,12 @@ const orchestratorNode = async (state) => {
   else if (activeReq.includes('Communication')) nextAgent = 'Communication';
 
   return {
-    category: plan.category,
+    category: state.intentAnalysis?.isCrossFeature ? (state.category || plan.category) : plan.category,
     missionType: resolvedMissionType,
     requiredAgents: activeReq,
-    subtasks: plan.subtasks,
-    steps: updatedSteps,
-    intentAnalysis: plan.intent,
+    subtasks: state.intentAnalysis?.isCrossFeature ? crossFeatureSteps.map((s) => ({ ...s, title: s.name })) : plan.subtasks,
+    steps: crossFeatureSteps,
+    intentAnalysis: state.intentAnalysis?.isCrossFeature ? state.intentAnalysis : plan.intent,
     currentAgent: nextAgent,
     currentAction: `Delegating execution to ${nextAgent} Agent.`,
     status: 'RUNNING',
@@ -436,6 +448,7 @@ const planningNode = async (state) => {
     const scopedInput = getScopedAgentInput(state, 'Planning');
     const planningRes = await planningAgent.planMission(scopedInput, {
       research: scopedInput.research,
+      vision: state.visionResult || state.discoveredData?.visionResult || null,
     });
 
     const plan = planningRes.plan || planningRes.output || {};
@@ -714,7 +727,8 @@ const communicationNode = async (state) => {
     state.missionType === MISSION_TYPES.EMAIL_DRAFT_ONLY ||
     state.category === 'MISSION_PLANNING' ||
     state.requiredAgents.includes('Planning') ||
-    Boolean(state.planningData || state.discoveredData?.planning);
+    Boolean(state.planningData || state.discoveredData?.planning) ||
+    (Boolean(state.discoveredData?.localService) && !state.requiresHumanApproval);
 
   if (isDraftOnlyOrPlanning) {
     logger.info(`[LangGraph Workflow] Communication Agent preparing draft-only templates for: ${state.taskId}`);
@@ -730,6 +744,7 @@ const communicationNode = async (state) => {
     const commRes = await communicationAgent.prepareMissionCommunications(scopedInput, {
       planning: state.planningData || state.discoveredData?.planning,
       budget: state.budgetData || state.discoveredData?.budget,
+      localService: state.discoveredData?.localService || null,
     });
 
     const steps = (state.steps || []).map((s) =>
@@ -1180,7 +1195,10 @@ const visionNode = async (state) => {
 
   const isPureVision =
     state.category === 'IMAGE_ANALYSIS' &&
+    !state.intentAnalysis?.isCrossFeature &&
     !state.requiredAgents?.includes('DataAnalysis') &&
+    !state.requiredAgents?.includes('Planning') &&
+    !state.requiredAgents?.includes('Communication') &&
     !state.requiredAgents?.includes('Research') &&
     !state.requiredAgents?.includes('Verification');
   const isVisionProviderFailed =
@@ -1201,7 +1219,9 @@ const visionNode = async (state) => {
     visionResult: visionResult,
     currentAgent: state.requiredAgents?.includes('DataAnalysis')
       ? 'DataAnalysis'
-      : (isPureVision ? 'Orchestrator' : (state.requiredAgents?.includes('Verification') ? 'Verification' : 'Orchestrator')),
+      : (state.requiredAgents?.includes('Planning')
+          ? 'Planning'
+          : (isPureVision ? 'Orchestrator' : (state.requiredAgents?.includes('Verification') ? 'Verification' : 'Orchestrator'))),
     currentAction: isVisionProviderFailed
       ? (visionResult?.providerFailureSummary || 'Vision provider unavailable.')
       : 'Visual analysis complete.',
@@ -1546,9 +1566,9 @@ const workflow = new StateGraph(TaskStateAnnotation)
   .addConditionalEdges('orchestrator', (state) => {
     if (state.error) return 'recovery';
     const req = state.requiredAgents || [];
-    if (req.includes('Vision')) return 'vision';
-    if (req.includes('DataAnalysis') && !req.includes('Research')) return 'data_analysis';
-    if (req.includes('Document')) return 'document';
+    if (req.includes('Vision') && !state.discoveredData?.visionResult) return 'vision';
+    if (req.includes('Document') && !state.discoveredData?.documents) return 'document';
+    if (req.includes('DataAnalysis') && !req.includes('Research') && !state.discoveredData?.dataAnalysis) return 'data_analysis';
     if (req.includes('LocalService') || req.includes('Discovery')) return 'local_service';
     if (req.includes('Location')) return 'location';
     if (req.includes('Research')) return 'research';
@@ -1565,15 +1585,28 @@ const workflow = new StateGraph(TaskStateAnnotation)
     return 'verification';
   })
 
-  // LocalService -> Verification
-  .addEdge('local_service', 'verification')
+  // LocalService -> Communication (draft-only when cross-feature) or Verification
+  .addConditionalEdges('local_service', (state) => {
+    const req = state.requiredAgents || [];
+    if (
+      state.status !== 'LOCATION_REQUIRED' &&
+      state.status !== 'SEARCH_FAILED' &&
+      req.includes('Communication') &&
+      (!state.communicationDrafts || state.communicationDrafts.length === 0)
+    ) {
+      return 'communication';
+    }
+    return 'verification';
+  })
 
-  // Vision -> DataAnalysis or Research or Verification or END
+  // Vision -> DataAnalysis or Planning or Research or Verification or END
   .addConditionalEdges('vision', (state) => {
     const req = state.requiredAgents || [];
-    if (req.includes('DataAnalysis')) return 'data_analysis';
-    if (req.includes('Research')) return 'research';
-    if (state.category === 'IMAGE_ANALYSIS' && !req.includes('Verification')) return END;
+    if (state.status === 'FAILED') return 'verification';
+    if (req.includes('DataAnalysis') && !state.discoveredData?.dataAnalysis) return 'data_analysis';
+    if (req.includes('Planning') && !state.planningData) return 'planning';
+    if (req.includes('Research') && !state.researchSummary) return 'research';
+    if (state.category === 'IMAGE_ANALYSIS' && !req.includes('Verification') && !req.includes('Planning')) return END;
     return 'verification';
   })
 
@@ -1653,7 +1686,8 @@ const workflow = new StateGraph(TaskStateAnnotation)
       state.missionType === MISSION_TYPES.EMAIL_DRAFT_ONLY ||
       state.category === 'MISSION_PLANNING' ||
       state.requiredAgents.includes('Planning') ||
-      Boolean(state.planningData || state.budgetData);
+      Boolean(state.planningData || state.budgetData) ||
+      (Boolean(state.discoveredData?.localService) && !state.requiresHumanApproval);
     if (isNonDispatchCommunication) return 'verification';
     return 'execution';
   })

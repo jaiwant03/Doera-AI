@@ -1,7 +1,16 @@
+import { jest } from '@jest/globals';
 import universalIntentService, { CATEGORIES } from '../src/services/universalIntentService.js';
 import conversationContextEngine from '../src/services/conversationContextEngine.js';
 import { resolveLocationWorkflowRoute } from '../src/services/chatLocationRouter.js';
 import { analyzeNaturalLanguageRequest } from '../src/services/nlp/universalNlu.js';
+import agentGraph from '../src/workflows/agentGraph.js';
+import documentAgent from '../src/agents/documentAgent.js';
+import dataAnalysisAgent from '../src/agents/dataAnalysisAgent.js';
+import visionAgent from '../src/agents/visionAgent.js';
+import planningAgent from '../src/agents/planningAgent.js';
+import localServiceAgent from '../src/agents/localServiceAgent.js';
+import communicationAgent from '../src/agents/communicationAgent.js';
+import verificationAgent from '../src/agents/verificationAgent.js';
 
 describe('Universal NLU Upgrade Across All Six DOERA AI Features', () => {
   test('Equivalent natural-language phrasings resolve to the same Data Analytics intent', async () => {
@@ -148,5 +157,129 @@ describe('Universal NLU Upgrade Across All Six DOERA AI Features', () => {
     const ambiguous = await universalIntentService.understandRequest('Can you check whether this is correct?', [], '', '');
     expect(ambiguous.clarificationNeeded).toBeTruthy();
     expect(ambiguous.primaryCategory).toBe(CATEGORIES.GENERAL_QUESTION);
+  });
+
+  test('LangGraph executes cross-feature plans in order with data handoff and preserves single-feature fast paths', async () => {
+    const executionOrder = [];
+    const spies = [
+      jest.spyOn(documentAgent, 'analyzeDocument').mockImplementation(async () => {
+        executionOrder.push('Document');
+        return {
+          documents: [{ filename: 'expenses.pdf', extractionStatus: 'COMPLETED', extractedText: 'Cloud expense: 1200', extractedData: { rows: [{ category: 'Cloud', amount: 1200 }] } }],
+          crossDocAnalysis: null,
+        };
+      }),
+      jest.spyOn(dataAnalysisAgent, 'analyzeData').mockImplementation(async (_state, payload) => {
+        executionOrder.push('DataAnalysis');
+        expect(payload?.rows?.[0]?.category).toBe('Cloud');
+        return { analysis: { summary: 'Cloud spending is 1200', keyMetrics: [{ label: 'Total', value: 1200 }] }, chartConfig: null };
+      }),
+      jest.spyOn(visionAgent, 'analyzeImage').mockImplementation(async () => {
+        executionOrder.push('Vision');
+        return {
+          imageCount: 1,
+          images: [{ filename: 'diagram.png', summary: 'API Gateway -> Auth -> DB' }],
+          formattedAnswer: 'Diagram shows API Gateway, Auth Service, and PostgreSQL DB.',
+          intentType: 'DIAGRAM_EXPLANATION',
+        };
+      }),
+      jest.spyOn(planningAgent, 'planMission').mockImplementation(async (_input, opts) => {
+        executionOrder.push('Planning');
+        expect(opts?.vision?.formattedAnswer).toContain('API Gateway');
+        return { plan: { title: 'Implementation Plan', schedule: [{ phase: 'Phase 1', task: 'Deploy API Gateway' }], scheduleValidation: { isValid: true } } };
+      }),
+      jest.spyOn(localServiceAgent, 'execute').mockImplementation(async () => {
+        executionOrder.push('LocalService');
+        return {
+          status: 'completed',
+          providers: [{ businessName: 'Coimbatore Laptop Care', address: 'RS Puram', distanceKm: '1.4 km' }],
+          output: { providers: [{ businessName: 'Coimbatore Laptop Care', address: 'RS Puram', distanceKm: '1.4 km' }] },
+        };
+      }),
+      jest.spyOn(communicationAgent, 'prepareMissionCommunications').mockImplementation(async (_input, opts) => {
+        executionOrder.push('Communication');
+        expect(opts?.localService?.providers?.[0]?.businessName).toBe('Coimbatore Laptop Care');
+        return { drafts: [{ subject: 'Verified Laptop Repair Providers', body: '1. Coimbatore Laptop Care (RS Puram)', deliveryStatus: 'DRAFT_ONLY' }] };
+      }),
+      jest.spyOn(verificationAgent, 'verifyOutcome').mockImplementation(async (state) => {
+        executionOrder.push('Verification');
+        return {
+          passed: state.status !== 'SEARCH_FAILED',
+          status: state.status === 'SEARCH_FAILED' ? 'FAILED' : 'COMPLETED',
+          confidenceScore: 95,
+          summary: 'Verified cross-feature execution.',
+          findings: [],
+        };
+      }),
+    ];
+
+    try {
+      // Test A: Document -> DataAnalysis -> Verification
+      executionOrder.length = 0;
+      const intentA = await universalIntentService.understandRequest(
+        'Read this PDF, extract its financial data and analyse the expenses.',
+        [{ name: 'expenses.pdf', type: 'application/pdf' }]
+      );
+      const resA = await agentGraph.invoke({
+        taskId: 'TEST-CF-A',
+        userRequest: intentA.primaryObjective,
+        category: intentA.primaryCategory,
+        requiredAgents: intentA.requiredAgents,
+        intentAnalysis: intentA,
+        attachments: [{ name: 'expenses.pdf', type: 'application/pdf' }],
+      });
+      expect(executionOrder).toEqual(['Document', 'DataAnalysis', 'Verification']);
+      expect(resA.discoveredData?.dataAnalysis?.summary).toContain('Cloud');
+
+      // Test B: Vision -> Planning -> Verification
+      executionOrder.length = 0;
+      const intentB = await universalIntentService.understandRequest(
+        'Examine this architecture diagram and create an implementation plan based on it.',
+        [{ name: 'diagram.png', type: 'image/png' }]
+      );
+      const resB = await agentGraph.invoke({
+        taskId: 'TEST-CF-B',
+        userRequest: intentB.primaryObjective,
+        category: intentB.primaryCategory,
+        requiredAgents: intentB.requiredAgents,
+        intentAnalysis: intentB,
+        attachments: [{ name: 'diagram.png', type: 'image/png' }],
+      });
+      expect(executionOrder).toEqual(['Vision', 'Planning', 'Verification']);
+      expect(resB.planningData?.title).toBe('Implementation Plan');
+
+      // Test C: LocalService -> Communication (Draft Only) -> Verification
+      executionOrder.length = 0;
+      const intentC = await universalIntentService.understandRequest(
+        'Find laptop repair centres in Coimbatore and draft an email summarizing the verified providers.'
+      );
+      const resC = await agentGraph.invoke({
+        taskId: 'TEST-CF-C',
+        userRequest: intentC.primaryObjective,
+        category: intentC.primaryCategory,
+        requiredAgents: intentC.requiredAgents,
+        intentAnalysis: intentC,
+      });
+      expect(executionOrder).toEqual(['LocalService', 'Communication', 'Verification']);
+      expect(resC.communicationDrafts?.[0]?.deliveryStatus).toBe('DRAFT_ONLY');
+
+      // Test D: Single-feature fast paths remain intact (Document short-circuit skips DataAnalysis)
+      executionOrder.length = 0;
+      const intentDoc = await universalIntentService.understandRequest(
+        'Summarize this PDF.',
+        [{ name: 'report.pdf', type: 'application/pdf' }]
+      );
+      await agentGraph.invoke({
+        taskId: 'TEST-SF-DOC',
+        userRequest: intentDoc.primaryObjective,
+        category: intentDoc.primaryCategory,
+        requiredAgents: intentDoc.requiredAgents,
+        intentAnalysis: intentDoc,
+        attachments: [{ name: 'report.pdf', type: 'application/pdf' }],
+      });
+      expect(executionOrder).toEqual(['Document', 'Verification']);
+    } finally {
+      spies.forEach((s) => s.mockRestore());
+    }
   });
 });
