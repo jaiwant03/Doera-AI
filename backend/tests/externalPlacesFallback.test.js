@@ -367,7 +367,7 @@ describe('Phase 15 — Universal External Places Fallback, Rate-Limit, Caching &
     });
     await handler({ message: 'Find five cinemas in Coimbatore', userId: 'u-1', conversation });
     expect(conversation.globalPoiContext?.lastResults).toHaveLength(1);
-    const followUp = await handler({ message: 'only show 1', userId: 'u-1', conversation });
+    const followUp = await handler({ message: 'show only 1', userId: 'u-1', conversation });
     expect(followUp.result.results).toHaveLength(1);
     expect(DOERA_TO_GEOAPIFY_CATEGORIES.jewellery).toEqual(['commercial.jewelry']);
   });
