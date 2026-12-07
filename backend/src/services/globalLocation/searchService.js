@@ -388,6 +388,80 @@ function escapeRegex(value) {
   return String(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
+function levenshteinSimilarity(a, b) {
+  const s1 = String(a || '');
+  const s2 = String(b || '');
+  if (!s1 && !s2) return 1;
+  if (!s1 || !s2) return 0;
+  if (s1 === s2) return 1;
+  const m = s1.length;
+  const n = s2.length;
+  const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+  for (let i = 0; i <= m; i += 1) dp[i][0] = i;
+  for (let j = 0; j <= n; j += 1) dp[0][j] = j;
+  for (let i = 1; i <= m; i += 1) {
+    for (let j = 1; j <= n; j += 1) {
+      const cost = s1[i - 1] === s2[j - 1] ? 0 : 1;
+      dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+    }
+  }
+  return 1 - dp[m][n] / Math.max(m, n);
+}
+
+async function searchDistanceBetween(parsed, { RegionModel }) {
+  if (
+    RegionModel === GeographicRegion &&
+    mongoose.connection &&
+    mongoose.connection.readyState !== 1
+  ) {
+    return {
+      status: 'DB_UNAVAILABLE',
+      message: "DOERA's geographic database is temporarily unavailable. Please try again shortly.",
+      parsed,
+      results: [],
+    };
+  }
+  const [fromName, toName] = parsed.distanceBetween;
+  const [fromRes, toRes] = await Promise.all([
+    findRegion(fromName, RegionModel),
+    findRegion(toName, RegionModel),
+  ]);
+  if (fromRes.status !== 'RESOLVED') {
+    return {
+      status: fromRes.status,
+      locationQuery: fromName,
+      suggestions: fromRes.matches.map(({ name, regionType, countryCode }) => ({ name, regionType, countryCode })),
+      parsed,
+      results: [],
+    };
+  }
+  if (toRes.status !== 'RESOLVED') {
+    return {
+      status: toRes.status,
+      locationQuery: toName,
+      suggestions: toRes.matches.map(({ name, regionType, countryCode }) => ({ name, regionType, countryCode })),
+      parsed,
+      results: [],
+    };
+  }
+  const fromCoords = fromRes.region.representativePoint?.coordinates;
+  const toCoords = toRes.region.representativePoint?.coordinates;
+  if (!Array.isArray(fromCoords) || fromCoords.length !== 2 || !Array.isArray(toCoords) || toCoords.length !== 2) {
+    return { status: 'RADIUS_CENTER_UNAVAILABLE', parsed, results: [] };
+  }
+  const distanceMeters = haversineDistanceMeters(fromCoords, toCoords);
+  return {
+    status: 'OK',
+    queryType: 'DISTANCE_BETWEEN',
+    parsed,
+    fromRegion: { regionId: fromRes.region.regionId, name: fromRes.region.name, regionType: fromRes.region.regionType, coordinates: fromCoords },
+    toRegion: { regionId: toRes.region.regionId, name: toRes.region.name, regionType: toRes.region.regionType, coordinates: toCoords },
+    distanceMeters,
+    distanceKm: Number((distanceMeters / 1000).toFixed(2)),
+    results: [],
+  };
+}
+
 async function searchNamedPlace(parsed, {
   coordinates,
   page = 1,
@@ -483,11 +557,39 @@ async function searchNamedPlace(parsed, {
   ];
   const aggregation = PlaceModel.aggregate(pipeline);
   aggregation.allowDiskUse?.(true);
-  const rawPlaces = await aggregation;
+  let rawPlaces = await aggregation;
+  let usedFuzzy = false;
 
-  const originCoords = isValidCoordinates(coordinates)
+  if (!rawPlaces?.length) {
+    const tokens = normalizedEntity.split(/\s+/).filter((t) => t.length >= 3);
+    if (tokens.length) {
+      const tokenRegexes = tokens.map((t) => new RegExp(escapeRegex(t.slice(0, Math.max(2, t.length - 1))), 'i'));
+      const fuzzyMatch = {
+        $or: tokenRegexes.map((rx) => ({ normalizedName: rx })),
+        ...(region ? { location: { $geoWithin: { $geometry: region.geometry } } } : {}),
+      };
+      const fuzzyPipeline = [
+        { $match: fuzzyMatch },
+        ...(region ? datasetMembershipStages(coverage, MembershipModel) : successfulDatasetMembershipStages(CoverageModel, MembershipModel)),
+        ...deduplicationStages(false),
+        { $limit: 50 },
+      ];
+      const fuzzyAgg = PlaceModel.aggregate(fuzzyPipeline);
+      fuzzyAgg.allowDiskUse?.(true);
+      const candidates = await fuzzyAgg;
+      rawPlaces = (candidates || []).filter((c) => {
+        const sim = levenshteinSimilarity(normalizeLocationName(c.name), normalizedEntity);
+        return sim >= 0.72;
+      });
+      if (rawPlaces.length) usedFuzzy = true;
+    }
+  }
+
+  const hasValidUserCoords = isValidCoordinates(coordinates);
+  const originCoords = hasValidUserCoords
     ? [coordinates.longitude, coordinates.latitude]
     : region?.representativePoint?.coordinates || null;
+  const userLocationMissing = Boolean((parsed.location.mode === 'NEAR_ME' || parsed.wantsDistance) && !hasValidUserCoords);
 
   const limit = Math.min(Math.max(1, Number(parsed.count || pageSize || 1)), MAX_PAGE_SIZE);
   const ranked = (rawPlaces || [])
@@ -496,13 +598,15 @@ async function searchNamedPlace(parsed, {
       const distanceMeters = originCoords ? haversineDistanceMeters(originCoords, place.location.coordinates) : null;
       const mapped = mapPlace(place, distanceMeters);
       const norm = normalizeLocationName(mapped.name);
+      const sim = levenshteinSimilarity(norm, normalizedEntity);
       let score = 0;
       if (norm === normalizedEntity) score += 100;
-      else if (norm.startsWith(normalizedEntity)) score += 50;
-      else score += 20;
+      else if (norm.startsWith(normalizedEntity)) score += 60;
+      else if (norm.includes(normalizedEntity)) score += 40;
+      else score += Math.round(sim * 35);
       if (parsed.category && place.categoryKey === parsed.category.key) score += 10;
       if (Number.isFinite(distanceMeters)) score += 5 / (1 + distanceMeters / 1000);
-      return { mapped, score };
+      return { mapped: { ...mapped, matchQuality: usedFuzzy ? 'FUZZY_MATCH' : 'EXACT_OR_PARTIAL' }, score };
     })
     .sort((a, b) => {
       if (b.score !== a.score) return b.score - a.score;
@@ -522,6 +626,8 @@ async function searchNamedPlace(parsed, {
     queryType: parsed.queryType,
     namedEntity: parsed.namedEntity,
     wantsDirections: parsed.wantsDirections,
+    wantsDistance: parsed.wantsDistance,
+    userLocationMissing,
     parsed,
     requestedCount: limit,
     resultClassification: results.length === 0 ? 'NAMED_PLACE_NOT_FOUND' : null,
@@ -560,6 +666,9 @@ async function searchGlobalPlacesUncached(query, {
   MembershipModel = GlobalPlaceDatasetMembership,
 } = {}) {
   const parsed = parseGlobalLocationRequest(query);
+  if (parsed.queryType === 'DISTANCE_BETWEEN' && Array.isArray(parsed.distanceBetween)) {
+    return searchDistanceBetween(parsed, { RegionModel });
+  }
   if (parsed.namedEntity && (parsed.queryType === 'NAMED_PLACE' || parsed.queryType === 'DIRECTIONS')) {
     return searchNamedPlace(parsed, {
       coordinates,
