@@ -4,6 +4,7 @@ import { logger } from '../../utils/logger.js';
 import { parseGlobalLocationRequest } from './requestParser.js';
 import { searchGlobalPlaces } from './searchService.js';
 import { searchLiveGlobalPlaces } from './liveSearchService.js';
+import { resolveWithExternalFallback } from '../externalPlaces/externalFallbackOrchestrator.js';
 
 const NON_GLOBAL_SERVICE_CATEGORIES = new Set(['laptop_repair', 'mobile_repair']);
 const ACTION_OR_SERVICE_REQUEST =
@@ -352,6 +353,7 @@ export function formatGlobalPoiResponse(result) {
       ? 'Note: Ranked as best available database match (source tag match, completeness, and proximity; no external ratings or reviews are available).'
       : null,
     result.coverage?.message || null,
+    result.externalFallbackMessage || null,
     result.cacheStatus === 'CACHED'
       ? 'Showing cached results from DOERA geographic database.'
       : null,
@@ -479,6 +481,7 @@ export function buildGlobalPoiLocationData(result) {
 export function createGlobalPoiChatHandler({
   search = searchGlobalPlaces,
   liveFallbackSearch = search === searchGlobalPlaces ? searchLiveGlobalPlaces : null,
+  externalFallback = resolveWithExternalFallback,
   MessageModel = Message,
   contextEngine = conversationContextEngine,
 } = {}) {
@@ -587,11 +590,41 @@ export function createGlobalPoiChatHandler({
       }
     }
     let providerUsed = 'doera_mongodb';
+    const isCachedFollowUpContext = Boolean(
+      intent.followUpAction &&
+      ['LIMIT_COUNT', 'NEAREST_FROM_CONTEXT', 'DIRECTIONS_FROM_CONTEXT', 'DETAILS_FROM_CONTEXT', 'VERIFIED_FROM_CONTEXT'].includes(intent.followUpAction)
+    );
+    const desiredCount = intent.pageSize || parsed.count || (parsed.wantsAll ? 20 : 5);
+    let externalSkippedReason = null;
+
+    if (!isCachedFollowUpContext && typeof externalFallback === 'function') {
+      const userCoords = isValidLocationDataCoordinates(userLocation)
+        ? {
+            longitude: Number(userLocation.longitude ?? userLocation.lng),
+            latitude: Number(userLocation.latitude ?? userLocation.lat),
+          }
+        : null;
+      const extOutcome = await externalFallback({
+        mongoResult: result,
+        parsed,
+        userCoordinates: userCoords,
+        selectedLocation,
+        requestedCount: desiredCount,
+        userId: String(userId || 'anonymous'),
+      });
+      if (extOutcome?.result) {
+        result = extOutcome.result;
+        providerUsed = extOutcome.providerUsed || providerUsed;
+        externalSkippedReason = extOutcome.externalSkippedReason || null;
+      }
+    }
+
     if (
       typeof liveFallbackSearch === 'function' &&
       parsed.category &&
       !parsed.category.rankingRequired &&
-      !parsed.namedEntity
+      !parsed.namedEntity &&
+      (externalSkippedReason === 'EXTERNAL_PROVIDER_NOT_CONFIGURED' || !result?.results?.length)
     ) {
       const noDbResults = result?.status === 'OK' && (!Array.isArray(result.results) || result.results.length === 0);
       const unimportedCategory = noDbResults && (
