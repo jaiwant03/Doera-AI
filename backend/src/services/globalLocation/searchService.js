@@ -1238,7 +1238,7 @@ async function searchGlobalPlacesUncached(query, {
     } else if (
       parsed.category &&
       resolvedAvailableCategories.length > 0 &&
-      !resolvedAvailableCategories.includes(parsed.category.key)
+      !resolvedAvailableCategories.includes(parsed.category.mongoCategoryKey || parsed.category.key)
     ) {
       resultClassification = 'CATEGORY_NOT_IMPORTED';
     } else if (hasUnnamedOrFilteredCandidates) {

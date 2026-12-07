@@ -35,11 +35,29 @@ function isValidCoordPair(coords) {
   );
 }
 
+const DISALLOWED_EXTERNAL_PREFIXES = {
+  hotels: ['accommodation.hostel', 'accommodation.guest_house', 'healthcare', 'building.residential'],
+  resorts: ['healthcare', 'accommodation.hostel', 'building.residential'],
+  hospitals: ['healthcare.pharmacy', 'commercial.chemist'],
+  restaurants: ['commercial.supermarket', 'commercial.convenience', 'commercial.marketplace'],
+  shopping_malls: ['commercial.supermarket', 'commercial.convenience'],
+};
+
 function isValidExternalCategoryMatch(place, categoryKey) {
   if (!categoryKey) return true;
+  const placeCats = place?.sourceTags?.geoapify_categories;
+  const disallowed = DISALLOWED_EXTERNAL_PREFIXES[categoryKey];
+  if (Array.isArray(placeCats) && disallowed?.length) {
+    const hasExpected = (DOERA_TO_GEOAPIFY_CATEGORIES[categoryKey] || []).some((prefix) =>
+      placeCats.some((c) => c === prefix || c.startsWith(`${prefix}.`))
+    );
+    const hasDisallowed = disallowed.some((prefix) =>
+      placeCats.some((c) => c === prefix || c.startsWith(`${prefix}.`))
+    );
+    if (hasDisallowed && !hasExpected) return false;
+  }
   const expectedPrefixes = DOERA_TO_GEOAPIFY_CATEGORIES[categoryKey];
   if (!expectedPrefixes?.length) return true;
-  const placeCats = place?.sourceTags?.geoapify_categories;
   if (!Array.isArray(placeCats) || placeCats.length === 0) return true;
   return placeCats.some((c) =>
     expectedPrefixes.some((prefix) => c === prefix || c.startsWith(`${prefix}.`) || prefix.startsWith(`${c}.`))
@@ -257,7 +275,7 @@ export async function resolveWithExternalFallback({
         ? haversineMeters([centerCoords.longitude, centerCoords.latitude], [item.lng, item.lat])
         : item.distanceMeters;
 
-      if (centerCoords && parsed?.radius?.metres && Number.isFinite(distanceMeters) && distanceMeters > parsed.radius.metres * 1.15) {
+      if (centerCoords && parsed?.radius?.metres && Number.isFinite(distanceMeters) && distanceMeters > parsed.radius.metres) {
         continue;
       }
 

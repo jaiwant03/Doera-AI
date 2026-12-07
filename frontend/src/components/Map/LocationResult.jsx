@@ -116,6 +116,7 @@ const LocationResult = ({
 
           {routeInfo?.status === 'success' && routeInfo.distanceLabel ? (
             <span className="doera-place-dist">
+              {place.distanceKm ? `${place.distanceKm} straight-line · ` : ''}
               {routeInfo.distanceLabel} road
               {routeInfo.durationFormatted ? ` · ${routeInfo.durationFormatted}` : ''}
             </span>

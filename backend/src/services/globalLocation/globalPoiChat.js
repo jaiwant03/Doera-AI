@@ -338,7 +338,7 @@ export function formatGlobalPoiResponse(result) {
   const searchAreaLine = result.searchArea?.type === 'ADMINISTRATIVE_BOUNDARY'
     ? `${result.location.boundary?.type} administrative boundary${result.location.boundary?.osmType && result.location.boundary?.osmId ? ` (OSM ${result.location.boundary.osmType}/${result.location.boundary.osmId})` : ''}`
     : Number.isFinite(radiusMeters)
-      ? `within ${(radiusMeters / 1000).toFixed(1)} km`
+      ? `within ${(radiusMeters / 1000).toFixed(1)} km (straight-line radius)`
       : `within ${locationName}`;
 
   const lines = [
