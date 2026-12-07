@@ -12,7 +12,8 @@ import { categoryMatchesTags } from './categories.js';
 
 const EARTH_RADIUS_METRES = 6371008.8;
 const DEFAULT_NEARBY_RADIUS_METRES = 5000;
-const DEFAULT_PAGE_SIZE = 5;
+const DEFAULT_PAGE_SIZE = 20;
+const DEFAULT_NEARBY_PAGE_SIZE = 5;
 const ALL_RESULTS_LIMIT = 50;
 const MAX_PAGE_SIZE = 100;
 const PLACEHOLDER_NAME_PATTERN = /^\s*(?:|unnamed(?:\s+.*)?|unknown|n\/?a|null|none|nil|undefined|-)\s*$/i;
@@ -424,10 +425,11 @@ async function searchGlobalPlacesUncached(query, {
     throw new RangeError(`Page size must be an integer from 1 to ${MAX_PAGE_SIZE}.`);
   }
 
+  const defaultSize = parsed.location.mode === 'EXPLICIT' ? DEFAULT_PAGE_SIZE : DEFAULT_NEARBY_PAGE_SIZE;
   const requestedSize = parsed.wantsAll
     ? ALL_RESULTS_LIMIT
-    : (parsed.count || pageSize || DEFAULT_PAGE_SIZE);
-  const limit = Math.min(Math.max(1, Number(requestedSize) || DEFAULT_PAGE_SIZE), MAX_PAGE_SIZE);
+    : (parsed.count || pageSize || defaultSize);
+  const limit = Math.min(Math.max(1, Number(requestedSize) || defaultSize), MAX_PAGE_SIZE);
   const fetchLimit = parsed.intentMode === 'BEST' ? Math.min(MAX_PAGE_SIZE, Math.max(limit * 4, 20)) : limit;
   const skip = (page - 1) * limit;
   const filter = buildPlaceFilter(parsed.category, parsed.includeUnnamed);

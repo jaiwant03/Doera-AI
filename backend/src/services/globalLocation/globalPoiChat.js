@@ -314,7 +314,7 @@ export function createGlobalPoiChatHandler({
             }
           : undefined,
         page: intent.page,
-        pageSize: intent.pageSize,
+        pageSize: intent.pageSize || (parsed.wantsAll ? undefined : 5),
       });
     } catch (error) {
       if (error instanceof TypeError && /coordinates/i.test(error.message)) {

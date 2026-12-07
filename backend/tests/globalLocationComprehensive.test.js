@@ -555,18 +555,22 @@ describe('Phase 12 — Global Location Intelligence 25-Scenario Verification Sui
 
     const poly = { type: 'Polygon', coordinates: [[[76.9, 10.9], [77.1, 10.9], [77.1, 11.1], [76.9, 11.1], [76.9, 10.9]]] };
     const RegionModel = {
-      find: () => ({
+      find: (query) => ({
         limit: () => ({
-          lean: async () => [{
-            regionId: 'r-cbe',
-            name: 'Coimbatore',
-            normalizedName: 'coimbatore',
-            aliases: [],
-            regionType: 'district',
-            boundaryStatus: 'IMPORTED',
-            geometry: poly,
-            coverageExtractIds: ['ex1'],
-          }],
+          lean: async () => {
+            const names = query.$or.flatMap((c) => c.normalizedName?.$in || c.aliases?.$in || []);
+            if (!names.includes('coimbatore')) return [];
+            return [{
+              regionId: 'r-cbe',
+              name: 'Coimbatore',
+              normalizedName: 'coimbatore',
+              aliases: [],
+              regionType: 'district',
+              boundaryStatus: 'IMPORTED',
+              geometry: poly,
+              coverageExtractIds: ['ex1'],
+            }];
+          },
         }),
       }),
     };
