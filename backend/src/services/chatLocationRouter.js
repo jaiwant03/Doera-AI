@@ -23,7 +23,6 @@ const LOCAL_SERVICE_CATEGORY_KEYS = new Set([
   'electricians',
   'plumbers',
   'service_centres',
-  'petrol_pumps',
   'barber_shop',
   'beauty_salon',
   'pharmacies',
