@@ -227,11 +227,15 @@ test('fetchRoutesForDestinations handles 5 destinations, caching, partial failur
   assert.equal(networkCalls, beforeSecond);
 });
 
-test('LocationResult.jsx and RouteVisualization.js render genuine road distance and distinct multi-routes', () => {
+test('LocationResult.jsx and RouteVisualization.js render genuine road distance and consistent #FF2DAD routes', () => {
   const resultSrc = fs.readFileSync(path.resolve(process.cwd(), 'src/components/Map/LocationResult.jsx'), 'utf8');
   const routeVizSrc = fs.readFileSync(path.resolve(process.cwd(), 'src/components/Map/RouteVisualization.js'), 'utf8');
   assert.match(resultSrc, /routeInfo\?\.status === 'success'/);
   assert.match(resultSrc, /straight-line/);
   assert.match(routeVizSrc, /drawMultiRoutesOnMap/);
-  assert.match(routeVizSrc, /SECONDARY_ROUTE_COLORS/);
+  assert.match(routeVizSrc, /DOERA_ROUTE_COLOR = '#FF2DAD'/);
+  assert.match(routeVizSrc, /opacity: 1,/);
+  assert.match(routeVizSrc, /lineCap: 'round'/);
+  assert.match(routeVizSrc, /lineJoin: 'round'/);
+  assert.doesNotMatch(routeVizSrc, /SECONDARY_ROUTE_COLORS/);
 });

@@ -485,14 +485,16 @@ const LocationMap = ({ locationData, userLocation, defaultTileMode = 'standard' 
     const hasSearchOrigin = origin && isValidCoordinate(origin.lat, origin.lng);
 
     // 1. Draw Route Polylines (multi-destination OSRM routes, single interactive route, or backend route)
+    const isDark = tileMode === 'dark';
     if (hasBackendRoute) {
-      const drawn = drawRouteOnMap(map, backendRouteCoordinates);
+      const drawn = drawRouteOnMap(map, backendRouteCoordinates, { isDark });
       routeRef.current = drawn;
       backendRouteCoordinates.forEach((coord) => bounds.push(coord));
     } else if (resolvedMultiRoutes.length > 0) {
       const drawn = drawMultiRoutesOnMap(map, resolvedMultiRoutes, {
         selectedId: selectedPlaceId,
         showAllRoutes,
+        isDark,
         onSelectRoute: (destId) => {
           const target = places.find((p) => p.id === destId);
           if (target) {
@@ -519,7 +521,7 @@ const LocationMap = ({ locationData, userLocation, defaultTileMode = 'standard' 
         : resolvedMultiRoutes.filter((r) => r.destinationId === selectedPlaceId);
       routesToBound.forEach((r) => r.coordinates.forEach((coord) => bounds.push(coord)));
     } else if (hasInteractiveRoute) {
-      const drawn = drawRouteOnMap(map, activeRouteCoordinates);
+      const drawn = drawRouteOnMap(map, activeRouteCoordinates, { isDark });
       routeRef.current = drawn;
       activeRouteCoordinates.forEach((coord) => bounds.push(coord));
     }
@@ -539,7 +541,10 @@ const LocationMap = ({ locationData, userLocation, defaultTileMode = 'standard' 
         icon = createPlaceMarkerIcon(markerIndex, selectedPlaceId === place.id);
       }
 
-      const marker = L.marker([place.lat, place.lng], { icon }).addTo(map);
+      const marker = L.marker([place.lat, place.lng], {
+        icon,
+        zIndexOffset: selectedPlaceId === place.id ? 400 : 300,
+      }).addTo(map);
       const popupHtml = buildPopupContent(place, hasDeviceOrigin ? { lat: deviceLocation.lat, lng: deviceLocation.lng } : null);
       marker.bindPopup(popupHtml, { maxWidth: 280, closeButton: false });
 
@@ -641,6 +646,7 @@ const LocationMap = ({ locationData, userLocation, defaultTileMode = 'standard' 
     hasBackendRoute,
     calculateRoute,
     travelMode,
+    tileMode,
   ]);
 
   // Recenter on all results/route
