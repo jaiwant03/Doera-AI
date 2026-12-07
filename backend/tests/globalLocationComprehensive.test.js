@@ -930,7 +930,10 @@ describe('Phase 12 — Global Location Intelligence 25-Scenario Verification Sui
             return [{
               extractId: 'custom-india-tamil-nadu',
               name: 'Tamil Nadu',
+              scope: 'STATE',
+              subdivisionCodes: ['IN-TN'],
               importStatus: 'IMPORTED',
+              lastSuccessfulImportId: 'imp-tn-1',
               availableCategories: ['shopping_malls', 'parks', 'hospitals', 'restaurants'],
             }];
           }
