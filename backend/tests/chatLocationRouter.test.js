@@ -1,6 +1,8 @@
 import { jest } from '@jest/globals';
 import fs from 'node:fs';
 import path from 'node:path';
+import mongoose from 'mongoose';
+import Task from '../src/models/Task.js';
 import { resolveLocationWorkflowRoute } from '../src/services/chatLocationRouter.js';
 import { createGlobalPoiChatHandler } from '../src/services/globalLocation/globalPoiChat.js';
 import localServiceResearcher from '../src/services/localServiceResearcher.js';
@@ -85,6 +87,35 @@ describe('Universal Chat Intent Routing — Local Service Research vs Global POI
     expect(controllerSrc).toContain('resolveLocationWorkflowRoute');
     expect(controllerSrc.match(/locationRoute\.route === 'GLOBAL_POI'/g)).toHaveLength(2);
     expect(controllerSrc.match(/locationRoute\.route === 'LOCAL_SERVICE'/g)).toHaveLength(2);
+    expect(controllerSrc.match(/intent\.primaryCategory = 'LOCATION_DISCOVERY'/g)).toHaveLength(2);
+    expect(controllerSrc).not.toContain("intent.primaryCategory = 'LOCAL_RESEARCH'");
+
+    // Task schema validation: LOCATION_DISCOVERY is valid; LOCAL_RESEARCH fails
+    const validTask = new Task({
+      taskId: 'TASK-VAL-OK',
+      userId: new mongoose.Types.ObjectId(),
+      conversationId: new mongoose.Types.ObjectId(),
+      userRequest: 'Find dental clinics in Salem',
+      category: 'LOCATION_DISCOVERY',
+    });
+    expect(validTask.validateSync()).toBeUndefined();
+
+    const invalidTask = new Task({
+      taskId: 'TASK-VAL-BAD',
+      userId: new mongoose.Types.ObjectId(),
+      conversationId: new mongoose.Types.ObjectId(),
+      userRequest: 'Find dental clinics in Salem',
+      category: 'LOCAL_RESEARCH',
+    });
+    expect(invalidTask.validateSync()?.errors?.category).toBeDefined();
+
+    // Verify all Phase 3 queries route cleanly
+    for (const [q, expected] of [
+      ['Find AC repair services in Bengaluru', 'LOCAL_SERVICE'],
+      ['Find laptop repair centres near Prozone Mall', 'LOCAL_SERVICE'],
+    ]) {
+      expect(resolveLocationWorkflowRoute({ message: q }).route).toBe(expected);
+    }
 
     // Verify Global POI handler output for "Find VOC Park"
     const poiSearch = jest.fn(async () => ({

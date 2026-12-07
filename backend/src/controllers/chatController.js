@@ -509,7 +509,7 @@ export const streamMessage = async (req, res) => {
     applyFollowUpIntentOverrides(intent, contextPayload, effectiveMessage);
     if (locationRoute.route === 'LOCAL_SERVICE') {
       intent.isActionTask = true;
-      intent.primaryCategory = 'LOCAL_RESEARCH';
+      intent.primaryCategory = 'LOCATION_DISCOVERY';
       intent.requiredAgents = Array.from(new Set(['LocalService', 'Verification', ...(intent.requiredAgents || [])]));
     }
 
@@ -1269,7 +1269,7 @@ export const sendMessage = async (req, res, next) => {
     applyFollowUpIntentOverrides(intent, contextPayload, effectiveMessage);
     if (locationRoute.route === 'LOCAL_SERVICE') {
       intent.isActionTask = true;
-      intent.primaryCategory = 'LOCAL_RESEARCH';
+      intent.primaryCategory = 'LOCATION_DISCOVERY';
       intent.requiredAgents = Array.from(new Set(['LocalService', 'Verification', ...(intent.requiredAgents || [])]));
     }
 
