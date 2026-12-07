@@ -26,9 +26,9 @@ function buildPlaceFilter(category, includeUnnamed = false) {
   const filter = { categoryKey: category.key };
   const nonWildcardTags = (category.tags || []).filter(([, value]) => value !== '*');
   if (nonWildcardTags.length > 0 && nonWildcardTags.length === (category.tags || []).length) {
+    const tagKeys = [...new Set(nonWildcardTags.map(([key]) => key))];
     filter.$or = [
-      { sourceTags: { $exists: false } },
-      { sourceTags: {} },
+      Object.fromEntries(tagKeys.map((key) => [`sourceTags.${key}`, { $exists: false }])),
       ...nonWildcardTags.map(([key, value]) => ({ [`sourceTags.${key}`]: value })),
     ];
   }
@@ -618,7 +618,8 @@ async function searchGlobalPlacesUncached(query, {
 
   const filteredPlaces = (places || []).filter((place) => {
     const tags = place?.sourceTags && typeof place.sourceTags === 'object' ? place.sourceTags : {};
-    if (Object.keys(tags).length > 0 && !categoryMatchesTags(parsed.category, tags)) {
+    const hasCategoryTagKey = (parsed.category.tags || []).some(([key]) => typeof tags[key] === 'string');
+    if (hasCategoryTagKey && !categoryMatchesTags(parsed.category, tags)) {
       return false;
     }
     if (!parsed.includeUnnamed && isMissingOrPlaceholderName(place?.name)) {
