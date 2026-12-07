@@ -9,6 +9,8 @@ import {
   formatDuration,
   buildExternalDirectionsUrls,
   fetchRoadRoute,
+  fetchRoutesForDestinations,
+  clearRouteCache,
 } from '../src/services/routeNavigationService.js';
 
 test('validates coordinates and formats road distance / duration cleanly', () => {
@@ -147,9 +149,89 @@ test('LocationMap.jsx integrates geolocation, single active route, travel modes,
   const mapSrc = fs.readFileSync(path.resolve(process.cwd(), 'src/components/Map/LocationMap.jsx'), 'utf8');
   assert.match(mapSrc, /navigator\?\.geolocation/);
   assert.match(mapSrc, /fetchRoadRoute/);
+  assert.match(mapSrc, /fetchRoutesForDestinations/);
+  assert.match(mapSrc, /drawMultiRoutesOnMap/);
+  assert.match(mapSrc, /Your current location/);
   assert.match(mapSrc, /buildExternalDirectionsUrls/);
   assert.match(mapSrc, /handleRecenterMyLocation/);
   assert.match(mapSrc, /handleClearRoute/);
   assert.match(mapSrc, /handleSelectMode/);
   assert.match(mapSrc, /routeAbortRef\.current\?\.abort\(\)/);
+});
+
+test('fetchRoutesForDestinations handles 5 destinations, caching, partial failures, and missing coords', async () => {
+  clearRouteCache();
+  let networkCalls = 0;
+  const origin = { lat: 11.0168, lng: 76.9558 };
+  const destinations = [
+    { id: 'p1', name: 'Place 1', lat: 11.02, lng: 76.96 },
+    { id: 'p2', name: 'Place 2', lat: 11.03, lng: 76.97 },
+    { id: 'p3', name: 'Place 3 (Unreachable)', lat: 11.04, lng: 76.98 },
+    { id: 'p4', name: 'Place 4', lat: 11.05, lng: 76.99 },
+    { id: 'p5', name: 'Place 5', lat: 11.06, lng: 77.00 },
+    { id: 'p6-bad', name: 'Missing Coords', lat: null, lng: 77.01 },
+  ];
+
+  const fakeFetch = async (url) => {
+    networkCalls += 1;
+    if (url.includes('76.98,11.04')) {
+      return { ok: true, status: 200, json: async () => ({ code: 'NoRoute', routes: [] }) };
+    }
+    return {
+      ok: true,
+      status: 200,
+      json: async () => ({
+        code: 'Ok',
+        routes: [
+          {
+            distance: 3200,
+            duration: 480,
+            geometry: {
+              type: 'LineString',
+              coordinates: [
+                [origin.lng, origin.lat],
+                [76.96, 11.02],
+              ],
+            },
+          },
+        ],
+      }),
+    };
+  };
+
+  const resolvedOrder = [];
+  const resMap = await fetchRoutesForDestinations({
+    origin,
+    destinations,
+    fetchImpl: fakeFetch,
+    onRouteResolved: (id, entry) => resolvedOrder.push([id, entry.status]),
+  });
+
+  assert.equal(resMap.size, 5);
+  assert.equal(resMap.has('p6-bad'), false);
+  assert.equal(networkCalls, 5);
+  assert.equal(resMap.get('p1')?.status, 'success');
+  assert.equal(resMap.get('p1')?.distanceLabel, '3.2 km');
+  assert.equal(resMap.get('p1')?.durationFormatted, '8 min');
+  assert.equal(resMap.get('p3')?.status, 'error');
+  assert.equal(resMap.get('p3')?.errorCode, 'NO_ROUTE');
+  assert.equal(resMap.get('p5')?.status, 'success');
+  assert.equal(resolvedOrder.length, 5);
+
+  const beforeSecond = networkCalls;
+  await fetchRoutesForDestinations({
+    origin,
+    destinations: [destinations[0], destinations[1]],
+    fetchImpl: fakeFetch,
+  });
+  assert.equal(networkCalls, beforeSecond);
+});
+
+test('LocationResult.jsx and RouteVisualization.js render genuine road distance and distinct multi-routes', () => {
+  const resultSrc = fs.readFileSync(path.resolve(process.cwd(), 'src/components/Map/LocationResult.jsx'), 'utf8');
+  const routeVizSrc = fs.readFileSync(path.resolve(process.cwd(), 'src/components/Map/RouteVisualization.js'), 'utf8');
+  assert.match(resultSrc, /routeInfo\?\.status === 'success'/);
+  assert.match(resultSrc, /straight-line/);
+  assert.match(routeVizSrc, /drawMultiRoutesOnMap/);
+  assert.match(routeVizSrc, /SECONDARY_ROUTE_COLORS/);
 });
