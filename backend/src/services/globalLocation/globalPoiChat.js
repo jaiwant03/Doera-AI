@@ -32,7 +32,13 @@ export function classifyGlobalPoiIntent(message, {
   const parsed = parseGlobalLocationRequest(message);
   if (NON_GLOBAL_SERVICE_CATEGORIES.has(parsed.category?.key)) return null;
   const explicitSearch = parsed.category &&
-    ['EXPLICIT', 'NEAR_ME', 'COORDINATES', 'INVALID_COORDINATES'].includes(parsed.location.mode);
+    (
+      ['EXPLICIT', 'NEAR_ME', 'COORDINATES', 'INVALID_COORDINATES'].includes(parsed.location.mode) ||
+      (
+        parsed.location.mode === 'UNSPECIFIED' &&
+        /\b(?:find|show|tell|list|give|search|nearby|nearest|closest|best)\b/i.test(message)
+      )
+    );
   if (explicitSearch) {
     return {
       query: message,
@@ -139,13 +145,20 @@ export function formatGlobalPoiResponse(result) {
   }
 
   const categoryLabel = result.parsed?.category?.label || 'Places';
+  const singularCategory = categoryLabel.replace(/ies$/i, 'y').replace(/s$/i, '');
   const locationName = result.location?.name
     ? escapeMarkdownText(result.location.name)
     : result.location?.mode === 'COORDINATES'
       ? 'your specified coordinates'
       : 'your location';
+  const headingLocation = result.location?.name ? `Near ${locationName}` : 'Near You';
   const resultCount = result.resultCount ?? results.length;
-  const requestedCount = result.requestedCount ?? result.parsed?.count ?? result.pageSize ?? 20;
+  const requestedCount = result.requestedCount ?? result.parsed?.count ?? result.pageSize ?? 5;
+  const headingPrefix = result.parsed?.intentMode === 'BEST'
+    ? `Best ${requestedCount === 1 ? singularCategory : categoryLabel}`
+    : result.parsed?.intentMode === 'NEAREST'
+      ? `Nearest ${requestedCount === 1 ? singularCategory : categoryLabel}`
+      : categoryLabel;
   const radiusMeters = result.searchArea?.radiusMeters ?? result.location?.radiusMeters ?? result.parsed?.radius?.metres;
   const searchAreaLine = result.searchArea?.type === 'ADMINISTRATIVE_BOUNDARY'
     ? `${result.location.boundary?.type} administrative boundary${result.location.boundary?.osmType && result.location.boundary?.osmId ? ` (OSM ${result.location.boundary.osmType}/${result.location.boundary.osmId})` : ''}`
@@ -154,10 +167,13 @@ export function formatGlobalPoiResponse(result) {
       : `within ${locationName}`;
 
   const lines = [
-    `# ${categoryLabel} near ${locationName}`,
+    `# ${headingPrefix} ${headingLocation}`,
     `Search location: ${locationName}`,
     `Search radius / area: ${searchAreaLine}`,
-    `Results: **${resultCount}** verified ${categoryLabel.toLowerCase()} match${resultCount === 1 ? '' : 'es'} found${resultCount < requestedCount ? ` (requested ${requestedCount})` : ''}`,
+    `Results: **${resultCount}** verified ${categoryLabel.toLowerCase()} match${resultCount === 1 ? '' : 'es'} found${requestedCount && resultCount < requestedCount ? ` (only ${resultCount} matching record${resultCount === 1 ? '' : 's'} available for the requested ${requestedCount})` : ''}`,
+    result.parsed?.intentMode === 'BEST' && results.length > 0
+      ? 'Note: Ranked as best available database match (source tag match, completeness, and proximity; no external ratings or reviews are available).'
+      : null,
     result.coverage?.message || null,
     result.cacheStatus === 'CACHED'
       ? 'Showing cached results from DOERA geographic database.'
@@ -178,7 +194,8 @@ export function formatGlobalPoiResponse(result) {
         ].filter(Boolean).join(', ');
     const distance = formatDistance(place.distanceMeters);
 
-    lines.push(`${index + 1}. **${escapeMarkdownText(place.name || `Unnamed ${categoryLabel.toLowerCase()} place`)}**`);
+    lines.push(`${index + 1}. **${escapeMarkdownText(place.name || 'Unnamed OSM object')}**`);
+    lines.push(`   - Category: ${escapeMarkdownText(place.categoryLabel || categoryLabel)}`);
     lines.push(`   - Address: ${formattedAddress ? escapeMarkdownText(formattedAddress) : 'Not available in source data'}`);
     if (distance) lines.push(`   - Distance: ${distance}`);
     if (Number.isFinite(lat) && Number.isFinite(lng)) {
@@ -198,7 +215,9 @@ export function formatGlobalPoiResponse(result) {
   if (results.length === 0) {
     lines.push(result.resultClassification === 'EMPTY_PAGE'
       ? 'No additional matching places were found on this page.'
-      : 'No matching places were found in DOERA\'s geographic database for this search area.');
+      : result.resultClassification === 'NO_NAMED_MATCHES'
+        ? 'No named matching places are available in the imported dataset for this search area.'
+        : 'No matching places were found in DOERA\'s geographic database for this search area.');
   }
   if (result.hasMore) lines.push('\nAsk for more results to continue within the same search area.');
   lines.push('\n© OpenStreetMap contributors · Open Database License (ODbL) 1.0');
