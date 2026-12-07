@@ -77,6 +77,7 @@ const CATEGORY_DEFINITIONS = [
       'public transport stations', 'public transport', 'transport stations',
       'railway stations', 'railway station', 'train stations', 'train station',
       'metro stations', 'metro station', 'bus stations', 'bus station',
+      'bus terminals', 'bus terminal', 'bus stands', 'bus stand',
     ],
     tags: [['railway', 'station'], ['amenity', 'bus_station'], ['public_transport', 'station']],
   },
@@ -105,7 +106,7 @@ const CATEGORY_DEFINITIONS = [
   {
     key: 'restaurants',
     label: 'Restaurants and cafes',
-    aliases: ['restaurants', 'restaurant', 'cafes', 'cafe', 'food places', 'eateries'],
+    aliases: ['restaurants', 'restaurant', 'cafes', 'cafe', 'coffee shops', 'coffee shop', 'food places', 'eateries'],
     tags: [
       ['amenity', 'restaurant'], ['amenity', 'cafe'], ['amenity', 'fast_food'],
       ['amenity', 'food_court'],
@@ -289,8 +290,34 @@ export function extractGlobalCategory(text = '') {
   };
 }
 
-export function categoryMatchesTags(category, tags = {}) {
+const MALL_NAME_PATTERN = /\b(?:mall|shopping\s+(?:cent(?:re|er)|complex|plaza|arcade)|galleria|megamall|city\s+cent(?:re|er))\b/i;
+const ALLOWED_MALL_SHOP_VALUES = new Set(['mall', 'shopping_centre', 'department_store']);
+
+export function isValidShoppingMallTags(tags = {}, name = '') {
+  if (!tags || typeof tags !== 'object') return false;
+  if (
+    tags.shop === 'mall' ||
+    tags.building === 'mall' ||
+    tags.amenity === 'shopping_centre' ||
+    tags.shop === 'shopping_centre'
+  ) {
+    return true;
+  }
+  if (tags.landuse === 'retail' || tags.building === 'retail') {
+    if (typeof tags.shop === 'string' && tags.shop.trim() && !ALLOWED_MALL_SHOP_VALUES.has(tags.shop)) {
+      return false;
+    }
+    const resolvedName = String(name || tags['name:en'] || tags.name || '').trim();
+    return MALL_NAME_PATTERN.test(resolvedName);
+  }
+  return false;
+}
+
+export function categoryMatchesTags(category, tags = {}, { name = '' } = {}) {
   if (!category || !Array.isArray(category.tags)) return false;
+  if (category.key === 'shopping_malls') {
+    return isValidShoppingMallTags(tags, name);
+  }
   return category.tags.some(([key, value]) => (
     typeof tags[key] === 'string' && (value === '*' || tags[key] === value)
   ));

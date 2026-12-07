@@ -38,7 +38,7 @@ const GENERIC_MODIFIERS_GLOBAL = new RegExp(
 );
 const GENERIC_PLURAL_NOUNS = /\b(?:malls|parks|hospitals|restaurants|cafes|pharmacies|schools|shops|hotels|banks|atms|gyms|salons|museums|attractions|places|stations|centres|centers|libraries|universities|colleges|playgrounds|waterfalls|beaches|airports|monuments)\b/i;
 
-const LANDMARK_OR_PLACE_HINT = /\b(?:tower|beach|temple|palace|fort|lake|dam|falls|hill|hills|peak|island|bridge|gate|square|plaza|stand|bus\s+stand|railway\s+station|station|airport|complex|centre|center|theatre|theater|cinema|stadium|zoo|garden|gardens|sanctuary|reserve|university|college|institute|hospital|clinic|mall|park|museum|hotel|restaurant|cafe|pharmacy|bank)\b/i;
+const LANDMARK_OR_PLACE_HINT = /\b(?:tower|beach|temple|palace|fort|lake|dam|falls|waterfall|waterfalls|hill|hills|peak|island|bridge|gate|square|plaza|stand|bus\s+stand|bus\s+terminal|terminal|junction|railway\s+station|station|airport|complex|centre|center|theatre|theater|cinema|stadium|zoo|garden|gardens|sanctuary|reserve|university|college|school|academy|institute|hospital|clinic|mall|park|museum|hotel|resort|hostel|restaurant|cafe|bakery|pharmacy|chemist|bank|atm|library|monument|memorial|galleria|mart|market|bazaar|church|mosque|kovil)\b/i;
 
 function normalizeInputText(text) {
   return String(text)
