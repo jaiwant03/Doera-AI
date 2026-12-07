@@ -1,5 +1,59 @@
 const CATEGORY_DEFINITIONS = [
   {
+    key: 'cinemas',
+    label: 'Cinema theatres',
+    aliases: [
+      'cinema theatres', 'cinema theatre', 'cinema theaters', 'cinema theater',
+      'movie theatres', 'movie theatre', 'movie theaters', 'movie theater',
+      'movie halls', 'movie hall', 'cinemas', 'cinema',
+      'theatres', 'theatre', 'theaters', 'theater',
+      'multiplexes', 'multiplex',
+    ],
+    tags: [['amenity', 'cinema'], ['amenity', 'theatre']],
+  },
+  {
+    key: 'amusement_parks',
+    label: 'Amusement parks',
+    aliases: [
+      'amusement parks', 'amusement park', 'theme parks', 'theme park',
+      'water parks', 'water park', 'entertainment centres', 'entertainment centers',
+    ],
+    tags: [['leisure', 'theme_park'], ['leisure', 'water_park'], ['tourism', 'theme_park']],
+  },
+  {
+    key: 'supermarkets',
+    label: 'Supermarkets and grocery stores',
+    aliases: [
+      'supermarkets', 'supermarket', 'department stores', 'department store',
+      'grocery stores', 'grocery store', 'hypermarkets', 'hypermarket',
+    ],
+    tags: [['shop', 'supermarket'], ['shop', 'department_store'], ['shop', 'convenience'], ['shop', 'grocery']],
+  },
+  {
+    key: 'ev_charging',
+    label: 'EV charging stations',
+    aliases: ['ev charging stations', 'ev charging station', 'charging stations', 'charging station'],
+    tags: [['amenity', 'charging_station']],
+  },
+  {
+    key: 'parking',
+    label: 'Parking facilities',
+    aliases: ['parking facilities', 'parking lots', 'parking lot', 'car parking', 'parking'],
+    tags: [['amenity', 'parking']],
+  },
+  {
+    key: 'places_of_worship',
+    label: 'Places of worship',
+    aliases: ['places of worship', 'temples', 'temple', 'churches', 'church', 'mosques', 'mosque'],
+    tags: [['amenity', 'place_of_worship']],
+  },
+  {
+    key: 'stadiums',
+    label: 'Stadiums and sports complexes',
+    aliases: ['stadiums', 'stadium', 'sports complexes', 'sports complex'],
+    tags: [['leisure', 'stadium'], ['leisure', 'sports_centre']],
+  },
+  {
     key: 'tourist_attractions',
     label: 'Tourist attractions',
     aliases: [
@@ -154,7 +208,11 @@ const CATEGORY_DEFINITIONS = [
   {
     key: 'fuel_stations',
     label: 'Fuel stations',
-    aliases: ['fuel stations', 'fuel station', 'petrol stations', 'gas stations', 'gas station'],
+    aliases: [
+      'fuel stations', 'fuel station', 'petrol pumps', 'petrol pump',
+      'petrol bunks', 'petrol bunk', 'petrol stations', 'petrol station',
+      'gas stations', 'gas station',
+    ],
     tags: [['amenity', 'fuel']],
   },
   {
@@ -178,10 +236,7 @@ const CATEGORY_DEFINITIONS = [
   {
     key: 'shops',
     label: 'Shops and stores',
-    aliases: [
-      'shops', 'stores',
-      'supermarkets', 'supermarket',
-    ],
+    aliases: ['shops', 'shop', 'stores', 'store'],
     tags: [['shop', '*']],
   },
   {
@@ -236,6 +291,8 @@ const CATEGORY_DEFINITIONS = [
 const CLASSIFICATION_PRIORITY = [
   'laptop_repair',
   'mobile_repair',
+  'cinemas',
+  'amusement_parks',
   'clinics',
   'hospitals',
   'restaurants',
@@ -258,9 +315,14 @@ const CLASSIFICATION_PRIORITY = [
   'pharmacies',
   'banks',
   'atms',
+  'ev_charging',
   'fuel_stations',
+  'parking',
+  'places_of_worship',
+  'stadiums',
   'gyms',
   'shopping_malls',
+  'supermarkets',
   'shops',
   'computer_shops',
 ];

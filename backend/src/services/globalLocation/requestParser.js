@@ -36,7 +36,7 @@ const GENERIC_MODIFIERS_GLOBAL = new RegExp(
   `\\b(?:nearest|closest|best|top|recommended|good|nearby|some|any|all|the|a|an|popular|famous|highest[- ]rated|most\\s+popular|wheelchair[- ]?accessible|government|please|find|search|show|tell|give|list|get|locate|me|more|place|places|spot|spots|${NUMBER_WORD_PATTERN}|\\d{1,3})\\b`,
   'gi'
 );
-const GENERIC_PLURAL_NOUNS = /\b(?:malls|parks|hospitals|restaurants|cafes|pharmacies|schools|shops|hotels|banks|atms|gyms|salons|museums|attractions|places|stations|centres|centers|libraries|universities|colleges|playgrounds|waterfalls|beaches|airports|monuments)\b/i;
+const GENERIC_PLURAL_NOUNS = /\b(?:malls|parks|hospitals|restaurants|cafes|pharmacies|schools|shops|hotels|banks|atms|gyms|salons|museums|attractions|places|stations|centres|centers|libraries|universities|colleges|playgrounds|waterfalls|beaches|airports|monuments|cinemas|theatres|theaters|multiplexes|supermarkets|stadiums|temples|churches|mosques)\b/i;
 
 const LANDMARK_OR_PLACE_HINT = /\b(?:tower|beach|temple|palace|fort|lake|dam|falls|waterfall|waterfalls|hill|hills|peak|island|bridge|gate|square|plaza|stand|bus\s+stand|bus\s+terminal|terminal|junction|railway\s+station|station|airport|complex|centre|center|theatre|theater|cinema|stadium|zoo|garden|gardens|sanctuary|reserve|university|college|school|academy|institute|hospital|clinic|mall|park|museum|hotel|resort|hostel|restaurant|cafe|bakery|pharmacy|chemist|bank|atm|library|monument|memorial|galleria|mart|market|bazaar|church|mosque|kovil)\b/i;
 
@@ -97,12 +97,12 @@ function extractFilters(text) {
 
 function extractExplicitLocation(text) {
   const match = String(text).match(
-    /\b(?:in|within|at|around|near)\s+(?!me\b|here\b|my\s+(?:current\s+)?location\b|\d+(?:\.\d+)?\s*(?:km|kilometers?|kilometres?|m|meters?|metres?)\b)(-?\d{1,3}(?:\.\d+)?\s*,\s*-?\d{1,3}(?:\.\d+)?|.+?)(?=\s+(?:within\s+\d+(?:\.\d+)?\s*(?:km|kilometers?|kilometres?|m|meters?|metres?)|from\s+(?:here|my\s+location))|[?.!,;]|$)/i
+    /\b(?:in|within|at|around|near)\s+(?!me\b|here\b|close\s+by\b|my\s+(?:current\s+)?location\b|\d+(?:\.\d+)?\s*(?:km|kilometers?|kilometres?|m|meters?|metres?)\b)(-?\d{1,3}(?:\.\d+)?\s*,\s*-?\d{1,3}(?:\.\d+)?|.+?)(?=\s+(?:within\s+\d+(?:\.\d+)?\s*(?:km|kilometers?|kilometres?|m|meters?|metres?)|from\s+(?:here|my\s+location))|[?.!,;]|$)/i
   );
   if (!match) return null;
   return match[1]
     .replace(/\b(?:near|around)\s+(?:me|here)\b/gi, ' ')
-    .replace(/\b(?:please|find|search|show|me|some|the|nearby|closest|nearest|on\s+map|on\s+the\s+map)\b/gi, ' ')
+    .replace(/\b(?:please|find|search|show|me|some|the|nearby|closest|nearest|close\s+by|on\s+map|on\s+the\s+map)\b/gi, ' ')
     .replace(/\s+/g, ' ')
     .trim();
 }
@@ -112,8 +112,8 @@ function stripLeadingCommandAndTrailingLocation(text, explicitLocation) {
     .replace(/[?.!]+$/g, '')
     .replace(/^(?:please\s+)?(?:(?:can|could|would)\s+you\s+)?(?:find|search(?:\s+for)?|show(?:\s+me)?|tell\s+me(?:\s+about)?|give\s+me|list|get|locate|where\s+(?:is|are)|how\s+far\s+(?:is|are)|distance\s+(?:to|from)|directions?\s+to|how\s+(?:to|do\s+i)\s+(?:get|reach|go)\s+to|route\s+to|navigate\s+to|info\s+(?:about|on)|information\s+(?:about|on)|is\s+there\s+(?:a|an|any)?)\s+/i, '')
     .replace(/\s+within\s+\d+(?:\.\d+)?\s*(?:km|kilometers?|kilometres?|m|meters?|metres?)\b/gi, '')
-    .replace(/\s+(?:near|around)\s+(?:me|here|my\s+(?:current\s+)?location)\b/gi, '')
-    .replace(/\s+(?:from\s+(?:here|my\s+(?:current\s+)?location)|nearby)\b/gi, '')
+    .replace(/\s+(?:near|around|close\s+to)\s+(?:me|here|my\s+(?:current\s+)?location)\b/gi, '')
+    .replace(/\s+(?:from\s+(?:here|my\s+(?:current\s+)?location)|nearby|close\s+by)\b/gi, '')
     .replace(/\s+on\s+(?:the\s+)?map$/i, '')
     .trim();
 
@@ -121,7 +121,10 @@ function stripLeadingCommandAndTrailingLocation(text, explicitLocation) {
     const locRegex = new RegExp(`\\s+(?:in|within|at|around|near)\\s+${escapeRegex(explicitLocation)}$`, 'i');
     core = core.replace(locRegex, '').trim();
   }
-  return core.replace(/^(?:the|a|an)\s+/i, '').trim();
+  return core
+    .replace(new RegExp(`^(?:(?:${NUMBER_WORD_PATTERN}|\\d{1,2})\\s+)?(?:the|a|an|some|any)\\s+`, 'i'), '')
+    .replace(new RegExp(`^(?:${NUMBER_WORD_PATTERN}|\\d{1,2})\\s+`, 'i'), '')
+    .trim();
 }
 
 function extractNamedPlace(text, category, explicitLocation) {
