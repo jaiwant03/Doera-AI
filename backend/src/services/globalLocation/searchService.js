@@ -889,6 +889,7 @@ async function searchGlobalPlacesUncached(query, {
   let coverage = null;
   let coverageStatus = 'NOT_IMPORTED';
   let centerCoordinates = null;
+  let nearbyAvailableCategories = [];
 
   if (parsed.location.mode === 'EXPLICIT') {
     if (
@@ -1009,14 +1010,21 @@ async function searchGlobalPlacesUncached(query, {
       };
     }
 
-    const pipeline = parsed.radius
+    const distanceOrigin = isValidCoordinates(coordinates)
+      ? [coordinates.longitude, coordinates.latitude]
+      : centerCoordinates;
+    const useProximitySort = Boolean(
+      parsed.radius ||
+      ((parsed.intentMode === 'NEAREST' || parsed.intentMode === 'BEST') && distanceOrigin)
+    );
+    const pipeline = useProximitySort && distanceOrigin
       ? [
         {
           $geoNear: {
-            near: { type: 'Point', coordinates: centerCoordinates },
+            near: { type: 'Point', coordinates: distanceOrigin },
             key: 'location',
             distanceField: 'distanceMeters',
-            maxDistance: parsed.radius.metres,
+            ...(parsed.radius ? { maxDistance: parsed.radius.metres } : {}),
             spherical: true,
             query: filter,
           },
@@ -1026,8 +1034,8 @@ async function searchGlobalPlacesUncached(query, {
       : [{ $match: { ...filter, location: { $geoWithin: { $geometry: region.geometry } } } }];
     pipeline.push(
       ...datasetMembershipStages(coverage, MembershipModel),
-      ...deduplicationStages(Boolean(parsed.radius)),
-      { $sort: parsed.radius ? { distanceMeters: 1, _id: 1 } : { _id: 1 } },
+      ...deduplicationStages(useProximitySort),
+      { $sort: useProximitySort ? { distanceMeters: 1, _id: 1 } : { _id: 1 } },
       { $skip: skip },
       { $limit: fetchLimit + 1 }
     );
@@ -1076,17 +1084,37 @@ async function searchGlobalPlacesUncached(query, {
     ]);
     aggregation.allowDiskUse?.(true);
     places = await aggregation;
-    const pointCoverage = typeof CoverageModel.exists === 'function'
-      ? await CoverageModel.exists({
+    let nearbyCoverageRecords = [];
+    let pointCoverage = false;
+    if (typeof CoverageModel.find === 'function') {
+      try {
+        const res = CoverageModel.find({
           importStatus: 'IMPORTED',
           coverageGeometry: {
             $geoIntersects: {
               $geometry: { type: 'Point', coordinates: centerCoordinates },
             },
           },
-        })
-      : false;
-    coverageStatus = places.length || pointCoverage ? 'PARTIALLY_IMPORTED' : 'NOT_IMPORTED';
+        });
+        nearbyCoverageRecords = typeof res?.lean === 'function' ? await res.lean() : (Array.isArray(res) ? res : []);
+      } catch {
+        nearbyCoverageRecords = [];
+      }
+    }
+    if (!nearbyCoverageRecords.length && typeof CoverageModel.exists === 'function') {
+      pointCoverage = await CoverageModel.exists({
+        importStatus: 'IMPORTED',
+        coverageGeometry: {
+          $geoIntersects: {
+            $geometry: { type: 'Point', coordinates: centerCoordinates },
+          },
+        },
+      });
+    }
+    nearbyAvailableCategories = [
+      ...new Set(nearbyCoverageRecords.flatMap((record) => record.availableCategories || [])),
+    ].sort();
+    coverageStatus = places.length || nearbyCoverageRecords.length || pointCoverage ? 'PARTIALLY_IMPORTED' : 'NOT_IMPORTED';
   }
 
   const filteredPlaces = (places || []).filter((place) => {
@@ -1106,15 +1134,33 @@ async function searchGlobalPlacesUncached(query, {
     return true;
   });
 
-  const includeDistance = parsed.location.mode === 'NEAR_ME' || parsed.location.mode === 'COORDINATES' || Boolean(parsed.radius);
+  const distanceOriginForMapping =
+    parsed.location.mode === 'NEAR_ME' || parsed.location.mode === 'COORDINATES'
+      ? centerCoordinates
+      : isValidCoordinates(coordinates)
+        ? [coordinates.longitude, coordinates.latitude]
+        : centerCoordinates;
+  const includeDistance =
+    parsed.location.mode === 'NEAR_ME' ||
+    parsed.location.mode === 'COORDINATES' ||
+    Boolean(parsed.radius) ||
+    parsed.intentMode === 'NEAREST' ||
+    parsed.intentMode === 'BEST';
   let mappedResults = filteredPlaces.map((place) => {
-    const distanceMeters = centerCoordinates && includeDistance
-      ? haversineDistanceMeters(centerCoordinates, place.location.coordinates)
+    const distanceMeters = distanceOriginForMapping && includeDistance
+      ? haversineDistanceMeters(distanceOriginForMapping, place.location.coordinates)
       : null;
     return mapPlace(place, distanceMeters);
   });
 
-  if (parsed.intentMode === 'BEST') {
+  if (parsed.intentMode === 'NEAREST' && includeDistance) {
+    mappedResults = [...mappedResults].sort((a, b) => {
+      const da = Number.isFinite(a.distanceMeters) ? a.distanceMeters : Infinity;
+      const db = Number.isFinite(b.distanceMeters) ? b.distanceMeters : Infinity;
+      if (da !== db) return da - db;
+      return a.name.localeCompare(b.name);
+    });
+  } else if (parsed.intentMode === 'BEST') {
     mappedResults = mappedResults
       .map((item) => ({ item, score: scoreBestPlace(item, parsed.category) }))
       .sort((a, b) => {
@@ -1129,13 +1175,31 @@ async function searchGlobalPlacesUncached(query, {
 
   const hasMore = mappedResults.length > limit;
   const results = mappedResults.slice(0, limit);
+  const resolvedAvailableCategories = region ? coverage.availableCategories : nearbyAvailableCategories;
+  const hasUnnamedOrFilteredCandidates = (places || []).length > 0 && results.length === 0;
+  let resultClassification = null;
+  if (results.length === 0 && !parsed.includeUnnamed) {
+    if (coverageStatus === 'NOT_IMPORTED') {
+      resultClassification = 'REGION_NOT_IMPORTED';
+    } else if (
+      parsed.category &&
+      resolvedAvailableCategories.length > 0 &&
+      !resolvedAvailableCategories.includes(parsed.category.key)
+    ) {
+      resultClassification = 'CATEGORY_NOT_IMPORTED';
+    } else if (hasUnnamedOrFilteredCandidates) {
+      resultClassification = 'NO_NAMED_MATCHES';
+    } else {
+      resultClassification = 'NO_MATCHES_IN_COVERED_AREA';
+    }
+  }
 
   return {
     status: 'OK',
     parsed,
     requestedCount: parsed.wantsAll ? null : limit,
     rankingBasis: parsed.intentMode === 'BEST' ? 'DATABASE_COMPLETENESS_AND_PROXIMITY' : null,
-    resultClassification: results.length === 0 && !parsed.includeUnnamed ? 'NO_NAMED_MATCHES' : null,
+    resultClassification,
     location: region
       ? {
           regionId: region.regionId,
@@ -1144,7 +1208,8 @@ async function searchGlobalPlacesUncached(query, {
           boundaryStatus: region.boundaryStatus,
         }
       : {
-          mode: 'NEAR_ME',
+          mode: parsed.location.mode,
+          ...(selectedLocation ? { name: selectedLocation } : {}),
           coordinates: centerCoordinates,
           radiusMeters: parsed.radius?.metres || DEFAULT_NEARBY_RADIUS_METRES,
         },
@@ -1154,7 +1219,7 @@ async function searchGlobalPlacesUncached(query, {
       importStatus: region && coverage.imported.length
         ? 'IMPORTED'
         : null,
-      availableCategories: region ? coverage.availableCategories : [],
+      availableCategories: resolvedAvailableCategories,
       ...(region ? {
         datasets: coverage.imported.map(({ extractId, scope, scopeRegionId }) => ({
           extractId,

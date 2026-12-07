@@ -275,18 +275,23 @@ export function formatGlobalPoiResponse(result) {
   }
 
   const results = Array.isArray(result.results) ? result.results : [];
-  if (results.length === 0 && result.coverage?.status === 'NOT_IMPORTED') {
-    return "## Geographic data unavailable\nLocation data is not currently available for this area in DOERA's geographic database.";
+  if (results.length === 0 && (result.coverage?.status === 'NOT_IMPORTED' || result.resultClassification === 'REGION_NOT_IMPORTED')) {
+    return "## Geographic data unavailable\nLocation data is not currently available for this area in DOERA's geographic database. Real-world places may still exist here, but this region has not been imported yet.";
   }
   if (
     results.length === 0 &&
     !result.namedEntity &&
     result.parsed?.category &&
-    Array.isArray(result.coverage?.availableCategories) &&
-    result.coverage.availableCategories.length > 0 &&
-    !result.coverage.availableCategories.includes(result.parsed.category.key)
+    (
+      result.resultClassification === 'CATEGORY_NOT_IMPORTED' ||
+      (
+        Array.isArray(result.coverage?.availableCategories) &&
+        result.coverage.availableCategories.length > 0 &&
+        !result.coverage.availableCategories.includes(result.parsed.category.key)
+      )
+    )
   ) {
-    return `## Category not imported in dataset\n"${escapeMarkdownText(result.parsed.category.label)}" is not included in the currently imported regional dataset for this area.`;
+    return `## Category not imported in dataset\n"${escapeMarkdownText(result.parsed.category.label)}" is not included in the currently imported regional dataset for this area. Real-world ${escapeMarkdownText(result.parsed.category.label.toLowerCase())} may still exist here, but records for this category have not been imported into DOERA's local geographic database yet.`;
   }
 
   if (result.status === 'OK' && result.queryType === 'DISTANCE_BETWEEN') {
@@ -396,7 +401,9 @@ export function formatGlobalPoiResponse(result) {
       ? 'No additional matching places were found on this page.'
       : result.resultClassification === 'NO_NAMED_MATCHES'
         ? 'No named matching places are available in the imported dataset for this search area.'
-        : 'No matching places were found in DOERA\'s geographic database for this search area.');
+        : result.coverage?.status === 'PARTIALLY_IMPORTED'
+          ? 'No matching records were found within this search radius in the partially imported dataset (real-world places may exist outside the imported subset or radius).'
+          : 'No matching records were found in the currently imported dataset for this search area (real-world places may still exist outside the imported dataset).');
   }
   if (result.hasMore) lines.push('\nAsk for more results to continue within the same search area.');
   lines.push('\n© OpenStreetMap contributors · Open Database License (ODbL) 1.0');

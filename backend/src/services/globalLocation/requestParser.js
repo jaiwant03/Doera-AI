@@ -25,7 +25,7 @@ const NUMBER_WORDS = {
 
 const NUMBER_WORD_PATTERN = Object.keys(NUMBER_WORDS).join('|');
 const INCLUDE_UNNAMED_PATTERN = /\b(?:include\s+unnamed|all\s+mapped\s+objects|show\s+unnamed|with\s+unnamed)\b/i;
-const WANTS_ALL_PATTERN = /\b(?:show|find|list|get|display)\s+all\b|\ball\s+(?:the\s+)?(?:parks?|hospitals?|restaurants?|malls?|pharmacies|schools?|attractions?|places?|hotels?|banks?|atms?|gyms?|salons?|museums?)\b/i;
+const WANTS_ALL_PATTERN = /\b(?:show|find|list|get|display)\s+all\b|\ball\s+(?:the\s+)?(?:parks?|hospitals?|clinics?|restaurants?|malls?|pharmacies|schools?|attractions?|places?|hotels?|banks?|atms?|gyms?|salons?|museums?|cinemas?|theat(?:re|er)s?|multiplexes?|airports?|stations?|stadiums?|libraries)\b/i;
 const NEAREST_PATTERN = /\b(?:nearest|closest)\b/i;
 const BEST_PATTERN = /\b(?:best|top|recommended|good)\b/i;
 const DIRECTIONS_PATTERN = /\b(?:directions?\s+to|how\s+(?:to|do\s+i)\s+(?:get|reach|go)\s+to|route\s+to|navigate\s+to)\b/i;
@@ -36,7 +36,7 @@ const GENERIC_MODIFIERS_GLOBAL = new RegExp(
   `\\b(?:nearest|closest|best|top|recommended|good|nearby|some|any|all|the|a|an|popular|famous|highest[- ]rated|most\\s+popular|wheelchair[- ]?accessible|government|please|find|search|show|tell|give|list|get|locate|me|more|place|places|spot|spots|${NUMBER_WORD_PATTERN}|\\d{1,3})\\b`,
   'gi'
 );
-const GENERIC_PLURAL_NOUNS = /\b(?:malls|parks|hospitals|restaurants|cafes|pharmacies|schools|shops|hotels|banks|atms|gyms|salons|museums|attractions|places|stations|centres|centers|libraries|universities|colleges|playgrounds|waterfalls|beaches|airports|monuments|cinemas|theatres|theaters|multiplexes|supermarkets|stadiums|temples|churches|mosques)\b/i;
+const GENERIC_PLURAL_NOUNS = /\b(?:malls|parks|hospitals|clinics|restaurants|cafes|pharmacies|schools|shops|hotels|banks|atms|gyms|salons|museums|attractions|places|stations|centres|centers|libraries|universities|colleges|playgrounds|waterfalls|beaches|airports|monuments|cinemas|theatres|theaters|multiplexes|supermarkets|stadiums|temples|churches|mosques|venues|facilities|resorts|hostels|landmarks|spots)\b/i;
 
 const LANDMARK_OR_PLACE_HINT = /\b(?:tower|beach|temple|palace|fort|lake|dam|falls|waterfall|waterfalls|hill|hills|peak|island|bridge|gate|square|plaza|stand|bus\s+stand|bus\s+terminal|terminal|junction|railway\s+station|station|airport|complex|centre|center|theatre|theater|cinema|stadium|zoo|garden|gardens|sanctuary|reserve|university|college|school|academy|institute|hospital|clinic|mall|park|museum|hotel|resort|hostel|restaurant|cafe|bakery|pharmacy|chemist|bank|atm|library|monument|memorial|galleria|mart|market|bazaar|church|mosque|kovil)\b/i;
 

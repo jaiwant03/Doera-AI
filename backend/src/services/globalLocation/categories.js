@@ -4,10 +4,13 @@ const CATEGORY_DEFINITIONS = [
     label: 'Cinema theatres',
     aliases: [
       'cinema theatres', 'cinema theatre', 'cinema theaters', 'cinema theater',
+      'cinema halls', 'cinema hall', 'cinema complexes', 'cinema complex',
       'movie theatres', 'movie theatre', 'movie theaters', 'movie theater',
-      'movie halls', 'movie hall', 'cinemas', 'cinema',
+      'movie halls', 'movie hall', 'movie cinemas', 'movie cinema',
+      'film theatres', 'film theatre', 'film theaters', 'film theater',
+      'picture halls', 'picture hall', 'cinemas', 'cinema',
       'theatres', 'theatre', 'theaters', 'theater',
-      'multiplexes', 'multiplex',
+      'multiplexes', 'multiplex', 'imax',
     ],
     tags: [['amenity', 'cinema'], ['amenity', 'theatre']],
   },
@@ -17,6 +20,8 @@ const CATEGORY_DEFINITIONS = [
     aliases: [
       'amusement parks', 'amusement park', 'theme parks', 'theme park',
       'water parks', 'water park', 'entertainment centres', 'entertainment centers',
+      'entertainment places', 'entertainment place', 'entertainment spots', 'entertainment spot',
+      'entertainment venues', 'entertainment venue', 'amusement centres', 'amusement centers',
     ],
     tags: [['leisure', 'theme_park'], ['leisure', 'water_park'], ['tourism', 'theme_park']],
   },
@@ -24,8 +29,10 @@ const CATEGORY_DEFINITIONS = [
     key: 'supermarkets',
     label: 'Supermarkets and grocery stores',
     aliases: [
-      'supermarkets', 'supermarket', 'department stores', 'department store',
-      'grocery stores', 'grocery store', 'hypermarkets', 'hypermarket',
+      'supermarkets', 'supermarket', 'super markets', 'super market',
+      'department stores', 'department store',
+      'grocery stores', 'grocery store', 'groceries', 'grocery',
+      'hypermarkets', 'hypermarket',
     ],
     tags: [['shop', 'supermarket'], ['shop', 'department_store'], ['shop', 'convenience'], ['shop', 'grocery']],
   },
@@ -57,8 +64,10 @@ const CATEGORY_DEFINITIONS = [
     key: 'tourist_attractions',
     label: 'Tourist attractions',
     aliases: [
-      'tourist attractions', 'tourist attraction', 'tourist places', 'tourist spots',
-      'attractions', 'places to visit', 'landmarks', 'things to do', 'sightseeing',
+      'tourist attractions', 'tourist attraction', 'tourist places', 'tourist place',
+      'tourist spots', 'tourist spot', 'sightseeing places', 'sightseeing spots',
+      'places of interest', 'attractions', 'attraction', 'places to visit',
+      'landmarks', 'landmark', 'things to do', 'sightseeing',
     ],
     tags: [
       ['tourism', 'attraction'],
@@ -121,7 +130,11 @@ const CATEGORY_DEFINITIONS = [
   {
     key: 'airports',
     label: 'Airports',
-    aliases: ['airports', 'airport', 'aerodromes', 'aerodrome'],
+    aliases: [
+      'international airports', 'international airport',
+      'domestic airports', 'domestic airport',
+      'airports', 'airport', 'aerodromes', 'aerodrome',
+    ],
     tags: [['aeroway', 'aerodrome']],
   },
   {
@@ -129,9 +142,10 @@ const CATEGORY_DEFINITIONS = [
     label: 'Public transport stations',
     aliases: [
       'public transport stations', 'public transport', 'transport stations',
+      'transport facilities', 'transport facility', 'transit stations', 'transit station',
       'railway stations', 'railway station', 'train stations', 'train station',
       'metro stations', 'metro station', 'bus stations', 'bus station',
-      'bus terminals', 'bus terminal', 'bus stands', 'bus stand',
+      'bus terminals', 'bus terminal', 'bus stands', 'bus stand', 'bus stops', 'bus stop',
     ],
     tags: [['railway', 'station'], ['amenity', 'bus_station'], ['public_transport', 'station']],
   },
@@ -145,7 +159,8 @@ const CATEGORY_DEFINITIONS = [
     key: 'parks',
     label: 'Parks',
     aliases: [
-      'parks', 'park', 'public parks', 'gardens', 'garden',
+      'parks', 'park', 'public parks', 'public park', 'city parks', 'city park',
+      'botanical gardens', 'botanical garden', 'gardens', 'garden',
       'nature reserves', 'nature reserve', 'recreation grounds', 'recreation ground',
     ],
     tags: [
@@ -160,7 +175,11 @@ const CATEGORY_DEFINITIONS = [
   {
     key: 'restaurants',
     label: 'Restaurants and cafes',
-    aliases: ['restaurants', 'restaurant', 'cafes', 'cafe', 'coffee shops', 'coffee shop', 'food places', 'eateries'],
+    aliases: [
+      'restaurants', 'restaurant', 'cafes', 'cafe', 'coffee shops', 'coffee shop',
+      'food places', 'food spots', 'eateries', 'eatery', 'dining places',
+      'cafeterias', 'cafeteria', 'bistros', 'bistro',
+    ],
     tags: [
       ['amenity', 'restaurant'], ['amenity', 'cafe'], ['amenity', 'fast_food'],
       ['amenity', 'food_court'],
@@ -169,19 +188,26 @@ const CATEGORY_DEFINITIONS = [
   {
     key: 'hotels',
     label: 'Hotels and accommodation',
-    aliases: ['hotels', 'hotel', 'accommodation', 'guest houses', 'guest house', 'hostels', 'resorts'],
+    aliases: [
+      'hotels', 'hotel', 'accommodation', 'guest houses', 'guest house',
+      'hostels', 'hostel', 'resorts', 'resort', 'lodges', 'lodge', 'motels', 'motel',
+    ],
     tags: [['tourism', 'hotel'], ['tourism', 'guest_house'], ['tourism', 'hostel'], ['tourism', 'motel'], ['tourism', 'resort']],
   },
   {
     key: 'hospitals',
     label: 'Hospitals and healthcare',
-    aliases: ['government hospitals', 'government hospital', 'hospitals', 'hospital'],
+    aliases: ['government hospitals', 'government hospital', 'multispeciality hospitals', 'multispecialty hospitals', 'hospitals', 'hospital'],
     tags: [['amenity', 'hospital'], ['healthcare', 'hospital']],
   },
   {
     key: 'clinics',
     label: 'Clinics and doctors',
-    aliases: ['medical facilities', 'medical facility', 'clinics', 'clinic', 'doctors', 'medical centres', 'medical centers', 'healthcare'],
+    aliases: [
+      'medical facilities', 'medical facility', 'health clinics', 'health clinic',
+      'health centres', 'health centers', 'polyclinics', 'polyclinic',
+      'clinics', 'clinic', 'doctors', 'medical centres', 'medical centers', 'healthcare',
+    ],
     tags: [
       ['amenity', 'clinic'], ['amenity', 'doctors'], ['healthcare', 'clinic'],
       ['healthcare', 'doctor'], ['healthcare', 'health_centre'], ['healthcare', 'health_post'],
@@ -190,13 +216,13 @@ const CATEGORY_DEFINITIONS = [
   {
     key: 'pharmacies',
     label: 'Pharmacies',
-    aliases: ['pharmacies', 'pharmacy', 'chemist', 'chemists', 'drugstores', 'drug stores'],
+    aliases: ['pharmacies', 'pharmacy', 'chemist', 'chemists', 'drugstores', 'drugstore', 'drug stores', 'drug store', 'medical stores', 'medical store'],
     tags: [['amenity', 'pharmacy'], ['healthcare', 'pharmacy'], ['shop', 'chemist']],
   },
   {
     key: 'banks',
     label: 'Banks',
-    aliases: ['banks', 'bank'],
+    aliases: ['bank branches', 'bank branch', 'banks', 'bank'],
     tags: [['amenity', 'bank']],
   },
   {
@@ -230,7 +256,11 @@ const CATEGORY_DEFINITIONS = [
   {
     key: 'shopping_malls',
     label: 'Shopping centres and malls',
-    aliases: ['shopping centres', 'shopping centers', 'shopping centre', 'shopping center', 'shopping malls', 'shopping mall', 'malls', 'mall'],
+    aliases: [
+      'shopping centres', 'shopping centers', 'shopping centre', 'shopping center',
+      'shopping malls', 'shopping mall', 'shopping complexes', 'shopping complex',
+      'shopping plazas', 'shopping plaza', 'megamalls', 'megamall', 'malls', 'mall',
+    ],
     tags: [['shop', 'mall']],
   },
   {
@@ -266,7 +296,7 @@ const CATEGORY_DEFINITIONS = [
   {
     key: 'education',
     label: 'Educational institutions',
-    aliases: ['educational institutions', 'schools', 'school'],
+    aliases: ['educational institutions', 'educational institution', 'schools', 'school', 'kindergartens', 'kindergarten'],
     tags: [['amenity', 'school'], ['amenity', 'university'], ['amenity', 'college'], ['amenity', 'kindergarten']],
   },
   {
