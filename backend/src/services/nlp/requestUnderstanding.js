@@ -12,10 +12,16 @@ const CATEGORY_ALIASES = [
   { key: 'beauty_salon', label: 'beauty salon', aliases: ['beauty salons', 'beauty parlours', 'beauty parlors', 'beauty parlour', 'beauty salon'] },
   { key: 'parks', label: 'park', aliases: ['parks', 'park', 'gardens', 'garden', 'playgrounds', 'playground'] },
   { key: 'restaurants', label: 'restaurant', aliases: ['restaurants', 'restaurant', 'cafes', 'cafe', 'food courts'] },
-  { key: 'hospitals', label: 'hospital', aliases: ['hospitals', 'hospital', 'clinics', 'clinic', 'medical centre', 'medical center'] },
+  { key: 'hospitals', label: 'hospital', aliases: ['hospitals', 'hospital', 'clinics', 'clinic', 'medical clinics', 'medical clinic', 'medical centre', 'medical center', 'cardiologists', 'cardiologist', 'cardiology'] },
   { key: 'pharmacies', label: 'pharmacy', aliases: ['pharmacies', 'pharmacy', 'medical shops', 'medical shop', 'chemists', 'chemist'] },
-  { key: 'laptop_repair', label: 'laptop repair shop', aliases: ['laptop repair shops', 'laptop repair centres', 'laptop repair centers', 'laptop repair', 'computer repair', 'computer repair shops'] },
-  { key: 'mobile_repair', label: 'mobile repair shop', aliases: ['mobile repair shops', 'mobile repair centres', 'mobile repair centers', 'mobile repair', 'phone repair', 'phone repair shops'] },
+  { key: 'laptop_repair', label: 'laptop repair shop', aliases: ['laptop repair shops', 'laptop repair centres', 'laptop repair centers', 'laptop repair centre', 'laptop repair center', 'laptop repair', 'computer repair', 'computer repair shops'] },
+  { key: 'mobile_repair', label: 'mobile repair shop', aliases: ['mobile repair shops', 'mobile repair centres', 'mobile repair centers', 'mobile service centres', 'mobile service centers', 'mobile service centre', 'mobile service center', 'mobile repair', 'phone repair', 'phone repair shops'] },
+  { key: 'petrol_pumps', label: 'petrol pump', aliases: ['petrol pumps', 'petrol pump', 'petrol bunks', 'petrol bunk', 'gas stations', 'gas station', 'fuel stations', 'fuel station'] },
+  { key: 'automobile_service', label: 'automobile service centre', aliases: ['automobile service centres', 'automobile service centers', 'automobile service centre', 'automobile service center', 'car service centres', 'car service centers', 'car repair', 'auto repair', 'car garage', 'mechanics', 'mechanic'] },
+  { key: 'ac_repair', label: 'AC repair service', aliases: ['ac repair services', 'ac repair service', 'ac repair shops', 'ac repair', 'air conditioner repair', 'appliance repair'] },
+  { key: 'electricians', label: 'electrician', aliases: ['electricians', 'electrician', 'electrical services', 'electrical repair'] },
+  { key: 'plumbers', label: 'plumber', aliases: ['plumbers', 'plumber', 'plumbing services', 'plumbing repair'] },
+  { key: 'banks', label: 'bank', aliases: ['banks', 'bank'] },
   { key: 'hotels', label: 'hotel', aliases: ['hotels', 'hotel', 'lodges', 'lodge', 'resorts', 'resort'] },
   { key: 'shopping_malls', label: 'shopping mall', aliases: ['shopping malls', 'shopping malls', 'shopping centres', 'shopping centers', 'mall', 'malls'] },
   { key: 'supermarkets', label: 'supermarket', aliases: ['supermarkets', 'supermarket', 'grocery stores', 'grocery store'] },
@@ -62,18 +68,30 @@ export function extractRadius(text = '') {
 }
 
 export function extractCategory(text = '') {
-  const lower = normalizeForMatching(canonicalizeSpelling(text)).replace(/[?.!,;]/g, ' ');
-  let best = null;
-  for (const category of CATEGORY_ALIASES) {
-    for (const alias of category.aliases) {
-      if (new RegExp(`(?:^|\\b)${alias.replace(/\s+/g, '\\s+')}(?:\\b|$)`, 'i').test(lower)) {
-        if (!best || alias.length > best.aliasLength) {
-          best = { key: category.key, label: category.label, aliasLength: alias.length };
+  const fullNormalized = normalizeForMatching(canonicalizeSpelling(text)).replace(/[?.!,;]/g, ' ');
+  const prefixOnly = fullNormalized
+    .replace(/\s+(?:near|around|beside|opposite|in|at)\s+(?!me\b|here\b|my\b).+$/i, '')
+    .trim();
+
+  const matchIn = (source) => {
+    let best = null;
+    for (const category of CATEGORY_ALIASES) {
+      for (const alias of category.aliases) {
+        if (new RegExp(`(?:^|\\b)${alias.replace(/\s+/g, '\\s+')}(?:\\b|$)`, 'i').test(source)) {
+          if (!best || alias.length > best.aliasLength) {
+            best = { key: category.key, label: category.label, aliasLength: alias.length };
+          }
         }
       }
     }
+    return best ? { key: best.key, label: best.label } : null;
+  };
+
+  if (prefixOnly && prefixOnly !== fullNormalized) {
+    const prefixMatch = matchIn(prefixOnly);
+    if (prefixMatch) return prefixMatch;
   }
-  return best ? { key: best.key, label: best.label } : null;
+  return matchIn(fullNormalized);
 }
 
 export function extractLocationPhrase(text = '') {
@@ -95,18 +113,18 @@ export function extractLocationPhrase(text = '') {
 }
 
 export function extractBusinessName(text = '', category = null) {
-  const src = String(text || '').trim();
+  const src = String(text || '').replace(/[?.!,;]+/g, ' ').replace(/\s+/g, ' ').trim();
   if (!src) return null;
   let candidate = src
     .replace(/^\s*(?:please\s+)?(?:find|search(?:\s+for)?|locate|show(?:\s+me)?|tell\s+me(?:\s+where)?|where\s+is|is)\s*/i, '')
     .split(/\s+and\s+/i)[0]
+    .replace(/\b(?:that\s+(?:replace|support|provide|offer|do|have|fix|repair|service|specialize\s+in)|providing|supporting)\b.+$/gi, '')
     .replace(/\b(?:near\s+(?:me|here)|around\s+(?:me|here)|close\s+to\s+me)\b/gi, '')
-    .replace(/\b(?:near|at|in)\s+[A-Za-z0-9][A-Za-z0-9 ,'-]{2,80}$/gi, '')
+    .replace(/\b(?:near|at|in|around)\s+(?!me\b|here\b|my\b)[A-Za-z0-9][A-Za-z0-9 ,'-]{1,80}$/gi, '')
     .replace(/\bwithin\s+\d+(?:\.\d+)?\s*(?:km|kilometers?|kilometres?|m|meters?|metres?)\b/gi, '')
     .replace(/\b(?:one|two|three|four|five|six|seven|eight|nine|ten|\d{1,2})\b/gi, '')
     .replace(/\b(?:and\s+)?other(?:\s+\w+)?/gi, '')
-    .replace(/[?.!,;]/g, ' ')
-    .replace(/\b(?:find|search|locate|show|tell|me|please|my|location|current)\b/gi, ' ')
+    .replace(/\b(?:find|search|locate|show|tell|me|please|my|location|current|verified|best-rated|top-rated|highest-rated|-rated)\b/gi, ' ')
     .replace(/\b(?:now|again|also|nearest|closest|some)\b/gi, ' ')
     .replace(/\s+/g, ' ')
     .trim();

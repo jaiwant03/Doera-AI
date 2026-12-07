@@ -1113,6 +1113,7 @@ describe('Phase 12 — Global Location Intelligence 25-Scenario Verification Sui
         sourceUrl: 'https://osm.org/univ-1',
       },
     ];
+    const RegionModel = { find: () => ({ limit: () => ({ lean: async () => [] }) }) };
     const CoverageModel = { find: () => ({ lean: async () => [] }), exists: async () => true };
     const MembershipModel = { collection: { name: 'global_place_dataset_memberships' } };
     const PlaceModel = {
@@ -1132,16 +1133,16 @@ describe('Phase 12 — Global Location Intelligence 25-Scenario Verification Sui
       },
     };
 
-    const kgRes = await searchGlobalPlaces('K.G. Hospital', { PlaceModel, CoverageModel, MembershipModel });
+    const kgRes = await searchGlobalPlaces('K.G. Hospital', { RegionModel, PlaceModel, CoverageModel, MembershipModel });
     expect(kgRes.status).toBe('OK');
     expect(kgRes.results[0].name).toBe('KG Hospital');
     expect(kgRes.namedEntity).toBe('K.G. Hospital');
 
-    const stRes = await searchGlobalPlaces("St. Mary's Cathedral", { PlaceModel, CoverageModel, MembershipModel });
+    const stRes = await searchGlobalPlaces("St. Mary's Cathedral", { RegionModel, PlaceModel, CoverageModel, MembershipModel });
     expect(stRes.status).toBe('OK');
     expect(stRes.results[0].name).toBe("Saint Mary's Cathedral");
 
-    const psgRes = await searchGlobalPlaces('PSG Tech', { PlaceModel, CoverageModel, MembershipModel });
+    const psgRes = await searchGlobalPlaces('PSG Tech', { RegionModel, PlaceModel, CoverageModel, MembershipModel });
     expect(psgRes.status).toBe('OK');
     expect(psgRes.results[0].name).toBe('PSG College of Technology');
 

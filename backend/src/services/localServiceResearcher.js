@@ -276,6 +276,26 @@ export const LOCAL_CATEGORY_CATALOG = [
     rejectPattern: /\b(hospital|clinic|park|cinema|restaurant|barber)\b/i,
   },
   {
+    key: 'automobile_service',
+    serviceCategory: 'Automobile Service & Repair',
+    categoryTitle: 'Automobile Service Centres',
+    searchTerms: ['car repair', 'auto repair', 'car service center', 'automobile workshop'],
+    osmTags: ['[shop=car_repair]', '[craft=car_repair]'],
+    allowedOsmTypes: ['car_repair', 'tyres', 'car'],
+    matchPattern: /\b(automobile\s*service|car\s*(?:repair|service|garage|mechanic)|auto\s*repair|vehicle\s*service)\b/i,
+    rejectPattern: /\b(hospital|clinic|park|cinema|restaurant|barber)\b/i,
+  },
+  {
+    key: 'ac_repair',
+    serviceCategory: 'AC & Appliance Repair',
+    categoryTitle: 'AC & Appliance Repair Services',
+    searchTerms: ['ac repair', 'air conditioner repair', 'appliance repair'],
+    osmTags: ['[shop=appliance]', '[craft=hvac]', '[shop=electronics]'],
+    allowedOsmTypes: ['appliance', 'hvac', 'electronics'],
+    matchPattern: /\b(ac\s*repair|air\s*conditioner\s*repair|appliance\s*repair)\b/i,
+    rejectPattern: /\b(hospital|clinic|park|cinema|restaurant|barber)\b/i,
+  },
+  {
     key: 'service_centres',
     serviceCategory: 'Service Centres',
     categoryTitle: 'Service Centres',
@@ -497,6 +517,20 @@ export const LOCAL_CATEGORY_CATALOG = [
 export function extractLocalCategory(text = '') {
   const lower = String(text || '').toLowerCase().trim();
   if (!lower) return null;
+
+  const servicePrefix = lower
+    .replace(/[?.!,;]+/g, ' ')
+    .replace(/\s+(?:near|around|beside|opposite|in|at)\s+(?!me\b|here\b|my\b).+$/i, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  if (servicePrefix && servicePrefix !== lower) {
+    for (const cat of LOCAL_CATEGORY_CATALOG) {
+      if (cat.matchPattern.test(servicePrefix)) {
+        return { ...cat };
+      }
+    }
+  }
 
   for (const cat of LOCAL_CATEGORY_CATALOG) {
     if (cat.matchPattern.test(lower)) {
@@ -1038,7 +1072,7 @@ class LocalServiceResearcher {
       if (!hasExplicitCount) targetCount = understanding.count || 5;
     }
     let serviceRequirement = null;
-    const reqMatch = text.match(/\b(?:that\s+(?:provide|offer|do|have)|for|with)\s+([A-Za-z0-9\s-]{4,50})(?:[.,;]|$)/i);
+    const reqMatch = text.match(/\b(?:that\s+(?:replace|support|provide|offer|do|have|fix|repair|service|specialize\s+in)|providing|supporting|for|with)\s+([A-Za-z0-9\s-]{4,50})(?:[.,;]|$)/i);
     if (reqMatch && reqMatch[1] && !/^(?:me|near me|you|all)$/i.test(reqMatch[1].trim())) {
       serviceRequirement = reqMatch[1].trim();
     }
@@ -1110,11 +1144,12 @@ class LocalServiceResearcher {
       }
     }
 
-    // 1. If explicit user-entered location in text
+    // 1. If explicit user-entered location or landmark in text
     if (extractedPlace) {
       targetCity = extractedPlace;
       locationSource = 'user_specified';
       locationSourceLabel = 'Approximate locality';
+      const isLandmarkAnchor = /\b(?:near|around|beside|opposite)\s+/i.test(text);
       try {
         const geo = await locationService.geocode(extractedPlace);
         if (geo && typeof geo.lat === 'number' && typeof geo.lng === 'number') {
@@ -1129,13 +1164,31 @@ class LocalServiceResearcher {
             center._boundingBox = geo.boundingBox;
           }
         } else {
-          targetLocation = extractedPlace;
+          return {
+            isLocationRequired: true,
+            searchState: 'LOCATION_REQUIRED',
+            locationReason: isLandmarkAnchor ? 'LANDMARK_NOT_RESOLVED' : 'LOCATION_NOT_RESOLVED',
+            locationSource: 'unresolved_location',
+            unresolvedLocation: extractedPlace,
+            categoryKey,
+            serviceCategory,
+            categoryTitle,
+            targetCount,
+            radiusKm,
+            hasExplicitRadius,
+            radiusLabel,
+            brandQuery,
+            exactBusinessName,
+            hasExplicitCount,
+            serviceRequirement,
+            searchTerms,
+          };
         }
       } catch (_) {
         targetLocation = extractedPlace;
       }
       targetLocationLabel = `${targetLocation} (${locationSourceLabel})`;
-    } else if (isNearMe) {
+    } else if (isNearMe || (userLocation && !userLocation.denied && (validateCoordinates(userLocation?.lat, userLocation?.lng).valid || (userLocation?.name && !/detected location|current location|your location|live gps position|unknown/i.test(userLocation.name))))) {
       // 2. "near me" requested
       if (userLocation?.denied || userLocation?.source === 'denied') {
         return {
