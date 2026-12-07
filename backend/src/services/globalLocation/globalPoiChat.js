@@ -126,6 +126,36 @@ function formatDistance(distanceMeters) {
     : `${(distanceMeters / 1000).toFixed(1)} km`;
 }
 
+const MISSING_PLACEHOLDER_PATTERN =
+  /^(?:not\s+available(?:\s+in\s+source\s+data)?|unknown|n\/?a|null|undefined|none|nil|no\s+information\s+available|no\s+rating\s+from\s+source|rating\s+not\s+verified|address\s+not\s+provided\s+by\s+source|-)$/i;
+
+function cleanOptionalValue(value) {
+  if (value === null || value === undefined) return null;
+  const trimmed = String(value).trim();
+  if (!trimmed || MISSING_PLACEHOLDER_PATTERN.test(trimmed)) return null;
+  return trimmed;
+}
+
+function isValidWebsiteUrl(value) {
+  const cleaned = cleanOptionalValue(value);
+  if (!cleaned) return false;
+  try {
+    const parsed = new URL(cleaned);
+    return parsed.protocol === 'http:' || parsed.protocol === 'https:';
+  } catch {
+    return false;
+  }
+}
+
+function isValidCoordinatePair(lat, lng) {
+  return Number.isFinite(lat) &&
+    lat >= -90 &&
+    lat <= 90 &&
+    Number.isFinite(lng) &&
+    lng >= -180 &&
+    lng <= 180;
+}
+
 function escapeMarkdownText(value) {
   return String(value ?? '')
     .replace(/[\u0000-\u001f\u007f]/g, ' ')
@@ -245,7 +275,7 @@ export function formatGlobalPoiResponse(result) {
   results.forEach((place, index) => {
     const lat = place.lat ?? place.coordinates?.latitude ?? (Array.isArray(place.coordinates) ? place.coordinates[1] : null);
     const lng = place.lng ?? place.coordinates?.longitude ?? (Array.isArray(place.coordinates) ? place.coordinates[0] : null);
-    const formattedAddress = typeof place.address === 'string'
+    const rawAddress = typeof place.address === 'string'
       ? place.address
       : place.address?.formatted || [
           place.address?.locality,
@@ -253,23 +283,30 @@ export function formatGlobalPoiResponse(result) {
           place.address?.stateOrProvince,
           place.address?.country,
         ].filter(Boolean).join(', ');
+    const formattedAddress = cleanOptionalValue(rawAddress);
     const distance = formatDistance(place.distanceMeters);
+    const website = isValidWebsiteUrl(place.website) ? cleanOptionalValue(place.website) : null;
+    const phone = cleanOptionalValue(place.phone);
+    const openingHours = cleanOptionalValue(place.openingHours);
+    const rating = cleanOptionalValue(place.rating);
+    const hasCoords = isValidCoordinatePair(lat, lng);
 
-    lines.push(`${index + 1}. **${escapeMarkdownText(place.name || 'Unnamed OSM object')}**`);
+    lines.push(`${index + 1}. **${escapeMarkdownText(cleanOptionalValue(place.name) || 'Unnamed OSM object')}**`);
     lines.push(`   - Category: ${escapeMarkdownText(place.categoryLabel || categoryLabel)}`);
-    lines.push(`   - Address: ${formattedAddress ? escapeMarkdownText(formattedAddress) : 'Not available in source data'}`);
+    if (formattedAddress) lines.push(`   - Address: ${escapeMarkdownText(formattedAddress)}`);
     if (distance) lines.push(`   - Distance: ${distance}`);
-    if (Number.isFinite(lat) && Number.isFinite(lng)) {
+    if (rating) lines.push(`   - Rating: ${escapeMarkdownText(rating)}`);
+    if (hasCoords) {
       lines.push(`   - Coordinates: ${lat}, ${lng}`);
       lines.push(`   - Directions: [Get Directions](https://www.google.com/maps/dir/?api=1&destination=${lat},${lng})`);
     }
-    lines.push(`   - Website: ${place.website ? escapeMarkdownText(place.website) : 'Not available in source data'}`);
-    lines.push(`   - Contact: ${place.phone ? escapeMarkdownText(place.phone) : 'Not available in source data'}`);
-    lines.push(`   - Opening Hours: ${place.openingHours ? escapeMarkdownText(place.openingHours) : 'Not available in source data'}`);
+    if (website) lines.push(`   - Website: ${escapeMarkdownText(website)}`);
+    if (phone) lines.push(`   - Contact: ${escapeMarkdownText(phone)}`);
+    if (openingHours) lines.push(`   - Opening Hours: ${escapeMarkdownText(openingHours)}`);
     if (place.sourceUrl) {
       lines.push(`   - Source: [OpenStreetMap](${place.sourceUrl})`);
-    } else {
-      lines.push('   - Source: OpenStreetMap (DOERA Geographic Database)');
+    } else if (cleanOptionalValue(place.source)) {
+      lines.push(`   - Source: ${escapeMarkdownText(place.source)}`);
     }
   });
 
@@ -314,8 +351,8 @@ export function buildGlobalPoiLocationData(result) {
       .map((place, index) => {
         const lat = place.lat ?? place.coordinates?.latitude ?? (Array.isArray(place.coordinates) ? place.coordinates[1] : null);
         const lng = place.lng ?? place.coordinates?.longitude ?? (Array.isArray(place.coordinates) ? place.coordinates[0] : null);
-        if (!Number.isFinite(lat) || !Number.isFinite(lng)) return null;
-        const address = typeof place.address === 'string'
+        if (!isValidCoordinatePair(lat, lng)) return null;
+        const rawAddress = typeof place.address === 'string'
           ? place.address
           : place.address?.formatted || [
               place.address?.locality,
@@ -323,19 +360,26 @@ export function buildGlobalPoiLocationData(result) {
               place.address?.stateOrProvince,
               place.address?.country,
             ].filter(Boolean).join(', ');
+        const address = cleanOptionalValue(rawAddress);
+        const website = isValidWebsiteUrl(place.website) ? cleanOptionalValue(place.website) : null;
+        const phone = cleanOptionalValue(place.phone);
+        const openingHours = cleanOptionalValue(place.openingHours);
+        const rating = cleanOptionalValue(place.rating);
         return {
           id: place.id,
           index: index + 1,
-          name: place.name || `Unnamed ${(place.categoryLabel || place.category || 'place').toLowerCase()} place`,
-          address: address || 'Not available in source data',
+          name: cleanOptionalValue(place.name) || 'Unnamed OSM object',
+          address,
           lat,
           lng,
           category: place.categoryKey || place.category,
-          website: place.website || null,
-          phone: place.phone || null,
-          openingHours: place.openingHours || null,
-          source: 'OpenStreetMap',
-          sourceUrl: place.sourceUrl,
+          website,
+          phone,
+          openingHours,
+          rating,
+          hideMissingFields: true,
+          source: cleanOptionalValue(place.source) || 'OpenStreetMap',
+          sourceUrl: place.sourceUrl || null,
           distanceKm: place.distanceKm ?? (Number.isFinite(place.distanceMeters) ? Number((place.distanceMeters / 1000).toFixed(2)) : null),
           tags: place.sourceTags || {},
         };

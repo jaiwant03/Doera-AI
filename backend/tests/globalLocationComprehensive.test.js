@@ -418,8 +418,10 @@ describe('Phase 12 — Global Location Intelligence 25-Scenario Verification Sui
     };
     const md = formatGlobalPoiResponse(mockDbResult);
     expect(md).toContain('VOC Park');
-    expect(md).toContain('Website: Not available in source data');
-    expect(md).toContain('Contact: Not available in source data');
+    expect(md).not.toContain('Website:');
+    expect(md).not.toContain('Contact:');
+    expect(md).not.toContain('Not available');
+    expect(md).not.toContain('No rating');
     expect(md).toContain('Opening Hours: 06:00\\-20:00');
     expect(md).toContain('Get Directions');
     const mapData = buildGlobalPoiLocationData(mockDbResult);
@@ -718,5 +720,77 @@ describe('Phase 12 — Global Location Intelligence 25-Scenario Verification Sui
     const t4 = await handle({ message: 'Show its directions', userId: 'u1', conversation });
     expect(t4.aiMessage.content).toContain('Get Directions');
     expect(t4.locationData.places).toHaveLength(1);
+  });
+
+  test('Phase 11: suppresses all missing and placeholder optional fields in chat responses and map payloads', () => {
+    const baseResult = {
+      status: 'OK',
+      parsed: parseGlobalLocationRequest('Find 6 parks near me'),
+      location: { mode: 'NEAR_ME', coordinates: [76.9558, 11.0168], radiusMeters: 5000 },
+      coverage: { status: 'IMPORTED' },
+      attribution: '© OpenStreetMap contributors',
+      page: 1,
+      pageSize: 6,
+      requestedCount: 6,
+      hasMore: false,
+      results: [
+        { id: '1', name: 'Name Only Park', category: 'parks' },
+        { id: '2', name: 'Coords Park', category: 'parks', lat: 11.01, lng: 76.95 },
+        { id: '3', name: 'Addr Dist Park', category: 'parks', address: { formatted: 'MG Road, Coimbatore' }, distanceMeters: 850 },
+        { id: '4', name: 'Phone Web Park', category: 'parks', phone: '+91 422 2222222', website: 'https://park.example.org' },
+        {
+          id: '5',
+          name: 'Full Details Park',
+          category: 'parks',
+          lat: 11.02,
+          lng: 76.96,
+          address: { formatted: 'Avinashi Road' },
+          distanceMeters: 1500,
+          phone: '+91 422 3333333',
+          website: 'https://full.example.org',
+          openingHours: '06:00-20:00',
+          rating: '4.6',
+          sourceUrl: 'https://www.openstreetmap.org/node/5',
+        },
+        {
+          id: '6',
+          name: 'Placeholder Park',
+          category: 'parks',
+          address: 'Not available in source data',
+          website: 'not-a-url',
+          phone: 'Unknown',
+          openingHours: 'N/A',
+          rating: 'No rating from source',
+        },
+      ],
+    };
+
+    const md = formatGlobalPoiResponse(baseResult);
+    expect(md).toContain('Name Only Park');
+    expect(md).toContain('Coords Park');
+    expect(md).toContain('Addr Dist Park');
+    expect(md).toContain('Address: MG Road, Coimbatore');
+    expect(md).toContain('Distance: 850 m');
+    expect(md).toContain('Phone Web Park');
+    expect(md).toContain('Contact: \\+91 422 2222222');
+    expect(md).toContain('Full Details Park');
+    expect(md).toContain('Rating: 4\\.6');
+    expect(md).toContain('Opening Hours: 06:00\\-20:00');
+    expect(md).not.toMatch(/Not available|Unknown|N\/A|No information available|No rating from source/i);
+
+    const mapData = buildGlobalPoiLocationData(baseResult);
+    expect(mapData.places.every((p) => p.hideMissingFields === true)).toBe(true);
+    const fullMapPlace = mapData.places.find((p) => p.name === 'Full Details Park');
+    expect(fullMapPlace).toMatchObject({
+      address: 'Avinashi Road',
+      phone: '+91 422 3333333',
+      website: 'https://full.example.org',
+      openingHours: '06:00-20:00',
+      rating: '4.6',
+    });
+    const coordsOnlyMapPlace = mapData.places.find((p) => p.name === 'Coords Park');
+    expect(coordsOnlyMapPlace.address).toBeNull();
+    expect(coordsOnlyMapPlace.phone).toBeNull();
+    expect(coordsOnlyMapPlace.website).toBeNull();
   });
 });

@@ -76,18 +76,23 @@ export const createUserLocationIcon = () => {
  * Builds HTML string for Leaflet Popup
  */
 export const buildPopupContent = (place) => {
-  const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
-    `${place.lat},${place.lng}`
-  )}`;
+  const hasValidCoords = Number.isFinite(place.lat) && Number.isFinite(place.lng);
+  const directionsUrl = hasValidCoords
+    ? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${place.lat},${place.lng}`)}`
+    : null;
 
   const ratingHtml = place.rating
     ? `<span class="doera-popup-rating">★ ${escapeHtml(place.rating)}${
         place.reviewsCount ? ` (${escapeHtml(place.reviewsCount)})` : ''
       }</span>`
-    : '<span style="color:#8E7E95; font-size:11px;">Rating not verified</span>';
+    : !place.hideMissingFields
+      ? '<span style="color:#8E7E95; font-size:11px;">Rating not verified</span>'
+      : '';
 
   const distanceHtml = place.distanceKm
-    ? `<span style="color:#FF7BD5; font-weight:600;">${escapeHtml(place.distanceKm)} straight-line</span>`
+    ? `<span style="color:#FF7BD5; font-weight:600;">${escapeHtml(
+        typeof place.distanceKm === 'number' ? `${place.distanceKm} km` : place.distanceKm
+      )} straight-line</span>`
     : '';
 
   const phone = place.phone ? String(place.phone) : '';
@@ -95,23 +100,45 @@ export const buildPopupContent = (place) => {
     ? `<div style="font-size:11px; color:#D3C4D6; margin-bottom:6px;">📞 <a href="tel:${encodeURIComponent(phone.replace(/[^\d+*#;]/g, ''))}" style="color:#FF55BD; text-decoration:none;">${escapeHtml(phone)}</a></div>`
     : '';
 
-  return `
-    <div class="doera-popup-card">
-      <div class="doera-popup-title">${escapeHtml(place.name || 'Location')}</div>
-      <div class="doera-popup-address">${escapeHtml(place.address || '')}</div>
-      <div class="doera-popup-meta">
-        ${ratingHtml}
-        ${distanceHtml}
-      </div>
-      ${phoneHtml}
-      ${place.source ? `<div class="doera-popup-address">Source: ${escapeHtml(place.source)}</div>` : ''}
-      ${place.verificationStatus === 'NOT_INDEPENDENTLY_VERIFIED' ? '<div class="doera-popup-address">Source-listed; not independently verified</div>' : ''}
-      <a href="${directionsUrl}" target="_blank" rel="noopener noreferrer" class="doera-popup-directions-btn">
+  const hoursHtml = place.openingHours
+    ? `<div style="font-size:11px; color:#D3C4D6; margin-bottom:6px;">${escapeHtml(place.openingHours)}</div>`
+    : '';
+
+  const safeWebsite = place.website && /^https?:\/\//i.test(String(place.website).trim())
+    ? String(place.website).trim()
+    : null;
+  const websiteHtml = safeWebsite
+    ? `<div style="font-size:11px; margin-bottom:6px;"><a href="${escapeHtml(safeWebsite)}" target="_blank" rel="noopener noreferrer" style="color:#FF55BD; text-decoration:none;">Website</a></div>`
+    : '';
+
+  const addressHtml = place.address
+    ? `<div class="doera-popup-address">${escapeHtml(place.address)}</div>`
+    : '';
+
+  const metaHtml = ratingHtml || distanceHtml
+    ? `<div class="doera-popup-meta">${ratingHtml}${distanceHtml}</div>`
+    : '';
+
+  const directionsHtml = directionsUrl
+    ? `<a href="${directionsUrl}" target="_blank" rel="noopener noreferrer" class="doera-popup-directions-btn">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
           <polygon points="3 11 22 2 13 21 11 13 3 11"/>
         </svg>
         Get Directions
-      </a>
+      </a>`
+    : '';
+
+  return `
+    <div class="doera-popup-card">
+      <div class="doera-popup-title">${escapeHtml(place.name || 'Location')}</div>
+      ${addressHtml}
+      ${metaHtml}
+      ${phoneHtml}
+      ${hoursHtml}
+      ${websiteHtml}
+      ${place.source ? `<div class="doera-popup-address">Source: ${escapeHtml(place.source)}</div>` : ''}
+      ${!place.hideMissingFields && place.verificationStatus === 'NOT_INDEPENDENTLY_VERIFIED' ? '<div class="doera-popup-address">Source-listed; not independently verified</div>' : ''}
+      ${directionsHtml}
     </div>
   `;
 };

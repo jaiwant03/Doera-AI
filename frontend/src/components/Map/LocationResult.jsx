@@ -4,9 +4,13 @@ import { Navigation, Star, Phone, ExternalLink } from 'lucide-react';
 const LocationResult = ({ place, index, isSelected, onSelect }) => {
   if (!place) return null;
 
-  const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
-    `${place.lat},${place.lng}`
-  )}`;
+  const hasValidCoords = Number.isFinite(place.lat) && Number.isFinite(place.lng);
+  const directionsUrl = hasValidCoords
+    ? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${place.lat},${place.lng}`)}`
+    : null;
+  const safeWebsite = place.website && /^https?:\/\//i.test(String(place.website).trim())
+    ? String(place.website).trim()
+    : null;
 
   return (
     <div
@@ -21,12 +25,32 @@ const LocationResult = ({ place, index, isSelected, onSelect }) => {
           <h4 className="doera-place-name" title={place.name}>
             {place.name}
           </h4>
-          <p className="doera-place-addr">
-            {place.address}
-          </p>
+          {place.address && (
+            <p className="doera-place-addr">
+              {place.address}
+            </p>
+          )}
           {place.phone && (
             <p style={{ fontSize: '11px', color: '#FF7BD5', marginTop: '3px', display: 'flex', alignItems: 'center', gap: '4px' }}>
               <Phone size={11} aria-hidden="true" /> {place.phone}
+            </p>
+          )}
+          {place.openingHours && (
+            <p style={{ fontSize: '11px', color: '#D3C4D6', marginTop: '2px' }}>
+              {place.openingHours}
+            </p>
+          )}
+          {safeWebsite && (
+            <p style={{ fontSize: '11px', marginTop: '2px' }}>
+              <a
+                href={safeWebsite}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ color: '#FF55BD', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '4px' }}
+                onClick={(e) => e.stopPropagation()}
+              >
+                <ExternalLink size={10} aria-hidden="true" /> Website
+              </a>
             </p>
           )}
         </div>
@@ -73,9 +97,9 @@ const LocationResult = ({ place, index, isSelected, onSelect }) => {
               {place.rating}
               {place.reviewsCount ? ` (${place.reviewsCount})` : ''}
             </span>
-          ) : (
+          ) : !place.hideMissingFields ? (
             <span style={{ color: '#887491', fontSize: '10.5px' }}>No rating from source</span>
-          )}
+          ) : null}
 
           {place.distanceKm && (
             <span className="doera-place-dist">
@@ -84,16 +108,18 @@ const LocationResult = ({ place, index, isSelected, onSelect }) => {
           )}
         </div>
 
-        <a
-          href={directionsUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="doera-directions-link"
-          onClick={(e) => e.stopPropagation()}
-        >
-          <Navigation size={12} aria-hidden="true" />
-          Directions
-        </a>
+        {directionsUrl && (
+          <a
+            href={directionsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="doera-directions-link"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <Navigation size={12} aria-hidden="true" />
+            Directions
+          </a>
+        )}
       </div>
     </div>
   );
