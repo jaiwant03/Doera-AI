@@ -30,6 +30,15 @@ export const config = {
   googleRedirectUri: process.env.GOOGLE_REDIRECT_URI || process.env.GOOGLE_CALLBACK_URL || process.env.GMAIL_OAUTH_REDIRECT_URI || (process.env.RENDER_EXTERNAL_URL ? `${process.env.RENDER_EXTERNAL_URL.replace(/\/+$/, '')}/api/integrations/google/callback` : (process.env.NODE_ENV === 'production' ? 'https://doera-ai.onrender.com/api/integrations/google/callback' : 'http://localhost:5000/api/integrations/google/callback')),
   googlePlacesApiKey: process.env.GOOGLE_PLACES_API_KEY || '',
 
+  // Geoapify Places API External Fallback (Backend-only; never expose to frontend)
+  geoapifyApiKey: (process.env.GEOAPIFY_API_KEY || '').trim(),
+  geoapifyDailyBudget: parseInt(process.env.GEOAPIFY_DAILY_BUDGET, 10) || 2500,
+  geoapifyRpmLimit: parseInt(process.env.GEOAPIFY_RPM_LIMIT, 10) || 30,
+  geoapifyUserRpmLimit: parseInt(process.env.GEOAPIFY_USER_RPM_LIMIT, 10) || 10,
+  geoapifyMaxConcurrency: parseInt(process.env.GEOAPIFY_MAX_CONCURRENCY, 10) || 3,
+  geoapifyTimeoutMs: parseInt(process.env.GEOAPIFY_TIMEOUT_MS, 10) || 8000,
+  geoapifyCacheTtlSeconds: parseInt(process.env.GEOAPIFY_CACHE_TTL_SECONDS, 10) || 900,
+
   // External Self-Hosted n8n Automation Engine (DO NOT DEPLOY TO VERCEL OR RENDER)
   n8nEnabled: process.env.N8N_ENABLED === 'true' || !!process.env.N8N_WEBHOOK_URL,
   n8nBaseUrl: process.env.N8N_BASE_URL || '',

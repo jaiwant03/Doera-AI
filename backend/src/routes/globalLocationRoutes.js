@@ -7,6 +7,7 @@ import {
   searchLiveGlobalPlaces,
   runGlobalLocationDiagnostics,
 } from '../services/globalLocation/liveSearchService.js';
+import externalPlacesResilience from '../services/externalPlaces/resilienceController.js';
 
 const router = express.Router();
 
@@ -90,7 +91,10 @@ router.get('/coverage', async (_req, res) => {
 router.get('/diagnostics', locationLimiter, async (_req, res) => {
   try {
     const diagnostics = await runGlobalLocationDiagnostics();
-    res.json(diagnostics);
+    res.json({
+      ...diagnostics,
+      externalPlaces: externalPlacesResilience.getDiagnosticsSnapshot(),
+    });
   } catch (error) {
     logger.error('[Global Location Routes] Diagnostics failed:', error.message);
     res.status(500).json({ error: 'Global location diagnostics failed.' });

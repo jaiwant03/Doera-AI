@@ -264,6 +264,16 @@ const CATEGORY_DEFINITIONS = [
     tags: [['shop', 'mall']],
   },
   {
+    key: 'jewellery',
+    label: 'Jewellery shops',
+    aliases: [
+      'jewellery shops', 'jewellery shop', 'jewellery stores', 'jewellery store',
+      'jewelry shops', 'jewelry shop', 'jewelry stores', 'jewelry store',
+      'jewellers', 'jeweller', 'jewelers', 'jeweler',
+    ],
+    tags: [['shop', 'jewelry'], ['shop', 'jewellery']],
+  },
+  {
     key: 'shops',
     label: 'Shops and stores',
     aliases: ['shops', 'shop', 'stores', 'store'],
@@ -353,6 +363,7 @@ const CLASSIFICATION_PRIORITY = [
   'gyms',
   'shopping_malls',
   'supermarkets',
+  'jewellery',
   'shops',
   'computer_shops',
 ];
