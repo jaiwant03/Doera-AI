@@ -24,6 +24,7 @@ export function isMissingOrPlaceholderName(name) {
 
 function buildPlaceFilter(category, includeUnnamed = false) {
   let filter;
+  const dbCategoryKey = category.mongoCategoryKey || category.key;
   if (category.key === 'shopping_malls') {
     const mallNameRx = /\b(?:mall|shopping\s+(?:cent(?:re|er)|complex|plaza|arcade)|galleria|megamall|city\s+cent(?:re|er))\b/i;
     filter = {
@@ -37,16 +38,22 @@ function buildPlaceFilter(category, includeUnnamed = false) {
         { 'sourceTags.building': 'retail', name: mallNameRx },
       ],
     };
-  } else if (new Set(['supermarkets', 'cinemas', 'amusement_parks', 'ev_charging', 'parking', 'places_of_worship', 'stadiums']).has(category.key)) {
+  } else if (new Set(['supermarkets', 'cinemas', 'amusement_parks', 'ev_charging', 'parking', 'places_of_worship', 'stadiums', 'jewellery']).has(category.key)) {
     const nonWildcardTags = (category.tags || []).filter(([, value]) => value !== '*');
     filter = {
       $or: [
-        { categoryKey: category.key },
+        { categoryKey: dbCategoryKey },
         ...nonWildcardTags.map(([key, value]) => ({ [`sourceTags.${key}`]: value })),
       ],
     };
+  } else if (new Set(['hostels', 'resorts', 'guest_houses']).has(category.key)) {
+    const nonWildcardTags = (category.tags || []).filter(([, value]) => value !== '*');
+    filter = {
+      categoryKey: dbCategoryKey,
+      $or: nonWildcardTags.map(([key, value]) => ({ [`sourceTags.${key}`]: value })),
+    };
   } else {
-    filter = { categoryKey: category.key };
+    filter = { categoryKey: dbCategoryKey };
     const nonWildcardTags = (category.tags || []).filter(([, value]) => value !== '*');
     if (nonWildcardTags.length > 0 && nonWildcardTags.length === (category.tags || []).length) {
       const tagKeys = [...new Set(nonWildcardTags.map(([key]) => key))];
@@ -1117,6 +1124,16 @@ async function searchGlobalPlacesUncached(query, {
     coverageStatus = places.length || nearbyCoverageRecords.length || pointCoverage ? 'PARTIALLY_IMPORTED' : 'NOT_IMPORTED';
   }
 
+  const distanceOriginForMapping =
+    parsed.location.mode === 'NEAR_ME' || parsed.location.mode === 'COORDINATES'
+      ? centerCoordinates
+      : isValidCoordinates(coordinates)
+        ? [coordinates.longitude, coordinates.latitude]
+        : centerCoordinates;
+  const activeRadiusMeters =
+    parsed.radius?.metres ||
+    ((parsed.location.mode === 'NEAR_ME' || parsed.location.mode === 'COORDINATES') ? DEFAULT_NEARBY_RADIUS_METRES : null);
+
   const filteredPlaces = (places || []).filter((place) => {
     const tags = place?.sourceTags && typeof place.sourceTags === 'object' ? place.sourceTags : {};
     if (parsed.category.key === 'shopping_malls' && Object.keys(tags).length > 0) {
@@ -1125,21 +1142,25 @@ async function searchGlobalPlacesUncached(query, {
       }
     }
     const hasCategoryTagKey = (parsed.category.tags || []).some(([key]) => typeof tags[key] === 'string');
+    const hasDisallowedTagKey = (parsed.category.disallowedTags || []).some(([key, val]) => tags[key] === val);
+    if (hasDisallowedTagKey) {
+      return false;
+    }
     if (hasCategoryTagKey && !categoryMatchesTags(parsed.category, tags, { name: place?.name })) {
       return false;
     }
     if (!parsed.includeUnnamed && isMissingOrPlaceholderName(place?.name)) {
       return false;
     }
+    if (activeRadiusMeters && distanceOriginForMapping && Array.isArray(place?.location?.coordinates)) {
+      const d = haversineDistanceMeters(distanceOriginForMapping, place.location.coordinates);
+      if (Number.isFinite(d) && d > activeRadiusMeters) {
+        return false;
+      }
+    }
     return true;
   });
 
-  const distanceOriginForMapping =
-    parsed.location.mode === 'NEAR_ME' || parsed.location.mode === 'COORDINATES'
-      ? centerCoordinates
-      : isValidCoordinates(coordinates)
-        ? [coordinates.longitude, coordinates.latitude]
-        : centerCoordinates;
   const includeDistance =
     parsed.location.mode === 'NEAR_ME' ||
     parsed.location.mode === 'COORDINATES' ||
@@ -1150,8 +1171,41 @@ async function searchGlobalPlacesUncached(query, {
     const distanceMeters = distanceOriginForMapping && includeDistance
       ? haversineDistanceMeters(distanceOriginForMapping, place.location.coordinates)
       : null;
-    return mapPlace(place, distanceMeters);
+    const mapped = mapPlace(place, distanceMeters);
+    if (parsed.category.key === 'accommodation' && place?.sourceTags?.tourism) {
+      const subtypeLabels = {
+        hotel: 'Hotel',
+        hostel: 'Hostel',
+        guest_house: 'Guest house',
+        motel: 'Motel',
+        resort: 'Resort',
+      };
+      if (subtypeLabels[place.sourceTags.tourism]) {
+        mapped.categoryLabel = subtypeLabels[place.sourceTags.tourism];
+      }
+    }
+    return mapped;
   });
+
+  // Universal spatial + normalized-name deduplication (preserves distinct businesses in same building)
+  const dedupedResults = [];
+  for (const item of mappedResults) {
+    const itemNorm = normalizeLocationName(item.name || '');
+    const isDup = dedupedResults.some((existing) => {
+      if (existing.osmType && existing.osmId && item.osmType && item.osmId &&
+          existing.osmType === item.osmType && String(existing.osmId) === String(item.osmId)) {
+        return true;
+      }
+      const existNorm = normalizeLocationName(existing.name || '');
+      if (!itemNorm || !existNorm || itemNorm !== existNorm) return false;
+      if (Number.isFinite(existing.lat) && Number.isFinite(existing.lng) && Number.isFinite(item.lat) && Number.isFinite(item.lng)) {
+        return haversineDistanceMeters([existing.lng, existing.lat], [item.lng, item.lat]) <= 120;
+      }
+      return false;
+    });
+    if (!isDup) dedupedResults.push(item);
+  }
+  mappedResults = dedupedResults;
 
   if (parsed.intentMode === 'NEAREST' && includeDistance) {
     mappedResults = [...mappedResults].sort((a, b) => {
