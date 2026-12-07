@@ -526,4 +526,106 @@ describe('Phase 12 — Global Location Intelligence 25-Scenario Verification Sui
     expect(parsed.geometry.coordinates[0][0]).toEqual(parsed.geometry.coordinates[0][4]);
     expect(parsed.representativePoint.type).toBe('Point');
   });
+
+  test('Phase 10: strict mall tags, unnamed/placeholder exclusion, exact counts, best/nearest/all parsing and formatting', async () => {
+    const p1 = parseGlobalLocationRequest('Tell me 1 best park place');
+    expect(p1.category.key).toBe('parks');
+    expect(p1.count).toBe(1);
+    expect(p1.intentMode).toBe('BEST');
+
+    const p2 = parseGlobalLocationRequest('Find one good park near me');
+    expect(p2.category.key).toBe('parks');
+    expect(p2.count).toBe(1);
+    expect(p2.location.mode).toBe('NEAR_ME');
+
+    const p3 = parseGlobalLocationRequest('Show me the nearest mall');
+    expect(p3.category.key).toBe('shopping_malls');
+    expect(p3.count).toBe(1);
+    expect(p3.intentMode).toBe('NEAREST');
+    expect(p3.location.mode).toBe('NEAR_ME');
+
+    const p4 = parseGlobalLocationRequest('Find all parks nearby');
+    expect(p4.category.key).toBe('parks');
+    expect(p4.wantsAll).toBe(true);
+    expect(p4.count).toBeNull();
+
+    const p5 = parseGlobalLocationRequest('Nearby hospitals');
+    expect(p5.category.key).toBe('hospitals');
+    expect(p5.count).toBeNull();
+
+    const poly = { type: 'Polygon', coordinates: [[[76.9, 10.9], [77.1, 10.9], [77.1, 11.1], [76.9, 11.1], [76.9, 10.9]]] };
+    const RegionModel = {
+      find: () => ({
+        limit: () => ({
+          lean: async () => [{
+            regionId: 'r-cbe',
+            name: 'Coimbatore',
+            normalizedName: 'coimbatore',
+            aliases: [],
+            regionType: 'district',
+            boundaryStatus: 'IMPORTED',
+            geometry: poly,
+            coverageExtractIds: ['ex1'],
+          }],
+        }),
+      }),
+    };
+    const CoverageModel = {
+      find: () => ({ lean: async () => [{ extractId: 'ex1', importStatus: 'IMPORTED', lastSuccessfulImportId: 'imp1', scope: 'STATE', scopeRegionId: 'r-cbe', availableCategories: ['shopping_malls', 'parks', 'hospitals', 'restaurants'] }] }),
+      exists: async () => true,
+    };
+    const MembershipModel = { collection: { name: 'global_place_dataset_memberships' } };
+
+    // 1 & 2: Nearby mall excludes shop=department_store / unnamed / placeholders and returns genuine shop=mall
+    const mallDocs = [
+      { _id: 'm1', categoryKey: 'shopping_malls', name: 'Kovai Pazhamudir Nilayam', location: { type: 'Point', coordinates: [76.95, 11.01] }, sourceTags: { shop: 'department_store' }, source: 'OpenStreetMap', sourceUrl: 'https://osm.org/1' },
+      { _id: 'm2', categoryKey: 'shopping_malls', name: '', location: { type: 'Point', coordinates: [76.95, 11.01] }, sourceTags: { shop: 'mall' }, source: 'OpenStreetMap', sourceUrl: 'https://osm.org/2' },
+      { _id: 'm3', categoryKey: 'shopping_malls', name: 'Unknown', location: { type: 'Point', coordinates: [76.95, 11.01] }, sourceTags: { shop: 'mall' }, source: 'OpenStreetMap', sourceUrl: 'https://osm.org/3' },
+      { _id: 'm4', categoryKey: 'shopping_malls', name: 'N/A', location: { type: 'Point', coordinates: [76.95, 11.01] }, sourceTags: { shop: 'mall' }, source: 'OpenStreetMap', sourceUrl: 'https://osm.org/4' },
+      { _id: 'm5', categoryKey: 'shopping_malls', name: 'Brookefields Mall', location: { type: 'Point', coordinates: [76.96, 11.01] }, sourceTags: { shop: 'mall', website: 'https://brookefields.example' }, source: 'OpenStreetMap', sourceUrl: 'https://osm.org/5' },
+    ];
+    const mallPlaceModel = { aggregate: async () => mallDocs };
+    const mallRes = await searchGlobalPlaces('Nearby mall', { coordinates: { latitude: 11.0168, longitude: 76.9558 }, PlaceModel: mallPlaceModel, CoverageModel, MembershipModel });
+    expect(mallRes.results.map((r) => r.name)).toEqual(['Brookefields Mall']);
+    expect(mallRes.requestedCount).toBe(5);
+
+    // 5 & 11: "Tell me 1 best park place" returns exactly 1 ranked by completeness/proximity without inventing ratings
+    const parkDocs = [
+      { _id: 'pk1', categoryKey: 'parks', name: 'Basic Park', location: { type: 'Point', coordinates: [76.955, 11.016] }, sourceTags: { leisure: 'park' }, source: 'OpenStreetMap', sourceUrl: 'https://osm.org/10' },
+      { _id: 'pk2', categoryKey: 'parks', name: 'VOC Park', location: { type: 'Point', coordinates: [76.966, 11.005] }, sourceTags: { leisure: 'park', website: 'https://voc.example', opening_hours: '06:00-20:00' }, source: 'OpenStreetMap', sourceUrl: 'https://osm.org/11' },
+    ];
+    const bestParkRes = await searchGlobalPlaces('Tell me 1 best park place', { coordinates: { latitude: 11.0168, longitude: 76.9558 }, PlaceModel: { aggregate: async () => parkDocs }, CoverageModel, MembershipModel });
+    expect(bestParkRes.results).toHaveLength(1);
+    expect(bestParkRes.results[0].name).toBe('VOC Park');
+    expect(bestParkRes.rankingBasis).toBe('DATABASE_COMPLETENESS_AND_PROXIMITY');
+    const bestMd = formatGlobalPoiResponse(bestParkRes);
+    expect(bestMd).toContain('# Best Park Near You');
+    expect(bestMd).not.toContain('4.5');
+
+    // 6, 7, 9: Respect exact requested counts (3 hospitals, 5 restaurants, 2 available when 5 requested)
+    const manyHospitals = Array.from({ length: 6 }, (_, i) => ({
+      _id: `h${i}`, categoryKey: 'hospitals', name: `Hospital ${i + 1}`, location: { type: 'Point', coordinates: [76.95 + i * 0.001, 11.01] }, sourceTags: { amenity: 'hospital' }, source: 'OpenStreetMap', sourceUrl: `https://osm.org/h${i}`,
+    }));
+    const hospRes = await searchGlobalPlaces('Find 3 hospitals near me', { coordinates: { latitude: 11.0168, longitude: 76.9558 }, PlaceModel: { aggregate: async () => manyHospitals }, CoverageModel, MembershipModel });
+    expect(hospRes.results).toHaveLength(3);
+
+    const twoRestaurants = [
+      { _id: 'r1', categoryKey: 'restaurants', name: 'Resto 1', location: { type: 'Point', coordinates: [76.95, 11.01] }, sourceTags: { amenity: 'restaurant' }, source: 'OpenStreetMap', sourceUrl: 'https://osm.org/r1' },
+      { _id: 'r2', categoryKey: 'restaurants', name: 'Resto 2', location: { type: 'Point', coordinates: [76.96, 11.01] }, sourceTags: { amenity: 'restaurant' }, source: 'OpenStreetMap', sourceUrl: 'https://osm.org/r2' },
+    ];
+    const restRes = await searchGlobalPlaces('Find 5 restaurants in Coimbatore', { RegionModel, PlaceModel: { aggregate: async () => twoRestaurants }, CoverageModel, MembershipModel });
+    expect(restRes.results).toHaveLength(2);
+    expect(formatGlobalPoiResponse(restRes)).toContain('only 2 matching records available for the requested 5');
+
+    // 10: No named matches returns honest NO_NAMED_MATCHES response
+    const onlyUnnamed = [{ _id: 'u1', categoryKey: 'parks', name: '', location: { type: 'Point', coordinates: [76.95, 11.01] }, sourceTags: { leisure: 'park' }, source: 'OpenStreetMap', sourceUrl: 'https://osm.org/u1' }];
+    const emptyNamedRes = await searchGlobalPlaces('Find 5 parks in Coimbatore', { RegionModel, PlaceModel: { aggregate: async () => onlyUnnamed }, CoverageModel, MembershipModel });
+    expect(emptyNamedRes.results).toHaveLength(0);
+    expect(emptyNamedRes.resultClassification).toBe('NO_NAMED_MATCHES');
+    expect(formatGlobalPoiResponse(emptyNamedRes)).toContain('No named matching places are available in the imported dataset');
+
+    // 14: Tokyo returns NOT_RECOGNIZED
+    const tokyoRes = await searchGlobalPlaces('Find 5 parks in Tokyo', { RegionModel, PlaceModel: { aggregate: async () => [] }, CoverageModel, MembershipModel });
+    expect(tokyoRes.status).toBe('NOT_RECOGNIZED');
+  });
 });
