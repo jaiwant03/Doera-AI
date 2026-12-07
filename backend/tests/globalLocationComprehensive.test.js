@@ -793,4 +793,97 @@ describe('Phase 12 — Global Location Intelligence 25-Scenario Verification Sui
     expect(coordsOnlyMapPlace.phone).toBeNull();
     expect(coordsOnlyMapPlace.website).toBeNull();
   });
+
+  test.each([
+    ['voc park', { queryType: 'NAMED_PLACE', namedEntity: 'voc park' }],
+    ['VOC Park near me', { queryType: 'NAMED_PLACE', namedEntity: 'VOC Park', mode: 'NEAR_ME' }],
+    ['Parks near me', { queryType: 'CATEGORY_SEARCH', namedEntity: null, cat: 'parks', mode: 'NEAR_ME' }],
+    ['Nearest park', { queryType: 'CATEGORY_SEARCH', namedEntity: null, cat: 'parks', intentMode: 'NEAREST', count: 1 }],
+    ['Distance to VOC Park', { queryType: 'NAMED_PLACE', namedEntity: 'VOC Park', wantsDistance: true }],
+    ['VOC Park in Coimbatore', { queryType: 'NAMED_PLACE', namedEntity: 'VOC Park', mode: 'EXPLICIT', locQuery: 'Coimbatore' }],
+    ['Eiffel Tower', { queryType: 'NAMED_PLACE', namedEntity: 'Eiffel Tower' }],
+    ['Eiffel Tower near me', { queryType: 'NAMED_PLACE', namedEntity: 'Eiffel Tower', mode: 'NEAR_ME' }],
+    ['Marina Beach', { queryType: 'NAMED_PLACE', namedEntity: 'Marina Beach' }],
+    ['Gandhipuram Bus Stand', { queryType: 'NAMED_PLACE', namedEntity: 'Gandhipuram Bus Stand' }],
+    ['Distance between Chennai and Coimbatore', { queryType: 'DISTANCE_BETWEEN', between: ['Chennai', 'Coimbatore'] }],
+  ])('Universal named-place vs category table: %s', (query, expected) => {
+    const parsed = parseGlobalLocationRequest(query);
+    expect(parsed.queryType).toBe(expected.queryType);
+    if ('namedEntity' in expected) expect(parsed.namedEntity).toBe(expected.namedEntity);
+    if ('cat' in expected) expect(parsed.category?.key).toBe(expected.cat);
+    if ('mode' in expected) expect(parsed.location.mode).toBe(expected.mode);
+    if ('locQuery' in expected) expect(parsed.location.query).toBe(expected.locQuery);
+    if ('intentMode' in expected) expect(parsed.intentMode).toBe(expected.intentMode);
+    if ('count' in expected) expect(parsed.count).toBe(expected.count);
+    if ('wantsDistance' in expected) expect(parsed.wantsDistance).toBe(expected.wantsDistance);
+    if ('between' in expected) expect(parsed.distanceBetween).toEqual(expected.between);
+  });
+
+  test('Non-location workflows remain protected and bare named places + follow-ups route cleanly', () => {
+    expect(classifyGlobalPoiIntent('Calculate 20% of 500')).toBeNull();
+    expect(classifyGlobalPoiIntent('Analyze this uploaded PDF')).toBeNull();
+    expect(classifyGlobalPoiIntent('Analyze this dataset')).toBeNull();
+    expect(classifyGlobalPoiIntent('Draft an email')).toBeNull();
+
+    expect(classifyGlobalPoiIntent('voc park')).not.toBeNull();
+    expect(classifyGlobalPoiIntent('VOC Park near me')).not.toBeNull();
+    expect(classifyGlobalPoiIntent('Eiffel Tower')).not.toBeNull();
+
+    const prevCtx = { query: 'Find 5 restaurants in Coimbatore', page: 1, pageSize: 5, categoryKey: 'restaurants', locationName: 'Coimbatore', lastResults: [{ id: '1', name: 'A' }] };
+    expect(classifyGlobalPoiIntent('Find 10 more hospitals', { previousContext: prevCtx })).toMatchObject({ isFollowUp: true, followUpAction: 'NEXT_PAGE', page: 2, pageSize: 10 });
+    expect(classifyGlobalPoiIntent('Only hospitals', { previousContext: prevCtx })).toMatchObject({ isFollowUp: true, followUpAction: 'SWITCH_CATEGORY' });
+    expect(classifyGlobalPoiIntent('Search within 10 km', { previousContext: prevCtx })).toMatchObject({ isFollowUp: true, followUpAction: 'CHANGE_RADIUS' });
+    expect(classifyGlobalPoiIntent('Show results in Madurai', { previousContext: prevCtx })).toMatchObject({ isFollowUp: true, followUpAction: 'CHANGE_LOCATION' });
+  });
+
+  test('Named-place fuzzy matching, missing user coords handling, and distance-between regions', async () => {
+    const docs = [
+      { _id: 'a1', categoryKey: 'hospitals', name: 'Apollo Hospital', normalizedName: 'apollo hospital', location: { type: 'Point', coordinates: [80.251, 13.063] }, sourceTags: { amenity: 'hospital' }, source: 'OpenStreetMap', sourceUrl: 'https://osm.org/a1' },
+    ];
+    const CoverageModel = { find: () => ({ lean: async () => [] }), exists: async () => true };
+    const MembershipModel = { collection: { name: 'global_place_dataset_memberships' } };
+
+    // Fuzzy misspelling: "Apolo Hospital" -> matches "Apollo Hospital"
+    let callCount = 0;
+    const PlaceModel = {
+      aggregate: async () => {
+        callCount += 1;
+        return callCount === 1 ? [] : docs;
+      },
+    };
+    const fuzzyRes = await searchGlobalPlaces('Where is Apolo Hospital?', { PlaceModel, CoverageModel, MembershipModel });
+    expect(fuzzyRes.status).toBe('OK');
+    expect(fuzzyRes.results).toHaveLength(1);
+    expect(fuzzyRes.results[0].name).toBe('Apollo Hospital');
+    expect(fuzzyRes.results[0].matchQuality).toBe('FUZZY_MATCH');
+
+    // Missing user coordinates on "Distance to Apollo Hospital" -> returns place with distanceMeters: null & userLocationMissing: true
+    const noCoordsRes = await searchGlobalPlaces('Distance to Apollo Hospital', {
+      PlaceModel: { aggregate: async () => docs },
+      CoverageModel,
+      MembershipModel,
+    });
+    expect(noCoordsRes.status).toBe('OK');
+    expect(noCoordsRes.userLocationMissing).toBe(true);
+    expect(noCoordsRes.results[0].distanceMeters).toBeNull();
+    expect(formatGlobalPoiResponse(noCoordsRes)).toContain('device location was not available');
+
+    // Distance between Chennai and Coimbatore
+    const regions = [
+      { regionId: 'r-chn', name: 'Chennai', normalizedName: 'chennai', aliases: [], regionType: 'city', representativePoint: { type: 'Point', coordinates: [80.2707, 13.0827] } },
+      { regionId: 'r-cbe', name: 'Coimbatore', normalizedName: 'coimbatore', aliases: [], regionType: 'district', representativePoint: { type: 'Point', coordinates: [76.9558, 11.0168] } },
+    ];
+    const RegionModel = {
+      find: (q) => ({
+        limit: () => ({
+          lean: async () => regions.filter((r) => q.$or.flatMap((c) => c.normalizedName?.$in || c.aliases?.$in || []).includes(r.normalizedName)),
+        }),
+      }),
+    };
+    const distRes = await searchGlobalPlaces('Distance between Chennai and Coimbatore', { RegionModel });
+    expect(distRes.status).toBe('OK');
+    expect(distRes.queryType).toBe('DISTANCE_BETWEEN');
+    expect(distRes.distanceKm).toBeGreaterThan(400);
+    expect(formatGlobalPoiResponse(distRes)).toContain('Straight-Line Distance Between Chennai and Coimbatore');
+  });
 });

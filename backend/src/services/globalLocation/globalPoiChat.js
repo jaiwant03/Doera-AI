@@ -8,9 +8,15 @@ const NON_GLOBAL_SERVICE_CATEGORIES = new Set(['laptop_repair', 'mobile_repair']
 const ACTION_OR_SERVICE_REQUEST =
   /\b(book|reserve|appointment|compare|cheapest|price|quote|call|contact|hire|repair|fix|service provider|plan|trip|itinerary|email|draft|send|invite|analy[sz]e|chart|spreadsheet|excel|report|visuali[sz]e)\b/i;
 const MORE_RESULTS_REQUEST =
-  /^(?:please\s+)?(?:(?:show|find|give|list|see)\s+(?:me\s+)?(?:\d+\s+)?(?:the\s+)?(?:more|next|additional|other|another)(?:\s+(?:results|places|ones|options))?|(?:more|next|additional|other|another)(?:\s+(?:results|places|ones|options))?)\b[?.!]*$/i;
+  /^(?:please\s+)?(?:(?:show|find|give|list|see)\s+(?:me\s+)?(?:\d+\s+)?(?:the\s+)?(?:more|next|additional|other|another)(?:\s+[a-z\s]{1,30})?|(?:more|next|additional|other|another)(?:\s+[a-z\s]{1,30})?)[?.!]*$/i;
 const LIMIT_FOLLOWUP_REQUEST =
   /^(?:please\s+)?(?:show|give|list|keep|only)\s+(?:me\s+)?(?:only\s+)?(one|two|three|four|five|six|seven|eight|nine|ten|\d{1,2})(?:\s+(?:results?|places?|ones?|options?))?[?.!]*$/i;
+const ONLY_CATEGORY_FOLLOWUP =
+  /^(?:please\s+)?(?:only|just|show\s+only)\s+(.+?)[?.!]*$/i;
+const CHANGE_LOCATION_FOLLOWUP =
+  /^(?:please\s+)?(?:show\s+(?:results\s+)?|search\s+)?(?:in|around)\s+(.+?)[?.!]*$/i;
+const CHANGE_RADIUS_FOLLOWUP =
+  /^(?:please\s+)?(?:search\s+)?within\s+\d+(?:\.\d+)?\s*(?:km|kilometers?|kilometres?|m|meters?|metres?)[?.!]*$/i;
 const NEAREST_FOLLOWUP_REQUEST =
   /\b(?:which\s+(?:one|place|restaurant|park|hospital|mall|pharmacy|hotel|school)\s+is\s+(?:the\s+)?(?:nearest|closest)|nearest\s+one|closest\s+one)\b/i;
 const DIRECTIONS_FOLLOWUP_REQUEST =
@@ -53,6 +59,43 @@ export function classifyGlobalPoiIntent(message, {
         followUpAction: 'NEXT_PAGE',
       };
     }
+    if (ONLY_CATEGORY_FOLLOWUP.test(trimmed) && parsed.category) {
+      const locPart = previousContext.locationName && previousContext.locationName !== 'your location'
+        ? `in ${previousContext.locationName}`
+        : 'near me';
+      return {
+        query: `Find ${previousContext.pageSize || 5} ${parsed.category.label.toLowerCase()} ${locPart}`,
+        page: 1,
+        pageSize: previousContext.pageSize || 5,
+        isFollowUp: true,
+        followUpAction: 'SWITCH_CATEGORY',
+      };
+    }
+    if (CHANGE_RADIUS_FOLLOWUP.test(trimmed) && parsed.radius && previousContext.categoryKey) {
+      const prevParsed = parseGlobalLocationRequest(previousContext.query);
+      const catLabel = prevParsed.category?.label?.toLowerCase() || 'places';
+      const locPart = previousContext.locationName && previousContext.locationName !== 'your location'
+        ? `in ${previousContext.locationName}`
+        : 'near me';
+      return {
+        query: `Find ${previousContext.pageSize || 5} ${catLabel} ${locPart} within ${parsed.radius.kilometres} km`,
+        page: 1,
+        pageSize: previousContext.pageSize || 5,
+        isFollowUp: true,
+        followUpAction: 'CHANGE_RADIUS',
+      };
+    }
+    if (CHANGE_LOCATION_FOLLOWUP.test(trimmed) && parsed.location.mode === 'EXPLICIT' && previousContext.categoryKey) {
+      const prevParsed = parseGlobalLocationRequest(previousContext.query);
+      const catLabel = prevParsed.category?.label?.toLowerCase() || 'places';
+      return {
+        query: `Find ${previousContext.pageSize || 5} ${catLabel} in ${parsed.location.query}`,
+        page: 1,
+        pageSize: previousContext.pageSize || 5,
+        isFollowUp: true,
+        followUpAction: 'CHANGE_LOCATION',
+      };
+    }
     const limitMatch = trimmed.match(LIMIT_FOLLOWUP_REQUEST);
     if (limitMatch && Array.isArray(previousContext.lastResults) && previousContext.lastResults.length > 0) {
       return {
@@ -92,10 +135,7 @@ export function classifyGlobalPoiIntent(message, {
     }
   }
 
-  const namedPlaceSearch = Boolean(
-    parsed.namedEntity &&
-    (parsed.category || EXPLICIT_LOCATION_OR_DIRECTIONS_VERB.test(message))
-  );
+  const namedPlaceSearch = Boolean(parsed.namedEntity) || parsed.queryType === 'DISTANCE_BETWEEN';
   const explicitSearch = namedPlaceSearch || (
     parsed.category &&
     (
@@ -229,8 +269,18 @@ export function formatGlobalPoiResponse(result) {
     return "## Geographic data unavailable\nLocation data is not currently available for this area in DOERA's geographic database.";
   }
 
+  if (result.status === 'OK' && result.queryType === 'DISTANCE_BETWEEN') {
+    const fromName = escapeMarkdownText(result.fromRegion?.name || '');
+    const toName = escapeMarkdownText(result.toRegion?.name || '');
+    return [
+      `## Straight-Line Distance Between ${fromName} and ${toName}`,
+      `- **Straight-line distance**: **${result.distanceKm} km** (between region representative points; road travel distance may be longer).`,
+      '© OpenStreetMap contributors · Open Database License (ODbL) 1.0',
+    ].join('\n\n');
+  }
+
   if (result.status === 'OK' && result.resultClassification === 'NAMED_PLACE_NOT_FOUND') {
-    return `## Place not found\nI could not find "${escapeMarkdownText(result.namedEntity || result.query || 'that place')}" in DOERA's imported geographic database.`;
+    return `## Place not verified in imported dataset\nI could not verify "${escapeMarkdownText(result.namedEntity || result.query || 'that place')}" in DOERA's currently imported geographic database. This dataset does not cover all regions worldwide.`;
   }
 
   const categoryLabel = result.parsed?.category?.label || 'Places';
@@ -262,6 +312,9 @@ export function formatGlobalPoiResponse(result) {
     `Search location: ${locationName}`,
     `Search radius / area: ${searchAreaLine}`,
     `Results: **${resultCount}** verified ${categoryLabel.toLowerCase()} match${resultCount === 1 ? '' : 'es'} found${requestedCount && resultCount < requestedCount ? ` (only ${resultCount} matching record${resultCount === 1 ? '' : 's'} available for the requested ${requestedCount})` : ''}`,
+    result.userLocationMissing
+      ? 'Note: Your device location was not available, so straight-line distance from your location could not be calculated.'
+      : null,
     result.parsed?.intentMode === 'BEST' && results.length > 0
       ? 'Note: Ranked as best available database match (source tag match, completeness, and proximity; no external ratings or reviews are available).'
       : null,
@@ -294,7 +347,7 @@ export function formatGlobalPoiResponse(result) {
     lines.push(`${index + 1}. **${escapeMarkdownText(cleanOptionalValue(place.name) || 'Unnamed OSM object')}**`);
     lines.push(`   - Category: ${escapeMarkdownText(place.categoryLabel || categoryLabel)}`);
     if (formattedAddress) lines.push(`   - Address: ${escapeMarkdownText(formattedAddress)}`);
-    if (distance) lines.push(`   - Distance: ${distance}`);
+    if (distance) lines.push(`   - Distance: ${distance} (straight-line)`);
     if (rating) lines.push(`   - Rating: ${escapeMarkdownText(rating)}`);
     if (hasCoords) {
       lines.push(`   - Coordinates: ${lat}, ${lng}`);
@@ -412,7 +465,7 @@ export function createGlobalPoiChatHandler({
     let result;
     if (
       intent.followUpAction &&
-      intent.followUpAction !== 'NEXT_PAGE' &&
+      ['LIMIT_COUNT', 'NEAREST_FROM_CONTEXT', 'DIRECTIONS_FROM_CONTEXT', 'DETAILS_FROM_CONTEXT'].includes(intent.followUpAction) &&
       Array.isArray(conversation?.globalPoiContext?.lastResults) &&
       conversation.globalPoiContext.lastResults.length > 0
     ) {
