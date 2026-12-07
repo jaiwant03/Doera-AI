@@ -384,6 +384,172 @@ function successfulDatasetMembershipStages(CoverageModel, MembershipModel) {
   ];
 }
 
+function escapeRegex(value) {
+  return String(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+async function searchNamedPlace(parsed, {
+  coordinates,
+  page = 1,
+  pageSize,
+  RegionModel,
+  PlaceModel,
+  CoverageModel,
+  MembershipModel,
+}) {
+  if (
+    PlaceModel === GlobalPlace &&
+    RegionModel === GeographicRegion &&
+    mongoose.connection &&
+    mongoose.connection.readyState !== 1
+  ) {
+    return {
+      status: 'DB_UNAVAILABLE',
+      message: "DOERA's geographic database is temporarily unavailable. Please try again shortly.",
+      parsed,
+      results: [],
+    };
+  }
+
+  let region = null;
+  let coverage = null;
+  let coverageStatus = 'PARTIALLY_IMPORTED';
+  if (parsed.location.mode === 'EXPLICIT') {
+    const resolution = await findRegion(parsed.location.query, RegionModel);
+    if (resolution.status !== 'RESOLVED') {
+      return {
+        status: resolution.status,
+        locationQuery: parsed.location.query,
+        suggestions: resolution.matches.map(({ name, regionType, countryCode }) => ({
+          name,
+          regionType,
+          countryCode,
+        })),
+        parsed,
+        results: [],
+      };
+    }
+    region = resolution.region;
+    const coverageRecords = await getCoverage(region, CoverageModel);
+    coverage = summarizeCoverage(region, coverageRecords);
+    if (region.boundaryStatus !== 'IMPORTED' || !region.geometry) {
+      return {
+        status: 'BOUNDARY_NOT_IMPORTED',
+        recognizedLocation: {
+          regionId: region.regionId,
+          name: region.name,
+          regionType: region.regionType,
+          countryCode: region.countryCode,
+        },
+        message: 'A verified geographic boundary is not available for this location yet.',
+        parsed,
+        results: [],
+      };
+    }
+    coverageStatus = coverage.status;
+    if (coverage.imported.length === 0) {
+      return {
+        status: 'OK',
+        queryType: parsed.queryType,
+        namedEntity: parsed.namedEntity,
+        wantsDirections: parsed.wantsDirections,
+        message: 'No imported POI dataset currently covers this location.',
+        location: { regionId: region.regionId, name: region.name, regionType: region.regionType, boundaryStatus: region.boundaryStatus },
+        coverage: { status: coverageStatus, availableCategories: [] },
+        parsed,
+        results: [],
+      };
+    }
+  }
+
+  const normalizedEntity = normalizeLocationName(parsed.namedEntity);
+  const regex = new RegExp(escapeRegex(normalizedEntity), 'i');
+  const nameFilter = {
+    $or: [
+      { normalizedName: normalizedEntity },
+      { normalizedName: regex },
+      { alternativeNames: regex },
+    ],
+  };
+  const matchStage = region
+    ? { ...nameFilter, location: { $geoWithin: { $geometry: region.geometry } } }
+    : nameFilter;
+
+  const pipeline = [
+    { $match: matchStage },
+    ...(region ? datasetMembershipStages(coverage, MembershipModel) : successfulDatasetMembershipStages(CoverageModel, MembershipModel)),
+    ...deduplicationStages(false),
+    { $limit: 30 },
+  ];
+  const aggregation = PlaceModel.aggregate(pipeline);
+  aggregation.allowDiskUse?.(true);
+  const rawPlaces = await aggregation;
+
+  const originCoords = isValidCoordinates(coordinates)
+    ? [coordinates.longitude, coordinates.latitude]
+    : region?.representativePoint?.coordinates || null;
+
+  const limit = Math.min(Math.max(1, Number(parsed.count || pageSize || 1)), MAX_PAGE_SIZE);
+  const ranked = (rawPlaces || [])
+    .filter((p) => !isMissingOrPlaceholderName(p.name))
+    .map((place) => {
+      const distanceMeters = originCoords ? haversineDistanceMeters(originCoords, place.location.coordinates) : null;
+      const mapped = mapPlace(place, distanceMeters);
+      const norm = normalizeLocationName(mapped.name);
+      let score = 0;
+      if (norm === normalizedEntity) score += 100;
+      else if (norm.startsWith(normalizedEntity)) score += 50;
+      else score += 20;
+      if (parsed.category && place.categoryKey === parsed.category.key) score += 10;
+      if (Number.isFinite(distanceMeters)) score += 5 / (1 + distanceMeters / 1000);
+      return { mapped, score };
+    })
+    .sort((a, b) => {
+      if (b.score !== a.score) return b.score - a.score;
+      if (Number.isFinite(a.mapped.distanceMeters) && Number.isFinite(b.mapped.distanceMeters)) {
+        return a.mapped.distanceMeters - b.mapped.distanceMeters;
+      }
+      return a.mapped.name.localeCompare(b.mapped.name);
+    })
+    .map((entry) => entry.mapped);
+
+  const hasMore = ranked.length > limit;
+  const results = ranked.slice(0, limit);
+  const fallbackCenter = results[0] ? [results[0].lng, results[0].lat] : originCoords;
+
+  return {
+    status: 'OK',
+    queryType: parsed.queryType,
+    namedEntity: parsed.namedEntity,
+    wantsDirections: parsed.wantsDirections,
+    parsed,
+    requestedCount: limit,
+    resultClassification: results.length === 0 ? 'NAMED_PLACE_NOT_FOUND' : null,
+    location: region
+      ? {
+          regionId: region.regionId,
+          name: region.name,
+          regionType: region.regionType,
+          boundaryStatus: region.boundaryStatus,
+          coordinates: fallbackCenter,
+        }
+      : {
+          mode: 'NAMED_PLACE',
+          name: parsed.namedEntity,
+          coordinates: fallbackCenter,
+        },
+    coverage: {
+      status: coverageStatus,
+      availableCategories: region ? coverage.availableCategories : [],
+    },
+    attribution: '© OpenStreetMap contributors',
+    page,
+    pageSize: limit,
+    hasMore,
+    results,
+  };
+}
+
 async function searchGlobalPlacesUncached(query, {
   coordinates,
   page = 1,
@@ -394,6 +560,17 @@ async function searchGlobalPlacesUncached(query, {
   MembershipModel = GlobalPlaceDatasetMembership,
 } = {}) {
   const parsed = parseGlobalLocationRequest(query);
+  if (parsed.namedEntity && (parsed.queryType === 'NAMED_PLACE' || parsed.queryType === 'DIRECTIONS')) {
+    return searchNamedPlace(parsed, {
+      coordinates,
+      page,
+      pageSize,
+      RegionModel,
+      PlaceModel,
+      CoverageModel,
+      MembershipModel,
+    });
+  }
   if (
     parsed.location.mode === 'UNSPECIFIED' &&
     parsed.category &&
