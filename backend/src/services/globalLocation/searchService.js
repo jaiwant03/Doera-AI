@@ -543,39 +543,19 @@ async function searchNamedPlace(parsed, {
   if (parsed.location.mode === 'EXPLICIT') {
     const resolution = await findRegion(parsed.location.query, RegionModel);
     if (resolution.status !== 'RESOLVED') {
-      // Landmark-anchored category search fallback (e.g. "Find hotels near Coimbatore railway station")
-      if (resolution.status === 'NOT_RECOGNIZED' && PlaceModel && typeof PlaceModel.aggregate === 'function') {
-        try {
-          const landmarkRes = await searchNamedPlace(
-            { ...parsed, queryType: 'NAMED_PLACE', namedEntity: parsed.location.query, location: { mode: 'UNSPECIFIED', query: null } },
-            { coordinates, selectedLocation, page: 1, pageSize: 1, RegionModel, PlaceModel, CoverageModel, MembershipModel }
-          );
-          const landmark = landmarkRes?.results?.[0];
-          if (landmark && Number.isFinite(landmark.lng) && Number.isFinite(landmark.lat)) {
-            parsed.location = {
-              mode: 'COORDINATES',
-              query: landmark.name,
-              coordinates: [landmark.lng, landmark.lat],
-            };
-          }
-        } catch (_) {}
-      }
-      if (parsed.location.mode === 'EXPLICIT') {
-        return {
-          status: resolution.status,
-          locationQuery: parsed.location.query,
-          suggestions: resolution.matches.map(({ name, regionType, countryCode }) => ({
-            name,
-            regionType,
-            countryCode,
-          })),
-          parsed,
-          results: [],
-        };
-      }
+      return {
+        status: resolution.status,
+        locationQuery: parsed.location.query,
+        suggestions: resolution.matches.map(({ name, regionType, countryCode }) => ({
+          name,
+          regionType,
+          countryCode,
+        })),
+        parsed,
+        results: [],
+      };
     }
-    if (parsed.location.mode === 'EXPLICIT') {
-      region = resolution.region;
+    region = resolution.region;
   } else {
     // Try extracting a trailing city/region without "in" (e.g., "brookfields mall Coimbatore")
     const entityWords = String(effectiveNamedEntity || '').trim().split(/\s+/).filter(Boolean);
@@ -923,20 +903,40 @@ async function searchGlobalPlacesUncached(query, {
     }
     const resolution = await findRegion(parsed.location.query, RegionModel);
     if (resolution.status !== 'RESOLVED') {
-      return {
-        status: resolution.status,
-        locationQuery: parsed.location.query,
-        suggestions: resolution.matches.map(({ name, regionType, countryCode }) => ({
-          name,
-          regionType,
-          countryCode,
-        })),
-        parsed,
-        results: [],
-      };
+      // Landmark-anchored category search fallback (e.g. "Find hotels near Coimbatore railway station")
+      if (resolution.status === 'NOT_RECOGNIZED' && PlaceModel && typeof PlaceModel.aggregate === 'function') {
+        try {
+          const landmarkRes = await searchNamedPlace(
+            { ...parsed, queryType: 'NAMED_PLACE', namedEntity: parsed.location.query, location: { mode: 'UNSPECIFIED', query: null } },
+            { coordinates, selectedLocation, page: 1, pageSize: 1, RegionModel, PlaceModel, CoverageModel, MembershipModel }
+          );
+          const landmark = landmarkRes?.results?.[0];
+          if (landmark && Number.isFinite(landmark.lng) && Number.isFinite(landmark.lat)) {
+            parsed.location = {
+              mode: 'COORDINATES',
+              query: landmark.name,
+              coordinates: [landmark.lng, landmark.lat],
+            };
+          }
+        } catch (_) {}
+      }
+      if (parsed.location.mode === 'EXPLICIT') {
+        return {
+          status: resolution.status,
+          locationQuery: parsed.location.query,
+          suggestions: resolution.matches.map(({ name, regionType, countryCode }) => ({
+            name,
+            regionType,
+            countryCode,
+          })),
+          parsed,
+          results: [],
+        };
+      }
     }
 
-    region = resolution.region;
+    if (parsed.location.mode === 'EXPLICIT') {
+      region = resolution.region;
     const coverageRecords = await getCoverage(region, CoverageModel);
     coverage = summarizeCoverage(region, coverageRecords);
     if (region.boundaryStatus !== 'IMPORTED' || !region.geometry) {
@@ -1032,7 +1032,9 @@ async function searchGlobalPlacesUncached(query, {
     const aggregation = PlaceModel.aggregate(pipeline);
     aggregation.allowDiskUse?.(true);
     places = await aggregation;
-  } else if (parsed.location.mode === 'NEAR_ME' || parsed.location.mode === 'COORDINATES') {
+    }
+  }
+  if (parsed.location.mode === 'NEAR_ME' || parsed.location.mode === 'COORDINATES') {
     const targetCoords = parsed.location.mode === 'COORDINATES'
       ? { longitude: parsed.location.coordinates[0], latitude: parsed.location.coordinates[1] }
       : coordinates;

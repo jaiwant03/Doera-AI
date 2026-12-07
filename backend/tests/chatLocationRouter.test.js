@@ -4,7 +4,9 @@ import path from 'node:path';
 import mongoose from 'mongoose';
 import Task from '../src/models/Task.js';
 import { resolveLocationWorkflowRoute } from '../src/services/chatLocationRouter.js';
-import { createGlobalPoiChatHandler } from '../src/services/globalLocation/globalPoiChat.js';
+import { createGlobalPoiChatHandler, formatGlobalPoiResponse } from '../src/services/globalLocation/globalPoiChat.js';
+import { parseGlobalLocationRequest } from '../src/services/globalLocation/requestParser.js';
+import { searchGlobalPlaces } from '../src/services/globalLocation/searchService.js';
 import localServiceResearcher from '../src/services/localServiceResearcher.js';
 import locationService from '../src/services/locationService.js';
 
@@ -175,5 +177,148 @@ describe('Universal Chat Intent Routing — Local Service Research vs Global POI
       geocodeSpy.mockRestore();
       discoverSpy.mockRestore();
     }
+  });
+
+  test('Phase 9: Universal place categories, count-based queries, landmark anchors, and controlled OSM fallback', async () => {
+    // 1. Parser & routing for cinema, shopping, healthcare, tourism, transport, and landmarks
+    const pCinemaCount = parseGlobalLocationRequest('Find 2 cinema theatres near me.');
+    expect(pCinemaCount.queryType).toBe('CATEGORY_SEARCH');
+    expect(pCinemaCount.namedEntity).toBeNull();
+    expect(pCinemaCount.count).toBe(2);
+    expect(pCinemaCount.category?.key).toBe('cinemas');
+    expect(pCinemaCount.location.mode).toBe('NEAR_ME');
+    expect(resolveLocationWorkflowRoute({ message: 'Find 2 cinema theatres near me.' }).route).toBe('GLOBAL_POI');
+
+    const pTheatres = parseGlobalLocationRequest('Find theatres near me.');
+    expect(pTheatres.queryType).toBe('CATEGORY_SEARCH');
+    expect(pTheatres.category?.key).toBe('cinemas');
+    expect(resolveLocationWorkflowRoute({ message: 'Find theatres near me.' }).route).toBe('GLOBAL_POI');
+
+    const pSuper = parseGlobalLocationRequest('Find five supermarkets near me.');
+    expect(pSuper.queryType).toBe('CATEGORY_SEARCH');
+    expect(pSuper.count).toBe(5);
+    expect(pSuper.category?.key).toBe('supermarkets');
+    expect(resolveLocationWorkflowRoute({ message: 'Find five supermarkets near me.' }).route).toBe('GLOBAL_POI');
+
+    const pCloseBy = parseGlobalLocationRequest('Find parks close by.');
+    expect(pCloseBy.location.mode).toBe('NEAR_ME');
+
+    const pHotelsLandmark = parseGlobalLocationRequest('Find hotels near Coimbatore railway station.');
+    expect(pHotelsLandmark.category?.key).toBe('hotels');
+    expect(pHotelsLandmark.location.query).toBe('Coimbatore railway station');
+    expect(resolveLocationWorkflowRoute({ message: 'Find hotels near Coimbatore railway station.' }).route).toBe('GLOBAL_POI');
+
+    const pShopsLandmark = parseGlobalLocationRequest('Find shops near Brookfields Mall.');
+    expect(pShopsLandmark.category?.key).toBe('shops');
+    expect(resolveLocationWorkflowRoute({ message: 'Find shops near Brookfields Mall.' }).route).toBe('GLOBAL_POI');
+
+    for (const [q, expectedRoute] of [
+      ['Find multiplexes in Coimbatore.', 'GLOBAL_POI'],
+      ['Find amusement parks near me.', 'GLOBAL_POI'],
+      ['Find hospitals in Salem.', 'GLOBAL_POI'],
+      ['Find five tourist attractions in Chennai.', 'GLOBAL_POI'],
+      ['Find museums in Tamil Nadu.', 'GLOBAL_POI'],
+      ['Find airports near Chennai.', 'GLOBAL_POI'],
+      ['Find railway stations near me.', 'GLOBAL_POI'],
+      ['Find bus stations in Coimbatore.', 'GLOBAL_POI'],
+      ['Find petrol pumps near me.', 'GLOBAL_POI'],
+      ['Find banks near me.', 'GLOBAL_POI'],
+      ['Find AC repair services near me.', 'LOCAL_SERVICE'],
+    ]) {
+      expect(resolveLocationWorkflowRoute({ message: q }).route).toBe(expectedRoute);
+    }
+
+    // 2. Landmark-anchored category search resolves landmark coordinates when region lookup returns NOT_RECOGNIZED
+    const EmptyRegionModel = { find: () => ({ limit: () => ({ lean: async () => [] }) }) };
+    const CoverageModel = { find: () => ({ lean: async () => [] }), exists: async () => true };
+    const MembershipModel = { collection: { name: 'global_place_dataset_memberships' } };
+    const stationLandmark = {
+      _id: 'stn-cbe',
+      categoryKey: 'public_transport',
+      name: 'Coimbatore Junction',
+      normalizedName: 'coimbatore junction',
+      location: { type: 'Point', coordinates: [76.9665, 10.9974] },
+      sourceTags: { railway: 'station', 'name:en': 'Coimbatore railway station' },
+      source: 'OpenStreetMap',
+      sourceUrl: 'https://osm.org/stn-cbe',
+    };
+    const nearbyHotel = {
+      _id: 'htl-1',
+      categoryKey: 'hotels',
+      name: 'Station View Residency',
+      normalizedName: 'station view residency',
+      location: { type: 'Point', coordinates: [76.9675, 10.9985] },
+      sourceTags: { tourism: 'hotel' },
+      source: 'OpenStreetMap',
+      sourceUrl: 'https://osm.org/htl-1',
+    };
+    let aggCalls = 0;
+    const PlaceModel = {
+      aggregate: async () => {
+        aggCalls += 1;
+        return aggCalls === 1 ? [stationLandmark] : [nearbyHotel];
+      },
+    };
+    const landmarkHotelRes = await searchGlobalPlaces('Find hotels near Coimbatore railway station.', {
+      RegionModel: EmptyRegionModel,
+      PlaceModel,
+      CoverageModel,
+      MembershipModel,
+    });
+    expect(landmarkHotelRes.status).toBe('OK');
+    expect(landmarkHotelRes.results).toHaveLength(1);
+    expect(landmarkHotelRes.results[0].name).toBe('Station View Residency');
+
+    // 3. Controlled OSM live fallback & honest category-not-imported message
+    const emptyCinemaResult = {
+      status: 'OK',
+      parsed: pCinemaCount,
+      location: { mode: 'NEAR_ME', coordinates: [76.9558, 11.0168] },
+      coverage: { status: 'PARTIALLY_IMPORTED', availableCategories: ['parks', 'shopping_malls'] },
+      results: [],
+    };
+    expect(formatGlobalPoiResponse(emptyCinemaResult)).toContain('Category not imported in dataset');
+
+    const liveCinemas = {
+      status: 'OK',
+      parsed: pCinemaCount,
+      location: { mode: 'NEAR_ME', coordinates: [76.9558, 11.0168] },
+      coverage: { status: 'LIVE_OSM', availableCategories: ['cinemas'] },
+      attribution: '© OpenStreetMap contributors',
+      page: 1,
+      pageSize: 2,
+      requestedCount: 2,
+      hasMore: false,
+      results: [
+        { id: 'c1', name: 'KG Cinemas', lat: 11.01, lng: 76.96, category: 'Cinema theatres', source: 'OpenStreetMap', sourceUrl: 'https://osm.org/c1' },
+        { id: 'c2', name: 'Inox Prozone', lat: 11.05, lng: 76.99, category: 'Cinema theatres', source: 'OpenStreetMap', sourceUrl: 'https://osm.org/c2' },
+      ],
+    };
+    const convFallback = { _id: 'c-fb', save: jest.fn(async () => {}) };
+    const handlerWithFallback = createGlobalPoiChatHandler({
+      search: jest.fn(async () => emptyCinemaResult),
+      liveFallbackSearch: jest.fn(async () => liveCinemas),
+      MessageModel: { create: jest.fn(async (m) => ({ ...m, _id: 'm-fb', toObject: () => m })) },
+      contextEngine: { updateConversationContext: jest.fn(async () => {}) },
+    });
+    const fbTurn = await handlerWithFallback({
+      message: 'Find 2 cinema theatres near me.',
+      userId: 'u-fb',
+      conversation: convFallback,
+      userLocation: { lat: 11.0168, lng: 76.9558 },
+    });
+    expect(fbTurn.aiMessage.metadata.provider).toBe('osm_live_fallback');
+    expect(fbTurn.aiMessage.content).toContain('KG Cinemas');
+    expect(fbTurn.aiMessage.content).toContain('Inox Prozone');
+
+    // 4. Follow-up: "Show only verified places."
+    const verifiedTurn = await handlerWithFallback({
+      message: 'Show only verified places.',
+      userId: 'u-fb',
+      conversation: convFallback,
+      userLocation: { lat: 11.0168, lng: 76.9558 },
+    });
+    expect(verifiedTurn.intent.followUpAction).toBe('VERIFIED_FROM_CONTEXT');
+    expect(verifiedTurn.result.results).toHaveLength(2);
   });
 });

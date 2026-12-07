@@ -3,6 +3,7 @@ import conversationContextEngine from '../conversationContextEngine.js';
 import { logger } from '../../utils/logger.js';
 import { parseGlobalLocationRequest } from './requestParser.js';
 import { searchGlobalPlaces } from './searchService.js';
+import { searchLiveGlobalPlaces } from './liveSearchService.js';
 
 const NON_GLOBAL_SERVICE_CATEGORIES = new Set(['laptop_repair', 'mobile_repair']);
 const ACTION_OR_SERVICE_REQUEST =
@@ -131,6 +132,15 @@ export function classifyGlobalPoiIntent(message, {
         pageSize: 1,
         isFollowUp: true,
         followUpAction: 'DETAILS_FROM_CONTEXT',
+      };
+    }
+    if (/^(?:please\s+)?(?:only\s+(?:show\s+)?verified(?:\s+places?)?|show\s+(?:only\s+)?verified(?:\s+places?)?)[?.!]*$/i.test(trimmed) && Array.isArray(previousContext.lastResults) && previousContext.lastResults.length > 0) {
+      return {
+        query: previousContext.query,
+        page: 1,
+        pageSize: previousContext.lastResults.length,
+        isFollowUp: true,
+        followUpAction: 'VERIFIED_FROM_CONTEXT',
       };
     }
   }
@@ -267,6 +277,16 @@ export function formatGlobalPoiResponse(result) {
   const results = Array.isArray(result.results) ? result.results : [];
   if (results.length === 0 && result.coverage?.status === 'NOT_IMPORTED') {
     return "## Geographic data unavailable\nLocation data is not currently available for this area in DOERA's geographic database.";
+  }
+  if (
+    results.length === 0 &&
+    !result.namedEntity &&
+    result.parsed?.category &&
+    Array.isArray(result.coverage?.availableCategories) &&
+    result.coverage.availableCategories.length > 0 &&
+    !result.coverage.availableCategories.includes(result.parsed.category.key)
+  ) {
+    return `## Category not imported in dataset\n"${escapeMarkdownText(result.parsed.category.label)}" is not included in the currently imported regional dataset for this area.`;
   }
 
   if (result.status === 'OK' && result.queryType === 'DISTANCE_BETWEEN') {
@@ -451,6 +471,7 @@ export function buildGlobalPoiLocationData(result) {
 
 export function createGlobalPoiChatHandler({
   search = searchGlobalPlaces,
+  liveFallbackSearch = search === searchGlobalPlaces ? searchLiveGlobalPlaces : null,
   MessageModel = Message,
   contextEngine = conversationContextEngine,
 } = {}) {
@@ -481,7 +502,7 @@ export function createGlobalPoiChatHandler({
     let result;
     if (
       intent.followUpAction &&
-      ['LIMIT_COUNT', 'NEAREST_FROM_CONTEXT', 'DIRECTIONS_FROM_CONTEXT', 'DETAILS_FROM_CONTEXT'].includes(intent.followUpAction) &&
+      ['LIMIT_COUNT', 'NEAREST_FROM_CONTEXT', 'DIRECTIONS_FROM_CONTEXT', 'DETAILS_FROM_CONTEXT', 'VERIFIED_FROM_CONTEXT'].includes(intent.followUpAction) &&
       Array.isArray(conversation?.globalPoiContext?.lastResults) &&
       conversation.globalPoiContext.lastResults.length > 0
     ) {
@@ -489,6 +510,8 @@ export function createGlobalPoiChatHandler({
       let selected = cachedList;
       if (intent.followUpAction === 'LIMIT_COUNT') {
         selected = cachedList.slice(0, Math.max(1, intent.pageSize || 1));
+      } else if (intent.followUpAction === 'VERIFIED_FROM_CONTEXT') {
+        selected = cachedList.filter((r) => r && r.name && Number.isFinite(Number(r.lat)) && Number.isFinite(Number(r.lng)));
       } else if (intent.followUpAction === 'NEAREST_FROM_CONTEXT') {
         const sorted = [...cachedList].sort((a, b) => {
           const da = Number.isFinite(a.distanceMeters) ? a.distanceMeters : Infinity;
@@ -556,6 +579,42 @@ export function createGlobalPoiChatHandler({
         }
       }
     }
+    let providerUsed = 'doera_mongodb';
+    if (
+      typeof liveFallbackSearch === 'function' &&
+      parsed.category &&
+      !parsed.category.rankingRequired &&
+      !parsed.namedEntity
+    ) {
+      const noDbResults = result?.status === 'OK' && (!Array.isArray(result.results) || result.results.length === 0);
+      const unimportedCategory = noDbResults && (
+        result.coverage?.status === 'NOT_IMPORTED' ||
+        (Array.isArray(result.coverage?.availableCategories) && !result.coverage.availableCategories.includes(parsed.category.key)) ||
+        !result.coverage?.availableCategories?.length
+      );
+      const unimportedRegion = result?.status === 'NOT_RECOGNIZED' && parsed.location.mode === 'EXPLICIT';
+      if (unimportedCategory || unimportedRegion) {
+        try {
+          const liveResult = await liveFallbackSearch(intent.query, {
+            coordinates: isValidLocationDataCoordinates(userLocation)
+              ? {
+                  longitude: Number(userLocation.longitude ?? userLocation.lng),
+                  latitude: Number(userLocation.latitude ?? userLocation.lat),
+                }
+              : undefined,
+            page: intent.page,
+            pageSize: intent.pageSize || (parsed.wantsAll ? undefined : 5),
+          });
+          if (liveResult?.status === 'OK' && Array.isArray(liveResult.results) && liveResult.results.length > 0) {
+            result = liveResult;
+            providerUsed = 'osm_live_fallback';
+          }
+        } catch (fallbackErr) {
+          logger.warn(`[Global POI Chat] Controlled OSM live fallback unavailable: ${fallbackErr.message}`);
+        }
+      }
+    }
+
     const content = formatGlobalPoiResponse(result);
     const locationData = buildGlobalPoiLocationData(result);
     const aiMessage = await MessageModel.create({
@@ -568,7 +627,7 @@ export function createGlobalPoiChatHandler({
       responseType: 'GLOBAL_POI_SEARCH',
       metadata: {
         intent: 'GLOBAL_POI_SEARCH',
-        provider: 'doera_mongodb',
+        provider: providerUsed,
         searchArea: result.searchArea || null,
         coverage: result.coverage || null,
         cacheStatus: result.cacheStatus || null,
