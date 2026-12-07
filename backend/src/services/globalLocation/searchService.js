@@ -8,11 +8,53 @@ import GlobalPlaceDatasetMembership from '../../models/GlobalPlaceDatasetMembers
 import cacheService from '../cacheService.js';
 import { normalizeLocationName } from './normalization.js';
 import { parseGlobalLocationRequest } from './requestParser.js';
+import { categoryMatchesTags } from './categories.js';
 
 const EARTH_RADIUS_METRES = 6371008.8;
 const DEFAULT_NEARBY_RADIUS_METRES = 5000;
-const DEFAULT_PAGE_SIZE = 20;
+const DEFAULT_PAGE_SIZE = 5;
+const ALL_RESULTS_LIMIT = 50;
 const MAX_PAGE_SIZE = 100;
+const PLACEHOLDER_NAME_PATTERN = /^\s*(?:|unnamed(?:\s+.*)?|unknown|n\/?a|null|none|nil|undefined|-)\s*$/i;
+
+export function isMissingOrPlaceholderName(name) {
+  return typeof name !== 'string' || PLACEHOLDER_NAME_PATTERN.test(name);
+}
+
+function buildPlaceFilter(category, includeUnnamed = false) {
+  const filter = { categoryKey: category.key };
+  const nonWildcardTags = (category.tags || []).filter(([, value]) => value !== '*');
+  if (nonWildcardTags.length > 0 && nonWildcardTags.length === (category.tags || []).length) {
+    filter.$or = [
+      { sourceTags: { $exists: false } },
+      { sourceTags: {} },
+      ...nonWildcardTags.map(([key, value]) => ({ [`sourceTags.${key}`]: value })),
+    ];
+  }
+  if (!includeUnnamed) {
+    filter.name = {
+      $exists: true,
+      $type: 'string',
+      $not: PLACEHOLDER_NAME_PATTERN,
+    };
+  }
+  return filter;
+}
+
+function scoreBestPlace(mappedPlace, category) {
+  let score = 0;
+  const tags = mappedPlace.sourceTags && typeof mappedPlace.sourceTags === 'object' ? mappedPlace.sourceTags : {};
+  if (Object.keys(tags).length > 0 && categoryMatchesTags(category, tags)) score += 3;
+  if (!mappedPlace.isUnnamed && mappedPlace.name) score += 2;
+  if (mappedPlace.address?.formatted) score += 1;
+  if (mappedPlace.website) score += 1;
+  if (mappedPlace.phone) score += 1;
+  if (mappedPlace.openingHours) score += 1;
+  if (Number.isFinite(mappedPlace.distanceMeters)) {
+    score += 1 / (1 + mappedPlace.distanceMeters / 1000);
+  }
+  return score;
+}
 
 const LOCATION_ALIASES = new Map([
   ['united states', ['united states', 'united states of america', 'usa', 'us']],
@@ -66,10 +108,11 @@ function mapPlace(place, distanceMeters = null) {
   const [longitude, latitude] = place.location.coordinates;
   const tags = place.sourceTags && typeof place.sourceTags === 'object' ? place.sourceTags : {};
   const streetAddress = extractStreetAddress(place);
+  const unnamed = isMissingOrPlaceholderName(place.name);
   return {
     id: String(place._id),
-    name: String(place.name || '').trim() ||
-      `Unnamed ${String(place.categoryKey || 'place').replace(/_/g, ' ')}`,
+    name: unnamed ? 'Unnamed OSM object' : String(place.name).trim(),
+    isUnnamed: unnamed,
     alternativeNames: place.alternativeNames || [],
     localizedNames: place.localizedNames instanceof Map
       ? Object.fromEntries(place.localizedNames)
@@ -350,6 +393,15 @@ async function searchGlobalPlacesUncached(query, {
   MembershipModel = GlobalPlaceDatasetMembership,
 } = {}) {
   const parsed = parseGlobalLocationRequest(query);
+  if (
+    parsed.location.mode === 'UNSPECIFIED' &&
+    parsed.category &&
+    !parsed.category.rankingRequired &&
+    isValidCoordinates(coordinates)
+  ) {
+    parsed.location = { mode: 'NEAR_ME', query: null };
+    parsed.needsClarification = false;
+  }
   if (parsed.needsClarification) {
     return {
       status: 'NEEDS_CLARIFICATION',
@@ -372,10 +424,13 @@ async function searchGlobalPlacesUncached(query, {
     throw new RangeError(`Page size must be an integer from 1 to ${MAX_PAGE_SIZE}.`);
   }
 
-  const requestedSize = parsed.count || pageSize || DEFAULT_PAGE_SIZE;
+  const requestedSize = parsed.wantsAll
+    ? ALL_RESULTS_LIMIT
+    : (parsed.count || pageSize || DEFAULT_PAGE_SIZE);
   const limit = Math.min(Math.max(1, Number(requestedSize) || DEFAULT_PAGE_SIZE), MAX_PAGE_SIZE);
+  const fetchLimit = parsed.intentMode === 'BEST' ? Math.min(MAX_PAGE_SIZE, Math.max(limit * 4, 20)) : limit;
   const skip = (page - 1) * limit;
-  const filter = { categoryKey: parsed.category.key };
+  const filter = buildPlaceFilter(parsed.category, parsed.includeUnnamed);
   let places;
   let region = null;
   let coverage = null;
@@ -490,7 +545,7 @@ async function searchGlobalPlacesUncached(query, {
             distanceField: 'distanceMeters',
             maxDistance: parsed.radius.metres,
             spherical: true,
-            query: { categoryKey: parsed.category.key },
+            query: filter,
           },
         },
         { $match: { location: { $geoWithin: { $geometry: region.geometry } } } },
@@ -501,7 +556,7 @@ async function searchGlobalPlacesUncached(query, {
       ...deduplicationStages(Boolean(parsed.radius)),
       { $sort: parsed.radius ? { distanceMeters: 1, _id: 1 } : { _id: 1 } },
       { $skip: skip },
-      { $limit: limit + 1 }
+      { $limit: fetchLimit + 1 }
     );
     const aggregation = PlaceModel.aggregate(pipeline);
     aggregation.allowDiskUse?.(true);
@@ -535,14 +590,14 @@ async function searchGlobalPlacesUncached(query, {
           distanceField: 'distanceMeters',
           maxDistance: radius,
           spherical: true,
-          query: { categoryKey: parsed.category.key },
+          query: filter,
         },
       },
       ...successfulDatasetMembershipStages(CoverageModel, MembershipModel),
       ...deduplicationStages(true),
       { $sort: { distanceMeters: 1, _id: 1 } },
       { $skip: skip },
-      { $limit: limit + 1 },
+      { $limit: fetchLimit + 1 },
     ]);
     aggregation.allowDiskUse?.(true);
     places = await aggregation;
@@ -559,18 +614,47 @@ async function searchGlobalPlacesUncached(query, {
     coverageStatus = places.length || pointCoverage ? 'PARTIALLY_IMPORTED' : 'NOT_IMPORTED';
   }
 
-  const hasMore = places.length > limit;
-  const pagePlaces = places.slice(0, limit);
+  const filteredPlaces = (places || []).filter((place) => {
+    const tags = place?.sourceTags && typeof place.sourceTags === 'object' ? place.sourceTags : {};
+    if (Object.keys(tags).length > 0 && !categoryMatchesTags(parsed.category, tags)) {
+      return false;
+    }
+    if (!parsed.includeUnnamed && isMissingOrPlaceholderName(place?.name)) {
+      return false;
+    }
+    return true;
+  });
+
   const includeDistance = parsed.location.mode === 'NEAR_ME' || parsed.location.mode === 'COORDINATES' || Boolean(parsed.radius);
-  const results = pagePlaces.map((place) => {
+  let mappedResults = filteredPlaces.map((place) => {
     const distanceMeters = centerCoordinates && includeDistance
       ? haversineDistanceMeters(centerCoordinates, place.location.coordinates)
       : null;
     return mapPlace(place, distanceMeters);
   });
 
+  if (parsed.intentMode === 'BEST') {
+    mappedResults = mappedResults
+      .map((item) => ({ item, score: scoreBestPlace(item, parsed.category) }))
+      .sort((a, b) => {
+        if (b.score !== a.score) return b.score - a.score;
+        if (Number.isFinite(a.item.distanceMeters) && Number.isFinite(b.item.distanceMeters)) {
+          return a.item.distanceMeters - b.item.distanceMeters;
+        }
+        return a.item.name.localeCompare(b.item.name);
+      })
+      .map((entry) => entry.item);
+  }
+
+  const hasMore = mappedResults.length > limit;
+  const results = mappedResults.slice(0, limit);
+
   return {
     status: 'OK',
+    parsed,
+    requestedCount: parsed.wantsAll ? null : limit,
+    rankingBasis: parsed.intentMode === 'BEST' ? 'DATABASE_COMPLETENESS_AND_PROXIMITY' : null,
+    resultClassification: results.length === 0 && !parsed.includeUnnamed ? 'NO_NAMED_MATCHES' : null,
     location: region
       ? {
           regionId: region.regionId,
