@@ -177,28 +177,79 @@ const CATEGORY_DEFINITIONS = [
     label: 'Restaurants and cafes',
     aliases: [
       'restaurants', 'restaurant', 'cafes', 'cafe', 'coffee shops', 'coffee shop',
+      'bakeries', 'bakery', 'food courts', 'food court',
       'food places', 'food spots', 'eateries', 'eatery', 'dining places',
       'cafeterias', 'cafeteria', 'bistros', 'bistro',
     ],
     tags: [
       ['amenity', 'restaurant'], ['amenity', 'cafe'], ['amenity', 'fast_food'],
-      ['amenity', 'food_court'],
+      ['amenity', 'food_court'], ['shop', 'bakery'],
+    ],
+    disallowedTags: [
+      ['shop', 'supermarket'], ['shop', 'convenience'], ['shop', 'grocery'],
     ],
   },
   {
     key: 'hotels',
-    label: 'Hotels and accommodation',
+    label: 'Hotels',
     aliases: [
-      'hotels', 'hotel', 'accommodation', 'guest houses', 'guest house',
-      'hostels', 'hostel', 'resorts', 'resort', 'lodges', 'lodge', 'motels', 'motel',
+      'hotels', 'hotel', 'hotel rooms', 'hotel room', 'motels', 'motel',
     ],
-    tags: [['tourism', 'hotel'], ['tourism', 'guest_house'], ['tourism', 'hostel'], ['tourism', 'motel'], ['tourism', 'resort']],
+    tags: [['tourism', 'hotel'], ['tourism', 'motel']],
+    disallowedTags: [
+      ['tourism', 'hostel'], ['tourism', 'guest_house'], ['tourism', 'apartment'],
+      ['building', 'residential'], ['building', 'apartments'],
+    ],
+    mongoCategoryKey: 'hotels',
+  },
+  {
+    key: 'hostels',
+    label: 'Hostels and PG accommodation',
+    aliases: [
+      'student hostels', 'student hostel', 'paying guest accommodation',
+      'paying guest', 'pg accommodation', 'hostels', 'hostel',
+    ],
+    tags: [['tourism', 'hostel']],
+    mongoCategoryKey: 'hotels',
+  },
+  {
+    key: 'resorts',
+    label: 'Resorts',
+    aliases: ['resorts', 'resort'],
+    tags: [['tourism', 'resort'], ['leisure', 'resort']],
+    disallowedTags: [
+      ['amenity', 'hospital'], ['healthcare', 'hospital'],
+      ['tourism', 'hostel'], ['building', 'residential'], ['building', 'apartments'],
+    ],
+    mongoCategoryKey: 'hotels',
+  },
+  {
+    key: 'guest_houses',
+    label: 'Guest houses and lodges',
+    aliases: [
+      'guest houses', 'guest house', 'guesthouses', 'guesthouse',
+      'lodges', 'lodge', 'inns', 'inn',
+    ],
+    tags: [['tourism', 'guest_house']],
+    disallowedTags: [['tourism', 'hostel']],
+    mongoCategoryKey: 'hotels',
+  },
+  {
+    key: 'accommodation',
+    label: 'Accommodation',
+    aliases: ['accommodations', 'accommodation', 'places to stay'],
+    tags: [
+      ['tourism', 'hotel'], ['tourism', 'guest_house'],
+      ['tourism', 'hostel'], ['tourism', 'motel'], ['tourism', 'resort'],
+    ],
+    mongoCategoryKey: 'hotels',
   },
   {
     key: 'hospitals',
     label: 'Hospitals and healthcare',
     aliases: ['government hospitals', 'government hospital', 'multispeciality hospitals', 'multispecialty hospitals', 'hospitals', 'hospital'],
     tags: [['amenity', 'hospital'], ['healthcare', 'hospital']],
+    disallowedTags: [['amenity', 'pharmacy'], ['healthcare', 'pharmacy'], ['shop', 'chemist']],
   },
   {
     key: 'clinics',
@@ -336,6 +387,10 @@ const CLASSIFICATION_PRIORITY = [
   'hospitals',
   'restaurants',
   'hotels',
+  'hostels',
+  'resorts',
+  'guest_houses',
+  'accommodation',
   'salons',
   'universities',
   'education',
@@ -395,9 +450,11 @@ export function extractGlobalCategory(text = '') {
   if (!match) return null;
   return {
     key: match.category.key,
+    mongoCategoryKey: match.category.mongoCategoryKey || match.category.key,
     label: match.category.label,
     matchedAlias: match.alias,
     tags: match.category.tags,
+    disallowedTags: match.category.disallowedTags || [],
     rankingRequired: Boolean(match.category.rankingRequired),
   };
 }
@@ -427,6 +484,12 @@ export function isValidShoppingMallTags(tags = {}, name = '') {
 
 export function categoryMatchesTags(category, tags = {}, { name = '' } = {}) {
   if (!category || !Array.isArray(category.tags)) return false;
+  if (Array.isArray(category.disallowedTags) && category.disallowedTags.length > 0) {
+    const isDisallowed = category.disallowedTags.some(([key, value]) => (
+      typeof tags[key] === 'string' && tags[key] === value
+    ));
+    if (isDisallowed) return false;
+  }
   if (category.key === 'shopping_malls') {
     return isValidShoppingMallTags(tags, name);
   }
