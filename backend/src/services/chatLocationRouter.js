@@ -42,6 +42,19 @@ const GLOBAL_POI_PURE_CATEGORY_KEYS = new Set([
   'libraries',
   'airports',
   'public_transport',
+  'cinemas',
+  'amusement_parks',
+  'supermarkets',
+  'ev_charging',
+  'parking',
+  'places_of_worship',
+  'stadiums',
+  'banks',
+  'atms',
+  'fuel_stations',
+  'gyms',
+  'universities',
+  'education',
 ]);
 
 const LANDMARK_ANCHOR_PATTERN =
@@ -117,12 +130,25 @@ export function resolveLocationWorkflowRoute({
 
   // 2. Complete-query intent classification for new requests
   const hasServiceActionOrSpecialty = LOCAL_SERVICE_ACTION_OR_SPECIALTY_PATTERN.test(text);
-  const hasMedicalOrHealthcare = MEDICAL_OR_HEALTHCARE_PATTERN.test(text);
-  const hasLocalServiceCategory = Boolean(localCat && LOCAL_SERVICE_CATEGORY_KEYS.has(localCat.key));
+  const isHospitalNearMe = Boolean(
+    globalParsed.category?.key === 'hospitals' &&
+    globalParsed.location?.mode === 'NEAR_ME'
+  );
+  const isHospitalGeneralCity = Boolean(
+    globalParsed.category?.key === 'hospitals' &&
+    globalParsed.location?.mode === 'EXPLICIT' &&
+    !globalParsed.namedEntity &&
+    !hasServiceActionOrSpecialty
+  );
+  const hasMedicalOrHealthcare =
+    !isHospitalGeneralCity &&
+    (MEDICAL_OR_HEALTHCARE_PATTERN.test(text) || isHospitalNearMe);
+  const hasLocalServiceCategory = Boolean(localCat && LOCAL_SERVICE_CATEGORY_KEYS.has(localCat.key) && !isHospitalGeneralCity);
   const hasServiceNearLandmark = Boolean(
     LANDMARK_ANCHOR_PATTERN.test(text) &&
     (localCat || globalParsed.category) &&
-    !GLOBAL_POI_PURE_CATEGORY_KEYS.has((localCat || globalParsed.category)?.key)
+    !GLOBAL_POI_PURE_CATEGORY_KEYS.has((globalParsed.category || localCat)?.key) &&
+    globalParsed.category?.key !== 'hotels'
   );
 
   if (

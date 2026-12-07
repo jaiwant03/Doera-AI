@@ -38,14 +38,20 @@ function buildPlaceFilter(category, includeUnnamed = false) {
       ],
     };
   } else {
-    filter = { categoryKey: category.key };
     const nonWildcardTags = (category.tags || []).filter(([, value]) => value !== '*');
     if (nonWildcardTags.length > 0 && nonWildcardTags.length === (category.tags || []).length) {
       const tagKeys = [...new Set(nonWildcardTags.map(([key]) => key))];
-      filter.$or = [
-        Object.fromEntries(tagKeys.map((key) => [`sourceTags.${key}`, { $exists: false }])),
-        ...nonWildcardTags.map(([key, value]) => ({ [`sourceTags.${key}`]: value })),
-      ];
+      filter = {
+        $or: [
+          {
+            categoryKey: category.key,
+            ...Object.fromEntries(tagKeys.map((key) => [`sourceTags.${key}`, { $exists: false }])),
+          },
+          ...nonWildcardTags.map(([key, value]) => ({ [`sourceTags.${key}`]: value })),
+        ],
+      };
+    } else {
+      filter = { categoryKey: category.key };
     }
   }
   if (!includeUnnamed) {
@@ -537,19 +543,39 @@ async function searchNamedPlace(parsed, {
   if (parsed.location.mode === 'EXPLICIT') {
     const resolution = await findRegion(parsed.location.query, RegionModel);
     if (resolution.status !== 'RESOLVED') {
-      return {
-        status: resolution.status,
-        locationQuery: parsed.location.query,
-        suggestions: resolution.matches.map(({ name, regionType, countryCode }) => ({
-          name,
-          regionType,
-          countryCode,
-        })),
-        parsed,
-        results: [],
-      };
+      // Landmark-anchored category search fallback (e.g. "Find hotels near Coimbatore railway station")
+      if (resolution.status === 'NOT_RECOGNIZED' && PlaceModel && typeof PlaceModel.aggregate === 'function') {
+        try {
+          const landmarkRes = await searchNamedPlace(
+            { ...parsed, queryType: 'NAMED_PLACE', namedEntity: parsed.location.query, location: { mode: 'UNSPECIFIED', query: null } },
+            { coordinates, selectedLocation, page: 1, pageSize: 1, RegionModel, PlaceModel, CoverageModel, MembershipModel }
+          );
+          const landmark = landmarkRes?.results?.[0];
+          if (landmark && Number.isFinite(landmark.lng) && Number.isFinite(landmark.lat)) {
+            parsed.location = {
+              mode: 'COORDINATES',
+              query: landmark.name,
+              coordinates: [landmark.lng, landmark.lat],
+            };
+          }
+        } catch (_) {}
+      }
+      if (parsed.location.mode === 'EXPLICIT') {
+        return {
+          status: resolution.status,
+          locationQuery: parsed.location.query,
+          suggestions: resolution.matches.map(({ name, regionType, countryCode }) => ({
+            name,
+            regionType,
+            countryCode,
+          })),
+          parsed,
+          results: [],
+        };
+      }
     }
-    region = resolution.region;
+    if (parsed.location.mode === 'EXPLICIT') {
+      region = resolution.region;
   } else {
     // Try extracting a trailing city/region without "in" (e.g., "brookfields mall Coimbatore")
     const entityWords = String(effectiveNamedEntity || '').trim().split(/\s+/).filter(Boolean);
