@@ -1154,4 +1154,241 @@ describe('Phase 12 — Global Location Intelligence 25-Scenario Verification Sui
     expect(isValidShoppingMallTags({ landuse: 'retail', shop: 'convenience' }, 'Dhool Mart')).toBe(false);
     expect(isValidShoppingMallTags({ landuse: 'retail' }, 'Lakshmi Grocery Store')).toBe(false);
   });
+
+  test('Cinema/theatre aliases, universal place categories, radius/location handling, and truthful zero-result diagnostics (controlled fixtures)', async () => {
+    const { extractGlobalCategory, categoryMatchesTags } = await import('../src/services/globalLocation/categories.js');
+    const { classifyGlobalPoiIntent, buildGlobalPoiLocationData } = await import('../src/services/globalLocation/globalPoiChat.js');
+
+    // 1. Cinema & entertainment natural-language aliases
+    const cinemaQueries = [
+      'Find theatres near me.',
+      'Find two cinema theatres near me.',
+      'Show cinemas in Coimbatore.',
+      'Find movie theatres within 10 km.',
+      'Find the nearest multiplex.',
+      'Find film theatres within 5 kilometres.',
+    ];
+    for (const q of cinemaQueries) {
+      const parsed = parseGlobalLocationRequest(q);
+      expect(parsed.category?.key).toBe('cinemas');
+      expect(parsed.needsClarification).toBe(false);
+      expect(classifyGlobalPoiIntent(q)).not.toBeNull();
+    }
+    expect(parseGlobalLocationRequest('Find two cinema theatres near me.').count).toBe(2);
+    expect(parseGlobalLocationRequest('Find movie theatres within 10 km.').radius).toEqual({ metres: 10000, kilometres: 10 });
+    expect(parseGlobalLocationRequest('Find film theatres within 5 kilometres.').radius).toEqual({ metres: 5000, kilometres: 5 });
+    expect(parseGlobalLocationRequest('Find the nearest multiplex.').intentMode).toBe('NEAREST');
+
+    const entertainmentParsed = parseGlobalLocationRequest('Show five entertainment places nearby.');
+    expect(entertainmentParsed.category?.key).toBe('amusement_parks');
+    expect(entertainmentParsed.count).toBe(5);
+    expect(entertainmentParsed.location.mode).toBe('NEAR_ME');
+    expect(entertainmentParsed.needsClarification).toBe(false);
+    expect(classifyGlobalPoiIntent('Show five entertainment places nearby.')).not.toBeNull();
+
+    // Ensure non-cinema shops/restaurants never match cinemas category tags
+    const cinemaCat = extractGlobalCategory('cinemas');
+    expect(categoryMatchesTags(cinemaCat, { amenity: 'cinema' })).toBe(true);
+    expect(categoryMatchesTags(cinemaCat, { amenity: 'theatre' })).toBe(true);
+    expect(categoryMatchesTags(cinemaCat, { shop: 'mall', name: 'Brookefields' })).toBe(false);
+    expect(categoryMatchesTags(cinemaCat, { amenity: 'restaurant', name: 'Cinema Cafe' })).toBe(false);
+
+    // 2. Universal place categories across singular, plural, and synonyms
+    const universalCategoryChecks = [
+      ['Find shopping malls in Coimbatore', 'shopping_malls'],
+      ['Find a shopping complex in Coimbatore', 'shopping_malls'],
+      ['Find hospitals in Chennai', 'hospitals'],
+      ['Find a health clinic in Chennai', 'clinics'],
+      ['Find parks near me', 'parks'],
+      ['Find a botanical garden near me', 'parks'],
+      ['Find restaurants in Salem', 'restaurants'],
+      ['Find eateries in Salem', 'restaurants'],
+      ['Find pharmacies in Salem', 'pharmacies'],
+      ['Find a medical store in Salem', 'pharmacies'],
+      ['Find tourist attractions in Tamil Nadu', 'tourist_attractions'],
+      ['Find sightseeing places in Tamil Nadu', 'tourist_attractions'],
+      ['Find airports in India', 'airports'],
+      ['Find international airport in Chennai', 'airports'],
+      ['Find transport facilities in Coimbatore', 'public_transport'],
+      ['Find bank branches in Salem', 'banks'],
+      ['Find lodges in Ooty', 'hotels'],
+    ];
+    for (const [q, expectedKey] of universalCategoryChecks) {
+      const parsed = parseGlobalLocationRequest(q);
+      expect(parsed.category?.key).toBe(expectedKey);
+      expect(parsed.needsClarification).toBe(false);
+    }
+
+    // 3. Controlled fixture: cinema records returned, ranked by distance, and synced with map markers
+    const cbeCenter = { latitude: 11.0168, longitude: 76.9558 };
+    const cinemaFixtures = [
+      {
+        _id: 'cin-far',
+        categoryKey: 'cinemas',
+        name: 'Karpagam Theatres',
+        normalizedName: 'karpagam theatres',
+        location: { type: 'Point', coordinates: [76.968, 11.005] },
+        sourceTags: { amenity: 'cinema', name: 'Karpagam Theatres' },
+        city: 'Coimbatore',
+        stateOrProvince: 'Tamil Nadu',
+        source: 'OpenStreetMap',
+        sourceUrl: 'https://www.openstreetmap.org/node/101',
+      },
+      {
+        _id: 'cin-near',
+        categoryKey: 'cinemas',
+        name: 'INOX Prozone',
+        normalizedName: 'inox prozone',
+        location: { type: 'Point', coordinates: [76.957, 11.018] },
+        sourceTags: { amenity: 'cinema', name: 'INOX Prozone' },
+        city: 'Coimbatore',
+        stateOrProvince: 'Tamil Nadu',
+        source: 'OpenStreetMap',
+        sourceUrl: 'https://www.openstreetmap.org/node/102',
+      },
+      {
+        _id: 'non-cinema-shop',
+        categoryKey: 'shops',
+        name: 'Cinema Gift Shop',
+        normalizedName: 'cinema gift shop',
+        location: { type: 'Point', coordinates: [76.956, 11.017] },
+        sourceTags: { shop: 'gift', name: 'Cinema Gift Shop' },
+        city: 'Coimbatore',
+        stateOrProvince: 'Tamil Nadu',
+        source: 'OpenStreetMap',
+        sourceUrl: 'https://www.openstreetmap.org/node/103',
+      },
+    ];
+
+    const cbeBoundary = {
+      type: 'Polygon',
+      coordinates: [[[76.8, 10.8], [77.1, 10.8], [77.1, 11.2], [76.8, 11.2], [76.8, 10.8]]],
+    };
+    const makeRegionDoc = (name, id, geom, rep) => ({
+      regionId: id,
+      name,
+      normalizedName: name.toLowerCase(),
+      aliases: [],
+      regionType: 'district',
+      countryCode: 'IN',
+      boundaryStatus: 'IMPORTED',
+      geometry: geom,
+      representativePoint: { type: 'Point', coordinates: rep },
+      coverageExtractIds: ['ex-tn'],
+    });
+
+    const RegionModel = {
+      find: () => ({
+        limit: () => ({
+          lean: async () => [makeRegionDoc('Coimbatore', 'r-cbe', cbeBoundary, [76.9558, 11.0168])],
+        }),
+      }),
+    };
+    const makeCoverageModel = (availableCategories) => ({
+      find: () => ({
+        lean: async () => [{
+          extractId: 'ex-tn',
+          importStatus: 'IMPORTED',
+          lastSuccessfulImportId: 'imp-tn',
+          scope: 'STATE',
+          scopeRegionId: 'r-tn',
+          availableCategories,
+        }],
+      }),
+      exists: async () => availableCategories.length > 0,
+    });
+    const MembershipModel = { collection: { name: 'global_place_dataset_memberships' } };
+    const PlaceModel = {
+      aggregate: async (pipeline) => {
+        const geoNear = pipeline[0]?.$geoNear;
+        const match = pipeline[0]?.$match || geoNear?.query || {};
+        const orList = match.$or || [];
+        return cinemaFixtures
+          .filter((doc) =>
+            orList.some((cond) =>
+              (cond.categoryKey && doc.categoryKey === cond.categoryKey) ||
+              (cond['sourceTags.amenity'] && doc.sourceTags?.amenity === cond['sourceTags.amenity'])
+            )
+          )
+          .sort((a, b) => {
+            if (!geoNear) return 0;
+            const [ox, oy] = geoNear.near.coordinates;
+            const da = Math.hypot(a.location.coordinates[0] - ox, a.location.coordinates[1] - oy);
+            const db = Math.hypot(b.location.coordinates[0] - ox, b.location.coordinates[1] - oy);
+            return da - db;
+          });
+      },
+    };
+
+    const nearRes = await searchGlobalPlaces('Find two cinema theatres near me.', {
+      coordinates: cbeCenter,
+      selectedLocation: 'Coimbatore',
+      RegionModel,
+      PlaceModel,
+      CoverageModel: makeCoverageModel(['cinemas', 'parks', 'hospitals']),
+      MembershipModel,
+    });
+    expect(nearRes.status).toBe('OK');
+    expect(nearRes.results).toHaveLength(2);
+    expect(nearRes.results[0].name).toBe('INOX Prozone');
+    expect(nearRes.results[1].name).toBe('Karpagam Theatres');
+    expect(nearRes.location.name).toBe('Coimbatore');
+    expect(nearRes.coverage.availableCategories).toContain('cinemas');
+
+    const mapPayload = buildGlobalPoiLocationData(nearRes);
+    expect(mapPayload.places.map((p) => p.name)).toEqual(['INOX Prozone', 'Karpagam Theatres']);
+    const formatted = formatGlobalPoiResponse(nearRes);
+    expect(formatted).toContain('INOX Prozone');
+    expect(formatted).toContain('Karpagam Theatres');
+    expect(formatted).not.toContain('Cinema Gift Shop');
+
+    // 4. Zero-result scenarios A-E
+    const emptyPlaceModel = { aggregate: async () => [] };
+    // A/B: Covered region where category is NOT imported -> CATEGORY_NOT_IMPORTED (even for NEAR_ME!)
+    const catNotImportedNearMe = await searchGlobalPlaces('Find theatres near me.', {
+      coordinates: cbeCenter,
+      selectedLocation: 'Coimbatore',
+      RegionModel,
+      PlaceModel: emptyPlaceModel,
+      CoverageModel: makeCoverageModel(['parks', 'hospitals', 'shopping_malls']),
+      MembershipModel,
+    });
+    expect(catNotImportedNearMe.resultClassification).toBe('CATEGORY_NOT_IMPORTED');
+    const catNotImportedText = formatGlobalPoiResponse(catNotImportedNearMe);
+    expect(catNotImportedText).toContain('Category not imported in dataset');
+    expect(catNotImportedText).toContain('Real-world cinema theatres may still exist here');
+
+    // C: Region not imported -> REGION_NOT_IMPORTED / NOT_IMPORTED
+    const notImportedRegionRes = await searchGlobalPlaces('Find theatres near me.', {
+      coordinates: { latitude: 35.6762, longitude: 139.6503 },
+      RegionModel: { find: () => ({ limit: () => ({ lean: async () => [] }) }) },
+      PlaceModel: emptyPlaceModel,
+      CoverageModel: { find: () => ({ lean: async () => [] }), exists: async () => false },
+      MembershipModel,
+    });
+    expect(notImportedRegionRes.coverage.status).toBe('NOT_IMPORTED');
+    expect(notImportedRegionRes.resultClassification).toBe('REGION_NOT_IMPORTED');
+    expect(formatGlobalPoiResponse(notImportedRegionRes)).toContain('Geographic data unavailable');
+
+    // D: Covered area where category IS imported but 0 records within small radius -> honest dataset limitation
+    const coveredEmptyRes = await searchGlobalPlaces('Find parks within 1 km', {
+      coordinates: cbeCenter,
+      RegionModel,
+      PlaceModel: emptyPlaceModel,
+      CoverageModel: makeCoverageModel(['parks']),
+      MembershipModel,
+    });
+    expect(coveredEmptyRes.resultClassification).toBe('NO_MATCHES_IN_COVERED_AREA');
+    expect(formatGlobalPoiResponse(coveredEmptyRes)).toContain('real-world places may exist outside the imported subset or radius');
+
+    // E: Invalid coordinates -> INVALID_COORDINATES / NEEDS_CLARIFICATION
+    const invalidCoordRes = await searchGlobalPlaces('Find cinemas at 999, 999', {
+      RegionModel,
+      PlaceModel: emptyPlaceModel,
+      CoverageModel: makeCoverageModel(['cinemas']),
+      MembershipModel,
+    });
+    expect(invalidCoordRes.status).toBe('NEEDS_CLARIFICATION');
+    expect(formatGlobalPoiResponse(invalidCoordRes)).toContain('Invalid coordinates');
+  });
 });
