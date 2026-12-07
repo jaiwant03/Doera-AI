@@ -2,6 +2,20 @@ const DEFAULT_OSRM_BASE_URL =
   (typeof import.meta !== 'undefined' && import.meta.env?.VITE_OSRM_BASE_URL) ||
   'https://router.project-osrm.org';
 
+const ROUTE_CACHE_MAX_ENTRIES = 200;
+const routeResultCache = new Map();
+
+export function buildRouteCacheKey({ origin, destination, mode = 'driving' } = {}) {
+  if (!origin || !destination || !isValidCoordinate(origin.lat, origin.lng) || !isValidCoordinate(destination.lat, destination.lng)) {
+    return null;
+  }
+  return `${mode}:${Number(origin.lat).toFixed(5)},${Number(origin.lng).toFixed(5)}->${Number(destination.lat).toFixed(5)},${Number(destination.lng).toFixed(5)}`;
+}
+
+export function clearRouteCache() {
+  routeResultCache.clear();
+}
+
 export const TRAVEL_MODES = [
   { id: 'driving', label: 'Driving', osrmProfile: 'driving', googleMode: 'driving', osmEngine: 'fossgis_osrm_car' },
   { id: 'walking', label: 'Walking', osrmProfile: 'foot', googleMode: 'walking', osmEngine: 'fossgis_osrm_foot' },
@@ -72,6 +86,7 @@ export async function fetchRoadRoute({
   timeoutMs = 10000,
   fetchImpl = globalThis.fetch,
   baseUrl = DEFAULT_OSRM_BASE_URL,
+  bypassCache = false,
 } = {}) {
   if (!origin || !isValidCoordinate(origin.lat, origin.lng)) {
     const err = new Error('Valid device origin coordinates are required.');
@@ -83,6 +98,12 @@ export async function fetchRoadRoute({
     err.code = 'INVALID_DESTINATION';
     throw err;
   }
+
+  const cacheKey = buildRouteCacheKey({ origin, destination, mode });
+  if (!bypassCache && cacheKey && routeResultCache.has(cacheKey)) {
+    return routeResultCache.get(cacheKey);
+  }
+
   if (typeof fetchImpl !== 'function') {
     const err = new Error('Routing fetch implementation is unavailable.');
     err.code = 'ROUTING_UNAVAILABLE';
@@ -153,7 +174,7 @@ export async function fetchRoadRoute({
     const distanceMeters = Number(primary.distance);
     const durationSeconds = Number(primary.duration);
 
-    return {
+    const routeResult = {
       mode: modeCfg.id,
       modeLabel: modeCfg.label,
       engine: 'OSRM (OpenStreetMap)',
@@ -163,6 +184,16 @@ export async function fetchRoadRoute({
       durationSeconds: Number.isFinite(durationSeconds) ? durationSeconds : null,
       durationFormatted: formatDuration(durationSeconds),
     };
+
+    if (cacheKey) {
+      if (routeResultCache.size >= ROUTE_CACHE_MAX_ENTRIES) {
+        const oldestKey = routeResultCache.keys().next().value;
+        routeResultCache.delete(oldestKey);
+      }
+      routeResultCache.set(cacheKey, routeResult);
+    }
+
+    return routeResult;
   } catch (error) {
     if (error?.name === 'AbortError') {
       if (timedOut) {
@@ -182,4 +213,88 @@ export async function fetchRoadRoute({
       signal.removeEventListener('abort', onExternalAbort);
     }
   }
+}
+
+export async function fetchRoutesForDestinations({
+  origin,
+  destinations = [],
+  mode = 'driving',
+  signal,
+  timeoutMs = 10000,
+  concurrency = 2,
+  maxDestinations = 8,
+  fetchImpl = globalThis.fetch,
+  baseUrl = DEFAULT_OSRM_BASE_URL,
+  onRouteResolved,
+} = {}) {
+  if (!origin || !isValidCoordinate(origin.lat, origin.lng)) {
+    return new Map();
+  }
+
+  const validTargets = [];
+  const seenIds = new Set();
+  for (const dest of Array.isArray(destinations) ? destinations : []) {
+    if (!dest || !isValidCoordinate(dest.lat, dest.lng)) continue;
+    const id = dest.id ?? `${dest.lat},${dest.lng}`;
+    if (seenIds.has(id)) continue;
+    seenIds.add(id);
+    validTargets.push({ id, name: dest.name || 'Destination', lat: Number(dest.lat), lng: Number(dest.lng) });
+    if (validTargets.length >= maxDestinations) break;
+  }
+
+  const results = new Map();
+  if (validTargets.length === 0) return results;
+
+  let cursor = 0;
+  const workerCount = Math.max(1, Math.min(concurrency, validTargets.length));
+
+  const runWorker = async () => {
+    while (cursor < validTargets.length) {
+      if (signal?.aborted) return;
+      const target = validTargets[cursor++];
+      try {
+        const route = await fetchRoadRoute({
+          origin,
+          destination: { lat: target.lat, lng: target.lng },
+          mode,
+          signal,
+          timeoutMs,
+          fetchImpl,
+          baseUrl,
+        });
+        const entry = {
+          status: 'success',
+          destinationId: target.id,
+          destinationName: target.name,
+          ...route,
+          errorCode: null,
+          errorMessage: null,
+        };
+        results.set(target.id, entry);
+        onRouteResolved?.(target.id, entry);
+      } catch (err) {
+        if (err?.code === 'ABORTED' || err?.name === 'AbortError' || signal?.aborted) {
+          return;
+        }
+        const entry = {
+          status: 'error',
+          destinationId: target.id,
+          destinationName: target.name,
+          mode,
+          coordinates: [],
+          distanceMeters: null,
+          distanceLabel: null,
+          durationSeconds: null,
+          durationFormatted: null,
+          errorCode: err?.code || 'ROUTING_UNAVAILABLE',
+          errorMessage: err?.message || 'Road routing is temporarily unavailable.',
+        };
+        results.set(target.id, entry);
+        onRouteResolved?.(target.id, entry);
+      }
+    }
+  };
+
+  await Promise.all(Array.from({ length: workerCount }, () => runWorker()));
+  return results;
 }
