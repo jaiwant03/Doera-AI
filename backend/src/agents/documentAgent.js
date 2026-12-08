@@ -1101,6 +1101,28 @@ Output structured JSON:
     const isPpt = fileTypeLabel.includes('PPT');
     const citLabel = (n) => (isPpt ? `[Slide ${n}]` : `[Page ${n}]`);
 
+    if (/\b(?:tables?|tabular|columns?|spreadsheet\s+data)\b/i.test(userRequest) && Array.isArray(processed.tables) && processed.tables.length > 0) {
+      const tableDetails = processed.tables.slice(0, 5).map((tbl, idx) => {
+        const hdrs = Array.isArray(tbl.headers) ? tbl.headers.join(' | ') : '';
+        const title = tbl.name ? `Table "${tbl.name}"` : `Table ${idx + 1}`;
+        return {
+          point: `${title} (${tbl.rowCount ?? tbl.sampleRows?.length ?? 0} rows) — Columns: ${hdrs || 'N/A'}`,
+          citation: tbl.name ? `[Sheet: ${tbl.name}]` : '[Document Table]',
+        };
+      });
+      return {
+        requestIntent,
+        specificAnswer: {
+          foundInDocument: true,
+          directAnswer: `Extracted ${processed.tables.length} structured table(s) from "${processed.filename}".`,
+          details: tableDetails,
+          technicalAnalysis: null,
+          missingInformation: [],
+        },
+        extractedData: { ...(processed.structuredData || {}), tables: processed.tables },
+      };
+    }
+
     const allLines = [];
     for (const sp of slidesOrPages) {
       const lines = String(sp.text || '')
@@ -1981,29 +2003,7 @@ Output structured JSON:
       };
     }
 
-    // --- 17. SPECIFIC_QUESTION / DATA_EXTRACTION (Table Inspection + Token-Scored Retrieval + Honest Missing-Info Reporting) ---
-    if (/\b(?:tables?|tabular|columns?|spreadsheet\s+data)\b/i.test(userRequest) && Array.isArray(processed.tables) && processed.tables.length > 0) {
-      const tableDetails = processed.tables.slice(0, 5).map((tbl, idx) => {
-        const hdrs = Array.isArray(tbl.headers) ? tbl.headers.join(' | ') : '';
-        const title = tbl.name ? `Table "${tbl.name}"` : `Table ${idx + 1}`;
-        return {
-          point: `${title} (${tbl.rowCount ?? tbl.sampleRows?.length ?? 0} rows) — Columns: ${hdrs || 'N/A'}`,
-          citation: tbl.name ? `[Sheet: ${tbl.name}]` : '[Document Table]',
-        };
-      });
-      return {
-        requestIntent,
-        specificAnswer: {
-          foundInDocument: true,
-          directAnswer: `Extracted ${processed.tables.length} structured table(s) from "${processed.filename}".`,
-          details: tableDetails,
-          technicalAnalysis: null,
-          missingInformation: [],
-        },
-        extractedData: { ...(processed.structuredData || {}), tables: processed.tables },
-      };
-    }
-
+    // --- 17. SPECIFIC_QUESTION / DATA_EXTRACTION (Token-Scored Retrieval + Honest Missing-Info Reporting) ---
     const queryLower = String(userRequest || '').toLowerCase();
     const stopWords = new Set([
       'what', 'which', 'where', 'when', 'who', 'why', 'how', 'does', 'this', 'that', 'these', 'those',
