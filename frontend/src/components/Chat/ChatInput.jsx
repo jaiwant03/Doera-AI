@@ -155,9 +155,20 @@ const ChatInput = ({ onSendMessage, isSending, initialValue = '' }) => {
     }
   };
 
+  const [fileError, setFileError] = useState('');
+
   const handleFileChange = async (e) => {
+    setFileError('');
     const files = Array.from(e.target.files || []);
     if (!files.length) return;
+
+    const MAX_CLIENT_BYTES = 25 * 1024 * 1024;
+    const oversized = files.find((f) => f.size > MAX_CLIENT_BYTES);
+    if (oversized) {
+      setFileError(`"${oversized.name}" exceeds the 25MB maximum upload limit.`);
+      if (fileInputRef.current) fileInputRef.current.value = '';
+      return;
+    }
 
     const readPromises = files.map((file) => {
       return new Promise((resolve) => {
@@ -514,6 +525,11 @@ const ChatInput = ({ onSendMessage, isSending, initialValue = '' }) => {
           </div>
         )}
 
+        {fileError && (
+          <div style={{ color: '#ff6b9d', fontSize: '12px', padding: '4px 12px' }}>
+            {fileError}
+          </div>
+        )}
         <form onSubmit={handleSubmit} className="doera-composer-form">
           {/* Left: Attachment & Location Triggers */}
           <div className="doera-composer-left" style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
@@ -521,6 +537,7 @@ const ChatInput = ({ onSendMessage, isSending, initialValue = '' }) => {
               type="file"
               ref={fileInputRef}
               onChange={handleFileChange}
+              accept=".pdf,.docx,.doc,.pptx,.ppt,.xlsx,.xls,.csv,.tsv,.txt,.md,.json,.png,.jpg,.jpeg,.webp"
               multiple
               style={{ display: 'none' }}
             />

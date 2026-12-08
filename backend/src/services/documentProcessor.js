@@ -15,6 +15,29 @@ try {
 }
 
 const MAX_FILE_SIZE = 25 * 1024 * 1024; // 25MB
+const MAX_ZIP_ENTRIES = 2000;
+const MAX_ZIP_UNCOMPRESSED_BYTES = 100 * 1024 * 1024; // 100MB decompression bomb limit
+
+const SUPPORTED_TEXT_EXTENSIONS = new Set([
+  'txt', 'md', 'markdown', 'json', 'log', 'xml', 'yaml', 'yml', 'html', 'htm', 'css', 'js', 'jsx', 'ts', 'tsx', 'py', 'sql',
+]);
+const SUPPORTED_IMAGE_EXTENSIONS = new Set(['png', 'jpg', 'jpeg', 'webp', 'bmp', 'tiff']);
+
+function validateZipArchiveSafety(zip, filename) {
+  const entries = zip.getEntries();
+  if (entries.length > MAX_ZIP_ENTRIES) {
+    throw new Error(`Archive "${filename}" exceeds maximum safe entry count (${MAX_ZIP_ENTRIES}).`);
+  }
+  let totalUncompressed = 0;
+  for (const entry of entries) {
+    const size = Number(entry?.header?.size) || 0;
+    totalUncompressed += size;
+    if (totalUncompressed > MAX_ZIP_UNCOMPRESSED_BYTES) {
+      throw new Error(`Archive "${filename}" exceeds maximum safe uncompressed size (100MB).`);
+    }
+  }
+  return entries;
+}
 
 class DocumentProcessor {
   /**
@@ -38,16 +61,37 @@ class DocumentProcessor {
         : Buffer.byteLength(rawText || '', 'utf8'));
 
     // 1. Validation
+    if (effectiveSize === 0 && !String(rawText || '').trim() && !base64Content) {
+      return {
+        filename,
+        fileType: ext.toUpperCase() || 'FILE',
+        extractedText: '',
+        pages: [],
+        sections: [],
+        tables: [],
+        structuredData: {},
+        summary: `Uploaded file "${filename}" is empty and contains no extractable content.`,
+        extractionStatus: 'FAILED',
+        error: `Uploaded file "${filename}" is empty (0 bytes). Please upload a non-empty document.`,
+        limitations: ['Uploaded file is empty.'],
+        metadata: { pageCount: 0, wordCount: 0, characterCount: 0, isScanned: false, isOcr: false, extractionStatus: 'FAILED' },
+      };
+    }
+
     if (effectiveSize > MAX_FILE_SIZE) {
       return {
         filename,
         fileType: ext.toUpperCase(),
         extractedText: '',
+        pages: [],
+        sections: [],
+        tables: [],
         structuredData: {},
         summary: '',
         extractionStatus: 'FAILED',
         error: `File size (${(effectiveSize / 1024 / 1024).toFixed(1)}MB) exceeds maximum allowable limit of 25MB.`,
         limitations: ['File exceeded 25MB security limit.'],
+        metadata: { pageCount: 0, wordCount: 0, characterCount: 0, isScanned: false, isOcr: false, extractionStatus: 'FAILED' },
       };
     }
 
@@ -95,12 +139,19 @@ class DocumentProcessor {
       } else if (['csv', 'tsv'].includes(ext) || mimeType === 'text/csv') {
         const textToParse = buffer ? buffer.toString('utf8') : (rawText || '');
         extraction = this.extractCSV(textToParse, filename, ext);
-      } else if (['png', 'jpg', 'jpeg', 'webp', 'bmp', 'tiff'].includes(ext) || mimeType.startsWith('image/')) {
+      } else if (SUPPORTED_IMAGE_EXTENSIONS.has(ext) || mimeType.startsWith('image/')) {
         extraction = await this.extractImage(buffer, filename, ext);
-      } else {
+      } else if (SUPPORTED_TEXT_EXTENSIONS.has(ext) || (!ext && (rawText || mimeType.startsWith('text/')))) {
         // Plain text, markdown, json, code
         const textContent = buffer ? buffer.toString('utf8') : (rawText || '');
-        extraction = this.extractPlainText(textContent, filename, ext);
+        if (!textContent.trim()) {
+          throw new Error(`Uploaded text file "${filename}" is empty.`);
+        }
+        extraction = this.extractPlainText(textContent, filename, ext || 'txt');
+      } else {
+        throw new Error(
+          `Unsupported file format "${ext ? `.${ext}` : mimeType}". Supported formats: PDF, DOCX, PPTX, XLSX, XLS, CSV, TXT, MD, JSON, and PNG/JPG/WEBP images.`
+        );
       }
     } catch (err) {
       logger.error(`[Document Processor] Extraction error for ${filename}: ${err.message}`);
@@ -152,64 +203,68 @@ class DocumentProcessor {
       throw new Error('PDF parsing module not initialized');
     }
 
-    const parser = new PDFParse({ data: buffer });
-    await parser.load();
+    try {
+      const parser = new PDFParse({ data: buffer });
+      await parser.load();
 
-    const info = await parser.getInfo().catch(() => ({}));
-    const textData = await parser.getText().catch(() => ({ text: '', pages: [] }));
-    await parser.destroy().catch(() => {});
+      const info = await parser.getInfo().catch(() => ({}));
+      const textData = await parser.getText().catch(() => ({ text: '', pages: [] }));
+      await parser.destroy().catch(() => {});
 
-    const totalPages = textData.total || info.total || 1;
-    const pages = (textData.pages || []).map((p, idx) => ({
-      pageNumber: p.num || idx + 1,
-      text: (p.text || '').trim(),
-    }));
+      const totalPages = textData.total || info.total || 1;
+      const pages = (textData.pages || []).map((p, idx) => ({
+        pageNumber: p.num || idx + 1,
+        text: (p.text || '').trim(),
+      }));
 
-    // Build structured page-annotated text
-    let annotatedText = '';
-    if (pages.length > 0) {
-      annotatedText = pages.map((p) => `[Page ${p.pageNumber}]\n${p.text}`).join('\n\n');
-    } else {
-      annotatedText = textData.text || '';
-    }
-
-    const isScanned = annotatedText.replace(/\[Page \d+\]/g, '').trim().length < 50;
-
-    let ocrResult = null;
-    if (isScanned) {
-      logger.info(`[Document Processor] PDF "${filename}" has sparse text layer (<50 chars). Attempting OCR...`);
-      ocrResult = await this.runOCR(buffer, filename).catch(() => null);
-      if (ocrResult?.text && ocrResult.text.length > 30) {
-        annotatedText = `[OCR Extracted Text from Scanned PDF]\n${ocrResult.text}`;
+      // Build structured page-annotated text
+      let annotatedText = '';
+      if (pages.length > 0) {
+        annotatedText = pages.map((p) => `[Page ${p.pageNumber}]\n${p.text}`).join('\n\n');
+      } else {
+        annotatedText = textData.text || '';
       }
-    }
 
-    const limitations = [];
-    if (isScanned && (!ocrResult || !ocrResult.text)) {
-      limitations.push('Document contains rasterized or scanned images with no embedded searchable text layer.');
-    }
+      const isScanned = annotatedText.replace(/\[Page \d+\]/g, '').trim().length < 50;
 
-    return {
-      filename,
-      fileType: 'PDF',
-      extractedText: annotatedText,
-      pages,
-      sections: this.detectSectionsFromText(annotatedText),
-      tables: [],
-      structuredData: {
-        pageCount: totalPages,
-        pdfInfo: info.info || {},
-        isScanned,
-        ocrAttempted: Boolean(ocrResult),
-      },
-      metadata: {
-        pageCount: totalPages,
-        isScanned,
-        isOcr: Boolean(ocrResult?.text),
-        extractionStatus: isScanned && !ocrResult?.text ? 'SCANNED_NEEDS_OCR' : 'COMPLETED',
-      },
-      limitations,
-    };
+      const limitations = [];
+      if (isScanned) {
+        // Note: tesseract.js requires rasterized image buffers (PNG/JPG); raw PDF byte streams cannot be OCR'd without a PDF-to-image rasterizer.
+        limitations.push(
+          'Scanned PDF detected with no embedded searchable text layer. Direct PDF page rasterization for OCR is unavailable in the current deployment environment; upload raster PNG/JPG page images for OCR text extraction.'
+        );
+      }
+
+      return {
+        filename,
+        fileType: 'PDF',
+        extractedText: annotatedText,
+        pages,
+        sections: this.detectSectionsFromText(annotatedText),
+        tables: [],
+        structuredData: {
+          pageCount: totalPages,
+          pdfInfo: info.info || {},
+          isScanned,
+          ocrAttempted: false,
+          ocrEngineAvailable: true,
+          pdfRasterizerAvailable: false,
+        },
+        metadata: {
+          pageCount: totalPages,
+          isScanned,
+          isOcr: false,
+          extractionStatus: isScanned ? 'SCANNED_NEEDS_OCR' : 'COMPLETED',
+        },
+        limitations,
+      };
+    } catch (pdfErr) {
+      const msg = String(pdfErr?.message || '');
+      if (/password|encrypted/i.test(msg) || pdfErr?.name === 'PasswordException') {
+        throw new Error(`PDF "${filename}" is password-protected or encrypted and cannot be extracted without decryption.`);
+      }
+      throw new Error(`Corrupted or unreadable PDF "${filename}": ${msg || 'Invalid PDF structure'}`);
+    }
   }
 
   /**
@@ -335,7 +390,7 @@ class DocumentProcessor {
     }
 
     const zip = new AdmZip(buffer);
-    const zipEntries = zip.getEntries();
+    const zipEntries = validateZipArchiveSafety(zip, filename);
 
     // Filter slide XML entries and sort naturally by slide number
     const slideEntries = zipEntries

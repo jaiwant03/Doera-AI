@@ -18,7 +18,16 @@ export const uploadFile = async (req, res) => {
       mimeType: mType,
       rawText,
       base64Content,
+      size: fsize,
     });
+
+    if (processed.extractionStatus === 'FAILED') {
+      return res.status(400).json({
+        error: processed.error || 'Document extraction failed.',
+        extractionStatus: 'FAILED',
+        limitations: processed.limitations || [],
+      });
+    }
 
     const fileDoc = await FileMetadata.create({
       userId: req.user._id,
@@ -31,10 +40,10 @@ export const uploadFile = async (req, res) => {
       extractedText: processed.extractedText,
       summary: processed.summary,
       structuredData: processed.structuredData,
-      status: 'completed',
+      status: processed.extractionStatus === 'SCANNED_NEEDS_OCR' ? 'needs_ocr' : 'completed',
     });
 
-    res.status(201).json({ file: fileDoc });
+    res.status(201).json({ file: fileDoc, extractionStatus: processed.extractionStatus, limitations: processed.limitations || [] });
   } catch (err) {
     res.status(500).json({ error: err.message || 'File upload failed' });
   }
