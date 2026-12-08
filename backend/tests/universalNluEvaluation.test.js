@@ -1,5 +1,6 @@
 import { analyzeNaturalLanguageRequest } from '../src/services/nlp/universalNlu.js';
 import { interpretSemanticIntent } from '../src/services/nlp/semanticInterpreter.js';
+import { validateResponseAlignment } from '../src/services/nlp/executionValidator.js';
 import { canonicalizeSpelling, stripConversationalFiller } from '../src/services/nlp/textNormalizer.js';
 import { extractLocation } from '../src/services/nlp/entityExtractor.js';
 import universalIntentService, { CATEGORIES } from '../src/services/universalIntentService.js';
@@ -168,5 +169,67 @@ describe('Phase 10 — Universal Semantic NLU Evaluation & Regression Framework'
     );
     expect(cfPlan.isCrossFeature).toBe(true);
     expect(cfPlan.requiredAgents).toEqual(expect.arrayContaining(['Vision', 'Planning', 'Verification']));
+  });
+
+  test('6. Combinatorial unseen paraphrases, concept-cluster generalization, contradictions, and response alignment validation', async () => {
+    const prefixes = ['', 'Hey DOERA, ', 'Could you please ', 'I was wondering if you could '];
+    const featureFrames = [
+      { action: 'give me the gist of', object: 'this manuscript', expected: 'DOCUMENT_ANALYSIS' },
+      { action: 'tally total expenditure from', object: 'our quarterly turnover numbers', expected: 'DATA_ANALYSIS' },
+      { action: 'tell me what is depicted in', object: 'that photograph', expected: 'IMAGE_ANALYSIS' },
+      { action: 'lay out the phases and blockers to ship', object: 'the v2 rollout', expected: 'MISSION_PLANNING' },
+      { action: 'compose a polite note to', object: 'my mentor apologizing for the delay', expected: 'COMMUNICATION' },
+      { action: 'find where I can get my laptop screen fixed', object: 'nearby in Coimbatore', expected: 'LOCATION_DISCOVERY' },
+    ];
+
+    let total = 0;
+    let passed = 0;
+    for (const prefix of prefixes) {
+      for (const frame of featureFrames) {
+        total += 1;
+        const msg = `${prefix}${frame.action} ${frame.object}`;
+        const sem = interpretSemanticIntent(msg);
+        if (sem.detectedFeatures.includes(frame.expected) || sem.primaryFeature === frame.expected) {
+          passed += 1;
+        }
+      }
+    }
+    expect(total).toBe(24);
+    expect(passed).toBe(24);
+
+    // Contradiction detection
+    const contra = interpretSemanticIntent('Keep it under 50 words and make it comprehensive and detailed, draft only and send it immediately');
+    expect(contra.negations.contradictions).toEqual(
+      expect.arrayContaining(['CONFLICTING_DETAIL_LEVEL', 'CONFLICTING_SEND_INSTRUCTION'])
+    );
+
+    // Context carry-over through universalIntentService 5th parameter (activeCategory)
+    const turn2 = await universalIntentService.understandRequest(
+      'Make it shorter',
+      [],
+      '',
+      '',
+      { activeCategory: 'COMMUNICATION', hasHistory: true }
+    );
+    expect(turn2.clarificationNeeded).toBeNull();
+    expect(turn2.categories).toContain('COMMUNICATION');
+
+    // Response alignment validation
+    const okAudit = validateResponseAlignment({
+      userRequest: 'Draft an email without sending it',
+      intent: { primaryCategory: 'COMMUNICATION', parsedConstraints: { negations: { negatedActions: { doNotSend: true } } } },
+      task: { externalContacts: [] },
+      responseText: 'Subject: Follow-up\n\nDear Mentor...',
+    });
+    expect(okAudit.aligned).toBe(true);
+
+    const badAudit = validateResponseAlignment({
+      userRequest: 'Draft an email without sending it',
+      intent: { primaryCategory: 'COMMUNICATION', parsedConstraints: { negations: { negatedActions: { doNotSend: true } } } },
+      task: { externalContacts: [{ status: 'SENT' }] },
+      responseText: 'Sent!',
+    });
+    expect(badAudit.aligned).toBe(false);
+    expect(badAudit.issues).toContain('NEGATED_SEND_VIOLATION');
   });
 });
