@@ -424,5 +424,33 @@ describe('Document Intelligence — Keyless Mode A, Optional AI Mode B, Real For
     expect(renderedPdfSummary).toContain('**Document Summary**');
     expect(renderedPdfSummary).toContain('*spec.pdf*');
     expect(renderedPdfSummary).toContain('[Page 1]');
+
+    // Semantic-style synonym expansion + XLSX [Sheet: Name, Row R] citation + ordinal point follow-up + 40-page large-doc retrieval
+    const xlsxBuf2 = buildMinimalXlsxBuffer();
+    const xlsxCost = await documentAgent.analyzeDocument(
+      { userRequest: 'What is the database hosting price?' },
+      [{ name: 'infra.xlsx', type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', buffer: xlsxBuf2 }]
+    );
+    expect(xlsxCost.documents[0].specificAnswer?.foundInDocument).toBe(true);
+    expect(xlsxCost.documents[0].specificAnswer?.details?.[0]?.citation).toContain('[Sheet: Architecture, Row');
+
+    const ordinalFollow = await documentAgent.analyzeDocument({
+      userRequest: 'Explain the second point.',
+      lastDocumentAnalysis: { documents: sixSlideInit.documents },
+    });
+    expect(ordinalFollow.documents[0].specificAnswer?.foundInDocument).toBe(true);
+    expect(ordinalFollow.documents[0].specificAnswer?.directAnswer).toContain('Point 2');
+
+    // Large 40-page document bounded chunking & late-page retrieval
+    const largePages = Array.from({ length: 40 }, (_, i) =>
+      `[Page ${i + 1}]\nSection ${i + 1}: Routine operational metrics for sector ${i + 1}.` +
+      (i === 37 ? '\nCritical Milestone: Zero-trust audit completed on December 1, 2026.' : '')
+    ).join('\n\n');
+    const largeRes = await documentAgent.analyzeDocument(
+      { userRequest: 'When was the zero-trust audit completed?' },
+      [{ name: 'large_manual.txt', type: 'text/plain', content: largePages }]
+    );
+    expect(largeRes.documents[0].specificAnswer?.foundInDocument).toBe(true);
+    expect(largeRes.documents[0].specificAnswer?.directAnswer).toContain('[Page 38]');
   });
 });

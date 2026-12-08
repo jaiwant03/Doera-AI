@@ -1,6 +1,7 @@
 import documentProcessor from '../services/documentProcessor.js';
 import fileStorageService from '../services/fileStorageService.js';
 import { composeCohesiveParagraphs } from '../services/documentResponseFormatter.js';
+import { buildStructuredPassages, rankRelevantPassages, extractQueryTermsWithSynonyms } from '../services/documentRetrievalEngine.js';
 import { scoreBm25Passage, tokenize, extractKeywords } from '../services/nlp/index.js';
 import { logger } from '../utils/logger.js';
 
@@ -546,12 +547,12 @@ class DocumentAgent {
       return 'DATA_EXTRACTION';
     }
 
-    // 25. Broad "Analyze this PPT/PDF" or "Explain the important findings in this spreadsheet"
+    // 25. Broad "Analyze this PPT/PDF" or "Explain what this project is about" or "important findings"
     if (
       /^(?:analyze|review|read|check|process|inspect)\s+(?:this|the|my)?\s*(?:file|document|doc|docx|pdf|ppt|pptx|presentation|proposal|report)?$/i.test(lower) ||
-      /\b(?:important\s+findings?|key\s+findings?|contents?\s+of\s+this)\b/i.test(lower)
+      /\b(?:important\s+findings?|key\s+findings?|contents?\s+of\s+this|what\s+(?:this|the)\s+(?:project|document|paper|presentation|file)\s+is\s+about)\b/i.test(lower)
     ) {
-      return /\b(?:important\s+findings?|key\s+findings?|contents?\s+of\s+this)\b/i.test(lower)
+      return /\b(?:important\s+findings?|key\s+findings?|contents?\s+of\s+this|what\s+(?:this|the)\s+(?:project|document|paper|presentation|file)\s+is\s+about)\b/i.test(lower)
         ? 'SUMMARIZATION'
         : 'COMPREHENSIVE_PROPOSAL_ANALYSIS';
     }
@@ -2097,40 +2098,46 @@ Output structured JSON:
       };
     }
 
-    // --- 17. SPECIFIC_QUESTION / DATA_EXTRACTION (Token-Scored Retrieval + Honest Missing-Info Reporting) ---
-    const queryLower = String(userRequest || '').toLowerCase();
-    const stopWords = new Set([
-      'what', 'which', 'where', 'when', 'who', 'why', 'how', 'does', 'this', 'that', 'these', 'those',
-      'from', 'with', 'about', 'into', 'give', 'explain', 'tell', 'show', 'find', 'list', 'document',
-      'file', 'pdf', 'ppt', 'pptx', 'slide', 'slides', 'page', 'pages', 'proposal', 'report', 'mentioned',
-      'there', 'have', 'been', 'will', 'would', 'could', 'should', 'using', 'used', 'details', 'information',
-    ]);
-    const queryTokens = queryLower
-      .replace(/[^a-z0-9\s-]/g, ' ')
-      .split(/\s+/)
-      .filter((t) => t.length >= 3 && !stopWords.has(t));
+    // --- 17. SPECIFIC_QUESTION / ORDINAL POINT ELABORATION / SEMANTIC-STYLE RETRIEVAL ---
+    const structuredPassages = buildStructuredPassages(processed, slidesOrPages, { maxPassages: 450 });
 
-    // Score lines/paragraphs by matching query tokens + BM25 lexical relevance
-    const bm25Tokens = tokenize(userRequest, { removeStopwords: true, minLength: 3 });
-    const scoredMatches = [];
-    if (queryTokens.length > 0 || bm25Tokens.length > 0) {
-      for (const item of allLines) {
-        const lineLower = item.text.toLowerCase();
-        let hits = 0;
-        for (const tok of queryTokens) {
-          if (lineLower.includes(tok)) hits += 1;
-        }
-        const bm25Score = scoreBm25Passage(bm25Tokens, item.text);
-        if (hits > 0 || bm25Score >= 0.85) {
-          scoredMatches.push({ ...item, hits, bm25Score });
-        }
+    // Ordinal point elaboration (e.g. "Explain the second point", "Elaborate on point 2")
+    const ordinalMatch = String(userRequest || '').match(/\b(?:(first|1st|second|2nd|third|3rd|fourth|4th|fifth|5th|sixth|6th)|point\s*(\d+))\b/i);
+    const ordinalMap = { first: 1, '1st': 1, second: 2, '2nd': 2, third: 3, '3rd': 3, fourth: 4, '4th': 4, fifth: 5, '5th': 5, sixth: 6, '6th': 6 };
+    const prevPts = Array.isArray(options?.previousDocument?.summarization?.importantPoints)
+      ? options.previousDocument.summarization.importantPoints
+      : [];
+    if (ordinalMatch && prevPts.length > 0) {
+      const idxNum = ordinalMatch[2] ? parseInt(ordinalMatch[2], 10) : ordinalMap[(ordinalMatch[1] || '').toLowerCase()];
+      const targetPt = idxNum >= 1 && idxNum <= prevPts.length ? prevPts[idxNum - 1] : null;
+      if (targetPt) {
+        const ptText = typeof targetPt === 'string' ? targetPt : (targetPt.point || targetPt.fact || '');
+        const ptCit = typeof targetPt === 'object' ? targetPt.citation : citLabel(1);
+        const supporting = rankRelevantPassages(ptText, structuredPassages, { limit: 4 });
+        return {
+          requestIntent,
+          specificAnswer: {
+            foundInDocument: true,
+            directAnswer: `Point ${idxNum} states: ${ptText}${ptCit ? ` ${ptCit}` : ''}`,
+            details: supporting.map((m) => ({ point: m.text, citation: m.citation })),
+            technicalAnalysis: null,
+            missingInformation: [],
+          },
+        };
       }
-      scoredMatches.sort((a, b) => (b.hits - a.hits) || (b.bm25Score - a.bm25Score));
     }
 
+    const isDefinitionQuery = /\b(?:what\s+does|what\s+is|define|meaning\s+of|stands?\s+for)\b/i.test(userRequest);
+    const { baseTerms } = extractQueryTermsWithSynonyms(userRequest);
+    const scoredMatches = rankRelevantPassages(userRequest, structuredPassages, {
+      limit: 6,
+      definitionBoost: isDefinitionQuery,
+    });
+
     const bestHits = scoredMatches[0]?.hits || 0;
-    const minRequiredHits = queryTokens.length >= 3 ? Math.min(2, queryTokens.length) : 1;
-    const foundRelevant = scoredMatches.length > 0 && bestHits >= minRequiredHits;
+    const bestSynHits = scoredMatches[0]?.synonymHits || 0;
+    const minRequiredHits = baseTerms.length >= 3 ? Math.min(2, baseTerms.length) : 1;
+    const foundRelevant = scoredMatches.length > 0 && (bestHits >= minRequiredHits || bestSynHits >= 2);
 
     if (!foundRelevant) {
       return {
@@ -2141,7 +2148,7 @@ Output structured JSON:
           details: [],
           technicalAnalysis: null,
           missingInformation: [
-            `No references matching "${queryTokens.join(', ') || userRequest}" were found in ${processed.filename}.`,
+            `No references matching "${baseTerms.join(', ') || userRequest}" were found in ${processed.filename}.`,
           ],
         },
         missingInformation: [`The uploaded document "${processed.filename}" does not contain enough information to answer this question.`],
@@ -2153,7 +2160,7 @@ Output structured JSON:
       requestIntent,
       specificAnswer: {
         foundInDocument: true,
-        directAnswer: topLines.map((m) => m.text).slice(0, 2).join(' '),
+        directAnswer: topLines.map((m) => `${m.text}${m.citation ? ` ${m.citation}` : ''}`).slice(0, 2).join(' '),
         details: topLines.map((m) => ({
           point: m.text,
           citation: m.citation,
