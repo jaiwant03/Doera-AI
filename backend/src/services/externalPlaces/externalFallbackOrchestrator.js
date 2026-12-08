@@ -182,7 +182,10 @@ export async function resolveWithExternalFallback({
   const missingCount = isNamedQuery
     ? requestedCount
     : Math.max(1, requestedCount - existingResults.length);
-  const radiusMeters = parsed?.radius?.metres || mongoResult?.location?.radiusMeters || 5000;
+  const radiusMeters =
+    parsed?.radius?.metres ||
+    mongoResult?.location?.radiusMeters ||
+    (parsed?.location?.mode === 'EXPLICIT' ? 20000 : 5000);
 
   // Determine search center coordinates
   let centerCoords = isValidCoordPair(userCoordinates)
