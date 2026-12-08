@@ -2,6 +2,7 @@ import { canonicalizeSpelling } from './textNormalizer.js';
 import { extractConstraints } from './constraintExtractor.js';
 import { extractLocation } from './entityExtractor.js';
 import { classifyLocalRequest } from './requestUnderstanding.js';
+import { interpretSemanticIntent } from './semanticInterpreter.js';
 
 const MONTHS_PATTERN =
   'january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec';
@@ -149,17 +150,25 @@ export function analyzeNaturalLanguageRequest(userRequest, {
     (/\b(?:repair|cardiologist|dental|clinic|hospital|service\s+cent(?:re|er)|providers?|verified\s+contact|replace\s+dell|near\s+me|nearby|in\s+[a-z]{3,})\b/i.test(lower) ||
       Boolean(localReq.location?.mode === 'USER_SPECIFIED' || localReq.location?.mode === 'DEVICE'));
 
-  // Collect all active features (enabling cross-feature composition!)
-  const detectedFeatures = [];
-  if (isDocumentIntent) detectedFeatures.push('DOCUMENT_ANALYSIS');
-  if (isDataAnalyticsIntent) detectedFeatures.push('DATA_ANALYSIS');
-  if (isImageIntent) detectedFeatures.push('IMAGE_ANALYSIS');
-  if (isLocalServiceIntent) detectedFeatures.push('LOCATION_DISCOVERY');
-  if (isPlanningIntent) detectedFeatures.push('MISSION_PLANNING');
-  if (isEmailIntent) detectedFeatures.push('COMMUNICATION');
+  const semantic = interpretSemanticIntent(userRequest, {
+    attachments,
+    activeCategory,
+    hasHistory,
+  });
+
+  // Collect all active features (merging semantic role detection + explicit structural cues)
+  const featureSet = new Set(semantic.detectedFeatures);
+  if (isDocumentIntent) featureSet.add('DOCUMENT_ANALYSIS');
+  if (isDataAnalyticsIntent) featureSet.add('DATA_ANALYSIS');
+  if (isImageIntent) featureSet.add('IMAGE_ANALYSIS');
+  if (isLocalServiceIntent) featureSet.add('LOCATION_DISCOVERY');
+  if (isPlanningIntent) featureSet.add('MISSION_PLANNING');
+  if (isEmailIntent) featureSet.add('COMMUNICATION');
+  const detectedFeatures = Array.from(featureSet);
 
   // Context-dependent / conversational follow-up detection
   const referencesPreviousContext =
+    semantic.referencesPreviousContext ||
     /\b(?:it|its|this\s+(?:file|document|pdf|spreadsheet|chart|graph|image|diagram|email|draft|plan|project)|that\s+(?:file|document|result|chart|graph|image|email|plan)|same\s+(?:file|location|filter)|previous|second[-\s]?best|second\s+result|where\s+we\s+stopped|explain\s+that\s+(?:again|further)|make\s+it\s+(?:more\s+detailed|shorter|more\s+polite)|find\s+another\s+option|another\s+example)\b/i.test(lower) ||
     /^(?:can\s+you\s+do\s+this\s+for\s+me|i\s+need\s+some\s+help\s+with\s+this|show\s+me\s+the\s+result|explain\s+that\s+again|make\s+it\s+more\s+detailed|continue\s+from\s+where\s+we\s+stopped|can\s+you\s+check\s+whether\s+this\s+is\s+correct|do\s+the\s+same\s+thing\s+for\s+this\s+file)[?.!]*$/i.test(lower);
 
@@ -168,15 +177,22 @@ export function analyzeNaturalLanguageRequest(userRequest, {
     !att.hasAttachments &&
     !hasHistory &&
     !activeCategory &&
-    (referencesPreviousContext || /^(?:can\s+you\s+do\s+this\s+for\s+me|i\s+need\s+some\s+help\s+with\s+this|show\s+me\s+the\s+result|check\s+whether\s+this\s+is\s+correct)[?.!]*$/i.test(lower));
+    (semantic.isContextlessAmbiguous || referencesPreviousContext || /^(?:can\s+you\s+do\s+this\s+for\s+me|i\s+need\s+some\s+help\s+with\s+this|show\s+me\s+the\s+result|check\s+whether\s+this\s+is\s+correct)[?.!]*$/i.test(lower));
 
   return {
     normalizedText: lower,
+    fillerStrippedText: semantic.fillerStrippedText,
     attachments: att,
     detectedFeatures,
     isCrossFeature: detectedFeatures.length > 1,
-    primaryFeature: detectedFeatures[0] || activeCategory || null,
-    entities,
+    primaryFeature: detectedFeatures[0] || semantic.primaryFeature || activeCategory || null,
+    entities: {
+      ...entities,
+      negations: semantic.negations,
+    },
+    confidence: semantic.confidence,
+    confidenceLevel: semantic.confidenceLevel,
+    provenance: semantic.provenance,
     referencesPreviousContext,
     isContextlessAmbiguous,
   };

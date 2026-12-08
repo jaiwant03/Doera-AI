@@ -133,6 +133,7 @@ class UniversalIntentService {
       !hasSpreadsheetAttachment &&
       !isDocAnalysis &&
       !hasImageAttachment &&
+      !nlu.entities?.negations?.negatedActions?.doNotSend &&
       /\b(?:send|dispatch)\s+(?:this|the|an?)?\s*(?:[a-z]+\s+){0,2}(?:email|mail)\b/i.test(lower) &&
       !/\b(?:draft\s+only|just\s+draft|prepare\s+draft|before\s+sending|not\s+send)\b/i.test(lower);
     const isEmailDraftOnly =
