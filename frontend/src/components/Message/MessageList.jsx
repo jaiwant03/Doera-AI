@@ -4,12 +4,37 @@ import AgentActivity from '../AgentActivity/AgentActivity';
 import AnimatedLogo from '../UI/AnimatedLogo';
 import ErrorBoundary from '../UI/ErrorBoundary';
 
-const MessageList = ({ messages = [], activeTask, isSending }) => {
+const MessageList = ({ messages = [], activeTask, isSending, isStreaming = false }) => {
+  const scrollAreaRef = useRef(null);
+  const contentRef = useRef(null);
   const bottomRef = useRef(null);
 
+  const scrollToBottom = (behavior = 'auto') => {
+    const el = scrollAreaRef.current;
+    if (el) {
+      el.scrollTo({ top: el.scrollHeight, behavior });
+    } else {
+      bottomRef.current?.scrollIntoView({ behavior, block: 'end' });
+    }
+  };
+
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
-  }, [messages, activeTask, isSending]);
+    scrollToBottom(isStreaming ? 'auto' : 'smooth');
+  }, [messages, activeTask, isSending, isStreaming]);
+
+  useEffect(() => {
+    const contentEl = contentRef.current;
+    const scrollEl = scrollAreaRef.current;
+    if (!contentEl || !scrollEl || typeof ResizeObserver === 'undefined') return undefined;
+    const observer = new ResizeObserver(() => {
+      const distanceFromBottom = scrollEl.scrollHeight - scrollEl.scrollTop - scrollEl.clientHeight;
+      if (distanceFromBottom < 140 || isStreaming || isSending) {
+        scrollToBottom('auto');
+      }
+    });
+    observer.observe(contentEl);
+    return () => observer.disconnect();
+  }, [isStreaming, isSending]);
 
   // Safely deduplicate valid messages by unique ID
   const uniqueMessages = useMemo(() => {
@@ -38,8 +63,8 @@ const MessageList = ({ messages = [], activeTask, isSending }) => {
   });
 
   return (
-    <div className="doera-chat-scroll-area">
-      <div className="doera-chat-content-width">
+    <div className="doera-chat-scroll-area" ref={scrollAreaRef}>
+      <div className="doera-chat-content-width" ref={contentRef}>
         {uniqueMessages.map((message) => (
           <ErrorBoundary key={message._id || message.id || Math.random()}>
             <MessageItem

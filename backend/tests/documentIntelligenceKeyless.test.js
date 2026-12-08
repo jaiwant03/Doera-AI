@@ -390,11 +390,11 @@ describe('Document Intelligence — Keyless Mode A, Optional AI Mode B, Real For
       category: 'DOCUMENT_ANALYSIS',
       discoveredData: { documents: initial.documents },
     });
-    expect(renderedPptSummary).toContain('**Document Summary: energy_deck.pptx**');
-    expect(renderedPptSummary).toContain('**Main Overview**');
+    expect(renderedPptSummary).toContain('**Document Summary**');
+    expect(renderedPptSummary).toContain('*energy_deck.pptx*');
     expect(renderedPptSummary).toContain('[Slide');
 
-    // 6-slide PPTX renders both Main Overview and non-overlapping Key Points
+    // 6-slide PPTX renders cohesive paragraphs with inline slide citations
     const sixSlideBuf = buildMinimalPptxBuffer([
       ['Overview', 'DOERA AI automates multi-step research and document workflows.'],
       ['Architecture', 'Frontend runs React and Vite; backend uses Express and MongoDB.'],
@@ -412,8 +412,8 @@ describe('Document Intelligence — Keyless Mode A, Optional AI Mode B, Real For
       category: 'DOCUMENT_ANALYSIS',
       discoveredData: { documents: sixSlideInit.documents },
     });
-    expect(sixSlideSummary).toContain('**Main Overview**');
-    expect(sixSlideSummary).toContain('**Key Points**');
+    expect(sixSlideSummary).toContain('**Document Summary**');
+    expect(sixSlideSummary).toContain('*six_slides.pptx*');
     expect(sixSlideSummary).toContain('[Slide');
 
     const renderedPdfSummary = buildUniversalResponse({
@@ -421,7 +421,8 @@ describe('Document Intelligence — Keyless Mode A, Optional AI Mode B, Real For
       category: 'DOCUMENT_ANALYSIS',
       discoveredData: { documents: pdfInit.documents },
     });
-    expect(renderedPdfSummary).toContain('**Document Summary: spec.pdf**');
+    expect(renderedPdfSummary).toContain('**Document Summary**');
+    expect(renderedPdfSummary).toContain('*spec.pdf*');
     expect(renderedPdfSummary).toContain('[Page 1]');
   });
 });

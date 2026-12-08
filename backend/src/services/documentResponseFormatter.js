@@ -129,45 +129,36 @@ export function formatDocumentSummaryResponse(primaryDoc = {}, userRequest = '')
   }
 
   const docName = primaryDoc.filename || 'Uploaded Document';
-  const pageCount = primaryDoc.pageCount || primaryDoc.pages?.length || 1;
-  const wordCount = primaryDoc.wordCount || 0;
-  const unit = String(primaryDoc.fileType || '').toUpperCase().includes('PPT') ? 'slides' : 'pages';
-  const intro = summ.mainSubject && !/^Summary of "/i.test(summ.mainSubject)
-    ? normalizeSentenceText(summ.mainSubject)
-    : `This summary covers **${docName}** (${pageCount} ${unit}, ${wordCount} words), presenting its core themes and documented details.`;
-
   const allUnique = dedupeItems([...points, ...findings]);
-  const splitIdx = allUnique.length > 3 ? Math.ceil(allUnique.length * 0.6) : allUnique.length;
-  const overviewItems = allUnique.slice(0, splitIdx);
-  const bulletItems = allUnique.slice(splitIdx, splitIdx + 5);
+  const wantsBulletsExplicitly = /\b(?:bullet\s*points?|bullets|key\s*points?|list\s+the)\b/i.test(reqLower);
 
-  const overviewBudget = Math.max(80, Math.round(targetWords * 0.68));
-  const overviewProse = composeCohesiveParagraphs(overviewItems, {
-    targetWords: overviewBudget,
-    maxParagraphSentences: 3,
-  });
-
-  const sections = [
-    `**Document Summary: ${docName}**`,
-    '',
-    intro,
-  ];
-
-  if (overviewProse) {
-    sections.push('', '**Main Overview**', '', overviewProse);
-  }
-
-  if (bulletItems.length > 0) {
-    sections.push('', '**Key Points**', '');
-    for (const entry of bulletItems) {
+  if (wantsBulletsExplicitly && allUnique.length > 0) {
+    const sections = [`**Document Summary**`, '', `*${docName}*`, '', '**Key Points**', ''];
+    for (const entry of allUnique.slice(0, 8)) {
       const cit = entry.citation ? ` ${entry.citation}` : '';
       const punctuated = /[.!?]$/.test(entry.text) ? entry.text : `${entry.text}.`;
       sections.push(`- ${punctuated}${cit}`);
     }
+    return sections.join('\n').trim();
+  }
+
+  const prose = composeCohesiveParagraphs(allUnique, {
+    targetWords,
+    maxParagraphSentences: 3,
+  });
+
+  const sections = [
+    `**Document Summary**`,
+    '',
+    `*${docName}*`,
+  ];
+
+  if (prose) {
+    sections.push('', prose);
   }
 
   if (summ.conclusion && !/^Extracted \d+ grounded point/i.test(summ.conclusion)) {
-    sections.push('', '**Conclusion**', '', normalizeSentenceText(summ.conclusion));
+    sections.push('', normalizeSentenceText(summ.conclusion));
   }
 
   return sections.join('\n').replace(/\n{3,}/g, '\n\n').trim();

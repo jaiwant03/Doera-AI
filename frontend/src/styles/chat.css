@@ -23,7 +23,7 @@
   max-width: 100%;
   margin: 0;
   padding: 0 clamp(20px, 3.5vw, 44px);
-  padding-bottom: clamp(140px, 18vh, 180px);
+  padding-bottom: 36px;
   display: flex;
   flex-direction: column;
   gap: 32px;
@@ -894,7 +894,7 @@ ol.doera-prose-list {
   }
 
   .doera-chat-content-width {
-    padding: 0 10px clamp(120px, 15vh, 150px);
+    padding: 0 10px 28px;
     gap: 20px;
   }
 
@@ -959,7 +959,7 @@ ol.doera-prose-list {
 
 @media (max-width: 480px) {
   .doera-chat-content-width {
-    padding: 0 6px clamp(110px, 14vh, 140px);
+    padding: 0 6px 24px;
     gap: 16px;
   }
 
