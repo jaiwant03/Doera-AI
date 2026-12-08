@@ -426,7 +426,7 @@ const CATEGORY_BY_KEY = new Map(CATEGORY_DEFINITIONS.map((category) => [category
 const escapedAlias = (alias) => alias.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+');
 
 export function extractGlobalCategory(text = '') {
-  const source = String(text).toLowerCase();
+  const source = String(text).toLowerCase().replace(/\b(?:with|having|has)\s+(?:free\s+|car\s+)?parking\b/gi, ' ');
   const prefix = source
     .replace(/[?.!,;]+/g, ' ')
     .replace(/\s+(?:near|around|beside|opposite|in|at)\s+(?!me\b|here\b|my\b).+$/i, '')

@@ -841,11 +841,9 @@ async function searchGlobalPlacesUncached(query, {
   }
   if (!parsed.namedEntity && !parsed.category && parsed.queryType !== 'DISTANCE_BETWEEN' && selectedLocation) {
     const cleanedFallback = String(query || '').trim();
-    const isConversationalPhrase = /^(?:what|who|why|how|when|which|explain|define|can\s+you|could\s+you|hey|hi|hello|yes|no|ok|okay|thanks|thank\s+you|this|that|it|them|make\s+it|compare|send)\b/i.test(cleanedFallback);
+    const hasConversationalToken = /\b(?:what|who|why|how|when|which|explain|define|describe|can|could|would|should|will|hey|hi|hello|thanks|thank|yes|no|ok|okay|please|help|this|that|it|them|these|those|make|check|compare|send|good|looks|you|are|is|do|did|does)\b/i.test(cleanedFallback);
     const words = cleanedFallback.split(/\s+/).filter(Boolean);
-    const hasTitleProperNoun = words.length >= 2 && words.every((w) => /^[A-Z][a-zA-Z0-9'.&-]*$/.test(w));
-    const hasLandmarkWord = /\b(?:mall|park|hospital|clinic|hotel|resort|restaurant|cafe|temple|church|mosque|station|airport|museum|library|college|university|school|fort|palace|beach|lake|tower|plaza)\b/i.test(cleanedFallback);
-    if (cleanedFallback && !isConversationalPhrase && words.length <= 5 && (hasTitleProperNoun || hasLandmarkWord)) {
+    if (cleanedFallback && !hasConversationalToken && words.length <= 5) {
       return searchNamedPlace(
         { ...parsed, queryType: 'NAMED_PLACE', namedEntity: cleanedFallback, needsClarification: false },
         { coordinates, selectedLocation, page, pageSize, RegionModel, PlaceModel, CoverageModel, MembershipModel }
