@@ -140,13 +140,9 @@ function extractNamedPlace(text, category, explicitLocation) {
   if (/^(?:this\s+place|that\s+place|it|there|here|this|that)$/i.test(core)) return null;
 
   if (category) {
-    // Strip generic modifiers, conversational attributes, category qualifiers, and matched category alias/words to see if genuine proper-name tokens remain
-    let remainder = core
-      .replace(GENERIC_MODIFIERS_GLOBAL, ' ')
-      .replace(CONVERSATIONAL_ATTRIBUTE_WORDS, ' ')
-      .replace(CATEGORY_QUALIFIER_WORDS, ' ')
-      .replace(/\s+/g, ' ')
-      .trim();
+    // Strip matched category alias/words FIRST (so multi-word aliases like "coffee spots" aren't partially stripped),
+    // then strip generic modifiers, conversational attributes, and category qualifiers to see if genuine proper-name tokens remain.
+    let remainder = core;
     if (category.matchedAlias) {
       const aliasRegex = new RegExp(`\\b${escapeRegex(category.matchedAlias)}\\b`, 'gi');
       remainder = remainder.replace(aliasRegex, ' ').replace(/\s+/g, ' ').trim();
@@ -155,7 +151,12 @@ function extractNamedPlace(text, category, explicitLocation) {
     for (const lw of labelWords) {
       remainder = remainder.replace(new RegExp(`\\b${escapeRegex(lw)}\\b`, 'gi'), ' ');
     }
-    remainder = remainder.replace(/\s+/g, ' ').trim();
+    remainder = remainder
+      .replace(GENERIC_MODIFIERS_GLOBAL, ' ')
+      .replace(CONVERSATIONAL_ATTRIBUTE_WORDS, ' ')
+      .replace(CATEGORY_QUALIFIER_WORDS, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
 
     // If no proper-name tokens remain, it is a generic category search (e.g. "parks near me", "hotels with parking")
     if (!remainder || remainder.length < 2) return null;
