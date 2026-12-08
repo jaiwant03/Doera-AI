@@ -10,6 +10,11 @@
  * - Enforces separate verification dimensions and honest attribution.
  */
 
+import {
+  formatDocumentSummaryResponse,
+  formatDocumentTransformationResponse,
+} from './documentResponseFormatter.js';
+
 export const buildUniversalResponse = (taskOrPayload) => {
   if (!taskOrPayload) return '';
 
@@ -1643,12 +1648,11 @@ export function buildDocumentAnalysisResponse(docs, crossDocAnalysis, task, user
 
   // 18B. FORMAT_TRANSFORMATION (Paragraph / Bullets / Shorter / Remove Headings follow-ups)
   if (requestIntent === 'FORMAT_TRANSFORMATION' && primaryDoc.formattedOutput?.text) {
+    const formatted = formatDocumentTransformationResponse(primaryDoc, userRequest);
     if (primaryDoc.formattedOutput.format === 'PARAGRAPH' || primaryDoc.formattedOutput.noHeadings) {
-      return primaryDoc.formattedOutput.text;
+      return formatted;
     }
-    md += `## Key Points: ${primaryDoc.filename || 'Uploaded Document'}\n\n`;
-    md += `${primaryDoc.formattedOutput.text}\n`;
-    return finalize(md);
+    return finalize(formatted);
   }
 
   // 19. SUMMARIZATION
@@ -1657,47 +1661,7 @@ export function buildDocumentAnalysisResponse(docs, crossDocAnalysis, task, user
     primaryDoc.summarization ||
     /summarize/i.test(reqLower)
   ) {
-    const summ = primaryDoc.summarization || {};
-    const requestedCount = summ.requestedPointCount || primaryDoc.directives?.pointCount || null;
-    const points = summ.importantPoints || primaryDoc.factualFindings || [];
-
-    if (requestedCount) {
-      md += `## Document Summary (${requestedCount} Key Points)\n\n`;
-      points.slice(0, requestedCount).forEach((p, idx) => {
-        const text = typeof p === 'string' ? p : (p.point || p.fact || p);
-        md += `${idx + 1}. ${stripPageReferences(text)}\n`;
-      });
-      return finalize(md);
-    }
-
-    md += `## Document Summary: ${primaryDoc.filename || 'Uploaded Document'}\n\n`;
-    md += `### 1. Executive Summary\n`;
-    md += `${stripPageReferences(summ.mainSubject || primaryDoc.summary || 'Summary of the uploaded document.')}\n\n`;
-
-    if (points.length > 0) {
-      md += `### 2. Main Points\n`;
-      points.slice(0, 6).forEach((p) => {
-        const text = typeof p === 'string' ? p : (p.point || p.fact || p);
-        md += `- ${stripPageReferences(text)}\n`;
-      });
-      md += `\n`;
-    }
-
-    const findings = summ.keyFindings || primaryDoc.keyRequirements || [];
-    if (findings.length > 0) {
-      md += `### 3. Important Findings\n`;
-      findings.slice(0, 5).forEach((f) => {
-        const text = typeof f === 'string' ? f : (f.finding || f.claim || f);
-        md += `- ${stripPageReferences(text)}\n`;
-      });
-      md += `\n`;
-    }
-
-    if (summ.conclusion) {
-      md += `${stripPageReferences(summ.conclusion)}\n`;
-    }
-
-    return finalize(md);
+    return finalize(formatDocumentSummaryResponse(primaryDoc, userRequest));
   }
 
   // 20. DATES_EXTRACTION
