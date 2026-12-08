@@ -383,5 +383,24 @@ describe('Document Intelligence — Keyless Mode A, Optional AI Mode B, Real For
     });
     expect(pdfFollowCtx.isFollowUp).toBe(true);
     expect(pdfFollowCtx.resolvedCategory).toBe('DOCUMENT_ANALYSIS');
+
+    // Rendered Markdown structure verification for 250-word PPTX summary & PDF citations
+    const renderedPptSummary = buildUniversalResponse({
+      userRequest: 'Analyze this PPT and give the summary in about 250 words.',
+      category: 'DOCUMENT_ANALYSIS',
+      discoveredData: { documents: initial.documents },
+    });
+    expect(renderedPptSummary).toContain('**Document Summary: energy_deck.pptx**');
+    expect(renderedPptSummary).toContain('**Main Overview**');
+    expect(renderedPptSummary).toContain('**Key Points**');
+    expect(renderedPptSummary).toContain('[Slide');
+
+    const renderedPdfSummary = buildUniversalResponse({
+      userRequest: 'Summarize this PDF.',
+      category: 'DOCUMENT_ANALYSIS',
+      discoveredData: { documents: pdfInit.documents },
+    });
+    expect(renderedPdfSummary).toContain('**Document Summary: spec.pdf**');
+    expect(renderedPdfSummary).toContain('[Page 1]');
   });
 });
