@@ -843,6 +843,48 @@ ol.doera-prose-list {
   margin-top: 8px;
 }
 
+/* Readable Markdown prose alignment & spacing inside assistant messages */
+.doera-markdown-body {
+  text-align: left;
+  line-height: 1.7;
+  max-width: 74ch;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+.doera-markdown-body p {
+  margin: 0 0 12px 0;
+}
+
+.doera-markdown-body p:last-child {
+  margin-bottom: 0;
+}
+
+.doera-markdown-body h1,
+.doera-markdown-body h2,
+.doera-markdown-body h3,
+.doera-markdown-body h4 {
+  margin: 18px 0 8px 0;
+  line-height: 1.35;
+  font-weight: 600;
+}
+
+.doera-markdown-body h1:first-child,
+.doera-markdown-body h2:first-child,
+.doera-markdown-body h3:first-child {
+  margin-top: 0;
+}
+
+.doera-markdown-body ul,
+.doera-markdown-body ol {
+  margin: 8px 0 14px 0;
+  padding-left: 22px;
+}
+
+.doera-markdown-body li {
+  margin-bottom: 6px;
+}
+
 /* ==============================================================================
    RESPONSIVE DESIGN SYSTEM — CHAT AREA MOBILE ADAPTATIONS
    ============================================================================== */
