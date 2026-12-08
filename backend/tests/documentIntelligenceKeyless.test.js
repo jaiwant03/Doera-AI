@@ -392,8 +392,29 @@ describe('Document Intelligence — Keyless Mode A, Optional AI Mode B, Real For
     });
     expect(renderedPptSummary).toContain('**Document Summary: energy_deck.pptx**');
     expect(renderedPptSummary).toContain('**Main Overview**');
-    expect(renderedPptSummary).toContain('**Key Points**');
     expect(renderedPptSummary).toContain('[Slide');
+
+    // 6-slide PPTX renders both Main Overview and non-overlapping Key Points
+    const sixSlideBuf = buildMinimalPptxBuffer([
+      ['Overview', 'DOERA AI automates multi-step research and document workflows.'],
+      ['Architecture', 'Frontend runs React and Vite; backend uses Express and MongoDB.'],
+      ['Document Engine', 'Extracts PDF, PPTX, DOCX, XLSX, CSV, TXT locally without AI keys.'],
+      ['Security', 'Enforces 25MB size cap, zip-bomb limits, and untrusted-data sanitization.'],
+      ['Citations', 'Preserves [Slide N] and [Page N] references next to supported claims.'],
+      ['Roadmap', 'Phase 2 expands interactive analytics and deployment monitoring.'],
+    ]);
+    const sixSlideInit = await documentAgent.analyzeDocument(
+      { userRequest: 'Analyze this PPT and give me the summary in about 250 words.' },
+      [{ name: 'six_slides.pptx', type: 'application/vnd.openxmlformats-officedocument.presentationml.presentation', buffer: sixSlideBuf }]
+    );
+    const sixSlideSummary = buildUniversalResponse({
+      userRequest: 'Analyze this PPT and give me the summary in about 250 words.',
+      category: 'DOCUMENT_ANALYSIS',
+      discoveredData: { documents: sixSlideInit.documents },
+    });
+    expect(sixSlideSummary).toContain('**Main Overview**');
+    expect(sixSlideSummary).toContain('**Key Points**');
+    expect(sixSlideSummary).toContain('[Slide');
 
     const renderedPdfSummary = buildUniversalResponse({
       userRequest: 'Summarize this PDF.',

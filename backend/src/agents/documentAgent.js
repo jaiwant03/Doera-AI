@@ -546,9 +546,14 @@ class DocumentAgent {
       return 'DATA_EXTRACTION';
     }
 
-    // 25. Broad "Analyze this PPT/PDF" without specific question
-    if (/^(?:analyze|review|read|check|process|inspect)\s+(?:this|the|my)?\s*(?:file|document|doc|docx|pdf|ppt|pptx|presentation|proposal|report)?$/i.test(lower)) {
-      return 'COMPREHENSIVE_PROPOSAL_ANALYSIS';
+    // 25. Broad "Analyze this PPT/PDF" or "Explain the important findings in this spreadsheet"
+    if (
+      /^(?:analyze|review|read|check|process|inspect)\s+(?:this|the|my)?\s*(?:file|document|doc|docx|pdf|ppt|pptx|presentation|proposal|report)?$/i.test(lower) ||
+      /\b(?:important\s+findings?|key\s+findings?|contents?\s+of\s+this)\b/i.test(lower)
+    ) {
+      return /\b(?:important\s+findings?|key\s+findings?|contents?\s+of\s+this)\b/i.test(lower)
+        ? 'SUMMARIZATION'
+        : 'COMPREHENSIVE_PROPOSAL_ANALYSIS';
     }
 
     // 26. Arbitrary Specific Question

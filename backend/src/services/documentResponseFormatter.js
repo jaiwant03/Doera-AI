@@ -10,6 +10,14 @@ function normalizeSentenceText(raw = '') {
     .replace(/^\d+[.)]\s+/, '')
     .replace(/\s+/g, ' ')
     .trim();
+  // Format raw CSV/Sheet/Table metadata lines cleanly instead of printing raw markdown pipe headers
+  const csvHeaderMatch = s.match(/^\[CSV Table:\s*([^\]]+)\]\s*\(Total Rows:\s*(\d+)\)\s*(?:\|\s*(.+?)\s*\|)?/i);
+  if (csvHeaderMatch) {
+    const cols = csvHeaderMatch[3] ? csvHeaderMatch[3].split('|').map((c) => c.trim()).filter(Boolean).join(', ') : '';
+    return cols
+      ? `${csvHeaderMatch[1]} contains ${csvHeaderMatch[2]} rows across columns: ${cols}`
+      : `${csvHeaderMatch[1]} contains ${csvHeaderMatch[2]} rows`;
+  }
   // Convert raw slide fragment "Title: Body" into cleaner prose "Title — Body"
   const colonIdx = s.indexOf(': ');
   if (colonIdx > 2 && colonIdx <= 42 && !/^https?:/i.test(s)) {
