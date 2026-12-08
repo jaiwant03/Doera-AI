@@ -1641,6 +1641,16 @@ export function buildDocumentAnalysisResponse(docs, crossDocAnalysis, task, user
     return finalize(md);
   }
 
+  // 18B. FORMAT_TRANSFORMATION (Paragraph / Bullets / Shorter / Remove Headings follow-ups)
+  if (requestIntent === 'FORMAT_TRANSFORMATION' && primaryDoc.formattedOutput?.text) {
+    if (primaryDoc.formattedOutput.format === 'PARAGRAPH' || primaryDoc.formattedOutput.noHeadings) {
+      return primaryDoc.formattedOutput.text;
+    }
+    md += `## Key Points: ${primaryDoc.filename || 'Uploaded Document'}\n\n`;
+    md += `${primaryDoc.formattedOutput.text}\n`;
+    return finalize(md);
+  }
+
   // 19. SUMMARIZATION
   if (
     requestIntent === 'SUMMARIZATION' ||

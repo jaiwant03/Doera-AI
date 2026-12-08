@@ -3,6 +3,8 @@ import AdmZip from 'adm-zip';
 import * as XLSX from 'xlsx';
 import documentProcessor from '../src/services/documentProcessor.js';
 import documentAgent from '../src/agents/documentAgent.js';
+import conversationContextEngine from '../src/services/conversationContextEngine.js';
+import { buildUniversalResponse } from '../src/services/universalResponseBuilder.js';
 import { uploadFile } from '../src/controllers/fileController.js';
 
 /**
@@ -286,5 +288,100 @@ describe('Document Intelligence — Keyless Mode A, Optional AI Mode B, Real For
     }, mockRes);
     expect(mockRes.statusCode).toBe(400);
     expect(mockRes.payload.extractionStatus).toBe('FAILED');
+  });
+
+  test('Follow-up context preservation: PPTX 250-word summary -> "Give me like a paragraph." -> "Make it shorter." -> architecture -> bullets + PDF/DOCX follow-ups', async () => {
+    const pptxBuf = buildMinimalPptxBuffer([
+      ['Smart Campus Energy Platform', 'Reduces campus electricity waste using automated IoT sensors and analytics.'],
+      ['System Architecture', 'Frontend uses React and Vite. Backend runs on Node.js Express with MongoDB database.'],
+      ['Impact and Timeline', 'Pilot deployment begins November 10, 2026 across 12 engineering blocks.'],
+    ]);
+
+    // Step 1-2: Initial upload & 250-word summary
+    const initial = await documentAgent.analyzeDocument(
+      { userRequest: 'Analyze this PPT and give the summary in about 250 words.' },
+      [{
+        name: 'energy_deck.pptx',
+        type: 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+        buffer: pptxBuf,
+      }]
+    );
+    expect(initial.documents).toHaveLength(1);
+    const activeCtx = {
+      activeCategory: 'DOCUMENT_ANALYSIS',
+      lastDocumentAnalysis: { documents: initial.documents },
+    };
+
+    // Step 3: "Give me like a paragraph."
+    const followParaCtx = conversationContextEngine.analyzeFollowUpIntent({ text: 'Give me like a paragraph.', lower: 'give me like a paragraph.', ...activeCtx });
+    expect(followParaCtx.isFollowUp).toBe(true);
+    expect(followParaCtx.followUpType).toBe('DOCUMENT_INSPECTION');
+    expect(followParaCtx.resolvedCategory).toBe('DOCUMENT_ANALYSIS');
+
+    const paraRes = await documentAgent.analyzeDocument({
+      userRequest: 'Give me like a paragraph.',
+      lastDocumentAnalysis: activeCtx.lastDocumentAnalysis,
+    });
+    const paraRendered = buildUniversalResponse({
+      userRequest: 'Give me like a paragraph.',
+      category: 'DOCUMENT_ANALYSIS',
+      discoveredData: { documents: paraRes.documents },
+    });
+    expect(paraRendered).not.toContain('## ');
+    expect(paraRendered).not.toMatch(/^\s*[-•*]\s/m);
+    expect(paraRendered).toContain('Smart Campus Energy Platform');
+    expect(paraRendered).toContain('[Slide');
+
+    // Step 4: "Make it shorter."
+    const followShortCtx = conversationContextEngine.analyzeFollowUpIntent({ text: 'Make it shorter.', lower: 'make it shorter.', ...activeCtx });
+    expect(followShortCtx.isFollowUp).toBe(true);
+    expect(followShortCtx.resolvedCategory).toBe('DOCUMENT_ANALYSIS');
+    const shortRes = await documentAgent.analyzeDocument({
+      userRequest: 'Make it shorter.',
+      lastDocumentAnalysis: activeCtx.lastDocumentAnalysis,
+    });
+    expect(shortRes.documents[0].formattedOutput?.format).toBe('PARAGRAPH');
+
+    // Step 5: "Explain the technology architecture."
+    const followArchCtx = conversationContextEngine.analyzeFollowUpIntent({ text: 'Explain the technology architecture.', lower: 'explain the technology architecture.', ...activeCtx });
+    expect(followArchCtx.isFollowUp).toBe(true);
+    expect(followArchCtx.resolvedCategory).toBe('DOCUMENT_ANALYSIS');
+    const archRes = await documentAgent.analyzeDocument({
+      userRequest: 'Explain the technology architecture.',
+      lastDocumentAnalysis: activeCtx.lastDocumentAnalysis,
+    });
+    expect(JSON.stringify(archRes.documents[0])).toContain('React');
+
+    // Step 6: "Give me the important points in bullet format."
+    const followBulletsCtx = conversationContextEngine.analyzeFollowUpIntent({ text: 'Give me the important points in bullet format.', lower: 'give me the important points in bullet format.', ...activeCtx });
+    expect(followBulletsCtx.isFollowUp).toBe(true);
+    expect(followBulletsCtx.resolvedCategory).toBe('DOCUMENT_ANALYSIS');
+    const bulletsRes = await documentAgent.analyzeDocument({
+      userRequest: 'Give me the important points in bullet format.',
+      lastDocumentAnalysis: activeCtx.lastDocumentAnalysis,
+    });
+    expect(bulletsRes.documents[0].formattedOutput?.format).toBe('BULLETS');
+    expect(bulletsRes.documents[0].formattedOutput?.text).toContain('- ');
+
+    // Additional formatting phrases + PDF follow-up
+    for (const phrase of ['Explain in simple English.', 'Make it more professional.', 'Remove the headings.', 'Write it in 250 words.']) {
+      const f = conversationContextEngine.analyzeFollowUpIntent({ text: phrase, lower: phrase.toLowerCase(), ...activeCtx });
+      expect(f.isFollowUp).toBe(true);
+      expect(f.resolvedCategory).toBe('DOCUMENT_ANALYSIS');
+    }
+
+    const pdfBuf = buildMinimalPdfBuffer('DOERA PDF uses PostgreSQL and Redis for session caching.');
+    const pdfInit = await documentAgent.analyzeDocument(
+      { userRequest: 'Summarize this PDF.' },
+      [{ name: 'spec.pdf', type: 'application/pdf', buffer: pdfBuf }]
+    );
+    const pdfFollowCtx = conversationContextEngine.analyzeFollowUpIntent({
+      text: 'Give me like a paragraph.',
+      lower: 'give me like a paragraph.',
+      activeCategory: 'DOCUMENT_ANALYSIS',
+      lastDocumentAnalysis: { documents: pdfInit.documents },
+    });
+    expect(pdfFollowCtx.isFollowUp).toBe(true);
+    expect(pdfFollowCtx.resolvedCategory).toBe('DOCUMENT_ANALYSIS');
   });
 });

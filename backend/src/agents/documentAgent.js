@@ -275,7 +275,8 @@ class DocumentAgent {
         const deepAnalysis = await this.extractDocumentIntelligence(
           processed,
           userRequest,
-          taskContext?.historyContext
+          taskContext?.historyContext,
+          { previousDocument: prevDoc }
         );
 
         extractedDocs.push({
@@ -532,6 +533,13 @@ class DocumentAgent {
       return 'SIMPLIFICATION';
     }
 
+    // 23B. Follow-up Formatting / Rewriting / Length Transformation (paragraph, bullets, shorter, expand, no headings, executive summary)
+    if (
+      /\b(?:paragraph|one\s+paragraph|prose|narrative|bullet\s*(?:points?|format)?|convert\s+(?:it|this)\s+into|rewrite(?:\s+(?:it|this))?\s+as|remove\s+(?:the\s+)?headings?|make\s+(?:it|this)\s+(?:shorter|concise|brief|more\s+professional|suitable\s+for\s+(?:a\s+|my\s+)?presentation)|write\s+(?:it|this)\s+in\s+(?:about\s+)?\d+\s+words|explain\s+each\s+point|expand\s+(?:this|that)(?:\s+section)?|executive\s+summary)\b/i.test(lower)
+    ) {
+      return 'FORMAT_TRANSFORMATION';
+    }
+
     // 24. Data / Entity extraction
     if (/^(extract|list)\s+(?:all\s+|the\s+)?(features|metrics|numbers|figures|endpoints|apis|authors|team|modules|components|tools|key\s+points)/i.test(lower)) {
       return 'DATA_EXTRACTION';
@@ -615,7 +623,7 @@ class DocumentAgent {
     }
 
     // Mode A: Pure 100% Deterministic Grounded Extraction & Retrieval (no external API keys required)
-    const localResult = this.deterministicDocumentExtraction(processed, userRequest, requestIntent, directives);
+    const localResult = this.deterministicDocumentExtraction(processed, userRequest, requestIntent, directives, options);
     return {
       ...localResult,
       processingMode: 'LOCAL_DETERMINISTIC',
@@ -1094,7 +1102,7 @@ Output structured JSON:
    * Deterministic document extraction when LLM is offline/unavailable.
    * Strictly evidence-grounded — zero hardcoded API Gateway SPOF, Kafka, or Kubernetes boilerplate.
    */
-  deterministicDocumentExtraction(processed, userRequest, requestIntent, directives = {}) {
+  deterministicDocumentExtraction(processed, userRequest, requestIntent, directives = {}, options = {}) {
     const text = processed.extractedText || '';
     const slidesOrPages = buildPagesFromExtractedText(text, processed.pages);
     const fileTypeLabel = String(processed.fileType || 'DOCUMENT').toUpperCase();
@@ -1999,6 +2007,80 @@ Output structured JSON:
           plainSummary: `In simple terms, "${processed.filename}" covers the following key ideas: ${takeaways.slice(0, 3).join('; ')}.`,
           keyTakeaways: takeaways,
           howItWorksSimply: workflowSteps.length > 0 ? workflowSteps.join(' → ') : null,
+        },
+      };
+    }
+
+    if (requestIntent === 'FORMAT_TRANSFORMATION') {
+      const reqLower = String(userRequest || '').toLowerCase();
+      const wantsParagraph = /\b(?:paragraph|one\s+paragraph|prose|narrative|remove\s+(?:the\s+)?headings?)\b/i.test(reqLower);
+      const wantsBullets = !wantsParagraph && /\b(?:bullet\s*(?:points?|format)?|bullets|important\s+points?|explain\s+each\s+point)\b/i.test(reqLower);
+      const isShorter = /\b(?:shorter|concise|brief)\b/i.test(reqLower);
+      const wordMatch = reqLower.match(/\b(\d{2,4})\s+words?\b/);
+      const targetWords = wordMatch ? Math.min(Math.max(40, parseInt(wordMatch[1], 10)), 600) : (isShorter ? 95 : 220);
+
+      // Gather grounded content: prefer previous summary points if available, enriched with document passages
+      const prevPoints = Array.isArray(options?.previousDocument?.summarization?.importantPoints)
+        ? options.previousDocument.summarization.importantPoints.map((p) => (typeof p === 'string' ? p : p.point || p.fact || '')).filter(Boolean)
+        : [];
+      const rawSentences = [];
+      const seen = new Set();
+      for (const p of prevPoints) {
+        const clean = cleanExtractedLine(p);
+        if (clean.length > 10 && !seen.has(clean.toLowerCase())) {
+          seen.add(clean.toLowerCase());
+          rawSentences.push({ text: clean, citation: citLabel(1) });
+        }
+      }
+      for (const item of allLines) {
+        if (item.text.length > 18 && !seen.has(item.text.toLowerCase())) {
+          seen.add(item.text.toLowerCase());
+          rawSentences.push({ text: item.text, citation: item.citation });
+        }
+      }
+
+      if (wantsBullets) {
+        const selected = rawSentences.slice(0, directives.pointCount || (isShorter ? 4 : 7));
+        const bulletsText = selected.map((s) => `- ${s.text} ${s.citation}`).join('\n');
+        return {
+          requestIntent: 'FORMAT_TRANSFORMATION',
+          formattedOutput: {
+            format: 'BULLETS',
+            noHeadings: /\bremove\s+(?:the\s+)?headings?\b/i.test(reqLower),
+            text: bulletsText,
+            points: selected,
+          },
+          summarization: {
+            mainSubject: `Key points from "${processed.filename}".`,
+            importantPoints: selected.map((s) => ({ point: s.text, citation: s.citation })),
+          },
+        };
+      }
+
+      // Paragraph / Executive Summary / Word-count target
+      const selectedSentences = [];
+      let runningWords = 0;
+      for (const s of rawSentences) {
+        const w = s.text.split(/\s+/).length;
+        if (selectedSentences.length > 0 && runningWords + w > targetWords) break;
+        const normalizedSentence = /[.!?]$/.test(s.text) ? s.text : `${s.text}.`;
+        selectedSentences.push(normalizedSentence);
+        runningWords += w;
+        if (isShorter && selectedSentences.length >= 4) break;
+      }
+      const citationsUsed = [...new Set(rawSentences.slice(0, selectedSentences.length).map((s) => s.citation))];
+      const paragraphBody = selectedSentences.join(' ') + (citationsUsed.length ? ` (${citationsUsed.join(', ')})` : '');
+
+      return {
+        requestIntent: 'FORMAT_TRANSFORMATION',
+        formattedOutput: {
+          format: 'PARAGRAPH',
+          noHeadings: true,
+          text: paragraphBody,
+        },
+        summarization: {
+          mainSubject: paragraphBody,
+          importantPoints: rawSentences.slice(0, 5).map((s) => ({ point: s.text, citation: s.citation })),
         },
       };
     }
