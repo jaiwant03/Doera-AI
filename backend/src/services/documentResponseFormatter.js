@@ -1,15 +1,25 @@
 /**
  * Dedicated Document Intelligence Response Formatter.
- * Formats summaries, paragraphs, bullet lists, and executive overviews
- * while preserving grounded [Slide N], [Page N], and [Sheet: ...] citations.
+ * Unified formatting contract for all supported document formats (PDF, PPTX, DOCX, XLSX, CSV, TXT, Images).
+ * Preserves grounded [Slide N], [Page N], and [Sheet: ...] citations inline without duplicating text.
  */
 
 function normalizeSentenceText(raw = '') {
-  return String(raw || '')
+  let s = String(raw || '')
     .replace(/^[-•*\u2022]\s+/, '')
     .replace(/^\d+[.)]\s+/, '')
     .replace(/\s+/g, ' ')
     .trim();
+  // Convert raw slide fragment "Title: Body" into cleaner prose "Title — Body"
+  const colonIdx = s.indexOf(': ');
+  if (colonIdx > 2 && colonIdx <= 42 && !/^https?:/i.test(s)) {
+    const head = s.slice(0, colonIdx).trim();
+    const tail = s.slice(colonIdx + 2).trim();
+    if (tail && !/^(?:Note|Warning|Important|Summary|Source|Result)$/i.test(head)) {
+      s = `${head} — ${tail}`;
+    }
+  }
+  return s;
 }
 
 function extractCitationTag(text = '') {
@@ -26,7 +36,6 @@ function appendInlineCitation(sentence = '', citation = null, lastCitation = nul
   if (!body) return '';
   if (!/[.!?]$/.test(body)) body = `${body}.`;
   if (citation && citation !== lastCitation) {
-    // Place citation cleanly right before or after sentence punctuation
     body = `${body} ${citation}`;
   }
   return body;
@@ -39,26 +48,29 @@ function countWords(text = '') {
     .filter(Boolean).length;
 }
 
-/**
- * Deduplicate and compose grounded items into natural paragraphs with inline citations.
- */
-export function composeCohesiveParagraphs(items = [], { targetWords = 240, maxParagraphSentences = 3 } = {}) {
-  const normalizedItems = [];
+function dedupeItems(items = []) {
+  const result = [];
   const seen = new Set();
-
   for (const item of items) {
-    const raw = typeof item === 'string' ? item : (item?.point || item?.finding || item?.text || '');
+    const raw = typeof item === 'string' ? item : (item?.point || item?.finding || item?.text || item?.fact || '');
     const explicitCit = typeof item === 'object' ? item?.citation : null;
     const { clean, citation: inlineCit } = extractCitationTag(raw);
     const citation = explicitCit || inlineCit || null;
     const cleanText = normalizeSentenceText(clean);
-    if (!cleanText || cleanText.length < 12) continue;
-    const key = cleanText.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 60);
+    if (!cleanText || cleanText.length < 10) continue;
+    const key = cleanText.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 65);
     if (seen.has(key)) continue;
     seen.add(key);
-    normalizedItems.push({ text: cleanText, citation });
+    result.push({ text: cleanText, citation, key });
   }
+  return result;
+}
 
+/**
+ * Deduplicate and compose grounded items into natural paragraphs with inline citations.
+ */
+export function composeCohesiveParagraphs(items = [], { targetWords = 240, maxParagraphSentences = 3 } = {}) {
+  const normalizedItems = dedupeItems(items);
   if (normalizedItems.length === 0) return '';
 
   const sentences = [];
@@ -84,7 +96,7 @@ export function composeCohesiveParagraphs(items = [], { targetWords = 240, maxPa
 }
 
 /**
- * Format a Document Intelligence SUMMARIZATION result professionally.
+ * Format a Document Intelligence SUMMARIZATION result professionally without repeating overview lines in bullets.
  */
 export function formatDocumentSummaryResponse(primaryDoc = {}, userRequest = '') {
   const reqLower = String(userRequest || '').toLowerCase();
@@ -100,10 +112,10 @@ export function formatDocumentSummaryResponse(primaryDoc = {}, userRequest = '')
 
   if (requestedCount) {
     const lines = [`**Document Summary: ${primaryDoc.filename || 'Uploaded Document'} (${requestedCount} Key Points)**`, ''];
-    points.slice(0, requestedCount).forEach((p, idx) => {
-      const raw = typeof p === 'string' ? p : (p.point || p.fact || '');
-      const cit = typeof p === 'object' && p.citation ? ` ${p.citation}` : '';
-      lines.push(`${idx + 1}. ${normalizeSentenceText(raw)}${cit}`);
+    dedupeItems(points).slice(0, requestedCount).forEach((entry, idx) => {
+      const cit = entry.citation ? ` ${entry.citation}` : '';
+      const punctuated = /[.!?]$/.test(entry.text) ? entry.text : `${entry.text}.`;
+      lines.push(`${idx + 1}. ${punctuated}${cit}`);
     });
     return lines.join('\n');
   }
@@ -114,12 +126,15 @@ export function formatDocumentSummaryResponse(primaryDoc = {}, userRequest = '')
   const unit = String(primaryDoc.fileType || '').toUpperCase().includes('PPT') ? 'slides' : 'pages';
   const intro = summ.mainSubject && !/^Summary of "/i.test(summ.mainSubject)
     ? normalizeSentenceText(summ.mainSubject)
-    : `This summary covers **${docName}** (${pageCount} ${unit}, ${wordCount} words), highlighting its core purpose, key details, and takeaways.`;
+    : `This summary covers **${docName}** (${pageCount} ${unit}, ${wordCount} words), presenting its core themes and documented details.`;
 
-  // Combine points and findings for cohesive Main Overview prose, keeping room for concise bullets
-  const overviewBudget = Math.max(80, Math.round(targetWords * 0.6));
-  const combinedItems = [...points, ...findings];
-  const overviewProse = composeCohesiveParagraphs(combinedItems, {
+  const allUnique = dedupeItems([...points, ...findings]);
+  const splitIdx = allUnique.length > 3 ? Math.ceil(allUnique.length * 0.6) : allUnique.length;
+  const overviewItems = allUnique.slice(0, splitIdx);
+  const bulletItems = allUnique.slice(splitIdx, splitIdx + 5);
+
+  const overviewBudget = Math.max(80, Math.round(targetWords * 0.68));
+  const overviewProse = composeCohesiveParagraphs(overviewItems, {
     targetWords: overviewBudget,
     maxParagraphSentences: 3,
   });
@@ -134,17 +149,12 @@ export function formatDocumentSummaryResponse(primaryDoc = {}, userRequest = '')
     sections.push('', '**Main Overview**', '', overviewProse);
   }
 
-  const bulletItems = points.slice(0, 5);
   if (bulletItems.length > 0) {
     sections.push('', '**Key Points**', '');
-    for (const p of bulletItems) {
-      const raw = typeof p === 'string' ? p : (p.point || p.fact || '');
-      const cit = typeof p === 'object' && p.citation ? ` ${p.citation}` : '';
-      const clean = normalizeSentenceText(raw);
-      if (clean) {
-        const punctuated = /[.!?]$/.test(clean) ? clean : `${clean}.`;
-        sections.push(`- ${punctuated}${cit}`);
-      }
+    for (const entry of bulletItems) {
+      const cit = entry.citation ? ` ${entry.citation}` : '';
+      const punctuated = /[.!?]$/.test(entry.text) ? entry.text : `${entry.text}.`;
+      sections.push(`- ${punctuated}${cit}`);
     }
   }
 
@@ -181,8 +191,71 @@ export function formatDocumentTransformationResponse(primaryDoc = {}, userReques
   return lines.join('\n').trim();
 }
 
+/**
+ * Format SIMPLIFICATION (Plain-English explanation) with cohesive paragraphs and preserved citations.
+ */
+export function formatDocumentSimplificationResponse(primaryDoc = {}) {
+  const simp = primaryDoc.simplification || {};
+  const sections = [`**Plain-English Explanation: ${primaryDoc.filename || 'Uploaded Document'}**`, ''];
+  if (simp.plainSummary) {
+    sections.push(normalizeSentenceText(simp.plainSummary), '');
+  }
+  if (Array.isArray(simp.keyTakeaways) && simp.keyTakeaways.length > 0) {
+    const prose = composeCohesiveParagraphs(simp.keyTakeaways, { targetWords: 180, maxParagraphSentences: 3 });
+    if (prose) {
+      sections.push('**Key Takeaways**', '', prose, '');
+    }
+  }
+  if (simp.howItWorksSimply) {
+    sections.push('**How It Works**', '', normalizeSentenceText(simp.howItWorksSimply));
+  }
+  return sections.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+}
+
+/**
+ * Format SPECIFIC_QUESTION response while preserving [Page N], [Slide N], and [Sheet: ...] citations.
+ */
+export function formatDocumentSpecificAnswerResponse(primaryDoc = {}) {
+  const ans = primaryDoc.specificAnswer || {};
+  if (ans.foundInDocument === false) {
+    const lines = [
+      '**Information Not Found in Document**',
+      '',
+      ans.directAnswer || 'The uploaded document does not contain enough information to answer this question.',
+    ];
+    if (Array.isArray(ans.missingInformation) && ans.missingInformation.length > 0) {
+      lines.push('', '**Missing Information**', '');
+      ans.missingInformation.forEach((m) => lines.push(`- ${normalizeSentenceText(m)}`));
+    }
+    return lines.join('\n').trim();
+  }
+
+  const lines = [];
+  if (ans.directAnswer) {
+    lines.push(normalizeSentenceText(ans.directAnswer));
+  }
+  if (Array.isArray(ans.details) && ans.details.length > 0) {
+    lines.push('', '**Supporting Details**', '');
+    ans.details.forEach((d) => {
+      const raw = typeof d === 'string' ? d : (d.point || '');
+      const cit = typeof d === 'object' && d.citation ? ` ${d.citation}` : '';
+      const clean = normalizeSentenceText(raw);
+      if (clean) {
+        const punctuated = /[.!?]$/.test(clean) ? clean : `${clean}.`;
+        lines.push(`- ${punctuated}${cit}`);
+      }
+    });
+  }
+  if (ans.technicalAnalysis) {
+    lines.push('', '**Technical Analysis**', '', normalizeSentenceText(ans.technicalAnalysis));
+  }
+  return lines.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+}
+
 export default {
   composeCohesiveParagraphs,
   formatDocumentSummaryResponse,
   formatDocumentTransformationResponse,
+  formatDocumentSimplificationResponse,
+  formatDocumentSpecificAnswerResponse,
 };

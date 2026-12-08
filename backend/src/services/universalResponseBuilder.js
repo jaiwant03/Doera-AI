@@ -13,6 +13,8 @@
 import {
   formatDocumentSummaryResponse,
   formatDocumentTransformationResponse,
+  formatDocumentSimplificationResponse,
+  formatDocumentSpecificAnswerResponse,
 } from './documentResponseFormatter.js';
 
 export const buildUniversalResponse = (taskOrPayload) => {
@@ -1181,20 +1183,7 @@ export function buildDocumentAnalysisResponse(docs, crossDocAnalysis, task, user
 
   // 6. SIMPLIFICATION / PLAIN ENGLISH
   if (requestIntent === 'SIMPLIFICATION' || primaryDoc.simplification) {
-    const simp = primaryDoc.simplification || {};
-    md += `## Plain-English Explanation\n\n`;
-    if (simp.plainSummary) {
-      md += `${stripPageReferences(simp.plainSummary)}\n\n`;
-    }
-    if (Array.isArray(simp.keyTakeaways) && simp.keyTakeaways.length > 0) {
-      md += `### Key Points in Simple Terms\n`;
-      simp.keyTakeaways.forEach((t) => (md += `- ${stripPageReferences(t)}\n`));
-      md += `\n`;
-    }
-    if (simp.howItWorksSimply) {
-      md += `### How It Works\n${stripPageReferences(simp.howItWorksSimply)}\n`;
-    }
-    return finalize(md);
+    return finalize(formatDocumentSimplificationResponse(primaryDoc));
   }
 
   // 7. COMPREHENSIVE PROJECT PROPOSAL ANALYSIS (Dynamic 12-area framework; ZERO empty headings)
@@ -1733,47 +1722,9 @@ export function buildDocumentAnalysisResponse(docs, crossDocAnalysis, task, user
     return finalize(md);
   }
 
-  // 23. SPECIFIC QUESTION / ARBITRARY QUERY (Clean Direct Answer — NO Double Header Spam)
+  // 23. SPECIFIC QUESTION / ARBITRARY QUERY (Clean Direct Answer with preserved citations)
   if (primaryDoc.specificAnswer) {
-    const ans = primaryDoc.specificAnswer;
-    if (ans.foundInDocument === false) {
-      md += `### Information Not Found in Document\n\n`;
-      md += `${stripPageReferences(ans.directAnswer)}\n\n`;
-      if (ans.missingInformation?.length > 0) {
-        md += `**Missing Information:**\n`;
-        ans.missingInformation.forEach((m) => (md += `- ${stripPageReferences(m)}\n`));
-      }
-      return finalize(md);
-    }
-
-    md += `${stripPageReferences(ans.directAnswer)}\n\n`;
-
-    if (ans.details && ans.details.length > 0) {
-      md += `### Supporting Details\n`;
-      ans.details.forEach((d) => {
-        const text = typeof d === 'string' ? d : (d.point || d);
-        md += `- ${stripPageReferences(text)}\n`;
-      });
-      md += `\n`;
-    }
-
-    if (ans.technicalAnalysis) {
-      md += `### Technical Analysis\n${stripPageReferences(ans.technicalAnalysis)}\n\n`;
-    }
-
-    if (ans.missingInformation && ans.missingInformation.length > 0) {
-      md += `### Missing Information\n`;
-      ans.missingInformation.forEach((m) => (md += `- ${stripPageReferences(m)}\n`));
-      md += `\n`;
-    }
-
-    if (ans.recommendations && ans.recommendations.length > 0) {
-      md += `### Recommendations\n`;
-      ans.recommendations.forEach((r) => (md += `- ${stripPageReferences(typeof r === 'string' ? r : r.suggestedImprovement || r.title || '')}\n`));
-      md += `\n`;
-    }
-
-    return finalize(md);
+    return finalize(formatDocumentSpecificAnswerResponse(primaryDoc));
   }
 
   // 24. GENERAL DOCUMENT FALLBACK

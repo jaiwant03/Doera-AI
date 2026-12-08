@@ -1953,13 +1953,19 @@ Output structured JSON:
 
     // --- 15. SUMMARIZATION ---
     if (requestIntent === 'SUMMARIZATION') {
-      const targetCount = directives.pointCount || 5;
+      const targetCount = directives.pointCount || 12;
       const candidatePoints = [];
       for (const sp of slidesOrPages) {
         const lines = String(sp.text || '').split(/\r?\n/).map(cleanExtractedLine).filter((l) => l.length > 8);
         if (lines[0]) {
           const combined = lines.slice(0, 2).join(': ');
           candidatePoints.push({ point: combined, citation: citLabel(sp.pageNumber) });
+        }
+        // Also collect additional distinct substantive lines on the slide/page for richer 200-250 word summaries
+        for (const extra of lines.slice(2, 5)) {
+          if (extra.length > 20 && candidatePoints.length < 18) {
+            candidatePoints.push({ point: extra, citation: citLabel(sp.pageNumber) });
+          }
         }
       }
       // If fewer slides than requested points, pick informative lines across slides
@@ -1974,11 +1980,11 @@ Output structured JSON:
 
       const finalPoints = directives.pointCount
         ? candidatePoints.slice(0, directives.pointCount)
-        : candidatePoints.slice(0, 6);
+        : candidatePoints.slice(0, 14);
 
       const findings = allLines
         .filter((l) => l.text.length > 25 && !finalPoints.some((p) => p.point.includes(l.text)))
-        .slice(0, 4)
+        .slice(0, 6)
         .map((l) => ({ finding: l.text, citation: l.citation }));
 
       return {
