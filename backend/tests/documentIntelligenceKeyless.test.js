@@ -86,7 +86,7 @@ describe('Document Intelligence — Keyless Mode A, Optional AI Mode B, Real For
     // Unanswerable question returns exact grounded missing-info message
     const missingIntel = await documentAgent.extractDocumentIntelligence(
       pdfRes,
-      'What is the quantum cryptography key rotation schedule?',
+      'What is the Martian habitat oxygen pressure rating?',
       '',
       { env: noKeyEnv }
     );
@@ -231,7 +231,7 @@ describe('Document Intelligence — Keyless Mode A, Optional AI Mode B, Real For
       }
     );
     expect(res.documents).toHaveLength(2);
-    expect(res.comparison?.comparisonMatrix?.length).toBeGreaterThan(0);
+    expect(res.crossDocAnalysis?.comparisonMatrix?.length).toBeGreaterThan(0);
 
     // Follow-up question reuses cached documents without re-uploading
     const followUp = await documentAgent.analyzeDocument({
