@@ -37,15 +37,80 @@ const SPELLING_NORMALIZATIONS = [
   [/\b(?:reccomend|recomend)\b/gi, 'recommend'],
 ];
 
+const FUZZY_DOMAIN_VOCAB = [
+  'document', 'documents', 'presentation', 'proposal', 'manuscript', 'contract', 'summary', 'summarize',
+  'spreadsheet', 'dataset', 'statistics', 'statistical', 'analytics', 'analyze', 'analysis', 'calculate',
+  'expenses', 'revenue', 'comparison', 'compare', 'histogram', 'scatter', 'average', 'median', 'variance',
+  'deviation', 'correlation', 'outliers', 'distribution',
+  'screenshot', 'diagram', 'picture', 'image', 'inspect', 'describe',
+  'hackathon', 'conference', 'workshop', 'schedule', 'roadmap', 'strategy', 'milestone', 'milestones',
+  'timeline', 'dependencies', 'budget', 'organize', 'project', 'itinerary',
+  'email', 'message', 'subject', 'recipient', 'reply', 'compose', 'rewrite', 'polish', 'professor',
+  'restaurant', 'restaurants', 'hospital', 'hospitals', 'pharmacy', 'pharmacies', 'cinema', 'cinemas',
+  'theatre', 'theatres', 'hotel', 'hotels', 'hostel', 'hostels', 'supermarket', 'shopping', 'tourist',
+  'attractions', 'airport', 'airports', 'repair', 'clinic', 'clinics', 'nearby', 'nearest', 'directions',
+];
+
+function damerauLevenshtein(a, b) {
+  const m = a.length;
+  const n = b.length;
+  if (Math.abs(m - n) > 2) return 3;
+  const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+  for (let i = 0; i <= m; i += 1) dp[i][0] = i;
+  for (let j = 0; j <= n; j += 1) dp[0][j] = j;
+  for (let i = 1; i <= m; i += 1) {
+    for (let j = 1; j <= n; j += 1) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) {
+        dp[i][j] = Math.min(dp[i][j], dp[i - 2][j - 2] + cost);
+      }
+    }
+  }
+  return dp[m][n];
+}
+
+const DOMAIN_VOCAB_SET = new Set(FUZZY_DOMAIN_VOCAB);
+
 /**
- * Normalizes common misspellings and UK/US variants strictly for matching/routing,
- * keeping original user text untouched for display.
+ * Strips polite conversational filler (e.g. "hey doera could you please") without
+ * discarding entities, negations, counts, locations, or action verbs.
+ */
+export function stripConversationalFiller(text = '') {
+  return normalizeWhitespace(text)
+    .replace(/^(?:hey|hi|hello|yo|ok|okay|dear)\s+(?:doera(?:\s+ai)?|assistant|there)[,!\s]*/i, '')
+    .replace(/^(?:please\s+|kindly\s+|actually\s+|basically\s+|um+\s+|uh+\s+)+/i, '')
+    .replace(/^(?:i\s+(?:was\s+wondering|wanted|would\s+like|need\s+you)\s+(?:if\s+you\s+)?(?:could|can|to)|(?:can|could|would|will)\s+you\s+(?:please\s+|kindly\s+)?(?:help\s+me\s+)?)/i, '')
+    .replace(/\b(\w+)\s+\1\b/gi, '$1')
+    .trim();
+}
+
+/**
+ * Normalizes common misspellings, unseen 1-2 char typos, and UK/US variants
+ * strictly for semantic matching/routing, keeping original user text untouched for display.
  */
 export function canonicalizeSpelling(text = '') {
   let out = normalizeWhitespace(text);
   for (const [pattern, replacement] of SPELLING_NORMALIZATIONS) {
     out = out.replace(pattern, replacement);
   }
+  out = out.replace(/\b[a-z]{5,16}\b/gi, (word) => {
+    const lower = word.toLowerCase();
+    if (DOMAIN_VOCAB_SET.has(lower) || STOPWORDS.has(lower)) return word;
+    const maxDist = lower.length >= 8 ? 2 : 1;
+    let bestWord = null;
+    let bestDist = maxDist + 1;
+    for (const candidate of FUZZY_DOMAIN_VOCAB) {
+      if (Math.abs(candidate.length - lower.length) > maxDist) continue;
+      if (candidate[0] !== lower[0]) continue;
+      const dist = damerauLevenshtein(lower, candidate);
+      if (dist <= maxDist && dist < bestDist) {
+        bestDist = dist;
+        bestWord = candidate;
+      }
+    }
+    return bestWord || word;
+  });
   return out;
 }
 

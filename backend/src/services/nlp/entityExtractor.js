@@ -32,14 +32,14 @@ export function extractLocation(text = '') {
     }
   }
 
-  const prepMatch = src.match(
-    /\b(?:in|near|at|around|from|to)\s+([A-Z][a-zA-Z]+(?:\s+[A-Z][a-zA-Z]+){0,2})/
-  );
+  const prepMatch =
+    src.match(/\b(?:in|near|at|around|from)\s+([A-Z][a-zA-Z]+(?:\s+[A-Z][a-zA-Z]+){0,2})/) ||
+    src.match(/\b(?:in|near|around)\s+([a-z]{3,20}(?:\s+[a-z]{3,15})?)(?=\s+(?:within|with|for|under|below|above|and|or)\b|[?.!,;]|$)/i);
   if (prepMatch) {
     const candidate = prepMatch[1].trim();
-    const nonLocationWords = /^(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|January|February|March|April|May|June|July|August|September|October|November|December|Google|Excel|Word|PowerPoint|Gmail|DOERA|India|Today|Tomorrow|Evening|Morning|Afternoon)$/i;
-    if (!nonLocationWords.test(candidate)) {
-      return candidate;
+    const nonLocationWords = /^(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|January|February|March|April|May|June|July|August|September|October|November|December|Google|Excel|Word|PowerPoint|Gmail|DOERA|India|Today|Tomorrow|Evening|Morning|Afternoon|detail|details|advance|order|table|english|french|spanish|tamil|hindi|minutes|hours|days|weeks|months|fact|general|summary|short|brief|total|percent|mind|case|which|this|that|there|here|me|my\s+location)$/i;
+    if (!nonLocationWords.test(candidate) && !/^\d+$/.test(candidate)) {
+      return candidate.replace(/\b\w/g, (c) => c.toUpperCase());
     }
   }
 
