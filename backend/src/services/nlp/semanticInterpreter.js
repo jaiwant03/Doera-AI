@@ -54,7 +54,7 @@ const FEATURE_ROLES = {
   },
   DATA_ANALYSIS: {
     artifact: /\b(?:excel|spreadsheet|sheet|csv|tsv|dataset|data\s*set|dataframe|numbers|figures|metrics|statistics|expenses?|spending|sales|revenue|profit|transactions?|rows?|columns?|records|missing\s+values|duplicate\s+records|bar\s+chart|line\s+chart|pie\s+chart|doughnut|histogram|scatter|chart|graph|visual\s+breakdown|financial\s+(?:data|figures)|its\s+data)\b/i,
-    action: /\b(?:analy[sz]e|examine|calculate|compute|aggregat(?:e|ing)|count|sum|average|mean|median|mode|variance|standard\s+deviation|std\s*dev|correlation|outliers?|anomalies|trends?|patterns?|compare|filter|plot|graph|chart|visuali[sz]e|breakdown|highest|lowest|top\s+\d+|conclusions?|what\s+(?:this\s+data|information)\s+(?:contains|reveals))\b/i,
+    action: /\b(?:analy[sz]e|examine|calculate|compute|aggregat(?:e|ing)|count|sum|average|mean|median|mode|variance|standard\s+deviation|std\s*dev|correlation|outliers?|anomalies|trends?|patterns?|compare|filter|plot|graph|chart|visuali[sz]e|breakdown|highest|lowest|top\s+\d+|conclusions?|find\s+(?:missing|duplicate|outliers?|anomalies)|what\s+(?:this\s+data|information)\s+(?:contains|reveals))\b/i,
   },
   IMAGE_ANALYSIS: {
     artifact: /\b(?:image|images|photo|photos|picture|pictures|screenshot|screenshots|diagram|diagrams|ui\s+design|interface|mockup|wireframe|chart\s+image)\b/i,
@@ -62,7 +62,7 @@ const FEATURE_ROLES = {
   },
   MISSION_PLANNING: {
     artifact: /\b(?:hackathon|event|conference|workshop|symposium|meetup|fest|competition|bootcamp|project|product|launch|rollout|release|startup|campaign|roadmap|execution\s+strategy|implementation\s+plan|action\s+plan|checklist|milestones?|phases?|timeline|schedule|routine|study\s+plan|day|week|sprint|tasks?|dependencies|risks?|budget)\b/i,
-    action: /\b(?:plan|organize|organise|break\s+down|divide\s+.*\s+into|structure|design|coordinate|schedule|time[-\s]?block|build\s+(?:a|an|the)?\s*(?:roadmap|plan|strategy|checklist)|create\s+(?:a|an|the)?\s*(?:roadmap|plan|schedule|checklist|strategy)|prepare\s+(?:a|an|the)?\s*(?:roadmap|plan|checklist|timeline)|assign\s+(?:dependencies|tasks|roles)|identify\s+(?:dependencies|risks|milestones)|move\s+.+\s+before\s+.+\s+and\s+add)\b/i,
+    action: /\b(?:plan|organize|organise|break\s+down|divide\s+.*\s+into|structure|design|coordinate|schedule|time[-\s]?block|build\s+(?:a|an|the)?\s*(?:roadmap|plan|strategy|checklist)|create\s+(?:a|an|the)?\s*(?:roadmap|plan|schedule|checklist|strategy)|prepare\s+(?:a|an|the)?\s*(?:[a-z-]+\s+){0,2}(?:roadmap|plan|checklist|timeline|strategy)|assign\s+(?:dependencies|tasks|roles)|identify\s+(?:dependencies|risks|milestones)|move\s+.+\s+before\s+.+\s+and\s+add)\b/i,
   },
   COMMUNICATION: {
     artifact: /\b(?:email|emails|mail|letter|subject|recipient|professor|dean|hr|client|manager|sponsor|reply|follow[-\s]?up\s+email)\b/i,
@@ -74,7 +74,7 @@ const CONTEXTUAL_FOLLOWUP_RE =
   /\b(?:it|its|this\s+(?:file|document|pdf|spreadsheet|chart|graph|image|diagram|email|draft|plan|project)|that\s+(?:file|document|result|chart|graph|image|email|plan)|same\s+(?:file|location|filter)|previous|second[-\s]?best|second\s+result|where\s+we\s+stopped|explain\s+that\s+(?:again|further)|make\s+it\s+(?:more\s+detailed|shorter|more\s+polite|friendlier)|find\s+another\s+option|another\s+example|do\s+the\s+same)\b/i;
 
 const GENERIC_VAGUE_RE =
-  /^(?:can\s+you\s+(?:do|check|help\s+with)\s+this(?:\s+for\s+me)?|i\s+need\s+(?:some\s+)?help(?:\s+with\s+this)?|show\s+me\s+the\s+result|check\s+(?:whether|if)\s+this\s+is\s+(?:correct|right)|compare\s+(?:these|them|both)|make\s+it\s+(?:better|shorter|longer|more\s+detailed)|send\s+it|explain\s+(?:this|that))[?.!]*$/i;
+  /^(?:can\s+you\s+(?:do|check|help\s+with)\s+this(?:\s+for\s+me)?|i\s+need\s+(?:some\s+)?help(?:\s+with\s+this)?|show\s+me\s+the\s+result|check\s+(?:whether|if)\s+this\s+is\s+(?:correct|right)|compare\s+(?:these(?:\s+two)?|those(?:\s+two)?|them|both(?:\s+of\s+them)?)|make\s+it\s+(?:better|shorter|longer|more\s+detailed)|send\s+it|explain\s+(?:this|that))[?.!]*$/i;
 
 /**
  * Universal Semantic Interpreter across all 6 DOERA AI features.
@@ -135,7 +135,7 @@ export function interpretSemanticIntent(userRequest, {
   const hasSpatialCue = Boolean(
     localReq.location?.mode === 'USER_SPECIFIED' ||
     localReq.location?.mode === 'DEVICE' ||
-    /\b(?:near\s+me|nearby|nearest|closest|around\s+here|within\s+\d+(?:\.\d+)?\s*(?:km|m|kilometers?|kilometres?)|in\s+[a-z]{3,})\b/i.test(normalized)
+    /\b(?:near\s+me|nearby|nearest|closest|around\s+here|within\s+\d+(?:\.\d+)?\s*(?:km|m|kilometers?|kilometres?)|in\s+(?!this\b|that\b|these\b|those\b|the\b|a\b|an\b|my\b|our\b|detail\b|general\b)[a-z]{3,})\b/i.test(normalized)
   );
   const hasServiceOrPlaceCat = Boolean(localReq.category || localReq.businessName);
   if (!att.hasAttachments && scores.DATA_ANALYSIS < 0.65 && scores.DOCUMENT_ANALYSIS < 0.65 && scores.IMAGE_ANALYSIS < 0.65) {
