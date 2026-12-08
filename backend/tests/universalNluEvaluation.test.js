@@ -5,6 +5,9 @@ import { canonicalizeSpelling, stripConversationalFiller } from '../src/services
 import { extractLocation } from '../src/services/nlp/entityExtractor.js';
 import universalIntentService, { CATEGORIES } from '../src/services/universalIntentService.js';
 import { resolveLocationWorkflowRoute } from '../src/services/chatLocationRouter.js';
+import { classifyLocalRequest } from '../src/services/nlp/requestUnderstanding.js';
+import { parseGlobalLocationRequest } from '../src/services/globalLocation/requestParser.js';
+import { searchGlobalPlaces } from '../src/services/globalLocation/searchService.js';
 
 describe('Phase 10 — Universal Semantic NLU Evaluation & Regression Framework', () => {
   test('1. Semantic equivalence across unseen phrasings, filler, word order, and typos for all 6 features', async () => {
@@ -231,5 +234,43 @@ describe('Phase 10 — Universal Semantic NLU Evaluation & Regression Framework'
     });
     expect(badAudit.aligned).toBe(false);
     expect(badAudit.issues).toContain('NEGATED_SEND_VIOLATION');
+  });
+
+  test('7. Phase 9 Regression: conversational phrases & attribute-rich category searches never become invented named entities', async () => {
+    const conversationalNonLocations = [
+      'What is photosynthesis?',
+      'Explain binary search trees',
+      'Can you check this?',
+      'Hey DOERA how are you?',
+      'Thanks, that looks good',
+    ];
+    for (const msg of conversationalNonLocations) {
+      const localReq = classifyLocalRequest(msg);
+      expect(localReq.businessName).toBeNull();
+      const globalParsed = parseGlobalLocationRequest(msg);
+      expect(globalParsed.namedEntity).toBeNull();
+      expect(resolveLocationWorkflowRoute({ message: msg }).route).toBe('NONE');
+      // Even with selectedLocation set in searchGlobalPlaces, conversational text must NOT trigger searchNamedPlace
+      const searchRes = await searchGlobalPlaces(msg, { selectedLocation: 'Coimbatore' });
+      expect(searchRes.status).toBe('NEEDS_CLARIFICATION');
+    }
+
+    // Attribute-rich generic category queries stay CATEGORY_SEARCH (never NAMED_PLACE)
+    const genericWithFiller = [
+      ['Recommend some clean family restaurants for dinner near me', 'restaurants'],
+      ['Looking for affordable hotels with parking in Coimbatore', 'hotels'],
+    ];
+    for (const [q, expectedCat] of genericWithFiller) {
+      const gp = parseGlobalLocationRequest(q);
+      expect(gp.category?.key).toBe(expectedCat);
+      expect(gp.queryType).toBe('CATEGORY_SEARCH');
+      expect(gp.namedEntity).toBeNull();
+      expect(classifyLocalRequest(q).businessName).toBeNull();
+    }
+
+    // Genuine named entities still resolve accurately
+    const namedMall = parseGlobalLocationRequest('Where is Brookefields Mall in Coimbatore?');
+    expect(namedMall.queryType).toBe('NAMED_PLACE');
+    expect(namedMall.namedEntity).toBe('Brookefields Mall');
   });
 });

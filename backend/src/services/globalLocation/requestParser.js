@@ -127,16 +127,20 @@ function stripLeadingCommandAndTrailingLocation(text, explicitLocation) {
     .trim();
 }
 
+const CONVERSATIONAL_ATTRIBUTE_WORDS =
+  /\b(?:looking|want|need|suggest|recommend|actually|really|just|open|now|today|tonight|tomorrow|weekend|dinner|lunch|breakfast|with|for|that|which|having|parking|wifi|family|budget|cheap|affordable|luxury|nice|great|clean|available|around|here|there|hey|hi|hello|doera|could|would|can|you|help|eat|stay|visit|check|options|spots|places)\b/gi;
+
 function extractNamedPlace(text, category, explicitLocation) {
-  if (/^(?:this\s+place|that\s+place|it|there|here|this|that)$/i.test(text.trim())) return null;
+  if (/^(?:this\s+place|that\s+place|it|there|here|this|that|what|who|why|how|when|can\s+you|could\s+you|explain|define)$/i.test(text.trim())) return null;
   const core = stripLeadingCommandAndTrailingLocation(text, explicitLocation);
   if (!core || core.length < 2) return null;
   if (/^(?:this\s+place|that\s+place|it|there|here|this|that)$/i.test(core)) return null;
 
   if (category) {
-    // Strip generic modifiers and the matched category alias/words to see if proper-name tokens remain
+    // Strip generic modifiers, conversational attributes, and matched category alias/words to see if genuine proper-name tokens remain
     let remainder = core
       .replace(GENERIC_MODIFIERS_GLOBAL, ' ')
+      .replace(CONVERSATIONAL_ATTRIBUTE_WORDS, ' ')
       .replace(/\s+/g, ' ')
       .trim();
     if (category.matchedAlias) {
@@ -149,7 +153,7 @@ function extractNamedPlace(text, category, explicitLocation) {
     }
     remainder = remainder.replace(/\s+/g, ' ').trim();
 
-    // If no proper-name tokens remain, it is a generic category search (e.g. "parks near me", "nearest park", "best parks in coimbatore")
+    // If no proper-name tokens remain, it is a generic category search (e.g. "parks near me", "hotels with parking")
     if (!remainder || remainder.length < 2) return null;
 
     // Preserve the full entity phrase (excluding leading count/ranking modifiers)
@@ -160,7 +164,11 @@ function extractNamedPlace(text, category, explicitLocation) {
   }
 
   // No category matched: check if core is a plausible named place
-  const cleanedCore = core.replace(GENERIC_MODIFIERS_GLOBAL, ' ').replace(/\s+/g, ' ').trim();
+  const cleanedCore = core
+    .replace(GENERIC_MODIFIERS_GLOBAL, ' ')
+    .replace(CONVERSATIONAL_ATTRIBUTE_WORDS, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
   if (!cleanedCore || cleanedCore.length < 2) return null;
   const words = cleanedCore.split(/\s+/);
   if (words.length > 7) return null;
@@ -174,7 +182,7 @@ function extractNamedPlace(text, category, explicitLocation) {
     /\b(?:where\s+is|where\s+are|locate|distance\s+to|how\s+far\s+is|directions?\s+to|how\s+(?:to|do\s+i)\s+(?:get|reach|go)\s+to|route\s+to|navigate\s+to|near\s+me|near\s+my\s+location|nearby|on\s+(?:the\s+)?map)\b/i.test(text);
   const isTitleCaseProperNoun = words.length >= 2 && words.every((w) => /^[A-Z]/.test(w));
 
-  if (hasPlaceHint || (hasGeoOrLookupContext && words.length >= 2) || isTitleCaseProperNoun) {
+  if (hasPlaceHint || (hasGeoOrLookupContext && isTitleCaseProperNoun) || isTitleCaseProperNoun) {
     return core;
   }
   return null;

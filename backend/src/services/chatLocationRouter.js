@@ -99,6 +99,9 @@ export function resolveLocationWorkflowRoute({
   if (nonLocationFeatures.length > 0 && !nlu.detectedFeatures.includes('LOCATION_DISCOVERY')) {
     return { route: 'NONE', reason: 'NLU_NON_LOCATION_WORKFLOW' };
   }
+  if (nlu.isContextlessAmbiguous) {
+    return { route: 'NONE', reason: 'AMBIGUOUS_CONTEXTLESS' };
+  }
 
   const localCat = extractLocalCategory(text);
   const localReq = classifyLocalRequest(text);

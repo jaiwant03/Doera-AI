@@ -112,8 +112,28 @@ export function extractLocationPhrase(text = '') {
   return { text: null, mode: 'UNSPECIFIED', label: null };
 }
 
+const CONVERSATIONAL_NON_ENTITY_RE =
+  /^(?:what|who|why|how|when|which|where\s+are\s+you|explain|define|describe|can\s+you|could\s+you|would\s+you|will\s+you|hey|hi|hello|thanks|thank\s+you|ok|okay|yes|no|sure|please|help|this|that|it|them|these|those|make\s+it|compare\s+these|send\s+it)\b/i;
+
+const ATTRIBUTE_FILLER_TOKENS = new Set([
+  'looking', 'want', 'need', 'suggest', 'recommend', 'actually', 'really', 'just',
+  'good', 'nice', 'great', 'clean', 'cheap', 'affordable', 'budget', 'luxury',
+  'family', 'dinner', 'lunch', 'breakfast', 'tonight', 'today', 'tomorrow', 'weekend',
+  'open', 'having', 'with', 'for', 'that', 'which', 'where', 'are', 'is', 'was',
+  'can', 'you', 'could', 'would', 'help', 'tell', 'give', 'show', 'find', 'me',
+  'us', 'we', 'i', 'hey', 'hi', 'hello', 'doera', 'around', 'here', 'there',
+  'available', 'parking', 'wifi', 'ac', '24x7', 'emergency', 'service', 'services',
+  'options', 'places', 'spots', 'venues', 'reviews', 'contact', 'details', 'info',
+  'information', 'numbers', 'phone', 'compare', 'their', 'these', 'those',
+]);
+
+const BUSINESS_OR_PLACE_HINT_RE =
+  /\b(?:hospital|clinic|medical|dental|pharmacy|chemist|mall|shopping|plaza|arcade|hotel|resort|hostel|lodge|inn|restaurant|cafe|bakery|bistro|salon|parlour|parlor|barber|repair|service|centre|center|garage|motors|auto|shop|store|mart|market|bazaar|bank|atm|park|garden|cinema|theatre|theater|multiplex|imax|museum|library|school|college|university|academy|institute|temple|church|mosque|kovil|station|airport|terminal|stand|technologies|solutions|systems|care|enterprises|associates|traders|travels|jewellers|jewellery|jewelry)\b/i;
+
 export function extractBusinessName(text = '', category = null) {
-  const src = String(text || '').replace(/[?.!,;]+/g, ' ').replace(/\s+/g, ' ').trim();
+  const rawTrimmed = String(text || '').trim();
+  if (!rawTrimmed || CONVERSATIONAL_NON_ENTITY_RE.test(rawTrimmed)) return null;
+  const src = rawTrimmed.replace(/[?.!,;]+/g, ' ').replace(/\s+/g, ' ').trim();
   if (!src) return null;
   let candidate = src
     .replace(/^\s*(?:please\s+)?(?:find|search(?:\s+for)?|locate|show(?:\s+me)?|tell\s+me(?:\s+where)?|where\s+is|is)\s*/i, '')
@@ -133,6 +153,11 @@ export function extractBusinessName(text = '', category = null) {
   candidate = candidate.replace(/\b(?:the|a|an|some|any|other|nearby|best|top)\b/gi, ' ').replace(/\s+/g, ' ').trim();
 
   if (!candidate || /^(?:near|in|at|around|within|me|here|location)$/i.test(candidate)) return null;
+  const nonFillerTokens = candidate
+    .split(/\s+/)
+    .filter((w) => w.length >= 2 && !ATTRIBUTE_FILLER_TOKENS.has(w.toLowerCase()));
+  if (nonFillerTokens.length === 0) return null;
+
   if (category) {
     const candidateLower = candidate.toLowerCase();
     const categoryAliases = CATEGORY_ALIASES.find((cat) => cat.key === category.key)?.aliases || [];
@@ -144,6 +169,8 @@ export function extractBusinessName(text = '', category = null) {
         const prefix = candidateLower.slice(0, aliasIndex).trim();
         const suffix = candidateLower.slice(aliasIndex + alias.length).trim();
         if (!prefix || /^(?:near|in|at|around|within|current|location)\b/i.test(prefix)) return null;
+        const prefixNonFiller = prefix.split(/\s+/).filter((w) => !ATTRIBUTE_FILLER_TOKENS.has(w));
+        if (prefixNonFiller.length === 0) return null;
         if (!suffix) {
           // Plural category phrases (e.g. "five Dell laptop repair centres") are category/specialization searches, not a single named business.
           if (/(?:centres|centers|shops|clinics|hospitals|restaurants|parks|pumps|salons|services|garages|pharmacies|hotels|malls|banks)$/i.test(candidateLower)) {
@@ -157,8 +184,20 @@ export function extractBusinessName(text = '', category = null) {
         }
       }
     }
+    // If a category matched and no specific proper prefix was found above, do not treat remaining attribute words as a business name
+    return null;
   }
+
   if (CATEGORY_ALIASES.some((cat) => cat.aliases.some((alias) => candidate.toLowerCase() === alias))) return null;
+  // Without a category, only treat as a named business when grounded by a business/place hint or explicit lookup framing + multi-word proper noun
+  const hasExplicitLookup = /\b(?:where\s+is|locate|directions?\s+to|contact\s+(?:details|number)|phone\s+number|verify)\b/i.test(rawTrimmed) ||
+    /\b(?:in|near|at|around)\s+[A-Za-z]{3,}/i.test(rawTrimmed);
+  const isBusinessHinted = BUSINESS_OR_PLACE_HINT_RE.test(candidate);
+  const titleWords = candidate.split(/\s+/).filter((w) => /^[A-Z][a-zA-Z0-9'.&-]*$/.test(w));
+  if (!isBusinessHinted && !(hasExplicitLookup && titleWords.length >= 2)) {
+    return null;
+  }
+
   return candidate
     .split(/\s+/)
     .map((word) => /^[a-z]/i.test(word) ? word.charAt(0).toUpperCase() + word.slice(1).toLowerCase() : word)
