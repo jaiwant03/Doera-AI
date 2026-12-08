@@ -252,11 +252,17 @@ export function formatGlobalPoiResponse(result) {
   if (result.status === 'LOCATION_REQUIRED') {
     return '## Location needed\nAllow location access or name a city, town, or other search area.';
   }
+  if (result.externalFallbackFailed && (!Array.isArray(result.results) || result.results.length === 0)) {
+    return '## Live place search temporarily unavailable\nI couldn\'t find matching verified results right now because the external places service is temporarily unavailable. Please try again shortly.';
+  }
   if (
     result.status === 'NOT_RECOGNIZED' ||
     result.status === 'LOCATION_NOT_FOUND' ||
     result.status === 'BOUNDARY_NOT_IMPORTED'
   ) {
+    if (result.externalAttempted) {
+      return '## No matching places found\nI couldn\'t find matching verified results from the available sources for this search.';
+    }
     return "## Geographic data unavailable\nLocation data is not currently available for this area in DOERA's geographic database.";
   }
   if (result.status === 'DB_UNAVAILABLE') {
@@ -276,6 +282,15 @@ export function formatGlobalPoiResponse(result) {
   }
 
   const results = Array.isArray(result.results) ? result.results : [];
+  if (results.length === 0 && result.externalAttempted) {
+    const subject = result.namedEntity
+      ? `"${escapeMarkdownText(result.namedEntity)}"`
+      : result.parsed?.category?.label
+        ? `${escapeMarkdownText(result.parsed.category.label.toLowerCase())}`
+        : 'this search';
+    const areaSuffix = result.location?.name ? ` in ${escapeMarkdownText(result.location.name)}` : '';
+    return `## No matching places found\nI couldn't find matching verified results from the available sources for ${subject}${areaSuffix}.`;
+  }
   if (results.length === 0 && (result.coverage?.status === 'NOT_IMPORTED' || result.resultClassification === 'REGION_NOT_IMPORTED')) {
     return "## Geographic data unavailable\nLocation data is not currently available for this area in DOERA's geographic database. Real-world places may still exist here, but this region has not been imported yet.";
   }

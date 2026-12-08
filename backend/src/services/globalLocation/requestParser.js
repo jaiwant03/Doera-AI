@@ -130,6 +130,9 @@ function stripLeadingCommandAndTrailingLocation(text, explicitLocation) {
 const CONVERSATIONAL_ATTRIBUTE_WORDS =
   /\b(?:looking|want|need|suggest|recommend|actually|really|just|open|now|today|tonight|tomorrow|weekend|dinner|lunch|breakfast|with|for|that|which|having|parking|wifi|family|budget|cheap|affordable|luxury|nice|great|clean|available|around|here|there|hey|hi|hello|doera|could|would|can|you|help|eat|stay|visit|check|options|spots|places)\b/gi;
 
+const CATEGORY_QUALIFIER_WORDS =
+  /\b(?:vegetarian|veg|non-veg|vegan|halal|rooftop|outdoor|indoor|24|hour|hours|24\/7|24x7|emergency|multi-?specialty|orthop(?:a)?edic|cardiac|pediatric|dental|kid-?friendly|pet-?friendly|friendly|romantic|quiet|peaceful|historic|ancient|south|north|east|west|indian|chinese|italian|continental|seafood|street|fast|fine|dining|public|private|free|paid|late|night|late-night|early|morning|evening|verified|rated|highly|local|major|main|central|big|large|small|modern|new|old)\b/gi;
+
 function extractNamedPlace(text, category, explicitLocation) {
   if (/^(?:this\s+place|that\s+place|it|there|here|this|that|what|who|why|how|when|can\s+you|could\s+you|explain|define)$/i.test(text.trim())) return null;
   const core = stripLeadingCommandAndTrailingLocation(text, explicitLocation);
@@ -137,10 +140,11 @@ function extractNamedPlace(text, category, explicitLocation) {
   if (/^(?:this\s+place|that\s+place|it|there|here|this|that)$/i.test(core)) return null;
 
   if (category) {
-    // Strip generic modifiers, conversational attributes, and matched category alias/words to see if genuine proper-name tokens remain
+    // Strip generic modifiers, conversational attributes, category qualifiers, and matched category alias/words to see if genuine proper-name tokens remain
     let remainder = core
       .replace(GENERIC_MODIFIERS_GLOBAL, ' ')
       .replace(CONVERSATIONAL_ATTRIBUTE_WORDS, ' ')
+      .replace(CATEGORY_QUALIFIER_WORDS, ' ')
       .replace(/\s+/g, ' ')
       .trim();
     if (category.matchedAlias) {

@@ -189,9 +189,104 @@ export function normalizeGeoapifyFeature(feature, { categoryKey = null, isNamedQ
   };
 }
 
+export async function searchNamedPlaceViaGeocode({
+  namedEntity,
+  areaName = null,
+  categoryKey = null,
+  coordinates = null,
+  limit = 5,
+  apiKey = config.geoapifyApiKey,
+  timeoutMs = config.geoapifyTimeoutMs,
+  fetchImpl = globalThis.fetch,
+} = {}) {
+  if (!apiKey) {
+    throw buildProviderError('Geoapify API key is not configured.', { status: 503, code: 'EXTERNAL_PROVIDER_NOT_CONFIGURED' });
+  }
+  const cleanEntity = String(namedEntity || '').trim();
+  if (!cleanEntity) return [];
+
+  const textQuery = areaName && !cleanEntity.toLowerCase().includes(String(areaName).trim().toLowerCase())
+    ? `${cleanEntity}, ${String(areaName).trim()}`
+    : cleanEntity;
+
+  const params = new URLSearchParams({
+    text: textQuery,
+    limit: String(Math.min(Math.max(1, Number(limit) || 5), 10)),
+    format: 'json',
+    apiKey,
+  });
+
+  if (coordinates && isValidCoord(Number(coordinates.latitude), Number(coordinates.longitude))) {
+    params.set('bias', `proximity:${Number(coordinates.longitude)},${Number(coordinates.latitude)}`);
+  }
+
+  const data = await fetchJsonWithTimeout(`${GEOAPIFY_GEOCODE_URL}?${params.toString()}`, { timeoutMs, fetchImpl });
+  const results = Array.isArray(data?.results) ? data.results : [];
+  const adminOnlyTypes = new Set(['city', 'county', 'state', 'country', 'postcode']);
+
+  return results
+    .filter((item) => {
+      const lat = Number(item?.lat);
+      const lng = Number(item?.lon);
+      if (!isValidCoord(lat, lng)) return false;
+      const resultType = String(item?.result_type || '').toLowerCase();
+      const itemName = String(item?.name || item?.address_line1 || '').trim();
+      if (!itemName) return false;
+      if (adminOnlyTypes.has(resultType) && areaName && itemName.toLowerCase() === String(areaName).trim().toLowerCase()) {
+        return false;
+      }
+      return true;
+    })
+    .map((item) => {
+      const lat = Number(item.lat);
+      const lng = Number(item.lon);
+      const name = String(item.name || item.address_line1).trim();
+      const rawAddress = item.formatted
+        || [item.address_line1, item.address_line2, item.city, item.state, item.country]
+          .map((v) => String(v || '').trim())
+          .filter(Boolean)
+          .join(', ');
+      return {
+        id: `geoapify:${item.place_id || `${lat.toFixed(5)},${lng.toFixed(5)}`}`,
+        externalProviderId: item.place_id ? String(item.place_id) : null,
+        name,
+        isUnnamed: false,
+        alternativeNames: [],
+        localizedNames: {},
+        category: categoryKey || item.category || item.result_type || 'place',
+        categoryStatus: 'EXTERNAL_PROVIDER_VERIFIED',
+        matchType: 'EXACT_VERIFIED_MATCH',
+        locationKind: 'EXTERNAL_GEOAPIFY',
+        osmType: item.datasource?.raw?.osm_type || null,
+        osmId: item.datasource?.raw?.osm_id || null,
+        coordinates: [lng, lat],
+        lat,
+        lng,
+        distanceMeters: Number.isFinite(Number(item.distance)) ? Number(item.distance) : null,
+        distanceKm: Number.isFinite(Number(item.distance)) ? Number((Number(item.distance) / 1000).toFixed(2)) : null,
+        address: {
+          country: item.country || null,
+          countryCode: item.country_code ? String(item.country_code).toUpperCase() : null,
+          stateOrProvince: item.state || null,
+          city: item.city || item.county || null,
+          locality: item.suburb || item.district || null,
+          formatted: rawAddress || null,
+        },
+        website: item.website || null,
+        phone: item.phone || null,
+        openingHours: item.opening_hours || null,
+        sourceTags: item.category ? { geoapify_categories: [item.category] } : {},
+        source: 'Geoapify (OpenStreetMap)',
+        sourceUrl: null,
+        verificationStatus: 'EXTERNAL_GEOAPIFY_VERIFIED',
+      };
+    });
+}
+
 export async function searchPlacesWithGeoapify({
   categoryKey = null,
   namedEntity = null,
+  areaName = null,
   coordinates = null,
   radiusMeters = 5000,
   limit = 10,
@@ -217,7 +312,7 @@ export async function searchPlacesWithGeoapify({
   } else if (!namedEntity) {
     params.set('categories', 'commercial,amenity,tourism,leisure');
   } else {
-    params.set('categories', 'commercial,amenity,tourism,leisure,healthcare,catering,accommodation,education,entertainment');
+    params.set('categories', 'commercial,amenity,tourism,leisure,healthcare,catering,accommodation,education,entertainment,building,religion,sport,public_transport,airport,heritage,natural,service');
   }
 
   if (namedEntity) {
@@ -233,14 +328,30 @@ export async function searchPlacesWithGeoapify({
 
   const data = await fetchJsonWithTimeout(`${GEOAPIFY_PLACES_URL}?${params.toString()}`, { timeoutMs, fetchImpl });
   const features = Array.isArray(data?.features) ? data.features : [];
-  return features
+  const placeResults = features
     .map((f) => normalizeGeoapifyFeature(f, { categoryKey, isNamedQuery: Boolean(namedEntity) }))
     .filter(Boolean);
+
+  if (namedEntity && placeResults.length === 0) {
+    return searchNamedPlaceViaGeocode({
+      namedEntity,
+      areaName,
+      categoryKey,
+      coordinates,
+      limit: Math.min(5, safeLimit),
+      apiKey,
+      timeoutMs,
+      fetchImpl,
+    });
+  }
+
+  return placeResults;
 }
 
 export default {
   DOERA_TO_GEOAPIFY_CATEGORIES,
   geocodeAreaWithGeoapify,
   normalizeGeoapifyFeature,
+  searchNamedPlaceViaGeocode,
   searchPlacesWithGeoapify,
 };

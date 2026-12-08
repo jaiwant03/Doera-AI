@@ -182,19 +182,22 @@ export async function resolveWithExternalFallback({
   const missingCount = isNamedQuery
     ? requestedCount
     : Math.max(1, requestedCount - existingResults.length);
+  const isExplicitLocation = parsed?.location?.mode === 'EXPLICIT';
   const radiusMeters =
     parsed?.radius?.metres ||
     mongoResult?.location?.radiusMeters ||
-    (parsed?.location?.mode === 'EXPLICIT' ? 20000 : 5000);
+    (isExplicitLocation ? 25000 : 5000);
 
-  // Determine search center coordinates
-  let centerCoords = isValidCoordPair(userCoordinates)
+  // Determine search center coordinates.
+  // For EXPLICIT location queries (e.g. "in Coimbatore", "near Brookefields Mall"),
+  // resolve the explicit location's coordinates first rather than overriding with userCoordinates.
+  let centerCoords = !isExplicitLocation && isValidCoordPair(userCoordinates)
     ? { latitude: Number(userCoordinates.latitude), longitude: Number(userCoordinates.longitude) }
     : null;
   let resolvedLocationName =
     mongoResult?.location?.name ||
     parsed?.location?.query ||
-    selectedLocation ||
+    (!isExplicitLocation ? selectedLocation : null) ||
     null;
 
   if (!centerCoords && Array.isArray(mongoResult?.location?.coordinates) && mongoResult.location.coordinates.length === 2) {
@@ -204,7 +207,7 @@ export async function resolveWithExternalFallback({
     }
   }
 
-  const areaQuery = parsed?.location?.mode === 'EXPLICIT'
+  const areaQuery = isExplicitLocation
     ? parsed.location.query
     : (!centerCoords ? selectedLocation : null);
 
@@ -259,6 +262,7 @@ export async function resolveWithExternalFallback({
       fn: () => searchExternal({
         categoryKey,
         namedEntity: isNamedQuery ? (parsed?.namedEntity || mongoResult?.namedEntity) : null,
+        areaName: areaQuery || resolvedLocationName || null,
         coordinates: centerCoords,
         radiusMeters,
         limit: Math.min(25, missingCount + existingResults.length + 5),
@@ -315,6 +319,8 @@ export async function resolveWithExternalFallback({
       parsed,
       requestedCount,
       resultCount: combined.length,
+      externalAttempted: true,
+      ...(mongoResult?.status === 'DB_UNAVAILABLE' ? { mongoStatus: 'DB_UNAVAILABLE', degradedFallback: true } : {}),
       resultClassification: combined.length === 0
         ? (isNamedQuery ? 'NAMED_PLACE_NOT_FOUND' : 'NO_MATCHES_IN_COVERED_AREA')
         : null,
@@ -371,6 +377,7 @@ export async function resolveWithExternalFallback({
     return {
       result: {
         ...mongoResult,
+        externalFallbackFailed: true,
         additionalResultsUnavailable: true,
         externalFallbackMessage: 'External place discovery is temporarily unavailable; please try again shortly.',
       },
