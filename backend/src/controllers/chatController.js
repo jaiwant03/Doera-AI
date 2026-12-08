@@ -22,6 +22,7 @@ import heavyTaskLimiter from '../utils/concurrencyLimiter.js';
 import { logger } from '../utils/logger.js';
 import { handleGlobalPoiChatSearch } from '../services/globalLocation/globalPoiChat.js';
 import { resolveLocationWorkflowRoute } from '../services/chatLocationRouter.js';
+import { validateResponseAlignment } from '../services/nlp/executionValidator.js';
 import {
   evaluateInputGuardrail,
   sanitizeLlmOutput,
@@ -502,11 +503,18 @@ export const streamMessage = async (req, res) => {
       effectiveMessage,
       effectiveAttachments,
       memoryContext,
-      historyContext
+      historyContext,
+      {
+        activeCategory: contextPayload?.activeCategory || conversation?.activeCategory || null,
+        hasHistory: Boolean(historyContext || contextPayload?.hasHistory),
+      }
     );
 
     // If contextEngine identified an ongoing continuation or follow-up, enforce category
     applyFollowUpIntentOverrides(intent, contextPayload, effectiveMessage);
+    if (contextPayload?.isFollowUp && intent.primaryCategory !== CATEGORIES.GENERAL_QUESTION) {
+      intent.clarificationNeeded = null;
+    }
     if (locationRoute.route === 'LOCAL_SERVICE') {
       intent.isActionTask = true;
       intent.primaryCategory = 'LOCATION_DISCOVERY';
@@ -749,6 +757,16 @@ export const streamMessage = async (req, res) => {
       const aiMessageContent = postDocOutcome.failed
         ? postDocOutcome.failureMessage
         : redactSecrets(buildUniversalResponse(task), { redactGenericJwt: false });
+
+      const alignmentAudit = validateResponseAlignment({
+        userRequest: effectiveMessage,
+        intent,
+        task,
+        responseText: aiMessageContent,
+      });
+      if (!alignmentAudit.aligned) {
+        logger.warn(`[DOERA Response Audit] Response alignment notice: ${alignmentAudit.issues.join(', ')}`);
+      }
 
       await extractAndRegisterDeliverables(task, resultState, userId, aiMessageContent);
 
@@ -1262,11 +1280,18 @@ export const sendMessage = async (req, res, next) => {
       effectiveMessage,
       effectiveAttachments,
       memoryContext,
-      historyContext
+      historyContext,
+      {
+        activeCategory: contextPayload?.activeCategory || conversation?.activeCategory || null,
+        hasHistory: Boolean(historyContext || contextPayload?.hasHistory),
+      }
     );
 
     // If contextEngine identified an ongoing continuation or follow-up, enforce category
     applyFollowUpIntentOverrides(intent, contextPayload, effectiveMessage);
+    if (contextPayload?.isFollowUp && intent.primaryCategory !== CATEGORIES.GENERAL_QUESTION) {
+      intent.clarificationNeeded = null;
+    }
     if (locationRoute.route === 'LOCAL_SERVICE') {
       intent.isActionTask = true;
       intent.primaryCategory = 'LOCATION_DISCOVERY';
@@ -1520,6 +1545,16 @@ export const sendMessage = async (req, res, next) => {
       const aiMessageContent = postDocOutcome.failed
         ? postDocOutcome.failureMessage
         : redactSecrets(buildUniversalResponse(task), { redactGenericJwt: false });
+
+      const alignmentAudit = validateResponseAlignment({
+        userRequest: effectiveMessage,
+        intent,
+        task,
+        responseText: aiMessageContent,
+      });
+      if (!alignmentAudit.aligned) {
+        logger.warn(`[DOERA Response Audit] Response alignment notice: ${alignmentAudit.issues.join(', ')}`);
+      }
 
       await extractAndRegisterDeliverables(task, resultState, userId, aiMessageContent);
 

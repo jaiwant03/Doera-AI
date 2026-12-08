@@ -41,10 +41,77 @@ export function extractNegationsAndExclusions(text = '') {
   }
   const doNotSend = /\b(?:do\s+not|don't|never|without)\s+(?:send|dispatch|email|mail)\b|\b(?:draft\s+only|just\s+draft|only\s+draft|before\s+sending)\b/i.test(lower);
   const doNotBook = /\b(?:do\s+not|don't|never|without)\s+(?:book|reserve|schedule|confirm)\b/i.test(lower);
+  const contradictions = [];
+  if (/\b(?:brief|short|concise|tl;?dr|under\s+\d+\s+words)\b/i.test(lower) && /\b(?:detailed|comprehensive|exhaustive|in[-\s]?depth)\b/i.test(lower)) {
+    contradictions.push('CONFLICTING_DETAIL_LEVEL');
+  }
+  if (doNotSend && /\b(?:send\s+(?:it\s+)?(?:now|immediately|right\s+away)|dispatch\s+now)\b/i.test(lower)) {
+    contradictions.push('CONFLICTING_SEND_INSTRUCTION');
+  }
   return {
     exclusions: [...new Set(exclusions)],
     negatedActions: { doNotSend, doNotBook },
+    contradictions,
   };
+}
+
+function stemToken(word = '') {
+  let w = String(word || '').toLowerCase();
+  if (w.length <= 3) return w;
+  if (w.endsWith('ies') && w.length > 4) w = `${w.slice(0, -3)}y`;
+  else if (w.endsWith('ing') && w.length > 5) w = w.slice(0, -3);
+  else if (w.endsWith('ed') && w.length > 4) w = w.slice(0, -2);
+  else if (w.endsWith('ly') && w.length > 4) w = w.slice(0, -2);
+  else if (w.endsWith('es') && w.length > 4) w = w.slice(0, -2);
+  else if (w.endsWith('s') && !w.endsWith('ss') && w.length > 4) w = w.slice(0, -1);
+  return w;
+}
+
+const SEMANTIC_CONCEPT_CLUSTERS = {
+  DOCUMENT_ANALYSIS: {
+    actions: ['read', 'summar', 'gist', 'overview', 'digest', 'takeaway', 'explain', 'review', 'extract', 'compar', 'audit', 'inspect', 'walk'],
+    objects: ['pdf', 'doc', 'docx', 'document', 'ppt', 'pptx', 'slide', 'deck', 'report', 'proposal', 'manuscript', 'contract', 'manual', 'invoice', 'paper', 'policy', 'section', 'page', 'clause'],
+  },
+  DATA_ANALYSIS: {
+    actions: ['analy', 'calculat', 'comput', 'aggregat', 'tally', 'plot', 'chart', 'graph', 'visual', 'compar', 'filter', 'detect', 'measur', 'breakdown'],
+    objects: ['excel', 'csv', 'tsv', 'spreadsheet', 'sheet', 'dataset', 'dataframe', 'number', 'figure', 'metric', 'statistic', 'expense', 'expenditur', 'spend', 'sale', 'revenue', 'turnover', 'margin', 'profit', 'outlier', 'anomaly', 'trend', 'variance', 'deviation', 'correlation', 'mean', 'median', 'histogram', 'scatter', 'row', 'column'],
+  },
+  IMAGE_ANALYSIS: {
+    actions: ['inspect', 'describ', 'depict', 'illustrat', 'explain', 'read', 'ocr', 'identif', 'recogn', 'review', 'compar', 'check'],
+    objects: ['image', 'photo', 'photograph', 'picture', 'screenshot', 'diagram', 'mockup', 'wireframe', 'ui', 'interface', 'contrast', 'visual', 'pixel', 'logo'],
+  },
+  MISSION_PLANNING: {
+    actions: ['plan', 'organiz', 'break', 'divid', 'structur', 'coordinat', 'schedul', 'lay', 'build', 'design', 'prepar', 'assign', 'ship'],
+    objects: ['hackathon', 'event', 'conference', 'workshop', 'symposium', 'project', 'product', 'launch', 'rollout', 'release', 'roadmap', 'strategy', 'checklist', 'milestone', 'phase', 'timeline', 'dependenc', 'blocker', 'risk', 'owner', 'deliverabl', 'sprint', 'routine', 'budget'],
+  },
+  COMMUNICATION: {
+    actions: ['draft', 'writ', 'compos', 'rewrit', 'polish', 'rephras', 'repli', 'respond', 'summar', 'shorten', 'send', 'dispatch', 'apologiz'],
+    objects: ['email', 'mail', 'letter', 'note', 'correspondenc', 'subject', 'recipient', 'mentor', 'professor', 'dean', 'hr', 'client', 'manager', 'sponsor'],
+  },
+  LOCATION_DISCOVERY: {
+    actions: ['find', 'locat', 'search', 'discov', 'recommend', 'direct', 'navigat', 'fix', 'mend', 'repair'],
+    objects: ['near', 'nearby', 'nearest', 'closest', 'clinic', 'hospital', 'dentist', 'pharmacy', 'restaurant', 'cafe', 'hotel', 'hostel', 'resort', 'cinema', 'theatre', 'mall', 'supermarket', 'park', 'airport', 'technician', 'plumber', 'electrician', 'garage', 'venue', 'spot'],
+  },
+};
+
+function computeConceptClusterScore(normalizedText = '', feature) {
+  const cluster = SEMANTIC_CONCEPT_CLUSTERS[feature];
+  if (!cluster) return 0;
+  const rawTokens = normalizedText.replace(/[^a-z0-9\s-]/g, ' ').split(/\s+/).filter((t) => t.length >= 2);
+  const stemmedTokens = rawTokens.map(stemToken);
+
+  const matchStem = (conceptPrefix) =>
+    stemmedTokens.some((st, idx) => st.startsWith(conceptPrefix) || rawTokens[idx].startsWith(conceptPrefix));
+
+  const actionHits = cluster.actions.filter(matchStem).length;
+  const objectHits = cluster.objects.filter(matchStem).length;
+
+  if (actionHits > 0 && objectHits > 0) {
+    return Math.min(0.84, 0.58 + Math.min(actionHits, 2) * 0.08 + Math.min(objectHits, 2) * 0.06);
+  }
+  if (objectHits >= 2) return 0.48;
+  if (objectHits === 1 || actionHits >= 1) return 0.28;
+  return 0;
 }
 
 const FEATURE_ROLES = {
@@ -121,6 +188,10 @@ export function interpretSemanticIntent(userRequest, {
     } else if (hasAct && activeCategory === feature) {
       scores[feature] += 0.65;
     }
+    const conceptScore = computeConceptClusterScore(normalized, feature);
+    if (conceptScore > scores[feature]) {
+      scores[feature] = conceptScore;
+    }
   }
 
   // Planning-specific guard: avoid misclassifying pure email drafting or data-only requests as planning
@@ -143,6 +214,11 @@ export function interpretSemanticIntent(userRequest, {
       scores.LOCATION_DISCOVERY += 0.82;
     } else if (hasServiceOrPlaceCat) {
       scores.LOCATION_DISCOVERY += 0.48;
+    } else {
+      const locConcept = computeConceptClusterScore(normalized, 'LOCATION_DISCOVERY');
+      if (locConcept >= 0.65 && hasSpatialCue) {
+        scores.LOCATION_DISCOVERY = Math.max(scores.LOCATION_DISCOVERY, locConcept);
+      }
     }
   }
 

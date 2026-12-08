@@ -33,13 +33,14 @@ class UniversalIntentService {
    * Dynamically analyzes user request, extracts entities, detects categories,
    * identifies required agents, constraints, comparisons, and missing information.
    */
-  async understandRequest(userRequest, attachments = [], memoryContext = '', historyContext = '') {
+  async understandRequest(userRequest, attachments = [], memoryContext = '', historyContext = '', contextOptions = {}) {
     const text = (userRequest || '').trim();
     const lower = canonicalizeSpelling(text).toLowerCase();
     const localUnderstanding = classifyLocalRequest(text);
     const nlu = analyzeNaturalLanguageRequest(text, {
       attachments,
-      hasHistory: Boolean(historyContext),
+      activeCategory: contextOptions?.activeCategory || null,
+      hasHistory: Boolean(historyContext || contextOptions?.hasHistory),
     });
 
     if (nlu.isContextlessAmbiguous) {

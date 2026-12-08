@@ -74,7 +74,45 @@ export function validateMissionDeliverables(state = {}) {
   };
 }
 
+/**
+ * Validates that a generated response aligns with the interpreted user intent,
+ * preserves key constraints/negations, and contains non-empty grounded content.
+ */
+export function validateResponseAlignment({
+  userRequest = '',
+  intent = null,
+  task = null,
+  responseText = '',
+} = {}) {
+  const issues = [];
+  const text = String(responseText || '').trim();
+  if (!text) {
+    issues.push('EMPTY_RESPONSE');
+  }
+
+  const doNotSend = Boolean(intent?.parsedConstraints?.negations?.negatedActions?.doNotSend);
+  if (doNotSend && task?.externalContacts?.some((c) => c?.status === 'SENT')) {
+    issues.push('NEGATED_SEND_VIOLATION');
+  }
+
+  const expectedLoc = intent?.location || intent?.parsedConstraints?.location || null;
+  if (expectedLoc && intent?.primaryCategory === 'LOCATION_DISCOVERY' && text.length > 0) {
+    const hasLocRef = text.toLowerCase().includes(String(expectedLoc).toLowerCase()) ||
+      Boolean(task?.discoveredData?.localService?.providers?.length);
+    if (!hasLocRef && !/unavailable|location|not found|no matching/i.test(text)) {
+      issues.push('MISSING_LOCATION_ALIGNMENT');
+    }
+  }
+
+  return {
+    aligned: issues.length === 0,
+    issues,
+    checkedAt: new Date().toISOString(),
+  };
+}
+
 export default {
   validateBudgetReconciliation,
   validateMissionDeliverables,
+  validateResponseAlignment,
 };
