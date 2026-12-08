@@ -70,7 +70,12 @@ function damerauLevenshtein(a, b) {
   return dp[m][n];
 }
 
-const DOMAIN_VOCAB_SET = new Set(FUZZY_DOMAIN_VOCAB);
+const DOMAIN_VOCAB_SET = new Set([
+  ...FUZZY_DOMAIN_VOCAB,
+  'contact', 'contacts', 'values', 'missing', 'records', 'duplicate', 'duplicates',
+  'service', 'services', 'details', 'detail', 'verified', 'information', 'general',
+  'numbers', 'figures', 'centers', 'centres', 'options', 'results',
+]);
 
 /**
  * Strips polite conversational filler (e.g. "hey doera could you please") without

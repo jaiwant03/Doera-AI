@@ -5,7 +5,7 @@ import { classifyLocalRequest } from './nlp/requestUnderstanding.js';
 import { analyzeNaturalLanguageRequest } from './nlp/universalNlu.js';
 
 const NON_LOCATION_WORKFLOW_PATTERN =
-  /\b(?:analy[sz]e|chart|plot|graph|spreadsheet|excel|csv|pdf|document|uploaded\s+file|image|photo|picture|email|draft|send|invite|plan\s+(?:a|an|the)|itinerary|budget|schedule|hackathon|workshop|trip\s+from|calculate|compute)\b/i;
+  /\b(?:analy[sz]e|chart|plot|graph|spreadsheet|excel|csv|dataset|data\s*set|missing\s+values|duplicate\s+records|pdf|document|uploaded\s+file|image|photo|picture|email|draft|send|invite|plan\s+(?:a|an|the)|itinerary|budget|schedule|hackathon|workshop|trip\s+from|calculate|compute)\b/i;
 
 const LOCAL_SERVICE_ACTION_OR_SPECIALTY_PATTERN =
   /\b(?:repair|fix|replace|install|maintenance|servicing|service\s+cent(?:re|er)s?|service\s+provider|mechanics?|garages?|plumber|plumbing|electrician|electrical|carpenter|ac\s+repair|appliance\s+repair|book|reserve|appointment|compare|cheapest|price|pricing|quote|call|contact|hire|verified\s+providers?|speciali[sz]ed|specialists?)\b/i;
