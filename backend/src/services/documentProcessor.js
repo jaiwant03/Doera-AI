@@ -156,6 +156,7 @@ class DocumentProcessor {
     } catch (err) {
       logger.error(`[Document Processor] Extraction error for ${filename}: ${err.message}`);
       extraction.extractionStatus = 'FAILED';
+      extraction.metadata = { ...(extraction.metadata || {}), extractionStatus: 'FAILED' };
       extraction.error = err.message;
       extraction.limitations.push(`Extraction failed: ${err.message}`);
       if (!extraction.extractedText && rawText) {
@@ -185,7 +186,10 @@ class DocumentProcessor {
     }
 
     extraction.summary = (typeof summary === 'string' ? summary : summary.summary || '').trim();
-    extraction.extractionStatus = extraction.metadata?.extractionStatus || 'COMPLETED';
+    extraction.extractionStatus =
+      extraction.extractionStatus === 'FAILED'
+        ? 'FAILED'
+        : (extraction.metadata?.extractionStatus || 'COMPLETED');
 
     return extraction;
   }
