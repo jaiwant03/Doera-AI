@@ -847,7 +847,8 @@ ol.doera-prose-list {
 .doera-markdown-body {
   text-align: left;
   line-height: 1.7;
-  max-width: 74ch;
+  width: 100%;
+  max-width: 100%;
   overflow-wrap: break-word;
   word-break: break-word;
 }
