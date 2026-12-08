@@ -110,7 +110,7 @@ function extractExplicitLocation(text) {
 function stripLeadingCommandAndTrailingLocation(text, explicitLocation) {
   let core = String(text)
     .replace(/[?.!]+$/g, '')
-    .replace(/^(?:please\s+)?(?:(?:can|could|would)\s+you\s+)?(?:find|search(?:\s+for)?|show(?:\s+me)?|tell\s+me(?:\s+about)?|give\s+me|list|get|locate|where\s+(?:is|are)|how\s+far\s+(?:is|are)|distance\s+(?:to|from)|directions?\s+to|how\s+(?:to|do\s+i)\s+(?:get|reach|go)\s+to|route\s+to|navigate\s+to|info\s+(?:about|on)|information\s+(?:about|on)|is\s+there\s+(?:a|an|any)?)\s+/i, '')
+    .replace(/^(?:please\s+)?(?:(?:can|could|would)\s+you\s+)?(?:find|search(?:\s+for)?|show(?:\s+me)?|tell\s+me(?:\s+about)?|give\s+me|list|get|locate|point\s+me\s+(?:to|towards)|direct\s+me\s+to|help\s+me\s+(?:find|locate)|where\s+(?:is|are)|how\s+far\s+(?:is|are)|distance\s+(?:to|from)|directions?\s+to|how\s+(?:to|do\s+i)\s+(?:get|reach|go)\s+to|route\s+to|navigate\s+to|info\s+(?:about|on)|information\s+(?:about|on)|is\s+there\s+(?:a|an|any)?)\s+/i, '')
     .replace(/\s+within\s+\d+(?:\.\d+)?\s*(?:km|kilometers?|kilometres?|m|meters?|metres?)\b/gi, '')
     .replace(/\s+(?:near|around|close\s+to)\s+(?:me|here|my\s+(?:current\s+)?location)\b/gi, '')
     .replace(/\s+(?:from\s+(?:here|my\s+(?:current\s+)?location)|nearby|close\s+by)\b/gi, '')
@@ -128,7 +128,7 @@ function stripLeadingCommandAndTrailingLocation(text, explicitLocation) {
 }
 
 const CONVERSATIONAL_ATTRIBUTE_WORDS =
-  /\b(?:looking|want|need|suggest|recommend|actually|really|just|open|now|today|tonight|tomorrow|weekend|dinner|lunch|breakfast|with|for|that|which|having|parking|wifi|family|budget|cheap|affordable|luxury|nice|great|clean|available|around|here|there|hey|hi|hello|doera|could|would|can|you|help|eat|stay|visit|check|options|spots|places)\b/gi;
+  /\b(?:looking|want|need|suggest|suggestions|recommend|actually|really|just|open|now|today|tonight|tomorrow|weekend|dinner|lunch|breakfast|with|for|that|which|having|parking|wifi|family|budget|cheap|affordable|luxury|nice|great|clean|available|around|here|there|hey|hi|hello|doera|could|would|can|you|help|eat|stay|visit|check|options|option|spots|places|point|towards|somewhere|anywhere|something)\b/gi;
 
 const CATEGORY_QUALIFIER_WORDS =
   /\b(?:vegetarian|veg|non-veg|vegan|halal|rooftop|outdoor|indoor|24|hour|hours|24\/7|24x7|emergency|multi-?specialty|orthop(?:a)?edic|cardiac|pediatric|dental|kid-?friendly|pet-?friendly|friendly|romantic|quiet|peaceful|historic|ancient|south|north|east|west|indian|chinese|italian|continental|seafood|street|fast|fine|dining|public|private|free|paid|late|night|late-night|early|morning|evening|verified|rated|highly|local|major|main|central|big|large|small|modern|new|old)\b/gi;
@@ -178,15 +178,16 @@ function extractNamedPlace(text, category, explicitLocation) {
   if (words.length > 7) return null;
 
   const hasPlaceHint = LANDMARK_OR_PLACE_HINT.test(core);
-  const isSingleUncategorizedWord = words.length === 1 && !hasPlaceHint;
-  if (isSingleUncategorizedWord) return null;
-
   const hasGeoOrLookupContext =
     Boolean(explicitLocation) ||
     /\b(?:where\s+is|where\s+are|locate|distance\s+to|how\s+far\s+is|directions?\s+to|how\s+(?:to|do\s+i)\s+(?:get|reach|go)\s+to|route\s+to|navigate\s+to|near\s+me|near\s+my\s+location|nearby|on\s+(?:the\s+)?map)\b/i.test(text);
+  const isSingleCapitalizedProperNoun = words.length === 1 && /^[A-Z]/.test(words[0]) && hasGeoOrLookupContext;
+  const isSingleUncategorizedWord = words.length === 1 && !hasPlaceHint && !isSingleCapitalizedProperNoun;
+  if (isSingleUncategorizedWord) return null;
+
   const isTitleCaseProperNoun = words.length >= 2 && words.every((w) => /^[A-Z]/.test(w));
 
-  if (hasPlaceHint || (hasGeoOrLookupContext && isTitleCaseProperNoun) || isTitleCaseProperNoun) {
+  if (hasPlaceHint || isSingleCapitalizedProperNoun || (hasGeoOrLookupContext && isTitleCaseProperNoun) || isTitleCaseProperNoun) {
     return core;
   }
   return null;

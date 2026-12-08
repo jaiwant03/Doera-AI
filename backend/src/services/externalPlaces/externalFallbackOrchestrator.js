@@ -241,6 +241,10 @@ export async function resolveWithExternalFallback({
     }
   }
 
+  if (!centerCoords && isValidCoordPair(userCoordinates)) {
+    centerCoords = { latitude: Number(userCoordinates.latitude), longitude: Number(userCoordinates.longitude) };
+  }
+
   if (!centerCoords && !parsed?.namedEntity) {
     resilience.recordResultsReturned({ total: existingResults.length, external: 0 });
     return { result: mongoResult, providerUsed: 'doera_mongodb', fromCache: false };

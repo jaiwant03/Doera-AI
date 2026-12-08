@@ -177,8 +177,10 @@ const CATEGORY_DEFINITIONS = [
     label: 'Restaurants and cafes',
     aliases: [
       'restaurants', 'restaurant', 'cafes', 'cafe', 'coffee shops', 'coffee shop',
+      'coffee spots', 'coffee spot', 'coffee houses', 'coffee house',
       'bakeries', 'bakery', 'food courts', 'food court',
-      'food places', 'food spots', 'eateries', 'eatery', 'dining places',
+      'food places', 'food spots', 'eateries', 'eatery',
+      'dining places', 'dining options', 'dining option', 'dining spots', 'dining spot', 'places to eat',
       'cafeterias', 'cafeteria', 'bistros', 'bistro',
     ],
     tags: [

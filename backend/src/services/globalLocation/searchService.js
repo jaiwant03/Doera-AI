@@ -916,7 +916,13 @@ async function searchGlobalPlacesUncached(query, {
     const resolution = await findRegion(parsed.location.query, RegionModel);
     if (resolution.status !== 'RESOLVED') {
       // Landmark-anchored category search fallback (e.g. "Find hotels near Coimbatore railway station")
-      if (resolution.status === 'NOT_RECOGNIZED' && PlaceModel && typeof PlaceModel.aggregate === 'function') {
+      // Only trigger for multi-word landmarks or explicit place-type anchors so global city names (e.g. "Paris", "Tokyo")
+      // are not hijacked by unrelated local street/shop names.
+      const locQuery = String(parsed.location.query || '').trim();
+      const isLandmarkAnchorCandidate =
+        locQuery.split(/\s+/).length >= 2 ||
+        /\b(?:mall|station|airport|hospital|park|temple|beach|complex|tower|fort|palace|university|college|school|theatre|theater|cinema|hotel|market|bazaar|stand|terminal|junction)\b/i.test(locQuery);
+      if (resolution.status === 'NOT_RECOGNIZED' && isLandmarkAnchorCandidate && PlaceModel && typeof PlaceModel.aggregate === 'function') {
         try {
           const landmarkRes = await searchNamedPlace(
             { ...parsed, queryType: 'NAMED_PLACE', namedEntity: parsed.location.query, location: { mode: 'UNSPECIFIED', query: null } },

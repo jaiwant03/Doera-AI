@@ -299,6 +299,7 @@ describe('Phase 15 — Universal External Places Fallback, Rate-Limit, Caching &
       requestedCount: 5,
       resilience,
       apiKey: 'test-key',
+      geocodeExternal: async () => ({ lat: 11.0168, lng: 76.9558, name: 'Coimbatore' }),
       searchExternal: async () => [
         normalizeGeoapifyFeature(makeGeoapifyFeature('c1', 'Broadway Cinemas', 76.96, 11.01, ['entertainment.cinema']), { categoryKey: 'cinemas' }),
       ],
@@ -344,6 +345,7 @@ describe('Phase 15 — Universal External Places Fallback, Rate-Limit, Caching &
       requestedCount: 5,
       resilience: createResilienceController({ maxRetries: 0 }),
       apiKey: 'super-secret-geoapify-key',
+      geocodeExternal: async () => ({ lat: 11.0168, lng: 76.9558, name: 'Coimbatore' }),
       searchExternal: async () => {
         const err = new Error('Provider down');
         err.status = 503;
@@ -370,5 +372,48 @@ describe('Phase 15 — Universal External Places Fallback, Rate-Limit, Caching &
     const followUp = await handler({ message: 'show only 1', userId: 'u-1', conversation });
     expect(followUp.result.results).toHaveLength(1);
     expect(DOERA_TO_GEOAPIFY_CATEGORIES.jewellery).toEqual(['commercial.jewelry']);
+  });
+
+  test('31-33: Explicit location overrides distant userCoordinates, category qualifiers do not become named entities, and post-fallback empty responses avoid internal coverage errors', async () => {
+    const vegParsed = parseGlobalLocationRequest('Find vegetarian restaurants in Coimbatore');
+    expect(vegParsed.category?.key).toBe('restaurants');
+    expect(vegParsed.namedEntity).toBeNull();
+    expect(vegParsed.queryType).toBe('CATEGORY_SEARCH');
+
+    const explicitParsed = parseGlobalLocationRequest('Find Brookefields Mall in Coimbatore');
+    let capturedCoords = null;
+    const explicitRes = await resolveWithExternalFallback({
+      mongoResult: { status: 'OK', resultClassification: 'NAMED_PLACE_NOT_FOUND', namedEntity: 'Brookefields Mall', results: [], parsed: explicitParsed },
+      parsed: explicitParsed,
+      userCoordinates: { latitude: 13.0827, longitude: 80.2707 }, // Chennai GPS
+      requestedCount: 5,
+      resilience: createResilienceController({ sleepFn: async () => {} }),
+      apiKey: 'test-key',
+      RegionModel: { findOne: () => ({ select: () => ({ lean: async () => ({ name: 'Coimbatore', representativePoint: { coordinates: [76.9558, 11.0168] } }) }) }) },
+      searchExternal: async ({ coordinates }) => {
+        capturedCoords = coordinates;
+        return [
+          normalizeGeoapifyFeature(makeGeoapifyFeature('bm-1', 'Brookefields Mall', 76.9597, 11.0085, ['commercial.shopping_mall']), { categoryKey: 'shopping_malls', isNamedQuery: true }),
+        ];
+      },
+    });
+    expect(capturedCoords.latitude).toBeCloseTo(11.0168, 3);
+    expect(capturedCoords.longitude).toBeCloseTo(76.9558, 3);
+    expect(explicitRes.result.status).toBe('OK');
+    expect(explicitRes.result.results).toHaveLength(1);
+    expect(explicitRes.result.results[0].name).toBe('Brookefields Mall');
+
+    const emptyAfterExternal = await resolveWithExternalFallback({
+      mongoResult: { status: 'OK', resultClassification: 'NAMED_PLACE_NOT_FOUND', namedEntity: 'NonExistentPlace999', results: [], location: { name: 'Coimbatore', coordinates: [76.9558, 11.0168] }, parsed: parseGlobalLocationRequest('Find NonExistentPlace999 in Coimbatore') },
+      parsed: parseGlobalLocationRequest('Find NonExistentPlace999 in Coimbatore'),
+      requestedCount: 5,
+      resilience: createResilienceController({ sleepFn: async () => {} }),
+      apiKey: 'test-key',
+      searchExternal: async () => [],
+    });
+    const text = formatGlobalPoiResponse(emptyAfterExternal.result);
+    expect(text).toContain('No matching places found');
+    expect(text).not.toContain('available dataset');
+    expect(text).not.toContain('covered region');
   });
 });
