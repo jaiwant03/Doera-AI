@@ -428,7 +428,7 @@ describe('Document Intelligence — Keyless Mode A, Optional AI Mode B, Real For
     // Semantic-style synonym expansion + XLSX [Sheet: Name, Row R] citation + ordinal point follow-up + 40-page large-doc retrieval
     const xlsxBuf2 = buildMinimalXlsxBuffer();
     const xlsxCost = await documentAgent.analyzeDocument(
-      { userRequest: 'What is the database hosting price?' },
+      { userRequest: 'What is the monthly price for MongoDB Atlas?' },
       [{ name: 'infra.xlsx', type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', buffer: xlsxBuf2 }]
     );
     expect(xlsxCost.documents[0].specificAnswer?.foundInDocument).toBe(true);
