@@ -305,7 +305,7 @@ describe('Self-Contained 5-Stage Code-Based RAG Evaluation', () => {
       'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
     );
     metrics.formatsTested.push('XLSX');
-    const xlsxPassages = buildStructuredPassages(xlsxProcessed, xlsxProcessed.slidesOrPages);
+    const xlsxPassages = buildStructuredPassages(xlsxProcessed, xlsxProcessed.pages || [{ pageNumber: 1, text: xlsxProcessed.extractedText }]);
     const xlsxEv = retrieveEvidence('What is the QuarterlyCostUSD for Cloud Compute?', xlsxPassages);
     metrics.retrievalTotal += 1;
     metrics.citationTotal += 1;
@@ -325,7 +325,7 @@ describe('Self-Contained 5-Stage Code-Based RAG Evaluation', () => {
     );
     const csvProcessed = await processBuf(csvBuf, 'latency_report.csv', 'text/csv');
     metrics.formatsTested.push('CSV');
-    const csvPassages = buildStructuredPassages(csvProcessed, csvProcessed.slidesOrPages);
+    const csvPassages = buildStructuredPassages(csvProcessed, csvProcessed.pages || [{ pageNumber: 1, text: csvProcessed.extractedText }]);
     const csvEv = retrieveEvidence('What is the LatencyMs for SearchIndexer?', csvPassages);
     metrics.retrievalTotal += 1;
     metrics.citationTotal += 1;
@@ -412,7 +412,8 @@ describe('Self-Contained 5-Stage Code-Based RAG Evaluation', () => {
     metrics.followUpTotal += 1;
     const routeWhere = conversationContextEngine.analyzeFollowUpIntent({
       message: 'Where is this mentioned?',
-      sessionState: { lastDocumentAnalysis: { filename: processed.filename, fileId: 'doc-1', summary: summary.summarization.mainSubject } },
+      lastDocumentAnalysis: { filename: processed.filename, fileId: 'doc-1', summary: summary.summarization.mainSubject },
+      activeCategory: 'DOCUMENT_ANALYSIS',
       rawMessages: [],
     });
     expect(routeWhere.isFollowUp).toBe(true);
@@ -432,7 +433,8 @@ describe('Self-Contained 5-Stage Code-Based RAG Evaluation', () => {
     metrics.followUpTotal += 1;
     const routeMore = conversationContextEngine.analyzeFollowUpIntent({
       message: 'Give more details.',
-      sessionState: { lastDocumentAnalysis: { filename: processed.filename, fileId: 'doc-1', summary: summary.summarization.mainSubject } },
+      lastDocumentAnalysis: { filename: processed.filename, fileId: 'doc-1', summary: summary.summarization.mainSubject },
+      activeCategory: 'DOCUMENT_ANALYSIS',
       rawMessages: [],
     });
     expect(routeMore.isFollowUp).toBe(true);
@@ -553,7 +555,7 @@ describe('Self-Contained 5-Stage Code-Based RAG Evaluation', () => {
     expect(metrics.duplicateSentenceCount).toBe(0);
 
     // Verify hierarchical summary spans early and late pages
-    const hier = buildHierarchicalSummaryItems(processed, processed.slidesOrPages, { maxItems: 14 });
+    const hier = buildHierarchicalSummaryItems(processed, processed.pages || [], { maxItems: 14 });
     expect(hier.some((h) => /Page\s+(?:[1-9]|1\d)/.test(h.citation))).toBe(true);
     expect(hier.some((h) => /Page\s+(?:4\d|5\d|60)/.test(h.citation))).toBe(true);
 
