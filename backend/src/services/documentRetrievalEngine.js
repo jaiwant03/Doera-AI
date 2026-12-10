@@ -1,11 +1,13 @@
 /**
- * Self-Contained Code-Based Document Retrieval & Ranking Engine
- * Combines:
- *  - Structure-aware bounded passage chunking ([Page N], [Slide N], [Sheet: Name, Row R])
- *  - Internal deterministic synonym & concept expansion dictionary
- *  - TF-IDF weighted lexical + phrase + heading-aware BM25 scoring
- *  - Duplicate passage elimination
- * Zero external AI APIs, zero model weights, zero network calls.
+ * Self-Contained 5-Stage Code-Based RAG Retrieval Engine for DOERA Document Intelligence
+ *
+ * Stage 1: Document Preprocessing & Stable IDs
+ * Stage 2: Structure-Aware Bounded Chunking (with sentence overlap & LRU index cache)
+ * Stage 3: Query Understanding (intent, entities, numbers, dates, synonyms, phrases)
+ * Stage 4: Hybrid Retrieval (BM25/TF-IDF + phrase + heading + entity/number/date + section boosts)
+ * Stage 5: Evidence Selection & Grounding Validation (confidence & insufficiency detection)
+ *
+ * Zero external AI APIs, zero pretrained weights, zero network calls.
  */
 
 import { tokenize } from './nlp/index.js';
@@ -18,9 +20,10 @@ const STOP_WORDS = new Set([
   'document', 'file', 'pdf', 'ppt', 'pptx', 'docx', 'xlsx', 'csv', 'slide', 'page', 'sheet',
   'report', 'proposal', 'uploaded', 'mentioned', 'there', 'their', 'they', 'them', 'also',
   'only', 'using', 'used', 'details', 'information', 'mean', 'meaning', 'term', 'point',
+  'more', 'most', 'some', 'such', 'than', 'then', 'very',
 ]);
 
-// Deterministic internal domain-neutral synonym / concept expansion dictionary
+// Deterministic internal synonym & concept expansion dictionary
 const SYNONYM_GROUPS = [
   ['objective', 'goal', 'goals', 'aim', 'purpose', 'mission', 'vision', 'problem', 'challenge'],
   ['architecture', 'design', 'structure', 'system', 'component', 'components', 'module', 'modules', 'stack', 'pipeline'],
@@ -35,6 +38,7 @@ const SYNONYM_GROUPS = [
   ['recommendation', 'recommendations', 'improvement', 'improvements', 'upgrade', 'future', 'next'],
   ['workflow', 'process', 'flow', 'steps', 'execution', 'orchestration', 'stage', 'stages'],
   ['table', 'tables', 'row', 'rows', 'column', 'columns', 'metric', 'metrics', 'data', 'figure', 'figures'],
+  ['method', 'methods', 'methodology', 'approach', 'technique', 'algorithm', 'implementation'],
 ];
 
 const SYNONYM_MAP = new Map();
@@ -48,14 +52,58 @@ for (const group of SYNONYM_GROUPS) {
   }
 }
 
-export function extractQueryTermsWithSynonyms(query = '') {
-  const rawTokens = String(query || '')
-    .toLowerCase()
+// Bounded LRU cache for indexed document chunks to avoid repeated chunking across follow-ups
+const CHUNK_CACHE = new Map();
+const MAX_CHUNK_CACHE_DOCS = 50;
+
+function computeStableDocId(processed = {}) {
+  const name = String(processed.filename || 'doc').replace(/[^a-zA-Z0-9._-]/g, '_');
+  const type = String(processed.fileType || 'TXT').toUpperCase();
+  const len = String(processed.extractedText || '').length;
+  return `${name}:${type}:${len}`;
+}
+
+function splitSentencesPreservingMeaning(text = '') {
+  return String(text || '')
+    .split(/(?<=[.!?])\s+|\r?\n+/)
+    .map((s) => s.replace(/\s+/g, ' ').trim())
+    .filter((s) => s.length >= 4);
+}
+
+/**
+ * Stage 3: Query Understanding
+ */
+export function analyzeRagQuery(query = '') {
+  const raw = String(query || '').trim();
+  const lower = raw.toLowerCase();
+
+  let questionType = 'FACTUAL';
+  if (/\b(?:where\s+(?:is|are|was|were)\s+(?:this|that|it)|which\s+(?:page|slide|section|sheet))\b/i.test(lower)) {
+    questionType = 'LOCATION_REFERENCE';
+  } else if (/\b(?:what\s+does|what\s+is|define|meaning\s+of|stands?\s+for)\b/i.test(lower)) {
+    questionType = 'DEFINITION';
+  } else if (/\b(?:objective|goal|aim|purpose|problem\s+statement)\b/i.test(lower)) {
+    questionType = 'OBJECTIVE';
+  } else if (/\b(?:architecture|system\s+design|tech\s+stack|components?|pipeline)\b/i.test(lower)) {
+    questionType = 'ARCHITECTURE';
+  } else if (/\b(?:method|methodology|approach|algorithm|how\s+does\s+it\s+work)\b/i.test(lower)) {
+    questionType = 'METHODOLOGY';
+  } else if (/\b(?:budget|cost|price|pricing|expense|revenue|financial)\b/i.test(lower)) {
+    questionType = 'COST_BUDGET';
+  } else if (/\b(?:date|timeline|schedule|deadline|milestone|when)\b/i.test(lower)) {
+    questionType = 'TIMELINE_DATES';
+  } else if (/\b(?:conclusion|takeaway|significance|outcome)\b/i.test(lower)) {
+    questionType = 'CONCLUSION';
+  } else if (/\b(?:finding|findings|result|results|metric|metrics)\b/i.test(lower)) {
+    questionType = 'RESULTS_FINDINGS';
+  }
+
+  const rawTokens = lower
     .replace(/[^a-z0-9\s-]/g, ' ')
     .split(/\s+/)
     .filter((t) => t.length >= 2 && !STOP_WORDS.has(t));
 
-  const nlpTokens = tokenize(query, { removeStopwords: true, minLength: 3 })
+  const nlpTokens = tokenize(raw, { removeStopwords: true, minLength: 3 })
     .filter((t) => !STOP_WORDS.has(t));
 
   const baseTerms = [...new Set([...rawTokens, ...nlpTokens])];
@@ -66,23 +114,53 @@ export function extractQueryTermsWithSynonyms(query = '') {
       for (const p of peers) expandedTerms.add(p);
     }
   }
-  // Keep meaningful 2-word phrases for exact phrase boosting
+
   const phrases = [];
   for (let i = 0; i < rawTokens.length - 1; i += 1) {
     phrases.push(`${rawTokens[i]} ${rawTokens[i + 1]}`);
   }
 
+  // Extract capitalized entities, numbers, and dates for exact-match boosting
+  const entities = (raw.match(/\b[A-Z][a-zA-Z0-9.-]{2,}(?:\s+[A-Z][a-zA-Z0-9.-]{2,})*/g) || [])
+    .map((e) => e.toLowerCase())
+    .filter((e) => !STOP_WORDS.has(e));
+  const numbers = raw.match(/\b\d+(?:[.,]\d+)?\b/g) || [];
+  const dates = raw.match(/\b(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s+\d{1,2}(?:st|nd|rd|th)?(?:,?\s+\d{4})?|\b20\d{2}\b|\bQ[1-4]\s+\d{4}\b/gi) || [];
+
   return {
+    questionType,
     baseTerms,
     expandedTerms: [...expandedTerms].filter((t) => !baseTerms.includes(t)),
     phrases,
+    entities: [...new Set(entities)],
+    numbers: [...new Set(numbers)],
+    dates: [...new Set(dates.map((d) => d.toLowerCase()))],
+  };
+}
+
+export function extractQueryTermsWithSynonyms(query = '') {
+  const q = analyzeRagQuery(query);
+  return {
+    baseTerms: q.baseTerms,
+    expandedTerms: q.expandedTerms,
+    phrases: q.phrases,
   };
 }
 
 /**
- * Build bounded structured passages from slides/pages and spreadsheet tables.
+ * Stages 1 & 2: Structure-Aware Bounded Chunking with Sentence Overlap & LRU Caching
  */
-export function buildStructuredPassages(processed = {}, slidesOrPages = [], { maxPassages = 400 } = {}) {
+export function buildStructuredPassages(
+  processed = {},
+  slidesOrPages = [],
+  { maxPassages = 500, chunkSize = 420, overlapSentences = 1 } = {}
+) {
+  const docId = computeStableDocId(processed);
+  const cacheKey = `${docId}:m${maxPassages}:c${chunkSize}`;
+  if (CHUNK_CACHE.has(cacheKey)) {
+    return CHUNK_CACHE.get(cacheKey);
+  }
+
   const fileTypeLabel = String(processed.fileType || 'DOCUMENT').toUpperCase();
   const isPpt = fileTypeLabel.includes('PPT');
   const citLabel = (n) => (isPpt ? `[Slide ${n}]` : `[Page ${n}]`);
@@ -90,27 +168,52 @@ export function buildStructuredPassages(processed = {}, slidesOrPages = [], { ma
 
   for (const sp of slidesOrPages) {
     if (passages.length >= maxPassages) break;
-    const lines = String(sp.text || '')
+    const rawLines = String(sp.text || '')
       .split(/\r?\n/)
       .map((l) => l.replace(/\s+/g, ' ').trim())
       .filter((l) => l.length > 0);
-    const heading = lines[0] || '';
+    const heading = rawLines[0] || '';
+    const sentences = splitSentencesPreservingMeaning(sp.text || '');
 
-    for (let i = 0; i < lines.length; i += 1) {
-      if (passages.length >= maxPassages) break;
-      const line = lines[i];
-      if (line.length < 4) continue;
+    if (sentences.length === 0) continue;
+
+    // Build sentence-aligned overlapping chunks within the page/slide boundary
+    let i = 0;
+    let chunkIdx = 0;
+    while (i < sentences.length && passages.length < maxPassages) {
+      let chunkText = '';
+      let count = 0;
+      while (i + count < sentences.length) {
+        const next = sentences[i + count];
+        const candidate = chunkText ? `${chunkText} ${next}` : next;
+        if (chunkText && candidate.length > chunkSize) break;
+        chunkText = candidate;
+        count += 1;
+        // Keep single short headings/rows crisp if they look like standalone facts
+        if (count >= 3 && chunkText.length >= chunkSize * 0.7) break;
+      }
+      if (!chunkText) {
+        chunkText = sentences[i];
+        count = 1;
+      }
+
       passages.push({
-        text: line,
-        heading: i === 0 ? '' : heading,
+        passageId: `${docId}:p${sp.pageNumber}:c${chunkIdx}`,
+        docId,
+        text: chunkText,
+        heading: chunkIdx === 0 ? '' : heading,
         pageNumber: sp.pageNumber,
         citation: citLabel(sp.pageNumber),
-        isHeading: i === 0 || /^[A-Z0-9\s,&/-]{3,45}:?$/.test(line),
+        isHeading: chunkIdx === 0 && /^[A-Z0-9\s,&/-]{3,45}:?$/.test(chunkText),
       });
+
+      chunkIdx += 1;
+      const step = Math.max(1, count - overlapSentences);
+      i += step;
     }
   }
 
-  // Also index spreadsheet/table rows with [Sheet: Name, Row R] or [CSV Table: Name, Row R] citations
+  // Index spreadsheet / CSV table rows with exact [Sheet: Name, Row R] or [CSV Table: Name, Row R] citations
   if (Array.isArray(processed.tables)) {
     for (const tbl of processed.tables) {
       if (passages.length >= maxPassages) break;
@@ -118,7 +221,7 @@ export function buildStructuredPassages(processed = {}, slidesOrPages = [], { ma
       const isCsv = fileTypeLabel === 'CSV' || fileTypeLabel === 'TSV';
       const prefix = isCsv ? `CSV Table: ${tblName}` : `Sheet: ${tblName}`;
       const rows = Array.isArray(tbl.sampleRows) ? tbl.sampleRows : [];
-      rows.slice(0, 40).forEach((row, idx) => {
+      rows.slice(0, 50).forEach((row, idx) => {
         if (passages.length >= maxPassages) return;
         const rowStr = Object.entries(row || {})
           .map(([k, v]) => `${k}: ${v}`)
@@ -126,6 +229,8 @@ export function buildStructuredPassages(processed = {}, slidesOrPages = [], { ma
           .join(', ');
         if (rowStr) {
           passages.push({
+            passageId: `${docId}:tbl:${tblName}:r${idx + 1}`,
+            docId,
             text: rowStr,
             heading: tblName,
             pageNumber: 1,
@@ -137,30 +242,54 @@ export function buildStructuredPassages(processed = {}, slidesOrPages = [], { ma
     }
   }
 
+  if (CHUNK_CACHE.size >= MAX_CHUNK_CACHE_DOCS) {
+    const oldest = CHUNK_CACHE.keys().next().value;
+    if (oldest !== undefined) CHUNK_CACHE.delete(oldest);
+  }
+  CHUNK_CACHE.set(cacheKey, passages);
+
   return passages;
 }
 
-/**
- * Rank passages using TF-IDF + BM25-style length normalization + synonym expansion + phrase/heading bonus.
- */
-export function rankRelevantPassages(query = '', passages = [], { limit = 6, definitionBoost = false } = {}) {
-  if (!Array.isArray(passages) || passages.length === 0) return [];
-  const { baseTerms, expandedTerms, phrases } = extractQueryTermsWithSynonyms(query);
-  if (baseTerms.length === 0) return [];
+const QUESTION_TYPE_HEADING_HINTS = {
+  OBJECTIVE: /\b(?:objective|goal|aim|purpose|problem|overview)\b/i,
+  ARCHITECTURE: /\b(?:architecture|design|stack|system|component|backend|frontend|database)\b/i,
+  METHODOLOGY: /\b(?:method|methodology|approach|workflow|algorithm|implementation)\b/i,
+  COST_BUDGET: /\b(?:budget|cost|price|financial|expense|funding|revenue)\b/i,
+  TIMELINE_DATES: /\b(?:timeline|schedule|date|milestone|roadmap|phase)\b/i,
+  CONCLUSION: /\b(?:conclusion|summary|impact|outcome|takeaway)\b/i,
+  RESULTS_FINDINGS: /\b(?:finding|result|metric|evaluation|performance)\b/i,
+};
 
-  // Compute document frequency (DF) across passages for TF-IDF weighting
+/**
+ * Stages 4 & 5: Hybrid Retrieval & Evidence Selection
+ */
+export function retrieveEvidence(query = '', passages = [], { limit = 6, definitionBoost = false } = {}) {
+  if (!Array.isArray(passages) || passages.length === 0) {
+    return { passages: [], hasSufficientEvidence: false, confidence: 'LOW', topScore: 0, queryAnalysis: analyzeRagQuery(query) };
+  }
+
+  const queryAnalysis = analyzeRagQuery(query);
+  const { questionType, baseTerms, expandedTerms, phrases, entities, numbers, dates } = queryAnalysis;
+  if (baseTerms.length === 0 && numbers.length === 0 && dates.length === 0) {
+    return { passages: [], hasSufficientEvidence: false, confidence: 'LOW', topScore: 0, queryAnalysis };
+  }
+
   const N = passages.length;
   const df = new Map();
   const passageTokenLists = passages.map((p) => {
-    const toks = `${p.text} ${p.heading || ''}`.toLowerCase().replace(/[^a-z0-9\s-]/g, ' ').split(/\s+/).filter(Boolean);
+    const toks = `${p.text} ${p.heading || ''}`
+      .toLowerCase()
+      .replace(/[^a-z0-9\s-]/g, ' ')
+      .split(/\s+/)
+      .filter(Boolean);
     const uniq = new Set(toks);
-    for (const t of uniq) {
-      df.set(t, (df.get(t) || 0) + 1);
-    }
+    for (const t of uniq) df.set(t, (df.get(t) || 0) + 1);
     return toks;
   });
 
   const avgLen = passageTokenLists.reduce((s, a) => s + a.length, 0) / Math.max(1, N);
+  const headingHintRe = QUESTION_TYPE_HEADING_HINTS[questionType] || null;
   const scored = [];
 
   for (let i = 0; i < passages.length; i += 1) {
@@ -172,7 +301,8 @@ export function rankRelevantPassages(query = '', passages = [], { limit = 6, def
 
     let baseHits = 0;
     let synonymHits = 0;
-    let tfidfScore = 0;
+    let exactSignalHits = 0;
+    let score = 0;
 
     for (const term of baseTerms) {
       const tf = toks.filter((t) => t === term || (term.length >= 4 && t.includes(term))).length;
@@ -180,43 +310,62 @@ export function rankRelevantPassages(query = '', passages = [], { limit = 6, def
         baseHits += 1;
         const idf = Math.log(1 + (N - (df.get(term) || 0) + 0.5) / ((df.get(term) || 0) + 0.5));
         const effectiveTf = Math.max(tf, 1);
-        tfidfScore += idf * ((effectiveTf * 2.2) / (effectiveTf + 1.2 * lenNorm));
+        score += idf * ((effectiveTf * 2.2) / (effectiveTf + 1.2 * lenNorm));
       }
-      if (lowerHeading.includes(term)) {
-        tfidfScore += 0.6;
-      }
+      if (lowerHeading.includes(term)) score += 0.65;
     }
 
     for (const syn of expandedTerms) {
       if (lowerText.includes(syn)) {
         synonymHits += 1;
-        tfidfScore += 0.45;
+        score += 0.45;
       }
     }
 
     for (const phrase of phrases) {
-      if (lowerText.includes(phrase)) {
-        tfidfScore += 1.5;
+      if (lowerText.includes(phrase)) score += 1.6;
+    }
+
+    for (const ent of entities) {
+      if (lowerText.includes(ent)) {
+        exactSignalHits += 1;
+        score += 1.25;
+      }
+    }
+    for (const num of numbers) {
+      if (lowerText.includes(num)) {
+        exactSignalHits += 1;
+        score += 1.1;
+      }
+    }
+    for (const dt of dates) {
+      if (lowerText.includes(dt)) {
+        exactSignalHits += 1;
+        score += 1.4;
       }
     }
 
-    if (definitionBoost && /\b(?:is|are|refers\s+to|means|stands\s+for)\b|[:—-]/i.test(p.text)) {
-      tfidfScore += 0.8;
+    if (headingHintRe && headingHintRe.test(`${p.heading || ''} ${p.text.slice(0, 60)}`)) {
+      score += 0.75;
     }
 
-    if (baseHits > 0 || synonymHits >= 2) {
+    if ((definitionBoost || questionType === 'DEFINITION') && /\b(?:is|are|refers\s+to|means|stands\s+for)\b|[:—-]/i.test(p.text)) {
+      score += 0.85;
+    }
+
+    if (baseHits > 0 || exactSignalHits > 0 || synonymHits >= 2) {
       scored.push({
         ...p,
         hits: baseHits,
         synonymHits,
-        score: Number(tfidfScore.toFixed(4)),
+        exactSignalHits,
+        score: Number(score.toFixed(4)),
       });
     }
   }
 
-  scored.sort((a, b) => (b.hits - a.hits) || (b.score - a.score));
+  scored.sort((a, b) => (b.hits - a.hits) || (b.exactSignalHits - a.exactSignalHits) || (b.score - a.score));
 
-  // Duplicate passage elimination
   const deduped = [];
   const seen = new Set();
   for (const item of scored) {
@@ -227,11 +376,75 @@ export function rankRelevantPassages(query = '', passages = [], { limit = 6, def
     if (deduped.length >= limit) break;
   }
 
-  return deduped;
+  const top = deduped[0];
+  const minRequiredHits = baseTerms.length >= 3 ? Math.min(2, baseTerms.length) : 1;
+  const hasSufficientEvidence = Boolean(
+    top && ((top.hits >= minRequiredHits) || top.exactSignalHits > 0 || top.synonymHits >= 2)
+  );
+  const confidence = !hasSufficientEvidence
+    ? 'LOW'
+    : (top.hits >= minRequiredHits && top.score >= 2.0 ? 'HIGH' : 'MEDIUM');
+
+  return {
+    passages: deduped,
+    hasSufficientEvidence,
+    confidence,
+    topScore: top?.score || 0,
+    queryAnalysis,
+  };
+}
+
+export function rankRelevantPassages(query = '', passages = [], options = {}) {
+  return retrieveEvidence(query, passages, options).passages;
+}
+
+/**
+ * Hierarchical Summarization for large/multi-section documents:
+ * Groups pages/slides into sections, selects strongest non-redundant representative sentences per section,
+ * deduplicates globally, and preserves exact source citations.
+ */
+export function buildHierarchicalSummaryItems(processed = {}, slidesOrPages = [], { maxItems = 14 } = {}) {
+  const fileTypeLabel = String(processed.fileType || 'DOCUMENT').toUpperCase();
+  const isPpt = fileTypeLabel.includes('PPT');
+  const citLabel = (n) => (isPpt ? `[Slide ${n}]` : `[Page ${n}]`);
+
+  const sectionSize = slidesOrPages.length > 12 ? Math.ceil(slidesOrPages.length / 6) : 1;
+  const items = [];
+  const seen = new Set();
+
+  for (let start = 0; start < slidesOrPages.length; start += sectionSize) {
+    const group = slidesOrPages.slice(start, start + sectionSize);
+    // Pick up to 2 most informative sentences from each section group
+    const groupCandidates = [];
+    for (const sp of group) {
+      const sents = splitSentencesPreservingMeaning(sp.text || '');
+      for (const s of sents) {
+        if (s.length >= 16) {
+          groupCandidates.push({ text: s, citation: citLabel(sp.pageNumber) });
+        }
+      }
+    }
+    // Prefer sentences containing verbs/facts or substantial length, capped per section
+    groupCandidates.sort((a, b) => Math.min(b.text.length, 160) - Math.min(a.text.length, 160));
+    let addedForGroup = 0;
+    for (const cand of groupCandidates) {
+      if (addedForGroup >= 2 || items.length >= maxItems) break;
+      const key = cand.text.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 60);
+      if (seen.has(key)) continue;
+      seen.add(key);
+      items.push({ point: cand.text, citation: cand.citation });
+      addedForGroup += 1;
+    }
+  }
+
+  return items;
 }
 
 export default {
+  analyzeRagQuery,
   extractQueryTermsWithSynonyms,
   buildStructuredPassages,
+  retrieveEvidence,
   rankRelevantPassages,
+  buildHierarchicalSummaryItems,
 };
