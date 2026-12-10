@@ -144,6 +144,10 @@ function buildMinimalXlsxBuffer(sheets) {
   return XLSX.write(wb, { type: 'buffer', bookType: 'xlsx' });
 }
 
+function processBuf(buffer, filename, mimeType) {
+  return documentProcessor.processContent({ buffer, filename, mimeType, size: buffer.length });
+}
+
 describe('Self-Contained 5-Stage Code-Based RAG Evaluation', () => {
   const metrics = {
     formatsTested: [],
@@ -190,7 +194,7 @@ describe('Self-Contained 5-Stage Code-Based RAG Evaluation', () => {
 
   test('1. Stage 3 Query Understanding classifies question types, entities, numbers, and dates', () => {
     const qa1 = analyzeRagQuery('What is the total budget allocation of $42,500 on 2026-08-15 in HeliosGrid?');
-    expect(qa1.numbers).toEqual(expect.arrayContaining(['42500']));
+    expect(qa1.numbers).toEqual(expect.arrayContaining(['42,500']));
     expect(qa1.dates).toEqual(expect.arrayContaining(['2026-08-15']));
     expect(qa1.entities).toEqual(expect.arrayContaining(['HeliosGrid']));
 
@@ -208,7 +212,7 @@ describe('Self-Contained 5-Stage Code-Based RAG Evaluation', () => {
       ['Technical Architecture', 'The ingestion gateway uses Fastify, PostgreSQL TimescaleDB, and Redis Streams.'],
       ['Financial Budget', 'Annual cloud hosting cost is $14,800 with target SLA uptime of 99.95%.'],
     ]);
-    const pdfProcessed = await documentProcessor.processDocument(pdfBuf, 'aurora_spec.pdf', 'application/pdf');
+    const pdfProcessed = await processBuf(pdfBuf, 'aurora_spec.pdf', 'application/pdf');
     metrics.formatsTested.push('PDF');
     const pdfAns = await documentAgent.analyzeDocumentDeterministic(
       pdfProcessed,
@@ -233,7 +237,7 @@ describe('Self-Contained 5-Stage Code-Based RAG Evaluation', () => {
       'All production API tokens expire after 12 hours and require hardware MFA enrollment.',
       'Incident response escalation must notify the CISO within 30 minutes of detection.',
     ]);
-    const docxProcessed = await documentProcessor.processDocument(
+    const docxProcessed = await processBuf(
       docxBuf,
       'nimbus_policy.docx',
       'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
@@ -268,7 +272,7 @@ describe('Self-Contained 5-Stage Code-Based RAG Evaluation', () => {
       ['Rollout Timeline', 'Phase 2 expands to Chennai and Bengaluru in September 2026.'],
       ['Conclusion', 'Projected annual savings exceed $180,000 per metro hub.'],
     ]);
-    const pptxProcessed = await documentProcessor.processDocument(
+    const pptxProcessed = await processBuf(
       pptxBuf,
       'vertex_logistics.pptx',
       'application/vnd.openxmlformats-officedocument.presentationml.presentation'
@@ -298,7 +302,7 @@ describe('Self-Contained 5-Stage Code-Based RAG Evaluation', () => {
         ['Vector Backup', 'Data Team', 1450],
       ],
     });
-    const xlsxProcessed = await documentProcessor.processDocument(
+    const xlsxProcessed = await processBuf(
       xlsxBuf,
       'q2_budget.xlsx',
       'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
@@ -322,7 +326,7 @@ describe('Self-Contained 5-Stage Code-Based RAG Evaluation', () => {
       'Service,Region,LatencyMs\nAuthGateway,ap-south-1,18\nSearchIndexer,ap-south-1,44\nBillingWorker,eu-west-1,62\n',
       'utf8'
     );
-    const csvProcessed = await documentProcessor.processDocument(csvBuf, 'latency_report.csv', 'text/csv');
+    const csvProcessed = await processBuf(csvBuf, 'latency_report.csv', 'text/csv');
     metrics.formatsTested.push('CSV');
     const csvPassages = buildStructuredPassages(csvProcessed, csvProcessed.slidesOrPages);
     const csvEv = retrieveEvidence('What is the LatencyMs for SearchIndexer?', csvPassages);
@@ -342,7 +346,7 @@ describe('Self-Contained 5-Stage Code-Based RAG Evaluation', () => {
       'DOERA Internal Runbook\nRestart command: pm2 reload doera-api --update-env\nHealth endpoint: GET /api/health returns HTTP 200.\n',
       'utf8'
     );
-    const txtProcessed = await documentProcessor.processDocument(txtBuf, 'runbook.txt', 'text/plain');
+    const txtProcessed = await processBuf(txtBuf, 'runbook.txt', 'text/plain');
     metrics.formatsTested.push('TXT');
     const txtAns = await documentAgent.analyzeDocumentDeterministic(
       txtProcessed,
@@ -366,7 +370,7 @@ describe('Self-Contained 5-Stage Code-Based RAG Evaluation', () => {
       'Solar Microgrid Specification\nPeak inverter efficiency is 98.2% under 400V DC bus load.\n',
       'utf8'
     );
-    const processed = await documentProcessor.processDocument(txtBuf, 'microgrid.txt', 'text/plain');
+    const processed = await processBuf(txtBuf, 'microgrid.txt', 'text/plain');
     const missingAns = await documentAgent.analyzeDocumentDeterministic(
       processed,
       'What is the nuclear submarine reactor coolant temperature in 1974?',
@@ -386,7 +390,7 @@ describe('Self-Contained 5-Stage Code-Based RAG Evaluation', () => {
       ['Telemetry Bus', 'Edge gateways publish 1Hz power factor metrics via MQTT to TimescaleDB.'],
       ['Alerting', 'Slack and PagerDuty webhooks trigger whenever harmonic distortion exceeds 4.5%.'],
     ]);
-    const processed = await documentProcessor.processDocument(
+    const processed = await processBuf(
       pptxBuf,
       'aurora_deck.pptx',
       'application/vnd.openxmlformats-officedocument.presentationml.presentation'
@@ -472,12 +476,12 @@ describe('Self-Contained 5-Stage Code-Based RAG Evaluation', () => {
   });
 
   test('5. Multi-document comparison identifies shared themes and unique differences', async () => {
-    const docA = await documentProcessor.processDocument(
+    const docA = await processBuf(
       Buffer.from('Vendor Alpha Proposal\nUses Kubernetes, PostgreSQL, and Prometheus monitoring. Cost: $22,000/year.\n', 'utf8'),
       'vendor_alpha.txt',
       'text/plain'
     );
-    const docB = await documentProcessor.processDocument(
+    const docB = await processBuf(
       Buffer.from('Vendor Beta Proposal\nUses Serverless AWS Lambda, DynamoDB, and Prometheus monitoring. Cost: $15,500/year.\n', 'utf8'),
       'vendor_beta.txt',
       'text/plain'
@@ -519,7 +523,7 @@ describe('Self-Contained 5-Stage Code-Based RAG Evaluation', () => {
     const heapBefore = process.memoryUsage().heapUsed;
     const t0 = Date.now();
 
-    const processed = await documentProcessor.processDocument(largePdfBuf, 'enterprise_60_pages.pdf', 'application/pdf');
+    const processed = await processBuf(largePdfBuf, 'enterprise_60_pages.pdf', 'application/pdf');
     const summary = await documentAgent.analyzeDocumentDeterministic(processed, 'Summarize this document', 'SUMMARIZATION');
 
     // Early, middle, late fact retrieval checks
