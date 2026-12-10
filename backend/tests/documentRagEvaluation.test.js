@@ -8,7 +8,10 @@ import {
   retrieveEvidence,
   buildHierarchicalSummaryItems,
 } from '../src/services/documentRetrievalEngine.js';
-import { formatDocumentResponseMarkdown } from '../src/services/documentResponseFormatter.js';
+import {
+  formatDocumentTransformationResponse,
+  formatDocumentSimplificationResponse,
+} from '../src/services/documentResponseFormatter.js';
 import conversationContextEngine from '../src/services/conversationContextEngine.js';
 
 function escapePdfText(str) {
@@ -456,10 +459,11 @@ describe('Self-Contained 5-Stage Code-Based RAG Evaluation', () => {
       const res = await documentAgent.analyzeDocumentDeterministic(processed, item.prompt, item.intent, {
         previousDocument: summary,
       });
-      const md = formatDocumentResponseMarkdown(res, {
-        filename: processed.filename,
-        userRequest: item.prompt,
-      });
+      const docPayload = { filename: processed.filename, ...res };
+      const md =
+        item.intent === 'SIMPLIFICATION'
+          ? formatDocumentSimplificationResponse(docPayload)
+          : formatDocumentTransformationResponse(docPayload, item.prompt);
       if (md && md.length > 30) {
         metrics.followUpPassed += 1;
       }
