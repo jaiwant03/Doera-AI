@@ -1,7 +1,7 @@
 import documentProcessor from '../services/documentProcessor.js';
 import fileStorageService from '../services/fileStorageService.js';
 import { composeCohesiveParagraphs } from '../services/documentResponseFormatter.js';
-import { buildStructuredPassages, rankRelevantPassages, extractQueryTermsWithSynonyms } from '../services/documentRetrievalEngine.js';
+import { buildStructuredPassages, rankRelevantPassages, retrieveEvidence, extractQueryTermsWithSynonyms, buildHierarchicalSummaryItems } from '../services/documentRetrievalEngine.js';
 import { scoreBm25Passage, tokenize, extractKeywords } from '../services/nlp/index.js';
 import { logger } from '../utils/logger.js';
 
@@ -1984,9 +1984,16 @@ Output structured JSON:
         }
       }
 
+      const hierarchicalPoints = slidesOrPages.length > 8 && !directives.pointCount
+        ? buildHierarchicalSummaryItems(processed, slidesOrPages, { maxItems: 14 }).map((h) => ({
+            point: h.point,
+            citation: h.citation,
+          }))
+        : [];
+
       const finalPoints = directives.pointCount
         ? candidatePoints.slice(0, directives.pointCount)
-        : candidatePoints.slice(0, 14);
+        : (hierarchicalPoints.length >= 6 ? hierarchicalPoints : candidatePoints.slice(0, 14));
 
       const findings = allLines
         .filter((l) => l.text.length > 25 && !finalPoints.some((p) => p.point.includes(l.text)))
@@ -2128,16 +2135,26 @@ Output structured JSON:
     }
 
     const isDefinitionQuery = /\b(?:what\s+does|what\s+is|define|meaning\s+of|stands?\s+for)\b/i.test(userRequest);
+    const wantsMoreDetails = /\b(?:give\s+(?:me\s+)?more\s+details|more\s+details|elaborate\s+(?:further|more)|expand\s+(?:on\s+)?(?:this|that))\b/i.test(userRequest);
+    const isLocationRefQuery = /\bwhere\s+(?:is|are|was|were)\s+(?:this|that|it|they)\s+mentioned\b/i.test(userRequest);
     const { baseTerms } = extractQueryTermsWithSynonyms(userRequest);
-    const scoredMatches = rankRelevantPassages(userRequest, structuredPassages, {
-      limit: 6,
+
+    // For context-dependent follow-ups ("Where is this mentioned?", "Give more details."), anchor retrieval on the prior answer if available
+    const prevContextText =
+      options?.previousDocument?.specificAnswer?.directAnswer ||
+      options?.previousDocument?.summarization?.mainSubject ||
+      '';
+    const retrievalQuery =
+      (isLocationRefQuery || wantsMoreDetails) && baseTerms.length <= 2 && prevContextText
+        ? `${userRequest} ${prevContextText.slice(0, 240)}`
+        : userRequest;
+
+    const retrieval = retrieveEvidence(retrievalQuery, structuredPassages, {
+      limit: wantsMoreDetails ? 8 : 6,
       definitionBoost: isDefinitionQuery,
     });
-
-    const bestHits = scoredMatches[0]?.hits || 0;
-    const bestSynHits = scoredMatches[0]?.synonymHits || 0;
-    const minRequiredHits = baseTerms.length >= 3 ? Math.min(2, baseTerms.length) : 1;
-    const foundRelevant = scoredMatches.length > 0 && (bestHits >= minRequiredHits || bestSynHits >= 2);
+    const scoredMatches = retrieval.passages;
+    const foundRelevant = retrieval.hasSufficientEvidence;
 
     if (!foundRelevant) {
       return {
@@ -2155,12 +2172,19 @@ Output structured JSON:
       };
     }
 
-    const topLines = scoredMatches.slice(0, 5);
+    const topLines = scoredMatches.slice(0, wantsMoreDetails ? 7 : 5);
+    const uniqueCitations = [...new Set(topLines.map((m) => m.citation).filter(Boolean))];
+    const baseAnswer = topLines.map((m) => `${m.text}${m.citation ? ` ${m.citation}` : ''}`).slice(0, 2).join(' ');
+    const directAnswer =
+      retrieval.queryAnalysis?.questionType === 'LOCATION_REFERENCE' && uniqueCitations.length > 0
+        ? `Found in ${uniqueCitations.join(', ')}: ${baseAnswer}`
+        : baseAnswer;
+
     return {
       requestIntent,
       specificAnswer: {
         foundInDocument: true,
-        directAnswer: topLines.map((m) => `${m.text}${m.citation ? ` ${m.citation}` : ''}`).slice(0, 2).join(' '),
+        directAnswer,
         details: topLines.map((m) => ({
           point: m.text,
           citation: m.citation,
