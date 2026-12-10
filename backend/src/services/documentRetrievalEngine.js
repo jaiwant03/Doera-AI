@@ -14,6 +14,7 @@ import { tokenize } from './nlp/index.js';
 
 const STOP_WORDS = new Set([
   'the', 'and', 'for', 'with', 'that', 'this', 'these', 'those', 'from', 'into', 'about',
+  'is', 'in', 'on', 'at', 'to', 'of', 'it', 'as', 'by', 'or', 'an', 'be', 'do', 'no', 'so', 'up', 'we', 'he', 'my', 'if', 'me', 'us',
   'what', 'which', 'where', 'when', 'who', 'why', 'how', 'does', 'did', 'are', 'was', 'were',
   'have', 'has', 'had', 'will', 'would', 'could', 'should', 'can', 'may', 'might',
   'give', 'explain', 'tell', 'show', 'find', 'list', 'summarize', 'describe', 'please',
@@ -306,7 +307,10 @@ export function retrieveEvidence(query = '', passages = [], { limit = 6, definit
 
     for (const term of baseTerms) {
       const tf = toks.filter((t) => t === term || (term.length >= 4 && t.includes(term))).length;
-      if (tf > 0 || lowerText.includes(term)) {
+      const wordMatch = term.length >= 4
+        ? lowerText.includes(term)
+        : new RegExp(`\\b${term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test(lowerText);
+      if (tf > 0 || wordMatch) {
         baseHits += 1;
         const idf = Math.log(1 + (N - (df.get(term) || 0) + 0.5) / ((df.get(term) || 0) + 0.5));
         const effectiveTf = Math.max(tf, 1);

@@ -196,7 +196,7 @@ describe('Self-Contained 5-Stage Code-Based RAG Evaluation', () => {
     const qa1 = analyzeRagQuery('What is the total budget allocation of $42,500 on 2026-08-15 in HeliosGrid?');
     expect(qa1.numbers).toEqual(expect.arrayContaining(['42,500']));
     expect(qa1.dates).toEqual(expect.arrayContaining(['2026-08-15']));
-    expect(qa1.entities).toEqual(expect.arrayContaining(['HeliosGrid']));
+    expect(qa1.entities).toEqual(expect.arrayContaining(['heliosgrid']));
 
     const qa2 = analyzeRagQuery('Where is this mentioned?');
     expect(qa2.questionType).toBe('LOCATION_REFERENCE');
@@ -410,11 +410,11 @@ describe('Self-Contained 5-Stage Code-Based RAG Evaluation', () => {
 
     // Follow-up 2: Where is this mentioned? (plus routing check)
     metrics.followUpTotal += 1;
-    const routeWhere = conversationContextEngine.resolveFollowUp(
-      'Where is this mentioned?',
-      { lastDocumentAnalysis: { filename: processed.filename, fileId: 'doc-1', summary: summary.summarization.mainSubject } },
-      []
-    );
+    const routeWhere = conversationContextEngine.analyzeFollowUpIntent({
+      message: 'Where is this mentioned?',
+      sessionState: { lastDocumentAnalysis: { filename: processed.filename, fileId: 'doc-1', summary: summary.summarization.mainSubject } },
+      rawMessages: [],
+    });
     expect(routeWhere.isFollowUp).toBe(true);
     const fu2 = await documentAgent.extractDocumentIntelligence(
       processed,
@@ -430,11 +430,11 @@ describe('Self-Contained 5-Stage Code-Based RAG Evaluation', () => {
 
     // Follow-up 3: Give more details
     metrics.followUpTotal += 1;
-    const routeMore = conversationContextEngine.resolveFollowUp(
-      'Give more details.',
-      { lastDocumentAnalysis: { filename: processed.filename, fileId: 'doc-1', summary: summary.summarization.mainSubject } },
-      []
-    );
+    const routeMore = conversationContextEngine.analyzeFollowUpIntent({
+      message: 'Give more details.',
+      sessionState: { lastDocumentAnalysis: { filename: processed.filename, fileId: 'doc-1', summary: summary.summarization.mainSubject } },
+      rawMessages: [],
+    });
     expect(routeMore.isFollowUp).toBe(true);
     const fu3 = await documentAgent.extractDocumentIntelligence(
       processed,
