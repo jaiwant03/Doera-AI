@@ -214,10 +214,9 @@ describe('Self-Contained 5-Stage Code-Based RAG Evaluation', () => {
     ]);
     const pdfProcessed = await processBuf(pdfBuf, 'aurora_spec.pdf', 'application/pdf');
     metrics.formatsTested.push('PDF');
-    const pdfAns = await documentAgent.analyzeDocumentDeterministic(
+    const pdfAns = await documentAgent.extractDocumentIntelligence(
       pdfProcessed,
-      'What is the annual cloud hosting cost and target SLA uptime?',
-      'SPECIFIC_QUESTION'
+      'What is the annual cloud hosting cost and target SLA uptime?'
     );
     metrics.retrievalTotal += 1;
     metrics.citationTotal += 1;
@@ -243,10 +242,9 @@ describe('Self-Contained 5-Stage Code-Based RAG Evaluation', () => {
       'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
     );
     metrics.formatsTested.push('DOCX');
-    const docxAns = await documentAgent.analyzeDocumentDeterministic(
+    const docxAns = await documentAgent.extractDocumentIntelligence(
       docxProcessed,
-      'How quickly must incident response notify the CISO?',
-      'SPECIFIC_QUESTION'
+      'How quickly must incident response notify the CISO?'
     );
     metrics.retrievalTotal += 1;
     metrics.citationTotal += 1;
@@ -278,10 +276,9 @@ describe('Self-Contained 5-Stage Code-Based RAG Evaluation', () => {
       'application/vnd.openxmlformats-officedocument.presentationml.presentation'
     );
     metrics.formatsTested.push('PPTX');
-    const pptxAns = await documentAgent.analyzeDocumentDeterministic(
+    const pptxAns = await documentAgent.extractDocumentIntelligence(
       pptxProcessed,
-      'What were the pilot metrics in Coimbatore?',
-      'SPECIFIC_QUESTION'
+      'What were the pilot metrics in Coimbatore?'
     );
     metrics.retrievalTotal += 1;
     metrics.citationTotal += 1;
@@ -348,10 +345,9 @@ describe('Self-Contained 5-Stage Code-Based RAG Evaluation', () => {
     );
     const txtProcessed = await processBuf(txtBuf, 'runbook.txt', 'text/plain');
     metrics.formatsTested.push('TXT');
-    const txtAns = await documentAgent.analyzeDocumentDeterministic(
+    const txtAns = await documentAgent.extractDocumentIntelligence(
       txtProcessed,
-      'What does the health endpoint return?',
-      'SPECIFIC_QUESTION'
+      'What does the health endpoint return?'
     );
     metrics.retrievalTotal += 1;
     metrics.citationTotal += 1;
@@ -371,10 +367,9 @@ describe('Self-Contained 5-Stage Code-Based RAG Evaluation', () => {
       'utf8'
     );
     const processed = await processBuf(txtBuf, 'microgrid.txt', 'text/plain');
-    const missingAns = await documentAgent.analyzeDocumentDeterministic(
+    const missingAns = await documentAgent.extractDocumentIntelligence(
       processed,
-      'What is the nuclear submarine reactor coolant temperature in 1974?',
-      'SPECIFIC_QUESTION'
+      'What is the nuclear submarine reactor coolant temperature in 1974?'
     );
     expect(missingAns.specificAnswer.foundInDocument).toBe(false);
     expect(missingAns.specificAnswer.directAnswer).toBe(
@@ -396,15 +391,15 @@ describe('Self-Contained 5-Stage Code-Based RAG Evaluation', () => {
       'application/vnd.openxmlformats-officedocument.presentationml.presentation'
     );
 
-    const summary = await documentAgent.analyzeDocumentDeterministic(processed, 'Summarize this PPT', 'SUMMARIZATION');
+    const summary = await documentAgent.extractDocumentIntelligence(processed, 'Summarize this PPT');
     expect(summary.summarization.importantPoints.length).toBeGreaterThanOrEqual(3);
 
     // Follow-up 1: Explain the second point
     metrics.followUpTotal += 1;
-    const fu1 = await documentAgent.analyzeDocumentDeterministic(
+    const fu1 = await documentAgent.extractDocumentIntelligence(
       processed,
       'Explain the second point.',
-      'SPECIFIC_QUESTION',
+      '',
       { previousDocument: summary }
     );
     if (fu1.specificAnswer?.foundInDocument && /Point 2 states:/i.test(fu1.specificAnswer.directAnswer)) {
@@ -421,10 +416,10 @@ describe('Self-Contained 5-Stage Code-Based RAG Evaluation', () => {
       []
     );
     expect(routeWhere.isFollowUp).toBe(true);
-    const fu2 = await documentAgent.analyzeDocumentDeterministic(
+    const fu2 = await documentAgent.extractDocumentIntelligence(
       processed,
       'Where is this mentioned?',
-      'SPECIFIC_QUESTION',
+      '',
       { previousDocument: fu1 }
     );
     if (fu2.specificAnswer?.foundInDocument && /Found in \[Slide/i.test(fu2.specificAnswer.directAnswer)) {
@@ -441,10 +436,10 @@ describe('Self-Contained 5-Stage Code-Based RAG Evaluation', () => {
       []
     );
     expect(routeMore.isFollowUp).toBe(true);
-    const fu3 = await documentAgent.analyzeDocumentDeterministic(
+    const fu3 = await documentAgent.extractDocumentIntelligence(
       processed,
       'Give more details.',
-      'SPECIFIC_QUESTION',
+      '',
       { previousDocument: fu1 }
     );
     if (fu3.specificAnswer?.foundInDocument && fu3.specificAnswer.details.length >= 2) {
@@ -460,7 +455,7 @@ describe('Self-Contained 5-Stage Code-Based RAG Evaluation', () => {
     ];
     for (const item of followUpPrompts) {
       metrics.followUpTotal += 1;
-      const res = await documentAgent.analyzeDocumentDeterministic(processed, item.prompt, item.intent, {
+      const res = await documentAgent.extractDocumentIntelligence(processed, item.prompt, '', {
         previousDocument: summary,
       });
       const docPayload = { filename: processed.filename, ...res };
@@ -524,23 +519,20 @@ describe('Self-Contained 5-Stage Code-Based RAG Evaluation', () => {
     const t0 = Date.now();
 
     const processed = await processBuf(largePdfBuf, 'enterprise_60_pages.pdf', 'application/pdf');
-    const summary = await documentAgent.analyzeDocumentDeterministic(processed, 'Summarize this document', 'SUMMARIZATION');
+    const summary = await documentAgent.extractDocumentIntelligence(processed, 'Summarize this document');
 
     // Early, middle, late fact retrieval checks
-    const earlyAns = await documentAgent.analyzeDocumentDeterministic(
+    const earlyAns = await documentAgent.extractDocumentIntelligence(
       processed,
-      'How many years is immutable S3 object-lock retention required?',
-      'SPECIFIC_QUESTION'
+      'How many years is immutable S3 object-lock retention required?'
     );
-    const midAns = await documentAgent.analyzeDocumentDeterministic(
+    const midAns = await documentAgent.extractDocumentIntelligence(
       processed,
-      'How many edge substations are interconnected by the WireGuard mesh?',
-      'SPECIFIC_QUESTION'
+      'How many edge substations are interconnected by the WireGuard mesh?'
     );
-    const lateAns = await documentAgent.analyzeDocumentDeterministic(
+    const lateAns = await documentAgent.extractDocumentIntelligence(
       processed,
-      'Who approved Phase-3 commissioning and what is the budget code?',
-      'SPECIFIC_QUESTION'
+      'Who approved Phase-3 commissioning and what is the budget code?'
     );
 
     const t1 = Date.now();

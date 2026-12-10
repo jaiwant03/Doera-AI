@@ -125,7 +125,7 @@ export function analyzeRagQuery(query = '') {
     .map((e) => e.toLowerCase())
     .filter((e) => !STOP_WORDS.has(e));
   const numbers = raw.match(/\b\d+(?:[.,]\d+)?\b/g) || [];
-  const dates = raw.match(/\b(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s+\d{1,2}(?:st|nd|rd|th)?(?:,?\s+\d{4})?|\b20\d{2}\b|\bQ[1-4]\s+\d{4}\b/gi) || [];
+  const dates = raw.match(/\b\d{4}-\d{2}-\d{2}\b|\b(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s+\d{1,2}(?:st|nd|rd|th)?(?:,?\s+\d{4})?|\b20\d{2}\b|\bQ[1-4]\s+\d{4}\b/gi) || [];
 
   return {
     questionType,
