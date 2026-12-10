@@ -1,0 +1,570 @@
+import AdmZip from 'adm-zip';
+import * as XLSX from 'xlsx';
+import documentAgent from '../src/agents/documentAgent.js';
+import documentProcessor from '../src/services/documentProcessor.js';
+import {
+  analyzeRagQuery,
+  buildStructuredPassages,
+  retrieveEvidence,
+  buildHierarchicalSummaryItems,
+} from '../src/services/documentRetrievalEngine.js';
+import { formatDocumentResponseMarkdown } from '../src/services/documentResponseFormatter.js';
+import conversationContextEngine from '../src/services/conversationContextEngine.js';
+
+function escapePdfText(str) {
+  return String(str).replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)');
+}
+
+function buildMinimalPdfBuffer(pages) {
+  const objects = [];
+  const addObj = (body) => {
+    objects.push(body);
+    return objects.length;
+  };
+
+  const catalogId = addObj(''); // 1
+  const pagesId = addObj('');   // 2
+  const fontId = addObj('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>'); // 3
+
+  const pageIds = [];
+  for (const pageLines of pages) {
+    const streamLines = ['BT', '/F1 11 Tf', '50 750 Td', '14 TL'];
+    for (const line of pageLines) {
+      streamLines.push(`(${escapePdfText(line)}) Tj T*`);
+    }
+    streamLines.push('ET');
+    const streamContent = streamLines.join('\n');
+    const contentId = addObj(
+      `<< /Length ${Buffer.byteLength(streamContent, 'utf8')} >>\nstream\n${streamContent}\nendstream`
+    );
+    const pageId = addObj(
+      `<< /Type /Page /Parent ${pagesId} 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 ${fontId} 0 R >> >> /Contents ${contentId} 0 R >>`
+    );
+    pageIds.push(pageId);
+  }
+
+  objects[catalogId - 1] = `<< /Type /Catalog /Pages ${pagesId} 0 R >>`;
+  objects[pagesId - 1] = `<< /Type /Pages /Kids [${pageIds.map((id) => `${id} 0 R`).join(' ')}] /Count ${pageIds.length} >>`;
+
+  let pdf = '%PDF-1.4\n';
+  const offsets = [0];
+  for (let i = 0; i < objects.length; i += 1) {
+    offsets.push(Buffer.byteLength(pdf, 'utf8'));
+    pdf += `${i + 1} 0 obj\n${objects[i]}\nendobj\n`;
+  }
+  const xrefOffset = Buffer.byteLength(pdf, 'utf8');
+  pdf += `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n`;
+  for (let i = 1; i <= objects.length; i += 1) {
+    pdf += `${String(offsets[i]).padStart(10, '0')} 00000 n \n`;
+  }
+  pdf += `trailer\n<< /Size ${objects.length + 1} /Root ${catalogId} 0 R >>\nstartxref\n${xrefOffset}\n%%EOF`;
+  return Buffer.from(pdf, 'utf8');
+}
+
+function buildMinimalDocxBuffer(paragraphs) {
+  const zip = new AdmZip();
+  zip.addFile(
+    '[Content_Types].xml',
+    Buffer.from(
+      '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+        '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+        '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+        '<Default Extension="xml" ContentType="application/xml"/>' +
+        '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>' +
+        '</Types>',
+      'utf8'
+    )
+  );
+  zip.addFile(
+    '_rels/.rels',
+    Buffer.from(
+      '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+        '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+        '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>' +
+        '</Relationships>',
+      'utf8'
+    )
+  );
+  const bodyXml = paragraphs
+    .map(
+      (p) =>
+        `<w:p><w:r><w:t>${String(p)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')}</w:t></w:r></w:p>`
+    )
+    .join('');
+  zip.addFile(
+    'word/document.xml',
+    Buffer.from(
+      '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+        '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">' +
+        `<w:body>${bodyXml}</w:body></w:document>`,
+      'utf8'
+    )
+  );
+  return zip.toBuffer();
+}
+
+function buildMinimalPptxBuffer(slides) {
+  const zip = new AdmZip();
+  slides.forEach((lines, idx) => {
+    const slideNum = idx + 1;
+    const textXml = lines
+      .map(
+        (line) =>
+          `<a:p><a:r><a:t>${String(line)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')}</a:t></a:r></a:p>`
+      )
+      .join('');
+    zip.addFile(
+      `ppt/slides/slide${slideNum}.xml`,
+      Buffer.from(
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+          '<p:sld xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">' +
+          `<p:cSld><p:spTree><p:sp><p:txBody>${textXml}</p:txBody></p:sp></p:spTree></p:cSld></p:sld>`,
+        'utf8'
+      )
+    );
+  });
+  return zip.toBuffer();
+}
+
+function buildMinimalXlsxBuffer(sheets) {
+  const wb = XLSX.utils.book_new();
+  for (const [name, rows] of Object.entries(sheets)) {
+    const ws = XLSX.utils.aoa_to_sheet(rows);
+    XLSX.utils.book_append_sheet(wb, ws, name);
+  }
+  return XLSX.write(wb, { type: 'buffer', bookType: 'xlsx' });
+}
+
+describe('Self-Contained 5-Stage Code-Based RAG Evaluation', () => {
+  const metrics = {
+    formatsTested: [],
+    retrievalHits: 0,
+    retrievalTotal: 0,
+    citationHits: 0,
+    citationTotal: 0,
+    duplicateSentenceCount: 0,
+    totalSummaryItems: 0,
+    missingInfoAccurate: false,
+    followUpPassed: 0,
+    followUpTotal: 0,
+    multiDocPassed: false,
+    largeDocPages: 60,
+    largeDocLatencyMs: 0,
+    largeDocHeapDeltaMb: 0,
+  };
+
+  afterAll(() => {
+    const retrievalPrecision = metrics.retrievalTotal ? (metrics.retrievalHits / metrics.retrievalTotal) * 100 : 0;
+    const citationAccuracy = metrics.citationTotal ? (metrics.citationHits / metrics.citationTotal) * 100 : 0;
+    const duplicateRate = metrics.totalSummaryItems ? (metrics.duplicateSentenceCount / metrics.totalSummaryItems) * 100 : 0;
+    const followUpAccuracy = metrics.followUpTotal ? (metrics.followUpPassed / metrics.followUpTotal) * 100 : 0;
+
+    console.log(
+      '\n[RAG EVALUATION METRICS]',
+      JSON.stringify(
+        {
+          formatsTested: metrics.formatsTested,
+          retrievalPrecisionPct: Number(retrievalPrecision.toFixed(1)),
+          citationAccuracyPct: Number(citationAccuracy.toFixed(1)),
+          duplicateSummaryRatePct: Number(duplicateRate.toFixed(1)),
+          missingInfoDetection: metrics.missingInfoAccurate,
+          followUpAccuracyPct: Number(followUpAccuracy.toFixed(1)),
+          multiDocComparison: metrics.multiDocPassed,
+          largeDoc60PagesLatencyMs: metrics.largeDocLatencyMs,
+          largeDoc60PagesHeapDeltaMb: metrics.largeDocHeapDeltaMb,
+        },
+        null,
+        2
+      )
+    );
+  });
+
+  test('1. Stage 3 Query Understanding classifies question types, entities, numbers, and dates', () => {
+    const qa1 = analyzeRagQuery('What is the total budget allocation of $42,500 on 2026-08-15 in HeliosGrid?');
+    expect(qa1.numbers).toEqual(expect.arrayContaining(['42500']));
+    expect(qa1.dates).toEqual(expect.arrayContaining(['2026-08-15']));
+    expect(qa1.entities).toEqual(expect.arrayContaining(['HeliosGrid']));
+
+    const qa2 = analyzeRagQuery('Where is this mentioned?');
+    expect(qa2.questionType).toBe('LOCATION_REFERENCE');
+
+    const qa3 = analyzeRagQuery('Explain the system architecture and workflow');
+    expect(qa3.questionType).toBe('ARCHITECTURE');
+  });
+
+  test('2. Real PDF, DOCX, PPTX, XLSX, CSV, TXT extraction + Stage 1-5 retrieval & citation accuracy', async () => {
+    // A. PDF
+    const pdfBuf = buildMinimalPdfBuffer([
+      ['Project Aurora Overview', 'Project Aurora automates cold-chain telemetry across 18 regional warehouses.'],
+      ['Technical Architecture', 'The ingestion gateway uses Fastify, PostgreSQL TimescaleDB, and Redis Streams.'],
+      ['Financial Budget', 'Annual cloud hosting cost is $14,800 with target SLA uptime of 99.95%.'],
+    ]);
+    const pdfProcessed = await documentProcessor.processDocument(pdfBuf, 'aurora_spec.pdf', 'application/pdf');
+    metrics.formatsTested.push('PDF');
+    const pdfAns = await documentAgent.analyzeDocumentDeterministic(
+      pdfProcessed,
+      'What is the annual cloud hosting cost and target SLA uptime?',
+      'SPECIFIC_QUESTION'
+    );
+    metrics.retrievalTotal += 1;
+    metrics.citationTotal += 1;
+    if (pdfAns.specificAnswer?.foundInDocument && /14,800|99\.95%/.test(pdfAns.specificAnswer.directAnswer)) {
+      metrics.retrievalHits += 1;
+    }
+    if (/\[Page\s+3\]/i.test(pdfAns.specificAnswer?.directAnswer || '')) {
+      metrics.citationHits += 1;
+    }
+    expect(pdfAns.specificAnswer.foundInDocument).toBe(true);
+    expect(pdfAns.specificAnswer.directAnswer).toMatch(/14,800/);
+    expect(pdfAns.specificAnswer.directAnswer).toMatch(/\[Page\s+\d+\]/i);
+
+    // B. DOCX
+    const docxBuf = buildMinimalDocxBuffer([
+      'Nimbus Security Policy 2026',
+      'All production API tokens expire after 12 hours and require hardware MFA enrollment.',
+      'Incident response escalation must notify the CISO within 30 minutes of detection.',
+    ]);
+    const docxProcessed = await documentProcessor.processDocument(
+      docxBuf,
+      'nimbus_policy.docx',
+      'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+    );
+    metrics.formatsTested.push('DOCX');
+    const docxAns = await documentAgent.analyzeDocumentDeterministic(
+      docxProcessed,
+      'How quickly must incident response notify the CISO?',
+      'SPECIFIC_QUESTION'
+    );
+    metrics.retrievalTotal += 1;
+    metrics.citationTotal += 1;
+    if (docxAns.specificAnswer?.foundInDocument && /30 minutes/i.test(docxAns.specificAnswer.directAnswer)) {
+      metrics.retrievalHits += 1;
+    }
+    if (/\[Page\s+1\]/i.test(docxAns.specificAnswer?.directAnswer || '')) {
+      metrics.citationHits += 1;
+    }
+    expect(docxAns.specificAnswer.foundInDocument).toBe(true);
+    expect(docxAns.specificAnswer.directAnswer).toMatch(/30 minutes/i);
+
+    // C. PPTX (10 slides -> exercises hierarchical summarization)
+    const pptxBuf = buildMinimalPptxBuffer([
+      ['Vertex AI Logistics Deck', 'Autonomous route scheduling for urban last-mile fleets.'],
+      ['Problem Statement', 'Manual dispatch wastes 24% of daily fuel capacity.'],
+      ['Proposed Solution', 'Constraint-based solver reassigns stops every 5 minutes.'],
+      ['Core Architecture', 'React dashboard communicates with Node.js orchestrator and PostGIS.'],
+      ['Key Features', 'Live ETA tracking, geofence alerts, and proof-of-delivery capture.'],
+      ['Security Controls', 'Role-based access control and AES-256 encryption at rest.'],
+      ['Pilot Metrics', 'Coimbatore pilot reduced late deliveries by 41% in Q1 2026.'],
+      ['Hardware Integration', 'OBD-II telematics dongles stream GPS coordinates over MQTT.'],
+      ['Rollout Timeline', 'Phase 2 expands to Chennai and Bengaluru in September 2026.'],
+      ['Conclusion', 'Projected annual savings exceed $180,000 per metro hub.'],
+    ]);
+    const pptxProcessed = await documentProcessor.processDocument(
+      pptxBuf,
+      'vertex_logistics.pptx',
+      'application/vnd.openxmlformats-officedocument.presentationml.presentation'
+    );
+    metrics.formatsTested.push('PPTX');
+    const pptxAns = await documentAgent.analyzeDocumentDeterministic(
+      pptxProcessed,
+      'What were the pilot metrics in Coimbatore?',
+      'SPECIFIC_QUESTION'
+    );
+    metrics.retrievalTotal += 1;
+    metrics.citationTotal += 1;
+    if (pptxAns.specificAnswer?.foundInDocument && /41%/.test(pptxAns.specificAnswer.directAnswer)) {
+      metrics.retrievalHits += 1;
+    }
+    if (/\[Slide\s+7\]/i.test(pptxAns.specificAnswer?.directAnswer || '')) {
+      metrics.citationHits += 1;
+    }
+    expect(pptxAns.specificAnswer.foundInDocument).toBe(true);
+    expect(pptxAns.specificAnswer.directAnswer).toMatch(/\[Slide\s+7\]/);
+
+    // D. XLSX
+    const xlsxBuf = buildMinimalXlsxBuffer({
+      Expenses: [
+        ['Category', 'Owner', 'QuarterlyCostUSD'],
+        ['Cloud Compute', 'Infra Team', 9200],
+        ['Vector Backup', 'Data Team', 1450],
+      ],
+    });
+    const xlsxProcessed = await documentProcessor.processDocument(
+      xlsxBuf,
+      'q2_budget.xlsx',
+      'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+    );
+    metrics.formatsTested.push('XLSX');
+    const xlsxPassages = buildStructuredPassages(xlsxProcessed, xlsxProcessed.slidesOrPages);
+    const xlsxEv = retrieveEvidence('What is the QuarterlyCostUSD for Cloud Compute?', xlsxPassages);
+    metrics.retrievalTotal += 1;
+    metrics.citationTotal += 1;
+    if (xlsxEv.hasSufficientEvidence && xlsxEv.passages.some((p) => /9200/.test(p.text))) {
+      metrics.retrievalHits += 1;
+    }
+    if (xlsxEv.passages.some((p) => /\[Sheet:\s*Expenses/i.test(p.citation))) {
+      metrics.citationHits += 1;
+    }
+    expect(xlsxEv.hasSufficientEvidence).toBe(true);
+    expect(xlsxEv.passages[0].citation).toMatch(/\[Sheet:\s*Expenses/i);
+
+    // E. CSV
+    const csvBuf = Buffer.from(
+      'Service,Region,LatencyMs\nAuthGateway,ap-south-1,18\nSearchIndexer,ap-south-1,44\nBillingWorker,eu-west-1,62\n',
+      'utf8'
+    );
+    const csvProcessed = await documentProcessor.processDocument(csvBuf, 'latency_report.csv', 'text/csv');
+    metrics.formatsTested.push('CSV');
+    const csvPassages = buildStructuredPassages(csvProcessed, csvProcessed.slidesOrPages);
+    const csvEv = retrieveEvidence('What is the LatencyMs for SearchIndexer?', csvPassages);
+    metrics.retrievalTotal += 1;
+    metrics.citationTotal += 1;
+    if (csvEv.hasSufficientEvidence && csvEv.passages.some((p) => /44/.test(p.text))) {
+      metrics.retrievalHits += 1;
+    }
+    if (csvEv.passages.some((p) => /\[CSV Table:/i.test(p.citation))) {
+      metrics.citationHits += 1;
+    }
+    expect(csvEv.hasSufficientEvidence).toBe(true);
+    expect(csvEv.passages[0].citation).toMatch(/\[CSV Table:/i);
+
+    // F. TXT
+    const txtBuf = Buffer.from(
+      'DOERA Internal Runbook\nRestart command: pm2 reload doera-api --update-env\nHealth endpoint: GET /api/health returns HTTP 200.\n',
+      'utf8'
+    );
+    const txtProcessed = await documentProcessor.processDocument(txtBuf, 'runbook.txt', 'text/plain');
+    metrics.formatsTested.push('TXT');
+    const txtAns = await documentAgent.analyzeDocumentDeterministic(
+      txtProcessed,
+      'What does the health endpoint return?',
+      'SPECIFIC_QUESTION'
+    );
+    metrics.retrievalTotal += 1;
+    metrics.citationTotal += 1;
+    if (txtAns.specificAnswer?.foundInDocument && /HTTP 200/i.test(txtAns.specificAnswer.directAnswer)) {
+      metrics.retrievalHits += 1;
+    }
+    if (/\[Page\s+1\]/i.test(txtAns.specificAnswer?.directAnswer || '')) {
+      metrics.citationHits += 1;
+    }
+    expect(txtAns.specificAnswer.foundInDocument).toBe(true);
+    expect(txtAns.specificAnswer.directAnswer).toMatch(/HTTP 200/i);
+  });
+
+  test('3. Missing-information detection prevents hallucination on absent facts', async () => {
+    const txtBuf = Buffer.from(
+      'Solar Microgrid Specification\nPeak inverter efficiency is 98.2% under 400V DC bus load.\n',
+      'utf8'
+    );
+    const processed = await documentProcessor.processDocument(txtBuf, 'microgrid.txt', 'text/plain');
+    const missingAns = await documentAgent.analyzeDocumentDeterministic(
+      processed,
+      'What is the nuclear submarine reactor coolant temperature in 1974?',
+      'SPECIFIC_QUESTION'
+    );
+    expect(missingAns.specificAnswer.foundInDocument).toBe(false);
+    expect(missingAns.specificAnswer.directAnswer).toBe(
+      'The uploaded document does not contain enough information to answer this question.'
+    );
+    metrics.missingInfoAccurate = true;
+  });
+
+  test('4. Contextual RAG follow-ups ("Explain the second point", "Where is this mentioned?", "Give more details", formatting)', async () => {
+    const pptxBuf = buildMinimalPptxBuffer([
+      ['Aurora Title', 'Smart Grid Telemetry Platform for Industrial Campuses.'],
+      ['Objective', 'Reduce peak-demand transformer penalties by 32% using automated load shedding.'],
+      ['Telemetry Bus', 'Edge gateways publish 1Hz power factor metrics via MQTT to TimescaleDB.'],
+      ['Alerting', 'Slack and PagerDuty webhooks trigger whenever harmonic distortion exceeds 4.5%.'],
+    ]);
+    const processed = await documentProcessor.processDocument(
+      pptxBuf,
+      'aurora_deck.pptx',
+      'application/vnd.openxmlformats-officedocument.presentationml.presentation'
+    );
+
+    const summary = await documentAgent.analyzeDocumentDeterministic(processed, 'Summarize this PPT', 'SUMMARIZATION');
+    expect(summary.summarization.importantPoints.length).toBeGreaterThanOrEqual(3);
+
+    // Follow-up 1: Explain the second point
+    metrics.followUpTotal += 1;
+    const fu1 = await documentAgent.analyzeDocumentDeterministic(
+      processed,
+      'Explain the second point.',
+      'SPECIFIC_QUESTION',
+      { previousDocument: summary }
+    );
+    if (fu1.specificAnswer?.foundInDocument && /Point 2 states:/i.test(fu1.specificAnswer.directAnswer)) {
+      metrics.followUpPassed += 1;
+    }
+    expect(fu1.specificAnswer.foundInDocument).toBe(true);
+    expect(fu1.specificAnswer.directAnswer).toMatch(/Point 2 states:/i);
+
+    // Follow-up 2: Where is this mentioned? (plus routing check)
+    metrics.followUpTotal += 1;
+    const routeWhere = conversationContextEngine.resolveFollowUp(
+      'Where is this mentioned?',
+      { lastDocumentAnalysis: { filename: processed.filename, fileId: 'doc-1', summary: summary.summarization.mainSubject } },
+      []
+    );
+    expect(routeWhere.isFollowUp).toBe(true);
+    const fu2 = await documentAgent.analyzeDocumentDeterministic(
+      processed,
+      'Where is this mentioned?',
+      'SPECIFIC_QUESTION',
+      { previousDocument: fu1 }
+    );
+    if (fu2.specificAnswer?.foundInDocument && /Found in \[Slide/i.test(fu2.specificAnswer.directAnswer)) {
+      metrics.followUpPassed += 1;
+    }
+    expect(fu2.specificAnswer.foundInDocument).toBe(true);
+    expect(fu2.specificAnswer.directAnswer).toMatch(/Found in \[Slide/i);
+
+    // Follow-up 3: Give more details
+    metrics.followUpTotal += 1;
+    const routeMore = conversationContextEngine.resolveFollowUp(
+      'Give more details.',
+      { lastDocumentAnalysis: { filename: processed.filename, fileId: 'doc-1', summary: summary.summarization.mainSubject } },
+      []
+    );
+    expect(routeMore.isFollowUp).toBe(true);
+    const fu3 = await documentAgent.analyzeDocumentDeterministic(
+      processed,
+      'Give more details.',
+      'SPECIFIC_QUESTION',
+      { previousDocument: fu1 }
+    );
+    if (fu3.specificAnswer?.foundInDocument && fu3.specificAnswer.details.length >= 2) {
+      metrics.followUpPassed += 1;
+    }
+    expect(fu3.specificAnswer.foundInDocument).toBe(true);
+
+    // Follow-up 4: Make it shorter / paragraph / 250 words / simple English
+    const followUpPrompts = [
+      { prompt: 'Make it shorter.', intent: 'FORMAT_TRANSFORMATION' },
+      { prompt: 'Explain in simple English.', intent: 'SIMPLIFICATION' },
+      { prompt: 'Give me 250 words.', intent: 'FORMAT_TRANSFORMATION' },
+    ];
+    for (const item of followUpPrompts) {
+      metrics.followUpTotal += 1;
+      const res = await documentAgent.analyzeDocumentDeterministic(processed, item.prompt, item.intent, {
+        previousDocument: summary,
+      });
+      const md = formatDocumentResponseMarkdown(res, {
+        filename: processed.filename,
+        userRequest: item.prompt,
+      });
+      if (md && md.length > 30) {
+        metrics.followUpPassed += 1;
+      }
+      expect(md.length).toBeGreaterThan(30);
+    }
+  });
+
+  test('5. Multi-document comparison identifies shared themes and unique differences', async () => {
+    const docA = await documentProcessor.processDocument(
+      Buffer.from('Vendor Alpha Proposal\nUses Kubernetes, PostgreSQL, and Prometheus monitoring. Cost: $22,000/year.\n', 'utf8'),
+      'vendor_alpha.txt',
+      'text/plain'
+    );
+    const docB = await documentProcessor.processDocument(
+      Buffer.from('Vendor Beta Proposal\nUses Serverless AWS Lambda, DynamoDB, and Prometheus monitoring. Cost: $15,500/year.\n', 'utf8'),
+      'vendor_beta.txt',
+      'text/plain'
+    );
+    const cmp = await documentAgent.performMultiDocComparison([docA, docB], 'Compare these two proposals');
+    expect(cmp.comparisonMatrix.length).toBeGreaterThanOrEqual(2);
+    expect(cmp.comparisonSummary).toContain('vendor_alpha.txt');
+    expect(cmp.comparisonSummary).toContain('vendor_beta.txt');
+    metrics.multiDocPassed = true;
+  });
+
+  test('6. Large 60-page PDF benchmark: hierarchical coverage, zero duplicates, latency & heap memory', async () => {
+    const pages = [];
+    for (let p = 1; p <= 60; p += 1) {
+      if (p === 4) {
+        pages.push([
+          `Section 1 Governance (Page ${p})`,
+          'Quarterly governance audits mandate immutable S3 object-lock retention for 7 years.',
+        ]);
+      } else if (p === 32) {
+        pages.push([
+          `Section 4 Network Topology (Page ${p})`,
+          'Zero-trust WireGuard mesh tunnels interconnect all 14 edge substations with 128-bit session rotation.',
+        ]);
+      } else if (p === 58) {
+        pages.push([
+          `Section 8 Final Signoff (Page ${p})`,
+          'Chief Engineer Kavitha Ramanathan approved Phase-3 commissioning on 2026-11-19 with budget code ENG-904.',
+        ]);
+      } else {
+        pages.push([
+          `Operational Log Chapter ${p}`,
+          `Standard telemetry calibration record ${p} verifies baseline sensor drift remains below 0.3 percent.`,
+        ]);
+      }
+    }
+
+    const largePdfBuf = buildMinimalPdfBuffer(pages);
+    const heapBefore = process.memoryUsage().heapUsed;
+    const t0 = Date.now();
+
+    const processed = await documentProcessor.processDocument(largePdfBuf, 'enterprise_60_pages.pdf', 'application/pdf');
+    const summary = await documentAgent.analyzeDocumentDeterministic(processed, 'Summarize this document', 'SUMMARIZATION');
+
+    // Early, middle, late fact retrieval checks
+    const earlyAns = await documentAgent.analyzeDocumentDeterministic(
+      processed,
+      'How many years is immutable S3 object-lock retention required?',
+      'SPECIFIC_QUESTION'
+    );
+    const midAns = await documentAgent.analyzeDocumentDeterministic(
+      processed,
+      'How many edge substations are interconnected by the WireGuard mesh?',
+      'SPECIFIC_QUESTION'
+    );
+    const lateAns = await documentAgent.analyzeDocumentDeterministic(
+      processed,
+      'Who approved Phase-3 commissioning and what is the budget code?',
+      'SPECIFIC_QUESTION'
+    );
+
+    const t1 = Date.now();
+    const heapAfter = process.memoryUsage().heapUsed;
+
+    metrics.largeDocLatencyMs = t1 - t0;
+    metrics.largeDocHeapDeltaMb = Number(((heapAfter - heapBefore) / (1024 * 1024)).toFixed(2));
+
+    // Check summary duplicate rate
+    const seen = new Set();
+    const items = summary.summarization.importantPoints || [];
+    metrics.totalSummaryItems = items.length;
+    for (const item of items) {
+      const norm = String(item.point || '').toLowerCase().trim();
+      if (seen.has(norm)) metrics.duplicateSentenceCount += 1;
+      seen.add(norm);
+    }
+    expect(metrics.duplicateSentenceCount).toBe(0);
+
+    // Verify hierarchical summary spans early and late pages
+    const hier = buildHierarchicalSummaryItems(processed, processed.slidesOrPages, { maxItems: 14 });
+    expect(hier.some((h) => /Page\s+(?:[1-9]|1\d)/.test(h.citation))).toBe(true);
+    expect(hier.some((h) => /Page\s+(?:4\d|5\d|60)/.test(h.citation))).toBe(true);
+
+    expect(earlyAns.specificAnswer.foundInDocument).toBe(true);
+    expect(earlyAns.specificAnswer.directAnswer).toMatch(/\[Page\s+4\]/);
+
+    expect(midAns.specificAnswer.foundInDocument).toBe(true);
+    expect(midAns.specificAnswer.directAnswer).toMatch(/\[Page\s+32\]/);
+
+    expect(lateAns.specificAnswer.foundInDocument).toBe(true);
+    expect(lateAns.specificAnswer.directAnswer).toMatch(/ENG-904/);
+    expect(lateAns.specificAnswer.directAnswer).toMatch(/\[Page\s+58\]/);
+  });
+});
