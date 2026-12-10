@@ -411,7 +411,8 @@ describe('Self-Contained 5-Stage Code-Based RAG Evaluation', () => {
     // Follow-up 2: Where is this mentioned? (plus routing check)
     metrics.followUpTotal += 1;
     const routeWhere = conversationContextEngine.analyzeFollowUpIntent({
-      message: 'Where is this mentioned?',
+      text: 'Where is this mentioned?',
+      lower: 'where is this mentioned?',
       lastDocumentAnalysis: { filename: processed.filename, fileId: 'doc-1', summary: summary.summarization.mainSubject },
       activeCategory: 'DOCUMENT_ANALYSIS',
       rawMessages: [],
@@ -432,7 +433,8 @@ describe('Self-Contained 5-Stage Code-Based RAG Evaluation', () => {
     // Follow-up 3: Give more details
     metrics.followUpTotal += 1;
     const routeMore = conversationContextEngine.analyzeFollowUpIntent({
-      message: 'Give more details.',
+      text: 'Give more details.',
+      lower: 'give more details.',
       lastDocumentAnalysis: { filename: processed.filename, fileId: 'doc-1', summary: summary.summarization.mainSubject },
       activeCategory: 'DOCUMENT_ANALYSIS',
       rawMessages: [],
