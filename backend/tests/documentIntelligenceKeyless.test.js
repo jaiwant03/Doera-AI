@@ -330,7 +330,7 @@ describe('Document Intelligence — Keyless Mode A, Optional AI Mode B, Real For
     expect(paraRendered).not.toContain('## ');
     expect(paraRendered).not.toMatch(/^\s*[-•*]\s/m);
     expect(paraRendered).toContain('Smart Campus Energy Platform');
-    expect(paraRendered).toContain('[Slide');
+    expect(paraRendered).not.toMatch(/\[(?:Page|Slide|Sheet|CSV\s*Table)[^\]]*\]/i);
 
     // Step 4: "Make it shorter."
     const followShortCtx = conversationContextEngine.analyzeFollowUpIntent({ text: 'Make it shorter.', lower: 'make it shorter.', ...activeCtx });
@@ -392,7 +392,7 @@ describe('Document Intelligence — Keyless Mode A, Optional AI Mode B, Real For
     });
     expect(renderedPptSummary).toContain('**Document Summary**');
     expect(renderedPptSummary).toContain('*energy_deck.pptx*');
-    expect(renderedPptSummary).toContain('[Slide');
+    expect(renderedPptSummary).not.toMatch(/\[(?:Page|Slide|Sheet|CSV\s*Table)[^\]]*\]/i);
 
     // 6-slide PPTX renders cohesive paragraphs with inline slide citations
     const sixSlideBuf = buildMinimalPptxBuffer([
@@ -414,7 +414,7 @@ describe('Document Intelligence — Keyless Mode A, Optional AI Mode B, Real For
     });
     expect(sixSlideSummary).toContain('**Document Summary**');
     expect(sixSlideSummary).toContain('*six_slides.pptx*');
-    expect(sixSlideSummary).toContain('[Slide');
+    expect(sixSlideSummary).not.toMatch(/\[(?:Page|Slide|Sheet|CSV\s*Table)[^\]]*\]/i);
 
     const renderedPdfSummary = buildUniversalResponse({
       userRequest: 'Summarize this PDF.',
@@ -423,7 +423,7 @@ describe('Document Intelligence — Keyless Mode A, Optional AI Mode B, Real For
     });
     expect(renderedPdfSummary).toContain('**Document Summary**');
     expect(renderedPdfSummary).toContain('*spec.pdf*');
-    expect(renderedPdfSummary).toContain('[Page 1]');
+    expect(renderedPdfSummary).not.toMatch(/\[(?:Page|Slide|Sheet|CSV\s*Table)[^\]]*\]/i);
 
     // Semantic-style synonym expansion + XLSX [Sheet: Name, Row R] citation + ordinal point follow-up + 40-page large-doc retrieval
     const xlsxBuf2 = buildMinimalXlsxBuffer();

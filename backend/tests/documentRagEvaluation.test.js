@@ -589,18 +589,19 @@ describe('Self-Contained 5-Stage Code-Based RAG Evaluation', () => {
 
     // 1. Paraphrased purpose question (differs from document wording)
     const whyAns = await documentAgent.extractDocumentIntelligence(processed, 'Why did they create this application?');
-    const whyMd = formatDocumentSpecificAnswerResponse({ filename: processed.filename, ...whyAns });
+    const whyMd = formatDocumentSpecificAnswerResponse({ filename: processed.filename, ...whyAns }, 'Why did they create this application?');
     expect(whyAns.specificAnswer.foundInDocument).toBe(true);
+    expect(whyAns.specificAnswer.details.some((d) => /\[Slide\s+1\]/i.test(d.citation))).toBe(true);
     expect(whyMd).toMatch(/manual coordination|operational efficiency/i);
-    expect(whyMd).toMatch(/\[Slide\s+1\]/);
+    expect(whyMd).not.toMatch(/\[(?:Page|Slide|Sheet|CSV\s*Table)[^\]]*\]/i);
 
     // 2. Multi-passage synthesis question
     const howAns = await documentAgent.extractDocumentIntelligence(processed, 'How does this application actually work?');
-    const howMd = formatDocumentSpecificAnswerResponse({ filename: processed.filename, ...howAns });
+    const howMd = formatDocumentSpecificAnswerResponse({ filename: processed.filename, ...howAns }, 'How does this application actually work?');
     expect(howAns.specificAnswer.foundInDocument).toBe(true);
     expect(howMd).toMatch(/orchestrator/i);
     expect(howMd).toMatch(/specialist agent/i);
-    expect(howMd).toMatch(/\[Slide\s+2\]/);
+    expect(howMd).not.toMatch(/\[(?:Page|Slide|Sheet|CSV\s*Table)[^\]]*\]/i);
 
     // 3. Conversational overview & outcomes questions
     const explainAns = await documentAgent.extractDocumentIntelligence(processed, 'What is this document trying to explain?');
@@ -646,5 +647,75 @@ describe('Self-Contained 5-Stage Code-Based RAG Evaluation', () => {
         2
       )
     );
+  });
+
+  test('8. Question-Based Structure & Zero Visible Citations Across All 10 Required Queries', async () => {
+    const {
+      formatDocumentSummaryResponse,
+      formatDocumentTransformationResponse: fmtTransform,
+      formatDocumentSimplificationResponse: fmtSimp,
+    } = await import('../src/services/documentResponseFormatter.js');
+
+    const deckBuf = buildMinimalPptxBuffer([
+      ['Project Overview', 'HeliosGrid is an energy forecasting platform built to reduce substation overload and automate demand response.'],
+      ['Main Objective', 'The primary objective is to cut peak grid imbalance by 28% across municipal distribution feeders.'],
+      ['How It Works', 'Edge telemetry sensors stream load data to a central coordinator that dispatches battery storage schedules every 5 minutes.'],
+      ['System Architecture', 'Frontend: React dashboard. Backend: Node.js API gateway. Database: TimescaleDB for time-series telemetry.'],
+      ['Important Findings', 'Pilot tests across 12 feeders achieved 99.2% forecast accuracy and reduced transformer stress by 31%.'],
+      ['Conclusion', 'Automated demand dispatch provides measurable cost savings and higher grid reliability.'],
+    ]);
+    const processed = await processBuf(
+      deckBuf,
+      'heliosgrid_report.pptx',
+      'application/vnd.openxmlformats-officedocument.presentationml.presentation'
+    );
+
+    const q1 = await documentAgent.extractDocumentIntelligence(processed, 'What is this document about?');
+    const r1 = formatDocumentSummaryResponse({ filename: processed.filename, ...q1 }, 'What is this document about?');
+    expect(r1).toContain('**Document Overview**');
+    expect(r1).toContain('*heliosgrid_report.pptx*');
+    expect(r1).not.toMatch(/\[(?:Page|Slide|Sheet|CSV\s*Table)[^\]]*\]/i);
+
+    const q2 = await documentAgent.extractDocumentIntelligence(processed, 'Explain the main objective.');
+    const r2 = formatDocumentSpecificAnswerResponse({ filename: processed.filename, ...q2 }, 'Explain the main objective.');
+    expect(r2).toContain('**Main Objective**');
+    expect(r2).not.toMatch(/\[(?:Page|Slide|Sheet|CSV\s*Table)[^\]]*\]/i);
+
+    const q3 = await documentAgent.extractDocumentIntelligence(processed, 'How does this system work?');
+    const r3 = formatDocumentSpecificAnswerResponse({ filename: processed.filename, ...q3 }, 'How does this system work?');
+    expect(r3).toContain('**How It Works**');
+    expect(r3).not.toMatch(/\[(?:Page|Slide|Sheet|CSV\s*Table)[^\]]*\]/i);
+
+    const q4 = await documentAgent.extractDocumentIntelligence(processed, 'Explain the complete architecture.');
+    expect(q4.requestIntent).toBe('TECHNICAL_ARCHITECTURE_EXPLANATION');
+
+    const q5 = await documentAgent.extractDocumentIntelligence(processed, 'What are the important findings?');
+    const r5 = formatDocumentSummaryResponse({ filename: processed.filename, ...q5 }, 'What are the important findings?');
+    expect(r5).toContain('**Key Findings**');
+    expect(r5).not.toMatch(/\[(?:Page|Slide|Sheet|CSV\s*Table)[^\]]*\]/i);
+
+    const q6 = await documentAgent.extractDocumentIntelligence(processed, 'Give me a detailed summary.');
+    const r6 = formatDocumentSummaryResponse({ filename: processed.filename, ...q6 }, 'Give me a detailed summary.');
+    expect(r6).toContain('**Detailed Summary**');
+    expect(r6).not.toMatch(/\[(?:Page|Slide|Sheet|CSV\s*Table)[^\]]*\]/i);
+
+    const q7 = await documentAgent.extractDocumentIntelligence(processed, 'Explain this in simple English.', '', { previousDocument: q1 });
+    const r7 = fmtSimp({ filename: processed.filename, ...q7 });
+    expect(r7).not.toMatch(/\[(?:Page|Slide|Sheet|CSV\s*Table)[^\]]*\]/i);
+
+    const q8 = await documentAgent.extractDocumentIntelligence(processed, 'Make it shorter.', '', { previousDocument: q1 });
+    const r8 = fmtTransform({ filename: processed.filename, ...q8 }, 'Make it shorter.');
+    expect(r8.length).toBeGreaterThan(20);
+    expect(r8).not.toMatch(/\[(?:Page|Slide|Sheet|CSV\s*Table)[^\]]*\]/i);
+
+    const q9 = await documentAgent.extractDocumentIntelligence(processed, 'Give me approximately 250 words.', '', { previousDocument: q1 });
+    const r9 = fmtTransform({ filename: processed.filename, ...q9 }, 'Give me approximately 250 words.');
+    expect(r9.length).toBeGreaterThan(40);
+    expect(r9).not.toMatch(/\[(?:Page|Slide|Sheet|CSV\s*Table)[^\]]*\]/i);
+
+    const q10 = await documentAgent.extractDocumentIntelligence(processed, 'Explain the second point.', '', { previousDocument: q1 });
+    const r10 = formatDocumentSpecificAnswerResponse({ filename: processed.filename, ...q10 }, 'Explain the second point.');
+    expect(q10.specificAnswer.foundInDocument).toBe(true);
+    expect(r10).not.toMatch(/\[(?:Page|Slide|Sheet|CSV\s*Table)[^\]]*\]/i);
   });
 });
