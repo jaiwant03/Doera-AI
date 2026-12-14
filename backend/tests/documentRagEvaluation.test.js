@@ -11,6 +11,7 @@ import {
 import {
   formatDocumentTransformationResponse,
   formatDocumentSimplificationResponse,
+  formatDocumentSpecificAnswerResponse,
 } from '../src/services/documentResponseFormatter.js';
 import conversationContextEngine from '../src/services/conversationContextEngine.js';
 
@@ -570,5 +571,80 @@ describe('Self-Contained 5-Stage Code-Based RAG Evaluation', () => {
     expect(lateAns.specificAnswer.foundInDocument).toBe(true);
     expect(lateAns.specificAnswer.directAnswer).toMatch(/ENG-904/);
     expect(lateAns.specificAnswer.directAnswer).toMatch(/\[Page\s+58\]/);
+  });
+
+  test('7. Phase 10 Natural-Language Paraphrase, Multi-Passage Synthesis, Ambiguity & Follow-up Evaluation', async () => {
+    const deckBuf = buildMinimalPptxBuffer([
+      ['OrchestraFlow Overview', 'The system was developed to reduce manual coordination and improve operational efficiency.'],
+      ['Core Mechanism', 'The application uses a central orchestrator that coordinates multiple specialist agents.'],
+      ['Agent Roles', 'Each specialist agent performs a distinct task such as data extraction, validation, or external service execution.'],
+      ['Connected Services', 'The platform integrates with Gmail, Calendar, and webhook endpoints to complete end-to-end workflows.'],
+      ['Measured Outcomes', 'Pilot deployments achieved a 38% reduction in task turnaround time and 99.4% audit traceability.'],
+    ]);
+    const processed = await processBuf(
+      deckBuf,
+      'orchestraflow_architecture.pptx',
+      'application/vnd.openxmlformats-officedocument.presentationml.presentation'
+    );
+
+    // 1. Paraphrased purpose question (differs from document wording)
+    const whyAns = await documentAgent.extractDocumentIntelligence(processed, 'Why did they create this application?');
+    const whyMd = formatDocumentSpecificAnswerResponse({ filename: processed.filename, ...whyAns });
+    expect(whyAns.specificAnswer.foundInDocument).toBe(true);
+    expect(whyMd).toMatch(/manual coordination|operational efficiency/i);
+    expect(whyMd).toMatch(/\[Slide\s+1\]/);
+
+    // 2. Multi-passage synthesis question
+    const howAns = await documentAgent.extractDocumentIntelligence(processed, 'How does this application actually work?');
+    const howMd = formatDocumentSpecificAnswerResponse({ filename: processed.filename, ...howAns });
+    expect(howAns.specificAnswer.foundInDocument).toBe(true);
+    expect(howMd).toMatch(/orchestrator/i);
+    expect(howMd).toMatch(/specialist agent/i);
+    expect(howMd).toMatch(/\[Slide\s+2\]/);
+
+    // 3. Conversational overview & outcomes questions
+    const explainAns = await documentAgent.extractDocumentIntelligence(processed, 'What is this document trying to explain?');
+    const explainMd = formatDocumentSpecificAnswerResponse({ filename: processed.filename, ...explainAns });
+    expect(explainAns.specificAnswer.foundInDocument).toBe(true);
+    expect(explainMd.length).toBeGreaterThan(80);
+
+    const usefulAns = await documentAgent.extractDocumentIntelligence(processed, 'What makes this approach useful?');
+    const usefulMd = formatDocumentSpecificAnswerResponse({ filename: processed.filename, ...usefulAns });
+    expect(usefulAns.specificAnswer.foundInDocument).toBe(true);
+    expect(usefulMd).toMatch(/38%|efficiency|99\.4%/i);
+
+    // 4. Conversational follow-ups anchored to prior answer
+    const moreAns = await documentAgent.extractDocumentIntelligence(processed, 'Explain more.', '', {
+      previousDocument: howAns,
+    });
+    expect(moreAns.specificAnswer.foundInDocument).toBe(true);
+
+    const whatMeanAns = await documentAgent.extractDocumentIntelligence(processed, 'What do you mean by that?', '', {
+      previousDocument: howAns,
+    });
+    expect(whatMeanAns.specificAnswer.foundInDocument).toBe(true);
+
+    // 5. Ambiguous query asks for clarification instead of generic fallback
+    const ambigAns = await documentAgent.extractDocumentIntelligence(processed, '???');
+    expect(ambigAns.specificAnswer.foundInDocument).toBe(false);
+    expect(ambigAns.specificAnswer.evidenceStatus).toBe('AMBIGUOUS');
+    expect(ambigAns.specificAnswer.directAnswer).toMatch(/clarify/i);
+
+    console.log(
+      '\n[PHASE 10 SAMPLE OUTPUTS]',
+      JSON.stringify(
+        {
+          whyQuestion: 'Why did they create this application?',
+          whyResponse: whyMd,
+          howQuestion: 'How does this application actually work?',
+          howResponse: howMd,
+          explainQuestion: 'What is this document trying to explain?',
+          explainResponse: explainMd,
+          ambiguousResponse: ambigAns.specificAnswer.directAnswer,
+        },
+        null,
+        2
+      )
+    );
   });
 });
