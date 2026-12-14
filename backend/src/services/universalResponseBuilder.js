@@ -911,9 +911,8 @@ function buildVisionSection(images, comparison, userRequest) {
 function stripPageReferences(text) {
   if (!text || typeof text !== 'string') return '';
   return text
-    .replace(/\[\s*(?:Page|Slide|Sheet)\s*[^\]]+\]/gi, '')
-    .replace(/\(\s*(?:Page|Slide|Sheet)\s*[^)]+\)/gi, '')
-    .replace(/\[(?:Page|Slide|Sheet)\s*\d+[^\]]*\]/gi, '')
+    .replace(/\[\s*(?:Page|Slide|Sheet|CSV\s*Table)\s*[^\]]*\]/gi, '')
+    .replace(/\(\s*(?:Page|Slide|Sheet|CSV\s*Table)\s*[^)]*\)/gi, '')
     .replace(/\s+([.,;:!?])/g, '$1')
     .replace(/[ \t]{2,}/g, ' ')
     .trim();
@@ -974,7 +973,7 @@ function sanitizeDocumentMarkdownOutput(md, userRequest = '') {
       .replace(/(?:^|\n)\s*svg\s*(?=\n|$)/gi, '\n');
   }
 
-  out = out
+  out = stripPageReferences(out)
     .replace(/\bMSN-[A-Z0-9]+-[A-Z0-9]+\b/g, '')
     // Remove duplicate consecutive identical headings
     .replace(/(^|\n)(#{1,4}\s+[^\n]+)\n+\2\b/gi, '$1$2')
@@ -1724,7 +1723,7 @@ export function buildDocumentAnalysisResponse(docs, crossDocAnalysis, task, user
 
   // 23. SPECIFIC QUESTION / ARBITRARY QUERY (Clean Direct Answer with preserved citations)
   if (primaryDoc.specificAnswer) {
-    return finalize(formatDocumentSpecificAnswerResponse(primaryDoc));
+    return finalize(formatDocumentSpecificAnswerResponse(primaryDoc, userRequest || task?.userRequest || ''));
   }
 
   // 24. GENERAL DOCUMENT FALLBACK

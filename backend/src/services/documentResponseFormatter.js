@@ -1,29 +1,46 @@
 /**
  * Dedicated Document Intelligence Response Formatter.
  * Unified formatting contract for all supported document formats (PDF, PPTX, DOCX, XLSX, CSV, TXT, Images).
- * Preserves grounded [Slide N], [Page N], and [Sheet: ...] citations inline without duplicating text.
+ *
+ * - Strips visible citation markers ([Page N], [Slide N], [Sheet: ...], [CSV Table: ...]) from user-facing prose
+ *   while internal retrieval/agent metadata preserves exact source mappings.
+ * - Adapts headings and structure to the user's actual question (Overview, Main Objective, How It Works,
+ *   System Architecture, Key Findings, Detailed Summary, Simple English, Shortened, Word-Count Target).
  */
 
+export function stripVisibleCitations(text = '') {
+  if (!text || typeof text !== 'string') return '';
+  return text
+    .replace(/\[\s*(?:Page|Slide|Sheet|CSV\s*Table)\s*[^\]]*\]/gi, '')
+    .replace(/\(\s*(?:Page|Slide|Sheet|CSV\s*Table)\s*[^)]*\)/gi, '')
+    .replace(/\s+([.,;:!?])/g, '$1')
+    .replace(/[ \t]{2,}/g, ' ')
+    .replace(/\n[ \t]+/g, '\n')
+    .trim();
+}
+
 function normalizeSentenceText(raw = '') {
-  let s = String(raw || '')
+  let s = stripVisibleCitations(String(raw || ''))
     .replace(/^[-•*\u2022]\s+/, '')
     .replace(/^\d+[.)]\s+/, '')
     .replace(/\s+/g, ' ')
     .trim();
+
   // Format raw CSV/Sheet/Table metadata lines cleanly instead of printing raw markdown pipe headers
-  const csvHeaderMatch = s.match(/^\[CSV Table:\s*([^\]]+)\]\s*\(Total Rows:\s*(\d+)\)\s*(?:\|\s*(.+?)\s*\|)?/i);
+  const csvHeaderMatch = s.match(/^\(Total Rows:\s*(\d+)\)\s*(?:\|\s*(.+?)\s*\|)?/i);
   if (csvHeaderMatch) {
-    const cols = csvHeaderMatch[3] ? csvHeaderMatch[3].split('|').map((c) => c.trim()).filter(Boolean).join(', ') : '';
+    const cols = csvHeaderMatch[2] ? csvHeaderMatch[2].split('|').map((c) => c.trim()).filter(Boolean).join(', ') : '';
     return cols
-      ? `${csvHeaderMatch[1]} contains ${csvHeaderMatch[2]} rows across columns: ${cols}`
-      : `${csvHeaderMatch[1]} contains ${csvHeaderMatch[2]} rows`;
+      ? `The table contains ${csvHeaderMatch[1]} rows across columns: ${cols}`
+      : `The table contains ${csvHeaderMatch[1]} rows`;
   }
+
   // Convert raw slide fragment "Title: Body" into cleaner prose "Title — Body"
   const colonIdx = s.indexOf(': ');
   if (colonIdx > 2 && colonIdx <= 42 && !/^https?:/i.test(s)) {
     const head = s.slice(0, colonIdx).trim();
     const tail = s.slice(colonIdx + 2).trim();
-    if (tail && !/^(?:Note|Warning|Important|Summary|Source|Result)$/i.test(head)) {
+    if (tail && !/^(?:Note|Warning|Important|Summary|Source|Result|Point \d+)$/i.test(head)) {
       s = `${head} — ${tail}`;
     }
   }
@@ -31,7 +48,7 @@ function normalizeSentenceText(raw = '') {
 }
 
 function extractCitationTag(text = '') {
-  const match = String(text).match(/(\[(?:Slide|Page|Sheet)[^\]]+\])\s*$/i);
+  const match = String(text).match(/(\[(?:Slide|Page|Sheet|CSV\s*Table)[^\]]+\])\s*$/i);
   if (!match) return { clean: String(text).trim(), citation: null };
   return {
     clean: String(text).slice(0, match.index).trim(),
@@ -39,13 +56,10 @@ function extractCitationTag(text = '') {
   };
 }
 
-function appendInlineCitation(sentence = '', citation = null, lastCitation = null) {
+function appendCleanSentence(sentence = '') {
   let body = normalizeSentenceText(sentence);
   if (!body) return '';
   if (!/[.!?]$/.test(body)) body = `${body}.`;
-  if (citation && citation !== lastCitation) {
-    body = `${body} ${citation}`;
-  }
   return body;
 }
 
@@ -75,7 +89,7 @@ function dedupeItems(items = []) {
 }
 
 /**
- * Deduplicate and compose grounded items into natural paragraphs with inline citations.
+ * Deduplicate and compose grounded items into natural paragraphs without visible citation clutter.
  */
 export function composeCohesiveParagraphs(items = [], { targetWords = 240, maxParagraphSentences = 3 } = {}) {
   const normalizedItems = dedupeItems(items);
@@ -83,16 +97,14 @@ export function composeCohesiveParagraphs(items = [], { targetWords = 240, maxPa
 
   const sentences = [];
   let runningWords = 0;
-  let lastCitation = null;
 
   for (const entry of normalizedItems) {
     const words = countWords(entry.text);
     if (sentences.length >= 2 && runningWords + words > targetWords) break;
-    const formatted = appendInlineCitation(entry.text, entry.citation, lastCitation);
+    const formatted = appendCleanSentence(entry.text);
     if (formatted) {
       sentences.push(formatted);
       runningWords += words;
-      if (entry.citation) lastCitation = entry.citation;
     }
   }
 
@@ -103,56 +115,80 @@ export function composeCohesiveParagraphs(items = [], { targetWords = 240, maxPa
   return paragraphs.join('\n\n');
 }
 
+function detectQuestionHeading(userRequest = '', primaryDoc = {}) {
+  const lower = String(userRequest || '').toLowerCase();
+  const intent = primaryDoc.requestIntent || '';
+
+  if (/\b(?:important\s+findings?|key\s+findings?|what\s+are\s+the\s+(?:key\s+|important\s+)?findings?)\b/i.test(lower)) {
+    return { type: 'KEY_FINDINGS', heading: '**Key Findings**' };
+  }
+  if (/\b(?:detailed\s+summary|comprehensive\s+summary|in[\s-]depth\s+summary|full\s+summary)\b/i.test(lower)) {
+    return { type: 'DETAILED_SUMMARY', heading: '**Detailed Summary**' };
+  }
+  if (/\b(?:main\s+objective|primary\s+objective|main\s+goal|why\s+was\s+this|why\s+did\s+they\s+create|purpose\s+of\s+(?:this|developing))\b/i.test(lower) || intent === 'OBJECTIVE') {
+    return { type: 'MAIN_OBJECTIVE', heading: '**Main Objective**' };
+  }
+  if (/\b(?:how\s+does\s+(?:this|the)\s+(?:system|app|application|platform|project)\s+(?:actually\s+)?work|how\s+it\s+works)\b/i.test(lower) || intent === 'APPLICATION_WORKFLOW') {
+    return { type: 'HOW_IT_WORKS', heading: '**How It Works**' };
+  }
+  if (/\b(?:architecture|system\s+architecture|technical\s+architecture|components?)\b/i.test(lower) || intent === 'TECHNICAL_ARCHITECTURE_EXPLANATION') {
+    return { type: 'SYSTEM_ARCHITECTURE', heading: '**System Architecture**' };
+  }
+  if (/\b(?:what\s+is\s+(?:this|the)\s+(?:document|doc|pdf|ppt|presentation|file)\s+about|trying\s+to\s+explain|what\s+(?:this|the)\s+project\s+(?:actually\s+)?does|overview)\b/i.test(lower)) {
+    return { type: 'DOCUMENT_OVERVIEW', heading: '**Document Overview**' };
+  }
+  return { type: 'DOCUMENT_SUMMARY', heading: '**Document Summary**' };
+}
+
 /**
- * Format a Document Intelligence SUMMARIZATION result professionally without repeating overview lines in bullets.
+ * Format a Document Intelligence SUMMARIZATION result with question-aware structure and zero visible citations.
  */
 export function formatDocumentSummaryResponse(primaryDoc = {}, userRequest = '') {
   const reqLower = String(userRequest || '').toLowerCase();
   const summ = primaryDoc.summarization || {};
   const requestedCount = summ.requestedPointCount || primaryDoc.directives?.pointCount || null;
   const wordMatch = reqLower.match(/\b(\d{2,4})\s+words?\b/);
-  const targetWords = wordMatch ? Math.min(Math.max(60, parseInt(wordMatch[1], 10)), 600) : 250;
+  const isDetailed = /\b(?:detailed|comprehensive|thorough|in[\s-]depth)\b/i.test(reqLower);
+  const targetWords = wordMatch
+    ? Math.min(Math.max(60, parseInt(wordMatch[1], 10)), 600)
+    : (isDetailed ? 360 : 250);
 
   const points = Array.isArray(summ.importantPoints) && summ.importantPoints.length > 0
     ? summ.importantPoints
     : (primaryDoc.factualFindings || []);
   const findings = Array.isArray(summ.keyFindings) ? summ.keyFindings : [];
+  const docName = primaryDoc.filename || 'Uploaded Document';
 
   if (requestedCount) {
-    const lines = [`**Document Summary: ${primaryDoc.filename || 'Uploaded Document'} (${requestedCount} Key Points)**`, ''];
+    const lines = [`**Document Summary: ${docName} (${requestedCount} Key Points)**`, ''];
     dedupeItems(points).slice(0, requestedCount).forEach((entry, idx) => {
-      const cit = entry.citation ? ` ${entry.citation}` : '';
       const punctuated = /[.!?]$/.test(entry.text) ? entry.text : `${entry.text}.`;
-      lines.push(`${idx + 1}. ${punctuated}${cit}`);
+      lines.push(`${idx + 1}. ${punctuated}`);
     });
-    return lines.join('\n');
+    return stripVisibleCitations(lines.join('\n'));
   }
 
-  const docName = primaryDoc.filename || 'Uploaded Document';
   const allUnique = dedupeItems([...points, ...findings]);
-  const wantsBulletsExplicitly = /\b(?:bullet\s*points?|bullets|key\s*points?|list\s+the)\b/i.test(reqLower);
+  const { type, heading } = detectQuestionHeading(userRequest, primaryDoc);
+  const wantsBulletsExplicitly =
+    type === 'KEY_FINDINGS' ||
+    /\b(?:bullet\s*points?|bullets|key\s*points?|list\s+the)\b/i.test(reqLower);
 
   if (wantsBulletsExplicitly && allUnique.length > 0) {
-    const sections = [`**Document Summary**`, '', `*${docName}*`, '', '**Key Points**', ''];
+    const sections = [heading, '', `*${docName}*`, ''];
     for (const entry of allUnique.slice(0, 8)) {
-      const cit = entry.citation ? ` ${entry.citation}` : '';
       const punctuated = /[.!?]$/.test(entry.text) ? entry.text : `${entry.text}.`;
-      sections.push(`- ${punctuated}${cit}`);
+      sections.push(`- ${punctuated}`);
     }
-    return sections.join('\n').trim();
+    return stripVisibleCitations(sections.join('\n').trim());
   }
 
   const prose = composeCohesiveParagraphs(allUnique, {
     targetWords,
-    maxParagraphSentences: 3,
+    maxParagraphSentences: isDetailed ? 3 : 3,
   });
 
-  const sections = [
-    `**Document Summary**`,
-    '',
-    `*${docName}*`,
-  ];
-
+  const sections = [heading, '', `*${docName}*`];
   if (prose) {
     sections.push('', prose);
   }
@@ -161,11 +197,11 @@ export function formatDocumentSummaryResponse(primaryDoc = {}, userRequest = '')
     sections.push('', normalizeSentenceText(summ.conclusion));
   }
 
-  return sections.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+  return stripVisibleCitations(sections.join('\n').replace(/\n{3,}/g, '\n\n').trim());
 }
 
 /**
- * Format a Document Intelligence FORMAT_TRANSFORMATION follow-up response.
+ * Format a Document Intelligence FORMAT_TRANSFORMATION follow-up response without visible citations.
  */
 export function formatDocumentTransformationResponse(primaryDoc = {}, userRequest = '') {
   const fmt = primaryDoc.formattedOutput || {};
@@ -177,9 +213,10 @@ export function formatDocumentTransformationResponse(primaryDoc = {}, userReques
       const wordMatch = reqLower.match(/\b(\d{2,4})\s+words?\b/);
       const isShorter = /\b(?:shorter|concise|brief)\b/i.test(reqLower);
       const targetWords = wordMatch ? Math.min(Math.max(40, parseInt(wordMatch[1], 10)), 600) : (isShorter ? 95 : 220);
-      return composeCohesiveParagraphs(fmt.items, { targetWords, maxParagraphSentences: 3 }) || fmt.text || '';
+      const composed = composeCohesiveParagraphs(fmt.items, { targetWords, maxParagraphSentences: 3 }) || fmt.text || '';
+      return stripVisibleCitations(composed);
     }
-    return fmt.text || '';
+    return stripVisibleCitations(fmt.text || '');
   }
 
   const lines = [];
@@ -187,11 +224,11 @@ export function formatDocumentTransformationResponse(primaryDoc = {}, userReques
     lines.push(`**Key Points: ${primaryDoc.filename || 'Uploaded Document'}**`, '');
   }
   lines.push(fmt.text || '');
-  return lines.join('\n').trim();
+  return stripVisibleCitations(lines.join('\n').trim());
 }
 
 /**
- * Format SIMPLIFICATION (Plain-English explanation) with cohesive paragraphs and preserved citations.
+ * Format SIMPLIFICATION (Plain-English explanation) with short, clear sentences and zero visible citations.
  */
 export function formatDocumentSimplificationResponse(primaryDoc = {}) {
   const simp = primaryDoc.simplification || {};
@@ -208,73 +245,62 @@ export function formatDocumentSimplificationResponse(primaryDoc = {}) {
   if (simp.howItWorksSimply) {
     sections.push('**How It Works**', '', normalizeSentenceText(simp.howItWorksSimply));
   }
-  return sections.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+  return stripVisibleCitations(sections.join('\n').replace(/\n{3,}/g, '\n\n').trim());
 }
 
 /**
- * Format SPECIFIC_QUESTION response while preserving [Page N], [Slide N], and [Sheet: ...] citations.
+ * Format SPECIFIC_QUESTION response cleanly with question-based heading, preserved paragraph breaks,
+ * and zero visible [Page N] / [Slide N] / [Sheet: ...] / [CSV Table: ...] citation markers.
  */
-export function formatDocumentSpecificAnswerResponse(primaryDoc = {}) {
+export function formatDocumentSpecificAnswerResponse(primaryDoc = {}, userRequest = '') {
   const ans = primaryDoc.specificAnswer || {};
   if (ans.foundInDocument === false) {
-    const lines = [
-      '**Information Not Found in Document**',
-      '',
-      ans.directAnswer || 'The uploaded document does not contain enough information to answer this question.',
-    ];
-    if (Array.isArray(ans.missingInformation) && ans.missingInformation.length > 0) {
-      lines.push('', '**Missing Information**', '');
-      ans.missingInformation.forEach((m) => lines.push(`- ${normalizeSentenceText(m)}`));
+    if (ans.evidenceStatus === 'AMBIGUOUS') {
+      return stripVisibleCitations(String(ans.directAnswer || '').trim());
     }
-    return lines.join('\n').trim();
+    return stripVisibleCitations(
+      ans.directAnswer || 'The uploaded document does not contain enough information to answer this question.'
+    );
   }
 
   const lines = [];
   const docName = primaryDoc.filename || '';
-  const rawAnswer = String(ans.directAnswer || '').trim();
+  const { type, heading } = detectQuestionHeading(userRequest, primaryDoc);
+  const rawAnswer = stripVisibleCitations(String(ans.directAnswer || '').trim());
+
   if (rawAnswer) {
-    // Preserve intentional multi-paragraph breaks (\n\n) and bullet/numbered lines from synthesis
     const formattedBody = rawAnswer
       .split(/\n{2,}/)
       .map((block) => block.trim())
       .filter(Boolean)
       .join('\n\n');
-    if (docName && (formattedBody.includes('\n\n') || formattedBody.length > 260)) {
-      lines.push(`**Document Explanation**`, '', `*${docName}*`, '', formattedBody);
+
+    const shouldShowHeading =
+      formattedBody.includes('\n\n') ||
+      formattedBody.length > 200 ||
+      type !== 'DOCUMENT_SUMMARY';
+
+    if (shouldShowHeading) {
+      const effectiveHeading = type === 'DOCUMENT_SUMMARY' ? '**Document Overview**' : heading;
+      lines.push(effectiveHeading);
+      if (docName && (type === 'DOCUMENT_OVERVIEW' || type === 'DETAILED_SUMMARY' || formattedBody.includes('\n\n'))) {
+        lines.push('', `*${docName}*`);
+      }
+      lines.push('', formattedBody);
     } else {
       lines.push(formattedBody);
     }
   }
-  const lowerBody = rawAnswer.toLowerCase();
-  const extraDetails = Array.isArray(ans.details)
-    ? ans.details.filter((d) => {
-        const raw = typeof d === 'string' ? d : (d.point || '');
-        const clean = normalizeSentenceText(raw);
-        if (!clean || clean.length < 10) return false;
-        // Skip bullets that are already represented in the synthesized prose
-        const probe = clean.toLowerCase().slice(0, 36);
-        return !lowerBody.includes(probe);
-      })
-    : [];
-  if (extraDetails.length > 0) {
-    lines.push('', '**Additional Supporting Evidence**', '');
-    extraDetails.forEach((d) => {
-      const raw = typeof d === 'string' ? d : (d.point || '');
-      const cit = typeof d === 'object' && d.citation ? ` ${d.citation}` : '';
-      const clean = normalizeSentenceText(raw);
-      if (clean) {
-        const punctuated = /[.!?]$/.test(clean) ? clean : `${clean}.`;
-        lines.push(`- ${punctuated}${cit}`);
-      }
-    });
-  }
+
   if (ans.technicalAnalysis) {
     lines.push('', '**Technical Analysis**', '', normalizeSentenceText(ans.technicalAnalysis));
   }
-  return lines.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+
+  return stripVisibleCitations(lines.join('\n').replace(/\n{3,}/g, '\n\n').trim());
 }
 
 export default {
+  stripVisibleCitations,
   composeCohesiveParagraphs,
   formatDocumentSummaryResponse,
   formatDocumentTransformationResponse,
