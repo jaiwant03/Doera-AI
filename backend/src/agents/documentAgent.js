@@ -538,7 +538,7 @@ class DocumentAgent {
 
     // 23B. Follow-up Formatting / Rewriting / Length Transformation (paragraph, bullets, shorter, expand, no headings, executive summary)
     if (
-      /\b(?:paragraph|one\s+paragraph|prose|narrative|bullet\s*(?:points?|format)?|convert\s+(?:it|this)\s+into|rewrite(?:\s+(?:it|this))?\s+as|remove\s+(?:the\s+)?headings?|make\s+(?:it|this)\s+(?:shorter|concise|brief|more\s+professional|suitable\s+for\s+(?:a\s+|my\s+)?presentation)|write\s+(?:it|this)\s+in\s+(?:about\s+)?\d+\s+words|explain\s+each\s+point|expand\s+(?:this|that)(?:\s+section)?|executive\s+summary)\b/i.test(lower)
+      /\b(?:paragraph|one\s+paragraph|prose|narrative|bullet\s*(?:points?|format)?|convert\s+(?:it|this)\s+into|rewrite(?:\s+(?:it|this))?\s+as|remove\s+(?:the\s+)?headings?|make\s+(?:it|this)\s+(?:shorter|concise|brief|more\s+professional|suitable\s+for\s+(?:a\s+|my\s+)?presentation)|(?:write|give)(?:\s+(?:me|it|this))?\s+(?:in\s+)?(?:about\s+|approximately\s+|around\s+)?\d+\s+words|explain\s+each\s+point|expand\s+(?:this|that)(?:\s+section)?|executive\s+summary)\b/i.test(lower)
     ) {
       return 'FORMAT_TRANSFORMATION';
     }
