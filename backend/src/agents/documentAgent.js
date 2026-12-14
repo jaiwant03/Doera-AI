@@ -2,6 +2,7 @@ import documentProcessor from '../services/documentProcessor.js';
 import fileStorageService from '../services/fileStorageService.js';
 import { composeCohesiveParagraphs } from '../services/documentResponseFormatter.js';
 import { buildStructuredPassages, rankRelevantPassages, retrieveEvidence, extractQueryTermsWithSynonyms, buildHierarchicalSummaryItems } from '../services/documentRetrievalEngine.js';
+import { synthesizeEvidenceBasedAnswer } from '../services/documentSynthesisEngine.js';
 import { scoreBm25Passage, tokenize, extractKeywords } from '../services/nlp/index.js';
 import { logger } from '../utils/logger.js';
 
@@ -2135,17 +2136,23 @@ Output structured JSON:
     }
 
     const isDefinitionQuery = /\b(?:what\s+does|what\s+is|define|meaning\s+of|stands?\s+for)\b/i.test(userRequest);
-    const wantsMoreDetails = /\b(?:give\s+(?:me\s+)?more\s+details|more\s+details|elaborate\s+(?:further|more)|expand\s+(?:on\s+)?(?:this|that))\b/i.test(userRequest);
-    const isLocationRefQuery = /\bwhere\s+(?:is|are|was|were)\s+(?:this|that|it|they)\s+mentioned\b/i.test(userRequest);
+    const wantsMoreDetails = /\b(?:give\s+(?:me\s+)?more\s+details|more\s+details|explain\s+more|elaborate\s+(?:further|more)|expand\s+(?:on\s+)?(?:this|that)|give\s+(?:me\s+)?an?\s+example)\b/i.test(userRequest);
+    const isContextualFollowUp = /\b(?:where\s+(?:is|are|was|were)\s+(?:this|that|it|they)\s+mentioned|what\s+do\s+you\s+mean\s+by\s+that|how\s+is\s+(?:this|that)\s+different|explain\s+more|give\s+(?:me\s+)?an?\s+example|the\s+previous\s+point|this|that|it)\b/i.test(userRequest);
     const { baseTerms } = extractQueryTermsWithSynonyms(userRequest);
 
-    // For context-dependent follow-ups ("Where is this mentioned?", "Give more details."), anchor retrieval on the prior answer if available
+    // Anchor contextual follow-ups ("Explain more.", "Where is this mentioned?", "What do you mean by that?") on prior answer
     const prevContextText =
       options?.previousDocument?.specificAnswer?.directAnswer ||
       options?.previousDocument?.summarization?.mainSubject ||
+      (Array.isArray(options?.previousDocument?.summarization?.importantPoints)
+        ? options.previousDocument.summarization.importantPoints
+            .slice(0, 2)
+            .map((p) => (typeof p === 'string' ? p : p.point || ''))
+            .join(' ')
+        : '') ||
       '';
     const retrievalQuery =
-      (isLocationRefQuery || wantsMoreDetails) && baseTerms.length <= 2 && prevContextText
+      (isContextualFollowUp || wantsMoreDetails) && baseTerms.length <= 2 && prevContextText
         ? `${userRequest} ${prevContextText.slice(0, 240)}`
         : userRequest;
 
@@ -2153,45 +2160,18 @@ Output structured JSON:
       limit: wantsMoreDetails ? 8 : 6,
       definitionBoost: isDefinitionQuery,
     });
-    const scoredMatches = retrieval.passages;
-    const foundRelevant = retrieval.hasSufficientEvidence;
 
-    if (!foundRelevant) {
-      return {
-        requestIntent,
-        specificAnswer: {
-          foundInDocument: false,
-          directAnswer: `The uploaded document does not contain enough information to answer this question.`,
-          details: [],
-          technicalAnalysis: null,
-          missingInformation: [
-            `No references matching "${baseTerms.join(', ') || userRequest}" were found in ${processed.filename}.`,
-          ],
-        },
-        missingInformation: [`The uploaded document "${processed.filename}" does not contain enough information to answer this question.`],
-      };
-    }
-
-    const topLines = scoredMatches.slice(0, wantsMoreDetails ? 7 : 5);
-    const uniqueCitations = [...new Set(topLines.map((m) => m.citation).filter(Boolean))];
-    const baseAnswer = topLines.map((m) => `${m.text}${m.citation ? ` ${m.citation}` : ''}`).slice(0, 2).join(' ');
-    const directAnswer =
-      retrieval.queryAnalysis?.questionType === 'LOCATION_REFERENCE' && uniqueCitations.length > 0
-        ? `Found in ${uniqueCitations.join(', ')}: ${baseAnswer}`
-        : baseAnswer;
+    const synthesized = synthesizeEvidenceBasedAnswer({
+      userRequest,
+      processed,
+      retrieval,
+      slidesOrPages,
+    });
 
     return {
       requestIntent,
-      specificAnswer: {
-        foundInDocument: true,
-        directAnswer,
-        details: topLines.map((m) => ({
-          point: m.text,
-          citation: m.citation,
-        })),
-        technicalAnalysis: null,
-        missingInformation: [],
-      },
+      specificAnswer: synthesized,
+      ...(synthesized.foundInDocument ? {} : { missingInformation: synthesized.missingInformation }),
     };
   }
 

@@ -230,12 +230,35 @@ export function formatDocumentSpecificAnswerResponse(primaryDoc = {}) {
   }
 
   const lines = [];
-  if (ans.directAnswer) {
-    lines.push(normalizeSentenceText(ans.directAnswer));
+  const docName = primaryDoc.filename || '';
+  const rawAnswer = String(ans.directAnswer || '').trim();
+  if (rawAnswer) {
+    // Preserve intentional multi-paragraph breaks (\n\n) and bullet/numbered lines from synthesis
+    const formattedBody = rawAnswer
+      .split(/\n{2,}/)
+      .map((block) => block.trim())
+      .filter(Boolean)
+      .join('\n\n');
+    if (docName && (formattedBody.includes('\n\n') || formattedBody.length > 260)) {
+      lines.push(`**Document Explanation**`, '', `*${docName}*`, '', formattedBody);
+    } else {
+      lines.push(formattedBody);
+    }
   }
-  if (Array.isArray(ans.details) && ans.details.length > 0) {
-    lines.push('', '**Supporting Details**', '');
-    ans.details.forEach((d) => {
+  const lowerBody = rawAnswer.toLowerCase();
+  const extraDetails = Array.isArray(ans.details)
+    ? ans.details.filter((d) => {
+        const raw = typeof d === 'string' ? d : (d.point || '');
+        const clean = normalizeSentenceText(raw);
+        if (!clean || clean.length < 10) return false;
+        // Skip bullets that are already represented in the synthesized prose
+        const probe = clean.toLowerCase().slice(0, 36);
+        return !lowerBody.includes(probe);
+      })
+    : [];
+  if (extraDetails.length > 0) {
+    lines.push('', '**Additional Supporting Evidence**', '');
+    extraDetails.forEach((d) => {
       const raw = typeof d === 'string' ? d : (d.point || '');
       const cit = typeof d === 'object' && d.citation ? ` ${d.citation}` : '';
       const clean = normalizeSentenceText(raw);
