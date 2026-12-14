@@ -1,0 +1,359 @@
+/**
+ * Self-Contained Evidence-Based Answer Reasoning & Synthesis Engine
+ *
+ * Implements an 8-step deterministic synthesis pipeline over retrieved RAG passages:
+ * 1. Identify what the question requires (from Stage 3 queryAnalysis)
+ * 2. Decompose retrieved passages into atomic factual statements
+ * 3. Normalize raw extraction fragments and preserve exact citations
+ * 4. Detect semantic roles (purpose/problem, mechanism/components, outcomes/metrics, limitations)
+ * 5. Combine complementary facts across multiple sections/pages
+ * 6. Remove repetitive or overlapping statements (token-Jaccard > 0.68)
+ * 7. Construct a coherent natural-language explanation with intent-appropriate framing
+ * 8. Validate grounding and apply the Evidence-Based Fallback Policy (STRONG / PARTIAL / INSUFFICIENT / AMBIGUOUS)
+ */
+
+function cleanFactText(raw = '') {
+  let s = String(raw || '')
+    .replace(/^\[(?:Page|Slide|Sheet|CSV Table)[^\]]*\]\s*/i, '')
+    .replace(/^[-•*\u2022]\s+/, '')
+    .replace(/^\d+[.)]\s+/, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  // Convert raw "Heading: Body" fragments into readable clause phrasing
+  const colonIdx = s.indexOf(': ');
+  if (colonIdx > 2 && colonIdx <= 40 && !/^https?:/i.test(s)) {
+    const head = s.slice(0, colonIdx).trim();
+    const tail = s.slice(colonIdx + 2).trim();
+    if (tail && !/^(?:Note|Warning|Important|Summary|Source|Result|Point \d+)$/i.test(head)) {
+      s = `${head} — ${tail}`;
+    }
+  }
+  return s;
+}
+
+function tokenSet(text = '') {
+  return new Set(
+    String(text || '')
+      .toLowerCase()
+      .replace(/[^a-z0-9\s]/g, ' ')
+      .split(/\s+/)
+      .filter((t) => t.length >= 3)
+  );
+}
+
+function jaccardSimilarity(setA, setB) {
+  if (setA.size === 0 || setB.size === 0) return 0;
+  let inter = 0;
+  for (const t of setA) {
+    if (setB.has(t)) inter += 1;
+  }
+  const union = setA.size + setB.size - inter;
+  return union > 0 ? inter / union : 0;
+}
+
+function ensurePeriod(text = '') {
+  const s = String(text || '').trim();
+  if (!s) return '';
+  return /[.!?]$/.test(s) ? s : `${s}.`;
+}
+
+function lowerFirstIfClause(text = '') {
+  const s = String(text || '').trim();
+  if (!s) return '';
+  // Preserve acronyms (2+ uppercase letters) or proper nouns with internal caps
+  if (/^[A-Z]{2,}|^[A-Z][a-z]+[A-Z]/.test(s)) return s;
+  return s.charAt(0).toLowerCase() + s.slice(1);
+}
+
+/**
+ * Steps 2, 3 & 6: Extract atomic facts from retrieved passages and deduplicate overlapping facts
+ * while merging unique source citations.
+ */
+function extractAndDedupeAtomicFacts(passages = [], maxFacts = 12) {
+  const rawFacts = [];
+
+  for (const p of passages) {
+    const citation = p.citation || (p.pageNumber ? `[Page ${p.pageNumber}]` : null);
+    const sentences = String(p.text || '')
+      .split(/(?<=[.!?])\s+|\r?\n+/)
+      .map(cleanFactText)
+      .filter((s) => s.length >= 12);
+
+    if (sentences.length === 0 && p.text) {
+      const cleaned = cleanFactText(p.text);
+      if (cleaned.length >= 10) sentences.push(cleaned);
+    }
+
+    for (const s of sentences) {
+      rawFacts.push({
+        text: s,
+        citations: citation ? [citation] : [],
+        tokens: tokenSet(s),
+        score: p.score || 1,
+      });
+    }
+  }
+
+  const unique = [];
+  for (const cand of rawFacts) {
+    let merged = false;
+    for (const existing of unique) {
+      if (jaccardSimilarity(cand.tokens, existing.tokens) >= 0.68) {
+        for (const c of cand.citations) {
+          if (!existing.citations.includes(c)) existing.citations.push(c);
+        }
+        if (cand.text.length > existing.text.length && cand.text.length <= 220) {
+          existing.text = cand.text;
+        }
+        merged = true;
+        break;
+      }
+    }
+    if (!merged) {
+      unique.push(cand);
+      if (unique.length >= maxFacts) break;
+    }
+  }
+
+  return unique;
+}
+
+/**
+ * Step 4: Categorize atomic facts by semantic role so synthesis can order cause -> mechanism -> outcome.
+ */
+function classifyFactRole(text = '') {
+  const lower = text.toLowerCase();
+  if (/\b(?:problem|challenge|manual|pain\s+point|issue|gap|lack\s+of|waste|wastes|limitation|risk|bottleneck|vulnerability)\b/.test(lower)) {
+    return 'problemOrLimitation';
+  }
+  if (/\b(?:purpose|developed\s+to|created\s+to|designed\s+to|aims?\s+to|goal|objective|solve|reduce|automate)\b/.test(lower)) {
+    return 'purpose';
+  }
+  if (/\b(?:orchestrator|agent|agents|workflow|pipeline|architecture|backend|frontend|database|api|uses|communicates|coordinates|manages|executes|processes|encrypt|mfa)\b/.test(lower)) {
+    return 'mechanism';
+  }
+  if (/\b(?:outcome|result|benefit|impact|savings|reduced|improved|accuracy|uptime|latency|sla|cost|budget|approved|conclusion|projected)\b/.test(lower)) {
+    return 'outcome';
+  }
+  return 'general';
+}
+
+function formatFactWithCitation(fact, lastCit = null) {
+  const body = ensurePeriod(fact.text);
+  const cits = fact.citations.filter((c) => c && c !== lastCit);
+  return cits.length > 0 ? `${body} ${cits.join(' ')}` : body;
+}
+
+function buildParagraphsFromFacts(facts = [], maxPerPara = 3) {
+  const out = [];
+  let lastCit = null;
+  const sentences = facts.map((f) => {
+    const s = formatFactWithCitation(f, lastCit);
+    if (f.citations.length > 0) lastCit = f.citations[f.citations.length - 1];
+    return s;
+  });
+  for (let i = 0; i < sentences.length; i += maxPerPara) {
+    out.push(sentences.slice(i, i + maxPerPara).join(' '));
+  }
+  return out.join('\n\n');
+}
+
+function synthesizePurposeAnswer(facts = [], docName = 'the document') {
+  const purposeFacts = facts.filter((f) => f.role === 'purpose' || f.role === 'problemOrLimitation');
+  const supporting = facts.filter((f) => f.role !== 'purpose' && f.role !== 'problemOrLimitation');
+  const lead = purposeFacts[0] || facts[0];
+  const rest = [...purposeFacts.slice(1), ...supporting].slice(0, 4);
+
+  const leadText = lead.text.replace(/^(?:the\s+)?(?:system|application|platform|project)\s+(?:was\s+)?(?:developed|created|designed)\s+to\s+/i, '');
+  const intro =
+    /^(?:the\s+)?(?:system|application|platform|project)\s+/i.test(lead.text)
+      ? `${ensurePeriod(lead.text)}${lead.citations.length ? ` ${lead.citations.join(' ')}` : ''}`
+      : `Based on ${docName}, this system was developed to ${lowerFirstIfClause(ensurePeriod(leadText))}${lead.citations.length ? ` ${lead.citations.join(' ')}` : ''}`;
+
+  if (rest.length === 0) return intro;
+  return `${intro}\n\n${buildParagraphsFromFacts(rest, 3)}`;
+}
+
+function synthesizeHowItWorksAnswer(facts = []) {
+  const mech = facts.filter((f) => f.role === 'mechanism');
+  const ordered = mech.length > 0 ? [...mech, ...facts.filter((f) => f.role !== 'mechanism')] : facts;
+  const selected = ordered.slice(0, 6);
+  const first = selected[0];
+  const remaining = selected.slice(1);
+
+  const lead = `The documented workflow operates as follows: ${lowerFirstIfClause(ensurePeriod(first.text))}${first.citations.length ? ` ${first.citations.join(' ')}` : ''}`;
+  if (remaining.length === 0) return lead;
+  return `${lead}\n\n${buildParagraphsFromFacts(remaining, 3)}`;
+}
+
+function synthesizeOverviewAnswer(facts = [], docName = 'the uploaded document') {
+  const purpose = facts.filter((f) => f.role === 'purpose' || f.role === 'problemOrLimitation');
+  const mech = facts.filter((f) => f.role === 'mechanism');
+  const outcomes = facts.filter((f) => f.role === 'outcome');
+  const general = facts.filter((f) => f.role === 'general');
+
+  const para1Facts = [...purpose, ...general].slice(0, 3);
+  const para2Facts = mech.slice(0, 3);
+  const para3Facts = outcomes.slice(0, 3);
+
+  const paragraphs = [];
+  if (para1Facts.length > 0) {
+    paragraphs.push(buildParagraphsFromFacts(para1Facts, 3));
+  }
+  if (para2Facts.length > 0) {
+    paragraphs.push(buildParagraphsFromFacts(para2Facts, 3));
+  }
+  if (para3Facts.length > 0) {
+    paragraphs.push(buildParagraphsFromFacts(para3Facts, 3));
+  }
+  if (paragraphs.length === 0) {
+    return buildParagraphsFromFacts(facts.slice(0, 5), 3) || `No overview details could be extracted from ${docName}.`;
+  }
+  return paragraphs.join('\n\n');
+}
+
+function synthesizeRecommendationAnswer(facts = []) {
+  const docRecs = facts.filter((f) => f.role === 'problemOrLimitation' || /\b(?:recommend|improve|future|upgrade|next)\b/i.test(f.text));
+  const contextFacts = facts.filter((f) => !docRecs.includes(f)).slice(0, 3);
+  const parts = [];
+
+  if (docRecs.length > 0) {
+    parts.push(`**Documented Limitations & Recommendations**\n\n${buildParagraphsFromFacts(docRecs.slice(0, 4), 3)}`);
+  } else if (contextFacts.length > 0) {
+    parts.push(`**Documented Context**\n\n${buildParagraphsFromFacts(contextFacts, 3)}`);
+  }
+
+  parts.push(
+    `**Grounded Suggestions (Derived Analysis)**\n\n` +
+      `Based on the documented architecture and scope above, prioritize validating error handling, automated regression tests, and explicit operational monitoring around the primary components described in the file.`
+  );
+  return parts.join('\n\n');
+}
+
+/**
+ * Main Entry Point: Synthesize an evidence-based answer from retrieval results.
+ */
+export function synthesizeEvidenceBasedAnswer({
+  userRequest = '',
+  processed = {},
+  retrieval = {},
+  slidesOrPages = [],
+} = {}) {
+  const filename = processed.filename || 'Uploaded Document';
+  const queryAnalysis = retrieval.queryAnalysis || {};
+  const questionType = queryAnalysis.questionType || 'FACTUAL';
+  const desiredFormat = queryAnalysis.desiredFormat || 'DEFAULT';
+  const depth = queryAnalysis.explanationDepth || 'STANDARD';
+  const passages = Array.isArray(retrieval.passages) ? retrieval.passages : [];
+
+  // Evidence-Based Fallback Policy — Case D: Ambiguous question
+  if (retrieval.evidenceStatus === 'AMBIGUOUS' || (queryAnalysis.isAmbiguous && passages.length === 0)) {
+    const sampleTopics = (slidesOrPages || [])
+      .slice(0, 4)
+      .map((sp) => String(sp.text || '').split(/\r?\n/)[0]?.trim())
+      .filter((t) => t && t.length > 4)
+      .slice(0, 3);
+    const topicHint = sampleTopics.length > 0 ? ` For example, you can ask about: ${sampleTopics.join('; ')}.` : '';
+    return {
+      foundInDocument: false,
+      evidenceStatus: 'AMBIGUOUS',
+      directAnswer: `Could you clarify what specific aspect of "${filename}" you would like me to explain (such as its objective, architecture, findings, or a particular section)?${topicHint}`,
+      details: [],
+      missingInformation: [],
+    };
+  }
+
+  // Evidence-Based Fallback Policy — Case C: Insufficient evidence
+  if (!retrieval.hasSufficientEvidence || passages.length === 0) {
+    const missingTerms = (queryAnalysis.baseTerms || []).join(', ') || userRequest;
+    return {
+      foundInDocument: false,
+      evidenceStatus: 'INSUFFICIENT',
+      directAnswer: 'The uploaded document does not contain enough information to answer this question.',
+      details: [],
+      missingInformation: [`No references matching "${missingTerms}" were found in ${filename}.`],
+    };
+  }
+
+  // Steps 2-4: Extract, deduplicate, and classify atomic facts across retrieved passages
+  const maxFacts = depth === 'DETAILED' ? 10 : depth === 'BRIEF' ? 3 : 6;
+  const facts = extractAndDedupeAtomicFacts(passages, maxFacts).map((f) => ({
+    ...f,
+    role: classifyFactRole(f.text),
+  }));
+
+  if (facts.length === 0) {
+    return {
+      foundInDocument: false,
+      evidenceStatus: 'INSUFFICIENT',
+      directAnswer: 'The uploaded document does not contain enough information to answer this question.',
+      details: [],
+      missingInformation: [`No readable evidence was found in ${filename} for this query.`],
+    };
+  }
+
+  // Step 7: Synthesize coherent natural-language explanation by intent & desired format
+  let synthesizedAnswer = '';
+  const allCitations = [...new Set(facts.flatMap((f) => f.citations))];
+
+  if (desiredFormat === 'BULLETS') {
+    synthesizedAnswer = facts
+      .slice(0, maxFacts)
+      .map((f) => `- ${formatFactWithCitation(f)}`)
+      .join('\n');
+  } else if (desiredFormat === 'NUMBERED') {
+    synthesizedAnswer = facts
+      .slice(0, maxFacts)
+      .map((f, idx) => `${idx + 1}. ${formatFactWithCitation(f)}`)
+      .join('\n');
+  } else if (questionType === 'LOCATION_REFERENCE') {
+    const locLead = allCitations.length > 0 ? `Found in ${allCitations.join(', ')}: ` : '';
+    synthesizedAnswer = `${locLead}${buildParagraphsFromFacts(facts.slice(0, 3), 3)}`;
+  } else if (questionType === 'PURPOSE_REASON' || questionType === 'OBJECTIVE') {
+    synthesizedAnswer = synthesizePurposeAnswer(facts, filename);
+  } else if (questionType === 'HOW_IT_WORKS' || questionType === 'METHODOLOGY' || questionType === 'ARCHITECTURE') {
+    synthesizedAnswer = synthesizeHowItWorksAnswer(facts);
+  } else if (questionType === 'OVERVIEW_EXPLANATION' || questionType === 'EXAMPLE_REQUEST') {
+    synthesizedAnswer = synthesizeOverviewAnswer(facts, filename);
+  } else if (questionType === 'RECOMMENDATION') {
+    synthesizedAnswer = synthesizeRecommendationAnswer(facts);
+  } else if (questionType === 'OUTCOMES_BENEFITS' || questionType === 'RESULTS_FINDINGS' || questionType === 'CONCLUSION') {
+    const outcomeFirst = [
+      ...facts.filter((f) => f.role === 'outcome'),
+      ...facts.filter((f) => f.role !== 'outcome'),
+    ].slice(0, maxFacts);
+    synthesizedAnswer = buildParagraphsFromFacts(outcomeFirst, 3);
+  } else {
+    // FACTUAL / DEFINITION / COST_BUDGET / TIMELINE_DATES: direct answer first, concise synthesis
+    synthesizedAnswer = buildParagraphsFromFacts(facts.slice(0, depth === 'DETAILED' ? 6 : 3), 3);
+  }
+
+  // Step 8: Partial evidence disclosure when only part of a multi-term query was covered
+  const missingInfo = [];
+  if (retrieval.evidenceStatus === 'PARTIAL' && Array.isArray(queryAnalysis.baseTerms) && queryAnalysis.baseTerms.length >= 3) {
+    const coveredText = passages.map((p) => p.text.toLowerCase()).join(' ');
+    const uncovered = queryAnalysis.baseTerms.filter((t) => !coveredText.includes(t));
+    if (uncovered.length > 0 && uncovered.length < queryAnalysis.baseTerms.length) {
+      missingInfo.push(`The document does not explicitly specify details about: ${uncovered.join(', ')}.`);
+      synthesizedAnswer += `\n\n*Note: The document addresses the points above, but does not explicitly specify details regarding ${uncovered.join(', ')}.*`;
+    }
+  }
+
+  return {
+    foundInDocument: true,
+    evidenceStatus: retrieval.evidenceStatus || 'STRONG',
+    directAnswer: synthesizedAnswer.trim(),
+    // Only include non-redundant extra supporting citations/points if more passages exist beyond the main synthesis
+    details: facts.slice(0, 5).map((f) => ({
+      point: f.text,
+      citation: f.citations[0] || '',
+    })),
+    technicalAnalysis: null,
+    missingInformation: missingInfo,
+  };
+}
+
+export default {
+  synthesizeEvidenceBasedAnswer,
+};

@@ -22,11 +22,14 @@ const STOP_WORDS = new Set([
   'report', 'proposal', 'uploaded', 'mentioned', 'there', 'their', 'they', 'them', 'also',
   'only', 'using', 'used', 'details', 'information', 'mean', 'meaning', 'term', 'point',
   'more', 'most', 'some', 'such', 'than', 'then', 'very',
+  'trying', 'actually', 'really', 'basically', 'behind', 'things', 'know', 'understand', 'should', 'make', 'makes',
 ]);
 
 // Deterministic internal synonym & concept expansion dictionary
 const SYNONYM_GROUPS = [
-  ['objective', 'goal', 'goals', 'aim', 'purpose', 'mission', 'vision', 'problem', 'challenge'],
+  ['objective', 'goal', 'goals', 'aim', 'purpose', 'mission', 'vision', 'problem', 'challenge', 'reason', 'motivation'],
+  ['create', 'created', 'develop', 'developed', 'developing', 'build', 'built', 'design', 'designed', 'purpose', 'intent'],
+  ['application', 'system', 'platform', 'project', 'tool', 'software', 'solution', 'product', 'service'],
   ['architecture', 'design', 'structure', 'system', 'component', 'components', 'module', 'modules', 'stack', 'pipeline'],
   ['frontend', 'client', 'ui', 'interface', 'react', 'vite', 'browser', 'component'],
   ['backend', 'server', 'api', 'apis', 'endpoint', 'endpoints', 'express', 'node', 'controller'],
@@ -36,11 +39,42 @@ const SYNONYM_GROUPS = [
   ['security', 'auth', 'authentication', 'authorization', 'jwt', 'oauth', 'encryption', 'privacy', 'validation', 'guard'],
   ['conclusion', 'conclusions', 'outcome', 'outcomes', 'result', 'results', 'impact', 'significance', 'summary', 'takeaway'],
   ['weakness', 'weaknesses', 'limitation', 'limitations', 'risk', 'risks', 'gap', 'gaps', 'drawback', 'issue', 'challenge'],
-  ['recommendation', 'recommendations', 'improvement', 'improvements', 'upgrade', 'future', 'next'],
-  ['workflow', 'process', 'flow', 'steps', 'execution', 'orchestration', 'stage', 'stages'],
+  ['recommendation', 'recommendations', 'improvement', 'improvements', 'upgrade', 'future', 'next', 'suggestion'],
+  ['workflow', 'process', 'flow', 'steps', 'execution', 'orchestration', 'stage', 'stages', 'work', 'works', 'operate', 'operates', 'mechanism', 'coordinate', 'coordinates'],
+  ['useful', 'helpful', 'effective', 'valuable', 'benefit', 'benefits', 'advantage', 'advantages', 'strength', 'strengths', 'value'],
   ['table', 'tables', 'row', 'rows', 'column', 'columns', 'metric', 'metrics', 'data', 'figure', 'figures'],
   ['method', 'methods', 'methodology', 'approach', 'technique', 'algorithm', 'implementation'],
+  ['example', 'examples', 'instance', 'scenario', 'case', 'demonstration', 'sample'],
 ];
+
+const QUESTION_CONCEPT_EXPANSIONS = {
+  PURPOSE_REASON: ['purpose', 'developed', 'created', 'designed', 'reduce', 'improve', 'solve', 'automate', 'address', 'objective', 'goal', 'problem', 'manual', 'efficiency'],
+  HOW_IT_WORKS: ['orchestrator', 'agent', 'agents', 'workflow', 'process', 'step', 'steps', 'pipeline', 'coordinate', 'coordinates', 'execute', 'module', 'component', 'mechanism'],
+  OVERVIEW_EXPLANATION: ['overview', 'introduction', 'purpose', 'goal', 'problem', 'solution', 'architecture', 'outcome', 'system', 'platform', 'application'],
+  OUTCOMES_BENEFITS: ['outcome', 'outcomes', 'result', 'results', 'benefit', 'benefits', 'advantage', 'impact', 'improve', 'reduce', 'efficiency', 'accuracy', 'savings', 'useful'],
+  RECOMMENDATION: ['recommendation', 'improve', 'improvement', 'limitation', 'weakness', 'risk', 'future', 'enhancement', 'gap', 'challenge'],
+  EXAMPLE_REQUEST: ['example', 'scenario', 'case', 'including', 'instance', 'workflow', 'use'],
+  ARCHITECTURE: ['architecture', 'frontend', 'backend', 'database', 'api', 'server', 'client', 'orchestrator', 'agent', 'service', 'component'],
+  METHODOLOGY: ['method', 'methodology', 'approach', 'algorithm', 'pipeline', 'workflow', 'technique', 'stage', 'step', 'implementation'],
+  COST_BUDGET: ['budget', 'cost', 'price', 'expense', 'funding', 'revenue', 'financial'],
+  TIMELINE_DATES: ['date', 'timeline', 'schedule', 'deadline', 'milestone', 'phase', 'month', 'year'],
+  CONCLUSION: ['conclusion', 'summary', 'overall', 'outcome', 'impact', 'takeaway'],
+  RESULTS_FINDINGS: ['finding', 'result', 'metric', 'accuracy', 'performance', 'benchmark', 'percent'],
+};
+
+const CONCEPTUAL_QUESTION_TYPES = new Set([
+  'PURPOSE_REASON',
+  'HOW_IT_WORKS',
+  'OVERVIEW_EXPLANATION',
+  'OUTCOMES_BENEFITS',
+  'RECOMMENDATION',
+  'EXAMPLE_REQUEST',
+  'OBJECTIVE',
+  'ARCHITECTURE',
+  'METHODOLOGY',
+  'CONCLUSION',
+  'RESULTS_FINDINGS',
+]);
 
 const SYNONYM_MAP = new Map();
 for (const group of SYNONYM_GROUPS) {
@@ -79,15 +113,31 @@ export function analyzeRagQuery(query = '') {
   const lower = raw.toLowerCase();
 
   let questionType = 'FACTUAL';
-  if (/\b(?:where\s+(?:is|are|was|were)\s+(?:this|that|it)|which\s+(?:page|slide|section|sheet))\b/i.test(lower)) {
+  if (/\b(?:where\s+(?:is|are|was|were)\s+(?:this|that|it|they)\s+mentioned|which\s+(?:page|slide|section|sheet))\b/i.test(lower)) {
     questionType = 'LOCATION_REFERENCE';
+  } else if (/\b(?:why\s+(?:was|were|is|did)\b|purpose\s+of\s+(?:developing|creating|building|this)|main\s+reason|what\s+problem\s+does\s+it\s+solve|why\s+was\s+this\s+system)\b/i.test(lower)) {
+    questionType = 'PURPOSE_REASON';
+  } else if (/\b(?:how\s+does\s+(?:this|it|the\s+(?:system|app|application|platform|project))\s+(?:actually\s+)?work|how\s+it\s+works|working\s+methodology)\b/i.test(lower)) {
+    questionType = 'HOW_IT_WORKS';
+  } else if (/\b(?:what\s+is\s+(?:this|the)\s+(?:document|doc|pdf|ppt|presentation|project)\s+(?:trying\s+to\s+explain|about)|what\s+(?:this|the)\s+project\s+(?:actually\s+)?does|main\s+idea\s+behind|what\s+should\s+i\s+(?:understand|know)|important\s+things\s+i\s+should\s+know)\b/i.test(lower)) {
+    questionType = 'OVERVIEW_EXPLANATION';
+  } else if (/\b(?:what\s+makes\s+this\s+(?:approach|system|method)\s+useful|major\s+outcomes?|key\s+outcomes?|benefits?|advantages?|what\s+value\s+does)\b/i.test(lower)) {
+    questionType = 'OUTCOMES_BENEFITS';
+  } else if (/\b(?:recommend|recommendation|recommendations|what\s+should\s+we\s+improve|suggest\s+improvements?)\b/i.test(lower)) {
+    questionType = 'RECOMMENDATION';
+  } else if (/\b(?:give\s+(?:me\s+)?an?\s+example|for\s+example|example\s+of)\b/i.test(lower)) {
+    questionType = 'EXAMPLE_REQUEST';
+  } else if (/\b(?:what\s+do\s+you\s+mean\s+by\s+that|can\s+you\s+clarify|what\s+does\s+that\s+mean)\b/i.test(lower)) {
+    questionType = 'CLARIFICATION_MEANING';
+  } else if (/\b(?:how\s+is\s+(?:this|that)\s+different|what\s+is\s+the\s+difference)\b/i.test(lower)) {
+    questionType = 'DIFFERENCE_COMPARISON';
   } else if (/\b(?:what\s+does|what\s+is|define|meaning\s+of|stands?\s+for)\b/i.test(lower)) {
     questionType = 'DEFINITION';
   } else if (/\b(?:objective|goal|aim|purpose|problem\s+statement)\b/i.test(lower)) {
     questionType = 'OBJECTIVE';
-  } else if (/\b(?:architecture|system\s+design|tech\s+stack|components?|pipeline)\b/i.test(lower)) {
+  } else if (/\b(?:architecture|system\s+design|tech\s+stack|components?|pipeline|technical\s+(?:part|implementation))\b/i.test(lower)) {
     questionType = 'ARCHITECTURE';
-  } else if (/\b(?:method|methodology|approach|algorithm|how\s+does\s+it\s+work)\b/i.test(lower)) {
+  } else if (/\b(?:method|methodology|approach|algorithm|implementation)\b/i.test(lower)) {
     questionType = 'METHODOLOGY';
   } else if (/\b(?:budget|cost|price|pricing|expense|revenue|financial)\b/i.test(lower)) {
     questionType = 'COST_BUDGET';
@@ -98,6 +148,15 @@ export function analyzeRagQuery(query = '') {
   } else if (/\b(?:finding|findings|result|results|metric|metrics)\b/i.test(lower)) {
     questionType = 'RESULTS_FINDINGS';
   }
+
+  let desiredFormat = 'DEFAULT';
+  if (/\b(?:paragraph|one\s+paragraph|prose|continuous)\b/i.test(lower)) desiredFormat = 'PARAGRAPH';
+  else if (/\b(?:bullet\s*points?|bullets)\b/i.test(lower)) desiredFormat = 'BULLETS';
+  else if (/\b(?:numbered|step[\s-]+by[\s-]+step)\b/i.test(lower)) desiredFormat = 'NUMBERED';
+
+  let explanationDepth = 'STANDARD';
+  if (/\b(?:short|shorter|brief|concise|tldr)\b/i.test(lower)) explanationDepth = 'BRIEF';
+  else if (/\b(?:complete|detailed|deep|thorough|elaborate|more\s+details|explain\s+more|comprehensive)\b/i.test(lower)) explanationDepth = 'DETAILED';
 
   const rawTokens = lower
     .replace(/[^a-z0-9\s-]/g, ' ')
@@ -128,10 +187,25 @@ export function analyzeRagQuery(query = '') {
   const numbers = raw.match(/\b\d+(?:[.,]\d+)?\b/g) || [];
   const dates = raw.match(/\b\d{4}-\d{2}-\d{2}\b|\b(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s+\d{1,2}(?:st|nd|rd|th)?(?:,?\s+\d{4})?|\b20\d{2}\b|\bQ[1-4]\s+\d{4}\b/gi) || [];
 
+  const conceptTerms = (QUESTION_CONCEPT_EXPANSIONS[questionType] || [])
+    .filter((t) => !baseTerms.includes(t));
+
+  const isAmbiguous =
+    raw.length > 0 &&
+    baseTerms.length === 0 &&
+    numbers.length === 0 &&
+    dates.length === 0 &&
+    !CONCEPTUAL_QUESTION_TYPES.has(questionType) &&
+    !['LOCATION_REFERENCE', 'CLARIFICATION_MEANING', 'DIFFERENCE_COMPARISON'].includes(questionType);
+
   return {
     questionType,
+    desiredFormat,
+    explanationDepth,
+    isAmbiguous,
     baseTerms,
     expandedTerms: [...expandedTerms].filter((t) => !baseTerms.includes(t)),
+    conceptTerms,
     phrases,
     entities: [...new Set(entities)],
     numbers: [...new Set(numbers)],
@@ -253,6 +327,11 @@ export function buildStructuredPassages(
 }
 
 const QUESTION_TYPE_HEADING_HINTS = {
+  PURPOSE_REASON: /\b(?:purpose|objective|goal|problem|why|motivation|overview|introduction)\b/i,
+  HOW_IT_WORKS: /\b(?:workflow|architecture|how|process|pipeline|orchestrator|mechanism|system)\b/i,
+  OVERVIEW_EXPLANATION: /\b(?:overview|introduction|summary|about|objective|solution|architecture)\b/i,
+  OUTCOMES_BENEFITS: /\b(?:outcome|result|benefit|advantage|impact|value|finding|metric)\b/i,
+  RECOMMENDATION: /\b(?:recommendation|improvement|limitation|weakness|risk|future)\b/i,
   OBJECTIVE: /\b(?:objective|goal|aim|purpose|problem|overview)\b/i,
   ARCHITECTURE: /\b(?:architecture|design|stack|system|component|backend|frontend|database)\b/i,
   METHODOLOGY: /\b(?:method|methodology|approach|workflow|algorithm|implementation)\b/i,
@@ -266,14 +345,31 @@ const QUESTION_TYPE_HEADING_HINTS = {
  * Stages 4 & 5: Hybrid Retrieval & Evidence Selection
  */
 export function retrieveEvidence(query = '', passages = [], { limit = 6, definitionBoost = false } = {}) {
+  const queryAnalysis = analyzeRagQuery(query);
   if (!Array.isArray(passages) || passages.length === 0) {
-    return { passages: [], hasSufficientEvidence: false, confidence: 'LOW', topScore: 0, queryAnalysis: analyzeRagQuery(query) };
+    return {
+      passages: [],
+      hasSufficientEvidence: false,
+      evidenceStatus: 'INSUFFICIENT',
+      confidence: 'LOW',
+      topScore: 0,
+      coverageRatio: 0,
+      queryAnalysis,
+    };
   }
 
-  const queryAnalysis = analyzeRagQuery(query);
-  const { questionType, baseTerms, expandedTerms, phrases, entities, numbers, dates } = queryAnalysis;
-  if (baseTerms.length === 0 && numbers.length === 0 && dates.length === 0) {
-    return { passages: [], hasSufficientEvidence: false, confidence: 'LOW', topScore: 0, queryAnalysis };
+  const { questionType, baseTerms, expandedTerms, conceptTerms = [], phrases, entities, numbers, dates } = queryAnalysis;
+  const isConceptual = CONCEPTUAL_QUESTION_TYPES.has(questionType);
+  if (baseTerms.length === 0 && conceptTerms.length === 0 && numbers.length === 0 && dates.length === 0) {
+    return {
+      passages: [],
+      hasSufficientEvidence: false,
+      evidenceStatus: queryAnalysis.isAmbiguous ? 'AMBIGUOUS' : 'INSUFFICIENT',
+      confidence: 'LOW',
+      topScore: 0,
+      coverageRatio: 0,
+      queryAnalysis,
+    };
   }
 
   const N = passages.length;
@@ -302,6 +398,7 @@ export function retrieveEvidence(query = '', passages = [], { limit = 6, definit
 
     let baseHits = 0;
     let synonymHits = 0;
+    let conceptHits = 0;
     let exactSignalHits = 0;
     let score = 0;
 
@@ -320,9 +417,21 @@ export function retrieveEvidence(query = '', passages = [], { limit = 6, definit
     }
 
     for (const syn of expandedTerms) {
-      if (lowerText.includes(syn)) {
+      const synMatch = syn.length >= 4
+        ? lowerText.includes(syn)
+        : new RegExp(`\\b${syn.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test(lowerText);
+      if (synMatch) {
         synonymHits += 1;
-        score += 0.45;
+        score += 0.55;
+      }
+    }
+
+    if (isConceptual) {
+      for (const ct of conceptTerms) {
+        if (new RegExp(`\\b${ct.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test(lowerText)) {
+          conceptHits += 1;
+          score += 0.72;
+        }
       }
     }
 
@@ -357,43 +466,79 @@ export function retrieveEvidence(query = '', passages = [], { limit = 6, definit
       score += 0.85;
     }
 
-    if (baseHits > 0 || exactSignalHits > 0 || synonymHits >= 2) {
+    if (baseHits > 0 || exactSignalHits > 0 || synonymHits >= 2 || (isConceptual && conceptHits >= 2) || (isConceptual && (baseHits + synonymHits + conceptHits) >= 2)) {
       scored.push({
         ...p,
         hits: baseHits,
         synonymHits,
+        conceptHits,
         exactSignalHits,
         score: Number(score.toFixed(4)),
       });
     }
   }
 
-  scored.sort((a, b) => (b.hits - a.hits) || (b.exactSignalHits - a.exactSignalHits) || (b.score - a.score));
+  scored.sort((a, b) => (b.hits - a.hits) || (b.exactSignalHits - a.exactSignalHits) || ((b.conceptHits || 0) - (a.conceptHits || 0)) || (b.score - a.score));
 
+  // Deduplicate while encouraging multi-page/multi-section coverage (at most 2 per page in first pass)
   const deduped = [];
   const seen = new Set();
+  const pageCounts = new Map();
+  const deferred = [];
+
   for (const item of scored) {
     const key = item.text.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 65);
     if (seen.has(key)) continue;
     seen.add(key);
-    deduped.push(item);
+    const pg = item.pageNumber || 1;
+    const count = pageCounts.get(pg) || 0;
+    if (count < 2) {
+      pageCounts.set(pg, count + 1);
+      deduped.push(item);
+      if (deduped.length >= limit) break;
+    } else {
+      deferred.push(item);
+    }
+  }
+  for (const item of deferred) {
     if (deduped.length >= limit) break;
+    deduped.push(item);
   }
 
   const top = deduped[0];
   const minRequiredHits = baseTerms.length >= 3 ? Math.min(2, baseTerms.length) : 1;
+  const matchedTerms = new Set();
+  for (const item of deduped) {
+    const lt = item.text.toLowerCase();
+    for (const t of baseTerms) {
+      if (lt.includes(t)) matchedTerms.add(t);
+    }
+  }
+  const coverageRatio = baseTerms.length > 0 ? Number((matchedTerms.size / baseTerms.length).toFixed(2)) : (deduped.length > 0 ? 1 : 0);
+
   const hasSufficientEvidence = Boolean(
-    top && ((top.hits >= minRequiredHits) || top.exactSignalHits > 0 || top.synonymHits >= 2)
+    top &&
+      ((top.hits >= minRequiredHits) ||
+        top.exactSignalHits > 0 ||
+        top.synonymHits >= 2 ||
+        (isConceptual && ((top.conceptHits || 0) >= 2 || (top.hits + top.synonymHits + (top.conceptHits || 0)) >= 2)))
   );
+
+  const evidenceStatus = !hasSufficientEvidence
+    ? (queryAnalysis.isAmbiguous ? 'AMBIGUOUS' : 'INSUFFICIENT')
+    : (!isConceptual && baseTerms.length >= 3 && coverageRatio < 0.4 && top.hits < baseTerms.length ? 'PARTIAL' : 'STRONG');
+
   const confidence = !hasSufficientEvidence
     ? 'LOW'
-    : (top.hits >= minRequiredHits && top.score >= 2.0 ? 'HIGH' : 'MEDIUM');
+    : (evidenceStatus === 'STRONG' && top.score >= 2.0 ? 'HIGH' : 'MEDIUM');
 
   return {
     passages: deduped,
     hasSufficientEvidence,
+    evidenceStatus,
     confidence,
     topScore: top?.score || 0,
+    coverageRatio,
     queryAnalysis,
   };
 }
