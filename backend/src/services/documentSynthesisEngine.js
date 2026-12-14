@@ -78,7 +78,8 @@ function extractAndDedupeAtomicFacts(passages = [], maxFacts = 12) {
     const sentences = String(p.text || '')
       .split(/(?<=[.!?])\s+|\r?\n+/)
       .map(cleanFactText)
-      .filter((s) => s.length >= 12);
+      // Drop standalone short title-only fragments (< 4 words without metrics)
+      .filter((s) => s.split(/\s+/).length >= 4 || (s.length >= 12 && /[0-9%]/.test(s)));
 
     if (sentences.length === 0 && p.text) {
       const cleaned = cleanFactText(p.text);
@@ -166,10 +167,7 @@ function synthesizePurposeAnswer(facts = [], docName = 'the document') {
   const rest = [...purposeFacts.slice(1), ...supporting].slice(0, 4);
 
   const leadText = lead.text.replace(/^(?:the\s+)?(?:system|application|platform|project)\s+(?:was\s+)?(?:developed|created|designed)\s+to\s+/i, '');
-  const intro =
-    /^(?:the\s+)?(?:system|application|platform|project)\s+/i.test(lead.text)
-      ? `${ensurePeriod(lead.text)}${lead.citations.length ? ` ${lead.citations.join(' ')}` : ''}`
-      : `Based on ${docName}, this system was developed to ${lowerFirstIfClause(ensurePeriod(leadText))}${lead.citations.length ? ` ${lead.citations.join(' ')}` : ''}`;
+  const intro = `Based on ${docName}, the system was developed to ${lowerFirstIfClause(ensurePeriod(leadText))}${lead.citations.length ? ` ${lead.citations.join(' ')}` : ''}`;
 
   if (rest.length === 0) return intro;
   return `${intro}\n\n${buildParagraphsFromFacts(rest, 3)}`;
@@ -177,7 +175,11 @@ function synthesizePurposeAnswer(facts = [], docName = 'the document') {
 
 function synthesizeHowItWorksAnswer(facts = []) {
   const mech = facts.filter((f) => f.role === 'mechanism');
-  const ordered = mech.length > 0 ? [...mech, ...facts.filter((f) => f.role !== 'mechanism')] : facts;
+  const coreFirst = [
+    ...mech.filter((f) => /\b(?:orchestrat|central|core|agent|pipeline|workflow)\b/i.test(f.text)),
+    ...mech.filter((f) => !/\b(?:orchestrat|central|core|agent|pipeline|workflow)\b/i.test(f.text)),
+  ];
+  const ordered = coreFirst.length > 0 ? [...coreFirst, ...facts.filter((f) => f.role !== 'mechanism')] : facts;
   const selected = ordered.slice(0, 6);
   const first = selected[0];
   const remaining = selected.slice(1);

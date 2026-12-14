@@ -243,12 +243,16 @@ export function buildStructuredPassages(
 
   for (const sp of slidesOrPages) {
     if (passages.length >= maxPassages) break;
-    const rawLines = String(sp.text || '')
+      const rawLines = String(sp.text || '')
       .split(/\r?\n/)
       .map((l) => l.replace(/\s+/g, ' ').trim())
       .filter((l) => l.length > 0);
     const heading = rawLines[0] || '';
-    const sentences = splitSentencesPreservingMeaning(sp.text || '');
+    // Ensure title-only first lines end with punctuation so they don't glue onto the next sentence
+    const normalizedPageText = rawLines
+      .map((line, idx) => (idx === 0 && line.length <= 60 && !/[.!?]$/.test(line) ? `${line}.` : line))
+      .join('\n');
+    const sentences = splitSentencesPreservingMeaning(normalizedPageText);
 
     if (sentences.length === 0) continue;
 
@@ -432,6 +436,11 @@ export function retrieveEvidence(query = '', passages = [], { limit = 6, definit
           conceptHits += 1;
           score += 0.72;
         }
+      }
+      // For broad overview queries, give every non-heading substantive passage a baseline relevance so multi-section synthesis works
+      if (questionType === 'OVERVIEW_EXPLANATION' && !p.isHeading && p.text.length >= 30) {
+        conceptHits += 1;
+        score += 0.35;
       }
     }
 
