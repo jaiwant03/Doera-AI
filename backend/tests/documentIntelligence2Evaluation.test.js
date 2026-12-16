@@ -153,4 +153,39 @@ describe('Document Intelligence 2.0 — Compound, Domain & Adversarial Evaluatio
     expect(falsePremise.specificAnswer.foundInDocument).toBe(false);
     expect(falsePremise.specificAnswer.directAnswer).toMatch(/does not contain enough information/i);
   });
+
+  test('7. Compound Question Decomposition & Partial Evidence Disclosure', async () => {
+    const txtBuf = Buffer.from(
+      'Telemetry Specification\nSensors publish telemetry over MQTT at 1Hz frequency.\nTimescaleDB retains compressed metrics for 90 days.\n',
+      'utf8'
+    );
+    const doc = await documentProcessor.processContent({ buffer: txtBuf, filename: 'telemetry.txt', mimeType: 'text/plain', size: txtBuf.length });
+
+    const compoundQ = 'What protocol do sensors use, and what is the nuclear submarine coolant temperature?';
+    const res = await documentAgent.extractDocumentIntelligence(doc, compoundQ);
+    const md = renderDoc(res, compoundQ, doc);
+
+    expect(res.specificAnswer.foundInDocument).toBe(true);
+    expect(res.specificAnswer.evidenceStatus).toBe('PARTIAL');
+    expect(md).toMatch(/MQTT/i);
+    expect(md).toMatch(/does not provide enough information regarding/i);
+  });
+
+  test('8. Contradiction Detection & Multi-Turn "there" Anchor Resolution', async () => {
+    const conflictBuf = Buffer.from(
+      'Gateway Configuration\nAPI Gateway timeout is 30 seconds under default load.\nAPI Gateway timeout is 90 seconds in legacy batch mode.\nBackend: Node.js and Express.js handle request orchestration.\n',
+      'utf8'
+    );
+    const doc = await documentProcessor.processContent({ buffer: conflictBuf, filename: 'gateway_cfg.txt', mimeType: 'text/plain', size: conflictBuf.length });
+
+    const conflictRes = await documentAgent.extractDocumentIntelligence(doc, 'What is the API Gateway timeout?');
+    expect(conflictRes.specificAnswer.foundInDocument).toBe(true);
+    expect(conflictRes.specificAnswer.directAnswer).toMatch(/Uncertainty Note: Conflicting values noted/i);
+
+    const beRes = await documentAgent.extractDocumentIntelligence(doc, 'What is the role of the backend?');
+    const thereRes = await documentAgent.extractDocumentIntelligence(doc, 'Which technologies are used there?', '', {
+      previousDocument: beRes,
+    });
+    expect(JSON.stringify(thereRes)).toMatch(/Node\.js|Express\.js/i);
+  });
 });
