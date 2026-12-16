@@ -23,6 +23,9 @@ const STOP_WORDS = new Set([
   'only', 'using', 'used', 'details', 'information', 'mean', 'meaning', 'term', 'point',
   'more', 'most', 'some', 'such', 'than', 'then', 'very',
   'trying', 'actually', 'really', 'basically', 'behind', 'things', 'know', 'understand', 'should', 'make', 'makes',
+  'now', 'project', 'application', 'system', 'solution', 'problem', 'problems', 'approach', 'issue', 'issues',
+  'address', 'addresses', 'different', 'complete', 'entire', 'full', 'well', 'still', 'here', 'above', 'below',
+  'previous', 'next', 'its', 'our', 'your',
 ]);
 
 // Deterministic internal synonym & concept expansion dictionary
@@ -48,6 +51,9 @@ const SYNONYM_GROUPS = [
 ];
 
 const QUESTION_CONCEPT_EXPANSIONS = {
+  PROBLEM_STATEMENT: ['problem', 'challenge', 'manual', 'fragmented', 'repetitive', 'lack', 'disconnected', 'limitation', 'pain', 'gap', 'fails', 'short', 'coordination'],
+  PROPOSED_SOLUTION: ['solution', 'proposed', 'orchestrator', 'agent', 'agents', 'automate', 'autonomous', 'coordinate', 'workflow', 'connected', 'verify', 'verification', 'platform', 'addresses', 'solves'],
+  DIFFERENCE_COMPARISON: ['different', 'unlike', 'beyond', 'instead', 'rather', 'traditional', 'autonomous', 'action', 'execution', 'unique', 'advantage', 'difference'],
   PURPOSE_REASON: ['purpose', 'developed', 'created', 'designed', 'reduce', 'improve', 'solve', 'automate', 'address', 'objective', 'goal', 'problem', 'manual', 'efficiency'],
   HOW_IT_WORKS: ['orchestrator', 'agent', 'agents', 'workflow', 'process', 'step', 'steps', 'pipeline', 'coordinate', 'coordinates', 'execute', 'module', 'component', 'mechanism'],
   OVERVIEW_EXPLANATION: ['overview', 'introduction', 'purpose', 'goal', 'problem', 'solution', 'architecture', 'outcome', 'system', 'platform', 'application'],
@@ -63,6 +69,9 @@ const QUESTION_CONCEPT_EXPANSIONS = {
 };
 
 const CONCEPTUAL_QUESTION_TYPES = new Set([
+  'PROBLEM_STATEMENT',
+  'PROPOSED_SOLUTION',
+  'DIFFERENCE_COMPARISON',
   'PURPOSE_REASON',
   'HOW_IT_WORKS',
   'OVERVIEW_EXPLANATION',
@@ -115,7 +124,13 @@ export function analyzeRagQuery(query = '') {
   let questionType = 'FACTUAL';
   if (/\b(?:where\s+(?:is|are|was|were)\s+(?:this|that|it|they)\s+mentioned|which\s+(?:page|slide|section|sheet))\b/i.test(lower)) {
     questionType = 'LOCATION_REFERENCE';
-  } else if (/\b(?:why\s+(?:was|were|is|did)\b|purpose\s+of\s+(?:developing|creating|building|this)|main\s+reason|what\s+problem\s+does\s+it\s+solve|why\s+was\s+this\s+system)\b/i.test(lower)) {
+  } else if (/\b(?:problem\s+statement|what\s+problem|pain\s+points?|issue\s+being\s+solved|existing\s+limitations?)\b/i.test(lower)) {
+    questionType = 'PROBLEM_STATEMENT';
+  } else if (/\b(?:proposed\s+solution|proposed\s+system|(?:explain|describe|what\s+is)\s+(?:the\s+|its\s+)?solution|solution\s+of\s+this|how\s+does\s+(?:this\s+solution|it|the\s+system)\s+(?:address|solve)|what\s+approach\s+does\s+it\s+take)\b/i.test(lower)) {
+    questionType = 'PROPOSED_SOLUTION';
+  } else if (/\b(?:what\s+makes\s+this\s+(?:approach|system|solution)\s+different|how\s+is\s+(?:this|that)\s+different|what\s+is\s+the\s+difference)\b/i.test(lower)) {
+    questionType = 'DIFFERENCE_COMPARISON';
+  } else if (/\b(?:why\s+(?:was|were|is|did)\b|purpose\s+of\s+(?:developing|creating|building|this)|main\s+reason|why\s+was\s+this\s+system)\b/i.test(lower)) {
     questionType = 'PURPOSE_REASON';
   } else if (/\b(?:how\s+does\s+(?:this|it|the\s+(?:system|app|application|platform|project))\s+(?:actually\s+)?work|how\s+it\s+works|working\s+methodology)\b/i.test(lower)) {
     questionType = 'HOW_IT_WORKS';
@@ -129,8 +144,6 @@ export function analyzeRagQuery(query = '') {
     questionType = 'EXAMPLE_REQUEST';
   } else if (/\b(?:what\s+do\s+you\s+mean\s+by\s+that|can\s+you\s+clarify|what\s+does\s+that\s+mean)\b/i.test(lower)) {
     questionType = 'CLARIFICATION_MEANING';
-  } else if (/\b(?:how\s+is\s+(?:this|that)\s+different|what\s+is\s+the\s+difference)\b/i.test(lower)) {
-    questionType = 'DIFFERENCE_COMPARISON';
   } else if (/\b(?:what\s+does|what\s+is|define|meaning\s+of|stands?\s+for)\b/i.test(lower)) {
     questionType = 'DEFINITION';
   } else if (/\b(?:objective|goal|aim|purpose|problem\s+statement)\b/i.test(lower)) {
@@ -331,6 +344,9 @@ export function buildStructuredPassages(
 }
 
 const QUESTION_TYPE_HEADING_HINTS = {
+  PROBLEM_STATEMENT: /\b(?:problem|challenge|pain|limitation|gap|manual|existing)\b/i,
+  PROPOSED_SOLUTION: /\b(?:solution|proposed|orchestrator|agent|workflow|architecture|connected|verify)\b/i,
+  DIFFERENCE_COMPARISON: /\b(?:difference|different|beyond|autonomous|advantage|unique|traditional)\b/i,
   PURPOSE_REASON: /\b(?:purpose|objective|goal|problem|why|motivation|overview|introduction)\b/i,
   HOW_IT_WORKS: /\b(?:workflow|architecture|how|process|pipeline|orchestrator|mechanism|system)\b/i,
   OVERVIEW_EXPLANATION: /\b(?:overview|introduction|summary|about|objective|solution|architecture)\b/i,

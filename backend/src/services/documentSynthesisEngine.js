@@ -215,6 +215,37 @@ function synthesizeOverviewAnswer(facts = [], docName = 'the uploaded document')
   return paragraphs.join('\n\n');
 }
 
+function synthesizeProposedSolutionAnswer(facts = [], docName = 'the uploaded document') {
+  const solutionCore = facts.filter((f) => f.role === 'mechanism' || f.role === 'purpose');
+  const outcomes = facts.filter((f) => f.role === 'outcome');
+  const general = facts.filter((f) => f.role === 'general');
+  const ordered = [...solutionCore, ...general, ...outcomes].slice(0, 6);
+
+  if (ordered.length === 0) return '';
+  const lead = ordered[0];
+  const rest = ordered.slice(1);
+  const intro = `To address the problem, ${docName ? 'the proposed system' : 'the solution'} ${lowerFirstIfClause(ensurePeriod(lead.text))}${lead.citations.length ? ` ${lead.citations.join(' ')}` : ''}`;
+
+  if (rest.length === 0) return intro;
+  return `${intro}\n\n${buildParagraphsFromFacts(rest, 3)}`;
+}
+
+function synthesizeProblemStatementAnswer(facts = []) {
+  const problemFacts = facts.filter((f) => f.role === 'problemOrLimitation');
+  const ordered = problemFacts.length > 0
+    ? [...problemFacts, ...facts.filter((f) => f.role !== 'problemOrLimitation')].slice(0, 5)
+    : facts.slice(0, 5);
+  return buildParagraphsFromFacts(ordered, 3);
+}
+
+function synthesizeDifferenceAnswer(facts = []) {
+  const ordered = [
+    ...facts.filter((f) => /\b(?:beyond|instead|unlike|autonomous|orchestrat|verified|action|execution)\b/i.test(f.text)),
+    ...facts.filter((f) => !/\b(?:beyond|instead|unlike|autonomous|orchestrat|verified|action|execution)\b/i.test(f.text)),
+  ].slice(0, 5);
+  return buildParagraphsFromFacts(ordered, 3);
+}
+
 function synthesizeRecommendationAnswer(facts = []) {
   const docRecs = facts.filter((f) => f.role === 'problemOrLimitation' || /\b(?:recommend|improve|future|upgrade|next)\b/i.test(f.text));
   const contextFacts = facts.filter((f) => !docRecs.includes(f)).slice(0, 3);
@@ -312,6 +343,12 @@ export function synthesizeEvidenceBasedAnswer({
   } else if (questionType === 'LOCATION_REFERENCE') {
     const locLead = allCitations.length > 0 ? `Found in ${allCitations.join(', ')}: ` : '';
     synthesizedAnswer = `${locLead}${buildParagraphsFromFacts(facts.slice(0, 3), 3)}`;
+  } else if (questionType === 'PROPOSED_SOLUTION') {
+    synthesizedAnswer = synthesizeProposedSolutionAnswer(facts, filename);
+  } else if (questionType === 'PROBLEM_STATEMENT') {
+    synthesizedAnswer = synthesizeProblemStatementAnswer(facts);
+  } else if (questionType === 'DIFFERENCE_COMPARISON') {
+    synthesizedAnswer = synthesizeDifferenceAnswer(facts);
   } else if (questionType === 'PURPOSE_REASON' || questionType === 'OBJECTIVE') {
     synthesizedAnswer = synthesizePurposeAnswer(facts, filename);
   } else if (questionType === 'HOW_IT_WORKS' || questionType === 'METHODOLOGY' || questionType === 'ARCHITECTURE') {
@@ -331,11 +368,12 @@ export function synthesizeEvidenceBasedAnswer({
     synthesizedAnswer = buildParagraphsFromFacts(facts.slice(0, depth === 'DETAILED' ? 6 : 3), 3);
   }
 
-  // Step 8: Partial evidence disclosure when only part of a multi-term query was covered
+  // Step 8: Partial evidence disclosure only when concrete domain terms (not deictic/generic words) are missing
   const missingInfo = [];
+  const NON_DOMAIN_QUERY_WORDS = new Set(['now', 'project', 'solution', 'problem', 'approach', 'system', 'application', 'explain', 'details', 'this', 'that']);
   if (retrieval.evidenceStatus === 'PARTIAL' && Array.isArray(queryAnalysis.baseTerms) && queryAnalysis.baseTerms.length >= 3) {
     const coveredText = passages.map((p) => p.text.toLowerCase()).join(' ');
-    const uncovered = queryAnalysis.baseTerms.filter((t) => !coveredText.includes(t));
+    const uncovered = queryAnalysis.baseTerms.filter((t) => !NON_DOMAIN_QUERY_WORDS.has(t) && t.length >= 4 && !coveredText.includes(t));
     if (uncovered.length > 0 && uncovered.length < queryAnalysis.baseTerms.length) {
       missingInfo.push(`The document does not explicitly specify details about: ${uncovered.join(', ')}.`);
       synthesizedAnswer += `\n\n*Note: The document addresses the points above, but does not explicitly specify details regarding ${uncovered.join(', ')}.*`;
