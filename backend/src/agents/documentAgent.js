@@ -1201,6 +1201,11 @@ Output structured JSON:
       return collected;
     };
 
+    const isHeadingOnlyLabel = (rawLine = '') =>
+      /^(?:frontend|front-end|client(?:-side)?|ui|backend|back-end|server(?:-side)?|database|persistence|storage|tech(?:nology)?\s*stack|stack|architecture|external\s*integrations?|cloud(?:\s*(?:&|and)\s*third-party\s*services?)?|auth(?:entication)?|deployment|hosting)(?:\s+(?:stack|tier|layer|architecture|& persistence))?\s*:?\s*$/i.test(
+        String(rawLine || '').trim()
+      );
+
     const findWithCitation = (keywords, maxMatches = 1) => {
       const results = [];
       const seenLines = new Set();
@@ -1211,10 +1216,26 @@ Output structured JSON:
             .split('\n')
             .map(cleanExtractedLine)
             .filter(Boolean);
-          for (const line of spLines) {
+          for (let li = 0; li < spLines.length; li += 1) {
+            const line = spLines[li];
             if (kwRe.test(line) && !seenLines.has(line)) {
-              seenLines.add(line);
-              results.push({ match: line, citation: citLabel(sp.pageNumber) });
+              if (isHeadingOnlyLabel(line)) {
+                // Collect following content lines under this heading rather than returning the bare heading
+                const childVals = [];
+                for (let lj = li + 1; lj < Math.min(spLines.length, li + 6); lj += 1) {
+                  if (isHeadingOnlyLabel(spLines[lj])) break;
+                  const cleanChild = spLines[lj].replace(/^[-•*\u2022]\s*/, '').trim();
+                  if (cleanChild.length >= 2) childVals.push(cleanChild);
+                }
+                if (childVals.length > 0) {
+                  const combined = childVals.join(', ');
+                  seenLines.add(combined);
+                  results.push({ match: combined, citation: citLabel(sp.pageNumber) });
+                }
+              } else {
+                seenLines.add(line);
+                results.push({ match: line, citation: citLabel(sp.pageNumber) });
+              }
               if (results.length >= maxMatches) {
                 return maxMatches === 1 ? results[0] : results;
               }
@@ -1234,7 +1255,32 @@ Output structured JSON:
         '\n'
       );
       const lines = expandedText.split(/\r?\n/).map(cleanExtractedLine).filter(Boolean);
+      const tierHeadingRe =
+        /^(Frontend|Client|Backend|Server|Database|Storage|Auth|Authentication|File Storage|Email|AI|LLM|APIs?\s*(?:&|and)?\s*Integrations?|Communication|Deployment|Hosting|Cloud(?:\s*(?:&|and)\s*Third-Party\s*Services?)?)(?:\s+(?:Stack|Tier|Layer|Architecture|&\s*Persistence))?\s*[:\-]?\s*$/i;
+      const stopCaptureRe =
+        /^(?:problem\s+statement|proposed\s+solution|application\s+workflow|workflow|key\s+features|strengths|weaknesses|limitations|conclusion|future\s+scope|timeline|\[?(?:Slide|Page)\s+\d+)\]?$/i;
+
+      const toNormKey = (rawKey) =>
+        rawKey.includes('front') || rawKey === 'client'
+          ? 'frontend'
+          : rawKey.includes('back') || rawKey === 'server'
+          ? 'backend'
+          : rawKey.includes('database') || rawKey === 'storage'
+          ? 'database'
+          : rawKey;
+
+      let activeTier = null;
       for (const l of lines) {
+        if (stopCaptureRe.test(l)) {
+          activeTier = null;
+          continue;
+        }
+        const headingOnlyMatch = l.match(tierHeadingRe);
+        if (headingOnlyMatch) {
+          activeTier = toNormKey(headingOnlyMatch[1].toLowerCase());
+          continue;
+        }
+
         const m =
           l.match(
             /^(Frontend|Client|Backend|Server|Database|Storage|Auth|Authentication|File Storage|Email|AI|LLM|APIs?\s*(?:&|and)?\s*Integrations?|Communication|Deployment|Hosting)\s*[:\-]\s*(.+)$/i
@@ -1243,20 +1289,25 @@ Output structured JSON:
             /^(Frontend|Backend|Database|File Storage|Authentication|Auth|Deployment|Hosting|Email)\s+([A-Z0-9][^\n]{4,})$/i
           );
         if (m) {
-          const rawKey = m[1].toLowerCase();
+          activeTier = null;
           const val = m[2].trim();
-          if (/^schema\s*:/i.test(val) || /^included in/i.test(val)) continue;
-          const normKey = rawKey.includes('front') || rawKey === 'client'
-            ? 'frontend'
-            : rawKey.includes('back') || rawKey === 'server'
-            ? 'backend'
-            : rawKey.includes('database') || rawKey === 'storage'
-            ? 'database'
-            : rawKey;
+          if (/^schema\s*:/i.test(val) || /^included in/i.test(val) || isHeadingOnlyLabel(val)) continue;
+          const normKey = toNormKey(m[1].toLowerCase());
           if (!techMap[normKey]) {
             techMap[normKey] = val;
           } else if (!techMap[normKey].includes(val)) {
-            techMap[normKey] = `${techMap[normKey]} | ${val}`;
+            techMap[normKey] = `${techMap[normKey]}, ${val}`;
+          }
+          continue;
+        }
+
+        if (activeTier) {
+          const val = l.replace(/^[-•*\u2022]\s*/, '').trim();
+          if (!val || isHeadingOnlyLabel(val) || /^schema\s*:/i.test(val)) continue;
+          if (!techMap[activeTier]) {
+            techMap[activeTier] = val;
+          } else if (!techMap[activeTier].includes(val)) {
+            techMap[activeTier] = `${techMap[activeTier]}, ${val}`;
           }
         }
       }
@@ -1745,15 +1796,26 @@ Output structured JSON:
 
     if (requestIntent === 'TECH_STACK') {
       const extKeys = Object.keys(techMap).filter((k) => !['frontend', 'backend', 'database'].includes(k));
+      const cleanTierVal = (val, fallbackKeywords) => {
+        if (val && !isHeadingOnlyLabel(val)) return val;
+        const found = findWithCitation(fallbackKeywords)?.match;
+        if (found && !isHeadingOnlyLabel(found)) return found;
+        return null;
+      };
+      const feVal = cleanTierVal(techMap.frontend, ['react', 'next\\.js', 'vue', 'angular', 'html', 'css', 'tailwind', 'vite', 'frontend']);
+      const beVal = cleanTierVal(techMap.backend, ['node\\.js', 'express', 'python', 'fastapi', 'django', 'flask', 'spring', 'backend']);
+      const dbVal = cleanTierVal(techMap.database, ['mongodb', 'postgresql', 'mysql', 'redis', 'sqlite', 'supabase', 'dynamodb', 'database']);
+      const extVal = extKeys.length > 0 ? extKeys.map((k) => `${k}: ${techMap[k]}`).join(', ') : null;
+
       return {
         requestIntent,
         techStackDetails: {
-          frontend: techMap.frontend || findWithCitation(['frontend', 'react', 'next', 'vue', 'angular', 'tailwind'])?.match || 'Not specified',
-          backend: techMap.backend || findWithCitation(['backend', 'node', 'express', 'python', 'fastapi', 'django'])?.match || 'Not specified',
-          database: techMap.database || findWithCitation(['database', 'mongodb', 'postgresql', 'mysql', 'redis', 'sqlite', 'supabase'])?.match || 'Not specified',
-          external: extKeys.length > 0 ? extKeys.map((k) => `${k}: ${techMap[k]}`).join(', ') : 'Not specified',
+          frontend: feVal || 'Not specified',
+          backend: beVal || 'Not specified',
+          database: dbVal || 'Not specified',
+          external: extVal || 'Not specified',
         },
-        technologies: groundedTechs.length > 0 ? groundedTechs : Object.values(techMap),
+        technologies: groundedTechs.length > 0 ? groundedTechs : Object.values(techMap).filter((v) => !isHeadingOnlyLabel(v)),
       };
     }
 

@@ -271,6 +271,18 @@ function synthesizeRecommendationAnswer(facts = []) {
   return parts.join('\n\n');
 }
 
+export function isHeadingOnlyAnswer(text = '') {
+  const clean = String(text || '')
+    .replace(/\*+/g, '')
+    .replace(/#+/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (!clean) return true;
+  return /^(?:frontend|front-end|backend|back-end|database|storage|technology stack|tech stack|architecture|overview|summary)(?:\s+(?:stack|tier|layer))?[.!?]?$/i.test(
+    clean
+  );
+}
+
 /**
  * Main Entry Point: Synthesize an evidence-based answer from retrieval results.
  */
