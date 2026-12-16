@@ -718,4 +718,73 @@ describe('Self-Contained 5-Stage Code-Based RAG Evaluation', () => {
     expect(q10.specificAnswer.foundInDocument).toBe(true);
     expect(r10).not.toMatch(/\[(?:Page|Slide|Sheet|CSV\s*Table)[^\]]*\]/i);
   });
+
+  test('9. Phase 9 Project Proposal 10-Query Contextual Sequence (Architecture -> Problem -> Solution -> Follow-ups)', async () => {
+    const { buildUniversalResponse } = await import('../src/services/universalResponseBuilder.js');
+    const proposalBuf = buildMinimalPptxBuffer([
+      ['DOERA AI — Autonomous Task Execution', 'An autonomous AI assistant designed to move beyond passive chat by executing real-world workflows.'],
+      ['The Problem Statement', 'Existing AI assistants answer questions but force users to manually coordinate across fragmented apps, local providers, and repetitive follow-ups.'],
+      ['Our Solution', 'DOERA uses a central orchestrator that coordinates six specialist agents, discovers local services, integrates with connected apps, and verifies outcomes.'],
+      ['System Architecture', 'Frontend: React + Vite UI. Backend: Node.js + Express orchestrator and specialist agents. Database: MongoDB for persistence and conversation context.'],
+      ['Main Objective', 'The primary objective is to turn natural-language instructions into verified real-world task execution while reducing manual coordination.'],
+    ]);
+    const processed = await processBuf(
+      proposalBuf,
+      'DOERA_AI_Proposal_Test.pptx',
+      'application/vnd.openxmlformats-officedocument.presentationml.presentation'
+    );
+
+    const render = (res, req) =>
+      buildUniversalResponse({
+        userRequest: req,
+        category: 'DOCUMENT_ANALYSIS',
+        discoveredData: { documents: [{ filename: processed.filename, fileType: processed.fileType, ...res }] },
+      });
+
+    const queries = [
+      'Explain the system architecture.',
+      'What is the problem statement of this project?',
+      'Now explain the solution of this project.',
+      'How does this solution address the problems?',
+      'How does the application actually work?',
+      'What makes this approach different?',
+      'Explain the complete solution in simple English.',
+      'Give me the proposed solution in one paragraph.',
+      'Make it shorter.',
+      'Give me the main objective.',
+    ];
+
+    const outputs = {};
+    let prev = null;
+    for (const q of queries) {
+      const fuCheck = conversationContextEngine.analyzeFollowUpIntent({
+        text: q,
+        lower: q.toLowerCase(),
+        lastDocumentAnalysis: prev ? { filename: processed.filename, ...prev } : undefined,
+        activeCategory: 'DOCUMENT_ANALYSIS',
+        rawMessages: prev ? [{ sender: 'user', text: 'prev' }] : [],
+      });
+      expect(fuCheck.isFollowUp).toBe(true);
+
+      const res = await documentAgent.extractDocumentIntelligence(processed, q, '', { previousDocument: prev });
+      const rendered = render(res, q);
+
+      // Must never emit malformed partial fallback mentioning "now, project" or visible citations
+      expect(rendered).not.toMatch(/regarding\s+now,\s*project/i);
+      expect(rendered).not.toMatch(/\[(?:Page|Slide|Sheet|CSV\s*Table)[^\]]*\]/i);
+      expect(rendered.length).toBeGreaterThan(35);
+
+      outputs[q] = { intent: res.requestIntent, response: rendered };
+      prev = res;
+    }
+
+    expect(outputs['What is the problem statement of this project?'].intent).toBe('PROBLEM_STATEMENT');
+    expect(outputs['Now explain the solution of this project.'].intent).toBe('PROPOSED_SOLUTION');
+    expect(outputs['Now explain the solution of this project.'].response).toContain('## Proposed Solution');
+    expect(outputs['Now explain the solution of this project.'].response).toMatch(/orchestrator|specialist agents/i);
+    expect(outputs['How does this solution address the problems?'].intent).toBe('PROPOSED_SOLUTION');
+    expect(outputs['Give me the main objective.'].response).toContain('Main Objective');
+
+    console.log('\n[PHASE 9 PROPOSAL 10-QUERY OUTPUTS]', JSON.stringify(outputs, null, 2));
+  });
 });
