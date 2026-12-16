@@ -411,6 +411,66 @@ export function organizeTechnologyStack({ rawText = '', techMap = {}, userReques
   };
 }
 
+/**
+ * Detects potential contradictory numeric-unit or polarity statements across retrieved facts
+ * so the answer planner can surface uncertainty instead of silently picking one statement.
+ */
+export function detectContradictions(facts = []) {
+  const notes = [];
+  const unitValRe = /(\d+(?:\.\d+)?)\s*(ms|seconds?|minutes?|hours?|days?|%|gb|mb|usd)/gi;
+  const negRe = /\b(?:not|never|cannot|can't|disabled|without|no\s+longer)\b/i;
+
+  for (let i = 0; i < facts.length; i += 1) {
+    for (let j = i + 1; j < facts.length; j += 1) {
+      const a = facts[i];
+      const b = facts[j];
+      const shared = [...a.tokens].filter((t) => b.tokens.has(t) && t.length >= 4);
+      if (shared.length < 2) continue;
+
+      const aUnits = [...a.text.matchAll(unitValRe)].map((m) => ({ val: m[1], unit: m[2].toLowerCase().replace(/s$/, '') }));
+      const bUnits = [...b.text.matchAll(unitValRe)].map((m) => ({ val: m[1], unit: m[2].toLowerCase().replace(/s$/, '') }));
+      for (const au of aUnits) {
+        const matchUnit = bUnits.find((bu) => bu.unit === au.unit && bu.val !== au.val);
+        if (matchUnit) {
+          notes.push(`Conflicting values noted for ${shared.slice(0, 2).join(' ')}: "${a.text}" vs "${b.text}".`);
+          break;
+        }
+      }
+
+      if (notes.length === 0 && negRe.test(a.text) !== negRe.test(b.text) && shared.length >= 3) {
+        notes.push(`Potentially conflicting statements detected: "${a.text}" vs "${b.text}".`);
+      }
+      if (notes.length >= 2) break;
+    }
+    if (notes.length >= 2) break;
+  }
+
+  return { hasContradiction: notes.length > 0, notes };
+}
+
+/**
+ * Constructs an internal answer plan before composing the final response.
+ */
+export function buildAnswerPlan({ userRequest = '', retrieval = {}, facts = [], contradictions = { notes: [] } } = {}) {
+  const subQuestions = Array.isArray(retrieval.subQuestions) ? retrieval.subQuestions : [];
+  const missingParts = Array.isArray(retrieval.missingParts) ? retrieval.missingParts : [];
+  const essentialFacts = facts.slice(0, 4);
+  const optionalFacts = facts.slice(4);
+  const outcomeStatus = !retrieval.hasSufficientEvidence || facts.length === 0
+    ? 'NOT_FOUND'
+    : (missingParts.length > 0 || retrieval.evidenceStatus === 'PARTIAL' ? 'PARTIALLY_ANSWERED' : 'ANSWERED');
+
+  return {
+    userRequest,
+    subQuestions,
+    essentialFacts,
+    optionalFacts,
+    contradictions: contradictions.notes || [],
+    missingParts,
+    outcomeStatus,
+  };
+}
+
 export function isHeadingOnlyAnswer(text = '') {
   const clean = String(text || '')
     .replace(/\*+/g, '')
@@ -485,6 +545,9 @@ export function synthesizeEvidenceBasedAnswer({
     };
   }
 
+  const contradictions = detectContradictions(facts);
+  const answerPlan = buildAnswerPlan({ userRequest, retrieval, facts, contradictions });
+
   // Step 7: Synthesize coherent natural-language explanation by intent & desired format
   let synthesizedAnswer = '';
   const allCitations = [...new Set(facts.flatMap((f) => f.citations))];
@@ -527,21 +590,40 @@ export function synthesizeEvidenceBasedAnswer({
     synthesizedAnswer = buildParagraphsFromFacts(facts.slice(0, depth === 'DETAILED' ? 6 : 3), 3);
   }
 
-  // Step 8: Partial evidence disclosure only when concrete domain terms (not deictic/generic words) are missing
+  // Step 8: Partial evidence disclosure (compound missing parts OR uncovered concrete domain terms) and contradiction notice
   const missingInfo = [];
-  const NON_DOMAIN_QUERY_WORDS = new Set(['now', 'project', 'solution', 'problem', 'approach', 'system', 'application', 'explain', 'details', 'this', 'that']);
-  if (retrieval.evidenceStatus === 'PARTIAL' && Array.isArray(queryAnalysis.baseTerms) && queryAnalysis.baseTerms.length >= 3) {
-    const coveredText = passages.map((p) => p.text.toLowerCase()).join(' ');
-    const uncovered = queryAnalysis.baseTerms.filter((t) => !NON_DOMAIN_QUERY_WORDS.has(t) && t.length >= 4 && !coveredText.includes(t));
-    if (uncovered.length > 0 && uncovered.length < queryAnalysis.baseTerms.length) {
-      missingInfo.push(`The document does not explicitly specify details about: ${uncovered.join(', ')}.`);
-      synthesizedAnswer += `\n\n*Note: The document addresses the points above, but does not explicitly specify details regarding ${uncovered.join(', ')}.*`;
+  if (answerPlan.missingParts.length > 0) {
+    missingInfo.push(`The document does not specify enough information about: ${answerPlan.missingParts.join('; ')}.`);
+    synthesizedAnswer += `\n\n*Note: The document does not provide enough information regarding ${answerPlan.missingParts.join('; ')}.*`;
+  } else {
+    const NON_DOMAIN_QUERY_WORDS = new Set(['now', 'project', 'solution', 'problem', 'approach', 'system', 'application', 'explain', 'details', 'this', 'that']);
+    if (retrieval.evidenceStatus === 'PARTIAL' && Array.isArray(queryAnalysis.baseTerms) && queryAnalysis.baseTerms.length >= 3) {
+      const coveredText = passages.map((p) => p.text.toLowerCase()).join(' ');
+      const uncovered = queryAnalysis.baseTerms.filter((t) => !NON_DOMAIN_QUERY_WORDS.has(t) && t.length >= 4 && !coveredText.includes(t));
+      if (uncovered.length > 0 && uncovered.length < queryAnalysis.baseTerms.length) {
+        missingInfo.push(`The document does not explicitly specify details about: ${uncovered.join(', ')}.`);
+        synthesizedAnswer += `\n\n*Note: The document addresses the points above, but does not explicitly specify details regarding ${uncovered.join(', ')}.*`;
+      }
     }
+  }
+
+  if (contradictions.hasContradiction) {
+    synthesizedAnswer += `\n\n*Uncertainty Note: ${contradictions.notes[0]}*`;
+  }
+
+  if (isHeadingOnlyAnswer(synthesizedAnswer)) {
+    return {
+      foundInDocument: false,
+      evidenceStatus: 'INSUFFICIENT',
+      directAnswer: 'The uploaded document does not contain enough information to answer this question.',
+      details: [],
+      missingInformation: ['Retrieved evidence contained only a section heading without supporting content.'],
+    };
   }
 
   return {
     foundInDocument: true,
-    evidenceStatus: retrieval.evidenceStatus || 'STRONG',
+    evidenceStatus: answerPlan.outcomeStatus === 'PARTIALLY_ANSWERED' ? 'PARTIAL' : (retrieval.evidenceStatus || 'STRONG'),
     directAnswer: synthesizedAnswer.trim(),
     // Only include non-redundant extra supporting citations/points if more passages exist beyond the main synthesis
     details: facts.slice(0, 5).map((f) => ({
@@ -555,4 +637,8 @@ export function synthesizeEvidenceBasedAnswer({
 
 export default {
   synthesizeEvidenceBasedAnswer,
+  organizeTechnologyStack,
+  detectContradictions,
+  buildAnswerPlan,
+  isHeadingOnlyAnswer,
 };

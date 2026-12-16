@@ -1,7 +1,7 @@
 import documentProcessor from '../services/documentProcessor.js';
 import fileStorageService from '../services/fileStorageService.js';
 import { composeCohesiveParagraphs } from '../services/documentResponseFormatter.js';
-import { buildStructuredPassages, rankRelevantPassages, retrieveEvidence, extractQueryTermsWithSynonyms, buildHierarchicalSummaryItems } from '../services/documentRetrievalEngine.js';
+import { buildStructuredPassages, rankRelevantPassages, retrieveEvidence, retrieveCompoundEvidence, extractQueryTermsWithSynonyms, buildHierarchicalSummaryItems } from '../services/documentRetrievalEngine.js';
 import { synthesizeEvidenceBasedAnswer, organizeTechnologyStack } from '../services/documentSynthesisEngine.js';
 import { parseDocumentTaskRequest, executeDocumentTask } from '../services/documentTaskEngine.js';
 import { scoreBm25Passage, tokenize, extractKeywords } from '../services/nlp/index.js';
@@ -2247,12 +2247,15 @@ Output structured JSON:
 
     const isDefinitionQuery = /\b(?:what\s+does|what\s+is|define|meaning\s+of|stands?\s+for)\b/i.test(userRequest);
     const wantsMoreDetails = /\b(?:give\s+(?:me\s+)?more\s+details|more\s+details|explain\s+more|elaborate\s+(?:further|more)|expand\s+(?:on\s+)?(?:this|that)|give\s+(?:me\s+)?an?\s+example)\b/i.test(userRequest);
-    const isContextualFollowUp = /\b(?:where\s+(?:is|are|was|were)\s+(?:this|that|it|they)\s+mentioned|what\s+do\s+you\s+mean\s+by\s+that|how\s+is\s+(?:this|that)\s+different|explain\s+more|give\s+(?:me\s+)?an?\s+example|the\s+previous\s+point|this|that|it)\b/i.test(userRequest);
+    const isContextualFollowUp = /\b(?:where\s+(?:is|are|was|were)\s+(?:this|that|it|they)\s+mentioned|what\s+do\s+you\s+mean\s+by\s+that|how\s+is\s+(?:this|that)\s+different|explain\s+more|give\s+(?:me\s+)?an?\s+example|the\s+previous\s+point|this|that|it|there|both)\b/i.test(userRequest);
     const { baseTerms } = extractQueryTermsWithSynonyms(userRequest);
 
-    // Anchor contextual follow-ups ("Explain more.", "Where is this mentioned?", "What do you mean by that?") on prior answer
+    // Anchor contextual follow-ups ("Explain more.", "Where is this mentioned?", "Which technologies are used there?") on prior answer
     const prevContextText =
       options?.previousDocument?.specificAnswer?.directAnswer ||
+      options?.previousDocument?.backendArchitecture ||
+      options?.previousDocument?.frontendArchitecture ||
+      options?.previousDocument?.techStackDetails?.backend ||
       options?.previousDocument?.summarization?.mainSubject ||
       (Array.isArray(options?.previousDocument?.summarization?.importantPoints)
         ? options.previousDocument.summarization.importantPoints
@@ -2262,11 +2265,11 @@ Output structured JSON:
         : '') ||
       '';
     const retrievalQuery =
-      (isContextualFollowUp || wantsMoreDetails) && baseTerms.length <= 2 && prevContextText
+      (isContextualFollowUp || wantsMoreDetails) && baseTerms.length <= 3 && prevContextText
         ? `${userRequest} ${prevContextText.slice(0, 240)}`
         : userRequest;
 
-    const retrieval = retrieveEvidence(retrievalQuery, structuredPassages, {
+    const retrieval = retrieveCompoundEvidence(retrievalQuery, structuredPassages, {
       limit: wantsMoreDetails ? 8 : 6,
       definitionBoost: isDefinitionQuery,
     });
