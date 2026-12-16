@@ -407,8 +407,20 @@ class DocumentProcessor {
 
     const slides = [];
     const textPieces = [];
+    const pptTables = [];
+    const embeddedImageOcr = [];
+    const seenOcrKeys = new Set();
 
-    slideEntries.forEach((entry, idx) => {
+    // Index media entries for optional bounded OCR on embedded slide images
+    const mediaMap = new Map();
+    for (const e of zipEntries) {
+      if (/^ppt\/media\/.+\.(?:png|jpe?g|webp)$/i.test(e.entryName)) {
+        mediaMap.set(e.entryName.toLowerCase(), e);
+      }
+    }
+
+    for (let idx = 0; idx < slideEntries.length; idx += 1) {
+      const entry = slideEntries[idx];
       const slideNum = idx + 1;
       const xml = entry.getData().toString('utf8');
 
@@ -430,6 +442,36 @@ class DocumentProcessor {
         }
       }
 
+      // Extract structured tables (<a:tbl>) inside slide XML
+      const tblMatches = xml.match(/<a:tbl\b[\s\S]*?<\/a:tbl>/gi) || [];
+      tblMatches.forEach((tblXml, tIdx) => {
+        const trMatches = tblXml.match(/<a:tr\b[\s\S]*?<\/a:tr>/gi) || [];
+        const parsedRows = [];
+        for (const trXml of trMatches) {
+          const tcMatches = trXml.match(/<a:tc\b[\s\S]*?<\/a:tc>/gi) || [];
+          const rowCells = tcMatches.map((tcXml) => {
+            const cellTokens = [];
+            const tRe = /<a:t[^>]*>([\s\S]*?)<\/a:t>/gi;
+            let cm;
+            while ((cm = tRe.exec(tcXml)) !== null) {
+              const v = cm[1].replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').trim();
+              if (v) cellTokens.push(v);
+            }
+            return cellTokens.join(' ').trim();
+          });
+          if (rowCells.some(Boolean)) parsedRows.push(rowCells);
+        }
+        if (parsedRows.length >= 2) {
+          pptTables.push({
+            name: `Slide ${slideNum} Table ${tIdx + 1}`,
+            sheetName: `Slide ${slideNum}`,
+            headers: parsedRows[0],
+            rows: parsedRows.slice(1),
+            rowCount: parsedRows.length - 1,
+          });
+        }
+      });
+
       // Fallback if no <a:p> tags matched
       let slideText = '';
       if (paragraphs.length > 0) {
@@ -445,6 +487,30 @@ class DocumentProcessor {
         slideText = fallbackTexts.join(' ').replace(/\s{2,}/g, ' ');
       }
 
+      // Optional bounded OCR for embedded raster images linked to this slide
+      if (mediaMap.size > 0 && embeddedImageOcr.length < 4) {
+        const relsEntry = zipEntries.find((e) => e.entryName.toLowerCase() === `ppt/slides/_rels/slide${slideNum}.xml.rels`);
+        if (relsEntry) {
+          const relsXml = relsEntry.getData().toString('utf8');
+          const imgTargets = [...relsXml.matchAll(/Target="([^"]*media\/[^"]+\.(?:png|jpe?g|webp))"/gi)].map((m) => m[1]);
+          for (const rawTarget of imgTargets) {
+            if (embeddedImageOcr.length >= 4) break;
+            const normTarget = `ppt/${rawTarget.replace(/^\.\.\//, '')}`.toLowerCase();
+            const mediaEntry = mediaMap.get(normTarget);
+            if (mediaEntry && mediaEntry.header.size <= 2 * 1024 * 1024) {
+              const ocrRes = await this.runOCR(mediaEntry.getData(), mediaEntry.entryName);
+              const cleanOcr = String(ocrRes?.text || '').replace(/\s+/g, ' ').trim();
+              const ocrKey = cleanOcr.toLowerCase().slice(0, 60);
+              if (cleanOcr.length >= 8 && (ocrRes.confidence || 0) >= 40 && !seenOcrKeys.has(ocrKey)) {
+                seenOcrKeys.add(ocrKey);
+                embeddedImageOcr.push({ slideNumber: slideNum, asset: mediaEntry.entryName, text: cleanOcr, confidence: ocrRes.confidence });
+                slideText = slideText ? `${slideText}\n[Embedded Image Text]: ${cleanOcr}` : `[Embedded Image Text]: ${cleanOcr}`;
+              }
+            }
+          }
+        }
+      }
+
       const slideTitle = paragraphs[0] || `Slide ${slideNum}`;
 
       slides.push({
@@ -454,7 +520,7 @@ class DocumentProcessor {
       });
 
       textPieces.push(`[Slide ${slideNum}]\n${slideText}`);
-    });
+    }
 
     const fullText = textPieces.join('\n\n');
 
@@ -464,10 +530,12 @@ class DocumentProcessor {
       extractedText: fullText,
       pages: slides.map((s) => ({ pageNumber: s.slideNumber, text: s.text })),
       sections: slides.map((s) => ({ title: `Slide ${s.slideNumber}`, content: s.text })),
-      tables: [],
+      tables: pptTables,
       structuredData: {
         slideCount: slides.length,
         slides,
+        embeddedImageOcr,
+        isOcr: embeddedImageOcr.length > 0,
       },
       metadata: {
         pageCount: slides.length,
