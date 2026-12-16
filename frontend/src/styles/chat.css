@@ -389,6 +389,8 @@
   color: #FFFFFF;
   font-weight: 700;
   letter-spacing: -0.015em;
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 
 .doera-prose-h1 {
@@ -884,6 +886,14 @@ ol.doera-prose-list {
 
 .doera-markdown-body li {
   margin-bottom: 6px;
+}
+
+.doera-markdown-body ul ul,
+.doera-markdown-body ol ul,
+.doera-markdown-body ul ol,
+.doera-markdown-body ol ol {
+  margin: 6px 0 6px 0;
+  padding-left: 20px;
 }
 
 /* ==============================================================================
