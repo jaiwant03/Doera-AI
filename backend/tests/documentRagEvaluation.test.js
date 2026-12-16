@@ -834,8 +834,15 @@ describe('Self-Contained 5-Stage Code-Based RAG Evaluation', () => {
     const citeMd = formatDocumentSpecificAnswerResponse({ filename: deckProcessed.filename, ...citeAns }, 'Where is this mentioned?');
     expect(citeMd).toMatch(/\[Slide\s+1\]/i);
 
-    // Corrupted PDF & Empty buffer must throw/reject rather than fabricating content
-    await expect(processBuf(Buffer.alloc(0), 'empty.pdf', 'application/pdf')).rejects.toThrow();
-    await expect(processBuf(Buffer.from('NOT_A_VALID_PDF', 'utf8'), 'corrupt.pdf', 'application/pdf')).rejects.toThrow();
+    // Corrupted PDF & Empty buffer must return FAILED extractionStatus rather than fabricating content
+    const emptyRes = await processBuf(Buffer.alloc(0), 'empty.pdf', 'application/pdf');
+    expect(emptyRes.extractionStatus).toBe('FAILED');
+    expect(emptyRes.extractedText).toBe('');
+    expect(emptyRes.error).toBeTruthy();
+
+    const corruptRes = await processBuf(Buffer.from('NOT_A_VALID_PDF', 'utf8'), 'corrupt.pdf', 'application/pdf');
+    expect(corruptRes.extractionStatus).toBe('FAILED');
+    expect(corruptRes.extractedText).toBe('');
+    expect(corruptRes.error).toBeTruthy();
   });
 });
