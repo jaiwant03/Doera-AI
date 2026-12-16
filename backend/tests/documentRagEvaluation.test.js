@@ -845,4 +845,37 @@ describe('Self-Contained 5-Stage Code-Based RAG Evaluation', () => {
     expect(corruptRes.extractedText).toBe('');
     expect(corruptRes.error).toBeTruthy();
   });
+
+  test('11. Multi-line Heading-Value Tech Stack Extraction & PPTX Table Extraction (No Heading-Only Output)', async () => {
+    const { buildUniversalResponse } = await import('../src/services/universalResponseBuilder.js');
+    const techDeckBuf = buildMinimalPptxBuffer([
+      ['Technology Stack', 'Frontend Stack', '- React.js', '- HTML, CSS, JavaScript', 'Backend Stack', '- Node.js', '- Express.js', 'Database & Persistence', '- MongoDB Atlas'],
+      ['Application Workflow', '1. User submits natural-language request.', '2. Orchestrator routes to specialist agent.', '3. Verified result returns to UI.'],
+    ]);
+    const processed = await processBuf(
+      techDeckBuf,
+      'tech_stack_deck.pptx',
+      'application/vnd.openxmlformats-officedocument.presentationml.presentation'
+    );
+
+    const qTech = await documentAgent.extractDocumentIntelligence(processed, 'What are the tech stacks used in the frontend and backend?');
+    const rendered = buildUniversalResponse({
+      userRequest: 'What are the tech stacks used in the frontend and backend?',
+      category: 'DOCUMENT_ANALYSIS',
+      discoveredData: { documents: [{ filename: processed.filename, fileType: processed.fileType, ...qTech }] },
+    });
+
+    expect(qTech.requestIntent).toBe('TECH_STACK');
+    expect(rendered).toMatch(/React\.js/i);
+    expect(rendered).toMatch(/Node\.js/i);
+    expect(rendered).toMatch(/Express\.js/i);
+    expect(rendered).toMatch(/MongoDB Atlas/i);
+    // Must never return bare "Frontend" / "Backend" heading-only values
+    expect(rendered).not.toMatch(/### Frontend Stack\nFrontend\n/);
+    expect(rendered).not.toMatch(/### Backend Stack\nBackend\n/);
+
+    // Follow-up: "What about the backend?" & "Which database is used?"
+    const qBackend = await documentAgent.extractDocumentIntelligence(processed, 'What about the backend?', '', { previousDocument: qTech });
+    expect(JSON.stringify(qBackend)).toMatch(/Node\.js|Express\.js/i);
+  });
 });
