@@ -1059,12 +1059,17 @@ export function buildDocumentAnalysisResponse(docs, crossDocAnalysis, task, user
       }
       return finalize(md);
     }
-    if (ps.documentedStatement) {
-      md += `${stripPageReferences(ps.documentedStatement)}\n\n`;
+    const stmtText = stripPageReferences(ps.documentedStatement || '');
+    if (stmtText) {
+      md += `${stmtText}\n\n`;
     }
-    if (ps.keyPainPoints?.length > 0) {
+    const distinctPainPoints = (ps.keyPainPoints || []).filter((p) => {
+      const clean = stripPageReferences(p).toLowerCase().slice(0, 35);
+      return clean && !stmtText.toLowerCase().includes(clean);
+    });
+    if (distinctPainPoints.length > 0) {
       md += `### Documented Pain Points\n`;
-      ps.keyPainPoints.forEach((p) => (md += `- ${stripPageReferences(p)}\n`));
+      distinctPainPoints.forEach((p) => (md += `- ${stripPageReferences(p)}\n`));
       md += `\n`;
     }
     if (ps.affectedUsersOrScope) {
@@ -1085,12 +1090,17 @@ export function buildDocumentAnalysisResponse(docs, crossDocAnalysis, task, user
       }
       return finalize(md);
     }
-    if (sol.solutionOverview) {
-      md += `${stripPageReferences(sol.solutionOverview)}\n\n`;
+    const overviewText = stripPageReferences(sol.solutionOverview || '');
+    if (overviewText) {
+      md += `${overviewText}\n\n`;
     }
-    if (sol.keyComponents?.length > 0) {
+    const distinctComponents = (sol.keyComponents || []).filter((c) => {
+      const clean = stripPageReferences(c).toLowerCase().slice(0, 35);
+      return clean && !overviewText.toLowerCase().includes(clean);
+    });
+    if (distinctComponents.length > 0) {
       md += `### Key Components & Capabilities\n`;
-      sol.keyComponents.forEach((c) => (md += `- ${stripPageReferences(c)}\n`));
+      distinctComponents.forEach((c) => (md += `- ${stripPageReferences(c)}\n`));
       md += `\n`;
     }
     if (sol.expectedValue) {

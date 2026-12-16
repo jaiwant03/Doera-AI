@@ -119,6 +119,15 @@ function detectQuestionHeading(userRequest = '', primaryDoc = {}) {
   const lower = String(userRequest || '').toLowerCase();
   const intent = primaryDoc.requestIntent || '';
 
+  if (/\b(?:problem\s+statement|what\s+problem|pain\s+points?|existing\s+limitations?)\b/i.test(lower) || intent === 'PROBLEM_STATEMENT') {
+    return { type: 'PROBLEM_STATEMENT', heading: '**Problem Statement**' };
+  }
+  if (/\b(?:proposed\s+solution|proposed\s+system|(?:explain|describe|what\s+is)\s+(?:the\s+|its\s+)?solution|solution\s+of\s+this|what\s+approach\s+does\s+it\s+take|how\s+does\s+(?:this\s+solution|it)\s+(?:address|solve))\b/i.test(lower) || intent === 'PROPOSED_SOLUTION') {
+    return { type: 'PROPOSED_SOLUTION', heading: '**Proposed Solution**' };
+  }
+  if (/\b(?:what\s+makes\s+this\s+(?:approach|system|solution)\s+different|how\s+is\s+(?:this|that)\s+different)\b/i.test(lower)) {
+    return { type: 'DIFFERENCE_COMPARISON', heading: '**Key Differences & Advantages**' };
+  }
   if (/\b(?:important\s+findings?|key\s+findings?|what\s+are\s+the\s+(?:key\s+|important\s+)?findings?)\b/i.test(lower)) {
     return { type: 'KEY_FINDINGS', heading: '**Key Findings**' };
   }

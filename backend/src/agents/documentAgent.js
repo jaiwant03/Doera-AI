@@ -415,8 +415,8 @@ class DocumentAgent {
       return 'REQUIREMENTS_EXTRACTION';
     }
 
-    const hasProblem = /\b(problem\s+statement|what\s+problem|pain\s+points?|issue\s+being\s+solved)\b/i.test(lower);
-    const hasSolution = /\b(proposed\s+solution|proposed\s+system|how\s+does\s+(?:it|the\s+system)\s+solve)\b/i.test(lower);
+    const hasProblem = /\b(problem\s+statement|what\s+problem|pain\s+points?|issue\s+being\s+solved|existing\s+limitations?)\b/i.test(lower);
+    const hasSolution = /\b(proposed\s+solution|proposed\s+system|(?:explain|describe|what\s+is)\s+(?:the\s+|complete\s+|its\s+)?solution|solution\s+of\s+this|its\s+solution|what\s+approach\s+does\s+it\s+take|how\s+does\s+(?:this\s+solution|it|the\s+system)\s+(?:solve|address))\b/i.test(lower);
     const hasStrength = /\b(strengths?|advantages?|pros\b|benefits?|strong\s+points?)\b/i.test(lower);
     const hasWeakness = /(weakness|weaknesses|vulnerabilit|bottlenecks?|risks?|flaws?|limitations?|drawbacks?|disadvantages?)/i.test(lower);
     const hasArchWord = /(architecture|system architecture|technical architecture|system design)/i.test(lower);
@@ -438,8 +438,10 @@ class DocumentAgent {
       return 'PROBLEM_STATEMENT';
     }
 
-    // 8. Focused Proposed Solution
-    if (hasSolution && !hasProblem && !hasArchWord && !hasWeakness && !hasImprovementWord) {
+    // 8. Focused Proposed Solution (unless user explicitly asks for simple-English or paragraph/bullet reformat)
+    const wantsSimpleOrFormatTransform =
+      /\b(simple\s+english|simple\s+terms|plain\s+english|one\s+paragraph|paragraph\s+form|in\s+one\s+paragraph)\b/i.test(lower);
+    if (hasSolution && !hasProblem && !hasArchWord && !hasWeakness && !hasImprovementWord && !wantsSimpleOrFormatTransform) {
       return 'PROPOSED_SOLUTION';
     }
 
@@ -1441,15 +1443,28 @@ Output structured JSON:
     // --- 1. PROBLEM_STATEMENT ---
     if (requestIntent === 'PROBLEM_STATEMENT') {
       const probBlocks = extractBlockByPattern(/^(?:problem\s+statement|problem\s+addressed|background\s*(?:&|and)?\s*problem|challenge|the\s+problem)\b/i);
-      const found = probBlocks.length > 0;
+      const structuredPassages = buildStructuredPassages(processed, slidesOrPages, { maxPassages: 450 });
+      const retrieval = retrieveEvidence(userRequest, structuredPassages, { limit: 6 });
+      const synthesized = synthesizeEvidenceBasedAnswer({
+        userRequest,
+        processed,
+        retrieval,
+        slidesOrPages,
+      });
+
+      const found = probBlocks.length > 0 || synthesized.foundInDocument;
+      const statement = synthesized.foundInDocument
+        ? synthesized.directAnswer
+        : (probBlocks.length > 0
+            ? probBlocks.map((b) => b.text).join('\n\n')
+            : `The uploaded document (${processed.filename}) does not contain an explicit "Problem Statement" section.`);
+
       return {
         requestIntent,
         problemStatementAnalysis: {
           foundInDocument: found,
-          documentedStatement: found
-            ? probBlocks.map((b) => b.text).join('\n\n')
-            : `The uploaded document (${processed.filename}) does not contain an explicit "Problem Statement" section.`,
-          keyPainPoints: found ? probBlocks.map((b) => b.text).slice(0, 6) : [],
+          documentedStatement: statement,
+          keyPainPoints: probBlocks.length > 0 ? probBlocks.map((b) => b.text).slice(0, 6) : [],
           missingInformation: found ? [] : ['An explicit Problem Statement section is absent in this document.'],
         },
       };
@@ -1458,15 +1473,28 @@ Output structured JSON:
     // --- 2. PROPOSED_SOLUTION ---
     if (requestIntent === 'PROPOSED_SOLUTION') {
       const solBlocks = extractBlockByPattern(/^(?:proposed\s+solution|proposed\s+system|our\s+solution|solution\s+overview)\b/i);
-      const found = solBlocks.length > 0;
+      const structuredPassages = buildStructuredPassages(processed, slidesOrPages, { maxPassages: 450 });
+      const retrieval = retrieveEvidence(userRequest, structuredPassages, { limit: 6 });
+      const synthesized = synthesizeEvidenceBasedAnswer({
+        userRequest,
+        processed,
+        retrieval,
+        slidesOrPages,
+      });
+
+      const found = solBlocks.length > 0 || synthesized.foundInDocument;
+      const overview = synthesized.foundInDocument
+        ? synthesized.directAnswer
+        : (solBlocks.length > 0
+            ? solBlocks.map((b) => b.text).join('\n\n')
+            : `The uploaded document (${processed.filename}) does not contain an explicit "Proposed Solution" section.`);
+
       return {
         requestIntent,
         proposedSolutionAnalysis: {
           foundInDocument: found,
-          solutionOverview: found
-            ? solBlocks.map((b) => b.text).join('\n\n')
-            : `The uploaded document (${processed.filename}) does not contain an explicit "Proposed Solution" section.`,
-          keyComponents: found ? solBlocks.map((b) => b.text).slice(0, 6) : [],
+          solutionOverview: overview,
+          keyComponents: solBlocks.length > 0 ? solBlocks.map((b) => b.text).slice(0, 6) : [],
           missingInformation: found ? [] : ['An explicit Proposed Solution section is absent in this document.'],
         },
       };
