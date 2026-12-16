@@ -20,7 +20,7 @@ const STOP_WORDS = new Set([
   'give', 'explain', 'tell', 'show', 'find', 'list', 'summarize', 'describe', 'please',
   'document', 'file', 'pdf', 'ppt', 'pptx', 'docx', 'xlsx', 'csv', 'slide', 'page', 'sheet',
   'report', 'proposal', 'uploaded', 'mentioned', 'there', 'their', 'they', 'them', 'also',
-  'only', 'using', 'used', 'details', 'information', 'mean', 'meaning', 'term', 'point',
+  'only', 'use', 'uses', 'using', 'used', 'details', 'information', 'mean', 'meaning', 'term', 'point',
   'more', 'most', 'some', 'such', 'than', 'then', 'very',
   'trying', 'actually', 'really', 'basically', 'behind', 'things', 'know', 'understand', 'should', 'make', 'makes',
   'now', 'project', 'application', 'system', 'solution', 'problem', 'problems', 'approach', 'issue', 'issues',
@@ -48,6 +48,7 @@ const SYNONYM_GROUPS = [
   ['table', 'tables', 'row', 'rows', 'column', 'columns', 'metric', 'metrics', 'data', 'figure', 'figures'],
   ['method', 'methods', 'methodology', 'approach', 'technique', 'algorithm', 'implementation'],
   ['example', 'examples', 'instance', 'scenario', 'case', 'demonstration', 'sample'],
+  ['protocol', 'protocols', 'mqtt', 'http', 'https', 'grpc', 'websocket', 'rest'],
 ];
 
 const QUESTION_CONCEPT_EXPANSIONS = {
