@@ -973,7 +973,11 @@ function sanitizeDocumentMarkdownOutput(md, userRequest = '') {
       .replace(/(?:^|\n)\s*svg\s*(?=\n|$)/gi, '\n');
   }
 
-  out = stripPageReferences(out)
+  const explicitlyAskedForCitations = /\b(?:with\s+citations?|cite\s+sources?|include\s+citations?|where\s+(?:is|are|was|were)\s+(?:this|that|it|they)\s+mentioned|which\s+(?:page|slide|section|sheet)|show\s+(?:page|slide)\s+numbers?)\b/i.test(
+    String(userRequest || '')
+  );
+
+  out = (explicitlyAskedForCitations ? out : stripPageReferences(out))
     .replace(/\bMSN-[A-Z0-9]+-[A-Z0-9]+\b/g, '')
     // Remove duplicate consecutive identical headings
     .replace(/(^|\n)(#{1,4}\s+[^\n]+)\n+\2\b/gi, '$1$2')

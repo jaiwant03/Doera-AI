@@ -1222,7 +1222,12 @@ Output structured JSON:
 
     const extractTechMap = () => {
       const techMap = {};
-      const lines = text.split(/\r?\n/).map(cleanExtractedLine).filter(Boolean);
+      // Split inline "Frontend: ... Backend: ... Database: ..." clauses so each tier stays isolated
+      const expandedText = String(text || '').replace(
+        /\.\s+(?=(?:Frontend|Client|Backend|Server|Database|Storage|Auth|Authentication|File Storage|Email|AI|LLM|APIs?\s*(?:&|and)?\s*Integrations?|Communication|Deployment|Hosting)\s*[:\-])/gi,
+        '\n'
+      );
+      const lines = expandedText.split(/\r?\n/).map(cleanExtractedLine).filter(Boolean);
       for (const l of lines) {
         const m =
           l.match(

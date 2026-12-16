@@ -8,6 +8,12 @@
  *   System Architecture, Key Findings, Detailed Summary, Simple English, Shortened, Word-Count Target).
  */
 
+export function userExplicitlyRequestedCitations(userRequest = '') {
+  return /\b(?:with\s+citations?|cite\s+sources?|include\s+citations?|where\s+(?:is|are|was|were)\s+(?:this|that|it|they)\s+mentioned|which\s+(?:page|slide|section|sheet)|show\s+(?:page|slide)\s+numbers?)\b/i.test(
+    String(userRequest || '')
+  );
+}
+
 export function stripVisibleCitations(text = '') {
   if (!text || typeof text !== 'string') return '';
   return text
@@ -241,20 +247,20 @@ export function formatDocumentTransformationResponse(primaryDoc = {}, userReques
  */
 export function formatDocumentSimplificationResponse(primaryDoc = {}) {
   const simp = primaryDoc.simplification || {};
-  const sections = [`**Plain-English Explanation: ${primaryDoc.filename || 'Uploaded Document'}**`, ''];
+  const sections = [];
   if (simp.plainSummary) {
-    sections.push(normalizeSentenceText(simp.plainSummary), '');
+    sections.push(normalizeSentenceText(simp.plainSummary));
   }
   if (Array.isArray(simp.keyTakeaways) && simp.keyTakeaways.length > 0) {
     const prose = composeCohesiveParagraphs(simp.keyTakeaways, { targetWords: 180, maxParagraphSentences: 3 });
     if (prose) {
-      sections.push('**Key Takeaways**', '', prose, '');
+      sections.push(prose);
     }
   }
   if (simp.howItWorksSimply) {
-    sections.push('**How It Works**', '', normalizeSentenceText(simp.howItWorksSimply));
+    sections.push(normalizeSentenceText(simp.howItWorksSimply));
   }
-  return stripVisibleCitations(sections.join('\n').replace(/\n{3,}/g, '\n\n').trim());
+  return stripVisibleCitations(sections.join('\n\n').replace(/\n{3,}/g, '\n\n').trim());
 }
 
 /**
@@ -263,11 +269,14 @@ export function formatDocumentSimplificationResponse(primaryDoc = {}) {
  */
 export function formatDocumentSpecificAnswerResponse(primaryDoc = {}, userRequest = '') {
   const ans = primaryDoc.specificAnswer || {};
+  const keepCitations = userExplicitlyRequestedCitations(userRequest);
+  const cleanOut = (txt) => (keepCitations ? String(txt || '').trim() : stripVisibleCitations(txt));
+
   if (ans.foundInDocument === false) {
     if (ans.evidenceStatus === 'AMBIGUOUS') {
-      return stripVisibleCitations(String(ans.directAnswer || '').trim());
+      return cleanOut(String(ans.directAnswer || '').trim());
     }
-    return stripVisibleCitations(
+    return cleanOut(
       ans.directAnswer || 'The uploaded document does not contain enough information to answer this question.'
     );
   }
@@ -275,7 +284,7 @@ export function formatDocumentSpecificAnswerResponse(primaryDoc = {}, userReques
   const lines = [];
   const docName = primaryDoc.filename || '';
   const { type, heading } = detectQuestionHeading(userRequest, primaryDoc);
-  const rawAnswer = stripVisibleCitations(String(ans.directAnswer || '').trim());
+  const rawAnswer = cleanOut(String(ans.directAnswer || '').trim());
 
   if (rawAnswer) {
     const formattedBody = rawAnswer
@@ -305,10 +314,11 @@ export function formatDocumentSpecificAnswerResponse(primaryDoc = {}, userReques
     lines.push('', '**Technical Analysis**', '', normalizeSentenceText(ans.technicalAnalysis));
   }
 
-  return stripVisibleCitations(lines.join('\n').replace(/\n{3,}/g, '\n\n').trim());
+  return cleanOut(lines.join('\n').replace(/\n{3,}/g, '\n\n').trim());
 }
 
 export default {
+  userExplicitlyRequestedCitations,
   stripVisibleCitations,
   composeCohesiveParagraphs,
   formatDocumentSummaryResponse,

@@ -160,7 +160,7 @@ function buildParagraphsFromFacts(facts = [], maxPerPara = 3) {
   return out.join('\n\n');
 }
 
-function synthesizePurposeAnswer(facts = [], docName = 'the document') {
+function synthesizePurposeAnswer(facts = []) {
   const purposeFacts = facts.filter((f) => f.role === 'purpose' || f.role === 'problemOrLimitation');
   const supporting = facts.filter((f) => f.role !== 'purpose' && f.role !== 'problemOrLimitation');
   const lead = purposeFacts[0] || facts[0];
@@ -169,7 +169,9 @@ function synthesizePurposeAnswer(facts = [], docName = 'the document') {
   const leadText = lead.text
     .replace(/^(?:the\s+)?(?:system|application|platform|project)\s+(?:was\s+)?(?:developed|created|designed)\s+to\s+/i, '')
     .replace(/^(?:the\s+)?(?:primary\s+|main\s+)?(?:objective|goal|purpose)\s+is\s+to\s+/i, '');
-  const intro = `Based on ${docName}, the system was developed to ${lowerFirstIfClause(ensurePeriod(leadText))}${lead.citations.length ? ` ${lead.citations.join(' ')}` : ''}`;
+  const intro = /^(?:[A-Z]{2,}|the\s+(?:system|application|platform|project))\s+/i.test(lead.text) && !/^(?:the\s+)?(?:primary|main)\s+(?:objective|goal|purpose)/i.test(lead.text)
+    ? `${ensurePeriod(lead.text)}${lead.citations.length ? ` ${lead.citations.join(' ')}` : ''}`
+    : `The system is designed to ${lowerFirstIfClause(ensurePeriod(leadText))}${lead.citations.length ? ` ${lead.citations.join(' ')}` : ''}`;
 
   if (rest.length === 0) return intro;
   return `${intro}\n\n${buildParagraphsFromFacts(rest, 3)}`;
@@ -178,17 +180,17 @@ function synthesizePurposeAnswer(facts = [], docName = 'the document') {
 function synthesizeHowItWorksAnswer(facts = []) {
   const mech = facts.filter((f) => f.role === 'mechanism');
   const coreFirst = [
-    ...mech.filter((f) => /\b(?:orchestrat|central|core|agent|pipeline|workflow)\b/i.test(f.text)),
-    ...mech.filter((f) => !/\b(?:orchestrat|central|core|agent|pipeline|workflow)\b/i.test(f.text)),
+    ...mech.filter((f) => /\b(?:orchestrat|central|core|agent|pipeline|workflow|sensor|stream|dispatch)\b/i.test(f.text)),
+    ...mech.filter((f) => !/\b(?:orchestrat|central|core|agent|pipeline|workflow|sensor|stream|dispatch)\b/i.test(f.text)),
   ];
   const ordered = coreFirst.length > 0 ? [...coreFirst, ...facts.filter((f) => f.role !== 'mechanism')] : facts;
-  const selected = ordered.slice(0, 6);
-  const first = selected[0];
-  const remaining = selected.slice(1);
-
-  const lead = `The documented workflow operates as follows: ${lowerFirstIfClause(ensurePeriod(first.text))}${first.citations.length ? ` ${first.citations.join(' ')}` : ''}`;
-  if (remaining.length === 0) return lead;
-  return `${lead}\n\n${buildParagraphsFromFacts(remaining, 3)}`;
+  const selected = ordered.slice(0, 5);
+  if (selected.length >= 2) {
+    return selected
+      .map((f, idx) => `${idx + 1}. ${formatFactWithCitation(f)}`)
+      .join('\n');
+  }
+  return buildParagraphsFromFacts(selected, 3);
 }
 
 function synthesizeOverviewAnswer(facts = [], docName = 'the uploaded document') {
@@ -355,7 +357,7 @@ export function synthesizeEvidenceBasedAnswer({
   } else if (questionType === 'DIFFERENCE_COMPARISON') {
     synthesizedAnswer = synthesizeDifferenceAnswer(facts);
   } else if (questionType === 'PURPOSE_REASON' || questionType === 'OBJECTIVE') {
-    synthesizedAnswer = synthesizePurposeAnswer(facts, filename);
+    synthesizedAnswer = synthesizePurposeAnswer(facts);
   } else if (questionType === 'HOW_IT_WORKS' || questionType === 'METHODOLOGY' || questionType === 'ARCHITECTURE') {
     synthesizedAnswer = synthesizeHowItWorksAnswer(facts);
   } else if (questionType === 'OVERVIEW_EXPLANATION' || questionType === 'EXAMPLE_REQUEST') {
