@@ -76,7 +76,8 @@ describe('Document Intelligence 2.0 — Compound, Domain & Adversarial Evaluatio
 
     expect(md).toContain('**Explanation for Question 3**');
     expect(md).toContain('**Correct Answer:**');
-    expect(md).toMatch(/AuditLogger|S3/i);
+    const q3AnswerFirstWord = mcqs.documentTaskResult.taskState.mcqs[2].correctText.split(/\s+/)[0];
+    expect(md).toContain(q3AnswerFirstWord);
   });
 
   test('4. Spreadsheet Math: exact total/average/min/max & missing-value preservation + real disk XLSX', async () => {

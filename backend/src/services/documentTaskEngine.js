@@ -55,7 +55,7 @@ function parseScopeFromText(raw = '') {
   const topicMatch = raw.match(/\b(?:about|on|regarding|for|from)\s+([a-zA-Z0-9][a-zA-Z0-9\s-]{2,45}?)(?:\s+(?:only|in\s+simple|with\s+answers|without)|[?.!]|$)/i);
   if (topicMatch) {
     const candidate = topicMatch[1].trim();
-    if (!/^(?:the\s+entire\s+document|this\s+document|the\s+document|this|that|it|chapter\s*\d+|section\s*\d+|page\s*\d+|slide\s*\d+|exam\s+preparation|examination\s+preparation)$/i.test(candidate)) {
+    if (!/^(?:the\s+entire\s+document|this\s+document|the\s+document|this\s+csv|this\s+spreadsheet|this|that|it|chapter\s*\d+|section\s*\d+|page\s*\d+|slide\s*\d+|exam\s+preparation|examination\s+preparation|contradictions?(?:\s+and\s+duplicates?)?|duplicates?|quality\s+review)$/i.test(candidate)) {
       topic = candidate;
     }
   }
@@ -656,7 +656,9 @@ export function executeDocumentTask({
 
     for (const tbl of tables) {
       const headers = Array.isArray(tbl.headers) ? tbl.headers : [];
-      const rows = Array.isArray(tbl.rows) ? tbl.rows : [];
+      const rows = Array.isArray(tbl.rows)
+        ? tbl.rows
+        : (Array.isArray(tbl.sampleRows) ? tbl.sampleRows : []);
       if (headers.length === 0 || rows.length === 0) continue;
 
       const statsRows = [];
@@ -708,6 +710,15 @@ export function executeDocumentTask({
         },
       };
     }
+    return {
+      requestIntent: 'DOCUMENT_TASK_ENGINE',
+      documentTaskResult: {
+        taskFamily: 'SPREADSHEET_CALCULATION',
+        foundInDocument: false,
+        markdown: 'The uploaded document does not contain structured numeric table columns to calculate totals or averages.',
+        taskState: previousTaskState,
+      },
+    };
   }
 
   // Build grounded concept bank for the requested scope
