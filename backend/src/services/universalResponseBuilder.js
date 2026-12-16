@@ -1735,6 +1735,11 @@ export function buildDocumentAnalysisResponse(docs, crossDocAnalysis, task, user
     return finalize(md);
   }
 
+  // 22B. UNIVERSAL DOCUMENT TASK ENGINE (MCQs, Mark-based Q&A, Quizzes, Study Guides, Scripts)
+  if (requestIntent === 'DOCUMENT_TASK_ENGINE' || primaryDoc.documentTaskResult?.markdown) {
+    return finalize(primaryDoc.documentTaskResult?.markdown || '');
+  }
+
   // 23. SPECIFIC QUESTION / ARBITRARY QUERY (Clean Direct Answer with preserved citations)
   if (primaryDoc.specificAnswer) {
     return finalize(formatDocumentSpecificAnswerResponse(primaryDoc, userRequest || task?.userRequest || ''));

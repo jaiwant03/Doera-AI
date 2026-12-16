@@ -3,6 +3,7 @@ import fileStorageService from '../services/fileStorageService.js';
 import { composeCohesiveParagraphs } from '../services/documentResponseFormatter.js';
 import { buildStructuredPassages, rankRelevantPassages, retrieveEvidence, extractQueryTermsWithSynonyms, buildHierarchicalSummaryItems } from '../services/documentRetrievalEngine.js';
 import { synthesizeEvidenceBasedAnswer } from '../services/documentSynthesisEngine.js';
+import { parseDocumentTaskRequest, executeDocumentTask } from '../services/documentTaskEngine.js';
 import { scoreBm25Passage, tokenize, extractKeywords } from '../services/nlp/index.js';
 import { logger } from '../utils/logger.js';
 
@@ -558,6 +559,11 @@ class DocumentAgent {
       return /\b(?:important\s+findings?|key\s+findings?|contents?\s+of\s+this|what\s+(?:this|the)\s+(?:project|document|paper|presentation|file)\s+is\s+about)\b/i.test(lower)
         ? 'SUMMARIZATION'
         : 'COMPREHENSIVE_PROPOSAL_ANALYSIS';
+    }
+
+    // 25B. Universal Document Task Engine (MCQs, Mark-based Q&A, Quizzes, Study Guides, Scripts)
+    if (parseDocumentTaskRequest(userRequest).isTaskEngineRequest) {
+      return 'DOCUMENT_TASK_ENGINE';
     }
 
     // 26. Arbitrary Specific Question
@@ -1444,6 +1450,18 @@ Output structured JSON:
 
       return { inferredRisks, recommendations, missingInfo };
     };
+
+    // --- 0. UNIVERSAL DOCUMENT TASK ENGINE (MCQs, Mark-based Q&A, Quizzes, Study Guides, Task Follow-ups) ---
+    const prevTaskState = options?.previousDocument?.documentTaskResult?.taskState || null;
+    const parsedTask = parseDocumentTaskRequest(userRequest, prevTaskState);
+    if (parsedTask.isTaskEngineRequest) {
+      return executeDocumentTask({
+        parsedTask,
+        processed,
+        slidesOrPages,
+        previousTaskState: prevTaskState,
+      });
+    }
 
     // --- 1. PROBLEM_STATEMENT ---
     if (requestIntent === 'PROBLEM_STATEMENT') {
