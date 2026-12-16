@@ -1363,16 +1363,27 @@ export function buildDocumentAnalysisResponse(docs, crossDocAnalysis, task, user
 
   if (isTechStackOnly) {
     md += `## Technology Stack\n\n`;
-    if (primaryDoc.techStackDetails) {
+    if (Array.isArray(primaryDoc.techStackCategories) && primaryDoc.techStackCategories.length > 0) {
+      for (const cat of primaryDoc.techStackCategories) {
+        if (Array.isArray(cat.items) && cat.items.length > 0) {
+          md += `### ${cat.title}\n${cat.items.map((item) => `- ${stripPageReferences(item)}`).join('\n')}\n\n`;
+        }
+      }
+    } else if (primaryDoc.techStackDetails) {
       const ts = primaryDoc.techStackDetails;
-      if (ts.frontend && !/^not specified/i.test(ts.frontend)) md += `### Frontend Stack\n${stripPageReferences(ts.frontend)}\n\n`;
-      if (ts.backend && !/^not specified/i.test(ts.backend)) md += `### Backend Stack\n${stripPageReferences(ts.backend)}\n\n`;
-      if (ts.database && !/^not specified/i.test(ts.database)) md += `### Database & Persistence\n${stripPageReferences(ts.database)}\n\n`;
-      if (ts.external && !/^not specified/i.test(ts.external)) md += `### Cloud & Third-Party Services\n${stripPageReferences(ts.external)}\n\n`;
+      const renderTier = (title, val) => {
+        if (!val || /^not specified/i.test(val)) return;
+        const items = stripPageReferences(val).split(/\s*,\s*/).filter(Boolean);
+        md += `### ${title}\n${items.map((i) => `- ${i}`).join('\n')}\n\n`;
+      };
+      renderTier('Frontend', ts.frontend);
+      renderTier('Backend', ts.backend);
+      renderTier('Database & Persistence', ts.database);
+      renderTier('Cloud & Third-Party Services', ts.external);
     }
     if (md.trim() === '## Technology Stack') {
       if (primaryDoc.technologies?.length > 0) {
-        md += primaryDoc.technologies.map((t) => `- **${t}**`).join('\n') + '\n';
+        md += primaryDoc.technologies.map((t) => `- ${t}`).join('\n') + '\n';
       } else {
         md += `The document does not specify explicit technology stack details.\n`;
       }

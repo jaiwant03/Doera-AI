@@ -271,6 +271,146 @@ function synthesizeRecommendationAnswer(facts = []) {
   return parts.join('\n\n');
 }
 
+const TECH_TAXONOMY = [
+  {
+    key: 'frontend',
+    title: 'Frontend',
+    terms: [
+      'React.js', 'React 19', 'React 18', 'React', 'Next.js', 'Vue.js', 'Vue', 'Angular', 'Svelte',
+      'Vite', 'HTML5', 'HTML', 'CSS3', 'CSS', 'Tailwind CSS', 'TypeScript', 'JavaScript',
+      'Redux', 'React Router', 'Leaflet', 'Chart.js', 'Recharts',
+    ],
+  },
+  {
+    key: 'backend',
+    title: 'Backend',
+    terms: [
+      'Node.js', 'Express.js', 'Express 4', 'Express', 'Fastify', 'NestJS', 'Python', 'FastAPI',
+      'Django', 'Flask', 'Spring Boot', 'Ruby on Rails', 'Go', 'JWT', 'OAuth2', 'OAuth', 'Multer', 'Bcrypt',
+    ],
+  },
+  {
+    key: 'database',
+    title: 'Database & Persistence',
+    terms: [
+      'MongoDB Atlas', 'MongoDB', 'Mongoose', 'PostgreSQL', 'Postgres', 'PostGIS', 'TimescaleDB',
+      'MySQL', 'SQLite', 'Redis', 'Supabase', 'Firebase', 'DynamoDB', 'CockroachDB', 'Amazon S3', 'S3',
+    ],
+  },
+  {
+    key: 'ai',
+    title: 'AI & Retrieval',
+    terms: [
+      'LangGraph', 'LangChain', 'BM25', 'TF-IDF', 'RAG', 'Tesseract.js', 'OCR',
+      'OpenAI', 'Gemini', 'Groq', 'TensorFlow', 'PyTorch', 'Scikit-learn',
+    ],
+  },
+  {
+    key: 'automation',
+    title: 'Automation & Integrations',
+    terms: [
+      'n8n', 'Gmail', 'WhatsApp', 'Google Calendar', 'Twilio', 'Stripe', 'SendGrid',
+      'Nodemailer', 'Slack', 'PagerDuty', 'Zapier',
+    ],
+  },
+  {
+    key: 'communication',
+    title: 'Communication & APIs',
+    terms: [
+      'REST API', 'RESTful API', 'GraphQL', 'WebSockets', 'WebSocket', 'Socket.IO',
+      'Server-Sent Events', 'SSE', 'Webhooks', 'Webhook', 'gRPC', 'MQTT',
+    ],
+  },
+  {
+    key: 'deployment',
+    title: 'Deployment & Infrastructure',
+    terms: [
+      'Render', 'Vercel', 'Docker', 'Kubernetes', 'AWS', 'GCP', 'Azure', 'GitHub Actions', 'PM2', 'Nginx',
+    ],
+  },
+];
+
+function isCleanTechToken(token = '') {
+  const s = String(token || '').trim();
+  if (!s || s.length < 2 || s.length > 42) return false;
+  if (/^\d+$/.test(s)) return false;
+  // Reject full explanatory sentences
+  if (s.split(/\s+/).length > 5) return false;
+  if (/^(?:frontend|backend|database|storage|tech(?:nology)?\s*stack|not specified|none)$/i.test(s)) return false;
+  return true;
+}
+
+/**
+ * Semantically classifies and deduplicates technologies extracted from the uploaded document
+ * so databases, AI tools, and integrations never leak into Frontend/Backend lists.
+ */
+export function organizeTechnologyStack({ rawText = '', techMap = {}, userRequest = '' } = {}) {
+  const fullText = String(rawText || '');
+  const buckets = new Map(TECH_TAXONOMY.map((cat) => [cat.key, []]));
+  const claimedLower = new Set();
+
+  const addUnique = (catKey, label) => {
+    const list = buckets.get(catKey);
+    if (!list) return;
+    const norm = label.toLowerCase();
+    // Skip if already claimed globally (prevents MongoDB Atlas appearing in both Backend and Database)
+    // or if a more specific variant is already present (e.g., MongoDB Atlas vs MongoDB, React.js vs React)
+    for (const existing of claimedLower) {
+      if (existing === norm || existing.includes(norm)) return;
+    }
+    claimedLower.add(norm);
+    list.push(label);
+  };
+
+  // Pass 1: Match exact documented technology names from longest/most-specific to shortest
+  for (const cat of TECH_TAXONOMY) {
+    for (const term of cat.terms) {
+      const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const re = new RegExp(`\\b${escaped}\\b`, 'i');
+      const m = fullText.match(re);
+      if (m) {
+        addUnique(cat.key, m[0]);
+      }
+    }
+  }
+
+  // Pass 2: Preserve custom/unlisted short tech names from explicit techMap sections if not already claimed
+  for (const [tierKey, rawVal] of Object.entries(techMap || {})) {
+    const targetCat = buckets.has(tierKey)
+      ? tierKey
+      : (tierKey.includes('deploy') || tierKey.includes('host') ? 'deployment' : 'automation');
+    const parts = String(rawVal || '').split(/[,|•/\n]+/);
+    for (const part of parts) {
+      const clean = part.replace(/^[-•*\s]+|[\s.]+$/g, '').trim();
+      if (!isCleanTechToken(clean)) continue;
+      // Only add if not already classified into another semantic category
+      addUnique(targetCat, clean);
+    }
+  }
+
+  const reqLower = String(userRequest || '').toLowerCase();
+  const asksSpecificFeBe = /\bfrontend\b/i.test(reqLower) && /\bbackend\b/i.test(reqLower) && !/\bcomplete|all|full|entire\b/i.test(reqLower);
+
+  const categories = [];
+  for (const cat of TECH_TAXONOMY) {
+    const items = buckets.get(cat.key) || [];
+    if (items.length === 0) continue;
+    if (asksSpecificFeBe && !['frontend', 'backend', 'database'].includes(cat.key)) continue;
+    categories.push({ key: cat.key, title: cat.title, items });
+  }
+
+  return {
+    categories,
+    frontend: buckets.get('frontend') || [],
+    backend: buckets.get('backend') || [],
+    database: buckets.get('database') || [],
+    ai: buckets.get('ai') || [],
+    automation: buckets.get('automation') || [],
+    communication: buckets.get('communication') || [],
+    deployment: buckets.get('deployment') || [],
+  };
+}
+
 export function isHeadingOnlyAnswer(text = '') {
   const clean = String(text || '')
     .replace(/\*+/g, '')

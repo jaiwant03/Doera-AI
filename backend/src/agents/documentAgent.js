@@ -2,7 +2,7 @@ import documentProcessor from '../services/documentProcessor.js';
 import fileStorageService from '../services/fileStorageService.js';
 import { composeCohesiveParagraphs } from '../services/documentResponseFormatter.js';
 import { buildStructuredPassages, rankRelevantPassages, retrieveEvidence, extractQueryTermsWithSynonyms, buildHierarchicalSummaryItems } from '../services/documentRetrievalEngine.js';
-import { synthesizeEvidenceBasedAnswer } from '../services/documentSynthesisEngine.js';
+import { synthesizeEvidenceBasedAnswer, organizeTechnologyStack } from '../services/documentSynthesisEngine.js';
 import { parseDocumentTaskRequest, executeDocumentTask } from '../services/documentTaskEngine.js';
 import { scoreBm25Passage, tokenize, extractKeywords } from '../services/nlp/index.js';
 import { logger } from '../utils/logger.js';
@@ -1795,27 +1795,24 @@ Output structured JSON:
     }
 
     if (requestIntent === 'TECH_STACK') {
-      const extKeys = Object.keys(techMap).filter((k) => !['frontend', 'backend', 'database'].includes(k));
-      const cleanTierVal = (val, fallbackKeywords) => {
-        if (val && !isHeadingOnlyLabel(val)) return val;
-        const found = findWithCitation(fallbackKeywords)?.match;
-        if (found && !isHeadingOnlyLabel(found)) return found;
-        return null;
-      };
-      const feVal = cleanTierVal(techMap.frontend, ['react', 'next\\.js', 'vue', 'angular', 'html', 'css', 'tailwind', 'vite', 'frontend']);
-      const beVal = cleanTierVal(techMap.backend, ['node\\.js', 'express', 'python', 'fastapi', 'django', 'flask', 'spring', 'backend']);
-      const dbVal = cleanTierVal(techMap.database, ['mongodb', 'postgresql', 'mysql', 'redis', 'sqlite', 'supabase', 'dynamodb', 'database']);
-      const extVal = extKeys.length > 0 ? extKeys.map((k) => `${k}: ${techMap[k]}`).join(', ') : null;
+      const organized = organizeTechnologyStack({
+        rawText: text,
+        techMap,
+        userRequest,
+      });
 
       return {
         requestIntent,
+        techStackCategories: organized.categories,
         techStackDetails: {
-          frontend: feVal || 'Not specified',
-          backend: beVal || 'Not specified',
-          database: dbVal || 'Not specified',
-          external: extVal || 'Not specified',
+          frontend: organized.frontend.length > 0 ? organized.frontend.join(', ') : 'Not specified',
+          backend: organized.backend.length > 0 ? organized.backend.join(', ') : 'Not specified',
+          database: organized.database.length > 0 ? organized.database.join(', ') : 'Not specified',
+          external: [...organized.automation, ...organized.deployment].length > 0
+            ? [...organized.automation, ...organized.deployment].join(', ')
+            : 'Not specified',
         },
-        technologies: groundedTechs.length > 0 ? groundedTechs : Object.values(techMap).filter((v) => !isHeadingOnlyLabel(v)),
+        technologies: organized.categories.flatMap((c) => c.items),
       };
     }
 
