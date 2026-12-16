@@ -849,7 +849,7 @@ describe('Self-Contained 5-Stage Code-Based RAG Evaluation', () => {
   test('11. Multi-line Heading-Value Tech Stack Extraction & PPTX Table Extraction (No Heading-Only Output)', async () => {
     const { buildUniversalResponse } = await import('../src/services/universalResponseBuilder.js');
     const techDeckBuf = buildMinimalPptxBuffer([
-      ['Technology Stack', 'Frontend Stack', '- React.js', '- HTML, CSS, JavaScript', 'Backend Stack', '- Node.js', '- Express.js', 'Database & Persistence', '- MongoDB Atlas'],
+      ['Technology Stack', 'Frontend Stack', '- React.js', '- HTML, CSS, JavaScript', 'Backend Stack', '- Node.js, Express.js, MongoDB Atlas, n8n, Gmail, WhatsApp, LangGraph, REST API'],
       ['Application Workflow', '1. User submits natural-language request.', '2. Orchestrator routes to specialist agent.', '3. Verified result returns to UI.'],
     ]);
     const processed = await processBuf(
@@ -866,13 +866,25 @@ describe('Self-Contained 5-Stage Code-Based RAG Evaluation', () => {
     });
 
     expect(qTech.requestIntent).toBe('TECH_STACK');
-    expect(rendered).toMatch(/React\.js/i);
-    expect(rendered).toMatch(/Node\.js/i);
-    expect(rendered).toMatch(/Express\.js/i);
-    expect(rendered).toMatch(/MongoDB Atlas/i);
-    // Must never return bare "Frontend" / "Backend" heading-only values
-    expect(rendered).not.toMatch(/### Frontend Stack\nFrontend\n/);
-    expect(rendered).not.toMatch(/### Backend Stack\nBackend\n/);
+    expect(rendered).toMatch(/### Frontend[\s\S]*- React\.js/);
+    expect(rendered).toMatch(/### Backend[\s\S]*- Node\.js/);
+    expect(rendered).toMatch(/### Database & Persistence[\s\S]*- MongoDB Atlas/);
+    // MongoDB Atlas must appear only once (never duplicated under Backend)
+    expect(rendered.match(/MongoDB Atlas/gi)).toHaveLength(1);
+    expect(rendered).not.toMatch(/### Frontend\nFrontend\n/);
+    expect(rendered).not.toMatch(/### Backend\nBackend\n/);
+
+    const qComplete = await documentAgent.extractDocumentIntelligence(processed, 'What is the complete technology stack?');
+    const renderedComplete = buildUniversalResponse({
+      userRequest: 'What is the complete technology stack?',
+      category: 'DOCUMENT_ANALYSIS',
+      discoveredData: { documents: [{ filename: processed.filename, fileType: processed.fileType, ...qComplete }] },
+    });
+    expect(renderedComplete).toContain('### AI & Retrieval');
+    expect(renderedComplete).toContain('### Automation & Integrations');
+    expect(renderedComplete).toContain('### Communication & APIs');
+
+    console.log('\n[TECH STACK RENDERED OUTPUT]\n' + rendered);
 
     // Follow-up: "What about the backend?" & "Which database is used?"
     const qBackend = await documentAgent.extractDocumentIntelligence(processed, 'What about the backend?', '', { previousDocument: qTech });
