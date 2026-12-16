@@ -257,24 +257,45 @@ export function buildDocumentConceptBank(processed = {}, slidesOrPages = [], sco
   const isPpt = fileTypeLabel.includes('PPT');
   const citLabel = (n) => (isPpt ? `[Slide ${n}]` : `[Page ${n}]`);
 
+  // For single-page TXT/DOCX documents with Chapter/Section headings, narrow text block to the requested chapter
+  const chapterScopeRe = scope?.chapterOrSection && !/\b(?:slide|page)\b/i.test(scope.chapterOrSection)
+    ? new RegExp(`^\\s*${scope.chapterOrSection.replace(/\s+/g, '\\s*')}\\b`, 'i')
+    : null;
+  const nextChapterRe = /^\s*(?:chapter|unit|module|section|part)\s*\d+\b/i;
+
   const facts = [];
   const seenKeys = new Set();
 
   for (const sp of scopedPages) {
-    const rawLines = String(sp.text || '')
+    let pageText = String(sp.text || '');
+    if (chapterScopeRe && scopedPages.length === 1) {
+      const pageLines = pageText.split(/\r?\n/);
+      const startIdx = pageLines.findIndex((l) => chapterScopeRe.test(l));
+      if (startIdx >= 0) {
+        let endIdx = pageLines.length;
+        for (let j = startIdx + 1; j < pageLines.length; j += 1) {
+          if (nextChapterRe.test(pageLines[j])) {
+            endIdx = j;
+            break;
+          }
+        }
+        pageText = pageLines.slice(startIdx, endIdx).join('\n');
+      }
+    }
+
+    const rawLines = pageText
       .split(/\r?\n/)
       .map(cleanLine)
       .filter(Boolean);
     const heading = rawLines[0] && rawLines[0].length <= 65 ? rawLines[0] : '';
 
-    const sentences = String(sp.text || '')
+    const sentences = pageText
       .split(/(?<=[.!?])\s+|\r?\n+/)
       .map(cleanLine)
       .filter((s) => s.length >= 20 && s.split(/\s+/).length >= 4);
 
     for (const s of sentences) {
       if (s === heading && sentences.length > 1) continue;
-      // Skip raw pipe-delimited markdown table dividers
       if (/^\|[\s:-]+\|/.test(s)) continue;
       const key = s.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 60);
       if (!key || seenKeys.has(key)) continue;
@@ -293,6 +314,21 @@ export function buildDocumentConceptBank(processed = {}, slidesOrPages = [], sco
         hasMetric: /\d+(?:\.\d+)?%|\$[\d,]+|₹[\d,]+|\b\d{2,}\b/.test(s),
         isDefinition: /\b(?:is\s+a|is\s+an|refers\s+to|means|defined\s+as)\b/i.test(s),
       });
+    }
+  }
+
+  // If a topic scope was requested, prioritize facts matching that topic at the sentence level
+  if (scope?.topic && facts.length > 0) {
+    const topicTokens = scope.topic
+      .toLowerCase()
+      .split(/\s+/)
+      .filter((t) => t.length >= 3);
+    const topicFiltered = facts.filter((f) => {
+      const hay = `${f.heading} ${f.text}`.toLowerCase();
+      return topicTokens.some((t) => hay.includes(t));
+    });
+    if (topicFiltered.length > 0) {
+      return { facts: topicFiltered, scopeApplied, scopeMissing: false };
     }
   }
 
