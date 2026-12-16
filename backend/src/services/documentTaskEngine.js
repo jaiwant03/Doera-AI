@@ -79,7 +79,9 @@ export function parseDocumentTaskRequest(userRequest = '', previousTaskState = n
 
   const isAdditionalSet = /\b(?:\d+\s+more|more\s+questions?|additional\s+questions?|another\s+\d+|next\s+set)\b/i.test(lower);
   const answerKeyOnly = /\b(?:answer\s+key\s+separately|separate\s+answer\s+key|only\s+(?:the\s+)?answer\s+key)\b/i.test(lower);
-  const includeExplanations = /\b(?:with\s+explanations?|add\s+explanations?|and\s+explanations?|explain\s+(?:each\s+)?answer)\b/i.test(lower);
+  const appendAnswerKeyAtEnd = !answerKeyOnly && /\b(?:answer\s+key\s+at\s+the\s+end|put\s+(?:the\s+)?answer\s+key|with\s+(?:an?\s+)?answer\s+key|include\s+(?:an?\s+)?answer\s+key)\b/i.test(lower);
+  const tieredDifficulty = /\b(?:easy,\s*medium\s*(?:and|,)\s*difficult|divided\s+into\s+.*?(?:easy|medium|difficult|levels?))\b/i.test(lower);
+  const includeExplanations = /\b(?:with\s+explanations?|add\s+explanations?|and\s+explanations?|include\s+explanations?|explain\s+(?:each\s+)?answer)\b/i.test(lower);
   const explicitlyWithoutAnswers = /\b(?:without\s+answers?|questions?\s+only|no\s+answers?)\b/i.test(lower);
   const explicitlyWithAnswers = /\b(?:with\s+(?:detailed\s+)?answers?|and\s+answers?|give\s+(?:me\s+)?answers?\s+also|including\s+answers?)\b/i.test(lower);
 
@@ -89,8 +91,13 @@ export function parseDocumentTaskRequest(userRequest = '', previousTaskState = n
 
   // Detect multi-turn continuation commands over a previous generated task set
   let transformMode = null;
+  let explainQuestionIndex = null;
+  const explainQMatch = lower.match(/(?:explain\s+why\s+(?:the\s+)?answer\s+(?:to|for)\s+question\s+(\d+)\s+is\s+correct|why\s+is\s+question\s+(\d+)\s+correct)/i);
   if (previousTaskState) {
-    if (answerKeyOnly) transformMode = 'ANSWER_KEY_SEPARATE';
+    if (explainQMatch) {
+      transformMode = 'EXPLAIN_QUESTION_N';
+      explainQuestionIndex = parseInt(explainQMatch[1] || explainQMatch[2], 10);
+    } else if (answerKeyOnly) transformMode = 'ANSWER_KEY_SEPARATE';
     else if (/\bconvert\s+(?:them|these|it|the\s+questions?)\s+(?:into|to)\s+mcqs?\b/i.test(lower)) transformMode = 'CONVERT_TO_MCQ';
     else if (/\b(?:add\s+explanations?|explain\s+(?:the\s+)?answers?)\b/i.test(lower) && previousTaskState.taskFamily === 'MCQ_GENERATION') transformMode = 'ADD_EXPLANATIONS';
     else if (/\b(?:give\s+(?:me\s+)?answers?\s+also|add\s+answers?|with\s+answers?)\b/i.test(lower) && !parsedQty) transformMode = 'ADD_ANSWERS';
@@ -109,6 +116,16 @@ export function parseDocumentTaskRequest(userRequest = '', previousTaskState = n
     taskFamily = 'MCQ_GENERATION';
   } else if (marks && /\b(?:questions?|answers?|exam|university|prepare|generate|create|give)\b/i.test(lower)) {
     taskFamily = 'MARK_BASED_QA';
+  } else if (/\b(?:flashcards?|study\s+timetable)\b/i.test(lower)) {
+    taskFamily = 'FLASHCARDS';
+  } else if (/\b(?:calculate\s+(?:the\s+)?(?:total|totals|average|sum|mean|max|maximum|min|minimum)|missing\s+values\s+in\s+(?:this\s+)?(?:sheet|table|spreadsheet|csv)|maximum\s+and\s+minimum\s+values)\b/i.test(lower)) {
+    taskFamily = 'SPREADSHEET_CALCULATION';
+  } else if (/\b(?:missing\s+sections?|contradictory\s+statements?|contradictions?|inconsistent\s+terminology|document\s+completeness|quality\s+review)\b/i.test(lower)) {
+    taskFamily = 'QUALITY_ANALYSIS';
+  } else if (/\b(?:legal|compliance|obligations?|penalties|restrictions?|eligibility\s+requirements?|explain\s+(?:these\s+)?clauses?)\b/i.test(lower)) {
+    taskFamily = 'POLICY_COMPLIANCE';
+  } else if (/\b(?:summarize\s+(?:this\s+)?resume|extract\s+skills?\s+and\s+experience|skill\s+gaps?|draft\s+(?:a\s+)?cover\s+letter)\b/i.test(lower)) {
+    taskFamily = 'RESUME_CAREER';
   } else if (/\b(?:revision\s+notes?|study\s+guide|study\s+material|glossary|formula\s+sheet|important\s+topics?\s+for\s+exam|exam(?:ination)?\s+preparation|key\s+concepts?)\b/i.test(lower)) {
     taskFamily = 'STUDY_MATERIAL';
   } else if (/\b(?:presentation\s+script|speaker\s+script|speech\s+script)\b/i.test(lower)) {
@@ -129,6 +146,7 @@ export function parseDocumentTaskRequest(userRequest = '', previousTaskState = n
     isTaskEngineRequest: taskFamily !== 'NONE',
     taskFamily,
     transformMode,
+    explainQuestionIndex,
     quantity,
     isMaxRequested,
     marks,
@@ -136,6 +154,8 @@ export function parseDocumentTaskRequest(userRequest = '', previousTaskState = n
     includeAnswers,
     includeExplanations,
     answerKeyOnly,
+    appendAnswerKeyAtEnd,
+    tieredDifficulty,
     difficulty,
     scope,
     isAdditionalSet,
@@ -522,6 +542,35 @@ export function executeDocumentTask({
 
   // Handle Multi-Turn Continuation over previousTaskState
   if (parsedTask.taskFamily === 'FOLLOW_UP_TRANSFORMATION' && previousTaskState) {
+    if (parsedTask.transformMode === 'EXPLAIN_QUESTION_N' && parsedTask.explainQuestionIndex) {
+      const idx = parsedTask.explainQuestionIndex - 1;
+      const targetMcq = Array.isArray(previousTaskState.mcqs) ? previousTaskState.mcqs[idx] : null;
+      const targetItem = Array.isArray(previousTaskState.items) ? previousTaskState.items[idx] : null;
+      if (targetMcq) {
+        const expText = targetMcq.explanation || targetMcq.correctText;
+        return {
+          requestIntent: 'DOCUMENT_TASK_ENGINE',
+          documentTaskResult: {
+            taskFamily: 'MCQ_GENERATION',
+            foundInDocument: true,
+            markdown: `**Explanation for Question ${parsedTask.explainQuestionIndex}**\n\n**Correct Answer:** ${targetMcq.correctLetter}. ${targetMcq.correctText}\n\n${ensurePeriod(expText)}`,
+            taskState: previousTaskState,
+          },
+        };
+      }
+      if (targetItem) {
+        return {
+          requestIntent: 'DOCUMENT_TASK_ENGINE',
+          documentTaskResult: {
+            taskFamily: 'QUESTION_GENERATION',
+            foundInDocument: true,
+            markdown: `**Explanation for Question ${parsedTask.explainQuestionIndex}**\n\n${ensurePeriod(targetItem.answer || targetItem.fact?.text || '')}`,
+            taskState: previousTaskState,
+          },
+        };
+      }
+    }
+
     if (parsedTask.transformMode === 'ANSWER_KEY_SEPARATE' && Array.isArray(previousTaskState.mcqs)) {
       const md = formatMcqListMarkdown(previousTaskState.mcqs, { answerKeyOnly: true });
       return {
@@ -599,6 +648,68 @@ export function executeDocumentTask({
     }
   }
 
+  // 0. Structured Spreadsheet Calculation (preserves missing values without converting to 0)
+  if (parsedTask.taskFamily === 'SPREADSHEET_CALCULATION') {
+    const tables = Array.isArray(processed.tables) ? processed.tables : [];
+    const lines = [`**Spreadsheet Statistical Summary: ${filename}**`, ''];
+    let computedCols = 0;
+
+    for (const tbl of tables) {
+      const headers = Array.isArray(tbl.headers) ? tbl.headers : [];
+      const rows = Array.isArray(tbl.rows) ? tbl.rows : [];
+      if (headers.length === 0 || rows.length === 0) continue;
+
+      const statsRows = [];
+      for (let c = 0; c < headers.length; c += 1) {
+        const colName = headers[c] || `Column ${c + 1}`;
+        let missingCount = 0;
+        const nums = [];
+        for (const r of rows) {
+          const rawVal = Array.isArray(r) ? r[c] : r?.[colName];
+          if (rawVal === null || rawVal === undefined || String(rawVal).trim() === '') {
+            missingCount += 1;
+            continue;
+          }
+          const cleaned = String(rawVal).replace(/[$,₹,\s]/g, '');
+          const n = Number(cleaned);
+          if (Number.isFinite(n) && cleaned !== '') nums.push(n);
+        }
+        if (nums.length > 0) {
+          computedCols += 1;
+          const sum = nums.reduce((a, b) => a + b, 0);
+          const avg = sum / nums.length;
+          const min = Math.min(...nums);
+          const max = Math.max(...nums);
+          statsRows.push(
+            `| ${colName} | ${nums.length} | ${missingCount} | ${sum.toLocaleString('en-US', { maximumFractionDigits: 2 })} | ${avg.toLocaleString('en-US', { maximumFractionDigits: 2 })} | ${min.toLocaleString('en-US', { maximumFractionDigits: 2 })} | ${max.toLocaleString('en-US', { maximumFractionDigits: 2 })} |`
+          );
+        }
+      }
+      if (statsRows.length > 0) {
+        lines.push(
+          `### ${tbl.sheetName || tbl.name || 'Table'}`,
+          '',
+          '| Column | Numeric Count | Missing Values | Total | Average | Minimum | Maximum |',
+          '| --- | ---: | ---: | ---: | ---: | ---: | ---: |',
+          ...statsRows,
+          ''
+        );
+      }
+    }
+
+    if (computedCols > 0) {
+      return {
+        requestIntent: 'DOCUMENT_TASK_ENGINE',
+        documentTaskResult: {
+          taskFamily: 'SPREADSHEET_CALCULATION',
+          foundInDocument: true,
+          markdown: lines.join('\n').trim(),
+          taskState: { taskFamily: 'SPREADSHEET_CALCULATION' },
+        },
+      };
+    }
+  }
+
   // Build grounded concept bank for the requested scope
   const bank = buildDocumentConceptBank(processed, slidesOrPages, parsedTask.scope);
   if (bank.scopeMissing || bank.facts.length === 0) {
@@ -652,10 +763,14 @@ export function executeDocumentTask({
         includeExplanations: parsedTask.includeExplanations,
       })
     );
-    const md = `${shortageNote}${formatMcqListMarkdown(mcqs, {
+    const bodyMd = formatMcqListMarkdown(mcqs, {
       includeExplanations: parsedTask.includeExplanations,
       answerKeyOnly: parsedTask.answerKeyOnly,
-    })}`;
+    });
+    const keyMd = parsedTask.appendAnswerKeyAtEnd
+      ? `\n\n${formatMcqListMarkdown(mcqs, { answerKeyOnly: true })}`
+      : '';
+    const md = `${shortageNote}${bodyMd}${keyMd}`;
     return {
       requestIntent: 'DOCUMENT_TASK_ENGINE',
       documentTaskResult: {
@@ -798,13 +913,103 @@ export function executeDocumentTask({
     };
   }
 
+  // 5B. Flashcards & Study Timetable
+  if (parsedTask.taskFamily === 'FLASHCARDS') {
+    const isTimetable = /timetable/i.test(parsedTask.rawRequest);
+    if (isTimetable) {
+      const headings = [...new Set(bank.facts.map((f) => f.heading).filter(Boolean))].slice(0, 7);
+      const rows = (headings.length > 0 ? headings : bank.facts.slice(0, 5).map((_, i) => `Topic ${i + 1}`))
+        .map((h, i) => `| Session ${i + 1} | ${h} | Review key concepts & practice questions |`);
+      const md = [`**Study Timetable: ${filename}**`, '', '| Session | Document Topic | Focus |', '| --- | --- | --- |', ...rows].join('\n');
+      return {
+        requestIntent: 'DOCUMENT_TASK_ENGINE',
+        documentTaskResult: { taskFamily: 'FLASHCARDS', foundInDocument: true, markdown: md, taskState: { taskFamily: 'FLASHCARDS' } },
+      };
+    }
+    const cards = selectedFacts.map((f, i) => `**Card ${i + 1}**\n- **Front:** ${buildQuestionFromFact(f, i)}\n- **Back:** ${f.text}`);
+    return {
+      requestIntent: 'DOCUMENT_TASK_ENGINE',
+      documentTaskResult: {
+        taskFamily: 'FLASHCARDS',
+        foundInDocument: true,
+        markdown: `**Flashcards (${cards.length})**\n\n${cards.join('\n\n')}`,
+        taskState: { taskFamily: 'FLASHCARDS' },
+      },
+    };
+  }
+
+  // 5C. Legal / Policy / Compliance Analysis
+  if (parsedTask.taskFamily === 'POLICY_COMPLIANCE') {
+    const policyFacts = bank.facts
+      .filter((f) => /\b(?:must|shall|required|prohibited|penalty|deadline|eligible|expire|notify|compliance|policy|restriction|obligation)\b/i.test(f.text))
+      .slice(0, 8);
+    const chosen = policyFacts.length > 0 ? policyFacts : bank.facts.slice(0, 6);
+    const md = [
+      `**Policy & Compliance Summary: ${filename}**`,
+      '',
+      ...chosen.map((f) => `- ${f.text}`),
+      '',
+      '*Note: This explanation is based strictly on the uploaded document and does not replace professional legal advice.*',
+    ].join('\n');
+    return {
+      requestIntent: 'DOCUMENT_TASK_ENGINE',
+      documentTaskResult: { taskFamily: 'POLICY_COMPLIANCE', foundInDocument: true, markdown: md, taskState: { taskFamily: 'POLICY_COMPLIANCE' } },
+    };
+  }
+
+  // 5D. Resume & Career Extraction
+  if (parsedTask.taskFamily === 'RESUME_CAREER') {
+    const chosen = bank.facts.slice(0, 10);
+    const md = [
+      `**Documented Profile & Qualifications: ${filename}**`,
+      '',
+      ...chosen.map((f) => `- ${f.text}`),
+    ].join('\n');
+    return {
+      requestIntent: 'DOCUMENT_TASK_ENGINE',
+      documentTaskResult: { taskFamily: 'RESUME_CAREER', foundInDocument: true, markdown: md, taskState: { taskFamily: 'RESUME_CAREER' } },
+    };
+  }
+
+  // 5E. Document Quality & Completeness Analysis
+  if (parsedTask.taskFamily === 'QUALITY_ANALYSIS') {
+    const rawLines = String(processed.extractedText || '').split(/\r?\n/).map(cleanLine).filter((l) => l.length >= 20);
+    const seen = new Set();
+    const duplicates = [];
+    for (const l of rawLines) {
+      const k = l.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 60);
+      if (seen.has(k)) duplicates.push(l);
+      seen.add(k);
+    }
+    const mdLines = [`**Document Quality & Completeness Review: ${filename}**`, ''];
+    mdLines.push(`- **Distinct Extracted Facts:** ${bank.facts.length}`);
+    mdLines.push(`- **Duplicate Statements Detected:** ${duplicates.length}`);
+    if (duplicates.length > 0) {
+      mdLines.push(`- **Sample Repeated Content:** ${duplicates.slice(0, 2).join(' | ')}`);
+    }
+    const hasMetrics = bank.facts.some((f) => f.hasMetric);
+    if (!hasMetrics) {
+      mdLines.push('- **Missing Quantitative Evidence:** No explicit numerical metrics or measurements were detected.');
+    }
+    return {
+      requestIntent: 'DOCUMENT_TASK_ENGINE',
+      documentTaskResult: { taskFamily: 'QUALITY_ANALYSIS', foundInDocument: true, markdown: mdLines.join('\n'), taskState: { taskFamily: 'QUALITY_ANALYSIS' } },
+    };
+  }
+
   // 6. Standard & Mark-Based Question/Answer Generation
   const isInterview = /\binterview\b/i.test(parsedTask.rawRequest);
-  const items = selectedFacts.map((fact, idx) => ({
-    question: buildQuestionFromFact(fact, idx, { difficulty: parsedTask.difficulty, isInterview }),
-    answer: parsedTask.includeAnswers ? buildMarkBasedAnswer(fact, bank.facts, parsedTask.marks) : null,
-    fact,
-  }));
+  const items = selectedFacts.map((fact, idx) => {
+    const tierDiff = parsedTask.tieredDifficulty
+      ? (idx % 3 === 0 ? 'EASY' : idx % 3 === 1 ? 'MEDIUM' : 'DIFFICULT')
+      : parsedTask.difficulty;
+    return {
+      question: buildQuestionFromFact(fact, idx, { difficulty: tierDiff, isInterview }),
+      answer: parsedTask.includeAnswers ? buildMarkBasedAnswer(fact, bank.facts, parsedTask.marks) : null,
+      difficulty: tierDiff,
+      fact,
+    };
+  });
 
   const title = parsedTask.marks
     ? `${parsedTask.marks}-Mark Examination Questions (${items.length})`
@@ -812,11 +1017,25 @@ export function executeDocumentTask({
     ? `Interview Questions (${items.length})`
     : `Important Questions (${items.length})`;
 
-  const md = `${shortageNote}${formatQuestionListMarkdown(items, {
-    includeAnswers: parsedTask.includeAnswers,
-    marks: parsedTask.marks,
-    title,
-  })}`;
+  let mdBody = '';
+  if (parsedTask.tieredDifficulty) {
+    const easy = items.filter((i) => i.difficulty === 'EASY');
+    const med = items.filter((i) => i.difficulty === 'MEDIUM');
+    const diff = items.filter((i) => i.difficulty === 'DIFFICULT');
+    const sections = [`**Tiered Questions (${items.length})**`];
+    if (easy.length) sections.push('', formatQuestionListMarkdown(easy, { includeAnswers: parsedTask.includeAnswers, title: 'Easy Level' }));
+    if (med.length) sections.push('', formatQuestionListMarkdown(med, { includeAnswers: parsedTask.includeAnswers, title: 'Medium Level' }));
+    if (diff.length) sections.push('', formatQuestionListMarkdown(diff, { includeAnswers: parsedTask.includeAnswers, title: 'Difficult Level' }));
+    mdBody = sections.join('\n');
+  } else {
+    mdBody = formatQuestionListMarkdown(items, {
+      includeAnswers: parsedTask.includeAnswers,
+      marks: parsedTask.marks,
+      title,
+    });
+  }
+
+  const md = `${shortageNote}${mdBody}`;
 
   return {
     requestIntent: 'DOCUMENT_TASK_ENGINE',
