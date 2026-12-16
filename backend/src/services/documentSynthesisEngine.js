@@ -166,7 +166,9 @@ function synthesizePurposeAnswer(facts = [], docName = 'the document') {
   const lead = purposeFacts[0] || facts[0];
   const rest = [...purposeFacts.slice(1), ...supporting].slice(0, 4);
 
-  const leadText = lead.text.replace(/^(?:the\s+)?(?:system|application|platform|project)\s+(?:was\s+)?(?:developed|created|designed)\s+to\s+/i, '');
+  const leadText = lead.text
+    .replace(/^(?:the\s+)?(?:system|application|platform|project)\s+(?:was\s+)?(?:developed|created|designed)\s+to\s+/i, '')
+    .replace(/^(?:the\s+)?(?:primary\s+|main\s+)?(?:objective|goal|purpose)\s+is\s+to\s+/i, '');
   const intro = `Based on ${docName}, the system was developed to ${lowerFirstIfClause(ensurePeriod(leadText))}${lead.citations.length ? ` ${lead.citations.join(' ')}` : ''}`;
 
   if (rest.length === 0) return intro;
@@ -224,7 +226,10 @@ function synthesizeProposedSolutionAnswer(facts = [], docName = 'the uploaded do
   if (ordered.length === 0) return '';
   const lead = ordered[0];
   const rest = ordered.slice(1);
-  const intro = `To address the problem, ${docName ? 'the proposed system' : 'the solution'} ${lowerFirstIfClause(ensurePeriod(lead.text))}${lead.citations.length ? ` ${lead.citations.join(' ')}` : ''}`;
+  const hasSubjectLead = /^(?:[A-Z]{2,}|the\s+(?:system|platform|application|solution|proposed\s+system))\s+/i.test(lead.text);
+  const intro = hasSubjectLead
+    ? `To address the problem, ${ensurePeriod(lead.text)}${lead.citations.length ? ` ${lead.citations.join(' ')}` : ''}`
+    : `To address the problem, the proposed system ${lowerFirstIfClause(ensurePeriod(lead.text))}${lead.citations.length ? ` ${lead.citations.join(' ')}` : ''}`;
 
   if (rest.length === 0) return intro;
   return `${intro}\n\n${buildParagraphsFromFacts(rest, 3)}`;

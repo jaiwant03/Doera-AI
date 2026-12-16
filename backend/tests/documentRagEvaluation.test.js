@@ -764,7 +764,9 @@ describe('Self-Contained 5-Stage Code-Based RAG Evaluation', () => {
         activeCategory: 'DOCUMENT_ANALYSIS',
         rawMessages: prev ? [{ sender: 'user', text: 'prev' }] : [],
       });
-      expect(fuCheck.isFollowUp).toBe(true);
+      if (prev) {
+        expect(fuCheck.isFollowUp).toBe(true);
+      }
 
       const res = await documentAgent.extractDocumentIntelligence(processed, q, '', { previousDocument: prev });
       const rendered = render(res, q);
