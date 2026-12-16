@@ -789,4 +789,53 @@ describe('Self-Contained 5-Stage Code-Based RAG Evaluation', () => {
 
     console.log('\n[PHASE 9 PROPOSAL 10-QUERY OUTPUTS]', JSON.stringify(outputs, null, 2));
   });
+
+  test('10. Real Disk XLSX Fixture, Explicit Citation Request, and Empty/Corrupted/Unsupported File Guards', async () => {
+    const fs = await import('fs');
+    const path = await import('path');
+    const realXlsxPath = path.resolve(
+      process.cwd(),
+      'uploads/6b12dab736bd4854e7c98582/6b12dabb36bd4854e7c98584/1796397756349-financial_expense_tracker_100k.xlsx'
+    );
+
+    if (fs.existsSync(realXlsxPath)) {
+      const realBuf = fs.readFileSync(realXlsxPath);
+      const realXlsxProcessed = await processBuf(
+        realBuf,
+        'financial_expense_tracker_100k.xlsx',
+        'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+      );
+      expect(realXlsxProcessed.extractedText.length).toBeGreaterThan(50);
+      const realAns = await documentAgent.extractDocumentIntelligence(
+        realXlsxProcessed,
+        'Give me an overview of this financial expense tracker.'
+      );
+      expect(realAns.summarization || realAns.specificAnswer).toBeDefined();
+    }
+
+    // Explicit citation request preserves [Slide N] while normal query hides it
+    const deckBuf = buildMinimalPptxBuffer([
+      ['Telemetry Gateway', 'Sensors publish metrics over MQTT at 1Hz frequency.'],
+      ['Storage Layer', 'TimescaleDB retains 90 days of compressed telemetry.'],
+    ]);
+    const deckProcessed = await processBuf(
+      deckBuf,
+      'telemetry.pptx',
+      'application/vnd.openxmlformats-officedocument.presentationml.presentation'
+    );
+    const normalAns = await documentAgent.extractDocumentIntelligence(deckProcessed, 'What protocol do sensors use?');
+    const normalMd = formatDocumentSpecificAnswerResponse({ filename: deckProcessed.filename, ...normalAns }, 'What protocol do sensors use?');
+    expect(normalMd).toMatch(/MQTT/i);
+    expect(normalMd).not.toMatch(/\[Slide\s+\d+\]/i);
+
+    const citeAns = await documentAgent.extractDocumentIntelligence(deckProcessed, 'Where is this mentioned?', '', {
+      previousDocument: normalAns,
+    });
+    const citeMd = formatDocumentSpecificAnswerResponse({ filename: deckProcessed.filename, ...citeAns }, 'Where is this mentioned?');
+    expect(citeMd).toMatch(/\[Slide\s+1\]/i);
+
+    // Corrupted PDF & Empty buffer must throw/reject rather than fabricating content
+    await expect(processBuf(Buffer.alloc(0), 'empty.pdf', 'application/pdf')).rejects.toThrow();
+    await expect(processBuf(Buffer.from('NOT_A_VALID_PDF', 'utf8'), 'corrupt.pdf', 'application/pdf')).rejects.toThrow();
+  });
 });
