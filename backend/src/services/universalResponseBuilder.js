@@ -989,6 +989,10 @@ function sanitizeDocumentMarkdownOutput(md, userRequest = '') {
     .replace(/\n{3,}/g, '\n\n')
     .trim();
 
+  if (!out || /^(?:null|undefined|\[object Object\])$/i.test(out)) {
+    return 'The uploaded document does not contain enough information to answer this question.';
+  }
+
   return out;
 }
 
@@ -998,7 +1002,10 @@ export function buildDocumentAnalysisResponse(docs, crossDocAnalysis, task, user
   const primaryDoc = docList[0] || {};
   const requestIntent = primaryDoc.requestIntent || 'GENERAL_ANALYSIS';
   const reqLower = (userRequest || task?.userRequest || '').toLowerCase().trim();
-  const finalize = (raw) => sanitizeDocumentMarkdownOutput(raw, userRequest || task?.userRequest || '');
+  const finalize = (raw) => {
+    const cleaned = sanitizeDocumentMarkdownOutput(raw, userRequest || task?.userRequest || '');
+    return cleaned || 'The uploaded document does not contain enough information to answer this question.';
+  };
 
   // Multi-document comparison check
   const isCompareReq =
