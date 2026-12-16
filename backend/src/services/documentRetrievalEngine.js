@@ -569,6 +569,69 @@ export function retrieveEvidence(query = '', passages = [], { limit = 6, definit
   };
 }
 
+export function decomposeCompoundQuestion(query = '') {
+  const raw = String(query || '').trim();
+  if (!raw) return [];
+  const parts = raw
+    .split(/\s*(?:,\s*and\s+|\s+as\s+well\s+as\s+|;\s*|\s+and\s+(?=(?:what|which|how|why|explain|give|list|describe)\b))\s*/i)
+    .map((p) => p.replace(/[?.,!]+$/, '').trim())
+    .filter((p) => {
+      const qa = analyzeRagQuery(p);
+      return qa.baseTerms.length >= 1 || qa.conceptTerms.length >= 1;
+    });
+  return parts.slice(0, 3);
+}
+
+/**
+ * Multi-pass retrieval for compound questions:
+ * Decomposes multi-part queries into sub-questions, retrieves evidence for each part independently,
+ * merges unique passages, and tracks sub-question coverage & missing parts.
+ */
+export function retrieveCompoundEvidence(query = '', passages = [], options = {}) {
+  const baseResult = retrieveEvidence(query, passages, options);
+  const subQuestions = decomposeCompoundQuestion(query);
+  if (subQuestions.length < 2) {
+    return { ...baseResult, subQuestions, missingParts: [] };
+  }
+
+  const merged = [...baseResult.passages];
+  const seenIds = new Set(merged.map((p) => p.passageId || p.text.slice(0, 50)));
+  const missingParts = [];
+  let coveredSubCount = 0;
+
+  for (const subQ of subQuestions) {
+    const subRes = retrieveEvidence(subQ, passages, { ...options, limit: 3 });
+    if (subRes.hasSufficientEvidence && subRes.passages.length > 0) {
+      coveredSubCount += 1;
+      for (const p of subRes.passages) {
+        const key = p.passageId || p.text.slice(0, 50);
+        if (!seenIds.has(key)) {
+          seenIds.add(key);
+          merged.push(p);
+        }
+      }
+    } else {
+      missingParts.push(subQ);
+    }
+  }
+
+  const limit = options.limit || 8;
+  const finalPassages = merged.slice(0, Math.max(limit, 6));
+  const hasSufficientEvidence = baseResult.hasSufficientEvidence || coveredSubCount > 0;
+  const evidenceStatus = !hasSufficientEvidence
+    ? baseResult.evidenceStatus
+    : (missingParts.length > 0 && coveredSubCount > 0 ? 'PARTIAL' : baseResult.evidenceStatus);
+
+  return {
+    ...baseResult,
+    passages: finalPassages,
+    hasSufficientEvidence,
+    evidenceStatus,
+    subQuestions,
+    missingParts,
+  };
+}
+
 export function rankRelevantPassages(query = '', passages = [], options = {}) {
   return retrieveEvidence(query, passages, options).passages;
 }
@@ -620,6 +683,8 @@ export default {
   extractQueryTermsWithSynonyms,
   buildStructuredPassages,
   retrieveEvidence,
+  retrieveCompoundEvidence,
+  decomposeCompoundQuestion,
   rankRelevantPassages,
   buildHierarchicalSummaryItems,
 };
