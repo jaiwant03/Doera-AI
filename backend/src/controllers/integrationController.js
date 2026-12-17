@@ -53,13 +53,21 @@ export const getGmailAuthUrl = async (req, res, next) => {
       { expiresIn: '15m' }
     );
 
+    const includeRead = req.query.includeRead !== 'false';
     const stateParam = `gmail_${signedToken}`;
-    const url = googleAuthService.getGmailConnectAuthUrl(stateParam);
+    const url = googleAuthService.getGmailConnectAuthUrl(stateParam, { includeRead });
+    const scopes = [
+      'https://www.googleapis.com/auth/gmail.send',
+      'https://www.googleapis.com/auth/gmail.compose',
+      ...(includeRead ? ['https://www.googleapis.com/auth/gmail.readonly'] : []),
+      'openid',
+      'email',
+    ];
 
     res.json({
       url,
       clientId: config.googleClientId,
-      scopes: ['https://www.googleapis.com/auth/gmail.send', 'openid', 'email'],
+      scopes,
     });
   } catch (error) {
     next(error);
@@ -120,6 +128,9 @@ export const getIntegrationStatus = async (req, res, next) => {
     const isGoogleAuth = user.authProvider === 'google' && !!user.googleSubjectId;
     const effectiveMode = 'UNIFIED';
 
+    const connectedEmail = gmail?.accountEmail || gmail?.providerEmail || null;
+    const loginEmail = (user.email || '').toLowerCase();
+
     res.json({
       userId: user._id,
       email: user.email,
@@ -128,7 +139,9 @@ export const getIntegrationStatus = async (req, res, next) => {
       isGoogleAuth,
       gmail: {
         connected: !!gmail,
-        email: gmail?.accountEmail || gmail?.providerEmail || null,
+        email: connectedEmail,
+        differsFromLoginEmail: Boolean(gmail && connectedEmail && loginEmail && connectedEmail !== loginEmail),
+        grantedScopes: gmail?.grantedScopes || [],
         lastVerifiedAt: gmail?.lastVerifiedAt || null,
         status: gmail?.status || 'disconnected',
       },
