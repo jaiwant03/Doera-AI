@@ -5,10 +5,14 @@ import User from '../src/models/User.js';
 import Integration from '../src/models/Integration.js';
 import EmailDraft from '../src/models/EmailDraft.js';
 import EmailExecution from '../src/models/EmailExecution.js';
+import Approval from '../src/models/Approval.js';
 import gmailService, { buildRawMimeMessage, validateAttachments } from '../src/services/gmailService.js';
 import approvalService from '../src/services/approvalService.js';
 import executionAuthorizationService from '../src/services/executionAuthorizationService.js';
-import { sendEmail, saveDraft, listDrafts, listExecutions, getEmailStatus } from '../src/controllers/emailController.js';
+import { sendEmail, saveDraft, listDrafts, getDraftById, requestSendApproval, listExecutions, getEmailStatus } from '../src/controllers/emailController.js';
+import { getGmailAuthUrl } from '../src/controllers/integrationController.js';
+import { handleGoogleCallback } from '../src/controllers/authController.js';
+import { sanitizeOAuthReturnTo } from '../src/services/googleAuthService.js';
 import { encrypt, decrypt } from '../src/utils/encryption.js';
 
 let mongoServer;
@@ -371,5 +375,198 @@ describe('Email Assistant & Account-Specific Gmail Automation', () => {
     await getEmailStatus({ user: userA }, stRes, (e) => { throw e; });
     expect(stRes.body.differsFromLoginEmail).toBe(true);
     expect(stRes.body.connectedEmail).toBe('alice.gmail@gmail.com');
+  });
+
+  test('TEST 8: /api/email/send Enforces Approval Status, Ownership & Content-Hash (Recipient/Subject/Body/Attachments)', async () => {
+    const reqAppRes = createMockRes();
+    const baseAttachment = { filename: 'report.pdf', mimeType: 'application/pdf', size: 120, contentBase64: 'JVBERi0=' };
+    await requestSendApproval(
+      {
+        user: userA,
+        body: {
+          to: ['client@example.com'],
+          cc: ['lead@example.com'],
+          subject: 'Approved Subject',
+          body: 'Approved Body',
+          attachments: [baseAttachment],
+        },
+      },
+      reqAppRes,
+      (e) => { throw e; }
+    );
+    expect(reqAppRes.statusCode).toBe(201);
+    const approvalId = reqAppRes.body.approval._id;
+
+    // 1. Unapproved (PENDING_APPROVAL) must be rejected with 403
+    const pendingRes = createMockRes();
+    await sendEmail(
+      {
+        user: userA,
+        headers: {},
+        body: {
+          to: ['client@example.com'],
+          cc: ['lead@example.com'],
+          subject: 'Approved Subject',
+          body: 'Approved Body',
+          attachments: [baseAttachment],
+          approvalId,
+          confirmed: true,
+        },
+      },
+      pendingRes,
+      (e) => { throw e; }
+    );
+    expect(pendingRes.statusCode).toBe(403);
+    expect(pendingRes.body.code).toBe('APPROVAL_NOT_APPROVED');
+
+    // Mark approval as APPROVED
+    await Approval.findByIdAndUpdate(approvalId, { status: 'APPROVED', approvedAt: new Date() });
+
+    // 2. Cross-user approval access -> User B rejected with 403 UNAUTHORIZED_APPROVAL
+    const crossUserRes = createMockRes();
+    await sendEmail(
+      {
+        user: userB,
+        headers: {},
+        body: {
+          to: ['client@example.com'],
+          cc: ['lead@example.com'],
+          subject: 'Approved Subject',
+          body: 'Approved Body',
+          attachments: [baseAttachment],
+          approvalId,
+          confirmed: true,
+        },
+      },
+      crossUserRes,
+      (e) => { throw e; }
+    );
+    expect(crossUserRes.statusCode).toBe(403);
+    expect(crossUserRes.body.code).toBe('UNAUTHORIZED_APPROVAL');
+
+    // 3. Changed recipient after approval -> 409 APPROVAL_CONTENT_MISMATCH
+    const badRecipientRes = createMockRes();
+    await sendEmail(
+      {
+        user: userA,
+        headers: {},
+        body: {
+          to: ['attacker@example.com'],
+          cc: ['lead@example.com'],
+          subject: 'Approved Subject',
+          body: 'Approved Body',
+          attachments: [baseAttachment],
+          approvalId,
+          confirmed: true,
+        },
+      },
+      badRecipientRes,
+      (e) => { throw e; }
+    );
+    expect(badRecipientRes.statusCode).toBe(409);
+    expect(badRecipientRes.body.code).toBe('APPROVAL_CONTENT_MISMATCH');
+
+    // 4. Changed subject or body after approval -> 409 APPROVAL_CONTENT_MISMATCH
+    const badBodyRes = createMockRes();
+    await sendEmail(
+      {
+        user: userA,
+        headers: {},
+        body: {
+          to: ['client@example.com'],
+          cc: ['lead@example.com'],
+          subject: 'Approved Subject',
+          body: 'Tampered Body',
+          attachments: [baseAttachment],
+          approvalId,
+          confirmed: true,
+        },
+      },
+      badBodyRes,
+      (e) => { throw e; }
+    );
+    expect(badBodyRes.statusCode).toBe(409);
+    expect(badBodyRes.body.code).toBe('APPROVAL_CONTENT_MISMATCH');
+
+    // 5. Changed attachments after approval -> 409 APPROVAL_CONTENT_MISMATCH
+    const badAttRes = createMockRes();
+    await sendEmail(
+      {
+        user: userA,
+        headers: {},
+        body: {
+          to: ['client@example.com'],
+          cc: ['lead@example.com'],
+          subject: 'Approved Subject',
+          body: 'Approved Body',
+          attachments: [{ filename: 'other.pdf', mimeType: 'application/pdf', size: 200, contentBase64: 'JVBERi0=' }],
+          approvalId,
+          confirmed: true,
+        },
+      },
+      badAttRes,
+      (e) => { throw e; }
+    );
+    expect(badAttRes.statusCode).toBe(409);
+    expect(badAttRes.body.code).toBe('APPROVAL_CONTENT_MISMATCH');
+  });
+
+  test('TEST 9: Loading & Editing Saved Gmail Drafts Enforces User Ownership', async () => {
+    const cap = {};
+    const created = await gmailService.createOrUpdateDraft({
+      userId: userA._id,
+      to: ['hr@example.com'],
+      cc: ['cc@example.com'],
+      subject: 'Saved Draft',
+      body: 'Draft body',
+      gmailFactory: makeMockGmailFactory(cap),
+    });
+
+    // User A can load their own draft via getDraftById
+    const loadResA = createMockRes();
+    await getDraftById({ user: userA, params: { id: created.draft._id } }, loadResA, (e) => { throw e; });
+    expect(loadResA.statusCode).toBe(200);
+    expect(loadResA.body.draft.gmailDraftId).toBe('g-draft-1');
+    expect(loadResA.body.draft.subject).toBe('Saved Draft');
+
+    // User B cannot load User A's draft -> 404
+    const loadResB = createMockRes();
+    await getDraftById({ user: userB, params: { id: created.draft._id } }, loadResB, (e) => { throw e; });
+    expect(loadResB.statusCode).toBe(404);
+    expect(loadResB.body.code).toBe('DRAFT_NOT_FOUND');
+
+    // Updating loaded draft preserves gmailDraftId
+    const updated = await gmailService.createOrUpdateDraft({
+      userId: userA._id,
+      to: ['hr@example.com'],
+      subject: 'Saved Draft (Edited)',
+      body: 'Updated draft body',
+      existingDraftId: loadResA.body.draft._id,
+      gmailFactory: makeMockGmailFactory(cap),
+    });
+    expect(updated.gmailDraftId).toBe('g-draft-1');
+    expect(cap.updatedDraftId).toBe('g-draft-1');
+  });
+
+  test('TEST 10: OAuth Return Navigation Preserves /email vs /settings & Blocks Open Redirects', async () => {
+    expect(sanitizeOAuthReturnTo('/email')).toBe('/email');
+    expect(sanitizeOAuthReturnTo('/settings')).toBe('/settings?tab=integrations');
+    expect(sanitizeOAuthReturnTo('https://evil.example/phish')).toBe('/settings?tab=integrations');
+    expect(sanitizeOAuthReturnTo('//evil.example')).toBe('/settings?tab=integrations');
+
+    // Generate state from /email
+    const authRes = createMockRes();
+    await getGmailAuthUrl({ user: userA, query: { includeRead: 'true', returnTo: '/email' } }, authRes, (e) => { throw e; });
+    const parsedUrl = new URL(authRes.body.url);
+    const stateParam = parsedUrl.searchParams.get('state');
+    expect(stateParam).toMatch(/^gmail_/);
+
+    // Simulate consent cancellation from /email -> redirects back to /email?error=GoogleAuthCanceled
+    let redirectedTo = null;
+    await handleGoogleCallback(
+      { query: { error: 'access_denied', state: stateParam } },
+      { redirect: (u) => { redirectedTo = u; } }
+    );
+    expect(redirectedTo).toContain('/email?error=GoogleAuthCanceled');
   });
 });
