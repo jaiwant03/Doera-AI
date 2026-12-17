@@ -5,6 +5,7 @@ import { noStoreCache } from '../middleware/cacheMiddleware.js';
 import {
   getEmailStatus,
   listDrafts,
+  getDraftById,
   saveDraft,
   requestSendApproval,
   sendEmail,
@@ -18,6 +19,7 @@ router.use(authenticate);
 
 router.get('/status', getEmailStatus);
 router.get('/drafts', listDrafts);
+router.get('/drafts/:id', getDraftById);
 router.post('/drafts', authLimiter, saveDraft);
 router.post('/request-approval', authLimiter, requestSendApproval);
 router.post('/send', authLimiter, sendEmail);

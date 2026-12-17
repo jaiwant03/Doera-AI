@@ -2,7 +2,7 @@ import jwt from 'jsonwebtoken';
 import User from '../models/User.js';
 import Integration from '../models/Integration.js';
 import { config } from '../config/env.js';
-import googleAuthService from '../services/googleAuthService.js';
+import googleAuthService, { sanitizeOAuthReturnTo } from '../services/googleAuthService.js';
 import { encrypt } from '../utils/encryption.js';
 import { logger } from '../utils/logger.js';
 
@@ -318,29 +318,35 @@ export const googleLoginWithCredential = async (req, res, next) => {
 export const handleGoogleCallback = async (req, res) => {
   const { code, state, error } = req.query;
 
+  // 1. Check if state indicates a signed "Connect Gmail for Automation" flow
+  let isGmailConnect = false;
+  let targetUserId = null;
+  let returnTo = '/settings?tab=integrations';
+
+  if (state) {
+    try {
+      const tokenStr = state.startsWith('gmail_') ? state.slice(6) : state;
+      const decoded = jwt.verify(tokenStr, config.jwtSecret);
+      if (decoded && decoded.purpose === 'gmail_connect' && decoded.userId) {
+        isGmailConnect = true;
+        targetUserId = decoded.userId;
+        returnTo = sanitizeOAuthReturnTo(decoded.returnTo);
+      }
+    } catch (stateErr) {
+      logger.debug('[Google Auth] State is not a signed gmail_connect token:', stateErr.message);
+    }
+  }
+
   if (error || !code) {
     logger.warn('[Google Auth] Callback error received from Google:', error);
+    if (isGmailConnect) {
+      const sep = returnTo.includes('?') ? '&' : '?';
+      return res.redirect(`${config.clientUrl}${returnTo}${sep}error=GoogleAuthCanceled`);
+    }
     return res.redirect(`${config.clientUrl}/login?error=GoogleAuthCanceled`);
   }
 
   try {
-    // 1. Check if state indicates a signed "Connect Gmail for Automation" flow
-    let isGmailConnect = false;
-    let targetUserId = null;
-
-    if (state) {
-      try {
-        const tokenStr = state.startsWith('gmail_') ? state.slice(6) : state;
-        const decoded = jwt.verify(tokenStr, config.jwtSecret);
-        if (decoded && decoded.purpose === 'gmail_connect' && decoded.userId) {
-          isGmailConnect = true;
-          targetUserId = decoded.userId;
-        }
-      } catch (stateErr) {
-        logger.debug('[Google Auth] State is not a signed gmail_connect token:', stateErr.message);
-      }
-    }
-
     const { tokens, profile } = await googleAuthService.exchangeCodeForTokens(code);
 
     // Case A: Explicit Gmail authorization initiated by an authenticated user
@@ -383,7 +389,8 @@ export const handleGoogleCallback = async (req, res) => {
       await targetUser.save();
 
       logger.info(`[Google Auth] Explicit Gmail authorization linked: ${targetUser.email} -> ${profile.email}`);
-      return res.redirect(`${config.clientUrl}/settings?tab=integrations&connected=gmail&email=${encodeURIComponent(profile.email)}`);
+      const sep = returnTo.includes('?') ? '&' : '?';
+      return res.redirect(`${config.clientUrl}${returnTo}${sep}connected=gmail&email=${encodeURIComponent(profile.email)}`);
     }
 
     // Case B: Standard Google Sign-In / Login Callback

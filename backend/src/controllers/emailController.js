@@ -43,6 +43,21 @@ export const listDrafts = async (req, res, next) => {
   }
 };
 
+export const getDraftById = async (req, res, next) => {
+  try {
+    const draft = await EmailDraft.findOne({ _id: req.params.id, userId: req.user._id }).lean();
+    if (!draft) {
+      return res.status(404).json({ error: 'Draft not found or unauthorized.', code: 'DRAFT_NOT_FOUND' });
+    }
+    res.json({ success: true, draft });
+  } catch (error) {
+    if (error?.name === 'CastError') {
+      return res.status(404).json({ error: 'Draft not found or unauthorized.', code: 'DRAFT_NOT_FOUND' });
+    }
+    next(error);
+  }
+};
+
 export const saveDraft = async (req, res, next) => {
   try {
     const userId = req.user._id;
@@ -142,7 +157,7 @@ export const saveDraft = async (req, res, next) => {
 export const requestSendApproval = async (req, res, next) => {
   try {
     const userId = req.user._id;
-    const { to = [], cc = [], bcc = [], subject = '', body = '', draftId = null } = req.body || {};
+    const { to = [], cc = [], bcc = [], subject = '', body = '', attachments = [], draftId = null } = req.body || {};
     const { to: normTo, cc: normCc, bcc: normBcc } = validateEmailRecipients({ to, cc, bcc });
     if (!String(subject || '').trim() || !String(body || '').trim()) {
       return res.status(400).json({ error: 'Subject and message body are required.' });
@@ -157,7 +172,7 @@ export const requestSendApproval = async (req, res, next) => {
     }
 
     const senderEmail = integration.accountEmail || integration.providerEmail;
-    const contentHash = EmailDraft.computeContentHash({ to: normTo, cc: normCc, bcc: normBcc, subject, body });
+    const contentHash = EmailDraft.computeContentHash({ to: normTo, cc: normCc, bcc: normBcc, subject, body, attachments });
 
     const approval = await approvalService.createApproval({
       userId,
@@ -172,6 +187,10 @@ export const requestSendApproval = async (req, res, next) => {
         recipientEmail: normTo[0],
         subject,
         emailText: body,
+        attachments: (Array.isArray(attachments) ? attachments : []).map((a) => ({
+          filename: a?.filename || a?.name || '',
+          size: a?.size || 0,
+        })),
         draftId,
         contentHash,
         senderEmail,
@@ -222,7 +241,7 @@ export const sendEmail = async (req, res, next) => {
       });
     }
 
-    // If tied to a draft with a prior approval, verify the content hash hasn't mutated since approval
+    // If tied to a draft, verify ownership
     if (draftId) {
       const draft = await EmailDraft.findOne({ _id: draftId, userId });
       if (!draft) {
@@ -230,9 +249,35 @@ export const sendEmail = async (req, res, next) => {
       }
     }
     if (approvalId) {
-      const approval = await Approval.findOne({ _id: approvalId, userId });
+      const approval = await Approval.findById(approvalId);
       if (!approval) {
-        return res.status(404).json({ error: 'Approval record not found or unauthorized.' });
+        return res.status(404).json({ error: 'Approval record not found.', code: 'APPROVAL_NOT_FOUND' });
+      }
+      if (String(approval.userId) !== String(userId)) {
+        return res.status(403).json({ error: 'Unauthorized: approval belongs to another user.', code: 'UNAUTHORIZED_APPROVAL' });
+      }
+      if (approval.status !== 'APPROVED') {
+        return res.status(403).json({
+          error: `Approval is not in APPROVED state (current: ${approval.status}).`,
+          code: 'APPROVAL_NOT_APPROVED',
+        });
+      }
+      if (!['SEND_EMAIL', 'SEND_OUTREACH'].includes(approval.actionType)) {
+        return res.status(400).json({ error: 'Approval actionType does not authorize sending email.', code: 'INVALID_APPROVAL_ACTION' });
+      }
+      const computedHash = EmailDraft.computeContentHash({
+        to: normalizeEmailList(to),
+        cc: normalizeEmailList(cc),
+        bcc: normalizeEmailList(bcc),
+        subject,
+        body,
+        attachments,
+      });
+      if (!approval.actionPayload?.contentHash || approval.actionPayload.contentHash !== computedHash) {
+        return res.status(409).json({
+          error: 'Email content, recipients, or attachments changed after approval. Please re-approve before sending.',
+          code: 'APPROVAL_CONTENT_MISMATCH',
+        });
       }
     }
 

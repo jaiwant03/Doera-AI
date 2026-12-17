@@ -4,6 +4,21 @@ import jwt from 'jsonwebtoken';
 import { config } from '../config/env.js';
 import { logger } from '../utils/logger.js';
 
+const ALLOWED_OAUTH_RETURN_PATHS = new Map([
+  ['/email', '/email'],
+  ['/settings', '/settings?tab=integrations'],
+  ['/settings?tab=integrations', '/settings?tab=integrations'],
+]);
+
+/**
+ * Restrict OAuth return navigation to an allowlist of internal app routes
+ * to prevent open redirects via crafted returnTo parameters.
+ */
+export function sanitizeOAuthReturnTo(returnTo) {
+  if (typeof returnTo !== 'string') return '/settings?tab=integrations';
+  return ALLOWED_OAUTH_RETURN_PATHS.get(returnTo.trim()) || '/settings?tab=integrations';
+}
+
 /**
  * DOERA AI — Google OAuth & Authentication Service
  */

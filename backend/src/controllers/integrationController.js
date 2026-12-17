@@ -3,7 +3,7 @@ import Integration from '../models/Integration.js';
 import User from '../models/User.js';
 import { encrypt, decrypt } from '../utils/encryption.js';
 import { config } from '../config/env.js';
-import googleAuthService from '../services/googleAuthService.js';
+import googleAuthService, { sanitizeOAuthReturnTo } from '../services/googleAuthService.js';
 import { logger } from '../utils/logger.js';
 
 export const getIntegrations = async (req, res, next) => {
@@ -45,10 +45,11 @@ export const getIntegrations = async (req, res, next) => {
 export const getGmailAuthUrl = async (req, res, next) => {
   try {
     const userId = req.user._id;
+    const returnTo = sanitizeOAuthReturnTo(req.query.returnTo);
 
     // Cryptographically signed state token (expires in 15 mins)
     const signedToken = jwt.sign(
-      { userId, purpose: 'gmail_connect', ts: Date.now() },
+      { userId, purpose: 'gmail_connect', returnTo, ts: Date.now() },
       config.jwtSecret,
       { expiresIn: '15m' }
     );

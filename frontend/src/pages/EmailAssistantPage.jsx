@@ -73,7 +73,7 @@ const EmailAssistantPage = () => {
   const handleConnectGmail = async () => {
     setErrorMsg(null);
     try {
-      const res = await emailService.getAuthUrl(true);
+      const res = await emailService.getAuthUrl(true, '/email');
       if (res.url) window.location.href = res.url;
     } catch (err) {
       setErrorMsg(err.response?.data?.error || 'Unable to start Gmail authorization.');
@@ -111,6 +111,40 @@ const EmailAssistantPage = () => {
       )
     );
     updateForm({ attachments: [...form.attachments, ...readAll] });
+  };
+
+  const handleLoadDraft = async (draftId) => {
+    setBusy(true);
+    setErrorMsg(null);
+    setNotice(null);
+    try {
+      const res = await emailService.getDraft(draftId);
+      const d = res.draft;
+      setConfirmOpen(false);
+      setIsConfirmed(false);
+      setForm({
+        draftId: d._id,
+        to: (d.to || []).join(', '),
+        cc: (d.cc || []).join(', '),
+        bcc: (d.bcc || []).join(', '),
+        subject: d.subject || '',
+        body: d.body || '',
+        attachments: [],
+        threadId: d.threadId || null,
+        inReplyTo: d.inReplyTo || null,
+        references: d.references || null,
+      });
+      setActiveTab('compose');
+      setNotice(
+        d.gmailDraftId
+          ? `Loaded draft "${d.subject || '(No Subject)'}" (Gmail Draft ID: ${d.gmailDraftId}).`
+          : `Loaded DOERA preview "${d.subject || '(No Subject)'}".`
+      );
+    } catch (err) {
+      setErrorMsg(err.response?.data?.error || 'Failed to load saved draft.');
+    } finally {
+      setBusy(false);
+    }
   };
 
   const handleSaveDraft = async () => {
@@ -327,9 +361,14 @@ const EmailAssistantPage = () => {
           <div className="doera-email-panel">
             <h3 style={{ margin: 0 }}>Saved Drafts ({drafts.length})</h3>
             {drafts.map((d) => (
-              <div key={d._id} style={{ padding: 10, borderRadius: 10, background: 'rgba(255,255,255,0.03)' }}>
-                <strong>{d.subject || '(No Subject)'}</strong> — <span style={{ fontSize: 12, color: '#FF55BD' }}>{d.status}</span>
-                <div style={{ fontSize: 12, color: '#B7AFC4' }}>To: {(d.to || []).join(', ') || '—'} {d.gmailDraftId ? `| Gmail Draft: ${d.gmailDraftId}` : ''}</div>
+              <div key={d._id} style={{ padding: 10, borderRadius: 10, background: 'rgba(255,255,255,0.03)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+                <div>
+                  <strong>{d.subject || '(No Subject)'}</strong> — <span style={{ fontSize: 12, color: '#FF55BD' }}>{d.status}</span>
+                  <div style={{ fontSize: 12, color: '#B7AFC4' }}>To: {(d.to || []).join(', ') || '—'} {d.gmailDraftId ? `| Gmail Draft: ${d.gmailDraftId}` : ''}</div>
+                </div>
+                <button type="button" className="doera-btn-outline" disabled={busy} onClick={() => handleLoadDraft(d._id)}>
+                  Load in Compose
+                </button>
               </div>
             ))}
           </div>
@@ -349,13 +388,34 @@ const EmailAssistantPage = () => {
         <div className="doera-email-modal-backdrop">
           <div className="doera-email-modal">
             <h3 style={{ margin: 0 }}>Confirm Sending Email</h3>
-            <div style={{ fontSize: 13, color: '#D6D0E0' }}>
+            <div style={{ fontSize: 13, color: '#D6D0E0', display: 'flex', flexDirection: 'column', gap: 4 }}>
               <div><strong>Sender Account:</strong> {status?.connectedEmail}</div>
               <div><strong>To:</strong> {form.to}</div>
               {form.cc && <div><strong>CC:</strong> {form.cc}</div>}
               {form.bcc && <div><strong>BCC:</strong> {form.bcc}</div>}
               <div><strong>Subject:</strong> {form.subject}</div>
-              <div><strong>Attachments:</strong> {form.attachments.length} file(s)</div>
+              <div>
+                <strong>Attachments ({form.attachments.length}):</strong>{' '}
+                {form.attachments.length > 0
+                  ? form.attachments.map((a) => `${a.filename} (${Math.ceil((a.size || 0) / 1024)} KB)`).join(', ')
+                  : 'None'}
+              </div>
+            </div>
+            <div
+              style={{
+                maxHeight: 200,
+                overflowY: 'auto',
+                whiteSpace: 'pre-wrap',
+                fontSize: 13,
+                lineHeight: 1.55,
+                color: '#EDE7F4',
+                background: 'rgba(0,0,0,0.35)',
+                border: '1px solid rgba(255,255,255,0.1)',
+                borderRadius: 10,
+                padding: '10px 12px',
+              }}
+            >
+              {form.body}
             </div>
             <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13 }}>
               <input type="checkbox" checked={isConfirmed} onChange={(e) => setIsConfirmed(e.target.checked)} />
