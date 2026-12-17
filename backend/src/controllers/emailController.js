@@ -4,7 +4,7 @@ import EmailExecution from '../models/EmailExecution.js';
 import Approval from '../models/Approval.js';
 import gmailService, { normalizeEmailList, validateEmailRecipients } from '../services/gmailService.js';
 import approvalService from '../services/approvalService.js';
-import realtimeServer from '../services/realtime/websocketServer.js';
+import realtimeServer from '../websocket/wsServer.js';
 import { logger } from '../utils/logger.js';
 
 export const getEmailStatus = async (req, res, next) => {
