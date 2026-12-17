@@ -15,8 +15,7 @@ import {
   PanelLeft,
   ShieldCheck,
   Rocket,
-  Sparkles,
-  Mail
+  Sparkles
 } from 'lucide-react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
@@ -430,15 +429,6 @@ const Sidebar = ({ isOpen, onToggle, onClose }) => {
                 {pendingApprovalCount}
               </span>
             )}
-          </Link>
-
-          <Link
-            to="/email"
-            className={`doera-footer-nav-link ${location.pathname === '/email' ? 'active' : ''}`}
-            style={{ display: 'flex', alignItems: 'center', gap: 10 }}
-          >
-            <Mail size={16} color="#FF55BD" />
-            <span>Email Assistant</span>
           </Link>
 
           <Link
