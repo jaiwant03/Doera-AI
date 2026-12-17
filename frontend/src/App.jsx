@@ -11,6 +11,7 @@ import Settings from './pages/Settings';
 import ApprovalCenterPage from './pages/ApprovalCenterPage';
 import MissionControlPage from './pages/MissionControlPage';
 import CheckoutPage from './pages/CheckoutPage';
+import EmailAssistantPage from './pages/EmailAssistantPage';
 import NotFound from './pages/NotFound';
 import WorkspaceLoader from './components/UI/WorkspaceLoader';
 
@@ -85,6 +86,14 @@ function App() {
                 element={
                   <ProtectedRoute>
                     <MissionControlPage />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/email"
+                element={
+                  <ProtectedRoute>
+                    <EmailAssistantPage />
                   </ProtectedRoute>
                 }
               />
