@@ -3,6 +3,7 @@ import { google } from 'googleapis';
 import { config } from '../config/env.js';
 import { logger } from '../utils/logger.js';
 import { decrypt } from '../utils/encryption.js';
+import { formatSenderHeader } from '../services/gmailService.js';
 
 class EmailAdapter {
   constructor() {
@@ -66,7 +67,7 @@ class EmailAdapter {
 
       const utf8Subject = `=?utf-8?B?${Buffer.from(subject).toString('base64')}?=`;
       const messageParts = [
-        `From: ${integration.accountEmail || 'me'}`,
+        `From: ${integration.accountEmail ? formatSenderHeader(integration.accountEmail) : 'me'}`,
         `To: ${to}`,
         'Content-Type: text/html; charset=utf-8',
         'MIME-Version: 1.0',
