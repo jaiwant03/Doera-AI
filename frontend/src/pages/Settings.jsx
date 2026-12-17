@@ -337,42 +337,33 @@ const Settings = () => {
                     )}
                   </div>
                   <p className="doera-integration-desc">
-                    {user?.authProvider === 'google'
-                      ? integrations.gmail?.connected
-                        ? `Live sender: ${integrations.gmail.email || user?.googleEmail}. Real emails dispatch through your verified account after explicit human approval.`
-                        : 'Connect your personal Gmail account to enable real outbound email sending. Each Google user dispatches from their own address.'
-                      : 'Manual password accounts can create, edit, and preview email drafts. Live outbound email dispatch requires signing in with Google and connecting your personal Gmail account.'}
+                    {integrations.gmail?.connected
+                      ? `Live sender: ${integrations.gmail.email || user?.googleEmail}. Real emails dispatch through your verified account after explicit human approval.`
+                      : 'Connect your personal Gmail account via OAuth2 to create Gmail drafts, read emails, and send verified emails from your own address.'}
                   </p>
                 </div>
               </div>
-              <div className="doera-integration-right">
-                {user?.authProvider === 'google' ? (
-                  integrations.gmail?.connected ? (
-                    <button
-                      type="button"
-                      onClick={handleDisconnectGmail}
-                      className="doera-btn-action-outline"
-                      style={{ color: '#EF4444', borderColor: 'rgba(239, 68, 68, 0.4)' }}
-                    >
-                      Disconnect Gmail
-                    </button>
-                  ) : (
-                    <button
-                      type="button"
-                      onClick={handleConnectGmail}
-                      className="doera-btn-action-outline"
-                      style={{ background: 'linear-gradient(135deg, #F12D98 0%, #9C52E8 100%)', color: '#FFFFFF', border: 'none', fontWeight: 700 }}
-                    >
-                      Connect Gmail for Automation
-                    </button>
-                  )
+              <div className="doera-integration-right" style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+                <Link to="/email" className="doera-btn-action-outline" style={{ textDecoration: 'none' }}>
+                  Open Email Assistant
+                </Link>
+                {integrations.gmail?.connected ? (
+                  <button
+                    type="button"
+                    onClick={handleDisconnectGmail}
+                    className="doera-btn-action-outline"
+                    style={{ color: '#EF4444', borderColor: 'rgba(239, 68, 68, 0.4)' }}
+                  >
+                    Disconnect Gmail
+                  </button>
                 ) : (
                   <button
                     type="button"
-                    onClick={() => navigate('/login')}
+                    onClick={handleConnectGmail}
                     className="doera-btn-action-outline"
+                    style={{ background: 'linear-gradient(135deg, #F12D98 0%, #9C52E8 100%)', color: '#FFFFFF', border: 'none', fontWeight: 700 }}
                   >
-                    Sign In with Google
+                    Connect Gmail
                   </button>
                 )}
               </div>
