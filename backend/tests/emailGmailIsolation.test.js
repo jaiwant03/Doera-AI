@@ -272,6 +272,7 @@ describe('Email Assistant & Account-Specific Gmail Automation', () => {
       userId: userA._id,
       actionType: 'SEND_EMAIL',
       actionTitle: 'Send Leave Request',
+      purpose: 'Send leave request email to manager',
       target: { name: 'Manager', email: 'mgr@example.com' },
       actionPayload: { recipientEmail: 'mgr@example.com', subject: 'Leave', emailText: 'V1' },
     });
