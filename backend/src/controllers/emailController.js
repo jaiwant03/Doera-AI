@@ -4,6 +4,7 @@ import EmailExecution from '../models/EmailExecution.js';
 import Approval from '../models/Approval.js';
 import gmailService, { normalizeEmailList, validateEmailRecipients } from '../services/gmailService.js';
 import approvalService from '../services/approvalService.js';
+import realtimeServer from '../services/realtime/websocketServer.js';
 import { logger } from '../utils/logger.js';
 
 export const getEmailStatus = async (req, res, next) => {
@@ -298,6 +299,58 @@ export const sendEmail = async (req, res, next) => {
       draftId,
       action,
     });
+
+    // Keep Approval Center synchronized for both pre-approved and direct confirmed email sends
+    try {
+      const normTo = normalizeEmailList(to);
+      const normCc = normalizeEmailList(cc);
+      const normBcc = normalizeEmailList(bcc);
+      if (approvalId) {
+        await Approval.findOneAndUpdate(
+          { _id: approvalId, userId },
+          {
+            status: 'EXECUTED',
+            executedAt: new Date(),
+            executionService: 'Google Gmail API (User OAuth2)',
+            executionMode: 'REAL',
+            senderEmail: result.senderEmail,
+            executionResult: result,
+          }
+        );
+        realtimeServer.sendToUser(userId, 'approval_updated', { approvalId, status: 'EXECUTED' });
+      } else {
+        const auditApproval = await Approval.create({
+          userId,
+          actionTitle: `Send Email: ${subject}`,
+          actionType: 'SEND_EMAIL',
+          requestingAgent: 'Communication Agent',
+          purpose: `Send email from ${result.senderEmail} to ${normTo.join(', ')}`,
+          target: { name: normTo[0], email: normTo[0], destination: normTo[0], channel: 'Email' },
+          actionPayload: {
+            to: normTo,
+            cc: normCc,
+            bcc: normBcc,
+            recipientEmail: normTo[0],
+            subject,
+            emailText: body,
+            draftId,
+            senderEmail: result.senderEmail,
+            contentHash: EmailDraft.computeContentHash({ to: normTo, cc: normCc, bcc: normBcc, subject, body, attachments }),
+          },
+          senderEmail: result.senderEmail,
+          executionMode: 'REAL',
+          executionService: 'Google Gmail API (User OAuth2)',
+          status: 'EXECUTED',
+          approvedAt: new Date(),
+          executedAt: new Date(),
+          approvedBy: userId,
+          executionResult: result,
+        });
+        realtimeServer.sendToUser(userId, 'approval_created', { approval: auditApproval });
+      }
+    } catch (syncErr) {
+      logger.warn(`[EmailController] Non-fatal Approval Center sync notice: ${syncErr.message}`);
+    }
 
     logger.info(`[EmailController] Dispatched email for user ${userId} via ${result.senderEmail}`);
     res.json(result);

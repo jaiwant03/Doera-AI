@@ -14,6 +14,7 @@ import {
   Reply,
   Forward,
   X,
+  ShieldCheck,
 } from 'lucide-react';
 import emailService from '../services/emailService';
 import AmbientBackground from '../components/UI/AmbientBackground';
@@ -171,6 +172,21 @@ const EmailAssistantPage = () => {
     }
   };
 
+  const handleRequestApproval = async () => {
+    setBusy(true);
+    setErrorMsg(null);
+    setNotice(null);
+    try {
+      const res = await emailService.requestApproval(form);
+      setNotice(`Queued in Approval Center (ID: ${res.approval?._id}). Open Approval Center to review, edit, or approve & send.`);
+      await loadData();
+    } catch (err) {
+      setErrorMsg(err.response?.data?.error || 'Failed to queue in Approval Center.');
+    } finally {
+      setBusy(false);
+    }
+  };
+
   const handleSendConfirmed = async () => {
     if (!isConfirmed) return;
     setBusy(true);
@@ -309,6 +325,9 @@ const EmailAssistantPage = () => {
             <div className="doera-email-actions">
               <button type="button" className="doera-btn-outline" disabled={busy} onClick={handleSaveDraft}>
                 <Save size={15} /> {status?.connected ? 'Save Gmail Draft' : 'Save DOERA Preview'}
+              </button>
+              <button type="button" className="doera-btn-outline" disabled={busy || !canSendNow} onClick={handleRequestApproval}>
+                <ShieldCheck size={15} /> Queue in Approval Center
               </button>
               <button type="button" className="doera-btn-pink" disabled={busy || !canSendNow} onClick={() => setConfirmOpen(true)}>
                 <Send size={15} /> Review & Send Email
