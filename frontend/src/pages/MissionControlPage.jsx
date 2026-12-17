@@ -296,7 +296,15 @@ export const MissionControlPage = () => {
             </div>
           </div>
 
-          {!selectedMission && (
+          {loading && !selectedMission ? (
+            <div style={{ flex: 1, minHeight: '75vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <WorkspaceLoader
+                mode="inline"
+                title="Loading missions telemetry"
+                subtitle="Retrieving active swarms & execution histories..."
+              />
+            </div>
+          ) : !selectedMission && (
             <>
               {/* Header */}
           <div className="doera-mission-header">
@@ -406,13 +414,7 @@ export const MissionControlPage = () => {
 
           {/* Mission Cards List */}
           <div className="doera-missions-list">
-            {loading && missions.length === 0 ? (
-              <WorkspaceLoader
-                mode="inline"
-                title="Loading missions telemetry"
-                subtitle="Retrieving active swarms & execution histories..."
-              />
-            ) : missions.length === 0 ? (
+            {missions.length === 0 ? (
               <div style={{ textAlign: 'center', padding: '40px 0', color: '#A38FA8' }}>
                 No missions found matching current filter.
               </div>
