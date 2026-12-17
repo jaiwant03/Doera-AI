@@ -204,8 +204,8 @@ describe('Email Assistant & Account-Specific Gmail Automation', () => {
 
     const decodedRawA = Buffer.from(capA.sentRaw.replace(/-/g, '+').replace(/_/g, '/'), 'base64').toString('utf8');
     const decodedRawB = Buffer.from(capB.sentRaw.replace(/-/g, '+').replace(/_/g, '/'), 'base64').toString('utf8');
-    expect(decodedRawA).toContain('From: alice.gmail@gmail.com');
-    expect(decodedRawB).toContain('From: bob.gmail@gmail.com');
+    expect(decodedRawA).toContain('From: "Doera AI" <alice.gmail@gmail.com>');
+    expect(decodedRawB).toContain('From: "Doera AI" <bob.gmail@gmail.com>');
 
     // Cross-user isolation: User B listing drafts or executions never sees User A's records
     const reqListB = { user: userB };
