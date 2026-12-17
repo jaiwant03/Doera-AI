@@ -13,6 +13,7 @@ import {
   LogOut,
   Reply,
   Forward,
+  X,
 } from 'lucide-react';
 import emailService from '../services/emailService';
 import AmbientBackground from '../components/UI/AmbientBackground';
@@ -337,6 +338,15 @@ const EmailAssistantPage = () => {
             <input className="doera-email-input" placeholder="Search Gmail (e.g. is:unread, from:manager)" value={searchQ} onChange={(e) => setSearchQ(e.target.value)} />
             <button type="button" className="doera-btn-pink" onClick={handleSearchInbox} disabled={busy || !status?.connected}>
               <Search size={14} /> Search
+            </button>
+            <button
+              type="button"
+              className="doera-btn-outline"
+              onClick={() => { setMessages([]); setSearchQ(''); setNotice(null); setErrorMsg(null); }}
+              disabled={busy || (messages.length === 0 && !searchQ && !notice && !errorMsg)}
+              title="Clear displayed messages and search"
+            >
+              <X size={14} /> Clear
             </button>
           </div>
           {messages.map((m) => (
