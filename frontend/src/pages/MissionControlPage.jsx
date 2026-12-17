@@ -271,19 +271,34 @@ export const MissionControlPage = () => {
         )}
 
         <div className="doera-mission-page">
-          {/* Top Navbar with Back to Chat */}
+          {/* Top Navbar with Back to Chat or Back to Missions */}
           <div className="doera-mission-navbar">
-            <Link to="/chat" className="doera-mission-back-btn" title="Return to active chat workspace">
-              <ArrowLeft size={16} />
-              <span>Back to Chat</span>
-            </Link>
+            {selectedMission ? (
+              <button
+                type="button"
+                onClick={() => setSelectedMission(null)}
+                className="doera-mission-back-btn"
+                title="Return to all missions"
+                style={{ cursor: 'pointer' }}
+              >
+                <ArrowLeft size={16} />
+                <span>Back to Missions</span>
+              </button>
+            ) : (
+              <Link to="/chat" className="doera-mission-back-btn" title="Return to active chat workspace">
+                <ArrowLeft size={16} />
+                <span>Back to Chat</span>
+              </Link>
+            )}
             <div className="doera-mission-brand">
               <img src="/favicon.svg" alt="DOERA" style={{ width: 20, height: 20 }} />
               <span>DOERA AI 2.0</span>
             </div>
           </div>
 
-          {/* Header */}
+          {!selectedMission && (
+            <>
+              {/* Header */}
           <div className="doera-mission-header">
             <div>
               <h1 className="doera-mission-headline">
@@ -515,11 +530,21 @@ export const MissionControlPage = () => {
               })
             )}
           </div>
+            </>
+          )}
 
-          {/* Full Mission Dossier Modal */}
+          {/* Full Mission Dossier Standalone View */}
           {selectedMission && (
-            <div className="doera-modal-backdrop" onClick={() => setSelectedMission(null)}>
-              <div className="doera-dossier-modal" onClick={(e) => e.stopPropagation()}>
+            <div
+              className="doera-dossier-modal"
+              style={{
+                width: '100%',
+                maxWidth: '100%',
+                margin: 0,
+                maxHeight: 'none',
+                boxShadow: '0 12px 40px rgba(0,0,0,0.45)',
+              }}
+            >
                 {/* Modal Header */}
                 <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: 16 }}>
                   <div>
@@ -951,7 +976,6 @@ export const MissionControlPage = () => {
                     )}
                   </div>
                 )}
-              </div>
             </div>
           )}
         </div>
