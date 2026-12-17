@@ -365,6 +365,7 @@ describe('Email Assistant & Account-Specific Gmail Automation', () => {
       attachments: [{ filename: 'notes.txt', mimeType: 'text/plain', size: 5, contentBase64: 'aGVsbG8=' }],
     });
     const decoded = Buffer.from(rawMime.replace(/-/g, '+').replace(/_/g, '/'), 'base64').toString('utf8');
+    expect(decoded).toContain('From: "Doera AI" <alice.gmail@gmail.com>');
     expect(decoded).toContain('multipart/mixed');
     expect(decoded).toContain('notes.txt');
     expect(decoded).toContain('Cc: cc@example.com');

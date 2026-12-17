@@ -318,7 +318,7 @@ const EmailAssistantPage = () => {
           <div className="doera-email-panel">
             <h3 style={{ margin: 0 }}>Live Email Preview</h3>
             <div style={{ fontSize: 13, color: '#B7AFC4' }}>
-              <div><strong>From:</strong> {status?.connectedEmail || 'Gmail not connected'}</div>
+              <div><strong>From:</strong> {status?.connectedEmail ? `Doera AI <${status.connectedEmail}>` : 'Gmail not connected'}</div>
               <div><strong>To:</strong> {form.to || '—'}</div>
               {form.cc && <div><strong>CC:</strong> {form.cc}</div>}
               {form.bcc && <div><strong>BCC:</strong> {form.bcc}</div>}
@@ -389,7 +389,7 @@ const EmailAssistantPage = () => {
           <div className="doera-email-modal">
             <h3 style={{ margin: 0 }}>Confirm Sending Email</h3>
             <div style={{ fontSize: 13, color: '#D6D0E0', display: 'flex', flexDirection: 'column', gap: 4 }}>
-              <div><strong>Sender Account:</strong> {status?.connectedEmail}</div>
+              <div><strong>Sender Account:</strong> {status?.connectedEmail ? `Doera AI <${status.connectedEmail}>` : ''}</div>
               <div><strong>To:</strong> {form.to}</div>
               {form.cc && <div><strong>CC:</strong> {form.cc}</div>}
               {form.bcc && <div><strong>BCC:</strong> {form.bcc}</div>}

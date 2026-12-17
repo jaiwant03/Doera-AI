@@ -62,6 +62,12 @@ export function validateAttachments(attachments = []) {
   return validated;
 }
 
+export function formatSenderHeader(from, displayName = 'Doera AI') {
+  const addr = String(from || '').trim();
+  if (!addr || addr === 'me' || addr.includes('<')) return addr;
+  return `"${displayName}" <${addr}>`;
+}
+
 export function buildRawMimeMessage({
   from,
   to = [],
@@ -76,7 +82,7 @@ export function buildRawMimeMessage({
 }) {
   const utf8Subject = `=?utf-8?B?${Buffer.from(String(subject || '(No Subject)')).toString('base64')}?=`;
   const headers = [
-    `From: ${from}`,
+    `From: ${formatSenderHeader(from)}`,
     `To: ${to.join(', ')}`,
   ];
   if (cc.length > 0) headers.push(`Cc: ${cc.join(', ')}`);
