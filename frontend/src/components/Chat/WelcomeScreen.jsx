@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { createPortal } from 'react-dom';
+import { useNavigate } from 'react-router-dom';
 import { 
   Users,
   FileText,
@@ -130,6 +131,7 @@ const CORE_FEATURES = [
 ];
 
 const WelcomeScreen = ({ onSelectPrompt }) => {
+  const navigate = useNavigate();
   const [selectedFeature, setSelectedFeature] = useState(null);
   const [copied, setCopied] = useState(false);
 
@@ -210,7 +212,13 @@ const WelcomeScreen = ({ onSelectPrompt }) => {
               key={feature.id}
               type="button"
               className="doera-feature-card"
-              onClick={() => setSelectedFeature(feature)}
+              onClick={() => {
+                if (feature.id === 'email-assistant') {
+                  navigate('/email');
+                  return;
+                }
+                setSelectedFeature(feature);
+              }}
               style={{ '--card-accent': feature.accentColor }}
               aria-label={`Open ${feature.title}`}
             >
