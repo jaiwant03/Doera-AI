@@ -573,15 +573,6 @@ export const MissionControlPage = () => {
                       <span> • Created: {new Date(activeMission?.createdAt || Date.now()).toLocaleString()}</span>
                     </div>
                   </div>
-
-                  <button
-                    type="button"
-                    onClick={() => setSelectedMission(null)}
-                    style={{ background: 'none', border: 'none', color: '#A38FA8', cursor: 'pointer', fontSize: 20, padding: '0 4px' }}
-                    title="Close modal"
-                  >
-                    ✕
-                  </button>
                 </div>
 
                 {/* Dossier Navigation Tabs */}

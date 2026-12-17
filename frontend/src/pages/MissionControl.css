@@ -99,14 +99,14 @@
 }
 
 .doera-stat-card {
-  background: #0D0713;
-  border: 1px solid rgba(241, 45, 152, 0.35);
-  border-radius: 12px;
-  padding: 16px 20px;
+  background: rgba(18, 10, 26, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 18px 22px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
   transition: all 0.2s ease;
 }
 
@@ -143,10 +143,11 @@
 .doera-tabs {
   display: flex;
   gap: 6px;
-  background: #08040C;
-  padding: 4px;
-  border-radius: 10px;
-  border: 1px solid rgba(241, 45, 152, 0.3);
+  background: rgba(12, 6, 18, 0.9);
+  padding: 5px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  flex-wrap: wrap;
 }
 
 .doera-tab-btn {
@@ -174,13 +175,13 @@
 }
 
 .doera-search-input {
-  background: #08040C;
-  border: 1px solid rgba(241, 45, 152, 0.32);
-  border-radius: 8px;
-  padding: 8px 14px;
+  background: rgba(12, 6, 18, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  padding: 10px 14px;
   color: #FFFFFF;
   font-size: 13px;
-  width: 260px;
+  width: 280px;
   outline: none;
   transition: all 0.2s;
 }
@@ -190,26 +191,35 @@
   box-shadow: 0 0 10px rgba(241, 45, 152, 0.3);
 }
 
-/* Mission List */
+/* Mission List — Spacious 2-Column Responsive Grid */
 .doera-missions-list {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(460px, 1fr));
+  gap: 20px;
+}
+
+@media (max-width: 600px) {
+  .doera-missions-list {
+    grid-template-columns: 1fr;
+  }
 }
 
 .doera-mission-item {
-  background: #0D0713;
-  border: 1px solid rgba(241, 45, 152, 0.35);
-  border-radius: 14px;
-  padding: 20px 24px;
+  background: rgba(18, 10, 26, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 22px 24px;
   transition: all 0.2s ease;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 
 .doera-mission-item:hover {
-  border-color: #F12D98;
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.8), 0 0 18px rgba(241, 45, 152, 0.22);
-  transform: translateY(-1px);
+  border-color: rgba(241, 45, 152, 0.55);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65), 0 0 18px rgba(241, 45, 152, 0.16);
+  transform: translateY(-2px);
 }
 
 .doera-mission-top {
