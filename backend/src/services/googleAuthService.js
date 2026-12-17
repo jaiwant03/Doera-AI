@@ -43,16 +43,20 @@ class GoogleAuthService {
 
   /**
    * Explicit, separate OAuth consent URL specifically for "Connect Gmail for Automation"
-   * Requests https://www.googleapis.com/auth/gmail.send with offline access for a refresh token.
+   * Requests gmail.send + gmail.compose (and optionally gmail.readonly) with offline access.
    */
-  getGmailConnectAuthUrl(signedState) {
+  getGmailConnectAuthUrl(signedState, { includeRead = true } = {}) {
     const oauth2Client = this.getOAuth2Client();
     const scopes = [
       'openid',
       'https://www.googleapis.com/auth/userinfo.email',
       'https://www.googleapis.com/auth/userinfo.profile',
       'https://www.googleapis.com/auth/gmail.send',
+      'https://www.googleapis.com/auth/gmail.compose',
     ];
+    if (includeRead) {
+      scopes.push('https://www.googleapis.com/auth/gmail.readonly');
+    }
 
     return oauth2Client.generateAuthUrl({
       access_type: 'offline',

@@ -55,9 +55,14 @@ class EmailAdapter {
   async sendViaGmailOAuth(integration, to, subject, body) {
     try {
       const refreshToken = decrypt(integration.encryptedRefreshToken);
-      this.oauth2Client.setCredentials({ refresh_token: refreshToken });
-      
-      const gmail = google.gmail({ version: 'v1', auth: this.oauth2Client });
+      const userClient = new google.auth.OAuth2(
+        config.googleClientId,
+        config.googleClientSecret,
+        config.googleRedirectUri
+      );
+      userClient.setCredentials({ refresh_token: refreshToken });
+
+      const gmail = google.gmail({ version: 'v1', auth: userClient });
 
       const utf8Subject = `=?utf-8?B?${Buffer.from(subject).toString('base64')}?=`;
       const messageParts = [
