@@ -12,6 +12,8 @@ import ApprovalCenterPage from './pages/ApprovalCenterPage';
 import MissionControlPage from './pages/MissionControlPage';
 import CheckoutPage from './pages/CheckoutPage';
 import EmailAssistantPage from './pages/EmailAssistantPage';
+import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
+import TermsOfServicePage from './pages/TermsOfServicePage';
 import NotFound from './pages/NotFound';
 import WorkspaceLoader from './components/UI/WorkspaceLoader';
 
@@ -65,6 +67,8 @@ function App() {
               
               <Route path="/login" element={<Login />} />
               <Route path="/signup" element={<Signup />} />
+              <Route path="/privacy" element={<PrivacyPolicyPage />} />
+              <Route path="/terms" element={<TermsOfServicePage />} />
               <Route
                 path="/settings"
                 element={
