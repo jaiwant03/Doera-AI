@@ -64,7 +64,7 @@ class ExecutionAuthorizationService {
       gmailIntegration: hasValidGmail ? gmailIntegration : null,
       gmailConnected: hasValidGmail,
       gmailEmail: gmailIntegration?.accountEmail || gmailIntegration?.providerEmail || null,
-      canSendLiveEmail: isGoogleAuth && hasValidGmail,
+      canSendLiveEmail: hasValidGmail,
     };
   }
 
@@ -108,24 +108,13 @@ class ExecutionAuthorizationService {
 
     const { actionType, actionPayload = {}, target = {} } = approval;
 
-    // Outbound Email Action (Live Gmail OAuth2 Dispatch)
+    // Outbound Email Action (Live Gmail OAuth2 Dispatch via user's connected Gmail account)
     if (actionType === 'SEND_EMAIL' || actionType === 'SEND_OUTREACH') {
-      // Manual password users cannot dispatch real emails
-      if (!eligibility.isGoogleAuth) {
-        logger.warn(`[ExecutionAuth] Manual password user ${userId} attempted live email dispatch.`);
-        const err = new Error(
-          'Gmail connection required: Live email dispatch is only supported through personal Gmail accounts authorized via Google Sign-In. Manual password accounts can create, edit, and preview email drafts, but cannot dispatch live external emails. Please sign in with your Google account and connect Gmail in Settings to enable sending.'
-        );
-        err.statusCode = 403;
-        err.code = 'GMAIL_OAUTH_REQUIRED';
-        throw err;
-      }
-
-      // Google user has not connected Gmail -> Block real sending, require connection
+      // User must have explicitly connected their own Gmail account via OAuth2
       if (!eligibility.gmailConnected || !eligibility.gmailIntegration) {
         logger.warn(`[ExecutionAuth] User ${userId} attempted real email dispatch without connected Gmail integration.`);
         const err = new Error(
-          'Gmail connection required: You are signed in via Google, but have not authorized Gmail sending. Please visit Integrations & Settings and click "Connect Gmail for Automation".'
+          'Gmail connection required: Please visit Integrations & Settings or Email Assistant and click "Connect Gmail" to authorize sending from your own Gmail account.'
         );
         err.statusCode = 403;
         err.code = 'GMAIL_CONNECTION_REQUIRED';
