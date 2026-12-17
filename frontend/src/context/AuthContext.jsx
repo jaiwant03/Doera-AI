@@ -4,8 +4,17 @@ import wsClient from '../services/websocket';
 
 const AuthContext = createContext(null);
 
+function getStoredUser() {
+  try {
+    const raw = localStorage.getItem('doera_user');
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
+
 export const AuthProvider = ({ children }) => {
-  const [user, setUser] = useState(null);
+  const [user, setUser] = useState(getStoredUser);
   const [token, setToken] = useState(localStorage.getItem('doera_token') || null);
   const [loading, setLoading] = useState(true);
 
@@ -30,7 +39,9 @@ export const AuthProvider = ({ children }) => {
           wsClient.connect();
         } catch (err) {
           console.error('[DOERA Auth] Failed to verify current user:', err);
-          logout();
+          if (err?.response?.status === 401) {
+            logout();
+          }
         }
       }
       setLoading(false);

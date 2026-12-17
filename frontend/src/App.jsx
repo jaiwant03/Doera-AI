@@ -37,6 +37,26 @@ const ProtectedRoute = ({ children }) => {
   return children;
 };
 
+// Public Route Wrapper — keeps already-logged-in users inside /chat until they explicitly log out
+const PublicGuestRoute = ({ children }) => {
+  const { user, token, loading } = useAuth();
+
+  if (loading && (token || user)) {
+    return (
+      <WorkspaceLoader
+        title="Restoring DOERA AI session"
+        subtitle="Signing you back into your workspace..."
+      />
+    );
+  }
+
+  if (token || user) {
+    return <Navigate to="/chat" replace />;
+  }
+
+  return children;
+};
+
 function App() {
   return (
     <Router>
@@ -44,8 +64,8 @@ function App() {
         <AuthProvider>
           <ChatProvider>
             <Routes>
-              {/* Public Landing Page at Root / */}
-              <Route path="/" element={<LandingPage />} />
+              {/* Public Landing Page at Root / (redirects to /chat if already logged in) */}
+              <Route path="/" element={<PublicGuestRoute><LandingPage /></PublicGuestRoute>} />
               
               {/* Authenticated Chat Workspace at /chat */}
               <Route
@@ -65,8 +85,8 @@ function App() {
                 }
               />
               
-              <Route path="/login" element={<Login />} />
-              <Route path="/signup" element={<Signup />} />
+              <Route path="/login" element={<PublicGuestRoute><Login /></PublicGuestRoute>} />
+              <Route path="/signup" element={<PublicGuestRoute><Signup /></PublicGuestRoute>} />
               <Route path="/privacy" element={<PrivacyPolicyPage />} />
               <Route path="/terms" element={<TermsOfServicePage />} />
               <Route
