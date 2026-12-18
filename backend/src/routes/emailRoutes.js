@@ -10,6 +10,7 @@ import {
   requestSendApproval,
   sendEmail,
   listMessages,
+  getMessageById,
   listExecutions,
 } from '../controllers/emailController.js';
 
@@ -24,6 +25,7 @@ router.post('/drafts', authLimiter, saveDraft);
 router.post('/request-approval', authLimiter, requestSendApproval);
 router.post('/send', authLimiter, sendEmail);
 router.get('/messages', listMessages);
+router.get('/messages/:id', getMessageById);
 router.get('/executions', listExecutions);
 
 export default router;

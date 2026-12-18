@@ -378,6 +378,21 @@ export const listMessages = async (req, res, next) => {
   }
 };
 
+export const getMessageById = async (req, res, next) => {
+  try {
+    const result = await gmailService.getMessageByIdForUser({
+      userId: req.user._id,
+      messageId: req.params.id,
+    });
+    res.json(result);
+  } catch (error) {
+    if (error.statusCode) {
+      return res.status(error.statusCode).json({ error: error.message, code: error.code });
+    }
+    next(error);
+  }
+};
+
 export const listExecutions = async (req, res, next) => {
   try {
     const executions = await EmailExecution.find({ userId: req.user._id })

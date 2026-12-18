@@ -523,8 +523,38 @@ class GmailService {
     }
   }
 
+function decodeBase64Url(data = '') {
+  if (!data) return '';
+  const normalized = String(data).replace(/-/g, '+').replace(/_/g, '/');
+  return Buffer.from(normalized, 'base64').toString('utf8');
+}
+
+function extractMessageParts(payload) {
+  let textBody = '';
+  let htmlBody = '';
+  const attachments = [];
+
+  const walk = (part) => {
+    if (!part) return;
+    const mime = String(part.mimeType || '').toLowerCase();
+    if (part.filename && part.body?.attachmentId) {
+      attachments.push({ filename: part.filename, mimeType: mime, size: part.body.size || 0 });
+    } else if (mime === 'text/plain' && part.body?.data && !textBody) {
+      textBody = decodeBase64Url(part.body.data);
+    } else if (mime === 'text/html' && part.body?.data && !htmlBody) {
+      htmlBody = decodeBase64Url(part.body.data);
+    }
+    if (Array.isArray(part.parts)) {
+      for (const child of part.parts) walk(child);
+    }
+  };
+
+  walk(payload);
+  return { textBody, htmlBody, attachments };
+}
+
   /**
-   * Read & search messages in the authenticated user's own Gmail mailbox (requires gmail.readonly).
+   * Read & search only messages sent via Doera AI in the authenticated user's Gmail mailbox (requires gmail.readonly).
    */
   async listMessagesForUser({ userId, query = '', maxResults = 10, gmailFactory = null }) {
     const safeMax = Math.min(Math.max(1, parseInt(maxResults, 10) || 10), 25);
@@ -533,9 +563,12 @@ class GmailService {
       gmailFactory,
     });
 
+    const userQ = String(query || '').trim();
+    const scopedQuery = userQ ? `from:"Doera AI" (${userQ})` : 'from:"Doera AI"';
+
     const listRes = await gmail.users.messages.list({
       userId: 'me',
-      q: String(query || '').trim() || undefined,
+      q: scopedQuery,
       maxResults: safeMax,
     });
 
@@ -550,11 +583,15 @@ class GmailService {
       });
       const headers = msgRes?.data?.payload?.headers || [];
       const getH = (name) => headers.find((h) => h.name?.toLowerCase() === name.toLowerCase())?.value || '';
+      const fromHeader = getH('From');
+      if (fromHeader && !/doera\s*ai/i.test(fromHeader)) {
+        continue;
+      }
       messages.push({
         id: msgRes.data.id,
         threadId: msgRes.data.threadId,
         snippet: msgRes.data.snippet || '',
-        from: getH('From'),
+        from: fromHeader,
         to: getH('To'),
         subject: getH('Subject'),
         date: getH('Date'),
@@ -566,6 +603,57 @@ class GmailService {
       success: true,
       senderEmail,
       messages,
+    };
+  }
+
+  /**
+   * Fetch the complete body and metadata for a single Doera AI message (requires gmail.readonly).
+   */
+  async getMessageByIdForUser({ userId, messageId, gmailFactory = null }) {
+    if (!messageId) {
+      throw createHttpError('Message ID is required.', 400, 'MISSING_MESSAGE_ID');
+    }
+    const { gmail, senderEmail } = await this.getAuthenticatedGmailClient(userId, {
+      requiredScopes: ['https://www.googleapis.com/auth/gmail.readonly'],
+      gmailFactory,
+    });
+
+    const msgRes = await gmail.users.messages.get({
+      userId: 'me',
+      id: messageId,
+      format: 'full',
+    });
+
+    const payload = msgRes?.data?.payload || {};
+    const headers = payload.headers || [];
+    const getH = (name) => headers.find((h) => h.name?.toLowerCase() === name.toLowerCase())?.value || '';
+    const fromHeader = getH('From');
+
+    if (fromHeader && !/doera\s*ai/i.test(fromHeader)) {
+      const sentByDoera = await EmailExecution.exists({ userId, gmailMessageId: messageId, status: 'SENT' });
+      if (!sentByDoera) {
+        throw createHttpError('Only messages sent via Doera AI can be viewed here.', 403, 'NOT_DOERA_MESSAGE');
+      }
+    }
+
+    const { textBody, htmlBody, attachments } = extractMessageParts(payload);
+    return {
+      success: true,
+      senderEmail,
+      message: {
+        id: msgRes.data.id,
+        threadId: msgRes.data.threadId,
+        snippet: msgRes.data.snippet || '',
+        from: fromHeader,
+        to: getH('To'),
+        cc: getH('Cc'),
+        subject: getH('Subject'),
+        date: getH('Date'),
+        messageIdHeader: getH('Message-ID'),
+        textBody: textBody || '',
+        htmlBody: htmlBody || '',
+        attachments,
+      },
     };
   }
 }
