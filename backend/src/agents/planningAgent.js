@@ -87,24 +87,41 @@ function parseTimeToMinutes(timeStr) {
  * Validates schedule chronology, start < end intervals, overlaps, meal cadence, and requested day coverage.
  * Shared deterministically between PlanningAgent and VerificationAgent.
  */
-export function validateSchedule(schedule = [], { requestedDays = null, requestedMonths = null, missionType = null } = {}) {
-  const isRoadmap = missionType === MISSION_TYPES.PROJECT_ROADMAP || missionType === MISSION_TYPES.BUSINESS_STRATEGY;
+export function validateSchedule(schedule = [], { requestedDays = null, requestedMonths = null, requestedHours = null, isContinuousHours = false, planKind = 'EVENT', missionType = null } = {}) {
+  const isNonTimedPlan =
+    missionType === MISSION_TYPES.PROJECT_ROADMAP ||
+    missionType === MISSION_TYPES.BUSINESS_STRATEGY ||
+    ['COMPARISON', 'RISK_ANALYSIS', 'TASK_BREAKDOWN', 'RESEARCH_TIMELINE', 'SOFTWARE_ROADMAP', 'BUSINESS_OR_MARKETING', 'CLARIFICATION_NEEDED'].includes(planKind);
   if (!Array.isArray(schedule) || schedule.length === 0) {
+    if (['COMPARISON', 'RISK_ANALYSIS', 'TASK_BREAKDOWN', 'CLARIFICATION_NEEDED'].includes(planKind)) {
+      return {
+        isValid: true,
+        isChronological: true,
+        hasOverlaps: false,
+        allTimestampsValid: true,
+        daysCovered: 0,
+        expectedDays: 0,
+        overlapDetails: [],
+        chronologyIssues: [],
+        mealBreakStatus: 'N/A',
+        missingInformation: [],
+      };
+    }
     return {
       isValid: false,
       isChronological: false,
       hasOverlaps: false,
       allTimestampsValid: false,
       daysCovered: 0,
-      expectedDays: requestedDays || (isRoadmap ? 0 : 1),
+      expectedDays: requestedDays || (isNonTimedPlan ? 0 : 1),
       overlapDetails: [],
       chronologyIssues: ['No schedule blocks present.'],
-      mealBreakStatus: isRoadmap ? 'N/A' : 'Missing',
+      mealBreakStatus: isNonTimedPlan ? 'N/A' : 'Missing',
       missingInformation: ['Complete schedule entries are missing.'],
     };
   }
 
-  if (isRoadmap) {
+  if (isNonTimedPlan) {
     const periodsCovered = schedule.length;
     const milestonesCount = schedule.reduce((sum, s) => sum + ((s.items || []).length), 0);
     return {
@@ -187,7 +204,9 @@ export function validateSchedule(schedule = [], { requestedDays = null, requeste
     }
   }
 
-  const expectedDays = requestedDays || schedule.length;
+  const expectedDays = isContinuousHours && requestedHours
+    ? schedule.length
+    : (requestedDays || schedule.length);
   const daysCovered = schedule.length;
   const durationMatch = daysCovered === expectedDays;
   const duplicateCheck = detectDuplicateDailySchedules(schedule);
@@ -256,24 +275,28 @@ class PlanningAgent {
 
     logger.info(`[Planning Agent] Formulating ${missionType} plan for: "${userRequest}"`);
 
+    const planKind = constraints.planKind || 'EVENT';
     const isRoadmap = missionType === MISSION_TYPES.PROJECT_ROADMAP || missionType === MISSION_TYPES.BUSINESS_STRATEGY;
     const isPersonalSchedule = missionType === MISSION_TYPES.PERSONAL_SCHEDULE;
     const sharedContext = taskContext.sharedContext || buildSharedPlanningContext({ userRequest, constraints, missionType });
     const participantCount = constraints.participantCount || priorPlan?.scale?.participants || sharedContext.resolved.participants || null;
+    const requestedHours = constraints.requestedHours || priorPlan?.scale?.hours || null;
+    const isContinuousHours = Boolean(constraints.isContinuousHours || (requestedHours && requestedHours >= 12));
     const requestedDays = isPersonalSchedule
       ? 1
-      : constraints.requestedDays || (isRoadmap ? null : (priorPlan?.scale?.days || sharedContext.resolved.days));
+      : constraints.requestedDays || (requestedHours ? Math.max(1, Math.ceil(requestedHours / 24)) : (isRoadmap ? null : (priorPlan?.scale?.days || sharedContext.resolved.days)));
     const requestedMonths = constraints.requestedMonths || (isRoadmap ? 6 : null);
 
     let generatedPlan = null;
     const constraintCheck = extractConstraints(userRequest, { intentCategory: 'MISSION_PLANNING' });
 
-    // 1. Follow-up budget-driven schedule adjustment OR Deterministic schedule/plan generation
+    // 1. Follow-up budget-driven / constraint-driven schedule adjustment OR Adaptive domain planning
     if (taskContext.followUpType === 'MISSION_PLANNING_CONTINUATION' && priorPlan) {
       generatedPlan = this.revisePlanForFollowUp(userRequest, priorPlan, { constraints, priorBudget });
     } else if (isPersonalSchedule) {
       const sched = buildPersonalSchedulePlan(userRequest);
       generatedPlan = {
+        planKind: 'PERSONAL_SCHEDULE',
         missionType: MISSION_TYPES.PERSONAL_SCHEDULE,
         missionTitle: 'Personal Time-Blocked Daily Schedule',
         objective: userRequest,
@@ -311,10 +334,29 @@ class PlanningAgent {
             ? ['Explicit task names and time windows/durations (e.g. "9am-10:30am Deep work, 11am Team sync 45m")']
             : [],
       };
+    } else if (constraints.needsClarification) {
+      generatedPlan = this.buildClarificationPlan(userRequest, constraints);
+    } else if (planKind === 'COMPARISON') {
+      generatedPlan = this.buildComparisonPlan(userRequest, constraints, researchContext);
+    } else if (planKind === 'RISK_ANALYSIS') {
+      generatedPlan = this.buildRiskAnalysisPlan(userRequest, constraints);
+    } else if (planKind === 'TASK_BREAKDOWN') {
+      generatedPlan = this.buildTaskBreakdownPlan(userRequest, constraints);
+    } else if (planKind === 'RESEARCH_TIMELINE') {
+      generatedPlan = this.buildResearchPlan(userRequest, constraints);
+    } else if (planKind === 'BUSINESS_OR_MARKETING') {
+      generatedPlan = this.buildBusinessOrCampaignPlan(userRequest, constraints);
+    } else if (planKind === 'SOFTWARE_ROADMAP' || isRoadmap) {
+      generatedPlan = this.buildDeterministicRoadmap(userRequest, requestedMonths || 6, constraints);
     } else {
-      generatedPlan = isRoadmap
-        ? this.buildDeterministicRoadmap(userRequest, requestedMonths || 6, constraints)
-        : this.buildDeterministicEventPlan(userRequest, { participantCount, requestedDays, missionType, constraints });
+      generatedPlan = this.buildDeterministicEventPlan(userRequest, {
+        participantCount,
+        requestedDays,
+        requestedHours,
+        isContinuousHours,
+        missionType,
+        constraints,
+      });
     }
 
     if (constraintCheck.conflicts.length > 0) {
@@ -326,16 +368,24 @@ class PlanningAgent {
 
     // Ensure scale, validation metadata, and missing details are consistently attached
     if (!generatedPlan.scale) generatedPlan.scale = {};
-    if (participantCount) generatedPlan.scale.participants = participantCount;
-    if (requestedDays && !isRoadmap) generatedPlan.scale.days = requestedDays;
+    if (participantCount && !['COMPARISON', 'RISK_ANALYSIS', 'TASK_BREAKDOWN', 'CLARIFICATION_NEEDED'].includes(generatedPlan.planKind)) {
+      generatedPlan.scale.participants = participantCount;
+    }
+    if (requestedHours) generatedPlan.scale.hours = requestedHours;
+    if (requestedDays && !isRoadmap && !['COMPARISON', 'RISK_ANALYSIS', 'TASK_BREAKDOWN', 'CLARIFICATION_NEEDED'].includes(generatedPlan.planKind)) {
+      generatedPlan.scale.days = requestedDays;
+    }
     if (!generatedPlan.scale.duration) {
       generatedPlan.scale.duration = constraints.durationLabel || (requestedMonths ? `${requestedMonths} Months` : `${requestedDays || 2} ${(requestedDays || 2) === 1 ? 'Day' : 'Days'}`);
     }
     generatedPlan.sharedContext = sharedContext;
 
     const validation = validateSchedule(generatedPlan.schedule, {
-      requestedDays: isRoadmap ? null : (requestedDays || generatedPlan.schedule.length),
+      requestedDays: isRoadmap ? null : (requestedDays || generatedPlan.schedule?.length),
       requestedMonths,
+      requestedHours,
+      isContinuousHours,
+      planKind: generatedPlan.planKind || planKind,
       missionType,
     });
     generatedPlan.scheduleValidation = validation;
