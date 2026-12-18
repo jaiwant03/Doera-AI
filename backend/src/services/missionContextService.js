@@ -29,29 +29,49 @@ export const MISSION_TYPES = {
 };
 
 /**
- * Extracts duration in days, months, participant counts, and budget constraints dynamically from text.
+ * Extracts duration in hours, days, weeks, or months, participant counts,
+ * budget constraints, currency, scope, inclusions, restrictions, and planKind dynamically.
  */
 export function extractMissionConstraints(text = '') {
-  const lower = String(text || '').toLowerCase();
+  const raw = String(text || '');
+  const lower = raw.toLowerCase();
 
-  // Duration extraction (days or months)
+  // Duration extraction (hours, days, weeks, or months)
+  let requestedHours = null;
   let requestedDays = null;
   let requestedMonths = null;
   let durationLabel = null;
+  let isContinuousHours = false;
 
   const wordToNum = {
     one: 1, two: 2, three: 3, four: 4, five: 5,
     six: 6, seven: 7, eight: 8, nine: 9, ten: 10,
     eleven: 11, twelve: 12, thirteen: 13, fourteen: 14,
-    fifteen: 15, twenty: 20, thirty: 30,
+    fifteen: 15, twenty: 20, twentyfour: 24, thirty: 30, thirtysix: 36, fortyeight: 48,
   };
+
+  const hourMatch =
+    lower.match(/\b(\d+(?:\.\d+)?)[\s-]*(?:hour|hours|hr|hrs)\b/) ||
+    lower.match(/\b(twelve|twenty[\s-]?four|thirty[\s-]?six|forty[\s-]?eight)[\s-]*(?:hour|hours|hr|hrs)\b/);
+  if (hourMatch) {
+    const key = String(hourMatch[1]).replace(/[\s-]+/g, '');
+    requestedHours = wordToNum[key] || Math.round(parseFloat(hourMatch[1]));
+    if (requestedHours > 0) {
+      isContinuousHours = requestedHours >= 12;
+      durationLabel = isContinuousHours
+        ? `${requestedHours} Hours (Continuous)`
+        : `${requestedHours} ${requestedHours === 1 ? 'Hour' : 'Hours'}`;
+    }
+  }
 
   const dayMatch =
     lower.match(/\b(\d+)[\s-]*(?:day|days)\b/) ||
     lower.match(/\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen)[\s-]*(?:day|days)\b/);
   if (dayMatch) {
     requestedDays = wordToNum[dayMatch[1]] || parseInt(dayMatch[1], 10);
-    durationLabel = `${requestedDays} ${requestedDays === 1 ? 'Day' : 'Days'}`;
+    if (!durationLabel) {
+      durationLabel = `${requestedDays} ${requestedDays === 1 ? 'Day' : 'Days'}`;
+    }
   }
 
   const monthMatch =
@@ -72,31 +92,31 @@ export function extractMissionConstraints(text = '') {
     durationLabel = `${requestedWeeks} ${requestedWeeks === 1 ? 'Week' : 'Weeks'}`;
   }
 
-  // Participant extraction (only when explicitly mentioned or implied)
-  const paxMatch = text.match(/\b(\d+)\s*(?:participants?|students?|hackers?|attendees?|delegates?|members?|people|learners?)\b/i);
-  const participantCount = paxMatch ? parseInt(paxMatch[1], 10) : null;
+  // Participant / audience size extraction (only when explicitly mentioned)
+  const paxMatch = raw.match(/\b([\d,]+)\s*(?:participants?|students?|hackers?|attendees?|delegates?|members?|people|learners?|users?|guests?|developers?)\b/i);
+  const participantCount = paxMatch ? parseInt(paxMatch[1].replace(/,/g, ''), 10) : null;
 
-  // Budget extraction (supports ₹, Rs, INR, $, USD, and 50k shorthand)
+  // Budget extraction (supports ₹, Rs, INR, $, USD, €, EUR, £, GBP, and 50k shorthand)
   let budgetConstraint = null;
   let currency = 'INR';
-  const kBudgetMatch = text.match(/(?:₹|Rs\.?|INR|\$)?\s*(\d+(?:\.\d+)?)\s*k\b/i);
-  const inrMatch =
-    text.match(/(?:₹|Rs\.?|INR)\s*([\d,]+(?:\.\d+)?)/i) ||
-    text.match(/\b(?:budget|under|within|limit|reduce(?:\s+the)?\s+budget(?:\s+to)?|increase(?:\s+the)?\s+budget(?:\s+to)?|to)\s*(?:of|is|:)?\s*(?:₹|Rs\.?|INR)?\s*([\d,]{3,})(?:\s*(?:rupees|inr))?/i);
-  const usdMatch = text.match(/\$\s*([\d,]+(?:\.\d+)?)/);
+  if (raw.includes('$') || /\busd\b/i.test(lower)) currency = 'USD';
+  else if (raw.includes('€') || /\beur\b/i.test(lower)) currency = 'EUR';
+  else if (raw.includes('£') || /\bgbp\b/i.test(lower)) currency = 'GBP';
 
-  if (usdMatch && !inrMatch) {
-    currency = 'USD';
-    budgetConstraint = Math.round(parseFloat(usdMatch[1].replace(/,/g, '')));
-  } else if (inrMatch && inrMatch[1]) {
-    const val = Math.round(parseFloat(inrMatch[1].replace(/,/g, '')));
+  const kBudgetMatch = raw.match(/(?:₹|Rs\.?|INR|\$|€|£)?\s*(\d+(?:\.\d+)?)\s*k\b/i);
+  const currencyAmountMatch =
+    raw.match(/(?:₹|Rs\.?|INR|\$|€|£)\s*([\d,]+(?:\.\d+)?)/i) ||
+    raw.match(/\b(?:budget|under|within|below|limit|cap|reduce(?:\s+the)?\s+budget(?:\s+to)?|increase(?:\s+the)?\s+budget(?:\s+to)?)\s*(?:of|is|at|to|:)?\s*(?:₹|Rs\.?|INR|\$|€|£)?\s*([\d,]{3,})(?:\s*(?:rupees|inr|usd|dollars|eur|gbp))?/i);
+
+  if (currencyAmountMatch && currencyAmountMatch[1]) {
+    const val = Math.round(parseFloat(currencyAmountMatch[1].replace(/,/g, '')));
     if (!Number.isNaN(val) && val > 0) budgetConstraint = val;
-  } else if (kBudgetMatch && /\b(budget|inr|rs|₹|\$|rupees)\b/i.test(text)) {
-    if (text.includes('$')) currency = 'USD';
+  } else if (kBudgetMatch && /\b(budget|inr|rs|₹|\$|€|£|rupees|dollars|within|under|below)\b/i.test(raw)) {
     const val = Math.round(parseFloat(kBudgetMatch[1]) * 1000);
     if (!Number.isNaN(val) && val > 0) budgetConstraint = val;
   }
 
+  // Event & domain classification
   let eventType = 'event';
   if (/\bhackathon\b|\bcoding\s+marathon/i.test(lower)) eventType = 'hackathon';
   else if (/\bbootcamp\b/i.test(lower)) eventType = 'bootcamp';
@@ -106,7 +126,57 @@ export function extractMissionConstraints(text = '') {
   else if (/\bfest\b|\bfestival\b|\bcultural\b|\bcarnival\b/i.test(lower)) eventType = 'fest';
   else if (/\bmeetup\b|\bnetworking\b/i.test(lower)) eventType = 'meetup';
 
+  // Scope & geography extraction
+  let scope = null;
+  if (/\binternational\b|\bglobal\b/i.test(lower)) scope = 'international';
+  else if (/\bnational\b|\binter[-\s]?college\b/i.test(lower)) scope = 'national';
+  else if (/\bcollege\b|\bcampus\b|\buniversity\b|\bdepartment\b/i.test(lower)) scope = 'campus';
+  else if (/\bcorporate\b|\benterprise\b|\bcompany\b/i.test(lower)) scope = 'corporate';
+
+  const locMatch = raw.match(/\b(?:in|at)\s+([A-Z][a-zA-Z]+(?:\s+[A-Z][a-zA-Z]+){0,2})\b/);
+  const location = locMatch && !/^(Day|Month|Week|Phase|January|February|March|April|May|June|July|August|September|October|November|December)$/i.test(locMatch[1])
+    ? locMatch[1]
+    : null;
+
+  // Inclusions & restrictions
+  const inclusions = [];
+  if (/\bindustry\s+speakers?\b|\bguest\s+speakers?\b|\bkeynote\b/i.test(lower)) inclusions.push('industry speakers');
+  if (/\bmentor(?:s|ship)?\b/i.test(lower)) inclusions.push('mentorship');
+  if (/\bprize(?:s| pool)?\b|\bawards?\b/i.test(lower)) inclusions.push('prizes & awards');
+  if (/\bcertificate(?:s)?\b/i.test(lower)) inclusions.push('certificates');
+  if (/\bworkshop(?:s)?\b/i.test(lower) && eventType !== 'workshop') inclusions.push('workshops');
+  if (/\blive\s*stream\b|\bhybrid\b|\bonline\b/i.test(lower)) inclusions.push('hybrid / online streaming');
+
+  const restrictions = [];
+  const restrictMatch = raw.match(/\b(?:without|no|exclude|avoid)\s+([^.,;]+)/gi);
+  if (restrictMatch) {
+    restrictMatch.forEach((m) => restrictions.push(m.trim()));
+  }
+
+  // Generalized task domain / planKind detection
+  let planKind = 'EVENT';
+  const isCompare = /\b(compare|comparison|versus|vs\.?|trade[-\s]?offs?|pros\s+and\s+cons|which\s+is\s+better)\b/i.test(lower);
+  const isRiskOnly = /\b(analyze|assess|identify|evaluate)\b.*\brisks?\b|\brisk\s+(?:analysis|assessment|matrix)\b/i.test(lower) && !/\b(organize|plan|launch|hackathon|workshop|conference|campaign|roadmap)\b/i.test(lower);
+  const isBreakdownOnly = /\b(break\s+down|decompose|work\s+breakdown|wbs|manageable\s+tasks?|actionable\s+tasks?)\b/i.test(lower) && !/\b(hackathon|workshop|conference|budget)\b/i.test(lower);
+  const isResearchTimeline = /\b(research\s+project|thesis|dissertation|literature\s+study|experimental\s+study|study\s+timeline)\b/i.test(lower);
+  const isBusinessOrCampaign = /\b(business\s+launch|startup\s+launch|product\s+launch|go[-\s]?to[-\s]?market|gtm|marketing\s+campaign|fundraising\s+campaign|growth\s+strategy|business\s+strategy)\b/i.test(lower);
+  const isSoftwareRoadmap = /\b(website|web\s+app|mobile\s+app|saas|software|platform|portal|api|system|architecture|implementation\s+roadmap|development\s+roadmap)\b/i.test(lower) && !/\b(hackathon|workshop|conference|symposium)\b/i.test(lower);
+
+  if (isCompare) planKind = 'COMPARISON';
+  else if (isRiskOnly) planKind = 'RISK_ANALYSIS';
+  else if (isBreakdownOnly) planKind = 'TASK_BREAKDOWN';
+  else if (isResearchTimeline) planKind = 'RESEARCH_TIMELINE';
+  else if (isSoftwareRoadmap) planKind = 'SOFTWARE_ROADMAP';
+  else if (isBusinessOrCampaign) planKind = 'BUSINESS_OR_MARKETING';
+
+  // Detect ultra-vague generic requests needing 1 concise clarification
+  const isGenericEvent = eventType === 'event' && planKind === 'EVENT';
+  const hasAnyNumericConstraint = Boolean(requestedHours || requestedDays || requestedWeeks || requestedMonths || participantCount || budgetConstraint);
+  const needsClarification = isGenericEvent && !hasAnyNumericConstraint && raw.trim().split(/\s+/).length <= 8;
+
   return {
+    requestedHours,
+    isContinuousHours,
     requestedDays,
     durationDays: requestedDays,
     requestedMonths,
@@ -117,6 +187,12 @@ export function extractMissionConstraints(text = '') {
     budgetConstraint,
     currency,
     eventType,
+    scope,
+    location,
+    inclusions,
+    restrictions,
+    planKind,
+    needsClarification,
   };
 }
 
@@ -126,7 +202,12 @@ export function extractMissionConstraints(text = '') {
  */
 export function buildSharedPlanningContext({ userRequest = '', constraints = null, missionType = MISSION_TYPES.HACKATHON_OR_EVENT } = {}) {
   const c = constraints || extractMissionConstraints(userRequest);
-  const defaultDays = c.eventType === 'workshop' || c.eventType === 'competition' ? 1 : 2;
+  const hasExplicitDuration = Boolean(c.requestedHours || c.requestedDays || c.requestedMonths || c.requestedWeeks);
+  const isNonEventDomain = ['COMPARISON', 'RISK_ANALYSIS', 'TASK_BREAKDOWN', 'RESEARCH_TIMELINE', 'SOFTWARE_ROADMAP', 'BUSINESS_OR_MARKETING'].includes(c.planKind);
+
+  const defaultDays = c.requestedHours
+    ? Math.max(1, Math.ceil(c.requestedHours / 24))
+    : (c.eventType === 'workshop' || c.eventType === 'competition' ? 1 : 2);
   const defaultPax = c.eventType === 'workshop' ? 60 : c.eventType === 'conference' ? 150 : c.eventType === 'fest' ? 300 : 100;
   const defaultBudget = 50000;
 
@@ -135,25 +216,33 @@ export function buildSharedPlanningContext({ userRequest = '', constraints = nul
   const budget = c.budgetConstraint || defaultBudget;
   const assumptions = [];
   const missingInputs = [];
+  const currencySym = c.currency === 'USD' ? '$' : c.currency === 'EUR' ? '€' : c.currency === 'GBP' ? '£' : '₹';
 
-  if (!c.requestedDays && !c.requestedMonths && !c.requestedWeeks && missionType === MISSION_TYPES.HACKATHON_OR_EVENT) {
+  if (!hasExplicitDuration && !isNonEventDomain && missionType === MISSION_TYPES.HACKATHON_OR_EVENT) {
     assumptions.push(`Duration not specified by user; defaulted to ${days} ${days === 1 ? 'day' : 'days'}.`);
-    missingInputs.push('event duration (days)');
+    missingInputs.push('event duration');
   }
-  if (!c.participantCount && missionType === MISSION_TYPES.HACKATHON_OR_EVENT) {
+  if (!c.participantCount && !isNonEventDomain && missionType === MISSION_TYPES.HACKATHON_OR_EVENT) {
     assumptions.push(`Participant count not specified by user; defaulted to ${participants} participants.`);
     missingInputs.push('participant count');
   }
-  if (!c.budgetConstraint && (missionType === MISSION_TYPES.HACKATHON_OR_EVENT || missionType === MISSION_TYPES.BUDGET_PLANNING)) {
-    assumptions.push(`Budget limit not specified by user; modeled against ${c.currency === 'USD' ? '$' : '₹'}${budget.toLocaleString()} baseline.`);
+  if (!c.budgetConstraint && !isNonEventDomain && (missionType === MISSION_TYPES.HACKATHON_OR_EVENT || missionType === MISSION_TYPES.BUDGET_PLANNING)) {
+    assumptions.push(`Budget limit not specified by user; modeled against ${currencySym}${budget.toLocaleString()} baseline.`);
     missingInputs.push('budget limit');
   }
 
   return {
     eventType: c.eventType || 'event',
+    planKind: c.planKind || 'EVENT',
+    scope: c.scope || null,
+    location: c.location || null,
+    inclusions: c.inclusions || [],
+    restrictions: c.restrictions || [],
     missionType,
     currency: c.currency || 'INR',
     userRequirements: {
+      hours: c.requestedHours || null,
+      isContinuousHours: Boolean(c.isContinuousHours),
       days: c.requestedDays || null,
       months: c.requestedMonths || null,
       weeks: c.requestedWeeks || null,
@@ -161,6 +250,8 @@ export function buildSharedPlanningContext({ userRequest = '', constraints = nul
       budget: c.budgetConstraint || null,
     },
     resolved: {
+      hours: c.requestedHours || null,
+      isContinuousHours: Boolean(c.isContinuousHours),
       days,
       months: c.requestedMonths || null,
       weeks: c.requestedWeeks || null,
@@ -171,6 +262,54 @@ export function buildSharedPlanningContext({ userRequest = '', constraints = nul
     assumptions,
     missingInputs,
   };
+}
+
+/**
+ * Dynamically selects only the specialist agents relevant to the task domain and constraints.
+ */
+export function selectAdaptivePlanningAgents(userRequest = '', constraints = null, missionType = MISSION_TYPES.HACKATHON_OR_EVENT) {
+  const c = constraints || extractMissionConstraints(userRequest);
+  const lower = String(userRequest || '').toLowerCase();
+  const agents = [];
+
+  if (c.planKind === 'COMPARISON') {
+    return ['Research', 'Planning', 'Verification'];
+  }
+  if (c.planKind === 'RISK_ANALYSIS' || c.planKind === 'TASK_BREAKDOWN') {
+    return ['Planning', 'Verification'];
+  }
+  if (missionType === MISSION_TYPES.BUDGET_PLANNING) {
+    return ['Budget', 'Verification'];
+  }
+  if (missionType === MISSION_TYPES.PERSONAL_SCHEDULE) {
+    return ['Planning', 'Verification'];
+  }
+
+  if (c.planKind === 'SOFTWARE_ROADMAP' || c.planKind === 'RESEARCH_TIMELINE') {
+    agents.push('Planning');
+    if (c.budgetConstraint || /\b(budget|cost|pricing|fund|financial)\b/i.test(lower)) {
+      agents.push('Budget');
+    }
+    agents.push('Verification');
+    return agents;
+  }
+
+  if (c.planKind === 'BUSINESS_OR_MARKETING') {
+    agents.push('Planning', 'Budget');
+    if (/\b(email|outreach|invite|sponsor|pitch|campaign\s+message)\b/i.test(lower)) {
+      agents.push('Communication');
+    }
+    agents.push('Verification');
+    return agents;
+  }
+
+  // Event / Hackathon / Conference / Workshop
+  agents.push('Planning', 'Budget');
+  if (/\b(email|invite|announcement|sponsor|send|outreach|draft|communication)\b/i.test(lower) || c.inclusions?.includes('industry speakers')) {
+    agents.push('Communication');
+  }
+  agents.push('Verification');
+  return agents;
 }
 
 /**
