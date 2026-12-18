@@ -46,6 +46,7 @@ const EmailAssistantPage = () => {
 
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [isConfirmed, setIsConfirmed] = useState(false);
+  const [selectedMessage, setSelectedMessage] = useState(null);
 
   const loadData = useCallback(async () => {
     try {
@@ -224,6 +225,19 @@ const EmailAssistantPage = () => {
     }
   };
 
+  const handleOpenMessage = async (msg) => {
+    setBusy(true);
+    setErrorMsg(null);
+    try {
+      const res = await emailService.getMessage(msg.id);
+      setSelectedMessage(res.message || msg);
+    } catch (err) {
+      setErrorMsg(err.response?.data?.error || 'Failed to load full email message.');
+    } finally {
+      setBusy(false);
+    }
+  };
+
   const startReply = (msg, forward = false) => {
     setActiveTab('compose');
     updateForm({
@@ -354,7 +368,7 @@ const EmailAssistantPage = () => {
       {activeTab === 'inbox' && (
         <div className="doera-email-panel">
           <div style={{ display: 'flex', gap: 10 }}>
-            <input className="doera-email-input" placeholder="Search Gmail (e.g. is:unread, from:manager)" value={searchQ} onChange={(e) => setSearchQ(e.target.value)} />
+            <input className="doera-email-input" placeholder="Search Doera AI sent emails (e.g. subject, recipient)" value={searchQ} onChange={(e) => setSearchQ(e.target.value)} />
             <button type="button" className="doera-btn-pink" onClick={handleSearchInbox} disabled={busy || !status?.connected}>
               <Search size={14} /> Search
             </button>
@@ -368,17 +382,27 @@ const EmailAssistantPage = () => {
               <X size={14} /> Clear
             </button>
           </div>
+          {messages.length === 0 && (
+            <div style={{ fontSize: 13, color: '#A59AB5', padding: '14px 4px' }}>
+              Only emails sent via <strong>Doera AI</strong> appear here. Click <strong>Search</strong> to load them.
+            </div>
+          )}
           {messages.map((m) => (
-            <div key={m.id} style={{ padding: 12, borderRadius: 10, background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.07)' }}>
+            <div
+              key={m.id}
+              onClick={() => handleOpenMessage(m)}
+              style={{ padding: 12, borderRadius: 10, background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.07)', cursor: 'pointer' }}
+              title="Click to open full message"
+            >
               <div style={{ display: 'flex', justifyContent: 'space-between', gap: 10 }}>
                 <strong>{m.subject || '(No Subject)'}</strong>
                 <span style={{ fontSize: 12, color: '#A59AB5' }}>{m.date}</span>
               </div>
-              <div style={{ fontSize: 12, color: '#D6D0E0', margin: '4px 0' }}>From: {m.from}</div>
+              <div style={{ fontSize: 12, color: '#D6D0E0', margin: '4px 0' }}>From: {m.from} {m.to ? `→ To: ${m.to}` : ''}</div>
               <div style={{ fontSize: 13, color: '#B7AFC4', marginBottom: 8 }}>{m.snippet}</div>
               <div className="doera-email-actions">
-                <button type="button" className="doera-btn-outline" onClick={() => startReply(m, false)}><Reply size={13} /> Reply</button>
-                <button type="button" className="doera-btn-outline" onClick={() => startReply(m, true)}><Forward size={13} /> Forward</button>
+                <button type="button" className="doera-btn-outline" onClick={(e) => { e.stopPropagation(); startReply(m, false); }}><Reply size={13} /> Reply</button>
+                <button type="button" className="doera-btn-outline" onClick={(e) => { e.stopPropagation(); startReply(m, true); }}><Forward size={13} /> Forward</button>
               </div>
             </div>
           ))}
@@ -409,6 +433,57 @@ const EmailAssistantPage = () => {
                 <div style={{ fontSize: 12, color: '#B7AFC4' }}>From: {ex.gmailAccountEmail} | To: {(ex.recipientSummary || []).join(', ')}</div>
               </div>
             ))}
+          </div>
+        </div>
+      )}
+
+      {selectedMessage && (
+        <div className="doera-email-modal-backdrop" onClick={() => setSelectedMessage(null)}>
+          <div className="doera-email-modal" style={{ maxWidth: 680, width: '92%' }} onClick={(e) => e.stopPropagation()}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 12 }}>
+              <h3 style={{ margin: 0 }}>{selectedMessage.subject || '(No Subject)'}</h3>
+              <button type="button" className="doera-btn-outline" onClick={() => setSelectedMessage(null)}>
+                <X size={14} /> Close
+              </button>
+            </div>
+            <div style={{ fontSize: 13, color: '#D6D0E0', display: 'flex', flexDirection: 'column', gap: 4 }}>
+              <div><strong>From:</strong> {selectedMessage.from}</div>
+              {selectedMessage.to && <div><strong>To:</strong> {selectedMessage.to}</div>}
+              {selectedMessage.cc && <div><strong>CC:</strong> {selectedMessage.cc}</div>}
+              {selectedMessage.date && <div><strong>Date:</strong> {selectedMessage.date}</div>}
+              {selectedMessage.attachments?.length > 0 && (
+                <div>
+                  <strong>Attachments:</strong> {selectedMessage.attachments.map((a) => a.filename).join(', ')}
+                </div>
+              )}
+            </div>
+            <div
+              style={{
+                maxHeight: 340,
+                overflowY: 'auto',
+                whiteSpace: 'pre-wrap',
+                fontSize: 14,
+                lineHeight: 1.65,
+                color: '#EDE7F4',
+                background: 'rgba(0,0,0,0.35)',
+                border: '1px solid rgba(255,255,255,0.1)',
+                borderRadius: 10,
+                padding: '14px 16px',
+              }}
+            >
+              {selectedMessage.textBody ||
+                (selectedMessage.htmlBody
+                  ? selectedMessage.htmlBody.replace(/<br\s*\/?>/gi, '\n').replace(/<\/p>/gi, '\n\n').replace(/<[^>]+>/g, '').trim()
+                  : selectedMessage.snippet || '(No message content)')}
+            </div>
+            <div className="doera-email-actions" style={{ justifyContent: 'flex-end' }}>
+              <button type="button" className="doera-btn-outline" onClick={() => { const msg = selectedMessage; setSelectedMessage(null); startReply(msg, false); }}>
+                <Reply size={14} /> Reply
+              </button>
+              <button type="button" className="doera-btn-outline" onClick={() => { const msg = selectedMessage; setSelectedMessage(null); startReply(msg, true); }}>
+                <Forward size={14} /> Forward
+              </button>
+            </div>
           </div>
         </div>
       )}

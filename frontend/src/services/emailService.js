@@ -12,6 +12,7 @@ export const emailService = {
   sendEmail: (payload) => api.post('/email/send', payload).then((r) => r.data),
   listMessages: (q = '', maxResults = 10) =>
     api.get('/email/messages', { params: { q, maxResults } }).then((r) => r.data),
+  getMessage: (id) => api.get(`/email/messages/${id}`).then((r) => r.data),
   listExecutions: () => api.get('/email/executions').then((r) => r.data),
 };
 
