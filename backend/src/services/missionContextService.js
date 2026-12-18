@@ -166,8 +166,8 @@ export function extractMissionConstraints(text = '') {
   else if (isRiskOnly) planKind = 'RISK_ANALYSIS';
   else if (isBreakdownOnly) planKind = 'TASK_BREAKDOWN';
   else if (isResearchTimeline) planKind = 'RESEARCH_TIMELINE';
-  else if (isSoftwareRoadmap) planKind = 'SOFTWARE_ROADMAP';
   else if (isBusinessOrCampaign) planKind = 'BUSINESS_OR_MARKETING';
+  else if (isSoftwareRoadmap) planKind = 'SOFTWARE_ROADMAP';
 
   // Detect ultra-vague generic requests needing 1 concise clarification
   const isGenericEvent = eventType === 'event' && planKind === 'EVENT';
@@ -360,7 +360,7 @@ export function resolveMissionType(userRequest = '', category = '', requiredAgen
     ) {
       return MISSION_TYPES.PERSONAL_SCHEDULE;
     }
-    if (/\b(hackathon|workshop|symposium|conference|seminar|bootcamp|fest|competition|event|organize)\b/i.test(lower)) {
+    if (/\b(hackathon|workshop|symposium|conference|seminar|bootcamp|fest|competition|meetup|summit|event|organize)\b/i.test(lower)) {
       return MISSION_TYPES.HACKATHON_OR_EVENT;
     }
     if (agents.has('Budget') || /\bstrategy\b/i.test(lower)) {

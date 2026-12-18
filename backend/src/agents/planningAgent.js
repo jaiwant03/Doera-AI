@@ -547,15 +547,24 @@ Output JSON ONLY:
     // Handle inclusion follow-ups (e.g. "Include industry speakers")
     if (Array.isArray(constraints.inclusions) && constraints.inclusions.includes('industry speakers') && Array.isArray(cloned.schedule) && cloned.schedule.length > 0) {
       const day1 = cloned.schedule[0];
-      const alreadyHasSpeaker = (day1.items || []).some((it) => /industry\s+speaker|keynote/i.test(it.activity || ''));
+      const alreadyHasSpeaker = (day1.items || []).some((it) => /industry\s+speaker/i.test(it.activity || ''));
       if (!alreadyHasSpeaker && Array.isArray(day1.items)) {
-        day1.items.splice(Math.min(2, day1.items.length), 0, {
-          time: '10:30 AM - 11:30 AM',
-          activity: 'Industry Speaker Keynote & Technical Panel Q&A (Added Requirement)',
-          owner: 'Speaker Relations Lead (TBD)',
-        });
+        const idx = day1.items.findIndex((it) => /keynote|morning track/i.test(it.activity || ''));
+        if (idx !== -1) {
+          day1.items[idx] = {
+            ...day1.items[idx],
+            activity: `${day1.items[idx].activity} + Industry Speaker Session`,
+            owner: 'Speaker Relations & Program Chair',
+          };
+        } else {
+          day1.items.splice(Math.min(2, day1.items.length), 0, {
+            time: '10:30 AM - 11:30 AM',
+            activity: 'Industry Speaker Keynote & Technical Panel Q&A (Added Requirement)',
+            owner: 'Speaker Relations Lead (TBD)',
+          });
+        }
       }
-      cloned.revisionNote = `${cloned.revisionNote ? `${cloned.revisionNote} ` : ''}Added Industry Speaker Keynote & Panel to the schedule.`;
+      cloned.revisionNote = `${cloned.revisionNote ? `${cloned.revisionNote} ` : ''}Added Industry Speaker Session to the schedule.`;
     }
 
     return cloned;
@@ -1357,6 +1366,7 @@ Output JSON ONLY:
     }
 
     return {
+      planKind: constraints.planKind || 'SOFTWARE_ROADMAP',
       missionType: MISSION_TYPES.PROJECT_ROADMAP,
       missionTitle: `${cleanDuration} Product Execution Roadmap`,
       objective: text,
