@@ -884,11 +884,14 @@ Output JSON ONLY:
       : this.buildProgressiveEventSchedule(domain, days, pax);
 
     if (!isContinuousHours && (constraints.inclusions || []).includes('industry speakers') && schedule[0]?.items) {
-      schedule[0].items.splice(Math.min(2, schedule[0].items.length), 0, {
-        time: '10:30 AM - 11:30 AM',
-        activity: 'Industry Speaker Keynote & Technical Panel Q&A',
-        owner: 'Speaker Relations Lead (TBD)',
-      });
+      const idx = schedule[0].items.findIndex((it) => /keynote|morning track/i.test(it.activity || ''));
+      if (idx !== -1) {
+        schedule[0].items[idx] = {
+          ...schedule[0].items[idx],
+          activity: `${schedule[0].items[idx].activity} + Industry Speaker Session`,
+          owner: 'Speaker Relations & Program Chair',
+        };
+      }
     }
 
     const resourcePlan = resourceAgent.allocateMissionResources({
