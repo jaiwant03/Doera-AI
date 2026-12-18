@@ -503,15 +503,27 @@ Output JSON ONLY:
     }
 
     // Handle explicit schedule revision follow-ups (e.g. "Update the schedule", "Make it 1 day", "Extend to 3 days")
-    if (constraints.requestedDays && constraints.requestedDays !== cloned.schedule?.length) {
+    if (constraints.requestedHours && constraints.requestedHours !== cloned.scale?.hours) {
       const rebuilt = this.buildDeterministicEventPlan(priorPlan.objective || userRequest, {
-        participantCount: cloned.scale?.participants || constraints.participantCount || 100,
+        participantCount: constraints.participantCount || cloned.scale?.participants || 100,
+        requestedDays: Math.max(1, Math.ceil(constraints.requestedHours / 24)),
+        requestedHours: constraints.requestedHours,
+        isContinuousHours: constraints.requestedHours >= 12,
+        missionType: cloned.missionType,
+        constraints,
+      });
+      cloned.schedule = rebuilt.schedule;
+      cloned.scale = { ...(cloned.scale || {}), hours: constraints.requestedHours, duration: constraints.durationLabel || `${constraints.requestedHours} Hours (Continuous)` };
+      cloned.revisionNote = `${cloned.revisionNote ? `${cloned.revisionNote} ` : ''}Updated schedule to ${cloned.scale.duration}.`;
+    } else if (constraints.requestedDays && constraints.requestedDays !== cloned.schedule?.length) {
+      const rebuilt = this.buildDeterministicEventPlan(priorPlan.objective || userRequest, {
+        participantCount: constraints.participantCount || cloned.scale?.participants || 100,
         requestedDays: constraints.requestedDays,
         missionType: cloned.missionType,
         constraints,
       });
       cloned.schedule = rebuilt.schedule;
-      cloned.scale = { ...(cloned.scale || {}), duration: `${constraints.requestedDays} ${constraints.requestedDays === 1 ? 'Day' : 'Days'}` };
+      cloned.scale = { ...(cloned.scale || {}), days: constraints.requestedDays, duration: `${constraints.requestedDays} ${constraints.requestedDays === 1 ? 'Day' : 'Days'}` };
       cloned.revisionNote = `${cloned.revisionNote ? `${cloned.revisionNote} ` : ''}Updated schedule duration to ${constraints.requestedDays} day(s).`;
     } else if (/\b(?:update|revise|adjust|tighten|extend|add)\b.*\b(?:schedule|timeline|agenda|break|buffer)\b/i.test(lower) && Array.isArray(cloned.schedule) && cloned.schedule.length > 0) {
       const targetDay = cloned.schedule[cloned.schedule.length - 1];
@@ -526,7 +538,75 @@ Output JSON ONLY:
       cloned.revisionNote = `${cloned.revisionNote ? `${cloned.revisionNote} ` : ''}Revised chronological schedule blocks with updated closing buffer.`;
     }
 
+    // Handle participant count updates in follow-up
+    if (constraints.participantCount && constraints.participantCount !== cloned.scale?.participants) {
+      cloned.scale = { ...(cloned.scale || {}), participants: constraints.participantCount };
+      cloned.revisionNote = `${cloned.revisionNote ? `${cloned.revisionNote} ` : ''}Updated participant scale to ${constraints.participantCount}.`;
+    }
+
+    // Handle inclusion follow-ups (e.g. "Include industry speakers")
+    if (Array.isArray(constraints.inclusions) && constraints.inclusions.includes('industry speakers') && Array.isArray(cloned.schedule) && cloned.schedule.length > 0) {
+      const day1 = cloned.schedule[0];
+      const alreadyHasSpeaker = (day1.items || []).some((it) => /industry\s+speaker|keynote/i.test(it.activity || ''));
+      if (!alreadyHasSpeaker && Array.isArray(day1.items)) {
+        day1.items.splice(Math.min(2, day1.items.length), 0, {
+          time: '10:30 AM - 11:30 AM',
+          activity: 'Industry Speaker Keynote & Technical Panel Q&A (Added Requirement)',
+          owner: 'Speaker Relations Lead (TBD)',
+        });
+      }
+      cloned.revisionNote = `${cloned.revisionNote ? `${cloned.revisionNote} ` : ''}Added Industry Speaker Keynote & Panel to the schedule.`;
+    }
+
     return cloned;
+  }
+
+  buildContinuousHoursSchedule(domain, hours, pax, constraints = {}) {
+    const h = Math.max(12, Number(hours) || 24);
+    const scopeLabel = constraints.scope ? `${constraints.scope.charAt(0).toUpperCase() + constraints.scope.slice(1)} ` : '';
+    const hasIndustrySpeakers = (constraints.inclusions || []).includes('industry speakers');
+
+    const day1Items = [
+      { time: '09:00 AM - 10:00 AM', activity: `Registration, ID Verification & Badge Distribution (${pax} pax)`, owner: 'Registration Desk' },
+      { time: '10:00 AM - 10:45 AM', activity: `Opening Ceremony, ${scopeLabel}Rules & Problem Track Briefing`, owner: 'Core Organizing Committee' },
+    ];
+    if (hasIndustrySpeakers) {
+      day1Items.push({ time: '10:45 AM - 11:30 AM', activity: 'Industry Speaker Keynote & Judging Rubric Walkthrough', owner: 'Speaker Relations Lead (TBD)' });
+    }
+    day1Items.push(
+      { time: hasIndustrySpeakers ? '11:30 AM - 12:30 PM' : '10:45 AM - 12:00 PM', activity: 'Team Formation, Track Selection & Architecture Framing', owner: 'Technical Committee' },
+      { time: '12:30 PM - 01:30 PM', activity: 'Lunch Break', owner: 'Hospitality Team' },
+      { time: '01:30 PM - 05:30 PM', activity: `Continuous Sprint 1 — Core Prototype & System Build (${h}h Marathon)`, owner: 'Participants' },
+      { time: '05:30 PM - 06:30 PM', activity: 'Mentor Checkpoint 1 & Refreshment Break', owner: 'Mentors & Hospitality' },
+      { time: '06:30 PM - 09:00 PM', activity: 'Continuous Sprint 2 — Feature Integration & API Wiring', owner: 'Participants' },
+      { time: '09:00 PM - 10:00 PM', activity: 'Dinner Break', owner: 'Hospitality Team' },
+      { time: '10:00 PM - 11:59 PM', activity: 'Midnight Checkpoint & Overnight Security / Repo Readiness Check', owner: 'Technical Support Team' }
+    );
+
+    const day2Items = [
+      { time: '12:00 AM - 06:00 AM', activity: `Overnight Continuous Build Sprint & Hydration Support (${h}-Hour Run)`, owner: 'Participants & Night Ops' },
+      { time: '06:00 AM - 06:45 AM', activity: 'Morning Breakfast & Final Polish Briefing', owner: 'Hospitality Team' },
+      { time: '06:45 AM - 07:30 AM', activity: 'Code Freeze, Repo Lock & Demo Pitch Preparation', owner: 'Technical Committee' },
+      { time: '07:30 AM - 08:30 AM', activity: 'Jury Booth Evaluations & Finalist Demos', owner: 'Judging Panel (TBD)' },
+      { time: '08:30 AM - 09:00 AM', activity: `Winner Announcement, Awards & Closing (${h} Hours Completed)`, owner: 'Organizing Committee' },
+    ];
+
+    return [
+      {
+        day: `Window 1 (Hours 0–15 • Day 1)`,
+        dayNumber: 1,
+        theme: `${scopeLabel}Kickoff, Core Build & Midnight Checkpoint`,
+        objective: `Launch the ${h}-hour continuous ${domain} for ${pax} participants and sustain overnight build momentum.`,
+        items: day1Items,
+      },
+      {
+        day: `Window 2 (Hours 15–${h} • Overnight to Closing)`,
+        dayNumber: 2,
+        theme: `Overnight Sprint, Code Freeze & ${h}-Hour Finale`,
+        objective: `Complete the continuous ${h}-hour build cycle, lock submissions at Hour 22, and conclude jury evaluations by Hour ${h}.`,
+        items: day2Items,
+      },
+    ];
   }
 
   buildProgressiveEventSchedule(domain, days, pax) {
@@ -730,7 +810,7 @@ Output JSON ONLY:
     return schedule;
   }
 
-  buildDeterministicEventPlan(text, { participantCount = null, requestedDays = 2, missionType = MISSION_TYPES.HACKATHON_OR_EVENT, constraints = {} } = {}) {
+  buildDeterministicEventPlan(text, { participantCount = null, requestedDays = 2, requestedHours = null, isContinuousHours = false, missionType = MISSION_TYPES.HACKATHON_OR_EVENT, constraints = {} } = {}) {
     const lower = String(text || '').toLowerCase();
     const isHackathon = /\bhackathon\b|\bcoding\s+marathon/i.test(lower);
     const isBootcamp = /\bbootcamp\b/i.test(lower) && !isHackathon;
@@ -763,15 +843,20 @@ Output JSON ONLY:
       .replace(/\.$/, '')
       .trim();
 
+    const scopePrefix = constraints.scope ? `${constraints.scope.charAt(0).toUpperCase() + constraints.scope.slice(1)} ` : '';
+    const durationText = isContinuousHours && requestedHours
+      ? `${requestedHours}-Hour Continuous`
+      : `${days} ${days === 1 ? 'Day' : 'Days'}`;
+
     const titleMap = {
-      hackathon: `College Hackathon Execution Plan (${pax} Participants, ${days} ${days === 1 ? 'Day' : 'Days'})`,
-      bootcamp: `Intensive Bootcamp Execution Plan (${pax} Learners, ${days} ${days === 1 ? 'Day' : 'Days'})`,
-      workshop: `Hands-On Workshop Execution Plan (${pax} Attendees, ${days} ${days === 1 ? 'Day' : 'Days'})`,
-      conference: `Conference & Symposium Execution Plan (${pax} Delegates, ${days} ${days === 1 ? 'Day' : 'Days'})`,
-      competition: `Technical Competition Execution Plan (${pax} Competitors, ${days} ${days === 1 ? 'Day' : 'Days'})`,
-      fest: `Event & Cultural Festival Plan (${pax} Attendees, ${days} ${days === 1 ? 'Day' : 'Days'})`,
-      meetup: `Meetup & Community Gathering Plan (${pax} Attendees, ${days} ${days === 1 ? 'Day' : 'Days'})`,
-      event: `Structured Event Execution Plan${cleanGoal ? `: ${cleanGoal.slice(0, 48)}` : ''} (${pax} Attendees, ${days} ${days === 1 ? 'Day' : 'Days'})`,
+      hackathon: `${scopePrefix}Hackathon Execution Plan (${pax} Participants, ${durationText})`,
+      bootcamp: `Intensive Bootcamp Execution Plan (${pax} Learners, ${durationText})`,
+      workshop: `Hands-On Workshop Execution Plan (${pax} Attendees, ${durationText})`,
+      conference: `${scopePrefix}Conference & Symposium Execution Plan (${pax} Delegates, ${durationText})`,
+      competition: `Technical Competition Execution Plan (${pax} Competitors, ${durationText})`,
+      fest: `Event & Cultural Festival Plan (${pax} Attendees, ${durationText})`,
+      meetup: `Meetup & Community Gathering Plan (${pax} Attendees, ${durationText})`,
+      event: `Structured Event Execution Plan${cleanGoal ? `: ${cleanGoal.slice(0, 48)}` : ''} (${pax} Attendees, ${durationText})`,
     };
 
     const audienceMap = {
@@ -785,7 +870,17 @@ Output JSON ONLY:
       event: 'Event participants, guests & organizing stakeholders',
     };
 
-    const schedule = this.buildProgressiveEventSchedule(domain, days, pax);
+    const schedule = isContinuousHours && requestedHours
+      ? this.buildContinuousHoursSchedule(domain, requestedHours, pax, constraints)
+      : this.buildProgressiveEventSchedule(domain, days, pax);
+
+    if (!isContinuousHours && (constraints.inclusions || []).includes('industry speakers') && schedule[0]?.items) {
+      schedule[0].items.splice(Math.min(2, schedule[0].items.length), 0, {
+        time: '10:30 AM - 11:30 AM',
+        activity: 'Industry Speaker Keynote & Technical Panel Q&A',
+        owner: 'Speaker Relations Lead (TBD)',
+      });
+    }
 
     const resourcePlan = resourceAgent.allocateMissionResources({
       participantCount: pax,
@@ -831,13 +926,17 @@ Output JSON ONLY:
     const roleVerb = isHackathon ? 'Mentorship, Jury & Rules' : isWorkshop || isBootcamp ? 'Instructor & Lab TA' : 'Program & Speaker';
 
     return {
+      planKind: 'EVENT',
       missionType,
       missionTitle: titleMap[domain] || titleMap.event,
       objective: text,
       scale: {
         participants: pax,
         days,
-        duration: `${days} ${days === 1 ? 'Day' : 'Days'}`,
+        ...(requestedHours ? { hours: requestedHours, isContinuousHours: true } : {}),
+        ...(constraints.scope ? { scope: constraints.scope } : {}),
+        ...(constraints.location ? { location: constraints.location } : {}),
+        duration: isContinuousHours && requestedHours ? `${requestedHours} Hours (Continuous)` : `${days} ${days === 1 ? 'Day' : 'Days'}`,
         targetAudience: audienceMap[domain] || audienceMap.event,
       },
       phases: [
