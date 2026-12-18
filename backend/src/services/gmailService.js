@@ -129,6 +129,36 @@ export function buildRawMimeMessage({
     .replace(/=+$/, '');
 }
 
+function decodeBase64Url(data = '') {
+  if (!data) return '';
+  const normalized = String(data).replace(/-/g, '+').replace(/_/g, '/');
+  return Buffer.from(normalized, 'base64').toString('utf8');
+}
+
+function extractMessageParts(payload) {
+  let textBody = '';
+  let htmlBody = '';
+  const attachments = [];
+
+  const walk = (part) => {
+    if (!part) return;
+    const mime = String(part.mimeType || '').toLowerCase();
+    if (part.filename && part.body?.attachmentId) {
+      attachments.push({ filename: part.filename, mimeType: mime, size: part.body.size || 0 });
+    } else if (mime === 'text/plain' && part.body?.data && !textBody) {
+      textBody = decodeBase64Url(part.body.data);
+    } else if (mime === 'text/html' && part.body?.data && !htmlBody) {
+      htmlBody = decodeBase64Url(part.body.data);
+    }
+    if (Array.isArray(part.parts)) {
+      for (const child of part.parts) walk(child);
+    }
+  };
+
+  walk(payload);
+  return { textBody, htmlBody, attachments };
+}
+
 class GmailService {
   /**
    * Retrieve the authenticated user's active Gmail Integration and create a fresh,
@@ -522,36 +552,6 @@ class GmailService {
       throw createHttpError(`Gmail send failed: ${msg}`, 502, 'GMAIL_SEND_FAILED');
     }
   }
-
-function decodeBase64Url(data = '') {
-  if (!data) return '';
-  const normalized = String(data).replace(/-/g, '+').replace(/_/g, '/');
-  return Buffer.from(normalized, 'base64').toString('utf8');
-}
-
-function extractMessageParts(payload) {
-  let textBody = '';
-  let htmlBody = '';
-  const attachments = [];
-
-  const walk = (part) => {
-    if (!part) return;
-    const mime = String(part.mimeType || '').toLowerCase();
-    if (part.filename && part.body?.attachmentId) {
-      attachments.push({ filename: part.filename, mimeType: mime, size: part.body.size || 0 });
-    } else if (mime === 'text/plain' && part.body?.data && !textBody) {
-      textBody = decodeBase64Url(part.body.data);
-    } else if (mime === 'text/html' && part.body?.data && !htmlBody) {
-      htmlBody = decodeBase64Url(part.body.data);
-    }
-    if (Array.isArray(part.parts)) {
-      for (const child of part.parts) walk(child);
-    }
-  };
-
-  walk(payload);
-  return { textBody, htmlBody, attachments };
-}
 
   /**
    * Read & search only messages sent via Doera AI in the authenticated user's Gmail mailbox (requires gmail.readonly).
