@@ -203,6 +203,9 @@ class BudgetAgent {
       days,
       missionType,
     });
+    if (constraints.currency) {
+      rawDeterministic.currency = constraints.currency;
+    }
     const candidateBudget = validateAndReconcileBudget(rawDeterministic, { totalBudget, participantCount });
     if (candidateBudget.perParticipantPerDay !== null && candidateBudget.perParticipantPerDay < 150) {
       candidateBudget.isTightBudget = true;

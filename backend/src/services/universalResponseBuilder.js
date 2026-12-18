@@ -2994,8 +2994,11 @@ function buildMissionPlanningSection(planningWrapper, budgetWrapper, commWrapper
     requiredAgents,
   } = opts;
 
+  const planKind = plan?.planKind || 'EVENT';
+  const currencyCode = budget?.currency || plan?.sharedContext?.currency || 'INR';
+  const sym = currencyCode === 'USD' ? '$' : currencyCode === 'EUR' ? '€' : currencyCode === 'GBP' ? '£' : '₹';
   const isBudgetOnly = missionType === 'BUDGET_PLANNING' || (!plan && Boolean(budget));
-  const isRoadmap = missionType === 'PROJECT_ROADMAP' || missionType === 'BUSINESS_STRATEGY';
+  const isRoadmap = missionType === 'PROJECT_ROADMAP' || missionType === 'BUSINESS_STRATEGY' || ['SOFTWARE_ROADMAP', 'BUSINESS_OR_MARKETING', 'RESEARCH_TIMELINE'].includes(planKind);
   const activeAgentChain = (Array.isArray(requiredAgents) && requiredAgents.length > 0)
     ? requiredAgents.map((a) => `\`${a} Agent\``).join(' ➔ ')
     : (isBudgetOnly
@@ -3004,17 +3007,23 @@ function buildMissionPlanningSection(planningWrapper, budgetWrapper, commWrapper
         ? '`Research Agent` ➔ `Planning Agent` ➔ `Verification Agent`'
         : '`Research Agent` ➔ `Planning Agent` ➔ `Budget Agent` ➔ `Communication Agent` ➔ `Verification Agent`');
 
-  let md = isBudgetOnly
-    ? `### Financial Model & Budget Plan\n\n`
-    : isRoadmap
-    ? `### Multi-Agent Strategic Execution Roadmap\n\n`
-    : `### Multi-Agent Mission Execution Plan\n\n`;
+  let md = plan?.missionTitle
+    ? `### ${plan.missionTitle}\n\n`
+    : (isBudgetOnly
+        ? `### Financial Model & Budget Plan\n\n`
+        : isRoadmap
+        ? `### Multi-Agent Strategic Execution Roadmap\n\n`
+        : `### Multi-Agent Mission Execution Plan\n\n`);
 
   md += `> **Mission Target**: "${userRequest}"\n`;
   if (missionId) {
     md += `> **Mission ID**: \`${missionId}\` | **Execution Status**: \`${status || 'COMPLETED'}\`\n\n`;
   } else {
     md += `\n`;
+  }
+
+  if (plan?.needsClarification && plan?.clarificationQuestion) {
+    md += `#### Clarification Needed\n\n${plan.clarificationQuestion}\n\n`;
   }
 
   let sectionNum = 1;
@@ -3028,8 +3037,14 @@ function buildMissionPlanningSection(planningWrapper, budgetWrapper, commWrapper
   if (scale.duration) {
     md += `- **Duration / Horizon**: **${scale.duration}**\n`;
   }
+  if (scale.scope) {
+    md += `- **Scope**: ${scale.scope.charAt(0).toUpperCase() + scale.scope.slice(1)}\n`;
+  }
+  if (scale.location) {
+    md += `- **Location**: ${scale.location}\n`;
+  }
   if (budget?.budgetConstraint || budget?.totalBudget) {
-    md += `- **Target Budget Limit**: **₹${Number(budget.budgetConstraint || budget.totalBudget).toLocaleString()}** (Allocated Total: **₹${Number(budget.calculatedTotal || 0).toLocaleString()}**)\n`;
+    md += `- **Target Budget Limit**: **${sym}${Number(budget.budgetConstraint || budget.totalBudget).toLocaleString()}** (Allocated Total: **${sym}${Number(budget.calculatedTotal || 0).toLocaleString()}**)\n`;
   }
   if (scale.targetAudience) {
     md += `- **Target Audience**: ${scale.targetAudience}\n`;
@@ -3038,6 +3053,21 @@ function buildMissionPlanningSection(planningWrapper, budgetWrapper, commWrapper
     md += `- **Assumed Defaults** *(not specified in prompt)*: ${plan.sharedContext.assumptions.join(' ')}\n`;
   }
   md += `- **Coordinating Specialized Agents**: ${activeAgentChain}\n\n`;
+
+  // 1b. Side-by-Side Comparison Section (when planKind === 'COMPARISON')
+  if (plan?.comparison && Array.isArray(plan.comparison.criteria)) {
+    const cmp = plan.comparison;
+    md += `#### ${sectionNum++}. Comparison: ${cmp.optionA} vs. ${cmp.optionB}\n\n`;
+    md += `| Evaluation Criterion | ${cmp.optionA} | ${cmp.optionB} | Notes |\n`;
+    md += `| :--- | :--- | :--- | :--- |\n`;
+    cmp.criteria.forEach((row) => {
+      md += `| ${row.criterion} | ${row.optionA} | ${row.optionB} | ${row.notes || ''} |\n`;
+    });
+    md += `\n`;
+    if (cmp.recommendation) {
+      md += `**Recommendation**: ${cmp.recommendation}\n\n`;
+    }
+  }
 
   // 2. Researched Facts vs General Suggestions (whenever Research ran)
   if (researchData) {
@@ -3097,16 +3127,16 @@ function buildMissionPlanningSection(planningWrapper, budgetWrapper, commWrapper
   if (budget && (lineItems.length > 0 || budget.calculatedTotal !== undefined)) {
     md += `#### ${sectionNum++}. Budget Breakdown & Arithmetic Audit\n\n`;
     const mathBadge = budget.mathVerified ? 'Passed (Exact Arithmetic Reconciled)' : 'Needs Attention';
-    md += `> **Budget Constraint**: ₹${Number(budget.budgetConstraint || budget.totalBudget || 0).toLocaleString()} | **Allocated Total**: ₹${Number(budget.calculatedTotal || 0).toLocaleString()} | **Unallocated Variance**: ₹${Number(budget.variance || 0).toLocaleString()}${budget.costPerParticipant ? ` | **Cost / Participant**: ₹${budget.costPerParticipant}` : ''}\n`;
+    md += `> **Budget Constraint**: ${sym}${Number(budget.budgetConstraint || budget.totalBudget || 0).toLocaleString()} | **Allocated Total**: ${sym}${Number(budget.calculatedTotal || 0).toLocaleString()} | **Unallocated Variance**: ${sym}${Number(budget.variance || 0).toLocaleString()}${budget.costPerParticipant ? ` | **Cost / Participant**: ${sym}${budget.costPerParticipant}` : ''}\n`;
     md += `> **Arithmetic Audit**: \`${mathBadge}\` | **Pricing Basis**: \`Estimates Only (Not Confirmed Vendor Quotes)\`\n\n`;
 
     if (lineItems.length > 0) {
-      md += `| Expense Category | Item Description | Unit Cost (₹) | Qty | Total (₹) | Share % | Pricing Basis |\n`;
+      md += `| Expense Category | Item Description | Unit Cost (${sym}) | Qty | Total (${sym}) | Share % | Pricing Basis |\n`;
       md += `| :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n`;
       lineItems.forEach((li) => {
-        const uCost = li.unitCost !== undefined ? `₹${Number(li.unitCost).toLocaleString()}` : '-';
+        const uCost = li.unitCost !== undefined ? `${sym}${Number(li.unitCost).toLocaleString()}` : '-';
         const qty = li.quantity !== undefined ? li.quantity : 1;
-        const tot = li.amount !== undefined ? `₹${Number(li.amount).toLocaleString()}` : '-';
+        const tot = li.amount !== undefined ? `${sym}${Number(li.amount).toLocaleString()}` : '-';
         const share = li.sharePercentage !== undefined ? `${li.sharePercentage}%` : '-';
         md += `| ${li.category || 'Operations'} | ${li.item || ''} | ${uCost} | ${qty} | ${tot} | ${share} | Estimate |\n`;
       });
