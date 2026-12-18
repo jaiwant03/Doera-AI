@@ -986,7 +986,314 @@ Output JSON ONLY:
     };
   }
 
+  buildClarificationPlan(text, constraints = {}) {
+    return {
+      planKind: 'CLARIFICATION_NEEDED',
+      needsClarification: true,
+      clarificationQuestion:
+        'What type of event are you planning (for example: hackathon, technical symposium, hands-on workshop, or cultural fest), and what are your target attendee count and budget?',
+      missionType: MISSION_TYPES.HACKATHON_OR_EVENT,
+      missionTitle: 'Event Planning — Quick Clarification Needed',
+      objective: text,
+      scale: { duration: 'Pending specification', targetAudience: 'Event organizers' },
+      phases: [
+        {
+          phase: 'Baseline Planning Options (Pending Your Details)',
+          milestones: [
+            'Option A: 1-Day Technical Workshop / Seminar (60–150 attendees)',
+            'Option B: 24-Hour or 2-Day Hackathon / Symposium (100–500 participants)',
+            'Option C: Cultural Fest / Multi-Track College Event (300+ attendees)',
+          ],
+        },
+      ],
+      schedule: [],
+      tasks: [],
+      risks: [],
+      missingInformation: [
+        'Event format (hackathon, workshop, conference/symposium, or fest)',
+        'Expected participant count, duration, and target budget limit',
+      ],
+    };
+  }
+
+  buildComparisonPlan(text, constraints = {}, researchContext = null) {
+    const raw = String(text || '').trim();
+    const vsMatch =
+      raw.match(/compare\s+(.+?)\s+(?:vs\.?|versus|and|with)\s+(.+?)(?:\s+for\s+|\s+in\s+|[.?]|$)/i) ||
+      raw.match(/(.+?)\s+(?:vs\.?|versus)\s+(.+?)(?:\s+for\s+|\s+in\s+|[.?]|$)/i);
+    const optionA = vsMatch ? vsMatch[1].replace(/^(?:between|comparing)\s+/i, '').trim() : 'Approach A';
+    const optionB = vsMatch ? vsMatch[2].replace(/^(?:between|comparing)\s+/i, '').trim() : 'Approach B';
+
+    return {
+      planKind: 'COMPARISON',
+      missionType: MISSION_TYPES.PROJECT_ROADMAP,
+      missionTitle: `Technical & Strategic Comparison: ${optionA} vs. ${optionB}`,
+      objective: raw,
+      scale: { duration: 'Decision Evaluation', targetAudience: 'Engineering & Product Stakeholders' },
+      comparison: {
+        optionA,
+        optionB,
+        criteria: [
+          { criterion: 'Implementation Speed', optionA: 'Moderate–Fast setup with standard conventions', optionB: 'Depends on team familiarity & integration overhead', notes: 'Evaluate against current team skillset' },
+          { criterion: 'Scalability & Maintenance', optionA: 'Predictable modular growth path', optionB: 'Requires explicit boundary governance as scope expands', notes: 'Factor in 6–12 month traffic/data volume' },
+          { criterion: 'Cost & Operational Complexity', optionA: 'Lower initial infra footprint', optionB: 'May require additional tooling or orchestration overhead', notes: 'Estimate hosting + maintenance hours' },
+          { criterion: 'Risk Profile', optionA: 'Lower short-term delivery risk', optionB: 'Higher upfront learning curve, potential long-term flexibility', notes: 'Mitigate via small proof-of-concept spike' },
+        ],
+        prosCons: {
+          optionAPros: ['Faster time-to-MVP', 'Lower operational overhead', 'Easier onboarding for small teams'],
+          optionACons: ['May require refactoring if domain boundaries grow complex'],
+          optionBPros: ['Stronger separation for large independent workloads', 'Flexible technology/scaling per module'],
+          optionBCons: ['Higher initial setup, testing, and deployment complexity'],
+        },
+        recommendation:
+          `Choose **${optionA}** if your immediate priority is fast delivery, lower operational cost, and a lean team. Choose **${optionB}** only if you have clear independent scaling or team-autonomy requirements that justify the added operational overhead.`,
+      },
+      phases: [
+        { phase: 'Step 1: Benchmark & Spike (1–2 Days)', milestones: [`Prototype core workflow in ${optionA}`, `Prototype equivalent slice in ${optionB}`, 'Measure latency, developer velocity, and hosting cost'] },
+        { phase: 'Step 2: Decision Sign-Off', milestones: ['Score against team skills and budget constraints', 'Document Architecture Decision Record (ADR)'] },
+      ],
+      schedule: [],
+      tasks: [
+        { id: 'CMP-01', title: `Define weighted evaluation criteria for ${optionA} vs. ${optionB}`, owner: 'Tech Lead', dependsOn: [] },
+        { id: 'CMP-02', title: 'Run 48-hour proof-of-concept & cost benchmark', owner: 'Engineering Team', dependsOn: ['CMP-01'] },
+        { id: 'CMP-03', title: 'Finalize Architecture Decision Record (ADR)', owner: 'Engineering & Product', dependsOn: ['CMP-02'] },
+      ],
+      risks: [
+        { risk: 'Premature optimization without workload benchmarks', probability: 'Medium', impact: 'High', mitigation: 'Validate with actual traffic/data targets before committing.' },
+      ],
+      missingInformation: [
+        'Team size, existing stack familiarity, and target traffic/latency requirements.',
+        researchContext ? 'External benchmarks incorporated where retrieved.' : 'No live benchmark metrics provided; trade-offs are structural engineering guidance.',
+      ],
+    };
+  }
+
+  buildRiskAnalysisPlan(text, constraints = {}) {
+    const cleanTopic = String(text || '').replace(/^(?:analyze|assess|identify|evaluate)\s+(?:the\s+)?(?:project\s+)?risks?\s*(?:for|of|in)?\s*/i, '').trim() || 'Project Execution';
+    return {
+      planKind: 'RISK_ANALYSIS',
+      missionType: MISSION_TYPES.PROJECT_ROADMAP,
+      missionTitle: `Risk Analysis & Mitigation Plan: ${cleanTopic.slice(0, 60)}`,
+      objective: text,
+      scale: { duration: 'Risk & Mitigation Audit', targetAudience: 'Project Leads & Delivery Stakeholders' },
+      phases: [
+        { phase: 'Risk Identification & Triage', milestones: ['Catalog schedule, budget, technical, and dependency risks', 'Assign likelihood, impact, and single-threaded owners'] },
+        { phase: 'Mitigation & Contingency Execution', milestones: ['Implement early-warning KPIs', 'Run pre-launch dry runs and fallback drills'] },
+      ],
+      schedule: [],
+      tasks: [
+        { id: 'RSK-01', title: 'Audit critical path dependencies and single points of failure', owner: 'Project Lead', dependsOn: [] },
+        { id: 'RSK-02', title: 'Establish weekly risk burn-down & contingency triggers', owner: 'Operations / QA Lead', dependsOn: ['RSK-01'] },
+      ],
+      risks: [
+        { risk: 'Scope Creep & Uncontrolled Requirement Changes', probability: 'High', impact: 'High', mitigation: 'Freeze milestone scope before each sprint/phase and require change-impact sign-off.' },
+        { risk: 'Schedule Slippage on Critical-Path Dependencies', probability: 'Medium', impact: 'High', mitigation: 'Add 15–20% schedule buffer before external deadlines and track weekly blockers.' },
+        { risk: 'Budget Overrun / Unbudgeted Vendor or Infra Costs', probability: 'Medium', impact: 'High', mitigation: 'Lock written quotes early, enforce spending caps, and hold >=10% contingency reserve.' },
+        { risk: 'Integration, Security, or Reliability Failure at Launch', probability: 'Medium', impact: 'Critical', mitigation: 'Run end-to-end staging tests, rollback drills, and pre-launch security checklist.' },
+        { risk: 'Key Stakeholder or Resource Unavailability', probability: 'Low', impact: 'High', mitigation: 'Assign backup owners and document runbooks for every critical role.' },
+      ],
+      missingInformation: [
+        'Specific project domain, target launch date, and team/budget constraints for tailored severity scoring.',
+      ],
+    };
+  }
+
+  buildTaskBreakdownPlan(text, constraints = {}) {
+    const cleanGoal = String(text || '').replace(/^(?:break\s+down|decompose|split)\s+/i, '').trim() || 'Complex Objective';
+    return {
+      planKind: 'TASK_BREAKDOWN',
+      missionType: MISSION_TYPES.PROJECT_ROADMAP,
+      missionTitle: `Work Breakdown Structure (WBS): ${cleanGoal.slice(0, 56)}`,
+      objective: text,
+      scale: { duration: constraints.durationLabel || 'Phased Task Breakdown', targetAudience: 'Execution Team' },
+      phases: [
+        { phase: '1. Discovery & Scope Definition', milestones: ['Clarify deliverables & acceptance criteria', 'Identify constraints, owners, and dependencies'] },
+        { phase: '2. Core Execution & Implementation', milestones: ['Execute primary workstreams in dependency order', 'Run mid-point progress & quality checkpoints'] },
+        { phase: '3. Validation, Launch & Handover', milestones: ['Verify every deliverable against acceptance criteria', 'Document outcomes and close open action items'] },
+      ],
+      schedule: [],
+      tasks: [
+        { id: 'WBS-01', title: 'Define scope, success metrics, and hard constraints', owner: 'Project Lead', dependsOn: [] },
+        { id: 'WBS-02', title: 'List required tools, budget, and team roles', owner: 'Operations / Lead', dependsOn: ['WBS-01'] },
+        { id: 'WBS-03', title: 'Break primary deliverable into 3–5 parallel workstreams', owner: 'Workstream Leads', dependsOn: ['WBS-01'] },
+        { id: 'WBS-04', title: 'Execute core build / operational tasks with weekly checkpoints', owner: 'Execution Team', dependsOn: ['WBS-02', 'WBS-03'] },
+        { id: 'WBS-05', title: 'Run end-to-end QA, stakeholder review, and final sign-off', owner: 'QA & Project Lead', dependsOn: ['WBS-04'] },
+      ],
+      risks: [
+        { risk: 'Unclear task ownership or hidden dependencies', probability: 'Medium', impact: 'Medium', mitigation: 'Assign one owner and explicit prerequisite IDs to every task.' },
+      ],
+      missingInformation: [
+        'Exact target deadline, team size, and available budget.',
+      ],
+    };
+  }
+
+  buildResearchPlan(text, constraints = {}) {
+    const months = constraints.requestedMonths || null;
+    const weeks = constraints.requestedWeeks || (months ? months * 4 : 8);
+    const durationLabel = constraints.durationLabel || `${weeks} Weeks`;
+    return {
+      planKind: 'RESEARCH_TIMELINE',
+      missionType: MISSION_TYPES.PROJECT_ROADMAP,
+      missionTitle: `Research Project Execution Plan (${durationLabel})`,
+      objective: text,
+      scale: { duration: durationLabel, targetAudience: 'Researchers, Advisors & Reviewers' },
+      phases: [
+        { phase: 'Phase 1: Literature Review & Problem Formulation', milestones: ['Define primary research questions and hypotheses', 'Synthesize baseline literature and identify gaps'] },
+        { phase: 'Phase 2: Methodology, Data & Experimentation', milestones: ['Prepare datasets / experimental protocol', 'Run controlled experiments and record reproducible metrics'] },
+        { phase: 'Phase 3: Analysis, Writing & Peer Review', milestones: ['Validate statistical significance and limitations', 'Draft manuscript, figures, and final presentation'] },
+      ],
+      schedule: [
+        {
+          day: `Stage 1 (Weeks 1–${Math.max(2, Math.round(weeks * 0.25))}): Literature Review & Research Design`,
+          items: [
+            { time: 'Milestone 1', activity: 'Formulate research questions, scope, and evaluation metrics', owner: 'Principal Researcher' },
+            { time: 'Milestone 2', activity: 'Complete systematic literature review & baseline comparison', owner: 'Research Team' },
+          ],
+        },
+        {
+          day: `Stage 2 (Weeks ${Math.max(2, Math.round(weeks * 0.25)) + 1}–${Math.max(4, Math.round(weeks * 0.7))}): Data Collection & Experiments`,
+          items: [
+            { time: 'Milestone 3', activity: 'Collect/clean dataset or set up experimental apparatus', owner: 'Research & Lab Lead' },
+            { time: 'Milestone 4', activity: 'Execute primary experiments, ablations, and error analysis', owner: 'Research Team' },
+          ],
+        },
+        {
+          day: `Stage 3 (Weeks ${Math.max(4, Math.round(weeks * 0.7)) + 1}–${weeks}): Synthesis, Paper Writing & Review`,
+          items: [
+            { time: 'Milestone 5', activity: 'Validate findings, document limitations, and finalize tables/charts', owner: 'Research Lead' },
+            { time: 'Milestone 6', activity: 'Internal advisor review and final report/manuscript submission', owner: 'All Authors' },
+          ],
+        },
+      ],
+      tasks: [
+        { id: 'RES-01', title: 'Finalize research questions and evaluation rubric', owner: 'Lead Researcher', dependsOn: [] },
+        { id: 'RES-02', title: 'Execute literature synthesis and experimental setup', owner: 'Research Team', dependsOn: ['RES-01'] },
+        { id: 'RES-03', title: 'Run experiments, validate metrics, and write final manuscript', owner: 'Research Team', dependsOn: ['RES-02'] },
+      ],
+      risks: [
+        { risk: 'Data quality gaps or inconclusive experimental variance', probability: 'Medium', impact: 'High', mitigation: 'Run a small pilot experiment in Stage 1 before full-scale runs.' },
+      ],
+      missingInformation: [
+        'Specific research field, dataset/lab access requirements, and publication target deadline.',
+      ],
+    };
+  }
+
+  buildBusinessOrCampaignPlan(text, constraints = {}) {
+    const lower = String(text || '').toLowerCase();
+    const isFundraising = /\bfundraising\b|\bdonation\b|\bcrowdfund/i.test(lower);
+    const isMarketing = /\bmarketing\b|\bcampaign\b|\bgrowth\b/i.test(lower) && !isFundraising;
+    const weeks = constraints.requestedWeeks || (constraints.requestedMonths ? constraints.requestedMonths * 4 : 8);
+    const durationLabel = constraints.durationLabel || `${weeks} Weeks`;
+    const titlePrefix = isFundraising
+      ? 'Fundraising Campaign Strategy'
+      : isMarketing
+        ? 'Marketing Campaign Execution Plan'
+        : 'Business & Product Launch Strategy';
+
+    return {
+      planKind: 'BUSINESS_OR_MARKETING',
+      missionType: MISSION_TYPES.BUSINESS_STRATEGY,
+      missionTitle: `${titlePrefix} (${durationLabel})`,
+      objective: text,
+      scale: { duration: durationLabel, targetAudience: isFundraising ? 'Donors, Sponsors & Community Partners' : 'Target Customers & GTM Team' },
+      phases: [
+        { phase: 'Phase 1: Positioning, Audience & Offer Design', milestones: ['Define target audience segments and core value proposition', 'Set measurable conversion / funding KPIs and budget caps'] },
+        { phase: 'Phase 2: Channel Setup & Content Production', milestones: ['Prepare landing page, outreach messaging, and tracking analytics', 'Launch pilot outreach / A/B tested campaign creatives'] },
+        { phase: 'Phase 3: Active Execution, Optimization & Review', milestones: ['Scale top-performing channels and follow up with warm leads', 'Audit ROI / CAC / funds raised against budget'] },
+      ],
+      schedule: [
+        {
+          day: `Weeks 1–${Math.max(2, Math.round(weeks * 0.25))}: Strategy, Audience & Assets`,
+          items: [
+            { time: 'Sprint 1', activity: 'Define ICP / donor tiers, messaging, and KPI targets', owner: 'Strategy Lead' },
+            { time: 'Sprint 2', activity: 'Build landing page, tracking links, and outreach collateral', owner: 'Marketing & Ops' },
+          ],
+        },
+        {
+          day: `Weeks ${Math.max(2, Math.round(weeks * 0.25)) + 1}–${Math.max(4, Math.round(weeks * 0.75))}: Campaign Launch & Active Outreach`,
+          items: [
+            { time: 'Sprint 3', activity: 'Launch primary channels, partner outreach, and email sequences', owner: 'Growth Team' },
+            { time: 'Sprint 4', activity: 'Monitor conversion funnel weekly and reallocate budget to winners', owner: 'Analytics & Growth' },
+          ],
+        },
+        {
+          day: `Weeks ${Math.max(4, Math.round(weeks * 0.75)) + 1}–${weeks}: Conversion Push & ROI Reconciliation`,
+          items: [
+            { time: 'Sprint 5', activity: 'Follow up with high-intent prospects and close campaign targets', owner: 'Outreach Lead' },
+            { time: 'Sprint 6', activity: 'Compile final campaign ROI report and retention handoff', owner: 'Leadership' },
+          ],
+        },
+      ],
+      tasks: [
+        { id: 'GTM-01', title: 'Finalize target audience, positioning, and measurable KPIs', owner: 'Strategy Lead', dependsOn: [] },
+        { id: 'GTM-02', title: 'Launch campaign assets and analytics attribution', owner: 'Marketing Team', dependsOn: ['GTM-01'] },
+        { id: 'GTM-03', title: 'Execute weekly optimization and final ROI audit', owner: 'Growth & Finance', dependsOn: ['GTM-02'] },
+      ],
+      risks: [
+        { risk: 'Low initial conversion or high customer/donor acquisition cost', probability: 'Medium', impact: 'High', mitigation: 'Start with a small 15% pilot budget and test 2–3 messaging angles before scaling.' },
+        { risk: 'Unverified market demand assumptions', probability: 'Medium', impact: 'High', mitigation: 'Validate messaging with 10–15 target audience interviews prior to full spend.' },
+      ],
+      missingInformation: [
+        'Target audience geography, specific revenue/fundraising goal, and approved campaign budget.',
+      ],
+    };
+  }
+
   buildDeterministicRoadmap(text, months = 6, constraints = {}) {
+    const weeks = constraints.requestedWeeks || null;
+    const isWebsite = /\bwebsite\b|\blanding\s+page\b|\bweb\s+portal\b/i.test(String(text || ''));
+    if (weeks) {
+      const w = Math.max(1, weeks);
+      const cleanDuration = constraints.durationLabel || `${w} ${w === 1 ? 'Week' : 'Weeks'}`;
+      const schedule = [
+        {
+          day: `Week 1: Requirements, Wireframes & Architecture`,
+          items: [
+            { time: 'Days 1–3', activity: isWebsite ? 'Information architecture, sitemap, and UI wireframes' : 'Requirements spec, data model, and system architecture', owner: 'Product & Design' },
+            { time: 'Days 4–5', activity: 'Tech stack setup, repository, CI/CD, and auth foundation', owner: 'Engineering Lead' },
+          ],
+        },
+      ];
+      if (w >= 2) {
+        schedule.push({
+          day: `Week 2${w >= 4 ? `–${Math.max(2, Math.floor(w * 0.6))}` : ''}: Core Implementation`,
+          items: [
+            { time: 'Build Phase', activity: isWebsite ? 'Responsive frontend pages, CMS/API integration, and forms' : 'Core backend APIs, database workflows, and primary UI views', owner: 'Full-Stack Team' },
+          ],
+        });
+      }
+      if (w >= 3) {
+        schedule.push({
+          day: `Week ${w}: Testing, Security & Production Launch`,
+          items: [
+            { time: 'QA & Launch', activity: 'Cross-browser/mobile QA, SEO/performance audit, SSL & DNS cutover', owner: 'QA & DevOps' },
+          ],
+        });
+      }
+      return {
+        planKind: 'SOFTWARE_ROADMAP',
+        missionType: MISSION_TYPES.PROJECT_ROADMAP,
+        missionTitle: `${cleanDuration} ${isWebsite ? 'Website Implementation' : 'Software Delivery'} Roadmap`,
+        objective: text,
+        scale: { duration: cleanDuration, targetAudience: 'Product, engineering & design teams' },
+        phases: [
+          { phase: 'Phase 1: Architecture & Design', milestones: ['Approved wireframes & technical spec', 'Repo & environment setup'] },
+          { phase: 'Phase 2: Core Build & Integration', milestones: ['Functional core features', 'End-to-end API & UI wiring'] },
+          { phase: 'Phase 3: QA, Security & Launch', milestones: ['Automated & manual QA sign-off', 'Production deployment & monitoring'] },
+        ],
+        schedule,
+        resources: [
+          { category: 'Delivery Team (Proposed)', details: 'Product/Design Lead, Full-Stack Developer(s), QA reviewer (headcount TBD).' },
+        ],
+        risks: [
+          { risk: 'Scope additions compressing QA window', probability: 'Medium', impact: 'High', mitigation: 'Lock MVP pages/features by end of Week 1.' },
+        ],
+        missingInformation: ['Exact feature list, hosting preference, and team size.'],
+      };
+    }
+
     const cleanDuration = constraints.durationLabel || `${months} Months`;
     const wantsAiTopic = /\b(ai|llm|ml|machine\s+learning|neural)\b/i.test(String(text || ''));
     const archActivity = wantsAiTopic
