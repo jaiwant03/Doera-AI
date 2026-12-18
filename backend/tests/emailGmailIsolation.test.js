@@ -570,4 +570,76 @@ describe('Email Assistant & Account-Specific Gmail Automation', () => {
     );
     expect(redirectedTo).toContain('/email?error=GoogleAuthCanceled');
   });
+
+  test('TEST 11: Inbox & Search Filters Only Doera AI Messages & Returns Full Message Body', async () => {
+    let capturedQuery = null;
+    const mockGmail = () => ({
+      users: {
+        messages: {
+          list: async ({ q }) => {
+            capturedQuery = q;
+            return { data: { messages: [{ id: 'msg-doera-1' }, { id: 'msg-personal-2' }] } };
+          },
+          get: async ({ id }) => {
+            if (id === 'msg-doera-1') {
+              return {
+                data: {
+                  id: 'msg-doera-1',
+                  threadId: 'th-1',
+                  snippet: 'Short preview',
+                  payload: {
+                    headers: [
+                      { name: 'From', value: '"Doera AI" <alice.gmail@gmail.com>' },
+                      { name: 'To', value: 'hr@example.com' },
+                      { name: 'Subject', value: 'Application Status' },
+                      { name: 'Date', value: 'Thu, 17 Dec 2026 10:21:04 -0800' },
+                    ],
+                    mimeType: 'text/plain',
+                    body: { data: Buffer.from('Full body from Doera AI', 'utf8').toString('base64url') },
+                  },
+                },
+              };
+            }
+            return {
+              data: {
+                id: 'msg-personal-2',
+                threadId: 'th-2',
+                snippet: 'Personal newsletter',
+                payload: {
+                  headers: [
+                    { name: 'From', value: 'Epic Games <noreply@epicgames.com>' },
+                    { name: 'Subject', value: 'Update to Terms' },
+                  ],
+                },
+              },
+            };
+          },
+        },
+      },
+    });
+
+    const listRes = await gmailService.listMessagesForUser({
+      userId: userA._id,
+      query: 'Application',
+      gmailFactory: mockGmail,
+    });
+    expect(capturedQuery).toBe('from:"Doera AI" (Application)');
+    expect(listRes.messages).toHaveLength(1);
+    expect(listRes.messages[0].id).toBe('msg-doera-1');
+
+    const fullRes = await gmailService.getMessageByIdForUser({
+      userId: userA._id,
+      messageId: 'msg-doera-1',
+      gmailFactory: mockGmail,
+    });
+    expect(fullRes.message.textBody).toBe('Full body from Doera AI');
+
+    await expect(
+      gmailService.getMessageByIdForUser({
+        userId: userA._id,
+        messageId: 'msg-personal-2',
+        gmailFactory: mockGmail,
+      })
+    ).rejects.toThrow(/Only messages sent via Doera AI/i);
+  });
 });
