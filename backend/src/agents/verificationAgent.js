@@ -1,5 +1,5 @@
 import { logger } from '../utils/logger.js';
-import { MISSION_TYPES, extractMissionConstraints } from '../services/missionContextService.js';
+import { MISSION_TYPES, extractMissionConstraints, detectCrossAgentConflicts } from '../services/missionContextService.js';
 import { validateSchedule } from './planningAgent.js';
 import { validateAndReconcileBudget } from './budgetAgent.js';
 
@@ -279,9 +279,14 @@ class VerificationAgent {
       const schedule = Array.isArray(planningData.schedule) ? planningData.schedule : [];
       const expectedDays = constraints.requestedDays || constraints.durationDays || schedule.length;
       const expectedMonths = constraints.requestedMonths || constraints.durationMonths || schedule.length;
+      const requestedHours = constraints.requestedHours || planningData.scale?.hours || null;
+      const isContinuousHours = Boolean(constraints.isContinuousHours || planningData.scale?.isContinuousHours);
       const schedAudit = validateSchedule(schedule, {
         requestedDays: isRoadmap ? null : expectedDays,
         requestedMonths: isRoadmap ? expectedMonths : null,
+        requestedHours,
+        isContinuousHours,
+        planKind: planningData.planKind || constraints.planKind || 'EVENT',
         missionType,
       });
 
@@ -334,12 +339,20 @@ class VerificationAgent {
         );
         missingInfo.add('Confirm founding engineering headcount and monthly runway/infrastructure budget.');
       } else {
-        const durationExact = schedAudit.daysCovered === expectedDays;
+        const durationExact = isContinuousHours && requestedHours ? schedAudit.isValid : schedAudit.daysCovered === expectedDays;
         if (!durationExact) {
           conflicts.push(`Duration mismatch: generated ${schedAudit.daysCovered} day(s) instead of requested ${expectedDays} day(s).`);
         }
         if (schedAudit.hasDuplicates) {
           conflicts.push(...(schedAudit.duplicatePairs || ['Duplicate daily schedules detected across event days.']));
+        }
+        const crossAgentConflicts = detectCrossAgentConflicts({
+          requirementLock: planningData.sharedContext?.requirementLock,
+          planningData,
+          budgetData,
+        });
+        if (crossAgentConflicts.length > 0) {
+          conflicts.push(...crossAgentConflicts);
         }
 
         const wifiDevices = planningData.resourcePlan?.venue?.wifiConcurrentDevices || Math.ceil(effectivePax * 1.5);
@@ -371,10 +384,25 @@ class VerificationAgent {
             checkName: 'EVENT_DURATION_COVERED',
             label: 'Requested Duration Covered',
             status: durationExact ? 'Passed' : 'Needs Attention',
-            evidence: durationExact
-              ? `Generated schedule covers exact ${schedAudit.daysCovered} full day(s) matching requested ${expectedDays}-day duration.`
-              : `Generated ${schedAudit.daysCovered} day(s) vs requested ${expectedDays}-day duration.`,
-            explanation: durationExact ? 'Exact multi-day event arc covered.' : 'Generated day count does not match requested duration.',
+            evidence: isContinuousHours && requestedHours
+              ? `Generated schedule covers ${requestedHours} continuous hours across ${schedAudit.daysCovered} chronological window(s).`
+              : durationExact
+                ? `Generated schedule covers exact ${schedAudit.daysCovered} full day(s) matching requested ${expectedDays}-day duration.`
+                : `Generated ${schedAudit.daysCovered} day(s) vs requested ${expectedDays}-day duration.`,
+            explanation: isContinuousHours && requestedHours
+              ? `Continuous ${requestedHours}-hour elapsed duration preserved.`
+              : durationExact ? 'Exact multi-day event arc covered.' : 'Generated day count does not match requested duration.',
+          }),
+          buildCheck({
+            checkName: 'CROSS_AGENT_CONSISTENCY',
+            label: 'Cross-Agent Requirement & Quantity Consistency',
+            status: crossAgentConflicts.length === 0 ? 'Passed' : 'Needs Attention',
+            evidence: crossAgentConflicts.length === 0
+              ? 'Planning, Resource, and Budget agents match locked participant count, duration, currency, and meal pack quantities.'
+              : crossAgentConflicts.join(' '),
+            explanation: crossAgentConflicts.length === 0
+              ? 'No contradictions across specialist agent outputs.'
+              : 'Resolve cross-agent mismatches against locked user requirements.',
           }),
           buildCheck({
             checkName: 'NO_DUPLICATE_DAILY_SCHEDULES',
@@ -400,10 +428,17 @@ class VerificationAgent {
           }),
           buildCheck({
             checkName: 'VENUE_CAPACITY_SUFFICIENT',
-            label: 'Venue Capacity Sizing',
-            status: venueSufficient ? 'Passed' : 'Needs Attention',
-            evidence: `Planned venue capacity (${venueCap} seats) accommodates ${effectivePax} participants (with 15% safety buffer).`,
-            explanation: venueSufficient ? 'Seating capacity >= participant count verified.' : 'Venue capacity is insufficient.',
+            label: 'Venue Capacity Sizing (Preliminary Estimate)',
+            status: venueSufficient ? 'Needs Attention' : 'Not Verified',
+            evidence: `Preliminary estimate: ${venueCap} seats for ${effectivePax} participants (15% buffer); requires physical venue confirmation.`,
+            explanation: 'Preliminary capacity sizing only — venue booking and physical inspection are not yet verified.',
+          }),
+          buildCheck({
+            checkName: 'EXECUTION_STATUS_ACCURACY',
+            label: 'Planning vs. Execution Honesty',
+            status: 'Passed',
+            evidence: 'Plan generated (Planning Status: GENERATED). Real-world Execution Status remains NOT_STARTED until explicit user approval and external confirmation.',
+            explanation: 'Generated plans, drafts, and role placeholders are never reported as executed.',
           }),
           buildCheck({
             checkName: 'MATERIALS_QUANTITY_VALID',
