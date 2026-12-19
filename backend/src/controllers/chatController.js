@@ -20,6 +20,7 @@ import { createIsolatedMissionContext } from '../services/missionContextService.
 import fileStorageService from '../services/fileStorageService.js';
 import heavyTaskLimiter from '../utils/concurrencyLimiter.js';
 import { logger } from '../utils/logger.js';
+import { isDBConnected } from '../config/database.js';
 import { handleGlobalPoiChatSearch } from '../services/globalLocation/globalPoiChat.js';
 import { resolveLocationWorkflowRoute } from '../services/chatLocationRouter.js';
 import { validateResponseAlignment } from '../services/nlp/executionValidator.js';
@@ -238,6 +239,17 @@ export const streamMessage = async (req, res) => {
   const requestId = req.headers['x-request-id'] || `req-${uuidv4().substring(0, 12)}`;
   const idempotencyKey = req.headers['idempotency-key'] || null;
   const testDate = req.headers['x-test-date'] || null;
+  const reqStartMs = Date.now();
+
+  if (process.env.NODE_ENV !== 'test' && !isDBConnected()) {
+    logger.warn(`[DOERA Chat][${requestId}] Rejected request: MongoDB disconnected.`);
+    return res.status(503).json({
+      error: 'Database connection is temporarily unavailable. Please retry in a moment.',
+      code: 'DB_UNAVAILABLE',
+      retryable: true,
+      requestId,
+    });
+  }
 
   logger.info(`[DIAGNOSTICS][Point 4] Backend stream request body [${requestId}]: userLocationProvided=${Boolean(userLocation)}`);
 
@@ -942,6 +954,17 @@ export const sendMessage = async (req, res, next) => {
   const requestId = req.headers['x-request-id'] || `req-${uuidv4().substring(0, 12)}`;
   const idempotencyKey = req.headers['idempotency-key'] || null;
   const testDate = req.headers['x-test-date'] || null;
+  const reqStartMs = Date.now();
+
+  if (process.env.NODE_ENV !== 'test' && !isDBConnected()) {
+    logger.warn(`[DOERA Chat][${requestId}] Rejected request: MongoDB disconnected.`);
+    return res.status(503).json({
+      error: 'Database connection is temporarily unavailable. Please retry in a moment.',
+      code: 'DB_UNAVAILABLE',
+      retryable: true,
+      requestId,
+    });
+  }
 
   logger.info(`[DIAGNOSTICS][Point 4] Backend REST request body [${requestId}]: userLocationProvided=${Boolean(userLocation)}`);
 
@@ -1373,6 +1396,8 @@ export const sendMessage = async (req, res, next) => {
       // Run execution through LangGraph dynamic agent workflow
       await recordInitialMissionLifecycle(taskId, effectiveMessage, intent.primaryCategory, isolatedCtx.selectedAgents);
       let resultState = null;
+      let graphTimedOut = false;
+      const agentStartMs = Date.now();
       try {
         const initialState = {
           taskId,
@@ -1425,13 +1450,40 @@ export const sendMessage = async (req, res, next) => {
             }).catch(() => {});
           },
         };
-        resultState = await heavyTaskLimiter.runWithLimit(
-          () => agentGraph.invoke(initialState),
-          `stream-${taskId}`,
-          75000
+        resultState = await heavyTaskLimiter.runIdempotent(
+          idempotencyKey ? `chat:${userId}:${idempotencyKey}` : null,
+          () =>
+            heavyTaskLimiter.runWithLimit(
+              () => agentGraph.invoke(initialState),
+              `msg-${taskId}`,
+              15000,
+              55000
+            )
         );
       } catch (graphErr) {
-        console.warn('[DOERA Chat] Agent graph invoke error:', graphErr.message);
+        if (graphErr?.code === 'EXECUTION_TIMEOUT') {
+          graphTimedOut = true;
+          logger.warn(`[DOERA Chat][${requestId}] Bounded execution timeout (55000ms) for ${taskId}`);
+        } else {
+          logger.warn(`[DOERA Chat][${requestId}] Agent graph invoke error: ${graphErr.message}`);
+        }
+      }
+      const agentDurationMs = Date.now() - agentStartMs;
+      const heapUsedMB = Math.round(process.memoryUsage().heapUsed / (1024 * 1024));
+      logger.info(`[DOERA Telemetry][${requestId}] type=${intent.primaryCategory} agentMs=${agentDurationMs} totalMs=${Date.now() - reqStartMs} heapMB=${heapUsedMB} status=${graphTimedOut ? 'TIMEOUT_PARTIAL' : (resultState ? 'OK' : 'ERROR')}`);
+
+      if (graphTimedOut && !resultState) {
+        task.status = 'FAILED';
+        task.currentAction = 'Execution exceeded the 55-second response window. Please retry or narrow the request.';
+        await task.save().catch(() => {});
+        await usageService.refundQuota(userId, requestId, 'EXECUTION_TIMEOUT').catch(() => {});
+        return res.status(504).json({
+          error: 'The multi-agent workflow exceeded the 55-second execution window. Your prompt is preserved—please retry.',
+          code: 'EXECUTION_TIMEOUT',
+          retryable: true,
+          taskId: task._id,
+          requestId,
+        });
       }
 
       if (resultState) {
