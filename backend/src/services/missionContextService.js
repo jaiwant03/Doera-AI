@@ -231,6 +231,53 @@ export function buildSharedPlanningContext({ userRequest = '', constraints = nul
     missingInputs.push('budget limit');
   }
 
+  const requirementLock = {
+    originalRequest: userRequest,
+    planKind: c.planKind || 'EVENT',
+    missionType,
+    lockedAt: new Date().toISOString(),
+    fields: {
+      duration: {
+        value: c.durationLabel || `${days} ${days === 1 ? 'Day' : 'Days'}`,
+        hours: c.requestedHours || null,
+        days: c.requestedDays || null,
+        weeks: c.requestedWeeks || null,
+        months: c.requestedMonths || null,
+        isContinuousHours: Boolean(c.isContinuousHours),
+        origin: hasExplicitDuration ? 'USER_PROVIDED' : 'ASSUMED',
+      },
+      participants: {
+        value: c.participantCount || participants,
+        origin: c.participantCount ? 'USER_PROVIDED' : 'ASSUMED',
+      },
+      budget: {
+        value: c.budgetConstraint || budget,
+        currency: c.currency || 'INR',
+        origin: c.budgetConstraint ? 'USER_PROVIDED' : 'ASSUMED',
+      },
+      eventType: {
+        value: c.eventType || 'event',
+        origin: c.eventType && c.eventType !== 'event' ? 'USER_PROVIDED' : 'DERIVED',
+      },
+      scope: {
+        value: c.scope || null,
+        origin: c.scope ? 'USER_PROVIDED' : 'ASSUMED',
+      },
+      location: {
+        value: c.location || null,
+        origin: c.location ? 'USER_PROVIDED' : 'ASSUMED',
+      },
+      inclusions: {
+        value: Object.freeze([...(c.inclusions || [])]),
+        origin: (c.inclusions || []).length > 0 ? 'USER_PROVIDED' : 'DERIVED',
+      },
+      restrictions: {
+        value: Object.freeze([...(c.restrictions || [])]),
+        origin: (c.restrictions || []).length > 0 ? 'USER_PROVIDED' : 'DERIVED',
+      },
+    },
+  };
+
   return {
     eventType: c.eventType || 'event',
     planKind: c.planKind || 'EVENT',
@@ -240,7 +287,8 @@ export function buildSharedPlanningContext({ userRequest = '', constraints = nul
     restrictions: c.restrictions || [],
     missionType,
     currency: c.currency || 'INR',
-    userRequirements: {
+    requirementLock,
+    userRequirements: Object.freeze({
       hours: c.requestedHours || null,
       isContinuousHours: Boolean(c.isContinuousHours),
       days: c.requestedDays || null,
@@ -248,7 +296,10 @@ export function buildSharedPlanningContext({ userRequest = '', constraints = nul
       weeks: c.requestedWeeks || null,
       participants: c.participantCount || null,
       budget: c.budgetConstraint || null,
-    },
+      currency: c.currency || 'INR',
+      scope: c.scope || null,
+      location: c.location || null,
+    }),
     resolved: {
       hours: c.requestedHours || null,
       isContinuousHours: Boolean(c.isContinuousHours),
@@ -262,6 +313,50 @@ export function buildSharedPlanningContext({ userRequest = '', constraints = nul
     assumptions,
     missingInputs,
   };
+}
+
+/**
+ * Cross-Agent Consistency Checker: detects conflicts across Planning, Resource, and Budget
+ * against the authoritative RequirementLock.
+ */
+export function detectCrossAgentConflicts({ requirementLock = null, planningData = null, budgetData = null } = {}) {
+  const conflicts = [];
+  if (!requirementLock?.fields) return conflicts;
+
+  const reqPax = requirementLock.fields.participants?.origin === 'USER_PROVIDED' ? requirementLock.fields.participants.value : null;
+  const reqBudget = requirementLock.fields.budget?.origin === 'USER_PROVIDED' ? requirementLock.fields.budget.value : null;
+  const reqHours = requirementLock.fields.duration?.hours;
+  const reqDays = requirementLock.fields.duration?.days;
+
+  if (reqPax && planningData?.scale?.participants && Number(planningData.scale.participants) !== Number(reqPax)) {
+    conflicts.push(`Participant mismatch: Planning has ${planningData.scale.participants}, user requested ${reqPax}.`);
+  }
+  if (reqPax && budgetData?.participantCount && Number(budgetData.participantCount) !== Number(reqPax)) {
+    conflicts.push(`Participant mismatch: Budget modeled ${budgetData.participantCount}, user requested ${reqPax}.`);
+  }
+  if (reqBudget && budgetData?.totalBudget && Number(budgetData.totalBudget) !== Number(reqBudget)) {
+    conflicts.push(`Budget mismatch: Budget modeled ${budgetData.totalBudget}, user requested ${reqBudget}.`);
+  }
+  if (reqHours && planningData?.scale?.hours && Number(planningData.scale.hours) !== Number(reqHours)) {
+    conflicts.push(`Duration mismatch: Planning has ${planningData.scale.hours}h, user requested ${reqHours}h.`);
+  }
+  if (!reqHours && reqDays && planningData?.scale?.days && Number(planningData.scale.days) !== Number(reqDays)) {
+    conflicts.push(`Duration mismatch: Planning has ${planningData.scale.days} days, user requested ${reqDays} days.`);
+  }
+
+  // Meal quantity consistency check between ResourceAgent catering & BudgetAgent meal line item
+  const resMeals = planningData?.resourcePlan?.catering?.totalMealPacks;
+  const budgetMealItem = (budgetData?.lineItems || []).find((li) => /food|meal|cater|refreshment/i.test(`${li.category} ${li.item}`));
+  if (resMeals && budgetMealItem && budgetMealItem.quantity && Number(budgetMealItem.quantity) !== Number(resMeals)) {
+    conflicts.push(`Meal quantity mismatch: ResourceAgent calculated ${resMeals} meal packs while BudgetAgent priced ${budgetMealItem.quantity} units.`);
+  }
+
+  // Currency consistency
+  if (requirementLock.fields.budget?.currency && budgetData?.currency && requirementLock.fields.budget.currency !== budgetData.currency) {
+    conflicts.push(`Currency mismatch: user specified ${requirementLock.fields.budget.currency}, budget returned ${budgetData.currency}.`);
+  }
+
+  return conflicts;
 }
 
 /**
