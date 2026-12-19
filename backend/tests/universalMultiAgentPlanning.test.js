@@ -6,6 +6,7 @@ import {
   extractMissionConstraints,
   buildSharedPlanningContext,
   selectAdaptivePlanningAgents,
+  detectCrossAgentConflicts,
 } from '../src/services/missionContextService.js';
 import { missionQualityControl } from '../src/services/missionQualityControl.js';
 import { buildUniversalResponse } from '../src/services/universalResponseBuilder.js';
@@ -247,5 +248,48 @@ describe('Universal Multi-Agent Planning & Adaptive NLU (50+ Scenarios)', () => 
     expect(responseText.length).toBeGreaterThan(150);
     expect(responseText).not.toContain('undefined');
     expect(responseText).not.toContain('NaN');
+  });
+
+  test('Phase 11 Audit: 24h International Hackathon enforces RequirementLock, meal quantity sync, preliminary infra, international scope & honest status', async () => {
+    const prompt = 'Organize a 24-hour international hackathon for 500 participants with a budget of ₹50,000.';
+    const { planRes, budgetRes, verifyRes, responseText } = await executePlanningPipeline(prompt);
+
+    // 1. Immutable RequirementLock preserves origins
+    const lock = planRes.plan.sharedContext.requirementLock;
+    expect(lock.fields.duration.hours).toBe(24);
+    expect(lock.fields.duration.origin).toBe('USER_PROVIDED');
+    expect(lock.fields.participants.value).toBe(500);
+    expect(lock.fields.participants.origin).toBe('USER_PROVIDED');
+    expect(lock.fields.budget.value).toBe(50000);
+    expect(lock.fields.scope.value).toBe('international');
+
+    // 2. Meal quantity consistency: ResourceAgent catering === BudgetAgent meal line item
+    const resMeals = planRes.plan.resourcePlan.catering.totalMealPacks;
+    const budgetMealRow = budgetRes.budget.lineItems.find((li) => /food|meal/i.test(li.category));
+    expect(resMeals).toBe(1000); // 500 pax * 2 meal packs across 24h continuous event
+    expect(budgetMealRow.quantity).toBe(resMeals);
+    expect(budgetMealRow.unitCost * budgetMealRow.quantity).toBe(budgetMealRow.amount);
+    expect(budgetMealRow.pricingBasis).toBe('ESTIMATE');
+
+    // 3. Cross-agent conflict detector passes cleanly with 0 conflicts, and catches injected conflicts
+    expect(detectCrossAgentConflicts({ requirementLock: lock, planningData: planRes.plan, budgetData: budgetRes.budget })).toEqual([]);
+    const badConflicts = detectCrossAgentConflicts({
+      requirementLock: lock,
+      planningData: { ...planRes.plan, scale: { ...planRes.plan.scale, participants: 200 } },
+      budgetData: budgetRes.budget,
+    });
+    expect(badConflicts.length).toBeGreaterThan(0);
+
+    // 4. International scope requirements & preliminary infrastructure status
+    expect(planRes.plan.resourcePlan.internationalRequirements).toBeTruthy();
+    expect(planRes.plan.resourcePlan.venue.capacityVerified).toBe(false);
+    expect(planRes.plan.resourcePlan.estimateStatus).toBe('PRELIMINARY_ESTIMATE');
+    const venueCheck = verifyRes.verificationChecks.find((c) => c.checkName === 'VENUE_CAPACITY_SUFFICIENT');
+    expect(venueCheck.status).toBe('Needs Attention');
+
+    // 5. Honest Planning vs Execution status (never COMPLETED for generated plans)
+    expect(responseText).toContain('**Execution Status**: `NOT_STARTED`');
+    expect(responseText).not.toContain('**Execution Status**: `COMPLETED`');
+    expect(responseText).toContain('International Registration & Hybrid Access');
   });
 });
