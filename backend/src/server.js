@@ -72,6 +72,11 @@ import proactiveEngine from './services/proactiveEngine.js';
 const app = express();
 const server = http.createServer(app);
 
+// Align Node HTTP keep-alive & header timeouts above Render/ALB 60s idle cutoff to prevent 502/ECONNRESET
+server.keepAliveTimeout = 65000;
+server.headersTimeout = 66000;
+server.requestTimeout = 120000;
+
 // Never advertise Express stack headers
 app.disable('x-powered-by');
 

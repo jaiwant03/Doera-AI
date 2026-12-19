@@ -281,11 +281,8 @@ function getCategorySummary(category, userRequest, isConfirmed, status, opts = {
   if (isEmailDraftOnly || missionType === 'EMAIL_DRAFT_ONLY') {
     return `I have drafted a tailored email communication template for: **"${userRequest}"** (**Draft Only — Email Not Sent**).`;
   }
-  if (missionType === 'BUDGET_PLANNING') {
-    return `I have calculated and verified an itemized financial breakdown for: **"${userRequest}"**.`;
-  }
-  if (missionType === 'PROJECT_ROADMAP' || missionType === 'BUSINESS_STRATEGY') {
-    return `I have structured a multi-phase product & strategic execution roadmap with Research, Planning, and Verification agents for: **"${userRequest}"**.`;
+  if (missionType === 'BUDGET_PLANNING' || missionType === 'PROJECT_ROADMAP' || missionType === 'BUSINESS_STRATEGY') {
+    return '';
   }
   if (isConfirmed) {
     return `I have successfully coordinated your request for **"${userRequest}"** and verified confirmation with the provider.`;

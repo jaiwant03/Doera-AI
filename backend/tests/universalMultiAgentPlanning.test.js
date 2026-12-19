@@ -174,7 +174,7 @@ describe('Universal Multi-Agent Planning & Adaptive NLU (50+ Scenarios)', () => 
     expect(planRes.plan.planKind).toBe('RISK_ANALYSIS');
     expect(selectedAgents).toEqual(['Planning', 'Verification']);
     expect(planRes.plan.risks.length).toBeGreaterThanOrEqual(4);
-    expect(responseText).toContain('Risk & Contingency Plan');
+    expect(responseText).toContain('Risk Management');
     expect(responseText).not.toMatch(/lunch|dinner|breakfast/i);
   });
 
@@ -184,7 +184,7 @@ describe('Universal Multi-Agent Planning & Adaptive NLU (50+ Scenarios)', () => 
     );
     expect(planRes.plan.planKind).toBe('TASK_BREAKDOWN');
     expect(planRes.plan.tasks.length).toBeGreaterThanOrEqual(4);
-    expect(responseText).toContain('Execution Tasks, Owners & Dependencies');
+    expect(responseText).toContain('Tasks and Dependencies');
   });
 
   const constraintCases = [

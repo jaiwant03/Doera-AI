@@ -56,13 +56,30 @@ export class ConcurrencyLimiter {
   }
 
   /**
-   * Run a task within the concurrency limit and release automatically
+   * Run a task within the concurrency limit and release automatically.
+   * Enforces an optional bounded executionTimeoutMs so a stalled workflow
+   * never holds a concurrency slot indefinitely.
    */
-  async runWithLimit(fn, tag = 'task', timeoutMs = 60000) {
+  async runWithLimit(fn, tag = 'task', timeoutMs = 60000, executionTimeoutMs = null) {
     await this.acquire(tag, timeoutMs);
+    let execTimer = null;
     try {
+      if (executionTimeoutMs && executionTimeoutMs > 0) {
+        return await Promise.race([
+          fn(),
+          new Promise((_, reject) => {
+            execTimer = setTimeout(() => {
+              const err = new Error(`Task "${tag}" exceeded execution budget of ${executionTimeoutMs}ms.`);
+              err.code = 'EXECUTION_TIMEOUT';
+              reject(err);
+            }, executionTimeoutMs);
+            if (typeof execTimer.unref === 'function') execTimer.unref();
+          }),
+        ]);
+      }
       return await fn();
     } finally {
+      if (execTimer) clearTimeout(execTimer);
       this.release(tag);
     }
   }
