@@ -3016,17 +3016,37 @@ function buildMissionPlanningSection(planningWrapper, budgetWrapper, commWrapper
         : `### Multi-Agent Mission Execution Plan\n\n`);
 
   const hasRealExecution = Boolean(opts.executionEvidence?.realAction);
-  const planningStatusLabel = qualityAudit?.qcPassed ? 'VERIFIED' : (plan ? 'GENERATED' : 'NEEDS_REVIEW');
+  const dims = Array.isArray(verificationDimensions) ? verificationDimensions : [];
+  const passedCount = dims.filter((d) => formatVerificationStatusBadge(d.status) === 'Passed').length;
+  const needsAttentionCount = dims.filter((d) => formatVerificationStatusBadge(d.status) === 'Needs Attention').length;
+  const notVerifiedCount = dims.filter((d) => formatVerificationStatusBadge(d.status) === 'Not Verified').length;
+  const failedCount = dims.filter((d) => String(d.status || '').toLowerCase() === 'failed').length;
+  const hasPendingConfirmations = notVerifiedCount > 0 || needsAttentionCount > 0 || failedCount > 0;
+
+  const planningStatusLabel = failedCount > 0
+    ? 'NEEDS_REVISION'
+    : (hasPendingConfirmations
+        ? 'PLANNED_PENDING_CONFIRMATION'
+        : (qualityAudit?.qcPassed ? 'FULLY_VERIFIED' : (plan ? 'GENERATED' : 'NEEDS_REVIEW')));
+  const arithmeticStatusLabel = budget
+    ? (budget.mathVerified ? 'PASSED' : 'NEEDS_ATTENTION')
+    : 'N/A';
+  const consistencyCheck = dims.find((d) => d.checkName === 'CROSS_AGENT_CONSISTENCY');
+  const consistencyStatusLabel = consistencyCheck
+    ? (consistencyCheck.status === 'Passed' ? 'PASSED' : 'DISCREPANCIES_DETECTED')
+    : 'PASSED';
+  const evidenceStatusLabel = notVerifiedCount > 0 ? 'PENDING_CONFIRMATION' : (needsAttentionCount > 0 ? 'ASSUMPTIONS_PENDING' : 'VERIFIED');
   const executionStatusLabel = hasRealExecution
     ? 'COMPLETED'
     : (drafts.length > 0 ? 'AWAITING_APPROVAL' : 'NOT_STARTED');
 
   md += `> **Mission Target**: "${userRequest}"\n`;
   if (missionId) {
-    md += `> **Mission ID**: \`${missionId}\` | **Planning Status**: \`${planningStatusLabel}\` | **Execution Status**: \`${executionStatusLabel}\`\n\n`;
+    md += `> **Mission ID**: \`${missionId}\` | **Planning Status**: \`${planningStatusLabel}\` | **Execution Status**: \`${executionStatusLabel}\`\n`;
   } else {
-    md += `> **Planning Status**: \`${planningStatusLabel}\` | **Execution Status**: \`${executionStatusLabel}\`\n\n`;
+    md += `> **Planning Status**: \`${planningStatusLabel}\` | **Execution Status**: \`${executionStatusLabel}\`\n`;
   }
+  md += `> **Arithmetic Validation**: \`${arithmeticStatusLabel}\` | **Cross-Agent Consistency**: \`${consistencyStatusLabel}\` | **Evidence Verification**: \`${evidenceStatusLabel}\`\n\n`;
 
   if (plan?.needsClarification && plan?.clarificationQuestion) {
     md += `#### Clarification Needed\n\n${plan.clarificationQuestion}\n\n`;
@@ -3119,11 +3139,20 @@ function buildMissionPlanningSection(planningWrapper, budgetWrapper, commWrapper
       if (daySchedule.objective) {
         md += `*Objective: ${daySchedule.objective}*\n\n`;
       }
-      md += `| ${isRoadmap ? 'Time Window' : 'Time Block'} | Activity / Milestone | Lead / Owner |\n`;
-      md += `| :--- | :--- | :--- |\n`;
-      (daySchedule.items || []).forEach((item) => {
-        md += `| ${item.time || ''} | ${item.activity || ''} | ${item.owner || 'Lead'} |\n`;
-      });
+      const hasElapsed = (daySchedule.items || []).some((it) => Boolean(it.elapsedLabel));
+      if (hasElapsed) {
+        md += `| Elapsed | ${isRoadmap ? 'Time Window' : 'Time Block'} | Activity / Milestone | Lead / Owner |\n`;
+        md += `| :--- | :--- | :--- | :--- |\n`;
+        (daySchedule.items || []).forEach((item) => {
+          md += `| \`${item.elapsedLabel || ''}\` | ${item.time || ''} | ${item.activity || ''} | ${item.owner || 'Lead'} |\n`;
+        });
+      } else {
+        md += `| ${isRoadmap ? 'Time Window' : 'Time Block'} | Activity / Milestone | Lead / Owner |\n`;
+        md += `| :--- | :--- | :--- |\n`;
+        (daySchedule.items || []).forEach((item) => {
+          md += `| ${item.time || ''} | ${item.activity || ''} | ${item.owner || 'Lead'} |\n`;
+        });
+      }
       md += `\n`;
     });
   }
@@ -3185,9 +3214,33 @@ function buildMissionPlanningSection(planningWrapper, budgetWrapper, commWrapper
     });
     if (plan?.resourcePlan?.internationalRequirements) {
       const intl = plan.resourcePlan.internationalRequirements;
-      md += `| International Registration & Hybrid Access | ${intl.registration} |\n`;
-      md += `| International Mentors, Judges & Time Zones | ${intl.judgingAndMentors} |\n`;
-      md += `| Travel, Legal & Institutional Compliance | ${intl.complianceAndTravel} |\n`;
+      if (intl.eventFormat) {
+        md += `| International Event Format | \`${intl.eventFormat}\` (${intl.formatConfirmed ? 'Confirmed' : 'Format Confirmation Pending'}) |\n`;
+      }
+      if (intl.registrationAndEligibility) {
+        md += `| International Registration & Eligibility | ${intl.registrationAndEligibility} |\n`;
+      }
+      if (intl.formatAndHybridAccess) {
+        md += `| Remote & Hybrid Participation Access | ${intl.formatAndHybridAccess} |\n`;
+      }
+      if (intl.mentorAndJudgeOnboarding) {
+        md += `| International Mentor & Judge Onboarding | ${intl.mentorAndJudgeOnboarding} |\n`;
+      }
+      if (intl.timeZoneCoordination) {
+        md += `| Time-Zone Coordination | ${intl.timeZoneCoordination} |\n`;
+      }
+      if (intl.submissionAndCollaborationInfra) {
+        md += `| Online Collaboration & Submission Infrastructure | ${intl.submissionAndCollaborationInfra} |\n`;
+      }
+      if (intl.communicationArrangements) {
+        md += `| International Communication Arrangements | ${intl.communicationArrangements} |\n`;
+      }
+      if (intl.institutionalApprovalsAndTravelDocs) {
+        md += `| Institutional Approvals & Travel Documentation | ${intl.institutionalApprovalsAndTravelDocs} |\n`;
+      }
+      if (intl.accessibilityAndTechSupport) {
+        md += `| Accessibility & 24/7 Technical Support | ${intl.accessibilityAndTechSupport} |\n`;
+      }
     }
     md += `\n`;
   }
@@ -3238,14 +3291,12 @@ function buildMissionPlanningSection(planningWrapper, budgetWrapper, commWrapper
   // 10. Task-Specific Verification Results Table
   if (Array.isArray(verificationDimensions) && verificationDimensions.length > 0) {
     md += `#### ${sectionNum++}. Verification Results\n\n`;
-    if (qualityAudit) {
-      md += `> **Audit Summary**: **${qualityAudit.passedCount ?? 0} Passed** · **${qualityAudit.needsAttentionCount ?? 0} Needs Attention** · **${qualityAudit.notVerifiedCount ?? 0} Not Verified**\n\n`;
-    }
+    md += `> **Audit Summary**: **${passedCount} Passed** · **${needsAttentionCount} Needs Attention** · **${notVerifiedCount} Not Verified** · **${failedCount} Failed** (Total: **${dims.length}**)\n\n`;
     md += `| Verification Check | Status | Evidence & Audit Finding |\n`;
     md += `| :--- | :--- | :--- |\n`;
     verificationDimensions.forEach((d) => {
       const label = d.dimension || d.checkName || 'Check';
-      const statusText = formatVerificationStatusBadge(d.status);
+      const statusText = String(d.status || '').toLowerCase() === 'failed' ? 'Failed' : formatVerificationStatusBadge(d.status);
       const ev = String(d.evidence || d.note || d.explanation || 'Audited cleanly.').replace(/\|/g, '/').replace(/\n+/g, ' ');
       md += `| ${label} | **${statusText}** | ${ev} |\n`;
     });
@@ -3264,14 +3315,26 @@ function buildMissionPlanningSection(planningWrapper, budgetWrapper, commWrapper
     md += `\n`;
   }
 
-  // 11. Missing Details & Assumptions
-  const combinedMissing = Array.from(
-    new Set([
-      ...(Array.isArray(missingInformation) ? missingInformation : []),
-      ...(Array.isArray(plan?.missingInformation) ? plan.missingInformation : []),
-      ...(Array.isArray(budget?.assumptionWarnings) ? budget.assumptionWarnings : []),
-    ])
-  ).filter(Boolean);
+  // 11. Missing Details & Assumptions (semantically deduplicated)
+  const rawMissing = [
+    ...(Array.isArray(missingInformation) ? missingInformation : []),
+    ...(Array.isArray(plan?.missingInformation) ? plan.missingInformation : []),
+    ...(Array.isArray(budget?.assumptionWarnings) ? budget.assumptionWarnings : []),
+  ].filter(Boolean);
+  const seenMissingKeys = new Set();
+  const combinedMissing = [];
+  for (const m of rawMissing) {
+    const clean = String(m).trim();
+    const norm = clean
+      .toLowerCase()
+      .replace(/venue\s*(?:and|\/)?\s*room\s*(?:confirmation|numbers?)/g, 'venue room')
+      .replace(/[^a-z0-9]+/g, ' ')
+      .trim();
+    if (clean && !seenMissingKeys.has(norm)) {
+      seenMissingKeys.add(norm);
+      combinedMissing.push(clean);
+    }
+  }
 
   if (combinedMissing.length > 0) {
     md += `#### ${sectionNum++}. Missing Details & Assumptions\n\n`;
