@@ -534,5 +534,57 @@ describe('Universal Multi-Agent Planning & Adaptive NLU (50+ Scenarios)', () => 
     expect(vs.executionStatus).toBe('NOT_STARTED');
     expect(responseText).toContain('**Planning Status**: `PLANNED_PENDING_CONFIRMATION`');
     expect(responseText).toContain('**Execution Status**: `NOT_STARTED`');
+
+    // Displayed verification table rows === Audit Summary Total
+    const auditLine = responseText.split('\n').find((l) => l.includes('**Audit Summary**:'));
+    expect(auditLine).toBeTruthy();
+    const totalMatch = auditLine.match(/Total:\s*(\d+)/);
+    const countsMatch = auditLine.match(/(\d+)\s*Passed\s*·\s*(\d+)\s*Needs Attention\s*·\s*(\d+)\s*Not Verified\s*·\s*(\d+)\s*Failed/);
+    expect(totalMatch).toBeTruthy();
+    expect(countsMatch).toBeTruthy();
+    const displayedSum = Number(countsMatch[1]) + Number(countsMatch[2]) + Number(countsMatch[3]) + Number(countsMatch[4]);
+    expect(displayedSum).toBe(Number(totalMatch[1]));
+    const valSection = responseText.split('Validation and Assumptions')[1] || '';
+    const displayedRows = valSection
+      .split('\n')
+      .filter((l) => l.startsWith('| ') && !l.startsWith('| Validation Check') && !l.startsWith('| :---')).length;
+    expect(displayedRows).toBe(Number(totalMatch[1]));
+  });
+
+  test('Phase 14: Multi-block 24h continuous schedule computes exact 24h (never 14.98h) & meal insufficiency warning', () => {
+    const split24h = [
+      {
+        day: 'Day 1',
+        isContinuousTimeline: true,
+        items: [
+          { time: '09:00 AM - 06:00 PM', activity: 'Sprint 1', owner: 'Team' },
+          { time: '06:00 PM - 12:00 AM', activity: 'Dinner & Sprint 2', owner: 'Team' },
+        ],
+      },
+      {
+        day: 'Day 2',
+        isContinuousTimeline: true,
+        items: [
+          { time: '12:00 AM - 06:00 AM', activity: 'Overnight Sprint', owner: 'Night Ops' },
+          { time: '06:00 AM - 09:00 AM', activity: 'Breakfast & Closing', owner: 'Organizers' },
+        ],
+      },
+    ];
+    const audit24 = validateSchedule(split24h, { requestedHours: 24, isContinuousHours: true });
+    expect(audit24.totalHoursCovered).toBe(24);
+    expect(audit24.isValid).toBe(true);
+
+    const lowMealBudget = validateAndReconcileBudget(
+      {
+        currency: 'INR',
+        hours: 24,
+        lineItems: [
+          { category: 'Food & Refreshments', item: 'Meals', unitCost: 100, quantity: 200, amount: 20000 },
+          { category: 'Prizes', item: 'Awards', unitCost: 80000, quantity: 1, amount: 80000 },
+        ],
+      },
+      { totalBudget: 100000, participantCount: 400 }
+    );
+    expect(lowMealBudget.assumptionWarnings.some((w) => /Insufficient meal allocation/i.test(w))).toBe(true);
   });
 });
