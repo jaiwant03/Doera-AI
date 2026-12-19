@@ -1,5 +1,5 @@
 import { logger } from '../utils/logger.js';
-import { MISSION_TYPES, extractMissionConstraints } from './missionContextService.js';
+import { MISSION_TYPES, extractMissionConstraints, detectCrossAgentConflicts } from './missionContextService.js';
 import { validateSchedule } from '../agents/planningAgent.js';
 import { validateAndReconcileBudget } from '../agents/budgetAgent.js';
 
@@ -114,6 +114,9 @@ class MissionQualityControlService {
       const schedCheck = validateSchedule(sanitizedPlanning.schedule, {
         requestedDays: isRoadmap ? null : (constraints.requestedDays || constraints.durationDays || sanitizedPlanning.schedule.length),
         requestedMonths: isRoadmap ? (constraints.requestedMonths || constraints.durationMonths || sanitizedPlanning.schedule.length) : null,
+        requestedHours: constraints.requestedHours || sanitizedPlanning.scale?.hours || null,
+        isContinuousHours: Boolean(constraints.isContinuousHours || sanitizedPlanning.scale?.isContinuousHours),
+        planKind: sanitizedPlanning.planKind || constraints.planKind || 'EVENT',
         missionType,
       });
       sanitizedPlanning.scheduleValidation = schedCheck;

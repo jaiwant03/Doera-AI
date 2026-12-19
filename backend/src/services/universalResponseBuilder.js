@@ -3015,11 +3015,17 @@ function buildMissionPlanningSection(planningWrapper, budgetWrapper, commWrapper
         ? `### Multi-Agent Strategic Execution Roadmap\n\n`
         : `### Multi-Agent Mission Execution Plan\n\n`);
 
+  const hasRealExecution = Boolean(opts.executionEvidence?.realAction);
+  const planningStatusLabel = qualityAudit?.qcPassed ? 'VERIFIED' : (plan ? 'GENERATED' : 'NEEDS_REVIEW');
+  const executionStatusLabel = hasRealExecution
+    ? 'COMPLETED'
+    : (drafts.length > 0 ? 'AWAITING_APPROVAL' : 'NOT_STARTED');
+
   md += `> **Mission Target**: "${userRequest}"\n`;
   if (missionId) {
-    md += `> **Mission ID**: \`${missionId}\` | **Execution Status**: \`${status || 'COMPLETED'}\`\n\n`;
+    md += `> **Mission ID**: \`${missionId}\` | **Planning Status**: \`${planningStatusLabel}\` | **Execution Status**: \`${executionStatusLabel}\`\n\n`;
   } else {
-    md += `\n`;
+    md += `> **Planning Status**: \`${planningStatusLabel}\` | **Execution Status**: \`${executionStatusLabel}\`\n\n`;
   }
 
   if (plan?.needsClarification && plan?.clarificationQuestion) {
@@ -3143,6 +3149,9 @@ function buildMissionPlanningSection(planningWrapper, budgetWrapper, commWrapper
       md += `\n`;
     }
 
+    if (plan.resourcePlan?.catering?.rationale) {
+      md += `> **Quantity Basis**: ${plan.resourcePlan.catering.rationale}\n`;
+    }
     if (budget.financialObservations?.length > 0) {
       md += `**Financial Audit Notes**:\n`;
       budget.financialObservations.forEach((o) => (md += `- ${o}\n`));
@@ -3168,12 +3177,18 @@ function buildMissionPlanningSection(planningWrapper, budgetWrapper, commWrapper
 
   // 7. Resources & Infrastructure Requirements
   if (plan?.resources && plan.resources.length > 0) {
-    md += `#### ${sectionNum++}. Resources & Infrastructure Requirements\n\n`;
+    md += `#### ${sectionNum++}. Resources & Infrastructure Requirements *(Preliminary Estimates — Confirmation Required)*\n\n`;
     md += `| Resource Domain | Required Specification & Confirmation Status |\n`;
     md += `| :--- | :--- |\n`;
     plan.resources.forEach((res) => {
       md += `| ${res.category || 'Infrastructure'} | ${res.details || ''} |\n`;
     });
+    if (plan.resourcePlan?.internationalRequirements) {
+      const intl = plan.resourcePlan.internationalRequirements;
+      md += `| International Registration & Hybrid Access | ${intl.registration} |\n`;
+      md += `| International Mentors, Judges & Time Zones | ${intl.judgingAndMentors} |\n`;
+      md += `| Travel, Legal & Institutional Compliance | ${intl.complianceAndTravel} |\n`;
+    }
     md += `\n`;
   }
 

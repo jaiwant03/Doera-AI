@@ -932,6 +932,8 @@ Output JSON ONLY:
         { id: 'TASK-INTL-2', title: 'Onboard remote/international mentors & judges and verify institutional compliance', day: 'Pre-Event', owner: 'Speaker & Jury Relations', dependsOn: ['TASK-INTL-1'] }
       );
     }
+
+    const dynamicMissing = [];
     if (!constraints.dates || constraints.dates.length === 0) {
       dynamicMissing.push('Exact event calendar dates and venue/room confirmation are not specified in the prompt.');
     }
