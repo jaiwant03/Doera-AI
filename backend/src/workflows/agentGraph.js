@@ -18,7 +18,7 @@ import verificationAgent from '../agents/verificationAgent.js';
 import followUpAgent from '../agents/followUpAgent.js';
 import recoveryAgent from '../agents/recoveryAgent.js';
 import universalIntentService from '../services/universalIntentService.js';
-import missionContextService, { MISSION_TYPES, getScopedAgentInput } from '../services/missionContextService.js';
+import missionContextService, { MISSION_TYPES, getScopedAgentInput, selectAdaptivePlanningAgents } from '../services/missionContextService.js';
 import missionQualityControl from '../services/missionQualityControl.js';
 
 import mongoose from 'mongoose';
@@ -210,7 +210,7 @@ const orchestratorNode = async (state) => {
   let activeReq = (state.requiredAgents && state.requiredAgents.length > 0) ? state.requiredAgents : plan.requiredAgents;
   if (!state.intentAnalysis?.isCrossFeature && plan.category === 'MISSION_PLANNING' && activeReq.includes('Planning')) {
     const constraints = missionContextService.extractMissionConstraints(state.userRequest);
-    const adaptive = missionContextService.selectAdaptivePlanningAgents(state.userRequest, constraints, resolvedMissionType);
+    const adaptive = selectAdaptivePlanningAgents(state.userRequest, constraints, resolvedMissionType);
     if (adaptive.length > 0 && !(state.requiredAgents && state.requiredAgents.length > 0)) {
       activeReq = adaptive;
     }

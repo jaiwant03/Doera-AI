@@ -627,6 +627,8 @@ export const missionContextService = {
   MISSION_TYPES,
   extractMissionConstraints,
   buildSharedPlanningContext,
+  selectAdaptivePlanningAgents,
+  detectCrossAgentConflicts,
   resolveMissionType,
   createIsolatedMissionContext,
   assertMissionOwnership,

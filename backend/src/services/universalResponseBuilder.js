@@ -3149,7 +3149,7 @@ function buildMissionPlanningSection(planningWrapper, budgetWrapper, commWrapper
       md += `\n`;
     }
 
-    if (plan.resourcePlan?.catering?.rationale) {
+    if (plan?.resourcePlan?.catering?.rationale) {
       md += `> **Quantity Basis**: ${plan.resourcePlan.catering.rationale}\n`;
     }
     if (budget.financialObservations?.length > 0) {
@@ -3183,7 +3183,7 @@ function buildMissionPlanningSection(planningWrapper, budgetWrapper, commWrapper
     plan.resources.forEach((res) => {
       md += `| ${res.category || 'Infrastructure'} | ${res.details || ''} |\n`;
     });
-    if (plan.resourcePlan?.internationalRequirements) {
+    if (plan?.resourcePlan?.internationalRequirements) {
       const intl = plan.resourcePlan.internationalRequirements;
       md += `| International Registration & Hybrid Access | ${intl.registration} |\n`;
       md += `| International Mentors, Judges & Time Zones | ${intl.judgingAndMentors} |\n`;
