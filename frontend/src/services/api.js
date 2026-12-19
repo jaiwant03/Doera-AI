@@ -62,13 +62,21 @@ api.interceptors.response.use(
       return Promise.reject(error);
     }
 
-    // Safe retry for idempotent GET requests on transient network/proxy drops (502, 503, 504)
-    const isGet = config && config.method && config.method.toLowerCase() === 'get';
-    const isTransient = !error.response || [502, 503, 504].includes(error.response?.status);
+    // Safe retry for idempotent GET requests or Idempotency-Key-protected chat POSTs on transient proxy/cold-start drops (502, 503, 504, ERR_NETWORK)
+    const method = (config?.method || '').toLowerCase();
+    const isGet = method === 'get';
+    const isIdempotentChatPost =
+      method === 'post' &&
+      String(config?.url || '').includes('/chat/message') &&
+      Boolean(config?.headers?.['Idempotency-Key'] || config?.headers?.['idempotency-key']);
+    const isTimeoutAbort = error.code === 'ECONNABORTED' || String(error.message || '').toLowerCase().includes('timeout');
+    const isTransientProxyOrNet =
+      (!error.response && !isTimeoutAbort) || [502, 503, 504].includes(error.response?.status);
+    const maxRetries = isGet ? 2 : isIdempotentChatPost ? 1 : 0;
 
-    if (isGet && isTransient && (!config._retryCount || config._retryCount < 2)) {
+    if (maxRetries > 0 && isTransientProxyOrNet && (!config._retryCount || config._retryCount < maxRetries)) {
       config._retryCount = (config._retryCount || 0) + 1;
-      const delayMs = config._retryCount * 1000 + Math.floor(Math.random() * 500);
+      const delayMs = config._retryCount * 1200 + Math.floor(Math.random() * 400);
       await new Promise((resolve) => setTimeout(resolve, delayMs));
       return api(config);
     }
@@ -76,5 +84,14 @@ api.interceptors.response.use(
     return Promise.reject(error);
   }
 );
+
+export const wakeBackend = async () => {
+  try {
+    await api.get('/health', { timeout: 12000 });
+    return true;
+  } catch {
+    return false;
+  }
+};
 
 export default api;

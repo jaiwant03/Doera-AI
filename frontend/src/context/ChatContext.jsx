@@ -16,6 +16,8 @@ export const ChatProvider = ({ children }) => {
   const [tasks, setTasks] = useState({});
   const [isLoading, setIsLoading] = useState(false);
   const [isSending, setIsSending] = useState(false);
+  const [processingStatus, setProcessingStatus] = useState(null);
+  const [failedDraft, setFailedDraft] = useState(null);
   const [isStreaming, setIsStreaming] = useState(false);
   const [selectedModel, setSelectedModel] = useState('doera-deterministic-v1');
   const [connectionStatus, setConnectionStatus] = useState('disconnected');
@@ -600,17 +602,22 @@ export const ChatProvider = ({ children }) => {
     let errorText = 'I encountered an error processing your request. Please check your network and configuration, then try again.';
     const hasSpreadsheetAttachment = Array.isArray(attachments) && attachments.some((a) => /\.(csv|tsv|xlsx|xls)$/i.test(a?.name || ''));
     const isDatasetContext = hasSpreadsheetAttachment || /\b(dataset|csv|excel|spreadsheet)\b/i.test(content || '');
-    if (!err.response && (err.code === 'ECONNABORTED' || err.message?.includes('timeout'))) {
+    const backendCode = err.response?.data?.code;
+    if (backendCode === 'DB_UNAVAILABLE') {
+      errorText = 'The database connection is temporarily recovering. Your prompt is preserved—please retry in a few moments.';
+    } else if (backendCode === 'EXECUTION_TIMEOUT') {
+      errorText = err.response?.data?.error || 'The workflow exceeded the 55-second execution window. Your prompt is preserved—please retry.';
+    } else if (!err.response && (err.code === 'ECONNABORTED' || err.message?.includes('timeout'))) {
       errorText = isDatasetContext
         ? 'The analysis took longer than expected to complete. DOERA may still be compiling your dataset insights in the background. Please refresh in a moment or retry with a specific focus.'
-        : 'The request took longer than expected to respond. The backend engine may be under heavy load or restarting—please try again in a moment.';
+        : 'The request timed out before receiving a response. The backend may be waking from idle or under load—your prompt is preserved so you can retry.';
     } else if (!err.response && (err.code === 'ERR_NETWORK' || err.message?.includes('Network Error') || err.message?.includes('ECONNREFUSED'))) {
-      errorText = 'Unable to connect to DOERA Backend Engine. The server may be restarting or experiencing high load. Please try again in a few moments.';
+      errorText = 'Unable to reach DOERA Backend Engine. The server may be restarting or unreachable—your prompt is preserved so you can retry.';
     } else if (err.response?.status === 429) {
       const retrySec = err.response.data?.retryAfterSeconds || err.response.headers?.['retry-after'] || 15;
       errorText = `Too many requests submitted. To protect server resources, please wait ${retrySec} seconds before sending another task.`;
-    } else if (err.response?.status === 504 || err.response?.status === 502) {
-      errorText = 'The backend server took longer than usual to respond or is restarting. Please try again in a moment.';
+    } else if (err.response?.status === 504 || err.response?.status === 502 || err.response?.status === 503) {
+      errorText = 'The backend server is restarting or took longer than usual to respond. Your prompt is preserved—please retry in a moment.';
     } else if (err.response?.status === 413) {
       errorText = 'The uploaded dataset exceeds the maximum allowable upload size. Please upload a spreadsheet under 50MB.';
     } else if (err.response?.data?.error && typeof err.response.data.error === 'string') {
@@ -619,6 +626,7 @@ export const ChatProvider = ({ children }) => {
       errorText = `Error: ${err.response.data.message}`;
     }
 
+    setFailedDraft({ content, attachments });
     setMessages((prev) => [
       ...prev,
       {
@@ -626,6 +634,9 @@ export const ChatProvider = ({ children }) => {
         sender: 'assistant',
         content: errorText,
         isError: true,
+        retryable: true,
+        originalContent: content,
+        originalAttachments: attachments,
         createdAt: new Date().toISOString(),
       },
     ]);
@@ -636,8 +647,18 @@ export const ChatProvider = ({ children }) => {
     if ((!content || !content.trim()) && attachments.length === 0) return;
     if (isSending) return;
 
+    let stage1Timer = null;
+    let stage2Timer = null;
     try {
       setIsSending(true);
+      setFailedDraft(null);
+      setProcessingStatus('Processing your request...');
+      stage1Timer = setTimeout(() => {
+        setProcessingStatus('Still working — coordinating planning and verification...');
+      }, 12000);
+      stage2Timer = setTimeout(() => {
+        setProcessingStatus('Taking longer than usual (possible server wake-up). Waiting safely for completion...');
+      }, 35000);
 
       const optimisticMsg = {
         _id: 'temp-' + Date.now(),
@@ -662,8 +683,26 @@ export const ChatProvider = ({ children }) => {
       console.error('[DOERA Chat] Error sending message:', err);
       _handleChatError(err, content, attachments);
     } finally {
+      if (stage1Timer) clearTimeout(stage1Timer);
+      if (stage2Timer) clearTimeout(stage2Timer);
+      setProcessingStatus(null);
       setIsSending(false);
     }
+  };
+
+  const retryFailedMessage = async (errorMsgId = null) => {
+    if (isSending) return;
+    const targetErr = errorMsgId
+      ? messages.find((m) => m && m._id === errorMsgId && m.isError)
+      : [...messages].reverse().find((m) => m && m.isError && m.originalContent);
+    const retryContent = targetErr?.originalContent || failedDraft?.content;
+    const retryAttachments = targetErr?.originalAttachments || failedDraft?.attachments || [];
+    if (!retryContent && retryAttachments.length === 0) return;
+
+    if (targetErr) {
+      setMessages((prev) => prev.filter((m) => m && m._id !== targetErr._id));
+    }
+    await sendMessage(retryContent, retryAttachments);
   };
 
   // Edit / Update an existing user message in place and regenerate its answer cleanly
@@ -923,6 +962,9 @@ export const ChatProvider = ({ children }) => {
         tasks,
         isLoading,
         isSending,
+        processingStatus,
+        failedDraft,
+        retryFailedMessage,
         isStreaming,
         selectedModel,
         setSelectedModel,
