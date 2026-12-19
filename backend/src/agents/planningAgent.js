@@ -1204,61 +1204,158 @@ Output JSON ONLY:
 
   buildBusinessOrCampaignPlan(text, constraints = {}) {
     const lower = String(text || '').toLowerCase();
-    const isFundraising = /\bfundraising\b|\bdonation\b|\bcrowdfund/i.test(lower);
-    const isMarketing = /\bmarketing\b|\bcampaign\b|\bgrowth\b/i.test(lower) && !isFundraising;
+    const isFundraising = /\bfundraising\b|\bdonation\b|\bcrowdfund|\bgrant\b/i.test(lower);
+    const isMarketing = /\bmarketing\b|\bcampaign\b|\bgrowth\b|\badvertis|\bsocial\s+media\b|\bseo\b/i.test(lower) && !isFundraising;
     const weeks = constraints.requestedWeeks || (constraints.requestedMonths ? constraints.requestedMonths * 4 : 8);
     const durationLabel = constraints.durationLabel || `${weeks} Weeks`;
-    const titlePrefix = isFundraising
-      ? 'Fundraising Campaign Strategy'
-      : isMarketing
-        ? 'Marketing Campaign Execution Plan'
-        : 'Business & Product Launch Strategy';
+    const w1End = Math.max(2, Math.round(weeks * 0.25));
+    const w2End = Math.max(4, Math.round(weeks * 0.75));
+
+    if (isFundraising) {
+      return {
+        planKind: 'BUSINESS_OR_MARKETING',
+        missionType: MISSION_TYPES.BUSINESS_STRATEGY,
+        missionTitle: `Fundraising Campaign Strategy (${durationLabel})`,
+        objective: text,
+        scale: { duration: durationLabel, targetAudience: 'Individual Donors, Corporate Sponsors & Grant Foundations' },
+        phases: [
+          { phase: 'Phase 1: Case for Support, Donor Tiers & Sponsorship Packages', milestones: ['Define fundraising goal, gift tiers, and corporate sponsorship benefits', 'Shortlist grant foundations, alumni/major donors, and community partners'] },
+          { phase: 'Phase 2: Crowdfunding Setup, Pledge Tracking & Outreach', milestones: ['Launch donation portal with receipting and transparent progress tracker', 'Initiate major-donor briefings, grant submissions, and peer-to-peer appeals'] },
+          { phase: 'Phase 3: Matching-Gift Push, Stewardship & Reconciliation', milestones: ['Run deadline-driven matching-gift sprint to close remaining pledge gap', 'Issue donor acknowledgments, tax receipts, and audited funds-raised report'] },
+        ],
+        schedule: [
+          {
+            day: `Weeks 1–${w1End}: Donor Segmentation, Sponsorship Deck & Portal Setup`,
+            items: [
+              { time: 'Sprint 1', activity: 'Structure donor tiers, sponsorship packages, and grant prospect pipeline', owner: 'Fundraising Lead' },
+              { time: 'Sprint 2', activity: 'Configure crowdfunding page, payment gateway, and pledge tracking ledger', owner: 'Donor Ops & Finance' },
+            ],
+          },
+          {
+            day: `Weeks ${w1End + 1}–${w2End}: Major Gifts, Grants & Crowdfunding Outreach`,
+            items: [
+              { time: 'Sprint 3', activity: 'Pitch corporate sponsors, submit grant applications, and launch public appeal', owner: 'Partnerships Team' },
+              { time: 'Sprint 4', activity: 'Track pledge velocity weekly and activate ambassador peer-to-peer sharing', owner: 'Community Lead' },
+            ],
+          },
+          {
+            day: `Weeks ${w2End + 1}–${weeks}: Matching Sprint, Stewardship & Audit`,
+            items: [
+              { time: 'Sprint 5', activity: 'Execute final matching-gift challenge and convert pending donor pledges', owner: 'Fundraising Lead' },
+              { time: 'Sprint 6', activity: 'Reconcile donations, send impact receipts, and publish transparency report', owner: 'Finance & Stewardship' },
+            ],
+          },
+        ],
+        tasks: [
+          { id: 'FND-01', title: 'Finalize fundraising target, donor tiers, and sponsorship packages', owner: 'Fundraising Lead', dependsOn: [] },
+          { id: 'FND-02', title: 'Launch crowdfunding portal, grant submissions, and donation tracking', owner: 'Donor Ops', dependsOn: ['FND-01'] },
+          { id: 'FND-03', title: 'Complete matching-gift push, donor stewardship, and fund reconciliation', owner: 'Finance & Stewardship', dependsOn: ['FND-02'] },
+        ],
+        risks: [
+          { risk: 'Donor fatigue or stalled mid-campaign pledge momentum', probability: 'Medium', impact: 'High', mitigation: 'Pre-commit 30% of the target via anchor sponsors before public crowdfunding launch.' },
+          { risk: 'Grant review delays or payment processing compliance gaps', probability: 'Medium', impact: 'Medium', mitigation: 'Verify tax-exempt documentation and payment gateway compliance in Week 1.' },
+        ],
+        missingInformation: [
+          'Target fundraising amount, tax-exemption/receipting status, and confirmed anchor sponsor commitments.',
+        ],
+      };
+    }
+
+    if (isMarketing) {
+      return {
+        planKind: 'BUSINESS_OR_MARKETING',
+        missionType: MISSION_TYPES.BUSINESS_STRATEGY,
+        missionTitle: `Marketing Campaign Execution Plan (${durationLabel})`,
+        objective: text,
+        scale: { duration: durationLabel, targetAudience: 'Target Buyer Personas & Demand-Gen Channels' },
+        phases: [
+          { phase: 'Phase 1: Audience Positioning, KPIs & Channel Selection', milestones: ['Define buyer personas, core messaging hooks, and target CAC/CTR/ROAS KPIs', 'Select primary acquisition channels (search, social, email, content/partners)'] },
+          { phase: 'Phase 2: Creative Production, UTM Attribution & A/B Launch', milestones: ['Produce ad creatives, landing pages, and automated email nurture flows', 'Launch A/B split tests across top 2–3 messaging angles with conversion tracking'] },
+          { phase: 'Phase 3: Funnel Optimization, Retargeting & Attribution Audit', milestones: ['Pause underperforming creatives and scale highest-ROAS ad sets', 'Audit lead-to-conversion attribution and compile channel ROI breakdown'] },
+        ],
+        schedule: [
+          {
+            day: `Weeks 1–${w1End}: Positioning, Channel Mix & Creative Assets`,
+            items: [
+              { time: 'Sprint 1', activity: 'Lock audience personas, campaign KPIs, and channel budget allocation', owner: 'Brand & Growth Lead' },
+              { time: 'Sprint 2', activity: 'Produce ad creatives, landing page copy, and UTM/pixel attribution setup', owner: 'Creative & Analytics' },
+            ],
+          },
+          {
+            day: `Weeks ${w1End + 1}–${w2End}: A/B Campaign Launch & Funnel Tuning`,
+            items: [
+              { time: 'Sprint 3', activity: 'Launch multi-channel A/B creatives and automated lead nurture sequences', owner: 'Performance Marketing' },
+              { time: 'Sprint 4', activity: 'Review CTR, CPL, and conversion drop-offs weekly; shift spend to winners', owner: 'Analytics & Growth' },
+            ],
+          },
+          {
+            day: `Weeks ${w2End + 1}–${weeks}: Retargeting Scale & Attribution Report`,
+            items: [
+              { time: 'Sprint 5', activity: 'Run high-intent retargeting wave and co-marketing partner promotions', owner: 'Demand Gen Team' },
+              { time: 'Sprint 6', activity: 'Deliver multi-touch attribution report, CAC summary, and next-cycle playbook', owner: 'Marketing Lead' },
+            ],
+          },
+        ],
+        tasks: [
+          { id: 'MKT-01', title: 'Define audience positioning, channel mix, and conversion KPIs', owner: 'Growth Lead', dependsOn: [] },
+          { id: 'MKT-02', title: 'Build creative assets, UTM tracking, and launch A/B channel tests', owner: 'Creative & Performance', dependsOn: ['MKT-01'] },
+          { id: 'MKT-03', title: 'Optimize conversion funnel and publish channel attribution ROI audit', owner: 'Analytics Team', dependsOn: ['MKT-02'] },
+        ],
+        risks: [
+          { risk: 'Rising cost-per-lead or creative fatigue on paid social/search channels', probability: 'Medium', impact: 'High', mitigation: 'Cap pilot spend at 15% until A/B winners clear target CTR and CPL thresholds.' },
+          { risk: 'Broken UTM attribution obscuring true channel ROI', probability: 'Low', impact: 'High', mitigation: 'Verify end-to-end conversion events in staging before ad spend goes live.' },
+        ],
+        missingInformation: [
+          'Approved media spend budget, primary geographic market, and target CAC/conversion goal.',
+        ],
+      };
+    }
 
     return {
       planKind: 'BUSINESS_OR_MARKETING',
       missionType: MISSION_TYPES.BUSINESS_STRATEGY,
-      missionTitle: `${titlePrefix} (${durationLabel})`,
+      missionTitle: `Business & Product Launch Strategy (${durationLabel})`,
       objective: text,
-      scale: { duration: durationLabel, targetAudience: isFundraising ? 'Donors, Sponsors & Community Partners' : 'Target Customers & GTM Team' },
+      scale: { duration: durationLabel, targetAudience: 'Early Adopters, Sales/Distribution Partners & Operations' },
       phases: [
-        { phase: 'Phase 1: Positioning, Audience & Offer Design', milestones: ['Define target audience segments and core value proposition', 'Set measurable conversion / funding KPIs and budget caps'] },
-        { phase: 'Phase 2: Channel Setup & Content Production', milestones: ['Prepare landing page, outreach messaging, and tracking analytics', 'Launch pilot outreach / A/B tested campaign creatives'] },
-        { phase: 'Phase 3: Active Execution, Optimization & Review', milestones: ['Scale top-performing channels and follow up with warm leads', 'Audit ROI / CAC / funds raised against budget'] },
+        { phase: 'Phase 1: Market Validation, Pricing & Product Readiness', milestones: ['Validate problem-solution fit via customer discovery and competitor benchmarking', 'Finalize pricing tiers, unit economics, and MVP/operational readiness checklist'] },
+        { phase: 'Phase 2: Launch Operations, Sales Enablement & Onboarding', milestones: ['Prepare storefront/billing, legal terms, support SLAs, and customer onboarding flow', 'Activate early-access waitlist, partner distribution, and founder-led sales outreach'] },
+        { phase: 'Phase 3: Public Launch, Retention Monitoring & Iteration', milestones: ['Execute public launch announcement and onboard initial paying cohort', 'Review activation, churn, and unit-margin metrics to prioritize v1.1 improvements'] },
       ],
       schedule: [
         {
-          day: `Weeks 1–${Math.max(2, Math.round(weeks * 0.25))}: Strategy, Audience & Assets`,
+          day: `Weeks 1–${w1End}: Market Validation, Pricing & Launch Readiness`,
           items: [
-            { time: 'Sprint 1', activity: 'Define ICP / donor tiers, messaging, and KPI targets', owner: 'Strategy Lead' },
-            { time: 'Sprint 2', activity: 'Build landing page, tracking links, and outreach collateral', owner: 'Marketing & Ops' },
+            { time: 'Sprint 1', activity: 'Conduct customer discovery interviews, validate pricing, and lock launch scope', owner: 'Founder / Product Lead' },
+            { time: 'Sprint 2', activity: 'Complete product QA, billing/checkout integration, and legal/compliance checks', owner: 'Engineering & Ops' },
           ],
         },
         {
-          day: `Weeks ${Math.max(2, Math.round(weeks * 0.25)) + 1}–${Math.max(4, Math.round(weeks * 0.75))}: Campaign Launch & Active Outreach`,
+          day: `Weeks ${w1End + 1}–${w2End}: Distribution Setup, Sales & Pilot Onboarding`,
           items: [
-            { time: 'Sprint 3', activity: 'Launch primary channels, partner outreach, and email sequences', owner: 'Growth Team' },
-            { time: 'Sprint 4', activity: 'Monitor conversion funnel weekly and reallocate budget to winners', owner: 'Analytics & Growth' },
+            { time: 'Sprint 3', activity: 'Onboard pilot customers, equip sales/distribution partners, and test support SLAs', owner: 'Sales & Customer Success' },
+            { time: 'Sprint 4', activity: 'Refine onboarding friction and finalize public launch day runbook', owner: 'Operations Lead' },
           ],
         },
         {
-          day: `Weeks ${Math.max(4, Math.round(weeks * 0.75)) + 1}–${weeks}: Conversion Push & ROI Reconciliation`,
+          day: `Weeks ${w2End + 1}–${weeks}: Public Launch & Post-Launch Iteration`,
           items: [
-            { time: 'Sprint 5', activity: 'Follow up with high-intent prospects and close campaign targets', owner: 'Outreach Lead' },
-            { time: 'Sprint 6', activity: 'Compile final campaign ROI report and retention handoff', owner: 'Leadership' },
+            { time: 'Sprint 5', activity: 'Execute public launch rollout and monitor uptime, orders, and support queue', owner: 'Launch War Room' },
+            { time: 'Sprint 6', activity: 'Analyze Cohort 1 retention, NPS, and unit economics for v1.1 roadmap', owner: 'Product & Finance' },
           ],
         },
       ],
       tasks: [
-        { id: 'GTM-01', title: 'Finalize target audience, positioning, and measurable KPIs', owner: 'Strategy Lead', dependsOn: [] },
-        { id: 'GTM-02', title: 'Launch campaign assets and analytics attribution', owner: 'Marketing Team', dependsOn: ['GTM-01'] },
-        { id: 'GTM-03', title: 'Execute weekly optimization and final ROI audit', owner: 'Growth & Finance', dependsOn: ['GTM-02'] },
+        { id: 'BIZ-01', title: 'Validate market demand, pricing model, and operational unit economics', owner: 'Strategy & Finance', dependsOn: [] },
+        { id: 'BIZ-02', title: 'Complete product readiness, onboarding flow, and distribution enablement', owner: 'Product & Sales Ops', dependsOn: ['BIZ-01'] },
+        { id: 'BIZ-03', title: 'Execute public launch and review Cohort 1 retention and margin metrics', owner: 'Leadership Team', dependsOn: ['BIZ-02'] },
       ],
       risks: [
-        { risk: 'Low initial conversion or high customer/donor acquisition cost', probability: 'Medium', impact: 'High', mitigation: 'Start with a small 15% pilot budget and test 2–3 messaging angles before scaling.' },
-        { risk: 'Unverified market demand assumptions', probability: 'Medium', impact: 'High', mitigation: 'Validate messaging with 10–15 target audience interviews prior to full spend.' },
+        { risk: 'Unvalidated pricing or weak initial willingness-to-pay', probability: 'Medium', impact: 'High', mitigation: 'Pre-sell pilot contracts or refundable deposits to 10–15 target buyers before full launch.' },
+        { risk: 'Onboarding or fulfillment bottlenecks during launch-week demand spike', probability: 'Medium', impact: 'Medium', mitigation: 'Gate public rollout in waves and dry-run support/fulfillment SLAs with beta users.' },
       ],
       missingInformation: [
-        'Target audience geography, specific revenue/fundraising goal, and approved campaign budget.',
+        'Startup capital/runway, target geography, and pricing/distribution model (B2B vs B2C).',
       ],
     };
   }
