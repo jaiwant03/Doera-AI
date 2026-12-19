@@ -1,5 +1,10 @@
 import { logger } from '../utils/logger.js';
-import { MISSION_TYPES } from './missionContextService.js';
+import {
+  MISSION_TYPES,
+  extractMissionConstraints,
+  selectAdaptivePlanningAgents,
+  resolveMissionType,
+} from './missionContextService.js';
 import { extractLocalCategory } from './localServiceResearcher.js';
 import {
   extractConstraints,
@@ -158,26 +163,35 @@ class UniversalIntentService {
       !isEmailDraftOnly &&
       !isEmailSendExplicit &&
       !isBudgetOnly &&
+      !isDataAnalysis &&
+      !isDocAnalysis &&
+      !hasAttachments &&
       (
         nlu.detectedFeatures.includes('MISSION_PLANNING') ||
-        /(organize|plan|host|conduct|manage|set\s+up|execution\s*plan|complete\s*plan)\s+(?:a|an|the|my|our)?\s*(?:two-day|2-day|\d+-day)?\s*(?:[a-z0-9_-]+\s+){0,4}(?:hackathon|event|symposium|conference|workshop|fest|competition|championship|bootcamp|seminar|meetup|wedding|ceremony)/i.test(lower) ||
-        /\bcreate\s+(?:a|an|the|my)?\s*(?:schedule|execution\s+plan|plan)\s+for\s+(?:a|an|the|my)?\s*(?:[a-z0-9_-]+\s+){0,3}(?:hackathon|event|conference|workshop|fest|project)/i.test(lower) ||
-        ((/hackathon|symposium|conference|fest|workshop|meetup/i.test(lower) || /\borganize\b/i.test(lower)) && /budget|participants|schedule|plan/i.test(lower))
+        /(organize|plan|host|conduct|manage|run|coordinate|execute|arrange|set\s+up|create|design|launch|outline|execution\s*plan|complete\s*plan|feasible\s+plan)\s+(?:a|an|the|my|our|something)?\s*(?:[\w-]+\s+){0,5}(?:hackathon|coding\s+marathon|event|symposium|conference|workshop|fest|festival|competition|championship|bootcamp|seminar|meetup|colloquium|summit|conclave|sports\s+day|orientation|placement\s+drive|onboarding|campaign|fundraising|wedding|ceremony)/i.test(lower) ||
+        /\b(?:break\s+down|decompose|split)\b.*\b(?:tasks?|workstreams?|steps?|objective)\b/i.test(lower) ||
+        /\b(?:analyze|assess|evaluate|identify|mitigate|manage)\b.*\b(?:risks?|mitigations?)\b/i.test(lower) ||
+        /\b(?:allocate|plan)\b.*\b(?:venue|wi-fi|wifi|seating|volunteers|resources|workflow|checklist)\b/i.test(lower) ||
+        /\b(?:help\s+me\s+plan|create\s+(?:a|an|the|my)?\s*(?:detailed\s+)?(?:schedule|execution\s+plan|checklist|workflow|plan)\s+for)\b/i.test(lower) ||
+        ((/hackathon|coding\s+marathon|symposium|conference|fest|workshop|meetup|summit|campaign|fundraising/i.test(lower) || /\borganize\b/i.test(lower)) && /budget|participants|students|guests|scholars|freshmen|coders|attendees|delegates|hackers|schedule|plan|hours?|days?|weeks?|feasible/i.test(lower))
       );
     const isRoadmapPlanning =
       !isDataAnalysis &&
       !isDocAnalysis &&
+      !hasAttachments &&
       !isEmailDraftOnly &&
       !isBudgetOnly &&
-      /(?:product\s+(?:launch\s+)?roadmap|development\s+roadmap|business\s+strategy|go[-\s]?to[-\s]?market|launch\s+(?:roadmap|strategy)|roadmap\s+for|\d+[-\s]?(?:month|week|year)\s+(?:[a-z0-9-]+\s+){0,4}(?:roadmap|plan|strategy)|(?:create|build|prepare|design)\s+(?:a|an)?\s*(?:[a-z0-9-]+\s+){0,5}(?:roadmap|strategy))/i.test(lower);
+      !isMissionPlanning &&
+      /(?:product\s+(?:launch\s+)?roadmap|development\s+roadmap|implementation\s+roadmap|business\s+(?:launch\s+)?strategy|go[-\s]?to[-\s]?market|launch\s+(?:roadmap|strategy|plan)|research\s+project\s+(?:timeline|plan)|study\s+timeline|thesis\s+project|roadmap\s+for|\d+[-\s]?(?:month|week|year)\s+(?:[a-z0-9-]+\s+){0,4}(?:roadmap|plan|strategy|timeline|study)|(?:create|build|prepare|design|develop|outline)\s+(?:a|an|the)?\s*(?:[a-z0-9-]+\s+){0,5}(?:roadmap|strategy|timeline|launch\s+plan))/i.test(lower);
     const isAcademicPaperResearch =
       !isDataAnalysis &&
       !isDocAnalysis &&
       !hasAttachments &&
+      !isRoadmapPlanning &&
       /\b(research\s+papers?|academic\s+papers?|scientific\s+papers?|papers?\s+(?:on|about)|literature\s+review|arxiv|citations?)\b/i.test(lower);
 
     const isTravel = /(plan a trip|travel to|itinerary|route from|trip to|driving to|visit.*for \d+ days|flight|road trip)/i.test(lower) && !isMissionPlanning && !isRoadmapPlanning;
-    const isOutreach = (isEmailSendExplicit || (/(\bcontact\b(?!\s+(?:info|information|details|numbers?)\b)|inquir|send\s+(?:an?\s+)?email|email them|whatsapp|reach out|get quote|quotation|call them|message them)/i.test(lower))) && !isMissionPlanning && !isEmailDraftOnly && !isStatisticalCalculation;
+    const isOutreach = (isEmailSendExplicit || (/(\bcontact\b(?!\s+(?:info|information|details|numbers?)\b)|inquir|send\s+(?:an?\s+)?email|email them|whatsapp|reach out|get quote|quotation|call them|message them)/i.test(lower))) && !isMissionPlanning && !isRoadmapPlanning && !isEmailDraftOnly && !isStatisticalCalculation;
     const isBooking = /(book|appointment|slot|reserve|schedule)/i.test(lower) && !isMissionPlanning && !isRoadmapPlanning && !isEmailDraftOnly && !isStatisticalCalculation;
     const isComparison = /(compare|difference between|vs\b|versus|pros and cons|best (among|of|option)|which is better)/i.test(lower);
     const hasLocalPlaceCategory = Boolean(extractLocalCategory(text)) ||
@@ -185,7 +199,7 @@ class UniversalIntentService {
       Boolean(localUnderstanding.businessName);
     const hasLocalProximity = /\b(?:near\s+me|nearby|close\s+to\s+me|around\s+me|closest|nearest)\b/i.test(lower);
     const isLocation =
-      !(hasAttachments || isDocAnalysis || isDataAnalysis || isImageTextRequest) &&
+      !(hasAttachments || isDocAnalysis || isDataAnalysis || isImageTextRequest || isMissionPlanning || isRoadmapPlanning || isBudgetOnly) &&
       (nlu.detectedFeatures.includes('LOCATION_DISCOVERY') ||
         (hasLocalPlaceCategory &&
           (hasLocalProximity ||
@@ -512,25 +526,18 @@ class UniversalIntentService {
     if (flags.isRoadmapPlanning) {
       const lowerText = text.toLowerCase();
       categories.push(CATEGORIES.MISSION_PLANNING);
-      requiredAgents.delete('Planner');
-      requiredAgents.add('Research');
-      requiredAgents.add('Planning');
-      if (/budget|cost|pricing|financial|revenue|₹|\$/i.test(lowerText)) {
-        requiredAgents.add('Budget');
-      }
-      if (/email|pitch|announcement|outreach/i.test(lowerText)) {
-        requiredAgents.add('Communication');
-      }
-      requiredAgents.add('Verification');
+      const missionConstraints = extractMissionConstraints(text);
+      const mType = /business\s+strategy|gtm|go[-\s]?to[-\s]?market|launch\s+strategy|launch\s+plan|campaign/i.test(lowerText)
+        ? MISSION_TYPES.BUSINESS_STRATEGY
+        : MISSION_TYPES.PROJECT_ROADMAP;
+      const adaptiveAgents = selectAdaptivePlanningAgents(text, missionConstraints, mType);
       return {
         primaryObjective: text,
         categories,
         primaryCategory: CATEGORIES.MISSION_PLANNING,
-        missionType: /business\s+strategy|gtm|go[-\s]?to[-\s]?market/i.test(lowerText)
-          ? MISSION_TYPES.BUSINESS_STRATEGY
-          : MISSION_TYPES.PROJECT_ROADMAP,
+        missionType: mType,
         isActionTask: true,
-        location: this.extractLocation(text),
+        location: missionConstraints.location || this.extractLocation(text),
         constraints: [],
         requestedComparisons: [],
         requestedExternalActions: [],
@@ -538,7 +545,7 @@ class UniversalIntentService {
         expectedOutput: 'ROADMAP_PLAN',
         missingInformation: [],
         clarificationNeeded: null,
-        requiredAgents: Array.from(requiredAgents),
+        requiredAgents: adaptiveAgents,
       };
     }
 
@@ -573,18 +580,12 @@ class UniversalIntentService {
     }
 
     if (flags.isMissionPlanning) {
-      const lowerText = text.toLowerCase();
       categories.push(CATEGORIES.MISSION_PLANNING);
+      const missionConstraints = extractMissionConstraints(text);
+      const resolvedMType = resolveMissionType(text, CATEGORIES.MISSION_PLANNING, ['Planning'], []);
+      const adaptiveAgents = selectAdaptivePlanningAgents(text, missionConstraints, resolvedMType);
       requiredAgents.delete('Planner');
-      requiredAgents.add('Research');
-      requiredAgents.add('Planning');
-      if (/budget|cost|₹|rs|inr|\$|hackathon|symposium|conference|workshop|event/i.test(lowerText)) {
-        requiredAgents.add('Budget');
-      }
-      if (/hackathon|symposium|conference|event|email|draft|letter|sponsor|communication|outreach/i.test(lowerText)) {
-        requiredAgents.add('Communication');
-      }
-      requiredAgents.add('Verification');
+      adaptiveAgents.forEach((a) => requiredAgents.add(a));
     } else if (flags.hasImageAttachment) {
       categories.push(CATEGORIES.IMAGE_ANALYSIS);
       requiredAgents.delete('Planner');
@@ -619,12 +620,16 @@ class UniversalIntentService {
       if (flags.isLocation) {
         categories.push(CATEGORIES.SERVICE_COMPARISON);
         requiredAgents.add('LocalService');
+        requiredAgents.add('Comparison');
+        requiredAgents.add('Research');
+        requiredAgents.add('Verification');
       } else {
-        categories.push(CATEGORIES.PRODUCT_COMPARISON);
+        // Technical / architectural / strategic comparisons route to PlanningAgent.buildComparisonPlan via MISSION_PLANNING
+        categories.push(CATEGORIES.MISSION_PLANNING);
+        requiredAgents.delete('Planner');
+        const cmpConstraints = extractMissionConstraints(text);
+        selectAdaptivePlanningAgents(text, cmpConstraints, MISSION_TYPES.PROJECT_ROADMAP).forEach((a) => requiredAgents.add(a));
       }
-      requiredAgents.add('Comparison');
-      requiredAgents.add('Research');
-      requiredAgents.add('Verification');
     }
 
     if (flags.isBooking) {

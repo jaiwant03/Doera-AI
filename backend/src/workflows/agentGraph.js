@@ -203,10 +203,18 @@ const orchestratorNode = async (state) => {
     { step: { id: 'understand', name: 'Planning task requirements', status: 'completed', timestamp: new Date() } }
   );
 
-  const activeReq = (state.requiredAgents && state.requiredAgents.length > 0) ? state.requiredAgents : plan.requiredAgents;
   const resolvedMissionType =
     state.missionType ||
-    missionContextService.resolveMissionType(state.userRequest, plan.category, activeReq, state.attachments);
+    missionContextService.resolveMissionType(state.userRequest, plan.category, (state.requiredAgents && state.requiredAgents.length > 0) ? state.requiredAgents : plan.requiredAgents, state.attachments);
+
+  let activeReq = (state.requiredAgents && state.requiredAgents.length > 0) ? state.requiredAgents : plan.requiredAgents;
+  if (!state.intentAnalysis?.isCrossFeature && plan.category === 'MISSION_PLANNING' && activeReq.includes('Planning')) {
+    const constraints = missionContextService.extractMissionConstraints(state.userRequest);
+    const adaptive = missionContextService.selectAdaptivePlanningAgents(state.userRequest, constraints, resolvedMissionType);
+    if (adaptive.length > 0 && !(state.requiredAgents && state.requiredAgents.length > 0)) {
+      activeReq = adaptive;
+    }
+  }
 
   const crossFeatureSteps = state.intentAnalysis?.isCrossFeature
     ? [
