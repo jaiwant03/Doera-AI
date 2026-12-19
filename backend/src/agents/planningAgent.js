@@ -140,10 +140,14 @@ export function validateSchedule(schedule = [], { requestedDays = null, requeste
 
   let isChronological = true;
   let hasOverlaps = false;
+  let hasGaps = false;
   let allTimestampsValid = true;
+  let elapsedLabelsValid = true;
   const overlapDetails = [];
+  const gapDetails = [];
   const chronologyIssues = [];
   let mealMentions = 0;
+  let totalElapsedMinutes = 0;
 
   for (const dayBlock of schedule) {
     const dayLabel = dayBlock.day || 'Schedule Day';
@@ -157,10 +161,12 @@ export function validateSchedule(schedule = [], { requestedDays = null, requeste
     let prevStart = -1;
     let prevEnd = -1;
     let prevTitle = '';
+    let firstStart = null;
+    let dayRolloverOffset = 0;
 
     for (const item of items) {
       const act = `${item.activity || ''} ${item.title || ''}`;
-      if (/\b(breakfast|lunch|dinner|refreshment|snack|tea|coffee|meal|break)\b/i.test(act)) {
+      if (/\b(breakfast|lunch|dinner|refreshment|snack|tea|coffee|meal|break|hydration)\b/i.test(act)) {
         mealMentions += 1;
       }
 
@@ -175,11 +181,19 @@ export function validateSchedule(schedule = [], { requestedDays = null, requeste
         continue;
       }
 
-      // Normalize overnight spillover past midnight if previous slot was late evening (>= 18:00)
-      const normalizedStart = prevStart >= 18 * 60 && startMin < 8 * 60 ? startMin + 24 * 60 : startMin;
-      let normalizedEnd = endMinRaw;
-      if (normalizedEnd !== null && normalizedEnd < normalizedStart) {
-        // E.g. 10:00 PM - 02:00 AM midnight span is valid; check > 12h mistake
+      if (firstStart === null) firstStart = startMin;
+
+      // Support multi-midnight continuous timelines by advancing rollover when clock wraps
+      let normalizedStart = startMin + dayRolloverOffset;
+      if (prevStart !== -1 && normalizedStart < prevStart) {
+        if (prevEnd !== -1 && startMin + dayRolloverOffset + 24 * 60 >= prevEnd) {
+          dayRolloverOffset += 24 * 60;
+          normalizedStart = startMin + dayRolloverOffset;
+        }
+      }
+
+      let normalizedEnd = endMinRaw !== null ? endMinRaw + dayRolloverOffset : null;
+      if (normalizedEnd !== null && normalizedEnd <= normalizedStart) {
         if (normalizedEnd + 24 * 60 - normalizedStart <= 12 * 60) {
           normalizedEnd += 24 * 60;
         } else {
@@ -196,6 +210,25 @@ export function validateSchedule(schedule = [], { requestedDays = null, requeste
       if (prevEnd !== -1 && normalizedStart < prevEnd) {
         hasOverlaps = true;
         overlapDetails.push(`${dayLabel}: "${item.activity}" (${rawTime}) overlaps preceding activity "${prevTitle}".`);
+      } else if ((isContinuousHours || dayBlock.isContinuousTimeline) && prevEnd !== -1 && normalizedStart > prevEnd) {
+        hasGaps = true;
+        const gapMin = normalizedStart - prevEnd;
+        gapDetails.push(`${dayLabel}: ${gapMin}-minute unexplained gap between "${prevTitle}" and "${item.activity}" (${rawTime}).`);
+        chronologyIssues.push(`${dayLabel}: ${gapMin}-minute unexplained gap before "${item.activity}" (${rawTime}).`);
+      }
+
+      // Validate explicit elapsed-hour labels when present
+      if (typeof item.elapsedStartHour === 'number' && typeof item.elapsedEndHour === 'number' && firstStart !== null) {
+        const expectedStartHr = Number(((normalizedStart - firstStart) / 60).toFixed(2));
+        const expectedEndHr = normalizedEnd !== null ? Number(((normalizedEnd - firstStart) / 60).toFixed(2)) : expectedStartHr;
+        if (Math.abs(item.elapsedStartHour - expectedStartHr) > 0.05 || Math.abs(item.elapsedEndHour - expectedEndHr) > 0.05) {
+          elapsedLabelsValid = false;
+          chronologyIssues.push(`${dayLabel}: Elapsed-hour label mismatch for "${item.activity}" (expected T+${expectedStartHr}h–T+${expectedEndHr}h).`);
+        }
+      }
+
+      if (firstStart !== null && normalizedEnd !== null) {
+        totalElapsedMinutes = Math.max(totalElapsedMinutes, normalizedEnd - firstStart);
       }
 
       prevStart = normalizedStart;
@@ -204,11 +237,20 @@ export function validateSchedule(schedule = [], { requestedDays = null, requeste
     }
   }
 
+  const isContinuousTimeline = Boolean(isContinuousHours || schedule.some((s) => s.isContinuousTimeline));
+  const totalHoursCovered = Number((totalElapsedMinutes / 60).toFixed(2));
+  if (isContinuousTimeline && requestedHours && Math.abs(totalHoursCovered - Number(requestedHours)) > 0.05) {
+    elapsedLabelsValid = false;
+    chronologyIssues.push(`Continuous timeline ends at +${totalHoursCovered}h instead of requested +${requestedHours}h.`);
+  }
+
   const expectedDays = isContinuousHours && requestedHours
     ? schedule.length
     : (requestedDays || schedule.length);
   const daysCovered = schedule.length;
-  const durationMatch = daysCovered === expectedDays;
+  const durationMatch = isContinuousTimeline && requestedHours
+    ? Math.abs(totalHoursCovered - Number(requestedHours)) <= 0.05
+    : daysCovered === expectedDays;
   const duplicateCheck = detectDuplicateDailySchedules(schedule);
 
   let missingOwnerCount = 0;
@@ -221,7 +263,7 @@ export function validateSchedule(schedule = [], { requestedDays = null, requeste
   }
 
   const mealBreakStatus =
-    daysCovered >= 2 || schedule.some((d) => (d.items || []).length >= 5)
+    daysCovered >= 2 || isContinuousTimeline || schedule.some((d) => (d.items || []).length >= 5)
       ? mealMentions >= 2
         ? 'Reasonable meal and break coverage verified'
         : 'Needs Attention — Limited meal/refreshment breaks scheduled'
@@ -235,10 +277,14 @@ export function validateSchedule(schedule = [], { requestedDays = null, requeste
   }
 
   return {
-    isValid: isChronological && !hasOverlaps && allTimestampsValid && durationMatch && !duplicateCheck.hasDuplicates,
+    isValid: isChronological && !hasOverlaps && !hasGaps && allTimestampsValid && elapsedLabelsValid && durationMatch && !duplicateCheck.hasDuplicates,
     isChronological,
     hasOverlaps,
+    hasGaps,
     allTimestampsValid,
+    elapsedLabelsValid,
+    isContinuousTimeline,
+    totalHoursCovered,
     daysCovered,
     expectedDays,
     durationMatch,
@@ -246,6 +292,7 @@ export function validateSchedule(schedule = [], { requestedDays = null, requeste
     duplicatePairs: duplicateCheck.duplicatePairs,
     missingOwnerCount,
     overlapDetails,
+    gapDetails,
     chronologyIssues,
     mealBreakStatus,
     missingInformation: [
@@ -575,45 +622,99 @@ Output JSON ONLY:
     const scopeLabel = constraints.scope ? `${constraints.scope.charAt(0).toUpperCase() + constraints.scope.slice(1)} ` : '';
     const hasIndustrySpeakers = (constraints.inclusions || []).includes('industry speakers');
 
-    const day1Items = [
-      { time: '09:00 AM - 10:00 AM', activity: `Registration, ID Verification & Badge Distribution (${pax} pax)`, owner: 'Registration Desk' },
-      { time: '10:00 AM - 10:45 AM', activity: `Opening Ceremony, ${scopeLabel}Rules & Problem Track Briefing`, owner: 'Core Organizing Committee' },
+    const startClockHour = 9; // 09:00 AM Day 1 anchor
+    const formatClock = (elapsedMin) => {
+      const totalMin = startClockHour * 60 + elapsedMin;
+      const minsInDay = totalMin % (24 * 60);
+      const hr24 = Math.floor(minsInDay / 60);
+      const mn = minsInDay % 60;
+      const period = hr24 >= 12 ? 'PM' : 'AM';
+      const hr12 = hr24 % 12 === 0 ? 12 : hr24 % 12;
+      return `${String(hr12).padStart(2, '0')}:${String(mn).padStart(2, '0')} ${period}`;
+    };
+    const formatElapsed = (elapsedMin) => {
+      const hrs = Math.floor(elapsedMin / 60);
+      const mins = elapsedMin % 60;
+      return `T+${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')}`;
+    };
+    const formatDayStamp = (elapsedMin) => {
+      const dayIdx = Math.floor((startClockHour * 60 + elapsedMin) / (24 * 60)) + 1;
+      return `Day ${dayIdx} ${formatClock(elapsedMin)}`;
+    };
+
+    const blocks = [
+      { durMin: 60, activity: `Registration, ID Verification & Badge Distribution (${pax} participants)`, owner: 'Registration Desk' },
+      { durMin: 45, activity: `Opening Ceremony, ${scopeLabel}Rules & Problem Track Briefing`, owner: 'Core Organizing Committee' },
     ];
     if (hasIndustrySpeakers) {
-      day1Items.push({ time: '10:45 AM - 11:30 AM', activity: 'Industry Speaker Keynote & Judging Rubric Walkthrough', owner: 'Speaker Relations Lead (TBD)' });
+      blocks.push({ durMin: 45, activity: 'Industry Speaker Keynote & Judging Rubric Walkthrough', owner: 'Speaker Relations Lead (TBD)' });
+      blocks.push({ durMin: 60, activity: 'Team Formation, Track Selection & Architecture Framing', owner: 'Technical Committee' });
+    } else {
+      blocks.push({ durMin: 105, activity: 'Team Formation, Track Selection & Architecture Framing', owner: 'Technical Committee' });
     }
-    day1Items.push(
-      { time: hasIndustrySpeakers ? '11:30 AM - 12:30 PM' : '10:45 AM - 12:00 PM', activity: 'Team Formation, Track Selection & Architecture Framing', owner: 'Technical Committee' },
-      { time: '12:30 PM - 01:30 PM', activity: 'Lunch Break', owner: 'Hospitality Team' },
-      { time: '01:30 PM - 05:30 PM', activity: `Continuous Sprint 1 — Core Prototype & System Build (${h}h Marathon)`, owner: 'Participants' },
-      { time: '05:30 PM - 06:30 PM', activity: 'Mentor Checkpoint 1 & Refreshment Break', owner: 'Mentors & Hospitality' },
-      { time: '06:30 PM - 09:00 PM', activity: 'Continuous Sprint 2 — Feature Integration & API Wiring', owner: 'Participants' },
-      { time: '09:00 PM - 10:00 PM', activity: 'Dinner Break', owner: 'Hospitality Team' },
-      { time: '10:00 PM - 11:59 PM', activity: 'Midnight Checkpoint & Overnight Security / Repo Readiness Check', owner: 'Technical Support Team' }
+    blocks.push(
+      { durMin: 60, activity: 'Lunch Break (Day 1)', owner: 'Hospitality Team' },
+      { durMin: 240, activity: `Continuous Sprint 1 — Core Prototype & System Build (${h}h Marathon)`, owner: 'Participants' },
+      { durMin: 60, activity: 'Mentor Checkpoint 1 & Evening Refreshment Break', owner: 'Mentors & Hospitality' },
+      { durMin: 150, activity: 'Continuous Sprint 2 — Feature Integration & API Wiring', owner: 'Participants' },
+      { durMin: 60, activity: 'Dinner Break (Day 1)', owner: 'Hospitality Team' },
+      { durMin: 120, activity: 'Midnight Checkpoint, Security Shift Handover & Repo Readiness Check', owner: 'Night Security & Tech Support' },
+      { durMin: 150, activity: 'Overnight Sprint, Refreshments & Hydration Support (Night Ops Shift 1)', owner: 'Night Ops, Welfare & Tech Support' },
+      { durMin: 210, activity: 'Late-Night Prototype Hardening, Participant Welfare / Rest Zone Supervision & Tech Support (Shift 2)', owner: 'Welfare, Security & Tech Support' }
     );
 
-    const day2Items = [
-      { time: '12:00 AM - 06:00 AM', activity: `Overnight Continuous Build Sprint & Hydration Support (${h}-Hour Run)`, owner: 'Participants & Night Ops' },
-      { time: '06:00 AM - 06:45 AM', activity: 'Morning Breakfast & Final Polish Briefing', owner: 'Hospitality Team' },
-      { time: '06:45 AM - 07:30 AM', activity: 'Code Freeze, Repo Lock & Demo Pitch Preparation', owner: 'Technical Committee' },
-      { time: '07:30 AM - 08:30 AM', activity: 'Jury Booth Evaluations & Finalist Demos', owner: 'Judging Panel (TBD)' },
-      { time: '08:30 AM - 09:00 AM', activity: `Winner Announcement, Awards & Closing (${h} Hours Completed)`, owner: 'Organizing Committee' },
-    ];
+    const usedSoFarMin = blocks.reduce((s, b) => s + b.durMin, 0); // 1260 min = 21h
+    const targetMin = h * 60;
+    if (targetMin > usedSoFarMin + 180) {
+      // Extended continuous durations (e.g., 36h / 48h): insert additional day sprint + meal cycles cleanly
+      const extraMin = targetMin - usedSoFarMin - 180;
+      blocks.push({ durMin: 45, activity: 'Morning Breakfast & Mid-Marathon Sync', owner: 'Hospitality Team' });
+      blocks.push({ durMin: extraMin - 45, activity: `Extended Continuous Build Sprint, Mentorship & Meal/Hydration Cycles (+${Math.round((extraMin - 45) / 60)}h)`, owner: 'Participants & Mentors' });
+    } else {
+      blocks.push({ durMin: Math.max(30, targetMin - usedSoFarMin - 135), activity: 'Morning Breakfast & Final Polish Briefing', owner: 'Hospitality Team' });
+    }
+
+    const preFinalUsed = blocks.reduce((s, b) => s + b.durMin, 0);
+    const remainingFinal = Math.max(90, targetMin - preFinalUsed);
+    const freezeMin = Math.round(remainingFinal * 0.33);
+    const juryMin = Math.round(remainingFinal * 0.44);
+    const awardsMin = remainingFinal - freezeMin - juryMin;
+
+    blocks.push(
+      { durMin: freezeMin, activity: 'Code Freeze, Repo Lock & Demo Pitch Preparation', owner: 'Technical Committee' },
+      { durMin: juryMin, activity: 'Jury Booth Evaluations & Finalist Demos', owner: 'Judging Panel (TBD)' },
+      { durMin: awardsMin, activity: `Winner Announcement, Awards & Closing (${h} Hours Completed)`, owner: 'Organizing Committee' }
+    );
+
+    let cursorMin = 0;
+    const items = blocks.map((b) => {
+      const startMin = cursorMin;
+      const endMin = cursorMin + b.durMin;
+      cursorMin = endMin;
+      return {
+        time: `${formatClock(startMin)} - ${formatClock(endMin)}`,
+        elapsedStartHour: Number((startMin / 60).toFixed(2)),
+        elapsedEndHour: Number((endMin / 60).toFixed(2)),
+        elapsedLabel: `${formatElapsed(startMin)} – ${formatElapsed(endMin)}`,
+        activity: b.activity,
+        owner: b.owner,
+      };
+    });
+
+    const calendarSpanDays = Math.max(1, Math.ceil((startClockHour * 60 + cursorMin) / (24 * 60)));
 
     return [
       {
-        day: `Window 1 (Hours 0–15 • Day 1)`,
+        day: `Continuous ${h}-Hour Timeline (${formatDayStamp(0)} ➔ ${formatDayStamp(cursorMin)})`,
         dayNumber: 1,
-        theme: `${scopeLabel}Kickoff, Core Build & Midnight Checkpoint`,
-        objective: `Launch the ${h}-hour continuous ${domain} for ${pax} participants and sustain overnight build momentum.`,
-        items: day1Items,
-      },
-      {
-        day: `Window 2 (Hours 15–${h} • Overnight to Closing)`,
-        dayNumber: 2,
-        theme: `Overnight Sprint, Code Freeze & ${h}-Hour Finale`,
-        objective: `Complete the continuous ${h}-hour build cycle, lock submissions at Hour 22, and conclude jury evaluations by Hour ${h}.`,
-        items: day2Items,
+        isContinuousTimeline: true,
+        startTimestamp: formatDayStamp(0),
+        endTimestamp: formatDayStamp(cursorMin),
+        totalHours: Number((cursorMin / 60).toFixed(2)),
+        calendarSpanDays,
+        theme: `${scopeLabel}Continuous ${h}-Hour Execution (Spans ${calendarSpanDays} Calendar Dates, 1 Continuous Event)`,
+        objective: `Execute an unbroken ${h}-hour continuous ${domain} for ${pax} participants from ${formatDayStamp(0)} to ${formatDayStamp(cursorMin)} with overnight security, welfare, and technical support.`,
+        items,
       },
     ];
   }
@@ -902,6 +1003,7 @@ Output JSON ONLY:
       scope: constraints.scope || null,
       eventType: domain,
       missionType,
+      userRequest: text,
     });
 
     const riskAssessment = riskAgent.assessMissionRisks({
