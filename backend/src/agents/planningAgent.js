@@ -618,7 +618,7 @@ Output JSON ONLY:
   }
 
   buildContinuousHoursSchedule(domain, hours, pax, constraints = {}) {
-    const h = Math.max(12, Number(hours) || 24);
+    const h = Math.max(4, Number(hours) || 24);
     const scopeLabel = constraints.scope ? `${constraints.scope.charAt(0).toUpperCase() + constraints.scope.slice(1)} ` : '';
     const hasIndustrySpeakers = (constraints.inclusions || []).includes('industry speakers');
 
@@ -642,49 +642,84 @@ Output JSON ONLY:
       return `Day ${dayIdx} ${formatClock(elapsedMin)}`;
     };
 
-    const blocks = [
-      { durMin: 60, activity: `Registration, ID Verification & Badge Distribution (${pax} participants)`, owner: 'Registration Desk' },
-      { durMin: 45, activity: `Opening Ceremony, ${scopeLabel}Rules & Problem Track Briefing`, owner: 'Core Organizing Committee' },
-    ];
-    if (hasIndustrySpeakers) {
-      blocks.push({ durMin: 45, activity: 'Industry Speaker Keynote & Judging Rubric Walkthrough', owner: 'Speaker Relations Lead (TBD)' });
-      blocks.push({ durMin: 60, activity: 'Team Formation, Track Selection & Architecture Framing', owner: 'Technical Committee' });
-    } else {
-      blocks.push({ durMin: 105, activity: 'Team Formation, Track Selection & Architecture Framing', owner: 'Technical Committee' });
-    }
-    blocks.push(
-      { durMin: 60, activity: 'Lunch Break (Day 1)', owner: 'Hospitality Team' },
-      { durMin: 240, activity: `Continuous Sprint 1 — Core Prototype & System Build (${h}h Marathon)`, owner: 'Participants' },
-      { durMin: 60, activity: 'Mentor Checkpoint 1 & Evening Refreshment Break', owner: 'Mentors & Hospitality' },
-      { durMin: 150, activity: 'Continuous Sprint 2 — Feature Integration & API Wiring', owner: 'Participants' },
-      { durMin: 60, activity: 'Dinner Break (Day 1)', owner: 'Hospitality Team' },
-      { durMin: 120, activity: 'Midnight Checkpoint, Security Shift Handover & Repo Readiness Check', owner: 'Night Security & Tech Support' },
-      { durMin: 150, activity: 'Overnight Sprint, Refreshments & Hydration Support (Night Ops Shift 1)', owner: 'Night Ops, Welfare & Tech Support' },
-      { durMin: 210, activity: 'Late-Night Prototype Hardening, Participant Welfare / Rest Zone Supervision & Tech Support (Shift 2)', owner: 'Welfare, Security & Tech Support' }
-    );
-
-    const usedSoFarMin = blocks.reduce((s, b) => s + b.durMin, 0); // 1260 min = 21h
     const targetMin = h * 60;
-    if (targetMin > usedSoFarMin + 180) {
-      // Extended continuous durations (e.g., 36h / 48h): insert additional day sprint + meal cycles cleanly
-      const extraMin = targetMin - usedSoFarMin - 180;
-      blocks.push({ durMin: 45, activity: 'Morning Breakfast & Mid-Marathon Sync', owner: 'Hospitality Team' });
-      blocks.push({ durMin: extraMin - 45, activity: `Extended Continuous Build Sprint, Mentorship & Meal/Hydration Cycles (+${Math.round((extraMin - 45) / 60)}h)`, owner: 'Participants & Mentors' });
+    const blocks = [];
+
+    if (h <= 16) {
+      // Single-day continuous sprint (e.g., 12-hour mini hackathon / intensive workshop)
+      const introMin = 90;
+      const lunchMin = 45;
+      const closingMin = 90;
+      const workMin = Math.max(60, targetMin - introMin - lunchMin - closingMin);
+      const sprint1 = Math.floor(workMin / 2);
+      const sprint2 = workMin - sprint1;
+      blocks.push(
+        { durMin: 45, activity: `Registration, ID Verification & Badge Distribution (${pax} participants)`, owner: 'Registration Desk' },
+        { durMin: 45, activity: `Opening Ceremony, ${scopeLabel}Rules & Problem Track Briefing`, owner: 'Core Organizing Committee' },
+        { durMin: sprint1, activity: `Continuous Sprint 1 — Core Build & Mentor Checkpoints (${h}h Run)`, owner: 'Participants & Mentors' },
+        { durMin: lunchMin, activity: 'Lunch & Refreshment Break', owner: 'Hospitality Team' },
+        { durMin: sprint2, activity: 'Continuous Sprint 2 — Integration, Testing & Submission Freeze', owner: 'Participants & Technical Committee' },
+        { durMin: 60, activity: 'Jury Booth Evaluations & Finalist Demos', owner: 'Judging Panel (TBD)' },
+        { durMin: closingMin - 60, activity: `Winner Announcement, Awards & Closing (${h} Hours Completed)`, owner: 'Organizing Committee' }
+      );
     } else {
-      blocks.push({ durMin: Math.max(30, targetMin - usedSoFarMin - 135), activity: 'Morning Breakfast & Final Polish Briefing', owner: 'Hospitality Team' });
+      blocks.push(
+        { durMin: 60, activity: `Registration, ID Verification & Badge Distribution (${pax} participants)`, owner: 'Registration Desk' },
+        { durMin: 45, activity: `Opening Ceremony, ${scopeLabel}Rules & Problem Track Briefing`, owner: 'Core Organizing Committee' }
+      );
+      if (hasIndustrySpeakers) {
+        blocks.push({ durMin: 45, activity: 'Industry Speaker Keynote & Judging Rubric Walkthrough', owner: 'Speaker Relations Lead (TBD)' });
+        blocks.push({ durMin: 60, activity: 'Team Formation, Track Selection & Architecture Framing', owner: 'Technical Committee' });
+      } else {
+        blocks.push({ durMin: 105, activity: 'Team Formation, Track Selection & Architecture Framing', owner: 'Technical Committee' });
+      }
+      blocks.push(
+        { durMin: 60, activity: 'Lunch Break (Day 1)', owner: 'Hospitality Team' },
+        { durMin: 240, activity: `Continuous Sprint 1 — Core Prototype & System Build (${h}h Marathon)`, owner: 'Participants' },
+        { durMin: 60, activity: 'Mentor Checkpoint 1 & Evening Refreshment Break', owner: 'Mentors & Hospitality' },
+        { durMin: 150, activity: 'Continuous Sprint 2 — Feature Integration & API Wiring', owner: 'Participants' },
+        { durMin: 60, activity: 'Dinner Break (Day 1)', owner: 'Hospitality Team' },
+        { durMin: 120, activity: 'Midnight Checkpoint, Security Shift Handover & Repo Readiness Check', owner: 'Night Security & Tech Support' },
+        { durMin: 150, activity: 'Overnight Sprint, Refreshments & Hydration Support (Night Ops Shift 1)', owner: 'Night Ops, Welfare & Tech Support' },
+        { durMin: 210, activity: 'Late-Night Prototype Hardening, Participant Welfare / Rest Zone Supervision & Tech Support (Shift 2)', owner: 'Welfare, Security & Tech Support' }
+      );
+
+      const usedSoFarMin = blocks.reduce((s, b) => s + b.durMin, 0); // 1260 min = 21h
+      const closingReservedMin = 135; // 2.25h for freeze, demos, awards
+      let remainingMidMin = Math.max(45, targetMin - usedSoFarMin - closingReservedMin);
+
+      // Morning breakfast block
+      const breakfastMin = Math.min(45, remainingMidMin);
+      blocks.push({ durMin: breakfastMin, activity: 'Morning Breakfast & Final Polish Briefing', owner: 'Hospitality Team' });
+      remainingMidMin -= breakfastMin;
+
+      // Chunk any remaining extended hours (e.g., 36h, 48h) into <= 240 min blocks so no single block > 12h
+      let extIdx = 1;
+      while (remainingMidMin > 0) {
+        const chunk = Math.min(240, remainingMidMin);
+        const isMealSlot = extIdx % 2 === 0 && chunk >= 60;
+        if (isMealSlot) {
+          blocks.push({ durMin: 60, activity: `Scheduled Meal & Hydration Break (Extended Cycle ${extIdx})`, owner: 'Hospitality Team' });
+          remainingMidMin -= 60;
+        } else {
+          blocks.push({ durMin: chunk, activity: `Extended Continuous Build Sprint & Mentorship (Cycle ${extIdx})`, owner: 'Participants & Mentors' });
+          remainingMidMin -= chunk;
+        }
+        extIdx += 1;
+      }
+
+      const preFinalUsed = blocks.reduce((s, b) => s + b.durMin, 0);
+      const remainingFinal = Math.max(90, targetMin - preFinalUsed);
+      const freezeMin = Math.round(remainingFinal * 0.33);
+      const juryMin = Math.round(remainingFinal * 0.44);
+      const awardsMin = remainingFinal - freezeMin - juryMin;
+
+      blocks.push(
+        { durMin: freezeMin, activity: 'Code Freeze, Repo Lock & Demo Pitch Preparation', owner: 'Technical Committee' },
+        { durMin: juryMin, activity: 'Jury Booth Evaluations & Finalist Demos', owner: 'Judging Panel (TBD)' },
+        { durMin: awardsMin, activity: `Winner Announcement, Awards & Closing (${h} Hours Completed)`, owner: 'Organizing Committee' }
+      );
     }
-
-    const preFinalUsed = blocks.reduce((s, b) => s + b.durMin, 0);
-    const remainingFinal = Math.max(90, targetMin - preFinalUsed);
-    const freezeMin = Math.round(remainingFinal * 0.33);
-    const juryMin = Math.round(remainingFinal * 0.44);
-    const awardsMin = remainingFinal - freezeMin - juryMin;
-
-    blocks.push(
-      { durMin: freezeMin, activity: 'Code Freeze, Repo Lock & Demo Pitch Preparation', owner: 'Technical Committee' },
-      { durMin: juryMin, activity: 'Jury Booth Evaluations & Finalist Demos', owner: 'Judging Panel (TBD)' },
-      { durMin: awardsMin, activity: `Winner Announcement, Awards & Closing (${h} Hours Completed)`, owner: 'Organizing Committee' }
-    );
 
     let cursorMin = 0;
     const items = blocks.map((b) => {

@@ -3017,10 +3017,10 @@ function buildMissionPlanningSection(planningWrapper, budgetWrapper, commWrapper
 
   const hasRealExecution = Boolean(opts.executionEvidence?.realAction);
   const dims = Array.isArray(verificationDimensions) ? verificationDimensions : [];
-  const passedCount = dims.filter((d) => formatVerificationStatusBadge(d.status) === 'Passed').length;
-  const needsAttentionCount = dims.filter((d) => formatVerificationStatusBadge(d.status) === 'Needs Attention').length;
-  const notVerifiedCount = dims.filter((d) => formatVerificationStatusBadge(d.status) === 'Not Verified').length;
-  const failedCount = dims.filter((d) => String(d.status || '').toLowerCase() === 'failed').length;
+  const passedCount = dims.length > 0 ? dims.filter((d) => formatVerificationStatusBadge(d.status) === 'Passed').length : (qualityAudit?.passedCount ?? 0);
+  const needsAttentionCount = dims.length > 0 ? dims.filter((d) => formatVerificationStatusBadge(d.status) === 'Needs Attention').length : (qualityAudit?.needsAttentionCount ?? 0);
+  const notVerifiedCount = dims.length > 0 ? dims.filter((d) => formatVerificationStatusBadge(d.status) === 'Not Verified').length : (qualityAudit?.notVerifiedCount ?? 0);
+  const failedCount = dims.length > 0 ? dims.filter((d) => String(d.status || '').toLowerCase() === 'failed').length : (qualityAudit?.failedCount ?? 0);
   const hasPendingConfirmations = notVerifiedCount > 0 || needsAttentionCount > 0 || failedCount > 0;
 
   const planningStatusLabel = failedCount > 0

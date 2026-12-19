@@ -63,6 +63,7 @@ async function executePlanningPipeline(userRequest, overrides = {}) {
       requiredAgents: selectedAgents,
       planningData: qc.sanitizedPlanning,
       budgetData: qc.sanitizedBudget,
+      verificationReport: verifyRes.verificationDimensions,
       verificationDimensions: qc.auditedChecks,
       missingInformation: qc.missingInformation,
       qualityAudit: qc.qualityAudit,
@@ -296,7 +297,7 @@ describe('Universal Multi-Agent Planning & Adaptive NLU (50+ Scenarios)', () => 
     // 5. Honest Planning vs Execution status (never COMPLETED for generated plans)
     expect(responseText).toContain('**Execution Status**: `NOT_STARTED`');
     expect(responseText).not.toContain('**Execution Status**: `COMPLETED`');
-    expect(responseText).toContain('International Registration & Hybrid Access');
+    expect(responseText).toContain('International Registration & Eligibility');
   });
 
   test('Phase 12: 32 unseen natural-language prompts route to MISSION_PLANNING without location/data hijack', async () => {
