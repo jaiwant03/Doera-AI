@@ -65,11 +65,14 @@ export function validateAndReconcileBudget(rawBudget = {}, { totalBudget, partic
     return {
       category: item.category || 'Operations',
       item: item.item || item.category || 'Estimated expense',
+      unit: item.unit || (qty > 1 ? 'units' : 'lump sum'),
       unitCost,
       quantity: qty,
       amount: computedAmount,
+      costSource: item.costSource || 'INDICATIVE_ESTIMATE',
       pricingBasis: 'ESTIMATE',
       isEstimate: true,
+      explanation: item.explanation || `${qty} ${item.unit || 'unit(s)'} × ${unitCost} = ${computedAmount} (preliminary estimate, not confirmed vendor quote).`,
     };
   });
 
@@ -201,6 +204,8 @@ class BudgetAgent {
       totalBudget,
       participantCount,
       days,
+      mealPackQuantity: planningContext?.resourcePlan?.catering?.totalMealPacks || null,
+      hours: constraints.requestedHours || planningContext?.scale?.hours || null,
       missionType,
     });
     if (constraints.currency) {
@@ -252,7 +257,7 @@ class BudgetAgent {
    * Builds strictly reconciled integer/exact line items where unitCost * quantity === amount
    * for EVERY row and sum(amount) === totalBudget for any participant count & budget.
    */
-  buildDeterministicBudget({ userRequest = '', totalBudget = 50000, participantCount = 100, days = 2, missionType = MISSION_TYPES.HACKATHON_OR_EVENT } = {}) {
+  buildDeterministicBudget({ userRequest = '', totalBudget = 50000, participantCount = 100, days = 2, mealPackQuantity = null, hours = null, missionType = MISSION_TYPES.HACKATHON_OR_EVENT } = {}) {
     const lower = String(userRequest).toLowerCase();
     const isHackathon = /\bhackathon\b|\bcoding/i.test(lower);
     const isWorkshop = /workshop|seminar|bootcamp|training/i.test(lower) && !isHackathon;
@@ -261,17 +266,21 @@ class BudgetAgent {
     const pax = Math.max(1, Number(participantCount) || (isWorkshop ? 60 : isConference ? 150 : isFest ? 300 : 100));
     const totalDays = Math.max(1, Number(days) || 1);
     const budget = Math.max(1000, Number(totalBudget) || 50000);
-    const dayLabel = `${totalDays} ${totalDays === 1 ? 'day' : 'days'}`;
+    const dayLabel = hours ? `${hours} hours` : `${totalDays} ${totalDays === 1 ? 'day' : 'days'}`;
+    const mealQty = mealPackQuantity && mealPackQuantity > 0 ? Number(mealPackQuantity) : pax;
 
     const buildAllocatedRows = (weights, fixedEntries, suggestions) => {
       const varRows = weights.map((w) => {
-        const unitCost = Math.max(0, Math.floor((budget * w.share) / pax));
+        const qty = w.useMealQty ? mealQty : pax;
+        const unitCost = Math.max(0, Math.floor((budget * w.share) / qty));
         return {
           category: w.category,
-          item: w.item.replace('{pax}', String(pax)).replace('{days}', dayLabel),
+          item: w.item.replace('{pax}', String(pax)).replace('{qty}', String(qty)).replace('{days}', dayLabel),
+          unit: w.unit || (w.useMealQty ? 'meal packs' : 'units'),
           unitCost,
-          quantity: pax,
-          amount: unitCost * pax,
+          quantity: qty,
+          amount: unitCost * qty,
+          explanation: `${qty} ${w.unit || 'units'} × ${unitCost} = ${unitCost * qty} (preliminary estimate)`,
         };
       });
       const fixedRows = fixedEntries.map((f) => {
@@ -347,8 +356,8 @@ class BudgetAgent {
 
     return buildAllocatedRows(
       [
-        { share: 0.44, category: 'Food & Refreshments (Estimate)', item: 'Meals & refreshments across {days} for {pax} participants (campus dining assumption)' },
-        { share: 0.09, category: 'Badges, Kits & Printing (Estimate)', item: 'Printed ID badges, lanyards, certificates & banners ({pax} pax)' },
+        { share: 0.44, useMealQty: true, unit: 'meal packs', category: 'Food & Refreshments (Estimate)', item: 'Meal packs ({qty} packs across {days} for {pax} participants; campus dining assumption)' },
+        { share: 0.09, unit: 'badges', category: 'Badges, Kits & Printing (Estimate)', item: 'Printed ID badges, lanyards, certificates & banners ({pax} pax)' },
       ],
       [
         { share: 0.34, category: 'Prizes & Awards (Estimate)', item: 'Winner & runner-up cash pool + trophies/medals' },

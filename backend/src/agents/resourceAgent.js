@@ -13,12 +13,16 @@ export const resourceAgent = {
   allocateMissionResources({
     participantCount = 100,
     days = 2,
+    hours = null,
+    isContinuousHours = false,
+    scope = null,
     eventType = 'event',
     missionType = 'HACKATHON_OR_EVENT',
   } = {}) {
     const pax = Math.max(1, Number(participantCount) || 100);
     const totalDays = Math.max(1, Number(days) || 1);
     const type = String(eventType || 'event').toLowerCase();
+    const isInternational = scope === 'international';
 
     const recommendedRoomCapacity = Math.ceil(pax * 1.15);
     const wifiConcurrentDevices = Math.ceil(pax * 1.5);
@@ -35,8 +39,12 @@ export const resourceAgent = {
         ? Math.max(2, Math.ceil(pax / 35))
         : Math.max(3, Math.ceil(pax / 40));
 
-    const mealsPerDay = type === 'hackathon' ? 2 : 1;
-    const totalMealPacks = pax * totalDays * mealsPerDay;
+    // Synchronized meal calculation: continuous 24h uses 2 meal packs/pax (not 2 days * 2 = 4)
+    const mealsPerParticipant = isContinuousHours && hours
+      ? Math.max(2, Math.round(Number(hours) / 12))
+      : (type === 'hackathon' ? 2 * totalDays : totalDays);
+    const mealsPerDay = isContinuousHours ? mealsPerParticipant : (type === 'hackathon' ? 2 : 1);
+    const totalMealPacks = pax * mealsPerParticipant;
     const hydrationStations = Math.max(2, Math.ceil(pax / 75));
 
     const roomType = pax >= 250
@@ -99,8 +107,12 @@ export const resourceAgent = {
     return {
       missionType,
       eventType: type,
+      scope: scope || null,
       participantCount: pax,
       days: totalDays,
+      hours: hours || null,
+      isContinuousHours: Boolean(isContinuousHours),
+      estimateStatus: 'PRELIMINARY_ESTIMATE',
       venue: {
         requiredCapacity: pax,
         recommendedRoomCapacity,
@@ -111,16 +123,28 @@ export const resourceAgent = {
         wifiConcurrentDevices,
         wifiBandwidthMbps,
         audioVisual,
-        capacityVerified: recommendedRoomCapacity >= pax,
+        estimateStatus: 'PRELIMINARY_ESTIMATE',
+        confirmationRequired: 'Confirm physical hall capacity, power load, and Wi-Fi throughput with venue network administrator.',
+        capacityVerified: false,
       },
       materials,
       catering: {
         days: totalDays,
+        hours: hours || null,
         participants: pax,
         mealsPerDay,
+        mealsPerParticipant,
         totalMealPacks,
+        rationale: `${pax} participants × ${mealsPerParticipant} meal pack(s) = ${totalMealPacks} total meal packs.`,
         hydrationStations,
       },
+      ...(isInternational ? {
+        internationalRequirements: {
+          registration: 'International participant registration, eligibility verification & online/offline hybrid check-in',
+          judgingAndMentors: 'Remote/international mentor & judge onboarding with time-zone coordination',
+          complianceAndTravel: 'Institutional clearance, visa/invitation letters (if in-person), travel/accommodation guidance & accessibility support',
+        },
+      } : {}),
       staffing: {
         volunteers: volunteerCount,
         mentorsOrSpeakers: mentorOrSpeakerCount,
@@ -131,6 +155,7 @@ export const resourceAgent = {
         venueCapacitySufficient: recommendedRoomCapacity >= pax,
         badgesMatchParticipants: materials[0].requiredForParticipants === pax && materials[0].totalAllocated >= pax,
         wifiAdequate: wifiConcurrentDevices >= pax,
+        requiresPhysicalConfirmation: true,
       },
     };
   },

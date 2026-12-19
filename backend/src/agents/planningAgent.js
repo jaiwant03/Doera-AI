@@ -897,6 +897,9 @@ Output JSON ONLY:
     const resourcePlan = resourceAgent.allocateMissionResources({
       participantCount: pax,
       days,
+      hours: requestedHours || null,
+      isContinuousHours: Boolean(isContinuousHours),
+      scope: constraints.scope || null,
       eventType: domain,
       missionType,
     });
@@ -923,7 +926,12 @@ Output JSON ONLY:
       { id: 'TASK-CLOSE', title: 'Reconcile vendor receipts & archive attendee feedback', day: 'Post-Event', owner: 'Finance & Program Lead', dependsOn: [`TASK-DAY-${schedule.length}`] },
     ];
 
-    const dynamicMissing = [];
+    if (constraints.scope === 'international') {
+      tasks.push(
+        { id: 'TASK-INTL-1', title: 'Configure international registration, time-zone schedule & hybrid online/offline access', day: 'Pre-Event', owner: 'Program & Digital Ops Lead', dependsOn: ['TASK-01'] },
+        { id: 'TASK-INTL-2', title: 'Onboard remote/international mentors & judges and verify institutional compliance', day: 'Pre-Event', owner: 'Speaker & Jury Relations', dependsOn: ['TASK-INTL-1'] }
+      );
+    }
     if (!constraints.dates || constraints.dates.length === 0) {
       dynamicMissing.push('Exact event calendar dates and venue/room confirmation are not specified in the prompt.');
     }
