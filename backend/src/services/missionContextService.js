@@ -92,24 +92,38 @@ export function extractMissionConstraints(text = '') {
     durationLabel = `${requestedWeeks} ${requestedWeeks === 1 ? 'Week' : 'Weeks'}`;
   }
 
-  // Participant / audience size extraction (only when explicitly mentioned)
-  const paxMatch = raw.match(/\b([\d,]+)\s*(?:participants?|students?|hackers?|attendees?|delegates?|members?|people|learners?|users?|guests?|developers?)\b/i);
+  // Participant / audience size extraction (supports synonyms, hyphenated forms, and follow-up updates)
+  const paxRolePattern = '(?:participants?|students?|hackers?|attendees?|delegates?|members?|people|learners?|users?|guests?|developers?|scholars?|freshmen|coders?|persons?|hires?)';
+  const paxMatch =
+    raw.match(new RegExp(`\\b([\\d,]+)[\\s-]+${paxRolePattern}\\b`, 'i')) ||
+    raw.match(/\b(?:change|update|set|make|increase|reduce)?\s*(?:the\s+)?(?:participants?|participant\s+count|attendees?|headcount)\s*(?:count\s*)?(?:to|at|=)\s*([\d,]+)\b/i);
   const participantCount = paxMatch ? parseInt(paxMatch[1].replace(/,/g, ''), 10) : null;
 
-  // Budget extraction (supports ₹, Rs, INR, $, USD, €, EUR, £, GBP, and 50k shorthand)
+  // Budget extraction (supports "from X to Y" revisions, trailing currency, ₹, Rs, INR, $, USD, €, EUR, £, GBP, and 50k shorthand)
   let budgetConstraint = null;
   let currency = 'INR';
   if (raw.includes('$') || /\busd\b/i.test(lower)) currency = 'USD';
   else if (raw.includes('€') || /\beur\b/i.test(lower)) currency = 'EUR';
   else if (raw.includes('£') || /\bgbp\b/i.test(lower)) currency = 'GBP';
 
+  const fromToBudgetMatch = raw.match(
+    /\bfrom\s+(?:₹|Rs\.?|INR|\$|€|£)?\s*[\d,]+(?:\.\d+)?\s*(?:k\b|rupees|inr|usd|dollars|eur|gbp)?\s+to\s+(?:₹|Rs\.?|INR|\$|€|£)?\s*([\d,]+(?:\.\d+)?)(k)?/i
+  );
   const kBudgetMatch = raw.match(/(?:₹|Rs\.?|INR|\$|€|£)?\s*(\d+(?:\.\d+)?)\s*k\b/i);
+  const trailingCurrencyMatch = raw.match(/\b([\d,]{3,}(?:\.\d+)?)\s*(?:rupees|inr|usd|dollars|eur|gbp)\b/i);
   const currencyAmountMatch =
     raw.match(/(?:₹|Rs\.?|INR|\$|€|£)\s*([\d,]+(?:\.\d+)?)/i) ||
-    raw.match(/\b(?:budget|under|within|below|limit|cap|reduce(?:\s+the)?\s+budget(?:\s+to)?|increase(?:\s+the)?\s+budget(?:\s+to)?)\s*(?:of|is|at|to|:)?\s*(?:₹|Rs\.?|INR|\$|€|£)?\s*([\d,]{3,})(?:\s*(?:rupees|inr|usd|dollars|eur|gbp))?/i);
+    raw.match(/\b(?:budget|under|within|below|limit|cap|capped\s+at|maximum\s+budget(?:\s+of)?|reduce(?:\s+the)?\s+budget(?:\s+to)?|increase(?:\s+the)?\s+budget(?:\s+to)?)\s*(?:of|is|at|to|:)?\s*(?:₹|Rs\.?|INR|\$|€|£)?\s*([\d,]{3,})(?:\s*(?:rupees|inr|usd|dollars|eur|gbp))?/i);
 
-  if (currencyAmountMatch && currencyAmountMatch[1]) {
+  if (fromToBudgetMatch && fromToBudgetMatch[1]) {
+    const rawNum = parseFloat(fromToBudgetMatch[1].replace(/,/g, ''));
+    const val = Math.round(fromToBudgetMatch[2] ? rawNum * 1000 : rawNum);
+    if (!Number.isNaN(val) && val > 0) budgetConstraint = val;
+  } else if (currencyAmountMatch && currencyAmountMatch[1]) {
     const val = Math.round(parseFloat(currencyAmountMatch[1].replace(/,/g, '')));
+    if (!Number.isNaN(val) && val > 0) budgetConstraint = val;
+  } else if (trailingCurrencyMatch && trailingCurrencyMatch[1]) {
+    const val = Math.round(parseFloat(trailingCurrencyMatch[1].replace(/,/g, '')));
     if (!Number.isNaN(val) && val > 0) budgetConstraint = val;
   } else if (kBudgetMatch && /\b(budget|inr|rs|₹|\$|€|£|rupees|dollars|within|under|below)\b/i.test(raw)) {
     const val = Math.round(parseFloat(kBudgetMatch[1]) * 1000);
@@ -121,7 +135,7 @@ export function extractMissionConstraints(text = '') {
   if (/\bhackathon\b|\bcoding\s+marathon/i.test(lower)) eventType = 'hackathon';
   else if (/\bbootcamp\b/i.test(lower)) eventType = 'bootcamp';
   else if (/\bworkshop\b|\btraining\b|\bseminar\b/i.test(lower)) eventType = 'workshop';
-  else if (/\bconference\b|\bsymposium\b|\bsummit\b|\bconclave\b/i.test(lower)) eventType = 'conference';
+  else if (/\bconference\b|\bsymposium\b|\bsummit\b|\bconclave\b|\bcolloquium\b/i.test(lower)) eventType = 'conference';
   else if (/\bcompetition\b|\bcontest\b|\bolympiad\b|\btournament\b/i.test(lower)) eventType = 'competition';
   else if (/\bfest\b|\bfestival\b|\bcultural\b|\bcarnival\b/i.test(lower)) eventType = 'fest';
   else if (/\bmeetup\b|\bnetworking\b/i.test(lower)) eventType = 'meetup';
@@ -133,10 +147,10 @@ export function extractMissionConstraints(text = '') {
   else if (/\bcollege\b|\bcampus\b|\buniversity\b|\bdepartment\b/i.test(lower)) scope = 'campus';
   else if (/\bcorporate\b|\benterprise\b|\bcompany\b/i.test(lower)) scope = 'corporate';
 
-  const locMatch = raw.match(/\b(?:in|at)\s+([A-Z][a-zA-Z]+(?:\s+[A-Z][a-zA-Z]+){0,2})\b/);
-  const location = locMatch && !/^(Day|Month|Week|Phase|January|February|March|April|May|June|July|August|September|October|November|December)$/i.test(locMatch[1])
+  const locMatch = raw.match(/\b(?:in|at|move(?:\s+it)?\s+to)\s+([A-Z][a-zA-Z]+(?:\s+[A-Z][a-zA-Z]+){0,2})\b/);
+  const location = locMatch && !/^(Day|Month|Week|Phase|January|February|March|April|May|June|July|August|September|October|November|December|India|Participants|Budget)$/i.test(locMatch[1])
     ? locMatch[1]
-    : null;
+    : (locMatch && /^India$/i.test(locMatch[1]) ? 'India' : null);
 
   // Inclusions & restrictions
   const inclusions = [];
