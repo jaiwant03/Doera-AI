@@ -306,8 +306,8 @@ class BudgetAgent {
     if (isWorkshop || missionType === MISSION_TYPES.BUDGET_PLANNING) {
       return buildAllocatedRows(
         [
-          { share: 0.36, category: 'Refreshments & Working Meals (Estimate)', item: 'Working lunch, tea/coffee breaks & drinking water across {days} ({pax} attendees)' },
-          { share: 0.16, category: 'Materials, Handouts & Certificates (Estimate)', item: 'Printed workbooks, participant folders, name badges & certificates ({pax} pax)' },
+          { share: 0.36, useMealQty: true, unit: 'meal packs', category: 'Refreshments & Working Meals (Estimate)', item: 'Working lunch & tea/coffee ({qty} meal packs across {days} for {pax} attendees)' },
+          { share: 0.16, unit: 'kits', category: 'Materials, Handouts & Certificates (Estimate)', item: 'Printed workbooks, participant folders, name badges & certificates ({pax} pax)' },
         ],
         [
           { share: 0.22, category: 'Speaker Honorarium & Mementos (Estimate)', item: 'Resource person / instructor honorarium & travel allowance' },
@@ -323,8 +323,8 @@ class BudgetAgent {
     if (isConference) {
       return buildAllocatedRows(
         [
-          { share: 0.34, category: 'Catering & Networking Refreshments (Estimate)', item: 'Morning tea, networking lunch & delegate water stations ({pax} delegates)' },
-          { share: 0.12, category: 'Delegate Kits & Badges (Estimate)', item: 'Conference lanyards, printed schedule cards & delegate passes' },
+          { share: 0.34, useMealQty: true, unit: 'meal packs', category: 'Catering & Networking Refreshments (Estimate)', item: 'Networking lunch & tea/water ({qty} meal packs across {days} for {pax} delegates)' },
+          { share: 0.12, unit: 'kits', category: 'Delegate Kits & Badges (Estimate)', item: 'Conference lanyards, printed schedule cards & delegate passes' },
         ],
         [
           { share: 0.24, category: 'Keynote & Panel Logistics (Estimate)', item: 'Speaker hospitality, mementos, travel reimbursement & awards' },
@@ -340,8 +340,8 @@ class BudgetAgent {
     if (isFest || (!isHackathon && missionType === MISSION_TYPES.EVENT_PLANNING)) {
       return buildAllocatedRows(
         [
-          { share: 0.32, category: 'Refreshments & Guest Hospitality (Estimate)', item: 'Event refreshments, performer/volunteer meals & drinking water ({pax} attendees)' },
-          { share: 0.10, category: 'Badges, Passes & Signage (Estimate)', item: 'Event passes, directional banners & completion certificates' },
+          { share: 0.32, useMealQty: true, unit: 'meal packs', category: 'Refreshments & Guest Hospitality (Estimate)', item: 'Event refreshments & hospitality ({qty} meal packs across {days} for {pax} attendees)' },
+          { share: 0.10, unit: 'passes', category: 'Badges, Passes & Signage (Estimate)', item: 'Event passes, directional banners & completion certificates' },
         ],
         [
           { share: 0.30, category: 'Stage Production, Sound & Lighting (Estimate)', item: 'Main stage audio rig, lighting, power backup & AV operators' },
