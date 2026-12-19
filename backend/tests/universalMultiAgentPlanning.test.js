@@ -1,5 +1,5 @@
-import { planningAgent } from '../src/agents/planningAgent.js';
-import { budgetAgent } from '../src/agents/budgetAgent.js';
+import { planningAgent, validateSchedule } from '../src/agents/planningAgent.js';
+import { budgetAgent, validateAndReconcileBudget } from '../src/agents/budgetAgent.js';
 import { verificationAgent } from '../src/agents/verificationAgent.js';
 import {
   missionContextService,
@@ -265,13 +265,17 @@ describe('Universal Multi-Agent Planning & Adaptive NLU (50+ Scenarios)', () => 
     expect(lock.fields.budget.value).toBe(50000);
     expect(lock.fields.scope.value).toBe('international');
 
-    // 2. Meal quantity consistency: ResourceAgent catering === BudgetAgent meal line item
+    // 2. Meal quantity consistency: ResourceAgent catering === sum of BudgetAgent meal line items
     const resMeals = planRes.plan.resourcePlan.catering.totalMealPacks;
-    const budgetMealRow = budgetRes.budget.lineItems.find((li) => /food|meal/i.test(li.category));
-    expect(resMeals).toBe(1000); // 500 pax * 2 meal packs across 24h continuous event
-    expect(budgetMealRow.quantity).toBe(resMeals);
-    expect(budgetMealRow.unitCost * budgetMealRow.quantity).toBe(budgetMealRow.amount);
-    expect(budgetMealRow.pricingBasis).toBe('ESTIMATE');
+    const budgetMealRows = budgetRes.budget.lineItems.filter((li) => /food|meal|cater|lunch|dinner|breakfast|refreshment/i.test(`${li.category} ${li.item}`));
+    const budgetMealTotalQty = budgetMealRows.reduce((s, li) => s + li.quantity, 0);
+    expect(planRes.plan.resourcePlan.catering.mealCategories.length).toBe(4);
+    expect(resMeals).toBe(planRes.plan.resourcePlan.headcount.totalOnSiteHeadcount * 4);
+    expect(budgetMealTotalQty).toBe(resMeals);
+    budgetMealRows.forEach((row) => {
+      expect(row.unitCost * row.quantity).toBe(row.amount);
+      expect(row.pricingBasis).toBe('ESTIMATE');
+    });
 
     // 3. Cross-agent conflict detector passes cleanly with 0 conflicts, and catches injected conflicts
     expect(detectCrossAgentConflicts({ requirementLock: lock, planningData: planRes.plan, budgetData: budgetRes.budget })).toEqual([]);
@@ -428,5 +432,106 @@ describe('Universal Multi-Agent Planning & Adaptive NLU (50+ Scenarios)', () => 
       budgetData: rs.budgetData,
     });
     expect(nullPlanMd).toContain('1,00,000');
+  });
+
+  test('Phase 13: Timeline gap, overlap, and elapsed-hour validation detects defects on continuous schedules', () => {
+    const gappedSchedule = [
+      {
+        day: 'Continuous 24h',
+        isContinuousTimeline: true,
+        items: [
+          { time: '09:00 AM - 10:00 AM', elapsedStartHour: 0, elapsedEndHour: 1, activity: 'Registration', owner: 'Desk' },
+          { time: '10:30 AM - 12:00 PM', elapsedStartHour: 1.5, elapsedEndHour: 3, activity: 'Sprint', owner: 'Team' }, // 30m unexplained gap!
+        ],
+      },
+    ];
+    const gapAudit = validateSchedule(gappedSchedule, { requestedHours: 24, isContinuousHours: true });
+    expect(gapAudit.hasGaps).toBe(true);
+    expect(gapAudit.isValid).toBe(false);
+    expect(gapAudit.gapDetails.length).toBeGreaterThan(0);
+
+    const badElapsedSchedule = [
+      {
+        day: 'Continuous 24h',
+        isContinuousTimeline: true,
+        items: [
+          { time: '09:00 AM - 10:00 AM', elapsedStartHour: 0, elapsedEndHour: 5, activity: 'Registration', owner: 'Desk' },
+        ],
+      },
+    ];
+    const elapsedAudit = validateSchedule(badElapsedSchedule, { requestedHours: 24, isContinuousHours: true });
+    expect(elapsedAudit.elapsedLabelsValid).toBe(false);
+    expect(elapsedAudit.isValid).toBe(false);
+  });
+
+  test('Phase 13: Verification count reconciliation, zero contingency risk, resource mismatch & international completeness', async () => {
+    const prompt = 'I want to organize a 24 hours international level college hackathon for 400 participants with a budget of ₹1,00,000. Prepare a complete execution plan.';
+    const { planRes, budgetRes, verifyRes, responseText } = await executePlanningPipeline(prompt);
+
+    // Continuous single-timeline representation (never 2 separate daily schedules)
+    expect(planRes.plan.schedule.length).toBe(1);
+    expect(planRes.plan.schedule[0].isContinuousTimeline).toBe(true);
+    expect(planRes.plan.schedule[0].startTimestamp).toBe('Day 1 09:00 AM');
+    expect(planRes.plan.schedule[0].endTimestamp).toBe('Day 2 09:00 AM');
+    expect(planRes.plan.scheduleValidation.hasGaps).toBe(false);
+    expect(planRes.plan.scheduleValidation.hasOverlaps).toBe(false);
+    expect(planRes.plan.scheduleValidation.elapsedLabelsValid).toBe(true);
+
+    // Headcount distinction & categorized meals
+    const hc = planRes.plan.resourcePlan.headcount;
+    expect(hc.participants).toBe(400);
+    expect(hc.organizers).toBeGreaterThan(0);
+    expect(hc.volunteers).toBeGreaterThan(0);
+    expect(hc.mentors).toBeGreaterThan(0);
+    expect(hc.judges).toBeGreaterThan(0);
+    expect(hc.totalOnSiteHeadcount).toBe(hc.participants + hc.organizers + hc.volunteers + hc.mentors + hc.judges + hc.guests);
+
+    // Resource mismatch detection
+    const mismatchedBudget = {
+      ...budgetRes.budget,
+      lineItems: budgetRes.budget.lineItems.map((li) =>
+        /badge|kit/i.test(li.category) ? { ...li, quantity: 100 } : li
+      ),
+    };
+    const mismatchConflicts = detectCrossAgentConflicts({
+      requirementLock: planRes.plan.sharedContext.requirementLock,
+      planningData: planRes.plan,
+      budgetData: mismatchedBudget,
+    });
+    expect(mismatchConflicts.some((c) => /Badge\/kit quantity mismatch/i.test(c))).toBe(true);
+
+    // Zero contingency risk detection
+    const zeroContBudget = validateAndReconcileBudget(
+      {
+        currency: 'INR',
+        lineItems: [
+          { category: 'Food', item: 'Meals', unitCost: 200, quantity: 500, amount: 100000 },
+          { category: 'Contingency Buffer', item: 'Reserve', unitCost: 0, quantity: 1, amount: 0 },
+        ],
+      },
+      { totalBudget: 100000, participantCount: 400 }
+    );
+    expect(zeroContBudget.budgetValidation.zeroContingencyRisk).toBe(true);
+    expect(zeroContBudget.assumptionWarnings.some((w) => /Zero contingency/i.test(w))).toBe(true);
+
+    // International completeness (8 dimensions marked PENDING_CONFIRMATION)
+    const intl = planRes.plan.resourcePlan.internationalRequirements;
+    expect(intl.registrationAndEligibility).toContain('PENDING_CONFIRMATION');
+    expect(intl.formatAndHybridAccess).toContain('PENDING_CONFIRMATION');
+    expect(intl.mentorAndJudgeOnboarding).toContain('PENDING_CONFIRMATION');
+    expect(intl.timeZoneCoordination).toContain('PENDING_CONFIRMATION');
+    expect(intl.submissionAndCollaborationInfra).toContain('PENDING_CONFIRMATION');
+    expect(intl.communicationArrangements).toContain('PENDING_CONFIRMATION');
+    expect(intl.institutionalApprovalsAndTravelDocs).toContain('PENDING_CONFIRMATION');
+    expect(intl.accessibilityAndTechSupport).toContain('PENDING_CONFIRMATION');
+
+    // Verification count reconciliation & honest status
+    const vs = verifyRes.verificationSummary;
+    expect(vs.passedCount + vs.needsAttentionCount + vs.notVerifiedCount + vs.failedCount).toBe(vs.totalChecks);
+    expect(verifyRes.verified).toBe(false);
+    expect(vs.planningStatus).toBe('PLANNED_PENDING_CONFIRMATION');
+    expect(vs.executionStatus).toBe('NOT_STARTED');
+    expect(responseText).toContain('**Planning Status**: `PLANNED_PENDING_CONFIRMATION`');
+    expect(responseText).toContain('**Execution Status**: `NOT_STARTED`');
   });
 });
