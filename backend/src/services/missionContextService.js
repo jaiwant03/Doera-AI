@@ -358,11 +358,19 @@ export function detectCrossAgentConflicts({ requirementLock = null, planningData
     conflicts.push(`Duration mismatch: Planning has ${planningData.scale.days} days, user requested ${reqDays} days.`);
   }
 
-  // Meal quantity consistency check between ResourceAgent catering & BudgetAgent meal line item
+  // Meal quantity consistency check between ResourceAgent catering & BudgetAgent meal line items
   const resMeals = planningData?.resourcePlan?.catering?.totalMealPacks;
-  const budgetMealItem = (budgetData?.lineItems || []).find((li) => /food|meal|cater|refreshment/i.test(`${li.category} ${li.item}`));
-  if (resMeals && budgetMealItem && budgetMealItem.quantity && Number(budgetMealItem.quantity) !== Number(resMeals)) {
-    conflicts.push(`Meal quantity mismatch: ResourceAgent calculated ${resMeals} meal packs while BudgetAgent priced ${budgetMealItem.quantity} units.`);
+  const budgetMealRows = (budgetData?.lineItems || []).filter((li) => /food|meal|cater|lunch|dinner|breakfast|refreshment/i.test(`${li.category} ${li.item}`));
+  const budgetMealTotalQty = budgetMealRows.reduce((sum, li) => sum + (Number(li.quantity) || 0), 0);
+  if (resMeals && budgetMealRows.length > 0 && budgetMealTotalQty !== Number(resMeals)) {
+    conflicts.push(`Meal quantity mismatch: ResourceAgent calculated ${resMeals} meal servings while BudgetAgent priced ${budgetMealTotalQty} units.`);
+  }
+
+  // Badge/materials quantity consistency check between ResourceAgent & BudgetAgent
+  const resBadges = planningData?.resourcePlan?.materials?.[0]?.totalAllocated;
+  const budgetBadgeItem = (budgetData?.lineItems || []).find((li) => /badge|kit|pass/i.test(`${li.category} ${li.item}`));
+  if (resBadges && budgetBadgeItem && budgetBadgeItem.quantity && Number(budgetBadgeItem.quantity) !== Number(resBadges)) {
+    conflicts.push(`Badge/kit quantity mismatch: ResourceAgent allocated ${resBadges} while BudgetAgent priced ${budgetBadgeItem.quantity}.`);
   }
 
   // Currency consistency
