@@ -102,12 +102,13 @@ export function validateAndReconcileBudget(rawBudget = {}, { totalBudget, partic
   assumptionWarnings.push(
     'All line-item costs are indicative planning estimates, not confirmed vendor or caterer quotes.'
   );
-  const foodItem = withShares.find((li) => /food|cater|meal|refreshment|lunch|dinner/i.test(`${li.category} ${li.item}`));
-  if (foodItem && effectivePax) {
-    const foodPerPerson = foodItem.amount / effectivePax;
+  const foodItems = withShares.filter((li) => /food|cater|meal|refreshment|lunch|dinner|breakfast/i.test(`${li.category} ${li.item}`));
+  if (foodItems.length > 0 && effectivePax) {
+    const totalFoodAmount = foodItems.reduce((s, li) => s + li.amount, 0);
+    const foodPerPerson = totalFoodAmount / effectivePax;
     if (foodPerPerson < 250) {
       assumptionWarnings.push(
-        `Food allocation (~₹${Math.round(foodPerPerson)}/person) assumes subsidized campus canteen or institutional meal pricing; commercial external catering will exceed this estimate.`
+        `Total food allocation (~₹${Math.round(foodPerPerson)}/participant across ${foodItems.length} meal/refreshment line item(s)) assumes subsidized campus canteen or institutional meal pricing; commercial external catering will exceed this estimate.`
       );
     }
   }
