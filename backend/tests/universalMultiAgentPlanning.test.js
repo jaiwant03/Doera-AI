@@ -10,6 +10,7 @@ import {
 } from '../src/services/missionContextService.js';
 import { missionQualityControl } from '../src/services/missionQualityControl.js';
 import { buildUniversalResponse } from '../src/services/universalResponseBuilder.js';
+import { universalIntentService } from '../src/services/universalIntentService.js';
 
 async function executePlanningPipeline(userRequest, overrides = {}) {
   const constraints = extractMissionConstraints(userRequest);
@@ -291,5 +292,105 @@ describe('Universal Multi-Agent Planning & Adaptive NLU (50+ Scenarios)', () => 
     expect(responseText).toContain('**Execution Status**: `NOT_STARTED`');
     expect(responseText).not.toContain('**Execution Status**: `COMPLETED`');
     expect(responseText).toContain('International Registration & Hybrid Access');
+  });
+
+  test('Phase 12: 32 unseen natural-language prompts route to MISSION_PLANNING without location/data hijack', async () => {
+    const unseenPrompts = [
+      // Event & Hackathon variations with cities
+      'Arrange a 2-day robotics hackathon in Madurai for 240 coders under ₹65,000.',
+      'Conduct a 36-hour AI innovation sprint in Pune with 180 participants.',
+      'Can you help coordinate a 3-day biomedical symposium in Hyderabad for 420 scholars?',
+      'Organize a 1-day freshmen welcome orientation in Kochi for 300 first-year students.',
+      'Host a 2-day global cybersecurity summit in Chennai for 500 delegates.',
+      'Run a 48-hour open-source coding marathon in Bengaluru for 150 developers within 90000 rupees max.',
+      // Business, Marketing, Fundraising & Go-To-Market
+      'Prepare a go-to-market strategy for a health-tech app in India.',
+      'Design an 8-week fundraising campaign for a rural STEM lab.',
+      'Create a 6-week digital marketing campaign for an EV scooter launch.',
+      'Outline a 10-week B2B product launch strategy for an analytics SaaS.',
+      'Build a donor outreach and crowdfunding campaign for college scholarships.',
+      // Software & Research Roadmaps
+      'Develop a 6-week mobile banking MVP roadmap for our engineering squad.',
+      'Prepare a 12-week research study timeline on solid-state battery electrolytes.',
+      'Outline an 8-week cloud migration implementation roadmap for legacy ERP.',
+      // Risk Analysis, Task Breakdown, Resource Allocation, Technical Comparison
+      'Evaluate operational and security risks for a UPI payment gateway rollout.',
+      'Analyze supply-chain risks and mitigations for launching a hardware wearable.',
+      'Break a complex objective into manageable tasks: ship a multi-tenant LMS portal.',
+      'Decompose organizing a 500-attendee convocation ceremony into workstreams.',
+      'Allocate venue, Wi-Fi, seating, and volunteers for a 300-participant hackathon.',
+      'Create an execution checklist and operational workflow for onboarding 40 new hires.',
+      'Compare Kafka versus RabbitMQ for high-throughput order event streaming.',
+      'Evaluate microservices versus modular monolith for a 15-engineer fintech team.',
+      // Budget & Constraint Extraction edge cases
+      'Estimate cost breakdown for a 2-day faculty colloquium for 120 attendees under ₹35,000.',
+      'Create a budget plan for a 250-student tech fest capped at 55000 rupees.',
+      'Plan a 1-day design workshop in Salem for 90 learners with 25000 rupees max.',
+      'Organize a 3-day international aerospace conclave in Delhi for 600 delegates with $18,000 budget.',
+      'Plan a 2-day alumni reunion in Coimbatore for 160 guests under ₹45,000.',
+      'Run a 1-day startup pitch competition for 110 founders in Mumbai.',
+      'Prepare a 4-week product launch roadmap for an agritech drone service.',
+      'Mitigate delivery risks for a 6-month hospital digitization program.',
+      'Break down launching a campus radio station into phased milestones.',
+      'Coordinate a 2-day inter-college robotics championship for 320 students under ₹80,000.',
+    ];
+
+    expect(unseenPrompts.length).toBeGreaterThanOrEqual(30);
+
+    for (const prompt of unseenPrompts) {
+      const intent = await universalIntentService.understandRequest(prompt);
+      expect(intent.primaryCategory).toBe('MISSION_PLANNING');
+      expect(intent.isCrossFeature).not.toBe(true);
+      expect(intent.requiredAgents).toContain('Planning');
+      expect(intent.requiredAgents).not.toContain('LocalService');
+    }
+  });
+
+  test('Phase 12: Constraint extraction handles hyphenated counts, synonyms, trailing budgets, and from-X-to-Y revisions', () => {
+    const c1 = extractMissionConstraints('Coordinate a 4-day international symposium in Bengaluru for 500 scholars.');
+    expect(c1.participantCount).toBe(500);
+    expect(c1.requestedDays).toBe(4);
+    expect(c1.location).toBe('Bengaluru');
+
+    const c2 = extractMissionConstraints('Plan a 1-day orientation for 180 first-year students.');
+    expect(c2.participantCount).toBe(180);
+    expect(c2.requestedDays).toBe(1);
+
+    const c3 = extractMissionConstraints('Host a 2-day workshop for 250-student cohort with 40000 rupees max.');
+    expect(c3.participantCount).toBe(250);
+    expect(c3.budgetConstraint).toBe(40000);
+
+    const c4 = extractMissionConstraints('Reduce the budget from ₹75,000 to ₹40,000 and set participants to 320.');
+    expect(c4.budgetConstraint).toBe(40000);
+    expect(c4.participantCount).toBe(320);
+  });
+
+  test('Phase 12: Correction C differentiates Fundraising, Marketing, and Business Launch plans', () => {
+    const fund = planningAgent.buildBusinessOrCampaignPlan('Design a 6-week fundraising campaign for a robotics lab.', {});
+    const mkt = planningAgent.buildBusinessOrCampaignPlan('Create a 6-week marketing campaign for a SaaS launch.', {});
+    const biz = planningAgent.buildBusinessOrCampaignPlan('Create a business launch strategy for an edtech startup.', {});
+
+    expect(fund.missionTitle).toContain('Fundraising');
+    expect(mkt.missionTitle).toContain('Marketing');
+    expect(biz.missionTitle).toContain('Business & Product Launch');
+
+    const tokenize = (p) =>
+      new Set(
+        JSON.stringify({ phases: p.phases, schedule: p.schedule, tasks: p.tasks, risks: p.risks })
+          .toLowerCase()
+          .split(/\W+/)
+          .filter((w) => w.length > 2)
+      );
+    const jaccard = (a, b) => {
+      const A = tokenize(a);
+      const B = tokenize(b);
+      let inter = 0;
+      for (const w of A) if (B.has(w)) inter++;
+      return inter / (A.size + B.size - inter);
+    };
+
+    expect(jaccard(fund, biz)).toBeLessThan(0.35);
+    expect(jaccard(fund, mkt)).toBeLessThan(0.35);
+    expect(jaccard(mkt, biz)).toBeLessThan(0.35);
   });
 });
