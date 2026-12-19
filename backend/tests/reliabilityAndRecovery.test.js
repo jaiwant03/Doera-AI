@@ -88,6 +88,7 @@ describe('Backend Reliability, Bounded Timeouts, Idempotency & Concurrent Load',
       'Develop a 4-week website implementation roadmap.',
     ];
 
+    const heapBeforeMB = Math.round(process.memoryUsage().heapUsed / (1024 * 1024));
     const loopMonitor = monitorEventLoopDelay({ resolution: 20 });
     loopMonitor.enable();
     const timings = [];
@@ -139,15 +140,16 @@ describe('Backend Reliability, Bounded Timeouts, Idempotency & Concurrent Load',
     const avgMs = Math.round(timings.reduce((s, v) => s + v, 0) / timings.length);
     const p95Ms = Math.round(timings[Math.floor(timings.length * 0.95)] || timings[timings.length - 1]);
     const heapMB = Math.round(process.memoryUsage().heapUsed / (1024 * 1024));
+    const heapDeltaMB = Math.max(0, heapMB - heapBeforeMB);
     const p95LoopDelayMs = Math.round(loopMonitor.percentile(95) / 1e6);
 
-    console.log('[LOAD_METRICS]', JSON.stringify({ successCount, failureCount, timeoutCount, avgMs, p95Ms, heapMB, p95LoopDelayMs }));
+    console.log('[LOAD_METRICS]', JSON.stringify({ successCount, failureCount, timeoutCount, avgMs, p95Ms, heapBeforeMB, heapMB, heapDeltaMB, p95LoopDelayMs }));
 
     expect(successCount).toBe(15);
     expect(failureCount).toBe(0);
     expect(timeoutCount).toBe(0);
     expect(p95Ms).toBeLessThan(15000);
-    expect(heapMB).toBeLessThan(512);
+    expect(heapDeltaMB).toBeLessThan(128);
     expect(limiter.getStatus().activeCount).toBe(0);
   });
 });
