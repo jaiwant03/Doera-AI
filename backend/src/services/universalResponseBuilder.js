@@ -3012,10 +3012,18 @@ function buildMissionPlanningSection(planningWrapper, budgetWrapper, commWrapper
 
   const hasRealExecution = Boolean(opts.executionEvidence?.realAction);
   const dims = Array.isArray(verificationDimensions) ? verificationDimensions : [];
-  const passedCount = dims.length > 0 ? dims.filter((d) => formatVerificationStatusBadge(d.status) === 'Passed').length : (qualityAudit?.passedCount ?? 0);
-  const needsAttentionCount = dims.length > 0 ? dims.filter((d) => formatVerificationStatusBadge(d.status) === 'Needs Attention').length : (qualityAudit?.needsAttentionCount ?? 0);
-  const notVerifiedCount = dims.length > 0 ? dims.filter((d) => formatVerificationStatusBadge(d.status) === 'Not Verified').length : (qualityAudit?.notVerifiedCount ?? 0);
-  const failedCount = dims.length > 0 ? dims.filter((d) => String(d.status || '').toLowerCase() === 'failed').length : (qualityAudit?.failedCount ?? 0);
+  const internalNoiseChecks = new Set([
+    'REQUIRED_DELIVERABLES_INCLUDED',
+    'EXECUTION_STATUS_ACCURACY',
+    'CROSS_AGENT_CONSISTENCY',
+    'NO_DUPLICATE_DAILY_SCHEDULES',
+    'MISSING_INFORMATION_IDENTIFIED',
+  ]);
+  const userFacingChecks = dims.filter((d) => !internalNoiseChecks.has(d.checkName));
+  const passedCount = userFacingChecks.length > 0 ? userFacingChecks.filter((d) => formatVerificationStatusBadge(d.status) === 'Passed').length : (qualityAudit?.passedCount ?? 0);
+  const needsAttentionCount = userFacingChecks.length > 0 ? userFacingChecks.filter((d) => formatVerificationStatusBadge(d.status) === 'Needs Attention').length : (qualityAudit?.needsAttentionCount ?? 0);
+  const notVerifiedCount = userFacingChecks.length > 0 ? userFacingChecks.filter((d) => formatVerificationStatusBadge(d.status) === 'Not Verified').length : (qualityAudit?.notVerifiedCount ?? 0);
+  const failedCount = userFacingChecks.length > 0 ? userFacingChecks.filter((d) => String(d.status || '').toLowerCase() === 'failed').length : (qualityAudit?.failedCount ?? 0);
   const hasPendingConfirmations = notVerifiedCount > 0 || needsAttentionCount > 0 || failedCount > 0;
 
   const planningStatusLabel = failedCount > 0
@@ -3136,7 +3144,9 @@ function buildMissionPlanningSection(planningWrapper, budgetWrapper, commWrapper
   if (budget && (lineItems.length > 0 || budget.calculatedTotal !== undefined)) {
     md += `### ${sectionNum++}. Budget Breakdown\n\n`;
     const mathBadge = budget.mathVerified ? 'Arithmetic Verified' : 'Needs Review';
-    md += `**Budget Limit**: ${fmt(budget.budgetConstraint || budget.totalBudget || 0)} | **Allocated**: ${fmt(budget.calculatedTotal || 0)} | **Unallocated**: ${fmt(budget.variance || 0)}${budget.costPerParticipant ? ` | **Cost per Participant**: ${fmt(budget.costPerParticipant)}` : ''} · *${mathBadge}; indicative estimates only*\n\n`;
+    const contingencyRow = lineItems.find((li) => /contingency|buffer|reserve/i.test(`${li.category} ${li.item}`));
+    const contingencyAmt = contingencyRow ? Number(contingencyRow.amount || 0) : 0;
+    md += `**Budget Limit**: ${fmt(budget.budgetConstraint || budget.totalBudget || 0)} | **Allocated**: ${fmt(budget.calculatedTotal || 0)} | **Contingency Reserve**: ${fmt(contingencyAmt)} | **Unallocated Balance**: ${fmt(budget.variance || 0)}${budget.costPerParticipant ? ` | **Cost per Participant**: ${fmt(budget.costPerParticipant)}` : ''} · *${mathBadge}; indicative estimates only*\n\n`;
 
     if (lineItems.length > 0) {
       md += `| Expense Category | Description | Unit Cost (${sym}) | Qty | Total (${sym}) | Share | Basis |\n`;
@@ -3254,15 +3264,6 @@ function buildMissionPlanningSection(planningWrapper, budgetWrapper, commWrapper
   }
 
   // 10. Validation and Assumptions
-  const internalNoiseChecks = new Set([
-    'REQUIRED_DELIVERABLES_INCLUDED',
-    'EXECUTION_STATUS_ACCURACY',
-    'CROSS_AGENT_CONSISTENCY',
-    'NO_DUPLICATE_DAILY_SCHEDULES',
-    'MISSING_INFORMATION_IDENTIFIED',
-  ]);
-  const userFacingChecks = dims.filter((d) => !internalNoiseChecks.has(d.checkName));
-
   const rawMissing = [
     ...(Array.isArray(missingInformation) ? missingInformation : []),
     ...(Array.isArray(plan?.missingInformation) ? plan.missingInformation : []),
@@ -3288,10 +3289,10 @@ function buildMissionPlanningSection(planningWrapper, budgetWrapper, commWrapper
     ...(Array.isArray(budget?.conflicts) ? budget.conflicts : []),
   ];
 
-  if (dims.length > 0 || combinedMissing.length > 0 || combinedConflicts.length > 0) {
+  if (userFacingChecks.length > 0 || combinedMissing.length > 0 || combinedConflicts.length > 0) {
     md += `### ${sectionNum++}. Validation and Assumptions\n\n`;
-    if (dims.length > 0) {
-      md += `**Audit Summary**: ${passedCount} Passed · ${needsAttentionCount} Needs Attention · ${notVerifiedCount} Not Verified · ${failedCount} Failed (Total: ${dims.length})\n\n`;
+    if (userFacingChecks.length > 0) {
+      md += `**Audit Summary**: ${passedCount} Passed · ${needsAttentionCount} Needs Attention · ${notVerifiedCount} Not Verified · ${failedCount} Failed (Total: ${userFacingChecks.length})\n\n`;
     }
     if (userFacingChecks.length > 0) {
       md += `| Validation Check | Status | Finding |\n`;

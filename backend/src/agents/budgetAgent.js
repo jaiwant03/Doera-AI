@@ -105,7 +105,17 @@ export function validateAndReconcileBudget(rawBudget = {}, { totalBudget, partic
   const foodItems = withShares.filter((li) => /food|cater|meal|refreshment|lunch|dinner|breakfast/i.test(`${li.category} ${li.item}`));
   if (foodItems.length > 0 && effectivePax) {
     const totalFoodAmount = foodItems.reduce((s, li) => s + li.amount, 0);
+    const totalMealQty = foodItems.reduce((s, li) => s + li.quantity, 0);
     const foodPerPerson = totalFoodAmount / effectivePax;
+    if (totalMealQty < effectivePax) {
+      assumptionWarnings.push(
+        `Insufficient meal allocation: ${totalMealQty} servings is below ${effectivePax} participants (at least 1 serving per participant required).`
+      );
+    } else if (rawBudget.hours && Number(rawBudget.hours) >= 18 && totalMealQty < effectivePax * 3) {
+      assumptionWarnings.push(
+        `Insufficient meal allocation for ${rawBudget.hours}-hour event: ${totalMealQty} servings may not cover Lunch, Dinner, and Breakfast for ${effectivePax} participants.`
+      );
+    }
     if (foodPerPerson < 250) {
       assumptionWarnings.push(
         `Total food allocation (~₹${Math.round(foodPerPerson)}/participant across ${foodItems.length} meal/refreshment line item(s)) assumes subsidized campus canteen or institutional meal pricing; commercial external catering will exceed this estimate.`
