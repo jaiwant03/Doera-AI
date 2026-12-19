@@ -112,13 +112,24 @@ export function validateAndReconcileBudget(rawBudget = {}, { totalBudget, partic
     }
   }
   const contingencyItem = withShares.find((li) => /contingency|buffer|reserve/i.test(`${li.category} ${li.item}`));
-  if (!contingencyItem || (calculatedTotal > 0 && (contingencyItem.amount / calculatedTotal) < 0.05)) {
+  const zeroContingencyRisk = !contingencyItem || contingencyItem.amount <= 0;
+  if (zeroContingencyRisk) {
+    assumptionWarnings.push('Zero contingency balance: no emergency reserve remains for price overruns or last-minute requirements.');
+  } else if (calculatedTotal > 0 && (contingencyItem.amount / calculatedTotal) < 0.05) {
     assumptionWarnings.push('Emergency contingency reserve is below 5% of total budget.');
+  }
+
+  const sym = rawBudget.currency === 'USD' ? '$' : rawBudget.currency === 'EUR' ? '€' : rawBudget.currency === 'GBP' ? '£' : '₹';
+  const lowMealFloor = rawBudget.currency === 'INR' || !rawBudget.currency ? 60 : 2;
+  const lowMealRows = withShares.filter((li) => /lunch|dinner|breakfast|meal/i.test(`${li.category} ${li.item}`) && !/refreshment|snack|hydration/i.test(`${li.category} ${li.item}`) && li.unitCost < lowMealFloor);
+  if (lowMealRows.length > 0) {
+    assumptionWarnings.push(`Unsupported meal unit-cost assumption (${sym}${lowMealRows[0].unitCost}/serving < ${sym}${lowMealFloor} typical institutional floor); confirm caterer quotes before locking budget.`);
   }
 
   const allItemsExact = withShares.every((li) => Math.abs((li.unitCost * li.quantity) - li.amount) < 0.05);
   const totalMatchesSum = Math.abs(withShares.reduce((s, li) => s + li.amount, 0) - calculatedTotal) < 0.05;
   const mathVerified = allItemsExact && totalMatchesSum && withinBudgetLimit && percentageValid;
+  const operationallyFeasible = mathVerified && false; // Indicative estimates only; requires confirmed vendor quotes
 
   const perParticipantPerDay = effectivePax && rawBudget.days
     ? Math.round((calculatedTotal / (effectivePax * Math.max(1, Number(rawBudget.days)))) * 100) / 100
@@ -138,15 +149,17 @@ export function validateAndReconcileBudget(rawBudget = {}, { totalBudget, partic
     variance: Math.round((effectiveLimit - calculatedTotal) * 100) / 100,
     percentageSum,
     mathVerified,
+    operationallyFeasible,
     marketPricesVerified: false,
     marketVerificationStatus: 'ESTIMATE_ONLY',
     financialObservations: Array.isArray(rawBudget.financialObservations) && rawBudget.financialObservations.length > 0
       ? rawBudget.financialObservations
       : [
-          `Verified arithmetic total of ₹${calculatedTotal.toLocaleString()} across ${withShares.length} line items (percentage sum: ${percentageSum}%).`,
+          `Verified arithmetic total of ${sym}${calculatedTotal.toLocaleString()} across ${withShares.length} line items (percentage sum: ${percentageSum}%).`,
           effectivePax
-            ? `Calculated per-participant unit cost: ₹${costPerParticipant.toLocaleString()} per attendee.`
+            ? `Calculated per-participant unit cost: ${sym}${costPerParticipant.toLocaleString()} per attendee (estimates only, not confirmed vendor quotes).`
             : 'Participant count was not explicitly fixed; per-person cost requires attendee confirmation.',
+          ...(zeroContingencyRisk ? ['Financial Risk: Contingency buffer is zero (₹0).'] : []),
         ],
     assumptionWarnings,
     discrepancies,
@@ -157,6 +170,8 @@ export function validateAndReconcileBudget(rawBudget = {}, { totalBudget, partic
       percentageSum,
       percentageValid,
       perParticipantCostValid: effectivePax ? costPerParticipant !== null : true,
+      zeroContingencyRisk,
+      operationallyFeasible,
       marketPricesVerified: false,
       discrepancies,
       assumptionWarnings,
@@ -205,6 +220,8 @@ class BudgetAgent {
       participantCount,
       days,
       mealPackQuantity: planningContext?.resourcePlan?.catering?.totalMealPacks || null,
+      mealCategories: planningContext?.resourcePlan?.catering?.mealCategories || null,
+      badgeQuantity: planningContext?.resourcePlan?.materials?.[0]?.totalAllocated || null,
       hours: constraints.requestedHours || planningContext?.scale?.hours || null,
       missionType,
     });
@@ -257,7 +274,7 @@ class BudgetAgent {
    * Builds strictly reconciled integer/exact line items where unitCost * quantity === amount
    * for EVERY row and sum(amount) === totalBudget for any participant count & budget.
    */
-  buildDeterministicBudget({ userRequest = '', totalBudget = 50000, participantCount = 100, days = 2, mealPackQuantity = null, hours = null, missionType = MISSION_TYPES.HACKATHON_OR_EVENT } = {}) {
+  buildDeterministicBudget({ userRequest = '', totalBudget = 50000, participantCount = 100, days = 2, mealPackQuantity = null, mealCategories = null, badgeQuantity = null, hours = null, missionType = MISSION_TYPES.HACKATHON_OR_EVENT } = {}) {
     const lower = String(userRequest).toLowerCase();
     const isHackathon = /\bhackathon\b|\bcoding/i.test(lower);
     const isWorkshop = /workshop|seminar|bootcamp|training/i.test(lower) && !isHackathon;
@@ -268,12 +285,33 @@ class BudgetAgent {
     const budget = Math.max(1000, Number(totalBudget) || 50000);
     const dayLabel = hours ? `${hours} hours` : `${totalDays} ${totalDays === 1 ? 'day' : 'days'}`;
     const mealQty = mealPackQuantity && mealPackQuantity > 0 ? Number(mealPackQuantity) : pax;
+    const badgeQty = badgeQuantity && badgeQuantity > 0 ? Number(badgeQuantity) : pax;
 
     const buildAllocatedRows = (weights, fixedEntries, suggestions) => {
-      const varRows = weights.map((w) => {
-        const qty = w.useMealQty ? mealQty : pax;
+      const varRows = [];
+      for (const w of weights) {
+        if (w.useMealQty && Array.isArray(mealCategories) && mealCategories.length > 0) {
+          const totalWeight = mealCategories.reduce((s, m) => s + (m.mealType === 'refreshment' ? 0.5 : 1), 0);
+          for (const mc of mealCategories) {
+            const qty = Math.max(1, Number(mc.totalQty) || pax);
+            const shareWeight = (mc.mealType === 'refreshment' ? 0.5 : 1) / (totalWeight || 1);
+            const allocForCat = budget * w.share * shareWeight;
+            const unitCost = Math.max(0, Math.floor(allocForCat / qty));
+            varRows.push({
+              category: `Catering — ${mc.category} (Estimate)`,
+              item: `${mc.category} (${mc.participantQty} participants + ${mc.staffQty || 0} organizers/staff/jury)`,
+              unit: 'servings',
+              unitCost,
+              quantity: qty,
+              amount: unitCost * qty,
+              explanation: `${qty} servings × ${unitCost} = ${unitCost * qty} (preliminary estimate)`,
+            });
+          }
+          continue;
+        }
+        const qty = w.useMealQty ? mealQty : w.useBadgeQty ? badgeQty : pax;
         const unitCost = Math.max(0, Math.floor((budget * w.share) / qty));
-        return {
+        varRows.push({
           category: w.category,
           item: w.item.replace('{pax}', String(pax)).replace('{qty}', String(qty)).replace('{days}', dayLabel),
           unit: w.unit || (w.useMealQty ? 'meal packs' : 'units'),
@@ -281,8 +319,8 @@ class BudgetAgent {
           quantity: qty,
           amount: unitCost * qty,
           explanation: `${qty} ${w.unit || 'units'} × ${unitCost} = ${unitCost * qty} (preliminary estimate)`,
-        };
-      });
+        });
+      }
       const fixedRows = fixedEntries.map((f) => {
         const amt = Math.round(budget * f.share);
         return { category: f.category, item: f.item, unitCost: amt, quantity: 1, amount: amt };
@@ -307,7 +345,7 @@ class BudgetAgent {
       return buildAllocatedRows(
         [
           { share: 0.36, useMealQty: true, unit: 'meal packs', category: 'Refreshments & Working Meals (Estimate)', item: 'Working lunch & tea/coffee ({qty} meal packs across {days} for {pax} attendees)' },
-          { share: 0.16, unit: 'kits', category: 'Materials, Handouts & Certificates (Estimate)', item: 'Printed workbooks, participant folders, name badges & certificates ({pax} pax)' },
+          { share: 0.16, useBadgeQty: true, unit: 'kits', category: 'Materials, Handouts & Certificates (Estimate)', item: 'Printed workbooks, participant folders, name badges & certificates ({qty} units)' },
         ],
         [
           { share: 0.22, category: 'Speaker Honorarium & Mementos (Estimate)', item: 'Resource person / instructor honorarium & travel allowance' },
@@ -324,7 +362,7 @@ class BudgetAgent {
       return buildAllocatedRows(
         [
           { share: 0.34, useMealQty: true, unit: 'meal packs', category: 'Catering & Networking Refreshments (Estimate)', item: 'Networking lunch & tea/water ({qty} meal packs across {days} for {pax} delegates)' },
-          { share: 0.12, unit: 'kits', category: 'Delegate Kits & Badges (Estimate)', item: 'Conference lanyards, printed schedule cards & delegate passes' },
+          { share: 0.12, useBadgeQty: true, unit: 'kits', category: 'Delegate Kits & Badges (Estimate)', item: 'Conference lanyards, printed schedule cards & delegate passes ({qty} units)' },
         ],
         [
           { share: 0.24, category: 'Keynote & Panel Logistics (Estimate)', item: 'Speaker hospitality, mementos, travel reimbursement & awards' },
@@ -341,7 +379,7 @@ class BudgetAgent {
       return buildAllocatedRows(
         [
           { share: 0.32, useMealQty: true, unit: 'meal packs', category: 'Refreshments & Guest Hospitality (Estimate)', item: 'Event refreshments & hospitality ({qty} meal packs across {days} for {pax} attendees)' },
-          { share: 0.10, unit: 'passes', category: 'Badges, Passes & Signage (Estimate)', item: 'Event passes, directional banners & completion certificates' },
+          { share: 0.10, useBadgeQty: true, unit: 'passes', category: 'Badges, Passes & Signage (Estimate)', item: 'Event passes, directional banners & completion certificates ({qty} units)' },
         ],
         [
           { share: 0.30, category: 'Stage Production, Sound & Lighting (Estimate)', item: 'Main stage audio rig, lighting, power backup & AV operators' },
@@ -357,7 +395,7 @@ class BudgetAgent {
     return buildAllocatedRows(
       [
         { share: 0.44, useMealQty: true, unit: 'meal packs', category: 'Food & Refreshments (Estimate)', item: 'Meal packs ({qty} packs across {days} for {pax} participants; campus dining assumption)' },
-        { share: 0.09, unit: 'badges', category: 'Badges, Kits & Printing (Estimate)', item: 'Printed ID badges, lanyards, certificates & banners ({pax} pax)' },
+        { share: 0.09, useBadgeQty: true, unit: 'badges', category: 'Badges, Kits & Printing (Estimate)', item: 'Printed ID badges, lanyards & check-in collateral ({qty} badges incl. staff & buffer)' },
       ],
       [
         { share: 0.34, category: 'Prizes & Awards (Estimate)', item: 'Winner & runner-up cash pool + trophies/medals' },
