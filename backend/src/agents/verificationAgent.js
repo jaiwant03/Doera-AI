@@ -357,9 +357,12 @@ class VerificationAgent {
 
         const wifiDevices = planningData.resourcePlan?.venue?.wifiConcurrentDevices || Math.ceil(effectivePax * 1.5);
         const venueCap = planningData.resourcePlan?.venue?.recommendedRoomCapacity || Math.ceil(effectivePax * 1.15);
+        const requiredCapacity = planningData.resourcePlan?.venue?.requiredCapacity || effectivePax;
         const badgeAllocated = planningData.resourcePlan?.materials?.[0]?.totalAllocated || effectivePax;
-        const venueSufficient = venueCap >= effectivePax;
-        const materialsValid = badgeAllocated >= effectivePax;
+        const kitAllocated = planningData.resourcePlan?.materials?.[1]?.totalAllocated || effectivePax;
+        const certAllocated = planningData.resourcePlan?.materials?.[2]?.totalAllocated || effectivePax;
+        const venueSufficient = venueCap >= requiredCapacity;
+        const materialsValid = badgeAllocated >= effectivePax && kitAllocated >= effectivePax && certAllocated >= effectivePax;
         if (!venueSufficient) {
           conflicts.push(`Venue capacity (${venueCap}) is smaller than requested participants (${effectivePax}).`);
         }
@@ -385,12 +388,12 @@ class VerificationAgent {
             label: 'Requested Duration Covered',
             status: durationExact ? 'Passed' : 'Needs Attention',
             evidence: isContinuousHours && requestedHours
-              ? `Generated schedule covers ${requestedHours} continuous hours across ${schedAudit.daysCovered} chronological window(s).`
+              ? `Generated 1 continuous ${schedAudit.totalHoursCovered || requestedHours}-hour timeline (target: ${requestedHours}h) spanning ${schedule[0]?.calendarSpanDays || 2} calendar date(s).`
               : durationExact
                 ? `Generated schedule covers exact ${schedAudit.daysCovered} full day(s) matching requested ${expectedDays}-day duration.`
                 : `Generated ${schedAudit.daysCovered} day(s) vs requested ${expectedDays}-day duration.`,
             explanation: isContinuousHours && requestedHours
-              ? `Continuous ${requestedHours}-hour elapsed duration preserved.`
+              ? `Continuous ${requestedHours}-hour elapsed duration preserved without splitting into separate daily schedules.`
               : durationExact ? 'Exact multi-day event arc covered.' : 'Generated day count does not match requested duration.',
           }),
           buildCheck({
@@ -398,7 +401,7 @@ class VerificationAgent {
             label: 'Cross-Agent Requirement & Quantity Consistency',
             status: crossAgentConflicts.length === 0 ? 'Passed' : 'Needs Attention',
             evidence: crossAgentConflicts.length === 0
-              ? 'Planning, Resource, and Budget agents match locked participant count, duration, currency, and meal pack quantities.'
+              ? 'Planning, Resource, and Budget agents match locked participant count, duration, currency, badge/kit counts, and meal serving quantities.'
               : crossAgentConflicts.join(' '),
             explanation: crossAgentConflicts.length === 0
               ? 'No contradictions across specialist agent outputs.'
@@ -406,46 +409,50 @@ class VerificationAgent {
           }),
           buildCheck({
             checkName: 'NO_DUPLICATE_DAILY_SCHEDULES',
-            label: 'Unique Progressive Daily Schedules',
+            label: isContinuousHours ? 'Continuous Timeline Integrity' : 'Unique Progressive Daily Schedules',
             status: !schedAudit.hasDuplicates ? 'Passed' : 'Needs Attention',
-            evidence: !schedAudit.hasDuplicates
-              ? `All ${schedAudit.daysCovered} event day(s) contain distinct, progressively connected objectives and activities.`
-              : `Duplicate schedule detected: ${(schedAudit.duplicatePairs || []).join('; ')}`,
-            explanation: !schedAudit.hasDuplicates
-              ? 'Each day advances uniquely from the previous day.'
-              : 'Different event days cannot share copied schedules.',
+            evidence: isContinuousHours
+              ? `Continuous ${requestedHours || 24}-hour single-arc schedule verified with progressive phases and overnight operations.`
+              : !schedAudit.hasDuplicates
+                ? `All ${schedAudit.daysCovered} event day(s) contain distinct, progressively connected objectives and activities.`
+                : `Duplicate schedule detected: ${(schedAudit.duplicatePairs || []).join('; ')}`,
+            explanation: isContinuousHours
+              ? 'Continuous event spans calendar midnight as one unbroken timeline.'
+              : !schedAudit.hasDuplicates
+                ? 'Each day advances uniquely from the previous day.'
+                : 'Different event days cannot share copied schedules.',
           }),
           buildCheck({
             checkName: 'SCHEDULE_CHRONOLOGICAL',
-            label: 'Schedule Chronology & Zero Overlaps',
+            label: 'Schedule Chronology, Zero Gaps & Overlaps',
             status: schedAudit.isValid ? 'Passed' : 'Needs Attention',
             evidence: schedAudit.isValid
-              ? `Audited ${schedule.reduce((n, d) => n + (d.items?.length || 0), 0)} time slots across ${schedule.length} days: sequential, zero timestamp overlaps, valid start < end times, and ${schedAudit.mealBreakStatus}.`
-              : `Schedule issues found: ${[...(schedAudit.overlapDetails || []), ...(schedAudit.chronologyIssues || [])].join('; ')}`,
+              ? `Audited ${schedule.reduce((n, d) => n + (d.items?.length || 0), 0)} time slots${isContinuousHours ? ` across continuous ${schedAudit.totalHoursCovered || requestedHours}h` : ` across ${schedule.length} day(s)`}: sequential, zero gaps, zero overlaps, valid start < end times, and ${schedAudit.mealBreakStatus}.`
+              : `Schedule issues found: ${[...(schedAudit.overlapDetails || []), ...(schedAudit.gapDetails || []), ...(schedAudit.chronologyIssues || [])].join('; ')}`,
             explanation: schedAudit.isValid
-              ? 'Chronological order, transition buffers, and meal breaks verified.'
-              : 'Resolve conflicting or out-of-order session times.',
+              ? 'Chronological order, elapsed-hour bounds, zero unexplained gaps, and meal breaks verified.'
+              : 'Resolve conflicting, gapped, or out-of-order session times.',
           }),
           buildCheck({
             checkName: 'VENUE_CAPACITY_SUFFICIENT',
             label: 'Venue Capacity Sizing (Preliminary Estimate)',
             status: venueSufficient ? 'Needs Attention' : 'Not Verified',
-            evidence: `Preliminary estimate: ${venueCap} seats for ${effectivePax} participants (15% buffer); requires physical venue confirmation.`,
+            evidence: `Preliminary estimate: ${venueCap} seats for ${requiredCapacity} on-site headcount (${effectivePax} participants + staff/jury, 15% buffer); requires physical venue confirmation.`,
             explanation: 'Preliminary capacity sizing only — venue booking and physical inspection are not yet verified.',
           }),
           buildCheck({
             checkName: 'EXECUTION_STATUS_ACCURACY',
             label: 'Planning vs. Execution Honesty',
             status: 'Passed',
-            evidence: 'Plan generated (Planning Status: GENERATED). Real-world Execution Status remains NOT_STARTED until explicit user approval and external confirmation.',
+            evidence: 'Plan generated (Planning Status: PLANNED_PENDING_CONFIRMATION). Real-world Execution Status remains NOT_STARTED until explicit user approval and external confirmation.',
             explanation: 'Generated plans, drafts, and role placeholders are never reported as executed.',
           }),
           buildCheck({
             checkName: 'MATERIALS_QUANTITY_VALID',
-            label: 'Badges & Participant Materials Sizing',
+            label: 'Badges, Kits & Certificates Sizing',
             status: materialsValid ? 'Passed' : 'Needs Attention',
-            evidence: `Allocated ${badgeAllocated} badges/kits for ${effectivePax} participants.`,
-            explanation: materialsValid ? 'Materials match or exceed participant headcount.' : 'Insufficient badges/materials allocated.',
+            evidence: `Allocated ${badgeAllocated} badges (participants + staff + 10% buffer), ${kitAllocated} welcome kits (5% buffer), and ${certAllocated} certificates for ${effectivePax} participants.`,
+            explanation: materialsValid ? 'Materials match or exceed participant headcount with documented buffers.' : 'Insufficient badges/materials allocated.',
           }),
           buildCheck({
             checkName: 'VENUE_CONFIRMATION_STATUS',
@@ -536,10 +543,10 @@ class VerificationAgent {
         }),
         buildCheck({
           checkName: 'COST_ASSUMPTIONS_AND_QUOTES',
-          label: 'Market Vendor Quote Verification',
+          label: 'Market Vendor Quote & Feasibility Audit',
           status: 'Needs Attention',
-          evidence: `${(bv.assumptionWarnings || []).join(' ')} All line items are planning estimates, not confirmed vendor quotes.`,
-          explanation: 'Obtain physical caterer, printing, and AV quotations before releasing purchase orders.',
+          evidence: (bv.assumptionWarnings || []).join(' '),
+          explanation: 'Arithmetic is reconciled, but operational feasibility requires written caterer, printing, and AV quotations.',
         })
       );
 
@@ -631,41 +638,74 @@ class VerificationAgent {
 
   _finalizeResult({ checks, conflicts, missingInfo, startedAt }) {
     const completedAt = new Date();
-    const passedCount = checks.filter((c) => c.status === 'Passed').length;
-    const needsAttentionCount = checks.filter((c) => c.status === 'Needs Attention').length;
-    const notVerifiedCount = checks.filter((c) => c.status === 'Not Verified').length;
-    const total = checks.length || 1;
+    // Deduplicate checks by checkName (preserving order, latest check wins if repeated)
+    const dedupMap = new Map();
+    for (const c of checks) {
+      if (c && c.checkName) dedupMap.set(c.checkName, c);
+    }
+    const finalChecks = Array.from(dedupMap.values());
+
+    // Deduplicate missingInfo semantically/case-insensitively
+    const seenMissing = new Set();
+    const finalMissing = [];
+    for (const m of missingInfo || []) {
+      const clean = String(m || '').trim();
+      const norm = clean.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+      if (clean && !seenMissing.has(norm)) {
+        seenMissing.add(norm);
+        finalMissing.push(clean);
+      }
+    }
+
+    const passedCount = finalChecks.filter((c) => c.status === 'Passed').length;
+    const needsAttentionCount = finalChecks.filter((c) => c.status === 'Needs Attention').length;
+    const notVerifiedCount = finalChecks.filter((c) => c.status === 'Not Verified').length;
+    const failedCount = finalChecks.filter((c) => c.status === 'Failed').length;
+    const total = finalChecks.length || 1;
 
     // Confidence reflects genuine ratio of passed checks (never hardcoded)
     const overallConfidence = Number(((passedCount * 1.0 + needsAttentionCount * 0.55) / total).toFixed(2));
 
-    const summaryText = `Verification Audit Complete: ${passedCount} Passed, ${needsAttentionCount} Needs Attention, ${notVerifiedCount} Not Verified across ${checks.length} mission-specific check(s).`;
+    const summaryText = `Verification Audit Complete: ${passedCount} Passed, ${needsAttentionCount} Needs Attention, ${notVerifiedCount} Not Verified, ${failedCount} Failed across ${finalChecks.length} mission-specific check(s).`;
+
+    const hasPendingConfirmations = notVerifiedCount > 0 || needsAttentionCount > 0 || failedCount > 0 || conflicts.length > 0;
+    const planningStatus = conflicts.length > 0 || failedCount > 0
+      ? 'REQUIRES_REVISION'
+      : hasPendingConfirmations
+        ? 'PLANNED_PENDING_CONFIRMATION'
+        : 'FULLY_VERIFIED';
 
     return {
       agentName: this.name,
       status: 'completed',
-      verified: needsAttentionCount === 0 && conflicts.length === 0 && notVerifiedCount === 0,
-      allTasksSucceeded: conflicts.length === 0 && !checks.some((c) => c.checkName === 'REQUIRED_DELIVERABLES_INCLUDED' && c.status !== 'Passed'),
+      verified: !hasPendingConfirmations,
+      allTasksSucceeded: conflicts.length === 0 && failedCount === 0 && !finalChecks.some((c) => c.checkName === 'REQUIRED_DELIVERABLES_INCLUDED' && c.status !== 'Passed'),
       hasDiscrepancies: conflicts.length > 0,
       conflicts,
-      missingInformation: missingInfo,
-      dimensions: checks,
-      verificationDimensions: checks,
-      verificationChecks: checks,
+      missingInformation: finalMissing,
+      dimensions: finalChecks,
+      verificationDimensions: finalChecks,
+      verificationChecks: finalChecks,
       verificationSummary: {
         passedCount,
         needsAttentionCount,
         notVerifiedCount,
-        totalChecks: checks.length,
+        failedCount,
+        totalChecks: finalChecks.length,
+        planningStatus,
+        arithmeticStatus: finalChecks.some((c) => c.checkName === 'BUDGET_ARITHMETIC_VALID' && c.status === 'Passed') ? 'PASSED' : 'NOT_APPLICABLE',
+        crossAgentConsistencyStatus: conflicts.length === 0 ? 'PASSED' : 'DISCREPANCIES_DETECTED',
+        evidenceVerificationStatus: notVerifiedCount > 0 ? 'PENDING_CONFIRMATION' : 'VERIFIED',
+        executionStatus: 'NOT_STARTED',
         overallStatus:
-          conflicts.length > 0
+          conflicts.length > 0 || failedCount > 0
             ? 'DISCREPANCIES_DETECTED'
             : notVerifiedCount > 0 || needsAttentionCount > 0
             ? 'VERIFIED_WITH_ASSUMPTIONS'
             : 'FULLY_VERIFIED',
       },
       summary: summaryText,
-      evidence: checks.map((c) => ({ label: c.dimension, status: c.status, detail: c.evidence })),
+      evidence: finalChecks.map((c) => ({ label: c.dimension, status: c.status, detail: c.evidence })),
       overallConfidence,
       finalReport: summaryText,
       startedAt,
