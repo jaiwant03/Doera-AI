@@ -11,6 +11,7 @@ import {
 import { missionQualityControl } from '../src/services/missionQualityControl.js';
 import { buildUniversalResponse } from '../src/services/universalResponseBuilder.js';
 import { universalIntentService } from '../src/services/universalIntentService.js';
+import agentGraph from '../src/workflows/agentGraph.js';
 
 async function executePlanningPipeline(userRequest, overrides = {}) {
   const constraints = extractMissionConstraints(userRequest);
@@ -392,5 +393,40 @@ describe('Universal Multi-Agent Planning & Adaptive NLU (50+ Scenarios)', () => 
     expect(jaccard(fund, biz)).toBeLessThan(0.35);
     expect(jaccard(fund, mkt)).toBeLessThan(0.35);
     expect(jaccard(mkt, biz)).toBeLessThan(0.35);
+  });
+
+  test('Phase 12: Live agentGraph.invoke succeeds on 24h hackathon & buildUniversalResponse guards null planningData', async () => {
+    const prompt = 'I want to organize a 24 hours international level college hackathon for 400 participants with a budget of ₹1,00,000. Prepare a complete execution plan.';
+    const intent = await universalIntentService.understandRequest(prompt);
+    const rs = await agentGraph.invoke({
+      taskId: `MSN-GRAPH-${Date.now()}`,
+      userId: 'user-graph-1',
+      userRequest: prompt,
+      category: intent.primaryCategory,
+      requiredAgents: intent.requiredAgents,
+      intentAnalysis: intent,
+      status: 'EXECUTING',
+      steps: [],
+      externalContacts: [],
+      attachments: [],
+      isApproved: false,
+    });
+
+    expect(rs.planningData).toBeTruthy();
+    expect(rs.budgetData).toBeTruthy();
+    expect(rs.pendingApproval).toBeFalsy();
+
+    const fullMd = buildUniversalResponse({ ...rs, category: intent.primaryCategory, userRequest: prompt });
+    expect(fullMd).toContain('24-Hour');
+    expect(fullMd).toContain('1,00,000');
+    expect(fullMd).not.toContain('Authorize & Execute');
+
+    const nullPlanMd = buildUniversalResponse({
+      category: 'MISSION_PLANNING',
+      userRequest: prompt,
+      planningData: null,
+      budgetData: rs.budgetData,
+    });
+    expect(nullPlanMd).toContain('1,00,000');
   });
 });
