@@ -1067,20 +1067,20 @@ Output JSON ONLY:
         {
           phase: 'Pre-Event Preparation (2–4 Weeks Before)',
           milestones: [
-            `Secure stakeholder clearance and venue capacity confirmation for ${pax} attendees (recommended hall >= ${resourcePlan.venue.recommendedRoomCapacity} capacity, unconfirmed)`,
-            `Publish ${days}-day ${domain} schedule, registration intake form, and attendee guidelines`,
+            `Secure stakeholder clearance and venue capacity confirmation for ${resourcePlan.headcount.totalOnSiteHeadcount} total on-site headcount (${pax} participants + ${resourcePlan.headcount.staffAndJuryTotal} organizers/staff/mentors/judges; recommended hall >= ${resourcePlan.venue.recommendedRoomCapacity} seats, unconfirmed)`,
+            `Publish ${durationText.toLowerCase()} ${domain} schedule, registration intake form, and attendee guidelines`,
             'Lock written vendor quotes for catering, A/V hardware, and contingency reserve',
           ],
         },
         {
-          phase: `Live ${domain.charAt(0).toUpperCase() + domain.slice(1)} Execution (${days} ${days === 1 ? 'Day' : 'Days'})`,
+          phase: `Live ${domain.charAt(0).toUpperCase() + domain.slice(1)} Execution (${durationText})`,
           milestones: schedule.map((d) => `${d.day}: ${d.theme}`),
         },
         {
           phase: 'Post-Event Wind-Down & Reconciliation',
           milestones: [
             'Reconcile actual vendor receipts against planned budget estimates',
-            `Dispatch digital attendance certificates for ${pax} participants and summarize feedback`,
+            `Dispatch digital attendance certificates for ${resourcePlan.materials[2].totalAllocated} participants and summarize feedback`,
           ],
         },
       ],
@@ -1089,15 +1089,17 @@ Output JSON ONLY:
       resourcePlan,
       riskAssessment,
       resources: [
-        { category: 'Venue & Seating (Proposed)', details: `${resourcePlan.venue.roomType} sized for ${resourcePlan.venue.recommendedRoomCapacity} seats (supports ${pax} participants; booking not yet confirmed).` },
-        { category: 'A/V & Infrastructure', details: `${resourcePlan.venue.wifiBandwidthMbps} Mbps Wi-Fi (${resourcePlan.venue.wifiConcurrentDevices} concurrent devices), ${resourcePlan.venue.powerOutlets} power outlets, ${resourcePlan.venue.audioVisual.join(', ')}.` },
-        { category: 'Materials & Check-In Collateral', details: `${resourcePlan.materials[0].totalAllocated} badges (${pax} + ${resourcePlan.materials[0].bufferQuantity} buffer), ${resourcePlan.materials[1].totalAllocated} welcome kits, ${pax} certificates.` },
+        { category: 'Venue & Seating (Proposed — Unconfirmed)', details: `${resourcePlan.venue.roomType} sized for ${resourcePlan.venue.recommendedRoomCapacity} seats (${resourcePlan.venue.bufferRationale}; booking not yet confirmed).` },
+        { category: 'A/V & Infrastructure (Planning Assumption)', details: `${resourcePlan.venue.wifiBandwidthMbps} Mbps Wi-Fi (${resourcePlan.venue.wifiConcurrentDevices} concurrent devices), ${resourcePlan.venue.powerOutlets} participant power outlets, ${resourcePlan.venue.audioVisual.join(', ')} (requires venue technical check).` },
+        { category: 'Materials & Check-In Collateral', details: `${resourcePlan.materials[0].totalAllocated} badges (${pax} participants + ${resourcePlan.headcount.staffAndJuryTotal} organizers/volunteers/mentors/judges + ${resourcePlan.materials[0].bufferQuantity} buffer), ${resourcePlan.materials[1].totalAllocated} welcome kits (${pax} + ${resourcePlan.materials[1].bufferQuantity} buffer), ${resourcePlan.materials[2].totalAllocated} certificates.` },
       ],
       volunteers: [
-        { team: 'Registration & Check-In Desk', headcount: resourcePlan.staffing.registrationDeskStaff, responsibilities: `Check-in, ID verification, ${pax} badge handovers (lead TBD)` },
-        { team: 'Technical & A/V Support', headcount: resourcePlan.staffing.avAndItSupport, responsibilities: `Mics, slides, ${resourcePlan.venue.wifiConcurrentDevices}-device Wi-Fi check, room setup (lead TBD)` },
-        { team: 'Hospitality & Meals Team', headcount: resourcePlan.staffing.volunteers, responsibilities: `Catering coordination (${resourcePlan.catering.totalMealPacks} total meal packs across ${days} ${days === 1 ? 'day' : 'days'}), ${resourcePlan.catering.hydrationStations} hydration stations (lead TBD)` },
-        { team: `${roleVerb} Operations`, headcount: resourcePlan.staffing.mentorsOrSpeakers, responsibilities: 'Timekeeping, guest escorting & session transitions (lead TBD)' },
+        { team: 'Core Organizing Committee (Organizers)', headcount: resourcePlan.headcount.organizers, responsibilities: 'Overall governance, institutional approvals, vendor coordination & schedule control (lead TBD)' },
+        { team: 'Registration & Check-In Desk (Volunteers)', headcount: resourcePlan.staffing.registrationDeskStaff, responsibilities: `Check-in, ID verification, ${resourcePlan.materials[0].totalAllocated} badge handovers (lead TBD)` },
+        { team: 'Technical, Overnight Security & A/V Support', headcount: resourcePlan.staffing.avAndItSupport, responsibilities: `Mics, slides, ${resourcePlan.venue.wifiConcurrentDevices}-device Wi-Fi check, overnight power/welfare & repo lock (lead TBD)` },
+        { team: 'Hospitality & Meals Team (Volunteers)', headcount: resourcePlan.staffing.volunteers, responsibilities: `Catering coordination (${resourcePlan.catering.totalMealPacks} total servings across ${durationText}), ${resourcePlan.catering.hydrationStations} hydration stations (lead TBD)` },
+        { team: `${roleVerb} & Mentors`, headcount: resourcePlan.headcount.mentors, responsibilities: 'Technical mentoring, participant guidance & rubric support (assignees TBD)' },
+        ...(resourcePlan.headcount.judges > 0 ? [{ team: 'Judging Panel (Judges)', headcount: resourcePlan.headcount.judges, responsibilities: 'Project evaluation, finalist demo scoring & winner selection (assignees TBD)' }] : []),
       ],
       risks: riskAssessment.risks.map((r) => ({
         risk: r.title,
