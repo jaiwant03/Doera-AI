@@ -95,7 +95,7 @@ export function extractMissionConstraints(text = '') {
   // Participant / audience size extraction (supports synonyms, hyphenated forms, and follow-up updates)
   const paxRolePattern = '(?:participants?|students?|hackers?|attendees?|delegates?|members?|people|learners?|users?|guests?|developers?|scholars?|freshmen|coders?|persons?|hires?)';
   const paxMatch =
-    raw.match(new RegExp(`\\b([\\d,]+)[\\s-]+${paxRolePattern}\\b`, 'i')) ||
+    raw.match(new RegExp(`\\b([\\d,]+)[\\s-]+(?:(?:new|first-year|final-year|college|school|undergraduate|graduate|international|local)\\s+){0,2}${paxRolePattern}\\b`, 'i')) ||
     raw.match(/\b(?:change|update|set|make|increase|reduce)?\s*(?:the\s+)?(?:participants?|participant\s+count|attendees?|headcount)\s*(?:count\s*)?(?:to|at|=)\s*([\d,]+)\b/i);
   const participantCount = paxMatch ? parseInt(paxMatch[1].replace(/,/g, ''), 10) : null;
 

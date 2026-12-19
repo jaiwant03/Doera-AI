@@ -69,37 +69,46 @@ class UniversalIntentService {
     }
 
     if (nlu.isCrossFeature) {
-      const featureToAgent = {
-        DOCUMENT_ANALYSIS: 'Document',
-        DATA_ANALYSIS: 'DataAnalysis',
-        IMAGE_ANALYSIS: 'Vision',
-        LOCATION_DISCOVERY: 'LocalService',
-        MISSION_PLANNING: 'Planning',
-        COMMUNICATION: 'Communication',
-      };
-      const agents = new Set();
-      for (const feat of nlu.detectedFeatures) {
-        if (featureToAgent[feat]) agents.add(featureToAgent[feat]);
+      let filteredFeatures = [...nlu.detectedFeatures];
+      const hasExplicitLocalSearch =
+        /\b(?:near\s+me|nearby|closest|nearest)\b/i.test(lower) ||
+        (Boolean(extractLocalCategory(text)) && /\b(?:find|show|search|locate|where|best|top)\b/i.test(lower));
+      if (filteredFeatures.includes('MISSION_PLANNING') && filteredFeatures.includes('LOCATION_DISCOVERY') && !hasExplicitLocalSearch) {
+        filteredFeatures = filteredFeatures.filter((f) => f !== 'LOCATION_DISCOVERY');
       }
-      agents.add('Verification');
-      return {
-        primaryObjective: text,
-        categories: [...nlu.detectedFeatures],
-        primaryCategory: nlu.detectedFeatures[0],
-        missionType: nlu.detectedFeatures.includes('MISSION_PLANNING') ? MISSION_TYPES.PROJECT_ROADMAP : null,
-        isActionTask: true,
-        isCrossFeature: true,
-        location: nlu.entities.location || this.extractLocation(text),
-        constraints: nlu.entities.constraints || [],
-        parsedConstraints: nlu.entities,
-        requestedComparisons: [],
-        requestedExternalActions: [],
-        requiresHumanApproval: false,
-        expectedOutput: nlu.entities.expectedOutput || 'STRUCTURED_RESPONSE',
-        missingInformation: [],
-        clarificationNeeded: null,
-        requiredAgents: Array.from(agents),
-      };
+      if (filteredFeatures.length > 1) {
+        const featureToAgent = {
+          DOCUMENT_ANALYSIS: 'Document',
+          DATA_ANALYSIS: 'DataAnalysis',
+          IMAGE_ANALYSIS: 'Vision',
+          LOCATION_DISCOVERY: 'LocalService',
+          MISSION_PLANNING: 'Planning',
+          COMMUNICATION: 'Communication',
+        };
+        const agents = new Set();
+        for (const feat of filteredFeatures) {
+          if (featureToAgent[feat]) agents.add(featureToAgent[feat]);
+        }
+        agents.add('Verification');
+        return {
+          primaryObjective: text,
+          categories: filteredFeatures,
+          primaryCategory: filteredFeatures[0],
+          missionType: filteredFeatures.includes('MISSION_PLANNING') ? MISSION_TYPES.PROJECT_ROADMAP : null,
+          isActionTask: true,
+          isCrossFeature: true,
+          location: nlu.entities.location || this.extractLocation(text),
+          constraints: nlu.entities.constraints || [],
+          parsedConstraints: nlu.entities,
+          requestedComparisons: [],
+          requestedExternalActions: [],
+          requiresHumanApproval: false,
+          expectedOutput: nlu.entities.expectedOutput || 'STRUCTURED_RESPONSE',
+          missingInformation: [],
+          clarificationNeeded: null,
+          requiredAgents: Array.from(agents),
+        };
+      }
     }
 
     // 1. Rule-based heuristic signal detection
@@ -127,11 +136,17 @@ class UniversalIntentService {
       /\b(?:review|analyze|inspect|explain|describe)\s+(?:this|the|my)?\s*(?:ui\s+design\s+)?(?:screenshot|image|photo|picture|diagram|interface)\b/i.test(lower) ||
       /\b(?:what\s+is\s+(?:this|the)\s+(?:image|screenshot)\s+about|extract\s+text\s+from\s+(?:this\s+)?image)\b/i.test(lower);
 
+    const isEventOrBudgetPlanContext =
+      !hasSpreadsheetAttachment &&
+      /\b(hackathon|symposium|conference|summit|seminar|workshop|fest|meetup|delegates|attendees|participants|students|budget|cost\s+breakdown|expense\s+plan)\b/i.test(lower) &&
+      !/\b(dataset|dataframe|csv|excel|spreadsheet|variance|standard\s*deviation|std\s*dev|stdev|regression|correlation|skewness|kurtosis|quartiles?|iqr)\b/i.test(lower);
+
     const isDataAnalysis = hasSpreadsheetAttachment ||
-      (!isDocAnalysis && !hasImageAttachment && !isImageTextRequest && (isStatisticalCalculation || nlu.detectedFeatures.includes('DATA_ANALYSIS'))) || (
+      (!isDocAnalysis && !hasImageAttachment && !isImageTextRequest && !isEventOrBudgetPlanContext && (isStatisticalCalculation || nlu.detectedFeatures.includes('DATA_ANALYSIS'))) || (
       !isDocAnalysis &&
       !hasImageAttachment &&
       !isImageTextRequest &&
+      !isEventOrBudgetPlanContext &&
       /(analyze|analysis|trend|distribution|correlation|dataset|csv|excel|spreadsheet|sheet|metrics|statistics|table|data|chart|expenses?|spending|sales|revenue|profit|cost|price|transactions?|columns?|rows?|top\s*\d+|lowest|highest|average|mean|median|mode|variance|variation|standard\s*deviation|std\s*dev|stdev|coefficient\s*of\s*variation|\bcv\b|skewness|kurtosis|quartiles?|iqr|interquartile|covariance|range|sum|total|rank|growth|outliers?|anomalies|spread|middle\s*value|most\s*frequent|how\s*much\s*variation|filter\s+(?:only|by|where))/i.test(lower) &&
       (hasSpreadsheetAttachment || /(dataset|dataframe|spreadsheet|numbers|rows|columns|expenses?|sales|table|chart|amount|day|year|month|values|records)/i.test(lower) || Boolean(historyContext))
     );
@@ -168,8 +183,9 @@ class UniversalIntentService {
       !hasAttachments &&
       (
         nlu.detectedFeatures.includes('MISSION_PLANNING') ||
-        /(organize|plan|host|conduct|manage|run|coordinate|execute|arrange|set\s+up|create|design|launch|outline|execution\s*plan|complete\s*plan|feasible\s+plan)\s+(?:a|an|the|my|our|something)?\s*(?:[\w-]+\s+){0,5}(?:hackathon|coding\s+marathon|event|symposium|conference|workshop|fest|festival|competition|championship|bootcamp|seminar|meetup|colloquium|summit|conclave|sports\s+day|orientation|placement\s+drive|onboarding|campaign|fundraising|wedding|ceremony)/i.test(lower) ||
-        /\b(?:break\s+down|decompose|split)\b.*\b(?:tasks?|workstreams?|steps?|objective)\b/i.test(lower) ||
+        /(organize|plan|host|conduct|manage|run|coordinate|execute|arrange|set\s+up|create|design|launch|outline|execution\s*plan|complete\s*plan|feasible\s+plan)\s+(?:a|an|the|my|our|something)?\s*(?:[\w-]+\s+){0,8}(?:hackathon|coding\s+marathon|event|symposium|conference|workshop|fest|festival|competition|championship|bootcamp|seminar|meetup|colloquium|summit|conclave|sports\s+day|orientation|placement\s+drive|onboarding|campaign|fundraising|wedding|ceremony)/i.test(lower) ||
+        /\b(?:break\s+(?:down|up)?|decompose|split)\b.*\b(?:tasks?|workstreams?|steps?|phases?|objective)\b/i.test(lower) ||
+        /\b(?:create|build|prepare|design)\s+(?:an?\s+)?(?:[a-z-]+\s+){0,4}(?:checklist|workflow|execution\s+plan)\b/i.test(lower) ||
         /\b(?:analyze|assess|evaluate|identify|mitigate|manage)\b.*\b(?:risks?|mitigations?)\b/i.test(lower) ||
         /\b(?:allocate|plan)\b.*\b(?:venue|wi-fi|wifi|seating|volunteers|resources|workflow|checklist)\b/i.test(lower) ||
         /\b(?:help\s+me\s+plan|create\s+(?:a|an|the|my)?\s*(?:detailed\s+)?(?:schedule|execution\s+plan|checklist|workflow|plan)\s+for)\b/i.test(lower) ||
@@ -212,7 +228,7 @@ class UniversalIntentService {
     const isFollowUp = /(second|first|third|previous|that|those|the other|again|same|furthermore|elaborate|details on|tell me more about (it|them))/i.test(lower);
 
     // Fast-path: Immediate deterministic bypass for unambiguous requests with strong keyword signatures
-    const isDataAnalysisResolved = hasSpreadsheetAttachment || isStatisticalCalculation || nlu.detectedFeatures.includes('DATA_ANALYSIS');
+    const isDataAnalysisResolved = hasSpreadsheetAttachment || (!isEventOrBudgetPlanContext && (isStatisticalCalculation || nlu.detectedFeatures.includes('DATA_ANALYSIS')));
     if (
       hasSpreadsheetAttachment ||
       (isStatisticalCalculation && !isOutreach && !isBooking) ||
