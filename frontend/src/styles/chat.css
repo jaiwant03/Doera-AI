@@ -647,6 +647,12 @@ ol.doera-prose-list {
   vertical-align: top;
 }
 
+.doera-prose-table th[align="right"],
+.doera-prose-table td[align="right"] {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
 .doera-prose-table th:last-child,
 .doera-prose-table td:last-child {
   border-right: none;

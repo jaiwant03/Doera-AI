@@ -135,7 +135,9 @@ export const buildUniversalResponse = (taskOrPayload) => {
     isEmailDraftOnly,
     requiredAgents: task.assignedAgents,
   });
-  md += `${summaryPrefix}\n\n`;
+  if (summaryPrefix) {
+    md += `${summaryPrefix}\n\n`;
+  }
 
   // ==========================================
   // SECTION B: RESULTS / DISCOVERED INFORMATION
@@ -310,10 +312,8 @@ function getCategorySummary(category, userRequest, isConfirmed, status, opts = {
     case 'LOCAL_SERVICE_RESEARCH':
       return `I have completed verified research on local service providers matching your criteria for: **"${userRequest}"**.`;
     case 'MISSION_PLANNING':
-    case 'PLANNING': {
-      const agentList = Array.isArray(requiredAgents) && requiredAgents.length > 0 ? requiredAgents.join(', ') : 'Research, Planning, Budget, Communication, Verification';
-      return `I have coordinated our scoped mission agents (${agentList}) to formulate an evidence-verified execution plan for: **"${userRequest}"**.`;
-    }
+    case 'PLANNING':
+      return '';
     default:
       return `I have analyzed your objective and synthesized verified results for: **"${userRequest}"**.`;
   }
@@ -2975,6 +2975,13 @@ function buildStandaloneEmailDraftSection(commWrapper, userRequest, opts = {}) {
   return md;
 }
 
+function formatMoney(amount, currencyCode = 'INR') {
+  const num = Number(amount || 0);
+  const sym = currencyCode === 'USD' ? '$' : currencyCode === 'EUR' ? '€' : currencyCode === 'GBP' ? '£' : '₹';
+  const locale = currencyCode === 'INR' ? 'en-IN' : 'en-US';
+  return `${sym}${num.toLocaleString(locale)}`;
+}
+
 /**
  * Section B Helper: Adapted Mission Planning, Budget-Only, & Roadmap Rendering
  */
@@ -2984,36 +2991,27 @@ function buildMissionPlanningSection(planningWrapper, budgetWrapper, commWrapper
   const comm = Array.isArray(commWrapper) ? { drafts: commWrapper } : (commWrapper?.drafts ? commWrapper : (commWrapper?.output || commWrapper || {}));
   const drafts = Array.isArray(comm?.drafts) ? comm.drafts : [];
   const {
-    missionId,
-    status,
     missionType,
     researchData,
     verificationDimensions,
     missingInformation,
     qualityAudit,
-    requiredAgents,
   } = opts;
 
   const planKind = plan?.planKind || 'EVENT';
   const currencyCode = budget?.currency || plan?.sharedContext?.currency || 'INR';
   const sym = currencyCode === 'USD' ? '$' : currencyCode === 'EUR' ? '€' : currencyCode === 'GBP' ? '£' : '₹';
+  const fmt = (val) => formatMoney(val, currencyCode);
   const isBudgetOnly = missionType === 'BUDGET_PLANNING' || (!plan && Boolean(budget));
   const isRoadmap = missionType === 'PROJECT_ROADMAP' || missionType === 'BUSINESS_STRATEGY' || ['SOFTWARE_ROADMAP', 'BUSINESS_OR_MARKETING', 'RESEARCH_TIMELINE'].includes(planKind);
-  const activeAgentChain = (Array.isArray(requiredAgents) && requiredAgents.length > 0)
-    ? requiredAgents.map((a) => `\`${a} Agent\``).join(' ➔ ')
-    : (isBudgetOnly
-        ? '`Budget Agent` ➔ `Verification Agent`'
-        : isRoadmap
-        ? '`Research Agent` ➔ `Planning Agent` ➔ `Verification Agent`'
-        : '`Research Agent` ➔ `Planning Agent` ➔ `Budget Agent` ➔ `Communication Agent` ➔ `Verification Agent`');
 
   let md = plan?.missionTitle
-    ? `### ${plan.missionTitle}\n\n`
+    ? `## ${plan.missionTitle}\n\n`
     : (isBudgetOnly
-        ? `### Financial Model & Budget Plan\n\n`
+        ? `## Budget Breakdown Plan\n\n`
         : isRoadmap
-        ? `### Multi-Agent Strategic Execution Roadmap\n\n`
-        : `### Multi-Agent Mission Execution Plan\n\n`);
+        ? `## Strategic Execution Roadmap\n\n`
+        : `## Project Execution Plan\n\n`);
 
   const hasRealExecution = Boolean(opts.executionEvidence?.realAction);
   const dims = Array.isArray(verificationDimensions) ? verificationDimensions : [];
@@ -3028,40 +3026,31 @@ function buildMissionPlanningSection(planningWrapper, budgetWrapper, commWrapper
     : (hasPendingConfirmations
         ? 'PLANNED_PENDING_CONFIRMATION'
         : (qualityAudit?.qcPassed ? 'FULLY_VERIFIED' : (plan ? 'GENERATED' : 'NEEDS_REVIEW')));
-  const arithmeticStatusLabel = budget
-    ? (budget.mathVerified ? 'PASSED' : 'NEEDS_ATTENTION')
-    : 'N/A';
-  const consistencyCheck = dims.find((d) => d.checkName === 'CROSS_AGENT_CONSISTENCY');
-  const consistencyStatusLabel = consistencyCheck
-    ? (consistencyCheck.status === 'Passed' ? 'PASSED' : 'DISCREPANCIES_DETECTED')
-    : 'PASSED';
-  const evidenceStatusLabel = notVerifiedCount > 0 ? 'PENDING_CONFIRMATION' : (needsAttentionCount > 0 ? 'ASSUMPTIONS_PENDING' : 'VERIFIED');
   const executionStatusLabel = hasRealExecution
     ? 'COMPLETED'
     : (drafts.length > 0 ? 'AWAITING_APPROVAL' : 'NOT_STARTED');
 
-  md += `> **Mission Target**: "${userRequest}"\n`;
-  if (missionId) {
-    md += `> **Mission ID**: \`${missionId}\` | **Planning Status**: \`${planningStatusLabel}\` | **Execution Status**: \`${executionStatusLabel}\`\n`;
-  } else {
-    md += `> **Planning Status**: \`${planningStatusLabel}\` | **Execution Status**: \`${executionStatusLabel}\`\n`;
-  }
-  md += `> **Arithmetic Validation**: \`${arithmeticStatusLabel}\` | **Cross-Agent Consistency**: \`${consistencyStatusLabel}\` | **Evidence Verification**: \`${evidenceStatusLabel}\`\n\n`;
-
   if (plan?.needsClarification && plan?.clarificationQuestion) {
-    md += `#### Clarification Needed\n\n${plan.clarificationQuestion}\n\n`;
+    md += `${plan.clarificationQuestion}\n\n`;
   }
 
   let sectionNum = 1;
 
-  // 1. Executive Summary
+  // 1. Plan Overview
   const scale = plan?.scale || {};
-  md += `#### ${sectionNum++}. Executive Summary\n\n`;
+  md += `### ${sectionNum++}. Plan Overview\n\n`;
+  if (plan?.objective) {
+    md += `- **Objective**: ${plan.objective}\n`;
+  }
   if (scale.participants || budget?.participantCount) {
-    md += `- **Scale & Headcount**: **${scale.participants || budget?.participantCount} Participants**\n`;
+    const pax = scale.participants || budget?.participantCount;
+    const staffTotal = plan?.resourcePlan?.headcount?.staffAndJuryTotal;
+    md += `- **Participants**: ${pax} participants${staffTotal ? ` (${plan.resourcePlan.headcount.totalOnSiteHeadcount} total on-site incl. ${staffTotal} organizers, staff, mentors, and judges)` : ''}\n`;
+  } else if (scale.targetAudience) {
+    md += `- **Target Audience**: ${scale.targetAudience}\n`;
   }
   if (scale.duration) {
-    md += `- **Duration / Horizon**: **${scale.duration}**\n`;
+    md += `- **Duration**: ${scale.duration}\n`;
   }
   if (scale.scope) {
     md += `- **Scope**: ${scale.scope.charAt(0).toUpperCase() + scale.scope.slice(1)}\n`;
@@ -3070,20 +3059,18 @@ function buildMissionPlanningSection(planningWrapper, budgetWrapper, commWrapper
     md += `- **Location**: ${scale.location}\n`;
   }
   if (budget?.budgetConstraint || budget?.totalBudget) {
-    md += `- **Target Budget Limit**: **${sym}${Number(budget.budgetConstraint || budget.totalBudget).toLocaleString()}** (Allocated Total: **${sym}${Number(budget.calculatedTotal || 0).toLocaleString()}**)\n`;
+    md += `- **Budget**: ${fmt(budget.budgetConstraint || budget.totalBudget)} target limit (${fmt(budget.calculatedTotal || 0)} allocated across estimates)\n`;
   }
-  if (scale.targetAudience) {
-    md += `- **Target Audience**: ${scale.targetAudience}\n`;
-  }
+  md += `- **Planning Status**: \`${planningStatusLabel}\` | **Execution Status**: \`${executionStatusLabel}\`\n`;
   if (Array.isArray(plan?.sharedContext?.assumptions) && plan.sharedContext.assumptions.length > 0) {
-    md += `- **Assumed Defaults** *(not specified in prompt)*: ${plan.sharedContext.assumptions.join(' ')}\n`;
+    md += `- **Working Defaults**: ${plan.sharedContext.assumptions.join(' ')}\n`;
   }
-  md += `- **Coordinating Specialized Agents**: ${activeAgentChain}\n\n`;
+  md += `\n`;
 
   // 1b. Side-by-Side Comparison Section (when planKind === 'COMPARISON')
   if (plan?.comparison && Array.isArray(plan.comparison.criteria)) {
     const cmp = plan.comparison;
-    md += `#### ${sectionNum++}. Comparison: ${cmp.optionA} vs. ${cmp.optionB}\n\n`;
+    md += `### ${sectionNum++}. Comparison: ${cmp.optionA} vs. ${cmp.optionB}\n\n`;
     md += `| Evaluation Criterion | ${cmp.optionA} | ${cmp.optionB} | Notes |\n`;
     md += `| :--- | :--- | :--- | :--- |\n`;
     cmp.criteria.forEach((row) => {
@@ -3095,32 +3082,22 @@ function buildMissionPlanningSection(planningWrapper, budgetWrapper, commWrapper
     }
   }
 
-  // 2. Researched Facts vs General Suggestions (whenever Research ran)
-  if (researchData) {
-    md += `#### ${sectionNum++}. Researched Facts vs General Operational Suggestions\n\n`;
+  // 2. Researched Facts vs General Suggestions (when Research ran and has external sources)
+  if (researchData && Array.isArray(researchData.researchedFacts) && researchData.researchedFacts.length > 0) {
+    md += `### ${sectionNum++}. Reference Context\n\n`;
     if (researchData.summary) {
       md += `${researchData.summary}\n\n`;
     }
-    const facts = Array.isArray(researchData.researchedFacts) ? researchData.researchedFacts : [];
-    const suggestions = Array.isArray(researchData.generalSuggestions) ? researchData.generalSuggestions : [];
-    if (facts.length > 0) {
-      md += `**Retrieved External References & Domain Facts**:\n`;
-      facts.forEach((f) => {
-        if (typeof f === 'string') md += `- ${f}\n`;
-        else md += `- **${f.title || 'Source'}**: ${f.contribution || f.url || ''}\n`;
-      });
-      md += `\n`;
-    }
-    if (suggestions.length > 0) {
-      md += `**Advisory Operational Suggestions** *(Not externally verified quotes)*:\n`;
-      suggestions.forEach((s) => (md += `- ${s}\n`));
-      md += `\n`;
-    }
+    researchData.researchedFacts.forEach((f) => {
+      if (typeof f === 'string') md += `- ${f}\n`;
+      else md += `- **${f.title || 'Source'}**: ${f.contribution || f.url || ''}\n`;
+    });
+    md += `\n`;
   }
 
-  // 3. Phased Roadmap (if plan has phases)
+  // 3. Execution Roadmap (if plan has phases)
   if (plan?.phases && plan.phases.length > 0) {
-    md += `#### ${sectionNum++}. Preparation & Execution Roadmap\n\n`;
+    md += `### ${sectionNum++}. Execution Roadmap\n\n`;
     plan.phases.forEach((p) => {
       md += `- **${p.phase}**\n`;
       if (Array.isArray(p.milestones)) {
@@ -3130,24 +3107,24 @@ function buildMissionPlanningSection(planningWrapper, budgetWrapper, commWrapper
     md += `\n`;
   }
 
-  // 4. Chronological Schedule Tables
+  // 4. Detailed Timeline
   if (plan?.schedule && plan.schedule.length > 0) {
-    md += `#### ${sectionNum++}. ${isRoadmap ? 'Monthly Execution Timeline' : 'Chronological Execution Schedule'}\n\n`;
+    md += `### ${sectionNum++}. ${isRoadmap ? 'Milestone Timeline' : 'Detailed Timeline'}\n\n`;
     plan.schedule.forEach((daySchedule) => {
-      const heading = daySchedule.theme ? `${daySchedule.day || 'Timeline Block'} — ${daySchedule.theme}` : (daySchedule.day || 'Timeline Block');
-      md += `##### ${heading}\n\n`;
+      const heading = daySchedule.theme ? `${daySchedule.day || 'Timeline'} — ${daySchedule.theme}` : (daySchedule.day || 'Timeline');
+      md += `#### ${heading}\n\n`;
       if (daySchedule.objective) {
-        md += `*Objective: ${daySchedule.objective}*\n\n`;
+        md += `*${daySchedule.objective}*\n\n`;
       }
       const hasElapsed = (daySchedule.items || []).some((it) => Boolean(it.elapsedLabel));
       if (hasElapsed) {
-        md += `| Elapsed | ${isRoadmap ? 'Time Window' : 'Time Block'} | Activity / Milestone | Lead / Owner |\n`;
+        md += `| Elapsed | Time Block | Activity | Responsible Team |\n`;
         md += `| :--- | :--- | :--- | :--- |\n`;
         (daySchedule.items || []).forEach((item) => {
           md += `| \`${item.elapsedLabel || ''}\` | ${item.time || ''} | ${item.activity || ''} | ${item.owner || 'Lead'} |\n`;
         });
       } else {
-        md += `| ${isRoadmap ? 'Time Window' : 'Time Block'} | Activity / Milestone | Lead / Owner |\n`;
+        md += `| ${isRoadmap ? 'Time Window' : 'Time Block'} | Activity | Responsible Team |\n`;
         md += `| :--- | :--- | :--- |\n`;
         (daySchedule.items || []).forEach((item) => {
           md += `| ${item.time || ''} | ${item.activity || ''} | ${item.owner || 'Lead'} |\n`;
@@ -3157,21 +3134,20 @@ function buildMissionPlanningSection(planningWrapper, budgetWrapper, commWrapper
     });
   }
 
-  // 5. Itemized Financial Model & Budget Table
+  // 5. Budget Breakdown
   const lineItems = budget?.lineItems || [];
   if (budget && (lineItems.length > 0 || budget.calculatedTotal !== undefined)) {
-    md += `#### ${sectionNum++}. Budget Breakdown & Arithmetic Audit\n\n`;
-    const mathBadge = budget.mathVerified ? 'Passed (Exact Arithmetic Reconciled)' : 'Needs Attention';
-    md += `> **Budget Constraint**: ${sym}${Number(budget.budgetConstraint || budget.totalBudget || 0).toLocaleString()} | **Allocated Total**: ${sym}${Number(budget.calculatedTotal || 0).toLocaleString()} | **Unallocated Variance**: ${sym}${Number(budget.variance || 0).toLocaleString()}${budget.costPerParticipant ? ` | **Cost / Participant**: ${sym}${budget.costPerParticipant}` : ''}\n`;
-    md += `> **Arithmetic Audit**: \`${mathBadge}\` | **Pricing Basis**: \`Estimates Only (Not Confirmed Vendor Quotes)\`\n\n`;
+    md += `### ${sectionNum++}. Budget Breakdown\n\n`;
+    const mathBadge = budget.mathVerified ? 'Arithmetic Verified' : 'Needs Review';
+    md += `**Budget Limit**: ${fmt(budget.budgetConstraint || budget.totalBudget || 0)} | **Allocated**: ${fmt(budget.calculatedTotal || 0)} | **Unallocated**: ${fmt(budget.variance || 0)}${budget.costPerParticipant ? ` | **Cost per Participant**: ${fmt(budget.costPerParticipant)}` : ''} · *${mathBadge}; indicative estimates only*\n\n`;
 
     if (lineItems.length > 0) {
-      md += `| Expense Category | Item Description | Unit Cost (${sym}) | Qty | Total (${sym}) | Share % | Pricing Basis |\n`;
-      md += `| :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n`;
+      md += `| Expense Category | Description | Unit Cost (${sym}) | Qty | Total (${sym}) | Share | Basis |\n`;
+      md += `| :--- | :--- | ---: | ---: | ---: | ---: | :--- |\n`;
       lineItems.forEach((li) => {
-        const uCost = li.unitCost !== undefined ? `${sym}${Number(li.unitCost).toLocaleString()}` : '-';
+        const uCost = li.unitCost !== undefined ? fmt(li.unitCost) : '-';
         const qty = li.quantity !== undefined ? li.quantity : 1;
-        const tot = li.amount !== undefined ? `${sym}${Number(li.amount).toLocaleString()}` : '-';
+        const tot = li.amount !== undefined ? fmt(li.amount) : '-';
         const share = li.sharePercentage !== undefined ? `${li.sharePercentage}%` : '-';
         md += `| ${li.category || 'Operations'} | ${li.item || ''} | ${uCost} | ${qty} | ${tot} | ${share} | Estimate |\n`;
       });
@@ -3179,35 +3155,18 @@ function buildMissionPlanningSection(planningWrapper, budgetWrapper, commWrapper
     }
 
     if (plan?.resourcePlan?.catering?.rationale) {
-      md += `> **Quantity Basis**: ${plan.resourcePlan.catering.rationale}\n`;
-    }
-    if (budget.financialObservations?.length > 0) {
-      md += `**Financial Audit Notes**:\n`;
-      budget.financialObservations.forEach((o) => (md += `- ${o}\n`));
-      md += `\n`;
+      md += `- **Meal Quantity Basis**: ${plan.resourcePlan.catering.rationale}\n`;
     }
     if (budget.costSavingSuggestions?.length > 0) {
-      md += `**Cost-Optimization & Realism Considerations**:\n`;
-      budget.costSavingSuggestions.forEach((s) => (md += `- ${s}\n`));
-      md += `\n`;
+      budget.costSavingSuggestions.forEach((s) => (md += `- **Cost Consideration**: ${s}\n`));
     }
-  }
-
-  // 6. Organizing Team & Responsibilities
-  if (plan?.volunteers && plan.volunteers.length > 0) {
-    md += `#### ${sectionNum++}. ${isRoadmap ? 'Team & Delivery Ownership' : 'Organizing Team & Responsibilities'} *(Assignee Names TBD)*\n\n`;
-    md += `| Team / Role | Headcount | Core Responsibilities |\n`;
-    md += `| :--- | :--- | :--- |\n`;
-    plan.volunteers.forEach((v) => {
-      md += `| ${v.team || ''} | ${v.headcount || ''} | ${v.responsibilities || ''} |\n`;
-    });
     md += `\n`;
   }
 
-  // 7. Resources & Infrastructure Requirements
+  // 6. Resources Required
   if (plan?.resources && plan.resources.length > 0) {
-    md += `#### ${sectionNum++}. Resources & Infrastructure Requirements *(Preliminary Estimates — Confirmation Required)*\n\n`;
-    md += `| Resource Domain | Required Specification & Confirmation Status |\n`;
+    md += `### ${sectionNum++}. Resources Required\n\n`;
+    md += `| Resource Domain | Specification & Confirmation Status |\n`;
     md += `| :--- | :--- |\n`;
     plan.resources.forEach((res) => {
       md += `| ${res.category || 'Infrastructure'} | ${res.details || ''} |\n`;
@@ -3230,25 +3189,36 @@ function buildMissionPlanningSection(planningWrapper, budgetWrapper, commWrapper
         md += `| Time-Zone Coordination | ${intl.timeZoneCoordination} |\n`;
       }
       if (intl.submissionAndCollaborationInfra) {
-        md += `| Online Collaboration & Submission Infrastructure | ${intl.submissionAndCollaborationInfra} |\n`;
+        md += `| Submission & Collaboration Tools | ${intl.submissionAndCollaborationInfra} |\n`;
       }
       if (intl.communicationArrangements) {
-        md += `| International Communication Arrangements | ${intl.communicationArrangements} |\n`;
+        md += `| International Communications | ${intl.communicationArrangements} |\n`;
       }
       if (intl.institutionalApprovalsAndTravelDocs) {
-        md += `| Institutional Approvals & Travel Documentation | ${intl.institutionalApprovalsAndTravelDocs} |\n`;
+        md += `| Institutional Approvals & Travel Docs | ${intl.institutionalApprovalsAndTravelDocs} |\n`;
       }
       if (intl.accessibilityAndTechSupport) {
-        md += `| Accessibility & 24/7 Technical Support | ${intl.accessibilityAndTechSupport} |\n`;
+        md += `| Accessibility & 24/7 Tech Support | ${intl.accessibilityAndTechSupport} |\n`;
       }
     }
     md += `\n`;
   }
 
-  // 7b. Task Dependencies & Ownership
+  // 7. Team Responsibilities
+  if (plan?.volunteers && plan.volunteers.length > 0) {
+    md += `### ${sectionNum++}. Team Responsibilities\n\n`;
+    md += `| Team / Role | Headcount | Responsibilities |\n`;
+    md += `| :--- | ---: | :--- |\n`;
+    plan.volunteers.forEach((v) => {
+      md += `| ${v.team || ''} | ${v.headcount || '-'} | ${v.responsibilities || ''} |\n`;
+    });
+    md += `\n`;
+  }
+
+  // 8. Tasks and Dependencies
   if (Array.isArray(plan?.tasks) && plan.tasks.length > 0) {
-    md += `#### ${sectionNum++}. Execution Tasks, Owners & Dependencies\n\n`;
-    md += `| Task ID | Phase / Day | Task Description | Owner | Depends On |\n`;
+    md += `### ${sectionNum++}. Tasks and Dependencies\n\n`;
+    md += `| Task ID | Phase | Task | Owner | Depends On |\n`;
     md += `| :--- | :--- | :--- | :--- | :--- |\n`;
     plan.tasks.forEach((t) => {
       const deps = Array.isArray(t.dependsOn) && t.dependsOn.length > 0 ? t.dependsOn.join(', ') : 'None';
@@ -3257,10 +3227,10 @@ function buildMissionPlanningSection(planningWrapper, budgetWrapper, commWrapper
     md += `\n`;
   }
 
-  // 8. Risk & Contingency Matrix
+  // 9. Risk Management
   if (plan?.risks && plan.risks.length > 0) {
-    md += `#### ${sectionNum++}. Risk & Contingency Plan\n\n`;
-    md += `| Risk / Hazard | Likelihood | Impact | Mitigation Protocol |\n`;
+    md += `### ${sectionNum++}. Risk Management\n\n`;
+    md += `| Risk | Likelihood | Impact | Mitigation |\n`;
     md += `| :--- | :--- | :--- | :--- |\n`;
     plan.risks.forEach((r) => {
       md += `| ${r.risk || ''} | ${r.probability || ''} | ${r.impact || ''} | ${r.mitigation || ''} |\n`;
@@ -3268,54 +3238,34 @@ function buildMissionPlanningSection(planningWrapper, budgetWrapper, commWrapper
     md += `\n`;
   }
 
-  // 9. Communication Drafts (Explicitly Marked Draft Only)
+  // Optional Communication Drafts (only when generated)
   if (drafts.length > 0) {
-    md += `#### ${sectionNum++}. Communication Drafts *(Draft Only — Not Sent)*\n\n`;
+    md += `### ${sectionNum++}. Draft Communications *(Not Sent)*\n\n`;
     drafts.forEach((d, idx) => {
       const draftLabel = d.type === 'INSTITUTIONAL_APPROVAL'
-        ? 'Draft A: Institutional Approval Request Letter'
+        ? 'Institutional Approval Request'
         : (d.type === 'SPONSOR_OUTREACH'
-            ? 'Draft B: Sponsorship & Mentor Invitation Proposal'
+            ? 'Sponsorship & Mentor Invitation'
             : (d.type === 'PARTICIPANT_ANNOUNCEMENT'
-                ? 'Draft C: Participant Onboarding Announcement'
-                : `Draft ${idx + 1}: ${d.type || 'Communication Draft'}`));
+                ? 'Participant Announcement'
+                : `Draft ${idx + 1}`));
 
-      md += `##### ${draftLabel}\n\n`;
-      md += `- **Recipient**: \`${d.recipient || 'Designated Stakeholder'}\`\n`;
-      md += `- **Subject**: *${d.subject || 'Mission Communication'}*\n`;
-      md += `- **Delivery Status**: \`Draft Only — Email Not Sent\`\n\n`;
+      md += `#### ${draftLabel}\n\n`;
+      md += `- **Recipient**: ${d.recipient || 'Designated Stakeholder'} | **Subject**: *${d.subject || 'Mission Communication'}* | **Status**: Draft Only\n\n`;
       md += `\`\`\`text\n${d.content}\n\`\`\`\n\n`;
     });
   }
 
-  // 10. Task-Specific Verification Results Table
-  if (Array.isArray(verificationDimensions) && verificationDimensions.length > 0) {
-    md += `#### ${sectionNum++}. Verification Results\n\n`;
-    md += `> **Audit Summary**: **${passedCount} Passed** · **${needsAttentionCount} Needs Attention** · **${notVerifiedCount} Not Verified** · **${failedCount} Failed** (Total: **${dims.length}**)\n\n`;
-    md += `| Verification Check | Status | Evidence & Audit Finding |\n`;
-    md += `| :--- | :--- | :--- |\n`;
-    verificationDimensions.forEach((d) => {
-      const label = d.dimension || d.checkName || 'Check';
-      const statusText = String(d.status || '').toLowerCase() === 'failed' ? 'Failed' : formatVerificationStatusBadge(d.status);
-      const ev = String(d.evidence || d.note || d.explanation || 'Audited cleanly.').replace(/\|/g, '/').replace(/\n+/g, ' ');
-      md += `| ${label} | **${statusText}** | ${ev} |\n`;
-    });
-    md += `\n`;
-  }
+  // 10. Validation and Assumptions
+  const internalNoiseChecks = new Set([
+    'REQUIRED_DELIVERABLES_INCLUDED',
+    'EXECUTION_STATUS_ACCURACY',
+    'CROSS_AGENT_CONSISTENCY',
+    'NO_DUPLICATE_DAILY_SCHEDULES',
+    'MISSING_INFORMATION_IDENTIFIED',
+  ]);
+  const userFacingChecks = dims.filter((d) => !internalNoiseChecks.has(d.checkName));
 
-  const combinedConflicts = [
-    ...(Array.isArray(plan?.conflicts) ? plan.conflicts : []),
-    ...(Array.isArray(budget?.conflicts) ? budget.conflicts : []),
-  ];
-  if (combinedConflicts.length > 0) {
-    md += `#### ${sectionNum++}. Constraint Conflicts Requiring Attention\n\n`;
-    combinedConflicts.forEach((c) => {
-      md += `- **${c.type || 'CONFLICT'}**: ${c.message || String(c)}\n`;
-    });
-    md += `\n`;
-  }
-
-  // 11. Missing Details & Assumptions (semantically deduplicated)
   const rawMissing = [
     ...(Array.isArray(missingInformation) ? missingInformation : []),
     ...(Array.isArray(plan?.missingInformation) ? plan.missingInformation : []),
@@ -3336,22 +3286,51 @@ function buildMissionPlanningSection(planningWrapper, budgetWrapper, commWrapper
     }
   }
 
-  if (combinedMissing.length > 0) {
-    md += `#### ${sectionNum++}. Missing Details & Assumptions\n\n`;
-    combinedMissing.forEach((m) => (md += `- ${m}\n`));
-    md += `\n`;
+  const combinedConflicts = [
+    ...(Array.isArray(plan?.conflicts) ? plan.conflicts : []),
+    ...(Array.isArray(budget?.conflicts) ? budget.conflicts : []),
+  ];
+
+  if (dims.length > 0 || combinedMissing.length > 0 || combinedConflicts.length > 0) {
+    md += `### ${sectionNum++}. Validation and Assumptions\n\n`;
+    if (dims.length > 0) {
+      md += `**Audit Summary**: ${passedCount} Passed · ${needsAttentionCount} Needs Attention · ${notVerifiedCount} Not Verified · ${failedCount} Failed (Total: ${dims.length})\n\n`;
+    }
+    if (userFacingChecks.length > 0) {
+      md += `| Validation Check | Status | Finding |\n`;
+      md += `| :--- | :--- | :--- |\n`;
+      userFacingChecks.forEach((d) => {
+        const label = d.dimension || d.checkName || 'Check';
+        const statusText = String(d.status || '').toLowerCase() === 'failed' ? 'Failed' : formatVerificationStatusBadge(d.status);
+        const ev = String(d.evidence || d.note || d.explanation || 'Audited.').replace(/\|/g, '/').replace(/\n+/g, ' ');
+        md += `| ${label} | ${statusText} | ${ev} |\n`;
+      });
+      md += `\n`;
+    }
+    if (combinedConflicts.length > 0) {
+      md += `**Conflicts Requiring Attention**:\n`;
+      combinedConflicts.forEach((c) => {
+        md += `- **${c.type || 'Conflict'}**: ${c.message || String(c)}\n`;
+      });
+      md += `\n`;
+    }
+    if (combinedMissing.length > 0) {
+      md += `**Pending Confirmations & Unverified Assumptions**:\n`;
+      combinedMissing.forEach((m) => (md += `- ${m}\n`));
+      md += `\n`;
+    }
   }
 
-  // 12. Recommended Next Steps (Tailored to Mission Type)
-  md += `#### ${sectionNum}. Recommended Next Steps\n\n`;
+  // 11. Next Steps
+  md += `### ${sectionNum}. Next Steps\n\n`;
   if (missionType === 'PERSONAL_SCHEDULE') {
     md += `1. Review any time conflicts flagged above and confirm priority task order.\n2. Begin the first scheduled block on time and adjust buffer windows if tasks run long.\n`;
   } else if (isBudgetOnly) {
     md += `1. Request written vendor or supplier quotations to replace indicative planning estimates.\n2. Confirm whether venue or facility usage incurs internal rental charges.\n3. Reserve the stated contingency fund for unexpected cost variances.\n`;
   } else if (isRoadmap) {
-    md += `1. Confirm core engineering & design team headcount alongside target launch date to lock sprint calendars.\n2. Execute Month 1 discovery interviews and clickable prototype validation before committing multi-month build capacity.\n3. Establish unit-cost limits and API performance benchmarks prior to Month 4 closed beta.\n`;
+    md += `1. Confirm team headcount, target launch date, and approved budget to lock milestone dates.\n2. Validate priority assumptions with stakeholders before committing full execution capacity.\n3. Review the risk mitigations above and assign owners for high-impact items.\n`;
   } else {
-    md += `1. Confirm exact event dates, venue/hall availability, and stakeholder approval.\n2. Complete the \`[Placeholders]\` in any draft communications before submission.\n3. Request written vendor quotations for catering, AV, and printing to verify budget estimates.\n4. Assign named coordinators to each organizing committee role before opening registration.\n`;
+    md += `1. Confirm exact event dates, venue capacity, and institutional approval.\n2. Request written vendor quotations for catering, AV, and printing to verify budget estimates.\n3. Assign named coordinators, mentors, and judges to each TBD role before opening registration.\n4. Complete any \`[Placeholders]\` in draft communications before sending.\n`;
   }
 
   return md;
