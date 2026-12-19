@@ -148,6 +148,10 @@ export function validateSchedule(schedule = [], { requestedDays = null, requeste
   const chronologyIssues = [];
   let mealMentions = 0;
   let totalElapsedMinutes = 0;
+  let sumDailySpanMinutes = 0;
+  let continuousOriginMin = null;
+  let globalPrevEnd = -1;
+  let globalDayOffset = 0;
 
   for (const dayBlock of schedule) {
     const dayLabel = dayBlock.day || 'Schedule Day';
@@ -162,6 +166,7 @@ export function validateSchedule(schedule = [], { requestedDays = null, requeste
     let prevEnd = -1;
     let prevTitle = '';
     let firstStart = null;
+    let dayLastEnd = null;
     let dayRolloverOffset = 0;
 
     for (const item of items) {
@@ -182,6 +187,7 @@ export function validateSchedule(schedule = [], { requestedDays = null, requeste
       }
 
       if (firstStart === null) firstStart = startMin;
+      if (continuousOriginMin === null) continuousOriginMin = startMin;
 
       // Support multi-midnight continuous timelines by advancing rollover when clock wraps
       let normalizedStart = startMin + dayRolloverOffset;
@@ -217,28 +223,47 @@ export function validateSchedule(schedule = [], { requestedDays = null, requeste
         chronologyIssues.push(`${dayLabel}: ${gapMin}-minute unexplained gap before "${item.activity}" (${rawTime}).`);
       }
 
+      // Track continuous elapsed time across blocks (even if split across multiple blocks)
+      let absStart = normalizedStart + globalDayOffset;
+      let absEnd = normalizedEnd !== null ? normalizedEnd + globalDayOffset : absStart;
+      if (globalPrevEnd !== -1 && absStart < globalPrevEnd && (isContinuousHours || dayBlock.isContinuousTimeline)) {
+        globalDayOffset += 24 * 60;
+        absStart = normalizedStart + globalDayOffset;
+        absEnd = normalizedEnd !== null ? normalizedEnd + globalDayOffset : absStart;
+      }
+
       // Validate explicit elapsed-hour labels when present
-      if (typeof item.elapsedStartHour === 'number' && typeof item.elapsedEndHour === 'number' && firstStart !== null) {
-        const expectedStartHr = Number(((normalizedStart - firstStart) / 60).toFixed(2));
-        const expectedEndHr = normalizedEnd !== null ? Number(((normalizedEnd - firstStart) / 60).toFixed(2)) : expectedStartHr;
+      if (typeof item.elapsedStartHour === 'number' && typeof item.elapsedEndHour === 'number' && continuousOriginMin !== null) {
+        const expectedStartHr = Number(((absStart - continuousOriginMin) / 60).toFixed(2));
+        const expectedEndHr = Number(((absEnd - continuousOriginMin) / 60).toFixed(2));
         if (Math.abs(item.elapsedStartHour - expectedStartHr) > 0.05 || Math.abs(item.elapsedEndHour - expectedEndHr) > 0.05) {
           elapsedLabelsValid = false;
           chronologyIssues.push(`${dayLabel}: Elapsed-hour label mismatch for "${item.activity}" (expected T+${expectedStartHr}h–T+${expectedEndHr}h).`);
         }
       }
 
-      if (firstStart !== null && normalizedEnd !== null) {
-        totalElapsedMinutes = Math.max(totalElapsedMinutes, normalizedEnd - firstStart);
+      if (continuousOriginMin !== null) {
+        totalElapsedMinutes = Math.max(totalElapsedMinutes, absEnd - continuousOriginMin);
+      }
+      if (normalizedEnd !== null) {
+        dayLastEnd = normalizedEnd;
       }
 
+      globalPrevEnd = absEnd;
       prevStart = normalizedStart;
       prevEnd = normalizedEnd !== null ? normalizedEnd : normalizedStart;
       prevTitle = item.activity || 'Activity';
     }
+
+    if (firstStart !== null && dayLastEnd !== null && dayLastEnd >= firstStart) {
+      sumDailySpanMinutes += (dayLastEnd - firstStart);
+    }
   }
 
   const isContinuousTimeline = Boolean(isContinuousHours || schedule.some((s) => s.isContinuousTimeline));
-  const totalHoursCovered = Number((totalElapsedMinutes / 60).toFixed(2));
+  const totalHoursCovered = isContinuousTimeline
+    ? Number((totalElapsedMinutes / 60).toFixed(2))
+    : Number((sumDailySpanMinutes / 60).toFixed(2));
   if (isContinuousTimeline && requestedHours && Math.abs(totalHoursCovered - Number(requestedHours)) > 0.05) {
     elapsedLabelsValid = false;
     chronologyIssues.push(`Continuous timeline ends at +${totalHoursCovered}h instead of requested +${requestedHours}h.`);
