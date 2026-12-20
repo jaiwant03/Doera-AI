@@ -882,6 +882,95 @@ Output JSON ONLY:
       cloned.revisionNote = `${cloned.revisionNote ? `${cloned.revisionNote} ` : ''}Recalculated resource capacity feasibility against updated resource constraints.`;
     }
 
+    // Handle placeholder replacement / sample details follow-up without altering scale, duration, budget, or staffing
+    if (constraints.placeholderReplacement) {
+      const hoursLabel = cloned.scale?.hours ? `${cloned.scale.hours}-hour continuous` : `${cloned.scale?.days || 2}-day`;
+      const capLabel = cloned.resourcePlan?.venue?.recommendedRoomCapacity || (cloned.scale?.participants ? Math.ceil(cloned.scale.participants * 1.2) : 480);
+      const SAMPLE_CATALOG = {
+        dates: {
+          fieldKey: 'dates',
+          item: 'Event Dates',
+          proposedValue: `Proposed Sample: 14–15 November 2026 (09:00 AM Day 1 to 09:00 AM Day 2, ${hoursLabel})`,
+          confirmationRequired: 'Yes — Confirm academic calendar & venue availability',
+          isSampleProposal: true,
+        },
+        venue: {
+          fieldKey: 'venue',
+          item: 'Venue Name',
+          proposedValue: `Proposed Sample: Main Auditorium & Innovation Block (Sample Campus Venue, ${capLabel}-seat capacity)`,
+          confirmationRequired: 'Yes — Confirm auditorium booking & power/Wi-Fi readiness',
+          isSampleProposal: true,
+        },
+        facultyCoordinator: {
+          fieldKey: 'facultyCoordinator',
+          item: 'Faculty Coordinator',
+          proposedValue: 'Proposed Sample: Dr. Ananya Rao (Sample Faculty Coordinator, Dept. of CSE — faculty.coordinator@example.edu)',
+          confirmationRequired: 'Yes — Confirm faculty nomination & department approval',
+          isSampleProposal: true,
+        },
+        organizingLead: {
+          fieldKey: 'organizingLead',
+          item: 'Organizing Committee Lead',
+          proposedValue: 'Proposed Sample: Arjun Menon (Sample Student Lead, Organizing Committee — org.lead@example.edu)',
+          confirmationRequired: 'Yes — Confirm student lead appointment',
+          isSampleProposal: true,
+        },
+        mentors: {
+          fieldKey: 'mentors',
+          item: 'Mentor Names',
+          proposedValue: 'Proposed Sample: Sample Mentor 1 (Cloud & AI), Sample Mentor 2 (Full-Stack Systems), Sample Mentor 3 (Product & UX)',
+          confirmationRequired: 'Yes — Confirm actual mentor invitations & availability',
+          isSampleProposal: true,
+        },
+        judges: {
+          fieldKey: 'judges',
+          item: 'Judges',
+          proposedValue: 'Proposed Sample: Sample Judge 1 (Industry Architect), Sample Judge 2 (Academic Researcher), Sample Judge 3 (Startup Founder)',
+          confirmationRequired: 'Yes — Confirm jury panel invitations & conflict checks',
+          isSampleProposal: true,
+        },
+        cateringVendor: {
+          fieldKey: 'cateringVendor',
+          item: 'Catering Vendor Contact',
+          proposedValue: 'Proposed Sample: Campus Hospitality Services (Sample Vendor — catering.sample@example.com, +91-00000-00001)',
+          confirmationRequired: 'Yes — Confirm vendor quotation, menu & hygiene compliance',
+          isSampleProposal: true,
+        },
+        avVendor: {
+          fieldKey: 'avVendor',
+          item: 'A/V & Network Vendor Contact',
+          proposedValue: 'Proposed Sample: Campus Media & IT Support (Sample A/V Partner — av.support@example.edu, +91-00000-00002)',
+          confirmationRequired: 'Yes — Confirm A/V equipment & backup network SLA',
+          isSampleProposal: true,
+        },
+        registrationLink: {
+          fieldKey: 'registrationLink',
+          item: 'Registration Link',
+          proposedValue: 'Proposed Sample: https://events.example.edu/hackathon-2026/register (Illustrative URL)',
+          confirmationRequired: 'Yes — Provision live registration portal & form',
+          isSampleProposal: true,
+        },
+      };
+
+      const requestedKeys = Array.isArray(constraints.requestedSampleFields) && constraints.requestedSampleFields.length > 0
+        ? constraints.requestedSampleFields
+        : Object.keys(SAMPLE_CATALOG);
+
+      const existingByKey = new Map(
+        (Array.isArray(cloned.proposedSampleDetails) ? cloned.proposedSampleDetails : [])
+          .map((row) => [row.fieldKey, row])
+      );
+      for (const key of requestedKeys) {
+        if (SAMPLE_CATALOG[key]) {
+          existingByKey.set(key, SAMPLE_CATALOG[key]);
+        }
+      }
+      cloned.proposedSampleDetails = Array.from(existingByKey.values());
+      cloned.sampleDetailsDisclaimer =
+        'All entries above are proposed illustrative sample details added for planning preview only. None of these dates, venues, contacts, or links are confirmed or booked; each item requires real institutional approval and confirmation before publication.';
+      cloned.revisionNote = `${cloned.revisionNote ? `${cloned.revisionNote} ` : ''}Populated proposed sample details for ${requestedKeys.length} requested placeholder field(s) while keeping original scale, duration, and budget unchanged.`;
+    }
+
     return cloned;
   }
 
