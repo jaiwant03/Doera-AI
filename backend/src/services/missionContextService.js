@@ -210,10 +210,48 @@ export function extractMissionConstraints(text = '') {
     ? locMatch[1]
     : (locMatch && /^India$/i.test(locMatch[1]) ? 'India' : null);
 
+  // Placeholder replacement & sample details follow-up detection
+  const isPlaceholderReplacement =
+    /(?:replace|fill(?:\s+in|\s+out)?|complete|populate|supply|add|give(?:\s+me)?|provide|substitute)\s+(?:all\s+|the\s+)?(?:remaining\s+)?(?:placeholders?|tbd(?:\s+values?)?|missing\s+(?:details?|info(?:rmation)?|sections?|values?|fields?)|sample\s+(?:details?|values?|names?|contacts?|information|data)|realistic\s+sample\s+(?:details?|values?|information|data)|proposed\s+details?)/i.test(lower) ||
+    /(?:use\s+(?:clearly\s+identified\s+)?(?:realistic\s+)?sample\s+(?:values?|details?|names?|contacts?)|mark\s+all\s+sample\s+details?\s+as\s+proposed)/i.test(lower);
+
+  const ALL_SAMPLE_FIELDS = [
+    'dates',
+    'venue',
+    'facultyCoordinator',
+    'organizingLead',
+    'mentors',
+    'judges',
+    'cateringVendor',
+    'avVendor',
+    'registrationLink',
+  ];
+  const requestedSampleFields = [];
+  if (isPlaceholderReplacement) {
+    if (/\b(?:event\s+)?dates?\b|\bschedule\s+dates?\b|\bcalendar\s+dates?\b/i.test(lower)) requestedSampleFields.push('dates');
+    if (/\bvenue(?:\s+name)?\b|\bauditorium\b|\blocation\s+name\b/i.test(lower)) requestedSampleFields.push('venue');
+    if (/\bfaculty(?:\s+coordinator|\s+advisor|\s+incharge)?\b/i.test(lower)) requestedSampleFields.push('facultyCoordinator');
+    if (/\borganizing(?:\s+committee)?(?:\s+lead|\s+names?)?\b|\bcommittee\s+(?:lead|names?)\b|\bevent\s+lead\b/i.test(lower)) requestedSampleFields.push('organizingLead');
+    if (/\bmentors?(?:\s+names?)?\b/i.test(lower)) requestedSampleFields.push('mentors');
+    if (/\bjudges?(?:\s+names?)?\b|\bjury(?:\s+names?)?\b/i.test(lower)) requestedSampleFields.push('judges');
+    if (/\b(?:vendor(?:\s+contacts?)?|catering(?:\s+vendor)?|food\s+vendor)\b/i.test(lower)) requestedSampleFields.push('cateringVendor');
+    if (/\b(?:vendor(?:\s+contacts?)?|av\s+(?:vendor|partner|support)|audio[-\s]?visual)\b/i.test(lower)) requestedSampleFields.push('avVendor');
+    if (/\bregistration\s+(?:link|url|portal)\b|\b(?:links?|urls?)\b/i.test(lower)) requestedSampleFields.push('registrationLink');
+
+    const wantsAllPlaceholders =
+      /\b(?:all\s+(?:remaining\s+)?placeholders?|all\s+missing\s+(?:details?|sections?|values?)|missing\s+sections?|fill\s+out\s+the\s+existing\s+execution\s+plan)\b/i.test(lower) ||
+      requestedSampleFields.length === 0;
+    if (wantsAllPlaceholders) {
+      for (const f of ALL_SAMPLE_FIELDS) {
+        if (!requestedSampleFields.includes(f)) requestedSampleFields.push(f);
+      }
+    }
+  }
+
   // Inclusions & restrictions
   const inclusions = [];
   if (/\bindustry\s+speakers?\b|\bguest\s+speakers?\b|\bkeynote\b/i.test(lower)) inclusions.push('industry speakers');
-  if (/\bmentor(?:s|ship)?\b/i.test(lower)) inclusions.push('mentorship');
+  if (!isPlaceholderReplacement && /\bmentor(?:s|ship)?\b/i.test(lower)) inclusions.push('mentorship');
   if (/\bprize(?:s| pool)?\b|\bawards?\b/i.test(lower)) inclusions.push('prizes & awards');
   if (/\bcertificate(?:s)?\b/i.test(lower)) inclusions.push('certificates');
   if (/\bworkshop(?:s)?\b/i.test(lower) && eventType !== 'workshop') inclusions.push('workshops');
@@ -285,6 +323,8 @@ export function extractMissionConstraints(text = '') {
     clubCount,
     planKind,
     needsClarification,
+    placeholderReplacement: isPlaceholderReplacement,
+    requestedSampleFields,
   };
 }
 
