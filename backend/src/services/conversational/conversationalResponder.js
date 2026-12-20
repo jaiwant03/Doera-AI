@@ -138,7 +138,7 @@ export function extractConversationalStateFromHistory(historyContext = '', rawMe
     if (messages.length > 0) {
         for (let i = messages.length - 1; i >= 0; i--) {
             const msg = messages[i];
-            const role = String(msg?.role || '').toLowerCase();
+            const role = String(msg?.role || msg?.sender || '').toLowerCase();
             const content = String(msg?.content || msg?.text || '');
             if (!content) continue;
 
