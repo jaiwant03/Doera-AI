@@ -334,7 +334,7 @@ export function validateSchedule(schedule = [], { requestedDays = null, requeste
     mealBreakStatus,
     missingInformation: [
       'Exact event calendar dates and venue room numbers are not specified in the prompt.',
-      ...(/\b(?:hackathon|competition|workshop|conference|fest)\b/i.test(String(domain || ''))
+      ...(planKind === 'EVENT' && !/health|medical|wellness|blood\s+donation|environmental|rural\s+education/i.test(JSON.stringify(schedule || []))
         ? ['Confirmed faculty coordinator, industry mentor, and judging panel names are required prior to launch.']
         : []),
     ],
@@ -454,8 +454,10 @@ class PlanningAgent {
 
     // Ensure scale, validation metadata, and missing details are consistently attached
     if (!generatedPlan.scale) generatedPlan.scale = {};
-    if (participantCount && !['COMPARISON', 'RISK_ANALYSIS', 'TASK_BREAKDOWN', 'CLARIFICATION_NEEDED'].includes(generatedPlan.planKind)) {
-      generatedPlan.scale.participants = participantCount;
+    const explicitParticipantCount = constraints.participantCount || priorPlan?.scale?.participants || null;
+    if (explicitParticipantCount && !['COMPARISON', 'RISK_ANALYSIS', 'TASK_BREAKDOWN', 'CLARIFICATION_NEEDED'].includes(generatedPlan.planKind)) {
+      generatedPlan.scale.participants = explicitParticipantCount;
+      if (constraints.participantRole) generatedPlan.scale.participantRole = constraints.participantRole;
     }
     if (requestedHours) generatedPlan.scale.hours = requestedHours;
     if (requestedDays && !isRoadmap && !['COMPARISON', 'RISK_ANALYSIS', 'TASK_BREAKDOWN', 'CLARIFICATION_NEEDED'].includes(generatedPlan.planKind)) {
