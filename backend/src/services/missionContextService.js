@@ -1,4 +1,10 @@
 import { v4 as uuidv4 } from 'uuid';
+import {
+  detectCurrency,
+  getCurrencySymbol,
+  detectCurrencyConversionRequest,
+} from '../utils/currencyUtils.js';
+import { extractAvailableCapacities } from './resourceCapacityService.js';
 
 /**
  * DOERA AI — Mission Context & Strict Agent Isolation Service
@@ -103,21 +109,26 @@ export function extractMissionConstraints(text = '') {
     raw.match(/\b(?:change|update|set|make|increase|reduce)?\s*(?:the\s+)?(?:participants?|participant\s+count|attendees?|headcount)\s*(?:count\s*)?(?:to|at|=)\s*([\d,]+)\b/i);
   const participantCount = paxMatch ? parseInt(paxMatch[1].replace(/,/g, ''), 10) : null;
 
-  // Budget extraction (supports "from X to Y" revisions, trailing currency, ₹, Rs, INR, $, USD, €, EUR, £, GBP, and 50k shorthand)
+  // Budget extraction (supports "from X to Y" revisions, trailing currency, all 9 supported currencies, and 50k shorthand)
   let budgetConstraint = null;
-  let currency = 'INR';
-  if (raw.includes('$') || /\busd\b/i.test(lower)) currency = 'USD';
-  else if (raw.includes('€') || /\beur\b/i.test(lower)) currency = 'EUR';
-  else if (raw.includes('£') || /\bgbp\b/i.test(lower)) currency = 'GBP';
+  const currency = detectCurrency(raw, 'INR');
+
+  const CUR_SYM_PAT = '(?:₹|Rs\\.?|INR|C\\$|A\\$|S\\$|CAD|AUD|SGD|AED|JPY|USD|EUR|GBP|\\$|€|£|¥|د\\.إ)';
+  const CUR_WORD_PAT = '(?:rupees|inr|usd|dollars|eur|euros|gbp|pounds|cad|aud|aed|dirhams|sgd|jpy|yen)';
 
   const fromToBudgetMatch = raw.match(
-    /\bfrom\s+(?:₹|Rs\.?|INR|\$|€|£)?\s*[\d,]+(?:\.\d+)?\s*(?:k\b|rupees|inr|usd|dollars|eur|gbp)?\s+to\s+(?:₹|Rs\.?|INR|\$|€|£)?\s*([\d,]+(?:\.\d+)?)(k)?/i
+    new RegExp(`\\bfrom\\s+${CUR_SYM_PAT}?\\s*[\\d,]+(?:\\.\\d+)?\\s*(?:k\\b|${CUR_WORD_PAT})?\\s+to\\s+${CUR_SYM_PAT}?\\s*([\\d,]+(?:\\.\\d+)?)(k)?`, 'i')
   );
-  const kBudgetMatch = raw.match(/(?:₹|Rs\.?|INR|\$|€|£)?\s*(\d+(?:\.\d+)?)\s*k\b/i);
-  const trailingCurrencyMatch = raw.match(/\b([\d,]{3,}(?:\.\d+)?)\s*(?:rupees|inr|usd|dollars|eur|gbp)\b/i);
+  const kBudgetMatch = raw.match(new RegExp(`${CUR_SYM_PAT}?\\s*(\\d+(?:\\.\\d+)?)\\s*k\\b`, 'i'));
+  const trailingCurrencyMatch = raw.match(new RegExp(`\\b([\\d,]{3,}(?:\\.\\d+)?)\\s*${CUR_WORD_PAT}\\b`, 'i'));
   const currencyAmountMatch =
-    raw.match(/(?:₹|Rs\.?|INR|\$|€|£)\s*([\d,]+(?:\.\d+)?)/i) ||
-    raw.match(/\b(?:budget|under|within|below|limit|cap|capped\s+at|maximum\s+budget(?:\s+of)?|reduce(?:\s+the)?\s+budget(?:\s+to)?|increase(?:\s+the)?\s+budget(?:\s+to)?)\s*(?:of|is|at|to|:)?\s*(?:₹|Rs\.?|INR|\$|€|£)?\s*([\d,]{3,})(?:\s*(?:rupees|inr|usd|dollars|eur|gbp))?/i);
+    raw.match(new RegExp(`${CUR_SYM_PAT}\\s*([\\d,]+(?:\\.\\d+)?)`, 'i')) ||
+    raw.match(
+      new RegExp(
+        `\\b(?:budget|under|within|below|limit|cap|capped\\s+at|maximum\\s+budget(?:\\s+of)?|reduce(?:\\s+the)?\\s+budget(?:\\s+to)?|increase(?:\\s+the)?\\s+budget(?:\\s+to)?)\\s*(?:of|is|at|to|:)?\\s*${CUR_SYM_PAT}?\\s*([\\d,]{3,})(?:\\s*${CUR_WORD_PAT})?`,
+        'i'
+      )
+    );
 
   if (fromToBudgetMatch && fromToBudgetMatch[1]) {
     const rawNum = parseFloat(fromToBudgetMatch[1].replace(/,/g, ''));
@@ -129,10 +140,26 @@ export function extractMissionConstraints(text = '') {
   } else if (trailingCurrencyMatch && trailingCurrencyMatch[1]) {
     const val = Math.round(parseFloat(trailingCurrencyMatch[1].replace(/,/g, '')));
     if (!Number.isNaN(val) && val > 0) budgetConstraint = val;
-  } else if (kBudgetMatch && /\b(budget|inr|rs|₹|\$|€|£|rupees|dollars|within|under|below)\b/i.test(raw)) {
+  } else if (kBudgetMatch && new RegExp(`\\b(budget|within|under|below|${CUR_WORD_PAT})\\b|${CUR_SYM_PAT}`, 'i').test(raw)) {
     const val = Math.round(parseFloat(kBudgetMatch[1]) * 1000);
     if (!Number.isNaN(val) && val > 0) budgetConstraint = val;
   }
+
+  // Relative budget percentage modification (e.g. "reduce the existing event budget by 20%")
+  let budgetPercentageDelta = null;
+  const pctBudgetMatch = lower.match(/\b(reduce|decrease|cut|lower|trim|increase|raise|boost)\b[^.!?]{0,40}\bbudget\b[^.!?]{0,25}\bby\s+(\d+(?:\.\d+)?)\s*%/i);
+  if (pctBudgetMatch) {
+    const pct = parseFloat(pctBudgetMatch[2]);
+    if (Number.isFinite(pct) && pct > 0 && pct < 100) {
+      const isReduce = /^(reduce|decrease|cut|lower|trim)$/i.test(pctBudgetMatch[1]);
+      budgetPercentageDelta = isReduce ? -pct : pct;
+    }
+  }
+
+  const availableCapacities = extractAvailableCapacities(raw);
+  const currencyConversionRequested = detectCurrencyConversionRequest(raw);
+  const removeWelcomeKits = /\b(?:remove|drop|exclude|skip|no)\s+(?:the\s+)?welcome\s+kits?\b/i.test(lower);
+  const reduceVolunteers = /\b(?:reduce|decrease|cut|fewer)\s+(?:the\s+)?(?:number\s+of\s+)?volunteers?\b/i.test(lower);
 
   // Event & domain classification
   let eventType = 'event';
@@ -203,7 +230,12 @@ export function extractMissionConstraints(text = '') {
     durationLabel,
     participantCount,
     budgetConstraint,
+    budgetPercentageDelta,
     currency,
+    currencyConversionRequested,
+    availableCapacities,
+    removeWelcomeKits,
+    reduceVolunteers,
     eventType,
     scope,
     location,
@@ -234,7 +266,7 @@ export function buildSharedPlanningContext({ userRequest = '', constraints = nul
   const budget = c.budgetConstraint || defaultBudget;
   const assumptions = [];
   const missingInputs = [];
-  const currencySym = c.currency === 'USD' ? '$' : c.currency === 'EUR' ? '€' : c.currency === 'GBP' ? '£' : '₹';
+  const currencySym = getCurrencySymbol(c.currency);
 
   if (!hasExplicitDuration && !isNonEventDomain && missionType === MISSION_TYPES.HACKATHON_OR_EVENT) {
     assumptions.push(`Duration not specified by user; defaulted to ${days} ${days === 1 ? 'day' : 'days'}.`);
