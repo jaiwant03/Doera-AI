@@ -13,6 +13,7 @@ import {
 } from './nlp/index.js';
 import { classifyLocalRequest } from './nlp/requestUnderstanding.js';
 import { analyzeNaturalLanguageRequest } from './nlp/universalNlu.js';
+import { classifyConversationalIntent, CONVERSATIONAL_INTENTS } from './conversational/conversationalResponder.js';
 
 export const CATEGORIES = {
   RESEARCH: 'RESEARCH',
@@ -128,7 +129,9 @@ class UniversalIntentService {
       a.type?.startsWith('image/') || /\.(png|jpe?g|webp|gif|svg)$/i.test(a.name || '')
     );
 
-    const isStatisticalCalculation = /\b(range|interquartile|interquartile\s*range|iqr|covariance|mean|median|mode|variance|variation|standard\s*deviation|std\s*dev|stdev|coefficient\s*of\s*variation|\bcv\b|skewness|kurtosis|quartiles?|percentiles?|z-score|sum|total|correlation)\b/i.test(lower);
+    const isStatisticalCalculation =
+      !/\b(?:what\s+does\s+.+\s+mean|mean\s+in\b|meaning\s+of|define\s+|definition\s+of)\b/i.test(lower) &&
+      /\b(range|interquartile|interquartile\s*range|iqr|covariance|mean|median|mode|variance|variation|standard\s+deviation|std\s*dev|stdev|coefficient\s*of\s*variation|\bcv\b|skewness|kurtosis|quartiles?|percentiles?|z-score|sum|total|correlation)\b/i.test(lower);
 
     const isDocAnalysis = (hasAttachments && !hasSpreadsheetAttachment && !hasImageAttachment) ||
       nlu.detectedFeatures.includes('DOCUMENT_ANALYSIS') ||
@@ -240,12 +243,63 @@ class UniversalIntentService {
             /^\s*(?:nearby|nearest|closest|\d+|one|two|three|four|five)\b/i.test(lower))) ||
         (/(?:(?:near|around)\s+(?:me|here|[a-z]+)|nearby|close\s+to\s+me|(?:in|at|near)\s+(?:coimbatore|chennai|bangalore|bengaluru|mumbai|delhi|hyderabad|kolkata|pune|ooty|tirupur|salem|madurai|calicut|kochi)|local\s+(?:businesses?|services?|shops?|stores?)|cinema|theatre|theater|multiplex|hospital|clinic|electrician|plumber|mechanic|restaurant|cafe|repair|printing\s+shop|barber|haircut|hair\s*salon|beauty\s*parlou?r|petrol\s*(?:pump|bunk|station)|shopping\s*mall)/i.test(lower) &&
           !/at\s+(?:sea\s+level|home|work|all|first|last|least|once|random|present|night|noon)/i.test(lower)));
-    const isGeneralKnowledge = /^(what is|who is|explain|how (does|do|can)|why is|tell me about|history of|define|give me an overview)/i.test(lower) && !isOutreach && !isBooking && !isAcademicPaperResearch;
-    const isTechnical = /(code|script|function|debug|algorithm|architecture|transformer|api|database|sql|python|javascript|react|node|docker|kubernetes)/i.test(lower) && !isOutreach && !isBooking && !isRoadmapPlanning;
+    const isGeneralKnowledge = /^(what is|who is|explain|how (does|do|can)|why is|tell me about|history of|define|give me an overview|what does\s+.+\s+mean)/i.test(lower) && !isOutreach && !isBooking && !isAcademicPaperResearch;
+    const isTechnical = /(code|script|function|debug|algorithm|architecture|transformer|api|database|sql|python|javascript|react|node|docker|kubernetes)/i.test(lower) && !isOutreach && !isBooking && !isRoadmapPlanning && !isGeneralKnowledge;
     const isFollowUp = /(second|first|third|previous|that|those|the other|again|same|furthermore|elaborate|details on|tell me more about (it|them))/i.test(lower);
+
+    const convIntent = classifyConversationalIntent(text);
+    const isPureConversational =
+      !hasAttachments &&
+      !hasSpreadsheetAttachment &&
+      !hasImageAttachment &&
+      !isDocAnalysis &&
+      !isDataAnalysis &&
+      !isMissionPlanning &&
+      !isRoadmapPlanning &&
+      !isBudgetOnly &&
+      !isEmailDraftOnly &&
+      !isEmailSendExplicit &&
+      !isBooking &&
+      !isOutreach &&
+      !isLocation &&
+      !isTravel &&
+      !isAcademicPaperResearch &&
+      (
+        convIntent === CONVERSATIONAL_INTENTS.GREETING ||
+        convIntent === CONVERSATIONAL_INTENTS.FAREWELL ||
+        convIntent === CONVERSATIONAL_INTENTS.GENERAL_CONVERSATION ||
+        convIntent === CONVERSATIONAL_INTENTS.DICTIONARY_DEFINITION ||
+        convIntent === CONVERSATIONAL_INTENTS.WORD_EXPLANATION ||
+        convIntent === CONVERSATIONAL_INTENTS.CALCULATION ||
+        convIntent === CONVERSATIONAL_INTENTS.CREATIVE_REQUEST
+      );
 
     // Fast-path: Immediate deterministic bypass for unambiguous requests with strong keyword signatures
     const isDataAnalysisResolved = hasSpreadsheetAttachment || (!isEventOrBudgetPlanContext && (isStatisticalCalculation || nlu.detectedFeatures.includes('DATA_ANALYSIS')));
+    if (isPureConversational) {
+      return this.deterministicClassify(text, {
+        hasAttachments,
+        hasSpreadsheetAttachment,
+        hasImageAttachment: false,
+        isDocAnalysis: false,
+        isDataAnalysis: false,
+        isAcademicPaperResearch: false,
+        isMissionPlanning: false,
+        isRoadmapPlanning: false,
+        isBudgetOnly: false,
+        isEmailDraftOnly: false,
+        isTravel: false,
+        isOutreach: false,
+        isBooking: false,
+        isComparison: false,
+        isLocation: false,
+        isGeneralKnowledge: true,
+        isTechnical: false,
+        isFollowUp,
+        convIntent,
+        nlu,
+      });
+    }
     if (
       hasSpreadsheetAttachment ||
       (isStatisticalCalculation && !isOutreach && !isBooking) ||
@@ -474,6 +528,7 @@ class UniversalIntentService {
         primaryObjective: text,
         categories,
         primaryCategory: CATEGORIES.GENERAL_QUESTION,
+        conversationalIntent: flags.convIntent || classifyConversationalIntent(text),
         isActionTask: false,
         location: null,
         constraints: [],
@@ -656,12 +711,15 @@ class UniversalIntentService {
         requiredAgents.add('Comparison');
         requiredAgents.add('Research');
         requiredAgents.add('Verification');
-      } else {
+      } else if (/\b(?:approaches|frameworks|architectures|vendors|tools|platforms|strategies|methods|models|solutions)\b/i.test(text)) {
         // Technical / architectural / strategic comparisons route to PlanningAgent.buildComparisonPlan via MISSION_PLANNING
         categories.push(CATEGORIES.MISSION_PLANNING);
         requiredAgents.delete('Planner');
         const cmpConstraints = extractMissionConstraints(text);
         selectAdaptivePlanningAgents(text, cmpConstraints, MISSION_TYPES.PROJECT_ROADMAP).forEach((a) => requiredAgents.add(a));
+      } else {
+        // General concept/dictionary comparison (e.g. "Compare AI with machine learning", "RAM vs ROM")
+        categories.push(CATEGORIES.GENERAL_QUESTION);
       }
     }
 
@@ -706,6 +764,9 @@ class UniversalIntentService {
       primaryObjective: text,
       categories,
       primaryCategory,
+      ...(primaryCategory === CATEGORIES.GENERAL_QUESTION
+        ? { conversationalIntent: flags.convIntent || classifyConversationalIntent(text) }
+        : {}),
       isActionTask,
       location: extracted.location || this.extractLocation(text),
       constraints: extracted.constraints,
