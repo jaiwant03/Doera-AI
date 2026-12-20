@@ -371,6 +371,32 @@ const KNOWLEDGE_TOPICS = {
       { name: 'Accessible Campus Navigation Map', detail: 'An interactive map highlighting step-free ramps, elevators, and quiet study rooms.' },
     ],
   },
+  mern_project_ideas: {
+    title: 'MERN Stack Project Ideas',
+    aliases: ['mern stack project ideas', 'mern project ideas', 'mern stack projects', 'build using mern'],
+    overview:
+      'Here are five practical MERN stack (MongoDB, Express.js, React, Node.js) project ideas suitable for portfolios, hackathons, or team builds:',
+    examples: [
+      { name: 'Real-Time Collaborative Task & Sprint Board', detail: 'A Kanban workspace with JWT auth, role-based boards, drag-and-drop tasks, and activity logs in MongoDB.' },
+      { name: 'Campus Event & Volunteer Coordinator', detail: 'An end-to-end portal for event registration, QR check-in, budget tracking, and automated email reminders.' },
+      { name: 'Personal Expense & Budget Analytics Tracker', detail: 'A CSV/manual expense tracker with MongoDB aggregation pipelines and interactive React charts.' },
+      { name: 'Smart Study Notes & Flashcard Sharing Hub', detail: 'A searchable course-notes platform with Markdown previews, tagging, and spaced-repetition quizzes.' },
+      { name: 'Local Service & Clinic Finder with Reviews', detail: 'A geospatial directory using MongoDB 2dsphere indexes to discover nearby clinics, repair shops, and verified hours.' },
+    ],
+  },
+  mern_interview: {
+    title: 'MERN Stack Developer Interview Questions',
+    aliases: ['mern stack developer', 'mern developer', 'mern interview', 'mern stack interview'],
+    overview:
+      'For a MERN stack developer role, interviews typically test React state/lifecycle, Node.js/Express APIs & middleware, MongoDB schema design/indexing, and authentication security.',
+    examples: [
+      { name: 'How does React’s Virtual DOM and reconciliation improve UI updates?', detail: 'React keeps a lightweight in-memory tree (Virtual DOM), compares state changes against the previous tree (diffing), and batches only the minimal real DOM updates.' },
+      { name: 'What is Express middleware and how does next() work?', detail: 'Middleware functions sit between the incoming request and final route handler—used for auth, logging, or validation—and call next() to pass control forward or next(err) to trigger error handling.' },
+      { name: 'How does MongoDB indexing improve query speed, and what is the trade-off?', detail: 'Indexes store sorted references to fields so reads avoid full collection scans, making queries much faster at the cost of extra disk space and slightly slower writes.' },
+      { name: 'How do you securely handle JWT authentication in a MERN app?', detail: 'Sign short-lived access tokens with a strong secret, store them safely (e.g., HttpOnly cookies or secure headers), hash passwords with bcrypt, and validate tokens in auth middleware.' },
+      { name: 'How does the Node.js event loop handle concurrent I/O on a single thread?', detail: 'Node.js delegates non-blocking I/O (network/DB/file operations) to libuv/OS callbacks and processes completed callbacks in event-loop phases without blocking the main thread.' },
+    ],
+  },
   heritage_walking_tour: {
     title: 'Heritage Walking Tour',
     aliases: ['heritage walking tour'],
@@ -428,6 +454,37 @@ const COMPARISONS = [
       'A sudden rainy afternoon is **weather**; a region having hot, dry summers for 30+ years is its **climate**.',
     rows: [
       ['Time Scale', 'Minutes, hours, or days', 'Decades (typically 30+ years)'],
+    ],
+  },
+  {
+    keys: ['react', 'angular'],
+    a: 'React',
+    b: 'Angular',
+    summary:
+      '**React** is a flexible UI library focused on component-based views where you choose your own router and state tools, while **Angular** is a full-featured TypeScript framework with built-in routing, forms, dependency injection, and CLI conventions.',
+    example:
+      'Small teams or startups often pick **React** for fast flexibility; large enterprise teams often pick **Angular** for standardized structure out of the box.',
+    rows: [
+      ['Type', 'UI Library (flexible ecosystem)', 'Full MVC/MVVM Framework (batteries included)'],
+      ['Language', 'JavaScript or TypeScript (JSX)', 'TypeScript by default'],
+      ['Learning Curve', 'Gentler core, choices needed for routing/state', 'Steeper upfront due to RxJS, DI, and modules'],
+      ['Best Fit', 'Custom architectures, rapid iteration', 'Large teams needing strict conventions'],
+    ],
+  },
+  {
+    keys: ['hardware', 'software'],
+    a: 'Hardware',
+    b: 'Software',
+    summary:
+      '**Hardware** refers to the physical components of a computer you can touch (CPU, RAM, screen, keyboard), while **software** refers to the programs and instructions that tell the hardware what to do.',
+    example:
+      'Your laptop’s processor and SSD are **hardware**; the operating system and web browser running on them are **software**.',
+    rows: [
+      ['Nature', 'Physical, tangible devices', 'Intangible code and instructions'],
+      ['Wear & Updates', 'Wears out physically over time', 'Updated or patched via code releases'],
+      ['Examples', 'CPU, RAM, motherboard, monitor', 'Windows/Linux, React, MongoDB, VS Code'],
+    ],
+  },
       ['Scope', 'Day-to-day temperature, rain, wind', 'Long-term regional averages and trends'],
     ],
   },
@@ -530,7 +587,7 @@ export function answerGeneralQuestion(query = '', convState = {}) {
   }
 
   // 2. Check ordinal follow-up ("Explain the second one" / "Explain the second example" / "Explain the second advantage with an example")
-  const ordMatch = lower.match(/\b(?:explain|elaborate\s+on|tell\s+me\s+more\s+about)\s+(?:the\s+)?(first|1st|second|2nd|third|3rd|fourth|4th|fifth|5th)\s*(?:one|example|point|item|advantage|benefit|application|step|feature|disadvantage|limitation)?\b/i);
+  const ordMatch = lower.match(/\b(?:explain|elaborate\s+on|tell\s+me\s+more\s+about)\s+(?:the\s+)?(first|1st|second|2nd|third|3rd|fourth|4th|fifth|5th)\s*(?:one|example|point|item|advantage|benefit|application|step|feature|disadvantage|limitation|answer|question|idea)?\b/i);
   if (ordMatch && Array.isArray(convState.lastListedItems) && convState.lastListedItems.length > 0) {
     const ordMap = { first: 0, '1st': 0, second: 1, '2nd': 1, third: 2, '3rd': 2, fourth: 3, '4th': 3, fifth: 4, '5th': 4 };
     const idx = ordMap[ordMatch[1].toLowerCase()];
@@ -572,6 +629,49 @@ export function answerGeneralQuestion(query = '', convState = {}) {
 
   const { id, entry } = matched;
   let listedItems = convState.lastListedItems || [];
+
+  // Format: Multi-question prompt on the same topic (e.g. "What is cloud computing, what are its advantages, and where is it used?")
+  const asksDefinition = /\b(?:what\s+is|what\s+are\s+the\s+basics\s+of|define|explain)\b/i.test(lower);
+  const asksWhereUsed = /\b(?:where\s+is\s+it\s+used|used\s+for|use\s+cases|applications?|examples?)\b/i.test(lower);
+  const asksProsCons = /\b(?:advantages?|benefits?|pros)\b/i.test(lower);
+  const multiPartCount = [asksDefinition, asksWhereUsed, asksProsCons].filter(Boolean).length;
+  if (multiPartCount >= 2 && (entry.overview || entry.advantages || entry.examples || entry.applications)) {
+    const sections = [];
+    if (asksDefinition && entry.overview) {
+      sections.push(`### What is ${entry.title}?\n${entry.overview}`);
+    }
+    if (asksProsCons && Array.isArray(entry.advantages) && entry.advantages.length > 0) {
+      const count = fmt.requestedCount || entry.advantages.length;
+      const slice = entry.advantages.slice(0, count);
+      sections.push(`### Key Advantages\n${slice.map((a, i) => `${i + 1}. ${a}`).join('\n')}`);
+    }
+    if (asksWhereUsed) {
+      if (Array.isArray(entry.applications) && entry.applications.length > 0) {
+        sections.push(`### Where It Is Used\n${entry.applications.map((a, i) => `${i + 1}. ${a}`).join('\n')}`);
+      } else if (Array.isArray(entry.examples) && entry.examples.length > 0) {
+        listedItems = entry.examples;
+        sections.push(`### Where It Is Used (Examples)\n${entry.examples.map((ex, i) => `${i + 1}. **${ex.name}** — ${ex.detail}`).join('\n')}`);
+      }
+    }
+    if (sections.length >= 2) {
+      return {
+        handled: true,
+        topicId: id,
+        topicTitle: entry.title,
+        listedItems,
+        answer: sections.join('\n\n'),
+      };
+    }
+  }
+
+  // Format: Interview questions request (e.g. "Ask me five questions.")
+  if (id === 'mern_interview' && /\bquestions?\b/i.test(lower) && Array.isArray(entry.examples)) {
+    const count = fmt.requestedCount || entry.examples.length;
+    const slice = entry.examples.slice(0, count);
+    listedItems = slice;
+    const md = `Here are ${slice.length} **MERN Stack Developer** interview questions:\n\n${slice.map((q, i) => `${i + 1}. **${q.name}**`).join('\n')}\n\nLet me know which one you'd like to answer or have me explain!`;
+    return { handled: true, topicId: id, topicTitle: entry.title, listedItems, answer: md };
+  }
 
   // Format: Three lines
   if (fmt.isThreeLines) {

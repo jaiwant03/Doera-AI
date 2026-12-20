@@ -8,11 +8,16 @@ import {
     detectRequestedFormat,
     answerGeneralQuestion,
 } from './knowledgeBaseService.js';
+import {
+    isEmotionalSupportQuery,
+    generateEmotionalSupportResponse,
+} from './emotionalSupportService.js';
 
 export const CONVERSATIONAL_INTENTS = {
     GREETING: 'GREETING',
     FAREWELL: 'FAREWELL',
     GENERAL_CONVERSATION: 'GENERAL_CONVERSATION',
+    EMOTIONAL_SUPPORT: 'EMOTIONAL_SUPPORT',
     DICTIONARY_DEFINITION: 'DICTIONARY_DEFINITION',
     WORD_EXPLANATION: 'WORD_EXPLANATION',
     CONCEPT_EXPLANATION: 'CONCEPT_EXPLANATION',
@@ -34,7 +39,7 @@ const GREETING_PATTERN = /^(?:hi+|hello+|hey+|helo+|hii+|good\s+(?:morning|after
 const NAME_INTRO_GREETING_PATTERN = /^(?:hi+|hello+|hey+|good\s+(?:morning|afternoon|evening))\s*(?:doera(?:\s*ai)?)?[,.!\s]+(?:i\s+am|i'm|my\s+name\s+is)\s+([a-z][a-z\s.'-]{1,30})[!.\s]*$/i;
 const FAREWELL_PATTERN = /^(?:bye+|goodbye|see\s+you(?:\s+(?:later|soon))?|take\s+care|good\s+night|catch\s+you\s+later|talk\s+to\s+you\s+later|farewell|cya)(?:\s+doera(?:\s*ai)?)?[!.\s]*$/i;
 const THANKS_PATTERN = /^(?:thanks?(?:\s+a\s+lot|\s+so\s+much|\s+very\s+much)?|thank\s+you(?:\s+so\s+much|\s+very\s+much)?|thx|ty|appreciated|great\s+help|awesome,?\s+thanks?)(?:\s+doera(?:\s*ai)?)?[!.\s]*$/i;
-const CASUAL_CHECKIN_PATTERN = /^(?:how\s+are\s+you(?:\s+doing)?|how's\s+it\s+going|what's\s+up|whats\s+up|how\s+do\s+you\s+do|who\s+are\s+you|what\s+can\s+you\s+do|what\s+do\s+you\s+do|are\s+you\s+there|can\s+you\s+help\s+me|i\s+need\s+help|nice\s+to\s+meet\s+you|good\s+to\s+see\s+you)(?:\s+doera(?:\s*ai)?)?[?!.\s]*$/i;
+const CASUAL_CHECKIN_PATTERN = /^(?:how\s+are\s+you(?:\s+doing)?|how's\s+it\s+going|how\s+was\s+your\s+day|what's\s+up|whats\s+up|how\s+do\s+you\s+do|who\s+are\s+you|what\s+can\s+you\s+do|what\s+do\s+you\s+do|are\s+you\s+there|can\s+we\s+talk(?:\s*[?!.]\s*(?:i\s+am|i'm)\s+bored)?|i\s+am\s+bored|i'm\s+bored|let's\s+chat|can\s+you\s+help\s+me|i\s+need\s+help|nice\s+to\s+meet\s+you|good\s+to\s+see\s+you)(?:\s+doera(?:\s*ai)?)?[?!.\s]*$/i;
 
 function extractUserName(text = '') {
     const trimmed = String(text || '').trim();
@@ -244,6 +249,9 @@ export function classifyConversationalIntent(text = '', { convState = {} } = {})
     if (THANKS_PATTERN.test(trimmed) || CASUAL_CHECKIN_PATTERN.test(trimmed)) {
         return CONVERSATIONAL_INTENTS.GENERAL_CONVERSATION;
     }
+    if (isEmotionalSupportQuery(trimmed)) {
+        return CONVERSATIONAL_INTENTS.EMOTIONAL_SUPPORT;
+    }
 
     const dictQuery = parseDictionaryQuery(trimmed);
     if (dictQuery) {
@@ -347,6 +355,12 @@ function handleGreetingOrCasual(text = '', intent, convState = {}) {
         ].join('\n');
     }
 
+    if (/how\s+was\s+your\s+day/i.test(lower)) {
+        return `My day's been great—always ready to chat and help out! How has your day been going so far?`;
+    }
+    if (/can\s+we\s+talk|i\s+am\s+bored|i'm\s+bored|let's\s+chat/i.test(lower)) {
+        return `Of course! I'm always happy to chat when you're bored. We could talk about a cool tech concept, brainstorm a fun project idea, test your knowledge with some quick quiz questions, or just talk about what's on your mind. What sounds good?`;
+    }
     if (/how\s+are\s+you|how's\s+it\s+going|what's\s+up|whats\s+up/i.test(lower)) {
         return userName
             ? `I'm doing great, ${userName}, thanks for asking! 😊 Ready to help whenever you are—what's on your mind today?`
@@ -410,6 +424,30 @@ export function generateConversationalResponse(text = '', options = {}) {
         };
     }
 
+    // 1b. Emotional support, encouragement, distress & crisis safety
+    if (intent === CONVERSATIONAL_INTENTS.EMOTIONAL_SUPPORT) {
+        const emo = generateEmotionalSupportResponse(trimmed);
+        return {
+            conversationalIntent: intent,
+            emotionalSubtype: emo.subtype,
+            response: emo.response,
+            topicId: convState.lastTopicId || null,
+            topicTitle: convState.lastTopicTitle || null,
+            listedItems: convState.lastListedItems || [],
+        };
+    }
+
+    // 1c. Interview prep opener ("I am preparing for an interview.")
+    if (/^(?:i\s+am|i'm)\s+preparing\s+for\s+(?:an?\s+)?interview[.!\s]*$/i.test(trimmed)) {
+        return {
+            conversationalIntent: CONVERSATIONAL_INTENTS.EDUCATIONAL_QUESTION,
+            response: `That's great—good preparation makes a huge difference! What role or domain is the interview for (for example, MERN stack developer, backend, data analytics, or general behavioral)? Once you tell me, I can share practice questions or tips tailored to it.`,
+            topicId: 'interview_prep',
+            topicTitle: 'Interview Preparation',
+            listedItems: [],
+        };
+    }
+
     // 2. Dictionary / contextual word definitions
     if (
         intent === CONVERSATIONAL_INTENTS.DICTIONARY_DEFINITION
@@ -421,6 +459,7 @@ export function generateConversationalResponse(text = '', options = {}) {
             const response = formatDictionaryResponse(lookup, {
                 isSimple: dictQuery.isSimple,
                 isUsageRequest: dictQuery.isUsageRequest,
+                relationType: dictQuery.relationType || null,
             });
             return {
                 conversationalIntent: intent,
