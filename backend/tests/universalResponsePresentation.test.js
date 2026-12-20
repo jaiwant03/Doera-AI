@@ -157,4 +157,81 @@ describe('Universal Clean, Natural User-Facing Presentation (Tests 1–8)', () =
     expect(shortMd.length).toBeLessThan(400);
     assertNoInternalLeak(shortMd);
   });
+
+  test('Placeholder Fix 1: Complete hackathon plan with no bracketed placeholders omits placeholder instructions', async () => {
+    const res = await agentGraph.invoke({
+      taskId: `pres_ph1_${Date.now()}`,
+      userId: 'pres-tester',
+      userRequest: 'Organize a 24-hour international college hackathon for 400 participants with a budget of ₹1,00,000.',
+      historyContext: '',
+      attachments: [],
+    });
+    const md = buildUniversalResponse(res);
+
+    expect(md).not.toContain('Complete any [Placeholders]');
+    expect(md).not.toContain('[Placeholders]');
+    expect(md).not.toMatch(/replace the unresolved placeholders/i);
+  });
+
+  test('Placeholder Fix 2 & 3: Response containing actual placeholders identifies those specific placeholders', () => {
+    const mdSingle = buildUniversalResponse({
+      taskId: 'pres_ph2',
+      userRequest: 'Organize a 1-day workshop for 100 students and draft an announcement.',
+      category: 'MISSION_PLANNING',
+      missionType: 'HACKATHON_OR_EVENT',
+      planningData: {
+        missionTitle: 'Workshop Execution Plan',
+        objective: 'Organize a 1-day workshop for 100 students.',
+        scale: { participants: 100, days: 1, duration: '1 Day' },
+      },
+      communicationDrafts: [
+        {
+          type: 'PARTICIPANT_ANNOUNCEMENT',
+          recipient: 'Students',
+          subject: 'Workshop Registration',
+          content: 'Join us on [Event Date] for the hands-on workshop!',
+        },
+      ],
+    });
+    expect(mdSingle).toContain('`[Event Date]`');
+    expect(mdSingle).toContain('[Event Date]');
+    expect(mdSingle).not.toContain('[Placeholders]');
+
+    const mdMulti = buildUniversalResponse({
+      taskId: 'pres_ph3',
+      userRequest: 'Organize a 1-day workshop for 100 students and draft an invite.',
+      category: 'MISSION_PLANNING',
+      missionType: 'HACKATHON_OR_EVENT',
+      planningData: {
+        missionTitle: 'Workshop Execution Plan',
+        objective: 'Organize a 1-day workshop for 100 students.',
+        scale: { participants: 100, days: 1, duration: '1 Day' },
+      },
+      communicationDrafts: [
+        {
+          type: 'PARTICIPANT_ANNOUNCEMENT',
+          recipient: 'Students',
+          subject: 'Workshop Invite',
+          content: 'Date: [Event Date]\nVenue: [Venue Name]\nContact: [Organizer Name] ([Contact Email])\nRegister: [Registration Link]',
+        },
+      ],
+    });
+    expect(mdMulti).toContain('`[Event Date]`');
+    expect(mdMulti).toContain('`[Venue Name]`');
+    expect(mdMulti).toContain('`[Organizer Name]`');
+    expect(mdMulti).toContain('`[Contact Email]`');
+    expect(mdMulti).toContain('`[Registration Link]`');
+    expect(mdMulti).not.toContain('[Placeholders]');
+  });
+
+  test('Placeholder Fix 4: Normal factual answer contains no placeholder instructions', () => {
+    const md = buildUniversalResponse({
+      taskId: 'pres_ph4',
+      userRequest: 'What is a hackathon?',
+      category: 'GENERAL_QUESTION',
+      status: 'COMPLETED',
+      outcome: { responseReceived: 'A hackathon is a collaborative engineering event.' },
+    });
+    expect(md).not.toMatch(/placeholder/i);
+  });
 });

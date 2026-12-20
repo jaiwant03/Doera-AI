@@ -3380,7 +3380,14 @@ function buildMissionPlanningSection(planningWrapper, budgetWrapper, commWrapper
   } else if (isRoadmap) {
     md += `1. Confirm team headcount, target launch date, and approved budget to lock milestone dates.\n2. Validate priority assumptions with stakeholders before committing full execution capacity.\n3. Review the risk mitigations above and assign owners for high-impact items.\n`;
   } else {
-    md += `1. Confirm exact event dates, venue capacity, and institutional approval.\n2. Request written vendor quotations for catering, AV, and printing to verify budget estimates.\n3. Assign named coordinators, mentors, and judges to each TBD role before opening registration.\n4. Complete any \`[Placeholders]\` in draft communications before sending.\n`;
+    md += `1. Confirm exact event dates, venue capacity, and institutional approval.\n2. Request written vendor quotations for catering, AV, and printing to verify budget estimates.\n3. Assign named coordinators, mentors, and judges to each unassigned role before opening registration.\n`;
+    const placeholderMatches = Array.from(md.matchAll(/\[([A-Za-z][A-Za-z0-9\s/_-]{1,40})\](?!\()/g))
+      .map((m) => m[1].trim())
+      .filter((label) => !/^(?:Page\s+\d+|Slide\s+\d+|Sheet:|CSV|Placeholders?|x|\s*)$/i.test(label));
+    const uniquePlaceholders = Array.from(new Set(placeholderMatches));
+    if (uniquePlaceholders.length > 0) {
+      md += `4. Replace the unresolved placeholders (${uniquePlaceholders.map((p) => `\`[${p}]\``).join(', ')}) with confirmed details before sending.\n`;
+    }
   }
 
   return md;
