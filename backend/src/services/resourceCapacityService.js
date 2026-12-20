@@ -97,7 +97,7 @@ export function extractAvailableCapacities(text = '') {
 
     // 2. Wi-Fi / Network bandwidth (supports decimals & "available is 1.5 Gbps", normalizes Gbps -> Mbps)
     const wifiRegexes = [
-      /\b(?:available\s+)?(?:wi-?fi|wifi|internet|network|bandwidth)(?:\s+(?:speed|capacity|bandwidth))?(?:\s+available)?(?:\s+(?:is|of|at|:))?\s*([\d,]+(?:\.\d+)?)\s*(mbps|gbps)\b/gi,
+      /\b(?:available\s+)?(?:wi-?fi|wifi|internet|network|bandwidth)(?:\s+(?:speed|capacity|bandwidth))?(?:\s+available)?(?:\s*(?::|\b(?:is|of|at)\b))?\s*([\d,]+(?:\.\d+)?)\s*(mbps|gbps)\b/gi,
       /\b([\d,]+(?:\.\d+)?)\s*(mbps|gbps)\s*(?:wi-?fi|wifi|internet|network|bandwidth)\b/gi,
     ];
     for (const re of wifiRegexes) {
