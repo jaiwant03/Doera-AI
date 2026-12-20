@@ -14,6 +14,9 @@ import {
 import { classifyLocalRequest } from './nlp/requestUnderstanding.js';
 import { analyzeNaturalLanguageRequest } from './nlp/universalNlu.js';
 import { classifyConversationalIntent, CONVERSATIONAL_INTENTS } from './conversational/conversationalResponder.js';
+import { findKnowledgeTopic } from './conversational/knowledgeBaseService.js';
+import { isEmotionalSupportQuery } from './conversational/emotionalSupportService.js';
+import { parseDictionaryQuery } from './conversational/dictionaryService.js';
 
 export const CATEGORIES = {
   RESEARCH: 'RESEARCH',
@@ -49,7 +52,12 @@ class UniversalIntentService {
       hasHistory: Boolean(historyContext || contextOptions?.hasHistory),
     });
 
-    if (nlu.isContextlessAmbiguous) {
+    if (
+      nlu.isContextlessAmbiguous &&
+      !findKnowledgeTopic(text) &&
+      !isEmotionalSupportQuery(text) &&
+      !parseDictionaryQuery(text)
+    ) {
       return {
         primaryObjective: text,
         categories: [CATEGORIES.GENERAL_QUESTION],
