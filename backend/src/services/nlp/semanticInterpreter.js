@@ -202,6 +202,18 @@ export function interpretSemanticIntent(userRequest, {
     scores.COMMUNICATION -= 0.35;
   }
 
+  // Data Analytics vs Planning guard: budget/targets/launch/campaign planning without a dataset or statistical/chart request is NOT Data Analytics
+  const hasExplicitDataArtifact =
+    att.hasSpreadsheet ||
+    /\b(?:dataset|dataframe|csv|tsv|excel|spreadsheet|sheet|table|bar\s+chart|line\s+chart|pie\s+chart|chart|graph|plot|histogram|scatter|variance|standard\s*deviation|std\s*dev|stdev|regression|correlation|skewness|kurtosis|quartiles?|iqr|average|mean|median|mode|uploaded\s+(?:data|file|records?|financial)|from\s+(?:the\s+|an?\s+)?(?:csv|excel|spreadsheet|file))\b/i.test(normalized);
+  if (
+    !hasExplicitDataArtifact &&
+    (scores.MISSION_PLANNING >= 0.65 ||
+      /\b(?:plan|organize|create|build|design)\s+(?:a|an|the|my|our)?\s*(?:\d+[-\s]?(?:day|week|month)\s+)?(?:[\w-]+\s+){0,5}(?:campaign|launch|roadmap|workshop|hackathon|event|conference|project|visit|strategy|rollout)\b/i.test(normalized))
+  ) {
+    scores.DATA_ANALYSIS = Math.min(scores.DATA_ANALYSIS, 0.25);
+  }
+
   // Location / Local Service Research semantic scoring
   const hasSpatialCue = Boolean(
     localReq.location?.mode === 'USER_SPECIFIED' ||

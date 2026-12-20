@@ -890,42 +890,42 @@ Output JSON ONLY:
         dates: {
           fieldKey: 'dates',
           item: 'Event Dates',
-          proposedValue: `Proposed Sample: 14–15 November 2026 (09:00 AM Day 1 to 09:00 AM Day 2, ${hoursLabel})`,
+          proposedValue: `Proposed Sample: 14–15 November 2026 (09:00 AM 14 Nov 2026 to 09:00 AM 15 Nov 2026, ${hoursLabel} — illustrative, unconfirmed)`,
           confirmationRequired: 'Yes — Confirm academic calendar & venue availability',
           isSampleProposal: true,
         },
         venue: {
           fieldKey: 'venue',
           item: 'Venue Name',
-          proposedValue: `Proposed Sample: Main Auditorium & Innovation Block (Sample Campus Venue, ${capLabel}-seat capacity)`,
+          proposedValue: `Proposed Sample: Main Auditorium & Innovation Block (Sample Campus Venue, ${capLabel}-seat capacity — unconfirmed)`,
           confirmationRequired: 'Yes — Confirm auditorium booking & power/Wi-Fi readiness',
           isSampleProposal: true,
         },
         facultyCoordinator: {
           fieldKey: 'facultyCoordinator',
           item: 'Faculty Coordinator',
-          proposedValue: 'Proposed Sample: Dr. Ananya Rao (Sample Faculty Coordinator, Dept. of CSE — faculty.coordinator@example.edu)',
+          proposedValue: 'Proposed Sample: Dr. Ananya Rao (Sample Faculty Coordinator, Dept. of CSE — faculty.coordinator@example.edu; unconfirmed)',
           confirmationRequired: 'Yes — Confirm faculty nomination & department approval',
           isSampleProposal: true,
         },
         organizingLead: {
           fieldKey: 'organizingLead',
           item: 'Organizing Committee Lead',
-          proposedValue: 'Proposed Sample: Arjun Menon (Sample Student Lead, Organizing Committee — org.lead@example.edu)',
+          proposedValue: 'Proposed Sample: Arjun Menon (Sample Student Lead, Organizing Committee — org.lead@example.edu; unconfirmed)',
           confirmationRequired: 'Yes — Confirm student lead appointment',
           isSampleProposal: true,
         },
         mentors: {
           fieldKey: 'mentors',
           item: 'Mentor Names',
-          proposedValue: 'Proposed Sample: Sample Mentor 1 (Cloud & AI), Sample Mentor 2 (Full-Stack Systems), Sample Mentor 3 (Product & UX)',
+          proposedValue: 'Proposed Sample (10 allocated, invitations not sent/accepted): Sample Mentor 1 (Cloud & Distributed Systems), Sample Mentor 2 (Applied AI/ML), Sample Mentor 3 (Full-Stack Web), Sample Mentor 4 (Mobile & Edge), Sample Mentor 5 (Cybersecurity), Sample Mentor 6 (DevOps & Infra), Sample Mentor 7 (Data Engineering), Sample Mentor 8 (UI/UX & Product), Sample Mentor 9 (FinTech & APIs), Sample Mentor 10 (Open-Source & Pitching)',
           confirmationRequired: 'Yes — Confirm actual mentor invitations & availability',
           isSampleProposal: true,
         },
         judges: {
           fieldKey: 'judges',
           item: 'Judges',
-          proposedValue: 'Proposed Sample: Sample Judge 1 (Industry Architect), Sample Judge 2 (Academic Researcher), Sample Judge 3 (Startup Founder)',
+          proposedValue: 'Proposed Sample (8 allocated, invitations not sent/accepted): Sample Judge 1 (Enterprise Cloud Architect), Sample Judge 2 (AI Research Scientist), Sample Judge 3 (Startup CTO), Sample Judge 4 (Senior Faculty Evaluator), Sample Judge 5 (Product Engineering Director), Sample Judge 6 (Cybersecurity Lead), Sample Judge 7 (Open-Source Maintainer), Sample Judge 8 (Venture / Innovation Mentor)',
           confirmationRequired: 'Yes — Confirm jury panel invitations & conflict checks',
           isSampleProposal: true,
         },
@@ -1806,18 +1806,86 @@ Output JSON ONLY:
     }
 
     if (isMarketing) {
+      const requestedDays = Number(constraints.requestedDays) || 0;
+      const isShortDailyCampaign = requestedDays > 0 && requestedDays <= 14;
+      const dailySchedule = [];
+      if (isShortDailyCampaign) {
+        const dayTemplates = [
+          {
+            title: 'Campaign Kickoff, Demo Readiness & Channel Setup',
+            items: [
+              { time: '09:00 AM - 12:30 PM', activity: 'Finalize product demonstration scripts, staging environment, and measurable KPI targets (CTR, demo signups, qualified leads)', owner: 'Product & Growth Lead' },
+              { time: '02:00 PM - 06:00 PM', activity: 'Publish teaser creatives, configure UTM tracking, and launch Day 1 social media awareness wave', owner: 'Social Media & Creative Team' },
+            ],
+          },
+          {
+            title: 'Social Media Push & Initial Customer Outreach',
+            items: [
+              { time: '09:30 AM - 01:00 PM', activity: 'Execute targeted customer outreach (email, LinkedIn, partner communities) and schedule live product demo slots', owner: 'Customer Outreach Team' },
+              { time: '02:30 PM - 06:00 PM', activity: 'Run A/B social ad variations, publish short product demo clips, and track early engagement metrics', owner: 'Performance Marketing' },
+            ],
+          },
+          {
+            title: 'Product Demonstrations & Mid-Campaign Optimization',
+            items: [
+              { time: '10:00 AM - 01:30 PM', activity: 'Host interactive product demonstration sessions for early adopters and capture live feedback', owner: 'Product Demo & Solutions Team' },
+              { time: '03:00 PM - 06:00 PM', activity: 'Reallocate social ad spend toward top-converting messaging and follow up with demo attendees', owner: 'Analytics & Growth' },
+            ],
+          },
+          {
+            title: 'Pre-Launch Hype, Partner Amplification & Dry Run',
+            items: [
+              { time: '09:30 AM - 01:00 PM', activity: 'Conduct full launch-day A/V, live demo, and landing-page load dry run; confirm speaker/demo slots', owner: 'Launch Operations Lead' },
+              { time: '02:00 PM - 06:00 PM', activity: 'Trigger countdown social campaign and high-intent customer outreach reminders for Launch Day', owner: 'Outreach & Social Team' },
+            ],
+          },
+          {
+            title: 'Launch Day Execution, Live Demos & KPI Review',
+            items: [
+              { time: '09:00 AM - 01:00 PM', activity: 'Execute Launch Day keynote, live product demonstrations, and real-time social media coverage', owner: 'Core Launch Team' },
+              { time: '02:00 PM - 06:00 PM', activity: 'Run 1-on-1 customer onboarding consultations, tally measurable targets (demos, leads, conversions), and log post-launch follow-ups', owner: 'Sales, Outreach & Analytics' },
+            ],
+          },
+        ];
+        for (let d = 1; d <= requestedDays; d += 1) {
+          const tpl = dayTemplates[Math.min(d - 1, dayTemplates.length - 1)];
+          dailySchedule.push({
+            day: `Day ${d}: ${d > 5 && d < requestedDays ? 'Extended Campaign Outreach & Demo Wave' : tpl.title}`,
+            items: tpl.items,
+          });
+        }
+      }
+
       return {
         planKind: 'BUSINESS_OR_MARKETING',
         missionType: MISSION_TYPES.BUSINESS_STRATEGY,
-        missionTitle: `Marketing Campaign Execution Plan (${durationLabel})`,
+        missionTitle: `Marketing & Product Launch Execution Plan (${durationLabel})`,
         objective: text,
-        scale: { duration: durationLabel, targetAudience: 'Target Buyer Personas & Demand-Gen Channels' },
+        scale: { duration: durationLabel, targetAudience: 'Target Buyer Personas, Early Adopters & Demand-Gen Channels' },
         phases: [
-          { phase: 'Phase 1: Audience Positioning, KPIs & Channel Selection', milestones: ['Define buyer personas, core messaging hooks, and target CAC/CTR/ROAS KPIs', 'Select primary acquisition channels (search, social, email, content/partners)'] },
-          { phase: 'Phase 2: Creative Production, UTM Attribution & A/B Launch', milestones: ['Produce ad creatives, landing pages, and automated email nurture flows', 'Launch A/B split tests across top 2–3 messaging angles with conversion tracking'] },
-          { phase: 'Phase 3: Funnel Optimization, Retargeting & Attribution Audit', milestones: ['Pause underperforming creatives and scale highest-ROAS ad sets', 'Audit lead-to-conversion attribution and compile channel ROI breakdown'] },
+          {
+            phase: 'Phase 1: Positioning, Demo Readiness & Measurable Targets',
+            milestones: [
+              'Define buyer personas, core value proposition, and measurable targets (e.g., demo bookings, landing-page conversion rate, qualified leads, CAC)',
+              'Prepare product demonstration environment, walkthrough scripts, and backup offline demo assets',
+            ],
+          },
+          {
+            phase: 'Phase 2: Social Media Marketing & Customer Outreach',
+            milestones: [
+              'Publish multi-channel social media creatives with UTM attribution and A/B messaging tests',
+              'Execute segmented customer outreach (email, community, partner referrals) to book product demonstrations',
+            ],
+          },
+          {
+            phase: 'Phase 3: Launch-Day Activities & Post-Launch Attribution',
+            milestones: [
+              'Deliver Launch-Day live product demonstrations, customer Q&A, and real-time social amplification',
+              'Reconcile campaign spend, measure target attainment against KPIs, and initiate post-launch lead nurture',
+            ],
+          },
         ],
-        schedule: [
+        schedule: isShortDailyCampaign ? dailySchedule : [
           {
             day: `Weeks 1–${w1End}: Positioning, Channel Mix & Creative Assets`,
             items: [
@@ -1840,17 +1908,28 @@ Output JSON ONLY:
             ],
           },
         ],
+        resources: [
+          { category: 'Product Demonstration Setup (Proposed)', details: 'Interactive demo sandbox, backup recorded walkthroughs, presentation deck, and lead-capture QR/forms (requires pre-launch tech check).' },
+          { category: 'Social Media & Outreach Stack (Proposed)', details: 'Social scheduling & ad manager accounts, UTM-tagged landing page, CRM/email outreach list, and creative asset kit.' },
+          { category: 'Launch-Day Operations (Proposed)', details: 'A/V & streaming setup for live demos, support desk coverage, and real-time analytics dashboard.' },
+        ],
+        volunteers: [
+          { team: 'Campaign Leadership', roleTitle: 'Campaign & Launch Lead', headcount: 1, responsibility: 'Overall launch execution, budget control & KPI tracking (assignee to be confirmed)' },
+          { team: 'Product & Engineering', roleTitle: 'Product Demonstration Lead', headcount: 2, responsibility: 'Live & recorded product demos, technical Q&A & sandbox stability (assignees to be confirmed)' },
+          { team: 'Growth & Content', roleTitle: 'Social Media & Creative Lead', headcount: 2, responsibility: 'Ad creatives, daily social posts, A/B testing & launch-day live coverage (assignees to be confirmed)' },
+          { team: 'Sales & Partnerships', roleTitle: 'Customer Outreach & Follow-Up Lead', headcount: 2, responsibility: 'Outbound prospect outreach, demo scheduling & post-launch lead conversion (assignees to be confirmed)' },
+        ],
         tasks: [
-          { id: 'MKT-01', title: 'Define audience positioning, channel mix, and conversion KPIs', owner: 'Growth Lead', dependsOn: [] },
-          { id: 'MKT-02', title: 'Build creative assets, UTM tracking, and launch A/B channel tests', owner: 'Creative & Performance', dependsOn: ['MKT-01'] },
-          { id: 'MKT-03', title: 'Optimize conversion funnel and publish channel attribution ROI audit', owner: 'Analytics Team', dependsOn: ['MKT-02'] },
+          { id: 'MKT-01', title: 'Define measurable KPI targets, demo scripts, and channel budget allocation', owner: 'Campaign & Growth Lead', dependsOn: [] },
+          { id: 'MKT-02', title: 'Launch social media creatives, UTM tracking, and customer outreach sequences', owner: 'Social & Outreach Teams', dependsOn: ['MKT-01'] },
+          { id: 'MKT-03', title: 'Execute Launch-Day live product demonstrations and review target KPI attainment', owner: 'Product Demo & Analytics', dependsOn: ['MKT-02'] },
         ],
         risks: [
-          { risk: 'Rising cost-per-lead or creative fatigue on paid social/search channels', probability: 'Medium', impact: 'High', mitigation: 'Cap pilot spend at 15% until A/B winners clear target CTR and CPL thresholds.' },
-          { risk: 'Broken UTM attribution obscuring true channel ROI', probability: 'Low', impact: 'High', mitigation: 'Verify end-to-end conversion events in staging before ad spend goes live.' },
+          { risk: 'Rising cost-per-lead or creative fatigue on paid social channels', probability: 'Medium', impact: 'High', mitigation: 'Cap pilot spend during initial days until A/B winners clear target CTR and CPL thresholds.' },
+          { risk: 'Live product demo technical glitch or broken UTM attribution on Launch Day', probability: 'Low', impact: 'High', mitigation: 'Conduct a full staging dry run 24 hours before launch and keep a pre-recorded backup demo ready.' },
         ],
         missingInformation: [
-          'Approved media spend budget, primary geographic market, and target CAC/conversion goal.',
+          'Approved media spend budget, primary geographic market, and numeric target CAC/conversion goals.',
         ],
       };
     }

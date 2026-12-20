@@ -474,6 +474,22 @@ class BudgetAgent {
       );
     }
 
+    if (/\b(marketing\s+campaign|product\s+launch|startup\s+(?:product\s+)?launch|digital\s+marketing|go[-\s]?to[-\s]?market)\b/i.test(lower) && !isHackathon && !isConference && !isWorkshop && !isFest) {
+      return buildAllocatedRows(
+        [],
+        [
+          { share: 0.32, category: 'Social Media & Digital Marketing (Estimate)', item: 'Paid social ads, launch creatives, short-form video & influencer/creator promotion' },
+          { share: 0.24, category: 'Product Demonstrations & Collateral (Estimate)', item: 'Interactive demo booths, product walkthrough assets, landing page & printed/digital brochures' },
+          { share: 0.18, category: 'Customer Outreach & Lead Generation (Estimate)', item: 'Outbound email/CRM outreach tooling, prospect onboarding incentives & follow-up kits' },
+          { share: 0.18, category: 'Launch-Day Operations & A/V (Estimate)', item: 'Live/virtual launch-day staging, A/V streaming, signage & event logistics' },
+        ],
+        [
+          'Cap paid social ad spend during Day 1–2 validation before scaling top-performing creatives.',
+          'All line-item allocations are indicative planning estimates requiring written vendor/agency quotes.',
+        ]
+      );
+    }
+
     if (isFest || (!isHackathon && missionType === MISSION_TYPES.EVENT_PLANNING)) {
       return buildAllocatedRows(
         [

@@ -76,6 +76,10 @@ class UniversalIntentService {
       if (filteredFeatures.includes('MISSION_PLANNING') && filteredFeatures.includes('LOCATION_DISCOVERY') && !hasExplicitLocalSearch) {
         filteredFeatures = filteredFeatures.filter((f) => f !== 'LOCATION_DISCOVERY');
       }
+      const hasExplicitDatasetCue = Boolean(nlu.attachments?.hasSpreadsheet) || /\b(dataset|dataframe|csv|tsv|excel|spreadsheet|chart|graph|variance|standard\s*deviation|correlation|regression|from\s+(?:the\s+|an?\s+)?(?:csv|excel|spreadsheet|file))\b/i.test(lower);
+      if (filteredFeatures.includes('MISSION_PLANNING') && filteredFeatures.includes('DATA_ANALYSIS') && !hasExplicitDatasetCue) {
+        filteredFeatures = filteredFeatures.filter((f) => f !== 'DATA_ANALYSIS');
+      }
       if (filteredFeatures.length > 1) {
         const featureToAgent = {
           DOCUMENT_ANALYSIS: 'Document',
@@ -138,7 +142,7 @@ class UniversalIntentService {
 
     const isEventOrBudgetPlanContext =
       !hasSpreadsheetAttachment &&
-      /\b(hackathon|symposium|conference|summit|seminar|workshop|fest|meetup|colloquium|crowdfunding|fundraising|campaign|delegates|attendees|participants|students|researchers|budget|cost\s+breakdown|expense\s+plan)\b/i.test(lower) &&
+      /\b(hackathon|symposium|conference|summit|seminar|workshop|fest|meetup|colloquium|crowdfunding|fundraising|campaign|industrial\s+visit|product\s+launch|startup\s+launch|roadmap|execution\s*plan|project\s+plan|rollout|delegates|attendees|participants|students|researchers|budget|cost\s+breakdown|expense\s+plan)\b/i.test(lower) &&
       !/\b(dataset|dataframe|csv|excel|spreadsheet|variance|standard\s*deviation|std\s*dev|stdev|regression|correlation|skewness|kurtosis|quartiles?|iqr)\b/i.test(lower);
 
     const isDataAnalysis = hasSpreadsheetAttachment ||
@@ -174,7 +178,7 @@ class UniversalIntentService {
       (/\b(cost\s+breakdown|expense\s+plan|budget\s+(?:plan|breakdown|estimate|allocation))\b/i.test(lower) ||
         (/\bbudget\b/i.test(lower) && !/\b(?:with|under|within|at)\s+(?:a\s+)?budget\b/i.test(lower) && !/\b(hackathon|coding\s+marathon|workshop|conference|symposium|bootcamp|seminar|meetup|summit|fest|festival)\b/i.test(lower))) &&
       /(prepare|calculate|create|estimate|plan|breakdown|make|for)/i.test(lower) &&
-      !/\b(schedule|timeline|itinerary|agenda|roadmap|execution\s*plan|complete\s*plan|organize|host)\b/i.test(lower);
+      !/\b(schedule|timeline|itinerary|agenda|roadmap|execution\s*plan|complete\s*plan|organize|host|product\s+launch|launch\s+plan|marketing\s+campaign|startup)\b/i.test(lower);
     const isInformationalQuestion =
       /^\s*(?:what\s+is|what\s+are|who\s+is|when\s+is|where\s+is|why\s+is|how\s+does|define|explain(?:\s+the\s+difference)?|tell\s+me\s+about|meaning\s+of|difference\s+between)\b/i.test(lower) ||
       /\?\s*$/.test(lower);

@@ -3349,26 +3349,40 @@ function buildMissionPlanningSection(planningWrapper, budgetWrapper, commWrapper
     .filter((ev) => ev && !seenMissingKeys.has(ev.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()));
 
   if (combinedConflicts.length > 0 || combinedMissing.length > 0 || naturalFindings.length > 0) {
-    md += `### ${sectionNum++}. Key Assumptions & Considerations\n\n`;
-    if (combinedConflicts.length > 0) {
-      combinedConflicts.forEach((c) => {
-        md += `- ${c.message || String(c)}\n`;
-      });
+    const candidateBullets = [];
+    combinedConflicts.forEach((c) => candidateBullets.push(String(c.message || c).trim()));
+    naturalFindings.forEach((f) => candidateBullets.push(String(f).trim()));
+    combinedMissing.forEach((m) => {
+      const cleanM = String(m)
+        .replace(/^PENDING_CONFIRMATION:\s*/i, '')
+        .replace(/\bTBD\b/g, 'to be assigned')
+        .trim();
+      if (cleanM) candidateBullets.push(cleanM);
+    });
+
+    const dedupedBullets = [];
+    const normBullet = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+    for (const b of candidateBullets) {
+      const nb = normBullet(b);
+      if (!nb) continue;
+      // Skip if an existing bullet already contains this text, or replace shorter existing bullet with this fuller one
+      const coveredByExisting = dedupedBullets.some((eb) => normBullet(eb).includes(nb));
+      if (coveredByExisting) continue;
+      for (let i = dedupedBullets.length - 1; i >= 0; i--) {
+        if (nb.includes(normBullet(dedupedBullets[i]))) {
+          dedupedBullets.splice(i, 1);
+        }
+      }
+      dedupedBullets.push(b);
     }
-    if (naturalFindings.length > 0) {
-      naturalFindings.forEach((f) => {
-        md += `- ${f}\n`;
+
+    if (dedupedBullets.length > 0) {
+      md += `### ${sectionNum++}. Key Assumptions & Considerations\n\n`;
+      dedupedBullets.forEach((b) => {
+        md += `- ${b}\n`;
       });
+      md += `\n`;
     }
-    if (combinedMissing.length > 0) {
-      combinedMissing.forEach((m) => {
-        const cleanM = String(m)
-          .replace(/^PENDING_CONFIRMATION:\s*/i, '')
-          .replace(/\bTBD\b/g, 'to be assigned');
-        md += `- ${cleanM}\n`;
-      });
-    }
-    md += `\n`;
   }
 
   // 10b. Proposed Event Details and Sample Contacts
@@ -3402,7 +3416,108 @@ function buildMissionPlanningSection(planningWrapper, budgetWrapper, commWrapper
     }
   }
 
+  if (Array.isArray(plan?.proposedSampleDetails) && plan.proposedSampleDetails.length > 0) {
+    md = applyProposedSampleDetailsToMarkdown(md, plan);
+  }
+
   return md;
+}
+
+/**
+ * Synchronizes proposed sample details from `plan.proposedSampleDetails` across
+ * all rendered plan sections so the plan has a single consistent source of truth
+ * while keeping every sample entry clearly labelled as illustrative and unconfirmed.
+ */
+function applyProposedSampleDetailsToMarkdown(md, plan) {
+  const byKey = new Map(
+    (plan.proposedSampleDetails || []).map((row) => [row.fieldKey, row])
+  );
+  let out = md;
+
+  if (byKey.has('dates')) {
+    out = out
+      .replace(/Day 1 09:00 AM ➔ Day 2 09:00 AM/g, '14 Nov 2026 09:00 AM ➔ 15 Nov 2026 09:00 AM (Proposed — Unconfirmed)')
+      .replace(/from Day 1 09:00 AM to Day 2 09:00 AM/gi, 'from 14 Nov 2026 09:00 AM to 15 Nov 2026 09:00 AM (proposed dates, unconfirmed)')
+      .replace(/\(Day 1\)/g, '(14 Nov 2026 — Proposed)')
+      .replace(/\(Closing Morning\)/g, '(15 Nov 2026 Morning — Proposed)')
+      .replace(/at least 7 days before Day 1\b/gi, 'at least 7 days before 14 November 2026 (proposed start date)');
+  }
+
+  if (byKey.has('venue')) {
+    out = out
+      .replace(/Main Auditorium \/ Exhibition Hall \+ Breakout Rooms/g, 'Main Auditorium & Innovation Block (Proposed Sample Venue — Unconfirmed)')
+      .replace(/Confirm venue capacity >=/g, 'Confirm Main Auditorium & Innovation Block (proposed sample venue) capacity >=')
+      .replace(/book a venue with >=/g, 'confirm Main Auditorium & Innovation Block (proposed sample venue) with >=');
+  }
+
+  if (byKey.has('dates') || byKey.has('venue')) {
+    const dateNote = byKey.has('dates') ? '14–15 November 2026' : 'exact calendar dates';
+    const venueNote = byKey.has('venue') ? 'Main Auditorium & Innovation Block' : 'venue/room';
+    out = out.replace(
+      /Exact event calendar dates and venue\/room confirmation are not specified in the prompt\./gi,
+      `Proposed sample event dates (${dateNote}) and venue (${venueNote}) are illustrative only and require formal institutional confirmation.`
+    );
+  }
+
+  if (byKey.has('facultyCoordinator') || byKey.has('organizingLead')) {
+    const parts = [];
+    if (byKey.has('facultyCoordinator')) parts.push('Proposed Faculty Coordinator: Dr. Ananya Rao [faculty.coordinator@example.edu, unconfirmed]');
+    if (byKey.has('organizingLead')) parts.push('Proposed Organizing Committee Lead: Arjun Menon [org.lead@example.edu, unconfirmed]');
+    out = out.replace(
+      /(Core Organizing Committee \(Event Organizers\).*?)\(lead TBD\)/g,
+      `$1(${parts.join('; ')})`
+    );
+    out = out.replace(
+      /Confirmed faculty coordinator, industry mentor, and judging panel names are required prior to launch\./gi,
+      'Proposed faculty coordinator (Dr. Ananya Rao), organizing lead (Arjun Menon), and sample mentor/judge rosters are illustrative only; real nominations and acceptances are required prior to launch.'
+    );
+  }
+
+  if (byKey.has('mentors')) {
+    out = out.replace(
+      /(Mentorship, Jury & Rules \(Mentors \/ Facilitators\).*?)\(assignees TBD\)/g,
+      '$1(Proposed Illustrative Panel: Sample Mentor 1–10 — unconfirmed; invitations not sent/accepted)'
+    );
+  }
+
+  if (byKey.has('judges')) {
+    out = out
+      .replace(
+        /(Judging Panel \(Judges \/ Evaluators\).*?)\(assignees TBD\)/g,
+        '$1(Proposed Illustrative Jury: Sample Judge 1–8 — unconfirmed; invitations not sent/accepted)'
+      )
+      .replace(/Judging Panel \(TBD\)/g, 'Judging Panel (Sample Judges 1–8 — illustrative, unconfirmed)');
+  }
+
+  if (byKey.has('cateringVendor') || byKey.has('avVendor')) {
+    const catText = byKey.has('cateringVendor')
+      ? 'catering (proposed sample: Campus Hospitality Services, catering.sample@example.com, +91-00000-00001 — unconfirmed)'
+      : 'catering';
+    const avText = byKey.has('avVendor')
+      ? 'A/V hardware (proposed sample: Campus Media & IT Support, av.support@example.edu, +91-00000-00002 — unconfirmed)'
+      : 'A/V hardware';
+    out = out.replace(
+      /Lock written vendor quotes for catering, A\/V hardware, and contingency reserve/g,
+      `Lock written vendor quotes for ${catText}, ${avText}, and contingency reserve`
+    );
+  }
+
+  if (byKey.has('registrationLink')) {
+    out = out.replace(
+      /registration intake form/g,
+      'registration intake form (proposed sample URL: https://events.example.edu/hackathon-2026/register — illustrative, not live)'
+    );
+  }
+
+  // Replace remaining generic TBD placeholders in Team Responsibilities when sample details are active
+  out = out
+    .replace(/\(7 staffing categories; individual assignees TBD\)/g, '(7 staffing categories; illustrative sample assignments shown — unconfirmed)')
+    .replace(/(Registration & Check-In Desk \(Registration Volunteers\).*?)\(lead TBD\)/g, '$1(Proposed Sample Lead: Sample Registration Lead [unconfirmed]; 5 student volunteer slots unassigned)')
+    .replace(/(Hospitality & Meals Team \(Hospitality Volunteers\).*?)\(lead TBD\)/g, '$1(Proposed Sample Lead: Sample Hospitality Lead [unconfirmed]; 3 hospitality volunteer slots unassigned)')
+    .replace(/(Technical & A\/V Support \(Technical Volunteers\).*?)\(lead TBD\)/g, '$1(Proposed Sample Lead: Sample Tech/A/V Lead [unconfirmed]; 2 tech volunteer slots unassigned)')
+    .replace(/(Security & Participant Welfare \(Security & Welfare Volunteers\).*?)\(lead TBD\)/g, '$1(Proposed Sample Lead: Sample Safety & Welfare Lead [unconfirmed]; 2 safety/welfare volunteer slots unassigned)');
+
+  return out;
 }
 
 export {
