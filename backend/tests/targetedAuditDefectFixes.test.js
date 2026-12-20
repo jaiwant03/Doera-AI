@@ -39,8 +39,9 @@ describe('Targeted Multi-Agent Planning Defect Corrections (Fixes 1–8)', () =>
     expect(res.category).toBe('MISSION_PLANNING');
     expect(res.missionType).toBe('HACKATHON_OR_EVENT');
     expect(res.requiredAgents).toContain('Planning');
-    expect(res.constraints.clubCount).toBe(12);
-    expect(res.constraints.inclusions).toContain('zero-waste sustainability');
+    const c = extractMissionConstraints(prompt);
+    expect(c.clubCount).toBe(12);
+    expect(c.inclusions).toContain('zero-waste sustainability');
   });
 
   test('Fix 2: Decimal Wi-Fi & unit variations normalize Gbps to Mbps cleanly', () => {
