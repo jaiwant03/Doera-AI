@@ -613,12 +613,13 @@ class VerificationAgent {
         (bv.discrepancies || []).forEach((d) => conflicts.push(d));
       }
 
+      const cur = reconciled.currencySymbol || (reconciled.currency === 'USD' ? '$' : '₹');
       checks.push(
         buildCheck({
           checkName: 'BUDGET_ARITHMETIC_VALID',
           label: 'Budget Row & Total Arithmetic',
           status: bv.itemArithmeticValid && bv.totalArithmeticValid && bv.percentageValid ? 'Passed' : 'Needs Attention',
-          evidence: `Checked ${reconciled.lineItems.length} rows: Unit Cost × Quantity = Line Total for every row; exact sum = ₹${reconciled.calculatedTotal.toLocaleString()} (${reconciled.percentageSum}%).`,
+          evidence: `Checked ${reconciled.lineItems.length} rows: Unit Cost × Quantity = Line Total for every row; exact sum = ${cur}${reconciled.calculatedTotal.toLocaleString()} (${reconciled.percentageSum}%).`,
           explanation:
             bv.itemArithmeticValid && bv.totalArithmeticValid
               ? 'Deterministic integer/exact arithmetic verified with zero rounding drift.'
@@ -628,7 +629,7 @@ class VerificationAgent {
           checkName: 'BUDGET_WITHIN_LIMIT',
           label: 'Budget Cap Compliance',
           status: bv.withinBudgetLimit ? 'Passed' : 'Needs Attention',
-          evidence: `Calculated total ₹${reconciled.calculatedTotal.toLocaleString()} vs target limit ₹${reconciled.budgetConstraint.toLocaleString()} (unallocated buffer: ₹${reconciled.variance.toLocaleString()}).`,
+          evidence: `Calculated total ${cur}${reconciled.calculatedTotal.toLocaleString()} vs target limit ${cur}${reconciled.budgetConstraint.toLocaleString()} (unallocated buffer: ${cur}${reconciled.variance.toLocaleString()}).`,
           explanation: bv.withinBudgetLimit ? 'Plan remains strictly within stated ceiling.' : 'Total exceeds user budget ceiling.',
         }),
         buildCheck({
@@ -637,7 +638,7 @@ class VerificationAgent {
           status: reconciled.costPerParticipant !== null ? 'Passed' : 'Not Verified',
           evidence:
             reconciled.costPerParticipant !== null
-              ? `₹${reconciled.calculatedTotal.toLocaleString()} ÷ ${reconciled.participantCount} attendees = ₹${reconciled.costPerParticipant.toLocaleString()} per participant.`
+              ? `${cur}${reconciled.calculatedTotal.toLocaleString()} ÷ ${reconciled.participantCount} attendees = ${cur}${reconciled.costPerParticipant.toLocaleString()} per participant.`
               : 'Participant headcount omitted; per-person cost requires headcount input.',
           explanation: 'Unit economics validated against attendee count.',
         }),

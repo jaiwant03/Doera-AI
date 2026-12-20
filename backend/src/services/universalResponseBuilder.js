@@ -3294,10 +3294,17 @@ function buildMissionPlanningSection(planningWrapper, budgetWrapper, commWrapper
     }
   }
 
-  const combinedConflicts = [
+  const rawCombinedConflicts = [
     ...(Array.isArray(plan?.conflicts) ? plan.conflicts : []),
     ...(Array.isArray(budget?.conflicts) ? budget.conflicts : []),
   ];
+  const seenConflictKeys = new Set();
+  const combinedConflicts = rawCombinedConflicts.filter((c) => {
+    const key = `${c?.type || ''}|${c?.message || String(c || '')}`;
+    if (seenConflictKeys.has(key)) return false;
+    seenConflictKeys.add(key);
+    return true;
+  });
 
   if (userFacingChecks.length > 0 || combinedMissing.length > 0 || combinedConflicts.length > 0) {
     md += `### ${sectionNum++}. Validation and Assumptions\n\n`;
