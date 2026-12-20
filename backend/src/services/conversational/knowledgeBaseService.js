@@ -373,7 +373,7 @@ const KNOWLEDGE_TOPICS = {
   },
   mern_project_ideas: {
     title: 'MERN Stack Project Ideas',
-    aliases: ['mern stack project ideas', 'mern project ideas', 'mern stack projects', 'build using mern'],
+    aliases: ['mern stack project ideas', 'innovative mern stack project ideas', 'mern project ideas', 'mern stack projects', 'build using mern'],
     overview:
       'Here are five practical MERN stack (MongoDB, Express.js, React, Node.js) project ideas suitable for portfolios, hackathons, or team builds:',
     examples: [
@@ -524,15 +524,18 @@ function matchComparison(lower) {
 
 export function findKnowledgeTopic(query = '') {
   const lower = String(query || '').toLowerCase();
+  let best = null;
+  let bestLen = 0;
   for (const [id, entry] of Object.entries(KNOWLEDGE_TOPICS)) {
     for (const alias of entry.aliases) {
       const esc = alias.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-      if (new RegExp(`\\b${esc}\\b`, 'i').test(lower)) {
-        return { id, entry };
+      if (new RegExp(`\\b${esc}\\b`, 'i').test(lower) && alias.length > bestLen) {
+        best = { id, entry };
+        bestLen = alias.length;
       }
     }
   }
-  return null;
+  return best;
 }
 
 export function detectRequestedFormat(text = '') {
@@ -547,7 +550,7 @@ export function detectRequestedFormat(text = '') {
     isTable: /\b(?:in\s+(?:a\s+)?table|table\s+format|tabular)\b/i.test(lower),
     isStepByStep: /\b(?:step[\s-]+by[\s-]+step|how\s+(?:do\s+i|to|does))\b/i.test(lower),
     isThreeLines: /\b(?:three|3)\s+lines?\b/i.test(lower),
-    wantsExamples: /\b(?:examples?|real[-\s]?world\s+example)\b/i.test(lower),
+    wantsExamples: /\b(?:examples?|real[-\s]?world\s+example|ideas?)\b/i.test(lower),
     wantsAdvantages: /\b(?:advantages?|benefits?|pros)\b/i.test(lower),
     wantsApplications: /\b(?:applications?|uses?|used\s+for)\b/i.test(lower),
     requestedCount,
