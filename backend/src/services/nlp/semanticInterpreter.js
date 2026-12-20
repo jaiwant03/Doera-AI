@@ -202,7 +202,17 @@ export function interpretSemanticIntent(userRequest, {
     scores.COMMUNICATION -= 0.35;
   }
 
-  // Data Analytics vs Planning guard: budget/targets/launch/campaign planning without a dataset or statistical/chart request is NOT Data Analytics
+  // Data Analytics vs Planning / Linguistic Meaning guard:
+  // 1) Linguistic meaning queries ("What does innovation mean?", "What does resilience mean in life?") are NOT Data Analytics.
+  const isLinguisticMeaningQuery =
+    !att.hasSpreadsheet &&
+    /\b(?:what\s+does\s+.+\s+mean|mean\s+in\b|meaning\s+of|define\s+(?:the\s+word\s+)?|definition\s+of)\b/i.test(normalized) &&
+    !/\b(?:dataset|dataframe|csv|tsv|excel|spreadsheet|table|numbers?|values?|column|row|variance|median|mode|std\s*dev|standard\s+deviation)\b/i.test(normalized);
+  if (isLinguisticMeaningQuery) {
+    scores.DATA_ANALYSIS = Math.min(scores.DATA_ANALYSIS, 0.2);
+  }
+
+  // 2) Budget/targets/launch/campaign planning without a dataset or statistical/chart request is NOT Data Analytics
   const hasExplicitDataArtifact =
     att.hasSpreadsheet ||
     /\b(?:dataset|dataframe|csv|tsv|excel|spreadsheet|sheet|table|bar\s+chart|line\s+chart|pie\s+chart|chart|graph|plot|histogram|scatter|variance|standard\s*deviation|std\s*dev|stdev|regression|correlation|skewness|kurtosis|quartiles?|iqr|average|mean|median|mode|uploaded\s+(?:data|file|records?|financial)|from\s+(?:the\s+|an?\s+)?(?:csv|excel|spreadsheet|file))\b/i.test(normalized);

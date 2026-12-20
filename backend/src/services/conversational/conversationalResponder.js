@@ -1,0 +1,492 @@
+import {
+    parseDictionaryQuery,
+    lookupWord,
+    formatDictionaryResponse,
+} from './dictionaryService.js';
+import {
+    findKnowledgeTopic,
+    detectRequestedFormat,
+    answerGeneralQuestion,
+} from './knowledgeBaseService.js';
+
+export const CONVERSATIONAL_INTENTS = {
+    GREETING: 'GREETING',
+    FAREWELL: 'FAREWELL',
+    GENERAL_CONVERSATION: 'GENERAL_CONVERSATION',
+    DICTIONARY_DEFINITION: 'DICTIONARY_DEFINITION',
+    WORD_EXPLANATION: 'WORD_EXPLANATION',
+    CONCEPT_EXPLANATION: 'CONCEPT_EXPLANATION',
+    FOLLOW_UP_QUESTION: 'FOLLOW_UP_QUESTION',
+    COMPARISON: 'COMPARISON',
+    HOW_TO_GUIDE: 'HOW_TO_GUIDE',
+    EDUCATIONAL_QUESTION: 'EDUCATIONAL_QUESTION',
+    CREATIVE_REQUEST: 'CREATIVE_REQUEST',
+    BRAINSTORMING: 'BRAINSTORMING',
+    OPINION_OR_RECOMMENDATION: 'OPINION_OR_RECOMMENDATION',
+    SUMMARIZATION: 'SUMMARIZATION',
+    CALCULATION: 'CALCULATION',
+    TRANSLATION: 'TRANSLATION',
+    GENERAL_QUESTION: 'GENERAL_QUESTION',
+    UNKNOWN_OR_NEEDS_CLARIFICATION: 'UNKNOWN_OR_NEEDS_CLARIFICATION',
+};
+
+const GREETING_PATTERN = /^(?:hi+|hello+|hey+|helo+|hii+|good\s+(?:morning|afternoon|evening|day)|greetings|howdy|yo|namaste|vanakkam|hola)(?:\s+(?:doera(?:\s*ai)?|there|everyone|friend|assistant|team))?(?:[,!.\s]+(?:i\s+am|i'm|my\s+name\s+is)\s+([a-z][a-z\s.'-]{1,30}))?[!.\s]*$/i;
+const NAME_INTRO_GREETING_PATTERN = /^(?:hi+|hello+|hey+|good\s+(?:morning|afternoon|evening))\s*(?:doera(?:\s*ai)?)?[,.!\s]+(?:i\s+am|i'm|my\s+name\s+is)\s+([a-z][a-z\s.'-]{1,30})[!.\s]*$/i;
+const FAREWELL_PATTERN = /^(?:bye+|goodbye|see\s+you(?:\s+(?:later|soon))?|take\s+care|good\s+night|catch\s+you\s+later|talk\s+to\s+you\s+later|farewell|cya)(?:\s+doera(?:\s*ai)?)?[!.\s]*$/i;
+const THANKS_PATTERN = /^(?:thanks?(?:\s+a\s+lot|\s+so\s+much|\s+very\s+much)?|thank\s+you(?:\s+so\s+much|\s+very\s+much)?|thx|ty|appreciated|great\s+help|awesome,?\s+thanks?)(?:\s+doera(?:\s*ai)?)?[!.\s]*$/i;
+const CASUAL_CHECKIN_PATTERN = /^(?:how\s+are\s+you(?:\s+doing)?|how's\s+it\s+going|what's\s+up|whats\s+up|how\s+do\s+you\s+do|who\s+are\s+you|what\s+can\s+you\s+do|what\s+do\s+you\s+do|are\s+you\s+there|can\s+you\s+help\s+me|i\s+need\s+help|nice\s+to\s+meet\s+you|good\s+to\s+see\s+you)(?:\s+doera(?:\s*ai)?)?[?!.\s]*$/i;
+
+function extractUserName(text = '') {
+    const trimmed = String(text || '').trim();
+    const m = trimmed.match(/\b(?:i\s+am|i'm|my\s+name\s+is)\s+([A-Za-z][A-Za-z'-]{1,24})/i);
+    if (!m) return null;
+    const candidate = m[1].trim();
+    if (/^(?:here|good|fine|doing|looking|trying|asking|interested|new|back|ready)$/i.test(candidate)) {
+        return null;
+    }
+    return candidate.charAt(0).toUpperCase() + candidate.slice(1);
+}
+
+/**
+ * Safely evaluate simple arithmetic expressions like "25 * 4 + 10", "what is 15% of 200", etc.
+ */
+function evaluateSafeArithmetic(text = '') {
+    const raw = String(text || '').trim();
+    const lower = raw.toLowerCase();
+
+    // Percentage pattern: "what is 15% of 200" or "20 percent of 1500"
+    const pctMatch = lower.match(/(-?\d+(?:\.\d+)?)\s*(?:%|percent)\s+of\s+(-?\d+(?:,\d{3})*(?:\.\d+)?)/i);
+    if (pctMatch) {
+        const pct = parseFloat(pctMatch[1]);
+        const base = parseFloat(pctMatch[2].replace(/,/g, ''));
+        if (Number.isFinite(pct) && Number.isFinite(base)) {
+            const val = (pct / 100) * base;
+            return {
+                expression: `${pct}% of ${base}`,
+                result: Number.isInteger(val) ? String(val) : String(Number(val.toFixed(6))),
+                explanation: `${pct}% of ${base} = (${pct} / 100) × ${base} = **${Number.isInteger(val) ? val : Number(val.toFixed(4))}**.`,
+            };
+        }
+    }
+
+    // Direct math expression: "calculate 125 * 8", "what is 45 + 55 - 10", "(12 + 8) / 4"
+    const exprCandidate = raw
+        .replace(/^(?:what\s+is|calculate|compute|evaluate|solve)\s+/i, '')
+        .replace(/[?=\s]+$/g, '')
+        .replace(/×/g, '*')
+        .replace(/÷/g, '/')
+        .replace(/,/g, '');
+
+    if (/^[0-9+\-*/().\s]{3,80}$/.test(exprCandidate) && /[+\-*/]/.test(exprCandidate) && /\d/.test(exprCandidate)) {
+        try {
+            // Tokenize and evaluate safely via Function only after strict character whitelist
+            const fn = new Function(`"use strict"; return (${exprCandidate});`);
+            const val = fn();
+            if (typeof val === 'number' && Number.isFinite(val)) {
+                const formatted = Number.isInteger(val) ? String(val) : String(Number(val.toFixed(6)));
+                return {
+                    expression: exprCandidate,
+                    result: formatted,
+                    explanation: `\`${exprCandidate}\` = **${formatted}**`,
+                };
+            }
+        } catch {
+            return null;
+        }
+    }
+
+    return null;
+}
+
+/**
+ * Extract numbered list items from an assistant message for ordinal follow-ups ("explain the second example").
+ */
+function extractListedItemsFromText(text = '') {
+    const items = [];
+    const lines = String(text || '').split(/\r?\n/);
+    for (const line of lines) {
+        const m = line.match(/^\s*\d+\.\s+(?:\*\*([^*]+)\*\*\s*(?:[-–—:]\s*)?(.*)|(.+))$/);
+        if (m) {
+            const name = (m[1] || m[3] || '').trim();
+            const description = (m[2] || '').trim();
+            if (name) {
+                items.push({ name, description });
+            }
+        }
+    }
+    return items;
+}
+
+/**
+ * Recover conversational state (lastTopicId, lastTopicTitle, lastListedItems, lastUserName)
+ * from historyContext string or raw message array.
+ */
+export function extractConversationalStateFromHistory(historyContext = '', rawMessages = []) {
+    const state = {
+        lastTopicId: null,
+        lastTopicTitle: null,
+        lastListedItems: [],
+        lastUserName: null,
+        lastAssistantMessage: '',
+        lastUserMessage: '',
+    };
+
+    const messages = Array.isArray(rawMessages) && rawMessages.length > 0
+        ? rawMessages
+        : [];
+
+    if (messages.length > 0) {
+        for (let i = messages.length - 1; i >= 0; i--) {
+            const msg = messages[i];
+            const role = String(msg?.role || '').toLowerCase();
+            const content = String(msg?.content || msg?.text || '');
+            if (!content) continue;
+
+            if (role === 'user' && !state.lastUserMessage) {
+                state.lastUserMessage = content;
+            }
+            if (role === 'user' && !state.lastUserName) {
+                const name = extractUserName(content);
+                if (name) state.lastUserName = name;
+            }
+            if (role === 'assistant' && !state.lastAssistantMessage) {
+                state.lastAssistantMessage = content;
+            }
+            if (!state.lastListedItems.length && role === 'assistant') {
+                const items = extractListedItemsFromText(content);
+                if (items.length > 0) state.lastListedItems = items;
+            }
+            if (!state.lastTopicId) {
+                const found = findKnowledgeTopic(content);
+                if (found) {
+                    state.lastTopicId = found.id;
+                    state.lastTopicTitle = found.entry.title;
+                }
+            }
+        }
+        return state;
+    }
+
+    // Fallback: parse serialized historyContext string
+    const historyStr = String(historyContext || '').trim();
+    if (!historyStr) return state;
+
+    const lines = historyStr.split(/\r?\n/);
+    const userTurns = [];
+    const assistantTurns = [];
+    let currentRole = null;
+    let buffer = [];
+
+    const flush = () => {
+        const text = buffer.join('\n').trim();
+        if (!text) return;
+        if (currentRole === 'user') userTurns.push(text);
+        else if (currentRole === 'assistant') assistantTurns.push(text);
+    };
+
+    for (const line of lines) {
+        const roleMatch = line.match(/^(User|Assistant|DOERA(?:\s+AI)?)\s*:\s*(.*)$/i);
+        if (roleMatch) {
+            flush();
+            currentRole = /^user$/i.test(roleMatch[1]) ? 'user' : 'assistant';
+            buffer = [roleMatch[2]];
+        } else {
+            buffer.push(line);
+        }
+    }
+    flush();
+
+    for (let i = userTurns.length - 1; i >= 0; i--) {
+        if (!state.lastUserMessage) state.lastUserMessage = userTurns[i];
+        if (!state.lastUserName) {
+            const name = extractUserName(userTurns[i]);
+            if (name) state.lastUserName = name;
+        }
+        if (!state.lastTopicId) {
+            const found = findKnowledgeTopic(userTurns[i]);
+            if (found) {
+                state.lastTopicId = found.id;
+                state.lastTopicTitle = found.entry.title;
+            }
+        }
+    }
+
+    for (let i = assistantTurns.length - 1; i >= 0; i--) {
+        if (!state.lastAssistantMessage) state.lastAssistantMessage = assistantTurns[i];
+        if (!state.lastListedItems.length) {
+            const items = extractListedItemsFromText(assistantTurns[i]);
+            if (items.length > 0) state.lastListedItems = items;
+        }
+        if (!state.lastTopicId) {
+            const found = findKnowledgeTopic(assistantTurns[i]);
+            if (found) {
+                state.lastTopicId = found.id;
+                state.lastTopicTitle = found.entry.title;
+            }
+        }
+    }
+
+    return state;
+}
+
+/**
+ * Classify a conversational utterance into one of the rich conversational intent categories.
+ */
+export function classifyConversationalIntent(text = '', { convState = {} } = {}) {
+    const trimmed = String(text || '').trim();
+    const lower = trimmed.toLowerCase();
+
+    if (!trimmed) return CONVERSATIONAL_INTENTS.UNKNOWN_OR_NEEDS_CLARIFICATION;
+    if (FAREWELL_PATTERN.test(trimmed)) return CONVERSATIONAL_INTENTS.FAREWELL;
+    if (GREETING_PATTERN.test(trimmed) || NAME_INTRO_GREETING_PATTERN.test(trimmed)) {
+        return CONVERSATIONAL_INTENTS.GREETING;
+    }
+    if (THANKS_PATTERN.test(trimmed) || CASUAL_CHECKIN_PATTERN.test(trimmed)) {
+        return CONVERSATIONAL_INTENTS.GENERAL_CONVERSATION;
+    }
+
+    const dictQuery = parseDictionaryQuery(trimmed);
+    if (dictQuery) {
+        if (dictQuery.contextDomain || dictQuery.isUsageRequest || /\b(mean|meaning|use\s+it|sentence)\b/i.test(lower)) {
+            return CONVERSATIONAL_INTENTS.WORD_EXPLANATION;
+        }
+        return CONVERSATIONAL_INTENTS.DICTIONARY_DEFINITION;
+    }
+
+    if (evaluateSafeArithmetic(trimmed)) {
+        return CONVERSATIONAL_INTENTS.CALCULATION;
+    }
+
+    if (/\b(?:compare|difference\s+between|vs\.?|versus|distinguish)\b/i.test(lower)) {
+        return CONVERSATIONAL_INTENTS.COMPARISON;
+    }
+
+    const isFollowUp = Boolean(
+        convState?.lastTopicId
+        && (
+            /\b(?:it|its|that|this|they|their|them)\b/i.test(lower)
+            || /\b(?:first|second|third|fourth|fifth|last)\s+(?:one|example|application|point|item)\b/i.test(lower)
+            || /^(?:explain|give\s+me|tell\s+me|summarize|in\s+simple|make\s+it|what\s+about|why|how)\b/i.test(lower)
+        )
+        && !findKnowledgeTopic(trimmed)
+    );
+    if (isFollowUp) return CONVERSATIONAL_INTENTS.FOLLOW_UP_QUESTION;
+
+    if (/\b(?:how\s+to|how\s+do\s+i|how\s+can\s+i|steps\s+to|guide\s+to)\b/i.test(lower)) {
+        return CONVERSATIONAL_INTENTS.HOW_TO_GUIDE;
+    }
+    if (/\b(?:brainstorm|ideas?\s+for|suggest\s+(?:some\s+)?ideas?|give\s+me\s+(?:\w+\s+)?ideas?)\b/i.test(lower)) {
+        return CONVERSATIONAL_INTENTS.BRAINSTORMING;
+    }
+    if (/\b(?:write\s+(?:a\s+)?(?:short\s+)?(?:poem|story|haiku|slogan|tagline|quote|caption|welcome\s+note|thank\s*you\s+note)|tell\s+me\s+a\s+joke)\b/i.test(lower)) {
+        return CONVERSATIONAL_INTENTS.CREATIVE_REQUEST;
+    }
+    if (/\b(?:translate|in\s+(?:tamil|hindi|spanish|french|german|simple\s+english))\b/i.test(lower)) {
+        return CONVERSATIONAL_INTENTS.TRANSLATION;
+    }
+    if (/\b(?:summarize|summary|in\s+\d+\s+lines?|tldr|tl;dr)\b/i.test(lower)) {
+        return CONVERSATIONAL_INTENTS.SUMMARIZATION;
+    }
+    if (/\b(?:should\s+i|which\s+(?:one\s+)?is\s+better|recommend|your\s+opinion|best\s+way\s+to)\b/i.test(lower)) {
+        return CONVERSATIONAL_INTENTS.OPINION_OR_RECOMMENDATION;
+    }
+    if (/\b(?:12[- ]mark|exam|syllabus|notes|key\s+points|advantage|disadvantage|example|examples)\b/i.test(lower)) {
+        return CONVERSATIONAL_INTENTS.EDUCATIONAL_QUESTION;
+    }
+    if (/^(?:what\s+is|what\s+are|explain|describe|tell\s+me\s+about)\b/i.test(lower)) {
+        return CONVERSATIONAL_INTENTS.CONCEPT_EXPLANATION;
+    }
+
+    return CONVERSATIONAL_INTENTS.GENERAL_QUESTION;
+}
+
+function handleGreetingOrCasual(text = '', intent, convState = {}) {
+    const trimmed = String(text || '').trim();
+    const lower = trimmed.toLowerCase();
+    const userName = extractUserName(trimmed) || convState.lastUserName;
+
+    if (intent === CONVERSATIONAL_INTENTS.GREETING) {
+        if (userName) {
+            return `Hey ${userName}! Nice to meet you! 😊 How's your day going? What would you like to talk about or work on today?`;
+        }
+        if (/good\s+morning/i.test(lower)) {
+            return `Good morning! ☀️ Great to see you! What would you like to explore, learn, or work on today?`;
+        }
+        if (/good\s+afternoon/i.test(lower)) {
+            return `Good afternoon! 😊 How's your day going? What can I help you with today?`;
+        }
+        if (/good\s+evening/i.test(lower)) {
+            return `Good evening! 😊 How can I help you out tonight?`;
+        }
+        return `Hey there! 😊 How's your day going? Feel free to ask me a question, look up a word, brainstorm ideas, or start a task.`;
+    }
+
+    if (intent === CONVERSATIONAL_INTENTS.FAREWELL) {
+        return userName
+            ? `Goodbye, ${userName}! Take care and feel free to come back anytime you need a hand. 👋`
+            : `Goodbye! Take care and reach out anytime you need help. 👋`;
+    }
+
+    if (THANKS_PATTERN.test(trimmed)) {
+        return userName
+            ? `You're very welcome, ${userName}! 😊 Let me know if there's anything else you'd like to explore or work on.`
+            : `You're very welcome! 😊 Let me know if you have any more questions or want to dive into something else.`;
+    }
+
+    if (/who\s+are\s+you|what\s+can\s+you\s+do|what\s+do\s+you\s+do/i.test(lower)) {
+        return [
+            `I'm **DOERA AI**, your conversational assistant and multi-agent workspace! Here's what we can do together:`,
+            '',
+            `- **Chat & Answer Questions** — Ask about concepts, general knowledge, study topics, comparisons, or how-to guides.`,
+            `- **Word Definitions & Explanations** — Ask *"What does innovation mean?"* or *"What does scalable mean in software development?"*`,
+            `- **Plan & Organize** — Create structured plans for events, campaigns, or projects.`,
+            `- **Analyze Documents, Data & Images** — Upload PDFs, PPTX, Excel/CSV files, or images to inspect and summarize them.`,
+            `- **Find Local Services & Draft Emails** — Search nearby places or prepare emails with your approval.`,
+            '',
+            `What would you like to try first?`,
+        ].join('\n');
+    }
+
+    if (/how\s+are\s+you|how's\s+it\s+going|what's\s+up|whats\s+up/i.test(lower)) {
+        return userName
+            ? `I'm doing great, ${userName}, thanks for asking! 😊 Ready to help whenever you are—what's on your mind today?`
+            : `I'm doing great, thanks for asking! 😊 Ready to help whenever you are—what's on your mind today?`;
+    }
+
+    if (/nice\s+to\s+meet\s+you|good\s+to\s+see\s+you/i.test(lower)) {
+        return `Nice to meet you too! 😊 What would you like to talk about or work on today?`;
+    }
+
+    return `I'm right here to help! 😊 You can ask me a question, look up a word, brainstorm ideas, or upload a file to work on together.`;
+}
+
+function handleCreativeOrCalculation(text = '', intent) {
+    if (intent === CONVERSATIONAL_INTENTS.CALCULATION) {
+        const calc = evaluateSafeArithmetic(text);
+        if (calc) return calc.explanation;
+    }
+
+    const lower = String(text || '').toLowerCase();
+    if (intent === CONVERSATIONAL_INTENTS.CREATIVE_REQUEST) {
+        if (/joke/i.test(lower)) {
+            return `Why do programmers prefer dark mode?\n\nBecause light attracts bugs! 😄`;
+        }
+        if (/poem|haiku/i.test(lower)) {
+            return [
+                `Quiet sparks of thought,`,
+                `Questions turn to clarity—`,
+                `Step by step we build.`,
+            ].join('\n');
+        }
+        if (/welcome\s+note|thank\s*you\s+note/i.test(lower)) {
+            return `Thank you so much for being here and sharing your energy with us! We're excited to learn, collaborate, and build something meaningful together.`;
+        }
+    }
+    return null;
+}
+
+/**
+ * Generate a complete, natural conversational response for any non-specialist-workflow user prompt.
+ */
+export function generateConversationalResponse(text = '', options = {}) {
+    const trimmed = String(text || '').trim();
+    const convState = options.convState
+        || extractConversationalStateFromHistory(options.historyContext || '', options.rawMessages || []);
+
+    const intent = classifyConversationalIntent(trimmed, { convState });
+
+    // 1. Greetings, farewells, and casual conversation
+    if (
+        intent === CONVERSATIONAL_INTENTS.GREETING
+        || intent === CONVERSATIONAL_INTENTS.FAREWELL
+        || intent === CONVERSATIONAL_INTENTS.GENERAL_CONVERSATION
+    ) {
+        return {
+            conversationalIntent: intent,
+            response: handleGreetingOrCasual(trimmed, intent, convState),
+            topicId: convState.lastTopicId || null,
+            topicTitle: convState.lastTopicTitle || null,
+            listedItems: convState.lastListedItems || [],
+        };
+    }
+
+    // 2. Dictionary / contextual word definitions
+    if (
+        intent === CONVERSATIONAL_INTENTS.DICTIONARY_DEFINITION
+        || intent === CONVERSATIONAL_INTENTS.WORD_EXPLANATION
+    ) {
+        const dictQuery = parseDictionaryQuery(trimmed);
+        if (dictQuery) {
+            const lookup = lookupWord(dictQuery.word, dictQuery.contextDomain);
+            const response = formatDictionaryResponse(lookup, {
+                isSimple: dictQuery.isSimple,
+                isUsageRequest: dictQuery.isUsageRequest,
+            });
+            return {
+                conversationalIntent: intent,
+                response,
+                topicId: null,
+                topicTitle: lookup.word,
+                listedItems: [],
+                dictionaryFound: lookup.found,
+            };
+        }
+    }
+
+    // 3. Safe calculations or simple creative requests
+    if (
+        intent === CONVERSATIONAL_INTENTS.CALCULATION
+        || intent === CONVERSATIONAL_INTENTS.CREATIVE_REQUEST
+    ) {
+        const special = handleCreativeOrCalculation(trimmed, intent);
+        if (special) {
+            return {
+                conversationalIntent: intent,
+                response: special,
+                topicId: convState.lastTopicId || null,
+                topicTitle: convState.lastTopicTitle || null,
+                listedItems: convState.lastListedItems || [],
+            };
+        }
+    }
+
+    // 4. General knowledge, concepts, comparisons, educational formats & follow-ups
+    const kbResult = answerGeneralQuestion(trimmed, convState);
+    if (kbResult.handled) {
+        return {
+            conversationalIntent: intent,
+            response: kbResult.answer,
+            topicId: kbResult.topicId || convState.lastTopicId || null,
+            topicTitle: kbResult.topicTitle || convState.lastTopicTitle || null,
+            listedItems: kbResult.listedItems && kbResult.listedItems.length > 0
+                ? kbResult.listedItems
+                : (convState.lastListedItems || []),
+        };
+    }
+
+    // 5. Honest fallback for out-of-scope or ambiguous questions (never fabricate facts)
+    if (trimmed.split(/\s+/).length <= 2 && !/[?]/.test(trimmed)) {
+        return {
+            conversationalIntent: CONVERSATIONAL_INTENTS.UNKNOWN_OR_NEEDS_CLARIFICATION,
+            response: `Could you share a little more detail about what you're looking for with **"${trimmed}"**? For example, would you like a definition, an explanation, a step-by-step guide, or help planning something?`,
+            topicId: convState.lastTopicId || null,
+            topicTitle: convState.lastTopicTitle || null,
+            listedItems: convState.lastListedItems || [],
+        };
+    }
+
+    return {
+        conversationalIntent: intent,
+        response: [
+            `I don't have a verified built-in knowledge entry for that specific question, and I don't want to guess or make up inaccurate details.`,
+            '',
+            `If you'd like, you can:`,
+            `- **Share a bit more context** or paste relevant notes/documents (PDF, Word, PPTX, Excel, or CSV) so I can analyze them for you.`,
+            `- **Ask about a specific concept, word definition, or comparison** (for example: *"What is machine learning?"* or *"What does resilience mean?"*).`,
+            `- **Ask me to plan, organize, or draft an email** with your goals and constraints.`,
+        ].join('\n'),
+        topicId: convState.lastTopicId || null,
+        topicTitle: convState.lastTopicTitle || null,
+        listedItems: convState.lastListedItems || [],
+    };
+}
