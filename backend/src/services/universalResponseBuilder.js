@@ -352,29 +352,6 @@ function buildProvidersSection(contacts, category) {
       md += `- **Source**: [${c.source || 'OpenStreetMap Verified'}](${c.sourceUrl})\n`;
     }
     md += `\n`;
-    const capAssessment = plan?.resourcePlan?.capacityAssessment;
-    if (capAssessment?.hasUserProvidedCapacities && Array.isArray(capAssessment.items)) {
-      const providedOrShort = capAssessment.items.filter((it) => it.source === 'USER_PROVIDED' || it.feasibility === 'INSUFFICIENT');
-      if (providedOrShort.length > 0) {
-        md += `#### Resource Capacity Feasibility\n\n`;
-        md += `| Resource | Available | Required | Shortfall | Feasibility | Source |\n`;
-        md += `| :--- | ---: | ---: | ---: | :--- | :--- |\n`;
-        providedOrShort.forEach((it) => {
-          const availText = it.available !== null && it.available !== undefined ? `${it.available} ${it.unit}` : 'Unconfirmed';
-          const reqText = it.required !== null && it.required !== undefined ? `${it.required} ${it.unit}` : 'TBD';
-          const shortText = it.shortfall > 0 ? `${it.shortfall} ${it.unit}` : '0';
-          md += `| ${it.name} | ${availText} | ${reqText} | ${shortText} | **${it.feasibility}** | \`${it.status}\` |\n`;
-        });
-        md += `\n`;
-        if (capAssessment.hasShortfalls) {
-          md += `**Capacity Shortfall Recommendations**:\n`;
-          capAssessment.shortfalls.forEach((s) => {
-            md += `- **${s.name}** (${s.available} ${s.unit} available < ${s.required} ${s.unit} required): ${s.recommendation}\n`;
-          });
-          md += `\n`;
-        }
-      }
-    }
   });
   return md;
 }
@@ -533,29 +510,6 @@ export function buildLocalServiceResearchResponse(task, userRequest) {
     }
 
     md += `\n`;
-    const capAssessment = plan?.resourcePlan?.capacityAssessment;
-    if (capAssessment?.hasUserProvidedCapacities && Array.isArray(capAssessment.items)) {
-      const providedOrShort = capAssessment.items.filter((it) => it.source === 'USER_PROVIDED' || it.feasibility === 'INSUFFICIENT');
-      if (providedOrShort.length > 0) {
-        md += `#### Resource Capacity Feasibility\n\n`;
-        md += `| Resource | Available | Required | Shortfall | Feasibility | Source |\n`;
-        md += `| :--- | ---: | ---: | ---: | :--- | :--- |\n`;
-        providedOrShort.forEach((it) => {
-          const availText = it.available !== null && it.available !== undefined ? `${it.available} ${it.unit}` : 'Unconfirmed';
-          const reqText = it.required !== null && it.required !== undefined ? `${it.required} ${it.unit}` : 'TBD';
-          const shortText = it.shortfall > 0 ? `${it.shortfall} ${it.unit}` : '0';
-          md += `| ${it.name} | ${availText} | ${reqText} | ${shortText} | **${it.feasibility}** | \`${it.status}\` |\n`;
-        });
-        md += `\n`;
-        if (capAssessment.hasShortfalls) {
-          md += `**Capacity Shortfall Recommendations**:\n`;
-          capAssessment.shortfalls.forEach((s) => {
-            md += `- **${s.name}** (${s.available} ${s.unit} available < ${s.required} ${s.unit} required): ${s.recommendation}\n`;
-          });
-          md += `\n`;
-        }
-      }
-    }
   });
 
   // Recommendation
@@ -651,29 +605,6 @@ function buildLocalServiceSection(contacts, localServiceData, userRequest) {
       md += `- **Source Reference**: [${c.source || 'OpenStreetMap Nominatim'}](${c.sourceUrl})\n`;
     }
     md += `\n`;
-    const capAssessment = plan?.resourcePlan?.capacityAssessment;
-    if (capAssessment?.hasUserProvidedCapacities && Array.isArray(capAssessment.items)) {
-      const providedOrShort = capAssessment.items.filter((it) => it.source === 'USER_PROVIDED' || it.feasibility === 'INSUFFICIENT');
-      if (providedOrShort.length > 0) {
-        md += `#### Resource Capacity Feasibility\n\n`;
-        md += `| Resource | Available | Required | Shortfall | Feasibility | Source |\n`;
-        md += `| :--- | ---: | ---: | ---: | :--- | :--- |\n`;
-        providedOrShort.forEach((it) => {
-          const availText = it.available !== null && it.available !== undefined ? `${it.available} ${it.unit}` : 'Unconfirmed';
-          const reqText = it.required !== null && it.required !== undefined ? `${it.required} ${it.unit}` : 'TBD';
-          const shortText = it.shortfall > 0 ? `${it.shortfall} ${it.unit}` : '0';
-          md += `| ${it.name} | ${availText} | ${reqText} | ${shortText} | **${it.feasibility}** | \`${it.status}\` |\n`;
-        });
-        md += `\n`;
-        if (capAssessment.hasShortfalls) {
-          md += `**Capacity Shortfall Recommendations**:\n`;
-          capAssessment.shortfalls.forEach((s) => {
-            md += `- **${s.name}** (${s.available} ${s.unit} available < ${s.required} ${s.unit} required): ${s.recommendation}\n`;
-          });
-          md += `\n`;
-        }
-      }
-    }
   });
 
   // 2. Provider Comparison Table
@@ -688,29 +619,6 @@ function buildLocalServiceSection(contacts, localServiceData, userRequest) {
       md += `| **${item.name}** | ` + values.join(' | ') + ` |\n`;
     });
     md += `\n`;
-    const capAssessment = plan?.resourcePlan?.capacityAssessment;
-    if (capAssessment?.hasUserProvidedCapacities && Array.isArray(capAssessment.items)) {
-      const providedOrShort = capAssessment.items.filter((it) => it.source === 'USER_PROVIDED' || it.feasibility === 'INSUFFICIENT');
-      if (providedOrShort.length > 0) {
-        md += `#### Resource Capacity Feasibility\n\n`;
-        md += `| Resource | Available | Required | Shortfall | Feasibility | Source |\n`;
-        md += `| :--- | ---: | ---: | ---: | :--- | :--- |\n`;
-        providedOrShort.forEach((it) => {
-          const availText = it.available !== null && it.available !== undefined ? `${it.available} ${it.unit}` : 'Unconfirmed';
-          const reqText = it.required !== null && it.required !== undefined ? `${it.required} ${it.unit}` : 'TBD';
-          const shortText = it.shortfall > 0 ? `${it.shortfall} ${it.unit}` : '0';
-          md += `| ${it.name} | ${availText} | ${reqText} | ${shortText} | **${it.feasibility}** | \`${it.status}\` |\n`;
-        });
-        md += `\n`;
-        if (capAssessment.hasShortfalls) {
-          md += `**Capacity Shortfall Recommendations**:\n`;
-          capAssessment.shortfalls.forEach((s) => {
-            md += `- **${s.name}** (${s.available} ${s.unit} available < ${s.required} ${s.unit} required): ${s.recommendation}\n`;
-          });
-          md += `\n`;
-        }
-      }
-    }
   } else if (providers.length > 1) {
     md += `### Provider Comparison Table\n\n`;
     md += `| Provider | Location / Area | Verified Services | Customer Rating | Contact Number | Verification Level |\n`;
@@ -724,29 +632,6 @@ function buildLocalServiceSection(contacts, localServiceData, userRequest) {
       md += `| **${c.businessName || c.name}** | ${loc} | ${serv} | ${rat} | ${ph} | ${v} |\n`;
     });
     md += `\n`;
-    const capAssessment = plan?.resourcePlan?.capacityAssessment;
-    if (capAssessment?.hasUserProvidedCapacities && Array.isArray(capAssessment.items)) {
-      const providedOrShort = capAssessment.items.filter((it) => it.source === 'USER_PROVIDED' || it.feasibility === 'INSUFFICIENT');
-      if (providedOrShort.length > 0) {
-        md += `#### Resource Capacity Feasibility\n\n`;
-        md += `| Resource | Available | Required | Shortfall | Feasibility | Source |\n`;
-        md += `| :--- | ---: | ---: | ---: | :--- | :--- |\n`;
-        providedOrShort.forEach((it) => {
-          const availText = it.available !== null && it.available !== undefined ? `${it.available} ${it.unit}` : 'Unconfirmed';
-          const reqText = it.required !== null && it.required !== undefined ? `${it.required} ${it.unit}` : 'TBD';
-          const shortText = it.shortfall > 0 ? `${it.shortfall} ${it.unit}` : '0';
-          md += `| ${it.name} | ${availText} | ${reqText} | ${shortText} | **${it.feasibility}** | \`${it.status}\` |\n`;
-        });
-        md += `\n`;
-        if (capAssessment.hasShortfalls) {
-          md += `**Capacity Shortfall Recommendations**:\n`;
-          capAssessment.shortfalls.forEach((s) => {
-            md += `- **${s.name}** (${s.available} ${s.unit} available < ${s.required} ${s.unit} required): ${s.recommendation}\n`;
-          });
-          md += `\n`;
-        }
-      }
-    }
   }
 
   // 3. Recommended Shortlist
@@ -760,29 +645,6 @@ function buildLocalServiceSection(contacts, localServiceData, userRequest) {
       md += `${i + 1}. **${s.name}** (${s.suitability || 'Recommended'}): ${s.rationale || 'Top regional candidate'}\n`;
     });
     md += `\n`;
-    const capAssessment = plan?.resourcePlan?.capacityAssessment;
-    if (capAssessment?.hasUserProvidedCapacities && Array.isArray(capAssessment.items)) {
-      const providedOrShort = capAssessment.items.filter((it) => it.source === 'USER_PROVIDED' || it.feasibility === 'INSUFFICIENT');
-      if (providedOrShort.length > 0) {
-        md += `#### Resource Capacity Feasibility\n\n`;
-        md += `| Resource | Available | Required | Shortfall | Feasibility | Source |\n`;
-        md += `| :--- | ---: | ---: | ---: | :--- | :--- |\n`;
-        providedOrShort.forEach((it) => {
-          const availText = it.available !== null && it.available !== undefined ? `${it.available} ${it.unit}` : 'Unconfirmed';
-          const reqText = it.required !== null && it.required !== undefined ? `${it.required} ${it.unit}` : 'TBD';
-          const shortText = it.shortfall > 0 ? `${it.shortfall} ${it.unit}` : '0';
-          md += `| ${it.name} | ${availText} | ${reqText} | ${shortText} | **${it.feasibility}** | \`${it.status}\` |\n`;
-        });
-        md += `\n`;
-        if (capAssessment.hasShortfalls) {
-          md += `**Capacity Shortfall Recommendations**:\n`;
-          capAssessment.shortfalls.forEach((s) => {
-            md += `- **${s.name}** (${s.available} ${s.unit} available < ${s.required} ${s.unit} required): ${s.recommendation}\n`;
-          });
-          md += `\n`;
-        }
-      }
-    }
   }
 
   // 4. Research Limitations
@@ -1911,58 +1773,12 @@ export function buildDocumentAnalysisResponse(docs, crossDocAnalysis, task, user
       md += `- ${stripPageReferences(text)}\n`;
     });
     md += `\n`;
-    const capAssessment = plan?.resourcePlan?.capacityAssessment;
-    if (capAssessment?.hasUserProvidedCapacities && Array.isArray(capAssessment.items)) {
-      const providedOrShort = capAssessment.items.filter((it) => it.source === 'USER_PROVIDED' || it.feasibility === 'INSUFFICIENT');
-      if (providedOrShort.length > 0) {
-        md += `#### Resource Capacity Feasibility\n\n`;
-        md += `| Resource | Available | Required | Shortfall | Feasibility | Source |\n`;
-        md += `| :--- | ---: | ---: | ---: | :--- | :--- |\n`;
-        providedOrShort.forEach((it) => {
-          const availText = it.available !== null && it.available !== undefined ? `${it.available} ${it.unit}` : 'Unconfirmed';
-          const reqText = it.required !== null && it.required !== undefined ? `${it.required} ${it.unit}` : 'TBD';
-          const shortText = it.shortfall > 0 ? `${it.shortfall} ${it.unit}` : '0';
-          md += `| ${it.name} | ${availText} | ${reqText} | ${shortText} | **${it.feasibility}** | \`${it.status}\` |\n`;
-        });
-        md += `\n`;
-        if (capAssessment.hasShortfalls) {
-          md += `**Capacity Shortfall Recommendations**:\n`;
-          capAssessment.shortfalls.forEach((s) => {
-            md += `- **${s.name}** (${s.available} ${s.unit} available < ${s.required} ${s.unit} required): ${s.recommendation}\n`;
-          });
-          md += `\n`;
-        }
-      }
-    }
   }
 
   if (primaryDoc.missingInformation && primaryDoc.missingInformation.length > 0) {
     md += `### Missing Information\n`;
     primaryDoc.missingInformation.forEach((m) => (md += `- ${stripPageReferences(m)}\n`));
     md += `\n`;
-    const capAssessment = plan?.resourcePlan?.capacityAssessment;
-    if (capAssessment?.hasUserProvidedCapacities && Array.isArray(capAssessment.items)) {
-      const providedOrShort = capAssessment.items.filter((it) => it.source === 'USER_PROVIDED' || it.feasibility === 'INSUFFICIENT');
-      if (providedOrShort.length > 0) {
-        md += `#### Resource Capacity Feasibility\n\n`;
-        md += `| Resource | Available | Required | Shortfall | Feasibility | Source |\n`;
-        md += `| :--- | ---: | ---: | ---: | :--- | :--- |\n`;
-        providedOrShort.forEach((it) => {
-          const availText = it.available !== null && it.available !== undefined ? `${it.available} ${it.unit}` : 'Unconfirmed';
-          const reqText = it.required !== null && it.required !== undefined ? `${it.required} ${it.unit}` : 'TBD';
-          const shortText = it.shortfall > 0 ? `${it.shortfall} ${it.unit}` : '0';
-          md += `| ${it.name} | ${availText} | ${reqText} | ${shortText} | **${it.feasibility}** | \`${it.status}\` |\n`;
-        });
-        md += `\n`;
-        if (capAssessment.hasShortfalls) {
-          md += `**Capacity Shortfall Recommendations**:\n`;
-          capAssessment.shortfalls.forEach((s) => {
-            md += `- **${s.name}** (${s.available} ${s.unit} available < ${s.required} ${s.unit} required): ${s.recommendation}\n`;
-          });
-          md += `\n`;
-        }
-      }
-    }
   }
 
   return finalize(md);
@@ -2815,29 +2631,6 @@ function buildDataAnalysisSection(analysis) {
       md += `| ${headers.map((h) => (row[h] !== undefined && row[h] !== null ? String(row[h]) : '-')).join(' | ')} |\n`;
     });
     md += `\n`;
-    const capAssessment = plan?.resourcePlan?.capacityAssessment;
-    if (capAssessment?.hasUserProvidedCapacities && Array.isArray(capAssessment.items)) {
-      const providedOrShort = capAssessment.items.filter((it) => it.source === 'USER_PROVIDED' || it.feasibility === 'INSUFFICIENT');
-      if (providedOrShort.length > 0) {
-        md += `#### Resource Capacity Feasibility\n\n`;
-        md += `| Resource | Available | Required | Shortfall | Feasibility | Source |\n`;
-        md += `| :--- | ---: | ---: | ---: | :--- | :--- |\n`;
-        providedOrShort.forEach((it) => {
-          const availText = it.available !== null && it.available !== undefined ? `${it.available} ${it.unit}` : 'Unconfirmed';
-          const reqText = it.required !== null && it.required !== undefined ? `${it.required} ${it.unit}` : 'TBD';
-          const shortText = it.shortfall > 0 ? `${it.shortfall} ${it.unit}` : '0';
-          md += `| ${it.name} | ${availText} | ${reqText} | ${shortText} | **${it.feasibility}** | \`${it.status}\` |\n`;
-        });
-        md += `\n`;
-        if (capAssessment.hasShortfalls) {
-          md += `**Capacity Shortfall Recommendations**:\n`;
-          capAssessment.shortfalls.forEach((s) => {
-            md += `- **${s.name}** (${s.available} ${s.unit} available < ${s.required} ${s.unit} required): ${s.recommendation}\n`;
-          });
-          md += `\n`;
-        }
-      }
-    }
   }
 
   // 2. Verified Deterministic Calculations Table
@@ -2867,29 +2660,6 @@ function buildDataAnalysisSection(analysis) {
       md += `| **${m.metric}** | ${m.value} | ${m.significance} |\n`;
     });
     md += `\n`;
-    const capAssessment = plan?.resourcePlan?.capacityAssessment;
-    if (capAssessment?.hasUserProvidedCapacities && Array.isArray(capAssessment.items)) {
-      const providedOrShort = capAssessment.items.filter((it) => it.source === 'USER_PROVIDED' || it.feasibility === 'INSUFFICIENT');
-      if (providedOrShort.length > 0) {
-        md += `#### Resource Capacity Feasibility\n\n`;
-        md += `| Resource | Available | Required | Shortfall | Feasibility | Source |\n`;
-        md += `| :--- | ---: | ---: | ---: | :--- | :--- |\n`;
-        providedOrShort.forEach((it) => {
-          const availText = it.available !== null && it.available !== undefined ? `${it.available} ${it.unit}` : 'Unconfirmed';
-          const reqText = it.required !== null && it.required !== undefined ? `${it.required} ${it.unit}` : 'TBD';
-          const shortText = it.shortfall > 0 ? `${it.shortfall} ${it.unit}` : '0';
-          md += `| ${it.name} | ${availText} | ${reqText} | ${shortText} | **${it.feasibility}** | \`${it.status}\` |\n`;
-        });
-        md += `\n`;
-        if (capAssessment.hasShortfalls) {
-          md += `**Capacity Shortfall Recommendations**:\n`;
-          capAssessment.shortfalls.forEach((s) => {
-            md += `- **${s.name}** (${s.available} ${s.unit} available < ${s.required} ${s.unit} required): ${s.recommendation}\n`;
-          });
-          md += `\n`;
-        }
-      }
-    }
   }
 
   // 3. Dynamic Interactive Chart Specification
@@ -2909,29 +2679,6 @@ function buildDataAnalysisSection(analysis) {
       md += `| **${d.name || d.label}** | ${num.toLocaleString()} | \`${bar}\` |\n`;
     });
     md += `\n`;
-    const capAssessment = plan?.resourcePlan?.capacityAssessment;
-    if (capAssessment?.hasUserProvidedCapacities && Array.isArray(capAssessment.items)) {
-      const providedOrShort = capAssessment.items.filter((it) => it.source === 'USER_PROVIDED' || it.feasibility === 'INSUFFICIENT');
-      if (providedOrShort.length > 0) {
-        md += `#### Resource Capacity Feasibility\n\n`;
-        md += `| Resource | Available | Required | Shortfall | Feasibility | Source |\n`;
-        md += `| :--- | ---: | ---: | ---: | :--- | :--- |\n`;
-        providedOrShort.forEach((it) => {
-          const availText = it.available !== null && it.available !== undefined ? `${it.available} ${it.unit}` : 'Unconfirmed';
-          const reqText = it.required !== null && it.required !== undefined ? `${it.required} ${it.unit}` : 'TBD';
-          const shortText = it.shortfall > 0 ? `${it.shortfall} ${it.unit}` : '0';
-          md += `| ${it.name} | ${availText} | ${reqText} | ${shortText} | **${it.feasibility}** | \`${it.status}\` |\n`;
-        });
-        md += `\n`;
-        if (capAssessment.hasShortfalls) {
-          md += `**Capacity Shortfall Recommendations**:\n`;
-          capAssessment.shortfalls.forEach((s) => {
-            md += `- **${s.name}** (${s.available} ${s.unit} available < ${s.required} ${s.unit} required): ${s.recommendation}\n`;
-          });
-          md += `\n`;
-        }
-      }
-    }
   }
 
   // 4. Analytical Insights & Trends
@@ -2939,29 +2686,6 @@ function buildDataAnalysisSection(analysis) {
     md += `#### Key Analytical Insights & Statistical Trends\n\n`;
     analysis.trendsAndPatterns.forEach((t) => (md += `- ${t}\n`));
     md += `\n`;
-    const capAssessment = plan?.resourcePlan?.capacityAssessment;
-    if (capAssessment?.hasUserProvidedCapacities && Array.isArray(capAssessment.items)) {
-      const providedOrShort = capAssessment.items.filter((it) => it.source === 'USER_PROVIDED' || it.feasibility === 'INSUFFICIENT');
-      if (providedOrShort.length > 0) {
-        md += `#### Resource Capacity Feasibility\n\n`;
-        md += `| Resource | Available | Required | Shortfall | Feasibility | Source |\n`;
-        md += `| :--- | ---: | ---: | ---: | :--- | :--- |\n`;
-        providedOrShort.forEach((it) => {
-          const availText = it.available !== null && it.available !== undefined ? `${it.available} ${it.unit}` : 'Unconfirmed';
-          const reqText = it.required !== null && it.required !== undefined ? `${it.required} ${it.unit}` : 'TBD';
-          const shortText = it.shortfall > 0 ? `${it.shortfall} ${it.unit}` : '0';
-          md += `| ${it.name} | ${availText} | ${reqText} | ${shortText} | **${it.feasibility}** | \`${it.status}\` |\n`;
-        });
-        md += `\n`;
-        if (capAssessment.hasShortfalls) {
-          md += `**Capacity Shortfall Recommendations**:\n`;
-          capAssessment.shortfalls.forEach((s) => {
-            md += `- **${s.name}** (${s.available} ${s.unit} available < ${s.required} ${s.unit} required): ${s.recommendation}\n`;
-          });
-          md += `\n`;
-        }
-      }
-    }
   }
 
   // 5. Anomalies & Outliers
@@ -2969,29 +2693,6 @@ function buildDataAnalysisSection(analysis) {
     md += `#### Outlier & Anomaly Evaluation\n\n`;
     analysis.anomaliesOrOutliers.forEach((a) => (md += `- ⚠️ ${a}\n`));
     md += `\n`;
-    const capAssessment = plan?.resourcePlan?.capacityAssessment;
-    if (capAssessment?.hasUserProvidedCapacities && Array.isArray(capAssessment.items)) {
-      const providedOrShort = capAssessment.items.filter((it) => it.source === 'USER_PROVIDED' || it.feasibility === 'INSUFFICIENT');
-      if (providedOrShort.length > 0) {
-        md += `#### Resource Capacity Feasibility\n\n`;
-        md += `| Resource | Available | Required | Shortfall | Feasibility | Source |\n`;
-        md += `| :--- | ---: | ---: | ---: | :--- | :--- |\n`;
-        providedOrShort.forEach((it) => {
-          const availText = it.available !== null && it.available !== undefined ? `${it.available} ${it.unit}` : 'Unconfirmed';
-          const reqText = it.required !== null && it.required !== undefined ? `${it.required} ${it.unit}` : 'TBD';
-          const shortText = it.shortfall > 0 ? `${it.shortfall} ${it.unit}` : '0';
-          md += `| ${it.name} | ${availText} | ${reqText} | ${shortText} | **${it.feasibility}** | \`${it.status}\` |\n`;
-        });
-        md += `\n`;
-        if (capAssessment.hasShortfalls) {
-          md += `**Capacity Shortfall Recommendations**:\n`;
-          capAssessment.shortfalls.forEach((s) => {
-            md += `- **${s.name}** (${s.available} ${s.unit} available < ${s.required} ${s.unit} required): ${s.recommendation}\n`;
-          });
-          md += `\n`;
-        }
-      }
-    }
   }
 
   // 6. Strategic Recommendations
@@ -3001,29 +2702,6 @@ function buildDataAnalysisSection(analysis) {
       md += `${idx + 1}. **Recommendation:** ${rec}\n`;
     });
     md += `\n`;
-    const capAssessment = plan?.resourcePlan?.capacityAssessment;
-    if (capAssessment?.hasUserProvidedCapacities && Array.isArray(capAssessment.items)) {
-      const providedOrShort = capAssessment.items.filter((it) => it.source === 'USER_PROVIDED' || it.feasibility === 'INSUFFICIENT');
-      if (providedOrShort.length > 0) {
-        md += `#### Resource Capacity Feasibility\n\n`;
-        md += `| Resource | Available | Required | Shortfall | Feasibility | Source |\n`;
-        md += `| :--- | ---: | ---: | ---: | :--- | :--- |\n`;
-        providedOrShort.forEach((it) => {
-          const availText = it.available !== null && it.available !== undefined ? `${it.available} ${it.unit}` : 'Unconfirmed';
-          const reqText = it.required !== null && it.required !== undefined ? `${it.required} ${it.unit}` : 'TBD';
-          const shortText = it.shortfall > 0 ? `${it.shortfall} ${it.unit}` : '0';
-          md += `| ${it.name} | ${availText} | ${reqText} | ${shortText} | **${it.feasibility}** | \`${it.status}\` |\n`;
-        });
-        md += `\n`;
-        if (capAssessment.hasShortfalls) {
-          md += `**Capacity Shortfall Recommendations**:\n`;
-          capAssessment.shortfalls.forEach((s) => {
-            md += `- **${s.name}** (${s.available} ${s.unit} available < ${s.required} ${s.unit} required): ${s.recommendation}\n`;
-          });
-          md += `\n`;
-        }
-      }
-    }
   }
 
   return md;
@@ -3076,29 +2754,6 @@ function buildVerificationSection(evidence, dimensions, conflicts) {
       md += `- \`${d.dimension || d}\`: **${badge}**${d.note ? ` — *${d.note}*` : ''}\n`;
     });
     md += `\n`;
-    const capAssessment = plan?.resourcePlan?.capacityAssessment;
-    if (capAssessment?.hasUserProvidedCapacities && Array.isArray(capAssessment.items)) {
-      const providedOrShort = capAssessment.items.filter((it) => it.source === 'USER_PROVIDED' || it.feasibility === 'INSUFFICIENT');
-      if (providedOrShort.length > 0) {
-        md += `#### Resource Capacity Feasibility\n\n`;
-        md += `| Resource | Available | Required | Shortfall | Feasibility | Source |\n`;
-        md += `| :--- | ---: | ---: | ---: | :--- | :--- |\n`;
-        providedOrShort.forEach((it) => {
-          const availText = it.available !== null && it.available !== undefined ? `${it.available} ${it.unit}` : 'Unconfirmed';
-          const reqText = it.required !== null && it.required !== undefined ? `${it.required} ${it.unit}` : 'TBD';
-          const shortText = it.shortfall > 0 ? `${it.shortfall} ${it.unit}` : '0';
-          md += `| ${it.name} | ${availText} | ${reqText} | ${shortText} | **${it.feasibility}** | \`${it.status}\` |\n`;
-        });
-        md += `\n`;
-        if (capAssessment.hasShortfalls) {
-          md += `**Capacity Shortfall Recommendations**:\n`;
-          capAssessment.shortfalls.forEach((s) => {
-            md += `- **${s.name}** (${s.available} ${s.unit} available < ${s.required} ${s.unit} required): ${s.recommendation}\n`;
-          });
-          md += `\n`;
-        }
-      }
-    }
   }
 
   if (evidence && evidence.length > 0) {
@@ -3112,29 +2767,6 @@ function buildVerificationSection(evidence, dimensions, conflicts) {
       }
     });
     md += `\n`;
-    const capAssessment = plan?.resourcePlan?.capacityAssessment;
-    if (capAssessment?.hasUserProvidedCapacities && Array.isArray(capAssessment.items)) {
-      const providedOrShort = capAssessment.items.filter((it) => it.source === 'USER_PROVIDED' || it.feasibility === 'INSUFFICIENT');
-      if (providedOrShort.length > 0) {
-        md += `#### Resource Capacity Feasibility\n\n`;
-        md += `| Resource | Available | Required | Shortfall | Feasibility | Source |\n`;
-        md += `| :--- | ---: | ---: | ---: | :--- | :--- |\n`;
-        providedOrShort.forEach((it) => {
-          const availText = it.available !== null && it.available !== undefined ? `${it.available} ${it.unit}` : 'Unconfirmed';
-          const reqText = it.required !== null && it.required !== undefined ? `${it.required} ${it.unit}` : 'TBD';
-          const shortText = it.shortfall > 0 ? `${it.shortfall} ${it.unit}` : '0';
-          md += `| ${it.name} | ${availText} | ${reqText} | ${shortText} | **${it.feasibility}** | \`${it.status}\` |\n`;
-        });
-        md += `\n`;
-        if (capAssessment.hasShortfalls) {
-          md += `**Capacity Shortfall Recommendations**:\n`;
-          capAssessment.shortfalls.forEach((s) => {
-            md += `- **${s.name}** (${s.available} ${s.unit} available < ${s.required} ${s.unit} required): ${s.recommendation}\n`;
-          });
-          md += `\n`;
-        }
-      }
-    }
   }
 
   if (conflicts && conflicts.length > 0) {
@@ -3286,29 +2918,6 @@ function buildAcademicResearchSection(researchWrapper, userRequest, opts = {}) {
       md += `${idx + 1}. **${p.title}** (${p.authors}, ${p.year}): ${p.contribution || 'Core methodological findings retrieved from public metadata.'}\n`;
     });
     md += `\n`;
-    const capAssessment = plan?.resourcePlan?.capacityAssessment;
-    if (capAssessment?.hasUserProvidedCapacities && Array.isArray(capAssessment.items)) {
-      const providedOrShort = capAssessment.items.filter((it) => it.source === 'USER_PROVIDED' || it.feasibility === 'INSUFFICIENT');
-      if (providedOrShort.length > 0) {
-        md += `#### Resource Capacity Feasibility\n\n`;
-        md += `| Resource | Available | Required | Shortfall | Feasibility | Source |\n`;
-        md += `| :--- | ---: | ---: | ---: | :--- | :--- |\n`;
-        providedOrShort.forEach((it) => {
-          const availText = it.available !== null && it.available !== undefined ? `${it.available} ${it.unit}` : 'Unconfirmed';
-          const reqText = it.required !== null && it.required !== undefined ? `${it.required} ${it.unit}` : 'TBD';
-          const shortText = it.shortfall > 0 ? `${it.shortfall} ${it.unit}` : '0';
-          md += `| ${it.name} | ${availText} | ${reqText} | ${shortText} | **${it.feasibility}** | \`${it.status}\` |\n`;
-        });
-        md += `\n`;
-        if (capAssessment.hasShortfalls) {
-          md += `**Capacity Shortfall Recommendations**:\n`;
-          capAssessment.shortfalls.forEach((s) => {
-            md += `- **${s.name}** (${s.available} ${s.unit} available < ${s.required} ${s.unit} required): ${s.recommendation}\n`;
-          });
-          md += `\n`;
-        }
-      }
-    }
   } else {
     md += `*No live academic API records were returned within the query timeout window. Do not extrapolate unretrieved citations; retry with narrower keywords.*\n\n`;
   }
@@ -3319,29 +2928,6 @@ function buildAcademicResearchSection(researchWrapper, userRequest, opts = {}) {
     md += `### Missing Details & Notes\n\n`;
     missingInformation.forEach((m) => (md += `- ${m}\n`));
     md += `\n`;
-    const capAssessment = plan?.resourcePlan?.capacityAssessment;
-    if (capAssessment?.hasUserProvidedCapacities && Array.isArray(capAssessment.items)) {
-      const providedOrShort = capAssessment.items.filter((it) => it.source === 'USER_PROVIDED' || it.feasibility === 'INSUFFICIENT');
-      if (providedOrShort.length > 0) {
-        md += `#### Resource Capacity Feasibility\n\n`;
-        md += `| Resource | Available | Required | Shortfall | Feasibility | Source |\n`;
-        md += `| :--- | ---: | ---: | ---: | :--- | :--- |\n`;
-        providedOrShort.forEach((it) => {
-          const availText = it.available !== null && it.available !== undefined ? `${it.available} ${it.unit}` : 'Unconfirmed';
-          const reqText = it.required !== null && it.required !== undefined ? `${it.required} ${it.unit}` : 'TBD';
-          const shortText = it.shortfall > 0 ? `${it.shortfall} ${it.unit}` : '0';
-          md += `| ${it.name} | ${availText} | ${reqText} | ${shortText} | **${it.feasibility}** | \`${it.status}\` |\n`;
-        });
-        md += `\n`;
-        if (capAssessment.hasShortfalls) {
-          md += `**Capacity Shortfall Recommendations**:\n`;
-          capAssessment.shortfalls.forEach((s) => {
-            md += `- **${s.name}** (${s.available} ${s.unit} available < ${s.required} ${s.unit} required): ${s.recommendation}\n`;
-          });
-          md += `\n`;
-        }
-      }
-    }
   }
 
   md += `### Recommended Next Steps\n\n1. Inspect full-text PDFs via the direct registry links above for experimental metrics.\n2. Ask a follow-up question to compare specific methodologies across the retrieved papers.\n`;
@@ -3382,29 +2968,6 @@ function buildStandaloneEmailDraftSection(commWrapper, userRequest, opts = {}) {
     md += `### Missing Details to Fill\n\n`;
     missingInformation.forEach((m) => (md += `- ${m}\n`));
     md += `\n`;
-    const capAssessment = plan?.resourcePlan?.capacityAssessment;
-    if (capAssessment?.hasUserProvidedCapacities && Array.isArray(capAssessment.items)) {
-      const providedOrShort = capAssessment.items.filter((it) => it.source === 'USER_PROVIDED' || it.feasibility === 'INSUFFICIENT');
-      if (providedOrShort.length > 0) {
-        md += `#### Resource Capacity Feasibility\n\n`;
-        md += `| Resource | Available | Required | Shortfall | Feasibility | Source |\n`;
-        md += `| :--- | ---: | ---: | ---: | :--- | :--- |\n`;
-        providedOrShort.forEach((it) => {
-          const availText = it.available !== null && it.available !== undefined ? `${it.available} ${it.unit}` : 'Unconfirmed';
-          const reqText = it.required !== null && it.required !== undefined ? `${it.required} ${it.unit}` : 'TBD';
-          const shortText = it.shortfall > 0 ? `${it.shortfall} ${it.unit}` : '0';
-          md += `| ${it.name} | ${availText} | ${reqText} | ${shortText} | **${it.feasibility}** | \`${it.status}\` |\n`;
-        });
-        md += `\n`;
-        if (capAssessment.hasShortfalls) {
-          md += `**Capacity Shortfall Recommendations**:\n`;
-          capAssessment.shortfalls.forEach((s) => {
-            md += `- **${s.name}** (${s.available} ${s.unit} available < ${s.required} ${s.unit} required): ${s.recommendation}\n`;
-          });
-          md += `\n`;
-        }
-      }
-    }
   }
 
   md += `### Recommended Next Steps\n\n1. Fill in the bracketed placeholders (\`[Department Name]\`, \`[Date]\`, \`[Your Name]\`).\n2. Copy the refined draft into your institutional email client when ready to send.\n`;
@@ -3458,7 +3021,9 @@ function buildMissionPlanningSection(planningWrapper, budgetWrapper, commWrapper
   const userFacingChecks = dims.filter((d) => !internalNoiseChecks.has(d.checkName));
   const passedCount = userFacingChecks.length > 0 ? userFacingChecks.filter((d) => formatVerificationStatusBadge(d.status) === 'Passed').length : (qualityAudit?.passedCount ?? 0);
   const needsAttentionCount = userFacingChecks.length > 0 ? userFacingChecks.filter((d) => formatVerificationStatusBadge(d.status) === 'Needs Attention').length : (qualityAudit?.needsAttentionCount ?? 0);
-  const notVerifiedCount = userFacingChecks.length > 0 ? userFacingChecks.filter((d) => formatVerificationStatusBadge(d.status) === 'Not Verified').length : (qualityAudit?.notVerifiedCount ?? 0);
+  const notVerifiedCount = userFacingChecks.length > 0
+    ? userFacingChecks.filter((d) => String(d.status || '').toLowerCase() !== 'failed' && formatVerificationStatusBadge(d.status) === 'Not Verified').length
+    : (qualityAudit?.notVerifiedCount ?? 0);
   const notApplicableCount = userFacingChecks.length > 0 ? userFacingChecks.filter((d) => formatVerificationStatusBadge(d.status) === 'Not Applicable').length : (qualityAudit?.notApplicableCount ?? 0);
   const failedCount = userFacingChecks.length > 0 ? userFacingChecks.filter((d) => String(d.status || '').toLowerCase() === 'failed').length : (qualityAudit?.failedCount ?? 0);
   const hasPendingConfirmations = notVerifiedCount > 0 || needsAttentionCount > 0 || failedCount > 0;
@@ -3540,29 +3105,6 @@ function buildMissionPlanningSection(planningWrapper, budgetWrapper, commWrapper
       else md += `- **${f.title || 'Source'}**: ${f.contribution || f.url || ''}\n`;
     });
     md += `\n`;
-    const capAssessment = plan?.resourcePlan?.capacityAssessment;
-    if (capAssessment?.hasUserProvidedCapacities && Array.isArray(capAssessment.items)) {
-      const providedOrShort = capAssessment.items.filter((it) => it.source === 'USER_PROVIDED' || it.feasibility === 'INSUFFICIENT');
-      if (providedOrShort.length > 0) {
-        md += `#### Resource Capacity Feasibility\n\n`;
-        md += `| Resource | Available | Required | Shortfall | Feasibility | Source |\n`;
-        md += `| :--- | ---: | ---: | ---: | :--- | :--- |\n`;
-        providedOrShort.forEach((it) => {
-          const availText = it.available !== null && it.available !== undefined ? `${it.available} ${it.unit}` : 'Unconfirmed';
-          const reqText = it.required !== null && it.required !== undefined ? `${it.required} ${it.unit}` : 'TBD';
-          const shortText = it.shortfall > 0 ? `${it.shortfall} ${it.unit}` : '0';
-          md += `| ${it.name} | ${availText} | ${reqText} | ${shortText} | **${it.feasibility}** | \`${it.status}\` |\n`;
-        });
-        md += `\n`;
-        if (capAssessment.hasShortfalls) {
-          md += `**Capacity Shortfall Recommendations**:\n`;
-          capAssessment.shortfalls.forEach((s) => {
-            md += `- **${s.name}** (${s.available} ${s.unit} available < ${s.required} ${s.unit} required): ${s.recommendation}\n`;
-          });
-          md += `\n`;
-        }
-      }
-    }
   }
 
   // 3. Execution Roadmap (if plan has phases)
@@ -3575,29 +3117,6 @@ function buildMissionPlanningSection(planningWrapper, budgetWrapper, commWrapper
       }
     });
     md += `\n`;
-    const capAssessment = plan?.resourcePlan?.capacityAssessment;
-    if (capAssessment?.hasUserProvidedCapacities && Array.isArray(capAssessment.items)) {
-      const providedOrShort = capAssessment.items.filter((it) => it.source === 'USER_PROVIDED' || it.feasibility === 'INSUFFICIENT');
-      if (providedOrShort.length > 0) {
-        md += `#### Resource Capacity Feasibility\n\n`;
-        md += `| Resource | Available | Required | Shortfall | Feasibility | Source |\n`;
-        md += `| :--- | ---: | ---: | ---: | :--- | :--- |\n`;
-        providedOrShort.forEach((it) => {
-          const availText = it.available !== null && it.available !== undefined ? `${it.available} ${it.unit}` : 'Unconfirmed';
-          const reqText = it.required !== null && it.required !== undefined ? `${it.required} ${it.unit}` : 'TBD';
-          const shortText = it.shortfall > 0 ? `${it.shortfall} ${it.unit}` : '0';
-          md += `| ${it.name} | ${availText} | ${reqText} | ${shortText} | **${it.feasibility}** | \`${it.status}\` |\n`;
-        });
-        md += `\n`;
-        if (capAssessment.hasShortfalls) {
-          md += `**Capacity Shortfall Recommendations**:\n`;
-          capAssessment.shortfalls.forEach((s) => {
-            md += `- **${s.name}** (${s.available} ${s.unit} available < ${s.required} ${s.unit} required): ${s.recommendation}\n`;
-          });
-          md += `\n`;
-        }
-      }
-    }
   }
 
   // 4. Detailed Timeline
@@ -3656,29 +3175,6 @@ function buildMissionPlanningSection(planningWrapper, budgetWrapper, commWrapper
       budget.costSavingSuggestions.forEach((s) => (md += `- **Cost Consideration**: ${s}\n`));
     }
     md += `\n`;
-    const capAssessment = plan?.resourcePlan?.capacityAssessment;
-    if (capAssessment?.hasUserProvidedCapacities && Array.isArray(capAssessment.items)) {
-      const providedOrShort = capAssessment.items.filter((it) => it.source === 'USER_PROVIDED' || it.feasibility === 'INSUFFICIENT');
-      if (providedOrShort.length > 0) {
-        md += `#### Resource Capacity Feasibility\n\n`;
-        md += `| Resource | Available | Required | Shortfall | Feasibility | Source |\n`;
-        md += `| :--- | ---: | ---: | ---: | :--- | :--- |\n`;
-        providedOrShort.forEach((it) => {
-          const availText = it.available !== null && it.available !== undefined ? `${it.available} ${it.unit}` : 'Unconfirmed';
-          const reqText = it.required !== null && it.required !== undefined ? `${it.required} ${it.unit}` : 'TBD';
-          const shortText = it.shortfall > 0 ? `${it.shortfall} ${it.unit}` : '0';
-          md += `| ${it.name} | ${availText} | ${reqText} | ${shortText} | **${it.feasibility}** | \`${it.status}\` |\n`;
-        });
-        md += `\n`;
-        if (capAssessment.hasShortfalls) {
-          md += `**Capacity Shortfall Recommendations**:\n`;
-          capAssessment.shortfalls.forEach((s) => {
-            md += `- **${s.name}** (${s.available} ${s.unit} available < ${s.required} ${s.unit} required): ${s.recommendation}\n`;
-          });
-          md += `\n`;
-        }
-      }
-    }
   }
 
   // 6. Resources Required
@@ -3757,29 +3253,6 @@ function buildMissionPlanningSection(planningWrapper, budgetWrapper, commWrapper
       md += `| ${v.functionalTeam || v.team || ''} | ${v.team || ''}${v.roleTitle ? ` (${v.roleTitle})` : ''} | ${v.headcount || '-'} | ${v.responsibilities || ''} |\n`;
     });
     md += `\n`;
-    const capAssessment = plan?.resourcePlan?.capacityAssessment;
-    if (capAssessment?.hasUserProvidedCapacities && Array.isArray(capAssessment.items)) {
-      const providedOrShort = capAssessment.items.filter((it) => it.source === 'USER_PROVIDED' || it.feasibility === 'INSUFFICIENT');
-      if (providedOrShort.length > 0) {
-        md += `#### Resource Capacity Feasibility\n\n`;
-        md += `| Resource | Available | Required | Shortfall | Feasibility | Source |\n`;
-        md += `| :--- | ---: | ---: | ---: | :--- | :--- |\n`;
-        providedOrShort.forEach((it) => {
-          const availText = it.available !== null && it.available !== undefined ? `${it.available} ${it.unit}` : 'Unconfirmed';
-          const reqText = it.required !== null && it.required !== undefined ? `${it.required} ${it.unit}` : 'TBD';
-          const shortText = it.shortfall > 0 ? `${it.shortfall} ${it.unit}` : '0';
-          md += `| ${it.name} | ${availText} | ${reqText} | ${shortText} | **${it.feasibility}** | \`${it.status}\` |\n`;
-        });
-        md += `\n`;
-        if (capAssessment.hasShortfalls) {
-          md += `**Capacity Shortfall Recommendations**:\n`;
-          capAssessment.shortfalls.forEach((s) => {
-            md += `- **${s.name}** (${s.available} ${s.unit} available < ${s.required} ${s.unit} required): ${s.recommendation}\n`;
-          });
-          md += `\n`;
-        }
-      }
-    }
   }
 
   // 8. Tasks and Dependencies
@@ -3792,29 +3265,6 @@ function buildMissionPlanningSection(planningWrapper, budgetWrapper, commWrapper
       md += `| \`${t.id}\` | ${t.day || '-'} | ${t.title || ''} | ${t.owner || 'Lead'} | ${deps} |\n`;
     });
     md += `\n`;
-    const capAssessment = plan?.resourcePlan?.capacityAssessment;
-    if (capAssessment?.hasUserProvidedCapacities && Array.isArray(capAssessment.items)) {
-      const providedOrShort = capAssessment.items.filter((it) => it.source === 'USER_PROVIDED' || it.feasibility === 'INSUFFICIENT');
-      if (providedOrShort.length > 0) {
-        md += `#### Resource Capacity Feasibility\n\n`;
-        md += `| Resource | Available | Required | Shortfall | Feasibility | Source |\n`;
-        md += `| :--- | ---: | ---: | ---: | :--- | :--- |\n`;
-        providedOrShort.forEach((it) => {
-          const availText = it.available !== null && it.available !== undefined ? `${it.available} ${it.unit}` : 'Unconfirmed';
-          const reqText = it.required !== null && it.required !== undefined ? `${it.required} ${it.unit}` : 'TBD';
-          const shortText = it.shortfall > 0 ? `${it.shortfall} ${it.unit}` : '0';
-          md += `| ${it.name} | ${availText} | ${reqText} | ${shortText} | **${it.feasibility}** | \`${it.status}\` |\n`;
-        });
-        md += `\n`;
-        if (capAssessment.hasShortfalls) {
-          md += `**Capacity Shortfall Recommendations**:\n`;
-          capAssessment.shortfalls.forEach((s) => {
-            md += `- **${s.name}** (${s.available} ${s.unit} available < ${s.required} ${s.unit} required): ${s.recommendation}\n`;
-          });
-          md += `\n`;
-        }
-      }
-    }
   }
 
   // 9. Risk Management
@@ -3826,29 +3276,6 @@ function buildMissionPlanningSection(planningWrapper, budgetWrapper, commWrapper
       md += `| ${r.risk || ''} | ${r.probability || ''} | ${r.impact || ''} | ${r.mitigation || ''} |\n`;
     });
     md += `\n`;
-    const capAssessment = plan?.resourcePlan?.capacityAssessment;
-    if (capAssessment?.hasUserProvidedCapacities && Array.isArray(capAssessment.items)) {
-      const providedOrShort = capAssessment.items.filter((it) => it.source === 'USER_PROVIDED' || it.feasibility === 'INSUFFICIENT');
-      if (providedOrShort.length > 0) {
-        md += `#### Resource Capacity Feasibility\n\n`;
-        md += `| Resource | Available | Required | Shortfall | Feasibility | Source |\n`;
-        md += `| :--- | ---: | ---: | ---: | :--- | :--- |\n`;
-        providedOrShort.forEach((it) => {
-          const availText = it.available !== null && it.available !== undefined ? `${it.available} ${it.unit}` : 'Unconfirmed';
-          const reqText = it.required !== null && it.required !== undefined ? `${it.required} ${it.unit}` : 'TBD';
-          const shortText = it.shortfall > 0 ? `${it.shortfall} ${it.unit}` : '0';
-          md += `| ${it.name} | ${availText} | ${reqText} | ${shortText} | **${it.feasibility}** | \`${it.status}\` |\n`;
-        });
-        md += `\n`;
-        if (capAssessment.hasShortfalls) {
-          md += `**Capacity Shortfall Recommendations**:\n`;
-          capAssessment.shortfalls.forEach((s) => {
-            md += `- **${s.name}** (${s.available} ${s.unit} available < ${s.required} ${s.unit} required): ${s.recommendation}\n`;
-          });
-          md += `\n`;
-        }
-      }
-    }
   }
 
   // Optional Communication Drafts (only when generated)
