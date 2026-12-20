@@ -16,6 +16,7 @@ export const riskAgent = {
     currency = 'INR',
     eventType = 'event',
     budgetAudit = null,
+    venue = null,
   } = {}) {
     const pax = Math.max(1, Number(participantCount) || 100);
     const totalDays = Math.max(1, Number(days) || 1);
@@ -23,6 +24,10 @@ export const riskAgent = {
     const type = String(eventType || 'event').toLowerCase();
     const sym = currency === 'USD' ? '$' : '₹';
     const perPaxPerDay = totalBudget > 0 ? Math.round(totalBudget / (pax * totalDays)) : 0;
+    const seatCap = venue?.recommendedRoomCapacity || Math.ceil(pax * 1.15);
+    const wifiDevices = venue?.wifiConcurrentDevices || Math.ceil(pax * 1.5);
+    const wifiMbps = venue?.wifiBandwidthMbps || Math.max(100, Math.ceil((pax * 1.5) / 10) * 10);
+    const tables = venue?.tableCount || Math.ceil(pax / 4);
 
     const risks = [];
 
@@ -33,7 +38,7 @@ export const riskAgent = {
         severity: pax >= 250 ? 'HIGH' : 'MEDIUM',
         likelihood: 'High',
         impact: 'Delayed Day 1 kickoff and registration queue bottlenecks',
-        mitigation: `Open ${Math.max(3, Math.ceil(pax / 75))} parallel QR check-in lanes 45 minutes prior and book a venue with >= ${Math.ceil(pax * 1.15)} capacity.`,
+        mitigation: `Open ${Math.max(3, Math.ceil(pax / 75))} parallel QR check-in lanes 45 minutes prior and book a venue with >= ${seatCap} capacity.`,
         owner: 'Registration & Venue Lead',
       });
     }
@@ -41,11 +46,11 @@ export const riskAgent = {
     if (type === 'hackathon' || type === 'bootcamp' || type === 'competition') {
       risks.push({
         id: 'RSK-TECH-01',
-        title: `Wi-Fi saturation & power drop across ${Math.ceil(pax * 1.5)} concurrent devices`,
+        title: `Wi-Fi saturation & power drop across ${wifiDevices} concurrent devices`,
         severity: 'HIGH',
         likelihood: 'Medium',
         impact: 'Interrupts coding, demos, and live submission uploads',
-        mitigation: `Pre-test dedicated ${Math.max(100, Math.ceil((pax * 1.5) / 10) * 10)} Mbps enterprise APs and deploy surge-protected power strips at all ${Math.ceil(pax / 4)} tables.`,
+        mitigation: `Pre-test dedicated ${wifiMbps} Mbps enterprise APs and deploy surge-protected power strips at all ${tables} tables.`,
         owner: 'IT & Infrastructure Lead',
       });
     } else {

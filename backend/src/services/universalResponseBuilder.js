@@ -3045,7 +3045,12 @@ function buildMissionPlanningSection(planningWrapper, budgetWrapper, commWrapper
   const scale = plan?.scale || {};
   md += `### ${sectionNum++}. Plan Overview\n\n`;
   if (plan?.objective) {
-    md += `- **Objective**: ${plan.objective}\n`;
+    const conciseObj = String(plan.objective)
+      .replace(/^(?:i\s+want\s+to\s+|can\s+you\s+(?:please\s+)?|please\s+|help\s+me\s+)/i, '')
+      .replace(/\s*(?:prepare|create|give\s+me)\s+a\s+complete\s+execution\s+plan\.?$/i, '')
+      .trim();
+    const formattedObj = conciseObj ? conciseObj.charAt(0).toUpperCase() + conciseObj.slice(1) : plan.objective;
+    md += `- **Objective**: ${formattedObj}\n`;
   }
   if (scale.participants || budget?.participantCount) {
     const pax = scale.participants || budget?.participantCount;
@@ -3144,7 +3149,7 @@ function buildMissionPlanningSection(planningWrapper, budgetWrapper, commWrapper
   if (budget && (lineItems.length > 0 || budget.calculatedTotal !== undefined)) {
     md += `### ${sectionNum++}. Budget Breakdown\n\n`;
     const mathBadge = budget.mathVerified ? 'Arithmetic Verified' : 'Needs Review';
-    const contingencyRow = lineItems.find((li) => /contingency|buffer|reserve/i.test(`${li.category} ${li.item}`));
+    const contingencyRow = lineItems.find((li) => /contingency/i.test(String(li.category || '')));
     const contingencyAmt = contingencyRow ? Number(contingencyRow.amount || 0) : 0;
     md += `**Budget Limit**: ${fmt(budget.budgetConstraint || budget.totalBudget || 0)} | **Allocated**: ${fmt(budget.calculatedTotal || 0)} | **Contingency Reserve**: ${fmt(contingencyAmt)} | **Unallocated Balance**: ${fmt(budget.variance || 0)}${budget.costPerParticipant ? ` | **Cost per Participant**: ${fmt(budget.costPerParticipant)}` : ''} · *${mathBadge}; indicative estimates only*\n\n`;
 
@@ -3213,7 +3218,9 @@ function buildMissionPlanningSection(planningWrapper, budgetWrapper, commWrapper
 
   // 7. Team Responsibilities
   if (plan?.volunteers && plan.volunteers.length > 0) {
+    const totalTeamRoles = plan.volunteers.reduce((s, v) => s + (Number(v.headcount) || 0), 0);
     md += `### ${sectionNum++}. Team Responsibilities\n\n`;
+    md += `**Total Organizing & Support Headcount**: ${totalTeamRoles} roles across ${plan.volunteers.length} functional teams *(all individual assignees TBD)*\n\n`;
     md += `| Team / Role | Headcount | Responsibilities |\n`;
     md += `| :--- | ---: | :--- |\n`;
     plan.volunteers.forEach((v) => {
