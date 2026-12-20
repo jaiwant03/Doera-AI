@@ -439,7 +439,7 @@ class PlanningAgent {
       generatedPlan = this.buildDeterministicRoadmap(userRequest, requestedMonths || 6, constraints);
     } else {
       generatedPlan = this.buildDeterministicEventPlan(userRequest, {
-        participantCount,
+        participantCount: constraints.participantCount || priorPlan?.scale?.participants || null,
         requestedDays,
         requestedHours,
         isContinuousHours,
