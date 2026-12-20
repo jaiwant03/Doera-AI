@@ -727,8 +727,18 @@ class ConversationContextEngine {
       };
     }
 
-    // Detect explicit domain switches so unrelated new tasks never inherit old mission state
+    // Detect explicit domain switches / new independent missions so unrelated new tasks never inherit old mission state
+    const referencesExistingPlan =
+      /\b(?:existing\s+(?:execution\s+)?plan|current\s+plan|above\s+plan|previous\s+plan|same\s+plan|remaining\s+placeholders|regenerate\s+(?:the\s+)?plan|fill\s+out\s+the\s+existing)\b/i.test(lower);
+
+    const isNewPlanningMission =
+      !referencesExistingPlan &&
+      /(?:^|\b)(?:plan|organize|organise|host|conduct|launch|create|build|design|develop|prepare|arrange|set\s+up)\s+(?:a|an)\s+(?:\d+[-\s]?(?:day|week|month|hour)s?\s+)?(?:[\w-]+\s+){0,6}(?:trip|hackathon|coding\s+marathon|workshop|symposium|conference|summit|seminar|bootcamp|campaign|fundraising|crowdfunding|product\s+launch|startup\s+launch|roadmap|industrial\s+visit|fest|festival|tournament|training|program|initiative|outreach|awareness(?:\s+(?:campaign|event|program|drive))?|event)\b/i.test(
+        lower
+      );
+
     const isExplicitDomainSwitch =
+      isNewPlanningMission ||
       /^(?:find\s+(?:recent\s+)?research\s+papers?|find\s+(?:\d+|five)\s+|(?:prepare|create|build)\s+(?:a|an)?\s*(?:budget|₹|\$|[\d,]+\s+budget|\d+[-\s]?(?:month|week)|.*roadmap)|draft\s+(?:a|an)?\s*email|i\s+want\s+to\s+organize\s+a\s+new)/i.test(
         lower
       ) ||
@@ -740,18 +750,18 @@ class ConversationContextEngine {
     // 2. Planning Follow-ups (Hackathon, Event, Budget Revision, Schedule Update, Placeholder Replacement)
     const isPlaceholderReplacementFollowUp =
       (activeCategory === 'MISSION_PLANNING' || Boolean(lastPlan)) &&
-      /(?:replace|fill(?:\s+in|\s+out)?|complete|populate|supply|add|give(?:\s+me)?|provide|substitute)\s+(?:all\s+|the\s+)?(?:remaining\s+)?(?:placeholders?|tbd(?:\s+values?)?|missing\s+(?:details?|info(?:rmation)?|sections?|values?|fields?)|sample\s+(?:details?|values?|names?|contacts?|information|data)|realistic\s+sample\s+(?:details?|values?|information|data)|proposed\s+details?)|use\s+(?:clearly\s+identified\s+)?(?:realistic\s+)?sample\s+(?:values?|details?|names?|contacts?)|fill\s+out\s+the\s+existing\s+execution\s+plan/i.test(
+      /(?:replace|fill(?:\s+in|\s+out)?|complete|populate|supply|add|give(?:\s+me)?|provide|substitute)\s+(?:all\s+|the\s+)?(?:remaining\s+)?(?:placeholders?|tbd(?:\s+values?)?|missing\s+(?:details?|info(?:rmation)?|sections?|values?|fields?|team\s+responsibilities|responsibilities)|sample\s+(?:details?|values?|names?|contacts?|information|data)|realistic\s+sample\s+(?:details?|values?|information|data)|proposed\s+details?)|use\s+(?:clearly\s+identified\s+)?(?:realistic\s+)?sample\s+(?:values?|details?|names?|contacts?)|fill\s+out\s+the\s+existing\s+execution\s+plan/i.test(
         lower
       );
     const isExplicitPlanModification =
       isPlaceholderReplacementFollowUp ||
-      /(reduce\s+(?:the\s+)?budget|increase\s+(?:the\s+)?budget|change\s+(?:the\s+)?budget|adjust\s+(?:the\s+)?budget|update\s+(?:the\s+)?schedule|revise\s+(?:the\s+)?schedule|revised\s+schedule|schedule\s+revision|update\s+(?:it\s+)?accordingly|responsibilities\s+of\s+each\s+volunteer|volunteer\s+responsibilities|organizing\s+committee|reallocate|cut\s+costs|move\s+.+\s+before\s+|add\s+(?:testing|one\s+more\s+requirement)|remove\s+(?:the\s+)?last\s+task)/i.test(
+      /(reduce\s+(?:the\s+)?budget|increase\s+(?:the\s+)?budget|change\s+(?:the\s+)?budget|adjust\s+(?:the\s+)?budget|update\s+(?:the\s+)?schedule|revise\s+(?:the\s+)?schedule|revised\s+schedule|schedule\s+revision|update\s+(?:it\s+)?accordingly|responsibilities\s+of\s+each\s+volunteer|volunteer\s+responsibilities|organizing\s+committee|reallocate|cut\s+costs|move\s+.+\s+before\s+|add\s+(?:testing|one\s+more\s+requirement|a\s+first[-\s]?aid|numerical\s+kpis?|kpis?|.+professional|.+station|.+session)|remove\s+(?:the\s+)?(?:last\s+task|.+activity)|increase\s+(?:the\s+)?(?:participants?|residents?|attendees?|students?)|change\s+(?:the\s+)?(?:campaign\s+)?duration|expand\s+(?:the\s+)?emergency|include\s+(?:a\s+)?separate\s+session|regenerate\s+(?:the\s+)?plan)/i.test(
         lower
       );
     const isContextualPlanningContinue =
       activeCategory === 'MISSION_PLANNING' &&
       !isExplicitDomainSwitch &&
-      /(budget|schedule|day\s*[12]|timeline|venue|prizes?|food|catering|volunteer|sponsor|draft|risks?|adjust|reduce|increase|modify)/i.test(
+      /(budget|schedule|day\s*[12345]|timeline|venue|prizes?|food|catering|volunteer|sponsor|draft|risks?|adjust|reduce|increase|modify|residents?|participants?|professionals?|first[-\s]?aid|emergency|kpi|kpis|targets?|responsibilities|duration|session|activity)/i.test(
         lower
       );
 
