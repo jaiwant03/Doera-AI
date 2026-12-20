@@ -1558,6 +1558,184 @@ Output JSON ONLY:
     };
   }
 
+  buildDomainNeutralPlan(text, { participantCount = null, requestedDays = 1, constraints = {} } = {}) {
+    const lower = String(text || '').toLowerCase();
+    const days = Math.max(1, Number(requestedDays) || 1);
+    const durationText = constraints.durationLabel || `${days} ${days === 1 ? 'Day' : 'Days'}`;
+    const pax = participantCount || null;
+    const paxRole = constraints.participantRole || 'participants';
+    const paxRoleCap = paxRole.charAt(0).toUpperCase() + paxRole.slice(1);
+    const qual = constraints.participantQualifier && constraints.participantQualifier !== 'exact'
+      ? `${constraints.participantQualifier} `
+      : '';
+
+    const cleanGoal = String(text || '')
+      .replace(/^(?:i want to |help me |please |we need to )?(?:organize|organise|plan|arrange|conduct|coordinate|execute|prepare|develop|create|establish|launch|implement|manage|run|host|build|set\s+up|deliver|design|schedule|facilitate|carry\s+out|serve|train)\s+(?:a|an|the)?\s*/i, '')
+      .replace(/\.$/, '')
+      .trim();
+    const titleBase = cleanGoal ? cleanGoal.charAt(0).toUpperCase() + cleanGoal.slice(1).slice(0, 72) : 'Execution Plan';
+
+    const isHeritageOrTour = /\b(?:heritage|walking\s+tour|cultural\s+heritage|exhibition|museum|historic)\b/i.test(lower);
+    const isEmergencyDrill = /\b(?:emergency\s+preparedness|drill|evacuation|disaster\s+response|safety\s+drill)\b/i.test(lower);
+    const isEduOrOutreach = /\b(?:teacher\s+training|education|literacy|outreach|mentoring|children|learners|families)\b/i.test(lower);
+    const isEnvOrConservation = /\b(?:compost|water\s+conservation|environment|sustainability|waste\s+segregation|tree\s+planting|recycling)\b/i.test(lower);
+    const isAstronomy = /\b(?:astronomy|stargazing|telescope|night\s+sky|observation)\b/i.test(lower);
+    const isTeamBuilding = /\b(?:team[-\s]?building|offsite|team\s+of)\b/i.test(lower);
+
+    const domainLabel = isHeritageOrTour
+      ? 'Heritage & Cultural Operations'
+      : isEmergencyDrill
+        ? 'Emergency Preparedness & Safety'
+        : isEduOrOutreach
+          ? 'Education & Community Outreach'
+          : isEnvOrConservation
+            ? 'Environmental & Sustainability Initiative'
+            : isAstronomy
+              ? 'Community Science & Observation'
+              : isTeamBuilding
+                ? 'Team Coordination & Engagement'
+                : 'General Operations & Execution';
+
+    const schedule = [];
+    for (let d = 1; d <= days; d += 1) {
+      const isFirst = d === 1;
+      const isLast = d === days;
+      let morning = isFirst ? 'Participant briefing, orientation & safety/logistics check' : `Day ${d} morning briefing & operational readiness check`;
+      let core = `Core ${titleBase} execution block (Day ${d})`;
+      let afternoon = isLast ? 'Participant feedback collection, wrap-up & post-activity debrief' : `Day ${d} afternoon session, coordination review & next-day prep`;
+
+      if (isHeritageOrTour) {
+        morning = isFirst ? 'Route & heritage site briefing, guide assignment, accessibility check & water/rest-stop setup' : `Day ${d} route check, visitor group check-in & hydration station prep`;
+        core = `Guided heritage walk across curated stops with historical storytelling, rest breaks & accessible pacing (Day ${d})`;
+        afternoon = isLast ? 'Heritage showcase wrap-up, visitor Q&A & feedback collection' : `Afternoon cultural stop review, group debrief & next-day route confirmation`;
+      } else if (isEmergencyDrill) {
+        morning = 'Drill objectives briefing, safety zone verification, communication channel test & role check';
+        core = 'Simulated emergency response & evacuation/coordination exercise with observer timing & safety oversight';
+        afternoon = 'Post-drill debrief, response-time review, equipment check & corrective action log';
+      } else if (isEduOrOutreach) {
+        morning = isFirst ? 'Facilitator briefing, learning materials distribution & participant onboarding' : `Day ${d} session setup & attendance check`;
+        core = `Interactive training / outreach modules, hands-on practice & Q&A (${days > 1 ? `Day ${d} of ${days}` : 'Core Session'})`;
+        afternoon = isLast ? 'Learning outcome check, feedback survey & follow-up resource sharing' : `Group reflection, doubt-clearing & Day ${d + 1} material prep`;
+      } else if (isEnvOrConservation) {
+        morning = 'Site setup, demonstration equipment check & community participant check-in';
+        core = 'Hands-on demonstration, awareness session & practical community action activities';
+        afternoon = 'Impact tally, pledge/action-plan distribution & site cleanup';
+      } else if (isAstronomy) {
+        morning = 'Site light-pollution & weather check, telescope/equipment calibration & seating setup';
+        core = 'Guided night-sky orientation, telescope observation rotations & Q&A';
+        afternoon = 'Equipment pack-down, participant feedback & follow-up sky-chart sharing';
+      }
+
+      schedule.push({
+        day: `Day ${d}`,
+        dayNumber: d,
+        theme: `${domainLabel} — Day ${d}`,
+        objective: `Execute planned ${domainLabel.toLowerCase()} milestones for Day ${d}.`,
+        items: [
+          { time: '09:00 AM - 10:30 AM', activity: morning, owner: 'Operations & Coordination Lead (Proposed)' },
+          { time: '10:30 AM - 01:30 PM', activity: core, owner: 'Program Facilitators & Field Team (Proposed)' },
+          { time: '02:30 PM - 05:00 PM', activity: afternoon, owner: 'Coordination & Support Team (Proposed)' },
+        ],
+      });
+    }
+
+    const resources = isHeritageOrTour
+      ? [
+          { category: 'Route, Permissions & Accessibility (Proposed)', details: 'Mapped walking route, heritage site permissions (if required), shaded rest stops, and step-free access verification (unconfirmed).' },
+          { category: 'Visitor Support & Guide Equipment (Proposed)', details: 'Portable voice/PA kits for tour guides, printed/QR heritage maps, drinking water, and basic first-aid kit.' },
+        ]
+      : isEmergencyDrill
+        ? [
+            { category: 'Safety, Communication & Drill Equipment (Proposed)', details: 'Two-way radios/megaphone, high-visibility vests, first-aid kit, muster-point signage, and drill evaluation checklists (no official agency agreements assumed).' },
+            { category: 'Venue & Assembly Area (Proposed)', details: 'Pre-cleared neighborhood assembly zone and unobstructed egress paths (requires local community/safety confirmation).' },
+          ]
+        : [
+            { category: 'Venue & Logistics (Proposed — Unconfirmed)', details: `Activity space and seating/staging aligned to ${pax ? `${qual}${pax} ${paxRole}` : 'the confirmed group size'} (booking not yet confirmed).` },
+            { category: 'Materials & Equipment (Proposed)', details: 'Session handouts, coordination checklists, drinking water, and basic first-aid supplies.' },
+          ];
+
+    const volunteers = [
+      {
+        team: 'Core Coordination',
+        roleTitle: 'Program Coordinator & Operations Lead (Proposed)',
+        headcount: 2,
+        responsibility: 'Overall schedule control, venue/site permissions, safety checks & stakeholder communication (unappointed)',
+        deliverables: 'Master schedule, permissions checklist & post-activity summary',
+        qualifications: 'Event/program coordination experience',
+        reportingTo: 'Organizing Sponsor / Community Lead',
+      },
+      {
+        team: 'Field & Facilitation',
+        roleTitle: isHeritageOrTour ? 'Tour Guides & Route Facilitators (Proposed)' : isEmergencyDrill ? 'Safety Marshals & Drill Observers (Proposed)' : 'Domain Facilitators & Session Leads (Proposed)',
+        headcount: 3,
+        responsibility: 'Deliver core activities, guide participants safely, and track session completion (unappointed)',
+        deliverables: 'Completed activity blocks & participant/observer feedback',
+        qualifications: 'Relevant subject/field familiarity (no unverified credentials claimed)',
+        reportingTo: 'Program Coordinator',
+      },
+      {
+        team: 'Logistics & Support',
+        roleTitle: 'Participant Check-In, Hydration & Safety Support (Proposed)',
+        headcount: 4,
+        responsibility: 'Manage check-in, distribute materials, maintain hydration/rest stops, and support accessibility & first-aid escalation',
+        deliverables: 'Attendance tally & equipment return log',
+        qualifications: 'Standard volunteer orientation',
+        reportingTo: 'Program Coordinator',
+      },
+    ];
+
+    const tasks = [
+      { id: 'OP-01', phase: 'Pre-Activity', title: `Confirm exact dates, site/venue clearance, and participant count${pax ? ` (${qual}${pax} ${paxRole})` : ''}`, owner: 'Program Coordinator', dependsOn: [], deliverable: 'Confirmed site & schedule sheet', completionCriteria: 'Written venue/site clearance received' },
+      { id: 'OP-02', phase: 'Pre-Activity', title: 'Prepare domain materials, equipment checklist, and safety/first-aid kit', owner: 'Logistics & Support', dependsOn: ['OP-01'], deliverable: 'Ready-to-deploy equipment & material kit', completionCriteria: 'All items verified on-site' },
+      { id: 'OP-03', phase: `Day 1${days > 1 ? `–${days}` : ''}`, title: `Execute ${titleBase} across ${durationText}`, owner: 'Field & Facilitation Team', dependsOn: ['OP-01', 'OP-02'], deliverable: 'Completed daily activities & attendance log', completionCriteria: 'All planned blocks delivered safely' },
+      { id: 'OP-04', phase: 'Post-Activity', title: 'Collect participant feedback, reconcile expenses/supplies, and document lessons learned', owner: 'Program Coordinator', dependsOn: ['OP-03'], deliverable: 'Post-activity wrap-up report', completionCriteria: 'Feedback & receipts reconciled' },
+    ];
+
+    const risks = isEmergencyDrill
+      ? [
+          { risk: 'Participant confusion or minor injury during simulated drill movement', probability: 'Medium', impact: 'High', mitigation: 'Conduct a clear pre-drill safety briefing, station safety marshals along routes, and keep a first-aid kit ready.' },
+          { risk: 'Communication breakdown across neighborhood blocks during drill', probability: 'Medium', impact: 'Medium', mitigation: 'Test backup alert channels (radios/SMS/whistles) 30 minutes before drill start.' },
+        ]
+      : isHeritageOrTour
+        ? [
+            { risk: 'Heat, fatigue, or accessibility barriers along walking route', probability: 'Medium', impact: 'Medium', mitigation: 'Pre-walk route for step-free access, schedule shaded rest/water stops every 30–40 minutes, and keep first-aid available.' },
+            { risk: 'Unconfirmed site access or local crowd overlap', probability: 'Low', impact: 'Medium', mitigation: 'Verify site opening hours and local permissions at least 5 days before the tour.' },
+          ]
+        : [
+            { risk: 'Unconfirmed venue, dates, or facilitator availability', probability: 'Medium', impact: 'Medium', mitigation: 'Confirm site clearance, facilitator roster, and participant count before public announcement.' },
+            { risk: 'Supply or equipment shortfall on execution day', probability: 'Low', impact: 'Medium', mitigation: 'Verify equipment and safety checklists 24 hours prior to kickoff.' },
+          ];
+
+    return {
+      planKind: 'EVENT',
+      missionType: MISSION_TYPES.HACKATHON_OR_EVENT,
+      missionTitle: `${titleBase} (${durationText})`,
+      objective: text,
+      scale: {
+        ...(pax ? { participants: pax, participantRole: paxRole, participantQualifier: constraints.participantQualifier || 'exact' } : {}),
+        days,
+        duration: durationText,
+        assumedParticipants: false,
+        targetAudience: pax ? `${qual}${pax} ${paxRole}` : `${domainLabel} participants & local community`,
+      },
+      phases: [
+        { phase: 'Phase 1: Preparation, Permissions & Safety Readiness', milestones: ['Confirm venue/route/site clearance, schedule dates, and facilitator roster', 'Prepare materials, equipment checklists, and basic first-aid/safety support'] },
+        { phase: `Phase 2: ${domainLabel} Execution (${durationText})`, milestones: ['Deliver planned daily activities, briefings, and participant engagement', 'Maintain safety, accessibility, and hydration support throughout'] },
+        { phase: 'Phase 3: Debrief, Feedback & Reconciliation', milestones: ['Collect participant feedback and reconcile attendance/supplies', 'Document outcomes and follow-up actions'] },
+      ],
+      schedule,
+      resources,
+      volunteers,
+      tasks,
+      risks,
+      missingInformation: [
+        ...(!pax ? ['Target participant/beneficiary count was not specified by the user; resource quantities should be sized once confirmed.'] : []),
+        ...(!constraints.budgetConstraint ? ['Budget limit was not specified by the user; any cost estimates are indicative baselines only.'] : []),
+        'Exact calendar dates, site/venue permissions, and named facilitator assignments require confirmation prior to execution.',
+      ],
+    };
+  }
+
   buildDeterministicEventPlan(text, { participantCount = null, requestedDays = 2, requestedHours = null, isContinuousHours = false, missionType = MISSION_TYPES.HACKATHON_OR_EVENT, constraints = {} } = {}) {
     const lower = String(text || '').toLowerCase();
     if (
