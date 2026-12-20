@@ -529,15 +529,18 @@ export function answerGeneralQuestion(query = '', convState = {}) {
     };
   }
 
-  // 2. Check ordinal follow-up ("Explain the second one" / "Explain the second example")
-  const ordMatch = lower.match(/\b(?:explain|elaborate\s+on|tell\s+me\s+more\s+about)\s+(?:the\s+)?(first|1st|second|2nd|third|3rd|fourth|4th|fifth|5th)\s*(?:one|example|point|item)?\b/i);
+  // 2. Check ordinal follow-up ("Explain the second one" / "Explain the second example" / "Explain the second advantage with an example")
+  const ordMatch = lower.match(/\b(?:explain|elaborate\s+on|tell\s+me\s+more\s+about)\s+(?:the\s+)?(first|1st|second|2nd|third|3rd|fourth|4th|fifth|5th)\s*(?:one|example|point|item|advantage|benefit|application|step|feature|disadvantage|limitation)?\b/i);
   if (ordMatch && Array.isArray(convState.lastListedItems) && convState.lastListedItems.length > 0) {
     const ordMap = { first: 0, '1st': 0, second: 1, '2nd': 1, third: 2, '3rd': 2, fourth: 3, '4th': 3, fifth: 4, '5th': 4 };
     const idx = ordMap[ordMatch[1].toLowerCase()];
     const item = convState.lastListedItems[idx];
     if (item) {
-      const text = typeof item === 'string'
-        ? `**${item}**: This is a practical application of **${convState.lastTopicTitle || 'the topic'}** where systems automate or assist with ${item.toLowerCase()}.`
+      const itemText = typeof item === 'string'
+        ? item
+        : (item.description ? `${item.name}: ${item.description}` : (item.detail ? `${item.name}: ${item.detail}` : item.name));
+      const text = typeof item === 'string' || !item.detail
+        ? `**${itemText}**\n\nIn the context of **${convState.lastTopicTitle || 'this topic'}**, this means systems can process information and deliver results reliably. For example, in practice an organization can apply this to handle large-scale workflows quickly without manual bottlenecks.`
         : `**${item.name}**: ${item.detail}`;
       return {
         handled: true,
