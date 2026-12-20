@@ -733,7 +733,8 @@ class ConversationContextEngine {
 
     const isNewPlanningMission =
       !referencesExistingPlan &&
-      /(?:^|\b)(?:plan|organize|organise|host|conduct|launch|create|build|design|develop|prepare|arrange|set\s+up)\s+(?:a|an)\s+(?:\d+[-\s]?(?:day|week|month|hour)s?\s+)?(?:[\w-]+\s+){0,6}(?:trip|hackathon|coding\s+marathon|workshop|symposium|conference|summit|seminar|bootcamp|campaign|fundraising|crowdfunding|product\s+launch|startup\s+launch|roadmap|industrial\s+visit|fest|festival|tournament|training|program|initiative|outreach|awareness(?:\s+(?:campaign|event|program|drive))?|event)\b/i.test(
+      !/(?:^|\b)(?:add|include|insert|remove|delete|update|change|adjust|modify|increase|reduce|expand|fill)\s+/i.test(lower) &&
+      /(?:^|\b)(?:plan|organize|organise|host|conduct|launch|create|build|design|develop|prepare|arrange|set\s+up)\s+(?:a|an)\s+(?:\d+[-\s]?(?:day|week|month|hour)s?\s+|(?:one|two|three|four|five|six|seven|eight|ten|twelve)[-\s]?(?:day|week|month|hour)s?\s+)?(?!(?:chart|graph|table|summary|report|list|draft|email|first[-\s]?aid\s+station|separate\s+session|new\s+session)\b)[a-z][a-z0-9\s-]{2,70}\b/i.test(
         lower
       );
 
