@@ -50,27 +50,73 @@ export function validateAndReconcileBudget(rawBudget = {}, { totalBudget, partic
     };
   }
 
-  // 1. Validate & reconcile each row strictly: amount === unitCost * quantity
+  const resolvedCurrency = normalizeCurrencyCode(rawBudget.currency, 'INR');
+  const sym = getCurrencySymbol(resolvedCurrency);
+  const lowMealFloor = getLowMealFloor(resolvedCurrency);
+
+  let hasMixedCurrency = false;
+  let hasInvalidNegativeExpense = false;
+  const seenAdjustmentKeys = new Set();
+
+  // 1. Validate & reconcile each row strictly: amount === unitCost * quantity, reject mixed currencies & negative regular expenses
   const reconciledItems = rawItems.map((item) => {
     const qty = Math.max(1, Number(item.quantity) || 1);
-    let unitCost = Number(item.unitCost);
+    const rawUnit = Number(item.unitCost);
     const rawAmount = Number(item.amount);
+    const itemCat = item.category || 'Operations';
+    const itemLabel = item.item || itemCat || 'Estimated expense';
+    const isDiscountOrCredit =
+      /^(DISCOUNT|REBATE|CREDIT|REFUND)$/i.test(String(item.type || '')) ||
+      (/\b(discount|rebate|credit|refund)\b/i.test(`${itemCat} ${itemLabel}`) && (rawUnit < 0 || rawAmount < 0 || item.isAdjustment));
 
-    if ((Number.isNaN(unitCost) || unitCost <= 0) && !Number.isNaN(rawAmount) && rawAmount > 0) {
-      unitCost = Math.round((rawAmount / qty) * 100) / 100;
-    }
-    if (Number.isNaN(unitCost) || unitCost < 0) unitCost = 0;
-
-    const computedAmount = Math.round(unitCost * qty * 100) / 100;
-    if (!Number.isNaN(rawAmount) && Math.abs(rawAmount - computedAmount) > 1) {
+    const itemCurrency = item.currency ? normalizeCurrencyCode(item.currency, resolvedCurrency) : resolvedCurrency;
+    const isIncompatibleCurrency = itemCurrency !== resolvedCurrency;
+    if (isIncompatibleCurrency) {
+      hasMixedCurrency = true;
       discrepancies.push(
-        `Reconciled "${item.category || item.item}": Unit Cost (${unitCost}) × Qty (${qty}) = ${computedAmount} (corrected from ${rawAmount}).`
+        `Mixed currency detected in "${itemCat}": item currency ${itemCurrency} (${item.amount ?? item.unitCost}) is incompatible with ${resolvedCurrency} budget without an explicit, verified conversion.`
+      );
+    }
+
+    let unitCost = rawUnit;
+    if (isDiscountOrCredit) {
+      const mag = !Number.isNaN(rawUnit) && rawUnit !== 0 ? Math.abs(rawUnit) : (!Number.isNaN(rawAmount) ? Math.abs(rawAmount) / qty : 0);
+      unitCost = -Math.round(mag * 100) / 100;
+      const adjKey = `${itemCat.toLowerCase()}|${Math.abs(unitCost * qty)}`;
+      if (seenAdjustmentKeys.has(adjKey)) {
+        discrepancies.push(`Duplicate discount/adjustment "${itemCat}" ignored so it is not applied twice.`);
+        unitCost = 0;
+      } else {
+        seenAdjustmentKeys.add(adjKey);
+      }
+    } else {
+      if ((!Number.isNaN(rawUnit) && rawUnit < 0) || (!Number.isNaN(rawAmount) && rawAmount < 0)) {
+        hasInvalidNegativeExpense = true;
+        discrepancies.push(
+          `Invalid negative cost in regular expense "${itemCat}": regular expense unit costs and amounts cannot be negative.`
+        );
+        unitCost = 0;
+      } else {
+        if ((Number.isNaN(unitCost) || unitCost <= 0) && !Number.isNaN(rawAmount) && rawAmount > 0) {
+          unitCost = Math.round((rawAmount / qty) * 100) / 100;
+        }
+        if (Number.isNaN(unitCost) || unitCost < 0) unitCost = 0;
+      }
+    }
+
+    const computedAmount = isIncompatibleCurrency ? 0 : Math.round(unitCost * qty * 100) / 100;
+    if (!isIncompatibleCurrency && !isDiscountOrCredit && !hasInvalidNegativeExpense && !Number.isNaN(rawAmount) && Math.abs(rawAmount - computedAmount) > 1) {
+      discrepancies.push(
+        `Reconciled "${itemCat}": Unit Cost (${unitCost}) × Qty (${qty}) = ${computedAmount} (corrected from ${rawAmount}).`
       );
     }
 
     return {
-      category: item.category || 'Operations',
-      item: item.item || item.category || 'Estimated expense',
+      category: itemCat,
+      item: itemLabel,
+      currency: itemCurrency,
+      isAdjustment: isDiscountOrCredit,
+      incompatibleCurrency: isIncompatibleCurrency,
       unit: item.unit || (qty > 1 ? 'units' : 'lump sum'),
       unitCost,
       quantity: qty,
@@ -78,17 +124,36 @@ export function validateAndReconcileBudget(rawBudget = {}, { totalBudget, partic
       costSource: item.costSource || 'INDICATIVE_ESTIMATE',
       pricingBasis: 'ESTIMATE',
       isEstimate: true,
-      explanation: item.explanation || `${qty} ${item.unit || 'unit(s)'} × ${unitCost} = ${computedAmount} (preliminary estimate, not confirmed vendor quote).`,
+      explanation: isIncompatibleCurrency
+        ? `Excluded incompatible ${itemCurrency} line item from ${resolvedCurrency} total.`
+        : (item.explanation || `${qty} ${item.unit || 'unit(s)'} × ${unitCost} = ${computedAmount} (preliminary estimate, not confirmed vendor quote).`),
     };
   });
 
-  // 2. Sum all reconciled item totals
-  const calculatedTotal = Math.round(reconciledItems.reduce((sum, li) => sum + li.amount, 0) * 100) / 100;
+  // Apply any separate explicit adjustments array once (never double-apply)
+  const extraAdjustments = Array.isArray(rawBudget.adjustments) ? rawBudget.adjustments : [];
+  let extraDiscountTotal = 0;
+  for (const adj of extraAdjustments) {
+    const mag = Math.abs(Number(adj.amount ?? adj.value ?? 0));
+    if (mag > 0) {
+      const adjKey = `${String(adj.category || adj.name || 'discount').toLowerCase()}|${mag}`;
+      if (seenAdjustmentKeys.has(adjKey)) {
+        discrepancies.push(`Duplicate adjustment "${adj.category || adj.name || 'discount'}" ignored so it is not applied twice.`);
+      } else {
+        seenAdjustmentKeys.add(adjKey);
+        extraDiscountTotal += mag;
+      }
+    }
+  }
+
+  const subtotal = Math.round(reconciledItems.filter((li) => !li.isAdjustment).reduce((sum, li) => sum + li.amount, 0) * 100) / 100;
+  const lineDiscountTotal = Math.round(Math.abs(reconciledItems.filter((li) => li.isAdjustment).reduce((sum, li) => sum + li.amount, 0)) * 100) / 100;
+  const discountTotal = Math.round((lineDiscountTotal + extraDiscountTotal) * 100) / 100;
+
+  // 2. Sum all reconciled item totals (excluding incompatible mixed-currency items)
+  const calculatedTotal = Math.round((subtotal - discountTotal) * 100) / 100;
   const effectiveLimit = totalBudget || calculatedTotal;
   const withinBudgetLimit = calculatedTotal <= effectiveLimit;
-  const resolvedCurrency = normalizeCurrencyCode(rawBudget.currency, 'INR');
-  const sym = getCurrencySymbol(resolvedCurrency);
-  const lowMealFloor = getLowMealFloor(resolvedCurrency);
 
   if (!withinBudgetLimit) {
     discrepancies.push(
@@ -144,8 +209,8 @@ export function validateAndReconcileBudget(rawBudget = {}, { totalBudget, partic
     assumptionWarnings.push(`Unsupported meal unit-cost assumption (${sym}${lowMealRows[0].unitCost}/serving < ${sym}${lowMealFloor} typical institutional floor); confirm caterer quotes before locking budget.`);
   }
 
-  const allItemsExact = withShares.every((li) => Math.abs((li.unitCost * li.quantity) - li.amount) < 0.05);
-  const totalMatchesSum = Math.abs(withShares.reduce((s, li) => s + li.amount, 0) - calculatedTotal) < 0.05;
+  const allItemsExact = !hasMixedCurrency && !hasInvalidNegativeExpense && withShares.every((li) => Math.abs((li.unitCost * li.quantity) - li.amount) < 0.05);
+  const totalMatchesSum = !hasMixedCurrency && Math.abs((subtotal - discountTotal) - calculatedTotal) < 0.05;
   const mathVerified = allItemsExact && totalMatchesSum && withinBudgetLimit && percentageValid;
   const operationallyFeasible = mathVerified && false; // Indicative estimates only; requires confirmed vendor quotes
 
@@ -158,6 +223,11 @@ export function validateAndReconcileBudget(rawBudget = {}, { totalBudget, partic
     totalBudget: effectiveLimit,
     currency: resolvedCurrency,
     currencySymbol: sym,
+    subtotal,
+    discountTotal,
+    hasMixedCurrency,
+    hasInvalidNegativeExpense,
+    budgetStatus: hasMixedCurrency ? 'INVALID_MIXED_CURRENCY' : (hasInvalidNegativeExpense ? 'NEEDS_ATTENTION' : (withinBudgetLimit ? 'PARTIALLY_ESTIMATED' : 'INFEASIBLE')),
     participantCount: effectivePax,
     days: rawBudget.days || null,
     costPerParticipant,
