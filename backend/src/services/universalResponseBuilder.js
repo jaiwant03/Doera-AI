@@ -3371,6 +3371,18 @@ function buildMissionPlanningSection(planningWrapper, budgetWrapper, commWrapper
     md += `\n`;
   }
 
+  // 10b. Proposed Event Details and Sample Contacts
+  if (Array.isArray(plan?.proposedSampleDetails) && plan.proposedSampleDetails.length > 0) {
+    md += `### Proposed Event Details and Sample Contacts\n\n`;
+    md += `${plan.sampleDetailsDisclaimer || 'All entries below are proposed illustrative sample details added for planning preview only and require real institutional confirmation before use.'}\n\n`;
+    md += `| Item | Proposed Sample Detail | Confirmation Required |\n`;
+    md += `| --- | --- | --- |\n`;
+    plan.proposedSampleDetails.forEach((row) => {
+      md += `| ${row.item} | ${row.proposedValue} | ${row.confirmationRequired || 'Yes'} |\n`;
+    });
+    md += `\n`;
+  }
+
   // 11. Next Steps
   md += `### ${sectionNum}. Next Steps\n\n`;
   if (missionType === 'PERSONAL_SCHEDULE') {
