@@ -4,7 +4,7 @@ import {
   getCurrencySymbol,
   detectCurrencyConversionRequest,
 } from '../utils/currencyUtils.js';
-import { extractAvailableCapacities } from './resourceCapacityService.js';
+import { extractResourceStatements } from './resourceCapacityService.js';
 
 /**
  * DOERA AI — Mission Context & Strict Agent Isolation Service
@@ -162,10 +162,30 @@ export function extractMissionConstraints(text = '') {
     }
   }
 
-  const availableCapacities = extractAvailableCapacities(raw);
+  const { availableCapacities, requiredCapacities, requestedTargets } = extractResourceStatements(raw);
   const currencyConversionRequested = detectCurrencyConversionRequest(raw);
   const removeWelcomeKits = /\b(?:remove|drop|exclude|skip|no)\s+(?:the\s+)?welcome\s+kits?\b/i.test(lower);
   const reduceVolunteers = /\b(?:reduce|decrease|cut|fewer)\s+(?:the\s+)?(?:number\s+of\s+)?volunteers?\b/i.test(lower);
+
+  // Structured volunteer staffing follow-up extraction (ADD / SUBTRACT / SET / SCALE)
+  let volunteerUpdate = null;
+  const volFromTo = lower.match(/\bvolunteers?\s+from\s+\d+\s+to\s+(\d+)\b/i);
+  const volAdd = lower.match(/\b(?:add|increase\s+volunteers?\s+by)\s+(\d+)\s+(?:more\s+)?volunteers?(?:\s+to\b)?/i) ||
+    lower.match(/\badd\s+(\d+)\s+(?:more\s+)?volunteers?\b/i) ||
+    lower.match(/\bincrease\s+(?:the\s+)?(?:number\s+of\s+)?volunteers?\s+by\s+(\d+)\b/i);
+  const volSub = lower.match(/\b(?:reduce|decrease|remove|cut)\s+(?:the\s+)?(?:number\s+of\s+)?volunteers?\s+by\s+(\d+)\b/i);
+  const volSet = lower.match(/\b(?:set|change|update)\s+(?:the\s+)?(?:number\s+of\s+)?volunteers?\s+to\s+(\d+)\b/i);
+  if (volFromTo) {
+    volunteerUpdate = { mode: 'SET', value: parseInt(volFromTo[1], 10) };
+  } else if (volSet) {
+    volunteerUpdate = { mode: 'SET', value: parseInt(volSet[1], 10) };
+  } else if (volAdd) {
+    volunteerUpdate = { mode: 'ADD', delta: parseInt(volAdd[1], 10) };
+  } else if (volSub) {
+    volunteerUpdate = { mode: 'SUBTRACT', delta: parseInt(volSub[1], 10) };
+  } else if (reduceVolunteers) {
+    volunteerUpdate = { mode: 'SCALE', factor: 0.7 };
+  }
 
   // Event & domain classification
   let eventType = 'event';
@@ -199,6 +219,14 @@ export function extractMissionConstraints(text = '') {
   if (/\bworkshop(?:s)?\b/i.test(lower) && eventType !== 'workshop') inclusions.push('workshops');
   if (/\blive\s*stream\b|\bhybrid\b|\bonline\b/i.test(lower)) inclusions.push('hybrid / online streaming');
   if (/\bzero[-\s]?waste\b|\bsustainab/i.test(lower)) inclusions.push('zero-waste sustainability');
+  if (/\bplastic[-\s]?free\b/i.test(lower)) inclusions.push('plastic-free event');
+  const genericReqMatch = raw.match(/\badd\s+(?:an?\s+)?([a-z0-9][a-z0-9\s-]{2,40}?)\s+requirement\b/i);
+  if (genericReqMatch && genericReqMatch[1]) {
+    const cleanReq = genericReqMatch[1].trim().toLowerCase();
+    if (!inclusions.some((inc) => inc.toLowerCase().includes(cleanReq))) {
+      inclusions.push(cleanReq);
+    }
+  }
   const clubMatch = lower.match(/\b(\d+)\s+student\s+clubs?\b/i);
   const clubCount = clubMatch ? parseInt(clubMatch[1], 10) : null;
 
@@ -244,8 +272,11 @@ export function extractMissionConstraints(text = '') {
     currency,
     currencyConversionRequested,
     availableCapacities,
+    requiredCapacities,
+    requestedTargets,
     removeWelcomeKits,
     reduceVolunteers,
+    volunteerUpdate,
     eventType,
     scope,
     location,
