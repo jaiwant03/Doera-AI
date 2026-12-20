@@ -587,4 +587,44 @@ describe('Universal Multi-Agent Planning & Adaptive NLU (50+ Scenarios)', () => 
     );
     expect(lowMealBudget.assumptionWarnings.some((w) => /Insufficient meal allocation/i.test(w))).toBe(true);
   });
+
+  test('Phase 15: 3-day daytime conference vs 72h continuous conference, staffing security split & domain-specific NOT_APPLICABLE checks', async () => {
+    // 1. 3-day daytime conference: 3 separate daily schedules, NOT 24-hour continuous
+    const conf3 = await executePlanningPipeline('Organize an international AI conference for 600 delegates over 3 days with $15,000 budget.');
+    expect(conf3.planRes.plan.schedule.length).toBe(3);
+    expect(conf3.planRes.plan.scheduleValidation.isContinuousTimeline).toBe(false);
+    expect(conf3.planRes.plan.scheduleValidation.totalHoursCovered).toBeNull();
+    expect(conf3.planRes.plan.scheduleValidation.daysCovered).toBe(3);
+    expect(conf3.planRes.plan.scheduleValidation.isValid).toBe(true);
+
+    // 2. Continuous 72-hour conference ("3-day continuous")
+    const conf72 = await executePlanningPipeline('Organize a 3-day continuous international conference for 300 delegates.');
+    expect(conf72.planRes.plan.schedule.length).toBe(1);
+    expect(conf72.planRes.plan.scheduleValidation.isContinuousTimeline).toBe(true);
+    expect(conf72.planRes.plan.scheduleValidation.totalHoursCovered).toBe(72);
+    expect(conf72.planRes.plan.scheduleValidation.isValid).toBe(true);
+
+    // 3. Staffing allocation preserves 42-person total for 400-pax hackathon & includes explicit Security team
+    const hack400 = await executePlanningPipeline('I want to organize a 24 hours international level college hackathon for 400 participants with a budget of ₹1,00,000.');
+    const vols = hack400.planRes.plan.volunteers;
+    const sumStaff = vols.reduce((s, v) => s + Number(v.headcount || 0), 0);
+    expect(sumStaff).toBe(42);
+    expect(sumStaff).toBe(hack400.planRes.plan.resourcePlan.headcount.staffAndJuryTotal);
+    expect(vols.some((v) => /Security/i.test(v.team))).toBe(true);
+    expect(hack400.responseText).toContain('Total Staffing Headcount');
+
+    // 4. Domain-specific validation & NOT_APPLICABLE checks for Fundraising, Marketing, Business Launch, Tech Roadmap
+    for (const q of [
+      'Design a 6-week fundraising campaign for a robotics lab.',
+      'Create a 6-week marketing campaign for a SaaS launch.',
+      'Create a business launch strategy for an edtech startup.',
+      'Develop a 4-week website implementation roadmap for our college portal.',
+    ]) {
+      const res = await executePlanningPipeline(q);
+      const vs = res.verifyRes.verificationSummary;
+      expect(vs.notApplicableCount).toBeGreaterThanOrEqual(1);
+      expect(vs.passedCount + vs.needsAttentionCount + vs.notVerifiedCount + vs.failedCount + vs.notApplicableCount).toBe(vs.totalChecks);
+      expect(res.responseText).toContain('Not Applicable');
+    }
+  });
 });

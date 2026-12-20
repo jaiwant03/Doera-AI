@@ -2867,6 +2867,7 @@ function formatVerificationStatusBadge(status) {
   const s = String(status || '').trim();
   if (s === 'Passed' || s === 'VERIFIED' || s === 'PASSED') return 'Passed';
   if (s === 'Needs Attention' || s === 'NEEDS_ATTENTION' || s === 'PENDING') return 'Needs Attention';
+  if (s === 'Not Applicable' || s === 'NOT_APPLICABLE') return 'Not Applicable';
   return 'Not Verified';
 }
 
@@ -3023,6 +3024,7 @@ function buildMissionPlanningSection(planningWrapper, budgetWrapper, commWrapper
   const passedCount = userFacingChecks.length > 0 ? userFacingChecks.filter((d) => formatVerificationStatusBadge(d.status) === 'Passed').length : (qualityAudit?.passedCount ?? 0);
   const needsAttentionCount = userFacingChecks.length > 0 ? userFacingChecks.filter((d) => formatVerificationStatusBadge(d.status) === 'Needs Attention').length : (qualityAudit?.needsAttentionCount ?? 0);
   const notVerifiedCount = userFacingChecks.length > 0 ? userFacingChecks.filter((d) => formatVerificationStatusBadge(d.status) === 'Not Verified').length : (qualityAudit?.notVerifiedCount ?? 0);
+  const notApplicableCount = userFacingChecks.length > 0 ? userFacingChecks.filter((d) => formatVerificationStatusBadge(d.status) === 'Not Applicable').length : (qualityAudit?.notApplicableCount ?? 0);
   const failedCount = userFacingChecks.length > 0 ? userFacingChecks.filter((d) => String(d.status || '').toLowerCase() === 'failed').length : (qualityAudit?.failedCount ?? 0);
   const hasPendingConfirmations = notVerifiedCount > 0 || needsAttentionCount > 0 || failedCount > 0;
 
@@ -3218,13 +3220,13 @@ function buildMissionPlanningSection(planningWrapper, budgetWrapper, commWrapper
 
   // 7. Team Responsibilities
   if (plan?.volunteers && plan.volunteers.length > 0) {
-    const totalTeamRoles = plan.volunteers.reduce((s, v) => s + (Number(v.headcount) || 0), 0);
+    const totalTeamHeadcount = plan.volunteers.reduce((s, v) => s + (Number(v.headcount) || 0), 0);
     md += `### ${sectionNum++}. Team Responsibilities\n\n`;
-    md += `**Total Organizing & Support Headcount**: ${totalTeamRoles} roles across ${plan.volunteers.length} functional teams *(all individual assignees TBD)*\n\n`;
-    md += `| Team / Role | Headcount | Responsibilities |\n`;
-    md += `| :--- | ---: | :--- |\n`;
+    md += `**Total Staffing Headcount**: ${totalTeamHeadcount} people across ${plan.volunteers.length} functional teams *(individual assignees TBD)*\n\n`;
+    md += `| Functional Team | Role Title | Headcount | Responsibilities |\n`;
+    md += `| :--- | :--- | ---: | :--- |\n`;
     plan.volunteers.forEach((v) => {
-      md += `| ${v.team || ''} | ${v.headcount || '-'} | ${v.responsibilities || ''} |\n`;
+      md += `| ${v.team || ''} | ${v.roleTitle || 'Team Member'} | ${v.headcount || '-'} | ${v.responsibilities || ''} |\n`;
     });
     md += `\n`;
   }
@@ -3299,7 +3301,7 @@ function buildMissionPlanningSection(planningWrapper, budgetWrapper, commWrapper
   if (userFacingChecks.length > 0 || combinedMissing.length > 0 || combinedConflicts.length > 0) {
     md += `### ${sectionNum++}. Validation and Assumptions\n\n`;
     if (userFacingChecks.length > 0) {
-      md += `**Audit Summary**: ${passedCount} Passed · ${needsAttentionCount} Needs Attention · ${notVerifiedCount} Not Verified · ${failedCount} Failed (Total: ${userFacingChecks.length})\n\n`;
+      md += `**Audit Summary**: ${passedCount} Passed · ${needsAttentionCount} Needs Attention · ${notVerifiedCount} Not Verified · ${failedCount} Failed${notApplicableCount > 0 ? ` · ${notApplicableCount} Not Applicable` : ''} (Total: ${userFacingChecks.length})\n\n`;
     }
     if (userFacingChecks.length > 0) {
       md += `| Validation Check | Status | Finding |\n`;

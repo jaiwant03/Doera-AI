@@ -69,7 +69,11 @@ export function extractMissionConstraints(text = '') {
     lower.match(/\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen)[\s-]*(?:day|days)\b/);
   if (dayMatch) {
     requestedDays = wordToNum[dayMatch[1]] || parseInt(dayMatch[1], 10);
-    if (!durationLabel) {
+    if (!hourMatch && /\b(continuous|non[-\s]?stop|unbroken|round[\s-]?the[\s-]?clock)\b/i.test(lower)) {
+      requestedHours = requestedDays * 24;
+      isContinuousHours = true;
+      durationLabel = `${requestedHours} Hours (${requestedDays}-Day Continuous)`;
+    } else if (!durationLabel) {
       durationLabel = `${requestedDays} ${requestedDays === 1 ? 'Day' : 'Days'}`;
     }
   }

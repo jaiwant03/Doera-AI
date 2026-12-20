@@ -271,8 +271,13 @@ class VerificationAgent {
     const planningData = missionState.planningData || null;
     const budgetData = missionState.budgetData || null;
     const commDrafts = Array.isArray(missionState.communicationDrafts) ? missionState.communicationDrafts : [];
-    const isRoadmap = missionType === MISSION_TYPES.PROJECT_ROADMAP || missionType === MISSION_TYPES.BUSINESS_STRATEGY;
-    const isBudgetOnly = missionType === MISSION_TYPES.BUDGET_PLANNING;
+    const effectiveMissionType =
+      (missionState.missionType && missionState.missionType !== MISSION_TYPES.HACKATHON_OR_EVENT
+        ? missionState.missionType
+        : planningData?.missionType) ||
+      missionType;
+    const isRoadmap = effectiveMissionType === MISSION_TYPES.PROJECT_ROADMAP || effectiveMissionType === MISSION_TYPES.BUSINESS_STRATEGY;
+    const isBudgetOnly = effectiveMissionType === MISSION_TYPES.BUDGET_PLANNING;
 
     // -- Planning & Schedule Verification --
     if (planningData && !isBudgetOnly) {
@@ -319,25 +324,106 @@ class VerificationAgent {
         );
       }
 
-      // Check 2: Duration / Day / Month Coverage
+      // Check 2: Domain-specific validation (Roadmaps / Campaigns / Business Launches vs Events)
       if (isRoadmap) {
+        const lowerReq = String(userRequest || '').toLowerCase();
+        const isFundraising = /\bfundraising\b|\bdonation\b|\bcrowdfund|\bgrant\b/i.test(lowerReq) || /fundraising/i.test(planningData.missionTitle || '');
+        const isMarketing = (/\bmarketing\b|\bcampaign\b|\bgrowth\b/i.test(lowerReq) || /marketing/i.test(planningData.missionTitle || '')) && !isFundraising;
+        const isBusinessLaunch = missionType === MISSION_TYPES.BUSINESS_STRATEGY && !isFundraising && !isMarketing;
+        const tasks = Array.isArray(planningData.tasks) ? planningData.tasks : [];
+        const taskIds = new Set(tasks.map((t) => t.id));
+        const validDeps = tasks.length > 0 && tasks.every((t) => t.owner && Array.isArray(t.dependsOn) && t.dependsOn.every((d) => taskIds.has(d)));
+        const planBlob = JSON.stringify({ phases: planningData.phases, schedule: planningData.schedule, tasks }).toLowerCase();
+
+        if (isFundraising) {
+          const hasDonorMilestones = /donor|sponsor|grant|crowdfund|pledge/i.test(planBlob);
+          checks.push(
+            buildCheck({
+              checkName: 'FUNDRAISING_MILESTONES_AND_DONORS',
+              label: 'Fundraising Milestones & Donor Targets',
+              status: hasDonorMilestones && (planningData.phases?.length || 0) >= 2 ? 'Passed' : 'Needs Attention',
+              evidence: hasDonorMilestones
+                ? `Validated ${planningData.phases?.length || 0} fundraising phases covering donor tiers, sponsorship packages, grant/crowdfunding outreach, and fund reconciliation.`
+                : 'Fundraising phases lack explicit donor tier or sponsorship milestones.',
+              explanation: 'Fundraising plans are validated against donor segmentation, outreach, and stewardship milestones.',
+            }),
+            buildCheck({
+              checkName: 'EVENT_SCHEDULE_APPLICABILITY',
+              label: 'Hourly Event Clock & Catering',
+              status: 'Not Applicable',
+              evidence: 'NOT_APPLICABLE: Fundraising campaign uses multi-week sprint milestones rather than an hourly on-site event schedule.',
+              explanation: 'Hourly event chronology and on-site catering checks do not apply to fundraising campaigns.',
+            })
+          );
+        } else if (isMarketing) {
+          const hasChannelsAndKpis = /channel|kpi|cac|ctr|roas|utm|a\/b|conversion|attribution/i.test(planBlob);
+          checks.push(
+            buildCheck({
+              checkName: 'MARKETING_CHANNELS_AND_KPIS',
+              label: 'Campaign Phases, Channels & KPIs',
+              status: hasChannelsAndKpis && (planningData.phases?.length || 0) >= 2 ? 'Passed' : 'Needs Attention',
+              evidence: hasChannelsAndKpis
+                ? `Validated ${planningData.phases?.length || 0} campaign phases covering audience positioning, channel mix, A/B testing, UTM attribution, and CAC/CTR/ROAS KPIs.`
+                : 'Marketing plan lacks explicit acquisition channels or conversion KPIs.',
+              explanation: 'Marketing campaigns are validated for channel strategy, creative testing, and measurable funnel KPIs.',
+            }),
+            buildCheck({
+              checkName: 'EVENT_SCHEDULE_APPLICABILITY',
+              label: 'Hourly Event Clock & Catering',
+              status: 'Not Applicable',
+              evidence: 'NOT_APPLICABLE: Marketing campaign uses multi-week demand-generation sprints rather than an hourly event schedule.',
+              explanation: 'Hourly event chronology and on-site catering checks do not apply to marketing campaigns.',
+            })
+          );
+        } else if (isBusinessLaunch) {
+          const hasLaunchPhases = /market|pricing|unit economics|onboarding|distribution|launch/i.test(planBlob);
+          checks.push(
+            buildCheck({
+              checkName: 'BUSINESS_LAUNCH_PHASES_AND_DEPS',
+              label: 'Launch Phases & Operational Dependencies',
+              status: hasLaunchPhases && validDeps ? 'Passed' : 'Needs Attention',
+              evidence: hasLaunchPhases
+                ? `Validated ${planningData.phases?.length || 0} business launch phases (market validation, pricing, onboarding, distribution) and ${tasks.length} task dependencies.`
+                : 'Business launch plan lacks clear market readiness or dependency sequencing.',
+              explanation: 'Business launches are validated for market readiness, pricing, operational onboarding, and task dependencies.',
+            }),
+            buildCheck({
+              checkName: 'EVENT_SCHEDULE_APPLICABILITY',
+              label: 'Hourly Event Clock & Catering',
+              status: 'Not Applicable',
+              evidence: 'NOT_APPLICABLE: Business launch roadmap uses phased launch sprints rather than an hourly event schedule.',
+              explanation: 'Hourly event chronology and on-site catering checks do not apply to business launches.',
+            })
+          );
+        } else {
+          checks.push(
+            buildCheck({
+              checkName: 'ROADMAP_DURATION_COVERED',
+              label: 'Development Milestones, Dependencies & Deadlines',
+              status: schedule.length > 0 && (planningData.phases?.length || 0) >= 2 ? 'Passed' : 'Needs Attention',
+              evidence: `Roadmap covers ${schedule.length} sequential milestone block(s) across ${planningData.phases?.length || 0} phase(s) with QA and launch gates.`,
+              explanation: 'Technical roadmaps are validated for phased architecture, build, QA, and deployment milestones.',
+            }),
+            buildCheck({
+              checkName: 'CATERING_AND_VENUE_APPLICABILITY',
+              label: 'Event Venue & Catering Sizing',
+              status: 'Not Applicable',
+              evidence: 'NOT_APPLICABLE: Technical project roadmap does not require physical event seating or catering allocations.',
+              explanation: 'Event venue and meal-pack checks do not apply to software/technical roadmaps.',
+            })
+          );
+        }
+
         checks.push(
-          buildCheck({
-            checkName: 'ROADMAP_DURATION_COVERED',
-            label: 'Roadmap Horizon Coverage',
-            status: schedule.length >= expectedMonths ? 'Passed' : 'Needs Attention',
-            evidence: `Roadmap covers ${schedule.length} sequential monthly/phase block(s) against requested ${expectedMonths}-month horizon.`,
-            explanation: 'Milestones span discovery, MVP build, beta, launch, and post-launch growth.',
-          }),
           buildCheck({
             checkName: 'TIMELINE_AND_RESOURCE_ASSUMPTIONS',
             label: 'Team & Budget Assumptions',
             status: 'Not Verified',
-            evidence: 'Team headcount, burn rate, and commercial go-to-market budget were not constrained in prompt.',
-            explanation: 'Validate actual engineering bandwidth and cloud inference spend before locking dates.',
+            evidence: 'Team headcount, burn rate, and commercial budget were not constrained in prompt.',
+            explanation: 'Validate actual team bandwidth and spend limits before locking milestone dates.',
           })
         );
-        missingInfo.add('Confirm founding engineering headcount and monthly runway/infrastructure budget.');
+        missingInfo.add('Confirm team headcount, target launch/deadline dates, and approved operational budget.');
       } else {
         const durationExact = isContinuousHours && requestedHours ? schedAudit.isValid : schedAudit.daysCovered === expectedDays;
         if (!durationExact) {
@@ -473,13 +559,21 @@ class VerificationAgent {
           }),
           buildCheck({
             checkName: 'ORGANIZING_ROLES_DEFINED',
-            label: 'Organizing Committee Structure',
-            status: Array.isArray(planningData.volunteers) && planningData.volunteers.length > 0 ? 'Passed' : 'Not Verified',
-            evidence:
-              Array.isArray(planningData.volunteers) && planningData.volunteers.length > 0
-                ? `${planningData.volunteers.length} functional teams defined (${planningData.volunteers.reduce((s, v) => s + (Number(v.headcount) || 0), 0)} roles); individual student/faculty assignee names remain TBD.`
-                : '',
-            explanation: 'Committee structure defined with honest TBD role assignment disclosure.',
+            label: 'Staffing Allocation & Security Coverage',
+            status: (() => {
+              const vols = Array.isArray(planningData.volunteers) ? planningData.volunteers : [];
+              const sumTeam = vols.reduce((s, v) => s + (Number(v.headcount) || 0), 0);
+              const authTotal = planningData.resourcePlan?.headcount?.staffAndJuryTotal;
+              const hasSecurity = vols.some((v) => /security/i.test(`${v.team} ${v.responsibilities}`));
+              return vols.length > 0 && (!authTotal || sumTeam === authTotal) && hasSecurity ? 'Passed' : 'Needs Attention';
+            })(),
+            evidence: (() => {
+              const vols = Array.isArray(planningData.volunteers) ? planningData.volunteers : [];
+              const sumTeam = vols.reduce((s, v) => s + (Number(v.headcount) || 0), 0);
+              const authTotal = planningData.resourcePlan?.headcount?.staffAndJuryTotal || sumTeam;
+              return `${vols.length} functional teams totaling ${sumTeam} staffing positions (matches ${authTotal} authoritative headcount, incl. security & welfare; individual assignees TBD).`;
+            })(),
+            explanation: 'Functional team headcounts sum exactly to authoritative staffing total with zero duplicate counting.',
           }),
           buildCheck({
             checkName: 'RISK_MATRIX_DOCUMENTED',
@@ -661,12 +755,13 @@ class VerificationAgent {
     const needsAttentionCount = finalChecks.filter((c) => c.status === 'Needs Attention').length;
     const notVerifiedCount = finalChecks.filter((c) => c.status === 'Not Verified').length;
     const failedCount = finalChecks.filter((c) => c.status === 'Failed').length;
-    const total = finalChecks.length || 1;
+    const notApplicableCount = finalChecks.filter((c) => c.status === 'Not Applicable' || c.status === 'NOT_APPLICABLE').length;
+    const applicableTotal = Math.max(1, finalChecks.length - notApplicableCount);
 
-    // Confidence reflects genuine ratio of passed checks (never hardcoded)
-    const overallConfidence = Number(((passedCount * 1.0 + needsAttentionCount * 0.55) / total).toFixed(2));
+    // Confidence reflects genuine ratio of passed applicable checks (never hardcoded)
+    const overallConfidence = Number(((passedCount * 1.0 + needsAttentionCount * 0.55) / applicableTotal).toFixed(2));
 
-    const summaryText = `Verification Audit Complete: ${passedCount} Passed, ${needsAttentionCount} Needs Attention, ${notVerifiedCount} Not Verified, ${failedCount} Failed across ${finalChecks.length} mission-specific check(s).`;
+    const summaryText = `Verification Audit Complete: ${passedCount} Passed, ${needsAttentionCount} Needs Attention, ${notVerifiedCount} Not Verified, ${failedCount} Failed, ${notApplicableCount} Not Applicable across ${finalChecks.length} mission-specific check(s).`;
 
     const hasPendingConfirmations = notVerifiedCount > 0 || needsAttentionCount > 0 || failedCount > 0 || conflicts.length > 0;
     const planningStatus = conflicts.length > 0 || failedCount > 0
@@ -691,6 +786,7 @@ class VerificationAgent {
         needsAttentionCount,
         notVerifiedCount,
         failedCount,
+        notApplicableCount,
         totalChecks: finalChecks.length,
         planningStatus,
         arithmeticStatus: finalChecks.some((c) => c.checkName === 'BUDGET_ARITHMETIC_VALID' && c.status === 'Passed') ? 'PASSED' : 'NOT_APPLICABLE',

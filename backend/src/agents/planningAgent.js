@@ -263,7 +263,8 @@ export function validateSchedule(schedule = [], { requestedDays = null, requeste
   const isContinuousTimeline = Boolean(isContinuousHours || schedule.some((s) => s.isContinuousTimeline));
   const totalHoursCovered = isContinuousTimeline
     ? Number((totalElapsedMinutes / 60).toFixed(2))
-    : Number((sumDailySpanMinutes / 60).toFixed(2));
+    : null;
+  const activeProgramHours = Number((sumDailySpanMinutes / 60).toFixed(2));
   if (isContinuousTimeline && requestedHours && Math.abs(totalHoursCovered - Number(requestedHours)) > 0.05) {
     elapsedLabelsValid = false;
     chronologyIssues.push(`Continuous timeline ends at +${totalHoursCovered}h instead of requested +${requestedHours}h.`);
@@ -310,6 +311,7 @@ export function validateSchedule(schedule = [], { requestedDays = null, requeste
     elapsedLabelsValid,
     isContinuousTimeline,
     totalHoursCovered,
+    activeProgramHours,
     daysCovered,
     expectedDays,
     durationMatch,
@@ -1155,16 +1157,19 @@ Output JSON ONLY:
         { category: 'Materials & Check-In Collateral', details: `${resourcePlan.materials[0].totalAllocated} badges (${pax} participants + ${resourcePlan.headcount.staffAndJuryTotal} organizers/volunteers/mentors/judges + ${resourcePlan.materials[0].bufferQuantity} buffer), ${resourcePlan.materials[1].totalAllocated} welcome kits (${pax} + ${resourcePlan.materials[1].bufferQuantity} buffer), ${resourcePlan.materials[2].totalAllocated} certificates.` },
       ],
       volunteers: (() => {
-        const regStaff = Math.min(resourcePlan.staffing.registrationDeskStaff, Math.max(2, resourcePlan.headcount.volunteers - 4));
-        const techVol = Math.min(resourcePlan.staffing.avAndItSupport, Math.max(2, resourcePlan.headcount.volunteers - regStaff - 2));
-        const hospVol = Math.max(1, resourcePlan.headcount.volunteers - regStaff - techVol);
+        const totalVol = resourcePlan.headcount.volunteers;
+        const secVol = Math.max(2, Math.min(Math.floor(totalVol * 0.2), totalVol - 4));
+        const regStaff = Math.min(resourcePlan.staffing.registrationDeskStaff, Math.max(1, totalVol - secVol - 3));
+        const techVol = Math.min(resourcePlan.staffing.avAndItSupport, Math.max(1, totalVol - secVol - regStaff - 1));
+        const hospVol = Math.max(1, totalVol - secVol - regStaff - techVol);
         return [
-          { team: 'Core Organizing Committee (Organizers)', headcount: resourcePlan.headcount.organizers, responsibilities: 'Overall governance, institutional approvals, vendor coordination & schedule control (lead TBD)' },
-          { team: 'Registration & Check-In Desk (Volunteers)', headcount: regStaff, responsibilities: `Check-in, ID verification, ${resourcePlan.materials[0].totalAllocated} badge handovers (lead TBD)` },
-          { team: 'Technical, Overnight Security & A/V Support (Volunteers)', headcount: techVol, responsibilities: `Mics, slides, ${resourcePlan.venue.wifiConcurrentDevices}-device Wi-Fi check, overnight power/welfare & repo lock (lead TBD)` },
-          { team: 'Hospitality & Meals Team (Volunteers)', headcount: hospVol, responsibilities: `Catering coordination (${resourcePlan.catering.totalMealPacks} total servings across ${durationText}), ${resourcePlan.catering.hydrationStations} hydration stations (lead TBD)` },
-          { team: `${roleVerb} (Mentors)`, headcount: resourcePlan.headcount.mentors, responsibilities: 'Technical mentoring, participant guidance & rubric support (assignees TBD)' },
-          ...(resourcePlan.headcount.judges > 0 ? [{ team: 'Judging Panel (Judges)', headcount: resourcePlan.headcount.judges, responsibilities: 'Project evaluation, finalist demo scoring & winner selection (assignees TBD)' }] : []),
+          { team: 'Core Organizing Committee', roleTitle: 'Event Organizers', headcount: resourcePlan.headcount.organizers, responsibilities: 'Overall governance, institutional approvals, vendor coordination & schedule control (lead TBD)' },
+          { team: 'Registration & Check-In Desk', roleTitle: 'Registration Volunteers', headcount: regStaff, responsibilities: `Check-in, ID verification, ${resourcePlan.materials[0].totalAllocated} badge handovers (lead TBD)` },
+          { team: 'Technical & A/V Support', roleTitle: 'Technical Volunteers', headcount: techVol, responsibilities: `Mics, slides, ${resourcePlan.venue.wifiConcurrentDevices}-device Wi-Fi check & repo lock (lead TBD)` },
+          { team: 'Security & Participant Welfare', roleTitle: 'Security & Welfare Volunteers', headcount: secVol, responsibilities: 'Entry access control, overnight perimeter security, rest-zone supervision & emergency first-aid escalation (lead TBD)' },
+          { team: 'Hospitality & Meals Team', roleTitle: 'Hospitality Volunteers', headcount: hospVol, responsibilities: `Catering coordination (${resourcePlan.catering.totalMealPacks} total servings across ${durationText}), ${resourcePlan.catering.hydrationStations} hydration stations (lead TBD)` },
+          { team: roleVerb, roleTitle: 'Mentors / Facilitators', headcount: resourcePlan.headcount.mentors, responsibilities: 'Technical mentoring, participant guidance & rubric support (assignees TBD)' },
+          ...(resourcePlan.headcount.judges > 0 ? [{ team: 'Judging Panel', roleTitle: 'Judges / Evaluators', headcount: resourcePlan.headcount.judges, responsibilities: 'Project evaluation, finalist demo scoring & winner selection (assignees TBD)' }] : []),
         ];
       })(),
       risks: riskAssessment.risks.map((r) => ({
