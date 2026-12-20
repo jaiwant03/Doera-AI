@@ -347,7 +347,8 @@ class CommunicationAgent {
     const budget = upstreamData.budget || taskContext.budget || null;
     const constraints = taskContext.constraints || extractMissionConstraints(userRequest);
 
-    const pax = planning?.scale?.participants || constraints.participantCount || 100;
+    const pax = planning?.scale?.participants || constraints.participantCount || null;
+    const paxRole = planning?.scale?.participantRole || constraints.participantRole || 'participants';
     const days = planning?.scale?.days || constraints.requestedDays || planning?.schedule?.length || 2;
     const durationText = planning?.scale?.duration || `${days} ${days === 1 ? 'Day' : 'Days'}`;
     const durationHyphen = `${days}-Day`;
@@ -357,26 +358,80 @@ class CommunicationAgent {
     const budgetVal = budget?.totalBudget || constraints.budgetConstraint || 50000;
     const totalBudget = `${currencySym}${Number(budgetVal).toLocaleString()}`;
 
-    const defaultDrafts = [
-      {
-        type: 'INSTITUTIONAL_APPROVAL',
-        recipient: 'The Principal / Dean of Student Affairs ([Institution Name])',
-        subject: `Request for Permission to Host ${durationHyphen} ${eventLabel} (${pax} Participants)`,
-        content: `Respected Principal / Dean,\n\nWe respectfully request permission to organize a ${durationText.toLowerCase()} ${eventLabel.toLowerCase()} at [Proposed Campus Venue / Auditorium Name] on [Event Dates] for ${pax} participants within an estimated operational budget of ${totalBudget}.\n\nSupport Requested (Subject to Approval):\n- Venue reservation ([Auditorium / Hall Name] with capacity >= ${Math.ceil(pax * 1.15)}) and campus Wi-Fi access\n- Power backup & faculty supervision clearance across all ${days} ${days === 1 ? 'day' : 'days'}\n- Subsidized institutional canteen rate verification\n\nA student organizing committee under [Faculty Coordinator Name] will oversee safety, schedules, and venue handover.\n\nThank you for your consideration.\n\nSincerely,\n[Student Lead Name & Department]`,
-      },
-      {
-        type: 'SPONSOR_OUTREACH',
-        recipient: 'Prospective Technology Partners & Industry Mentors ([Organization Name])',
-        subject: `Sponsorship & Mentorship Invitation: [Event Name] ${eventLabel}`,
-        content: `Dear [Partner / Contact Name],\n\nWe invite [Organization Name] to partner with us for our upcoming ${durationHyphen.toLowerCase()} ${eventLabel.toLowerCase()} on [Event Dates], bringing together ${pax} participants.\n\nWe welcome technical mentorship, API/cloud credits, or prize sponsorship to enrich participant learning. In return, partners receive logo placement, challenge track sponsorship options, and showcase access.\n\nPlease let us know a convenient time to share our sponsorship brochure.\n\nWarm regards,\n[Outreach Lead Name & Contact]`,
-      },
-      {
-        type: 'PARTICIPANT_ANNOUNCEMENT',
-        recipient: `Registered ${eventLabel} Participants`,
-        subject: `Welcome to [Event Name] — ${durationHyphen} Schedule, Rules & Onboarding Details`,
-        content: `Hello [Participant / Team Name],\n\nWe are excited to welcome you to our ${durationHyphen.toLowerCase()} ${eventLabel.toLowerCase()} at [Venue Name] on [Event Dates]!\n\nKey Reminders:\n- Check-in opens at 08:30 AM on Day 1 (please carry your ID card & laptops/chargers)\n- Opening keynote, rules briefing & session kickoff begin on Day 1 morning\n- Final showcase / closing evaluations take place on Day ${days}\n\nReach out to [Organizing Team Email / Contact] for any queries.\n\nBest regards,\n[Organizing Committee Name]`,
-      },
-    ];
+    const isBusinessOrLaunch =
+      planning?.missionType === 'BUSINESS_STRATEGY' ||
+      planning?.planKind === 'BUSINESS_OR_MARKETING' ||
+      planning?.planKind === 'SOFTWARE_ROADMAP' ||
+      /\b(?:product\s+launch|startup\s+(?:product\s+)?launch|marketing\s+campaign|digital\s+marketing|go[-\s]?to[-\s]?market)\b/i.test(userRequest);
+    const isHealthCampaign = constraints.eventType === 'health_campaign' || /\b(?:health\s+awareness|community\s+health|blood\s+donation|medical\s+camp)\b/i.test(userRequest);
+
+    let defaultDrafts;
+    if (isBusinessOrLaunch) {
+      defaultDrafts = [
+        {
+          type: 'STAKEHOLDER_LAUNCH_BRIEF',
+          recipient: 'Startup Leadership & Cross-Functional Launch Team ([Company / Product Name])',
+          subject: `${durationHyphen} Product Launch & Campaign Execution Brief (${totalBudget} Budget)`,
+          content: `Hi [Leadership / Team Lead],\n\nPlease find the proposed ${durationText.toLowerCase()} launch campaign brief for [Product Name] targeting [Launch Window] within an estimated budget of ${totalBudget}.\n\nKey Focus Areas (Subject to Approval):\n- Interactive product demonstrations and staging readiness\n- Social media marketing creatives and UTM-tracked lead capture\n- Segmented customer outreach and Launch-Day live sessions\n\nPlease review the attached KPI targets and budget allocation before we lock vendor and ad spend commitments.\n\nBest regards,\n[Campaign & Launch Lead]`,
+        },
+        {
+          type: 'PARTNER_AND_CUSTOMER_OUTREACH',
+          recipient: 'Prospective Customers & Launch Partners ([Organization / Segment])',
+          subject: `Invitation: Live Product Demonstration — [Product Name] Launch`,
+          content: `Hello [Prospect / Partner Name],\n\nWe are launching [Product Name] during our ${durationHyphen.toLowerCase()} rollout ([Launch Dates]) and would love to invite [Organization / Team] to a live product demonstration.\n\nDuring the session, we will walk through core workflows, answer technical questions, and share early-adopter onboarding access.\n\nBook a demo slot here: [Demo Scheduling Link (Not Live)]\n\nWarm regards,\n[Customer Outreach Lead]`,
+        },
+        {
+          type: 'LAUNCH_DAY_INVITATION',
+          recipient: 'Early Adopters & Demo Registrants',
+          subject: `You're Invited: [Product Name] Launch Day Live Demo`,
+          content: `Hello [Registrant Name],\n\nThank you for registering for the [Product Name] launch showcase on [Launch Date].\n\nWhat to Expect:\n- Live product walkthrough and use-case demonstrations\n- Q&A with the product and engineering team\n- Guided onboarding and feedback session\n\nReach out to [Support / Outreach Email] with any questions.\n\nBest regards,\n[Launch Team]`,
+        },
+      ];
+    } else if (isHealthCampaign) {
+      const targetStr = pax ? `${pax} ${paxRole}` : 'community residents';
+      defaultDrafts = [
+        {
+          type: 'COMMUNITY_VENUE_AND_HEALTH_APPROVAL',
+          recipient: 'Local Health Authority & Community Venue Coordinator ([Authority / Venue Name])',
+          subject: `Coordination Request: ${durationHyphen} Community Health Awareness Campaign (${targetStr})`,
+          content: `Dear [Health Officer / Venue Coordinator],\n\nWe request coordination and venue clearance to conduct a ${durationText.toLowerCase()} community health awareness campaign at [Proposed Community Venue] on [Campaign Dates] for approximately ${targetStr} within an estimated operational budget of ${totalBudget}.\n\nProposed Operational Requirements (Subject to Confirmation):\n- Shaded community hall/camp space with privacy screening partitions\n- First-aid station and verified local ambulance/hospital escalation contact\n- Participation of qualified healthcare professionals (unappointed — pending clinical partner confirmation)\n\nThank you for your guidance and support.\n\nSincerely,\n[Campaign Coordinator]`,
+        },
+        {
+          type: 'HEALTHCARE_PROFESSIONAL_INVITATION',
+          recipient: 'Qualified Healthcare Professionals & Medical Partners ([Clinic / Health Centre])',
+          subject: `Invitation to Lead Preventive Sessions: ${durationHyphen} Community Health Campaign`,
+          content: `Dear Dr. / [Clinician Name],\n\nWe invite [Clinic / Primary Health Centre] to support our upcoming ${durationHyphen.toLowerCase()} community health awareness campaign on [Campaign Dates] for ${targetStr}.\n\nWe are seeking qualified physicians, nurses, or community health officers to lead preventive health education talks and oversee voluntary non-diagnostic screening booths.\n\nPlease let us know your availability to review the session schedule.\n\nWarm regards,\n[Medical & Operations Coordinator]`,
+        },
+        {
+          type: 'RESIDENT_AWARENESS_INVITATION',
+          recipient: 'Community Residents & Local Households',
+          subject: `Community Notice: ${durationHyphen} Health Awareness & Wellness Camp`,
+          content: `Dear Resident,\n\nYou are invited to attend the ${durationHyphen.toLowerCase()} Community Health Awareness Campaign at [Proposed Community Venue] on [Campaign Dates] from 09:30 AM to 04:30 PM.\n\nHighlights:\n- Preventive health education sessions led by qualified healthcare professionals\n- Voluntary basic health checkups and wellness guidance\n- Free multilingual health awareness pamphlets\n\nFor assistance, contact [Community Helpdesk Contact].\n\nWarm regards,\n[Community Health Campaign Team]`,
+        },
+      ];
+    } else {
+      const paxCount = pax || 100;
+      defaultDrafts = [
+        {
+          type: 'INSTITUTIONAL_APPROVAL',
+          recipient: 'The Principal / Dean of Student Affairs ([Institution Name])',
+          subject: `Request for Permission to Host ${durationHyphen} ${eventLabel} (${paxCount} ${paxRole})`,
+          content: `Respected Principal / Dean,\n\nWe respectfully request permission to organize a ${durationText.toLowerCase()} ${eventLabel.toLowerCase()} at [Proposed Campus Venue / Auditorium Name] on [Event Dates] for ${paxCount} ${paxRole} within an estimated operational budget of ${totalBudget}.\n\nSupport Requested (Subject to Approval):\n- Venue reservation ([Auditorium / Hall Name] with capacity >= ${Math.ceil(paxCount * 1.15)}) and campus Wi-Fi access\n- Power backup & faculty supervision clearance across all ${days} ${days === 1 ? 'day' : 'days'}\n- Subsidized institutional canteen rate verification\n\nA student organizing committee under [Faculty Coordinator Name] will oversee safety, schedules, and venue handover.\n\nThank you for your consideration.\n\nSincerely,\n[Student Lead Name & Department]`,
+        },
+        {
+          type: 'SPONSOR_OUTREACH',
+          recipient: 'Prospective Technology Partners & Industry Mentors ([Organization Name])',
+          subject: `Sponsorship & Mentorship Invitation: [Event Name] ${eventLabel}`,
+          content: `Dear [Partner / Contact Name],\n\nWe invite [Organization Name] to partner with us for our upcoming ${durationHyphen.toLowerCase()} ${eventLabel.toLowerCase()} on [Event Dates], bringing together ${paxCount} ${paxRole}.\n\nWe welcome technical mentorship, API/cloud credits, or prize sponsorship to enrich participant learning. In return, partners receive logo placement, challenge track sponsorship options, and showcase access.\n\nPlease let us know a convenient time to share our sponsorship brochure.\n\nWarm regards,\n[Outreach Lead Name & Contact]`,
+        },
+        {
+          type: 'PARTICIPANT_ANNOUNCEMENT',
+          recipient: `Registered ${eventLabel} Participants`,
+          subject: `Welcome to [Event Name] — ${durationHyphen} Schedule, Rules & Onboarding Details`,
+          content: `Hello [Participant / Team Name],\n\nWe are excited to welcome you to our ${durationHyphen.toLowerCase()} ${eventLabel.toLowerCase()} at [Venue Name] on [Event Dates]!\n\nKey Reminders:\n- Check-in opens at 08:30 AM on Day 1 (please carry your ID card & laptops/chargers)\n- Opening keynote, rules briefing & session kickoff begin on Day 1 morning\n- Final showcase / closing evaluations take place on Day ${days}\n\nReach out to [Organizing Team Email / Contact] for any queries.\n\nBest regards,\n[Organizing Committee Name]`,
+        },
+      ];
+    }
 
     const annotatedDrafts = defaultDrafts.map((d) => ({
       ...d,
