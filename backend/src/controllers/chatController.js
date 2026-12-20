@@ -178,7 +178,9 @@ function applyFollowUpIntentOverrides(intent, contextPayload, message = '') {
     !contextPayload.lastCalculation &&
     !contextPayload.hasStoredDocuments &&
     !contextPayload.lastVisionAnalysis &&
-    !contextPayload.lastResearchResults
+    !contextPayload.lastResearchResults &&
+    !(Array.isArray(contextPayload.rawMessages) && contextPayload.rawMessages.length > 0) &&
+    !String(contextPayload.historyContext || '').trim()
   ) {
     intent.clarificationNeeded =
       'I need a bit more context before continuing. Could you specify which topic, uploaded file, plan, or email draft you would like me to elaborate on or shorten?';
@@ -618,6 +620,7 @@ export const streamMessage = async (req, res) => {
           attachments: effectiveAttachments,
           conversationId: conversation._id,
           historyContext,
+          rawMessages: contextPayload.rawMessages || [],
           contextSummary: contextPayload.contextSummary,
           isFollowUp: contextPayload.isFollowUp,
           followUpType: contextPayload.followUpType,
@@ -1419,6 +1422,7 @@ export const sendMessage = async (req, res, next) => {
           attachments: effectiveAttachments,
           conversationId: conversation._id,
           historyContext,
+          rawMessages: contextPayload.rawMessages || [],
           contextSummary: contextPayload.contextSummary,
           isFollowUp: contextPayload.isFollowUp,
           followUpType: contextPayload.followUpType,

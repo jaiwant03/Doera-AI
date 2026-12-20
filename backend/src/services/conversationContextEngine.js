@@ -1056,6 +1056,15 @@ class ConversationContextEngine {
           instructionType: 'SPECIFIC_VISUAL_QUESTION',
         };
       }
+      if (activeCategory === 'GENERAL_QUESTION') {
+        return {
+          isFollowUp: true,
+          followUpType: 'GENERAL_ELABORATION',
+          resolvedCategory: 'GENERAL_QUESTION',
+          referencedArtifact: null,
+          instructionType: 'ELABORATION',
+        };
+      }
       if (activeCategory === 'MISSION_PLANNING' || lastPlan || lastBudget) {
         return {
           isFollowUp: true,
