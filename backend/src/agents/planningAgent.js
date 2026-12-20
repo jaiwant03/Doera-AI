@@ -582,12 +582,12 @@ Output JSON ONLY:
       if (Array.isArray(cloned.resources)) {
         cloned.resources = cloned.resources.map((r) =>
           /collateral|kits/i.test(r.category)
-            ? { ...r, details: 'Essential printed badges & digital certificates (swag trimmed for ₹' + newBudget.toLocaleString() + ' budget).' }
+            ? { ...r, details: `Essential printed badges & digital certificates (swag trimmed for ${formatCurrency(newBudget, activeCurrency)} budget).` }
             : r
         );
       }
     } else if (newBudget) {
-      cloned.revisionNote = `Schedule reviewed and aligned to budget of ₹${newBudget.toLocaleString()}.`;
+      cloned.revisionNote = `Schedule reviewed and aligned to budget of ${formatCurrency(newBudget, constraints.currency || activeCurrency)}.`;
     }
 
     // Handle explicit schedule revision follow-ups (e.g. "Update the schedule", "Make it 1 day", "Extend to 3 days")
@@ -1479,7 +1479,10 @@ Output JSON ONLY:
 
   buildBusinessOrCampaignPlan(text, constraints = {}) {
     const lower = String(text || '').toLowerCase();
-    const isFundraising = /\bfundraising\b|\bdonation\b|\bcrowdfund|\bgrant\b/i.test(lower);
+    const isCrowdfunding = /\bcrowdfund/i.test(lower);
+    const isScholarship = /\bscholarship/i.test(lower);
+    const isCharityOrDonation = /\bcharity\b|\bdonation\b/i.test(lower);
+    const isFundraising = /\bfundraising\b|\bdonation\b|\bcrowdfund|\bgrant\b|\bcharity\b/i.test(lower);
     const isMarketing = /\bmarketing\b|\bcampaign\b|\bgrowth\b|\badvertis|\bsocial\s+media\b|\bseo\b/i.test(lower) && !isFundraising;
     const weeks = constraints.requestedWeeks || (constraints.requestedMonths ? constraints.requestedMonths * 4 : 8);
     const durationLabel = constraints.durationLabel || `${weeks} Weeks`;
@@ -1487,10 +1490,13 @@ Output JSON ONLY:
     const w2End = Math.max(4, Math.round(weeks * 0.75));
 
     if (isFundraising) {
+      const fundraisingTitle = isCrowdfunding
+        ? (isScholarship ? `Scholarship Crowdfunding Campaign Plan (${durationLabel})` : `Crowdfunding Campaign Strategy (${durationLabel})`)
+        : (isCharityOrDonation ? `Charity & Donation Campaign Strategy (${durationLabel})` : `Fundraising Campaign Strategy (${durationLabel})`);
       return {
         planKind: 'BUSINESS_OR_MARKETING',
         missionType: MISSION_TYPES.BUSINESS_STRATEGY,
-        missionTitle: `Fundraising Campaign Strategy (${durationLabel})`,
+        missionTitle: fundraisingTitle,
         objective: text,
         scale: { duration: durationLabel, targetAudience: 'Individual Donors, Corporate Sponsors & Grant Foundations' },
         phases: [

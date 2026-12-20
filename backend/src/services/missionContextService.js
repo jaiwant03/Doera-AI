@@ -197,6 +197,7 @@ export function extractMissionConstraints(text = '') {
   if (/\bprize(?:s| pool)?\b|\bawards?\b/i.test(lower)) inclusions.push('prizes & awards');
   if (/\bcertificate(?:s)?\b/i.test(lower)) inclusions.push('certificates');
   if (/\bworkshop(?:s)?\b/i.test(lower) && eventType !== 'workshop') inclusions.push('workshops');
+  if (/\blive\s*stream\b|\bhybrid\b|\bonline\b/i.test(lower)) inclusions.push('hybrid / online streaming');
   if (/\bzero[-\s]?waste\b|\bsustainab/i.test(lower)) inclusions.push('zero-waste sustainability');
   const clubMatch = lower.match(/\b(\d+)\s+student\s+clubs?\b/i);
   const clubCount = clubMatch ? parseInt(clubMatch[1], 10) : null;
