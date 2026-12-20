@@ -19,6 +19,7 @@ export const resourceAgent = {
     eventType = 'event',
     missionType = 'HACKATHON_OR_EVENT',
     userRequest = '',
+    staffOverride = null,
   } = {}) {
     const pax = Math.max(1, Number(participantCount) || 100);
     const totalDays = Math.max(1, Number(days) || 1);
@@ -27,16 +28,16 @@ export const resourceAgent = {
     const isInternational = scope === 'international';
     const lowerReq = String(userRequest || '').toLowerCase();
 
-    const organizers = Math.max(4, Math.ceil(pax / 50));
-    const volunteers = Math.max(4, Math.ceil(pax / 25));
-    const mentorsOrSpeakers = type === 'conference'
+    const organizers = staffOverride?.organizers ?? Math.max(4, Math.ceil(pax / 50));
+    const volunteers = staffOverride?.volunteers ?? Math.max(4, Math.ceil(pax / 25));
+    const mentorsOrSpeakers = staffOverride?.mentorsOrSpeakers ?? (type === 'conference'
       ? Math.max(4, Math.ceil(totalDays * 3))
       : type === 'workshop' || type === 'bootcamp'
         ? Math.max(2, Math.ceil(pax / 35))
-        : Math.max(3, Math.ceil(pax / 40));
-    const judges = (type === 'hackathon' || type === 'competition') ? Math.max(4, Math.ceil(pax / 50)) : 0;
+        : Math.max(3, Math.ceil(pax / 40)));
+    const judges = staffOverride?.judges ?? ((type === 'hackathon' || type === 'competition') ? Math.max(4, Math.ceil(pax / 50)) : 0);
     const guests = 0;
-    const staffAndJuryTotal = organizers + volunteers + mentorsOrSpeakers + judges + guests;
+    const staffAndJuryTotal = staffOverride?.staffAndJuryTotal ?? (organizers + volunteers + mentorsOrSpeakers + judges + guests);
     const totalOnSiteHeadcount = pax + staffAndJuryTotal;
 
     const capacityBufferPct = 15;
