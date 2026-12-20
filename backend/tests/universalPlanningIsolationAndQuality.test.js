@@ -270,6 +270,74 @@ describe('Universal Multi-Agent Planning, Context Isolation & Plan Quality', () 
       expect(md).not.toContain('judging panel');
       expect(md).not.toContain('mentors, and judges');
       expect(md).not.toContain('Principal / Dean');
+      expect(md).toContain('514');
+      expect(md).toContain('592');
+      expect(md).toContain('150');
+      expect(md).toContain('164');
+    });
+  });
+
+  describe('Test Group G — Short Planning Routing, "team of 40", Qualifiers & Unfamiliar Domains', () => {
+    const shortPopCases = [
+      ['Organize a teacher training program for 80 teachers.', 80, 'teachers'],
+      ['Conduct an education outreach program for 250 children.', 250, 'children'],
+      ['Organize a community event for 50 folks.', 50, 'folks'],
+      ['Build a customer engagement campaign targeting 300 customers.', 300, 'customers'],
+      ['Plan a team-building program for a team of 40.', 40, 'team'],
+      ['Serve 500 families through a community outreach program.', 500, 'families'],
+      ['Conduct a workshop for 100 learners.', 100, 'learners'],
+    ];
+
+    test.each(shortPopCases)('short prompt "%s" reaches Planning and preserves %i %s', async (prompt, expectedCount, expectedRole) => {
+      const { intent, res, md } = await runPlan(prompt);
+      expect(intent.primaryCategory).toBe('MISSION_PLANNING');
+      expect(res.requiredAgents).toContain('Planning');
+      expect(res.planningData).not.toBeNull();
+      expect(res.planningData.scale.participants).toBe(expectedCount);
+      expect(res.planningData.scale.participantRole).toBe(expectedRole);
+      expect(md).toContain(String(expectedCount));
+    });
+
+    test('extracts qualifiers and additional population constructions accurately', async () => {
+      const { extractMissionConstraints } = await import('../src/services/missionContextService.js');
+      const c1 = extractMissionConstraints('Coordinate a group of 75 volunteers for cleanup.');
+      expect(c1.participantCount).toBe(75);
+      expect(c1.participantRole).toBe('volunteers');
+
+      const c2 = extractMissionConstraints('Train 80 employees on workplace safety.');
+      expect(c2.participantCount).toBe(80);
+      expect(c2.participantRole).toBe('employees');
+
+      const c3 = extractMissionConstraints('Reach approximately 200 residents in the ward.');
+      expect(c3.participantCount).toBe(200);
+      expect(c3.participantQualifier).toBe('approximate');
+
+      const c4 = extractMissionConstraints('Serve up to 150 visitors per day.');
+      expect(c4.participantCount).toBe(150);
+      expect(c4.participantQualifier).toBe('maximum');
+
+      const c5 = extractMissionConstraints('Plan for a minimum of 60 participants.');
+      expect(c5.participantCount).toBe(60);
+      expect(c5.participantQualifier).toBe('minimum');
+    });
+
+    const unfamiliarDomains = [
+      ['Organize a 2-day municipal composting awareness workshop.', /compost|awareness|workshop/i],
+      ['Plan a 3-day local heritage walking tour.', /heritage|route|walk|tour/i],
+      ['Coordinate a 1-day neighborhood emergency preparedness drill.', /emergency|drill|safety|evacuation/i],
+      ['Organize a community astronomy observation evening.', /astronomy|telescope|night-sky|observation/i],
+      ['Plan a rural digital literacy outreach program.', /literacy|outreach|learning|training/i],
+      ['Organize a neighborhood water conservation campaign.', /water|conservation|campaign/i],
+      ['Coordinate a local cultural heritage exhibition.', /heritage|exhibition|cultural/i],
+    ];
+
+    test.each(unfamiliarDomains)('unfamiliar domain "%s" produces relevant domain-neutral plan without software roadmap leakage', async (prompt, expectedRe) => {
+      const { intent, res, md } = await runPlan(prompt);
+      expect(intent.primaryCategory).toBe('MISSION_PLANNING');
+      expect(res.planningData).not.toBeNull();
+      expect(md).toMatch(expectedRe);
+      expect(md).not.toMatch(/Multi-tenant architecture|Working core MVP|Software Delivery Roadmap/i);
+      expect(md).not.toContain('Principal / Dean');
     });
   });
 });
