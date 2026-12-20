@@ -530,7 +530,10 @@ export const streamMessage = async (req, res) => {
     if (contextPayload?.isFollowUp && intent.primaryCategory !== CATEGORIES.GENERAL_QUESTION) {
       intent.clarificationNeeded = null;
     }
-    if (locationRoute.route === 'LOCAL_SERVICE') {
+    if (
+      locationRoute.route === 'LOCAL_SERVICE' &&
+      !(intent.primaryCategory === CATEGORIES.GENERAL_QUESTION && intent.conversationalIntent === 'COMPARISON')
+    ) {
       intent.isActionTask = true;
       intent.primaryCategory = 'LOCATION_DISCOVERY';
       intent.requiredAgents = Array.from(new Set(['LocalService', 'Verification', ...(intent.requiredAgents || [])]));
@@ -1326,7 +1329,10 @@ export const sendMessage = async (req, res, next) => {
     if (contextPayload?.isFollowUp && intent.primaryCategory !== CATEGORIES.GENERAL_QUESTION) {
       intent.clarificationNeeded = null;
     }
-    if (locationRoute.route === 'LOCAL_SERVICE') {
+    if (
+      locationRoute.route === 'LOCAL_SERVICE' &&
+      !(intent.primaryCategory === CATEGORIES.GENERAL_QUESTION && intent.conversationalIntent === 'COMPARISON')
+    ) {
       intent.isActionTask = true;
       intent.primaryCategory = 'LOCATION_DISCOVERY';
       intent.requiredAgents = Array.from(new Set(['LocalService', 'Verification', ...(intent.requiredAgents || [])]));

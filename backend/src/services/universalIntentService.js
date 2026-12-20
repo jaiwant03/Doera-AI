@@ -239,8 +239,12 @@ class UniversalIntentService {
       Boolean(localUnderstanding.category) ||
       Boolean(localUnderstanding.businessName);
     const hasLocalProximity = /\b(?:near\s+me|nearby|close\s+to\s+me|around\s+me|closest|nearest)\b/i.test(lower);
+    const convIntent = classifyConversationalIntent(text);
+    const isGeneralConceptComparison =
+      convIntent === CONVERSATIONAL_INTENTS.COMPARISON &&
+      !/\b(?:near|nearby|clinic|hospital|restaurant|hotel|shop|store|plumber|electrician|dentist|repair|service\s+cent(?:er|re))\b/i.test(lower);
     const isLocation =
-      !(hasAttachments || isDocAnalysis || isDataAnalysis || isImageTextRequest || isMissionPlanning || isRoadmapPlanning || isBudgetOnly) &&
+      !(hasAttachments || isDocAnalysis || isDataAnalysis || isImageTextRequest || isMissionPlanning || isRoadmapPlanning || isBudgetOnly || isGeneralConceptComparison) &&
       (nlu.detectedFeatures.includes('LOCATION_DISCOVERY') ||
         (hasLocalPlaceCategory &&
           (hasLocalProximity ||
@@ -252,7 +256,6 @@ class UniversalIntentService {
     const isTechnical = /(code|script|function|debug|algorithm|architecture|transformer|api|database|sql|python|javascript|react|node|docker|kubernetes)/i.test(lower) && !isOutreach && !isBooking && !isRoadmapPlanning && !isGeneralKnowledge;
     const isFollowUp = /(second|first|third|previous|that|those|the other|again|same|furthermore|elaborate|details on|tell me more about (it|them))/i.test(lower);
 
-    const convIntent = classifyConversationalIntent(text);
     const isPureConversational =
       !hasAttachments &&
       !hasSpreadsheetAttachment &&
