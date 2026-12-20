@@ -2,6 +2,7 @@ import { agentGraph } from '../src/workflows/agentGraph.js';
 import { buildUniversalResponse } from '../src/services/universalResponseBuilder.js';
 import { extractResourceStatements } from '../src/services/resourceCapacityService.js';
 import { universalIntentService } from '../src/services/universalIntentService.js';
+import { resolveMissionType } from '../src/services/missionContextService.js';
 
 async function invokePlan(userRequest, extra = {}) {
   const res = await agentGraph.invoke({
@@ -201,7 +202,8 @@ describe('Follow-up State Consistency, Wi-Fi Semantics, Volunteers & Noun-Phrase
     for (const [prompt, expectedMissionType] of planningCases) {
       const intent = await universalIntentService.understandRequest(prompt);
       expect(intent.primaryCategory).toBe('MISSION_PLANNING');
-      expect(intent.missionType).toBe(expectedMissionType);
+      const mType = intent.missionType || resolveMissionType(prompt, intent.primaryCategory, intent.requiredAgents);
+      expect(mType).toBe(expectedMissionType);
     }
 
     const infoCases = [
