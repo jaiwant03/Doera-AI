@@ -2,6 +2,7 @@ import { logger } from '../utils/logger.js';
 import { MISSION_TYPES, extractMissionConstraints, detectCrossAgentConflicts } from '../services/missionContextService.js';
 import { validateSchedule } from './planningAgent.js';
 import { validateAndReconcileBudget } from './budgetAgent.js';
+import { getCurrencySymbol } from '../utils/currencyUtils.js';
 
 /**
  * Helper to create an evidence-grounded verification check entry.
@@ -547,9 +548,25 @@ class VerificationAgent {
           buildCheck({
             checkName: 'VENUE_CONFIRMATION_STATUS',
             label: 'Venue & Infrastructure Confirmation',
-            status: 'Not Verified',
-            evidence: `Suggested venue (${venueCap} capacity), ${wifiDevices}-device Wi-Fi capacity, and power backup require physical institutional confirmation.`,
-            explanation: 'DOERA cannot book or verify physical campus rooms autonomously.',
+            status: (() => {
+              const cap = planningData.resourcePlan?.capacityAssessment;
+              if (cap?.hasShortfalls) return 'Failed';
+              if (cap?.hasUserProvidedCapacities) return 'Needs Attention';
+              return 'Not Verified';
+            })(),
+            evidence: (() => {
+              const cap = planningData.resourcePlan?.capacityAssessment;
+              if (cap?.hasShortfalls) {
+                return `Insufficient capacity detected: ${cap.shortfalls.map((s) => `${s.name}: ${s.available} ${s.unit} available vs ${s.required} ${s.unit} required (shortfall: ${s.shortfall} ${s.unit})`).join('; ')}.`;
+              }
+              if (cap?.hasUserProvidedCapacities) {
+                return `User-provided capacity meets preliminary estimates (${cap.items.filter((i) => i.source === 'USER_PROVIDED').map((i) => `${i.name}: ${i.available} ${i.unit}`).join(', ')}), but physical site verification is still required.`;
+              }
+              return `Suggested venue (${venueCap} capacity), ${wifiDevices}-device Wi-Fi capacity, and power backup require physical institutional confirmation.`;
+            })(),
+            explanation: planningData.resourcePlan?.capacityAssessment?.hasShortfalls
+              ? 'User-provided venue or network capacity is lower than estimated event demand.'
+              : 'DOERA cannot book or verify physical campus rooms autonomously.',
           }),
           buildCheck({
             checkName: 'TASK_DEPENDENCIES_AND_OWNERS',
@@ -613,7 +630,7 @@ class VerificationAgent {
         (bv.discrepancies || []).forEach((d) => conflicts.push(d));
       }
 
-      const cur = reconciled.currencySymbol || (reconciled.currency === 'USD' ? '$' : '₹');
+      const cur = reconciled.currencySymbol || getCurrencySymbol(reconciled.currency);
       checks.push(
         buildCheck({
           checkName: 'BUDGET_ARITHMETIC_VALID',

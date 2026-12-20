@@ -3,6 +3,8 @@ import { extractMissionConstraints, buildSharedPlanningContext, MISSION_TYPES } 
 import { buildPersonalSchedulePlan, extractConstraints } from '../services/nlp/index.js';
 import { resourceAgent } from './resourceAgent.js';
 import { riskAgent } from './riskAgent.js';
+import { evaluateResourceFeasibility } from '../services/resourceCapacityService.js';
+import { formatCurrency } from '../utils/currencyUtils.js';
 
 function isMealOrBreakActivity(activity = '') {
   return /\b(breakfast|lunch|dinner|refreshment|snack|tea|coffee|meal|break|hydration)\b/i.test(String(activity));
@@ -544,15 +546,19 @@ Output JSON ONLY:
   }
 
   revisePlanForFollowUp(userRequest, priorPlan, { constraints, priorBudget }) {
-    const newBudget = constraints.budgetConstraint;
+    const activeCurrency = priorBudget?.currency || constraints.currency || 'INR';
     const oldBudget = priorBudget?.totalBudget || 50000;
+    let newBudget = constraints.budgetConstraint;
+    if (!newBudget && constraints.budgetPercentageDelta && oldBudget) {
+      newBudget = Math.max(100, Math.round(oldBudget * (1 + constraints.budgetPercentageDelta / 100)));
+    }
     const cloned = JSON.parse(JSON.stringify(priorPlan));
     cloned.missionType = priorPlan.missionType || MISSION_TYPES.HACKATHON_OR_EVENT;
     const lower = String(userRequest || '').toLowerCase();
 
     if (newBudget && newBudget < oldBudget) {
       const reductionPct = Math.round(((oldBudget - newBudget) / oldBudget) * 100);
-      cloned.revisionNote = `Updated operational schedule to align with revised budget target of ₹${newBudget.toLocaleString()} (${reductionPct}% reduction from ₹${oldBudget.toLocaleString()}).`;
+      cloned.revisionNote = `Updated operational schedule to align with revised budget target of ${formatCurrency(newBudget, activeCurrency)} (${reductionPct}% reduction from ${formatCurrency(oldBudget, activeCurrency)}).`;
 
       if (Array.isArray(cloned.schedule)) {
         cloned.schedule = cloned.schedule.map((dayBlock) => ({
@@ -647,6 +653,66 @@ Output JSON ONLY:
         }
       }
       cloned.revisionNote = `${cloned.revisionNote ? `${cloned.revisionNote} ` : ''}Added Industry Speaker Session to the schedule.`;
+    }
+
+    // Handle welcome kit removal in follow-up
+    if (constraints.removeWelcomeKits) {
+      if (Array.isArray(cloned.resources)) {
+        cloned.resources = cloned.resources.map((r) =>
+          /collateral|kits/i.test(r.category)
+            ? { ...r, details: String(r.details).replace(/,?\s*\d+\s+welcome\s+kits\s*\([^)]+\)/i, '') + ' (welcome kits removed per user request)' }
+            : r
+        );
+      }
+      if (cloned.resourcePlan?.materials) {
+        cloned.resourcePlan.materials = cloned.resourcePlan.materials.filter((m) => !/welcome\s+kit/i.test(m.item || ''));
+      }
+      cloned.revisionNote = `${cloned.revisionNote ? `${cloned.revisionNote} ` : ''}Removed welcome kits from materials plan.`;
+    }
+
+    // Handle volunteer reduction in follow-up
+    if (constraints.reduceVolunteers && Array.isArray(cloned.volunteers)) {
+      cloned.volunteers = cloned.volunteers.map((v) =>
+        /volunteer/i.test(v.roleTitle || '')
+          ? { ...v, headcount: Math.max(1, Math.floor((v.headcount || 2) * 0.7)) }
+          : v
+      );
+      cloned.revisionNote = `${cloned.revisionNote ? `${cloned.revisionNote} ` : ''}Reduced volunteer allocation per user request.`;
+    }
+
+    // Handle daytime vs continuous conference switch in follow-up
+    if (/\bdaytime\s+conference\b|\bseparate\s+daily\s+schedules?\b/i.test(lower)) {
+      const days = constraints.requestedDays || cloned.scale?.days || 3;
+      const pax = constraints.participantCount || cloned.scale?.participants || 150;
+      const rebuilt = this.buildDeterministicEventPlan(priorPlan.objective || userRequest, {
+        participantCount: pax,
+        requestedDays: days,
+        requestedHours: null,
+        isContinuousHours: false,
+        missionType: cloned.missionType,
+        constraints: { ...constraints, requestedHours: null, isContinuousHours: false, requestedDays: days },
+      });
+      cloned.schedule = rebuilt.schedule;
+      cloned.scale = rebuilt.scale;
+      cloned.revisionNote = `${cloned.revisionNote ? `${cloned.revisionNote} ` : ''}Switched to ${days}-day daytime schedule.`;
+    }
+
+    // Handle available capacity updates in follow-up (e.g. "We have only 200 seats")
+    if (constraints.availableCapacities && Object.keys(constraints.availableCapacities).length > 0 && cloned.resourcePlan) {
+      const mergedAvail = { ...(cloned.resourcePlan.availableCapacities || {}), ...constraints.availableCapacities };
+      cloned.resourcePlan.availableCapacities = mergedAvail;
+      cloned.resourcePlan.capacityAssessment = evaluateResourceFeasibility(mergedAvail, cloned.resourcePlan);
+      if (cloned.resourcePlan.capacityAssessment.hasShortfalls) {
+        const shortfallRisks = cloned.resourcePlan.capacityAssessment.shortfalls.map((s) => ({
+          risk: `Insufficient ${s.name}: ${s.available} ${s.unit} available vs ${s.required} ${s.unit} required (shortfall: ${s.shortfall} ${s.unit})`,
+          probability: 'High',
+          impact: 'HIGH',
+          mitigation: s.recommendation,
+          owner: 'Venue & Operations Lead',
+        }));
+        cloned.risks = [...shortfallRisks, ...(cloned.risks || [])];
+      }
+      cloned.revisionNote = `${cloned.revisionNote ? `${cloned.revisionNote} ` : ''}Recalculated resource capacity feasibility against updated user-provided capacities.`;
     }
 
     return cloned;
@@ -1157,7 +1223,14 @@ Output JSON ONLY:
       ],
       schedule,
       tasks,
-      resourcePlan,
+      resourcePlan: (() => {
+        const capAssessment = evaluateResourceFeasibility(constraints.availableCapacities || {}, resourcePlan);
+        return {
+          ...resourcePlan,
+          availableCapacities: constraints.availableCapacities || {},
+          capacityAssessment: capAssessment,
+        };
+      })(),
       riskAssessment,
       resources: [
         { category: 'Venue & Seating (Proposed — Unconfirmed)', details: `${resourcePlan.venue.roomType} sized for ${resourcePlan.venue.recommendedRoomCapacity} seats (${resourcePlan.venue.bufferRationale}; booking not yet confirmed).` },
@@ -1180,14 +1253,33 @@ Output JSON ONLY:
           ...(resourcePlan.headcount.judges > 0 ? [{ functionalTeam: 'Evaluation & Judging', team: 'Judging Panel', roleTitle: 'Judges / Evaluators', headcount: resourcePlan.headcount.judges, responsibilities: 'Project evaluation, finalist demo scoring & winner selection (assignees TBD)' }] : []),
         ];
       })(),
-      risks: riskAssessment.risks.map((r) => ({
-        risk: r.title,
-        probability: r.likelihood,
-        impact: r.severity,
-        mitigation: r.mitigation,
-        owner: r.owner,
-      })),
-      missingInformation: dynamicMissing,
+      risks: (() => {
+        const capAssessment = evaluateResourceFeasibility(constraints.availableCapacities || {}, resourcePlan);
+        const shortfallRisks = (capAssessment.shortfalls || []).map((s) => ({
+          risk: `Insufficient ${s.name}: ${s.available} ${s.unit} available vs ${s.required} ${s.unit} required (shortfall: ${s.shortfall} ${s.unit})`,
+          probability: 'High',
+          impact: 'HIGH',
+          mitigation: s.recommendation,
+          owner: 'Venue & Operations Lead',
+        }));
+        return [
+          ...shortfallRisks,
+          ...riskAssessment.risks.map((r) => ({
+            risk: r.title,
+            probability: r.likelihood,
+            impact: r.severity,
+            mitigation: r.mitigation,
+            owner: r.owner,
+          })),
+        ];
+      })(),
+      missingInformation: (() => {
+        const capAssessment = evaluateResourceFeasibility(constraints.availableCapacities || {}, resourcePlan);
+        const shortfallNotes = (capAssessment.shortfalls || []).map(
+          (s) => `${s.name} shortfall of ${s.shortfall} ${s.unit} (${s.available} ${s.unit} available < ${s.required} ${s.unit} required): ${s.recommendation}`
+        );
+        return [...shortfallNotes, ...dynamicMissing];
+      })(),
     };
   }
 

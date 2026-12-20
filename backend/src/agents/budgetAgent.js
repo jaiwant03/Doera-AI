@@ -1,6 +1,12 @@
 import { logger } from '../utils/logger.js';
 import { extractMissionConstraints, MISSION_TYPES } from '../services/missionContextService.js';
 import { extractConstraints } from '../services/nlp/index.js';
+import {
+  getCurrencySymbol,
+  getLowMealFloor,
+  detectCurrency,
+  normalizeCurrencyCode,
+} from '../utils/currencyUtils.js';
 
 /**
  * Deterministic Financial Reconciliation & Verification Engine.
@@ -130,8 +136,9 @@ export function validateAndReconcileBudget(rawBudget = {}, { totalBudget, partic
     assumptionWarnings.push('Emergency contingency reserve is below 5% of total budget.');
   }
 
-  const sym = rawBudget.currency === 'USD' ? '$' : rawBudget.currency === 'EUR' ? '€' : rawBudget.currency === 'GBP' ? '£' : '₹';
-  const lowMealFloor = rawBudget.currency === 'INR' || !rawBudget.currency ? 60 : 2;
+  const resolvedCurrency = normalizeCurrencyCode(rawBudget.currency, 'INR');
+  const sym = getCurrencySymbol(resolvedCurrency);
+  const lowMealFloor = getLowMealFloor(resolvedCurrency);
   const lowMealRows = withShares.filter((li) => /lunch|dinner|breakfast|meal/i.test(`${li.category} ${li.item}`) && !/refreshment|snack|hydration/i.test(`${li.category} ${li.item}`) && li.unitCost < lowMealFloor);
   if (lowMealRows.length > 0) {
     assumptionWarnings.push(`Unsupported meal unit-cost assumption (${sym}${lowMealRows[0].unitCost}/serving < ${sym}${lowMealFloor} typical institutional floor); confirm caterer quotes before locking budget.`);
@@ -149,7 +156,8 @@ export function validateAndReconcileBudget(rawBudget = {}, { totalBudget, partic
   return {
     ...rawBudget,
     totalBudget: effectiveLimit,
-    currency: rawBudget.currency || 'INR',
+    currency: resolvedCurrency,
+    currencySymbol: sym,
     participantCount: effectivePax,
     days: rawBudget.days || null,
     costPerParticipant,
@@ -209,10 +217,15 @@ class BudgetAgent {
     const priorBudget = taskContext.priorBudget || null;
     const constraints = taskContext.constraints || extractMissionConstraints(userRequest);
 
-    const totalBudget =
+    let totalBudget =
       constraints.budgetConstraint ||
       priorBudget?.totalBudget ||
       50000;
+    if (!constraints.budgetConstraint && constraints.budgetPercentageDelta && priorBudget?.totalBudget) {
+      totalBudget = Math.max(100, Math.round(priorBudget.totalBudget * (1 + constraints.budgetPercentageDelta / 100)));
+    }
+    const explicitFollowUpCurrency = detectCurrency(userRequest, null);
+    const activeCurrency = explicitFollowUpCurrency || (priorBudget?.currency) || constraints.currency || 'INR';
     const participantCount =
       constraints.participantCount ||
       planningContext?.scale?.participants ||
@@ -236,13 +249,18 @@ class BudgetAgent {
       hours: constraints.requestedHours || planningContext?.scale?.hours || null,
       missionType,
     });
-    if (constraints.currency) {
-      rawDeterministic.currency = constraints.currency;
-    }
+    rawDeterministic.currency = activeCurrency;
     const candidateBudget = validateAndReconcileBudget(rawDeterministic, { totalBudget, participantCount });
-    if (candidateBudget.perParticipantPerDay !== null && candidateBudget.perParticipantPerDay < 150) {
+    if (constraints.currencyConversionRequested && priorBudget?.currency && priorBudget.currency !== activeCurrency) {
+      candidateBudget.assumptionWarnings = [
+        ...(candidateBudget.assumptionWarnings || []),
+        `Currency switched to ${activeCurrency} without live FX conversion from ${priorBudget.currency}; verify vendor pricing in ${activeCurrency} since no live exchange rate source is configured.`,
+      ];
+    }
+    const dailyTightThreshold = activeCurrency === 'INR' ? 150 : activeCurrency === 'JPY' ? 800 : 10;
+    if (candidateBudget.perParticipantPerDay !== null && candidateBudget.perParticipantPerDay < dailyTightThreshold) {
       candidateBudget.isTightBudget = true;
-      const sym = candidateBudget.currency === 'USD' ? '$' : '₹';
+      const sym = getCurrencySymbol(candidateBudget.currency);
       candidateBudget.assumptionWarnings = [
         ...(candidateBudget.assumptionWarnings || []),
         `Tight per-participant daily allocation (${sym}${candidateBudget.perParticipantPerDay}/pax/day across ${days} days for ${candidateBudget.participantCount} pax): requires campus venue waiver or sponsor meal top-up.`,
