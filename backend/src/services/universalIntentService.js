@@ -175,6 +175,12 @@ class UniversalIntentService {
         (/\bbudget\b/i.test(lower) && !/\b(?:with|under|within|at)\s+(?:a\s+)?budget\b/i.test(lower) && !/\b(hackathon|coding\s+marathon|workshop|conference|symposium|bootcamp|seminar|meetup|summit|fest|festival)\b/i.test(lower))) &&
       /(prepare|calculate|create|estimate|plan|breakdown|make|for)/i.test(lower) &&
       !/\b(schedule|timeline|itinerary|agenda|roadmap|execution\s*plan|complete\s*plan|organize|host)\b/i.test(lower);
+    const isInformationalQuestion =
+      /^\s*(?:what\s+is|what\s+are|who\s+is|when\s+is|where\s+is|why\s+is|how\s+does|define|explain(?:\s+the\s+difference)?|tell\s+me\s+about|meaning\s+of|difference\s+between)\b/i.test(lower) ||
+      /\?\s*$/.test(lower);
+    const isNounPhrasePlanning =
+      !isInformationalQuestion &&
+      /^(?:(?:a|an|the)\s+)?(?:[\w-]+\s+){0,5}(?:fundraising\s+campaign|crowdfunding(?:\s+campaign)?|charity\s+(?:fundraising\s+)?campaign|donation\s+campaign|marketing\s+campaign|campus\s+fair|cultural\s+(?:campus\s+)?fair|sustainability\s+fair|science\s+exhibition|student\s+club\s+expo|awareness\s+event)\s*\.?$/i.test(lower);
     const isMissionPlanning =
       !isEmailDraftOnly &&
       !isEmailSendExplicit &&
@@ -182,8 +188,10 @@ class UniversalIntentService {
       !isDataAnalysis &&
       !isDocAnalysis &&
       !hasAttachments &&
+      !isInformationalQuestion &&
       (
         nlu.detectedFeatures.includes('MISSION_PLANNING') ||
+        isNounPhrasePlanning ||
         /(organize|plan|host|conduct|manage|run|coordinate|execute|arrange|set\s+up|create|design|launch|outline|execution\s*plan|complete\s*plan|feasible\s+plan)\s+(?:a|an|the|my|our|something)?\s*(?:[\w-]+\s+){0,8}(?:hackathon|coding\s+marathon|innovation\s+sprint|design\s+sprint|sprint|event|symposium|conference|workshop|fest|festival|competition|championship|bootcamp|seminar|meetup|colloquium|summit|conclave|sports\s+day|orientation|placement\s+drive|onboarding|campaign|fundraising|crowdfunding|charity\s+campaign|donation\s+campaign|campus\s+fair|sustainability\s+fair|cultural\s+fair|innovation\s+expo|sustainability\s+exhibition|community\s+awareness\s+fair|student\s+club\s+event|wedding|ceremony)/i.test(lower) ||
         /\b(?:break\s+(?:down|up)?|decompose|split)\b.*\b(?:tasks?|workstreams?|steps?|phases?|objective)\b/i.test(lower) ||
         /\b(?:create|build|prepare|design)\s+(?:an?\s+)?(?:[a-z-]+\s+){0,4}(?:checklist|workflow|execution\s+plan)\b/i.test(lower) ||
