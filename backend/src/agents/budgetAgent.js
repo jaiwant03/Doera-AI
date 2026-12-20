@@ -296,10 +296,12 @@ class BudgetAgent {
     }
     const explicitFollowUpCurrency = detectCurrency(userRequest, null);
     const activeCurrency = explicitFollowUpCurrency || (priorBudget?.currency) || constraints.currency || 'INR';
+    const explicitFollowUpPax = constraints.participantCount || planningContext?.scale?.participants || (priorBudget?.participantCountProvenance === 'USER_PROVIDED' ? priorBudget?.participantCount : null);
+    const participantCountProvenance = explicitFollowUpPax
+      ? (planningContext?.scale?.assumedParticipants ? 'ASSUMED' : 'USER_PROVIDED')
+      : 'ASSUMED';
     const participantCount =
-      constraints.participantCount ||
-      planningContext?.scale?.participants ||
-      priorBudget?.participantCount ||
+      explicitFollowUpPax ||
       (/hackathon|workshop|conference|seminar/i.test(userRequest) ? 100 : null);
     const days =
       constraints.requestedDays ||
@@ -321,6 +323,11 @@ class BudgetAgent {
     });
     rawDeterministic.currency = activeCurrency;
     const candidateBudget = validateAndReconcileBudget(rawDeterministic, { totalBudget, participantCount });
+    candidateBudget.participantCountProvenance = participantCountProvenance;
+    candidateBudget.isAssumedParticipantCount = participantCountProvenance !== 'USER_PROVIDED';
+    if (participantCountProvenance !== 'USER_PROVIDED') {
+      candidateBudget.participantCount = explicitFollowUpPax || null;
+    }
     if (constraints.currencyConversionRequested && priorBudget?.currency && priorBudget.currency !== activeCurrency) {
       candidateBudget.assumptionWarnings = [
         ...(candidateBudget.assumptionWarnings || []),
@@ -328,7 +335,7 @@ class BudgetAgent {
       ];
     }
     const dailyTightThreshold = activeCurrency === 'INR' ? 150 : activeCurrency === 'JPY' ? 800 : 10;
-    if (candidateBudget.perParticipantPerDay !== null && candidateBudget.perParticipantPerDay < dailyTightThreshold) {
+    if (candidateBudget.perParticipantPerDay !== null && candidateBudget.perParticipantPerDay < dailyTightThreshold && candidateBudget.participantCountProvenance === 'USER_PROVIDED') {
       candidateBudget.isTightBudget = true;
       const sym = getCurrencySymbol(candidateBudget.currency);
       candidateBudget.assumptionWarnings = [

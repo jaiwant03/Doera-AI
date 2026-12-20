@@ -100,29 +100,6 @@ class CommunicationAgent {
       finalTone = revised.tone;
     } else if (primaryContact) {
       emailText = `Dear ${primaryContact.businessName},\n\nWe are reaching out on behalf of our client regarding: ${userRequest}. Kindly share your earliest available appointment slot${extracted.dates[0] ? ` (preferred date: ${extracted.dates[0].iso})` : ''} and applicable service fee details.\n\nThank you,\n[Your Name]`;
-    } else if (!isAcademicOrCampusEvent) {
-      const targetStr = pax ? `${pax} ${paxRole}` : 'registered participants';
-      const titleStr = planning?.missionTitle || `${durationHyphen} ${eventLabel}`;
-      defaultDrafts = [
-        {
-          type: 'VENUE_AND_SITE_COORDINATION',
-          recipient: 'Site / Venue Coordinator & Local Authorities ([Venue / Authority Name])',
-          subject: `Site & Schedule Coordination: ${titleStr}`,
-          content: `Dear [Venue / Site Coordinator],\n\nWe are coordinating ${titleStr} on [Proposed Dates] for approximately ${targetStr} within an estimated operational budget of ${totalBudget}.\n\nSupport Requested (Subject to Confirmation):\n- Site / venue access and safety clearance for ${targetStr}\n- Basic hydration, accessibility, and first-aid station placement\n\nPlease let us know a convenient time to confirm logistics.\n\nBest regards,\n[Program Coordinator]`,
-        },
-        {
-          type: 'FACILITATOR_AND_PARTNER_OUTREACH',
-          recipient: 'Program Facilitators & Community Partners ([Partner / Organization Name])',
-          subject: `Collaboration & Facilitation Brief: ${titleStr}`,
-          content: `Hello [Facilitator / Partner Name],\n\nWe invite [Partner / Organization Name] to collaborate on ${titleStr} scheduled for [Proposed Dates].\n\nPlease review the proposed activity blocks and confirm your availability and equipment/material requirements.\n\nWarm regards,\n[Program Coordinator]`,
-        },
-        {
-          type: 'PARTICIPANT_ANNOUNCEMENT',
-          recipient: `Registered ${paxRole.charAt(0).toUpperCase() + paxRole.slice(1)}`,
-          subject: `Schedule & Safety Briefing: ${titleStr}`,
-          content: `Hello [Participant Name],\n\nThank you for your interest in ${titleStr} on [Proposed Dates] at [Confirmed Venue / Meeting Point].\n\nKey Reminders:\n- Arrive 15 minutes early for check-in and briefing\n- Carry water and follow on-site safety guidelines\n\nReach out to [Coordinator Contact] for any questions.\n\nBest regards,\n[Organizing Team]`,
-        },
-      ];
     } else {
       const salutation = recipientInfo.tone === 'formal' ? 'Respected Sir/Madam,' : `Dear ${recipientInfo.recipientName || '[Recipient Name]'},`;
       const signoff = recipientInfo.tone === 'friendly' ? 'Warm regards,' : 'Yours sincerely,';
@@ -202,29 +179,6 @@ class CommunicationAgent {
         logger.error('[Communication Agent] Email delivery error:', err.message);
         results.push({ success: false, channel: 'Email', error: err.message });
       }
-    } else if (!isAcademicOrCampusEvent) {
-      const targetStr = pax ? `${pax} ${paxRole}` : 'registered participants';
-      const titleStr = planning?.missionTitle || `${durationHyphen} ${eventLabel}`;
-      defaultDrafts = [
-        {
-          type: 'VENUE_AND_SITE_COORDINATION',
-          recipient: 'Site / Venue Coordinator & Local Authorities ([Venue / Authority Name])',
-          subject: `Site & Schedule Coordination: ${titleStr}`,
-          content: `Dear [Venue / Site Coordinator],\n\nWe are coordinating ${titleStr} on [Proposed Dates] for approximately ${targetStr} within an estimated operational budget of ${totalBudget}.\n\nSupport Requested (Subject to Confirmation):\n- Site / venue access and safety clearance for ${targetStr}\n- Basic hydration, accessibility, and first-aid station placement\n\nPlease let us know a convenient time to confirm logistics.\n\nBest regards,\n[Program Coordinator]`,
-        },
-        {
-          type: 'FACILITATOR_AND_PARTNER_OUTREACH',
-          recipient: 'Program Facilitators & Community Partners ([Partner / Organization Name])',
-          subject: `Collaboration & Facilitation Brief: ${titleStr}`,
-          content: `Hello [Facilitator / Partner Name],\n\nWe invite [Partner / Organization Name] to collaborate on ${titleStr} scheduled for [Proposed Dates].\n\nPlease review the proposed activity blocks and confirm your availability and equipment/material requirements.\n\nWarm regards,\n[Program Coordinator]`,
-        },
-        {
-          type: 'PARTICIPANT_ANNOUNCEMENT',
-          recipient: `Registered ${paxRole.charAt(0).toUpperCase() + paxRole.slice(1)}`,
-          subject: `Schedule & Safety Briefing: ${titleStr}`,
-          content: `Hello [Participant Name],\n\nThank you for your interest in ${titleStr} on [Proposed Dates] at [Confirmed Venue / Meeting Point].\n\nKey Reminders:\n- Arrive 15 minutes early for check-in and briefing\n- Carry water and follow on-site safety guidelines\n\nReach out to [Coordinator Contact] for any questions.\n\nBest regards,\n[Organizing Team]`,
-        },
-      ];
     } else {
       results.push({
         success: false,
@@ -340,30 +294,7 @@ class CommunicationAgent {
           tone: 'diplomatic-concise',
         };
         draftObj.emailText = draftObj.content;
-      } else if (!isAcademicOrCampusEvent) {
-      const targetStr = pax ? `${pax} ${paxRole}` : 'registered participants';
-      const titleStr = planning?.missionTitle || `${durationHyphen} ${eventLabel}`;
-      defaultDrafts = [
-        {
-          type: 'VENUE_AND_SITE_COORDINATION',
-          recipient: 'Site / Venue Coordinator & Local Authorities ([Venue / Authority Name])',
-          subject: `Site & Schedule Coordination: ${titleStr}`,
-          content: `Dear [Venue / Site Coordinator],\n\nWe are coordinating ${titleStr} on [Proposed Dates] for approximately ${targetStr} within an estimated operational budget of ${totalBudget}.\n\nSupport Requested (Subject to Confirmation):\n- Site / venue access and safety clearance for ${targetStr}\n- Basic hydration, accessibility, and first-aid station placement\n\nPlease let us know a convenient time to confirm logistics.\n\nBest regards,\n[Program Coordinator]`,
-        },
-        {
-          type: 'FACILITATOR_AND_PARTNER_OUTREACH',
-          recipient: 'Program Facilitators & Community Partners ([Partner / Organization Name])',
-          subject: `Collaboration & Facilitation Brief: ${titleStr}`,
-          content: `Hello [Facilitator / Partner Name],\n\nWe invite [Partner / Organization Name] to collaborate on ${titleStr} scheduled for [Proposed Dates].\n\nPlease review the proposed activity blocks and confirm your availability and equipment/material requirements.\n\nWarm regards,\n[Program Coordinator]`,
-        },
-        {
-          type: 'PARTICIPANT_ANNOUNCEMENT',
-          recipient: `Registered ${paxRole.charAt(0).toUpperCase() + paxRole.slice(1)}`,
-          subject: `Schedule & Safety Briefing: ${titleStr}`,
-          content: `Hello [Participant Name],\n\nThank you for your interest in ${titleStr} on [Proposed Dates] at [Confirmed Venue / Meeting Point].\n\nKey Reminders:\n- Arrive 15 minutes early for check-in and briefing\n- Carry water and follow on-site safety guidelines\n\nReach out to [Coordinator Contact] for any questions.\n\nBest regards,\n[Organizing Team]`,
-        },
-      ];
-    } else {
+      } else {
         const subjectTopic = isWorkshop ? 'Technical Workshop' : 'Requested Initiative / Permission';
         const recipient =
           recipientInfo.primaryEmail ||
@@ -505,19 +436,21 @@ class CommunicationAgent {
         },
       ];
     } else {
-      const paxCount = pax || 100;
+      const paxCount = pax || null;
+      const paxLabel = paxCount ? `${paxCount} ${paxRole}` : `expected ${paxRole}`;
+      const capRec = paxCount ? `>= ${Math.ceil(paxCount * 1.15)}` : '(sized to confirmed attendance)';
       defaultDrafts = [
         {
           type: 'INSTITUTIONAL_APPROVAL',
           recipient: 'The Principal / Dean of Student Affairs ([Institution Name])',
-          subject: `Request for Permission to Host ${durationHyphen} ${eventLabel} (${paxCount} ${paxRole})`,
-          content: `Respected Principal / Dean,\n\nWe respectfully request permission to organize a ${durationText.toLowerCase()} ${eventLabel.toLowerCase()} at [Proposed Campus Venue / Auditorium Name] on [Event Dates] for ${paxCount} ${paxRole} within an estimated operational budget of ${totalBudget}.\n\nSupport Requested (Subject to Approval):\n- Venue reservation ([Auditorium / Hall Name] with capacity >= ${Math.ceil(paxCount * 1.15)}) and campus Wi-Fi access\n- Power backup & faculty supervision clearance across all ${days} ${days === 1 ? 'day' : 'days'}\n- Subsidized institutional canteen rate verification\n\nA student organizing committee under [Faculty Coordinator Name] will oversee safety, schedules, and venue handover.\n\nThank you for your consideration.\n\nSincerely,\n[Student Lead Name & Department]`,
+          subject: `Request for Permission to Host ${durationHyphen} ${eventLabel}${paxCount ? ` (${paxCount} ${paxRole})` : ''}`,
+          content: `Respected Principal / Dean,\n\nWe respectfully request permission to organize a ${durationText.toLowerCase()} ${eventLabel.toLowerCase()} at [Proposed Campus Venue / Auditorium Name] on [Event Dates] for ${paxLabel} within an estimated operational budget of ${totalBudget}.\n\nSupport Requested (Subject to Approval):\n- Venue reservation ([Auditorium / Hall Name] with capacity ${capRec}) and campus Wi-Fi access\n- Power backup & faculty supervision clearance across all ${days} ${days === 1 ? 'day' : 'days'}\n- Subsidized institutional canteen rate verification\n\nA student organizing committee under [Faculty Coordinator Name] will oversee safety, schedules, and venue handover.\n\nThank you for your consideration.\n\nSincerely,\n[Student Lead Name & Department]`,
         },
         {
           type: 'SPONSOR_OUTREACH',
           recipient: 'Prospective Technology Partners & Industry Mentors ([Organization Name])',
           subject: `Sponsorship & Mentorship Invitation: [Event Name] ${eventLabel}`,
-          content: `Dear [Partner / Contact Name],\n\nWe invite [Organization Name] to partner with us for our upcoming ${durationHyphen.toLowerCase()} ${eventLabel.toLowerCase()} on [Event Dates], bringing together ${paxCount} ${paxRole}.\n\nWe welcome technical mentorship, API/cloud credits, or prize sponsorship to enrich participant learning. In return, partners receive logo placement, challenge track sponsorship options, and showcase access.\n\nPlease let us know a convenient time to share our sponsorship brochure.\n\nWarm regards,\n[Outreach Lead Name & Contact]`,
+          content: `Dear [Partner / Contact Name],\n\nWe invite [Organization Name] to partner with us for our upcoming ${durationHyphen.toLowerCase()} ${eventLabel.toLowerCase()} on [Event Dates], bringing together ${paxLabel}.\n\nWe welcome technical mentorship, API/cloud credits, or prize sponsorship to enrich participant learning. In return, partners receive logo placement, challenge track sponsorship options, and showcase access.\n\nPlease let us know a convenient time to share our sponsorship brochure.\n\nWarm regards,\n[Outreach Lead Name & Contact]`,
         },
         {
           type: 'PARTICIPANT_ANNOUNCEMENT',

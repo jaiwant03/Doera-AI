@@ -3042,10 +3042,20 @@ function buildMissionPlanningSection(planningWrapper, budgetWrapper, commWrapper
     const formattedObj = conciseObj ? conciseObj.charAt(0).toUpperCase() + conciseObj.slice(1) : plan.objective;
     md += `- **Objective**: ${formattedObj}\n`;
   }
-  const eventScalePax = scale.participants || ((plan?.planKind === 'EVENT' || plan?.missionType === 'BUDGET_PLANNING') ? budget?.participantCount : null);
+  const budgetUserPax = budget?.participantCount && budget?.participantCountProvenance === 'USER_PROVIDED'
+    ? budget.participantCount
+    : null;
+  const eventScalePax = scale.participants || budgetUserPax;
   if (eventScalePax) {
     const pax = eventScalePax;
     const paxRole = scale.participantRole || 'participants';
+    const qualPrefix = scale.participantQualifier === 'approximate'
+      ? 'approximately '
+      : scale.participantQualifier === 'maximum'
+        ? 'up to '
+        : scale.participantQualifier === 'minimum'
+          ? 'minimum '
+          : '';
     const staffTotal = plan?.resourcePlan?.headcount?.staffAndJuryTotal;
     const hasMentorsOrJudges = Array.isArray(plan?.volunteers) && plan.volunteers.some((v) => /mentor|judge|jury/i.test(`${v.roleTitle || ''} ${v.team || ''}`));
     const staffSummary = staffTotal
@@ -3054,10 +3064,15 @@ function buildMissionPlanningSection(planningWrapper, budgetWrapper, commWrapper
     if (scale.assumedParticipants) {
       md += `- **Participants**: ~${pax} ${paxRole} *(assumed planning baseline — not specified by user)*${staffSummary}\n`;
     } else {
-      md += `- **Participants**: ${pax} ${paxRole}${staffSummary}\n`;
+      md += `- **Participants**: ${qualPrefix}${pax} ${paxRole}${staffSummary}\n`;
     }
-  } else if (scale.targetAudience) {
-    md += `- **Target Audience**: ${scale.targetAudience}\n`;
+  } else {
+    if (scale.targetAudience) {
+      md += `- **Target Audience**: ${scale.targetAudience}\n`;
+    }
+    if (plan?.planKind === 'EVENT') {
+      md += `- **Participant Count**: Not specified\n`;
+    }
   }
   if (scale.duration) {
     md += `- **Duration**: ${scale.duration}\n`;
@@ -3174,7 +3189,7 @@ function buildMissionPlanningSection(planningWrapper, budgetWrapper, commWrapper
     const mathBadge = budget.mathVerified ? 'Arithmetic Verified' : 'Needs Review';
     const contingencyRow = lineItems.find((li) => /contingency/i.test(String(li.category || '')));
     const contingencyAmt = contingencyRow ? Number(contingencyRow.amount || 0) : 0;
-    md += `**Budget Limit**: ${fmt(budget.budgetConstraint || budget.totalBudget || 0)} | **Allocated**: ${fmt(budget.calculatedTotal || 0)} | **Contingency Reserve**: ${fmt(contingencyAmt)} | **Unallocated Balance**: ${fmt(budget.variance || 0)}${budget.costPerParticipant ? ` | **Cost per Participant**: ${fmt(budget.costPerParticipant)}` : ''} · *${mathBadge}; indicative estimates only*\n\n`;
+    md += `**Budget Limit**: ${fmt(budget.budgetConstraint || budget.totalBudget || 0)} | **Allocated**: ${fmt(budget.calculatedTotal || 0)} | **Contingency Reserve**: ${fmt(contingencyAmt)} | **Unallocated Balance**: ${fmt(budget.variance || 0)}${budget.costPerParticipant && budget.participantCountProvenance !== 'ASSUMED' ? ` | **Cost per Participant**: ${fmt(budget.costPerParticipant)}` : ''} · *${mathBadge}; indicative estimates only*\n\n`;
 
     if (lineItems.length > 0) {
       md += `| Expense Category | Description | Unit Cost (${sym}) | Qty | Total (${sym}) | Share | Basis |\n`;
