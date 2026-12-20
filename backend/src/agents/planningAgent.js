@@ -461,6 +461,7 @@ class PlanningAgent {
     if (explicitParticipantCount && !['COMPARISON', 'RISK_ANALYSIS', 'TASK_BREAKDOWN', 'CLARIFICATION_NEEDED'].includes(generatedPlan.planKind)) {
       generatedPlan.scale.participants = explicitParticipantCount;
       if (constraints.participantRole) generatedPlan.scale.participantRole = constraints.participantRole;
+      if (constraints.participantQualifier) generatedPlan.scale.participantQualifier = constraints.participantQualifier;
     }
     if (requestedHours) generatedPlan.scale.hours = requestedHours;
     if (requestedDays && !isRoadmap && !['COMPARISON', 'RISK_ANALYSIS', 'TASK_BREAKDOWN', 'CLARIFICATION_NEEDED'].includes(generatedPlan.planKind)) {

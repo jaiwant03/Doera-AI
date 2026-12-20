@@ -340,4 +340,56 @@ describe('Universal Multi-Agent Planning, Context Isolation & Plan Quality', () 
       expect(md).not.toContain('Principal / Dean');
     });
   });
+
+  describe('Test Group H — No Invented Participant Counts & Provenance in Final Rendered Response', () => {
+    test('1. Heritage tour with no participant count does not invent 100 participants', async () => {
+      const { md } = await runPlan('Plan a 3-day local heritage walking tour.');
+      expect(md).not.toContain('100 participants');
+      expect(md).toContain('Not specified');
+    });
+
+    test('2. Emergency drill with no participant count does not invent 100 participants', async () => {
+      const { md } = await runPlan('Coordinate a 1-day neighborhood emergency preparedness drill.');
+      expect(md).not.toContain('100 participants');
+      expect(md).toContain('Not specified');
+    });
+
+    test('3. Explicit 50-person community event preserves "50 folks" in rendered response', async () => {
+      const { md } = await runPlan('Organize a community event for 50 folks.');
+      expect(md).toContain('50 folks');
+    });
+
+    test('4. Approximately 200 residents preserves "approximately 200 residents" in rendered response', async () => {
+      const { md } = await runPlan('Conduct a workshop for approximately 200 residents.');
+      expect(md).toContain('approximately 200 residents');
+    });
+
+    test('5. Explicit 300 customers in a business campaign preserves "300 customers" in rendered response', async () => {
+      const { md } = await runPlan('Build a customer engagement campaign targeting 300 customers.');
+      expect(md).toContain('300 customers');
+    });
+
+    test('6. Follow-up changing participant count updates rendered response to 150', async () => {
+      const base = await runPlan('Organize a 2-day workshop for 100 attendees with ₹40,000.');
+      const fu = await runPlan('Increase participants to 150.', {
+        isFollowUp: true,
+        followUpType: 'MISSION_PLANNING_CONTINUATION',
+        lastPlan: base.res.planningData,
+        lastBudget: base.res.budgetData,
+        missionType: base.res.missionType,
+        requiredAgents: base.res.requiredAgents,
+      });
+      expect(fu.md).toContain('150');
+    });
+
+    test('7. New independent mission with no count after 100-attendee mission does not inherit 100 participants', async () => {
+      const first = await runPlan('Organize a 2-day workshop for 100 attendees with ₹40,000.');
+      const nextQ = 'Plan a 3-day local heritage walking tour.';
+      const det = checkFollowUp(nextQ, first.res.planningData, first.res.budgetData);
+      expect(det.isFollowUp).toBe(false);
+      const second = await runPlan(nextQ);
+      expect(second.md).not.toContain('100 participants');
+      expect(second.md).toContain('Not specified');
+    });
+  });
 });
