@@ -118,9 +118,13 @@ export function extractMissionConstraints(text = '') {
   const CUR_SYM_PAT = '(?:₹|Rs\\.?|INR|C\\$|A\\$|S\\$|CAD|AUD|SGD|AED|JPY|USD|EUR|GBP|\\$|€|£|¥|د\\.إ)';
   const CUR_WORD_PAT = '(?:rupees|inr|usd|dollars|eur|euros|gbp|pounds|cad|aud|aed|dirhams|sgd|jpy|yen)';
 
-  const fromToBudgetMatch = raw.match(
-    new RegExp(`\\bfrom\\s+${CUR_SYM_PAT}?\\s*[\\d,]+(?:\\.\\d+)?\\s*(?:k\\b|${CUR_WORD_PAT})?\\s+to\\s+${CUR_SYM_PAT}?\\s*([\\d,]+(?:\\.\\d+)?)(k)?`, 'i')
-  );
+  const fromToBudgetMatch = /\b(?:participants?|attendees?|students?|delegates?|guests?|people|volunteers?|hackers?)\s+from\b/i.test(raw)
+    ? null
+    : raw.match(
+        new RegExp(`(?:\\bbudget\\b[^.!?]{0,20}|${CUR_SYM_PAT}\\s*)\\bfrom\\s+${CUR_SYM_PAT}?\\s*[\\d,]+(?:\\.\\d+)?\\s*(?:k\\b|${CUR_WORD_PAT})?\\s+to\\s+${CUR_SYM_PAT}?\\s*([\\d,]+(?:\\.\\d+)?)(k)?`, 'i')
+      ) || raw.match(
+        new RegExp(`\\bfrom\\s+${CUR_SYM_PAT}\\s*[\\d,]+(?:\\.\\d+)?\\s*(?:k\\b|${CUR_WORD_PAT})?\\s+to\\s+${CUR_SYM_PAT}?\\s*([\\d,]+(?:\\.\\d+)?)(k)?`, 'i')
+      );
   const kBudgetMatch = raw.match(new RegExp(`${CUR_SYM_PAT}?\\s*(\\d+(?:\\.\\d+)?)\\s*k\\b`, 'i'));
   const trailingCurrencyMatch = raw.match(new RegExp(`\\b([\\d,]{3,}(?:\\.\\d+)?)\\s*${CUR_WORD_PAT}\\b`, 'i'));
   const currencyAmountMatch =
@@ -171,6 +175,7 @@ export function extractMissionConstraints(text = '') {
   else if (/\bconference\b|\bsymposium\b|\bsummit\b|\bconclave\b|\bcolloquium\b/i.test(lower)) eventType = 'conference';
   else if (/\bcompetition\b|\bcontest\b|\bolympiad\b|\btournament\b/i.test(lower)) eventType = 'competition';
   else if (/\bfest\b|\bfestival\b|\bcultural\b|\bcarnival\b/i.test(lower)) eventType = 'fest';
+  else if (/\bfair\b|\bexpo\b|\bexhibition\b/i.test(lower)) eventType = 'fair';
   else if (/\bmeetup\b|\bnetworking\b/i.test(lower)) eventType = 'meetup';
 
   // Scope & geography extraction
@@ -192,7 +197,9 @@ export function extractMissionConstraints(text = '') {
   if (/\bprize(?:s| pool)?\b|\bawards?\b/i.test(lower)) inclusions.push('prizes & awards');
   if (/\bcertificate(?:s)?\b/i.test(lower)) inclusions.push('certificates');
   if (/\bworkshop(?:s)?\b/i.test(lower) && eventType !== 'workshop') inclusions.push('workshops');
-  if (/\blive\s*stream\b|\bhybrid\b|\bonline\b/i.test(lower)) inclusions.push('hybrid / online streaming');
+  if (/\bzero[-\s]?waste\b|\bsustainab/i.test(lower)) inclusions.push('zero-waste sustainability');
+  const clubMatch = lower.match(/\b(\d+)\s+student\s+clubs?\b/i);
+  const clubCount = clubMatch ? parseInt(clubMatch[1], 10) : null;
 
   const restrictions = [];
   const restrictMatch = raw.match(/\b(?:without|no|exclude|avoid)\s+([^.,;]+)/gi);
@@ -206,7 +213,7 @@ export function extractMissionConstraints(text = '') {
   const isRiskOnly = /\b(analyze|assess|identify|evaluate)\b.*\brisks?\b|\brisk\s+(?:analysis|assessment|matrix)\b/i.test(lower) && !/\b(organize|plan|launch|hackathon|workshop|conference|campaign|roadmap)\b/i.test(lower);
   const isBreakdownOnly = /\b(break\s+down|decompose|work\s+breakdown|wbs|manageable\s+tasks?|actionable\s+tasks?)\b/i.test(lower) && !/\b(hackathon|workshop|conference|budget)\b/i.test(lower);
   const isResearchTimeline = /\b(research\s+project|thesis|dissertation|literature\s+study|experimental\s+study|study\s+timeline)\b/i.test(lower);
-  const isBusinessOrCampaign = /\b(business\s+launch|startup\s+launch|product\s+launch|go[-\s]?to[-\s]?market|gtm|marketing\s+campaign|fundraising\s+campaign|growth\s+strategy|business\s+strategy)\b/i.test(lower);
+  const isBusinessOrCampaign = /\b(business(?:\s+launch)?\s+strategy|startup\s+launch|product\s+launch|go[-\s]?to[-\s]?market|gtm|marketing\s+campaign|fundraising(?:\s+campaign|\s+drive)?|crowdfund(?:ing)?(?:\s+campaign)?|charity\s+campaign|scholarship\s+fundraising|donation\s+campaign|growth\s+strategy|business\s+strategy)\b/i.test(lower);
   const isSoftwareRoadmap = /\b(website|web\s+app|mobile\s+app|saas|software|platform|portal|api|system|architecture|implementation\s+roadmap|development\s+roadmap)\b/i.test(lower) && !/\b(hackathon|workshop|conference|symposium)\b/i.test(lower);
 
   if (isCompare) planKind = 'COMPARISON';
@@ -243,6 +250,7 @@ export function extractMissionConstraints(text = '') {
     location,
     inclusions,
     restrictions,
+    clubCount,
     planKind,
     needsClarification,
   };
@@ -490,7 +498,7 @@ export function resolveMissionType(userRequest = '', category = '', requiredAgen
     return MISSION_TYPES.PROJECT_ROADMAP;
   }
 
-  if (/\b(business(?:\s+launch)?\s+strategy|go[-\s]?to[-\s]?market|gtm\s+strategy|market\s+strategy|growth\s+strategy|fundraising\s+campaign|crowdfunding\s+campaign|marketing\s+campaign|digital\s+marketing)\b/i.test(lower)) {
+  if (/\b(business(?:\s+launch)?\s+strategy|go[-\s]?to[-\s]?market|gtm\s+strategy|market\s+strategy|growth\s+strategy|fundraising(?:\s+campaign|\s+drive)?|crowdfund(?:ing)?(?:\s+campaign)?|charity\s+campaign|scholarship\s+fundraising|donation\s+campaign|marketing\s+campaign|digital\s+marketing)\b/i.test(lower)) {
     return MISSION_TYPES.BUSINESS_STRATEGY;
   }
 

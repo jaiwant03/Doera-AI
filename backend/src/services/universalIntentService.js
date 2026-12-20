@@ -184,7 +184,7 @@ class UniversalIntentService {
       !hasAttachments &&
       (
         nlu.detectedFeatures.includes('MISSION_PLANNING') ||
-        /(organize|plan|host|conduct|manage|run|coordinate|execute|arrange|set\s+up|create|design|launch|outline|execution\s*plan|complete\s*plan|feasible\s+plan)\s+(?:a|an|the|my|our|something)?\s*(?:[\w-]+\s+){0,8}(?:hackathon|coding\s+marathon|innovation\s+sprint|design\s+sprint|sprint|event|symposium|conference|workshop|fest|festival|competition|championship|bootcamp|seminar|meetup|colloquium|summit|conclave|sports\s+day|orientation|placement\s+drive|onboarding|campaign|fundraising|wedding|ceremony)/i.test(lower) ||
+        /(organize|plan|host|conduct|manage|run|coordinate|execute|arrange|set\s+up|create|design|launch|outline|execution\s*plan|complete\s*plan|feasible\s+plan)\s+(?:a|an|the|my|our|something)?\s*(?:[\w-]+\s+){0,8}(?:hackathon|coding\s+marathon|innovation\s+sprint|design\s+sprint|sprint|event|symposium|conference|workshop|fest|festival|competition|championship|bootcamp|seminar|meetup|colloquium|summit|conclave|sports\s+day|orientation|placement\s+drive|onboarding|campaign|fundraising|crowdfunding|charity\s+campaign|donation\s+campaign|campus\s+fair|sustainability\s+fair|cultural\s+fair|innovation\s+expo|sustainability\s+exhibition|community\s+awareness\s+fair|student\s+club\s+event|wedding|ceremony)/i.test(lower) ||
         /\b(?:break\s+(?:down|up)?|decompose|split)\b.*\b(?:tasks?|workstreams?|steps?|phases?|objective)\b/i.test(lower) ||
         /\b(?:create|build|prepare|design)\s+(?:an?\s+)?(?:[a-z-]+\s+){0,4}(?:checklist|workflow|execution\s+plan)\b/i.test(lower) ||
         /\b(?:analyze|assess|evaluate|identify|mitigate|manage)\b.*\b(?:risks?|mitigations?)\b/i.test(lower) ||
