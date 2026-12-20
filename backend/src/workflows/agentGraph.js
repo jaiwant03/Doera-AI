@@ -18,6 +18,7 @@ import verificationAgent from '../agents/verificationAgent.js';
 import followUpAgent from '../agents/followUpAgent.js';
 import recoveryAgent from '../agents/recoveryAgent.js';
 import universalIntentService from '../services/universalIntentService.js';
+import { generateConversationalResponse } from '../services/conversational/conversationalResponder.js';
 import missionContextService, { MISSION_TYPES, getScopedAgentInput, selectAdaptivePlanningAgents } from '../services/missionContextService.js';
 import missionQualityControl from '../services/missionQualityControl.js';
 
@@ -65,6 +66,7 @@ const TaskStateAnnotation = Annotation.Root({
   lastDocumentAnalysis: Annotation({ reducer: (x, y) => y ?? x, default: () => null }),
   documentContextError: Annotation({ reducer: (x, y) => y ?? x, default: () => null }),
   historyContext: Annotation({ reducer: (x, y) => y ?? x, default: () => '' }),
+  rawMessages: Annotation({ reducer: (x, y) => y ?? x, default: () => [] }),
   contextSummary: Annotation({ reducer: (x, y) => y ?? x, default: () => '' }),
   lastResearchResults: Annotation({ reducer: (x, y) => y ?? x, default: () => null }),
   missionId: Annotation({ reducer: (x, y) => y ?? x, default: () => null }),
@@ -116,6 +118,46 @@ const logMissionEvent = async (state, eventType, agentName, action, details = {}
  */
 const orchestratorNode = async (state) => {
   logger.info(`[LangGraph Workflow] Supervisor/Planner Node analyzing: ${state.taskId}`);
+
+  // Conversational / General Question / Dictionary / Greeting short-circuit
+  if (
+    !state.intentAnalysis?.isCrossFeature &&
+    (state.category === 'GENERAL_QUESTION' || state.intentAnalysis?.primaryCategory === 'GENERAL_QUESTION') &&
+    (!state.attachments || state.attachments.length === 0)
+  ) {
+    logger.info(`[LangGraph Workflow] Conversational routing directly to ConversationalResponder for: ${state.taskId}`);
+    const conv = generateConversationalResponse(state.userRequest, {
+      historyContext: state.historyContext || '',
+      rawMessages: state.rawMessages || [],
+    });
+    return {
+      category: 'GENERAL_QUESTION',
+      requiredAgents: [],
+      subtasks: [],
+      steps: [],
+      intentAnalysis: {
+        ...(state.intentAnalysis || { primaryCategory: 'GENERAL_QUESTION' }),
+        conversationalIntent: conv.conversationalIntent,
+      },
+      discoveredData: {
+        ...(state.discoveredData || {}),
+        conversational: {
+          conversationalIntent: conv.conversationalIntent,
+          topicId: conv.topicId,
+          topicTitle: conv.topicTitle,
+          listedItems: conv.listedItems,
+        },
+        directAnswer: conv.response,
+      },
+      outcome: {
+        ...(state.outcome || {}),
+        responseReceived: conv.response,
+      },
+      currentAgent: 'Completed',
+      currentAction: 'Conversational response ready.',
+      status: 'COMPLETED',
+    };
+  }
 
   // Pure statistical / data analysis short-circuit: Direct to DataAnalysis and Verification (single-feature only)
   if (!state.intentAnalysis?.isCrossFeature && (state.category === 'DATA_ANALYSIS' || state.intentAnalysis?.primaryCategory === 'DATA_ANALYSIS')) {
@@ -1573,6 +1615,7 @@ const workflow = new StateGraph(TaskStateAnnotation)
   // Dynamic Routing from Planner
   .addConditionalEdges('orchestrator', (state) => {
     if (state.error) return 'recovery';
+    if (state.category === 'GENERAL_QUESTION' && state.discoveredData?.directAnswer) return END;
     const req = state.requiredAgents || [];
     if (req.includes('Vision') && !state.discoveredData?.visionResult) return 'vision';
     if (req.includes('Document') && !state.discoveredData?.documents) return 'document';

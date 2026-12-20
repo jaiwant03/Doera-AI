@@ -113,6 +113,29 @@ export const buildUniversalResponse = (taskOrPayload) => {
     return buildLocalServiceResearchResponse(task, userRequest);
   }
 
+  // Clean natural conversational output (greetings, dictionary, general Q&A, follow-ups)
+  const conversationalDirect =
+    task.discoveredData?.directAnswer ||
+    directAnswer ||
+    (category === 'GENERAL_QUESTION' ? outcome?.responseReceived : null);
+  if (
+    category === 'GENERAL_QUESTION' &&
+    conversationalDirect &&
+    !isMissionPlanning &&
+    !isLocalResearch &&
+    !isDocAnalysis &&
+    !isDataAnalysis &&
+    !isAcademicResearch &&
+    !isEmailDraftOnly &&
+    contacts.length === 0 &&
+    !booking &&
+    !pendingApproval
+  ) {
+    return String(conversationalDirect)
+      .replace(/\n{3,}/g, '\n\n')
+      .trim();
+  }
+
   const isImageAnalysis =
     category === 'IMAGE_ANALYSIS' ||
     Boolean(visionData) ||
