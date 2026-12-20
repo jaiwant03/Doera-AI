@@ -506,7 +506,7 @@ export function resolveMissionType(userRequest = '', category = '', requiredAgen
     agents.has('Budget') &&
     !agents.has('Planning') &&
     !agents.has('Communication') &&
-    /\bbudget\b/i.test(lower);
+    /\b(budget|cost\s+breakdown|expense\s+plan)\b/i.test(lower);
   if (isBudgetOnly) return MISSION_TYPES.BUDGET_PLANNING;
 
   if (cat === 'MISSION_PLANNING' || cat === 'PLANNING' || agents.has('Planning')) {
