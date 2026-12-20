@@ -1,3 +1,7 @@
+import mongoose from 'mongoose';
+import { MongoMemoryServer } from 'mongodb-memory-server';
+import User from '../src/models/User.js';
+import { sendMessage } from '../src/controllers/chatController.js';
 import universalIntentService, { CATEGORIES } from '../src/services/universalIntentService.js';
 import {
   generateConversationalResponse,
@@ -228,6 +232,103 @@ describe('DOERA AI 2.0 — Conversational Intelligence, Dictionary & Universal Q
         const intent = await universalIntentService.understandRequest(c.prompt, c.attachments);
         expect(intent.primaryCategory).toBe(c.expected);
       }
+    });
+  });
+
+  describe('Group H: End-to-End chatController.sendMessage (Tests A–K)', () => {
+    let mongoServer;
+    let testUser;
+
+    beforeAll(async () => {
+      mongoServer = await MongoMemoryServer.create();
+      if (mongoose.connection.readyState !== 0) {
+        await mongoose.disconnect();
+      }
+      await mongoose.connect(mongoServer.getUri());
+      testUser = await User.create({
+        name: 'Jaiwant',
+        email: `jaiwant-${Date.now()}@example.com`,
+        password: 'Password123!',
+      });
+    });
+
+    afterAll(async () => {
+      await mongoose.disconnect();
+      if (mongoServer) await mongoServer.stop();
+    });
+
+    async function callSendMessage(body) {
+      const req = {
+        user: { _id: testUser._id, name: testUser.name, email: testUser.email, plan: 'PRO' },
+        body,
+        headers: {},
+      };
+      let statusCode = 200;
+      let jsonPayload = null;
+      const res = {
+        status(code) {
+          statusCode = code;
+          return this;
+        },
+        json(payload) {
+          jsonPayload = payload;
+          return this;
+        },
+      };
+      await sendMessage(req, res);
+      return { statusCode, payload: jsonPayload };
+    }
+
+    test('executes Tests A through G in a real multi-turn conversation via sendMessage', async () => {
+      // Test A — Greeting
+      const resA = await callSendMessage({ message: 'Hello DOERA, I am Jaiwant.' });
+      expect(resA.statusCode).toBe(200);
+      expect(resA.payload.aiMessage.content).toMatch(/Jaiwant/i);
+      expect(resA.payload.aiMessage.content).not.toMatch(/deterministic calculator|Dataset Required/i);
+      const convId = resA.payload.conversation._id;
+
+      // Test B — Dictionary
+      const resB = await callSendMessage({ conversationId: convId, message: 'What is the meaning of innovation?' });
+      expect(resB.statusCode).toBe(200);
+      expect(resB.payload.aiMessage.content).toMatch(/new idea|method|value/i);
+
+      // Test C — Contextual word meaning
+      const resC = await callSendMessage({ conversationId: convId, message: 'What does scalable mean in software development?' });
+      expect(resC.statusCode).toBe(200);
+      expect(resC.payload.aiMessage.content).toMatch(/software|traffic|workload|system/i);
+
+      // Test D — General question
+      const resD = await callSendMessage({ conversationId: convId, message: 'What is artificial intelligence?' });
+      expect(resD.statusCode).toBe(200);
+      expect(resD.payload.aiMessage.content).toMatch(/artificial intelligence/i);
+
+      // Test E — Follow-up ("What are its applications?")
+      const resE = await callSendMessage({ conversationId: convId, message: 'What are its applications?' });
+      expect(resE.statusCode).toBe(200);
+      expect(resE.payload.aiMessage.content).toMatch(/healthcare|education|finance|applications/i);
+
+      // Test F — Requested answer format ("Give me five advantages of artificial intelligence.")
+      const resF = await callSendMessage({ conversationId: convId, message: 'Give me five advantages of artificial intelligence.' });
+      expect(resF.statusCode).toBe(200);
+      expect(resF.payload.aiMessage.content).toMatch(/1\./);
+      expect(resF.payload.aiMessage.content).toMatch(/5\./);
+
+      // Test G — Explanation ("Explain the second advantage with an example.")
+      const resG = await callSendMessage({ conversationId: convId, message: 'Explain the second advantage with an example.' });
+      expect(resG.statusCode).toBe(200);
+      expect(resG.payload.aiMessage.content).toMatch(/patterns|datasets|example/i);
+
+      // Test H — Specialist workflow (Multi-Agent Planning)
+      const resH = await callSendMessage({ message: 'Plan a 5-day startup product launch campaign with a budget of ₹75,000.' });
+      expect(resH.statusCode).toBe(200);
+      expect(resH.payload.task?.category).toBe('MISSION_PLANNING');
+      expect(resH.payload.aiMessage.content).toMatch(/75,000/);
+
+      // Test K — Email Assistant
+      const resK = await callSendMessage({ message: 'Draft a professional email requesting permission to organize an event.' });
+      expect(resK.statusCode).toBe(200);
+      expect(resK.payload.task?.category).toBe('COMMUNICATION');
+      expect(resK.payload.aiMessage.content).toMatch(/subject|permission/i);
     });
   });
 });
