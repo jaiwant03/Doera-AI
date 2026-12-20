@@ -102,13 +102,13 @@ export function extractMissionConstraints(text = '') {
     durationLabel = `${requestedWeeks} ${requestedWeeks === 1 ? 'Week' : 'Weeks'}`;
   }
 
-  // Participant / audience size extraction (supports synonyms, hyphenated forms, "from X to Y", and follow-up updates)
-  const paxRolePattern = '(?:participants?|students?|hackers?|attendees?|delegates?|members?|people|learners?|users?|guests?|developers?|scholars?|freshmen|coders?|persons?|hires?|researchers?|doctors?|engineers?)';
-  const fromToPaxMatch = raw.match(/\b(?:participants?|attendees?|students?|delegates?|guests?|people|hackers?|developers?|members?)\s+from\s+[\d,]+\s+to\s+([\d,]+)\b/i);
+  // Participant / audience / beneficiary size extraction (supports residents, beneficiaries, employees, synonyms, "from X to Y", and follow-up updates)
+  const paxRolePattern = '(?:participants?|students?|hackers?|attendees?|delegates?|members?|people|learners?|users?|guests?|developers?|scholars?|freshmen|coders?|persons?|hires?|researchers?|doctors?|engineers?|residents?|citizens?|beneficiaries|employees|patients|visitors|households|workers|community\\s+members)';
+  const fromToPaxMatch = raw.match(/\b(?:participants?|attendees?|students?|delegates?|guests?|people|hackers?|developers?|members?|residents?|citizens?|beneficiaries|employees|patients|visitors)\s+from\s+[\d,]+\s+to\s+([\d,]+)\b/i);
   const paxMatch =
     fromToPaxMatch ||
-    raw.match(new RegExp(`\\b([\\d,]+)[\\s-]+(?:(?:new|first-year|final-year|college|school|undergraduate|graduate|international|local)\\s+){0,2}${paxRolePattern}\\b`, 'i')) ||
-    raw.match(/\b(?:change|update|set|make|increase|reduce)?\s*(?:the\s+)?(?:participants?|participant\s+count|attendees?|headcount)\s*(?:count\s*)?(?:to|at|=)\s*([\d,]+)\b/i);
+    raw.match(new RegExp(`\\b([\\d,]+)[\\s-]+(?:(?:new|first-year|final-year|college|school|undergraduate|graduate|international|local|community)\\s+){0,2}${paxRolePattern}\\b`, 'i')) ||
+    raw.match(/\b(?:change|update|set|make|increase|reduce)?\s*(?:the\s+)?(?:participants?|participant\s+count|attendees?|residents?|beneficiaries|headcount)\s*(?:count\s*)?(?:to|at|=)\s*([\d,]+)\b/i);
   const participantCount = paxMatch ? parseInt(paxMatch[1].replace(/,/g, ''), 10) : null;
 
   // Budget extraction (supports "from X to Y" revisions, trailing currency, all 9 supported currencies, and 50k shorthand)
@@ -189,7 +189,9 @@ export function extractMissionConstraints(text = '') {
 
   // Event & domain classification
   let eventType = 'event';
-  if (/\bhackathon\b|\bcoding\s+marathon/i.test(lower)) eventType = 'hackathon';
+  if (/\b(?:health\s+awareness|community\s+health|medical\s+(?:camp|awareness)|wellness\s+(?:camp|awareness|campaign)|vaccination\s+(?:drive|camp)|blood\s+donation|health\s+screening)\b/i.test(lower)) eventType = 'health_campaign';
+  else if (/\bhackathon\b|\bcoding\s+marathon/i.test(lower)) eventType = 'hackathon';
+  else if (/\bindustrial\s+visit\b|\bfield\s+(?:visit|trip)\b/i.test(lower)) eventType = 'industrial_visit';
   else if (/\bbootcamp\b/i.test(lower)) eventType = 'bootcamp';
   else if (/\bworkshop\b|\btraining\b|\bseminar\b/i.test(lower)) eventType = 'workshop';
   else if (/\bconference\b|\bsymposium\b|\bsummit\b|\bconclave\b|\bcolloquium\b/i.test(lower)) eventType = 'conference';
@@ -295,6 +297,10 @@ export function extractMissionConstraints(text = '') {
   const hasAnyNumericConstraint = Boolean(requestedHours || requestedDays || requestedWeeks || requestedMonths || participantCount || budgetConstraint);
   const needsClarification = isGenericEvent && !hasAnyNumericConstraint && raw.trim().split(/\s+/).length <= 8;
 
+  const wantsMeasurableTargets = /\b(?:measurable\s+targets?|kpis?|key\s+performance\s+indicators?|success\s+(?:metrics|criteria)|numerical\s+(?:targets?|kpis?)|verifiable\s+targets?)\b/i.test(lower);
+  const wantsEmergencyArrangements = /\b(?:emergency|first[-\s]?aid|medical\s+support|ambulance|safety\s+arrangements?)\b/i.test(lower);
+  const wantsHealthcareProfessionals = /\b(?:qualified\s+)?(?:healthcare|medical)\s+(?:professionals?|staff|team|doctors?|nurses?)\b|\bdoctors?\s+and\s+nurses?\b/i.test(lower);
+
   return {
     requestedHours,
     isContinuousHours,
@@ -325,6 +331,9 @@ export function extractMissionConstraints(text = '') {
     needsClarification,
     placeholderReplacement: isPlaceholderReplacement,
     requestedSampleFields,
+    wantsMeasurableTargets,
+    wantsEmergencyArrangements,
+    wantsHealthcareProfessionals,
   };
 }
 
