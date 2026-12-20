@@ -171,10 +171,10 @@ class UniversalIntentService {
       !isDocAnalysis &&
       !isEmailDraftOnly &&
       !isEmailSendExplicit &&
-      /\b(budget|cost\s+breakdown|expense\s+plan)\b/i.test(lower) &&
+      (/\b(cost\s+breakdown|expense\s+plan|budget\s+(?:plan|breakdown|estimate|allocation))\b/i.test(lower) ||
+        (/\bbudget\b/i.test(lower) && !/\b(?:with|under|within|at)\s+(?:a\s+)?budget\b/i.test(lower) && !/\b(hackathon|coding\s+marathon|workshop|conference|symposium|bootcamp|seminar|meetup|summit|fest|festival)\b/i.test(lower))) &&
       /(prepare|calculate|create|estimate|plan|breakdown|make|for)/i.test(lower) &&
-      !/\b(schedule|timeline|itinerary|agenda|roadmap|execution\s*plan|complete\s*plan|organize|host|hackathon|coding\s+marathon|workshop|conference|symposium|bootcamp|seminar|meetup|summit|fest|festival|campaign|fundraising)\b/i.test(lower) &&
-      !/\b\d+\s*-?\s*(?:hour|hr|day|week|month)s?\b/i.test(lower);
+      !/\b(schedule|timeline|itinerary|agenda|roadmap|execution\s*plan|complete\s*plan|organize|host)\b/i.test(lower);
     const isMissionPlanning =
       !isEmailDraftOnly &&
       !isEmailSendExplicit &&
