@@ -474,6 +474,23 @@ class BudgetAgent {
       );
     }
 
+    if (/\b(?:health\s+awareness|community\s+health|medical\s+(?:camp|awareness)|wellness\s+(?:camp|awareness|campaign)|vaccination\s+(?:drive|camp)|blood\s+donation|health\s+screening)\b/i.test(lower)) {
+      return buildAllocatedRows(
+        [
+          { share: 0.20, useBadgeQty: true, unit: 'kits', category: 'Health Education & Awareness Materials (Estimate)', item: 'Multilingual health pamphlets, awareness posters & resident registration cards ({qty} units)' },
+        ],
+        [
+          { share: 0.30, category: 'Qualified Healthcare Professional Support (Estimate)', item: 'Honoraria & stipends for licensed physicians, nurses & community health officers (unconfirmed)' },
+          { share: 0.24, category: 'Health Screening & First-Aid Supplies (Estimate)', item: 'First-aid station kits, BP/glucose screening consumables, sanitization & emergency supplies' },
+          { share: 0.18, category: 'Community Venue, Seating & Hydration Logistics (Estimate)', item: 'Shaded community hall/tents, privacy screening partitions, drinking water & PA system' },
+        ],
+        [
+          'Partner with local government primary health centres or medical colleges for qualified volunteer clinicians.',
+          'All line-item allocations are indicative planning estimates requiring written vendor and clinical partner confirmation.',
+        ]
+      );
+    }
+
     if (/\b(marketing\s+campaign|product\s+launch|startup\s+(?:product\s+)?launch|digital\s+marketing|go[-\s]?to[-\s]?market)\b/i.test(lower) && !isHackathon && !isConference && !isWorkshop && !isFest) {
       return buildAllocatedRows(
         [],
