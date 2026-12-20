@@ -123,7 +123,9 @@ const orchestratorNode = async (state) => {
   if (
     !state.intentAnalysis?.isCrossFeature &&
     (state.category === 'GENERAL_QUESTION' || state.intentAnalysis?.primaryCategory === 'GENERAL_QUESTION') &&
-    (!state.attachments || state.attachments.length === 0)
+    (!state.attachments || state.attachments.length === 0) &&
+    !(state.isFollowUp && (state.lastPlan || state.lastBudget || state.lastDocumentAnalysis || state.lastVisionAnalysis || state.lastResearchResults)) &&
+    state.followUpType !== 'MISSION_PLANNING_CONTINUATION'
   ) {
     logger.info(`[LangGraph Workflow] Conversational routing directly to ConversationalResponder for: ${state.taskId}`);
     const conv = generateConversationalResponse(state.userRequest, {
