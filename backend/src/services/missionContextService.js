@@ -102,15 +102,38 @@ export function extractMissionConstraints(text = '') {
     durationLabel = `${requestedWeeks} ${requestedWeeks === 1 ? 'Week' : 'Weeks'}`;
   }
 
-  // Participant / audience / beneficiary size extraction (supports teachers, children, folks, residents, visitors, teams, synonyms, "from X to Y", and follow-up updates)
-  const paxRolePattern = '(?:participants?|students?|hackers?|attendees?|delegates?|members?|people|learners?|users?|guests?|developers?|scholars?|freshmen|coders?|persons?|hires?|researchers?|doctors?|engineers?|residents?|citizens?|beneficiaries|employees|patients|visitors|households|families|workers|community\\s+members|teachers?|children|kids|folks|customers?|clients?|teams?)';
-  const fromToPaxMatch = raw.match(/\b(?:participants?|attendees?|students?|delegates?|guests?|people|hackers?|developers?|members?|residents?|citizens?|beneficiaries|employees|patients|visitors|teachers?|children|folks|teams?)\s+from\s+[\d,]+\s+to\s+([\d,]+)\b/i);
-  const paxMatch =
-    fromToPaxMatch ||
-    raw.match(new RegExp(`\\b([\\d,]+)[\\s-]+(?:(?:new|first-year|final-year|college|school|undergraduate|graduate|international|local|community|registered|participating|rural)\\s+){0,2}(${paxRolePattern})\\b`, 'i')) ||
-    raw.match(/\b(?:change|update|set|make|increase|reduce)?\s*(?:the\s+)?(?:participants?|participant\s+count|attendees?|residents?|beneficiaries|visitors|teachers?|children|headcount)\s*(?:count\s*)?(?:to|at|=)\s*([\d,]+)\b/i);
-  const participantCount = paxMatch ? parseInt(paxMatch[1].replace(/,/g, ''), 10) : null;
-  const participantRole = paxMatch && paxMatch[2] ? paxMatch[2].toLowerCase().trim() : null;
+  // Participant / audience / beneficiary size extraction (supports "<number> <role>", "<role> of <number>", qualifiers, and follow-up updates)
+  const paxRolePattern = '(?:participants?|students?|hackers?|attendees?|delegates?|members?|people|learners?|users?|guests?|developers?|scholars?|freshmen|coders?|persons?|hires?|researchers?|doctors?|engineers?|residents?|citizens?|beneficiaries|employees|patients|visitors|households|families|workers|community\\s+members|teachers?|children|kids|folks|customers?|clients?|teams?|volunteers?)';
+  const qualPat = '(?:(approximately|approx\\.?|about|around|roughly|~)|(up\\s+to|at\\s+most|max(?:imum)?(?:\\s+of)?)|(at\\s+least|min(?:imum)?(?:\\s+of)?))';
+  const fromToPaxMatch = raw.match(/\b(?:participants?|attendees?|students?|delegates?|guests?|people|hackers?|developers?|members?|residents?|citizens?|beneficiaries|employees|patients|visitors|teachers?|children|folks|teams?|volunteers?|learners?|customers?|families)\s+from\s+[\d,]+\s+to\s+([\d,]+)\b/i);
+  const roleOfNumMatch = raw.match(new RegExp(`\\b(team|group|cohort|batch|class|panel|crew)\\s+of\\s+(?:${qualPat}\\s+)?([\\d,]+)(?:\\s+(${paxRolePattern}))?\\b`, 'i'));
+  const numRoleMatch = raw.match(new RegExp(`(?:${qualPat}\\s+)?\\b([\\d,]+)[\\s-]+(?:(?:new|first-year|final-year|college|school|undergraduate|graduate|international|local|community|registered|participating|rural)\\s+){0,2}(${paxRolePattern})\\b`, 'i'));
+  const updatePaxMatch = raw.match(/\b(?:change|update|set|make|increase|reduce)?\s*(?:the\s+)?(?:participants?|participant\s+count|attendees?|residents?|beneficiaries|visitors|teachers?|children|customers?|learners?|families|volunteers?|headcount)\s*(?:count\s*)?(?:to|at|=)\s*([\d,]+)\b/i);
+
+  let participantCount = null;
+  let participantRole = null;
+  let participantQualifier = 'exact';
+
+  const detectQualifier = (txt) => {
+    if (/\b(?:approximately|approx\.?|about|around|roughly)\b|~/i.test(txt)) return 'approximate';
+    if (/\b(?:up\s+to|at\s+most|max(?:imum)?(?:\s+of)?)\b/i.test(txt)) return 'maximum';
+    if (/\b(?:at\s+least|min(?:imum)?(?:\s+of)?)\b/i.test(txt)) return 'minimum';
+    return 'exact';
+  };
+
+  if (fromToPaxMatch) {
+    participantCount = parseInt(fromToPaxMatch[1].replace(/,/g, ''), 10);
+  } else if (numRoleMatch) {
+    participantCount = parseInt(numRoleMatch[4].replace(/,/g, ''), 10);
+    participantRole = numRoleMatch[5].toLowerCase().trim();
+    participantQualifier = detectQualifier(numRoleMatch[0]);
+  } else if (roleOfNumMatch) {
+    participantCount = parseInt(roleOfNumMatch[5].replace(/,/g, ''), 10);
+    participantRole = (roleOfNumMatch[6] || roleOfNumMatch[1]).toLowerCase().trim();
+    participantQualifier = detectQualifier(roleOfNumMatch[0]);
+  } else if (updatePaxMatch) {
+    participantCount = parseInt(updatePaxMatch[1].replace(/,/g, ''), 10);
+  }
 
   // Budget extraction (supports "from X to Y" revisions, trailing currency, all 9 supported currencies, and 50k shorthand)
   let budgetConstraint = null;
@@ -313,6 +336,7 @@ export function extractMissionConstraints(text = '') {
     durationLabel,
     participantCount,
     participantRole,
+    participantQualifier,
     budgetConstraint,
     budgetPercentageDelta,
     currency,

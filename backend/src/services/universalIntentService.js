@@ -203,6 +203,9 @@ class UniversalIntentService {
         /\b(?:help\s+me\s+plan|create\s+(?:a|an|the|my)?\s*(?:detailed\s+)?(?:schedule|execution\s+plan|checklist|workflow|plan)\s+for)\b/i.test(lower) ||
         /\bfill\s+out\s+the\s+existing\s+execution\s+plan\b/i.test(lower) ||
         /(?:replace|fill(?:\s+in|\s+out)?|complete|populate|supply|add|give(?:\s+me)?|provide|substitute)\s+(?:all\s+|the\s+)?(?:remaining\s+)?(?:placeholders?|tbd(?:\s+values?)?|missing\s+(?:details?|info(?:rmation)?|sections?|values?|fields?)|sample\s+(?:details?|values?|names?|contacts?|information|data)|realistic\s+sample\s+(?:details?|values?|information|data)|proposed\s+details?)/i.test(lower) ||
+        (!isInformationalQuestion &&
+          /(?:^|\b)(?:organize|organise|plan|arrange|conduct|coordinate|execute|prepare|develop|create|establish|launch|implement|manage|run|host|build|set\s+up|deliver|design|schedule|facilitate|carry\s+out|serve|train)\s+(?:a|an|the|my|our|[\d,]+|[\w-]+\s+){1,7}(?:program|programme|campaign|outreach|training|workshop|drill|tour|exhibition|evening|initiative|drive|camp|event|session|conference|symposium|hackathon|festival|tournament|meetup|roadmap|strategy)\b/i.test(lower) &&
+          !/\b(?:table\s+comparing|compare\s+|versus|\bvs\b|difference\s+between|python|javascript|sql|code|script|excel|csv|spreadsheet|pdf|email|mail)\b/i.test(lower)) ||
         ((/hackathon|coding\s+marathon|symposium|conference|fest|workshop|meetup|summit|campaign|fundraising|crowdfunding|colloquium/i.test(lower) || /\borganize\b/i.test(lower)) && /budget|participants|students|guests|scholars|freshmen|coders|attendees|delegates|hackers|researchers|schedule|plan|hours?|days?|weeks?|months?|feasible|goal/i.test(lower))
       );
     const isRoadmapPlanning =
