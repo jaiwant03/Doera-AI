@@ -3,6 +3,7 @@ import {
   extractMissionConstraints,
   buildSharedPlanningContext,
   selectAdaptivePlanningAgents,
+  resolveMissionType,
   MISSION_TYPES,
 } from '../src/services/missionContextService.js';
 import { planningAgent } from '../src/agents/planningAgent.js';
@@ -15,7 +16,7 @@ import { detectCurrency, formatCurrency, getCurrencySymbol, CURRENCY_MAP } from 
 async function runFullPlanningPipeline(prompt, overrides = {}) {
   const intent = await universalIntentService.understandRequest(prompt);
   const constraints = extractMissionConstraints(prompt);
-  const missionType = overrides.missionType || intent.missionType || MISSION_TYPES.HACKATHON_OR_EVENT;
+  const missionType = overrides.missionType || resolveMissionType(prompt, intent.primaryCategory, intent.requiredAgents) || intent.missionType;
   const agents = overrides.requiredAgents || intent.requiredAgents || selectAdaptivePlanningAgents(prompt, constraints, missionType);
 
   let plan = null;
@@ -347,6 +348,18 @@ describe('Phase 11 — 100+ Scenario Reproducible Evaluation Matrix', () => {
     'Break down building a CI/CD pipeline into manageable tasks.',
     'Compare Kafka versus RabbitMQ for high-throughput event streaming.',
     'Compare AWS Lambda vs Kubernetes for bursty workloads.',
+    'Plan a 2-day biomedical engineering workshop for 90 students with ₹45,000 budget.',
+    'Organize a 36-hour blockchain hackathon for 200 developers with $6,000 budget.',
+    'Prepare a 4-week mobile app launch marketing campaign with €3,500 budget.',
+    'Design a 12-week university library digitization roadmap.',
+    'Host a 1-day women-in-tech leadership summit for 300 attendees.',
+    'Create an operational plan for a 2-day science exhibition for 600 school students.',
+    'Evaluate React Native versus Flutter for a cross-platform student portal.',
+    'Analyze operational risks for migrating a university LMS to multi-region cloud.',
+    'Break down organizing a 500-attendee convocation ceremony into workstreams.',
+    'Plan a 24-hour climate-tech hackathon for 150 participants with 300 seats and 500 Mbps Wi-Fi.',
+    'Estimate a budget breakdown for a 2-day entrepreneurship bootcamp for 100 students.',
+    'Plan a 3-day international robotics symposium for 250 delegates with £4,000 budget.',
   ];
 
   test.each(diversePrompts)(
