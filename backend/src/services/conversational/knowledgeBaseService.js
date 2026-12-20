@@ -485,9 +485,6 @@ const COMPARISONS = [
       ['Examples', 'CPU, RAM, motherboard, monitor', 'Windows/Linux, React, MongoDB, VS Code'],
     ],
   },
-      ['Scope', 'Day-to-day temperature, rain, wind', 'Long-term regional averages and trends'],
-    ],
-  },
   {
     keys: ['java', 'javascript'],
     a: 'Java',
