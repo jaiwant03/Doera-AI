@@ -197,6 +197,8 @@ class UniversalIntentService {
         /\b(?:analyze|assess|evaluate|identify|mitigate|manage)\b.*\b(?:risks?|mitigations?)\b/i.test(lower) ||
         /\b(?:allocate|plan)\b.*\b(?:venue|wi-fi|wifi|seating|volunteers|resources|workflow|checklist)\b/i.test(lower) ||
         /\b(?:help\s+me\s+plan|create\s+(?:a|an|the|my)?\s*(?:detailed\s+)?(?:schedule|execution\s+plan|checklist|workflow|plan)\s+for)\b/i.test(lower) ||
+        /\bfill\s+out\s+the\s+existing\s+execution\s+plan\b/i.test(lower) ||
+        /(?:replace|fill(?:\s+in|\s+out)?|complete|populate|supply|add|give(?:\s+me)?|provide|substitute)\s+(?:all\s+|the\s+)?(?:remaining\s+)?(?:placeholders?|tbd(?:\s+values?)?|missing\s+(?:details?|info(?:rmation)?|sections?|values?|fields?)|sample\s+(?:details?|values?|names?|contacts?|information|data)|realistic\s+sample\s+(?:details?|values?|information|data)|proposed\s+details?)/i.test(lower) ||
         ((/hackathon|coding\s+marathon|symposium|conference|fest|workshop|meetup|summit|campaign|fundraising|crowdfunding|colloquium/i.test(lower) || /\borganize\b/i.test(lower)) && /budget|participants|students|guests|scholars|freshmen|coders|attendees|delegates|hackers|researchers|schedule|plan|hours?|days?|weeks?|months?|feasible|goal/i.test(lower))
       );
     const isRoadmapPlanning =

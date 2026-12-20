@@ -737,8 +737,14 @@ class ConversationContextEngine {
       ) ||
       Boolean(hasIncomingAttachments);
 
-    // 2. Planning Follow-ups (Hackathon, Event, Budget Revision, Schedule Update)
+    // 2. Planning Follow-ups (Hackathon, Event, Budget Revision, Schedule Update, Placeholder Replacement)
+    const isPlaceholderReplacementFollowUp =
+      (activeCategory === 'MISSION_PLANNING' || Boolean(lastPlan)) &&
+      /(?:replace|fill(?:\s+in|\s+out)?|complete|populate|supply|add|give(?:\s+me)?|provide|substitute)\s+(?:all\s+|the\s+)?(?:remaining\s+)?(?:placeholders?|tbd(?:\s+values?)?|missing\s+(?:details?|info(?:rmation)?|sections?|values?|fields?)|sample\s+(?:details?|values?|names?|contacts?|information|data)|realistic\s+sample\s+(?:details?|values?|information|data)|proposed\s+details?)|use\s+(?:clearly\s+identified\s+)?(?:realistic\s+)?sample\s+(?:values?|details?|names?|contacts?)|fill\s+out\s+the\s+existing\s+execution\s+plan/i.test(
+        lower
+      );
     const isExplicitPlanModification =
+      isPlaceholderReplacementFollowUp ||
       /(reduce\s+(?:the\s+)?budget|increase\s+(?:the\s+)?budget|change\s+(?:the\s+)?budget|adjust\s+(?:the\s+)?budget|update\s+(?:the\s+)?schedule|revise\s+(?:the\s+)?schedule|revised\s+schedule|schedule\s+revision|update\s+(?:it\s+)?accordingly|responsibilities\s+of\s+each\s+volunteer|volunteer\s+responsibilities|organizing\s+committee|reallocate|cut\s+costs|move\s+.+\s+before\s+|add\s+(?:testing|one\s+more\s+requirement)|remove\s+(?:the\s+)?last\s+task)/i.test(
         lower
       );
