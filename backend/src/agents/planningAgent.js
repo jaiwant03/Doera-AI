@@ -1312,8 +1312,123 @@ Output JSON ONLY:
     return schedule;
   }
 
+  buildHealthCampaignPlan(text, { participantCount = null, requestedDays = 4, constraints = {} } = {}) {
+    const pax = participantCount || 100;
+    const assumedParticipants = !participantCount;
+    const days = Math.max(1, Number(requestedDays) || 4);
+    const durationText = `${days} ${days === 1 ? 'Day' : 'Days'}`;
+
+    const schedule = [];
+    for (let d = 1; d <= days; d += 1) {
+      const isFirst = d === 1;
+      const isLast = d === days;
+      schedule.push({
+        day: `Day ${d}`,
+        dayNumber: d,
+        theme: isFirst
+          ? 'Campaign Launch, Community Orientation & Baseline Health Education'
+          : isLast
+            ? 'Senior & Priority Outreach, Referral Reconciliation & Closing Report'
+            : `Targeted Health Education, Screening & Preventive Awareness (Day ${d})`,
+        objective: isFirst
+          ? `Open community health desks, verify emergency & first-aid readiness, and deliver Day 1 preventive sessions.`
+          : isLast
+            ? `Complete remaining resident outreach, log specialist referrals, and reconcile campaign attendance and supplies.`
+            : `Conduct structured health awareness talks, voluntary screening checkups, and educational pamphlet distribution.`,
+        items: [
+          { time: '08:30 AM - 09:30 AM', activity: isFirst ? 'Venue setup, first-aid & emergency escalation check, and clinician briefing' : 'Morning safety check, screening station calibration & volunteer huddle', owner: 'Health Ops & Safety Lead' },
+          { time: '09:30 AM - 12:30 PM', activity: 'Health education sessions & preventive wellness talks led by qualified healthcare professionals', owner: 'Qualified Healthcare Professionals (Proposed)' },
+          { time: '12:30 PM - 01:30 PM', activity: 'Midday break, hydration & sanitization reset', owner: 'Community Volunteers' },
+          { time: '01:30 PM - 04:30 PM', activity: 'Voluntary basic health screening booths (non-diagnostic), awareness material distribution & referral guidance', owner: 'Clinicians & Screening Support' },
+          { time: '04:30 PM - 05:30 PM', activity: isLast ? 'Referral follow-up handover, inventory reconciliation & post-campaign summary' : 'Daily attendance tally, referral log review & supply restock', owner: 'Campaign Coordinator & Medical Lead' },
+        ],
+      });
+    }
+
+    const perDayReach = Math.ceil(pax / days);
+    return {
+      planKind: 'EVENT',
+      missionType: MISSION_TYPES.HACKATHON_OR_EVENT,
+      missionTitle: `Community Health Awareness Campaign Plan (${pax} Residents, ${durationText})`,
+      objective: text,
+      scale: {
+        participants: pax,
+        days,
+        duration: durationText,
+        assumedParticipants,
+        targetAudience: 'Local Community Residents, Families & Senior Citizens',
+      },
+      phases: [
+        {
+          phase: 'Phase 1: Clinical Partner Alignment, Venue & Emergency Readiness (Pre-Campaign)',
+          milestones: [
+            'Confirm qualified healthcare professionals (licensed physicians/nurses) and verify credential requirements (unappointed — proposed)',
+            'Confirm community venue, privacy screening partitions, first-aid station, and local ambulance/hospital escalation contacts',
+          ],
+        },
+        {
+          phase: 'Phase 2: Daily Health Education, Screening & Outreach',
+          milestones: [
+            `Deliver ${days} days of structured preventive health talks and voluntary non-diagnostic screenings targeting ~${perDayReach} residents/day`,
+            'Distribute multilingual health awareness pamphlets and record follow-up referrals confidentially',
+          ],
+        },
+        {
+          phase: 'Phase 3: Referral Handover & Post-Campaign Evaluation',
+          milestones: [
+            'Compile resident reach, screening participation, and referral follow-up metrics without exposing personal health data',
+            'Reconcile vendor receipts, unused medical consumables, and feedback from clinicians and residents',
+          ],
+        },
+      ],
+      schedule,
+      kpis: [
+        { metric: 'Community Residents Reached', target: `${pax}`, unit: 'residents', method: 'Daily registration & attendance tally', period: durationText, owner: 'Registration & Outreach Volunteers' },
+        { metric: 'Health Education Sessions Delivered', target: `${days * 2}`, unit: 'sessions', method: 'Session sign-off log', period: durationText, owner: 'Qualified Healthcare Professionals' },
+        { metric: 'Awareness Materials Distributed', target: `${Math.ceil(pax * 1.1)}`, unit: 'pamphlets/kits', method: 'Distribution inventory count', period: durationText, owner: 'Logistics & Materials Team' },
+        { metric: 'Voluntary Screening Participation', target: `${Math.round(pax * 0.6)}`, unit: 'residents screened', method: 'Anonymized screening booth counter', period: durationText, owner: 'Clinical Screening Team' },
+        { metric: 'Emergency & First-Aid Readiness Audits', target: `${days}`, unit: 'daily checks', method: 'Pre-opening safety checklist', period: 'Daily', owner: 'Safety & Emergency Lead' },
+      ],
+      resources: [
+        { category: 'Community Venue & Privacy Setup (Proposed — Unconfirmed)', details: `Community hall / shaded camp area sized for ${Math.ceil(pax / days * 1.2)} concurrent visitors with private screening partitions and accessible seating (booking not yet confirmed).` },
+        { category: 'Qualified Clinical & Screening Equipment (Proposed — Unconfirmed)', details: 'Calibrated BP monitors, glucometers, thermometer kits, privacy screens, and sanitization supplies (requires licensed clinical staff; no medications or diagnostic claims invented).' },
+        { category: 'Emergency & First-Aid Arrangements (Proposed — Unconfirmed)', details: 'Dedicated first-aid station, emergency escalation protocol, and local ambulance / primary health centre referral contact (requires formal local emergency confirmation).' },
+        { category: 'Awareness & Educational Materials', details: `${Math.ceil(pax * 1.1)} multilingual preventive health pamphlets, directional signage, and anonymized referral slips.` },
+      ],
+      volunteers: [
+        { team: 'Clinical & Medical Operations', roleTitle: 'Qualified Healthcare Professionals (Physicians / Nurses — Proposed)', headcount: 4, responsibility: 'Lead health education talks, oversee voluntary non-diagnostic screenings, and manage clinical triage/referrals', deliverables: 'Daily health sessions, anonymized screening logs & referral slips', qualifications: 'Valid medical/nursing registration & community health experience (credentials unverified/unappointed)', reportingTo: 'Medical Lead / Local Health Partner' },
+        { team: 'Emergency & Safety', roleTitle: 'First-Aid & Emergency Response Team (Proposed)', headcount: 2, responsibility: 'Staff dedicated first-aid station, monitor heat/hydration welfare, and coordinate ambulance/hospital escalation if needed', deliverables: 'Daily safety readiness checklist & incident escalation log', qualifications: 'Certified first-aid / BLS training required', reportingTo: 'Campaign Coordinator & Medical Lead' },
+        { team: 'Campaign Governance', roleTitle: 'Campaign Coordinator & Operations Lead (Proposed)', headcount: 2, responsibility: 'Overall schedule control, institutional/municipal approvals, vendor coordination & supply tracking', deliverables: 'Master schedule, vendor reconciliation & final campaign report', qualifications: 'Community program coordination experience', reportingTo: 'Sponsoring Institution / Community Board' },
+        { team: 'Community Volunteers', roleTitle: 'Registration, Crowd Flow & Materials Volunteers (Proposed)', headcount: 6, responsibility: 'Manage resident check-in, maintain safe queue flow at screening booths, and distribute educational materials', deliverables: 'Daily attendance count & material distribution tally', qualifications: 'Non-clinical volunteer orientation (no clinical tasks)', reportingTo: 'Campaign Coordinator' },
+      ],
+      tasks: [
+        { id: 'HLT-01', phase: 'Pre-Campaign', title: 'Confirm qualified healthcare professional roster and verify clinical licensing requirements', owner: 'Campaign Coordinator', dependsOn: [], deliverable: 'Confirmed clinician schedule (unappointed)', completionCriteria: 'Written confirmation from licensed physicians/nurses' },
+        { id: 'HLT-02', phase: 'Pre-Campaign', title: 'Confirm community venue, privacy partitions, and local emergency/ambulance escalation contact', owner: 'Safety & Operations Lead', dependsOn: [], deliverable: 'Venue & emergency escalation sheet', completionCriteria: 'Signed venue clearance and verified emergency contact' },
+        { id: 'HLT-03', phase: 'Pre-Campaign', title: `Print ${Math.ceil(pax * 1.1)} health awareness pamphlets and procure first-aid & sanitation supplies`, owner: 'Logistics Team', dependsOn: ['HLT-02'], deliverable: 'Awareness kits & first-aid inventory', completionCriteria: 'All materials counted on-site prior to Day 1' },
+        { id: 'HLT-04', phase: `Days 1–${days}`, title: `Execute ${days}-day health education sessions and voluntary screening booths for ${pax} residents`, owner: 'Qualified Healthcare Professionals', dependsOn: ['HLT-01', 'HLT-03'], deliverable: 'Completed sessions & anonymized screening tally', completionCriteria: 'All scheduled daily sessions delivered safely' },
+        { id: 'HLT-05', phase: `Days 1–${days}`, title: 'Maintain safe resident queue flow, hydration support, and daily first-aid readiness checks', owner: 'Community Volunteers & Safety Team', dependsOn: ['HLT-02'], deliverable: 'Daily safety & attendance logs', completionCriteria: 'Zero unaddressed crowd or safety bottlenecks' },
+        { id: 'HLT-06', phase: 'Post-Campaign', title: 'Consolidate anonymized KPI metrics, referral follow-ups, and budget receipts', owner: 'Campaign Coordinator', dependsOn: ['HLT-04', 'HLT-05'], deliverable: 'Post-campaign summary & financial reconciliation', completionCriteria: 'All receipts reconciled and referrals handed over' },
+      ],
+      risks: [
+        { risk: 'Medical emergency (fainting, heat stress, acute symptom) during community screening', probability: 'Medium', impact: 'HIGH', mitigation: 'Maintain a staffed first-aid station, shaded seating, drinking water, and pre-verified local ambulance/hospital escalation contacts.' },
+        { risk: 'Unconfirmed qualified healthcare professionals or missing clinical credentials', probability: 'Medium', impact: 'HIGH', mitigation: 'Require written institutional/clinic partnership confirmation at least 7 days prior; do not run screening booths without licensed staff.' },
+        { risk: 'Crowd congestion or privacy breaches at screening/counseling desks', probability: 'Medium', impact: 'MEDIUM', mitigation: 'Use token-based queue flow, separate privacy partitions, and anonymized referral tracking.' },
+      ],
+      missingInformation: [
+        ...(assumedParticipants ? ['Resident/beneficiary count was not specified by the user; an illustrative baseline of 100 residents was assumed and will scale all material/catering estimates once confirmed.'] : []),
+        'Qualified healthcare professional appointments, community venue booking, screening equipment availability, and local emergency/ambulance partnerships are proposed and require formal confirmation.',
+      ],
+    };
+  }
+
   buildDeterministicEventPlan(text, { participantCount = null, requestedDays = 2, requestedHours = null, isContinuousHours = false, missionType = MISSION_TYPES.HACKATHON_OR_EVENT, constraints = {} } = {}) {
     const lower = String(text || '').toLowerCase();
+    if (
+      constraints.eventType === 'health_campaign' ||
+      /\b(?:health\s+awareness|community\s+health|medical\s+(?:camp|awareness)|wellness\s+(?:camp|awareness|campaign)|vaccination\s+(?:drive|camp)|blood\s+donation|health\s+screening)\b/i.test(lower)
+    ) {
+      return this.buildHealthCampaignPlan(text, { participantCount, requestedDays, constraints });
+    }
     const isHackathon = /\bhackathon\b|\bcoding\s+marathon/i.test(lower);
     const isBootcamp = /\bbootcamp\b/i.test(lower) && !isHackathon;
     const isWorkshop = /\b(workshop|training|hands-on|lab|seminar)\b/i.test(lower) && !isHackathon && !isBootcamp;
@@ -1930,6 +2045,12 @@ Output JSON ONLY:
         ],
         missingInformation: [
           'Approved media spend budget, primary geographic market, and numeric target CAC/conversion goals.',
+        ],
+        kpis: [
+          { metric: 'Live Product Demonstrations', target: isShortDailyCampaign ? '10–15' : '30–50', unit: 'demo sessions', method: 'Demo booking & attendance log', period: durationLabel, owner: 'Product Demonstration Lead' },
+          { metric: 'Qualified Leads Generated', target: isShortDailyCampaign ? '150–250' : '500+', unit: 'leads', method: 'UTM-tagged landing page & CRM capture', period: durationLabel, owner: 'Customer Outreach & Growth' },
+          { metric: 'Social Media Reach & Engagement', target: isShortDailyCampaign ? '25,000+' : '100,000+', unit: 'impressions', method: 'Social ad manager & analytics dashboard', period: durationLabel, owner: 'Social Media & Creative Lead' },
+          { metric: 'Launch-Day Conversion / Signups', target: isShortDailyCampaign ? '12–18%' : '15%', unit: 'conversion rate', method: 'Signup funnel attribution report', period: durationLabel, owner: 'Campaign & Analytics Lead' },
         ],
       };
     }
