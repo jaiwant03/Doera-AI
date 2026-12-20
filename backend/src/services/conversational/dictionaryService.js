@@ -1,0 +1,413 @@
+/**
+ * DOERA AI — Modular Local Dictionary & Contextual Word Explanation Service
+ * Provides reliable, non-fabricated definitions, parts of speech, examples,
+ * synonyms, antonyms, related forms, and context-aware explanations.
+ */
+
+const LEXICON = {
+  innovation: {
+    word: 'Innovation',
+    partOfSpeech: 'Noun',
+    meaning: 'Introducing a new idea, method, product, or improvement that creates value or solves a problem.',
+    simpleExplanation: 'Creating something new or making something that already exists significantly better.',
+    exampleSentence: 'The company introduced an innovation that reduced electricity consumption.',
+    synonyms: ['Invention', 'Improvement', 'Originality', 'Advancement'],
+    antonyms: ['Imitation', 'Stagnation', 'Conventionality'],
+    relatedForms: ['Innovate (verb)', 'Innovative (adjective)', 'Innovator (noun)'],
+    contexts: {
+      business: 'In business, innovation means developing new products, services, or processes that deliver better value to customers or improve efficiency.',
+      technology: 'In technology, innovation refers to applying new engineering ideas or improving existing systems to solve real-world problems faster or more reliably.',
+    },
+  },
+  invention: {
+    word: 'Invention',
+    partOfSpeech: 'Noun',
+    meaning: 'The creation of a new device, method, or process that did not exist before.',
+    simpleExplanation: 'Making something completely new for the first time.',
+    exampleSentence: 'The telephone was a groundbreaking invention that transformed global communication.',
+    synonyms: ['Creation', 'Discovery', 'Origination'],
+    antonyms: ['Copy', 'Reproduction'],
+    relatedForms: ['Invent (verb)', 'Inventive (adjective)', 'Inventor (noun)'],
+  },
+  intelligence: {
+    word: 'Intelligence',
+    partOfSpeech: 'Noun',
+    meaning: 'The ability to acquire, understand, and apply knowledge and skills to solve problems and adapt to new situations.',
+    simpleExplanation: 'The ability to learn, think, understand, and solve problems.',
+    exampleSentence: 'Solving unfamiliar puzzles requires logical reasoning and intelligence.',
+    synonyms: ['Intellect', 'Reasoning', 'Insight', 'Cleverness'],
+    antonyms: ['Ignorance', 'Foolishness'],
+    relatedForms: ['Intelligent (adjective)', 'Intelligently (adverb)'],
+    contexts: {
+      'artificial intelligence': 'In computing, intelligence refers to a system’s ability to perceive patterns, reason over data, and make useful decisions.',
+    },
+  },
+  perseverance: {
+    word: 'Perseverance',
+    partOfSpeech: 'Noun',
+    meaning: 'Continued effort to do or achieve something despite difficulties, delays, or opposition.',
+    simpleExplanation: 'Not giving up and keeping at a goal even when it is hard.',
+    exampleSentence: 'Through steady perseverance, she completed her engineering degree while working part-time.',
+    synonyms: ['Persistence', 'Determination', 'Tenacity', 'Steadfastness'],
+    antonyms: ['Quitting', 'Apathy', 'Indecision'],
+    relatedForms: ['Persevere (verb)', 'Persevering (adjective)'],
+  },
+  resilience: {
+    word: 'Resilience',
+    partOfSpeech: 'Noun',
+    meaning: 'The capacity to recover quickly from difficulties, setbacks, or stress, and adapt positively.',
+    simpleExplanation: 'The ability to bounce back and keep moving forward after facing tough situations.',
+    exampleSentence: 'Community resilience helped the neighborhood rebuild quickly after the storm.',
+    synonyms: ['Adaptability', 'Toughness', 'Recovery', 'Fortitude'],
+    antonyms: ['Fragility', 'Brittleness', 'Vulnerability'],
+    relatedForms: ['Resilient (adjective)', 'Resiliently (adverb)'],
+    contexts: {
+      life: 'In life, resilience means the ability to recover, adapt, and continue moving forward after facing difficulties, failure, or personal challenges. For example, someone who learns from a setback and tries again demonstrates resilience.',
+      software: 'In software engineering, resilience means a system’s ability to handle faults, network drops, or traffic spikes gracefully and recover without crashing.',
+      engineering: 'In engineering, resilience is the ability of a material or system to absorb stress or disruption and return to normal operation.',
+    },
+  },
+  entrepreneurship: {
+    word: 'Entrepreneurship',
+    partOfSpeech: 'Noun',
+    meaning: 'The activity of designing, launching, and running a new business or venture while taking on financial and operational risks to create value.',
+    simpleExplanation: 'Starting and building a new business or solution to solve a need and earn revenue.',
+    exampleSentence: 'Student entrepreneurship programs help young founders turn prototypes into real products.',
+    synonyms: ['Enterprise', 'Venture creation', 'Initiative'],
+    relatedForms: ['Entrepreneur (noun)', 'Entrepreneurial (adjective)'],
+  },
+  ambiguous: {
+    word: 'Ambiguous',
+    partOfSpeech: 'Adjective',
+    meaning: 'Open to more than one interpretation; not having one clear or obvious meaning.',
+    simpleExplanation: 'Unclear or having two or more possible meanings.',
+    exampleSentence: 'The instructions were ambiguous, so different team members interpreted the deadline differently.',
+    synonyms: ['Unclear', 'Vague', 'Equivocal', 'Open-ended'],
+    antonyms: ['Clear', 'Explicit', 'Unambiguous', 'Definite'],
+    relatedForms: ['Ambiguity (noun)', 'Ambiguously (adverb)'],
+  },
+  sustainability: {
+    word: 'Sustainability',
+    partOfSpeech: 'Noun',
+    meaning: 'The ability to meet present needs without compromising the ability of future generations to meet their own needs, especially by balancing environmental, social, and economic resources.',
+    simpleExplanation: 'Using resources responsibly today so they last and do not harm the future.',
+    exampleSentence: 'Switching to solar power and reducing plastic waste are practical steps toward sustainability.',
+    synonyms: ['Longevity', 'Stewardship', 'Eco-friendliness'],
+    antonyms: ['Depletion', 'Wastefulness'],
+    relatedForms: ['Sustain (verb)', 'Sustainable (adjective)', 'Sustainably (adverb)'],
+  },
+  collaboration: {
+    word: 'Collaboration',
+    partOfSpeech: 'Noun',
+    meaning: 'The action of two or more people or groups working together toward a shared goal.',
+    simpleExplanation: 'Working together as a team to achieve something.',
+    exampleSentence: 'Close collaboration between designers and engineers made the app much easier to use.',
+    synonyms: ['Teamwork', 'Cooperation', 'Partnership'],
+    antonyms: ['Isolation', 'Competition', 'Division'],
+    relatedForms: ['Collaborate (verb)', 'Collaborative (adjective)', 'Collaborator (noun)'],
+  },
+  scalable: {
+    word: 'Scalable',
+    partOfSpeech: 'Adjective',
+    meaning: 'Capable of being easily expanded, upgraded, or adapted to handle a larger workload, audience, or demand without losing performance.',
+    simpleExplanation: 'Able to grow smoothly when demand increases.',
+    exampleSentence: 'We chose a scalable database so the platform can grow from hundreds to millions of users.',
+    synonyms: ['Expandable', 'Extensible', 'Adaptable'],
+    antonyms: ['Rigid', 'Inflexible'],
+    relatedForms: ['Scale (verb/noun)', 'Scalability (noun)'],
+    contexts: {
+      'software development': 'In software development, scalable means that an application or system can handle increasing numbers of users, requests, or data without losing acceptable performance. For example, a web app that works smoothly for 100 users and can expand to support 100,000 users is scalable.',
+      software: 'In software, scalable means an architecture can handle growing traffic or data volume cleanly by adding resources.',
+      business: 'In business, scalable means a model can grow revenue significantly without costs increasing at the same rate.',
+    },
+  },
+  algorithm: {
+    word: 'Algorithm',
+    partOfSpeech: 'Noun',
+    meaning: 'A finite, step-by-step set of rules or instructions designed to perform a task or solve a problem.',
+    simpleExplanation: 'A clear step-by-step recipe a computer or person follows to solve a problem.',
+    exampleSentence: 'Search engines use ranking algorithms to show the most relevant pages first.',
+    synonyms: ['Procedure', 'Formula', 'Method'],
+    relatedForms: ['Algorithmic (adjective)'],
+  },
+  empathy: {
+    word: 'Empathy',
+    partOfSpeech: 'Noun',
+    meaning: 'The ability to understand and share the feelings, perspective, or situation of another person.',
+    simpleExplanation: 'Putting yourself in someone else’s shoes to understand how they feel.',
+    exampleSentence: 'Good customer support starts with listening with empathy.',
+    synonyms: ['Compassion', 'Understanding', 'Sensitivity'],
+    antonyms: ['Indifference', 'Apathy'],
+    relatedForms: ['Empathetic (adjective)', 'Empathize (verb)'],
+  },
+  integrity: {
+    word: 'Integrity',
+    partOfSpeech: 'Noun',
+    meaning: '1. The quality of being honest and having strong moral principles. 2. The state of being whole, complete, and uncorrupted (such as data integrity).',
+    simpleExplanation: 'Doing the right thing honestly, even when no one is watching (or in computing, keeping data accurate and intact).',
+    exampleSentence: 'Maintaining data integrity ensures that financial records are never silently altered.',
+    synonyms: ['Honesty', 'Trustworthiness', 'Soundness'],
+    antonyms: ['Dishonesty', 'Corruption'],
+    relatedForms: ['Integral (adjective)'],
+  },
+  latency: {
+    word: 'Latency',
+    partOfSpeech: 'Noun',
+    meaning: 'The delay between a user or system initiating a request and receiving the first response.',
+    simpleExplanation: 'The waiting time between asking for something and getting a response.',
+    exampleSentence: 'Caching frequent queries locally reduced API latency from 400 ms to 25 ms.',
+    synonyms: ['Delay', 'Lag', 'Response time'],
+    antonyms: ['Immediacy'],
+    relatedForms: ['Latent (adjective)'],
+  },
+  paradigm: {
+    word: 'Paradigm',
+    partOfSpeech: 'Noun',
+    meaning: 'A typical example, pattern, or underlying model of how something works or is understood.',
+    simpleExplanation: 'A standard way of thinking about or doing something.',
+    exampleSentence: 'Cloud computing introduced a new paradigm for deploying software without owning physical servers.',
+    synonyms: ['Model', 'Framework', 'Pattern'],
+    relatedForms: ['Paradigmatic (adjective)'],
+  },
+  mitigation: {
+    word: 'Mitigation',
+    partOfSpeech: 'Noun',
+    meaning: 'The action of reducing the severity, seriousness, or likelihood of a risk or negative outcome.',
+    simpleExplanation: 'Steps taken to reduce a problem or make a risk less harmful.',
+    exampleSentence: 'Keeping a backup power generator is a practical risk mitigation for an outdoor event.',
+    synonyms: ['Reduction', 'Prevention', 'Safeguard'],
+    antonyms: ['Aggravation', 'Escalation'],
+    relatedForms: ['Mitigate (verb)', 'Mitigating (adjective)'],
+  },
+  feasibility: {
+    word: 'Feasibility',
+    partOfSpeech: 'Noun',
+    meaning: 'The state or degree of being practical, achievable, and realistic given available time, budget, and resources.',
+    simpleExplanation: 'Whether a plan or idea can actually work in real life.',
+    exampleSentence: 'We ran a feasibility check to confirm the ₹50,000 budget could cover all 200 attendees.',
+    synonyms: ['Viability', 'Practicality', 'Workability'],
+    antonyms: ['Impracticality', 'Impossibility'],
+    relatedForms: ['Feasible (adjective)'],
+  },
+  hypothesis: {
+    word: 'Hypothesis',
+    partOfSpeech: 'Noun',
+    meaning: 'A proposed explanation or testable prediction made as a starting point for investigation.',
+    simpleExplanation: 'An educated guess that you can test with evidence or experiments.',
+    exampleSentence: 'Our hypothesis was that simplifying the signup form would increase registrations.',
+    synonyms: ['Theory', 'Assumption', 'Proposition'],
+    relatedForms: ['Hypothesize (verb)', 'Hypothetical (adjective)'],
+  },
+  iteration: {
+    word: 'Iteration',
+    partOfSpeech: 'Noun',
+    meaning: 'The repetition of a process or cycle in order to improve a product, design, or result.',
+    simpleExplanation: 'Repeating and improving something step by step.',
+    exampleSentence: 'After three iterations of user testing, the checkout flow was much smoother.',
+    synonyms: ['Cycle', 'Revision', 'Refinement'],
+    relatedForms: ['Iterate (verb)', 'Iterative (adjective)'],
+  },
+  equity: {
+    word: 'Equity',
+    partOfSpeech: 'Noun',
+    meaning: '1. Fairness and impartiality in how people are treated. 2. In finance, ownership value in a company or asset after subtracting liabilities.',
+    simpleExplanation: 'Fairness (or ownership share in a business).',
+    exampleSentence: 'The co-founders divided company equity based on their roles and contributions.',
+    synonyms: ['Fairness', 'Impartiality', 'Ownership'],
+    antonyms: ['Bias', 'Inequity'],
+    relatedForms: ['Equitable (adjective)'],
+  },
+  procrastination: {
+    word: 'Procrastination',
+    partOfSpeech: 'Noun',
+    meaning: 'The habit of delaying or postponing tasks that need to be done, often until the last minute.',
+    simpleExplanation: 'Putting off important work for later.',
+    exampleSentence: 'Breaking a large assignment into small 20-minute steps helps overcome procrastination.',
+    synonyms: ['Delay', 'Postponement', 'Stalling'],
+    antonyms: ['Promptness', 'Punctuality', 'Diligence'],
+    relatedForms: ['Procrastinate (verb)', 'Procrastinator (noun)'],
+  },
+  synergy: {
+    word: 'Synergy',
+    partOfSpeech: 'Noun',
+    meaning: 'The combined effect produced when two or more people or elements work together, achieving more than they could individually.',
+    simpleExplanation: 'Working together so the combined result is stronger than working alone.',
+    exampleSentence: 'The synergy between the research team and the product team sped up the release.',
+    synonyms: ['Teamwork', 'Harmony', 'Combined effort'],
+    relatedForms: ['Synergistic (adjective)'],
+  },
+  pragmatic: {
+    word: 'Pragmatic',
+    partOfSpeech: 'Adjective',
+    meaning: 'Dealing with things sensibly and realistically based on practical considerations rather than purely theoretical ideas.',
+    simpleExplanation: 'Practical and realistic rather than purely theoretical.',
+    exampleSentence: 'Taking a pragmatic approach, we launched the core features first and added extras later.',
+    synonyms: ['Practical', 'Realistic', 'Sensible'],
+    antonyms: ['Idealistic', 'Impractical'],
+    relatedForms: ['Pragmatism (noun)', 'Pragmatically (adverb)'],
+  },
+  benchmark: {
+    word: 'Benchmark',
+    partOfSpeech: 'Noun / Verb',
+    meaning: 'A standard or reference point against which performance, quality, or results can be measured or compared.',
+    simpleExplanation: 'A reference standard used to measure how well something is doing.',
+    exampleSentence: 'We used last year’s response time as a benchmark to measure our backend upgrade.',
+    synonyms: ['Standard', 'Baseline', 'Reference point'],
+    relatedForms: ['Benchmarking (noun)'],
+  },
+  latency: {
+    word: 'Latency',
+    partOfSpeech: 'Noun',
+    meaning: 'The delay between a user or system initiating a request and receiving the first response.',
+    simpleExplanation: 'The waiting time between asking for something and getting a response.',
+    exampleSentence: 'Caching frequent queries locally reduced API latency from 400 ms to 25 ms.',
+    synonyms: ['Delay', 'Lag', 'Response time'],
+    antonyms: ['Immediacy'],
+    relatedForms: ['Latent (adjective)'],
+  },
+};
+
+const EXTRA_TERMS = [
+  ['api', 'Noun (Acronym)', 'Application Programming Interface — a set of rules and endpoints that lets two software applications communicate with each other.', 'A structured bridge that lets one program request data or actions from another.', 'The weather widget calls a public API to fetch live temperatures.', ['Interface', 'Contract'], null, []],
+  ['bandwidth', 'Noun', 'The maximum rate at which data can be transferred over a network connection in a given time, usually measured in Mbps or Gbps.', 'How much data can travel through an internet connection per second.', 'Hosting 400 hackathon participants requires high Wi-Fi bandwidth.', ['Capacity', 'Throughput'], null, []],
+  ['encryption', 'Noun', 'The process of converting readable information into a coded format so only authorized parties with the key can read it.', 'Scrambling data so outsiders cannot read it without the right key.', 'HTTPS uses encryption to protect passwords during login.', ['Encoding', 'Ciphering'], ['Decryption'], ['Encrypt (verb)', 'Encrypted (adjective)']],
+  ['authentication', 'Noun', 'The process of verifying the identity of a user, device, or system before granting access.', 'Checking that someone really is who they claim to be.', 'Signing in with a password or Google OAuth is a form of authentication.', ['Verification', 'Identity check'], null, ['Authenticate (verb)']],
+  ['authorization', 'Noun', 'The process of determining what actions or resources an authenticated user is permitted to access.', 'Checking what a logged-in user is allowed to do.', 'Authorization ensures only admins can delete shared records.', ['Permission', 'Access control'], ['Prohibition'], ['Authorize (verb)']],
+  ['abstraction', 'Noun', 'Hiding complex implementation details behind a simpler interface so users or developers can focus on what matters.', 'Showing only the essential controls while hiding complicated inner workings.', 'Driving a car with a steering wheel and pedals is an abstraction over the engine.', ['Simplification', 'Encapsulation'], null, ['Abstract (adjective/verb)']],
+  ['recursion', 'Noun', 'A programming or mathematical technique where a function solves a problem by calling itself on smaller subproblems until reaching a base case.', 'A method that solves a big problem by breaking it into smaller copies of the same problem.', 'Traversing nested folders on a computer is often written using recursion.', ['Self-reference'], ['Iteration'], ['Recursive (adjective)']],
+  ['catalyst', 'Noun', 'A person, event, or substance that speeds up a reaction or triggers significant change.', 'Something or someone that sparks faster change.', 'The hackathon acted as a catalyst for three student startups.', ['Trigger', 'Spark', 'Accelerator'], ['Hindrance'], ['Catalyze (verb)']],
+  ['consensus', 'Noun', 'General agreement among a group of people.', 'When most or all people in a group agree on a decision.', 'The committee reached a consensus on the event schedule.', ['Agreement', 'Accord', 'Harmony'], ['Disagreement', 'Conflict'], ['Consensual (adjective)']],
+  ['curate', 'Verb', 'To carefully select, organize, and present items, information, or content for a specific purpose.', 'Hand-picking and organizing the best or most relevant items.', 'We curate verified local clinics so users see accurate contact details.', ['Select', 'Organize', 'Compile'], ['Scatter'], ['Curated (adjective)', 'Curation (noun)']],
+  ['deterministic', 'Adjective', 'Producing the exact same output every time for a given input, without randomness.', 'Predictable and repeatable: same input always gives the same output.', 'A deterministic calculator follows explicit rules rather than guessing.', ['Predictable', 'Consistent'], ['Random', 'Stochastic'], ['Determinism (noun)']],
+  ['heuristic', 'Noun / Adjective', 'A practical rule-of-thumb or shortcut used to solve problems or make decisions quickly when an exhaustive search is impractical.', 'A practical rule of thumb that helps find a good answer quickly.', 'Using a heuristic helped the router classify common greetings in under a millisecond.', ['Rule of thumb', 'Shortcut'], null, []],
+  ['idempotent', 'Adjective', 'A property of an operation whereby applying it multiple times produces the same result as applying it once.', 'Safe to repeat without causing duplicate side effects.', 'An idempotent email-send guard prevents sending the same message twice on a retry.', ['Repeatable'], null, ['Idempotency (noun)']],
+  ['benchmarking', 'Noun', 'Measuring performance or quality against a known standard or competitor.', 'Comparing how well something performs against a trusted standard.', 'Benchmarking showed our new parser was twice as fast.', ['Evaluation', 'Comparison'], null, ['Benchmark (noun/verb)']],
+  ['agile', 'Adjective', '1. Able to move or adapt quickly and easily. 2. A software and project management approach centered on short iterative cycles and continuous feedback.', 'Quick to adapt, or building projects in small, flexible steps.', 'An agile team releases improvements weekly based on user feedback.', ['Nimble', 'Adaptive', 'Flexible'], ['Rigid'], ['Agility (noun)']],
+];
+
+for (const [key, pos, meaning, simple, ex, syn, ant, rel] of EXTRA_TERMS) {
+  LEXICON[key] = {
+    word: key.charAt(0).toUpperCase() + key.slice(1),
+    partOfSpeech: pos,
+    meaning,
+    simpleExplanation: simple,
+    exampleSentence: ex,
+    synonyms: syn || [],
+    antonyms: ant || [],
+    relatedForms: rel || [],
+  };
+}
+
+/**
+ * Extracts target word and optional context domain from dictionary-style queries.
+ */
+export function parseDictionaryQuery(text = '') {
+  const raw = String(text || '').trim();
+  const clean = raw.replace(/[?!.]+$/g, '').trim();
+
+  // Check contextual phrase: "What does <word> mean in <context>?"
+  const ctxMatch = clean.match(
+    /^(?:what\s+does|what\s+is\s+the\s+meaning\s+of|explain(?:\s+the\s+(?:word|term|meaning\s+of))?|define)\s+["']?([a-zA-Z][a-zA-Z\s-]{1,35}?)["']?\s+(?:mean\s+)?in\s+([a-zA-Z\s-]{2,40})$/i
+  );
+  if (ctxMatch) {
+    return {
+      word: ctxMatch[1].trim(),
+      contextDomain: ctxMatch[2].trim().toLowerCase(),
+      isUsageRequest: false,
+    };
+  }
+
+  // "Use the word <word> in a sentence"
+  const usageMatch = clean.match(/^(?:use|make\s+a\s+sentence\s+with)\s+(?:the\s+word\s+)?["']?([a-zA-Z][a-zA-Z-]{1,35})["']?(?:\s+in\s+a\s+sentence)?$/i);
+  if (usageMatch) {
+    return { word: usageMatch[1].trim(), contextDomain: null, isUsageRequest: true };
+  }
+
+  // Standard definition patterns
+  const defMatch = clean.match(
+    /^(?:can\s+you\s+|please\s+)?(?:give\s+(?:me\s+)?(?:a\s+)?(?:dictionary\s+)?(?:meaning|definition)\s+of|what\s+is\s+the\s+(?:dictionary\s+)?(?:meaning|definition)\s+of|meaning\s+of|definition\s+of|define(?:\s+the\s+word)?|what\s+does\s+(?:the\s+word\s+)?|explain\s+(?:the\s+(?:word|term)\s+))["']?([a-zA-Z][a-zA-Z\s-]{1,35}?)["']?(?:\s+mean|\s+in\s+simple\s+english|\s+in\s+simple\s+words)?$/i
+  );
+  if (defMatch) {
+    return {
+      word: defMatch[1].trim(),
+      contextDomain: null,
+      isSimple: /\bsimple\b/i.test(clean),
+      isUsageRequest: false,
+    };
+  }
+
+  return null;
+}
+
+export function lookupWord(word, contextDomain = null) {
+  const key = String(word || '').trim().toLowerCase().replace(/^["']|["']$/g, '');
+  if (!key) {
+    return { found: false, word: '', reason: 'EMPTY_WORD' };
+  }
+  const entry = LEXICON[key] || LEXICON[key.replace(/s$/, '')] || null;
+  if (!entry) {
+    return {
+      found: false,
+      word: key,
+      reason: 'NOT_IN_LEXICON',
+      supportedCount: Object.keys(LEXICON).length,
+    };
+  }
+
+  let contextualExplanation = null;
+  if (contextDomain && entry.contexts) {
+    const ctxKey = Object.keys(entry.contexts).find(
+      (k) => contextDomain.includes(k) || k.includes(contextDomain)
+    );
+    if (ctxKey) {
+      contextualExplanation = entry.contexts[ctxKey];
+    }
+  }
+
+  return {
+    found: true,
+    word: entry.word,
+    entry,
+    contextDomain,
+    contextualExplanation,
+  };
+}
+
+export function formatDictionaryResponse(result, { isSimple = false, isUsageRequest = false } = {}) {
+  if (!result || !result.found) {
+    const w = result?.word || 'that term';
+    return `I don't have an exact entry for **"${w}"** in my built-in local dictionary right now, and I don't want to guess or invent a definition.\n\nIf you share the sentence where you saw **"${w}"**, I can help explain what it likely means from context.`;
+  }
+
+  const e = result.entry;
+  if (isUsageRequest) {
+    return `Here is an example sentence using **${e.word}** (${e.partOfSpeech.toLowerCase()}):\n\n> "${e.exampleSentence}"\n\n**In simple words:** ${e.simpleExplanation}`;
+  }
+
+  if (result.contextualExplanation) {
+    let md = `${result.contextualExplanation}\n\n`;
+    if (e.exampleSentence) md += `**Example:** "${e.exampleSentence}"\n`;
+    return md.trim();
+  }
+
+  if (isSimple) {
+    return `**${e.word}** (${e.partOfSpeech.toLowerCase()}) means: ${e.simpleExplanation}\n\nFor example: "${e.exampleSentence}"`;
+  }
+
+  const lines = [
+    `**Word:** ${e.word}`,
+    `**Part of speech:** ${e.partOfSpeech}`,
+    `**Meaning:** ${e.meaning}`,
+  ];
+  if (e.simpleExplanation) lines.push(`**Simple explanation:** ${e.simpleExplanation}`);
+  if (e.exampleSentence) lines.push(`**Example sentence:** "${e.exampleSentence}"`);
+  if (Array.isArray(e.synonyms) && e.synonyms.length > 0) lines.push(`**Synonyms:** ${e.synonyms.join(', ')}`);
+  if (Array.isArray(e.antonyms) && e.antonyms.length > 0) lines.push(`**Antonyms:** ${e.antonyms.join(', ')}`);
+  if (Array.isArray(e.relatedForms) && e.relatedForms.length > 0) lines.push(`**Related forms:** ${e.relatedForms.join(', ')}`);
+
+  return lines.join('\n\n');
+}
+
+export function getLexiconSize() {
+  return Object.keys(LEXICON).length;
+}
