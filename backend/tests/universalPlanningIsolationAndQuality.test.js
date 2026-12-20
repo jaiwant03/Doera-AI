@@ -212,4 +212,64 @@ describe('Universal Multi-Agent Planning, Context Isolation & Plan Quality', () 
       }
     });
   });
+
+  describe('Test Group F — Participant Extraction, Unseen Domains, Identical-Numbers Isolation & Domain Content', () => {
+    const paxCases = [
+      ['Plan a 3-day teacher training workshop for 80 teachers with ₹60,000.', 80, 'teachers'],
+      ['Organize a 3-day rural education outreach program for 250 children with ₹50,000.', 250, 'children'],
+      ['hey can u help me plan a quick 2 day coding meetup for 50 folks', 50, 'folks'],
+      ['Organize a 2-day environmental awareness drive for 300 residents with ₹25,000.', 300, 'residents'],
+      ['Organize a 1-day blood donation camp for 200 visitors with ₹30,000.', 200, 'visitors'],
+      ['Plan a 7-day college cultural festival for 1,000 students with ₹2,00,000.', 1000, 'students'],
+      ['Organize a 2-day aid drive for 500 beneficiaries with ₹40,000.', 500, 'beneficiaries'],
+      ['Plan a 2-day robotics tournament for 40 teams with ₹50,000.', 40, 'teams'],
+    ];
+
+    test.each(paxCases)('extracts exact population count & role for "%s"', async (prompt, expectedPax, expectedRole) => {
+      const { res } = await runPlan(prompt);
+      expect(res.planningData.scale.participants).toBe(expectedPax);
+      expect(res.planningData.scale.participantRole).toBe(expectedRole);
+    });
+
+    test('Startup product launch without supplied participant count does not invent "100 participants" and uses business communications', async () => {
+      const { md } = await runPlan(
+        'Plan a 5-day startup product launch campaign with a budget of ₹75,000. Include product demonstrations, social media marketing, customer outreach, launch-day activities, team responsibilities, and measurable targets.'
+      );
+      expect(md).not.toContain('100 participants');
+      expect(md).not.toContain('Principal / Dean');
+      expect(md).not.toContain('Student Affairs');
+      expect(md).toMatch(/Startup Leadership|Prospective Customers/i);
+    });
+
+    test('Startup workshop followed by community arts fair (identical 3-day, 100 attendees, ₹50,000) creates a new mission', async () => {
+      const first = await runPlan('Plan a 3-day startup workshop for 100 attendees with a budget of ₹50,000.');
+      const fairPrompt = 'Organize a 3-day community arts fair for 100 attendees with a budget of ₹50,000.';
+      const det = checkFollowUp(fairPrompt, first.res.planningData, first.res.budgetData);
+      expect(det.isFollowUp).toBe(false);
+      expect(det.isExplicitDomainSwitch).toBe(true);
+      expect(det.followUpType).toBe('NEW_INDEPENDENT_TASK');
+
+      const second = await runPlan(fairPrompt);
+      expect(second.res.planningData.objective).toBe(fairPrompt);
+    });
+
+    test('Unfamiliar domain noun ("astronomy stargazing camp") is detected as a new independent mission', async () => {
+      const first = await runPlan('Plan a 2-day tech workshop for 60 attendees with ₹30,000.');
+      const astroPrompt = 'Organize a 2-day astronomy stargazing camp for 60 visitors with ₹30,000.';
+      const det = checkFollowUp(astroPrompt, first.res.planningData, first.res.budgetData);
+      expect(det.isFollowUp).toBe(false);
+      expect(det.isExplicitDomainSwitch).toBe(true);
+    });
+
+    test('Health campaign has progressive Day 2/3 schedule with zero duplicate-schedule warning or mentor/judge contamination', async () => {
+      const { md } = await runPlan(
+        'Organize a 4-day community health awareness campaign for 500 residents with a budget of ₹40,000. Include volunteers, qualified healthcare professionals, awareness materials, venue coordination, daily activities, and emergency arrangements.'
+      );
+      expect(md).not.toContain('identical non-meal schedules');
+      expect(md).not.toContain('faculty coordinator');
+      expect(md).not.toContain('judging panel');
+      expect(md).not.toContain('mentors, and judges');
+      expect(md).not.toContain('Principal / Dean');
+    });
+  });
 });
