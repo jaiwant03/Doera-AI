@@ -277,7 +277,8 @@ class UniversalIntentService {
         convIntent === CONVERSATIONAL_INTENTS.DICTIONARY_DEFINITION ||
         convIntent === CONVERSATIONAL_INTENTS.WORD_EXPLANATION ||
         convIntent === CONVERSATIONAL_INTENTS.CALCULATION ||
-        convIntent === CONVERSATIONAL_INTENTS.CREATIVE_REQUEST
+        convIntent === CONVERSATIONAL_INTENTS.CREATIVE_REQUEST ||
+        (convIntent === CONVERSATIONAL_INTENTS.COMPARISON && !/\b(?:near|nearby|clinic|hospital|restaurant|hotel|shop|store|plumber|electrician|dentist|repair|service\s+cent(?:er|re))\b/i.test(lower))
       );
 
     // Fast-path: Immediate deterministic bypass for unambiguous requests with strong keyword signatures
