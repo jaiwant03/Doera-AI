@@ -3073,6 +3073,9 @@ function buildMissionPlanningSection(planningWrapper, budgetWrapper, commWrapper
   if (budget?.budgetConstraint || budget?.totalBudget) {
     md += `- **Budget**: ${fmt(budget.budgetConstraint || budget.totalBudget)} target limit (${fmt(budget.calculatedTotal || 0)} allocated across estimates)\n`;
   }
+  if (Array.isArray(plan?.requirements) && plan.requirements.length > 0) {
+    md += `- **Special Requirements**: ${plan.requirements.join(', ')}\n`;
+  }
   md += `- **Planning Status**: \`${planningStatusLabel}\` | **Execution Status**: \`${executionStatusLabel}\`\n`;
   if (Array.isArray(plan?.sharedContext?.assumptions) && plan.sharedContext.assumptions.length > 0) {
     md += `- **Working Defaults**: ${plan.sharedContext.assumptions.join(' ')}\n`;
