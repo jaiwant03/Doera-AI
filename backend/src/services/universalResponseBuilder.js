@@ -3347,6 +3347,17 @@ function buildMissionPlanningSection(planningWrapper, budgetWrapper, commWrapper
     ...(Array.isArray(plan?.missingInformation) ? plan.missingInformation : []),
     ...(Array.isArray(budget?.assumptionWarnings) ? budget.assumptionWarnings : []),
   ].filter(Boolean);
+
+  if (plan?.capacityModel) {
+    const cm = plan.capacityModel;
+    const capSentence = `Canonical capacity & occupancy model: ${cm.beneficiaryCount} ${scale?.participantRole || 'residents'} + ${cm.staffCount} staff = ${cm.totalOnSitePeople} total on-site people (${cm.simultaneousOccupancy15PctBuffer} simultaneous capacity with 15% buffer); across ${cm.rotations} visitor rotations: ${cm.beneficiariesPerRotation} ${scale?.participantRole || 'residents'}/rotation -> ${cm.visitorPlacesPerRotation} visitor places/rotation (with 20% buffer), + ${cm.staffCount} staff = ${cm.concurrentOccupancyWithStaff} concurrent occupancy.`;
+    for (let i = rawMissing.length - 1; i >= 0; i--) {
+      if (/Preliminary estimate:.*on-site headcount/i.test(rawMissing[i])) {
+        rawMissing.splice(i, 1);
+      }
+    }
+    rawMissing.unshift(capSentence);
+  }
   const seenMissingKeys = new Set();
   const combinedMissing = [];
   for (const m of rawMissing) {
