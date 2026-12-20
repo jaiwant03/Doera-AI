@@ -325,10 +325,22 @@ describe('DOERA AI 2.0 — Conversational Intelligence, Dictionary & Universal Q
       expect(resH.payload.aiMessage.content).toMatch(/75,000/);
 
       // Test K — Email Assistant
-      const resK = await callSendMessage({ message: 'Draft a professional email requesting permission to organize an event.' });
+      const resK = await callSendMessage({ message: 'Draft a professional email to the department head requesting permission.' });
       expect(resK.statusCode).toBe(200);
       expect(resK.payload.task?.category).toBe('COMMUNICATION');
       expect(resK.payload.aiMessage.content).toMatch(/subject|permission/i);
+
+      console.log('=== OBSERVED OUTPUTS A-K ===', JSON.stringify({
+        A: resA.payload.aiMessage.content.slice(0, 200),
+        B: resB.payload.aiMessage.content.slice(0, 250),
+        C: resC.payload.aiMessage.content.slice(0, 250),
+        D: resD.payload.aiMessage.content.slice(0, 250),
+        E: resE.payload.aiMessage.content.slice(0, 250),
+        F: resF.payload.aiMessage.content.slice(0, 300),
+        G: resG.payload.aiMessage.content.slice(0, 250),
+        H_category: resH.payload.task?.category,
+        K_category: resK.payload.task?.category,
+      }, null, 2));
     });
   });
 });
