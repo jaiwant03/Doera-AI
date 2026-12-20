@@ -3106,6 +3106,18 @@ function buildMissionPlanningSection(planningWrapper, budgetWrapper, commWrapper
     md += `\n`;
   }
 
+  // 2b. Objectives & Measurable Targets (KPIs)
+  if (Array.isArray(plan?.kpis) && plan.kpis.length > 0) {
+    md += `### ${sectionNum++}. Objectives & Measurable Targets (KPIs)\n\n`;
+    md += `*All targets below are proposed planning estimates for tracking execution, not guaranteed outcomes.*\n\n`;
+    md += `| Metric | Proposed Target | Unit | Measurement Method | Period | Responsible Team |\n`;
+    md += `| :--- | :--- | :--- | :--- | :--- | :--- |\n`;
+    plan.kpis.forEach((k) => {
+      md += `| ${k.metric || ''} | ${k.target || '-'} | ${k.unit || '-'} | ${k.method || '-'} | ${k.period || '-'} | ${k.owner || '-'} |\n`;
+    });
+    md += `\n`;
+  }
+
   // 3. Execution Roadmap (if plan has phases)
   if (plan?.phases && plan.phases.length > 0) {
     md += `### ${sectionNum++}. Execution Roadmap\n\n`;
@@ -3261,7 +3273,14 @@ function buildMissionPlanningSection(planningWrapper, budgetWrapper, commWrapper
     md += `| Functional Team | Staffing Category / Role | Headcount | Responsibilities |\n`;
     md += `| :--- | :--- | ---: | :--- |\n`;
     plan.volunteers.forEach((v) => {
-      md += `| ${v.functionalTeam || v.team || ''} | ${v.team || ''}${v.roleTitle ? ` (${v.roleTitle})` : ''} | ${v.headcount || '-'} | ${v.responsibilities || ''} |\n`;
+      const baseResp = v.responsibilities || v.responsibility || 'Role duties to be confirmed';
+      const extras = [
+        v.deliverables ? `Deliverables: ${v.deliverables}` : null,
+        v.qualifications ? `Qualifications: ${v.qualifications}` : null,
+        v.reportingTo ? `Coordinates with: ${v.reportingTo}` : null,
+      ].filter(Boolean);
+      const fullResp = extras.length > 0 ? `${baseResp} (${extras.join('; ')})` : baseResp;
+      md += `| ${v.functionalTeam || v.team || ''} | ${v.team || ''}${v.roleTitle ? ` (${v.roleTitle})` : ''} | ${v.headcount || '-'} | ${fullResp} |\n`;
     });
     md += `\n`;
   }
@@ -3273,7 +3292,12 @@ function buildMissionPlanningSection(planningWrapper, budgetWrapper, commWrapper
     md += `| :--- | :--- | :--- | :--- | :--- |\n`;
     plan.tasks.forEach((t) => {
       const deps = Array.isArray(t.dependsOn) && t.dependsOn.length > 0 ? t.dependsOn.join(', ') : 'None';
-      md += `| \`${t.id}\` | ${t.day || '-'} | ${t.title || ''} | ${t.owner || 'Lead'} | ${deps} |\n`;
+      const taskDesc = [
+        t.title || '',
+        t.deliverable ? `Deliverable: ${t.deliverable}` : null,
+        t.completionCriteria ? `Done when: ${t.completionCriteria}` : null,
+      ].filter(Boolean).join(' — ');
+      md += `| \`${t.id}\` | ${t.day || t.phase || '-'} | ${taskDesc} | ${t.owner || 'Lead'} | ${deps} |\n`;
     });
     md += `\n`;
   }

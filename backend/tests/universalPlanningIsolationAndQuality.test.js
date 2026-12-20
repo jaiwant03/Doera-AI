@@ -1,0 +1,203 @@
+import conversationContextEngine from '../src/services/conversationContextEngine.js';
+import { universalIntentService } from '../src/services/universalIntentService.js';
+import { agentGraph } from '../src/workflows/agentGraph.js';
+import { buildUniversalResponse } from '../src/services/universalResponseBuilder.js';
+
+async function runPlan(userRequest, extra = {}) {
+  const intent = await universalIntentService.understandRequest(userRequest, [], '', '');
+  const res = await agentGraph.invoke({
+    taskId: `upq_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+    userId: 'universal-planning-tester',
+    userRequest,
+    historyContext: '',
+    attachments: [],
+    intentAnalysis: intent,
+    ...extra,
+  });
+  return { intent, res, md: buildUniversalResponse(res) };
+}
+
+function checkFollowUp(phrase, lastPlan, lastBudget) {
+  return conversationContextEngine.analyzeFollowUpIntent({
+    text: phrase,
+    lower: phrase.toLowerCase(),
+    hasIncomingAttachments: false,
+    hasEffectiveAttachments: false,
+    activeCategory: 'MISSION_PLANNING',
+    lastPlan,
+    lastBudget,
+    lastDocumentAnalysis: null,
+    lastVisionAnalysis: null,
+    lastCalculation: null,
+    lastChartConfig: null,
+    rawMessages: [{ role: 'user', content: lastPlan?.objective || 'Previous plan' }],
+    retainedDocumentFiles: [],
+    missingBufferDocuments: [],
+  });
+}
+
+describe('Universal Multi-Agent Planning, Context Isolation & Plan Quality', () => {
+  describe('Test Group A — Independent Mission Isolation (no cross-mission contamination)', () => {
+    const pairs = [
+      [
+        'Plan a 5-day startup product launch campaign with a budget of ₹75,000.',
+        'Organize a 4-day community health awareness campaign for 500 residents with a budget of ₹40,000.',
+      ],
+      [
+        'Organize a 24-hour college hackathon for 200 participants with a budget of ₹60,000.',
+        'Plan a fundraising campaign for student scholarships with a goal of ₹1,50,000.',
+      ],
+      [
+        'Create a 7-day digital marketing campaign for a SaaS tool with ₹50,000.',
+        'Organize a 2-day educational workshop for 120 students with ₹25,000.',
+      ],
+      [
+        'Plan a 2-day industrial visit for 80 students with a budget of ₹30,000.',
+        'Organize a 3-day campus sustainability event for 300 attendees with ₹45,000.',
+      ],
+      [
+        'Organize a 1-day community outreach event for 150 residents.',
+        'Create a 6-month business product launch roadmap for an AI startup.',
+      ],
+      [
+        'Plan a 5-day product launch campaign for 100 attendees with ₹80,000.',
+        'Organize a 3-day wellness awareness campaign for 400 residents with ₹35,000.',
+      ],
+    ];
+
+    test.each(pairs)('new mission "%s" -> "%s" resets prior mission context', async (firstPrompt, secondPrompt) => {
+      const first = await runPlan(firstPrompt);
+      const det = checkFollowUp(secondPrompt, first.res.planningData, first.res.budgetData);
+      expect(det.isFollowUp).toBe(false);
+      expect(det.isExplicitDomainSwitch).toBe(true);
+      expect(det.followUpType).toBe('NEW_INDEPENDENT_TASK');
+
+      const second = await runPlan(secondPrompt);
+      expect(second.res.planningData.objective).toBe(secondPrompt);
+      expect(second.res.planningData.missionTitle).not.toBe(first.res.planningData.missionTitle);
+    });
+
+    test('Startup product launch -> Community health campaign preserves 500 residents, 4 days, ₹40,000 with zero startup leakage', async () => {
+      const launch = await runPlan('Plan a 5-day startup product launch campaign with a budget of ₹75,000.');
+      const healthPrompt =
+        'Organize a 4-day community health awareness campaign for 500 residents with a budget of ₹40,000. Include qualified healthcare professionals, emergency arrangements, daily activity schedule, and measurable targets.';
+      const det = checkFollowUp(healthPrompt, launch.res.planningData, launch.res.budgetData);
+      expect(det.isFollowUp).toBe(false);
+
+      const health = await runPlan(healthPrompt);
+      expect(health.res.planningData.scale.participants).toBe(500);
+      expect(health.res.planningData.scale.days).toBe(4);
+      expect(health.res.budgetData.totalBudget).toBe(40000);
+      expect(health.md).toContain('500 Residents');
+      expect(health.md).toContain('Day 4');
+      expect(health.md).toContain('Qualified Healthcare Professionals');
+      expect(health.md).toContain('First-Aid');
+      expect(health.md).not.toMatch(/Social Media & Digital Marketing/i);
+      expect(health.md).not.toContain('75,000');
+    });
+  });
+
+  describe('Test Group B — Correct Follow-Up Handling', () => {
+    const baseHealthPrompt =
+      'Organize a 4-day community health awareness campaign for 500 residents with a budget of ₹40,000.';
+
+    test('handles resident increase, healthcare professional addition, budget reduction, first-aid, senior session, KPIs, and responsibilities', async () => {
+      const base = await runPlan(baseHealthPrompt);
+
+      // 1. Increase residents to 700
+      const det1 = checkFollowUp('Increase the residents to 700.', base.res.planningData, base.res.budgetData);
+      expect(det1.isFollowUp).toBe(true);
+      expect(det1.followUpType).toBe('MISSION_PLANNING_CONTINUATION');
+      const fu1 = await runPlan('Increase the residents to 700.', {
+        isFollowUp: true,
+        followUpType: 'MISSION_PLANNING_CONTINUATION',
+        lastPlan: base.res.planningData,
+        lastBudget: base.res.budgetData,
+      });
+      expect(fu1.res.planningData.scale.participants).toBe(700);
+
+      // 2. Add two more healthcare professionals (from 4 -> 6)
+      const fu2 = await runPlan('Add two more healthcare professionals.', {
+        isFollowUp: true,
+        followUpType: 'MISSION_PLANNING_CONTINUATION',
+        lastPlan: fu1.res.planningData,
+        lastBudget: fu1.res.budgetData,
+      });
+      const clin = fu2.res.planningData.volunteers.find((v) => /healthcare/i.test(v.roleTitle));
+      expect(clin.headcount).toBe(6);
+
+      // 3. Reduce budget to ₹35,000
+      const fu3 = await runPlan('Reduce the budget to ₹35,000.', {
+        isFollowUp: true,
+        followUpType: 'MISSION_PLANNING_CONTINUATION',
+        lastPlan: fu2.res.planningData,
+        lastBudget: fu2.res.budgetData,
+      });
+      expect(fu3.res.budgetData.totalBudget).toBe(35000);
+
+      // 4. Add a first-aid station & expand emergency arrangements
+      const fu4 = await runPlan('Expand the emergency arrangements and add a first-aid station.', {
+        isFollowUp: true,
+        followUpType: 'MISSION_PLANNING_CONTINUATION',
+        lastPlan: fu3.res.planningData,
+        lastBudget: fu3.res.budgetData,
+      });
+      expect(fu4.md).toMatch(/first-aid|emergency/i);
+
+      // 5. Include a separate session for senior citizens
+      const fu5 = await runPlan('Include a separate session for senior citizens.', {
+        isFollowUp: true,
+        followUpType: 'MISSION_PLANNING_CONTINUATION',
+        lastPlan: fu4.res.planningData,
+        lastBudget: fu4.res.budgetData,
+      });
+      expect(fu5.md).toMatch(/Senior Citizens/i);
+
+      // 6. Add numerical KPIs & fill missing responsibilities
+      const fu6 = await runPlan('Add numerical KPIs and fill in the missing team responsibilities.', {
+        isFollowUp: true,
+        followUpType: 'MISSION_PLANNING_CONTINUATION',
+        lastPlan: fu5.res.planningData,
+        lastBudget: fu5.res.budgetData,
+      });
+      expect(fu6.md).toContain('Objectives & Measurable Targets (KPIs)');
+      expect(fu6.res.planningData.kpis.length).toBeGreaterThanOrEqual(3);
+    });
+  });
+
+  describe('Test Group C & D & E — NLU, Budget Arithmetic, Schedule & Plan Completeness', () => {
+    test('Startup launch budget reconciles exactly to ₹75,000 with contingency inside total and non-empty team responsibilities', async () => {
+      const { res, md } = await runPlan(
+        'Plan a 5-day startup product launch campaign with a budget of ₹75,000. Include product demonstrations, social media marketing, customer outreach, launch-day activities, team responsibilities, and measurable targets.'
+      );
+      expect(res.budgetData.totalBudget).toBe(75000);
+      const sum = res.budgetData.lineItems.reduce((s, r) => s + Number(r.amount || 0), 0);
+      expect(sum).toBe(75000);
+      expect(md).toContain('Objectives & Measurable Targets (KPIs)');
+      expect(md).toContain('Team Responsibilities');
+      expect(md).not.toMatch(/\|\s*\|\s*$/m); // No empty last column in tables
+    });
+
+    test('Health awareness budget reconciles exactly to ₹40,000 and does not invent confirmed clinical credentials', async () => {
+      const { res, md } = await runPlan(
+        'Organize a 4-day community health awareness campaign for 500 residents with a budget of ₹40,000.'
+      );
+      expect(res.budgetData.totalBudget).toBe(40000);
+      const sum = res.budgetData.lineItems.reduce((s, r) => s + Number(r.amount || 0), 0);
+      expect(sum).toBe(40000);
+      expect(md).toMatch(/unconfirmed|proposed|unverified/i);
+      expect(md).not.toMatch(/\bconfirmed booking\b/i);
+    });
+
+    test('Informal and short planning requests still route to MISSION_PLANNING', async () => {
+      for (const q of [
+        'help me organize a 2-day community blood donation camp for 200 people',
+        'Plan a 3-day sports tournament for 16 teams with ₹30,000',
+      ]) {
+        const { intent, md } = await runPlan(q);
+        expect(intent.primaryCategory).toBe('MISSION_PLANNING');
+        expect(md).not.toContain('Dataset Required');
+      }
+    });
+  });
+});
