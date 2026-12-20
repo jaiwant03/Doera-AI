@@ -294,9 +294,10 @@ describe('Universal Multi-Agent Planning & Adaptive NLU (50+ Scenarios)', () => 
     const venueCheck = verifyRes.verificationChecks.find((c) => c.checkName === 'VENUE_CAPACITY_SUFFICIENT');
     expect(venueCheck.status).toBe('Needs Attention');
 
-    // 5. Honest Planning vs Execution status (never COMPLETED for generated plans)
-    expect(responseText).toContain('**Execution Status**: `NOT_STARTED`');
-    expect(responseText).not.toContain('**Execution Status**: `COMPLETED`');
+    // 5. Honest Planning vs Execution status in natural language (never COMPLETED or raw internal enums)
+    expect(responseText).toMatch(/proposed execution plan/i);
+    expect(responseText).not.toContain('`NOT_STARTED`');
+    expect(responseText).not.toContain('`COMPLETED`');
     expect(responseText).toContain('International Registration & Eligibility');
   });
 
@@ -526,29 +527,17 @@ describe('Universal Multi-Agent Planning & Adaptive NLU (50+ Scenarios)', () => 
     expect(intl.institutionalApprovalsAndTravelDocs).toContain('PENDING_CONFIRMATION');
     expect(intl.accessibilityAndTechSupport).toContain('PENDING_CONFIRMATION');
 
-    // Verification count reconciliation & honest status
+    // Verification count reconciliation & honest status (backend metadata intact, user-facing response clean)
     const vs = verifyRes.verificationSummary;
     expect(vs.passedCount + vs.needsAttentionCount + vs.notVerifiedCount + vs.failedCount).toBe(vs.totalChecks);
     expect(verifyRes.verified).toBe(false);
     expect(vs.planningStatus).toBe('PLANNED_PENDING_CONFIRMATION');
     expect(vs.executionStatus).toBe('NOT_STARTED');
-    expect(responseText).toContain('**Planning Status**: `PLANNED_PENDING_CONFIRMATION`');
-    expect(responseText).toContain('**Execution Status**: `NOT_STARTED`');
-
-    // Displayed verification table rows === Audit Summary Total
-    const auditLine = responseText.split('\n').find((l) => l.includes('**Audit Summary**:'));
-    expect(auditLine).toBeTruthy();
-    const totalMatch = auditLine.match(/Total:\s*(\d+)/);
-    const countsMatch = auditLine.match(/(\d+)\s*Passed\s*·\s*(\d+)\s*Needs Attention\s*·\s*(\d+)\s*Not Verified\s*·\s*(\d+)\s*Failed/);
-    expect(totalMatch).toBeTruthy();
-    expect(countsMatch).toBeTruthy();
-    const displayedSum = Number(countsMatch[1]) + Number(countsMatch[2]) + Number(countsMatch[3]) + Number(countsMatch[4]);
-    expect(displayedSum).toBe(Number(totalMatch[1]));
-    const valSection = responseText.split('Validation and Assumptions')[1] || '';
-    const displayedRows = valSection
-      .split('\n')
-      .filter((l) => l.startsWith('| ') && !l.startsWith('| Validation Check') && !l.startsWith('| :---')).length;
-    expect(displayedRows).toBe(Number(totalMatch[1]));
+    expect(responseText).toMatch(/proposed execution plan/i);
+    expect(responseText).not.toContain('PLANNED_PENDING_CONFIRMATION');
+    expect(responseText).not.toContain('NOT_STARTED');
+    expect(responseText).not.toContain('**Audit Summary**:');
+    expect(responseText).toContain('Key Assumptions & Considerations');
   });
 
   test('Phase 14: Multi-block 24h continuous schedule computes exact 24h (never 14.98h) & meal insufficiency warning', () => {
@@ -632,7 +621,7 @@ describe('Universal Multi-Agent Planning & Adaptive NLU (50+ Scenarios)', () => 
       const vs = res.verifyRes.verificationSummary;
       expect(vs.notApplicableCount).toBeGreaterThanOrEqual(1);
       expect(vs.passedCount + vs.needsAttentionCount + vs.notVerifiedCount + vs.failedCount + vs.notApplicableCount).toBe(vs.totalChecks);
-      expect(res.responseText).toContain('Not Applicable');
+      expect(res.responseText).not.toContain('Not Applicable');
     }
   });
 });

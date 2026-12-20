@@ -218,9 +218,9 @@ export const buildUniversalResponse = (taskOrPayload) => {
   }
 
   // ==========================================
-  // SECTION E: SOURCE AND VERIFICATION DETAILS
+  // SECTION E: SOURCE CITATIONS & CONFLICT NOTES (Natural Language Only)
   // ==========================================
-  if (!renderedIntegratedVerificationAndNextSteps && (evidence.length > 0 || verificationDimensions.length > 0)) {
+  if (!renderedIntegratedVerificationAndNextSteps && (evidence.length > 0 || (outcome.conflicts && outcome.conflicts.length > 0))) {
     md += buildVerificationSection(evidence, verificationDimensions, outcome.conflicts);
   }
 
@@ -261,7 +261,7 @@ export const buildUniversalResponse = (taskOrPayload) => {
     // Already rendered domain-tailored Next Steps inside the integrated layout
   } else if (isLocalResearch) {
     md += `### Next Steps\n\n1. Review the verified candidate providers and comparative matrix above.\n2. Use the verified contact numbers, website links, or directions to independently decide whether to contact a provider.\n3. Feel free to refine your research criteria with specific neighborhoods, brands, or service requirements.\n`;
-  } else {
+  } else if (!(category === 'GENERAL_QUESTION' && (directAnswer || outcome?.responseReceived) && contacts.length === 0 && !booking && !pendingApproval)) {
     md += buildNextStepsSection(status, isConfirmed, contacts, pendingApproval);
   }
 
@@ -2745,32 +2745,20 @@ function buildAutoProviderComparisonTable(contacts) {
 /**
  * Section E: Verification & Evidence
  */
-function buildVerificationSection(evidence, dimensions, conflicts) {
-  let md = `### Evidence & Verification Dimensions\n\n`;
-  if (dimensions && dimensions.length > 0) {
-    md += `**Verification Dimensions Evaluated**:\n`;
-    dimensions.forEach((d) => {
-      const badge = d.status === 'VERIFIED' ? '✓ Verified' : (d.status === 'PENDING' ? '⏳ Pending' : '⚠️ Awaiting');
-      md += `- \`${d.dimension || d}\`: **${badge}**${d.note ? ` — *${d.note}*` : ''}\n`;
-    });
-    md += `\n`;
-  }
-
-  if (evidence && evidence.length > 0) {
-    md += `**Source Citations & Retrieval Audit**:\n`;
-    evidence.slice(0, 3).forEach((e) => {
-      const dateStr = e.retrievedAt ? `(Retrieved ${new Date(e.retrievedAt).toLocaleDateString()})` : '';
-      if (e.url && e.url.startsWith('http')) {
-        md += `- [${e.title || 'Verified Citation'}](${e.url}) ${dateStr}\n`;
-      } else {
-        md += `- **${e.title || 'Audit Reference'}**: \`${e.url || e.referenceId}\` ${dateStr}\n`;
-      }
+function buildVerificationSection(evidence, _dimensions, conflicts) {
+  let md = '';
+  const httpEvidence = (Array.isArray(evidence) ? evidence : []).filter((e) => e?.url && String(e.url).startsWith('http'));
+  if (httpEvidence.length > 0) {
+    md += `### Sources\n\n`;
+    httpEvidence.slice(0, 3).forEach((e) => {
+      const dateStr = e.retrievedAt ? ` (Retrieved ${new Date(e.retrievedAt).toLocaleDateString()})` : '';
+      md += `- [${e.title || 'Source'}](${e.url})${dateStr}\n`;
     });
     md += `\n`;
   }
 
   if (conflicts && conflicts.length > 0) {
-    md += `> ⚠️ **Source Conflict Audit**: ${conflicts.join(' ')}\n\n`;
+    md += `> Note: ${conflicts.map((c) => c?.message || String(c)).join(' ')}\n\n`;
   }
 
   return md;
@@ -3076,7 +3064,15 @@ function buildMissionPlanningSection(planningWrapper, budgetWrapper, commWrapper
   if (Array.isArray(plan?.requirements) && plan.requirements.length > 0) {
     md += `- **Special Requirements**: ${plan.requirements.join(', ')}\n`;
   }
-  md += `- **Planning Status**: \`${planningStatusLabel}\` | **Execution Status**: \`${executionStatusLabel}\`\n`;
+  if (hasRealExecution) {
+    md += `- **Status**: Execution is underway based on confirmed actions.\n`;
+  } else if (failedCount > 0) {
+    md += `- **Status**: This is a proposed execution plan with resource or budget constraints that should be addressed before confirmation.\n`;
+  } else if (drafts.length > 0) {
+    md += `- **Status**: This is a proposed plan with draft communications ready for your review before sending.\n`;
+  } else {
+    md += `- **Status**: This is a proposed execution plan. Activities can begin once the venue, vendor quotations, and institutional approvals are confirmed.\n`;
+  }
   if (Array.isArray(plan?.sharedContext?.assumptions) && plan.sharedContext.assumptions.length > 0) {
     md += `- **Working Defaults**: ${plan.sharedContext.assumptions.join(' ')}\n`;
   }
@@ -3190,32 +3186,34 @@ function buildMissionPlanningSection(planningWrapper, budgetWrapper, commWrapper
     });
     if (plan?.resourcePlan?.internationalRequirements) {
       const intl = plan.resourcePlan.internationalRequirements;
+      const cleanIntlText = (txt) => String(txt || '').replace(/^PENDING_CONFIRMATION:\s*/i, '');
       if (intl.eventFormat) {
-        md += `| International Event Format | \`${intl.eventFormat}\` (${intl.formatConfirmed ? 'Confirmed' : 'Format Confirmation Pending'}) |\n`;
+        const formatReadable = String(intl.eventFormat).replace(/_/g, ' ').toLowerCase();
+        md += `| International Event Format | ${formatReadable.charAt(0).toUpperCase() + formatReadable.slice(1)} (${intl.formatConfirmed ? 'Confirmed' : 'To be confirmed'}) |\n`;
       }
       if (intl.registrationAndEligibility) {
-        md += `| International Registration & Eligibility | ${intl.registrationAndEligibility} |\n`;
+        md += `| International Registration & Eligibility | ${cleanIntlText(intl.registrationAndEligibility)} |\n`;
       }
       if (intl.formatAndHybridAccess) {
-        md += `| Remote & Hybrid Participation Access | ${intl.formatAndHybridAccess} |\n`;
+        md += `| Remote & Hybrid Participation Access | ${cleanIntlText(intl.formatAndHybridAccess)} |\n`;
       }
       if (intl.mentorAndJudgeOnboarding) {
-        md += `| International Mentor & Judge Onboarding | ${intl.mentorAndJudgeOnboarding} |\n`;
+        md += `| International Mentor & Judge Onboarding | ${cleanIntlText(intl.mentorAndJudgeOnboarding)} |\n`;
       }
       if (intl.timeZoneCoordination) {
-        md += `| Time-Zone Coordination | ${intl.timeZoneCoordination} |\n`;
+        md += `| Time-Zone Coordination | ${cleanIntlText(intl.timeZoneCoordination)} |\n`;
       }
       if (intl.submissionAndCollaborationInfra) {
-        md += `| Submission & Collaboration Tools | ${intl.submissionAndCollaborationInfra} |\n`;
+        md += `| Submission & Collaboration Tools | ${cleanIntlText(intl.submissionAndCollaborationInfra)} |\n`;
       }
       if (intl.communicationArrangements) {
-        md += `| International Communications | ${intl.communicationArrangements} |\n`;
+        md += `| International Communications | ${cleanIntlText(intl.communicationArrangements)} |\n`;
       }
       if (intl.institutionalApprovalsAndTravelDocs) {
-        md += `| Institutional Approvals & Travel Docs | ${intl.institutionalApprovalsAndTravelDocs} |\n`;
+        md += `| Institutional Approvals & Travel Docs | ${cleanIntlText(intl.institutionalApprovalsAndTravelDocs)} |\n`;
       }
       if (intl.accessibilityAndTechSupport) {
-        md += `| Accessibility & 24/7 Tech Support | ${intl.accessibilityAndTechSupport} |\n`;
+        md += `| Accessibility & 24/7 Tech Support | ${cleanIntlText(intl.accessibilityAndTechSupport)} |\n`;
       }
     }
     md += `\n`;
@@ -3223,20 +3221,30 @@ function buildMissionPlanningSection(planningWrapper, budgetWrapper, commWrapper
     if (capAssessment?.hasUserProvidedCapacities && Array.isArray(capAssessment.items)) {
       const providedOrShort = capAssessment.items.filter((it) => it.source === 'USER_PROVIDED' || it.feasibility === 'INSUFFICIENT');
       if (providedOrShort.length > 0) {
-        md += `#### Resource Capacity Feasibility\n\n`;
-        md += `| Resource | Available | Required | Shortfall | Feasibility | Source |\n`;
+        const feasibilityLabel = (f) => {
+          if (f === 'INSUFFICIENT') return 'Shortfall';
+          if (f === 'SUFFICIENT') return 'Meets estimate';
+          return 'Needs confirmation';
+        };
+        const sourceLabel = (s) => {
+          if (s === 'USER_PROVIDED') return 'Provided by you';
+          if (s === 'CONFLICTING_USER_PROVIDED') return 'Conflicting inputs (needs confirmation)';
+          return 'Estimated';
+        };
+        md += `#### Resource Capacity Overview\n\n`;
+        md += `| Resource | Available | Required | Shortfall | Assessment | Basis |\n`;
         md += `| :--- | ---: | ---: | ---: | :--- | :--- |\n`;
         providedOrShort.forEach((it) => {
-          const availText = it.available !== null && it.available !== undefined ? `${it.available} ${it.unit}` : 'Unconfirmed';
-          const reqText = it.required !== null && it.required !== undefined ? `${it.required} ${it.unit}` : 'TBD';
+          const availText = it.available !== null && it.available !== undefined ? `${it.available} ${it.unit}` : 'To be confirmed';
+          const reqText = it.required !== null && it.required !== undefined ? `${it.required} ${it.unit}` : 'To be determined';
           const shortText = it.shortfall > 0 ? `${it.shortfall} ${it.unit}` : '0';
-          md += `| ${it.name} | ${availText} | ${reqText} | ${shortText} | **${it.feasibility}** | \`${it.status}\` |\n`;
+          md += `| ${it.name} | ${availText} | ${reqText} | ${shortText} | ${feasibilityLabel(it.feasibility)} | ${sourceLabel(it.status)} |\n`;
         });
         md += `\n`;
         if (capAssessment.hasShortfalls) {
-          md += `**Capacity Shortfall Recommendations**:\n`;
+          md += `**Capacity Recommendations**:\n`;
           capAssessment.shortfalls.forEach((s) => {
-            md += `- **${s.name}** (${s.available} ${s.unit} available < ${s.required} ${s.unit} required): ${s.recommendation}\n`;
+            md += `- **${s.name}** (${s.available} ${s.unit} available vs. ${s.required} ${s.unit} recommended): ${s.recommendation}\n`;
           });
           md += `\n`;
         }
@@ -3332,34 +3340,35 @@ function buildMissionPlanningSection(planningWrapper, budgetWrapper, commWrapper
     return true;
   });
 
-  if (userFacingChecks.length > 0 || combinedMissing.length > 0 || combinedConflicts.length > 0) {
-    md += `### ${sectionNum++}. Validation and Assumptions\n\n`;
-    if (userFacingChecks.length > 0) {
-      md += `**Audit Summary**: ${passedCount} Passed · ${needsAttentionCount} Needs Attention · ${notVerifiedCount} Not Verified · ${failedCount} Failed${notApplicableCount > 0 ? ` · ${notApplicableCount} Not Applicable` : ''} (Total: ${userFacingChecks.length})\n\n`;
-    }
-    if (userFacingChecks.length > 0) {
-      md += `| Validation Check | Status | Finding |\n`;
-      md += `| :--- | :--- | :--- |\n`;
-      userFacingChecks.forEach((d) => {
-        const label = d.dimension || d.checkName || 'Check';
-        const statusText = String(d.status || '').toLowerCase() === 'failed' ? 'Failed' : formatVerificationStatusBadge(d.status);
-        const ev = String(d.evidence || d.note || d.explanation || 'Audited.').replace(/\|/g, '/').replace(/\n+/g, ' ');
-        md += `| ${label} | ${statusText} | ${ev} |\n`;
-      });
-      md += `\n`;
-    }
+  const naturalFindings = userFacingChecks
+    .filter((d) => {
+      const st = String(d.status || '').toLowerCase();
+      return st === 'failed' || st === 'needs attention' || st === 'needs_attention';
+    })
+    .map((d) => String(d.evidence || d.note || d.explanation || '').trim())
+    .filter((ev) => ev && !seenMissingKeys.has(ev.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()));
+
+  if (combinedConflicts.length > 0 || combinedMissing.length > 0 || naturalFindings.length > 0) {
+    md += `### ${sectionNum++}. Key Assumptions & Considerations\n\n`;
     if (combinedConflicts.length > 0) {
-      md += `**Conflicts Requiring Attention**:\n`;
       combinedConflicts.forEach((c) => {
-        md += `- **${c.type || 'Conflict'}**: ${c.message || String(c)}\n`;
+        md += `- ${c.message || String(c)}\n`;
       });
-      md += `\n`;
+    }
+    if (naturalFindings.length > 0) {
+      naturalFindings.forEach((f) => {
+        md += `- ${f}\n`;
+      });
     }
     if (combinedMissing.length > 0) {
-      md += `**Pending Confirmations & Unverified Assumptions**:\n`;
-      combinedMissing.forEach((m) => (md += `- ${m}\n`));
-      md += `\n`;
+      combinedMissing.forEach((m) => {
+        const cleanM = String(m)
+          .replace(/^PENDING_CONFIRMATION:\s*/i, '')
+          .replace(/\bTBD\b/g, 'to be assigned');
+        md += `- ${cleanM}\n`;
+      });
     }
+    md += `\n`;
   }
 
   // 11. Next Steps

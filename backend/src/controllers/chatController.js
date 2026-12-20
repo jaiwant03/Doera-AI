@@ -12,7 +12,6 @@ import { evaluateDeterministicGeneralQuery } from '../services/nlp/index.js';
 import modelManager from '../services/modelManager.js';
 import usageService, { QuotaExceededError } from '../services/usageService.js';
 import buildUniversalResponse from '../services/universalResponseBuilder.js';
-import { formatUserFacingResponse } from '../services/userFacingFormatter.js';
 import universalIntentService, { CATEGORIES } from '../services/universalIntentService.js';
 import locationService from '../services/locationService.js';
 import extractAndRegisterDeliverables from '../services/deliverableExtractor.js';
@@ -467,7 +466,7 @@ export const streamMessage = async (req, res) => {
             locationData,
           });
 
-          const aiMessageContent = redactSecrets(formatUserFacingResponse(buildUniversalResponse(task), task), { redactGenericJwt: false });
+          const aiMessageContent = redactSecrets(buildUniversalResponse(task), { redactGenericJwt: false });
 
           const aiMessage = await Message.create({
             conversationId: conversation._id,
@@ -769,7 +768,7 @@ export const streamMessage = async (req, res) => {
       });
       const aiMessageContent = postDocOutcome.failed
         ? postDocOutcome.failureMessage
-        : redactSecrets(formatUserFacingResponse(buildUniversalResponse(task), task), { redactGenericJwt: false });
+        : redactSecrets(buildUniversalResponse(task), { redactGenericJwt: false });
 
       const alignmentAudit = validateResponseAlignment({
         userRequest: effectiveMessage,
@@ -1245,7 +1244,7 @@ export const sendMessage = async (req, res, next) => {
             locationData,
           });
 
-          const aiMessageContent = redactSecrets(formatUserFacingResponse(buildUniversalResponse(task), task), { redactGenericJwt: false });
+          const aiMessageContent = redactSecrets(buildUniversalResponse(task), { redactGenericJwt: false });
 
           const aiMessage = await Message.create({
             conversationId: conversation._id,
@@ -1597,7 +1596,7 @@ export const sendMessage = async (req, res, next) => {
       });
       const aiMessageContent = postDocOutcome.failed
         ? postDocOutcome.failureMessage
-        : redactSecrets(formatUserFacingResponse(buildUniversalResponse(task), task), { redactGenericJwt: false });
+        : redactSecrets(buildUniversalResponse(task), { redactGenericJwt: false });
 
       const alignmentAudit = validateResponseAlignment({
         userRequest: effectiveMessage,

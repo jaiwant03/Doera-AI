@@ -154,9 +154,9 @@ describe('Phase 11 — 100+ Scenario Reproducible Evaluation Matrix', () => {
       }
       const venueCheck = res.verifyRes.verificationChecks.find((c) => c.checkName === 'VENUE_CONFIRMATION_STATUS');
       expect(venueCheck.status).toBe(expectedStatus);
-      expect(res.md).toContain('Resource Capacity Feasibility');
+      expect(res.md).toContain('Resource Capacity Overview');
       if (expectedShortfalls.length > 0) {
-        expect(res.md).toContain('INSUFFICIENT');
+        expect(res.md).toContain('Shortfall');
       }
     }
   );
