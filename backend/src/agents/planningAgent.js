@@ -1752,6 +1752,7 @@ Output JSON ONLY:
     const isFest = /\b(fest|festival|cultural|carnival|concert|music)\b/i.test(lower);
     const isMeetup = /\b(meetup|networking|offsite|townhall|community event)\b/i.test(lower);
 
+    const days = Math.max(1, Number(requestedDays) || (isHackathon ? 2 : 1));
     if (
       !isHackathon &&
       !isBootcamp &&
@@ -1768,7 +1769,6 @@ Output JSON ONLY:
     const assumedParticipants = !participantCount;
     const paxRole = constraints.participantRole || (isWorkshop || isBootcamp ? 'attendees' : isConference ? 'delegates' : 'participants');
     const paxRoleCap = paxRole.charAt(0).toUpperCase() + paxRole.slice(1);
-    const days = Math.max(1, Number(requestedDays) || (isHackathon ? 2 : 1));
     const domain = isHackathon
       ? 'hackathon'
       : isBootcamp
