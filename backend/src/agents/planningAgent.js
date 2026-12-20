@@ -265,15 +265,19 @@ export function validateSchedule(schedule = [], { requestedDays = null, requeste
     ? Number((totalElapsedMinutes / 60).toFixed(2))
     : null;
   const activeProgramHours = Number((sumDailySpanMinutes / 60).toFixed(2));
+  const calendarDatesSpanned = isContinuousTimeline
+    ? (schedule[0]?.calendarSpanDays || Math.max(1, Math.ceil(((continuousOriginMin ?? 540) + totalElapsedMinutes) / (24 * 60))))
+    : schedule.length;
+  const separateDailySchedules = isContinuousTimeline ? 0 : schedule.length;
   if (isContinuousTimeline && requestedHours && Math.abs(totalHoursCovered - Number(requestedHours)) > 0.05) {
     elapsedLabelsValid = false;
     chronologyIssues.push(`Continuous timeline ends at +${totalHoursCovered}h instead of requested +${requestedHours}h.`);
   }
 
-  const expectedDays = isContinuousHours && requestedHours
-    ? schedule.length
+  const expectedDays = isContinuousTimeline
+    ? calendarDatesSpanned
     : (requestedDays || schedule.length);
-  const daysCovered = schedule.length;
+  const daysCovered = isContinuousTimeline ? calendarDatesSpanned : schedule.length;
   const durationMatch = isContinuousTimeline && requestedHours
     ? Math.abs(totalHoursCovered - Number(requestedHours)) <= 0.05
     : daysCovered === expectedDays;
@@ -311,7 +315,11 @@ export function validateSchedule(schedule = [], { requestedDays = null, requeste
     elapsedLabelsValid,
     isContinuousTimeline,
     totalHoursCovered,
+    continuousDurationHours: totalHoursCovered,
+    continuousPeriods24h: isContinuousTimeline && totalHoursCovered ? Number((totalHoursCovered / 24).toFixed(2)) : null,
     activeProgramHours,
+    calendarDatesSpanned,
+    separateDailySchedules,
     daysCovered,
     expectedDays,
     durationMatch,
@@ -1163,13 +1171,13 @@ Output JSON ONLY:
         const techVol = Math.min(resourcePlan.staffing.avAndItSupport, Math.max(1, totalVol - secVol - regStaff - 1));
         const hospVol = Math.max(1, totalVol - secVol - regStaff - techVol);
         return [
-          { team: 'Core Organizing Committee', roleTitle: 'Event Organizers', headcount: resourcePlan.headcount.organizers, responsibilities: 'Overall governance, institutional approvals, vendor coordination & schedule control (lead TBD)' },
-          { team: 'Registration & Check-In Desk', roleTitle: 'Registration Volunteers', headcount: regStaff, responsibilities: `Check-in, ID verification, ${resourcePlan.materials[0].totalAllocated} badge handovers (lead TBD)` },
-          { team: 'Technical & A/V Support', roleTitle: 'Technical Volunteers', headcount: techVol, responsibilities: `Mics, slides, ${resourcePlan.venue.wifiConcurrentDevices}-device Wi-Fi check & repo lock (lead TBD)` },
-          { team: 'Security & Participant Welfare', roleTitle: 'Security & Welfare Volunteers', headcount: secVol, responsibilities: 'Entry access control, overnight perimeter security, rest-zone supervision & emergency first-aid escalation (lead TBD)' },
-          { team: 'Hospitality & Meals Team', roleTitle: 'Hospitality Volunteers', headcount: hospVol, responsibilities: `Catering coordination (${resourcePlan.catering.totalMealPacks} total servings across ${durationText}), ${resourcePlan.catering.hydrationStations} hydration stations (lead TBD)` },
-          { team: roleVerb, roleTitle: 'Mentors / Facilitators', headcount: resourcePlan.headcount.mentors, responsibilities: 'Technical mentoring, participant guidance & rubric support (assignees TBD)' },
-          ...(resourcePlan.headcount.judges > 0 ? [{ team: 'Judging Panel', roleTitle: 'Judges / Evaluators', headcount: resourcePlan.headcount.judges, responsibilities: 'Project evaluation, finalist demo scoring & winner selection (assignees TBD)' }] : []),
+          { functionalTeam: 'Governance & Core Operations', team: 'Core Organizing Committee', roleTitle: 'Event Organizers', headcount: resourcePlan.headcount.organizers, responsibilities: 'Overall governance, institutional approvals, vendor coordination & schedule control (lead TBD)' },
+          { functionalTeam: 'Participant & Hospitality Operations', team: 'Registration & Check-In Desk', roleTitle: 'Registration Volunteers', headcount: regStaff, responsibilities: `Check-in, ID verification, ${resourcePlan.materials[0].totalAllocated} badge handovers (lead TBD)` },
+          { functionalTeam: 'Participant & Hospitality Operations', team: 'Hospitality & Meals Team', roleTitle: 'Hospitality Volunteers', headcount: hospVol, responsibilities: `Catering coordination (${resourcePlan.catering.totalMealPacks} total servings across ${durationText}), ${resourcePlan.catering.hydrationStations} hydration stations (lead TBD)` },
+          { functionalTeam: 'Technical & Infrastructure', team: 'Technical & A/V Support', roleTitle: 'Technical Volunteers', headcount: techVol, responsibilities: `Mics, slides, ${resourcePlan.venue.wifiConcurrentDevices}-device Wi-Fi check & repo lock (lead TBD)` },
+          { functionalTeam: 'Safety, Security & Welfare', team: 'Security & Participant Welfare', roleTitle: 'Security & Welfare Volunteers', headcount: secVol, responsibilities: 'Entry access control, overnight perimeter security, rest-zone supervision & emergency first-aid escalation (lead TBD)' },
+          { functionalTeam: 'Mentorship & Advisory', team: roleVerb, roleTitle: 'Mentors / Facilitators', headcount: resourcePlan.headcount.mentors, responsibilities: 'Technical mentoring, participant guidance & rubric support (assignees TBD)' },
+          ...(resourcePlan.headcount.judges > 0 ? [{ functionalTeam: 'Evaluation & Judging', team: 'Judging Panel', roleTitle: 'Judges / Evaluators', headcount: resourcePlan.headcount.judges, responsibilities: 'Project evaluation, finalist demo scoring & winner selection (assignees TBD)' }] : []),
         ];
       })(),
       risks: riskAssessment.risks.map((r) => ({

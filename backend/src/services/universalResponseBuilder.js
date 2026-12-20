@@ -3221,12 +3221,13 @@ function buildMissionPlanningSection(planningWrapper, budgetWrapper, commWrapper
   // 7. Team Responsibilities
   if (plan?.volunteers && plan.volunteers.length > 0) {
     const totalTeamHeadcount = plan.volunteers.reduce((s, v) => s + (Number(v.headcount) || 0), 0);
+    const functionalTeamsCount = new Set(plan.volunteers.map((v) => v.functionalTeam || v.team)).size;
     md += `### ${sectionNum++}. Team Responsibilities\n\n`;
-    md += `**Total Staffing Headcount**: ${totalTeamHeadcount} people across ${plan.volunteers.length} functional teams *(individual assignees TBD)*\n\n`;
-    md += `| Functional Team | Role Title | Headcount | Responsibilities |\n`;
+    md += `**Total Staffing Headcount**: ${totalTeamHeadcount} people across ${functionalTeamsCount} functional teams (${plan.volunteers.length} staffing categories; individual assignees TBD)\n\n`;
+    md += `| Functional Team | Staffing Category / Role | Headcount | Responsibilities |\n`;
     md += `| :--- | :--- | ---: | :--- |\n`;
     plan.volunteers.forEach((v) => {
-      md += `| ${v.team || ''} | ${v.roleTitle || 'Team Member'} | ${v.headcount || '-'} | ${v.responsibilities || ''} |\n`;
+      md += `| ${v.functionalTeam || v.team || ''} | ${v.team || ''}${v.roleTitle ? ` (${v.roleTitle})` : ''} | ${v.headcount || '-'} | ${v.responsibilities || ''} |\n`;
     });
     md += `\n`;
   }

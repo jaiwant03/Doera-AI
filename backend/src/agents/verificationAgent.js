@@ -9,8 +9,8 @@ import { validateAndReconcileBudget } from './budgetAgent.js';
  * Checks claiming 'Passed' without concrete evidence are automatically downgraded to 'Not Verified'.
  */
 function buildCheck({ checkName, label, status, evidence, explanation }) {
-  let finalStatus = status;
-  if (!['Passed', 'Needs Attention', 'Not Verified'].includes(finalStatus)) {
+  let finalStatus = status === 'NOT_APPLICABLE' ? 'Not Applicable' : status;
+  if (!['Passed', 'Needs Attention', 'Not Verified', 'Not Applicable', 'Failed'].includes(finalStatus)) {
     finalStatus = 'Not Verified';
   }
   const cleanEvidence = String(evidence || '').trim();
@@ -23,6 +23,10 @@ function buildCheck({ checkName, label, status, evidence, explanation }) {
       ? 'PASSED'
       : finalStatus === 'Needs Attention'
       ? 'NEEDS_ATTENTION'
+      : finalStatus === 'Not Applicable'
+      ? 'NOT_APPLICABLE'
+      : finalStatus === 'Failed'
+      ? 'FAILED'
       : 'NOT_VERIFIED';
 
   return {
@@ -564,14 +568,16 @@ class VerificationAgent {
               const vols = Array.isArray(planningData.volunteers) ? planningData.volunteers : [];
               const sumTeam = vols.reduce((s, v) => s + (Number(v.headcount) || 0), 0);
               const authTotal = planningData.resourcePlan?.headcount?.staffAndJuryTotal;
-              const hasSecurity = vols.some((v) => /security/i.test(`${v.team} ${v.responsibilities}`));
-              return vols.length > 0 && (!authTotal || sumTeam === authTotal) && hasSecurity ? 'Passed' : 'Needs Attention';
+              const hasSecurity = vols.some((v) => /security/i.test(`${v.team} ${v.functionalTeam || ''} ${v.responsibilities}`));
+              const uniqueCategories = new Set(vols.map((v) => `${v.team}:${v.roleTitle || ''}`)).size;
+              return vols.length > 0 && uniqueCategories === vols.length && (!authTotal || sumTeam === authTotal) && hasSecurity ? 'Passed' : 'Needs Attention';
             })(),
             evidence: (() => {
               const vols = Array.isArray(planningData.volunteers) ? planningData.volunteers : [];
               const sumTeam = vols.reduce((s, v) => s + (Number(v.headcount) || 0), 0);
               const authTotal = planningData.resourcePlan?.headcount?.staffAndJuryTotal || sumTeam;
-              return `${vols.length} functional teams totaling ${sumTeam} staffing positions (matches ${authTotal} authoritative headcount, incl. security & welfare; individual assignees TBD).`;
+              const funcTeams = new Set(vols.map((v) => v.functionalTeam || v.team)).size;
+              return `${funcTeams} functional teams (${vols.length} staffing categories) totaling ${sumTeam} people (matches ${authTotal} authoritative headcount, incl. security & welfare; individual assignees TBD).`;
             })(),
             explanation: 'Functional team headcounts sum exactly to authoritative staffing total with zero duplicate counting.',
           }),
