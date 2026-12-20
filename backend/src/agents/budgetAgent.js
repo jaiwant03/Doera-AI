@@ -448,7 +448,22 @@ class BudgetAgent {
     };
 
     if (isWorkshop || missionType === MISSION_TYPES.BUDGET_PLANNING) {
+      if (!isHackathon && !isConference && !isWorkshop && !isFest && (!participantCount || Number(participantCount) <= 0)) {
       return buildAllocatedRows(
+        [],
+        [
+          { share: 0.40, category: 'Program Facilitation & Field Operations (Estimate)', item: 'Facilitator/guide stipends, coordination & on-site operational support (illustrative baseline)' },
+          { share: 0.28, category: 'Materials, Equipment & Safety Supplies (Estimate)', item: 'Domain handouts, operational equipment, first-aid & safety supplies (illustrative baseline)' },
+          { share: 0.24, category: 'Site Logistics & Hydration Support (Estimate)', item: 'Site/venue access, drinking water, signage & local transport coordination (illustrative baseline)' },
+        ],
+        [
+          'Confirm target participant count, site permissions, and written vendor quotations before locking budget line items.',
+          'All line-item allocations are indicative baseline estimates (no participant count or vendor quotes supplied).',
+        ]
+      );
+    }
+
+    return buildAllocatedRows(
         [
           { share: 0.36, useMealQty: true, unit: 'meal packs', category: 'Refreshments & Working Meals (Estimate)', item: 'Working lunch & tea/coffee ({qty} meal packs across {days} for {pax} attendees)' },
           { share: 0.16, useBadgeQty: true, unit: 'kits', category: 'Materials, Handouts & Certificates (Estimate)', item: 'Printed workbooks, participant folders, name badges & certificates ({qty} units)' },
@@ -465,7 +480,22 @@ class BudgetAgent {
     }
 
     if (isConference) {
+      if (!isHackathon && !isConference && !isWorkshop && !isFest && (!participantCount || Number(participantCount) <= 0)) {
       return buildAllocatedRows(
+        [],
+        [
+          { share: 0.40, category: 'Program Facilitation & Field Operations (Estimate)', item: 'Facilitator/guide stipends, coordination & on-site operational support (illustrative baseline)' },
+          { share: 0.28, category: 'Materials, Equipment & Safety Supplies (Estimate)', item: 'Domain handouts, operational equipment, first-aid & safety supplies (illustrative baseline)' },
+          { share: 0.24, category: 'Site Logistics & Hydration Support (Estimate)', item: 'Site/venue access, drinking water, signage & local transport coordination (illustrative baseline)' },
+        ],
+        [
+          'Confirm target participant count, site permissions, and written vendor quotations before locking budget line items.',
+          'All line-item allocations are indicative baseline estimates (no participant count or vendor quotes supplied).',
+        ]
+      );
+    }
+
+    return buildAllocatedRows(
         [
           { share: 0.34, useMealQty: true, unit: 'meal packs', category: 'Catering & Networking Refreshments (Estimate)', item: 'Networking lunch & tea/water ({qty} meal packs across {days} for {pax} delegates)' },
           { share: 0.12, useBadgeQty: true, unit: 'kits', category: 'Delegate Kits & Badges (Estimate)', item: 'Conference lanyards, printed schedule cards & delegate passes ({qty} units)' },
@@ -482,7 +512,22 @@ class BudgetAgent {
     }
 
     if (/\b(?:health\s+awareness|community\s+health|medical\s+(?:camp|awareness)|wellness\s+(?:camp|awareness|campaign)|vaccination\s+(?:drive|camp)|blood\s+donation|health\s+screening)\b/i.test(lower)) {
+      if (!isHackathon && !isConference && !isWorkshop && !isFest && (!participantCount || Number(participantCount) <= 0)) {
       return buildAllocatedRows(
+        [],
+        [
+          { share: 0.40, category: 'Program Facilitation & Field Operations (Estimate)', item: 'Facilitator/guide stipends, coordination & on-site operational support (illustrative baseline)' },
+          { share: 0.28, category: 'Materials, Equipment & Safety Supplies (Estimate)', item: 'Domain handouts, operational equipment, first-aid & safety supplies (illustrative baseline)' },
+          { share: 0.24, category: 'Site Logistics & Hydration Support (Estimate)', item: 'Site/venue access, drinking water, signage & local transport coordination (illustrative baseline)' },
+        ],
+        [
+          'Confirm target participant count, site permissions, and written vendor quotations before locking budget line items.',
+          'All line-item allocations are indicative baseline estimates (no participant count or vendor quotes supplied).',
+        ]
+      );
+    }
+
+    return buildAllocatedRows(
         [
           { share: 0.20, useBadgeQty: true, unit: 'kits', category: 'Health Education & Awareness Materials (Estimate)', item: 'Multilingual health pamphlets, awareness posters & resident registration cards ({qty} units)' },
         ],
@@ -499,7 +544,22 @@ class BudgetAgent {
     }
 
     if (/\b(marketing\s+campaign|product\s+launch|startup\s+(?:product\s+)?launch|digital\s+marketing|go[-\s]?to[-\s]?market)\b/i.test(lower) && !isHackathon && !isConference && !isWorkshop && !isFest) {
+      if (!isHackathon && !isConference && !isWorkshop && !isFest && (!participantCount || Number(participantCount) <= 0)) {
       return buildAllocatedRows(
+        [],
+        [
+          { share: 0.40, category: 'Program Facilitation & Field Operations (Estimate)', item: 'Facilitator/guide stipends, coordination & on-site operational support (illustrative baseline)' },
+          { share: 0.28, category: 'Materials, Equipment & Safety Supplies (Estimate)', item: 'Domain handouts, operational equipment, first-aid & safety supplies (illustrative baseline)' },
+          { share: 0.24, category: 'Site Logistics & Hydration Support (Estimate)', item: 'Site/venue access, drinking water, signage & local transport coordination (illustrative baseline)' },
+        ],
+        [
+          'Confirm target participant count, site permissions, and written vendor quotations before locking budget line items.',
+          'All line-item allocations are indicative baseline estimates (no participant count or vendor quotes supplied).',
+        ]
+      );
+    }
+
+    return buildAllocatedRows(
         [],
         [
           { share: 0.32, category: 'Social Media & Digital Marketing (Estimate)', item: 'Paid social ads, launch creatives, short-form video & influencer/creator promotion' },
@@ -515,7 +575,22 @@ class BudgetAgent {
     }
 
     if (isFest || (!isHackathon && missionType === MISSION_TYPES.EVENT_PLANNING)) {
+      if (!isHackathon && !isConference && !isWorkshop && !isFest && (!participantCount || Number(participantCount) <= 0)) {
       return buildAllocatedRows(
+        [],
+        [
+          { share: 0.40, category: 'Program Facilitation & Field Operations (Estimate)', item: 'Facilitator/guide stipends, coordination & on-site operational support (illustrative baseline)' },
+          { share: 0.28, category: 'Materials, Equipment & Safety Supplies (Estimate)', item: 'Domain handouts, operational equipment, first-aid & safety supplies (illustrative baseline)' },
+          { share: 0.24, category: 'Site Logistics & Hydration Support (Estimate)', item: 'Site/venue access, drinking water, signage & local transport coordination (illustrative baseline)' },
+        ],
+        [
+          'Confirm target participant count, site permissions, and written vendor quotations before locking budget line items.',
+          'All line-item allocations are indicative baseline estimates (no participant count or vendor quotes supplied).',
+        ]
+      );
+    }
+
+    return buildAllocatedRows(
         [
           { share: 0.32, useMealQty: true, unit: 'meal packs', category: 'Refreshments & Guest Hospitality (Estimate)', item: 'Event refreshments & hospitality ({qty} meal packs across {days} for {pax} attendees)' },
           { share: 0.10, useBadgeQty: true, unit: 'passes', category: 'Badges, Passes & Signage (Estimate)', item: 'Event passes, directional banners & completion certificates ({qty} units)' },
@@ -527,6 +602,21 @@ class BudgetAgent {
         [
           'Negotiate package sound/lighting rates and use modular reusable stage banners.',
           'Use digital ticketing/QR check-in to eliminate physical booklet printing.',
+        ]
+      );
+    }
+
+    if (!isHackathon && !isConference && !isWorkshop && !isFest && (!participantCount || Number(participantCount) <= 0)) {
+      return buildAllocatedRows(
+        [],
+        [
+          { share: 0.40, category: 'Program Facilitation & Field Operations (Estimate)', item: 'Facilitator/guide stipends, coordination & on-site operational support (illustrative baseline)' },
+          { share: 0.28, category: 'Materials, Equipment & Safety Supplies (Estimate)', item: 'Domain handouts, operational equipment, first-aid & safety supplies (illustrative baseline)' },
+          { share: 0.24, category: 'Site Logistics & Hydration Support (Estimate)', item: 'Site/venue access, drinking water, signage & local transport coordination (illustrative baseline)' },
+        ],
+        [
+          'Confirm target participant count, site permissions, and written vendor quotations before locking budget line items.',
+          'All line-item allocations are indicative baseline estimates (no participant count or vendor quotes supplied).',
         ]
       );
     }
