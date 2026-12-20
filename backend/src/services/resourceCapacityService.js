@@ -186,8 +186,9 @@ export function evaluateResourceFeasibility(availableCapacities = {}, resourcePl
   if (requiredVolunteers > 0) {
     requiredMap.volunteers = { name: 'Volunteers', required: requiredVolunteers, unit: 'people' };
   }
-  if (catering.totalServings > 0) {
-    requiredMap.meals = { name: 'Catering Meal Capacity', required: catering.totalServings, unit: 'servings' };
+  const requiredMeals = catering.totalServings || catering.totalMealPacks || 0;
+  if (requiredMeals > 0) {
+    requiredMap.meals = { name: 'Catering Meal Capacity', required: requiredMeals, unit: 'servings' };
   }
 
   const keys = Array.from(new Set([...Object.keys(requiredMap), ...Object.keys(availableCapacities || {})]));

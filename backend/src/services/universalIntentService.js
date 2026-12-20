@@ -138,7 +138,7 @@ class UniversalIntentService {
 
     const isEventOrBudgetPlanContext =
       !hasSpreadsheetAttachment &&
-      /\b(hackathon|symposium|conference|summit|seminar|workshop|fest|meetup|delegates|attendees|participants|students|budget|cost\s+breakdown|expense\s+plan)\b/i.test(lower) &&
+      /\b(hackathon|symposium|conference|summit|seminar|workshop|fest|meetup|colloquium|crowdfunding|fundraising|campaign|delegates|attendees|participants|students|researchers|budget|cost\s+breakdown|expense\s+plan)\b/i.test(lower) &&
       !/\b(dataset|dataframe|csv|excel|spreadsheet|variance|standard\s*deviation|std\s*dev|stdev|regression|correlation|skewness|kurtosis|quartiles?|iqr)\b/i.test(lower);
 
     const isDataAnalysis = hasSpreadsheetAttachment ||
@@ -190,7 +190,7 @@ class UniversalIntentService {
         /\b(?:analyze|assess|evaluate|identify|mitigate|manage)\b.*\b(?:risks?|mitigations?)\b/i.test(lower) ||
         /\b(?:allocate|plan)\b.*\b(?:venue|wi-fi|wifi|seating|volunteers|resources|workflow|checklist)\b/i.test(lower) ||
         /\b(?:help\s+me\s+plan|create\s+(?:a|an|the|my)?\s*(?:detailed\s+)?(?:schedule|execution\s+plan|checklist|workflow|plan)\s+for)\b/i.test(lower) ||
-        ((/hackathon|coding\s+marathon|symposium|conference|fest|workshop|meetup|summit|campaign|fundraising/i.test(lower) || /\borganize\b/i.test(lower)) && /budget|participants|students|guests|scholars|freshmen|coders|attendees|delegates|hackers|schedule|plan|hours?|days?|weeks?|feasible/i.test(lower))
+        ((/hackathon|coding\s+marathon|symposium|conference|fest|workshop|meetup|summit|campaign|fundraising|crowdfunding|colloquium/i.test(lower) || /\borganize\b/i.test(lower)) && /budget|participants|students|guests|scholars|freshmen|coders|attendees|delegates|hackers|researchers|schedule|plan|hours?|days?|weeks?|months?|feasible|goal/i.test(lower))
       );
     const isRoadmapPlanning =
       !isDataAnalysis &&

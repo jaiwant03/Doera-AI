@@ -86,9 +86,13 @@ export function validateAndReconcileBudget(rawBudget = {}, { totalBudget, partic
   const calculatedTotal = Math.round(reconciledItems.reduce((sum, li) => sum + li.amount, 0) * 100) / 100;
   const effectiveLimit = totalBudget || calculatedTotal;
   const withinBudgetLimit = calculatedTotal <= effectiveLimit;
+  const resolvedCurrency = normalizeCurrencyCode(rawBudget.currency, 'INR');
+  const sym = getCurrencySymbol(resolvedCurrency);
+  const lowMealFloor = getLowMealFloor(resolvedCurrency);
+
   if (!withinBudgetLimit) {
     discrepancies.push(
-      `Calculated total (₹${calculatedTotal.toLocaleString()}) exceeds stated budget constraint (₹${effectiveLimit.toLocaleString()}) by ₹${(calculatedTotal - effectiveLimit).toLocaleString()}.`
+      `Calculated total (${sym}${calculatedTotal.toLocaleString()}) exceeds stated budget constraint (${sym}${effectiveLimit.toLocaleString()}) by ${sym}${(calculatedTotal - effectiveLimit).toLocaleString()}.`
     );
   }
 
@@ -124,7 +128,7 @@ export function validateAndReconcileBudget(rawBudget = {}, { totalBudget, partic
     }
     if (foodPerPerson < 250) {
       assumptionWarnings.push(
-        `Total food allocation (~₹${Math.round(foodPerPerson)}/participant across ${foodItems.length} meal/refreshment line item(s)) assumes subsidized campus canteen or institutional meal pricing; commercial external catering will exceed this estimate.`
+        `Total food allocation (~${sym}${Math.round(foodPerPerson)}/participant across ${foodItems.length} meal/refreshment line item(s)) assumes subsidized campus canteen or institutional meal pricing; commercial external catering will exceed this estimate.`
       );
     }
   }
@@ -135,10 +139,6 @@ export function validateAndReconcileBudget(rawBudget = {}, { totalBudget, partic
   } else if (calculatedTotal > 0 && (contingencyItem.amount / calculatedTotal) < 0.05) {
     assumptionWarnings.push('Emergency contingency reserve is below 5% of total budget.');
   }
-
-  const resolvedCurrency = normalizeCurrencyCode(rawBudget.currency, 'INR');
-  const sym = getCurrencySymbol(resolvedCurrency);
-  const lowMealFloor = getLowMealFloor(resolvedCurrency);
   const lowMealRows = withShares.filter((li) => /lunch|dinner|breakfast|meal/i.test(`${li.category} ${li.item}`) && !/refreshment|snack|hydration/i.test(`${li.category} ${li.item}`) && li.unitCost < lowMealFloor);
   if (lowMealRows.length > 0) {
     assumptionWarnings.push(`Unsupported meal unit-cost assumption (${sym}${lowMealRows[0].unitCost}/serving < ${sym}${lowMealFloor} typical institutional floor); confirm caterer quotes before locking budget.`);
@@ -178,7 +178,7 @@ export function validateAndReconcileBudget(rawBudget = {}, { totalBudget, partic
           effectivePax
             ? `Calculated per-participant unit cost: ${sym}${costPerParticipant.toLocaleString()} per attendee (estimates only, not confirmed vendor quotes).`
             : 'Participant count was not explicitly fixed; per-person cost requires attendee confirmation.',
-          ...(zeroContingencyRisk ? ['Financial Risk: Contingency buffer is zero (₹0).'] : []),
+          ...(zeroContingencyRisk ? [`Financial Risk: Contingency buffer is zero (${sym}0).`] : []),
         ],
     assumptionWarnings,
     discrepancies,

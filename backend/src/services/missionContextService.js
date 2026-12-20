@@ -102,9 +102,11 @@ export function extractMissionConstraints(text = '') {
     durationLabel = `${requestedWeeks} ${requestedWeeks === 1 ? 'Week' : 'Weeks'}`;
   }
 
-  // Participant / audience size extraction (supports synonyms, hyphenated forms, and follow-up updates)
-  const paxRolePattern = '(?:participants?|students?|hackers?|attendees?|delegates?|members?|people|learners?|users?|guests?|developers?|scholars?|freshmen|coders?|persons?|hires?)';
+  // Participant / audience size extraction (supports synonyms, hyphenated forms, "from X to Y", and follow-up updates)
+  const paxRolePattern = '(?:participants?|students?|hackers?|attendees?|delegates?|members?|people|learners?|users?|guests?|developers?|scholars?|freshmen|coders?|persons?|hires?|researchers?|doctors?|engineers?)';
+  const fromToPaxMatch = raw.match(/\b(?:participants?|attendees?|students?|delegates?|guests?|people|hackers?|developers?|members?)\s+from\s+[\d,]+\s+to\s+([\d,]+)\b/i);
   const paxMatch =
+    fromToPaxMatch ||
     raw.match(new RegExp(`\\b([\\d,]+)[\\s-]+(?:(?:new|first-year|final-year|college|school|undergraduate|graduate|international|local)\\s+){0,2}${paxRolePattern}\\b`, 'i')) ||
     raw.match(/\b(?:change|update|set|make|increase|reduce)?\s*(?:the\s+)?(?:participants?|participant\s+count|attendees?|headcount)\s*(?:count\s*)?(?:to|at|=)\s*([\d,]+)\b/i);
   const participantCount = paxMatch ? parseInt(paxMatch[1].replace(/,/g, ''), 10) : null;
@@ -488,7 +490,7 @@ export function resolveMissionType(userRequest = '', category = '', requiredAgen
     return MISSION_TYPES.PROJECT_ROADMAP;
   }
 
-  if (/\b(business\s+strategy|go[-\s]?to[-\s]?market|gtm\s+strategy|market\s+strategy|growth\s+strategy)\b/i.test(lower)) {
+  if (/\b(business(?:\s+launch)?\s+strategy|go[-\s]?to[-\s]?market|gtm\s+strategy|market\s+strategy|growth\s+strategy|fundraising\s+campaign|crowdfunding\s+campaign|marketing\s+campaign|digital\s+marketing)\b/i.test(lower)) {
     return MISSION_TYPES.BUSINESS_STRATEGY;
   }
 
