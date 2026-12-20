@@ -5,6 +5,8 @@
  * along with concrete mitigations and responsible owners.
  */
 
+import { getCurrencySymbol } from '../utils/currencyUtils.js';
+
 export const riskAgent = {
   /**
    * Produces a structured risk register tailored to the mission parameters.
@@ -22,7 +24,7 @@ export const riskAgent = {
     const totalDays = Math.max(1, Number(days) || 1);
     const totalBudget = Math.max(0, Number(budget) || 0);
     const type = String(eventType || 'event').toLowerCase();
-    const sym = currency === 'USD' ? '$' : '₹';
+    const sym = getCurrencySymbol(currency);
     const perPaxPerDay = totalBudget > 0 ? Math.round(totalBudget / (pax * totalDays)) : 0;
     const seatCap = venue?.recommendedRoomCapacity || Math.ceil(pax * 1.15);
     const wifiDevices = venue?.wifiConcurrentDevices || Math.ceil(pax * 1.5);
