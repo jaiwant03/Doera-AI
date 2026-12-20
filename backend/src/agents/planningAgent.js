@@ -334,7 +334,9 @@ export function validateSchedule(schedule = [], { requestedDays = null, requeste
     mealBreakStatus,
     missingInformation: [
       'Exact event calendar dates and venue room numbers are not specified in the prompt.',
-      'Confirmed faculty coordinator, industry mentor, and judging panel names are required prior to launch.',
+      ...(/\b(?:hackathon|competition|workshop|conference|fest)\b/i.test(String(domain || ''))
+        ? ['Confirmed faculty coordinator, industry mentor, and judging panel names are required prior to launch.']
+        : []),
     ],
   };
 }
@@ -1398,32 +1400,56 @@ Output JSON ONLY:
   buildHealthCampaignPlan(text, { participantCount = null, requestedDays = 4, constraints = {} } = {}) {
     const pax = participantCount || 100;
     const assumedParticipants = !participantCount;
+    const paxRole = constraints.participantRole || 'residents';
+    const paxRoleCap = paxRole.charAt(0).toUpperCase() + paxRole.slice(1);
     const days = Math.max(1, Number(requestedDays) || 4);
     const durationText = `${days} ${days === 1 ? 'Day' : 'Days'}`;
+
+    const dayThemes = [
+      {
+        theme: 'Campaign Launch, Community Orientation & Baseline Health Education',
+        objective: 'Open community health desks, verify emergency & first-aid readiness, and deliver Day 1 preventive hygiene and nutrition sessions.',
+        morning: 'Preventive hygiene, hydration & seasonal illness awareness talks led by qualified healthcare professionals',
+        afternoon: 'Baseline non-diagnostic health screening booths (BP/BMI) & multilingual pamphlet distribution',
+      },
+      {
+        theme: 'Maternal, Child & Family Preventive Care Focus',
+        objective: 'Deliver targeted family nutrition, immunization awareness, and maternal wellness guidance.',
+        morning: 'Maternal, child nutrition & preventive immunization awareness sessions led by qualified healthcare professionals',
+        afternoon: 'Family wellness counseling desks, voluntary glucose/BP screening & referral guidance',
+      },
+      {
+        theme: 'Chronic Care, Senior Citizens & Lifestyle Wellness',
+        objective: 'Focus on hypertension/diabetes awareness, senior citizen mobility, and early-detection referrals.',
+        morning: 'Chronic care, blood-pressure/diabetes awareness & senior wellness talks led by qualified healthcare professionals',
+        afternoon: 'Senior-friendly screening priority lanes, lifestyle guidance & clinic referral slips',
+      },
+      {
+        theme: 'Community Sanitation, Follow-Up Outreach & Referral Reconciliation',
+        objective: 'Complete remaining resident outreach, log specialist referrals, and reconcile campaign attendance and supplies.',
+        morning: 'Community sanitation, mental wellness & first-aid awareness sessions led by qualified healthcare professionals',
+        afternoon: 'Final voluntary screening checkups, referral follow-up handover & campaign supply reconciliation',
+      },
+    ];
 
     const schedule = [];
     for (let d = 1; d <= days; d += 1) {
       const isFirst = d === 1;
       const isLast = d === days;
+      const tpl = isLast && days > 1
+        ? dayThemes[3]
+        : dayThemes[(d - 1) % dayThemes.length];
       schedule.push({
         day: `Day ${d}`,
         dayNumber: d,
-        theme: isFirst
-          ? 'Campaign Launch, Community Orientation & Baseline Health Education'
-          : isLast
-            ? 'Senior & Priority Outreach, Referral Reconciliation & Closing Report'
-            : `Targeted Health Education, Screening & Preventive Awareness (Day ${d})`,
-        objective: isFirst
-          ? `Open community health desks, verify emergency & first-aid readiness, and deliver Day 1 preventive sessions.`
-          : isLast
-            ? `Complete remaining resident outreach, log specialist referrals, and reconcile campaign attendance and supplies.`
-            : `Conduct structured health awareness talks, voluntary screening checkups, and educational pamphlet distribution.`,
+        theme: tpl.theme,
+        objective: tpl.objective,
         items: [
-          { time: '08:30 AM - 09:30 AM', activity: isFirst ? 'Venue setup, first-aid & emergency escalation check, and clinician briefing' : 'Morning safety check, screening station calibration & volunteer huddle', owner: 'Health Ops & Safety Lead' },
-          { time: '09:30 AM - 12:30 PM', activity: 'Health education sessions & preventive wellness talks led by qualified healthcare professionals', owner: 'Qualified Healthcare Professionals (Proposed)' },
+          { time: '08:30 AM - 09:30 AM', activity: isFirst ? 'Venue setup, first-aid & emergency escalation check, and clinician briefing' : `Day ${d} safety check, screening station calibration & volunteer huddle`, owner: 'Health Ops & Safety Lead' },
+          { time: '09:30 AM - 12:30 PM', activity: tpl.morning, owner: 'Qualified Healthcare Professionals (Proposed)' },
           { time: '12:30 PM - 01:30 PM', activity: 'Midday break, hydration & sanitization reset', owner: 'Community Volunteers' },
-          { time: '01:30 PM - 04:30 PM', activity: 'Voluntary basic health screening booths (non-diagnostic), awareness material distribution & referral guidance', owner: 'Clinicians & Screening Support' },
-          { time: '04:30 PM - 05:30 PM', activity: isLast ? 'Referral follow-up handover, inventory reconciliation & post-campaign summary' : 'Daily attendance tally, referral log review & supply restock', owner: 'Campaign Coordinator & Medical Lead' },
+          { time: '01:30 PM - 04:30 PM', activity: tpl.afternoon, owner: 'Clinicians & Screening Support' },
+          { time: '04:30 PM - 05:30 PM', activity: isLast ? 'Referral follow-up handover, inventory reconciliation & post-campaign summary' : `Day ${d} attendance tally, referral log review & supply restock`, owner: 'Campaign Coordinator & Medical Lead' },
         ],
       });
     }
@@ -1432,10 +1458,11 @@ Output JSON ONLY:
     return {
       planKind: 'EVENT',
       missionType: MISSION_TYPES.HACKATHON_OR_EVENT,
-      missionTitle: `Community Health Awareness Campaign Plan (${pax} Residents, ${durationText})`,
+      missionTitle: `Community Health Awareness Campaign Plan (${assumedParticipants ? 'Assumed ~' : ''}${pax} ${paxRoleCap}, ${durationText})`,
       objective: text,
       scale: {
         participants: pax,
+        participantRole: paxRole,
         days,
         duration: durationText,
         assumedParticipants,
@@ -1521,6 +1548,9 @@ Output JSON ONLY:
     const isMeetup = /\b(meetup|networking|offsite|townhall|community event)\b/i.test(lower);
 
     const pax = participantCount || (isHackathon ? 100 : isWorkshop || isBootcamp ? 60 : isConference ? 150 : isFest ? 300 : 100);
+    const assumedParticipants = !participantCount;
+    const paxRole = constraints.participantRole || (isWorkshop || isBootcamp ? 'attendees' : isConference ? 'delegates' : 'participants');
+    const paxRoleCap = paxRole.charAt(0).toUpperCase() + paxRole.slice(1);
     const days = Math.max(1, Number(requestedDays) || (isHackathon ? 2 : 1));
     const domain = isHackathon
       ? 'hackathon'
@@ -1549,14 +1579,14 @@ Output JSON ONLY:
       : `${days} ${days === 1 ? 'Day' : 'Days'}`;
 
     const titleMap = {
-      hackathon: `${scopePrefix}Hackathon Execution Plan (${pax} Participants, ${durationText})`,
-      bootcamp: `Intensive Bootcamp Execution Plan (${pax} Learners, ${durationText})`,
-      workshop: `Hands-On Workshop Execution Plan (${pax} Attendees, ${durationText})`,
-      conference: `${scopePrefix}Conference & Symposium Execution Plan (${pax} Delegates, ${durationText})`,
-      competition: `Technical Competition Execution Plan (${pax} Competitors, ${durationText})`,
-      fest: `Event & Cultural Festival Plan (${pax} Attendees, ${durationText})`,
-      meetup: `Meetup & Community Gathering Plan (${pax} Attendees, ${durationText})`,
-      event: `Structured Event Execution Plan${cleanGoal ? `: ${cleanGoal.slice(0, 48)}` : ''} (${pax} Attendees, ${durationText})`,
+      hackathon: `${scopePrefix}Hackathon Execution Plan (${assumedParticipants ? 'Assumed ~' : ''}${pax} ${paxRoleCap}, ${durationText})`,
+      bootcamp: `Intensive Bootcamp Execution Plan (${assumedParticipants ? 'Assumed ~' : ''}${pax} ${paxRoleCap}, ${durationText})`,
+      workshop: `Hands-On Workshop Execution Plan (${assumedParticipants ? 'Assumed ~' : ''}${pax} ${paxRoleCap}, ${durationText})`,
+      conference: `${scopePrefix}Conference & Symposium Execution Plan (${assumedParticipants ? 'Assumed ~' : ''}${pax} ${paxRoleCap}, ${durationText})`,
+      competition: `Technical Competition Execution Plan (${assumedParticipants ? 'Assumed ~' : ''}${pax} ${paxRoleCap}, ${durationText})`,
+      fest: `Event & Cultural Festival Plan (${assumedParticipants ? 'Assumed ~' : ''}${pax} ${paxRoleCap}, ${durationText})`,
+      meetup: `Meetup & Community Gathering Plan (${assumedParticipants ? 'Assumed ~' : ''}${pax} ${paxRoleCap}, ${durationText})`,
+      event: `Structured Event Execution Plan${cleanGoal ? `: ${cleanGoal.slice(0, 48)}` : ''} (${assumedParticipants ? 'Assumed ~' : ''}${pax} ${paxRoleCap}, ${durationText})`,
     };
 
     const audienceMap = {

@@ -3042,10 +3042,20 @@ function buildMissionPlanningSection(planningWrapper, budgetWrapper, commWrapper
     const formattedObj = conciseObj ? conciseObj.charAt(0).toUpperCase() + conciseObj.slice(1) : plan.objective;
     md += `- **Objective**: ${formattedObj}\n`;
   }
-  if (scale.participants || budget?.participantCount) {
-    const pax = scale.participants || budget?.participantCount;
+  const eventScalePax = scale.participants || ((plan?.planKind === 'EVENT' || plan?.missionType === 'BUDGET_PLANNING') ? budget?.participantCount : null);
+  if (eventScalePax) {
+    const pax = eventScalePax;
+    const paxRole = scale.participantRole || 'participants';
     const staffTotal = plan?.resourcePlan?.headcount?.staffAndJuryTotal;
-    md += `- **Participants**: ${pax} participants${staffTotal ? ` (${plan.resourcePlan.headcount.totalOnSiteHeadcount} total on-site incl. ${staffTotal} organizers, staff, mentors, and judges)` : ''}\n`;
+    const hasMentorsOrJudges = Array.isArray(plan?.volunteers) && plan.volunteers.some((v) => /mentor|judge|jury/i.test(`${v.roleTitle || ''} ${v.team || ''}`));
+    const staffSummary = staffTotal
+      ? ` (${plan.resourcePlan.headcount.totalOnSiteHeadcount} total on-site incl. ${staffTotal} ${hasMentorsOrJudges ? 'organizers, staff, mentors, and judges' : 'organizers, staff, and support team'})`
+      : '';
+    if (scale.assumedParticipants) {
+      md += `- **Participants**: ~${pax} ${paxRole} *(assumed planning baseline — not specified by user)*${staffSummary}\n`;
+    } else {
+      md += `- **Participants**: ${pax} ${paxRole}${staffSummary}\n`;
+    }
   } else if (scale.targetAudience) {
     md += `- **Target Audience**: ${scale.targetAudience}\n`;
   }
@@ -3429,6 +3439,8 @@ function buildMissionPlanningSection(planningWrapper, budgetWrapper, commWrapper
     md += `1. Request written vendor or supplier quotations to replace indicative planning estimates.\n2. Confirm whether venue or facility usage incurs internal rental charges.\n3. Reserve the stated contingency fund for unexpected cost variances.\n`;
   } else if (isRoadmap) {
     md += `1. Confirm team headcount, target launch date, and approved budget to lock milestone dates.\n2. Validate priority assumptions with stakeholders before committing full execution capacity.\n3. Review the risk mitigations above and assign owners for high-impact items.\n`;
+  } else if (/health|medical|wellness|blood\s+donation/i.test(`${plan?.missionTitle || ''} ${plan?.objective || ''}`)) {
+    md += `1. Confirm campaign dates, community venue clearance, and local emergency/ambulance contacts.\n2. Confirm qualified healthcare professional appointments and verify clinical licensing requirements.\n3. Request written vendor quotations for screening consumables, printing, and venue logistics before launch.\n`;
   } else {
     md += `1. Confirm exact event dates, venue capacity, and institutional approval.\n2. Request written vendor quotations for catering, AV, and printing to verify budget estimates.\n3. Assign named coordinators, mentors, and judges to each unassigned role before opening registration.\n`;
     const placeholderMatches = Array.from(md.matchAll(/\[([A-Za-z][A-Za-z0-9\s/_-]{1,40})\](?!\()/g))
