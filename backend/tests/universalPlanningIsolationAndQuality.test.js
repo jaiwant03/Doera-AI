@@ -113,6 +113,8 @@ describe('Universal Multi-Agent Planning, Context Isolation & Plan Quality', () 
         followUpType: 'MISSION_PLANNING_CONTINUATION',
         lastPlan: base.res.planningData,
         lastBudget: base.res.budgetData,
+        missionType: base.res.missionType,
+        requiredAgents: base.res.requiredAgents,
       });
       expect(fu1.res.planningData.scale.participants).toBe(700);
 
@@ -122,6 +124,8 @@ describe('Universal Multi-Agent Planning, Context Isolation & Plan Quality', () 
         followUpType: 'MISSION_PLANNING_CONTINUATION',
         lastPlan: fu1.res.planningData,
         lastBudget: fu1.res.budgetData,
+        missionType: fu1.res.missionType,
+        requiredAgents: fu1.res.requiredAgents,
       });
       const clin = fu2.res.planningData.volunteers.find((v) => /healthcare/i.test(v.roleTitle));
       expect(clin.headcount).toBe(6);
@@ -132,6 +136,8 @@ describe('Universal Multi-Agent Planning, Context Isolation & Plan Quality', () 
         followUpType: 'MISSION_PLANNING_CONTINUATION',
         lastPlan: fu2.res.planningData,
         lastBudget: fu2.res.budgetData,
+        missionType: fu2.res.missionType,
+        requiredAgents: fu2.res.requiredAgents,
       });
       expect(fu3.res.budgetData.totalBudget).toBe(35000);
 
@@ -141,6 +147,8 @@ describe('Universal Multi-Agent Planning, Context Isolation & Plan Quality', () 
         followUpType: 'MISSION_PLANNING_CONTINUATION',
         lastPlan: fu3.res.planningData,
         lastBudget: fu3.res.budgetData,
+        missionType: fu3.res.missionType,
+        requiredAgents: fu3.res.requiredAgents,
       });
       expect(fu4.md).toMatch(/first-aid|emergency/i);
 
@@ -150,6 +158,8 @@ describe('Universal Multi-Agent Planning, Context Isolation & Plan Quality', () 
         followUpType: 'MISSION_PLANNING_CONTINUATION',
         lastPlan: fu4.res.planningData,
         lastBudget: fu4.res.budgetData,
+        missionType: fu4.res.missionType,
+        requiredAgents: fu4.res.requiredAgents,
       });
       expect(fu5.md).toMatch(/Senior Citizens/i);
 
@@ -159,6 +169,8 @@ describe('Universal Multi-Agent Planning, Context Isolation & Plan Quality', () 
         followUpType: 'MISSION_PLANNING_CONTINUATION',
         lastPlan: fu5.res.planningData,
         lastBudget: fu5.res.budgetData,
+        missionType: fu5.res.missionType,
+        requiredAgents: fu5.res.requiredAgents,
       });
       expect(fu6.md).toContain('Objectives & Measurable Targets (KPIs)');
       expect(fu6.res.planningData.kpis.length).toBeGreaterThanOrEqual(3);
