@@ -524,7 +524,7 @@ export function resolveMissionType(userRequest = '', category = '', requiredAgen
     ) {
       return MISSION_TYPES.PERSONAL_SCHEDULE;
     }
-    if (/\b(hackathon|workshop|symposium|conference|seminar|bootcamp|fest|competition|meetup|summit|event|organize)\b/i.test(lower)) {
+    if (/\b(hackathon|workshop|symposium|conference|seminar|bootcamp|fest|festival|fair|expo|exhibition|competition|meetup|summit|event|organize)\b/i.test(lower)) {
       return MISSION_TYPES.HACKATHON_OR_EVENT;
     }
     if (agents.has('Budget') || /\bstrategy\b/i.test(lower)) {

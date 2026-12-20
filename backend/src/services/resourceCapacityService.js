@@ -64,8 +64,8 @@ export function extractAvailableCapacities(text = '') {
   const lower = raw.toLowerCase();
   const buckets = {};
 
-  // Split into clauses so required statements ("require 500 seats") don't pollute available statements
-  const clauses = lower.split(/[.;\n]+/).map((s) => s.trim()).filter(Boolean);
+  // Split into clauses on semicolons, newlines, or sentence periods (never decimal points like 1.5)
+  const clauses = lower.split(/[;\n]+|(?<!\d)\.(?!\d)/).map((s) => s.trim()).filter(Boolean);
 
   for (const clause of clauses) {
     const isRequirementClause = /\b(?:requir(?:e|es|ed|ing)|need(?:s|ed)?|recommended|target(?:ing)?|minimum|at\s+least)\b/i.test(clause) &&

@@ -4,7 +4,7 @@ import { buildPersonalSchedulePlan, extractConstraints } from '../services/nlp/i
 import { resourceAgent } from './resourceAgent.js';
 import { riskAgent } from './riskAgent.js';
 import { evaluateResourceFeasibility } from '../services/resourceCapacityService.js';
-import { formatCurrency } from '../utils/currencyUtils.js';
+import { formatCurrency, detectCurrency } from '../utils/currencyUtils.js';
 
 function isMealOrBreakActivity(activity = '') {
   return /\b(breakfast|lunch|dinner|refreshment|snack|tea|coffee|meal|break|hydration)\b/i.test(String(activity));
@@ -546,7 +546,8 @@ Output JSON ONLY:
   }
 
   revisePlanForFollowUp(userRequest, priorPlan, { constraints, priorBudget }) {
-    const activeCurrency = priorBudget?.currency || constraints.currency || 'INR';
+    const explicitFollowUpCur = detectCurrency(userRequest, null);
+    const activeCurrency = explicitFollowUpCur || priorBudget?.currency || constraints.currency || 'INR';
     const oldBudget = priorBudget?.totalBudget || 50000;
     let newBudget = constraints.budgetConstraint;
     if (!newBudget && constraints.budgetPercentageDelta && oldBudget) {

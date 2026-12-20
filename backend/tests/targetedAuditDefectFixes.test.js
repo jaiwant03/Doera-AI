@@ -112,7 +112,7 @@ describe('Targeted Multi-Agent Planning Defect Corrections (Fixes 1–8)', () =>
 
     expect(result.hasMixedCurrency).toBe(true);
     expect(result.budgetStatus).toBe('INVALID_MIXED_CURRENCY');
-    expect(result.budgetValidation.mathVerified).toBe(false);
+    expect(result.mathVerified).toBe(false);
     expect(result.calculatedTotal).toBe(1150);
     expect(result.budgetValidation.discrepancies.some((d) => /mixed currency/i.test(d))).toBe(true);
   });
@@ -126,7 +126,7 @@ describe('Targeted Multi-Agent Planning Defect Corrections (Fixes 1–8)', () =>
       ],
     }, { totalBudget: 1000, participantCount: 50 });
     expect(invalidNeg.hasInvalidNegativeExpense).toBe(true);
-    expect(invalidNeg.budgetValidation.mathVerified).toBe(false);
+    expect(invalidNeg.mathVerified).toBe(false);
 
     const validDiscount = validateAndReconcileBudget({
       currency: 'EUR',
