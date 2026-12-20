@@ -188,7 +188,6 @@ class UniversalIntentService {
       !isDataAnalysis &&
       !isDocAnalysis &&
       !hasAttachments &&
-      !isInformationalQuestion &&
       (
         nlu.detectedFeatures.includes('MISSION_PLANNING') ||
         isNounPhrasePlanning ||
