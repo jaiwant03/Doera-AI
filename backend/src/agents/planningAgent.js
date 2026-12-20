@@ -627,10 +627,165 @@ Output JSON ONLY:
       cloned.revisionNote = `${cloned.revisionNote ? `${cloned.revisionNote} ` : ''}Revised chronological schedule blocks with updated closing buffer.`;
     }
 
-    // Handle participant count updates in follow-up
-    if (constraints.participantCount && constraints.participantCount !== cloned.scale?.participants) {
-      cloned.scale = { ...(cloned.scale || {}), participants: constraints.participantCount };
-      cloned.revisionNote = `${cloned.revisionNote ? `${cloned.revisionNote} ` : ''}Updated participant scale to ${constraints.participantCount}.`;
+    // Persist requirements / inclusions across all follow-up turns (deduplicated)
+    const existingReqs = Array.isArray(cloned.requirements)
+      ? cloned.requirements
+      : (Array.isArray(cloned.inclusions) ? cloned.inclusions : []);
+    const incomingReqs = Array.isArray(constraints.inclusions) ? constraints.inclusions : [];
+    const mergedReqSet = new Set();
+    const mergedReqs = [];
+    for (const r of [...existingReqs, ...incomingReqs]) {
+      const clean = String(r || '').trim();
+      const key = clean.toLowerCase();
+      if (clean && !mergedReqSet.has(key)) {
+        mergedReqSet.add(key);
+        mergedReqs.push(clean);
+      }
+    }
+    if (mergedReqs.length > 0) {
+      cloned.inclusions = mergedReqs;
+      cloned.requirements = mergedReqs;
+      if (incomingReqs.length > 0) {
+        cloned.revisionNote = `${cloned.revisionNote ? `${cloned.revisionNote} ` : ''}Retained requirement(s): ${mergedReqs.join(', ')}.`;
+      }
+    }
+
+    // Handle participant count and/or volunteer staffing updates with canonical resource recalculation
+    const prevPax = cloned.scale?.participants || 100;
+    const nextPax = constraints.participantCount || prevPax;
+    const paxChanged = Boolean(constraints.participantCount && constraints.participantCount !== prevPax);
+    if (paxChanged) {
+      cloned.scale = { ...(cloned.scale || {}), participants: nextPax };
+      cloned.revisionNote = `${cloned.revisionNote ? `${cloned.revisionNote} ` : ''}Updated participant scale to ${nextPax}.`;
+    }
+
+    // Handle volunteer staffing follow-up (ADD / SUBTRACT / SET / SCALE) idempotently
+    let volunteerChanged = false;
+    const normReqKey = String(userRequest || '').trim().toLowerCase();
+    if (constraints.volunteerUpdate && Array.isArray(cloned.volunteers) && cloned._lastVolunteerFollowUp !== normReqKey) {
+      const vu = constraints.volunteerUpdate;
+      const isVolunteerRow = (v) => /volunteer/i.test(`${v.roleTitle || ''} ${v.team || ''}`);
+      const currentTotalAll = cloned.volunteers.reduce((s, v) => s + (Number(v.headcount) || 0), 0);
+      const currentVolOnly = cloned.volunteers.filter(isVolunteerRow).reduce((s, v) => s + (Number(v.headcount) || 0), 0);
+
+      let delta = 0;
+      if (vu.mode === 'ADD') delta = vu.delta;
+      else if (vu.mode === 'SUBTRACT') delta = -vu.delta;
+      else if (vu.mode === 'SET') delta = vu.value - currentTotalAll;
+      else if (vu.mode === 'SCALE') delta = Math.floor(currentVolOnly * vu.factor) - currentVolOnly;
+
+      if (delta !== 0) {
+        const volIndices = cloned.volunteers
+          .map((v, idx) => (isVolunteerRow(v) ? idx : -1))
+          .filter((idx) => idx !== -1);
+        if (volIndices.length > 0) {
+          let remaining = delta;
+          if (remaining > 0) {
+            // Distribute positive increment across volunteer rows starting with Registration/Hospitality
+            cloned.volunteers[volIndices[0]] = {
+              ...cloned.volunteers[volIndices[0]],
+              headcount: (Number(cloned.volunteers[volIndices[0]].headcount) || 0) + remaining,
+            };
+          } else {
+            // Subtract safely without dropping any volunteer role below 1
+            for (const idx of volIndices) {
+              if (remaining >= 0) break;
+              const cur = Number(cloned.volunteers[idx].headcount) || 1;
+              const take = Math.min(cur - 1, Math.abs(remaining));
+              if (take > 0) {
+                cloned.volunteers[idx] = { ...cloned.volunteers[idx], headcount: cur - take };
+                remaining += take;
+              }
+            }
+          }
+          volunteerChanged = true;
+          cloned._lastVolunteerFollowUp = normReqKey;
+          const newTotalAll = cloned.volunteers.reduce((s, v) => s + (Number(v.headcount) || 0), 0);
+          cloned.revisionNote = `${cloned.revisionNote ? `${cloned.revisionNote} ` : ''}Updated volunteer staffing allocation (total staffing headcount: ${newTotalAll}).`;
+        }
+      }
+    }
+
+    if ((paxChanged || volunteerChanged) && cloned.resourcePlan) {
+      const existingStaffSum = Array.isArray(cloned.volunteers)
+        ? cloned.volunteers.reduce((s, v) => s + (Number(v.headcount) || 0), 0)
+        : (cloned.resourcePlan.headcount?.staffAndJuryTotal || 0);
+      const existingVolSum = Array.isArray(cloned.volunteers)
+        ? cloned.volunteers.filter((v) => /volunteer/i.test(`${v.roleTitle || ''} ${v.team || ''}`)).reduce((s, v) => s + (Number(v.headcount) || 0), 0)
+        : (cloned.resourcePlan.headcount?.volunteers || 0);
+
+      const rebuiltRes = resourceAgent.allocateMissionResources({
+        participantCount: nextPax,
+        days: cloned.scale?.days || 2,
+        hours: cloned.scale?.hours || null,
+        isContinuousHours: Boolean(cloned.scale?.isContinuousHours),
+        scope: cloned.scale?.scope || null,
+        eventType: constraints.eventType || 'hackathon',
+        missionType: cloned.missionType,
+        userRequest: cloned.objective || userRequest,
+        staffOverride: existingStaffSum > 0
+          ? {
+              organizers: cloned.resourcePlan.headcount?.organizers,
+              volunteers: existingVolSum,
+              mentorsOrSpeakers: cloned.resourcePlan.headcount?.mentors,
+              judges: cloned.resourcePlan.headcount?.judges,
+              staffAndJuryTotal: existingStaffSum,
+            }
+          : null,
+      });
+
+      const mergedAvail = { ...(cloned.resourcePlan.availableCapacities || {}), ...(constraints.availableCapacities || {}) };
+      const mergedReqCaps = { ...(cloned.resourcePlan.requiredCapacities || {}), ...(constraints.requiredCapacities || {}) };
+      const mergedTargets = { ...(cloned.resourcePlan.requestedTargets || {}), ...(constraints.requestedTargets || {}) };
+      const capAssessment = evaluateResourceFeasibility(mergedAvail, rebuiltRes, {
+        requiredCapacities: mergedReqCaps,
+        requestedTargets: mergedTargets,
+      });
+
+      cloned.resourcePlan = {
+        ...rebuiltRes,
+        availableCapacities: mergedAvail,
+        requiredCapacities: mergedReqCaps,
+        requestedTargets: mergedTargets,
+        capacityAssessment: capAssessment,
+      };
+      if (Array.isArray(cloned.resources)) {
+        cloned.resources = [
+          { category: 'Venue & Seating (Proposed — Unconfirmed)', details: `${rebuiltRes.venue.roomType} sized for ${rebuiltRes.venue.recommendedRoomCapacity} seats (${rebuiltRes.venue.bufferRationale}; booking not yet confirmed).` },
+          { category: 'A/V & Infrastructure (Planning Assumption)', details: `${rebuiltRes.venue.wifiBandwidthMbps} Mbps Wi-Fi (${rebuiltRes.venue.wifiConcurrentDevices} concurrent devices), ${rebuiltRes.venue.powerOutlets} participant power outlets, ${rebuiltRes.venue.audioVisual.join(', ')} (requires venue technical check).` },
+          { category: 'Materials & Check-In Collateral', details: `${rebuiltRes.materials[0].totalAllocated} badges (${nextPax} participants + ${rebuiltRes.headcount.staffAndJuryTotal} organizers/volunteers/mentors/judges + ${rebuiltRes.materials[0].bufferQuantity} buffer), ${rebuiltRes.materials[1].totalAllocated} welcome kits (${nextPax} + ${rebuiltRes.materials[1].bufferQuantity} buffer), ${rebuiltRes.materials[2].totalAllocated} certificates.` },
+        ];
+      }
+      if (Array.isArray(cloned.tasks)) {
+        cloned.tasks = cloned.tasks.map((t) => {
+          if (t.id === 'TASK-01') return { ...t, title: `Confirm venue capacity >= ${rebuiltRes.venue.recommendedRoomCapacity} seats` };
+          if (t.id === 'TASK-02') return { ...t, title: `Order ${rebuiltRes.materials[0].totalAllocated} ID badges (participants + staff + buffer), ${rebuiltRes.materials[1].totalAllocated} welcome kits & ${rebuiltRes.materials[2].totalAllocated} certificates` };
+          if (t.id === 'TASK-03') return { ...t, title: `Provision ${rebuiltRes.venue.wifiBandwidthMbps} Mbps Wi-Fi for ${rebuiltRes.venue.wifiConcurrentDevices} devices` };
+          return t;
+        });
+      }
+      const baseRisks = riskAgent.assessMissionRisks({
+        participantCount: nextPax,
+        days: cloned.scale?.days || 1,
+        budget: newBudget || oldBudget,
+        currency: activeCurrency,
+        eventType: constraints.eventType || 'hackathon',
+        venue: rebuiltRes.venue,
+      }).risks.map((r) => ({
+        risk: r.title,
+        probability: r.likelihood,
+        impact: r.severity,
+        mitigation: r.mitigation,
+        owner: r.owner,
+      }));
+      const shortfallRisks = (capAssessment.shortfalls || []).map((s) => ({
+        risk: `Insufficient ${s.name}: ${s.available} ${s.unit} available vs ${s.required} ${s.unit} required (shortfall: ${s.shortfall} ${s.unit})`,
+        probability: 'High',
+        impact: 'HIGH',
+        mitigation: s.recommendation,
+        owner: 'Venue & Operations Lead',
+      }));
+      cloned.risks = [...shortfallRisks, ...baseRisks];
     }
 
     // Handle inclusion follow-ups (e.g. "Include industry speakers")
@@ -671,8 +826,8 @@ Output JSON ONLY:
       cloned.revisionNote = `${cloned.revisionNote ? `${cloned.revisionNote} ` : ''}Removed welcome kits from materials plan.`;
     }
 
-    // Handle volunteer reduction in follow-up
-    if (constraints.reduceVolunteers && Array.isArray(cloned.volunteers)) {
+    // Volunteer reduction fallback only when no structured volunteerUpdate ran above
+    if (constraints.reduceVolunteers && !constraints.volunteerUpdate && Array.isArray(cloned.volunteers)) {
       cloned.volunteers = cloned.volunteers.map((v) =>
         /volunteer/i.test(v.roleTitle || '')
           ? { ...v, headcount: Math.max(1, Math.floor((v.headcount || 2) * 0.7)) }
@@ -698,11 +853,22 @@ Output JSON ONLY:
       cloned.revisionNote = `${cloned.revisionNote ? `${cloned.revisionNote} ` : ''}Switched to ${days}-day daytime schedule.`;
     }
 
-    // Handle available capacity updates in follow-up (e.g. "We have only 200 seats")
-    if (constraints.availableCapacities && Object.keys(constraints.availableCapacities).length > 0 && cloned.resourcePlan) {
-      const mergedAvail = { ...(cloned.resourcePlan.availableCapacities || {}), ...constraints.availableCapacities };
+    // Handle available capacity, required capacity, and requested target updates in follow-up
+    const hasCapUpdates =
+      (constraints.availableCapacities && Object.keys(constraints.availableCapacities).length > 0) ||
+      (constraints.requiredCapacities && Object.keys(constraints.requiredCapacities).length > 0) ||
+      (constraints.requestedTargets && Object.keys(constraints.requestedTargets).length > 0);
+    if (hasCapUpdates && cloned.resourcePlan && !(paxChanged || volunteerChanged)) {
+      const mergedAvail = { ...(cloned.resourcePlan.availableCapacities || {}), ...(constraints.availableCapacities || {}) };
+      const mergedReqCaps = { ...(cloned.resourcePlan.requiredCapacities || {}), ...(constraints.requiredCapacities || {}) };
+      const mergedTargets = { ...(cloned.resourcePlan.requestedTargets || {}), ...(constraints.requestedTargets || {}) };
       cloned.resourcePlan.availableCapacities = mergedAvail;
-      cloned.resourcePlan.capacityAssessment = evaluateResourceFeasibility(mergedAvail, cloned.resourcePlan);
+      cloned.resourcePlan.requiredCapacities = mergedReqCaps;
+      cloned.resourcePlan.requestedTargets = mergedTargets;
+      cloned.resourcePlan.capacityAssessment = evaluateResourceFeasibility(mergedAvail, cloned.resourcePlan, {
+        requiredCapacities: mergedReqCaps,
+        requestedTargets: mergedTargets,
+      });
       if (cloned.resourcePlan.capacityAssessment.hasShortfalls) {
         const shortfallRisks = cloned.resourcePlan.capacityAssessment.shortfalls.map((s) => ({
           risk: `Insufficient ${s.name}: ${s.available} ${s.unit} available vs ${s.required} ${s.unit} required (shortfall: ${s.shortfall} ${s.unit})`,
@@ -713,7 +879,7 @@ Output JSON ONLY:
         }));
         cloned.risks = [...shortfallRisks, ...(cloned.risks || [])];
       }
-      cloned.revisionNote = `${cloned.revisionNote ? `${cloned.revisionNote} ` : ''}Recalculated resource capacity feasibility against updated user-provided capacities.`;
+      cloned.revisionNote = `${cloned.revisionNote ? `${cloned.revisionNote} ` : ''}Recalculated resource capacity feasibility against updated resource constraints.`;
     }
 
     return cloned;
@@ -1192,6 +1358,8 @@ Output JSON ONLY:
       missionType,
       missionTitle: titleMap[domain] || titleMap.event,
       objective: text,
+      inclusions: [...(constraints.inclusions || [])],
+      requirements: [...(constraints.inclusions || [])],
       scale: {
         participants: pax,
         days,
@@ -1225,10 +1393,15 @@ Output JSON ONLY:
       schedule,
       tasks,
       resourcePlan: (() => {
-        const capAssessment = evaluateResourceFeasibility(constraints.availableCapacities || {}, resourcePlan);
+        const capAssessment = evaluateResourceFeasibility(constraints.availableCapacities || {}, resourcePlan, {
+          requiredCapacities: constraints.requiredCapacities || {},
+          requestedTargets: constraints.requestedTargets || {},
+        });
         return {
           ...resourcePlan,
           availableCapacities: constraints.availableCapacities || {},
+          requiredCapacities: constraints.requiredCapacities || {},
+          requestedTargets: constraints.requestedTargets || {},
           capacityAssessment: capAssessment,
         };
       })(),
