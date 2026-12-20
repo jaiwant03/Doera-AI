@@ -36,7 +36,7 @@ export const CONVERSATIONAL_INTENTS = {
 };
 
 const GREETING_PATTERN = /^(?:hi+|hello+|hey+|helo+|hii+|good\s+(?:morning|afternoon|evening|day)|greetings|howdy|yo|namaste|vanakkam|hola)(?:\s+(?:doera(?:\s*ai)?|there|everyone|friend|assistant|team))?(?:[,!.\s]+(?:i\s+am|i'm|my\s+name\s+is)\s+([a-z][a-z\s.'-]{1,30}))?[!.\s]*$/i;
-const NAME_INTRO_GREETING_PATTERN = /^(?:hi+|hello+|hey+|good\s+(?:morning|afternoon|evening))\s*(?:doera(?:\s*ai)?)?[,.!\s]+(?:i\s+am|i'm|my\s+name\s+is)\s+([a-z][a-z\s.'-]{1,30})[!.\s]*$/i;
+const GREETING_WITH_CHECKIN_PATTERN = /^(?:hi+|hello+|hey+|good\s+(?:morning|afternoon|evening|day))(?:\s+(?:doera(?:\s*ai)?|there))?[,!.\s]+(?:how\s+are\s+you(?:\s+doing)?|how's\s+it\s+going|what's\s+up|how\s+was\s+your\s+day)[?!.\s]*$/i;
 const FAREWELL_PATTERN = /^(?:bye+|goodbye|see\s+you(?:\s+(?:later|soon))?|take\s+care|good\s+night|catch\s+you\s+later|talk\s+to\s+you\s+later|farewell|cya)(?:\s+doera(?:\s*ai)?)?[!.\s]*$/i;
 const THANKS_PATTERN = /^(?:thanks?(?:\s+a\s+lot|\s+so\s+much|\s+very\s+much)?|thank\s+you(?:\s+so\s+much|\s+very\s+much)?|thx|ty|appreciated|great\s+help|awesome,?\s+thanks?)(?:\s+doera(?:\s*ai)?)?[!.\s]*$/i;
 const CASUAL_CHECKIN_PATTERN = /^(?:how\s+are\s+you(?:\s+doing)?|how's\s+it\s+going|how\s+was\s+your\s+day|what's\s+up|whats\s+up|how\s+do\s+you\s+do|who\s+are\s+you|what\s+can\s+you\s+do|what\s+do\s+you\s+do|are\s+you\s+there|can\s+we\s+talk(?:\s*[?!.]\s*(?:i\s+am|i'm)\s+bored)?|i\s+am\s+bored|i'm\s+bored|let's\s+chat|can\s+you\s+help\s+me|i\s+need\s+help|nice\s+to\s+meet\s+you|good\s+to\s+see\s+you)(?:\s+doera(?:\s*ai)?)?[?!.\s]*$/i;
@@ -243,7 +243,7 @@ export function classifyConversationalIntent(text = '', { convState = {} } = {})
 
     if (!trimmed) return CONVERSATIONAL_INTENTS.UNKNOWN_OR_NEEDS_CLARIFICATION;
     if (FAREWELL_PATTERN.test(trimmed)) return CONVERSATIONAL_INTENTS.FAREWELL;
-    if (GREETING_PATTERN.test(trimmed) || NAME_INTRO_GREETING_PATTERN.test(trimmed)) {
+    if (GREETING_PATTERN.test(trimmed) || GREETING_WITH_CHECKIN_PATTERN.test(trimmed)) {
         return CONVERSATIONAL_INTENTS.GREETING;
     }
     if (THANKS_PATTERN.test(trimmed) || CASUAL_CHECKIN_PATTERN.test(trimmed)) {
@@ -314,6 +314,11 @@ function handleGreetingOrCasual(text = '', intent, convState = {}) {
     const userName = extractUserName(trimmed) || convState.lastUserName;
 
     if (intent === CONVERSATIONAL_INTENTS.GREETING) {
+        if (GREETING_WITH_CHECKIN_PATTERN.test(trimmed)) {
+            return userName
+                ? `Hey ${userName}! I'm doing great, thanks for asking! How's your day going? What would you like to talk about or work on today?`
+                : `Hey! I'm doing great, thanks for asking! How's your day going? What would you like to talk about or work on today?`;
+        }
         if (userName) {
             return `Hey ${userName}! Nice to meet you! 😊 How's your day going? What would you like to talk about or work on today?`;
         }
