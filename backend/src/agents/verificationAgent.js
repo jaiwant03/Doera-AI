@@ -551,13 +551,16 @@ class VerificationAgent {
             status: (() => {
               const cap = planningData.resourcePlan?.capacityAssessment;
               if (cap?.hasShortfalls) return 'Failed';
-              if (cap?.hasUserProvidedCapacities) return 'Needs Attention';
+              if (cap?.hasConflicts || cap?.hasUserProvidedCapacities) return 'Needs Attention';
               return 'Not Verified';
             })(),
             evidence: (() => {
               const cap = planningData.resourcePlan?.capacityAssessment;
               if (cap?.hasShortfalls) {
                 return `Insufficient capacity detected: ${cap.shortfalls.map((s) => `${s.name}: ${s.available} ${s.unit} available vs ${s.required} ${s.unit} required (shortfall: ${s.shortfall} ${s.unit})`).join('; ')}.`;
+              }
+              if (cap?.hasConflicts) {
+                return `Conflicting capacity values provided: ${cap.conflicts.map((c) => `${c.name} (${c.conflictingValues.join(' vs ')} ${c.unit})`).join('; ')}; confirmation required.`;
               }
               if (cap?.hasUserProvidedCapacities) {
                 return `User-provided capacity meets preliminary estimates (${cap.items.filter((i) => i.source === 'USER_PROVIDED').map((i) => `${i.name}: ${i.available} ${i.unit}`).join(', ')}), but physical site verification is still required.`;
