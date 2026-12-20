@@ -283,7 +283,41 @@ const EXTRA_TERMS = [
   ['idempotent', 'Adjective', 'A property of an operation whereby applying it multiple times produces the same result as applying it once.', 'Safe to repeat without causing duplicate side effects.', 'An idempotent email-send guard prevents sending the same message twice on a retry.', ['Repeatable'], null, ['Idempotency (noun)']],
   ['benchmarking', 'Noun', 'Measuring performance or quality against a known standard or competitor.', 'Comparing how well something performs against a trusted standard.', 'Benchmarking showed our new parser was twice as fast.', ['Evaluation', 'Comparison'], null, ['Benchmark (noun/verb)']],
   ['agile', 'Adjective', '1. Able to move or adapt quickly and easily. 2. A software and project management approach centered on short iterative cycles and continuous feedback.', 'Quick to adapt, or building projects in small, flexible steps.', 'An agile team releases improvements weekly based on user feedback.', ['Nimble', 'Adaptive', 'Flexible'], ['Rigid'], ['Agility (noun)']],
+  ['success', 'Noun', 'The accomplishment of an aim, goal, or desired outcome.', 'Achieving what you set out to do.', 'Consistent practice was the key to the team’s success.', ['Achievement', 'Triumph', 'Accomplishment'], ['Failure', 'Defeat', 'Setback'], ['Succeed (verb)', 'Successful (adjective)']],
+  ['intelligent', 'Adjective', 'Having or showing the ability to learn, understand, reason, and apply knowledge effectively.', 'Quick to learn, understand, and solve problems.', 'She asked intelligent questions during the architecture review.', ['Smart', 'Bright', 'Clever', 'Insightful', 'Astute'], ['Unintelligent', 'Foolish'], ['Intelligence (noun)', 'Intelligently (adverb)']],
+  ['hope', 'Noun / Verb', 'A feeling of expectation and desire for a positive outcome; believing better moments are possible.', 'Looking forward to something good even during hard times.', 'Even on difficult days, a small spark of hope keeps people moving forward.', ['Optimism', 'Expectation', 'Confidence'], ['Despair', 'Hopelessness'], ['Hopeful (adjective)', 'Hopefully (adverb)']],
+  ['courage', 'Noun', 'The ability to face fear, uncertainty, or difficulty with determination rather than giving up.', 'Being brave enough to take a step forward even when you feel nervous.', 'It took courage to speak up and share her idea with the team.', ['Bravery', 'Valor', 'Boldness', 'Grit'], ['Cowardice', 'Timidity'], ['Courageous (adjective)']],
 ];
+
+LEXICON.scalability = {
+  word: 'Scalability',
+  partOfSpeech: 'Noun',
+  meaning: 'The capacity of a system, network, or process to handle a growing amount of work or users efficiently.',
+  simpleExplanation: 'How easily a system or business can grow to handle more users or work without breaking.',
+  exampleSentence: 'Database indexing and caching are essential for application scalability.',
+  synonyms: ['Expandability', 'Extensibility', 'Elasticity'],
+  antonyms: ['Rigidity', 'Bottleneck'],
+  relatedForms: ['Scalable (adjective)', 'Scale (verb/noun)'],
+  contexts: {
+    'software engineering': 'In software engineering, scalability is a system’s ability to handle increased traffic, data volume, or concurrent users smoothly—either by adding more resources to one server (vertical scaling) or adding more servers (horizontal scaling).',
+    'software development': 'In software development, scalability means designing applications so they stay fast and reliable as users and data grow.',
+    business: 'In business, scalability means growing revenue significantly faster than operating costs.',
+  },
+};
+
+LEXICON.happy = {
+  word: 'Happy',
+  partOfSpeech: 'Adjective',
+  meaning: 'Feeling or showing pleasure, contentment, or joy.',
+  simpleExplanation: 'Feeling good, joyful, and content.',
+  exampleSentence: 'She felt happy after finishing her first full-stack project.',
+  synonyms: ['Joyful', 'Cheerful', 'Content', 'Delighted', 'Glad'],
+  antonyms: ['Sad', 'Unhappy', 'Miserable', 'Dejected'],
+  relatedForms: ['Happiness (noun)', 'Happily (adverb)'],
+  contexts: {
+    psychology: 'In psychology, happiness (often studied as subjective well-being) combines frequent positive emotions, low negative stress, and an overall sense of life satisfaction and meaning.',
+  },
+};
 
 for (const [key, pos, meaning, simple, ex, syn, ant, rel] of EXTRA_TERMS) {
   LEXICON[key] = {
@@ -307,9 +341,11 @@ export function parseDictionaryQuery(text = '') {
   const PRONOUN_STOPWORDS = new Set(['it', 'this', 'that', 'they', 'them', 'those', 'these', 'he', 'she', 'we', 'you']);
   const NON_DOMAIN_PHRASES = /^(?:simple\s+(?:english|words|terms)|detail|brief|short|one\s+line|a\s+sentence)$/i;
 
-  // Check contextual phrase: "What does <word> mean in <context>?"
+  // Check contextual phrase: "What does <word> mean in <context>?" or "<word> meaning in <context>"
   const ctxMatch = clean.match(
-    /^(?:what\s+does|what\s+is\s+the\s+meaning\s+of|explain(?:\s+the\s+(?:word|term|meaning\s+of))?|define)\s+["']?([a-zA-Z][a-zA-Z\s-]{1,35}?)["']?\s+(?:mean\s+)?in\s+([a-zA-Z\s-]{2,40})$/i
+    /^(?:(?:what\s+does|what\s+is\s+the\s+meaning\s+of|explain(?:\s+the\s+(?:word|term|meaning\s+of))?|define)\s+)?["']?([a-zA-Z][a-zA-Z\s-]{1,35}?)["']?\s+(?:mean|meaning)\s+in\s+([a-zA-Z\s-]{2,40})$/i
+  ) || clean.match(
+    /^(?:what\s+does|what\s+is\s+the\s+meaning\s+of|explain(?:\s+the\s+(?:word|term|meaning\s+of))?|define)\s+["']?([a-zA-Z][a-zA-Z\s-]{1,35}?)["']?\s+in\s+([a-zA-Z\s-]{2,40})$/i
   );
   if (ctxMatch) {
     const wordCandidate = ctxMatch[1].trim();
@@ -322,6 +358,16 @@ export function parseDictionaryQuery(text = '') {
         isUsageRequest: false,
       };
     }
+  }
+
+  // Opposite / antonym / synonym queries
+  const oppMatch = clean.match(/^(?:what\s+is\s+the\s+|give\s+(?:me\s+)?(?:the\s+)?)?(?:opposite|antonym)\s+(?:of|for)\s+["']?([a-zA-Z][a-zA-Z-]{1,35})["']?$/i);
+  if (oppMatch && !PRONOUN_STOPWORDS.has(oppMatch[1].trim().toLowerCase())) {
+    return { word: oppMatch[1].trim(), contextDomain: null, isSimple: false, isUsageRequest: false, relationType: 'antonyms' };
+  }
+  const synMatch = clean.match(/^(?:what\s+are\s+|give\s+(?:me\s+)?)?synonyms?\s+(?:of|for)\s+["']?([a-zA-Z][a-zA-Z-]{1,35})["']?$/i);
+  if (synMatch && !PRONOUN_STOPWORDS.has(synMatch[1].trim().toLowerCase())) {
+    return { word: synMatch[1].trim(), contextDomain: null, isSimple: false, isUsageRequest: false, relationType: 'synonyms' };
   }
 
   // "Use the word <word> in a sentence"
@@ -413,13 +459,23 @@ export function lookupWord(word, contextDomain = null) {
   };
 }
 
-export function formatDictionaryResponse(result, { isSimple = false, isUsageRequest = false } = {}) {
+export function formatDictionaryResponse(result, { isSimple = false, isUsageRequest = false, relationType = null } = {}) {
   if (!result || !result.found) {
     const w = result?.word || 'that term';
     return `I don't have an exact entry for **"${w}"** in my built-in local dictionary right now, and I don't want to guess or invent a definition.\n\nIf you share the sentence where you saw **"${w}"**, I can help explain what it likely means from context.`;
   }
 
   const e = result.entry;
+  if (relationType === 'antonyms') {
+    return e.antonyms && e.antonyms.length > 0
+      ? `Common opposites (antonyms) of **${e.word}** include: **${e.antonyms.join(', ')}**.`
+      : `I don't have a specific antonym list stored for **${e.word}**, though it means: ${e.simpleExplanation || e.meaning}`;
+  }
+  if (relationType === 'synonyms') {
+    return e.synonyms && e.synonyms.length > 0
+      ? `Common synonyms for **${e.word}** include: **${e.synonyms.join(', ')}**.`
+      : `I don't have a specific synonym list stored for **${e.word}**, though it means: ${e.simpleExplanation || e.meaning}`;
+  }
   if (isUsageRequest) {
     return `Here is an example sentence using **${e.word}** (${e.partOfSpeech.toLowerCase()}):\n\n> "${e.exampleSentence}"\n\n**In simple words:** ${e.simpleExplanation}`;
   }
