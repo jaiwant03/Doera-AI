@@ -882,6 +882,89 @@ Output JSON ONLY:
       cloned.revisionNote = `${cloned.revisionNote ? `${cloned.revisionNote} ` : ''}Recalculated resource capacity feasibility against updated resource constraints.`;
     }
 
+    // Handle domain-specific operational follow-ups (healthcare professionals, first-aid, senior citizen session, KPIs, missing responsibilities)
+    const addProfMatch = lower.match(/\badd\s+(\d+|one|two|three|four|five)\s+(?:more\s+)?(?:qualified\s+)?(?:healthcare|medical)\s+(?:professionals?|doctors?|nurses?|clinicians?)\b/i);
+    if (addProfMatch && Array.isArray(cloned.volunteers)) {
+      const wordMap = { one: 1, two: 2, three: 3, four: 4, five: 5 };
+      const delta = wordMap[addProfMatch[1].toLowerCase()] || parseInt(addProfMatch[1], 10) || 1;
+      const key = `add_prof_${delta}_${lower.trim()}`;
+      if (cloned._lastProfessionalFollowUp !== key) {
+        const idx = cloned.volunteers.findIndex((v) => /healthcare|medical|clinician|doctor|nurse/i.test(`${v.roleTitle || ''} ${v.team || ''}`));
+        if (idx !== -1) {
+          cloned.volunteers[idx] = { ...cloned.volunteers[idx], headcount: (Number(cloned.volunteers[idx].headcount) || 0) + delta };
+        } else {
+          cloned.volunteers.push({
+            team: 'Clinical & Medical Operations',
+            roleTitle: 'Qualified Healthcare Professionals (Proposed)',
+            headcount: delta,
+            responsibility: 'Lead health education sessions, oversee voluntary screenings & manage clinical referrals',
+            deliverables: 'Session delivery & anonymized referral log',
+            qualifications: 'Valid medical/nursing registration required (unappointed)',
+            reportingTo: 'Medical Lead',
+          });
+        }
+        cloned._lastProfessionalFollowUp = key;
+        cloned.revisionNote = `${cloned.revisionNote ? `${cloned.revisionNote} ` : ''}Added ${delta} qualified healthcare professional role(s) to staffing plan.`;
+      }
+    }
+
+    if (/\b(?:add\s+(?:a\s+)?first[-\s]?aid|expand\s+(?:the\s+)?emergency|emergency\s+arrangements?)\b/i.test(lower)) {
+      if (Array.isArray(cloned.resources)) {
+        const hasFirstAid = cloned.resources.some((r) => /first[-\s]?aid|emergency/i.test(`${r.category || ''} ${r.details || ''}`));
+        if (!hasFirstAid) {
+          cloned.resources.push({
+            category: 'First-Aid & Emergency Station (Proposed — Unconfirmed)',
+            details: 'Dedicated first-aid station with BLS/first-aid supplies, shaded recovery area, and local ambulance/hospital escalation protocol (requires local emergency confirmation).',
+          });
+        } else {
+          cloned.resources = cloned.resources.map((r) =>
+            /first[-\s]?aid|emergency/i.test(`${r.category || ''} ${r.details || ''}`)
+              ? { ...r, details: `${r.details} Expanded with dedicated triage cot, hydration/ORS stock, and pre-verified emergency transport route (unconfirmed).` }
+              : r
+          );
+        }
+      }
+      cloned.revisionNote = `${cloned.revisionNote ? `${cloned.revisionNote} ` : ''}Expanded first-aid and emergency response arrangements.`;
+    }
+
+    if (/\b(?:separate\s+session\s+for\s+senior\s+citizens|senior\s+citizens?\s+session)\b/i.test(lower) && Array.isArray(cloned.schedule) && cloned.schedule.length > 0) {
+      const alreadyHasSenior = cloned.schedule.some((d) => (d.items || []).some((it) => /senior\s+citizens?/i.test(it.activity || '')));
+      if (!alreadyHasSenior) {
+        const targetDay = cloned.schedule[Math.min(1, cloned.schedule.length - 1)];
+        if (Array.isArray(targetDay.items)) {
+          targetDay.items.splice(Math.min(2, targetDay.items.length), 0, {
+            time: '11:00 AM - 12:15 PM',
+            activity: 'Dedicated Senior Citizens Health, Mobility & Chronic-Care Awareness Session (Added Requirement)',
+            owner: 'Qualified Healthcare Professionals (Proposed)',
+          });
+        }
+      }
+      cloned.revisionNote = `${cloned.revisionNote ? `${cloned.revisionNote} ` : ''}Added dedicated session for senior citizens.`;
+    }
+
+    if (/\b(?:add|include|show|provide)\s+(?:numerical\s+)?(?:kpis?|measurable\s+targets?)\b/i.test(lower)) {
+      if (!Array.isArray(cloned.kpis) || cloned.kpis.length === 0) {
+        const paxVal = cloned.scale?.participants || 100;
+        const durVal = cloned.scale?.duration || `${cloned.scale?.days || 1} Days`;
+        cloned.kpis = [
+          { metric: 'Target Audience / Residents Reached', target: `${paxVal}`, unit: 'attendees', method: 'Check-in & attendance log', period: durVal, owner: 'Registration & Outreach Lead' },
+          { metric: 'Core Sessions / Activities Completed', target: `${(cloned.scale?.days || 1) * 2}`, unit: 'sessions', method: 'Schedule completion sign-off', period: durVal, owner: 'Program Operations Lead' },
+          { metric: 'Feedback & Follow-Up Capture Rate', target: '75%', unit: 'completion rate', method: 'Post-session survey & referral log', period: durVal, owner: 'Analytics & Coordination Team' },
+        ];
+      }
+      cloned.revisionNote = `${cloned.revisionNote ? `${cloned.revisionNote} ` : ''}Added numerical KPIs and measurement methods.`;
+    }
+
+    if (/\b(?:fill\s+in\s+(?:the\s+)?missing\s+(?:team\s+)?responsibilities|missing\s+team\s+responsibilities)\b/i.test(lower) && Array.isArray(cloned.volunteers)) {
+      cloned.volunteers = cloned.volunteers.map((v) => ({
+        ...v,
+        responsibility: v.responsibility || `Execute ${v.roleTitle || v.team || 'assigned'} operational duties (proposed role — unappointed)`,
+        deliverables: v.deliverables || 'Daily operational checklist & completion sign-off',
+        qualifications: v.qualifications || 'Role briefing & standard operational orientation',
+      }));
+      cloned.revisionNote = `${cloned.revisionNote ? `${cloned.revisionNote} ` : ''}Populated role-based team responsibilities and deliverables.`;
+    }
+
     // Handle placeholder replacement / sample details follow-up without altering scale, duration, budget, or staffing
     if (constraints.placeholderReplacement) {
       const hoursLabel = cloned.scale?.hours ? `${cloned.scale.hours}-hour continuous` : `${cloned.scale?.days || 2}-day`;
