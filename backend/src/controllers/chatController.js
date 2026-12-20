@@ -9,6 +9,7 @@ import Memory from '../models/Memory.js';
 import taskQueue from '../queue/taskQueue.js';
 import agentGraph from '../workflows/agentGraph.js';
 import { evaluateDeterministicGeneralQuery } from '../services/nlp/index.js';
+import { generateConversationalResponse } from '../services/conversational/conversationalResponder.js';
 import modelManager from '../services/modelManager.js';
 import usageService, { QuotaExceededError } from '../services/usageService.js';
 import buildUniversalResponse from '../services/universalResponseBuilder.js';
@@ -888,9 +889,15 @@ CRITICAL RESPONSE FORMATTING GUIDELINES:
 ${getChatSecurityDirective()}
 ${memoryContext}`;
 
-    // Deterministic non-AI general response + progressive SSE token emission
+    // Conversational intelligence response (with deterministic unit/date/math fast-path) + progressive SSE token emission
     const deterministic = evaluateDeterministicGeneralQuery(message);
-    const chunks = deterministic.answer.match(/\S+\s*|\n+/g) || [deterministic.answer];
+    const convAnswer = (deterministic.handled && deterministic.kind !== 'GREETING' && deterministic.kind !== 'CAPABILITIES')
+      ? deterministic.answer
+      : generateConversationalResponse(message, {
+          historyContext,
+          rawMessages: contextPayload.rawMessages || [],
+        }).response;
+    const chunks = convAnswer.match(/\S+\s*|\n+/g) || [convAnswer];
     for (const chunk of chunks) {
       if (abortController.signal.aborted) break;
       fullText += chunk;
@@ -911,6 +918,7 @@ ${memoryContext}`;
       conversationId: conversation._id,
       userMessage: message,
       aiResponse: safeFinalText,
+      category: 'GENERAL_QUESTION',
     });
 
     await usageService.completeQuota(requestId);
@@ -1679,7 +1687,13 @@ ${getChatSecurityDirective()}
 ${memoryContext}`;
 
       const deterministic = evaluateDeterministicGeneralQuery(message);
-      const safeDirectAnswer = sanitizeLlmOutput(deterministic.answer);
+      const rawConvAnswer = (deterministic.handled && deterministic.kind !== 'GREETING' && deterministic.kind !== 'CAPABILITIES')
+        ? deterministic.answer
+        : generateConversationalResponse(message, {
+            historyContext,
+            rawMessages: contextPayload.rawMessages || [],
+          }).response;
+      const safeDirectAnswer = sanitizeLlmOutput(rawConvAnswer);
 
       aiMessage = await Message.create({
         conversationId: conversation._id,
@@ -1693,6 +1707,7 @@ ${memoryContext}`;
         conversationId: conversation._id,
         userMessage: message,
         aiResponse: aiMessage.content,
+        category: 'GENERAL_QUESTION',
       });
 
       await usageService.completeQuota(requestId);

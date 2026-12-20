@@ -9,6 +9,7 @@ import dataAnalysisAgent from '../agents/dataAnalysisAgent.js';
 import localServiceAgent from '../agents/localServiceAgent.js';
 import universalIntentService, { CATEGORIES } from './universalIntentService.js';
 import { evaluateDeterministicGeneralQuery } from './nlp/index.js';
+import { generateConversationalResponse } from './conversational/conversationalResponder.js';
 import { logger } from '../utils/logger.js';
 import { evaluateInputGuardrail, sanitizeLlmOutput } from './guardrailService.js';
 import missionContextService, { MISSION_TYPES, getScopedAgentInput } from './missionContextService.js';
@@ -501,7 +502,12 @@ class MissionCoordinatorService {
 
     const deterministic = evaluateDeterministicGeneralQuery(taskContext.userRequest);
     const completedAt = new Date();
-    const rawDirectAnswer = deterministic.answer;
+    const rawDirectAnswer = (deterministic.handled && deterministic.kind !== 'GREETING' && deterministic.kind !== 'CAPABILITIES')
+      ? deterministic.answer
+      : generateConversationalResponse(taskContext.userRequest, {
+          historyContext: taskContext.historyContext || '',
+          rawMessages: taskContext.rawMessages || [],
+        }).response;
 
     return {
       status: 'completed',
