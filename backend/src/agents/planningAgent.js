@@ -432,7 +432,10 @@ class PlanningAgent {
       generatedPlan = this.buildResearchPlan(userRequest, constraints);
     } else if (planKind === 'BUSINESS_OR_MARKETING') {
       generatedPlan = this.buildBusinessOrCampaignPlan(userRequest, constraints);
-    } else if (planKind === 'SOFTWARE_ROADMAP' || isRoadmap) {
+    } else if (
+      planKind === 'SOFTWARE_ROADMAP' ||
+      (isRoadmap && /\b(?:software|saas|app|web\s*app|mobile\s*app|api|platform|portal|product\s+(?:launch\s+)?roadmap|development\s+roadmap|implementation\s+roadmap|tech(?:nical)?\s+roadmap|\d+[-\s]?(?:month|week)\s+.*roadmap)\b/i.test(userRequest))
+    ) {
       generatedPlan = this.buildDeterministicRoadmap(userRequest, requestedMonths || 6, constraints);
     } else {
       generatedPlan = this.buildDeterministicEventPlan(userRequest, {
@@ -1456,12 +1459,31 @@ Output JSON ONLY:
       });
     }
 
-    const perDayReach = Math.ceil(pax / days);
+    const staffCount = 14;
+    const totalOnSitePeople = pax + staffCount;
+    const simultaneousOccupancy15PctBuffer = Math.ceil(totalOnSitePeople * 1.15);
+    const rotations = days;
+    const beneficiariesPerRotation = Math.ceil(pax / rotations);
+    const visitorPlacesPerRotation = Math.ceil(beneficiariesPerRotation * 1.2);
+    const concurrentOccupancyWithStaff = visitorPlacesPerRotation + staffCount;
+    const capacityModel = {
+      beneficiaryCount: pax,
+      staffCount,
+      totalOnSitePeople,
+      simultaneousOccupancy15PctBuffer,
+      rotations,
+      beneficiariesPerRotation,
+      visitorPlacesPerRotation,
+      concurrentOccupancyWithStaff,
+    };
+
+    const perDayReach = beneficiariesPerRotation;
     return {
       planKind: 'EVENT',
       missionType: MISSION_TYPES.HACKATHON_OR_EVENT,
       missionTitle: `Community Health Awareness Campaign Plan (${assumedParticipants ? 'Assumed ~' : ''}${pax} ${paxRoleCap}, ${durationText})`,
       objective: text,
+      capacityModel,
       scale: {
         participants: pax,
         participantRole: paxRole,
@@ -1502,7 +1524,10 @@ Output JSON ONLY:
         { metric: 'Emergency & First-Aid Readiness Audits', target: `${days}`, unit: 'daily checks', method: 'Pre-opening safety checklist', period: 'Daily', owner: 'Safety & Emergency Lead' },
       ],
       resources: [
-        { category: 'Community Venue & Privacy Setup (Proposed — Unconfirmed)', details: `Community hall / shaded camp area sized for ${Math.ceil(pax / days * 1.2)} concurrent visitors with private screening partitions and accessible seating (booking not yet confirmed).` },
+        {
+          category: 'Community Venue & Privacy Setup (Proposed — Unconfirmed)',
+          details: `Community hall / shaded camp area sized for ${visitorPlacesPerRotation} visitor places per rotation (${beneficiariesPerRotation} ${paxRole}/rotation + 20% buffer across ${rotations} rotations; + ${staffCount} staff = ${concurrentOccupancyWithStaff} concurrent occupancy; full simultaneous capacity with 15% buffer over ${totalOnSitePeople} total on-site people = ${simultaneousOccupancy15PctBuffer}; booking not yet confirmed).`,
+        },
         { category: 'Qualified Clinical & Screening Equipment (Proposed — Unconfirmed)', details: 'Calibrated BP monitors, glucometers, thermometer kits, privacy screens, and sanitization supplies (requires licensed clinical staff; no medications or diagnostic claims invented).' },
         { category: 'Emergency & First-Aid Arrangements (Proposed — Unconfirmed)', details: 'Dedicated first-aid station, emergency escalation protocol, and local ambulance / primary health centre referral contact (requires formal local emergency confirmation).' },
         { category: 'Awareness & Educational Materials', details: `${Math.ceil(pax * 1.1)} multilingual preventive health pamphlets, directional signage, and anonymized referral slips.` },
@@ -1548,6 +1573,18 @@ Output JSON ONLY:
     const isCompetition = /\b(competition|contest|olympiad|tournament)\b/i.test(lower) && !isHackathon;
     const isFest = /\b(fest|festival|cultural|carnival|concert|music)\b/i.test(lower);
     const isMeetup = /\b(meetup|networking|offsite|townhall|community event)\b/i.test(lower);
+
+    if (
+      !isHackathon &&
+      !isBootcamp &&
+      !isWorkshop &&
+      !isConference &&
+      !isCompetition &&
+      !isFest &&
+      !isMeetup
+    ) {
+      return this.buildDomainNeutralPlan(text, { participantCount, requestedDays: days, constraints });
+    }
 
     const pax = participantCount || (isHackathon ? 100 : isWorkshop || isBootcamp ? 60 : isConference ? 150 : isFest ? 300 : 100);
     const assumedParticipants = !participantCount;
