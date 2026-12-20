@@ -148,14 +148,19 @@ class UniversalIntentService {
       /\b(hackathon|symposium|conference|summit|seminar|workshop|fest|meetup|colloquium|crowdfunding|fundraising|campaign|industrial\s+visit|product\s+launch|startup\s+launch|roadmap|execution\s*plan|project\s+plan|rollout|delegates|attendees|participants|students|researchers|budget|cost\s+breakdown|expense\s+plan)\b/i.test(lower) &&
       !/\b(dataset|dataframe|csv|excel|spreadsheet|variance|standard\s*deviation|std\s*dev|stdev|regression|correlation|skewness|kurtosis|quartiles?|iqr)\b/i.test(lower);
 
+    const isLinguisticMeaning =
+      !hasSpreadsheetAttachment &&
+      /\b(?:what\s+does\s+.+\s+mean|mean\s+in\b|meaning\s+of|define\s+|definition\s+of)\b/i.test(lower);
+
     const isDataAnalysis = hasSpreadsheetAttachment ||
-      (!isDocAnalysis && !hasImageAttachment && !isImageTextRequest && !isEventOrBudgetPlanContext && (isStatisticalCalculation || nlu.detectedFeatures.includes('DATA_ANALYSIS'))) || (
+      (!isDocAnalysis && !hasImageAttachment && !isImageTextRequest && !isEventOrBudgetPlanContext && !isLinguisticMeaning && (isStatisticalCalculation || nlu.detectedFeatures.includes('DATA_ANALYSIS'))) || (
       !isDocAnalysis &&
       !hasImageAttachment &&
       !isImageTextRequest &&
       !isEventOrBudgetPlanContext &&
-      /(analyze|analysis|trend|distribution|correlation|dataset|csv|excel|spreadsheet|sheet|metrics|statistics|table|data|chart|expenses?|spending|sales|revenue|profit|cost|price|transactions?|columns?|rows?|top\s*\d+|lowest|highest|average|mean|median|mode|variance|variation|standard\s*deviation|std\s*dev|stdev|coefficient\s*of\s*variation|\bcv\b|skewness|kurtosis|quartiles?|iqr|interquartile|covariance|range|sum|total|rank|growth|outliers?|anomalies|spread|middle\s*value|most\s*frequent|how\s*much\s*variation|filter\s+(?:only|by|where))/i.test(lower) &&
-      (hasSpreadsheetAttachment || /(dataset|dataframe|spreadsheet|numbers|rows|columns|expenses?|sales|table|chart|amount|day|year|month|values|records)/i.test(lower) || Boolean(historyContext))
+      !isLinguisticMeaning &&
+      /\b(?:analyze|analysis|trend|distribution|correlation|dataset|csv|excel|spreadsheet|sheet|metrics|statistics|table|data|chart|expenses?|spending|sales|revenue|profit|cost|price|transactions?|columns?|rows?|top\s*\d+|lowest|highest|average|mean|median|mode|variance|variation|standard\s*deviation|std\s*dev|stdev|coefficient\s*of\s*variation|cv|skewness|kurtosis|quartiles?|iqr|interquartile|covariance|range|sum|total|rank|growth|outliers?|anomalies|spread|middle\s*value|most\s*frequent|how\s*much\s*variation|filter\s+(?:only|by|where))\b/i.test(lower) &&
+      (hasSpreadsheetAttachment || /\b(?:dataset|dataframe|spreadsheet|numbers|rows|columns|expenses?|sales|table|chart|amount|day|year|month|values|records)\b/i.test(lower) || Boolean(historyContext))
     );
     const isEmailSendExplicit =
       !hasSpreadsheetAttachment &&
