@@ -130,7 +130,7 @@ describe('DOERA AI 2.0 — Conversational Intelligence, Dictionary & Universal Q
 
       // Turn 5 (Simple English follow-up)
       const t5 = generateConversationalResponse('Explain it in simple English.', { rawMessages });
-      expect(t5.response).toMatch(/simple words|simply/i);
+      expect(t5.response).toMatch(/teaching computers|recognize patterns|simple/i);
       rawMessages.push({ role: 'user', content: 'Explain it in simple English.' });
       rawMessages.push({ role: 'assistant', content: t5.response });
 

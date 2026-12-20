@@ -304,36 +304,76 @@ for (const [key, pos, meaning, simple, ex, syn, ant, rel] of EXTRA_TERMS) {
 export function parseDictionaryQuery(text = '') {
   const raw = String(text || '').trim();
   const clean = raw.replace(/[?!.]+$/g, '').trim();
+  const PRONOUN_STOPWORDS = new Set(['it', 'this', 'that', 'they', 'them', 'those', 'these', 'he', 'she', 'we', 'you']);
+  const NON_DOMAIN_PHRASES = /^(?:simple\s+(?:english|words|terms)|detail|brief|short|one\s+line|a\s+sentence)$/i;
 
   // Check contextual phrase: "What does <word> mean in <context>?"
   const ctxMatch = clean.match(
     /^(?:what\s+does|what\s+is\s+the\s+meaning\s+of|explain(?:\s+the\s+(?:word|term|meaning\s+of))?|define)\s+["']?([a-zA-Z][a-zA-Z\s-]{1,35}?)["']?\s+(?:mean\s+)?in\s+([a-zA-Z\s-]{2,40})$/i
   );
   if (ctxMatch) {
-    return {
-      word: ctxMatch[1].trim(),
-      contextDomain: ctxMatch[2].trim().toLowerCase(),
-      isUsageRequest: false,
-    };
+    const wordCandidate = ctxMatch[1].trim();
+    const domainCandidate = ctxMatch[2].trim().toLowerCase();
+    if (!PRONOUN_STOPWORDS.has(wordCandidate.toLowerCase()) && !NON_DOMAIN_PHRASES.test(domainCandidate)) {
+      return {
+        word: wordCandidate,
+        contextDomain: domainCandidate,
+        isSimple: false,
+        isUsageRequest: false,
+      };
+    }
   }
 
   // "Use the word <word> in a sentence"
   const usageMatch = clean.match(/^(?:use|make\s+a\s+sentence\s+with)\s+(?:the\s+word\s+)?["']?([a-zA-Z][a-zA-Z-]{1,35})["']?(?:\s+in\s+a\s+sentence)?$/i);
-  if (usageMatch) {
+  if (usageMatch && !PRONOUN_STOPWORDS.has(usageMatch[1].trim().toLowerCase())) {
     return { word: usageMatch[1].trim(), contextDomain: null, isUsageRequest: true };
   }
 
   // Standard definition patterns
   const defMatch = clean.match(
-    /^(?:can\s+you\s+|please\s+)?(?:give\s+(?:me\s+)?(?:a\s+)?(?:dictionary\s+)?(?:meaning|definition)\s+of|what\s+is\s+the\s+(?:dictionary\s+)?(?:meaning|definition)\s+of|meaning\s+of|definition\s+of|define(?:\s+the\s+word)?|what\s+does\s+(?:the\s+word\s+)?|explain\s+(?:the\s+(?:word|term)\s+))["']?([a-zA-Z][a-zA-Z\s-]{1,35}?)["']?(?:\s+mean|\s+in\s+simple\s+english|\s+in\s+simple\s+words)?$/i
+    /^(?:can\s+you\s+|please\s+)?(?:give\s+(?:me\s+)?(?:a\s+)?(?:dictionary\s+)?(?:meaning|definition)\s+of\s+|what\s+is\s+the\s+(?:dictionary\s+)?(?:meaning|definition)\s+of\s+|meaning\s+of\s+|definition\s+of\s+|define\s+(?:the\s+word\s+)?|what\s+does\s+(?:the\s+word\s+)?|explain\s+the\s+(?:word|term|meaning\s+of)\s+)["']?([a-zA-Z][a-zA-Z\s-]{1,35}?)["']?(?:\s+mean|\s+in\s+simple\s+(?:english|words|terms))?$/i
   );
   if (defMatch) {
-    return {
-      word: defMatch[1].trim(),
-      contextDomain: null,
-      isSimple: /\bsimple\b/i.test(clean),
-      isUsageRequest: false,
-    };
+    const wordCandidate = defMatch[1].trim();
+    if (!PRONOUN_STOPWORDS.has(wordCandidate.toLowerCase())) {
+      return {
+        word: wordCandidate,
+        contextDomain: null,
+        isSimple: /\bsimple\b/i.test(clean),
+        isUsageRequest: false,
+      };
+    }
+  }
+
+  // "Explain <word> [in simple words]" when <word> is in the local dictionary
+  const explainLexiconMatch = clean.match(
+    /^explain\s+["']?([a-zA-Z][a-zA-Z-]{1,35})["']?(?:\s+in\s+simple\s+(?:english|words|terms))?$/i
+  );
+  if (explainLexiconMatch) {
+    const candidate = explainLexiconMatch[1].trim().toLowerCase();
+    if (LEXICON[candidate] || LEXICON[candidate.replace(/s$/, '')]) {
+      return {
+        word: explainLexiconMatch[1].trim(),
+        contextDomain: null,
+        isSimple: /\bsimple\b/i.test(clean),
+        isUsageRequest: false,
+      };
+    }
+  }
+
+  // "What is <single-word>?" when that word is in the local dictionary
+  const whatIsMatch = clean.match(/^what\s+is\s+["']?([a-zA-Z][a-zA-Z-]{2,35})["']?$/i);
+  if (whatIsMatch) {
+    const candidate = whatIsMatch[1].trim().toLowerCase();
+    if (LEXICON[candidate] || LEXICON[candidate.replace(/s$/, '')]) {
+      return {
+        word: whatIsMatch[1].trim(),
+        contextDomain: null,
+        isSimple: false,
+        isUsageRequest: false,
+      };
+    }
   }
 
   return null;

@@ -92,6 +92,8 @@ const KNOWLEDGE_TOPICS = {
       { name: 'Google Drive / OneDrive', detail: 'Storing and collaborating on documents online without filling up your laptop hard drive.' },
       { name: 'Hosting Web Apps', detail: 'Deploying a Node.js and React application on cloud platforms so users worldwide can access it.' },
       { name: 'Video Streaming', detail: 'Platforms stream movies globally using cloud storage and content delivery networks.' },
+      { name: 'Cloud Databases', detail: 'Managed databases like MongoDB Atlas store application data with automatic scaling and replication.' },
+      { name: 'Automated Backups & Recovery', detail: 'Scheduled cloud snapshots protect business and personal files against hardware failure.' },
     ],
     academicSections: [
       { heading: 'Definition', body: 'Cloud computing provides shared, configurable computing resources over the Internet on demand.' },
@@ -286,7 +288,7 @@ const KNOWLEDGE_TOPICS = {
   },
   interview_prep: {
     title: 'Interview Preparation',
-    aliases: ['prepare for an interview', 'interview preparation'],
+    aliases: ['prepare for an interview', 'preparing for an interview', 'interview preparation', 'interview tips'],
     overview:
       'Effective interview preparation combines researching the role and company, practicing structured behavioral stories (STAR method), and reviewing core technical or domain fundamentals.',
     steps: [
@@ -335,7 +337,7 @@ const KNOWLEDGE_TOPICS = {
   },
   react_app: {
     title: 'How to Create a React Application',
-    aliases: ['create a react application', 'react application', 'create react app'],
+    aliases: ['create a react application', 'react application', 'create react app', 'build a react app', 'create a react app', 'react app'],
     overview:
       'The modern recommended way to create a React application locally is using Vite, which provides fast startup and bundling.',
     steps: [
