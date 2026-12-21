@@ -12,6 +12,7 @@ import {
     isEmotionalSupportQuery,
     generateEmotionalSupportResponse,
 } from './emotionalSupportService.js';
+import { handleTranslationQuery, parseTranslationQuery } from './translationService.js';
 
 export const CONVERSATIONAL_INTENTS = {
     GREETING: 'GREETING',
@@ -275,6 +276,10 @@ export function classifyConversationalIntent(text = '', { convState = {} } = {})
         return CONVERSATIONAL_INTENTS.EMOTIONAL_SUPPORT;
     }
 
+    if (parseTranslationQuery(trimmed, convState)) {
+        return CONVERSATIONAL_INTENTS.TRANSLATION;
+    }
+
     const dictQuery = parseDictionaryQuery(trimmed, convState);
     if (dictQuery) {
         if (dictQuery.contextDomain || dictQuery.isUsageRequest || dictQuery.relationType || /\b(mean|meaning|use\s+it|sentence|idiom)\b/i.test(lower)) {
@@ -475,12 +480,31 @@ export function generateConversationalResponse(text = '', options = {}) {
         };
     }
 
-    // 2. Dictionary / idiom / contextual word definitions
+    // 2. Translation (English <-> Tamil file-based bilingual lexicon)
+    if (intent === CONVERSATIONAL_INTENTS.TRANSLATION) {
+        const tr = handleTranslationQuery(trimmed, convState);
+        if (tr && tr.handled) {
+            return {
+                conversationalIntent: intent,
+                response: tr.response,
+                topicId: convState.lastTopicId || null,
+                topicTitle: convState.lastTopicTitle || null,
+                lastDictionaryWord: convState.lastDictionaryWord || null,
+                listedItems: convState.lastListedItems || [],
+            };
+        }
+    }
+
+    // 3. Dictionary / idiom / phrasal-verb / contextual word definitions
     if (
         intent === CONVERSATIONAL_INTENTS.DICTIONARY_DEFINITION
         || intent === CONVERSATIONAL_INTENTS.WORD_EXPLANATION
     ) {
-        const dictQuery = parseDictionaryQuery(trimmed, convState);
+        if (parseTranslationQuery(trimmed, convState)) {
+        return CONVERSATIONAL_INTENTS.TRANSLATION;
+    }
+
+    const dictQuery = parseDictionaryQuery(trimmed, convState);
         if (dictQuery) {
             if (dictQuery.isSentenceRequest) {
                 return {
@@ -552,7 +576,23 @@ export function generateConversationalResponse(text = '', options = {}) {
         };
     }
 
-    // 5. Honest fallback for out-of-scope or ambiguous questions (never fabricate facts)
+    // 5. Bare single-word dictionary lookup (e.g., user types just "honesty")
+    if (/^[a-zA-Z][a-zA-Z'-]{2,30}$/.test(trimmed)) {
+        const bareLookup = lookupWord(trimmed);
+        if (bareLookup.found) {
+            return {
+                conversationalIntent: CONVERSATIONAL_INTENTS.DICTIONARY_DEFINITION,
+                response: formatDictionaryResponse(bareLookup),
+                topicId: null,
+                topicTitle: bareLookup.word,
+                lastDictionaryWord: bareLookup.word,
+                listedItems: [],
+                dictionaryFound: true,
+            };
+        }
+    }
+
+    // 6. Honest fallback for out-of-scope or ambiguous questions (never fabricate facts)
     if (trimmed.split(/\s+/).length <= 2 && !/[?]/.test(trimmed)) {
         return {
             conversationalIntent: CONVERSATIONAL_INTENTS.UNKNOWN_OR_NEEDS_CLARIFICATION,
