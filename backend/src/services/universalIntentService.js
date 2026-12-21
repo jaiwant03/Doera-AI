@@ -158,11 +158,11 @@ class UniversalIntentService {
       /\b(hackathon|symposium|conference|summit|seminar|workshop|fest|meetup|colloquium|crowdfunding|fundraising|campaign|industrial\s+visit|product\s+launch|startup\s+launch|roadmap|execution\s*plan|project\s+plan|rollout|delegates|attendees|participants|students|researchers|budget|cost\s+breakdown|expense\s+plan)\b/i.test(lower) &&
       !/\b(dataset|dataframe|csv|excel|spreadsheet|variance|standard\s*deviation|std\s*dev|stdev|regression|correlation|skewness|kurtosis|quartiles?|iqr)\b/i.test(lower);
 
+    const isConceptQuestionShape = /^\s*(?:what\s+(?:is|are|does)|explain|define|describe|tell\s+me\s+(?:about|the\s+meaning)|meaning\s+of)\b/i.test(lower);
     const isLinguisticMeaning =
       !hasSpreadsheetAttachment &&
       (/^\s*i\s+mean\b/i.test(lower) ||
-        Boolean(findConceptByPhrase(text)) ||
-        Boolean(findGrammarTopic(text)) ||
+        (isConceptQuestionShape && (Boolean(findConceptByPhrase(text)) || Boolean(findGrammarTopic(text)))) ||
         Boolean(findConfusablePair(text)) ||
         Boolean(findIrregularVerbQuery(text)) ||
         /\b(?:what\s+(?:is\s+|does\s+)?.+\s+means?\b|what\s+is\s+meant\s+by\b|what\s+do\s+(?:you|u)\s+mean\s+by|tell\s+(?:me\s+)?what\s+.+\s+means?|mean\s+in\b|meaning\s+of|[a-z]+\s+(?:meaning|definition)$|define\s+|definition\s+of|synonyms?\s+(?:of|for)|opposite\s+(?:of|for)|antonym\s+(?:of|for)|(?:noun|verb|adjective|adverb)\s+form\s+of|translate\s+.+\s+(?:into|in|to)\s+|in\s+tamil\b)/i.test(lower));
