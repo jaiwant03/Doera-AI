@@ -1,0 +1,157 @@
+{
+  "metadata": {
+    "domain": "business_professional_and_academic",
+    "license": "Original DOERA AI Reference Curated Knowledge (CC0-1.0 compatible)",
+    "version": "1.0.0"
+  },
+  "concepts": [
+    {
+      "id": "entrepreneurship",
+      "title": "Entrepreneurship",
+      "category": "Business",
+      "aliases": ["entrepreneurship", "entrepreneur"],
+      "definition": "Entrepreneurship is the process of identifying a real-world problem or market opportunity, creating an innovative product or service, and organizing resources and risk to build and scale a sustainable venture.",
+      "simple": "Entrepreneurship is the act of starting and growing a new business or venture by spotting a problem people care about and building a solution for it.",
+      "howItWorks": "Entrepreneurs validate customer needs, design a minimum viable product (MVP), secure initial funding or revenue, iterate on feedback, and build a team to scale operations.",
+      "components": [
+        { "name": "Opportunity Discovery", "detail": "Finding an underserved customer pain point." },
+        { "name": "Value Proposition & MVP", "detail": "Testing a practical solution quickly with real users." },
+        { "name": "Execution & Risk Management", "detail": "Managing finances, operations, and market growth." }
+      ],
+      "example": "A student team launching a campus meal-delivery app after noticing long cafeteria wait times.",
+      "relatedConcepts": ["Leadership", "Digital Marketing", "Financial Literacy", "Innovation"]
+    },
+    {
+      "id": "leadership",
+      "title": "Leadership",
+      "category": "Management & Professional Skills",
+      "aliases": ["leadership", "leader"],
+      "definition": "Leadership is the ability to inspire, guide, align, and empower a group of people toward a shared vision or goal while fostering trust, accountability, and clear communication.",
+      "simple": "Leadership is guiding and motivating people to work together toward a common goal, taking responsibility, and helping the team succeed.",
+      "components": [
+        { "name": "Vision & Direction", "detail": "Setting a clear purpose and measurable priorities." },
+        { "name": "Communication & Empathy", "detail": "Listening actively and aligning team members." },
+        { "name": "Accountability & Decision-Making", "detail": "Owning outcomes and unblocking obstacles." }
+      ],
+      "example": "A project lead clarifying milestones during a tight deadline, redistributing workload fairly, and supporting teammates.",
+      "relatedConcepts": ["Project Management", "Emotional Intelligence", "Entrepreneurship"]
+    },
+    {
+      "id": "project_management",
+      "title": "Project Management",
+      "category": "Management",
+      "aliases": ["project management", "agile project management"],
+      "definition": "Project management is the discipline of planning, organizing, scheduling, budgeting, and controlling resources and tasks to achieve specific project objectives within defined scope, time, and cost constraints.",
+      "simple": "Project management is the structured way of organizing tasks, people, time, and budget so a project finishes successfully on schedule.",
+      "howItWorks": "It typically follows five phases: Initiation (defining goals), Planning (tasks, timeline, budget, risks), Execution (doing the work), Monitoring (tracking progress), and Closure (review and delivery).",
+      "components": [
+        { "name": "Scope & Milestones", "detail": "Defining deliverables and breaking work into manageable tasks." },
+        { "name": "Timeline & Resource Allocation", "detail": "Assigning owners, deadlines, and budgets." },
+        { "name": "Risk & Quality Control", "detail": "Anticipating blockers and verifying outputs before delivery." }
+      ],
+      "example": "Organizing a college tech fest with clear task owners, a ₹1,00,000 budget tracker, a 2-week prep schedule, and contingency plans.",
+      "relatedConcepts": ["Leadership", "Critical Thinking", "Software Engineering", "Business Intelligence"]
+    },
+    {
+      "id": "financial_literacy",
+      "title": "Financial Literacy",
+      "category": "Finance & Personal Development",
+      "aliases": ["financial literacy", "personal finance"],
+      "definition": "Financial literacy is the knowledge and practical ability to understand and effectively manage personal or organizational finances, including budgeting, saving, investing, credit, debt, and risk.",
+      "simple": "Financial literacy means understanding how money works—how to budget, save, borrow responsibly, invest, and plan for the future.",
+      "components": [
+        { "name": "Budgeting & Cash Flow", "detail": "Tracking income versus expenses to live within means." },
+        { "name": "Saving & Emergency Funds", "detail": "Setting aside reserves for unexpected events." },
+        { "name": "Credit, Interest & Investing", "detail": "Understanding compound interest, loans, inflation, and long-term investments." }
+      ],
+      "example": "Following a 50/30/20 budget—allocating 50% of income to needs, 30% to wants, and 20% to savings and investments.",
+      "relatedConcepts": ["Entrepreneurship", "Business Intelligence", "Sustainable Development"]
+    },
+    {
+      "id": "digital_marketing",
+      "title": "Digital Marketing",
+      "category": "Marketing & Business",
+      "aliases": ["digital marketing", "online marketing"],
+      "definition": "Digital marketing is the promotion of products, services, or brands through digital channels—such as search engines, social media, email, websites, and mobile apps—to reach and engage target audiences.",
+      "simple": "Digital marketing is using the Internet—like social media, Google search, email, and websites—to attract customers and grow a brand.",
+      "components": [
+        { "name": "SEO & Content Marketing", "detail": "Creating helpful articles/videos that rank in search engines." },
+        { "name": "Social Media & Paid Ads", "detail": "Engaging audiences and running targeted campaigns on platforms." },
+        { "name": "Email Marketing & Analytics", "detail": "Nurturing leads via email and measuring conversion rates." }
+      ],
+      "example": "Launching a new software tool using a product demo video on social media, helpful blog tutorials, and an email onboarding sequence.",
+      "relatedConcepts": ["Entrepreneurship", "Business Intelligence"]
+    },
+    {
+      "id": "emotional_intelligence",
+      "title": "Emotional Intelligence (EQ)",
+      "category": "Psychology & Leadership",
+      "aliases": ["emotional intelligence", "eq"],
+      "definition": "Emotional intelligence (EQ) is the capacity to recognize, understand, regulate, and express one's own emotions, as well as to perceive and respond empathetically to the emotions of others.",
+      "simple": "Emotional intelligence is being aware of your own feelings, staying calm under pressure, and understanding how others feel so you can communicate and work well together.",
+      "components": [
+        { "name": "Self-Awareness", "detail": "Recognizing your own emotions and triggers accurately." },
+        { "name": "Self-Regulation", "detail": "Managing impulses and staying composed in stressful situations." },
+        { "name": "Empathy & Social Skills", "detail": "Understanding others' perspectives and resolving conflicts constructively." }
+      ],
+      "example": "Noticing a teammate is stressed before a presentation, listening calmly, and helping them prepare instead of reacting with frustration.",
+      "relatedConcepts": ["Empathy", "Compassion", "Leadership", "Resilience"]
+    },
+    {
+      "id": "critical_thinking",
+      "title": "Critical Thinking",
+      "category": "Education & Reasoning",
+      "aliases": ["critical thinking"],
+      "definition": "Critical thinking is the disciplined, objective analysis and evaluation of evidence, arguments, and assumptions to form a reasoned, logical judgment rather than accepting claims at face value.",
+      "simple": "Critical thinking means questioning information, checking the evidence, spotting hidden biases, and thinking logically before reaching a conclusion.",
+      "components": [
+        { "name": "Evidence Evaluation", "detail": "Checking whether claims are backed by reliable data and sources." },
+        { "name": "Logical Reasoning", "detail": "Identifying cause-and-effect vs. coincidence or flawed logic." },
+        { "name": "Bias Awareness", "detail": "Recognizing personal assumptions and considering alternative viewpoints." }
+      ],
+      "example": "Comparing two conflicting news articles by checking their primary data sources and methodology before sharing either one.",
+      "relatedConcepts": ["Problem Solving", "Research Methodology", "Emotional Intelligence"]
+    },
+    {
+      "id": "problem_solving",
+      "title": "Problem Solving",
+      "category": "Reasoning & Engineering",
+      "aliases": ["problem solving", "problem-solving"],
+      "definition": "Problem solving is the structured process of defining a problem, analyzing its root causes, generating and evaluating potential solutions, implementing the best option, and verifying the outcome.",
+      "simple": "Problem solving is figuring out why something isn't working, brainstorming practical fixes, choosing the best one, and checking that it actually solved the issue.",
+      "example": "Diagnosing why a web page loads slowly by profiling network requests, compressing large images, and re-measuring load time.",
+      "relatedConcepts": ["Critical Thinking", "Algorithm", "Project Management"]
+    },
+    {
+      "id": "sustainable_development",
+      "title": "Sustainable Development",
+      "category": "Economics & Environment",
+      "aliases": ["sustainable development", "sustainability development"],
+      "definition": "Sustainable development is an approach to economic and social progress that meets the needs of the present generation without compromising the ability of future generations to meet their own needs.",
+      "simple": "Sustainable development means growing communities and economies in ways that protect natural resources, people, and the environment for the future.",
+      "components": [
+        { "name": "Environmental Stewardship", "detail": "Using renewable energy, reducing waste, and protecting ecosystems." },
+        { "name": "Economic Viability", "detail": "Creating jobs and prosperity without depleting finite resources." },
+        { "name": "Social Equity", "detail": "Ensuring fair access to education, healthcare, and clean water." }
+      ],
+      "example": "Designing a city transit system powered by solar-charged electric buses that cut emissions while improving affordable commuting.",
+      "relatedConcepts": ["Critical Thinking", "Project Management"]
+    },
+    {
+      "id": "research_methodology",
+      "title": "Research Methodology",
+      "category": "Education & Science",
+      "aliases": ["research methodology", "scientific method"],
+      "definition": "Research methodology is the systematic framework of principles, procedures, and techniques used to identify a research question, collect and analyze data, and draw valid, reproducible conclusions.",
+      "simple": "Research methodology is the organized plan a researcher follows—from asking a question and gathering data to testing and proving findings reliably.",
+      "components": [
+        { "name": "Problem Formulation & Literature Review", "detail": "Defining the research gap and reviewing existing studies." },
+        { "name": "Research Design (Qualitative / Quantitative)", "detail": "Choosing experiments, surveys, or case studies." },
+        { "name": "Data Collection & Analysis", "detail": "Measuring results objectively using statistical or thematic tools." },
+        { "name": "Validation & Reporting", "detail": "Checking reproducibility, limitations, and ethics." }
+      ],
+      "example": "Conducting a controlled A/B study with 200 students to test whether spaced-repetition flashcards improve exam retention.",
+      "relatedConcepts": ["Critical Thinking", "Data Science", "Problem Solving"]
+    }
+  ]
+}

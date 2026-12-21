@@ -1,0 +1,122 @@
+{
+  "metadata": {
+    "domain": "ai_and_data_science",
+    "license": "Original DOERA AI Reference Curated Knowledge (CC0-1.0 compatible)",
+    "version": "1.0.0"
+  },
+  "concepts": [
+    {
+      "id": "deep_learning",
+      "title": "Deep Learning",
+      "category": "Artificial Intelligence",
+      "aliases": ["deep learning", "dl", "deep neural networks"],
+      "definition": "Deep learning is a specialized subfield of machine learning that uses multi-layered artificial neural networks to automatically learn hierarchical representations from large volumes of raw data such as images, audio, and text.",
+      "simple": "Deep learning is a type of machine learning that uses many-layered neural networks—loosely inspired by the human brain—to learn complex patterns directly from raw images, sound, or text.",
+      "howItWorks": "Data passes through an input layer, multiple hidden layers of weighted connections, and an output layer. During training, backpropagation adjusts the weights to minimize prediction error.",
+      "components": [
+        { "name": "Artificial Neural Networks", "detail": "Layers of interconnected nodes (neurons) that transform inputs." },
+        { "name": "Hidden Layers", "detail": "Intermediate layers that learn increasingly abstract features (edges -> shapes -> objects)." },
+        { "name": "Training & Backpropagation", "detail": "Iterative optimization using gradient descent on labeled or unlabeled data." }
+      ],
+      "example": "Convolutional neural networks (CNNs) recognizing tumors in medical X-rays, or transformer models powering speech-to-text and translation.",
+      "applications": [
+        "Image classification and object detection",
+        "Speech recognition and language translation",
+        "Autonomous driving perception systems"
+      ],
+      "advantages": [
+        "Learns features automatically without manual feature engineering",
+        "Achieves state-of-the-art accuracy on unstructured data (images, audio, text)"
+      ],
+      "limitations": [
+        "Requires large datasets, specialized GPU hardware, and is harder to interpret"
+      ],
+      "relatedConcepts": ["Machine Learning", "Artificial Intelligence", "Natural Language Processing", "Computer Vision"]
+    },
+    {
+      "id": "natural_language_processing",
+      "title": "Natural Language Processing (NLP)",
+      "category": "Artificial Intelligence",
+      "aliases": ["natural language processing", "nlp"],
+      "definition": "Natural Language Processing (NLP) is a branch of artificial intelligence and linguistics focused on enabling computers to understand, interpret, analyze, and generate human language in text or speech.",
+      "simple": "NLP is the technology that helps computers read, understand, translate, and reply to human language.",
+      "howItWorks": "NLP pipelines clean and tokenize text, analyze grammar or word embeddings, classify intent or extract entities, and generate structured outputs or human-like replies.",
+      "components": [
+        { "name": "Tokenization & Normalization", "detail": "Splitting text into words/subwords and normalizing case or morphology." },
+        { "name": "Syntax & Semantic Analysis", "detail": "Identifying parts of speech, named entities, and sentence meaning." },
+        { "name": "Text Classification & Generation", "detail": "Detecting sentiment/intent, summarizing, or translating text." }
+      ],
+      "example": "Auto-correct, spam detection, sentiment analysis of customer reviews, and English-to-Tamil translation.",
+      "applications": [
+        "Chatbots and virtual assistants",
+        "Document summarization and information extraction",
+        "Machine translation and voice transcription"
+      ],
+      "relatedConcepts": ["Artificial Intelligence", "Machine Learning", "Deep Learning", "Computer Vision"]
+    },
+    {
+      "id": "computer_vision",
+      "title": "Computer Vision",
+      "category": "Artificial Intelligence",
+      "aliases": ["computer vision", "cv", "machine vision"],
+      "definition": "Computer vision is a field of artificial intelligence that enables computers to extract meaningful information, detect objects, and interpret visual data from digital images and videos.",
+      "simple": "Computer vision teaches computers to 'see' and understand what is inside photos and videos.",
+      "howItWorks": "Cameras capture pixel grids; vision algorithms preprocess the image, detect edges, textures, or key points, and classify or locate objects using models such as CNNs or vision transformers.",
+      "components": [
+        { "name": "Image Classification", "detail": "Assigning a label to an entire image (e.g., cat vs. dog)." },
+        { "name": "Object Detection & Segmentation", "detail": "Locating multiple objects with bounding boxes or pixel masks." },
+        { "name": "OCR (Optical Character Recognition)", "detail": "Extracting printed or handwritten text from images and documents." }
+      ],
+      "example": "Scanning a printed invoice to extract text with OCR, or smartphone face unlock verifying a user's face.",
+      "applications": [
+        "Medical imaging diagnostics",
+        "Quality inspection in manufacturing",
+        "Traffic sign and pedestrian detection in autonomous vehicles"
+      ],
+      "relatedConcepts": ["Artificial Intelligence", "Deep Learning", "Natural Language Processing"]
+    },
+    {
+      "id": "data_science",
+      "title": "Data Science",
+      "category": "Data & Analytics",
+      "aliases": ["data science"],
+      "definition": "Data science is an interdisciplinary field that combines statistics, computer programming, data engineering, and domain expertise to extract actionable insights and predictive models from structured and unstructured data.",
+      "simple": "Data science is the practice of collecting, cleaning, analyzing, and visualizing data to answer questions and make better decisions.",
+      "howItWorks": "Data scientists gather raw data, clean missing or noisy values, explore trends with statistics and charts, build predictive models, and communicate findings to stakeholders.",
+      "components": [
+        { "name": "Data Collection & Cleaning", "detail": "Gathering raw data and fixing missing values, duplicates, or formatting issues." },
+        { "name": "Exploratory Data Analysis (EDA)", "detail": "Summarizing distributions, correlations, and visual trends." },
+        { "name": "Statistical Modeling & ML", "detail": "Forecasting outcomes and testing hypotheses." }
+      ],
+      "example": "Analyzing five years of retail sales and weather data to forecast next month's product demand.",
+      "relatedConcepts": ["Machine Learning", "Business Intelligence", "Data Normalization", "Artificial Intelligence"]
+    },
+    {
+      "id": "business_intelligence",
+      "title": "Business Intelligence (BI)",
+      "category": "Data & Business",
+      "aliases": ["business intelligence", "bi"],
+      "definition": "Business Intelligence (BI) refers to the technologies, processes, and tools used to collect, integrate, analyze, and visualize business data into dashboards and reports that support informed decision-making.",
+      "simple": "Business Intelligence turns raw company numbers—like sales, costs, and customer counts—into clear charts and dashboards so leaders can see what is working and what needs attention.",
+      "howItWorks": "BI systems pull data from operational databases via ETL pipelines into a data warehouse, compute key metrics (KPIs), and display interactive charts and reports.",
+      "components": [
+        { "name": "Data Integration (ETL)", "detail": "Extracting, transforming, and loading data from multiple business systems." },
+        { "name": "Data Warehousing", "detail": "Centralized storage optimized for historical reporting." },
+        { "name": "Dashboards & Reporting", "detail": "Interactive KPI views for executives and teams." }
+      ],
+      "example": "A retail dashboard tracking daily revenue, top-selling regions, and inventory turnover in real time.",
+      "relatedConcepts": ["Data Science", "Database", "Project Management", "Financial Literacy"]
+    },
+    {
+      "id": "iot",
+      "title": "Internet of Things (IoT)",
+      "category": "Engineering & Networking",
+      "aliases": ["internet of things", "iot"],
+      "definition": "The Internet of Things (IoT) is a network of physical devices, sensors, appliances, and machines embedded with software and connectivity that enables them to collect and exchange data over the Internet.",
+      "simple": "IoT means everyday physical objects—like smartwatches, thermostats, or factory sensors—connected to the Internet so they can share data and be controlled remotely.",
+      "howItWorks": "Sensors measure physical conditions (temperature, motion, heart rate), microcontrollers process readings, and wireless protocols (Wi-Fi, Bluetooth, MQTT) send data to cloud apps.",
+      "example": "A smart agriculture sensor measuring soil moisture and automatically triggering irrigation when crops need water.",
+      "relatedConcepts": ["Cloud Computing", "Cybersecurity", "Artificial Intelligence"]
+    }
+  ]
+}

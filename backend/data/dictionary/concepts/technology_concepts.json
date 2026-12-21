@@ -1,0 +1,301 @@
+{
+  "metadata": {
+    "domain": "technology_and_software_engineering",
+    "license": "Original DOERA AI Reference Curated Knowledge (CC0-1.0 compatible)",
+    "version": "1.0.0"
+  },
+  "concepts": [
+    {
+      "id": "full_stack_development",
+      "title": "Full Stack Development",
+      "category": "Software Engineering",
+      "aliases": ["full stack development", "full-stack development", "fullstack development", "full stack", "full-stack", "fullstack"],
+      "definition": "Full stack development is the practice of designing, building, and maintaining both the frontend (client-side user interface) and backend (server-side logic, APIs, and database) layers of a software application.",
+      "simple": "A full stack developer works on both what users see and interact with on screen, and the behind-the-scenes server logic and database that make the application work.",
+      "howItWorks": "The frontend captures user actions in a browser or app and sends requests over HTTP/HTTPS to backend APIs. The backend processes business rules, authenticates users, reads or writes data in a database, and returns structured responses (such as JSON) to update the interface.",
+      "components": [
+        { "name": "Frontend (Client Side)", "detail": "The visual interface and user interaction layer built with technologies like HTML, CSS, JavaScript, React, Vue, or Angular." },
+        { "name": "Backend (Server Side)", "detail": "Server-side application logic, routing, authentication, and APIs built with Node.js, Express, Python (Django/FastAPI), Java (Spring), or Go." },
+        { "name": "Database & Storage", "detail": "Persistent data storage and querying using relational databases (PostgreSQL, MySQL) or NoSQL databases (MongoDB, Redis)." },
+        { "name": "DevOps & Deployment", "detail": "Version control (Git), automated testing, CI/CD pipelines, and cloud hosting to ship and monitor the application." }
+      ],
+      "technologies": ["React", "HTML", "CSS", "JavaScript", "Node.js", "Express", "MongoDB", "PostgreSQL", "Git", "Docker"],
+      "example": "Building an online shopping web application with a React storefront, a Node.js and Express REST API for cart and checkout logic, and a MongoDB database for products and orders.",
+      "applications": [
+        "End-to-end web and SaaS product development",
+        "Rapid startup MVP (Minimum Viable Product) delivery",
+        "Internal business dashboards and workflow portals"
+      ],
+      "advantages": [
+        "Unified understanding of how UI, API, and data layers fit together",
+        "Faster iteration and fewer handoff bottlenecks in small teams"
+      ],
+      "limitations": [
+        "Requires broad knowledge across multiple languages, frameworks, and security practices"
+      ],
+      "relatedConcepts": ["Frontend Development", "Backend Development", "API", "Database", "Software Engineering", "DevOps"]
+    },
+    {
+      "id": "frontend_development",
+      "title": "Frontend Development",
+      "category": "Web & Software Engineering",
+      "aliases": ["frontend development", "front-end development", "front end development", "client-side development", "frontend"],
+      "definition": "Frontend development is the creation of the user-facing visual interface and interactive behavior of a website or application that runs directly in a user's browser or client device.",
+      "simple": "Frontend development is building everything a user sees, clicks, reads, and interacts with on a website or app.",
+      "howItWorks": "Browsers parse HTML for structure, apply CSS for layout and styling, and execute JavaScript (or frameworks like React) to respond to clicks, fetch data from APIs, and dynamically update the screen.",
+      "components": [
+        { "name": "HTML", "detail": "Defines the semantic structure and content of pages." },
+        { "name": "CSS", "detail": "Controls visual styling, typography, colors, and responsive layouts." },
+        { "name": "JavaScript / TypeScript", "detail": "Adds interactivity, state management, and API communication." },
+        { "name": "UI Frameworks", "detail": "Libraries like React, Vue, or Angular for building reusable components." }
+      ],
+      "technologies": ["HTML5", "CSS3", "JavaScript", "TypeScript", "React", "Next.js", "Tailwind CSS", "Vite"],
+      "example": "Designing a responsive login form with real-time validation, loading states, and accessible buttons in React.",
+      "applications": [
+        "Interactive web applications and dashboards",
+        "E-commerce storefronts and landing pages",
+        "Progressive Web Apps (PWAs)"
+      ],
+      "relatedConcepts": ["Full Stack Development", "Backend Development", "Responsive Design", "API"]
+    },
+    {
+      "id": "backend_development",
+      "title": "Backend Development",
+      "category": "Software Engineering",
+      "aliases": ["backend development", "back-end development", "back end development", "server-side development", "backend"],
+      "definition": "Backend development is the engineering of server-side software, APIs, business logic, security, and database integrations that power an application behind the scenes.",
+      "simple": "Backend development is building the behind-the-scenes engine—servers, logic, and databases—that processes requests and stores data safely.",
+      "howItWorks": "A backend server listens for incoming network requests from clients, verifies permissions, executes business rules, queries or updates databases, and sends back structured responses.",
+      "components": [
+        { "name": "Server & Runtime", "detail": "Processes incoming HTTP requests (e.g., Node.js, Python, Java, Go)." },
+        { "name": "APIs & Routing", "detail": "Defines endpoints (REST or GraphQL) for clients to request and submit data." },
+        { "name": "Database Integration", "detail": "Reads, writes, and validates persistent records in SQL or NoSQL databases." },
+        { "name": "Authentication & Security", "detail": "Protects data using password hashing, tokens (JWT/OAuth), and input validation." }
+      ],
+      "technologies": ["Node.js", "Express", "Python", "Django", "FastAPI", "Java", "PostgreSQL", "MongoDB", "Redis"],
+      "example": "An Express.js API endpoint that verifies a user's login token, checks inventory in MongoDB, and records a confirmed order.",
+      "applications": [
+        "Payment processing and user authentication systems",
+        "Data pipelines and automated background jobs",
+        "Multi-platform APIs serving web and mobile apps"
+      ],
+      "relatedConcepts": ["Full Stack Development", "Frontend Development", "API", "Database", "Scalability"]
+    },
+    {
+      "id": "software_engineering",
+      "title": "Software Engineering",
+      "category": "Computer Science",
+      "aliases": ["software engineering", "software development lifecycle", "sdlc"],
+      "definition": "Software engineering is the systematic application of engineering principles, design patterns, testing, and project management practices to design, build, test, deploy, and maintain reliable software systems.",
+      "simple": "Software engineering is the disciplined process of planning, building, testing, and maintaining software so it works reliably at scale.",
+      "howItWorks": "Teams gather requirements, design system architecture, write modular code, run automated tests, review changes via version control, deploy through CI/CD pipelines, and monitor production health.",
+      "components": [
+        { "name": "Requirements & Design", "detail": "Clarifying what the system must do and designing its architecture." },
+        { "name": "Implementation & Code Review", "detail": "Writing clean, maintainable code and reviewing it with peers." },
+        { "name": "Testing & Quality Assurance", "detail": "Unit, integration, and end-to-end tests to catch bugs early." },
+        { "name": "Deployment & Maintenance", "detail": "Releasing updates safely and monitoring performance over time." }
+      ],
+      "example": "Using Agile sprints, Git pull requests, automated Jest tests, and CI/CD checks to safely release new features in a banking app.",
+      "relatedConcepts": ["Full Stack Development", "Version Control", "DevOps", "Continuous Integration", "Algorithm"]
+    },
+    {
+      "id": "api",
+      "title": "API (Application Programming Interface)",
+      "category": "Software Engineering",
+      "aliases": ["api", "application programming interface", "apis", "rest api", "restful api"],
+      "definition": "An API (Application Programming Interface) is a defined set of rules, protocols, and endpoints that allows two software applications to communicate and exchange data reliably.",
+      "simple": "An API is like a waiter in a restaurant: it takes your request to the kitchen (the server), and brings back the response (the data) without you needing to know how the kitchen works inside.",
+      "howItWorks": "A client sends a structured request (such as an HTTP GET or POST request to a URL with headers or JSON data) to an API endpoint; the server validates it, performs the action, and returns a status code and JSON response.",
+      "components": [
+        { "name": "Endpoints (URLs)", "detail": "Specific addresses representing resources or actions (e.g., /api/users)." },
+        { "name": "Request & Response Format", "detail": "Standardized payloads, most commonly JSON over HTTP/HTTPS." },
+        { "name": "Methods & Status Codes", "detail": "Actions like GET, POST, PUT, DELETE and status codes like 200 OK or 404 Not Found." },
+        { "name": "Authentication", "detail": "API keys, OAuth tokens, or JWTs to verify authorized callers." }
+      ],
+      "example": "A weather app calling a weather service's REST API to fetch live temperature and forecast data for Chennai.",
+      "applications": [
+        "Connecting frontend apps to backend databases",
+        "Integrating payment gateways like Stripe or Razorpay",
+        "Enabling third-party sign-in with Google OAuth"
+      ],
+      "relatedConcepts": ["Backend Development", "Full Stack Development", "Web Development", "Microservices"]
+    },
+    {
+      "id": "database",
+      "title": "Database",
+      "category": "Data & Software Engineering",
+      "aliases": ["database", "databases", "db", "dbms", "database management system", "database management"],
+      "definition": "A database is an organized collection of structured or semi-structured data stored electronically so it can be queried, updated, secured, and managed efficiently by a Database Management System (DBMS).",
+      "simple": "A database is an organized digital filing system where applications store information so they can quickly search, add, update, and protect it.",
+      "howItWorks": "A DBMS manages how data is stored on disk, builds indexes for fast lookup, enforces schemas or constraints, and processes queries (such as SQL or document queries) while keeping concurrent updates safe.",
+      "components": [
+        { "name": "Relational Databases (SQL)", "detail": "Store data in structured tables with rows, columns, and relationships (e.g., PostgreSQL, MySQL)." },
+        { "name": "NoSQL Databases", "detail": "Store flexible documents, key-value pairs, or graphs (e.g., MongoDB, Redis)." },
+        { "name": "Indexes & Query Engine", "detail": "Accelerate searches so millions of records can be queried in milliseconds." },
+        { "name": "Transactions & Backups", "detail": "Ensure data integrity (ACID properties) and recovery after failures." }
+      ],
+      "example": "An e-commerce database storing user profiles, product catalogs, and order histories in separate linked tables or collections.",
+      "relatedConcepts": ["Data Normalization", "Backend Development", "API", "Scalability"]
+    },
+    {
+      "id": "cybersecurity",
+      "title": "Cybersecurity",
+      "category": "Security & Networking",
+      "aliases": ["cybersecurity", "cyber security", "information security", "infosec", "network security"],
+      "definition": "Cybersecurity is the practice of protecting computers, servers, networks, mobile devices, and electronic data from unauthorized access, cyberattacks, theft, and damage.",
+      "simple": "Cybersecurity is the set of tools and practices used to keep digital systems, accounts, and private data safe from hackers, malware, and leaks.",
+      "howItWorks": "It combines preventive controls (encryption, strong authentication, firewalls), continuous monitoring (intrusion detection, audit logs), and rapid incident response to uphold Confidentiality, Integrity, and Availability (the CIA triad).",
+      "components": [
+        { "name": "Confidentiality (Encryption & Access Control)", "detail": "Ensuring only authorized users can read sensitive data." },
+        { "name": "Integrity", "detail": "Preventing unauthorized tampering or corruption of data." },
+        { "name": "Availability", "detail": "Keeping systems online and resilient against denial-of-service attacks." },
+        { "name": "Authentication (MFA/OAuth)", "detail": "Verifying user identity before granting access." }
+      ],
+      "example": "Using HTTPS encryption, hashed passwords (bcrypt), and two-factor authentication (2FA) to protect user logins in a web app.",
+      "relatedConcepts": ["Networking", "Cloud Computing", "API", "Backend Development"]
+    },
+    {
+      "id": "recursion",
+      "title": "Recursion",
+      "category": "Computer Science",
+      "aliases": ["recursion", "recursive function", "recursive algorithm"],
+      "definition": "Recursion is a programming and mathematical technique in which a function solves a problem by calling itself on smaller or simpler instances of the same problem until it reaches a base case.",
+      "simple": "Recursion is when a function solves a big problem by breaking it down and calling itself on a smaller piece until it hits a simple stopping point (the base case).",
+      "howItWorks": "Every valid recursive function has two parts: (1) a base case that stops the calls without recursing, and (2) a recursive step that reduces the input toward the base case. Each call is pushed onto the call stack until the base case returns.",
+      "components": [
+        { "name": "Base Case", "detail": "The stopping condition that returns a result directly without another recursive call." },
+        { "name": "Recursive Step", "detail": "The call to the same function with a smaller or simpler input." },
+        { "name": "Call Stack", "detail": "Memory structure tracking active function calls until they return." }
+      ],
+      "example": "Calculating factorial: `factorial(5)` calls `5 * factorial(4)`, continuing down to the base case `factorial(1) = 1`; also used to traverse folder trees or binary trees.",
+      "advantages": [
+        "Produces clean, concise code for tree, graph, and divide-and-conquer problems"
+      ],
+      "limitations": [
+        "Can cause a stack overflow error if the recursion is too deep or missing a base case"
+      ],
+      "relatedConcepts": ["Algorithm", "Data Structure", "Polymorphism"]
+    },
+    {
+      "id": "algorithm",
+      "title": "Algorithm",
+      "category": "Computer Science",
+      "aliases": ["algorithm", "algorithms"],
+      "definition": "An algorithm is a finite, step-by-step set of well-defined instructions or rules designed to solve a specific problem or perform a computation.",
+      "simple": "An algorithm is a clear, step-by-step recipe a computer (or person) follows to solve a problem or get a specific result.",
+      "howItWorks": "An algorithm takes valid inputs, executes deterministic or probabilistic steps in sequence, loops, or branches, and terminates with the desired output. Its efficiency is measured by time complexity and space complexity (Big-O notation).",
+      "components": [
+        { "name": "Input & Output", "detail": "Clearly specified data going in and the expected result coming out." },
+        { "name": "Definiteness & Finiteness", "detail": "Every step is unambiguous and the process finishes in a finite number of steps." },
+        { "name": "Efficiency (Time & Space Complexity)", "detail": "How fast it runs and how much memory it uses as input size grows." }
+      ],
+      "example": "Binary search finds a word in a sorted dictionary by repeatedly checking the middle entry and discarding half of the remaining entries each step.",
+      "applications": [
+        "Shortest-path navigation in maps (Dijkstra / A*)",
+        "Sorting and searching large datasets",
+        "Data compression and encryption"
+      ],
+      "relatedConcepts": ["Recursion", "Data Structure", "Software Engineering", "Machine Learning"]
+    },
+    {
+      "id": "version_control",
+      "title": "Version Control",
+      "category": "Software Engineering",
+      "aliases": ["version control", "version control system", "vcs", "git"],
+      "definition": "Version control is a system that tracks and manages changes to source code and files over time, allowing developers to inspect history, revert mistakes, and collaborate safely on parallel branches.",
+      "simple": "Version control (like Git) is a safety and collaboration system that records every change made to code so teams can work together and undo mistakes anytime.",
+      "howItWorks": "Developers record snapshots (commits) of their work, create isolated branches for new features, and merge reviewed changes back into the main codebase while resolving any conflicting edits.",
+      "components": [
+        { "name": "Repository", "detail": "The project folder and its complete tracked change history." },
+        { "name": "Commits", "detail": "Timestamped snapshots describing what changed and why." },
+        { "name": "Branches & Merging", "detail": "Isolated lines of development that can be tested and combined." }
+      ],
+      "technologies": ["Git", "GitHub", "GitLab", "Bitbucket"],
+      "example": "Creating a `feature/login` branch in Git, committing changes, opening a pull request for code review, and merging into `main`.",
+      "relatedConcepts": ["Software Engineering", "DevOps", "Continuous Integration"]
+    },
+    {
+      "id": "devops",
+      "title": "DevOps",
+      "category": "Software Engineering",
+      "aliases": ["devops", "dev ops"],
+      "definition": "DevOps is a set of software engineering practices and cultural principles that unites software development (Dev) and IT operations (Ops) to shorten release cycles, automate testing and deployment, and improve system reliability.",
+      "simple": "DevOps brings coding and server operations together using automation so teams can build, test, and release software faster and more reliably.",
+      "howItWorks": "Instead of manual handoffs, DevOps automates building, testing, infrastructure provisioning (Infrastructure as Code), deployment, and live monitoring in a continuous loop.",
+      "components": [
+        { "name": "CI/CD Pipelines", "detail": "Automated build, test, and deployment workflows on every code push." },
+        { "name": "Infrastructure as Code (IaC)", "detail": "Managing servers and cloud resources with versioned config files." },
+        { "name": "Containers & Orchestration", "detail": "Packaging apps consistently with Docker and scaling with Kubernetes." },
+        { "name": "Monitoring & Observability", "detail": "Tracking logs, metrics, and alerts in production." }
+      ],
+      "technologies": ["GitHub Actions", "Docker", "Kubernetes", "Terraform", "Jenkins"],
+      "example": "A GitHub Actions pipeline that automatically runs unit tests, builds a Docker container, and deploys to the cloud whenever code is merged.",
+      "relatedConcepts": ["Continuous Integration", "Version Control", "Cloud Computing", "Scalability"]
+    },
+    {
+      "id": "continuous_integration",
+      "title": "Continuous Integration (CI)",
+      "category": "Software Engineering",
+      "aliases": ["continuous integration", "ci", "ci/cd", "continuous deployment", "continuous delivery"],
+      "definition": "Continuous Integration (CI) is a software development practice where developers frequently merge code changes into a shared repository, triggering automated builds and tests to detect integration bugs early.",
+      "simple": "Continuous Integration means developers merge their code changes often and an automated system immediately builds and tests everything to catch bugs right away.",
+      "howItWorks": "Each commit or pull request automatically triggers a CI runner that installs dependencies, runs linters and test suites, and blocks broken code from merging into the main branch.",
+      "components": [
+        { "name": "Frequent Commits", "detail": "Small, incremental updates merged regularly to avoid huge merge conflicts." },
+        { "name": "Automated Build & Test", "detail": "Every push runs unit and integration tests automatically." },
+        { "name": "Continuous Deployment (CD)", "detail": "Automatically releasing verified builds to staging or production." }
+      ],
+      "example": "Configuring a CI workflow that runs `npm test` on every pull request before allowing a merge.",
+      "relatedConcepts": ["DevOps", "Version Control", "Software Engineering"]
+    },
+    {
+      "id": "scalability",
+      "title": "Scalability",
+      "category": "System Architecture",
+      "aliases": ["scalability", "scalable", "horizontal scaling", "vertical scaling"],
+      "definition": "Scalability is the capability of a software system, network, or process to handle growing amounts of users, data, or workload smoothly by adding resources without degrading performance.",
+      "simple": "Scalability means a system can handle 10 users or 10 million users smoothly without slowing down or crashing.",
+      "howItWorks": "Systems scale vertically (upgrading a server with more CPU/RAM) or horizontally (adding more server instances behind a load balancer, caching frequent reads, and sharding databases).",
+      "components": [
+        { "name": "Vertical Scaling (Scale Up)", "detail": "Adding more CPU, memory, or disk to an existing machine." },
+        { "name": "Horizontal Scaling (Scale Out)", "detail": "Running multiple parallel servers behind a load balancer." },
+        { "name": "Caching & Load Balancing", "detail": "Distributing traffic evenly and serving repeated queries from fast memory (e.g., Redis)." }
+      ],
+      "example": "An e-commerce site automatically spinning up extra backend instances during a holiday sale so checkout stays fast.",
+      "relatedConcepts": ["Cloud Computing", "Backend Development", "Database", "DevOps"]
+    },
+    {
+      "id": "data_normalization",
+      "title": "Data Normalization",
+      "category": "Databases & Data Science",
+      "aliases": ["data normalization", "database normalization", "normalization"],
+      "definition": "Data normalization is the process of structuring a relational database into organized tables to reduce data redundancy and prevent update anomalies, or—in machine learning—rescaling numeric features to a common range.",
+      "simple": "In databases, normalization means organizing data into clean, linked tables so the same information isn't duplicated everywhere. In data science, it means scaling numbers onto a common range (like 0 to 1).",
+      "howItWorks": "Database normalization applies progressive normal forms (1NF, 2NF, 3NF): removing repeating groups, separating partial dependencies, and ensuring every non-key column depends only on the primary key.",
+      "components": [
+        { "name": "First Normal Form (1NF)", "detail": "Each cell holds a single atomic value with no repeating groups." },
+        { "name": "Second Normal Form (2NF)", "detail": "All non-key attributes depend on the entire primary key." },
+        { "name": "Third Normal Form (3NF)", "detail": "No transitive dependencies between non-key columns." }
+      ],
+      "example": "Storing customer details once in a `Customers` table and linking them via `customer_id` in an `Orders` table instead of repeating the customer's address on every order row.",
+      "relatedConcepts": ["Database", "Data Science", "Backend Development"]
+    },
+    {
+      "id": "oop",
+      "title": "Object-Oriented Programming (OOP)",
+      "category": "Programming",
+      "aliases": ["object-oriented programming", "object oriented programming", "oop"],
+      "definition": "Object-Oriented Programming (OOP) is a programming paradigm that organizes software around objects—bundled units of data (attributes) and behavior (methods)—built from class blueprints.",
+      "simple": "OOP is a way of writing code by modeling real-world things as 'objects' that hold their own data and actions.",
+      "howItWorks": "Developers define classes as templates and instantiate objects from them, using four core principles: Encapsulation, Abstraction, Inheritance, and Polymorphism.",
+      "components": [
+        { "name": "Encapsulation", "detail": "Bundling data and methods together and hiding internal state." },
+        { "name": "Abstraction", "detail": "Exposing only essential interfaces while hiding complex details." },
+        { "name": "Inheritance", "detail": "Allowing child classes to reuse and extend parent class behavior." },
+        { "name": "Polymorphism", "detail": "Allowing different classes to respond to the same method or interface in their own way." }
+      ],
+      "example": "A `Vehicle` base class with `Car` and `ElectricScooter` subclasses that each implement their own `start()` method.",
+      "relatedConcepts": ["Polymorphism", "Software Engineering", "Recursion"]
+    }
+  ]
+}
