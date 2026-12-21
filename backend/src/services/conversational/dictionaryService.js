@@ -8,6 +8,11 @@ import {
   isCircularDefinition,
   expandCircularDefinition,
 } from './wordnetLookupService.js';
+import {
+  findCuratedVocabWord,
+  findAcronym,
+  findConceptByPhrase,
+} from './conceptKnowledgeLoader.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -747,9 +752,9 @@ export function parseDictionaryQuery(text = '', convState = {}) {
     return { word: usageMatch[1].trim(), contextDomain: null, isUsageRequest: true };
   }
 
-  // Informal & standard definition patterns ("what is the meaning of X", "what is X means", "what does X mean", "X meaning", etc.)
+  // Informal & standard definition patterns ("what is the meaning of X", "what is meant by X", "what is X means", "what does X mean", "X meaning", etc.)
   const defMatch = clean.match(
-    /^(?:(?:give\s+(?:me\s+)?(?:a\s+|the\s+)?)?(?:dictionary\s+)?(?:meaning|definition)\s+of\s+|what\s+is\s+(?:the\s+)?(?:dictionary\s+)?(?:meaning|definition)\s+of\s+|what's\s+(?:the\s+)?(?:meaning|definition)\s+of\s+|what\s+do\s+(?:you|u)\s+mean\s+by\s+|(?:the\s+)?meaning\s+of\s+|definition\s+of\s+|define\s+(?:the\s+word\s+)?|what\s+does\s+(?:the\s+word\s+)?|explain\s+the\s+(?:word|term|meaning\s+of)\s+)["']?([a-zA-Z][a-zA-Z\s'-]{1,45}?)["']?(?:\s+means?|\s+in\s+(?:simple|easy)\s+(?:english|words|terms))?$/i
+    /^(?:(?:give\s+(?:me\s+)?(?:a\s+|the\s+)?)?(?:dictionary\s+)?(?:meaning|definition)\s+of\s+|what\s+is\s+(?:the\s+)?(?:dictionary\s+)?(?:meaning|definition)\s+of\s+|what\s+is\s+meant\s+by\s+|what's\s+(?:the\s+)?(?:meaning|definition)\s+of\s+|what\s+do\s+(?:you|u)\s+mean\s+by\s+|(?:the\s+)?meaning\s+of\s+|definition\s+of\s+|define\s+(?:the\s+word\s+)?|what\s+does\s+(?:the\s+word\s+)?|explain\s+the\s+(?:word|term|meaning\s+of)\s+)["']?([a-zA-Z][a-zA-Z\s'-]{1,45}?)["']?(?:\s+means?|\s+in\s+(?:simple|easy)\s+(?:english|words|terms))?$/i
   ) || clean.match(
     /^what\s+(?:is\s+)?(?:the\s+word\s+)?["']?([a-zA-Z][a-zA-Z'-]{1,35})["']?\s+means?(?:\s+in\s+(?:simple|easy)\s+(?:english|words|terms))?$/i
   ) || clean.match(
@@ -820,7 +825,7 @@ const DOMAIN_RANKING_SIGNALS = [
   { match: /\b(?:general\s+english|general|everyday)\b/i, boost: /\b(?:gather|collect|put\s+together|truth|honest|everyday)\b/i, penalize: /\b(?:computer\s+program|source\s+code|machine\s+code|physics|genetics|criminal\s+law)\b/i },
 ];
 
-const OBSCURE_BOTANICAL_OR_ARCHAIC_RE = /\b(?:southeastern\s+european\s+plant|cultivated\s+for\s+its\s+fragrant|imperial\s+decree|american\s+football)\b/i;
+const OBSCURE_BOTANICAL_OR_ARCHAIC_RE = /\b(?:southeastern\s+european\s+plant|cultivated\s+for\s+its\s+fragrant|imperial\s+decree|american\s+football|genus\s+[a-z]+|family\s+[a-z]+aceae|card\s+game|heraldry|in\s+ancient\s+greece|native\s+to\s+(?:europe|asia|africa|australia))\b/i;
 
 function scoreSenseForContext(sense, contextDomain = '') {
   const defLower = String(sense?.definition || '').toLowerCase();
@@ -863,26 +868,27 @@ export function lookupWord(word, contextDomain = null, { includeAllMeanings = fa
     };
   }
 
-  // 1b. Check common abbreviations
-  if (ABBREVIATIONS[key]) {
-    const abbr = ABBREVIATIONS[key];
+  // 1b. Check common abbreviations / acronyms (file-based + curated)
+  const acronymHit = findAcronym(key) || ABBREVIATIONS[key];
+  if (acronymHit) {
     return {
       found: true,
       isAbbreviation: true,
-      word: abbr.term,
-      abbreviation: abbr,
-      source: 'Curated Abbreviation Lexicon',
+      word: acronymHit.term,
+      abbreviation: acronymHit,
+      source: 'File-Based Abbreviation & Acronym Lexicon',
     };
   }
 
-  // 2. Check curated LEXICON (exact + morphological candidates)
+  // 2. Check curated LEXICON + file-based everyday/expressive vocabulary (exact + morphological candidates)
   const candidates = generateMorphologicalCandidates(key);
   let entry = null;
   let normalizedFrom = null;
   for (let i = 0; i < candidates.length; i++) {
     const c = candidates[i].replace(/_/g, ' ');
-    if (LEXICON[c]) {
-      entry = LEXICON[c];
+    const hit = findCuratedVocabWord(c) || LEXICON[c];
+    if (hit) {
+      entry = hit;
       if (i > 0) normalizedFrom = key;
       break;
     }
@@ -914,9 +920,9 @@ export function lookupWord(word, contextDomain = null, { includeAllMeanings = fa
   if (wn && wn.found) {
     // 3a. Circular definition detection & universal WordNet root expansion + obscure-sense filtering
     let enrichedSenses = [];
-    let extraSynonyms = [...wn.synonyms];
-    let extraAntonyms = [...wn.antonyms];
-    let extraExamples = [...wn.examples];
+    let rootExtraSynonyms = [];
+    let rootExtraAntonyms = [];
+    let rootExtraExamples = [];
 
     for (const s of wn.senses) {
       if (isCircularDefinition(wn.baseForm, s.definition)) {
@@ -929,13 +935,13 @@ export function lookupWord(word, contextDomain = null, { includeAllMeanings = fa
             wasExpandedFromCircular: true,
           });
           for (const ant of expanded.rootAntonyms) {
-            if (!extraAntonyms.includes(ant)) extraAntonyms.push(ant);
+            if (!rootExtraAntonyms.includes(ant)) rootExtraAntonyms.push(ant);
           }
           for (const syn of expanded.rootSynonyms) {
-            if (!extraSynonyms.includes(syn)) extraSynonyms.push(syn);
+            if (!rootExtraSynonyms.includes(syn)) rootExtraSynonyms.push(syn);
           }
           for (const ex of expanded.rootExamples) {
-            if (!extraExamples.includes(ex)) extraExamples.push(ex);
+            if (!rootExtraExamples.includes(ex)) rootExtraExamples.push(ex);
           }
           continue;
         }
@@ -949,20 +955,45 @@ export function lookupWord(word, contextDomain = null, { includeAllMeanings = fa
       enrichedSenses = nonObscure;
     }
 
-    // 3b. Contextual sense ranking when domain/context is provided
+    // 3b. Contextual sense ranking when domain/context is provided, or everyday frequency ranking otherwise
     let contextualExplanation = null;
     if (contextDomain) {
       const ranked = [...enrichedSenses]
-        .map((s) => ({ sense: s, score: scoreSenseForContext(s, contextDomain) }))
+        .map((s) => ({ sense: s, score: scoreSenseForContext(s, contextDomain) + (s.isTaggedCommon ? 2 : 0) }))
         .sort((a, b) => b.score - a.score);
       if (ranked.length > 0 && ranked[0].score > 0) {
         const best = ranked[0].sense;
         contextualExplanation = `In the context of **${contextDomain}**, **${wn.baseForm}** (${best.pos.toLowerCase()}) refers to: ${best.cleanDefinition || best.definition}`;
         enrichedSenses = ranked.map((r) => r.sense);
       }
+    } else {
+      enrichedSenses = [...enrichedSenses].sort((a, b) => {
+        const scoreA = (a.isTaggedCommon ? 4 : 0) + (a.senseIndex === 0 ? 2 : 0);
+        const scoreB = (b.isTaggedCommon ? 4 : 0) + (b.senseIndex === 0 ? 2 : 0);
+        return scoreB - scoreA;
+      });
     }
 
     const primarySenses = includeAllMeanings ? enrichedSenses.slice(0, 6) : enrichedSenses.slice(0, 3);
+
+    // Scope synonyms, antonyms, and examples to the selected primary senses (avoiding noise from unrelated senses)
+    const cleanSynList = [];
+    const cleanAntList = [];
+    const cleanExList = [];
+    for (const ps of primarySenses) {
+      for (const s of ps.synonyms || []) {
+        if (!cleanSynList.includes(s)) cleanSynList.push(s);
+      }
+      for (const a of ps.antonyms || []) {
+        if (!cleanAntList.includes(a)) cleanAntList.push(a);
+      }
+      for (const ex of ps.examples || []) {
+        if (!cleanExList.includes(ex)) cleanExList.push(ex);
+      }
+    }
+    const extraSynonyms = cleanSynList.length > 0 ? cleanSynList : rootExtraSynonyms;
+    const extraAntonyms = cleanAntList.length > 0 ? cleanAntList : rootExtraAntonyms;
+    const extraExamples = cleanExList.length > 0 ? cleanExList : rootExtraExamples;
 
     // If queried word is "-ing" form (e.g. "running") and base verb ("run") has distinct verb senses, include base verb summary
     let baseVerbNote = null;
