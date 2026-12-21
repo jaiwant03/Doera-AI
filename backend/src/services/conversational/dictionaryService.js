@@ -1,7 +1,13 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { lookupInWordNet, generateMorphologicalCandidates, suggestCloseWordNetWords } from './wordnetLookupService.js';
+import {
+  lookupInWordNet,
+  generateMorphologicalCandidates,
+  suggestCloseWordNetWords,
+  isCircularDefinition,
+  expandCircularDefinition,
+} from './wordnetLookupService.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -527,6 +533,42 @@ LEXICON.creative = {
   synonyms: ['Imaginative', 'Inventive', 'Original', 'Innovative'],
   antonyms: ['Unimaginative', 'Conventional', 'Unoriginal'],
   relatedForms: ['Creativity (noun)', 'Create (verb)', 'Creator (noun)', 'Creatively (adverb)'],
+};
+
+LEXICON.polymorphism = {
+  word: 'Polymorphism',
+  partOfSpeech: 'Noun',
+  meaning: 'Having or taking multiple distinct forms depending on context, type, or biological variation.',
+  meanings: [
+    'In object-oriented programming: the ability of different classes or objects to respond to the same method or interface in different ways.',
+    'In biology and genetics: the occurrence of two or more distinct forms or genetic variations within the same population or species.',
+    'In chemistry: the ability of a solid material to exist in more than one crystal structure.',
+  ],
+  simpleExplanation: 'One name, interface, or trait appearing in multiple different forms.',
+  exampleSentence: 'In object-oriented programming, polymorphism allows a single draw() call to render a circle, square, or triangle.',
+  synonyms: ['Polytypism (biology)', 'Method overriding / dynamic dispatch (OOP)'],
+  relatedForms: ['Polymorphic (adjective)'],
+  contexts: {
+    programming: 'In object-oriented programming, **polymorphism** allows objects of different classes to be treated through a shared interface, where each class provides its own specific implementation of a method (for example, `circle.draw()` vs `square.draw()`).',
+    'software engineering': 'In software engineering, **polymorphism** lets one interface or method name operate on different underlying data types or classes.',
+    biology: 'In biology and genetics, **polymorphism** is the natural occurrence of two or more clearly different forms or genetic variants within the same species or population.',
+    genetics: 'In genetics, **polymorphism** refers to genetic variation within a population on which natural selection can operate.',
+  },
+};
+
+LEXICON.integrity = {
+  word: 'Integrity',
+  partOfSpeech: 'Noun',
+  meaning: 'The quality of being honest, principled, and having strong moral standards; also the state of being whole and undivided.',
+  simpleExplanation: 'Doing the right thing consistently and staying honest even when no one is watching.',
+  exampleSentence: 'The engineer showed integrity by reporting the security flaw immediately instead of hiding it.',
+  synonyms: ['Honesty', 'Probity', 'Rectitude', 'Wholeness'],
+  antonyms: ['Dishonesty', 'Corruption', 'Deceit'],
+  relatedForms: ['Integral (adjective)'],
+  contexts: {
+    business: 'In a business context, **integrity** means conducting operations, financial reporting, and customer or employee commitments ethically, transparently, and consistently—even when shortcuts would be easier.',
+    'software engineering': 'In data and software engineering, **integrity** (data integrity) means ensuring data remains accurate, complete, and unaltered by corruption or unauthorized changes.',
+  },
 };
 
 for (const [key, pos, meaning, simple, ex, syn, ant, rel] of EXTRA_TERMS) {
