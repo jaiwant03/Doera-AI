@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "1.0.0",
+  "storageBackend": "file-based-only (zero MongoDB dictionary/concept storage)",
+  "sources": [
+    {
+      "name": "Princeton WordNet 3.1 (via wordnet-db@3.1.14)",
+      "license": "Princeton WordNet License (MIT-compatible permissive open lexical license)",
+      "coverage": "147,478 unique English lemmas across Noun, Verb, Adjective, and Adverb"
+    },
+    {
+      "name": "DOERA AI Curated Multi-Word Concepts, Grammar & Vocabulary Datasets",
+      "license": "CC0-1.0 / Original DOERA AI Reference Data",
+      "files": [
+        "concepts/technology_concepts.json",
+        "concepts/ai_data_science_concepts.json",
+        "concepts/business_professional_concepts.json",
+        "grammar/english_grammar.json",
+        "vocabulary/everyday_and_expressive.json",
+        "abbreviations/acronyms.json",
+        "idioms_and_phrasal_verbs.json",
+        "multilingual_tamil.json"
+      ]
+    }
+  ]
+}

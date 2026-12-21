@@ -1,0 +1,144 @@
+{
+  "metadata": {
+    "domain": "everyday_emotional_action_and_polysemous_vocabulary",
+    "license": "Original DOERA AI Reference Curated Lexicon (CC0-1.0 compatible)",
+    "version": "1.0.0"
+  },
+  "words": {
+    "honesty": {
+      "word": "Honesty",
+      "partOfSpeech": "Noun",
+      "meaning": "The quality of being truthful, sincere, fair, and free from deceit or fraud.",
+      "simpleExplanation": "Honesty means telling the truth, being sincere, and not cheating or misleading others.",
+      "exampleSentence": "Honesty in feedback helps teams fix problems early and build lasting trust.",
+      "synonyms": ["truthfulness", "sincerity", "integrity", "candor", "fairness"],
+      "antonyms": ["dishonesty", "deceit", "fraud", "deception"],
+      "relatedForms": ["honest (adjective)", "honestly (adverb)"],
+      "contexts": {
+        "business": "In business, honesty means transparent pricing, accurate reporting, and keeping commitments to customers.",
+        "personal": "In relationships, honesty builds trust through open and truthful communication."
+      }
+    },
+    "relentless": {
+      "word": "Relentless",
+      "partOfSpeech": "Adjective",
+      "meaning": "Continuing steadily with unyielding determination; never stopping, weakening, or giving up.",
+      "simpleExplanation": "Relentless means continuing without stopping, refusing to give up, and keeping the same strong effort or intensity.",
+      "exampleSentence": "Her relentless preparation helped the team ship the release on time.",
+      "synonyms": ["persistent", "unstoppable", "determined", "unyielding", "tireless"],
+      "antonyms": ["yielding", "lenient", "halfhearted", "inconsistent"],
+      "relatedForms": ["relentlessly (adverb)", "relentlessness (noun)"]
+    },
+    "aesthetic": {
+      "word": "Aesthetic",
+      "partOfSpeech": "Adjective / Noun",
+      "meaning": "Concerned with beauty, visual appeal, artistic taste, and how pleasant something looks or feels.",
+      "meanings": [
+        "(Adjective) Visually pleasing, artistic, or concerned with beauty and good taste.",
+        "(Noun) A particular visual style, look, or artistic theme; also the philosophical study of beauty."
+      ],
+      "simpleExplanation": "In everyday English, aesthetic describes how visually pleasing, stylish, or appealing something looks.",
+      "exampleSentence": "The app's clean typography and balanced spacing give it a modern, calm aesthetic.",
+      "synonyms": ["visually appealing", "artistic", "tasteful", "attractive", "stylish"],
+      "antonyms": ["unattractive", "unappealing", "tasteless"],
+      "relatedForms": ["aesthetics (noun)", "aesthetically (adverb)"],
+      "contexts": {
+        "design": "In UI and product design, aesthetic refers to visual harmony—colors, typography, spacing, and layout.",
+        "philosophy": "In philosophy, aesthetics studies the nature of art, beauty, and taste."
+      }
+    },
+    "up": {
+      "word": "Up",
+      "partOfSpeech": "Adverb / Preposition / Adjective",
+      "meaning": "Toward a higher place, position, level, or amount; in an upright or active state.",
+      "meanings": [
+        "(Adverb/Preposition) Toward a higher position, level, or value (e.g., \"look up\", \"prices went up\").",
+        "(Adjective) Awake, active, or functioning normally (e.g., \"the server is up\")."
+      ],
+      "simpleExplanation": "Up means moving or pointing toward a higher place, increasing in amount, or being awake and active.",
+      "exampleSentence": "Sales went up by 15 percent after the new feature launched.",
+      "synonyms": ["upward", "higher", "aloft", "above"],
+      "antonyms": ["down", "downward", "below"],
+      "relatedForms": ["upward (adverb/adjective)", "upwards (adverb)"]
+    },
+    "charge": {
+      "word": "Charge",
+      "partOfSpeech": "Noun / Verb",
+      "meaning": "A price or fee asked for goods or services; a physical property of matter causing electrical force; responsibility for something; or to restore battery power.",
+      "meanings": [
+        "(Noun — Finance) The price or fee asked for a product or service (e.g., \"service charge\").",
+        "(Noun — Physics) A fundamental electrical property of particles, positive or negative (e.g., \"electrical charge\").",
+        "(Verb) To ask for payment, to fill a battery with electrical energy, or to rush forward.",
+        "(Noun — Responsibility) Control, care, or supervision of something (e.g., \"in charge of the team\")."
+      ],
+      "simpleExplanation": "Charge has several common meanings: a fee you pay, electricity stored in a battery or particle, or being responsible for something.",
+      "exampleSentence": "There is no extra service charge, and you can charge your phone at the desk.",
+      "synonyms": ["fee", "cost", "responsibility", "power"],
+      "antonyms": ["refund", "discharge"],
+      "contexts": {
+        "electrical": "In physics and electronics, electrical charge is a property of matter (positive or negative) that creates electrical forces and current.",
+        "service": "In finance and commerce, a service charge is a fee added for a service, processing, or delivery."
+      }
+    },
+    "culture": {
+      "word": "Culture",
+      "partOfSpeech": "Noun",
+      "meaning": "The shared beliefs, values, customs, arts, language, and behaviors of a society, group, or organization.",
+      "meanings": [
+        "(Noun — Society/Anthropology) The shared traditions, beliefs, language, art, and social habits of a group or society.",
+        "(Noun — Workplace/Business) The shared attitudes, values, and everyday work practices within a company or team.",
+        "(Noun — Biology) Growing microorganisms or cells in a controlled nutrient medium."
+      ],
+      "simpleExplanation": "Culture is the shared way of life, values, and habits of a community, country, or workplace.",
+      "exampleSentence": "A healthy company culture encourages open feedback, respect, and continuous learning.",
+      "synonyms": ["tradition", "heritage", "customs", "ethos", "values"],
+      "contexts": {
+        "company": "Company culture is the shared attitudes, values, and behaviors that shape how people collaborate and make decisions at work.",
+        "anthropology": "In anthropology, culture is the learned system of beliefs, customs, art, and social practices passed down within a society.",
+        "biology": "In biology, a culture is a population of cells or bacteria grown in a laboratory nutrient medium."
+      }
+    },
+    "light": {
+      "word": "Light",
+      "partOfSpeech": "Noun / Adjective / Verb",
+      "meaning": "Natural or artificial illumination that makes things visible; having little weight; pale in color; or to ignite.",
+      "meanings": [
+        "(Noun) Visible electromagnetic radiation from the sun or a lamp that lets us see.",
+        "(Adjective — Weight) Weighing very little; easy to carry or lift.",
+        "(Adjective — Color/Intensity) Pale in shade, or gentle and not heavy (e.g., \"light rain\").",
+        "(Verb) To illuminate a room or ignite a candle/fire."
+      ],
+      "simpleExplanation": "Light can mean brightness that helps you see, something that weighs very little, or a pale color.",
+      "exampleSentence": "Carry the light backpack near the window where there is plenty of natural light.",
+      "synonyms": ["illumination", "brightness", "lightweight", "pale"],
+      "antonyms": ["darkness", "heavy", "dark"]
+    },
+    "bank": {
+      "word": "Bank",
+      "partOfSpeech": "Noun / Verb",
+      "meaning": "A financial institution that safeguards money and offers loans; the sloping land beside a river; or a row/reserve of similar items.",
+      "meanings": [
+        "(Noun — Finance) A licensed financial institution where people deposit money, make payments, and borrow loans.",
+        "(Noun — Geography) The raised ground along the edge of a river, lake, or stream.",
+        "(Verb) To rely on something or deposit money in a bank."
+      ],
+      "simpleExplanation": "A bank is either a place that keeps and lends money, or the edge of a river.",
+      "exampleSentence": "She walked along the river bank before visiting the bank to open a savings account.",
+      "synonyms": ["financial institution", "shore", "edge", "reserve"]
+    },
+    "scale": {
+      "word": "Scale",
+      "partOfSpeech": "Noun / Verb",
+      "meaning": "The relative size, extent, or level of something; an instrument for weighing; a series of ordered steps or musical notes; or to climb/grow.",
+      "meanings": [
+        "(Noun — Size/Extent) The overall size, scope, or proportion of a system or project (e.g., \"at scale\").",
+        "(Noun — Measurement) A device for measuring weight, or a graduated range of values (e.g., 1 to 10).",
+        "(Verb — Growth/Tech) To grow capacity or climb up (e.g., \"scale a backend to 100,000 users\").",
+        "(Noun — Biology) Thin overlapping protective plates on fish or reptiles."
+      ],
+      "simpleExplanation": "Scale commonly means the size or scope of something, a weighing machine, or growing a system to handle more users.",
+      "exampleSentence": "We need to scale the application smoothly as user traffic grows.",
+      "synonyms": ["size", "scope", "proportion", "range", "expand"]
+    }
+  }
+}

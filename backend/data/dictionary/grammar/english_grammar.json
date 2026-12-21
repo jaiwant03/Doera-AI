@@ -1,0 +1,286 @@
+{
+  "metadata": {
+    "domain": "english_grammar_and_linguistics",
+    "license": "Original DOERA AI Reference Curated Grammar Knowledge (CC0-1.0 compatible)",
+    "version": "1.0.0"
+  },
+  "topics": [
+    {
+      "id": "noun",
+      "title": "Noun",
+      "aliases": ["noun", "nouns"],
+      "definition": "A noun is a part of speech that names a person, place, thing, idea, or quality.",
+      "simple": "A noun is a naming word—used for people, places, things, or ideas.",
+      "types": ["Common noun (book, city)", "Proper noun (Chennai, Priya)", "Abstract noun (honesty, courage)", "Collective noun (team, flock)"],
+      "examples": ["The **student** opened a **book** in the **library** with **curiosity**."],
+      "related": ["Pronoun", "Adjective", "Verb"]
+    },
+    {
+      "id": "verb",
+      "title": "Verb",
+      "aliases": ["verb", "verbs"],
+      "definition": "A verb is a part of speech that expresses an action, an occurrence, or a state of being.",
+      "simple": "A verb is an action or state-of-being word—it tells what someone or something does or is.",
+      "types": ["Action verb (run, build, write)", "Linking verb (is, seem, become)", "Helping/Auxiliary verb (have, will, can)"],
+      "examples": ["She **writes** clean code and **is** confident before the demo."],
+      "related": ["Adverb", "Tense", "Active and Passive Voice"]
+    },
+    {
+      "id": "adjective",
+      "title": "Adjective",
+      "aliases": ["adjective", "adjectives"],
+      "definition": "An adjective is a word that describes, modifies, or gives more information about a noun or pronoun.",
+      "simple": "An adjective is a describing word—it tells us what kind, how many, or which one about a noun.",
+      "types": ["Descriptive (bright, relentless)", "Quantitative (five, several)", "Demonstrative (this, those)", "Comparative & Superlative (faster, fastest)"],
+      "examples": ["A **reliable**, **fast** server handles **many** requests."],
+      "related": ["Noun", "Adverb", "Comparative and Superlative"]
+    },
+    {
+      "id": "adverb",
+      "title": "Adverb",
+      "aliases": ["adverb", "adverbs"],
+      "definition": "An adverb is a word that modifies a verb, an adjective, another adverb, or a whole sentence, often answering how, when, where, or to what extent.",
+      "simple": "An adverb describes *how*, *when*, *where*, or *how much* an action happens.",
+      "types": ["Manner (quickly, carefully)", "Time (yesterday, soon)", "Place (here, everywhere)", "Degree (very, extremely)"],
+      "examples": ["She explained the concept **clearly** and answered **very** calmly."],
+      "related": ["Verb", "Adjective"]
+    },
+    {
+      "id": "preposition",
+      "title": "Preposition",
+      "aliases": ["preposition", "prepositions"],
+      "definition": "A preposition is a word placed before a noun or pronoun to show its relationship in time, space, direction, or logic to another word in the sentence.",
+      "simple": "A preposition is a connecting word like *in, on, at, under, between,* or *through* that shows position, time, or direction.",
+      "types": ["Place (on, in, under, beside)", "Time (at, before, during, since)", "Direction (to, into, across, toward)"],
+      "examples": ["The laptop is **on** the desk **next to** the notebook **until** 5 PM."],
+      "related": ["Conjunction", "Noun", "Pronoun"]
+    },
+    {
+      "id": "conjunction",
+      "title": "Conjunction",
+      "aliases": ["conjunction", "conjunctions"],
+      "definition": "A conjunction is a word used to connect words, phrases, or clauses within a sentence.",
+      "simple": "A conjunction is a joining word—like *and, but, or, because,* or *although*—that links words or ideas together.",
+      "types": ["Coordinating (for, and, nor, but, or, yet, so — FANBOYS)", "Subordinating (because, although, since, if)", "Correlative (either...or, neither...nor)"],
+      "examples": ["We tested the API **and** fixed the bug **because** users needed faster responses."],
+      "related": ["Preposition", "Sentence Structure"]
+    },
+    {
+      "id": "pronoun",
+      "title": "Pronoun",
+      "aliases": ["pronoun", "pronouns"],
+      "definition": "A pronoun is a word that takes the place of a noun or noun phrase to avoid repetition.",
+      "simple": "A pronoun replaces a noun—words like *he, she, it, they, we,* or *this*.",
+      "types": ["Personal (I, you, they)", "Possessive (mine, hers, theirs)", "Relative (who, which, that)", "Reflexive (myself, themselves)"],
+      "examples": ["Priya finished the report, and **she** shared **it** with **them**."],
+      "related": ["Noun", "Subject-Verb Agreement"]
+    },
+    {
+      "id": "interjection",
+      "title": "Interjection",
+      "aliases": ["interjection", "interjections"],
+      "definition": "An interjection is a short word or phrase that expresses a sudden emotion, reaction, or exclamation.",
+      "simple": "An interjection is an expressive word like *Wow!, Oh!, Hey!,* or *Ouch!* that shows sudden feeling.",
+      "examples": ["**Wow!** That deployment finished in ten seconds."],
+      "related": ["Punctuation"]
+    },
+    {
+      "id": "article",
+      "title": "Article (Determiner)",
+      "aliases": ["article", "articles", "definite article", "indefinite article", "a an the"],
+      "definition": "An article is a word (*a*, *an*, or *the*) used before a noun to indicate whether it refers to something specific or general.",
+      "simple": "Articles are *a*, *an*, and *the*: use *the* for a specific thing, *a* before consonant sounds, and *an* before vowel sounds.",
+      "examples": ["**An** API connects **a** client to **the** main database."],
+      "related": ["Noun", "Adjective"]
+    },
+    {
+      "id": "active_passive_voice",
+      "title": "Active and Passive Voice",
+      "aliases": ["active and passive voice", "active voice", "passive voice", "voice in grammar"],
+      "definition": "Active voice places the doer of the action as the sentence subject, whereas passive voice places the receiver of the action as the subject.",
+      "simple": "In **active voice**, the subject performs the action (*\"The team built the app\"*). In **passive voice**, the subject receives the action (*\"The app was built by the team\"*).",
+      "types": [
+        "Active Voice: Subject + Verb + Object (clear, direct, energetic)",
+        "Passive Voice: Object + form of 'be' + Past Participle (+ by Subject) (useful when the doer is unknown or less important)"
+      ],
+      "examples": [
+        "Active: \"The developer fixed the bug.\"",
+        "Passive: \"The bug was fixed by the developer.\""
+      ],
+      "related": ["Verb", "Tense"]
+    },
+    {
+      "id": "direct_indirect_speech",
+      "title": "Direct and Indirect Speech",
+      "aliases": ["direct and indirect speech", "reported speech", "direct speech", "indirect speech"],
+      "definition": "Direct speech quotes a speaker's exact words inside quotation marks, while indirect (reported) speech conveys what was said without exact quotes, usually shifting pronouns and tenses.",
+      "simple": "Direct speech repeats the exact words (*She said, \"I am ready\"*); indirect speech reports the message (*She said that she was ready*).",
+      "examples": [
+        "Direct: He said, \"I will call tomorrow.\"",
+        "Indirect: He said that he would call the next day."
+      ],
+      "related": ["Punctuation", "Tense"]
+    },
+    {
+      "id": "tense",
+      "title": "Verb Tenses",
+      "aliases": ["tense", "tenses", "verb tense", "verb tenses", "past present future"],
+      "definition": "Tense is the grammatical form of a verb that indicates the time of an action or state—past, present, or future—along with its aspect (simple, continuous, perfect).",
+      "simple": "Tenses show *when* something happens: **past** (already happened), **present** (happening now or regularly), or **future** (will happen later).",
+      "examples": [
+        "Present: \"I write code.\" | Past: \"I wrote code.\" | Future: \"I will write code.\""
+      ],
+      "related": ["Verb", "Active and Passive Voice"]
+    },
+    {
+      "id": "metaphor",
+      "title": "Metaphor",
+      "aliases": ["metaphor", "metaphors"],
+      "definition": "A metaphor is a figure of speech that directly compares two unrelated things by stating that one thing *is* another, without using \"like\" or \"as\", to highlight a shared quality.",
+      "simple": "A metaphor describes something by saying it *is* something else to paint a vivid picture—without using *like* or *as*.",
+      "examples": [
+        "\"Time is a thief.\" (Compares time to a thief because it passes quickly and takes moments away.)",
+        "\"Her mind is a sharp blade.\" (Highlights quick, precise thinking.)"
+      ],
+      "related": ["Simile", "Idiom"]
+    },
+    {
+      "id": "simile",
+      "title": "Simile",
+      "aliases": ["simile", "similes"],
+      "definition": "A simile is a figure of speech that compares two different things explicitly using the words \"like\" or \"as\".",
+      "simple": "A simile compares two things using *like* or *as* (for example, *\"as brave as a lion\"*).",
+      "examples": ["\"The new server runs **as fast as lightning**.\""],
+      "related": ["Metaphor"]
+    }
+  ],
+  "confusablePairs": [
+    {
+      "words": ["affect", "effect"],
+      "title": "Affect vs. Effect",
+      "summary": "**Affect** is usually a **verb** meaning *to influence or change something*, whereas **effect** is usually a **noun** meaning *the result or outcome of a change*.",
+      "details": [
+        "**Affect (verb):** To have an impact on something. *Example: \"Lack of sleep can affect your concentration.\"*",
+        "**Effect (noun):** The result or consequence. *Example: \"One positive effect of regular exercise is better focus.\"*",
+        "**Memory trick:** **A**ffect = **A**ction (verb); **E**ffect = **E**nd result (noun)."
+      ]
+    },
+    {
+      "words": ["their", "there", "they're"],
+      "title": "Their vs. There vs. They're",
+      "summary": "**Their** shows possession, **there** refers to a place or existence, and **they're** is a contraction of *they are*.",
+      "details": [
+        "**Their:** Belonging to them (*\"their project\"*).",
+        "**There:** In that place or used to introduce a sentence (*\"over there\"*, *\"there is a solution\"*).",
+        "**They're:** Short for *they are* (*\"They're launching tomorrow.\"*)."
+      ]
+    },
+    {
+      "words": ["its", "it's"],
+      "title": "Its vs. It's",
+      "summary": "**Its** (without an apostrophe) is possessive, while **it's** (with an apostrophe) is a contraction of *it is* or *it has*.",
+      "details": [
+        "**Its:** Belonging to it (*\"The system updated its cache.\"*).",
+        "**It's:** *It is* or *it has* (*\"It's working smoothly now.\"*)."
+      ]
+    },
+    {
+      "words": ["accept", "except"],
+      "title": "Accept vs. Except",
+      "summary": "**Accept** is a verb meaning *to agree to or receive*, while **except** means *excluding or apart from*.",
+      "details": [
+        "**Accept:** *\"We accept your proposal.\"*",
+        "**Except:** *\"Everyone joined the call except one teammate.\"*."
+      ]
+    },
+    {
+      "words": ["lose", "loose"],
+      "title": "Lose vs. Loose",
+      "summary": "**Lose** is a verb meaning *to misplace or fail to win*, whereas **loose** is an adjective meaning *not tight*.",
+      "details": [
+        "**Lose:** *\"Don't lose your backup key.\"*",
+        "**Loose:** *\"The cable connection feels loose.\"*."
+      ]
+    },
+    {
+      "words": ["then", "than"],
+      "title": "Then vs. Than",
+      "summary": "**Then** relates to time or sequence, while **than** is used for comparisons.",
+      "details": [
+        "**Then:** *\"Test the code, then deploy it.\"*",
+        "**Than:** *\"This algorithm is faster than the previous one.\"*."
+      ]
+    },
+    {
+      "words": ["advice", "advise"],
+      "title": "Advice vs. Advise",
+      "summary": "**Advice** (with a *c*) is a noun meaning *guidance*, while **advise** (with an *s*) is a verb meaning *to recommend*.",
+      "details": [
+        "**Advice (noun):** *\"She gave helpful advice.\"*",
+        "**Advise (verb):** *\"I advise checking the logs first.\"*."
+      ]
+    }
+  ],
+  "irregularVerbs": {
+    "be": { "past": "was / were", "pastParticiple": "been", "presentParticiple": "being" },
+    "begin": { "past": "began", "pastParticiple": "begun", "presentParticiple": "beginning" },
+    "break": { "past": "broke", "pastParticiple": "broken", "presentParticiple": "breaking" },
+    "bring": { "past": "brought", "pastParticiple": "brought", "presentParticiple": "bringing" },
+    "build": { "past": "built", "pastParticiple": "built", "presentParticiple": "building" },
+    "buy": { "past": "bought", "pastParticiple": "bought", "presentParticiple": "buying" },
+    "catch": { "past": "caught", "pastParticiple": "caught", "presentParticiple": "catching" },
+    "choose": { "past": "chose", "pastParticiple": "chosen", "presentParticiple": "choosing" },
+    "come": { "past": "came", "pastParticiple": "come", "presentParticiple": "coming" },
+    "do": { "past": "did", "pastParticiple": "done", "presentParticiple": "doing" },
+    "draw": { "past": "drew", "pastParticiple": "drawn", "presentParticiple": "drawing" },
+    "drink": { "past": "drank", "pastParticiple": "drunk", "presentParticiple": "drinking" },
+    "drive": { "past": "drove", "pastParticiple": "driven", "presentParticiple": "driving" },
+    "eat": { "past": "ate", "pastParticiple": "eaten", "presentParticiple": "eating" },
+    "fall": { "past": "fell", "pastParticiple": "fallen", "presentParticiple": "falling" },
+    "feel": { "past": "felt", "pastParticiple": "felt", "presentParticiple": "feeling" },
+    "find": { "past": "found", "pastParticiple": "found", "presentParticiple": "finding" },
+    "fly": { "past": "flew", "pastParticiple": "flown", "presentParticiple": "flying" },
+    "forget": { "past": "forgot", "pastParticiple": "forgotten", "presentParticiple": "forgetting" },
+    "get": { "past": "got", "pastParticiple": "gotten / got", "presentParticiple": "getting" },
+    "give": { "past": "gave", "pastParticiple": "given", "presentParticiple": "giving" },
+    "go": { "past": "went", "pastParticiple": "gone", "presentParticiple": "going" },
+    "grow": { "past": "grew", "pastParticiple": "grown", "presentParticiple": "growing" },
+    "have": { "past": "had", "pastParticiple": "had", "presentParticiple": "having" },
+    "hear": { "past": "heard", "pastParticiple": "heard", "presentParticiple": "hearing" },
+    "hold": { "past": "held", "pastParticiple": "held", "presentParticiple": "holding" },
+    "keep": { "past": "kept", "pastParticiple": "kept", "presentParticiple": "keeping" },
+    "know": { "past": "knew", "pastParticiple": "known", "presentParticiple": "knowing" },
+    "lead": { "past": "led", "pastParticiple": "led", "presentParticiple": "leading" },
+    "leave": { "past": "left", "pastParticiple": "left", "presentParticiple": "leaving" },
+    "lose": { "past": "lost", "pastParticiple": "lost", "presentParticiple": "losing" },
+    "make": { "past": "made", "pastParticiple": "made", "presentParticiple": "making" },
+    "meet": { "past": "met", "pastParticiple": "met", "presentParticiple": "meeting" },
+    "pay": { "past": "paid", "pastParticiple": "paid", "presentParticiple": "paying" },
+    "put": { "past": "put", "pastParticiple": "put", "presentParticiple": "putting" },
+    "read": { "past": "read", "pastParticiple": "read", "presentParticiple": "reading" },
+    "ride": { "past": "rode", "pastParticiple": "ridden", "presentParticiple": "riding" },
+    "ring": { "past": "rang", "pastParticiple": "rung", "presentParticiple": "ringing" },
+    "rise": { "past": "rose", "pastParticiple": "risen", "presentParticiple": "rising" },
+    "run": { "past": "ran", "pastParticiple": "run", "presentParticiple": "running" },
+    "say": { "past": "said", "pastParticiple": "said", "presentParticiple": "saying" },
+    "see": { "past": "saw", "pastParticiple": "seen", "presentParticiple": "seeing" },
+    "sell": { "past": "sold", "pastParticiple": "sold", "presentParticiple": "selling" },
+    "send": { "past": "sent", "pastParticiple": "sent", "presentParticiple": "sending" },
+    "sing": { "past": "sang", "pastParticiple": "sung", "presentParticiple": "singing" },
+    "sit": { "past": "sat", "pastParticiple": "sat", "presentParticiple": "sitting" },
+    "sleep": { "past": "slept", "pastParticiple": "slept", "presentParticiple": "sleeping" },
+    "speak": { "past": "spoke", "pastParticiple": "spoken", "presentParticiple": "speaking" },
+    "spend": { "past": "spent", "pastParticiple": "spent", "presentParticiple": "spending" },
+    "stand": { "past": "stood", "pastParticiple": "stood", "presentParticiple": "standing" },
+    "swim": { "past": "swam", "pastParticiple": "swum", "presentParticiple": "swimming" },
+    "take": { "past": "took", "pastParticiple": "taken", "presentParticiple": "taking" },
+    "teach": { "past": "taught", "pastParticiple": "taught", "presentParticiple": "teaching" },
+    "tell": { "past": "told", "pastParticiple": "told", "presentParticiple": "telling" },
+    "think": { "past": "thought", "pastParticiple": "thought", "presentParticiple": "thinking" },
+    "throw": { "past": "threw", "pastParticiple": "thrown", "presentParticiple": "throwing" },
+    "understand": { "past": "understood", "pastParticiple": "understood", "presentParticiple": "understanding" },
+    "wear": { "past": "wore", "pastParticiple": "worn", "presentParticiple": "wearing" },
+    "win": { "past": "won", "pastParticiple": "won", "presentParticiple": "winning" },
+    "write": { "past": "wrote", "pastParticiple": "written", "presentParticiple": "writing" }
+  }
+}
