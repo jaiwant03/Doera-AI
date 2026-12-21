@@ -71,7 +71,7 @@ describe('DOERA AI 2.0 — Conversational Intelligence, Dictionary & Universal Q
 
       const res = generateConversationalResponse(prompt);
       expect(res.dictionaryFound).toBe(false);
-      expect(res.response).toMatch(/don't have|not in my built-in dictionary|wouldn't want to guess/i);
+      expect(res.response).toMatch(/couldn't find|don't have|spelling/i);
     });
   });
 
@@ -437,13 +437,16 @@ describe('DOERA AI 2.0 — Conversational Intelligence, Dictionary & Universal Q
     });
 
     test('executes all 42 Universal Dictionary & Language Acceptance Tests via sendMessage', async () => {
-      const dictUser = await User.create({
-        name: 'DictTester',
-        email: `dict-${Date.now()}@example.com`,
-        password: 'Password123!',
-      });
-      const askDict = (message, conversationId = null) =>
-        callSendMessage(conversationId ? { conversationId, message } : { message }, dictUser);
+      const dictUsers = await Promise.all([
+        User.create({ name: 'DictTester1', email: `dict1-${Date.now()}@example.com`, password: 'Password123!' }),
+        User.create({ name: 'DictTester2', email: `dict2-${Date.now()}@example.com`, password: 'Password123!' }),
+        User.create({ name: 'DictTester3', email: `dict3-${Date.now()}@example.com`, password: 'Password123!' }),
+      ]);
+      let qIdx = 0;
+      const askDict = (message, conversationId = null, userOverride = null) => {
+        const u = userOverride || dictUsers[Math.floor((qIdx++) / 15) % dictUsers.length];
+        return callSendMessage(conversationId ? { conversationId, message } : { message }, u);
+      };
 
       const singleChecks = [
         // Ordinary words (1-10)
@@ -497,36 +500,37 @@ describe('DOERA AI 2.0 — Conversational Intelligence, Dictionary & Universal Q
       }
 
       // Follow-up conversation (31-35)
-      const f1 = await askDict('What does transparency mean?');
+      const followUser = await User.create({ name: 'DictFollow', email: `dictf-${Date.now()}@example.com`, password: 'Password123!' });
+      const f1 = await askDict('What does transparency mean?', null, followUser);
       const fcid = f1.payload.conversation._id;
       expect(f1.payload.aiMessage.content).toMatch(/Transparency/i);
 
-      const f2 = await askDict('Explain it in simple English.', fcid);
+      const f2 = await askDict('Explain it in simple English.', fcid, followUser);
       expect(f2.payload.aiMessage.content).toMatch(/transparent|honestly|simple/i);
 
-      const f3 = await askDict('Give me another example.', fcid);
+      const f3 = await askDict('Give me another example.', fcid, followUser);
       expect(f3.payload.aiMessage.content).toMatch(/glass|transparency/i);
 
-      const f4 = await askDict('Give me three synonyms.', fcid);
+      const f4 = await askDict('Give me three synonyms.', fcid, followUser);
       expect(f4.payload.aiMessage.content).toMatch(/Openness/i);
 
-      const f5 = await askDict('What is its opposite?', fcid);
+      const f5 = await askDict('What is its opposite?', fcid, followUser);
       expect(f5.payload.aiMessage.content).toMatch(/Secrecy|Concealment/i);
 
       // Weight follow-up on "light"
-      const l1 = await askDict('What does light mean?');
+      const l1 = await askDict('What does light mean?', null, followUser);
       const lcid = l1.payload.conversation._id;
-      const l2 = await askDict('I mean the weight.', lcid);
+      const l2 = await askDict('I mean the weight.', lcid, followUser);
       expect(l2.payload.aiMessage.content).toMatch(/little weight|easy to lift|opposite of heavy/i);
 
       // Unknown word (39), ambiguous spelling (40), multi-meaning (41), different contexts (42)
-      const u1 = await askDict('What does xyzzquuxfoo mean?');
+      const u1 = await askDict('What does xyzzquuxfoo mean?', null, followUser);
       expect(u1.payload.aiMessage.content).toMatch(/couldn't find|spelling/i);
 
-      const sp1 = await askDict('What does transparancy mean?');
+      const sp1 = await askDict('What does transparancy mean?', null, followUser);
       expect(sp1.payload.aiMessage.content).toMatch(/Did you mean \*\*Transparency\*\*/i);
 
-      const nounForm = await askDict('What is the noun form of creative?');
+      const nounForm = await askDict('What is the noun form of creative?', null, followUser);
       expect(nounForm.payload.aiMessage.content).toMatch(/Creativity/i);
 
       console.log('=== DICTIONARY 42 SAMPLE OUTPUTS ===', JSON.stringify({
