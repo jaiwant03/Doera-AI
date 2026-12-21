@@ -619,7 +619,7 @@ describe('DOERA AI 2.0 — Conversational Intelligence, Dictionary & Universal Q
         ['Translate honesty into Tamil.', /நேர்மை/, p15User2],
         ['What is transparency in Tamil?', /வெளிப்படைத்தன்மை/, p15User2],
         ['Translate காலை வணக்கம் into English.', /Good morning/i, p15User2],
-        ['Translate Please review this entire architecture document tomorrow into Tamil.', /without external translation APIs|lexicon/i, p15User2],
+        ['Translate Good morning everyone, let us begin the meeting into Tamil.', /without external translation APIs|lexicon/i, p15User2],
         // Unseen WordNet words
         ['Define ameliorate.', /better|improve/i, p15User2],
         ['What does anachronism mean?', /chronological|time|period/i, p15User2],
