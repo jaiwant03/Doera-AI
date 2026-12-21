@@ -435,5 +435,111 @@ describe('DOERA AI 2.0 — Conversational Intelligence, Dictionary & Universal Q
         t15: t15.payload.aiMessage.content.slice(0, 180),
       }, null, 2));
     });
+
+    test('executes all 42 Universal Dictionary & Language Acceptance Tests via sendMessage', async () => {
+      const dictUser = await User.create({
+        name: 'DictTester',
+        email: `dict-${Date.now()}@example.com`,
+        password: 'Password123!',
+      });
+      const askDict = (message, conversationId = null) =>
+        callSendMessage(conversationId ? { conversationId, message } : { message }, dictUser);
+
+      const singleChecks = [
+        // Ordinary words (1-10)
+        ['What is the meaning of transparency?', /open|honest|clear/i],
+        ['What is the meaning of rubbish?', /waste|garbage|nonsense/i],
+        ['Define innovation.', /new idea|method|value/i],
+        ['What does perseverance mean?', /continuing|difficulty|effort/i],
+        ['Explain resilience.', /recover|adapt|setback/i],
+        ['Meaning of intelligence.', /acquire|understand|knowledge|problems/i],
+        ['What is entrepreneurship?', /business|venture|risk/i],
+        ['Explain sustainability.', /future|deplet|environment|long-term/i],
+        ['What does ambiguous mean?', /more than one|unclear|interpretation/i],
+        ['What is collaboration?', /working together|shared goal/i],
+        // Advanced & academic words via WordNet (11-15)
+        ['What does epistemology mean?', /philosophical theory of knowledge/i],
+        ['Explain meticulous.', /precise|details/i],
+        ['What is the meaning of ubiquitous?', /everywhere at once/i],
+        ['Define accountability.', /responsibility/i],
+        ['What does pragmatic mean?', /practical|matter-of-fact/i],
+        // Different grammatical forms (16-20)
+        ['What does running mean?', /run|moving|play|fast/i],
+        ['What is the meaning of children?', /child|young person/i],
+        ['Define studies.', /study|inspection|learning/i],
+        ['What does better mean?', /superior|quality|good/i],
+        ['Explain responsibilities.', /responsibility|force|duty|binds/i],
+        // Contextual meanings (21-25)
+        ['What does transparency mean in business?', /business|stakeholders|financial|trust/i],
+        ['Explain scalability in software engineering.', /software engineering|traffic|scaling/i],
+        ['What does light mean?', /brightness|not heavy|illumination/i],
+        ['What does bank mean?', /financial institution|river/i],
+        ['Explain rubbish in informal English.', /informal|nonsense|untrue/i],
+        // Natural language variations (26-30)
+        ['can u tell meaning of innovation', /Innovation/i],
+        ['tell me what perseverance means', /Perseverance/i],
+        ['explain this word in easy english: resilience', /Resilience/i],
+        ['what is the opposite of transparent', /Opaque|Secretive|Dishonest/i],
+        ['give me 5 synonyms of intelligent', /Smart|Bright|Clever|Insightful|Astute/i],
+        // Phrases and idioms (36-38)
+        ['What does break the ice mean?', /tension|awkwardness|figurative/i],
+        ['Explain once in a blue moon.', /rarely|long while/i],
+        ['What is a blessing in disguise?', /seems bad|good outcome/i],
+      ];
+
+      const sampleOutputs = {};
+      for (const [q, re] of singleChecks) {
+        const res = await askDict(q);
+        expect(res.statusCode).toBe(200);
+        expect(res.payload.aiMessage.content).toMatch(re);
+        expect(res.payload.aiMessage.content).not.toMatch(/Dataset Required|deterministic calculator|Upload a document/i);
+        sampleOutputs[q] = res.payload.aiMessage.content.slice(0, 140);
+      }
+
+      // Follow-up conversation (31-35)
+      const f1 = await askDict('What does transparency mean?');
+      const fcid = f1.payload.conversation._id;
+      expect(f1.payload.aiMessage.content).toMatch(/Transparency/i);
+
+      const f2 = await askDict('Explain it in simple English.', fcid);
+      expect(f2.payload.aiMessage.content).toMatch(/transparent|honestly|simple/i);
+
+      const f3 = await askDict('Give me another example.', fcid);
+      expect(f3.payload.aiMessage.content).toMatch(/glass|transparency/i);
+
+      const f4 = await askDict('Give me three synonyms.', fcid);
+      expect(f4.payload.aiMessage.content).toMatch(/Openness/i);
+
+      const f5 = await askDict('What is its opposite?', fcid);
+      expect(f5.payload.aiMessage.content).toMatch(/Secrecy|Concealment/i);
+
+      // Weight follow-up on "light"
+      const l1 = await askDict('What does light mean?');
+      const lcid = l1.payload.conversation._id;
+      const l2 = await askDict('I mean the weight.', lcid);
+      expect(l2.payload.aiMessage.content).toMatch(/little weight|easy to lift|opposite of heavy/i);
+
+      // Unknown word (39), ambiguous spelling (40), multi-meaning (41), different contexts (42)
+      const u1 = await askDict('What does xyzzquuxfoo mean?');
+      expect(u1.payload.aiMessage.content).toMatch(/couldn't find|spelling/i);
+
+      const sp1 = await askDict('What does transparancy mean?');
+      expect(sp1.payload.aiMessage.content).toMatch(/Did you mean \*\*Transparency\*\*/i);
+
+      const nounForm = await askDict('What is the noun form of creative?');
+      expect(nounForm.payload.aiMessage.content).toMatch(/Creativity/i);
+
+      console.log('=== DICTIONARY 42 SAMPLE OUTPUTS ===', JSON.stringify({
+        transparency: sampleOutputs['What is the meaning of transparency?'],
+        rubbish: sampleOutputs['What is the meaning of rubbish?'],
+        epistemology: sampleOutputs['What does epistemology mean?'],
+        ubiquitous: sampleOutputs['What is the meaning of ubiquitous?'],
+        running: sampleOutputs['What does running mean?'],
+        children: sampleOutputs['What is the meaning of children?'],
+        breakTheIce: sampleOutputs['What does break the ice mean?'],
+        spellingSuggestion: sp1.payload.aiMessage.content,
+        unknownWord: u1.payload.aiMessage.content,
+      }, null, 2));
+    });
   });
 });
