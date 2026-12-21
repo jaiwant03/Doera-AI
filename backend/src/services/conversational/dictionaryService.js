@@ -559,14 +559,32 @@ function findCloseLexiconSuggestions(word = '') {
  */
 export function parseDictionaryQuery(text = '', convState = {}) {
   const raw = String(text || '').trim();
-  const clean = raw.replace(/[?!.]+$/g, '').trim();
+  let clean = raw.replace(/[?!.]+$/g, '').trim();
+
+  // Strip natural conversational lead-ins iteratively so arbitrary phrasing reaches dictionary matching
+  const LEAD_IN_RE = /^(?:(?:hey|hi|hello)\s+doera(?:\s*ai)?[,!\s]+|(?:please|kindly|then|so|well|okay|ok)[,!\s]+|(?:i\s+(?:want|would\s+like|need)\s+to\s+know|i'd\s+like\s+to\s+know|i'm\s+wondering|do\s+you\s+know|can\s+(?:you|u)\s+(?:please\s+)?(?:tell\s+(?:me\s+)?|explain\s+to\s+me\s+)?|could\s+you\s+(?:please\s+)?(?:tell\s+(?:me\s+)?|explain\s+to\s+me\s+)?|tell\s+(?:me\s+)?|let\s+me\s+know|help\s+me\s+understand)\s+)/i;
+  for (let i = 0; i < 3; i++) {
+    const next = clean.replace(LEAD_IN_RE, '').trim();
+    if (next === clean) break;
+    clean = next;
+  }
+
   const lower = clean.toLowerCase();
   const PRONOUN_STOPWORDS = new Set(['it', 'this', 'that', 'they', 'them', 'those', 'these', 'he', 'she', 'we', 'you']);
   const NON_DOMAIN_PHRASES = /^(?:simple\s+(?:english|words|terms)|easy\s+(?:english|words|terms)|detail|brief|short|one\s+line|a\s+sentence)$/i;
 
   // "Tell me the meaning of this sentence"
-  if (/^(?:tell\s+me\s+)?(?:the\s+)?meaning\s+of\s+(?:this|that|the)\s+sentence$/i.test(clean)) {
+  if (/^(?:the\s+)?meaning\s+of\s+(?:this|that|the)\s+sentence$/i.test(clean)) {
     return { word: '', isSentenceRequest: true };
+  }
+
+  // "explain this word" / "meaning of this word" / "what does this word mean in simple English"
+  if (/^(?:explain\s+this\s+word|what\s+(?:is\s+the\s+meaning\s+of\s+this\s+word|does\s+this\s+word\s+mean(?:\s+in\s+(?:simple|easy)\s+(?:english|words|terms))?)|(?:the\s+)?meaning\s+of\s+this\s+word)$/i.test(clean)) {
+    const prev = convState?.lastDictionaryWord || null;
+    if (prev) {
+      return { word: prev, contextDomain: null, isSimple: /\b(?:simple|easy)\b/i.test(clean), isUsageRequest: false };
+    }
+    return { word: '', isWordPromptRequest: true };
   }
 
   // Follow-up dictionary queries using active lastDictionaryWord
@@ -662,9 +680,9 @@ export function parseDictionaryQuery(text = '', convState = {}) {
     return { word: usageMatch[1].trim(), contextDomain: null, isUsageRequest: true };
   }
 
-  // Informal & standard definition patterns ("can u tell meaning of X", "tell me what X means", "what do you mean by X", "what is X?", etc.)
+  // Informal & standard definition patterns ("what is the meaning of X", "what X means", "what does X mean", etc.)
   const defMatch = clean.match(
-    /^(?:(?:then\s+)?(?:can\s+(?:you|u)\s+|could\s+you\s+|please\s+)?(?:tell\s+(?:me\s+)?)?(?:give\s+(?:me\s+)?(?:a\s+|the\s+)?)?(?:dictionary\s+)?(?:meaning|definition)\s+of\s+|what\s+is\s+(?:the\s+)?(?:dictionary\s+)?(?:meaning|definition)\s+of\s+|what\s+do\s+(?:you|u)\s+mean\s+by\s+|tell\s+(?:me\s+)?what\s+|meaning\s+of\s+|definition\s+of\s+|define\s+(?:the\s+word\s+)?|what\s+does\s+(?:the\s+word\s+)?|explain\s+the\s+(?:word|term|meaning\s+of)\s+)["']?([a-zA-Z][a-zA-Z\s'-]{1,45}?)["']?(?:\s+means?|\s+in\s+(?:simple|easy)\s+(?:english|words|terms))?$/i
+    /^(?:(?:give\s+(?:me\s+)?(?:a\s+|the\s+)?)?(?:dictionary\s+)?(?:meaning|definition)\s+of\s+|what\s+is\s+(?:the\s+)?(?:dictionary\s+)?(?:meaning|definition)\s+of\s+|what's\s+(?:the\s+)?(?:meaning|definition)\s+of\s+|what\s+do\s+(?:you|u)\s+mean\s+by\s+|(?:the\s+)?meaning\s+of\s+|definition\s+of\s+|define\s+(?:the\s+word\s+)?|what\s+does\s+(?:the\s+word\s+)?|what\s+(?:the\s+word\s+)?|explain\s+the\s+(?:word|term|meaning\s+of)\s+)["']?([a-zA-Z][a-zA-Z\s'-]{1,45}?)["']?(?:\s+means?|\s+in\s+(?:simple|easy)\s+(?:english|words|terms))?$/i
   );
   if (defMatch) {
     const wordCandidate = defMatch[1].trim();

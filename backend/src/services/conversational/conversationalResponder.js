@@ -491,6 +491,15 @@ export function generateConversationalResponse(text = '', options = {}) {
                     listedItems: [],
                 };
             }
+            if (dictQuery.isWordPromptRequest) {
+                return {
+                    conversationalIntent: intent,
+                    response: `Which word would you like me to explain? Just type the word (for example, *"transparency"* or *"resilience"*), and I'll share its meaning and an example.`,
+                    topicId: null,
+                    topicTitle: null,
+                    listedItems: [],
+                };
+            }
             const lookup = lookupWord(dictQuery.word, dictQuery.contextDomain);
             const response = formatDictionaryResponse(lookup, {
                 isSimple: dictQuery.isSimple,
