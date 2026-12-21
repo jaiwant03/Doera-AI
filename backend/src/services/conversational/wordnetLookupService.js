@@ -250,8 +250,9 @@ function binarySearchIndexFile(indexFileName, targetLemma) {
     const fileSize = fs.statSync(filePath).size;
     let lo = 0;
     let hi = fileSize - 1;
+    let iter = 0;
 
-    while (lo <= hi) {
+    while (lo <= hi && iter++ < 64) {
       const mid = Math.floor((lo + hi) / 2);
       const { line, lineStart, nextStart } = readLineAt(fd, fileSize, mid);
       if (!line) break;
