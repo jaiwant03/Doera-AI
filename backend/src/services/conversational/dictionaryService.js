@@ -602,6 +602,13 @@ export function parseDictionaryQuery(text = '', convState = {}) {
     };
   }
 
+  // Direct phrase/idiom check first (before "in <context>" regex can split idioms like "once in a blue moon")
+  for (const idiomKey of Object.keys(IDIOMS)) {
+    if (lower.includes(idiomKey)) {
+      return { word: idiomKey, contextDomain: null, isSimple: false, isUsageRequest: false, isIdiom: true };
+    }
+  }
+
   // Check contextual phrase: "What does <word> mean in <context>?" or "<word> meaning in <context>" or "Explain <word> in <context>"
   const ctxMatch = clean.match(
     /^(?:(?:can\s+(?:you|u)\s+|please\s+|tell\s+me\s+)?(?:what\s+does|what\s+is\s+the\s+meaning\s+of|explain(?:\s+the\s+(?:word|term|meaning\s+of))?|define)\s+)?["']?([a-zA-Z][a-zA-Z\s-]{1,35}?)["']?\s+(?:mean|meaning)\s+in\s+([a-zA-Z\s-]{2,40})$/i
@@ -652,13 +659,6 @@ export function parseDictionaryQuery(text = '', convState = {}) {
         isSimple: /\b(?:simple|easy)\b/i.test(clean),
         isUsageRequest: false,
       };
-    }
-  }
-
-  // Direct phrase/idiom check anywhere in short query ("What is a blessing in disguise?", "Explain once in a blue moon.")
-  for (const idiomKey of Object.keys(IDIOMS)) {
-    if (lower.includes(idiomKey)) {
-      return { word: idiomKey, contextDomain: null, isSimple: false, isUsageRequest: false, isIdiom: true };
     }
   }
 
