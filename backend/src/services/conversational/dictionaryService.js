@@ -708,11 +708,13 @@ export function parseDictionaryQuery(text = '', convState = {}) {
     }
   }
 
-  // Check contextual phrase: "What does <word> mean in <context>?" or "<word> meaning in <context>" or "Explain <word> in <context>"
+  // Check contextual phrase: "What does <word> mean in <context>?" or "<word> meaning in <context>" or "Explain <word> in <context>" or "What is <word> in <context>?"
   const ctxMatch = clean.match(
     /^(?:(?:can\s+(?:you|u)\s+|please\s+|tell\s+me\s+)?(?:what\s+does|what\s+is\s+the\s+meaning\s+of|explain(?:\s+the\s+(?:word|term|meaning\s+of))?|define)\s+)?["']?([a-zA-Z][a-zA-Z\s-]{1,35}?)["']?\s+(?:mean|meaning)\s+in\s+([a-zA-Z\s-]{2,40})$/i
   ) || clean.match(
     /^(?:what\s+does|what\s+is\s+the\s+meaning\s+of|explain(?:\s+the\s+(?:word|term|meaning\s+of))?|define)\s+["']?([a-zA-Z][a-zA-Z\s-]{1,35}?)["']?\s+in\s+([a-zA-Z\s-]{2,40})$/i
+  ) || clean.match(
+    /^what\s+is\s+(?:(?:a|an)\s+)?["']?([a-zA-Z][a-zA-Z-]{1,35})["']?\s+in\s+([a-zA-Z\s-]{2,40})$/i
   );
   if (ctxMatch) {
     const wordCandidate = ctxMatch[1].trim();
