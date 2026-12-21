@@ -533,7 +533,7 @@ export const streamMessage = async (req, res) => {
     if (
       locationRoute.route === 'LOCAL_SERVICE' &&
       !(intent.primaryCategory === CATEGORIES.GENERAL_QUESTION &&
-        ['COMPARISON', 'DICTIONARY_DEFINITION', 'WORD_EXPLANATION'].includes(intent.conversationalIntent))
+        ['COMPARISON', 'DICTIONARY_DEFINITION', 'WORD_EXPLANATION', 'CONCEPT_EXPLANATION', 'EDUCATIONAL_QUESTION', 'FOLLOW_UP_QUESTION'].includes(intent.conversationalIntent))
     ) {
       intent.isActionTask = true;
       intent.primaryCategory = 'LOCATION_DISCOVERY';
@@ -1333,7 +1333,7 @@ export const sendMessage = async (req, res, next) => {
     if (
       locationRoute.route === 'LOCAL_SERVICE' &&
       !(intent.primaryCategory === CATEGORIES.GENERAL_QUESTION &&
-        ['COMPARISON', 'DICTIONARY_DEFINITION', 'WORD_EXPLANATION'].includes(intent.conversationalIntent))
+        ['COMPARISON', 'DICTIONARY_DEFINITION', 'WORD_EXPLANATION', 'CONCEPT_EXPLANATION', 'EDUCATIONAL_QUESTION', 'FOLLOW_UP_QUESTION'].includes(intent.conversationalIntent))
     ) {
       intent.isActionTask = true;
       intent.primaryCategory = 'LOCATION_DISCOVERY';
