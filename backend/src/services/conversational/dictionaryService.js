@@ -1,10 +1,26 @@
-import { lookupInWordNet, generateMorphologicalCandidates } from './wordnetLookupService.js';
+import { lookupInWordNet, generateMorphologicalCandidates, suggestCloseWordNetWords } from './wordnetLookupService.js';
 
 /**
  * DOERA AI — Universal Dictionary, Idiom & Contextual Word Explanation Service
  * Combines curated high-clarity entries and idioms with Princeton WordNet 3.1 (MIT)
  * on-disk binary-search lookup (155,000+ words) and morphological normalization.
  */
+
+const ABBREVIATIONS = {
+  http: { term: 'HTTP (Hypertext Transfer Protocol)', meaning: 'The foundational application protocol used for transmitting web pages and data between browsers and servers.' },
+  https: { term: 'HTTPS (Hypertext Transfer Protocol Secure)', meaning: 'The encrypted version of HTTP using TLS/SSL to protect data in transit between client and server.' },
+  json: { term: 'JSON (JavaScript Object Notation)', meaning: 'A lightweight, human-readable text format for storing and exchanging structured data as key-value pairs and arrays.' },
+  sql: { term: 'SQL (Structured Query Language)', meaning: 'A standard programming language used to query, insert, update, and manage data in relational databases.' },
+  cpu: { term: 'CPU (Central Processing Unit)', meaning: 'The primary processor of a computer that executes program instructions and coordinates hardware operations.' },
+  gpu: { term: 'GPU (Graphics Processing Unit)', meaning: 'A specialized processor designed for parallel mathematical operations, used for graphics rendering and machine learning workloads.' },
+  dna: { term: 'DNA (Deoxyribonucleic Acid)', meaning: 'The molecule that carries genetic instructions for the growth, development, and functioning of living organisms.' },
+  gdp: { term: 'GDP (Gross Domestic Product)', meaning: 'The total monetary value of all finished goods and services produced within a country over a specific period.' },
+  roi: { term: 'ROI (Return on Investment)', meaning: 'A performance metric measuring the net gain or profit of an investment relative to its cost.' },
+  kpi: { term: 'KPI (Key Performance Indicator)', meaning: 'A quantifiable metric used to evaluate how effectively an individual, team, or organization is achieving key objectives.' },
+  faq: { term: 'FAQ (Frequently Asked Questions)', meaning: 'A curated list of common questions and concise answers about a product, service, or topic.' },
+  asap: { term: 'ASAP (As Soon As Possible)', meaning: 'An abbreviation indicating that something should be completed or addressed promptly.' },
+  eta: { term: 'ETA (Estimated Time of Arrival)', meaning: 'The expected time when a person, vehicle, delivery, or task will arrive or finish.' },
+};
 
 const IDIOMS = {
   'break the ice': {
@@ -711,6 +727,18 @@ export function lookupWord(word, contextDomain = null) {
     };
   }
 
+  // 1b. Check common abbreviations
+  if (ABBREVIATIONS[key]) {
+    const abbr = ABBREVIATIONS[key];
+    return {
+      found: true,
+      isAbbreviation: true,
+      word: abbr.term,
+      abbreviation: abbr,
+      source: 'Curated Abbreviation Lexicon',
+    };
+  }
+
   // 2. Check curated LEXICON (exact + morphological candidates)
   const candidates = generateMorphologicalCandidates(key);
   let entry = null;
@@ -752,12 +780,24 @@ export function lookupWord(word, contextDomain = null) {
     const primarySenses = wn.senses.slice(0, 4);
     let contextualExplanation = null;
     if (contextDomain) {
-      const domainHits = wn.senses.filter((s) =>
-        s.definition.toLowerCase().includes(contextDomain) ||
-        s.pos.toLowerCase().includes(contextDomain)
-      );
-      if (domainHits.length > 0) {
-        contextualExplanation = `In the context of **${contextDomain}**, **${wn.baseForm}** (${domainHits[0].pos.toLowerCase()}) refers to: ${domainHits[0].definition}`;
+      const ctxTokens = contextDomain.toLowerCase().split(/\s+/).filter((t) => t.length >= 3);
+      let bestScore = 0;
+      let bestSense = null;
+      for (const s of wn.senses) {
+        const defLower = s.definition.toLowerCase();
+        const posLower = s.pos.toLowerCase();
+        let score = 0;
+        if (defLower.includes(contextDomain) || posLower.includes(contextDomain)) score += 3;
+        for (const tok of ctxTokens) {
+          if (defLower.includes(tok)) score += 1;
+        }
+        if (score > bestScore) {
+          bestScore = score;
+          bestSense = s;
+        }
+      }
+      if (bestSense) {
+        contextualExplanation = `In the context of **${contextDomain}**, **${wn.baseForm}** (${bestSense.pos.toLowerCase()}) refers to: ${bestSense.definition}`;
       }
     }
 
@@ -799,8 +839,10 @@ export function lookupWord(word, contextDomain = null) {
     };
   }
 
-  // 4. Not found: provide spelling suggestions if close matches exist, never fabricate
-  const suggestions = findCloseLexiconSuggestions(key);
+  // 4. Not found: provide spelling suggestions from curated lexicon + WordNet prefix index, never fabricate
+  const lexiconSuggestions = findCloseLexiconSuggestions(key);
+  const wnSuggestions = suggestCloseWordNetWords(key, 3);
+  const suggestions = Array.from(new Set([...lexiconSuggestions, ...wnSuggestions])).slice(0, 3);
   return {
     found: false,
     word: rawInput,
@@ -823,6 +865,11 @@ export function formatDictionaryResponse(result, {
       return `I couldn't find an exact entry for **"${w}"**. Did you mean **${result.suggestions.join('**, **')}**? Let me know the intended spelling or share the sentence where you saw it.`;
     }
     return `I couldn't find **"${w}"** in my built-in English dictionary (WordNet). Please double-check the spelling or share the sentence where you saw it so I can help.`;
+  }
+
+  // Abbreviation formatting
+  if (result.isAbbreviation && result.abbreviation) {
+    return `**${result.abbreviation.term}**\n\n**Meaning:** ${result.abbreviation.meaning}`;
   }
 
   // Idiom formatting

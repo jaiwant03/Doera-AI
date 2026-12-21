@@ -545,5 +545,36 @@ describe('DOERA AI 2.0 — Conversational Intelligence, Dictionary & Universal Q
         unknownWord: u1.payload.aiMessage.content,
       }, null, 2));
     });
+
+    test('resolves previously untested open-vocabulary words, UK spellings, abbreviations & WordNet misspellings via sendMessage', async () => {
+      const openUser1 = await User.create({ name: 'OpenVocab1', email: `open1-${Date.now()}@example.com`, password: 'Password123!' });
+      const openUser2 = await User.create({ name: 'OpenVocab2', email: `open2-${Date.now()}@example.com`, password: 'Password123!' });
+
+      const unseenCases = [
+        ['What does serendipity mean?', /good luck|accident|fortunate|pleasant/i, openUser1],
+        ['Define ephemeral.', /short time|lasting|brief/i, openUser1],
+        ['What is the meaning of altruism?', /unselfish|welfare of others/i, openUser1],
+        ['Explain photosynthesis.', /plants|sunlight|light|synthesis/i, openUser1],
+        ['What does cacophony mean?', /loud|harsh|discordant|sound/i, openUser1],
+        ['Define stochastic.', /random|probability/i, openUser1],
+        ['What is the meaning of magnanimous?', /generous|noble|forgiving/i, openUser1],
+        ['What does juxtaposition mean?', /side by side|closeness|contrast/i, openUser1],
+        ['Explain behaviour.', /manner|act|way|conduct/i, openUser1], // UK spelling
+        ['What does colour mean?', /visual|hue|appearance/i, openUser1], // UK spelling
+        ['What is HTTP?', /Hypertext Transfer Protocol/i, openUser2], // Abbreviation
+        ['What does ROI mean?', /Return on Investment/i, openUser2], // Abbreviation
+        ['What does epistemolgy mean?', /Did you mean \*\*Epistemology\*\*/i, openUser2], // WordNet misspelling
+      ];
+
+      const unseenOutputs = {};
+      for (const [q, re, u] of unseenCases) {
+        const res = await callSendMessage({ message: q }, u);
+        expect(res.statusCode).toBe(200);
+        expect(res.payload.aiMessage.content).toMatch(re);
+        unseenOutputs[q] = res.payload.aiMessage.content.slice(0, 140);
+      }
+
+      console.log('=== OPEN VOCABULARY UNSEEN OUTPUTS ===', JSON.stringify(unseenOutputs, null, 2));
+    });
   });
 });

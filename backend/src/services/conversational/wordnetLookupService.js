@@ -137,6 +137,20 @@ export function generateMorphologicalCandidates(word = '') {
   if (raw.includes(' ')) add(raw.replace(/\s+/g, '_'));
   if (raw.includes('-')) add(raw.replace(/-/g, '_'));
 
+  // UK <-> US spelling variants (WordNet primarily indexes US spellings)
+  const addUkUsVariants = (term) => {
+    if (/our$/i.test(term) && term.length > 4) add(term.replace(/our$/i, 'or'));
+    if (/or$/i.test(term) && term.length > 4) add(term.replace(/or$/i, 'our'));
+    if (/ise$/i.test(term) && term.length > 4) add(term.replace(/ise$/i, 'ize'));
+    if (/ize$/i.test(term) && term.length > 4) add(term.replace(/ize$/i, 'ise'));
+    if (/yse$/i.test(term) && term.length > 4) add(term.replace(/yse$/i, 'yze'));
+    if (/yze$/i.test(term) && term.length > 4) add(term.replace(/yze$/i, 'yse'));
+    if (/tre$/i.test(term) && term.length > 4) add(term.replace(/tre$/i, 'ter'));
+    if (/ter$/i.test(term) && term.length > 4) add(term.replace(/ter$/i, 'tre'));
+    if (/ogue$/i.test(term) && term.length > 5) add(term.replace(/ogue$/i, 'og'));
+    if (/ll(ed|ing|er)$/i.test(term) && term.length > 6) add(term.replace(/ll(ed|ing|er)$/i, 'l$1'));
+  };
+  addUkUsVariants(raw);
   if (IRREGULAR_FORMS[raw]) {
     IRREGULAR_FORMS[raw].forEach(add);
   }
@@ -479,4 +493,83 @@ export function lookupInWordNet(word = '') {
     }
   }
   return null;
+}
+
+function levenshteinDist(a = '', b = '') {
+  const m = a.length;
+  const n = b.length;
+  if (Math.abs(m - n) > 2) return 99;
+  const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+  for (let i = 0; i <= m; i++) dp[i][0] = i;
+  for (let j = 0; j <= n; j++) dp[0][j] = j;
+  for (let i = 1; i <= m; i++) {
+    for (let j = 1; j <= n; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+    }
+  }
+  return dp[m][n];
+}
+
+/**
+ * Finds close spelling matches in WordNet on-disk index files around the 3-char prefix
+ * without loading index files into memory.
+ */
+export function suggestCloseWordNetWords(word = '', maxResults = 3) {
+  const target = String(word || '').trim().toLowerCase().replace(/[^a-z]/g, '');
+  if (target.length < 4) return [];
+  const prefix = target.slice(0, 3);
+  const candidates = new Map();
+
+  for (const posCfg of POS_FILES.slice(0, 3)) {
+    const filePath = path.join(DICT_DIR, posCfg.index);
+    if (!fs.existsSync(filePath)) continue;
+    const fd = fs.openSync(filePath, 'r');
+    try {
+      const fileSize = fs.statSync(filePath).size;
+      let lo = 0;
+      let hi = fileSize - 1;
+      let anchorPos = 0;
+      let iter = 0;
+      while (lo <= hi && iter++ < 50) {
+        const mid = Math.floor((lo + hi) / 2);
+        const { line, lineStart, nextStart } = readLineAt(fd, fileSize, mid);
+        if (!line) break;
+        if (line.startsWith('  ')) {
+          lo = nextStart;
+          continue;
+        }
+        const lemma = line.slice(0, line.indexOf(' '));
+        anchorPos = lineStart;
+        if (lemma < prefix) lo = nextStart;
+        else hi = lineStart - 1;
+      }
+
+      const scanStart = Math.max(0, anchorPos - 2048);
+      const scanLen = Math.min(8192, fileSize - scanStart);
+      const buf = Buffer.allocUnsafe(scanLen);
+      fs.readSync(fd, buf, 0, scanLen, scanStart);
+      const lines = buf.toString('utf8').split(/\r?\n/);
+      for (const ln of lines) {
+        if (!ln || ln.startsWith('  ')) continue;
+        const sp = ln.indexOf(' ');
+        if (sp <= 0) continue;
+        const lemma = ln.slice(0, sp);
+        if (lemma.includes('_') || lemma.length < 3) continue;
+        if (Math.abs(lemma.length - target.length) > 2) continue;
+        const d = levenshteinDist(target, lemma);
+        if (d > 0 && d <= 2) {
+          const prev = candidates.get(lemma);
+          if (prev === undefined || d < prev) candidates.set(lemma, d);
+        }
+      }
+    } finally {
+      fs.closeSync(fd);
+    }
+  }
+
+  return Array.from(candidates.entries())
+    .sort((a, b) => a[1] - b[1] || a[0].localeCompare(b[0]))
+    .slice(0, maxResults)
+    .map(([w]) => w.charAt(0).toUpperCase() + w.slice(1));
 }
