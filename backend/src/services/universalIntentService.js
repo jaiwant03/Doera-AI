@@ -165,7 +165,7 @@ class UniversalIntentService {
         (isConceptQuestionShape && (Boolean(findConceptByPhrase(text)) || Boolean(findGrammarTopic(text)))) ||
         Boolean(findConfusablePair(text)) ||
         Boolean(findIrregularVerbQuery(text)) ||
-        /\b(?:what\s+(?:is\s+|does\s+)?.+\s+means?\b|what\s+is\s+meant\s+by\b|what\s+do\s+(?:you|u)\s+mean\s+by|tell\s+(?:me\s+)?what\s+.+\s+means?|mean\s+in\b|meaning\s+of|[a-z]+\s+(?:meaning|definition)$|define\s+|definition\s+of|synonyms?\s+(?:of|for)|opposite\s+(?:of|for)|antonym\s+(?:of|for)|(?:noun|verb|adjective|adverb)\s+form\s+of|translate\s+.+\s+(?:into|in|to)\s+|in\s+tamil\b)/i.test(lower));
+        /\b(?:what\s+(?:is\s+|does\s+)?.+\s+means?\b|what\s+is\s+meant\s+(?:by|my)\b|what\s+do\s+(?:you|u)\s+mean\s+by|tell\s+(?:me\s+)?what\s+.+\s+means?|mean\s+in\b|meaning\s+of|[a-z]+\s+(?:meaning|definition)$|define\s+|definition\s+of|synonyms?\s+(?:of|for)|opposite\s+(?:of|for)|antonym\s+(?:of|for)|(?:noun|verb|adjective|adverb)\s+form\s+of|translate\s+.+\s+(?:into|in|to)\s+|in\s+tamil\b)/i.test(lower));
 
     const isDataAnalysis = hasSpreadsheetAttachment ||
       (!isDocAnalysis && !hasImageAttachment && !isImageTextRequest && !isEventOrBudgetPlanContext && !isLinguisticMeaning && (isStatisticalCalculation || nlu.detectedFeatures.includes('DATA_ANALYSIS'))) || (

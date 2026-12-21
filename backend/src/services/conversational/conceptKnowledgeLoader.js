@@ -134,6 +134,8 @@ export function extractCandidateConceptPhrase(text = '') {
   let clean = String(text || '')
     .trim()
     .replace(/[?!.]+$/g, '')
+    .replace(/\s+(?:please|pls|kindly)$/i, '')
+    .replace(/\bmeant\s+my\b/gi, 'meant by')
     .trim();
 
   const WRAPPERS = [

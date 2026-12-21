@@ -635,9 +635,18 @@ export function parseDictionaryQuery(text = '', convState = {}) {
     clean = next;
   }
 
-  // Strip natural trailing modifiers like "with example(s)"
+  // Strip trailing polite markers ("please", "pls", "kindly") and normalize common typo "meant my" -> "meant by"
+  clean = clean
+    .replace(/\s+(?:please|pls|kindly)$/i, '')
+    .replace(/\bmeant\s+my\b/gi, 'meant by')
+    .trim();
+
+  // Strip natural trailing modifiers like "with example(s)" or "in this sentence"
   const wantsExampleInline = /\bwith\s+(?:an?\s+)?examples?$/i.test(clean);
-  clean = clean.replace(/\s+with\s+(?:an?\s+)?examples?$/i, '').trim();
+  clean = clean
+    .replace(/\s+with\s+(?:an?\s+)?examples?$/i, '')
+    .replace(/\s+in\s+(?:this|that|the)\s+sentence$/i, '')
+    .trim();
 
   const lower = clean.toLowerCase();
   const PRONOUN_STOPWORDS = new Set(['it', 'this', 'that', 'they', 'them', 'those', 'these', 'he', 'she', 'we', 'you']);
@@ -680,8 +689,12 @@ export function parseDictionaryQuery(text = '', convState = {}) {
       const cnt = synFollow[1] ? (wordNum[synFollow[1].toLowerCase()] || parseInt(synFollow[1], 10)) : null;
       return { word: prevWord, contextDomain: null, relationType: 'synonyms', requestedCount: cnt };
     }
-    if (/^(?:what\s+is\s+(?:its|the)\s+opposite|its\s+opposite|opposite\s+of\s+it|antonyms?)$/i.test(clean)) {
+    if (/^(?:what\s+is\s+(?:its|the)\s+opposite|its\s+opposite|opposite\s+of\s+(?:it|that)|antonym\s+of\s+(?:it|that)|antonyms?)$/i.test(clean)) {
       return { word: prevWord, contextDomain: null, relationType: 'antonyms' };
+    }
+    const followForm = clean.match(/^(?:what\s+is\s+)?(?:its|the)\s+(noun|verb|adjective|adverb)\s+form$/i);
+    if (followForm) {
+      return { word: prevWord, requestedPosForm: followForm[1].toLowerCase(), relationType: 'wordForm' };
     }
   }
 
@@ -740,7 +753,7 @@ export function parseDictionaryQuery(text = '', convState = {}) {
   if (oppMatch && !PRONOUN_STOPWORDS.has(oppMatch[1].trim().toLowerCase())) {
     return { word: oppMatch[1].trim(), contextDomain: null, isSimple: false, isUsageRequest: false, relationType: 'antonyms' };
   }
-  const synMatch = clean.match(/^(?:what\s+are\s+|give\s+(?:me\s+)?)?(?:(two|three|four|five|\d+)\s+)?synonyms?\s+(?:of|for)\s+["']?([a-zA-Z][a-zA-Z-]{1,35})["']?$/i);
+  const synMatch = clean.match(/^(?:what\s+(?:are|is)\s+|give\s+(?:me\s+)?)?(?:(?:(two|three|four|five|\d+)\s+)?synonyms?|another\s+word)\s+(?:of|for)\s+["']?([a-zA-Z][a-zA-Z-]{1,35})["']?$/i);
   if (synMatch && !PRONOUN_STOPWORDS.has(synMatch[2].trim().toLowerCase())) {
     const wordNum = { two: 2, three: 3, four: 4, five: 5 };
     const cnt = synMatch[1] ? (wordNum[synMatch[1].toLowerCase()] || parseInt(synMatch[1], 10)) : null;
@@ -753,9 +766,9 @@ export function parseDictionaryQuery(text = '', convState = {}) {
     return { word: usageMatch[1].trim(), contextDomain: null, isUsageRequest: true };
   }
 
-  // Informal & standard definition patterns ("what is the meaning of X", "what is meant by X", "what is X means", "what does X mean", "X meaning", etc.)
+  // Informal & standard definition patterns ("what is the meaning of X", "what is meant by X", "meaning X", "what is X means", "what does X mean", "X meaning", etc.)
   const defMatch = clean.match(
-    /^(?:(?:give\s+(?:me\s+)?(?:a\s+|the\s+)?)?(?:dictionary\s+)?(?:meaning|definition)\s+of\s+|what\s+is\s+(?:the\s+)?(?:dictionary\s+)?(?:meaning|definition)\s+of\s+|what\s+is\s+meant\s+by\s+|what's\s+(?:the\s+)?(?:meaning|definition)\s+of\s+|what\s+do\s+(?:you|u)\s+mean\s+by\s+|(?:the\s+)?meaning\s+of\s+|definition\s+of\s+|define\s+(?:the\s+word\s+)?|what\s+does\s+(?:the\s+word\s+)?|explain\s+the\s+(?:word|term|meaning\s+of)\s+)["']?([a-zA-Z][a-zA-Z\s'-]{1,45}?)["']?(?:\s+means?|\s+in\s+(?:simple|easy)\s+(?:english|words|terms))?$/i
+    /^(?:(?:give\s+(?:me\s+)?(?:a\s+|the\s+)?)?(?:dictionary\s+)?(?:meaning|definition)\s+(?:of\s+)?|what\s+is\s+(?:the\s+)?(?:dictionary\s+)?(?:meaning|definition)\s+of\s+|what\s+is\s+meant\s+by\s+|what's\s+(?:the\s+)?(?:meaning|definition)\s+of\s+|what\s+do\s+(?:you|u)\s+mean\s+by\s+|define\s+(?:the\s+word\s+)?|what\s+does\s+(?:the\s+word\s+)?|explain\s+the\s+(?:word|term|meaning\s+of)\s+)["']?([a-zA-Z][a-zA-Z\s'-]{1,45}?)["']?(?:\s+means?|\s+in\s+(?:simple|easy)\s+(?:english|words|terms))?$/i
   ) || clean.match(
     /^what\s+(?:is\s+)?(?:the\s+word\s+)?["']?([a-zA-Z][a-zA-Z'-]{1,35})["']?\s+means?(?:\s+in\s+(?:simple|easy)\s+(?:english|words|terms))?$/i
   ) || clean.match(

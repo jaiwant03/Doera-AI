@@ -296,6 +296,106 @@
       ],
       "example": "A `Vehicle` base class with `Car` and `ElectricScooter` subclasses that each implement their own `start()` method.",
       "relatedConcepts": ["Polymorphism", "Software Engineering", "Recursion"]
+    },
+    {
+      "id": "web_development",
+      "title": "Web Development",
+      "category": "Software Engineering",
+      "aliases": ["web development", "web dev"],
+      "definition": "Web development is the work involved in building, styling, programming, and maintaining websites and web applications that run on the Internet or an intranet.",
+      "simple": "Web development is creating websites and web apps—from simple informational pages to full interactive platforms like e-commerce stores.",
+      "components": [
+        { "name": "Frontend", "detail": "Client-side HTML, CSS, JavaScript, and UI frameworks." },
+        { "name": "Backend", "detail": "Server-side APIs, business logic, and databases." }
+      ],
+      "example": "Creating a responsive portfolio site or an online booking portal.",
+      "relatedConcepts": ["Full Stack Development", "Frontend Development", "Backend Development", "API"]
+    },
+    {
+      "id": "mobile_app_development",
+      "title": "Mobile App Development",
+      "category": "Software Engineering",
+      "aliases": ["mobile app development", "mobile development"],
+      "definition": "Mobile app development is the process of creating software applications designed to run on mobile devices such as smartphones and tablets (iOS and Android).",
+      "simple": "Mobile app development means building apps for phones and tablets using native tools (Swift, Kotlin) or cross-platform frameworks (React Native, Flutter).",
+      "example": "Building a ride-booking or food-delivery app for Android and iOS.",
+      "relatedConcepts": ["Frontend Development", "API", "Software Engineering"]
+    },
+    {
+      "id": "functional_programming",
+      "title": "Functional Programming",
+      "category": "Programming",
+      "aliases": ["functional programming", "fp"],
+      "definition": "Functional programming is a programming paradigm that treats computation as the evaluation of pure mathematical functions and avoids mutable state and side effects.",
+      "simple": "Functional programming builds software by combining small, predictable functions that always return the same output for the same input without changing outside data.",
+      "example": "Using `map`, `filter`, and `reduce` on immutable arrays in JavaScript.",
+      "relatedConcepts": ["Object-Oriented Programming", "Recursion", "Algorithm"]
+    },
+    {
+      "id": "data_structures",
+      "title": "Data Structures",
+      "category": "Computer Science",
+      "aliases": ["data structures", "data structure"],
+      "definition": "Data structures are specialized formats for organizing, storing, and managing data in memory so that operations like searching, insertion, and deletion can be performed efficiently.",
+      "simple": "A data structure is a way of arranging data—like a list, stack, queue, tree, or hash table—so a program can find and update it quickly.",
+      "components": [
+        { "name": "Arrays & Linked Lists", "detail": "Sequential collections for indexed or dynamic ordering." },
+        { "name": "Stacks & Queues", "detail": "LIFO (last-in, first-out) and FIFO (first-in, first-out) structures." },
+        { "name": "Hash Tables (Maps)", "detail": "Key-value storage for fast O(1) average lookup." },
+        { "name": "Trees & Graphs", "detail": "Hierarchical and networked relationships." }
+      ],
+      "example": "Using a hash map to look up a user's profile by ID in constant time, or a tree to index database records.",
+      "relatedConcepts": ["Algorithm", "Database", "Recursion"]
+    },
+    {
+      "id": "microservices",
+      "title": "Microservices",
+      "category": "System Architecture",
+      "aliases": ["microservices", "microservice architecture"],
+      "definition": "Microservices is an architectural style that structures an application as a collection of small, loosely coupled, independently deployable services organized around specific business capabilities.",
+      "simple": "Instead of one giant codebase, microservices split an app into small independent services (like Auth, Payments, and Orders) that talk over APIs.",
+      "example": "Running user authentication, payment processing, and notifications as separate services.",
+      "relatedConcepts": ["API", "Scalability", "DevOps", "Backend Development"]
+    },
+    {
+      "id": "operating_system",
+      "title": "Operating System (OS)",
+      "category": "Computer Science",
+      "aliases": ["operating system", "operating systems"],
+      "definition": "An operating system (OS) is system software that manages computer hardware, memory, CPU scheduling, files, and I/O devices while providing common services for application programs.",
+      "simple": "An operating system (like Windows, macOS, Linux, or Android) is the core software that runs your device and lets apps share the CPU, memory, and storage safely.",
+      "example": "Linux managing multiple running Node.js processes, disk files, and network sockets.",
+      "relatedConcepts": ["Compiler", "Runtime Environment", "Computer Networking"]
+    },
+    {
+      "id": "compiler",
+      "title": "Compiler",
+      "category": "Programming & Systems",
+      "aliases": ["compiler", "compilers"],
+      "definition": "A compiler is a specialized program that translates human-readable source code written in a high-level programming language into machine code, bytecode, or another lower-level language before execution.",
+      "simple": "A compiler translates code written by a programmer (like C++ or TypeScript) into instructions a computer can execute.",
+      "example": "GCC compiling C++ source code into an executable binary, or `tsc` compiling TypeScript to JavaScript.",
+      "relatedConcepts": ["Runtime Environment", "Operating System", "Software Engineering"]
+    },
+    {
+      "id": "runtime_environment",
+      "title": "Runtime Environment",
+      "category": "Programming & Systems",
+      "aliases": ["runtime environment", "runtime"],
+      "definition": "A runtime environment is the execution environment that provides the engine, memory management, system libraries, and APIs needed to run a program while it is executing.",
+      "simple": "A runtime environment (like Node.js or the JVM) is the platform that actually runs your code and gives it access to memory, files, and the network.",
+      "example": "Node.js executing JavaScript on a server using the V8 engine.",
+      "relatedConcepts": ["Compiler", "Operating System", "Backend Development"]
+    },
+    {
+      "id": "blockchain",
+      "title": "Blockchain",
+      "category": "Distributed Systems",
+      "aliases": ["blockchain", "distributed ledger"],
+      "definition": "A blockchain is a decentralized, cryptographically linked, append-only digital ledger distributed across a network of computers so recorded transactions cannot easily be altered retroactively.",
+      "simple": "A blockchain is a shared digital ledger where records are grouped into linked blocks and verified by many computers so no single party can secretly alter history.",
+      "example": "Tracking supply-chain provenance or recording tamper-evident digital transactions across nodes.",
+      "relatedConcepts": ["Cybersecurity", "Database", "Scalability"]
     }
   ]
 }

@@ -797,5 +797,74 @@ describe('DOERA AI 2.0 — Conversational Intelligence, Dictionary & Universal Q
       expect(f60.payload.aiMessage.content).toMatch(/Full Stack Development/i);
       expect(f60.payload.aiMessage.content).toMatch(/Frontend Development/i);
     });
+
+    test('executes all 15 Section 14 E2E Acceptance Inputs + Section 13 Query Variations & Context Switch via sendMessage', async () => {
+      const s14User1 = await User.create({ name: 'S14A', email: `s14a-${Date.now()}@example.com`, password: 'Password123!' });
+      const s14User2 = await User.create({ name: 'S14B', email: `s14b-${Date.now()}@example.com`, password: 'Password123!' });
+
+      const fifteenInputs = [
+        ['what is meant by copper', /reddish-brown|metallic|conducts|Cu/i, s14User1],
+        ['what is copper?', /reddish-brown|metallic|conducts|Cu/i, s14User1],
+        ['what is the meaning of honesty?', /truthful|sincere|deceit|cheating/i, s14User1],
+        ['what is honesty means?', /truthful|sincere|deceit|cheating/i, s14User1],
+        ['what is the meaning of relentless?', /continuing|without stopping|unyielding/i, s14User1],
+        ['what is meant by full stack development?', /frontend|backend|database/i, s14User1],
+        ['what is full stack development?', /frontend|backend|database/i, s14User1],
+        ['explain machine learning in simple English', /learn|examples|past data/i, s14User1],
+        ['what is the antonym of up?', /down/i, s14User2],
+        ['give me synonyms of beautiful', /attractive|lovely|gorgeous/i, s14User2],
+        ['what is the meaning of resilience?', /recover|adapt/i, s14User2],
+        ['explain polymorphism with an example', /polymorphism|object|interface|method|biology/i, s14User2],
+        ['what is meant by cloud computing?', /on-demand|internet|servers|storage/i, s14User2],
+        ['what is the meaning of rubbish?', /waste|trash|garbage|nonsense/i, s14User2],
+        ['translate honesty into Tamil', /நேர்மை/, s14User2],
+      ];
+
+      const acceptanceOutputs = {};
+      for (const [q, re, u] of fifteenInputs) {
+        const res = await callSendMessage({ message: q }, u);
+        expect(res.statusCode).toBe(200);
+        expect(res.payload.aiMessage.content).not.toMatch(/Dataset Required/i);
+        expect(res.payload.aiMessage.content).not.toMatch(/don't have a verified built-in knowledge entry/i);
+        expect(res.payload.aiMessage.content).toMatch(re);
+        acceptanceOutputs[q] = res.payload.aiMessage.content.slice(0, 180);
+      }
+
+      // Section 13 Query Variations, Typos & Additional Words/Concepts
+      const extraChecks = [
+        ['what is meant my copper', /reddish-brown|metallic|copper/i, s14User1],
+        ['meaning copper', /reddish-brown|metallic|copper/i, s14User1],
+        ['copper meaning please', /reddish-brown|metallic|copper/i, s14User1],
+        ['tell copper meaning', /reddish-brown|metallic|copper/i, s14User1],
+        ['full stack development meaning', /frontend|backend|database/i, s14User1],
+        ['what is another word for beautiful', /attractive|lovely|gorgeous/i, s14User1],
+        ['what does accelerate mean?', /speed up|increase in speed/i, s14User2],
+        ['what does negotiate mean?', /discuss|agreement|deal/i, s14User2],
+        ['what does down mean?', /lower|decreasing|offline/i, s14User2],
+        ['what is data structures?', /organizing|storing|hash|stack|tree/i, s14User2],
+        ['what is microservices?', /loosely coupled|independent|services/i, s14User2],
+        ['what is blockchain?', /decentralized|ledger|blocks/i, s14User2],
+        ['what is an operating system?', /hardware|memory|cpu|software/i, s14User2],
+      ];
+      for (const [q, re, u] of extraChecks) {
+        const res = await callSendMessage({ message: q }, u);
+        expect(res.statusCode).toBe(200);
+        expect(res.payload.aiMessage.content).toMatch(re);
+      }
+
+      // Section 8 Subject-Switch Follow-Up: transparency -> honesty -> opposite of honesty (not transparency)
+      const swUser = await User.create({ name: 'SwitchCtx', email: `sw-${Date.now()}@example.com`, password: 'Password123!' });
+      const sw1 = await callSendMessage({ message: 'What is transparency?' }, swUser);
+      const swCid = sw1.payload.conversation._id;
+      expect(sw1.payload.aiMessage.content).toMatch(/openness|clarity/i);
+
+      const sw2 = await callSendMessage({ conversationId: swCid, message: 'What is honesty?' }, swUser);
+      expect(sw2.payload.aiMessage.content).toMatch(/truthful|sincere/i);
+
+      const sw3 = await callSendMessage({ conversationId: swCid, message: 'What is its opposite?' }, swUser);
+      expect(sw3.payload.aiMessage.content).toMatch(/dishonesty/i);
+
+      console.log('=== SECTION 14 ACCEPTANCE OUTPUTS ===', JSON.stringify(acceptanceOutputs, null, 2));
+    });
   });
 });

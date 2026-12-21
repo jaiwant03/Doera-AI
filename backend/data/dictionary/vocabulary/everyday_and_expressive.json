@@ -143,6 +143,73 @@
       "simpleExplanation": "Scale commonly means the size or scope of something, a weighing machine, or growing a system to handle more users.",
       "exampleSentence": "We need to scale the application smoothly as user traffic grows.",
       "synonyms": ["size", "scope", "proportion", "range", "expand"]
+    },
+    "copper": {
+      "word": "Copper",
+      "partOfSpeech": "Noun / Adjective",
+      "meaning": "A reddish-brown metallic chemical element (Cu, atomic number 29) that conducts heat and electricity very well; also a reddish-brown colour resembling the metal.",
+      "meanings": [
+        "(Noun — Chemistry & Materials) A reddish-brown metallic chemical element (symbol Cu) widely used in electrical wiring, plumbing, and coins because it conducts electricity and heat efficiently.",
+        "(Noun / Adjective — Colour) A warm reddish-brown colour resembling the metal."
+      ],
+      "simpleExplanation": "Copper is a reddish-brown metal commonly used in electrical wires, pipes, and coins because electricity and heat flow through it easily.",
+      "exampleSentence": "Electrical wires often contain copper because it conducts electricity efficiently.",
+      "synonyms": ["Cu", "reddish-brown", "bronze-colored"],
+      "contexts": {
+        "chemistry": "In chemistry and materials science, copper (Cu, atomic number 29) is a ductile reddish-brown transition metal with high thermal and electrical conductivity.",
+        "colour": "As a colour, copper describes a warm, metallic reddish-brown shade."
+      }
+    },
+    "rubbish": {
+      "word": "Rubbish",
+      "partOfSpeech": "Noun / Adjective",
+      "meaning": "Waste material, trash, or things thrown away as worthless; informally, foolish or nonsensical talk or ideas.",
+      "meanings": [
+        "(Noun) Discarded waste, garbage, or unwanted materials.",
+        "(Noun — Informal) Nonsense, absurd claims, or something of very poor quality."
+      ],
+      "simpleExplanation": "Rubbish means trash or waste that you throw away, or—in casual speech—ideas or statements that make no sense.",
+      "exampleSentence": "Please sort recyclable paper separately from general household rubbish.",
+      "synonyms": ["trash", "garbage", "waste", "refuse", "nonsense"],
+      "antonyms": ["treasure", "valuables", "sense"]
+    },
+    "beautiful": {
+      "word": "Beautiful",
+      "partOfSpeech": "Adjective",
+      "meaning": "Pleasing the senses or mind aesthetically; having great beauty, grace, or harmony.",
+      "simpleExplanation": "Beautiful means very pleasant to look at, listen to, or experience.",
+      "exampleSentence": "The sunrise over the hills created a beautiful golden sky.",
+      "synonyms": ["attractive", "lovely", "gorgeous", "stunning", "pretty", "graceful"],
+      "antonyms": ["ugly", "unattractive", "hideous"],
+      "relatedForms": ["beauty (noun)", "beautifully (adverb)"]
+    },
+    "accelerate": {
+      "word": "Accelerate",
+      "partOfSpeech": "Verb",
+      "meaning": "To increase in speed, rate, or progress; to cause something to happen sooner or faster.",
+      "simpleExplanation": "Accelerate means to speed up or make something happen faster.",
+      "exampleSentence": "Automated testing helped the team accelerate software releases.",
+      "synonyms": ["speed up", "quicken", "hasten", "expedite", "boost"],
+      "antonyms": ["decelerate", "slow down", "delay"],
+      "relatedForms": ["acceleration (noun)", "accelerator (noun)"]
+    },
+    "negotiate": {
+      "word": "Negotiate",
+      "partOfSpeech": "Verb",
+      "meaning": "To discuss terms formally or informally in order to reach a mutually acceptable agreement; also to navigate past an obstacle.",
+      "simpleExplanation": "Negotiate means talking with someone to reach a fair deal or agreement.",
+      "exampleSentence": "Both companies met to negotiate the terms of the partnership.",
+      "synonyms": ["bargain", "discuss", "mediate", "arrange", "settle"],
+      "relatedForms": ["negotiation (noun)", "negotiator (noun)", "negotiable (adjective)"]
+    },
+    "down": {
+      "word": "Down",
+      "partOfSpeech": "Adverb / Preposition / Adjective",
+      "meaning": "Toward or in a lower place, position, level, or value; offline or not functioning (for systems).",
+      "simpleExplanation": "Down means moving toward a lower position, decreasing in amount, or—for a computer system—temporarily offline.",
+      "exampleSentence": "Temperatures dropped down after sunset, and the team brought the server back up.",
+      "synonyms": ["downward", "below", "lower", "underneath"],
+      "antonyms": ["up", "upward", "above"]
     }
   }
 }

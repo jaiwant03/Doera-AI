@@ -117,6 +117,36 @@
       "howItWorks": "Sensors measure physical conditions (temperature, motion, heart rate), microcontrollers process readings, and wireless protocols (Wi-Fi, Bluetooth, MQTT) send data to cloud apps.",
       "example": "A smart agriculture sensor measuring soil moisture and automatically triggering irrigation when crops need water.",
       "relatedConcepts": ["Cloud Computing", "Cybersecurity", "Artificial Intelligence"]
+    },
+    {
+      "id": "generative_ai",
+      "title": "Generative AI",
+      "category": "Artificial Intelligence",
+      "aliases": ["generative ai", "genai", "generative artificial intelligence"],
+      "definition": "Generative AI refers to artificial intelligence models capable of generating new text, images, code, audio, or video that resemble patterns learned from training data.",
+      "simple": "Generative AI is a type of AI that can create new content—like writing text, generating code, or creating images—from a prompt.",
+      "example": "Summarizing a report, drafting code snippets, or generating an illustration from a text description.",
+      "relatedConcepts": ["Artificial Intelligence", "Large Language Model", "Deep Learning"]
+    },
+    {
+      "id": "large_language_model",
+      "title": "Large Language Model (LLM)",
+      "category": "Artificial Intelligence",
+      "aliases": ["large language model", "large language models", "llm", "llms"],
+      "definition": "A Large Language Model (LLM) is a deep-learning neural network (typically based on the Transformer architecture) trained on vast text corpora to understand, summarize, translate, and generate human language.",
+      "simple": "An LLM is a large AI model trained on massive amounts of text so it can answer questions, summarize documents, translate, and write human-like text.",
+      "example": "Transformer-based language models used in conversational assistants and code-completion tools.",
+      "relatedConcepts": ["Generative AI", "Natural Language Processing", "Deep Learning", "Neural Network"]
+    },
+    {
+      "id": "neural_network",
+      "title": "Neural Network",
+      "category": "Artificial Intelligence",
+      "aliases": ["neural network", "neural networks", "artificial neural network", "ann"],
+      "definition": "A neural network is a machine learning model composed of interconnected layers of artificial neurons (nodes) with adjustable weights that learn complex patterns from data.",
+      "simple": "A neural network is a computing model loosely inspired by the brain, made of layers of connected nodes that learn patterns from examples.",
+      "example": "A multi-layer neural network classifying handwritten digits from pixel values.",
+      "relatedConcepts": ["Deep Learning", "Machine Learning", "Artificial Intelligence"]
     }
   ]
 }
