@@ -5,6 +5,15 @@
  * adaptation and honest boundaries for unsupported topics.
  */
 
+import {
+  findConceptByPhrase,
+  getConceptById,
+  findGrammarTopic,
+  findConfusablePair,
+  findIrregularVerbQuery,
+  extractCandidateConceptPhrase,
+} from './conceptKnowledgeLoader.js';
+
 const KNOWLEDGE_TOPICS = {
   artificial_intelligence: {
     title: 'Artificial Intelligence (AI)',
@@ -522,6 +531,32 @@ function matchComparison(lower) {
   return null;
 }
 
+function adaptConceptEntry(c) {
+  if (!c) return null;
+  return {
+    title: c.title,
+    aliases: c.aliases || [c.title.toLowerCase()],
+    overview: c.definition,
+    simple: c.simple || c.definition,
+    howItWorks: c.howItWorks || null,
+    components: Array.isArray(c.components) ? c.components : [],
+    technologies: Array.isArray(c.technologies) ? c.technologies : [],
+    applications: Array.isArray(c.applications) ? c.applications : [],
+    examples: c.example ? [{ name: 'Practical Example', detail: c.example }] : [],
+    advantages: Array.isArray(c.advantages) ? c.advantages : [],
+    disadvantages: Array.isArray(c.limitations) ? c.limitations : [],
+    relatedConcepts: Array.isArray(c.relatedConcepts) ? c.relatedConcepts : [],
+    isFileConcept: true,
+  };
+}
+
+function getTopicById(id) {
+  if (!id) return null;
+  if (KNOWLEDGE_TOPICS[id]) return KNOWLEDGE_TOPICS[id];
+  const fileConcept = getConceptById(id);
+  return fileConcept ? adaptConceptEntry(fileConcept) : null;
+}
+
 export function findKnowledgeTopic(query = '') {
   const lower = String(query || '').toLowerCase();
   let best = null;
@@ -533,6 +568,18 @@ export function findKnowledgeTopic(query = '') {
         best = { id, entry };
         bestLen = alias.length;
       }
+    }
+  }
+  // Prefer longer multi-word file-based concepts if they match a longer phrase (e.g. "natural language processing", "deep learning", "full stack development")
+  const fileConcept = findConceptByPhrase(query);
+  if (fileConcept) {
+    const bestFileLen = Math.max(
+      fileConcept.title.length,
+      ...(fileConcept.aliases || []).filter((a) => lower.includes(a.toLowerCase())).map((a) => a.length),
+      0
+    );
+    if (!best || bestFileLen > bestLen) {
+      return { id: fileConcept.id, entry: adaptConceptEntry(fileConcept) };
     }
   }
   return best;
@@ -562,10 +609,28 @@ export function answerGeneralQuestion(query = '', convState = {}) {
   const lower = raw.toLowerCase();
   const fmt = detectRequestedFormat(raw);
 
-  // 1. Check comparison first (including follow-up "Compare it with machine learning")
-  const isCompareFollowUp = /\bcompare\s+(?:it|this|that|both)\s+with\b/i.test(lower) && convState.lastTopicId;
+  // 0a. Irregular verb tense / form queries ("What is the past tense of go?")
+  const verbQuery = findIrregularVerbQuery(raw);
+  if (verbQuery && verbQuery.found) {
+    const isParticiple = /participle|v3/.test(verbQuery.formType);
+    const answer = isParticiple
+      ? `The past participle of **${verbQuery.base}** is **${verbQuery.pastParticiple}** (simple past: **${verbQuery.past}**).`
+      : `The past tense of **${verbQuery.base}** is **${verbQuery.past}** (past participle: **${verbQuery.pastParticiple}**).`;
+    return { handled: true, topicId: null, topicTitle: verbQuery.base, listedItems: [], answer };
+  }
+
+  // 0b. Confusable grammar pairs ("What is the difference between affect and effect?")
+  const confusable = findConfusablePair(raw);
+  if (confusable) {
+    const answer = `### ${confusable.title}\n\n${confusable.summary}\n\n${confusable.details.map((d) => `- ${d}`).join('\n')}`;
+    return { handled: true, topicId: null, topicTitle: confusable.title, listedItems: [], answer };
+  }
+
+  // 1. Check comparison first (including follow-up "Compare it with machine learning" or "What is its difference from frontend development?")
+  const isCompareFollowUp = /\b(?:compare\s+(?:it|this|that|both)\s+with|(?:its|the)\s+difference\s+(?:from|with|between))\b/i.test(lower) && convState.lastTopicId;
+  const activeLastEntry = getTopicById(convState.lastTopicId);
   const effectiveCompareQuery = isCompareFollowUp
-    ? `${KNOWLEDGE_TOPICS[convState.lastTopicId]?.title || ''} ${raw}`
+    ? `${activeLastEntry?.title || ''} ${raw}`
     : raw;
   const comp = matchComparison(effectiveCompareQuery.toLowerCase());
   if (comp && /\b(?:difference|compare|versus|\bvs\b|distinguish|contrast)\b/i.test(lower)) {
@@ -584,6 +649,35 @@ export function answerGeneralQuestion(query = '', convState = {}) {
       listedItems: [],
       answer: md.trim(),
     };
+  }
+
+  // 1b. Dynamic concept-to-concept comparison (e.g., "difference between machine learning and deep learning" or "its difference from frontend development")
+  if (/\b(?:difference|compare|versus|\bvs\b|distinguish)\b/i.test(lower)) {
+    const vsParts = effectiveCompareQuery
+      .replace(/^(?:what\s+is\s+(?:the\s+)?)?(?:difference\s+between|its\s+difference\s+from|compare)\s+/i, '')
+      .replace(/[?!.]+$/g, '')
+      .split(/\s+(?:and|vs\.?|versus|with|from)\s+/i)
+      .map((p) => p.trim())
+      .filter(Boolean);
+    if (vsParts.length >= 2) {
+      const tA = findKnowledgeTopic(vsParts[0]);
+      const tB = findKnowledgeTopic(vsParts[1]);
+      if (tA && tB && tA.id !== tB.id) {
+        const md = [
+          `### ${tA.entry.title} vs. ${tB.entry.title}`,
+          `**${tA.entry.title}:** ${tA.entry.simple || tA.entry.overview}`,
+          `**${tB.entry.title}:** ${tB.entry.simple || tB.entry.overview}`,
+          `**Key Difference:** ${tA.entry.title} focuses on ${(tA.entry.simple || tA.entry.overview).replace(/\.$/, '').toLowerCase()}, whereas ${tB.entry.title} focuses on ${(tB.entry.simple || tB.entry.overview).replace(/\.$/, '').toLowerCase()}.`,
+        ].join('\n\n');
+        return {
+          handled: true,
+          topicId: convState.lastTopicId || tA.id,
+          topicTitle: `${tA.entry.title} vs ${tB.entry.title}`,
+          listedItems: [],
+          answer: md,
+        };
+      }
+    }
   }
 
   // 2. Check ordinal follow-up ("Explain the second one" / "Explain the second example" / "Explain the second advantage with an example")
@@ -609,15 +703,45 @@ export function answerGeneralQuestion(query = '', convState = {}) {
     }
   }
 
-  // 3. Find topic directly OR resolve pronoun follow-up ("its applications", "explain it in simple English")
+  // 3. Find topic directly OR resolve pronoun/follow-up ("its applications", "explain it in simple English", "what technologies are used?")
   let matched = findKnowledgeTopic(raw);
-  const isPronounFollowUp = !matched && /\b(?:it|its|this|that|they|them|the\s+above)\b/i.test(lower) && convState.lastTopicId && KNOWLEDGE_TOPICS[convState.lastTopicId];
+  const lastEntry = getTopicById(convState.lastTopicId);
+  const isPronounFollowUp = !matched && /\b(?:it|its|this|that|they|them|the\s+above)\b/i.test(lower) && Boolean(lastEntry);
   if (isPronounFollowUp) {
-    matched = { id: convState.lastTopicId, entry: KNOWLEDGE_TOPICS[convState.lastTopicId] };
+    matched = { id: convState.lastTopicId, entry: lastEntry };
   }
-  // Also handle "Give me five examples." / "Explain in simple words." right after a topic
-  if (!matched && (fmt.wantsExamples || fmt.wantsAdvantages || fmt.wantsApplications || fmt.isSimple || fmt.isDetailed || fmt.isTable) && convState.lastTopicId && KNOWLEDGE_TOPICS[convState.lastTopicId]) {
-    matched = { id: convState.lastTopicId, entry: KNOWLEDGE_TOPICS[convState.lastTopicId] };
+  const wantsTechnologies = /\b(?:technologies|tech\s*stack|tools|frameworks|languages)\b/i.test(lower);
+  const wantsHowItWorks = /\b(?:how\s+does\s+(?:it|this)\s+work|how\s+it\s+works)\b/i.test(lower);
+  if (!matched && (fmt.wantsExamples || fmt.wantsAdvantages || fmt.wantsApplications || fmt.isSimple || fmt.isDetailed || fmt.isTable || wantsTechnologies || wantsHowItWorks) && Boolean(lastEntry)) {
+    matched = { id: convState.lastTopicId, entry: lastEntry };
+  }
+
+  // 3b. Check Grammar topics if not matched as a general/technical concept
+  if (!matched) {
+    const grammarTopic = findGrammarTopic(raw);
+    if (grammarTopic) {
+      const parts = [
+        `**${grammarTopic.title}** *(English Grammar)*`,
+        `**Meaning:** ${grammarTopic.definition}`,
+      ];
+      if (grammarTopic.simple) parts.push(`**In simple English:** ${grammarTopic.simple}`);
+      if (Array.isArray(grammarTopic.types) && grammarTopic.types.length > 0) {
+        parts.push(`**Key types:**\n${grammarTopic.types.map((t) => `- ${t}`).join('\n')}`);
+      }
+      if (Array.isArray(grammarTopic.examples) && grammarTopic.examples.length > 0) {
+        parts.push(`**Examples:**\n${grammarTopic.examples.map((ex) => `- ${ex}`).join('\n')}`);
+      }
+      if (Array.isArray(grammarTopic.related) && grammarTopic.related.length > 0) {
+        parts.push(`**Related concepts:** ${grammarTopic.related.join(', ')}`);
+      }
+      return {
+        handled: true,
+        topicId: `grammar:${grammarTopic.id}`,
+        topicTitle: grammarTopic.title,
+        listedItems: [],
+        answer: parts.join('\n\n'),
+      };
+    }
   }
 
   if (!matched) {
@@ -759,7 +883,43 @@ export function answerGeneralQuestion(query = '', convState = {}) {
     return { handled: true, topicId: id, topicTitle: entry.title, listedItems, answer: md };
   }
 
+  // Format: Technologies used follow-up
+  if (wantsTechnologies && (Array.isArray(entry.technologies) && entry.technologies.length > 0 || Array.isArray(entry.components) && entry.components.length > 0)) {
+    const sections = [`**Technologies & Tools Used in ${entry.title}**`];
+    if (Array.isArray(entry.technologies) && entry.technologies.length > 0) {
+      sections.push(`**Common technologies:** ${entry.technologies.join(', ')}`);
+    }
+    if (Array.isArray(entry.components) && entry.components.length > 0) {
+      sections.push(`**By layer / component:**\n${entry.components.map((c) => `- **${c.name}:** ${c.detail}`).join('\n')}`);
+    }
+    return { handled: true, topicId: id, topicTitle: entry.title, listedItems, answer: sections.join('\n\n') };
+  }
+
+  // Format: How it works follow-up
+  if (wantsHowItWorks && entry.howItWorks) {
+    const md = `**How ${entry.title} Works**\n\n${entry.howItWorks}${entry.examples?.[0] ? `\n\n**Example:** ${entry.examples[0].detail}` : ''}`;
+    return { handled: true, topicId: id, topicTitle: entry.title, listedItems, answer: md };
+  }
+
   // Default natural conversational answer
+  if (entry.isFileConcept) {
+    const parts = [`**${entry.title}**`];
+    parts.push(`**Meaning:** ${entry.overview}`);
+    if (entry.simple && entry.simple !== entry.overview) {
+      parts.push(`**In simple English:** ${entry.simple}`);
+    }
+    if (Array.isArray(entry.components) && entry.components.length > 0) {
+      parts.push(`**Main components:**\n${entry.components.map((c) => `- **${c.name}:** ${c.detail}`).join('\n')}`);
+    }
+    if (entry.examples?.[0]) {
+      parts.push(`**Example:** ${entry.examples[0].detail}`);
+    }
+    if (Array.isArray(entry.relatedConcepts) && entry.relatedConcepts.length > 0) {
+      parts.push(`**Related concepts:** ${entry.relatedConcepts.join(', ')}`);
+    }
+    return { handled: true, topicId: id, topicTitle: entry.title, listedItems, answer: parts.join('\n\n') };
+  }
+
   let md = entry.overview;
   if (Array.isArray(entry.steps) && entry.steps.length > 0) {
     md += `\n\n${entry.steps.map((s, i) => `${i + 1}. ${s}`).join('\n')}`;
