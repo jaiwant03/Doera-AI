@@ -562,7 +562,7 @@ export function parseDictionaryQuery(text = '', convState = {}) {
   let clean = raw.replace(/[?!.]+$/g, '').trim();
 
   // Strip natural conversational lead-ins iteratively so arbitrary phrasing reaches dictionary matching
-  const LEAD_IN_RE = /^(?:(?:hey|hi|hello)\s+doera(?:\s*ai)?[,!\s]+|(?:please|kindly|then|so|well|okay|ok)[,!\s]+|(?:i\s+(?:want|would\s+like|need)\s+to\s+know|i'd\s+like\s+to\s+know|i'm\s+wondering|do\s+you\s+know|can\s+(?:you|u)\s+(?:please\s+)?(?:tell\s+(?:me\s+)?|explain\s+to\s+me\s+)?|could\s+you\s+(?:please\s+)?(?:tell\s+(?:me\s+)?|explain\s+to\s+me\s+)?|tell\s+(?:me\s+)?|let\s+me\s+know|help\s+me\s+understand)\s+)/i;
+  const LEAD_IN_RE = /^(?:(?:hey|hi|hello)\s+doera(?:\s*ai)?[,!\s]+|(?:please|kindly|then|so|well|okay|ok)[,!\s]+|(?:i\s+(?:want|would\s+like|need)\s+to\s+know|i'd\s+like\s+to\s+know|i'm\s+wondering|do\s+you\s+know|can\s+(?:you|u)(?:\s+please)?(?:\s+tell(?:\s+me)?|\s+explain(?:\s+to\s+me)?)?|could\s+you(?:\s+please)?(?:\s+tell(?:\s+me)?|\s+explain(?:\s+to\s+me)?)?|tell(?:\s+me)?|let\s+me\s+know|help\s+me\s+understand)\s+)/i;
   for (let i = 0; i < 3; i++) {
     const next = clean.replace(LEAD_IN_RE, '').trim();
     if (next === clean) break;

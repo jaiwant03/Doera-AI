@@ -551,6 +551,9 @@ describe('DOERA AI 2.0 — Conversational Intelligence, Dictionary & Universal Q
       const openUser2 = await User.create({ name: 'OpenVocab2', email: `open2-${Date.now()}@example.com`, password: 'Password123!' });
 
       const unseenCases = [
+        ['i want to know what is the meaning of transparency?', /Openness, honesty, and clarity/i, openUser1],
+        ['I want to know what transparency means.', /Openness, honesty, and clarity/i, openUser1],
+        ['Tell me what rubbish means.', /Waste material|garbage|nonsense/i, openUser1],
         ['What does serendipity mean?', /good luck|accident|fortunate|pleasant/i, openUser1],
         ['Define ephemeral.', /short time|lasting|brief/i, openUser1],
         ['What is the meaning of altruism?', /unselfish|welfare of others/i, openUser1],
