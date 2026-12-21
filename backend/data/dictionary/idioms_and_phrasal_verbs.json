@@ -1,0 +1,107 @@
+{
+  "break the ice": {
+    "phrase": "Break the ice",
+    "type": "idiom",
+    "figurativeMeaning": "To say or do something friendly to relieve initial tension or awkwardness in a social or group setting.",
+    "literalNote": "Figurative idiom — it does not refer to literally breaking frozen water.",
+    "example": "A quick two-minute team game helped break the ice at the start of the workshop."
+  },
+  "once in a blue moon": {
+    "phrase": "Once in a blue moon",
+    "type": "idiom",
+    "figurativeMeaning": "Very rarely; something that happens only once in a long while.",
+    "literalNote": "Figurative idiom — it describes rarity rather than astronomy.",
+    "example": "He usually cooks at home and only eats out once in a blue moon."
+  },
+  "piece of cake": {
+    "phrase": "Piece of cake",
+    "type": "idiom",
+    "figurativeMeaning": "Something that is very easy to do or accomplish.",
+    "literalNote": "Figurative idiom — it means easy, not an actual slice of cake.",
+    "example": "After practicing for two weeks, the coding test felt like a piece of cake."
+  },
+  "under the weather": {
+    "phrase": "Under the weather",
+    "type": "idiom",
+    "figurativeMeaning": "Feeling slightly unwell, tired, or sick.",
+    "literalNote": "Figurative idiom — it refers to mild illness or low energy.",
+    "example": "She stayed home today because she was feeling a bit under the weather."
+  },
+  "a blessing in disguise": {
+    "phrase": "A blessing in disguise",
+    "type": "idiom",
+    "figurativeMeaning": "Something that seems bad or unlucky at first, but ends up bringing a good outcome later.",
+    "literalNote": "Figurative idiom — an apparent setback that turns out to be helpful.",
+    "example": "Missing that early train was a blessing in disguise because I met my future co-founder at the station."
+  },
+  "blessing in disguise": {
+    "phrase": "A blessing in disguise",
+    "type": "idiom",
+    "figurativeMeaning": "Something that seems bad or unlucky at first, but ends up bringing a good outcome later.",
+    "literalNote": "Figurative idiom — an apparent setback that turns out to be helpful.",
+    "example": "Missing that early train was a blessing in disguise because I met my future co-founder at the station."
+  },
+  "time is money": {
+    "phrase": "Time is money",
+    "type": "proverb",
+    "figurativeMeaning": "Time is a valuable resource, so wasting time can cost opportunities or productivity.",
+    "literalNote": "Proverb / idiom emphasizing the value of using time wisely.",
+    "example": "Automating the deployment script saved hours every week—after all, time is money."
+  },
+  "think outside the box": {
+    "phrase": "Think outside the box",
+    "type": "idiom",
+    "figurativeMeaning": "To approach a problem creatively and look beyond conventional or obvious solutions.",
+    "literalNote": "Figurative idiom encouraging creative, unconventional thinking.",
+    "example": "To solve the campus parking shortage with a small budget, the team had to think outside the box."
+  },
+  "bite the bullet": {
+    "phrase": "Bite the bullet",
+    "type": "idiom",
+    "figurativeMeaning": "To face a difficult or unpleasant situation with courage and get it over with.",
+    "literalNote": "Figurative idiom meaning to endure something tough without delaying.",
+    "example": "I decided to bite the bullet and refactor the legacy module before adding new features."
+  },
+  "spill the beans": {
+    "phrase": "Spill the beans",
+    "type": "idiom",
+    "figurativeMeaning": "To reveal a secret or confidential information, often accidentally.",
+    "literalNote": "Figurative idiom meaning to disclose a secret.",
+    "example": "Please don’t spill the beans about the surprise farewell party."
+  },
+  "give up": {
+    "phrase": "Give up",
+    "type": "phrasal verb",
+    "figurativeMeaning": "To stop trying to do something, admit defeat, or quit a habit.",
+    "literalNote": "Phrasal verb — its meaning differs from the individual words 'give' and 'up'.",
+    "example": "Even when the bug took hours to trace, she refused to give up."
+  },
+  "look after": {
+    "phrase": "Look after",
+    "type": "phrasal verb",
+    "figurativeMeaning": "To take care of someone or something and keep them safe or in good condition.",
+    "literalNote": "Phrasal verb meaning to care for or supervise.",
+    "example": "Could you look after my laptop while I step out for a minute?"
+  },
+  "carry out": {
+    "phrase": "Carry out",
+    "type": "phrasal verb",
+    "figurativeMeaning": "To perform, execute, or complete a task, plan, or experiment.",
+    "literalNote": "Phrasal verb meaning to conduct or execute.",
+    "example": "The team will carry out usability testing before launching the app."
+  },
+  "come across": {
+    "phrase": "Come across",
+    "type": "phrasal verb",
+    "figurativeMeaning": "1. To find or meet someone/something by chance. 2. To give a particular impression to others.",
+    "literalNote": "Phrasal verb meaning to encounter unexpectedly or project an impression.",
+    "example": "I came across an old notebook while cleaning my desk."
+  },
+  "take into account": {
+    "phrase": "Take into account",
+    "type": "phrase",
+    "figurativeMeaning": "To consider a particular fact, detail, or circumstance when making a decision or judgment.",
+    "literalNote": "Common multi-word expression meaning to factor in or consider.",
+    "example": "We must take into account the server memory limit before loading large files."
+  }
+}
