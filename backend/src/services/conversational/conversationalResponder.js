@@ -570,6 +570,7 @@ export function generateConversationalResponse(text = '', options = {}) {
             response: kbResult.answer,
             topicId: kbResult.topicId || convState.lastTopicId || null,
             topicTitle: kbResult.topicTitle || convState.lastTopicTitle || null,
+            lastDictionaryWord: null,
             listedItems: kbResult.listedItems && kbResult.listedItems.length > 0
                 ? kbResult.listedItems
                 : (convState.lastListedItems || []),
