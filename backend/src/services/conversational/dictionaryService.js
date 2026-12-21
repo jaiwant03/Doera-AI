@@ -508,25 +508,110 @@ for (const [key, pos, meaning, simple, ex, syn, ant, rel] of EXTRA_TERMS) {
   };
 }
 
+function levenshtein(a = '', b = '') {
+  const m = a.length;
+  const n = b.length;
+  if (Math.abs(m - n) > 2) return 99;
+  const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+  for (let i = 0; i <= m; i++) dp[i][0] = i;
+  for (let j = 0; j <= n; j++) dp[0][j] = j;
+  for (let i = 1; i <= m; i++) {
+    for (let j = 1; j <= n; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+    }
+  }
+  return dp[m][n];
+}
+
+function findCloseLexiconSuggestions(word = '') {
+  const w = String(word || '').toLowerCase();
+  if (w.length < 3) return [];
+  const matches = [];
+  for (const key of Object.keys(LEXICON)) {
+    const d = levenshtein(w, key);
+    if (d > 0 && d <= 2) {
+      matches.push({ word: LEXICON[key].word, dist: d });
+    }
+  }
+  matches.sort((a, b) => a.dist - b.dist);
+  return matches.slice(0, 3).map((m) => m.word);
+}
+
 /**
- * Extracts target word and optional context domain from dictionary-style queries.
+ * Extracts target word/phrase, optional context domain, requested count, and relation type.
  */
-export function parseDictionaryQuery(text = '') {
+export function parseDictionaryQuery(text = '', convState = {}) {
   const raw = String(text || '').trim();
   const clean = raw.replace(/[?!.]+$/g, '').trim();
+  const lower = clean.toLowerCase();
   const PRONOUN_STOPWORDS = new Set(['it', 'this', 'that', 'they', 'them', 'those', 'these', 'he', 'she', 'we', 'you']);
-  const NON_DOMAIN_PHRASES = /^(?:simple\s+(?:english|words|terms)|detail|brief|short|one\s+line|a\s+sentence)$/i;
+  const NON_DOMAIN_PHRASES = /^(?:simple\s+(?:english|words|terms)|easy\s+(?:english|words|terms)|detail|brief|short|one\s+line|a\s+sentence)$/i;
 
-  // Check contextual phrase: "What does <word> mean in <context>?" or "<word> meaning in <context>"
+  // "Tell me the meaning of this sentence"
+  if (/^(?:tell\s+me\s+)?(?:the\s+)?meaning\s+of\s+(?:this|that|the)\s+sentence$/i.test(clean)) {
+    return { word: '', isSentenceRequest: true };
+  }
+
+  // Follow-up dictionary queries using active lastDictionaryWord
+  const prevWord = convState?.lastDictionaryWord || null;
+  if (prevWord) {
+    const ctxFollow = clean.match(/^(?:what\s+about\s+in|how\s+about\s+in|and\s+in|what\s+does\s+it\s+mean\s+in)\s+([a-zA-Z\s-]{2,40})$/i);
+    if (ctxFollow && !NON_DOMAIN_PHRASES.test(ctxFollow[1].trim())) {
+      return { word: prevWord, contextDomain: ctxFollow[1].trim().toLowerCase(), isSimple: false, isUsageRequest: false };
+    }
+    const weightFollow = clean.match(/^i\s+mean\s+(?:the\s+)?([a-zA-Z\s-]{2,30})$/i);
+    if (weightFollow) {
+      return { word: prevWord, contextDomain: weightFollow[1].trim().toLowerCase(), isSimple: false, isUsageRequest: false };
+    }
+    if (/^(?:give\s+(?:me\s+)?another\s+example|another\s+example|give\s+(?:me\s+)?an\s+example|explain\s+it\s+in\s+a\s+sentence)$/i.test(clean)) {
+      return { word: prevWord, contextDomain: null, isSimple: false, isUsageRequest: true, anotherExample: true };
+    }
+    if (/^(?:make\s+it\s+simpler|explain\s+(?:it\s+)?in\s+(?:simple|easy)\s+(?:english|words|terms))$/i.test(clean)) {
+      return { word: prevWord, contextDomain: null, isSimple: true, isUsageRequest: false };
+    }
+    const synFollow = clean.match(/^(?:give\s+(?:me\s+)?)?(?:(two|three|four|five|\d+)\s+)?synonyms?(?:\s+(?:of|for)\s+(?:it|this))?$/i);
+    if (synFollow) {
+      const wordNum = { two: 2, three: 3, four: 4, five: 5 };
+      const cnt = synFollow[1] ? (wordNum[synFollow[1].toLowerCase()] || parseInt(synFollow[1], 10)) : null;
+      return { word: prevWord, contextDomain: null, relationType: 'synonyms', requestedCount: cnt };
+    }
+    if (/^(?:what\s+is\s+(?:its|the)\s+opposite|its\s+opposite|opposite\s+of\s+it|antonyms?)$/i.test(clean)) {
+      return { word: prevWord, contextDomain: null, relationType: 'antonyms' };
+    }
+  }
+
+  // "What is the noun/verb/adjective/adverb form of <word>?"
+  const formMatch = clean.match(/^(?:what\s+is\s+the\s+|give\s+(?:me\s+)?(?:the\s+)?)?(noun|verb|adjective|adverb)\s+form\s+(?:of|for)\s+["']?([a-zA-Z][a-zA-Z-]{1,35})["']?$/i);
+  if (formMatch) {
+    return {
+      word: formMatch[2].trim(),
+      requestedPosForm: formMatch[1].toLowerCase(),
+      relationType: 'wordForm',
+    };
+  }
+
+  // "explain this word in easy/simple english: <word>"
+  const colonMatch = clean.match(/^(?:explain|define)\s+(?:this\s+word\s+)?(?:in\s+(?:simple|easy)\s+(?:english|words|terms)\s*)?[:\-–]\s*["']?([a-zA-Z][a-zA-Z\s-]{1,35})["']?$/i);
+  if (colonMatch) {
+    return {
+      word: colonMatch[1].trim(),
+      contextDomain: null,
+      isSimple: /\b(?:simple|easy)\b/i.test(clean),
+      isUsageRequest: false,
+    };
+  }
+
+  // Check contextual phrase: "What does <word> mean in <context>?" or "<word> meaning in <context>" or "Explain <word> in <context>"
   const ctxMatch = clean.match(
-    /^(?:(?:what\s+does|what\s+is\s+the\s+meaning\s+of|explain(?:\s+the\s+(?:word|term|meaning\s+of))?|define)\s+)?["']?([a-zA-Z][a-zA-Z\s-]{1,35}?)["']?\s+(?:mean|meaning)\s+in\s+([a-zA-Z\s-]{2,40})$/i
+    /^(?:(?:can\s+(?:you|u)\s+|please\s+|tell\s+me\s+)?(?:what\s+does|what\s+is\s+the\s+meaning\s+of|explain(?:\s+the\s+(?:word|term|meaning\s+of))?|define)\s+)?["']?([a-zA-Z][a-zA-Z\s-]{1,35}?)["']?\s+(?:mean|meaning)\s+in\s+([a-zA-Z\s-]{2,40})$/i
   ) || clean.match(
     /^(?:what\s+does|what\s+is\s+the\s+meaning\s+of|explain(?:\s+the\s+(?:word|term|meaning\s+of))?|define)\s+["']?([a-zA-Z][a-zA-Z\s-]{1,35}?)["']?\s+in\s+([a-zA-Z\s-]{2,40})$/i
   );
   if (ctxMatch) {
     const wordCandidate = ctxMatch[1].trim();
-    const domainCandidate = ctxMatch[2].trim().toLowerCase();
-    if (!PRONOUN_STOPWORDS.has(wordCandidate.toLowerCase()) && !NON_DOMAIN_PHRASES.test(domainCandidate)) {
+    const domainCandidate = ctxMatch[2].trim().toLowerCase().replace(/\s+english$/i, '');
+    if (!PRONOUN_STOPWORDS.has(wordCandidate.toLowerCase()) && !NON_DOMAIN_PHRASES.test(ctxMatch[2].trim())) {
       return {
         word: wordCandidate,
         contextDomain: domainCandidate,
@@ -537,13 +622,15 @@ export function parseDictionaryQuery(text = '') {
   }
 
   // Opposite / antonym / synonym queries
-  const oppMatch = clean.match(/^(?:what\s+is\s+the\s+|give\s+(?:me\s+)?(?:the\s+)?)?(?:opposite|antonym)\s+(?:of|for)\s+["']?([a-zA-Z][a-zA-Z-]{1,35})["']?$/i);
+  const oppMatch = clean.match(/^(?:what\s+is\s+(?:the\s+)?|give\s+(?:me\s+)?(?:the\s+)?)?(?:opposite|antonym)\s+(?:of|for)\s+["']?([a-zA-Z][a-zA-Z-]{1,35})["']?$/i);
   if (oppMatch && !PRONOUN_STOPWORDS.has(oppMatch[1].trim().toLowerCase())) {
     return { word: oppMatch[1].trim(), contextDomain: null, isSimple: false, isUsageRequest: false, relationType: 'antonyms' };
   }
-  const synMatch = clean.match(/^(?:what\s+are\s+|give\s+(?:me\s+)?)?synonyms?\s+(?:of|for)\s+["']?([a-zA-Z][a-zA-Z-]{1,35})["']?$/i);
-  if (synMatch && !PRONOUN_STOPWORDS.has(synMatch[1].trim().toLowerCase())) {
-    return { word: synMatch[1].trim(), contextDomain: null, isSimple: false, isUsageRequest: false, relationType: 'synonyms' };
+  const synMatch = clean.match(/^(?:what\s+are\s+|give\s+(?:me\s+)?)?(?:(two|three|four|five|\d+)\s+)?synonyms?\s+(?:of|for)\s+["']?([a-zA-Z][a-zA-Z-]{1,35})["']?$/i);
+  if (synMatch && !PRONOUN_STOPWORDS.has(synMatch[2].trim().toLowerCase())) {
+    const wordNum = { two: 2, three: 3, four: 4, five: 5 };
+    const cnt = synMatch[1] ? (wordNum[synMatch[1].toLowerCase()] || parseInt(synMatch[1], 10)) : null;
+    return { word: synMatch[2].trim(), contextDomain: null, isSimple: false, isUsageRequest: false, relationType: 'synonyms', requestedCount: cnt };
   }
 
   // "Use the word <word> in a sentence"
@@ -552,9 +639,9 @@ export function parseDictionaryQuery(text = '') {
     return { word: usageMatch[1].trim(), contextDomain: null, isUsageRequest: true };
   }
 
-  // Standard definition patterns
+  // Informal & standard definition patterns ("can u tell meaning of X", "tell me what X means", "what do you mean by X", "what is X?", etc.)
   const defMatch = clean.match(
-    /^(?:can\s+you\s+|please\s+)?(?:give\s+(?:me\s+)?(?:a\s+)?(?:dictionary\s+)?(?:meaning|definition)\s+of\s+|what\s+is\s+the\s+(?:dictionary\s+)?(?:meaning|definition)\s+of\s+|meaning\s+of\s+|definition\s+of\s+|define\s+(?:the\s+word\s+)?|what\s+does\s+(?:the\s+word\s+)?|explain\s+the\s+(?:word|term|meaning\s+of)\s+)["']?([a-zA-Z][a-zA-Z\s-]{1,35}?)["']?(?:\s+mean|\s+in\s+simple\s+(?:english|words|terms))?$/i
+    /^(?:(?:then\s+)?(?:can\s+(?:you|u)\s+|could\s+you\s+|please\s+)?(?:tell\s+me\s+)?(?:give\s+(?:me\s+)?(?:a\s+|the\s+)?)?(?:dictionary\s+)?(?:meaning|definition)\s+of\s+|what\s+is\s+(?:the\s+)?(?:dictionary\s+)?(?:meaning|definition)\s+of\s+|what\s+do\s+(?:you|u)\s+mean\s+by\s+|tell\s+me\s+what\s+|meaning\s+of\s+|definition\s+of\s+|define\s+(?:the\s+word\s+)?|what\s+does\s+(?:the\s+word\s+)?|explain\s+the\s+(?:word|term|meaning\s+of)\s+)["']?([a-zA-Z][a-zA-Z\s'-]{1,45}?)["']?(?:\s+means?|\s+in\s+(?:simple|easy)\s+(?:english|words|terms))?$/i
   );
   if (defMatch) {
     const wordCandidate = defMatch[1].trim();
@@ -562,33 +649,38 @@ export function parseDictionaryQuery(text = '') {
       return {
         word: wordCandidate,
         contextDomain: null,
-        isSimple: /\bsimple\b/i.test(clean),
+        isSimple: /\b(?:simple|easy)\b/i.test(clean),
         isUsageRequest: false,
       };
     }
   }
 
-  // "Explain <word> [in simple words]" when <word> is in the local dictionary
-  const explainLexiconMatch = clean.match(
-    /^explain\s+["']?([a-zA-Z][a-zA-Z-]{1,35})["']?(?:\s+in\s+simple\s+(?:english|words|terms))?$/i
+  // Direct phrase/idiom check anywhere in short query ("What is a blessing in disguise?", "Explain once in a blue moon.")
+  for (const idiomKey of Object.keys(IDIOMS)) {
+    if (lower.includes(idiomKey)) {
+      return { word: idiomKey, contextDomain: null, isSimple: false, isUsageRequest: false, isIdiom: true };
+    }
+  }
+
+  // "Explain <word> [in simple/easy words]" for single-word queries not owned by a knowledge topic
+  const explainSingleMatch = clean.match(
+    /^explain\s+["']?([a-zA-Z][a-zA-Z'-]{1,35})["']?(?:\s+in\s+(?:simple|easy)\s+(?:english|words|terms))?$/i
   );
-  if (explainLexiconMatch) {
-    const candidate = explainLexiconMatch[1].trim().toLowerCase();
-    if (LEXICON[candidate] || LEXICON[candidate.replace(/s$/, '')]) {
-      return {
-        word: explainLexiconMatch[1].trim(),
-        contextDomain: null,
-        isSimple: /\bsimple\b/i.test(clean),
-        isUsageRequest: false,
-      };
-    }
+  if (explainSingleMatch && !PRONOUN_STOPWORDS.has(explainSingleMatch[1].trim().toLowerCase())) {
+    return {
+      word: explainSingleMatch[1].trim(),
+      contextDomain: null,
+      isSimple: /\b(?:simple|easy)\b/i.test(clean),
+      isUsageRequest: false,
+    };
   }
 
-  // "What is <single-word>?" when that word is in the local dictionary
-  const whatIsMatch = clean.match(/^what\s+is\s+["']?([a-zA-Z][a-zA-Z-]{2,35})["']?$/i);
-  if (whatIsMatch) {
+  // "What is <single-word>?" (excluding multi-word topics handled by KB unless in LEXICON)
+  const whatIsMatch = clean.match(/^what\s+is\s+["']?([a-zA-Z][a-zA-Z'-]{2,35})["']?$/i);
+  if (whatIsMatch && !PRONOUN_STOPWORDS.has(whatIsMatch[1].trim().toLowerCase())) {
     const candidate = whatIsMatch[1].trim().toLowerCase();
-    if (LEXICON[candidate] || LEXICON[candidate.replace(/s$/, '')]) {
+    // Only treat "What is <word>?" as dictionary if not a KB-only acronym/topic like "electricity" or "blockchain"
+    if (!/^(?:electricity|blockchain|internet|cybersecurity|dbms|sleep|teamwork)$/i.test(candidate)) {
       return {
         word: whatIsMatch[1].trim(),
         contextDomain: null,
@@ -602,77 +694,218 @@ export function parseDictionaryQuery(text = '') {
 }
 
 export function lookupWord(word, contextDomain = null) {
-  const key = String(word || '').trim().toLowerCase().replace(/^["']|["']$/g, '');
+  const rawInput = String(word || '').trim().replace(/^["']|["']$/g, '');
+  const key = rawInput.toLowerCase();
   if (!key) {
     return { found: false, word: '', reason: 'EMPTY_WORD' };
   }
-  const entry = LEXICON[key] || LEXICON[key.replace(/s$/, '')] || null;
-  if (!entry) {
+
+  // 1. Check idioms / phrases
+  if (IDIOMS[key]) {
     return {
-      found: false,
-      word: key,
-      reason: 'NOT_IN_LEXICON',
-      supportedCount: Object.keys(LEXICON).length,
+      found: true,
+      isIdiom: true,
+      word: IDIOMS[key].phrase,
+      idiom: IDIOMS[key],
+      source: 'Curated Idiom Lexicon',
     };
   }
 
-  let contextualExplanation = null;
-  if (contextDomain && entry.contexts) {
-    const ctxKey = Object.keys(entry.contexts).find(
-      (k) => contextDomain.includes(k) || k.includes(contextDomain)
-    );
-    if (ctxKey) {
-      contextualExplanation = entry.contexts[ctxKey];
+  // 2. Check curated LEXICON (exact + morphological candidates)
+  const candidates = generateMorphologicalCandidates(key);
+  let entry = null;
+  let normalizedFrom = null;
+  for (let i = 0; i < candidates.length; i++) {
+    const c = candidates[i].replace(/_/g, ' ');
+    if (LEXICON[c]) {
+      entry = LEXICON[c];
+      if (i > 0) normalizedFrom = key;
+      break;
     }
   }
 
+  if (entry) {
+    let contextualExplanation = null;
+    if (contextDomain && entry.contexts) {
+      const ctxKey = Object.keys(entry.contexts).find(
+        (k) => contextDomain.includes(k) || k.includes(contextDomain)
+      );
+      if (ctxKey) {
+        contextualExplanation = entry.contexts[ctxKey];
+      }
+    }
+    return {
+      found: true,
+      word: entry.word,
+      entry,
+      normalizedFrom,
+      contextDomain,
+      contextualExplanation,
+      source: 'Curated Lexicon + WordNet 3.1',
+    };
+  }
+
+  // 3. Universal WordNet 3.1 binary-search lookup (155,000+ English lemmas)
+  const wn = lookupInWordNet(key);
+  if (wn && wn.found) {
+    // Reorder senses cleanly: if Adjective or Verb is the primary everyday sense (e.g. "pragmatic"), keep diverse POS
+    const primarySenses = wn.senses.slice(0, 4);
+    let contextualExplanation = null;
+    if (contextDomain) {
+      const domainHits = wn.senses.filter((s) =>
+        s.definition.toLowerCase().includes(contextDomain) ||
+        s.pos.toLowerCase().includes(contextDomain)
+      );
+      if (domainHits.length > 0) {
+        contextualExplanation = `In the context of **${contextDomain}**, **${wn.baseForm}** (${domainHits[0].pos.toLowerCase()}) refers to: ${domainHits[0].definition}`;
+      }
+    }
+
+    // If queried word is "-ing" form (e.g. "running") and base verb ("run") has distinct verb senses, include base verb summary
+    let baseVerbNote = null;
+    if (key.endsWith('ing') && candidates.length > 1) {
+      const baseWn = lookupInWordNet(candidates[1]);
+      if (baseWn && baseWn.found && baseWn.baseForm !== wn.baseForm) {
+        const verbSense = baseWn.senses.find((s) => s.pos === 'Verb');
+        if (verbSense) {
+          baseVerbNote = `As the *-ing* form of the verb **${baseWn.baseForm}**: ${verbSense.definition}`;
+        }
+      }
+    }
+
+    const displayWord = wn.baseForm.charAt(0).toUpperCase() + wn.baseForm.slice(1);
+    const synthesizedEntry = {
+      word: displayWord,
+      partOfSpeech: wn.partsOfSpeech.join(' / '),
+      meaning: primarySenses.map((s) => s.definition).join(' '),
+      meanings: primarySenses.map((s) => `(${s.pos}) ${s.definition}`),
+      baseVerbNote,
+      simpleExplanation: primarySenses[0]?.definition || '',
+      exampleSentence: wn.examples[0] || null,
+      extraExamples: wn.examples.slice(1, 3),
+      synonyms: wn.synonyms,
+      antonyms: wn.antonyms,
+      relatedForms: wn.normalizedFrom ? [`Inflected form: ${wn.queriedWord} → base form: ${wn.baseForm}`] : [],
+    };
+
+    return {
+      found: true,
+      word: displayWord,
+      entry: synthesizedEntry,
+      normalizedFrom: wn.normalizedFrom,
+      contextDomain,
+      contextualExplanation,
+      source: wn.source,
+    };
+  }
+
+  // 4. Not found: provide spelling suggestions if close matches exist, never fabricate
+  const suggestions = findCloseLexiconSuggestions(key);
   return {
-    found: true,
-    word: entry.word,
-    entry,
-    contextDomain,
-    contextualExplanation,
+    found: false,
+    word: rawInput,
+    reason: 'NOT_FOUND',
+    suggestions,
   };
 }
 
-export function formatDictionaryResponse(result, { isSimple = false, isUsageRequest = false, relationType = null } = {}) {
+export function formatDictionaryResponse(result, {
+  isSimple = false,
+  isUsageRequest = false,
+  anotherExample = false,
+  relationType = null,
+  requestedCount = null,
+  requestedPosForm = null,
+} = {}) {
   if (!result || !result.found) {
-    const w = result?.word || 'that term';
-    return `I don't have an exact entry for **"${w}"** in my built-in local dictionary right now, and I don't want to guess or invent a definition.\n\nIf you share the sentence where you saw **"${w}"**, I can help explain what it likely means from context.`;
+    const w = result?.word || 'that word';
+    if (Array.isArray(result?.suggestions) && result.suggestions.length > 0) {
+      return `I couldn't find an exact entry for **"${w}"**. Did you mean **${result.suggestions.join('**, **')}**? Let me know the intended spelling or share the sentence where you saw it.`;
+    }
+    return `I couldn't find **"${w}"** in my built-in English dictionary (WordNet). Please double-check the spelling or share the sentence where you saw it so I can help.`;
+  }
+
+  // Idiom formatting
+  if (result.isIdiom && result.idiom) {
+    const idm = result.idiom;
+    return [
+      `**${idm.phrase}** *(idiom / expression)*`,
+      `**Figurative meaning:** ${idm.figurativeMeaning}`,
+      `**Note:** ${idm.literalNote}`,
+      `**Example:** "${idm.example}"`,
+    ].join('\n\n');
   }
 
   const e = result.entry;
+
+  if (relationType === 'wordForm' && requestedPosForm) {
+    const matches = (e.relatedForms || []).filter((rf) => rf.toLowerCase().includes(`(${requestedPosForm})`));
+    if (matches.length > 0) {
+      return `The **${requestedPosForm}** form related to **${e.word}** is: **${matches.join(', ')}**.`;
+    }
+    return `Related forms for **${e.word}** include: ${(e.relatedForms || []).join(', ') || 'none listed'}.`;
+  }
+
   if (relationType === 'antonyms') {
     return e.antonyms && e.antonyms.length > 0
       ? `Common opposites (antonyms) of **${e.word}** include: **${e.antonyms.join(', ')}**.`
-      : `I don't have a specific antonym list stored for **${e.word}**, though it means: ${e.simpleExplanation || e.meaning}`;
+      : `My dictionary entry for **${e.word}** doesn't list an explicit antonym, though **${e.word}** means: ${e.simpleExplanation || e.meaning}`;
   }
+
   if (relationType === 'synonyms') {
-    return e.synonyms && e.synonyms.length > 0
-      ? `Common synonyms for **${e.word}** include: **${e.synonyms.join(', ')}**.`
-      : `I don't have a specific synonym list stored for **${e.word}**, though it means: ${e.simpleExplanation || e.meaning}`;
+    if (e.synonyms && e.synonyms.length > 0) {
+      const list = requestedCount ? e.synonyms.slice(0, requestedCount) : e.synonyms;
+      return `Synonyms for **${e.word}**: **${list.join(', ')}**.`;
+    }
+    return `My dictionary entry for **${e.word}** doesn't list explicit synonyms, though **${e.word}** means: ${e.simpleExplanation || e.meaning}`;
   }
+
   if (isUsageRequest) {
-    return `Here is an example sentence using **${e.word}** (${e.partOfSpeech.toLowerCase()}):\n\n> "${e.exampleSentence}"\n\n**In simple words:** ${e.simpleExplanation}`;
+    const ex = anotherExample && Array.isArray(e.extraExamples) && e.extraExamples.length > 0
+      ? e.extraExamples[0]
+      : e.exampleSentence;
+    if (ex) {
+      return `Here is an example sentence using **${e.word}** (${e.partOfSpeech.toLowerCase()}):\n\n> "${ex}"\n\n**In simple English:** ${e.simpleExplanation}`;
+    }
+    return `**${e.word}** (${e.partOfSpeech.toLowerCase()}) means: ${e.simpleExplanation}`;
   }
 
   if (result.contextualExplanation) {
-    let md = `${result.contextualExplanation}\n\n`;
-    if (e.exampleSentence) md += `**Example:** "${e.exampleSentence}"\n`;
-    return md.trim();
+    const parts = [result.contextualExplanation];
+    const ex = (result.contextDomain === 'business' ? e.exampleSentence : (e.extraExamples?.[0] || e.exampleSentence));
+    if (ex) parts.push(`**Example:** "${ex}"`);
+    return parts.join('\n\n');
   }
 
   if (isSimple) {
-    return `**${e.word}** (${e.partOfSpeech.toLowerCase()}) means: ${e.simpleExplanation}\n\nFor example: "${e.exampleSentence}"`;
+    const parts = [`**${e.word}** (${e.partOfSpeech.toLowerCase()}) — **In simple English:** ${e.simpleExplanation}`];
+    if (e.exampleSentence) parts.push(`**Example:** "${e.exampleSentence}"`);
+    return parts.join('\n\n');
   }
 
-  const lines = [
-    `**Word:** ${e.word}`,
-    `**Part of speech:** ${e.partOfSpeech}`,
-    `**Meaning:** ${e.meaning}`,
-  ];
-  if (e.simpleExplanation) lines.push(`**Simple explanation:** ${e.simpleExplanation}`);
-  if (e.exampleSentence) lines.push(`**Example sentence:** "${e.exampleSentence}"`);
+  const lines = [`**${e.word}** *(${e.partOfSpeech})*`];
+  if (result.normalizedFrom) {
+    lines.push(`*Showing base form **${e.word}** for "${result.normalizedFrom}".*`);
+  }
+  if (Array.isArray(e.meanings) && e.meanings.length > 1) {
+    lines.push(`**Meaning:**\n${e.meanings.map((m, i) => `${i + 1}. ${m}`).join('\n')}`);
+  } else {
+    lines.push(`**Meaning:** ${e.meaning}`);
+  }
+  if (e.baseVerbNote) {
+    lines.push(`**Related Verb Sense:** ${e.baseVerbNote}`);
+  }
+  if (e.simpleExplanation && e.simpleExplanation !== e.meaning) {
+    lines.push(`**In simple English:** ${e.simpleExplanation}`);
+  }
+  if (e.exampleSentence) {
+    const allEx = [e.exampleSentence, ...(e.extraExamples || [])].filter(Boolean);
+    if (allEx.length > 1) {
+      lines.push(`**Examples:**\n${allEx.map((ex) => `- "${ex}"`).join('\n')}`);
+    } else {
+      lines.push(`**Example:** "${e.exampleSentence}"`);
+    }
+  }
   if (Array.isArray(e.synonyms) && e.synonyms.length > 0) lines.push(`**Synonyms:** ${e.synonyms.join(', ')}`);
   if (Array.isArray(e.antonyms) && e.antonyms.length > 0) lines.push(`**Antonyms:** ${e.antonyms.join(', ')}`);
   if (Array.isArray(e.relatedForms) && e.relatedForms.length > 0) lines.push(`**Related forms:** ${e.relatedForms.join(', ')}`);
