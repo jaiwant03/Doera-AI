@@ -396,6 +396,21 @@
       "simple": "A blockchain is a shared digital ledger where records are grouped into linked blocks and verified by many computers so no single party can secretly alter history.",
       "example": "Tracking supply-chain provenance or recording tamper-evident digital transactions across nodes.",
       "relatedConcepts": ["Cybersecurity", "Database", "Scalability"]
+    },
+    {
+      "id": "cloud_computing",
+      "title": "Cloud Computing",
+      "category": "Cloud & Infrastructure",
+      "aliases": ["cloud computing", "the cloud"],
+      "definition": "Cloud computing is the on-demand delivery of computing resources—such as servers, storage, databases, networking, and software—over the Internet with pay-as-you-go pricing instead of buying and maintaining physical hardware.",
+      "simple": "Cloud computing means renting computing power, storage, and software over the Internet instead of buying your own physical servers.",
+      "components": [
+        { "name": "IaaS (Infrastructure as a Service)", "detail": "On-demand virtual machines, storage, and networking." },
+        { "name": "PaaS (Platform as a Service)", "detail": "Managed runtimes and databases for deploying apps quickly." },
+        { "name": "SaaS (Software as a Service)", "detail": "Ready-to-use applications delivered over the browser." }
+      ],
+      "example": "Hosting a Node.js backend on Render and storing application data in MongoDB Atlas.",
+      "relatedConcepts": ["Scalability", "DevOps", "Backend Development", "Cybersecurity"]
     }
   ]
 }
