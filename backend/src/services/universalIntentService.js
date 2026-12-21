@@ -251,8 +251,11 @@ class UniversalIntentService {
     const isGeneralConceptComparison =
       convIntent === CONVERSATIONAL_INTENTS.COMPARISON &&
       !/\b(?:near|nearby|clinic|hospital|restaurant|hotel|shop|store|plumber|electrician|dentist|repair|service\s+cent(?:er|re))\b/i.test(lower);
+    const isPureDictionary =
+      convIntent === CONVERSATIONAL_INTENTS.DICTIONARY_DEFINITION ||
+      convIntent === CONVERSATIONAL_INTENTS.WORD_EXPLANATION;
     const isLocation =
-      !(hasAttachments || isDocAnalysis || isDataAnalysis || isImageTextRequest || isMissionPlanning || isRoadmapPlanning || isBudgetOnly || isGeneralConceptComparison) &&
+      !(hasAttachments || isDocAnalysis || isDataAnalysis || isImageTextRequest || isMissionPlanning || isRoadmapPlanning || isBudgetOnly || isGeneralConceptComparison || isPureDictionary) &&
       (nlu.detectedFeatures.includes('LOCATION_DISCOVERY') ||
         (hasLocalPlaceCategory &&
           (hasLocalProximity ||
