@@ -639,5 +639,63 @@ describe('DOERA AI 2.0 — Conversational Intelligence, Dictionary & Universal Q
         ...p15Out,
       }, null, 2));
     });
+
+    test('executes all 20 Section 8 Contextual Sense, Non-Circular & Follow-Up Quality Tests via sendMessage', async () => {
+      const qUser1 = await User.create({ name: 'Qual1', email: `q1-${Date.now()}@example.com`, password: 'Password123!' });
+      const qUser2 = await User.create({ name: 'Qual2', email: `q2-${Date.now()}@example.com`, password: 'Password123!' });
+
+      const twentyChecks = [
+        ['What does honesty mean?', /not disposed to cheat|not deceptive|truth|sincer/i, qUser1],
+        ['Explain honesty in simple English.', /not disposed to cheat|not deceptive|truth/i, qUser1],
+        ['What does transparency mean?', /openness|honesty|clarity/i, qUser1],
+        ['What does integrity mean?', /honest|principled|moral/i, qUser1],
+        ['What is polymorphism in programming?', /object-oriented programming|interface|method/i, qUser1],
+        ['What is polymorphism in biology?', /biology|genetics|forms|population/i, qUser1],
+        ['What does compile mean in programming?', /source code|machine code|computer program/i, qUser1],
+        ['What does compile mean in general English?', /gather together|out of existing material/i, qUser1],
+        ['What is electrical charge?', /electricity|positive or negative/i, qUser1],
+        ['What is a service charge?', /price charged|article or service/i, qUser1],
+        ['What is company culture?', /attitudes and behavior|social group|values/i, qUser2],
+        ['What is culture in anthropology?', /society|knowledge and values|art and manners/i, qUser2],
+        ['What does empathy mean?', /understand and share the feelings/i, qUser2],
+        ['What does compassion mean?', /deep awareness|suffering|relieve/i, qUser2],
+        ['What does resilience mean?', /recover|adapt/i, qUser2],
+        ['What does accountability mean?', /responsibility/i, qUser2],
+        ['What does innovation mean?', /new idea|method|value/i, qUser2],
+        ['What does sustainability mean?', /future|deplet|long-term/i, qUser2],
+        ['What does meticulous mean?', /precise|details/i, qUser2],
+        ['What does ameliorate mean?', /make better|get better/i, qUser2],
+      ];
+
+      const qualityOutputs = {};
+      for (const [q, re, u] of twentyChecks) {
+        const res = await callSendMessage({ message: q }, u);
+        expect(res.statusCode).toBe(200);
+        expect(res.payload.aiMessage.content).toMatch(re);
+        expect(res.payload.aiMessage.content).not.toMatch(/The quality of being honest\./i);
+        expect(res.payload.aiMessage.content).not.toMatch(/Southeastern European plant/i);
+        qualityOutputs[q] = res.payload.aiMessage.content.slice(0, 140);
+      }
+
+      // Section 7 follow-up conversation: honesty -> simple example -> opposite -> integrity -> business context
+      const s7User = await User.create({ name: 'Sec7', email: `s7-${Date.now()}@example.com`, password: 'Password123!' });
+      const s1 = await callSendMessage({ message: 'What does honesty mean?' }, s7User);
+      const s7Cid = s1.payload.conversation._id;
+      expect(s1.payload.aiMessage.content).toMatch(/not deceptive|cheat/i);
+
+      const s2 = await callSendMessage({ conversationId: s7Cid, message: 'Give me a simple example.' }, s7User);
+      expect(s2.payload.aiMessage.content).toMatch(/honest/i);
+
+      const s3 = await callSendMessage({ conversationId: s7Cid, message: 'What is its opposite?' }, s7User);
+      expect(s3.payload.aiMessage.content).toMatch(/dishonest/i);
+
+      const s4 = await callSendMessage({ conversationId: s7Cid, message: 'What does integrity mean?' }, s7User);
+      expect(s4.payload.aiMessage.content).toMatch(/Integrity/i);
+
+      const s5 = await callSendMessage({ conversationId: s7Cid, message: 'Explain it in a business context.' }, s7User);
+      expect(s5.payload.aiMessage.content).toMatch(/business context|ethically|financial/i);
+
+      console.log('=== SECTION 8 QUALITY OUTPUTS ===', JSON.stringify(qualityOutputs, null, 2));
+    });
   });
 });

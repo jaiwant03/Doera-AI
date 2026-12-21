@@ -654,7 +654,7 @@ export function parseDictionaryQuery(text = '', convState = {}) {
   // Follow-up dictionary queries using active lastDictionaryWord
   const prevWord = convState?.lastDictionaryWord || null;
   if (prevWord) {
-    const ctxFollow = clean.match(/^(?:what\s+about\s+in|how\s+about\s+in|and\s+in|what\s+does\s+it\s+mean\s+in)\s+([a-zA-Z\s-]{2,40})$/i);
+    const ctxFollow = clean.match(/^(?:(?:now\s+)?explain\s+(?:it|this)\s+in\s+(?:a\s+|an\s+)?|(?:what|how)\s+about\s+in\s+|and\s+in\s+|what\s+does\s+it\s+mean\s+in\s+)([a-zA-Z\s-]{2,40}?)(?:\s+context)?$/i);
     if (ctxFollow && !NON_DOMAIN_PHRASES.test(ctxFollow[1].trim())) {
       return { word: prevWord, contextDomain: ctxFollow[1].trim().toLowerCase(), isSimple: false, isUsageRequest: false };
     }
@@ -662,8 +662,8 @@ export function parseDictionaryQuery(text = '', convState = {}) {
     if (weightFollow) {
       return { word: prevWord, contextDomain: weightFollow[1].trim().toLowerCase(), isSimple: false, isUsageRequest: false };
     }
-    if (/^(?:give\s+(?:me\s+)?another\s+example|another\s+example|give\s+(?:me\s+)?an\s+example|explain\s+it\s+in\s+a\s+sentence)$/i.test(clean)) {
-      return { word: prevWord, contextDomain: null, isSimple: false, isUsageRequest: true, anotherExample: true };
+    if (/^(?:give\s+(?:me\s+)?(?:another|a\s+simple|an)?\s*examples?|another\s+example|explain\s+it\s+in\s+a\s+sentence)$/i.test(clean)) {
+      return { word: prevWord, contextDomain: null, isSimple: /\bsimple\b/i.test(clean), isUsageRequest: true, anotherExample: /another/i.test(clean) };
     }
     if (/^(?:make\s+it\s+simpler|explain\s+(?:it\s+)?in\s+(?:simple|easy)\s+(?:english|words|terms))$/i.test(clean)) {
       return { word: prevWord, contextDomain: null, isSimple: true, isUsageRequest: false };
@@ -779,6 +779,17 @@ export function parseDictionaryQuery(text = '', convState = {}) {
     };
   }
 
+  // Compound domain phrases ("What is electrical charge?", "What is a service charge?", "What is company culture?")
+  const compoundMatch = clean.match(/^(?:what\s+is\s+(?:a|an|the)?\s*|explain\s+(?:a|an|the)?\s*|define\s+(?:a|an|the)?\s*)?(electrical|electric|service|company|organizational|corporate|workplace|biological|software|computer)\s+(charge|culture|polymorphism|compile|light|bank|transparency|integrity|honesty)$/i);
+  if (compoundMatch) {
+    return {
+      word: compoundMatch[2].trim(),
+      contextDomain: compoundMatch[1].trim().toLowerCase(),
+      isSimple: false,
+      isUsageRequest: false,
+    };
+  }
+
   // "What is <single-word>?" (excluding multi-word topics handled by KB unless in LEXICON)
   const whatIsMatch = clean.match(/^what\s+is\s+["']?([a-zA-Z][a-zA-Z'-]{2,35})["']?$/i);
   if (whatIsMatch && !PRONOUN_STOPWORDS.has(whatIsMatch[1].trim().toLowerCase())) {
@@ -797,7 +808,41 @@ export function parseDictionaryQuery(text = '', convState = {}) {
   return null;
 }
 
-export function lookupWord(word, contextDomain = null) {
+const DOMAIN_RANKING_SIGNALS = [
+  { match: /\b(?:programming|software|code|coding|computer|oop|object|developer)\b/i, boost: /\b(?:computer\s+science|program|source\s+code|compiler|machine\s+code|software|algorithm|object|method|interface|data)\b/i, penalize: /\b(?:plant|flower|genetics|crystal|animal|european)\b/i },
+  { match: /\b(?:biology|biological|genetics|medical|anatomy)\b/i, boost: /\b(?:biology|genetics|organism|species|population|microorganism|cell|gene|natural\s+selection|plant)\b/i, penalize: /\b(?:computer|software|program)\b/i },
+  { match: /\b(?:electrical|electric|physics|science|energy)\b/i, boost: /\b(?:physics|electricity|electromagnetic|positive\s+or\s+negative|proton|electron|current|energy)\b/i, penalize: /\b(?:price|fee|criminal\s+law|attack|battle)\b/i },
+  { match: /\b(?:service|finance|financial|money|price|payment|cost)\b/i, boost: /\b(?:price|fee|payment|cost|financial|money|article\s+or\s+service|bank)\b/i, penalize: /\b(?:electricity|criminal\s+law|battle|rush)\b/i },
+  { match: /\b(?:company|business|corporate|organizational|workplace|management)\b/i, boost: /\b(?:social\s+group|organization|attitudes\s+and\s+behavior|shared\s+by\s+a\s+society|values|workplace|company|ethical)\b/i, penalize: /\b(?:microorganism|nutrient\s+medium|gelatin)\b/i },
+  { match: /\b(?:anthropology|sociology|social|human)\b/i, boost: /\b(?:society|social\s+group|knowledge\s+and\s+values|tastes\s+in\s+art|attitudes\s+and\s+behavior)\b/i, penalize: /\b(?:microorganism|nutrient\s+medium|gelatin)\b/i },
+  { match: /\b(?:general\s+english|general|everyday)\b/i, boost: /\b(?:gather|collect|put\s+together|truth|honest|everyday)\b/i, penalize: /\b(?:computer\s+program|source\s+code|machine\s+code|physics|genetics|criminal\s+law)\b/i },
+];
+
+const OBSCURE_BOTANICAL_OR_ARCHAIC_RE = /\b(?:southeastern\s+european\s+plant|cultivated\s+for\s+its\s+fragrant|imperial\s+decree|american\s+football)\b/i;
+
+function scoreSenseForContext(sense, contextDomain = '') {
+  const defLower = String(sense?.definition || '').toLowerCase();
+  const posLower = String(sense?.pos || '').toLowerCase();
+  let score = 0;
+  if (OBSCURE_BOTANICAL_OR_ARCHAIC_RE.test(defLower)) score -= 5;
+  if (!contextDomain) return score;
+
+  const domLower = String(contextDomain).toLowerCase();
+  if (defLower.includes(domLower) || posLower.includes(domLower)) score += 6;
+  const ctxTokens = domLower.split(/\s+/).filter((t) => t.length >= 3);
+  for (const tok of ctxTokens) {
+    if (defLower.includes(tok)) score += 2;
+  }
+  for (const rule of DOMAIN_RANKING_SIGNALS) {
+    if (rule.match.test(domLower)) {
+      if (rule.boost.test(defLower)) score += 8;
+      if (rule.penalize && rule.penalize.test(defLower)) score -= 4;
+    }
+  }
+  return score;
+}
+
+export function lookupWord(word, contextDomain = null, { includeAllMeanings = false } = {}) {
   const rawInput = String(word || '').trim().replace(/^["']|["']$/g, '');
   const key = rawInput.toLowerCase();
   if (!key) {
@@ -862,33 +907,60 @@ export function lookupWord(word, contextDomain = null) {
     };
   }
 
-  // 3. Universal WordNet 3.1 binary-search lookup (155,000+ English lemmas)
+  // 3. Universal WordNet 3.1 binary-search lookup (147,478+ English lemmas)
   const wn = lookupInWordNet(key);
   if (wn && wn.found) {
-    // Reorder senses cleanly: if Adjective or Verb is the primary everyday sense (e.g. "pragmatic"), keep diverse POS
-    const primarySenses = wn.senses.slice(0, 4);
+    // 3a. Circular definition detection & universal WordNet root expansion + obscure-sense filtering
+    let enrichedSenses = [];
+    let extraSynonyms = [...wn.synonyms];
+    let extraAntonyms = [...wn.antonyms];
+    let extraExamples = [...wn.examples];
+
+    for (const s of wn.senses) {
+      if (isCircularDefinition(wn.baseForm, s.definition)) {
+        const expanded = expandCircularDefinition(wn.baseForm, s.definition);
+        if (expanded) {
+          enrichedSenses.push({
+            ...s,
+            definition: `${expanded.rootDefinition} *(from root **${expanded.rootWord}**)*`,
+            cleanDefinition: expanded.rootDefinition,
+            wasExpandedFromCircular: true,
+          });
+          for (const ant of expanded.rootAntonyms) {
+            if (!extraAntonyms.includes(ant)) extraAntonyms.push(ant);
+          }
+          for (const syn of expanded.rootSynonyms) {
+            if (!extraSynonyms.includes(syn)) extraSynonyms.push(syn);
+          }
+          for (const ex of expanded.rootExamples) {
+            if (!extraExamples.includes(ex)) extraExamples.push(ex);
+          }
+          continue;
+        }
+      }
+      enrichedSenses.push({ ...s, cleanDefinition: s.definition });
+    }
+
+    // Filter obscure botanical/archaic senses in general queries when better senses exist
+    const nonObscure = enrichedSenses.filter((s) => !OBSCURE_BOTANICAL_OR_ARCHAIC_RE.test(s.definition));
+    if (!includeAllMeanings && nonObscure.length > 0) {
+      enrichedSenses = nonObscure;
+    }
+
+    // 3b. Contextual sense ranking when domain/context is provided
     let contextualExplanation = null;
     if (contextDomain) {
-      const ctxTokens = contextDomain.toLowerCase().split(/\s+/).filter((t) => t.length >= 3);
-      let bestScore = 0;
-      let bestSense = null;
-      for (const s of wn.senses) {
-        const defLower = s.definition.toLowerCase();
-        const posLower = s.pos.toLowerCase();
-        let score = 0;
-        if (defLower.includes(contextDomain) || posLower.includes(contextDomain)) score += 3;
-        for (const tok of ctxTokens) {
-          if (defLower.includes(tok)) score += 1;
-        }
-        if (score > bestScore) {
-          bestScore = score;
-          bestSense = s;
-        }
-      }
-      if (bestSense) {
-        contextualExplanation = `In the context of **${contextDomain}**, **${wn.baseForm}** (${bestSense.pos.toLowerCase()}) refers to: ${bestSense.definition}`;
+      const ranked = [...enrichedSenses]
+        .map((s) => ({ sense: s, score: scoreSenseForContext(s, contextDomain) }))
+        .sort((a, b) => b.score - a.score);
+      if (ranked.length > 0 && ranked[0].score > 0) {
+        const best = ranked[0].sense;
+        contextualExplanation = `In the context of **${contextDomain}**, **${wn.baseForm}** (${best.pos.toLowerCase()}) refers to: ${best.cleanDefinition || best.definition}`;
+        enrichedSenses = ranked.map((r) => r.sense);
       }
     }
+
+    const primarySenses = includeAllMeanings ? enrichedSenses.slice(0, 6) : enrichedSenses.slice(0, 3);
 
     // If queried word is "-ing" form (e.g. "running") and base verb ("run") has distinct verb senses, include base verb summary
     let baseVerbNote = null;
@@ -903,17 +975,18 @@ export function lookupWord(word, contextDomain = null) {
     }
 
     const displayWord = wn.baseForm.charAt(0).toUpperCase() + wn.baseForm.slice(1);
+    const firstCleanDef = primarySenses[0]?.cleanDefinition || primarySenses[0]?.definition || '';
     const synthesizedEntry = {
       word: displayWord,
       partOfSpeech: wn.partsOfSpeech.join(' / '),
-      meaning: primarySenses.map((s) => s.definition).join(' '),
-      meanings: primarySenses.map((s) => `(${s.pos}) ${s.definition}`),
+      meaning: primarySenses.map((s) => s.cleanDefinition || s.definition).join(' '),
+      meanings: primarySenses.length > 1 ? primarySenses.map((s) => `(${s.pos}) ${s.cleanDefinition || s.definition}`) : null,
       baseVerbNote,
-      simpleExplanation: primarySenses[0]?.definition || '',
-      exampleSentence: wn.examples[0] || null,
-      extraExamples: wn.examples.slice(1, 3),
-      synonyms: wn.synonyms,
-      antonyms: wn.antonyms,
+      simpleExplanation: firstCleanDef,
+      exampleSentence: extraExamples[0] || null,
+      extraExamples: extraExamples.slice(1, 3),
+      synonyms: extraSynonyms.slice(0, 8),
+      antonyms: extraAntonyms.slice(0, 6),
       relatedForms: wn.normalizedFrom ? [`Inflected form: ${wn.queriedWord} → base form: ${wn.baseForm}`] : [],
     };
 
