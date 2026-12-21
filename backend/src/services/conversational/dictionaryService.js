@@ -12,6 +12,7 @@ import {
   findCuratedVocabWord,
   findAcronym,
   findConceptByPhrase,
+  findGrammarTopic,
 } from './conceptKnowledgeLoader.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -805,8 +806,12 @@ export function parseDictionaryQuery(text = '', convState = {}) {
   const whatIsMatch = clean.match(/^what\s+is\s+["']?([a-zA-Z][a-zA-Z'-]{2,35})["']?$/i);
   if (whatIsMatch && !PRONOUN_STOPWORDS.has(whatIsMatch[1].trim().toLowerCase())) {
     const candidate = whatIsMatch[1].trim().toLowerCase();
-    // Only treat "What is <word>?" as dictionary if not a KB-only acronym/topic like "electricity" or "blockchain"
-    if (!/^(?:electricity|blockchain|internet|cybersecurity|dbms|sleep|teamwork)$/i.test(candidate)) {
+    // Only treat "What is <word>?" as dictionary if not a KB-only acronym/topic or structured Concept/Grammar entry
+    if (
+      !/^(?:electricity|blockchain|internet|cybersecurity|dbms|sleep|teamwork)$/i.test(candidate) &&
+      !findConceptByPhrase(candidate) &&
+      !findGrammarTopic(candidate)
+    ) {
       return {
         word: whatIsMatch[1].trim(),
         contextDomain: null,
