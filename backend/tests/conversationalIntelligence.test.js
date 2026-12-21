@@ -697,5 +697,105 @@ describe('DOERA AI 2.0 — Conversational Intelligence, Dictionary & Universal Q
 
       console.log('=== SECTION 8 QUALITY OUTPUTS ===', JSON.stringify(qualityOutputs, null, 2));
     });
+
+    test('executes all 60 Phase 14 Universal Knowledge, Concept, Grammar, Multi-Meaning & Follow-Up Tests + Unseen Terms via sendMessage', async () => {
+      const p14User1 = await User.create({ name: 'P14A', email: `p14a-${Date.now()}@example.com`, password: 'Password123!' });
+      const p14User2 = await User.create({ name: 'P14B', email: `p14b-${Date.now()}@example.com`, password: 'Password123!' });
+      const p14User3 = await User.create({ name: 'P14C', email: `p14c-${Date.now()}@example.com`, password: 'Password123!' });
+
+      const phase14Checks = [
+        // A. Ordinary English (1-10)
+        ['What does honesty mean?', /truthful|sincere|deceit|cheating/i, p14User1],
+        ['What does relentless mean?', /continuing|without stopping|unyielding|refusing to give up/i, p14User1],
+        ['What is the meaning of aesthetic?', /beauty|visual|visually pleasing|artistic/i, p14User1],
+        ['What does resilience mean?', /recover|adapt/i, p14User1],
+        ['What is transparency?', /openness|honesty|clarity/i, p14User1],
+        ['What does accountability mean?', /responsibility/i, p14User1],
+        ['What does perseverance mean?', /effort|persisting|obstacles|difficult/i, p14User1],
+        ['What is empathy?', /understand and share the feelings/i, p14User1],
+        ['What does compassion mean?', /suffering|sympathy|relieve/i, p14User1],
+        ['What does innovation mean?', /new idea|method|value/i, p14User1],
+        // B. Technical terminology (11-30)
+        ['What is full stack development?', /frontend|backend|database/i, p14User1],
+        ['What is frontend development?', /user-facing|browser|html|css|interface/i, p14User1],
+        ['What is backend development?', /server-side|api|database/i, p14User1],
+        ['What is software engineering?', /systematic|design|build|test|maintain/i, p14User1],
+        ['What is an API?', /application programming interface|communicate|exchange data/i, p14User1],
+        ['What is a database?', /organized collection|data|dbms|query/i, p14User1],
+        ['What is cloud computing?', /on-demand|internet|servers|storage/i, p14User1],
+        ['What is cybersecurity?', /protecting|cyberattacks|encryption|unauthorized access/i, p14User1],
+        ['What is polymorphism in programming?', /object-oriented programming|interface|method/i, p14User1],
+        ['What is recursion?', /calling itself|base case/i, p14User1],
+        ['What is an algorithm?', /step-by-step|instructions|problem/i, p14User2],
+        ['What is machine learning?', /learn patterns|data/i, p14User2],
+        ['What is deep learning?', /neural networks|layers/i, p14User2],
+        ['What is natural language processing?', /human language|text|speech/i, p14User2],
+        ['What is computer vision?', /images|videos|visual/i, p14User2],
+        ['What is version control?', /tracks|changes|git|branches/i, p14User2],
+        ['What is DevOps?', /development|operations|ci\/cd|automate/i, p14User2],
+        ['What is continuous integration?', /merge|automated|builds|tests/i, p14User2],
+        ['What is scalability?', /growing|workload|horizontal|vertical/i, p14User2],
+        ['What is data normalization?', /redundancy|normal forms|tables|range/i, p14User2],
+        // C. Grammar and language (31-40)
+        ['What is a noun?', /person, place, thing|naming word/i, p14User2],
+        ['What is a verb?', /action|state of being/i, p14User2],
+        ['What is an adjective?', /describes|modifies|noun/i, p14User2],
+        ['What is an adverb?', /modifies a verb|how, when, where/i, p14User2],
+        ['What is a preposition?', /relationship|time, space|in, on, at/i, p14User2],
+        ['What is a conjunction?', /connect|joining word|and, but/i, p14User2],
+        ['What is the past tense of go?', /went/i, p14User2],
+        ['What is the difference between affect and effect?', /affect.*verb|effect.*noun/i, p14User2],
+        ['Explain active and passive voice.', /active voice|passive voice/i, p14User2],
+        ['What is a metaphor?', /figure of speech|compares|without using/i, p14User2],
+        // D. General and professional concepts (41-50)
+        ['What is entrepreneurship?', /problem|opportunity|venture|business/i, p14User3],
+        ['What is leadership?', /inspire|guide|shared vision|goal/i, p14User3],
+        ['What is project management?', /planning|organizing|scope|budget/i, p14User3],
+        ['What is financial literacy?', /budgeting|saving|investing|finances/i, p14User3],
+        ['What is digital marketing?', /digital channels|social media|seo|customers/i, p14User3],
+        ['What is business intelligence?', /dashboards|analyze|visualize|decision-making/i, p14User3],
+        ['What is emotional intelligence?', /emotions|self-awareness|empathy/i, p14User3],
+        ['What is critical thinking?', /evidence|logical|bias/i, p14User3],
+        ['What is sustainable development?', /future generations|present/i, p14User3],
+        ['What is research methodology?', /systematic|collect|analyze|reproducible/i, p14User3],
+        // E. Multiple meanings (51-55)
+        ['What does charge mean?', /fee|electrical|battery|responsibility/i, p14User3],
+        ['What does culture mean?', /beliefs|values|customs|society|workplace/i, p14User3],
+        ['What does light mean?', /illumination|weighing very little|pale/i, p14User3],
+        ['What does bank mean?', /financial institution|river/i, p14User3],
+        ['What does scale mean?', /size|scope|weighing|grow/i, p14User3],
+        // G. Unseen terminology (from WordNet 3.1 + acronyms)
+        ['What does serendipity mean?', /good luck|fortunate|discover/i, p14User3],
+        ['What does ubiquitous mean?', /everywhere|existing|all places/i, p14User3],
+        ['What is meant by full stack development?', /frontend|backend|database/i, p14User3],
+      ];
+
+      for (const [q, re, u] of phase14Checks) {
+        const res = await callSendMessage({ message: q }, u);
+        expect(res.statusCode).toBe(200);
+        expect(res.payload.aiMessage.content).not.toMatch(/Dataset Required/i);
+        expect(res.payload.aiMessage.content).not.toMatch(/don't have a verified built-in knowledge entry/i);
+        expect(res.payload.aiMessage.content).toMatch(re);
+      }
+
+      // F. Conversational follow-ups (56-60)
+      const fUser = await User.create({ name: 'P14Follow', email: `p14f-${Date.now()}@example.com`, password: 'Password123!' });
+      const f56 = await callSendMessage({ message: 'What is full stack development?' }, fUser);
+      const fCid = f56.payload.conversation._id;
+      expect(f56.payload.aiMessage.content).toMatch(/Full Stack Development/i);
+
+      const f57 = await callSendMessage({ conversationId: fCid, message: 'Explain it in simple English.' }, fUser);
+      expect(f57.payload.aiMessage.content).toMatch(/what users see|server logic|database/i);
+
+      const f58 = await callSendMessage({ conversationId: fCid, message: 'Give me an example.' }, fUser);
+      expect(f58.payload.aiMessage.content).toMatch(/React|Node\.js|MongoDB|shopping/i);
+
+      const f59 = await callSendMessage({ conversationId: fCid, message: 'What technologies are used?' }, fUser);
+      expect(f59.payload.aiMessage.content).toMatch(/React|Node\.js|MongoDB|PostgreSQL/i);
+
+      const f60 = await callSendMessage({ conversationId: fCid, message: 'What is its difference from frontend development?' }, fUser);
+      expect(f60.payload.aiMessage.content).toMatch(/Full Stack Development/i);
+      expect(f60.payload.aiMessage.content).toMatch(/Frontend Development/i);
+    });
   });
 });
