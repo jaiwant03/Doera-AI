@@ -703,11 +703,13 @@ export function parseDictionaryQuery(text = '', convState = {}) {
     return { word: usageMatch[1].trim(), contextDomain: null, isUsageRequest: true };
   }
 
-  // Informal & standard definition patterns ("what is the meaning of X", "what does X mean", etc.)
+  // Informal & standard definition patterns ("what is the meaning of X", "what is X means", "what does X mean", "X meaning", etc.)
   const defMatch = clean.match(
     /^(?:(?:give\s+(?:me\s+)?(?:a\s+|the\s+)?)?(?:dictionary\s+)?(?:meaning|definition)\s+of\s+|what\s+is\s+(?:the\s+)?(?:dictionary\s+)?(?:meaning|definition)\s+of\s+|what's\s+(?:the\s+)?(?:meaning|definition)\s+of\s+|what\s+do\s+(?:you|u)\s+mean\s+by\s+|(?:the\s+)?meaning\s+of\s+|definition\s+of\s+|define\s+(?:the\s+word\s+)?|what\s+does\s+(?:the\s+word\s+)?|explain\s+the\s+(?:word|term|meaning\s+of)\s+)["']?([a-zA-Z][a-zA-Z\s'-]{1,45}?)["']?(?:\s+means?|\s+in\s+(?:simple|easy)\s+(?:english|words|terms))?$/i
   ) || clean.match(
-    /^what\s+(?:the\s+word\s+)?["']?([a-zA-Z][a-zA-Z'-]{1,35})["']?\s+means?(?:\s+in\s+(?:simple|easy)\s+(?:english|words|terms))?$/i
+    /^what\s+(?:is\s+)?(?:the\s+word\s+)?["']?([a-zA-Z][a-zA-Z'-]{1,35})["']?\s+means?(?:\s+in\s+(?:simple|easy)\s+(?:english|words|terms))?$/i
+  ) || clean.match(
+    /^["']?([a-zA-Z][a-zA-Z'-]{1,35})["']?\s+(?:meaning|definition)$/i
   );
   if (defMatch) {
     const wordCandidate = defMatch[1].trim();
@@ -717,6 +719,7 @@ export function parseDictionaryQuery(text = '', convState = {}) {
         contextDomain: null,
         isSimple: /\b(?:simple|easy)\b/i.test(clean),
         isUsageRequest: false,
+        wantsExampleInline,
       };
     }
   }
