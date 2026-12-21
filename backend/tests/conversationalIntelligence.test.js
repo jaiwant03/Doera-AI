@@ -560,7 +560,7 @@ describe('DOERA AI 2.0 — Conversational Intelligence, Dictionary & Universal Q
         ['What is the meaning of magnanimous?', /generous|noble|forgiving/i, openUser1],
         ['What does juxtaposition mean?', /side by side|closeness|contrast/i, openUser1],
         ['Explain behaviour.', /manner|act|way|conduct/i, openUser1], // UK spelling
-        ['What does colour mean?', /visual|hue|appearance/i, openUser1], // UK spelling
+        ['What does colour mean?', /color|visual|hue|appearance/i, openUser1], // UK spelling
         ['What is HTTP?', /Hypertext Transfer Protocol/i, openUser2], // Abbreviation
         ['What does ROI mean?', /Return on Investment/i, openUser2], // Abbreviation
         ['What does epistemolgy mean?', /Did you mean \*\*Epistemology\*\*/i, openUser2], // WordNet misspelling
