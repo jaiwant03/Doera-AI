@@ -308,9 +308,10 @@ function parseIndexLine(line) {
   const lemma = parts[0];
   const synsetCount = parseInt(parts[2], 10);
   const pCnt = parseInt(parts[3], 10);
+  const tagsenseCnt = parseInt(parts[4 + pCnt + 1], 10) || 0;
   const offsetsStart = 4 + pCnt + 2; // skip ptr_symbols + sense_cnt + tagsense_cnt
   const offsets = parts.slice(offsetsStart, offsetsStart + synsetCount);
-  return { lemma, offsets };
+  return { lemma, offsets, tagsenseCnt };
 }
 
 /**
@@ -425,13 +426,15 @@ function lookupExactLemmaInWordNet(lemma) {
     const idxLine = binarySearchIndexFile(posCfg.index, lemma);
     if (!idxLine) continue;
 
-    const { offsets } = parseIndexLine(idxLine);
+    const { offsets, tagsenseCnt } = parseIndexLine(idxLine);
     if (offsets.length === 0) continue;
 
     if (!partsOfSpeech.includes(posCfg.pos)) partsOfSpeech.push(posCfg.pos);
 
     const maxSensesPerPos = 6;
-    for (const offset of offsets.slice(0, maxSensesPerPos)) {
+    const sliced = offsets.slice(0, maxSensesPerPos);
+    for (let sIdx = 0; sIdx < sliced.length; sIdx++) {
+      const offset = sliced[sIdx];
       const dataLine = readDataLine(posCfg.data, offset);
       const parsed = parseDataLine(dataLine, lemma, true);
       if (!parsed || !parsed.definition) continue;
@@ -442,6 +445,9 @@ function lookupExactLemmaInWordNet(lemma) {
         examples: parsed.examples,
         synonyms: parsed.synonyms,
         antonyms: parsed.antonyms,
+        senseIndex: sIdx,
+        tagsenseCnt,
+        isTaggedCommon: sIdx < tagsenseCnt,
       });
 
       for (const s of parsed.synonyms) {
