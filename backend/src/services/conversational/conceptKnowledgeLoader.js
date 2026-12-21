@@ -208,9 +208,15 @@ export function findGrammarTopic(text = '') {
 export function findConfusablePair(text = '') {
   const idx = buildIndex();
   const lower = String(text || '').toLowerCase();
+  if (!/\b(?:difference|different|vs\.?|versus|compare|distinguish|confuse|confused|between|or)\b/i.test(lower)) {
+    return null;
+  }
   for (const pair of idx.confusablePairs) {
     if (!Array.isArray(pair.words) || pair.words.length < 2) continue;
-    const matchedCount = pair.words.filter((w) => new RegExp(`\\b${w.replace(/'/g, "['’]?")}\\b`, 'i').test(lower)).length;
+    const matchedCount = pair.words.filter((w) => {
+      const esc = w.replace(/'/g, "['’]");
+      return new RegExp(`(?:^|[^a-z'])${esc}(?:$|[^a-z'])`, 'i').test(lower);
+    }).length;
     if (matchedCount >= 2) return pair;
   }
   return null;

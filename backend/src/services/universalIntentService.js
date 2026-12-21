@@ -262,7 +262,7 @@ class UniversalIntentService {
       convIntent === CONVERSATIONAL_INTENTS.DICTIONARY_DEFINITION ||
       convIntent === CONVERSATIONAL_INTENTS.WORD_EXPLANATION;
     const isLocation =
-      !(hasAttachments || isDocAnalysis || isDataAnalysis || isImageTextRequest || isMissionPlanning || isRoadmapPlanning || isBudgetOnly || isGeneralConceptComparison || isPureDictionary) &&
+      !(hasAttachments || isDocAnalysis || isDataAnalysis || isImageTextRequest || isMissionPlanning || isRoadmapPlanning || isBudgetOnly || isGeneralConceptComparison || isPureDictionary || isLinguisticMeaning) &&
       (nlu.detectedFeatures.includes('LOCATION_DISCOVERY') ||
         (hasLocalPlaceCategory &&
           (hasLocalProximity ||

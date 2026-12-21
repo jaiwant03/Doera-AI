@@ -77,7 +77,7 @@
       "antonyms": ["refund", "discharge"],
       "contexts": {
         "electrical": "In physics and electronics, electrical charge is a property of matter (positive or negative) that creates electrical forces and current.",
-        "service": "In finance and commerce, a service charge is a fee added for a service, processing, or delivery."
+        "service": "In finance and commerce, a service charge is the price charged for an article or service (such as processing or delivery)."
       }
     },
     "culture": {
@@ -111,7 +111,11 @@
       "simpleExplanation": "Light can mean brightness that helps you see, something that weighs very little, or a pale color.",
       "exampleSentence": "Carry the light backpack near the window where there is plenty of natural light.",
       "synonyms": ["illumination", "brightness", "lightweight", "pale"],
-      "antonyms": ["darkness", "heavy", "dark"]
+      "antonyms": ["darkness", "heavy", "dark"],
+      "contexts": {
+        "weight": "In terms of weight, **light** means having little weight; easy to lift or carry (the opposite of heavy).",
+        "brightness": "In terms of brightness, **light** is natural or artificial illumination that makes things visible."
+      }
     },
     "bank": {
       "word": "Bank",
