@@ -763,6 +763,10 @@ export function parseDictionaryQuery(text = '', convState = {}) {
   if (defMatch) {
     const wordCandidate = defMatch[1].trim();
     if (!PRONOUN_STOPWORDS.has(wordCandidate.toLowerCase())) {
+      // Defer multi-word concepts (e.g. "full stack development") to the Concept & Knowledge Engine
+      if (/\s/.test(wordCandidate) && findConceptByPhrase(wordCandidate)) {
+        return null;
+      }
       return {
         word: wordCandidate,
         contextDomain: null,
