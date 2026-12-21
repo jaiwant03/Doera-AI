@@ -138,6 +138,7 @@ class UniversalIntentService {
     );
 
     const isStatisticalCalculation =
+      !/^\s*i\s+mean\b/i.test(lower) &&
       !/\b(?:what\s+does\s+.+\s+mean|mean\s+in\b|meaning\s+of|define\s+|definition\s+of)\b/i.test(lower) &&
       /\b(range|interquartile|interquartile\s*range|iqr|covariance|mean|median|mode|variance|variation|standard\s+deviation|std\s*dev|stdev|coefficient\s*of\s*variation|\bcv\b|skewness|kurtosis|quartiles?|percentiles?|z-score|sum|total|correlation)\b/i.test(lower);
 
@@ -158,7 +159,8 @@ class UniversalIntentService {
 
     const isLinguisticMeaning =
       !hasSpreadsheetAttachment &&
-      /\b(?:what\s+does\s+.+\s+mean|what\s+do\s+(?:you|u)\s+mean\s+by|tell\s+me\s+what\s+.+\s+means?|mean\s+in\b|meaning\s+of|define\s+|definition\s+of|synonyms?\s+(?:of|for)|opposite\s+(?:of|for)|antonym\s+(?:of|for)|(?:noun|verb|adjective|adverb)\s+form\s+of)\b/i.test(lower);
+      (/^\s*i\s+mean\b/i.test(lower) ||
+        /\b(?:what\s+does\s+.+\s+mean|what\s+do\s+(?:you|u)\s+mean\s+by|tell\s+me\s+what\s+.+\s+means?|mean\s+in\b|meaning\s+of|define\s+|definition\s+of|synonyms?\s+(?:of|for)|opposite\s+(?:of|for)|antonym\s+(?:of|for)|(?:noun|verb|adjective|adverb)\s+form\s+of)\b/i.test(lower));
 
     const isDataAnalysis = hasSpreadsheetAttachment ||
       (!isDocAnalysis && !hasImageAttachment && !isImageTextRequest && !isEventOrBudgetPlanContext && !isLinguisticMeaning && (isStatisticalCalculation || nlu.detectedFeatures.includes('DATA_ANALYSIS'))) || (
