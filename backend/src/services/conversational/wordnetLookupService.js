@@ -430,7 +430,7 @@ function lookupExactLemmaInWordNet(lemma) {
 
     if (!partsOfSpeech.includes(posCfg.pos)) partsOfSpeech.push(posCfg.pos);
 
-    const maxSensesPerPos = 4;
+    const maxSensesPerPos = 6;
     for (const offset of offsets.slice(0, maxSensesPerPos)) {
       const dataLine = readDataLine(posCfg.data, offset);
       const parsed = parseDataLine(dataLine, lemma, true);
@@ -493,6 +493,65 @@ export function lookupInWordNet(word = '') {
     }
   }
   return null;
+}
+
+/**
+ * Detects circular or root-repeating definitions such as:
+ * "The quality of being honest." for "honesty".
+ */
+export function isCircularDefinition(word = '', definition = '') {
+  const w = String(word || '').toLowerCase().replace(/[^a-z]/g, '');
+  const def = String(definition || '').trim();
+  if (!w || !def) return false;
+  const tokens = def.toLowerCase().replace(/[^a-z\s]/g, ' ').split(/\s+/).filter(Boolean);
+  if (tokens.length === 0) return true;
+
+  // Classic circular WordNet patterns: "the quality of being X", "the state of being X", "in an X manner"
+  const circularLead = /^(?:the\s+)?(?:quality|state|condition|act|fact|property)\s+of\s+being\s+([a-z]+)\.?$/i.exec(def)
+    || /^in\s+an?\s+([a-z]+)\s+(?:manner|way)\.?$/i.exec(def)
+    || /^having\s+(?:the\s+quality\s+of\s+)?([a-z]+)\.?$/i.exec(def);
+  if (circularLead) {
+    const root = circularLead[1].toLowerCase();
+    const minLen = Math.min(4, w.length, root.length);
+    if (w.slice(0, minLen) === root.slice(0, minLen)) {
+      return true;
+    }
+  }
+
+  // Short definition containing the same root stem
+  if (tokens.length <= 6) {
+    const stemW = w.slice(0, Math.max(4, w.length - 3));
+    if (tokens.some((t) => t === w || (stemW.length >= 4 && t.startsWith(stemW)))) {
+      return true;
+    }
+  }
+  return false;
+}
+
+/**
+ * Attempts to resolve a circular definition (e.g. "The quality of being honest.")
+ * by looking up the referenced root word ("honest") in WordNet.
+ */
+export function expandCircularDefinition(word = '', definition = '') {
+  const m = /^(?:the\s+)?(?:quality|state|condition|act|fact|property)\s+of\s+being\s+([a-z]+)\.?$/i.exec(String(definition || '').trim())
+    || /^in\s+an?\s+([a-z]+)\s+(?:manner|way)\.?$/i.exec(String(definition || '').trim());
+  if (!m) return null;
+  const rootWord = m[1].toLowerCase();
+  if (!rootWord || rootWord === String(word || '').toLowerCase()) return null;
+
+  const rootHit = lookupExactLemmaInWordNet(rootWord);
+  if (!rootHit || !rootHit.senses || rootHit.senses.length === 0) return null;
+
+  const nonCircular = rootHit.senses.find((s) => !isCircularDefinition(rootWord, s.definition) && s.definition.length > 12);
+  if (!nonCircular) return null;
+
+  return {
+    rootWord,
+    rootDefinition: nonCircular.definition,
+    rootAntonyms: rootHit.antonyms || [],
+    rootSynonyms: rootHit.synonyms || [],
+    rootExamples: rootHit.examples || [],
+  };
 }
 
 function levenshteinDist(a = '', b = '') {
