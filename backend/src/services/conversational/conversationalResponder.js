@@ -122,8 +122,21 @@ function extractListedItemsFromText(text = '') {
     return items;
 }
 
+function extractDictionaryWordFromAssistantText(text = '') {
+    const str = String(text || '');
+    const m1 = str.match(/^\*\*Word:\*\*\s*([A-Za-z][A-Za-z\s-]{1,35})/m);
+    if (m1) return m1[1].trim();
+    const m2 = str.match(/^\*\*([A-Za-z][A-Za-z\s-]{1,35})\*\*\s+\*\((?:Noun|Verb|Adjective|Adverb|idiom)/m);
+    if (m2) return m2[1].trim();
+    const m3 = str.match(/^\*\*([A-Za-z][A-Za-z-]{1,35})\*\*\s+\([^)]+\)\s+—\s+\*\*In simple English:\*\*/m);
+    if (m3) return m3[1].trim();
+    const m4 = str.match(/\*\*([A-Za-z][A-Za-z-]{1,35})\*\*:\s+In\s+the\s+context/m);
+    if (m4) return m4[1].trim();
+    return null;
+}
+
 /**
- * Recover conversational state (lastTopicId, lastTopicTitle, lastListedItems, lastUserName)
+ * Recover conversational state (lastTopicId, lastTopicTitle, lastListedItems, lastUserName, lastDictionaryWord)
  * from historyContext string or raw message array.
  */
 export function extractConversationalStateFromHistory(historyContext = '', rawMessages = []) {
@@ -132,6 +145,7 @@ export function extractConversationalStateFromHistory(historyContext = '', rawMe
         lastTopicTitle: null,
         lastListedItems: [],
         lastUserName: null,
+        lastDictionaryWord: null,
         lastAssistantMessage: '',
         lastUserMessage: '',
     };
@@ -156,6 +170,10 @@ export function extractConversationalStateFromHistory(historyContext = '', rawMe
             }
             if (role === 'assistant' && !state.lastAssistantMessage) {
                 state.lastAssistantMessage = content;
+            }
+            if (role === 'assistant' && !state.lastDictionaryWord) {
+                const dw = extractDictionaryWordFromAssistantText(content);
+                if (dw) state.lastDictionaryWord = dw;
             }
             if (!state.lastListedItems.length && role === 'assistant') {
                 const items = extractListedItemsFromText(content);
@@ -218,6 +236,10 @@ export function extractConversationalStateFromHistory(historyContext = '', rawMe
 
     for (let i = assistantTurns.length - 1; i >= 0; i--) {
         if (!state.lastAssistantMessage) state.lastAssistantMessage = assistantTurns[i];
+        if (!state.lastDictionaryWord) {
+            const dw = extractDictionaryWordFromAssistantText(assistantTurns[i]);
+            if (dw) state.lastDictionaryWord = dw;
+        }
         if (!state.lastListedItems.length) {
             const items = extractListedItemsFromText(assistantTurns[i]);
             if (items.length > 0) state.lastListedItems = items;
@@ -253,9 +275,9 @@ export function classifyConversationalIntent(text = '', { convState = {} } = {})
         return CONVERSATIONAL_INTENTS.EMOTIONAL_SUPPORT;
     }
 
-    const dictQuery = parseDictionaryQuery(trimmed);
+    const dictQuery = parseDictionaryQuery(trimmed, convState);
     if (dictQuery) {
-        if (dictQuery.contextDomain || dictQuery.isUsageRequest || /\b(mean|meaning|use\s+it|sentence)\b/i.test(lower)) {
+        if (dictQuery.contextDomain || dictQuery.isUsageRequest || dictQuery.relationType || /\b(mean|meaning|use\s+it|sentence|idiom)\b/i.test(lower)) {
             return CONVERSATIONAL_INTENTS.WORD_EXPLANATION;
         }
         return CONVERSATIONAL_INTENTS.DICTIONARY_DEFINITION;
@@ -453,24 +475,37 @@ export function generateConversationalResponse(text = '', options = {}) {
         };
     }
 
-    // 2. Dictionary / contextual word definitions
+    // 2. Dictionary / idiom / contextual word definitions
     if (
         intent === CONVERSATIONAL_INTENTS.DICTIONARY_DEFINITION
         || intent === CONVERSATIONAL_INTENTS.WORD_EXPLANATION
     ) {
-        const dictQuery = parseDictionaryQuery(trimmed);
+        const dictQuery = parseDictionaryQuery(trimmed, convState);
         if (dictQuery) {
+            if (dictQuery.isSentenceRequest) {
+                return {
+                    conversationalIntent: intent,
+                    response: `Please share or paste the sentence you'd like me to explain, and I'll break down its meaning clearly.`,
+                    topicId: null,
+                    topicTitle: null,
+                    listedItems: [],
+                };
+            }
             const lookup = lookupWord(dictQuery.word, dictQuery.contextDomain);
             const response = formatDictionaryResponse(lookup, {
                 isSimple: dictQuery.isSimple,
                 isUsageRequest: dictQuery.isUsageRequest,
+                anotherExample: dictQuery.anotherExample,
                 relationType: dictQuery.relationType || null,
+                requestedCount: dictQuery.requestedCount || null,
+                requestedPosForm: dictQuery.requestedPosForm || null,
             });
             return {
                 conversationalIntent: intent,
                 response,
                 topicId: null,
                 topicTitle: lookup.word,
+                lastDictionaryWord: lookup.found ? lookup.word : (convState.lastDictionaryWord || null),
                 listedItems: [],
                 dictionaryFound: lookup.found,
             };
