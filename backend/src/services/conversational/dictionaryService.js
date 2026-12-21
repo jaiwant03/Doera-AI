@@ -641,7 +641,7 @@ export function parseDictionaryQuery(text = '', convState = {}) {
 
   // Informal & standard definition patterns ("can u tell meaning of X", "tell me what X means", "what do you mean by X", "what is X?", etc.)
   const defMatch = clean.match(
-    /^(?:(?:then\s+)?(?:can\s+(?:you|u)\s+|could\s+you\s+|please\s+)?(?:tell\s+me\s+)?(?:give\s+(?:me\s+)?(?:a\s+|the\s+)?)?(?:dictionary\s+)?(?:meaning|definition)\s+of\s+|what\s+is\s+(?:the\s+)?(?:dictionary\s+)?(?:meaning|definition)\s+of\s+|what\s+do\s+(?:you|u)\s+mean\s+by\s+|tell\s+me\s+what\s+|meaning\s+of\s+|definition\s+of\s+|define\s+(?:the\s+word\s+)?|what\s+does\s+(?:the\s+word\s+)?|explain\s+the\s+(?:word|term|meaning\s+of)\s+)["']?([a-zA-Z][a-zA-Z\s'-]{1,45}?)["']?(?:\s+means?|\s+in\s+(?:simple|easy)\s+(?:english|words|terms))?$/i
+    /^(?:(?:then\s+)?(?:can\s+(?:you|u)\s+|could\s+you\s+|please\s+)?(?:tell\s+(?:me\s+)?)?(?:give\s+(?:me\s+)?(?:a\s+|the\s+)?)?(?:dictionary\s+)?(?:meaning|definition)\s+of\s+|what\s+is\s+(?:the\s+)?(?:dictionary\s+)?(?:meaning|definition)\s+of\s+|what\s+do\s+(?:you|u)\s+mean\s+by\s+|tell\s+(?:me\s+)?what\s+|meaning\s+of\s+|definition\s+of\s+|define\s+(?:the\s+word\s+)?|what\s+does\s+(?:the\s+word\s+)?|explain\s+the\s+(?:word|term|meaning\s+of)\s+)["']?([a-zA-Z][a-zA-Z\s'-]{1,45}?)["']?(?:\s+means?|\s+in\s+(?:simple|easy)\s+(?:english|words|terms))?$/i
   );
   if (defMatch) {
     const wordCandidate = defMatch[1].trim();
