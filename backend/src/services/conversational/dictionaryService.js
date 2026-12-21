@@ -1,4 +1,22 @@
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
 import { lookupInWordNet, generateMorphologicalCandidates, suggestCloseWordNetWords } from './wordnetLookupService.js';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const IDIOMS_FILE_PATH = path.resolve(__dirname, '../../../data/dictionary/idioms_and_phrasal_verbs.json');
+
+let cachedIdioms = null;
+function getIdiomsMap() {
+  if (cachedIdioms) return cachedIdioms;
+  try {
+    cachedIdioms = JSON.parse(fs.readFileSync(IDIOMS_FILE_PATH, 'utf8'));
+  } catch {
+    cachedIdioms = {};
+  }
+  return cachedIdioms;
+}
 
 /**
  * DOERA AI — Universal Dictionary, Idiom & Contextual Word Explanation Service
@@ -569,6 +587,10 @@ export function parseDictionaryQuery(text = '', convState = {}) {
     clean = next;
   }
 
+  // Strip natural trailing modifiers like "with example(s)"
+  const wantsExampleInline = /\bwith\s+(?:an?\s+)?examples?$/i.test(clean);
+  clean = clean.replace(/\s+with\s+(?:an?\s+)?examples?$/i, '').trim();
+
   const lower = clean.toLowerCase();
   const PRONOUN_STOPWORDS = new Set(['it', 'this', 'that', 'they', 'them', 'those', 'these', 'he', 'she', 'we', 'you']);
   const NON_DOMAIN_PHRASES = /^(?:simple\s+(?:english|words|terms)|easy\s+(?:english|words|terms)|detail|brief|short|one\s+line|a\s+sentence)$/i;
@@ -636,8 +658,9 @@ export function parseDictionaryQuery(text = '', convState = {}) {
     };
   }
 
-  // Direct phrase/idiom check first (before "in <context>" regex can split idioms like "once in a blue moon")
-  for (const idiomKey of Object.keys(IDIOMS)) {
+  // Direct phrase/idiom/phrasal-verb check first (before "in <context>" regex can split idioms like "once in a blue moon")
+  const idiomsMap = getIdiomsMap();
+  for (const idiomKey of Object.keys(idiomsMap)) {
     if (lower.includes(idiomKey)) {
       return { word: idiomKey, contextDomain: null, isSimple: false, isUsageRequest: false, isIdiom: true };
     }
@@ -736,14 +759,15 @@ export function lookupWord(word, contextDomain = null) {
     return { found: false, word: '', reason: 'EMPTY_WORD' };
   }
 
-  // 1. Check idioms / phrases
-  if (IDIOMS[key]) {
+  // 1. Check idioms / phrases / phrasal verbs from file
+  const idiomsMap = getIdiomsMap();
+  if (idiomsMap[key]) {
     return {
       found: true,
       isIdiom: true,
-      word: IDIOMS[key].phrase,
-      idiom: IDIOMS[key],
-      source: 'Curated Idiom Lexicon',
+      word: idiomsMap[key].phrase,
+      idiom: idiomsMap[key],
+      source: 'File-Based Idiom & Phrasal Verb Lexicon',
     };
   }
 
