@@ -1,8 +1,73 @@
+import { lookupInWordNet, generateMorphologicalCandidates } from './wordnetLookupService.js';
+
 /**
- * DOERA AI — Modular Local Dictionary & Contextual Word Explanation Service
- * Provides reliable, non-fabricated definitions, parts of speech, examples,
- * synonyms, antonyms, related forms, and context-aware explanations.
+ * DOERA AI — Universal Dictionary, Idiom & Contextual Word Explanation Service
+ * Combines curated high-clarity entries and idioms with Princeton WordNet 3.1 (MIT)
+ * on-disk binary-search lookup (155,000+ words) and morphological normalization.
  */
+
+const IDIOMS = {
+  'break the ice': {
+    phrase: 'Break the ice',
+    figurativeMeaning: 'To say or do something friendly to relieve initial tension or awkwardness in a social or group setting.',
+    literalNote: 'Figurative idiom — it does not refer to literally breaking frozen water.',
+    example: 'A quick two-minute team game helped break the ice at the start of the workshop.',
+  },
+  'once in a blue moon': {
+    phrase: 'Once in a blue moon',
+    figurativeMeaning: 'Very rarely; something that happens only once in a long while.',
+    literalNote: 'Figurative idiom — it describes rarity rather than astronomy.',
+    example: 'He usually cooks at home and only eats out once in a blue moon.',
+  },
+  'piece of cake': {
+    phrase: 'Piece of cake',
+    figurativeMeaning: 'Something that is very easy to do or accomplish.',
+    literalNote: 'Figurative idiom — it means easy, not an actual slice of cake.',
+    example: 'After practicing for two weeks, the coding test felt like a piece of cake.',
+  },
+  'under the weather': {
+    phrase: 'Under the weather',
+    figurativeMeaning: 'Feeling slightly unwell, tired, or sick.',
+    literalNote: 'Figurative idiom — it refers to mild illness or low energy.',
+    example: 'She stayed home today because she was feeling a bit under the weather.',
+  },
+  'a blessing in disguise': {
+    phrase: 'A blessing in disguise',
+    figurativeMeaning: 'Something that seems bad or unlucky at first, but ends up bringing a good outcome later.',
+    literalNote: 'Figurative idiom — an apparent setback that turns out to be helpful.',
+    example: 'Missing that early train was a blessing in disguise because I met my future co-founder at the station.',
+  },
+  'blessing in disguise': {
+    phrase: 'A blessing in disguise',
+    figurativeMeaning: 'Something that seems bad or unlucky at first, but ends up bringing a good outcome later.',
+    literalNote: 'Figurative idiom — an apparent setback that turns out to be helpful.',
+    example: 'Missing that early train was a blessing in disguise because I met my future co-founder at the station.',
+  },
+  'time is money': {
+    phrase: 'Time is money',
+    figurativeMeaning: 'Time is a valuable resource, so wasting time can cost opportunities or productivity.',
+    literalNote: 'Proverb / idiom emphasizing the value of using time wisely.',
+    example: 'Automating the deployment script saved hours every week—after all, time is money.',
+  },
+  'think outside the box': {
+    phrase: 'Think outside the box',
+    figurativeMeaning: 'To approach a problem creatively and look beyond conventional or obvious solutions.',
+    literalNote: 'Figurative idiom encouraging creative, unconventional thinking.',
+    example: 'To solve the campus parking shortage with a small budget, the team had to think outside the box.',
+  },
+  'bite the bullet': {
+    phrase: 'Bite the bullet',
+    figurativeMeaning: 'To face a difficult or unpleasant situation with courage and get it over with.',
+    literalNote: 'Figurative idiom meaning to endure something tough without delaying.',
+    example: 'I decided to bite the bullet and refactor the legacy module before adding new features.',
+  },
+  'spill the beans': {
+    phrase: 'Spill the beans',
+    figurativeMeaning: 'To reveal a secret or confidential information, often accidentally.',
+    literalNote: 'Figurative idiom meaning to disclose a secret.',
+    example: 'Please don’t spill the beans about the surprise farewell party.',
+  },
+};
 
 const LEXICON = {
   innovation: {
@@ -317,6 +382,117 @@ LEXICON.happy = {
   contexts: {
     psychology: 'In psychology, happiness (often studied as subjective well-being) combines frequent positive emotions, low negative stress, and an overall sense of life satisfaction and meaning.',
   },
+};
+
+LEXICON.transparency = {
+  word: 'Transparency',
+  partOfSpeech: 'Noun',
+  meaning: 'The quality of being open, honest, clear, and easy to understand without hiding important information; also the physical quality of letting light pass through.',
+  meanings: [
+    'Openness, honesty, and clarity in communication, decisions, or processes.',
+    'The physical quality of a material (such as clear glass) that lets light pass through so objects behind it can be seen.',
+  ],
+  simpleExplanation: 'When a person or organization is transparent, they communicate honestly and do not hide important information.',
+  exampleSentence: 'The company maintains transparency by sharing its financial reports with employees.',
+  extraExamples: [
+    'Clear glass has high optical transparency.',
+  ],
+  synonyms: ['Openness', 'Honesty', 'Clarity', 'Candor'],
+  antonyms: ['Secrecy', 'Concealment', 'Opacity', 'Dishonesty'],
+  relatedForms: ['Transparent (adjective)', 'Transparently (adverb)'],
+  contexts: {
+    business: 'In business, transparency means sharing accurate information openly with employees, customers, and stakeholders—such as pricing, policies, decisions, and financial performance—to build trust and accountability.',
+    software: 'In software engineering, transparency means hiding low-level complexity (such as network location or replication) behind a clean interface, or openly documenting system behavior.',
+  },
+};
+
+LEXICON.transparent = {
+  word: 'Transparent',
+  partOfSpeech: 'Adjective',
+  meaning: '1. Open, honest, and easy to understand without secrecy. 2. Allowing light to pass through so objects behind can be seen clearly.',
+  simpleExplanation: 'Easy to see through, or completely open and honest.',
+  exampleSentence: 'A transparent hiring process explains every stage clearly to candidates.',
+  synonyms: ['Open', 'Clear', 'Honest', 'Translucent'],
+  antonyms: ['Opaque', 'Secretive', 'Hidden', 'Dishonest'],
+  relatedForms: ['Transparency (noun)', 'Transparently (adverb)'],
+};
+
+LEXICON.rubbish = {
+  word: 'Rubbish',
+  partOfSpeech: 'Noun / Adjective (informal)',
+  meaning: '1. Waste material that is thrown away; garbage or trash. 2. Something that is useless or of very poor quality. 3. Informal: Something that is nonsense or untrue.',
+  meanings: [
+    'Waste material that is thrown away; garbage or trash.',
+    'Something that is useless or of very poor quality.',
+    'Informal: Something that is nonsense or untrue.',
+  ],
+  simpleExplanation: 'Rubbish means unwanted waste, or something that is not good or does not make sense.',
+  exampleSentence: 'Please put the rubbish in the bin.',
+  extraExamples: [
+    'That explanation is rubbish.',
+  ],
+  synonyms: ['Garbage', 'Trash', 'Waste', 'Nonsense (informal)'],
+  antonyms: ['Treasure', 'Valuables', 'Truth', 'Sense'],
+  relatedForms: ['Rubbishy (adjective)'],
+  contexts: {
+    informal: 'In informal English, calling a statement or idea "rubbish" means it is complete nonsense, untrue, or of terrible quality (for example: "Don’t listen to that—it’s total rubbish!").',
+  },
+};
+
+LEXICON.light = {
+  word: 'Light',
+  partOfSpeech: 'Noun / Adjective / Verb',
+  meaning: '1. Brightness or electromagnetic radiation that makes things visible. 2. Not heavy; having little weight. 3. A source of illumination such as a lamp.',
+  meanings: [
+    'Brightness that makes things visible.',
+    'Not heavy; having little weight or force.',
+    'A source of illumination (such as a lamp or sunlight), or to ignite/illuminate something.',
+  ],
+  simpleExplanation: 'Light can mean brightness that helps us see, a lamp, or something that does not weigh much.',
+  exampleSentence: 'Morning light filled the room through the window.',
+  extraExamples: [
+    'This aluminum laptop is light enough to carry with one hand.',
+  ],
+  synonyms: ['Brightness', 'Illumination', 'Lightweight (weight sense)'],
+  antonyms: ['Darkness', 'Heavy (weight sense)'],
+  relatedForms: ['Lightly (adverb)', 'Lightness (noun)', 'Lighten (verb)'],
+  contexts: {
+    weight: 'As an adjective describing weight, **light** means having little weight and being easy to lift or carry (the opposite of heavy). For example: "Pack a light bag for the day trip."',
+    physics: 'In physics, **light** is electromagnetic radiation—especially visible wavelengths—that travels through space and can be detected by the human eye.',
+  },
+};
+
+LEXICON.bank = {
+  word: 'Bank',
+  partOfSpeech: 'Noun / Verb',
+  meaning: '1. A financial institution that accepts deposits, makes loans, and manages money. 2. The sloping land alongside a river or stream. 3. A stored supply or reserve (such as a blood bank or data bank).',
+  meanings: [
+    'A financial institution licensed to accept deposits, make loans, and manage money.',
+    'The raised or sloping ground alongside a river, lake, or canal.',
+    'A stored supply or reserve kept for future use (for example, a blood bank or question bank).',
+  ],
+  simpleExplanation: 'A bank is usually either a place where people keep and borrow money, or the land along the edge of a river.',
+  exampleSentence: 'She visited the bank to open a student savings account.',
+  extraExamples: [
+    'We sat on the grassy river bank to watch the sunset.',
+  ],
+  synonyms: ['Financial institution', 'Shore / embankment (river sense)', 'Reserve / store (supply sense)'],
+  relatedForms: ['Banker (noun)', 'Banking (noun)'],
+  contexts: {
+    finance: 'In finance, a **bank** is an institution that safeguards deposits, processes payments, and issues loans.',
+    geography: 'In geography, a **bank** is the land along the edge of a river or stream.',
+  },
+};
+
+LEXICON.creative = {
+  word: 'Creative',
+  partOfSpeech: 'Adjective',
+  meaning: 'Involving the use of imagination or original ideas to create something new.',
+  simpleExplanation: 'Good at coming up with original, imaginative ideas.',
+  exampleSentence: 'She found a creative way to present complex data using simple visuals.',
+  synonyms: ['Imaginative', 'Inventive', 'Original', 'Innovative'],
+  antonyms: ['Unimaginative', 'Conventional', 'Unoriginal'],
+  relatedForms: ['Creativity (noun)', 'Create (verb)', 'Creator (noun)', 'Creatively (adverb)'],
 };
 
 for (const [key, pos, meaning, simple, ex, syn, ant, rel] of EXTRA_TERMS) {
