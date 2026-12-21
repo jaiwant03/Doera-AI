@@ -579,5 +579,65 @@ describe('DOERA AI 2.0 — Conversational Intelligence, Dictionary & Universal Q
 
       console.log('=== OPEN VOCABULARY UNSEEN OUTPUTS ===', JSON.stringify(unseenOutputs, null, 2));
     });
+
+    test('executes Phase 15 Honesty, Emotion/Action/Tech, Phrasal Verbs, Context Switch & Tamil Translation via sendMessage', async () => {
+      const p15User1 = await User.create({ name: 'Phase15A', email: `p15a-${Date.now()}@example.com`, password: 'Password123!' });
+      const p15User2 = await User.create({ name: 'Phase15B', email: `p15b-${Date.now()}@example.com`, password: 'Password123!' });
+
+      // Context switch: transparency -> honesty -> follow-ups on honesty (NOT transparency)
+      const c1 = await callSendMessage({ message: 'What is the meaning of transparency?' }, p15User1);
+      const cid = c1.payload.conversation._id;
+      expect(c1.payload.aiMessage.content).toMatch(/Transparency/i);
+
+      const c2 = await callSendMessage({ conversationId: cid, message: 'What is honesty means?' }, p15User1);
+      expect(c2.payload.aiMessage.content).toMatch(/Honesty/i);
+      expect(c2.payload.aiMessage.content).not.toMatch(/verified built-in knowledge entry/i);
+
+      const c3 = await callSendMessage({ conversationId: cid, message: 'What is its opposite?' }, p15User1);
+      expect(c3.payload.aiMessage.content).toMatch(/dishonest|Honesty/i);
+
+      // Bare word & "<word> meaning"
+      const c4 = await callSendMessage({ message: 'honesty meaning' }, p15User1);
+      expect(c4.payload.aiMessage.content).toMatch(/Honesty/i);
+      const c5 = await callSendMessage({ message: 'honesty' }, p15User1);
+      expect(c5.payload.aiMessage.content).toMatch(/Honesty/i);
+
+      // Emotion, action, technical, multiple-meaning, phrasal verbs, unseen words
+      const checks15 = [
+        ['What does empathy mean?', /feelings|understanding|emotion/i, p15User1],
+        ['What does frustration mean?', /annoyed|disappointed|feeling|dissatisfied/i, p15User1],
+        ['What does accelerate mean?', /faster|speed|increase/i, p15User1],
+        ['What does negotiate mean?', /discuss|agreement|terms|confer/i, p15User1],
+        ['What does compile mean?', /convert|program|collect|assemble|put together/i, p15User1],
+        ['What is polymorphism?', /different forms|biology|chemistry|object/i, p15User1],
+        ['Explain charge.', /price|load|electric|accusation|responsibility/i, p15User1],
+        ['Explain culture.', /society|beliefs|customs|arts|civilization/i, p15User1],
+        ['What does give up mean?', /stop trying|quit/i, p15User2],
+        ['What does carry out mean?', /perform|execute|complete/i, p15User2],
+        ['What does take into account mean?', /consider|factor in/i, p15User2],
+        // Translation (Tamil <-> English)
+        ['Translate honesty into Tamil.', /நேர்மை/, p15User2],
+        ['What is transparency in Tamil?', /வெளிப்படைத்தன்மை/, p15User2],
+        ['Translate காலை வணக்கம் into English.', /Good morning/i, p15User2],
+        ['Translate Please review this entire architecture document tomorrow into Tamil.', /without external translation APIs|lexicon/i, p15User2],
+        // Unseen WordNet words
+        ['Define ameliorate.', /better|improve/i, p15User2],
+        ['What does anachronism mean?', /chronological|time|period/i, p15User2],
+      ];
+
+      const p15Out = {};
+      for (const [q, re, u] of checks15) {
+        const res = await callSendMessage({ message: q }, u);
+        expect(res.statusCode).toBe(200);
+        expect(res.payload.aiMessage.content).toMatch(re);
+        p15Out[q] = res.payload.aiMessage.content.slice(0, 130);
+      }
+
+      console.log('=== PHASE 15 VERIFIED OUTPUTS ===', JSON.stringify({
+        honestyMeans: c2.payload.aiMessage.content.slice(0, 150),
+        honestyOpposite: c3.payload.aiMessage.content.slice(0, 140),
+        ...p15Out,
+      }, null, 2));
+    });
   });
 });
