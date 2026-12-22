@@ -299,11 +299,12 @@ class UniversalIntentService {
         convIntent === CONVERSATIONAL_INTENTS.WORD_EXPLANATION ||
         convIntent === CONVERSATIONAL_INTENTS.CALCULATION ||
         convIntent === CONVERSATIONAL_INTENTS.CREATIVE_REQUEST ||
+        (isLinguisticMeaning && (convIntent === CONVERSATIONAL_INTENTS.CONCEPT_EXPLANATION || convIntent === CONVERSATIONAL_INTENTS.EDUCATIONAL_QUESTION || convIntent === CONVERSATIONAL_INTENTS.FOLLOW_UP_QUESTION)) ||
         (convIntent === CONVERSATIONAL_INTENTS.COMPARISON && !/\b(?:near|nearby|clinic|hospital|restaurant|hotel|shop|store|plumber|electrician|dentist|repair|service\s+cent(?:er|re))\b/i.test(lower))
       );
 
     // Fast-path: Immediate deterministic bypass for unambiguous requests with strong keyword signatures
-    const isDataAnalysisResolved = hasSpreadsheetAttachment || (!isEventOrBudgetPlanContext && (isStatisticalCalculation || nlu.detectedFeatures.includes('DATA_ANALYSIS')));
+    const isDataAnalysisResolved = hasSpreadsheetAttachment || (!isEventOrBudgetPlanContext && !isLinguisticMeaning && (isStatisticalCalculation || nlu.detectedFeatures.includes('DATA_ANALYSIS')));
     if (isPureConversational) {
       return this.deterministicClassify(text, {
         hasAttachments,
