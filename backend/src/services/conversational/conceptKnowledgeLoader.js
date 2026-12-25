@@ -159,8 +159,8 @@ export function extractCandidateConceptPhrase(text = '') {
 
   const WRAPPERS = [
     /^(?:hey|hi|hello)\s+doera(?:\s*ai)?[,!\s]+/i,
-    /^(?:please|kindly|can\s+you|could\s+you|tell\s+me|let\s+me\s+know|help\s+me\s+understand)\s+/i,
-    /^(?:what\s+is\s+meant\s+by|what\s+do\s+(?:you|u)\s+mean\s+by|what\s+does\s+|what\s+is\s+(?:the\s+)?(?:meaning|definition)\s+of|what\s+is|what\s+are|explain|define|describe|tell\s+me\s+about)\s+/i,
+    /^(?:please|kindly|can\s+you|could\s+you|tell\s+me\s+about|tell\s+me|let\s+me\s+know|help\s+me\s+understand)\s+/i,
+    /^(?:what\s+is\s+meant\s+by|what\s+do\s+(?:you|u)\s+mean\s+by|what\s+does\s+|what\s+is\s+(?:the\s+)?(?:meaning|definition)\s+(?:of|for)|what\s+is|what\s+are|explain|define|describe|about)\s+/i,
     /^(?:the\s+concept\s+of|the\s+term\s+|a|an|the)\s+/i,
   ];
   for (let pass = 0; pass < 4; pass++) {

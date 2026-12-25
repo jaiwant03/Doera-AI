@@ -437,6 +437,21 @@
       "simple": "Encapsulation means keeping an object's internal data private and only allowing controlled access through public methods—like a protective capsule.",
       "example": "A `BankAccount` class keeping `balance` private and allowing updates only through `deposit()` and `withdraw()` validation methods.",
       "relatedConcepts": ["Object-Oriented Programming (OOP)", "Polymorphism"]
+    },
+    {
+      "id": "computer_networks",
+      "title": "Computer Networks",
+      "category": "Systems & Networking",
+      "aliases": ["computer networks", "computer networking", "networking"],
+      "definition": "A computer network is an interconnected system of computers, servers, routers, and devices that communicate and share data and resources using standardized protocols such as TCP/IP, HTTP/HTTPS, and DNS.",
+      "simple": "Computer networking is how devices connect and talk to each other—over Wi-Fi, cables, or the Internet—to share files, load websites, and exchange messages.",
+      "components": [
+        { "name": "IP Addressing & Routing", "detail": "Identifies devices and directs data packets across networks." },
+        { "name": "Transport Protocols (TCP/UDP)", "detail": "Manages reliable ordered delivery (TCP) or low-latency streaming (UDP)." },
+        { "name": "Application Protocols (HTTP/HTTPS, DNS)", "detail": "Enables web browsing, APIs, and domain-name lookup." }
+      ],
+      "example": "Your browser resolving a domain name via DNS and fetching a web page over HTTPS from a cloud server.",
+      "relatedConcepts": ["API", "Cloud Computing", "Cybersecurity", "Operating System (OS)"]
     }
   ]
 }

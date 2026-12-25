@@ -146,7 +146,7 @@ export function parseTranslationQuery(text = '', convState = {}) {
   if (mMeaningIn) {
     let source = mMeaningIn[1].trim();
     const targetLang = mMeaningIn[2].trim().toLowerCase();
-    if (/^(?:this\s+(?:english\s+)?word|it|that\s+word)$/i.test(source) && convState?.lastDictionaryWord) {
+    if (/^(?:(?:this|the|that)(?:\s+(?:same|previous|english))?\s+word|it)$/i.test(source) && convState?.lastDictionaryWord) {
       source = convState.lastDictionaryWord;
     } else if (/^this\s+(?:sentence|paragraph)$/i.test(source)) {
       return { sourceText: '', sourceLang: null, targetLang, needsText: true };
