@@ -3,7 +3,7 @@
     "domain": "ai_and_data_science",
     "license": "DOERA AI Curated Reference Knowledge (CC0-1.0 compatible)",
     "version": "2.0.0",
-    "recordCount": 1057,
+    "recordCount": 1055,
     "domains": 5,
     "subdomains": 56,
     "lastUpdated": "2026-12-25"
@@ -190,6 +190,11 @@
         "Data Normalization",
         "Artificial Intelligence"
       ],
+      "applications": [
+        "Demand forecasting and churn modeling",
+        "Business experimentation and A/B testing",
+        "Healthcare, fraud, and operational analytics"
+      ],
       "domain": "Data Science & Analytics",
       "subdomain": "Data Science Lifecycle",
       "misconceptions": [
@@ -232,6 +237,11 @@
         "Project Management",
         "Financial Literacy"
       ],
+      "applications": [
+        "Executive KPI tracking and revenue dashboards",
+        "Financial close and variance reporting",
+        "Operational inventory and SLA monitoring"
+      ],
       "domain": "Data Science & Analytics",
       "subdomain": "Data Architecture & BI",
       "misconceptions": [
@@ -260,6 +270,25 @@
         "Cybersecurity",
         "Artificial Intelligence"
       ],
+      "components": [
+        {
+          "name": "Sensors & Actuators",
+          "detail": "Capture physical measurements and perform local actions."
+        },
+        {
+          "name": "Connectivity & Protocols",
+          "detail": "Wi-Fi, Bluetooth, LoRa, or MQTT transmitting telemetry."
+        },
+        {
+          "name": "Cloud / Edge Processing",
+          "detail": "Aggregates readings, triggers alerts, and runs ML inference."
+        }
+      ],
+      "applications": [
+        "Smart agriculture and soil-moisture irrigation",
+        "Industrial predictive maintenance",
+        "Smart homes, grids, and wearable health monitors"
+      ],
       "domain": "Artificial Intelligence",
       "subdomain": "Connected & Edge Systems",
       "misconceptions": [
@@ -286,6 +315,22 @@
         "Artificial Intelligence",
         "Large Language Model",
         "Deep Learning"
+      ],
+      "howItWorks": "Learns probability distributions over training tokens, latents, or pixels using transformers or diffusion models, then samples novel outputs conditioned on user prompts.",
+      "components": [
+        {
+          "name": "Foundation Backbone",
+          "detail": "Large transformer or diffusion architecture trained via self-supervision."
+        },
+        {
+          "name": "Conditioning & Decoding",
+          "detail": "Prompt embeddings, temperature/top-p sampling, or CFG guidance."
+        }
+      ],
+      "applications": [
+        "Drafting, summarization, and code assistance",
+        "Text-to-image, audio, and video synthesis",
+        "Synthetic data generation and prototyping"
       ],
       "domain": "Artificial Intelligence",
       "subdomain": "Generative AI & LLMs",
@@ -316,6 +361,26 @@
         "Deep Learning",
         "Neural Network"
       ],
+      "howItWorks": "Autoregressively predicts next tokens using stacked self-attention layers over vast text corpora, typically followed by instruction tuning (SFT) and preference alignment (RLHF/DPO).",
+      "components": [
+        {
+          "name": "Tokenizer & Embeddings",
+          "detail": "Maps text to subword token IDs and dense vectors."
+        },
+        {
+          "name": "Transformer Blocks",
+          "detail": "Causal multi-head self-attention, norms, and FFN layers."
+        },
+        {
+          "name": "Alignment & Decoding",
+          "detail": "SFT/RLHF tuning plus controlled sampling."
+        }
+      ],
+      "applications": [
+        "Conversational assistants and document Q&A",
+        "Code generation, debugging, and translation",
+        "Information extraction and RAG synthesis"
+      ],
       "domain": "Artificial Intelligence",
       "subdomain": "Generative AI & LLMs",
       "misconceptions": [
@@ -344,6 +409,22 @@
         "Machine Learning",
         "Artificial Intelligence"
       ],
+      "howItWorks": "Inputs multiply by layer weights plus biases, pass through nonlinear activations (ReLU/GELU/Sigmoid), compute prediction loss, and iteratively update weights via backpropagation and gradient descent.",
+      "components": [
+        {
+          "name": "Input, Hidden & Output Layers",
+          "detail": "Stacked layers transforming raw signals into predictions."
+        },
+        {
+          "name": "Weights, Biases & Activations",
+          "detail": "Learnable parameters plus nonlinear shaping."
+        }
+      ],
+      "applications": [
+        "Image and speech recognition",
+        "Natural language understanding",
+        "Tabular and time-series forecasting"
+      ],
       "domain": "Deep Learning",
       "subdomain": "Neural Network Fundamentals",
       "misconceptions": [
@@ -369,6 +450,26 @@
         "Large Language Model (LLM)",
         "Generative AI",
         "Natural Language Processing (NLP)"
+      ],
+      "howItWorks": "Structures clear instructions, context grounding, constraints, few-shot demonstrations, and explicit output schemas to steer pretrained model probabilities reliably without modifying weights.",
+      "components": [
+        {
+          "name": "Task & Role Instruction",
+          "detail": "Clarifies exact objective, tone, and boundaries."
+        },
+        {
+          "name": "Context & Examples",
+          "detail": "Supplies grounded facts and few-shot formatting cues."
+        },
+        {
+          "name": "Output Specification",
+          "detail": "Defines target JSON, bullets, tables, or length."
+        }
+      ],
+      "applications": [
+        "Structured data extraction and classification",
+        "RAG grounding and summarization templates",
+        "Evaluating and standardizing AI assistant prompts"
       ],
       "domain": "Artificial Intelligence",
       "subdomain": "Generative AI & LLMs",
@@ -3848,53 +3949,6 @@
       "relatedConcepts": [
         "Time-Series Cross-Validation (Expanding/Rolling)",
         "Data Leakage"
-      ],
-      "source": "DOERA AI Curated Reference Knowledge (CC0-1.0 compatible)"
-    },
-    {
-      "id": "artificial_intelligence",
-      "title": "Artificial Intelligence (AI)",
-      "category": "Artificial Intelligence",
-      "domain": "Artificial Intelligence",
-      "subdomain": "AI Fundamentals",
-      "aliases": [
-        "a.i."
-      ],
-      "alternativeTerms": [
-        "Machine Intelligence",
-        "Computational Intelligence"
-      ],
-      "definition": "Artificial Intelligence is the broad computer science discipline of building systems capable of performing tasks associated with human intelligence, such as reasoning, perception, language understanding, planning, and learning.",
-      "simple": "AI is the umbrella field of making computers act smartly—whether through rules, search, logic, or learning from data.",
-      "howItWorks": "AI systems perceive inputs, represent knowledge or patterns internally, reason or compute decisions, and act toward a goal using rule-based logic, probabilistic models, search, or machine learning.",
-      "components": [
-        {
-          "name": "Perception & Input",
-          "detail": "Reads text, images, audio, sensors, or structured state."
-        },
-        {
-          "name": "Reasoning & Learning",
-          "detail": "Uses logic, search, planning, or ML to choose actions."
-        },
-        {
-          "name": "Action & Output",
-          "detail": "Produces answers, predictions, plans, or physical commands."
-        }
-      ],
-      "example": "A chess engine using tree search, an expert diagnostic rule base, and a voice assistant using neural networks are all AI systems.",
-      "applications": [
-        "Virtual assistants and search ranking",
-        "Autonomous navigation and robotics",
-        "Fraud detection and medical decision support"
-      ],
-      "misconceptions": [
-        "AI is not synonymous with Machine Learning or Deep Learning; ML is a subset of AI, and rule-based or search-based AI requires no learning from data."
-      ],
-      "relatedConcepts": [
-        "Machine Learning",
-        "Deep Learning",
-        "Data Science",
-        "Intelligent Agent"
       ],
       "source": "DOERA AI Curated Reference Knowledge (CC0-1.0 compatible)"
     },
@@ -12821,52 +12875,6 @@
         "Robotics",
         "Human-in-the-Loop",
         "Embodied AI"
-      ],
-      "source": "DOERA AI Curated Reference Knowledge (CC0-1.0 compatible)"
-    },
-    {
-      "id": "machine_learning",
-      "title": "Machine Learning (ML)",
-      "category": "Machine Learning",
-      "domain": "Machine Learning",
-      "subdomain": "Learning Paradigms",
-      "aliases": [
-        "machine learning"
-      ],
-      "alternativeTerms": [
-        "Statistical Learning"
-      ],
-      "definition": "Machine Learning is a subfield of Artificial Intelligence where algorithms learn statistical patterns and decision rules directly from data to make predictions or decisions without being explicitly programmed with fixed if-then rules.",
-      "simple": "Teaching computers using lots of examples instead of hand-coding every single rule.",
-      "howItWorks": "Training adjusts internal model parameters to minimize a loss function on data; validation on unseen examples tests generalization.",
-      "components": [
-        {
-          "name": "Training Data",
-          "detail": "Historical examples capturing patterns."
-        },
-        {
-          "name": "Model & Objective",
-          "detail": "Hypothesis family plus error metric to minimize."
-        },
-        {
-          "name": "Generalization",
-          "detail": "Performance on fresh unseen inputs."
-        }
-      ],
-      "example": "Training a spam filter on thousands of labeled emails so it spots new junk messages automatically.",
-      "applications": [
-        "Spam and fraud detection",
-        "Demand forecasting",
-        "Recommendation systems"
-      ],
-      "misconceptions": [
-        "Machine Learning is a subset of AI—not all AI requires ML (rule-based and search systems do not), and ML is not automatically Deep Learning."
-      ],
-      "relatedConcepts": [
-        "Artificial Intelligence",
-        "Deep Learning",
-        "Data Science",
-        "Supervised Learning"
       ],
       "source": "DOERA AI Curated Reference Knowledge (CC0-1.0 compatible)"
     },
