@@ -163,7 +163,7 @@ export function extractCandidateConceptPhrase(text = '') {
     /^(?:please|kindly|now|can\s+you|could\s+you|give\s+me|tell\s+me\s+about|tell\s+me|let\s+me\s+know|help\s+me\s+understand)\s+/i,
     /^(?:the\s+)?(?:specific|exact|actual|full)?\s*(?:meaning|definition|origin)\s+(?:of|for)\s+/i,
     /^(?:what\s+is\s+meant\s+by|what\s+do\s+(?:you|u)\s+mean\s+by|what\s+does\s+|what\s+is\s+(?:the\s+)?(?:meaning|definition)\s+(?:of|for)|what\s+is|what\s+are|explain|define|describe|about)\s+/i,
-    /^(?:the\s+concept\s+of|the\s+term\s+|(?:the\s+)?name\s+|a|an|the)\s+/i,
+    /^(?:the\s+concept\s+of|the\s+term|(?:the\s+)?name|a|an|the)\s+/i,
   ];
   for (let pass = 0; pass < 4; pass++) {
     let changed = false;
