@@ -1,0 +1,92 @@
+{
+  "metadata": {
+    "domain": "science_mathematics_and_data_analysis",
+    "license": "Original DOERA AI Reference Curated Knowledge (CC0-1.0 compatible)",
+    "version": "1.0.0"
+  },
+  "concepts": [
+    {
+      "id": "quantum_physics",
+      "title": "Quantum Physics (Quantum Mechanics)",
+      "category": "Physics & Science",
+      "aliases": ["quantum physics", "quantum mechanics", "quantum theory"],
+      "definition": "Quantum physics (quantum mechanics) is the branch of physics that describes the behavior of matter and energy at atomic and subatomic scales, where energy and other quantities exist in discrete packets (quanta) and particles exhibit probabilistic, wave-like behavior.",
+      "simple": "Quantum physics is the science of how the tiniest building blocks of the universe—like electrons and photons of light—behave. Unlike everyday objects, tiny particles can act like both waves and particles and follow probabilities rather than fixed paths.",
+      "howItWorks": "Key principles include wave-particle duality, quantization of energy levels, superposition (a system described as a combination of states before measurement), and the Heisenberg uncertainty principle (fundamental limits on simultaneously knowing exact position and momentum).",
+      "components": [
+        { "name": "Wave-Particle Duality", "detail": "Particles like electrons and light exhibit both wave and particle properties." },
+        { "name": "Superposition", "detail": "A quantum system can exist in a linear combination of states until measured." },
+        { "name": "Quantization", "detail": "Energy in atoms occurs in discrete steps rather than continuous values." },
+        { "name": "Entanglement", "detail": "Two or more particles can share correlated quantum states regardless of distance." }
+      ],
+      "example": "Semiconductors in computer chips, lasers, LED lights, and MRI medical scanners all rely on principles of quantum physics.",
+      "applications": [
+        "Transistors and modern microchips",
+        "Lasers and fiber-optic communications",
+        "MRI imaging in healthcare",
+        "Quantum computing and cryptography"
+      ],
+      "relatedConcepts": ["Quantum Computing", "Cryptography"]
+    },
+    {
+      "id": "quantum_computing",
+      "title": "Quantum Computing",
+      "category": "Computer Science & Physics",
+      "aliases": ["quantum computing", "quantum computer"],
+      "definition": "Quantum computing is a type of computation that uses quantum-mechanical phenomena—such as superposition and entanglement—via quantum bits (qubits) to solve certain complex mathematical problems much faster than classical computers.",
+      "simple": "Whereas regular computers use bits (0 or 1), quantum computers use qubits that can represent combinations of 0 and 1 through superposition, allowing specialized algorithms to tackle certain optimization and simulation problems.",
+      "components": [
+        { "name": "Qubits", "detail": "Quantum counterparts of classical bits that encode superpositions of |0⟩ and |1⟩." },
+        { "name": "Quantum Gates & Circuits", "detail": "Operations that manipulate qubit probabilities and entanglement." }
+      ],
+      "example": "Simulating molecular chemistry for drug discovery or factoring large integers with Shor's algorithm.",
+      "relatedConcepts": ["Quantum Physics", "Algorithm", "Cryptography"]
+    },
+    {
+      "id": "statistics",
+      "title": "Statistics",
+      "category": "Mathematics & Data Science",
+      "aliases": ["statistics", "statistical analysis", "descriptive statistics", "inferential statistics"],
+      "definition": "Statistics is the branch of mathematics focused on collecting, organizing, analyzing, interpreting, and presenting quantitative data to summarize patterns and make informed decisions under uncertainty.",
+      "simple": "Statistics is the math of turning raw numbers into clear insights—like calculating averages, spotting trends, and testing whether a result is real or just coincidence.",
+      "components": [
+        { "name": "Descriptive Statistics", "detail": "Summarizes data using measures like mean, median, mode, variance, standard deviation, and charts." },
+        { "name": "Inferential Statistics", "detail": "Uses sample data to draw conclusions or make predictions about a larger population (hypothesis testing, confidence intervals)." },
+        { "name": "Probability & Distributions", "detail": "Models the likelihood of events (e.g., normal, binomial distributions)." }
+      ],
+      "example": "Computing the average, median, and spread of exam scores in a class, or running an A/B test to compare two website designs.",
+      "applications": [
+        "Scientific research and clinical trials",
+        "Business forecasting and quality control",
+        "Machine learning and exploratory data analysis"
+      ],
+      "relatedConcepts": ["Exploratory Data Analysis (EDA)", "Data Science", "Machine Learning"]
+    },
+    {
+      "id": "eda",
+      "title": "EDA (Exploratory Data Analysis)",
+      "category": "Data Science & Statistics",
+      "aliases": ["eda", "exploratory data analysis"],
+      "definition": "Exploratory Data Analysis (EDA) is the initial step in data science and statistics of inspecting, summarizing, and visualizing a dataset to understand its structure, distributions, missing values, outliers, and relationships before formal modeling.",
+      "simple": "EDA means taking a careful first look at a dataset—checking summary numbers, spotting missing or unusual values, and drawing charts—before building models or drawing conclusions.",
+      "howItWorks": "Analysts inspect column types, compute summary statistics (mean, median, min, max, standard deviation), check for duplicates/nulls, plot histograms or scatter plots, and examine correlations.",
+      "components": [
+        { "name": "Data Quality Checks", "detail": "Identifying missing values, duplicates, and inconsistent types." },
+        { "name": "Summary Statistics", "detail": "Measuring central tendency (mean, median) and spread (range, variance, IQR)." },
+        { "name": "Visualization", "detail": "Histograms, box plots, bar charts, and correlation heatmaps." }
+      ],
+      "example": "Checking a sales CSV for missing dates, plotting monthly revenue trends, and flagging unusually large outlier orders before forecasting.",
+      "relatedConcepts": ["Statistics", "Data Science", "Data Visualization", "Data Normalization"]
+    },
+    {
+      "id": "data_visualization",
+      "title": "Data Visualization",
+      "category": "Data Science & Analytics",
+      "aliases": ["data visualization", "data viz"],
+      "definition": "Data visualization is the graphical representation of information and quantitative data using visual elements such as charts, graphs, plots, and dashboards to communicate patterns, trends, and outliers clearly.",
+      "simple": "Data visualization turns rows of numbers into visual charts—like bar charts, line graphs, and scatter plots—so insights are easy to spot at a glance.",
+      "example": "Using a line chart to show monthly website traffic growth or a bar chart to compare sales by region.",
+      "relatedConcepts": ["EDA (Exploratory Data Analysis)", "Statistics", "Business Intelligence"]
+    }
+  ]
+}

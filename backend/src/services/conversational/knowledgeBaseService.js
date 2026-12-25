@@ -630,7 +630,7 @@ export function answerGeneralQuestion(query = '', convState = {}) {
 
   // 0c. Proper nouns, brands, AI models, programming languages & personal names
   const entityHit = findEntityEntry(raw);
-  if (entityHit && /\b(?:what\s+is|who\s+is|what\s+does|explain|define|tell\s+me\s+about)\b/i.test(lower)) {
+  if (entityHit && /\b(?:what\s+is|who\s+is|what\s+does|explain|define|tell\s+me\s+about|give\s+me|meaning\s+(?:of|for)|the\s+name)\b/i.test(lower)) {
     return {
       handled: true,
       topicId: `entity:${entityHit.id}`,

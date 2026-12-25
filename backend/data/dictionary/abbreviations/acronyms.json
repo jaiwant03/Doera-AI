@@ -46,6 +46,8 @@
     "jwt": { "term": "JWT (JSON Web Token)", "meaning": "A compact, signed token format used to securely transmit authentication and authorization claims between parties." },
     "seo": { "term": "SEO (Search Engine Optimization)", "meaning": "Practices that improve a website's visibility and ranking in organic search results." },
     "faq": { "term": "FAQ (Frequently Asked Questions)", "meaning": "A concise list of common questions and clear answers about a topic or product." },
-    "asap": { "term": "ASAP (As Soon As Possible)", "meaning": "A common abbreviation meaning promptly or at the earliest opportunity." }
+    "asap": { "term": "ASAP (As Soon As Possible)", "meaning": "A common abbreviation meaning promptly or at the earliest opportunity." },
+    "eda": { "term": "EDA (Exploratory Data Analysis)", "meaning": "The initial data science step of inspecting, summarizing, and visualizing a dataset to understand distributions, missing values, outliers, and relationships before formal modeling." },
+    "swot": { "term": "SWOT (Strengths, Weaknesses, Opportunities, Threats)", "meaning": "A strategic planning framework used to evaluate internal strengths/weaknesses and external opportunities/threats." }
   }
 }

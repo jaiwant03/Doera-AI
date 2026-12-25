@@ -152,6 +152,21 @@
       ],
       "example": "Conducting a controlled A/B study with 200 students to test whether spaced-repetition flashcards improve exam retention.",
       "relatedConcepts": ["Critical Thinking", "Data Science", "Problem Solving"]
+    },
+    {
+      "id": "business_strategy",
+      "title": "Business Strategy",
+      "category": "Business & Management",
+      "aliases": ["business strategy", "corporate strategy", "competitive strategy"],
+      "definition": "Business strategy is the long-term plan of action an organization defines to achieve its objectives, build sustainable competitive advantage, allocate resources effectively, and deliver distinct value to customers.",
+      "simple": "Business strategy is a company's big-picture game plan for deciding what goals to chase, how to stand out from competitors, and where to invest time and money.",
+      "components": [
+        { "name": "Vision & Long-Term Goals", "detail": "Clarifying where the organization wants to be and measurable targets (KPIs)." },
+        { "name": "Market & Competitive Analysis", "detail": "Assessing customers, competitors, and SWOT (Strengths, Weaknesses, Opportunities, Threats)." },
+        { "name": "Resource Allocation & Execution", "detail": "Prioritizing budget, talent, and initiatives with the highest impact." }
+      ],
+      "example": "A software company focusing on affordable mobile-first tools for small businesses to differentiate from complex enterprise competitors.",
+      "relatedConcepts": ["Entrepreneurship", "Leadership", "Project Management", "Digital Marketing"]
     }
   ]
 }

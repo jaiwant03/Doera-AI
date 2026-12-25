@@ -452,6 +452,63 @@
       ],
       "example": "Your browser resolving a domain name via DNS and fetching a web page over HTTPS from a cloud server.",
       "relatedConcepts": ["API", "Cloud Computing", "Cybersecurity", "Operating System (OS)"]
+    },
+    {
+      "id": "react_hooks",
+      "title": "React Hooks",
+      "category": "Frontend Development & React",
+      "aliases": ["react hooks", "hooks in react", "react hook"],
+      "definition": "React Hooks are built-in (or custom) JavaScript functions introduced in React 16.8 that let functional components manage state, perform side effects, access context, and optimize performance without writing class components.",
+      "simple": "Hooks allow React functional components to remember data (like a counter or form input) and run actions when data changes—using simple functions starting with `use`.",
+      "components": [
+        { "name": "useState", "detail": "Stores and updates local component state." },
+        { "name": "useEffect", "detail": "Runs side effects such as fetching data, subscriptions, or timers." },
+        { "name": "useContext", "detail": "Reads shared data (theme, auth user) without prop drilling." },
+        { "name": "useRef", "detail": "Holds a mutable value or DOM reference across renders." },
+        { "name": "useMemo / useCallback", "detail": "Memoizes expensive calculations or callbacks to avoid unnecessary re-renders." }
+      ],
+      "example": "Using `const [count, setCount] = useState(0);` to store a counter value and automatically update the screen whenever a user clicks a button.",
+      "relatedConcepts": ["React", "Frontend Development", "Full Stack Development"]
+    },
+    {
+      "id": "distributed_systems",
+      "title": "Distributed Systems",
+      "category": "Systems & Architecture",
+      "aliases": ["distributed systems", "distributed system"],
+      "definition": "A distributed system is a collection of independent computers (nodes) connected over a network that coordinate to appear and operate as a single coherent system for users.",
+      "simple": "A distributed system splits work and data across multiple servers working together so apps stay fast, reliable, and online even if one machine fails.",
+      "example": "Cloud databases replicating data across multiple regions, or microservices handling checkout and inventory on separate servers.",
+      "relatedConcepts": ["Scalability", "Microservices", "Cloud Computing"]
+    },
+    {
+      "id": "software_architecture",
+      "title": "Software Architecture",
+      "category": "Software Engineering",
+      "aliases": ["software architecture", "system architecture"],
+      "definition": "Software architecture is the high-level structural design of a software system—defining its major components, their responsibilities, interfaces, data flows, and quality trade-offs (scalability, security, maintainability).",
+      "simple": "Software architecture is the blueprint of an application: how the frontend, backend, APIs, databases, and services are organized and work together.",
+      "example": "Choosing a three-tier MERN architecture (React frontend, Node.js/Express API, MongoDB database) or a microservices layout.",
+      "relatedConcepts": ["Software Engineering", "Microservices", "Scalability"]
+    },
+    {
+      "id": "cryptography",
+      "title": "Cryptography",
+      "category": "Security & Mathematics",
+      "aliases": ["cryptography", "encryption"],
+      "definition": "Cryptography is the mathematical practice of securing communication and data through techniques such as encryption, decryption, digital signatures, and cryptographic hashing so unauthorized parties cannot read or tamper with it.",
+      "simple": "Cryptography scrambles sensitive information into unreadable code using mathematical keys so only authorized people or systems can read or verify it.",
+      "example": "HTTPS (TLS) encrypting traffic between your browser and a website, and bcrypt hashing user passwords before storing them.",
+      "relatedConcepts": ["Cybersecurity", "Blockchain", "Computer Networks"]
+    },
+    {
+      "id": "graphql",
+      "title": "GraphQL",
+      "category": "APIs & Web Development",
+      "aliases": ["graphql"],
+      "definition": "GraphQL is an open-source query language and runtime for APIs that lets clients request the exact shape and fields of data they need from a single typed endpoint.",
+      "simple": "Instead of calling multiple REST endpoints that return extra fields, GraphQL lets the frontend ask for precisely the data fields it needs in one query.",
+      "example": "Querying a user's name and latest three orders in a single GraphQL request.",
+      "relatedConcepts": ["API", "Frontend Development", "Backend Development"]
     }
   ]
 }
