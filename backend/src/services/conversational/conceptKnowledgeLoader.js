@@ -112,6 +112,23 @@ function buildIndex() {
     }
   }
 
+  // Proper nouns, brands, products, AI models, and personal names
+  const entityData = readJsonSafe('entities/proper_nouns_and_entities.json') || {};
+  const entityAliasMap = new Map();
+  const sortedEntityAliases = [];
+  for (const ent of entityData.entities || []) {
+    if (!ent || !ent.id || !ent.summary) continue;
+    const keys = new Set([ent.name, ...(ent.aliases || [])]);
+    for (const k of keys) {
+      const norm = normalizePhraseKey(k);
+      if (norm && !entityAliasMap.has(norm)) {
+        entityAliasMap.set(norm, ent);
+        sortedEntityAliases.push(norm);
+      }
+    }
+  }
+  sortedEntityAliases.sort((a, b) => b.length - a.length);
+
   _cache = {
     conceptsById,
     conceptAliasMap,
@@ -123,6 +140,8 @@ function buildIndex() {
     irregularVerbs,
     vocabMap,
     acronymMap,
+    entityAliasMap,
+    sortedEntityAliases,
   };
   return _cache;
 }
@@ -252,6 +271,27 @@ export function findAcronym(abbr = '') {
   return idx.acronymMap.get(key) || null;
 }
 
+export function findEntityEntry(text = '') {
+  const idx = buildIndex();
+  const candidate = extractCandidateConceptPhrase(text);
+  const normCandidate = normalizePhraseKey(candidate);
+  if (normCandidate && idx.entityAliasMap.has(normCandidate)) {
+    return idx.entityAliasMap.get(normCandidate);
+  }
+  return null;
+}
+
+export function formatEntityResponse(ent) {
+  if (!ent) return '';
+  const parts = [`**${ent.name}** *(${ent.entityType})*`, ent.summary];
+  if (ent.details) parts.push(ent.details);
+  if (ent.secondaryNote) parts.push(`**Other context:** ${ent.secondaryNote}`);
+  if (Array.isArray(ent.related) && ent.related.length > 0) {
+    parts.push(`**Related:** ${ent.related.join(', ')}`);
+  }
+  return parts.join('\n\n');
+}
+
 export function getKnowledgeInventoryStats() {
   const idx = buildIndex();
   return {
@@ -262,5 +302,6 @@ export function getKnowledgeInventoryStats() {
     irregularVerbs: Object.keys(idx.irregularVerbs).length,
     curatedVocabWords: idx.vocabMap.size,
     acronyms: idx.acronymMap.size,
+    entities: new Set(idx.entityAliasMap.values()).size,
   };
 }
