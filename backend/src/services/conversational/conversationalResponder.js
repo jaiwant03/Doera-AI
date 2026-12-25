@@ -500,11 +500,7 @@ export function generateConversationalResponse(text = '', options = {}) {
         intent === CONVERSATIONAL_INTENTS.DICTIONARY_DEFINITION
         || intent === CONVERSATIONAL_INTENTS.WORD_EXPLANATION
     ) {
-        if (parseTranslationQuery(trimmed, convState)) {
-        return CONVERSATIONAL_INTENTS.TRANSLATION;
-    }
-
-    const dictQuery = parseDictionaryQuery(trimmed, convState);
+        const dictQuery = parseDictionaryQuery(trimmed, convState);
         if (dictQuery) {
             if (dictQuery.isSentenceRequest) {
                 return {
@@ -593,11 +589,21 @@ export function generateConversationalResponse(text = '', options = {}) {
         }
     }
 
-    // 6. Honest fallback for out-of-scope or ambiguous questions (never fabricate facts)
+    // 6. Honest fallback for empty, out-of-scope, or ambiguous questions (never fabricate facts)
+    if (!trimmed) {
+        return {
+            conversationalIntent: CONVERSATIONAL_INTENTS.UNKNOWN_OR_NEEDS_CLARIFICATION,
+            response: `I'm here to help! Ask me about a word meaning, technical concept, translation (English, Tamil, Telugu, Malayalam, Kannada, or Hindi), or a task you'd like to work on.`,
+            topicId: convState.lastTopicId || null,
+            topicTitle: convState.lastTopicTitle || null,
+            listedItems: convState.lastListedItems || [],
+        };
+    }
+
     if (trimmed.split(/\s+/).length <= 2 && !/[?]/.test(trimmed)) {
         return {
             conversationalIntent: CONVERSATIONAL_INTENTS.UNKNOWN_OR_NEEDS_CLARIFICATION,
-            response: `Could you share a little more detail about what you're looking for with **"${trimmed}"**? For example, would you like a definition, an explanation, a step-by-step guide, or help planning something?`,
+            response: `Could you share a little more detail about what you're looking for with **"${trimmed}"**? For example, would you like a definition, an explanation, or an example?`,
             topicId: convState.lastTopicId || null,
             topicTitle: convState.lastTopicTitle || null,
             listedItems: convState.lastListedItems || [],
@@ -607,12 +613,9 @@ export function generateConversationalResponse(text = '', options = {}) {
     return {
         conversationalIntent: intent,
         response: [
-            `I don't have a verified built-in knowledge entry for that specific question, and I don't want to guess or make up inaccurate details.`,
+            `I don't have enough reliable information in my offline knowledge library to answer that accurately without guessing.`,
             '',
-            `If you'd like, you can:`,
-            `- **Share a bit more context** or paste relevant notes/documents (PDF, Word, PPTX, Excel, or CSV) so I can analyze them for you.`,
-            `- **Ask about a specific concept, word definition, or comparison** (for example: *"What is machine learning?"* or *"What does resilience mean?"*).`,
-            `- **Ask me to plan, organize, or draft an email** with your goals and constraints.`,
+            `If you share a bit more context or clarify the specific term or concept, I'll do my best to help.`,
         ].join('\n'),
         topicId: convState.lastTopicId || null,
         topicTitle: convState.lastTopicTitle || null,
