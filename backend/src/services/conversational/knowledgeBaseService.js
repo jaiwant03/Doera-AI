@@ -726,8 +726,25 @@ export function answerGeneralQuestion(query = '', convState = {}) {
   }
   const wantsTechnologies = /\b(?:technologies|tech\s*stack|tools|frameworks|languages)\b/i.test(lower);
   const wantsHowItWorks = /\b(?:how\s+does\s+(?:it|this)\s+work|how\s+it\s+works)\b/i.test(lower);
-  if (!matched && (fmt.wantsExamples || fmt.wantsAdvantages || fmt.wantsApplications || fmt.isSimple || fmt.isDetailed || fmt.isTable || wantsTechnologies || wantsHowItWorks) && Boolean(lastEntry)) {
+  const wantsSameConcept = /\b(?:the\s+same\s+concept|this\s+concept|that\s+concept|the\s+same\s+topic|more\s+detail|elaborate|tell\s+me\s+more)\b/i.test(lower);
+  if (!matched && (fmt.wantsExamples || fmt.wantsAdvantages || fmt.wantsApplications || fmt.isSimple || fmt.isDetailed || fmt.isTable || wantsTechnologies || wantsHowItWorks || wantsSameConcept) && Boolean(lastEntry)) {
     matched = { id: convState.lastTopicId, entry: lastEntry };
+  }
+
+  // Interesting facts about computers
+  if (!matched && /\b(?:interesting|fun\s+fact|cool\s+fact)\b/i.test(lower) && /\bcomputers?\b/i.test(lower)) {
+    return {
+      handled: true,
+      topicId: 'computers_facts',
+      topicTitle: 'Computers',
+      listedItems: [],
+      answer: [
+        `Here are a few genuinely interesting facts about computers:`,
+        `- **Origin of "debugging":** In 1947, engineers (including Grace Hopper's team) found an actual moth stuck inside a relay of the Harvard Mark II computer and taped it into the logbook as the *"first actual case of bug being found."*`,
+        `- **Binary simplicity:** Everything a modern computer does—video, AI, spreadsheets, music—is ultimately represented as sequences of just two digits: **0** and **1** (off and on electrical states).`,
+        `- **Shrinking scale:** Early general-purpose computers like ENIAC (1945) filled an entire room and weighed ~27 metric tons, whereas a modern smartphone processor holds billions of transistors and is orders of magnitude faster.`,
+      ].join('\n\n'),
+    };
   }
 
   // 3b. Check Grammar topics if not matched as a general/technical concept

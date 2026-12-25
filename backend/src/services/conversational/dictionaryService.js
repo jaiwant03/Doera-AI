@@ -629,7 +629,7 @@ export function parseDictionaryQuery(text = '', convState = {}) {
   let clean = raw.replace(/[?!.]+$/g, '').trim();
 
   // Strip natural conversational lead-ins iteratively so arbitrary phrasing reaches dictionary matching
-  const LEAD_IN_RE = /^(?:(?:hey|hi|hello)\s+doera(?:\s*ai)?[,!\s]+|(?:please|kindly|then|so|well|okay|ok)[,!\s]+|(?:i\s+(?:want|would\s+like|need)\s+to\s+know|i'd\s+like\s+to\s+know|i'm\s+wondering|do\s+you\s+know|can\s+(?:you|u)(?:\s+please)?(?:\s+tell(?:\s+me)?|\s+explain(?:\s+to\s+me)?)?|could\s+you(?:\s+please)?(?:\s+tell(?:\s+me)?|\s+explain(?:\s+to\s+me)?)?|tell(?:\s+me)?|let\s+me\s+know|help\s+me\s+understand)\s+)/i;
+  const LEAD_IN_RE = /^(?:(?:hey|hi|hello)\s+doera(?:\s*ai)?[,!\s]+|(?:please|kindly|now|then|so|well|okay|ok)[,!\s]+|(?:i\s+(?:want|would\s+like|need)\s+to\s+know|i'd\s+like\s+to\s+know|i'm\s+wondering|do\s+you\s+know|can\s+(?:you|u)(?:\s+please)?(?:\s+tell(?:\s+me)?|\s+explain(?:\s+to\s+me)?)?|could\s+you(?:\s+please)?(?:\s+tell(?:\s+me)?|\s+explain(?:\s+to\s+me)?)?|tell(?:\s+me)?|let\s+me\s+know|help\s+me\s+understand)\s+)/i;
   for (let i = 0; i < 3; i++) {
     const next = clean.replace(LEAD_IN_RE, '').trim();
     if (next === clean) break;
@@ -658,13 +658,21 @@ export function parseDictionaryQuery(text = '', convState = {}) {
     return { word: '', isSentenceRequest: true };
   }
 
-  // "explain this word" / "meaning of this word" / "what does this word mean in simple English"
-  if (/^(?:explain\s+this\s+word|what\s+(?:is\s+the\s+meaning\s+of\s+this\s+word|does\s+this\s+word\s+mean(?:\s+in\s+(?:simple|easy)\s+(?:english|words|terms))?)|(?:the\s+)?meaning\s+of\s+this\s+word)$/i.test(clean)) {
+  // "explain this word" / "what does it mean?" / "what does it means?"
+  if (/^(?:explain\s+this\s+word|what\s+(?:is\s+the\s+meaning\s+of\s+this\s+word|does\s+(?:this\s+word|it|that|this)\s+means?(?:\s+in\s+(?:simple|easy)\s+(?:english|words|terms))?)|(?:the\s+)?meaning\s+of\s+(?:this\s+word|it|that))$/i.test(clean)) {
     const prev = convState?.lastDictionaryWord || null;
     if (prev) {
       return { word: prev, contextDomain: null, isSimple: /\b(?:simple|easy)\b/i.test(clean), isUsageRequest: false };
     }
+    if (convState?.lastTopicId) {
+      return null;
+    }
     return { word: '', isWordPromptRequest: true };
+  }
+
+  // Never send meta-references ("the same concept", "this concept", "your explanation") to dictionary/WordNet lookup
+  if (/\b(?:the\s+same\s+concept|this\s+concept|that\s+concept|your\s+explanation|the\s+previous\s+answer|the\s+same\s+topic)\b/i.test(clean)) {
+    return null;
   }
 
   // Follow-up dictionary queries using active lastDictionaryWord
@@ -782,7 +790,7 @@ export function parseDictionaryQuery(text = '', convState = {}) {
   const defMatch = clean.match(
     /^(?:(?:give\s+(?:me\s+)?(?:a\s+|the\s+)?)?(?:dictionary\s+)?(?:meaning|definition)\s+(?:(?:of|for)\s+)?|what\s+is\s+(?:the\s+)?(?:dictionary\s+)?(?:meaning|definition)\s+(?:of|for)\s+|what\s+is\s+meant\s+by\s+|what's\s+(?:the\s+)?(?:meaning|definition)\s+(?:of|for)\s+|what\s+do\s+(?:you|u)\s+mean\s+by\s+|what\s+means\s+|define\s+(?:the\s+word\s+)?|what\s+does\s+(?:the\s+word\s+)?|explain\s+the\s+(?:word|term|meaning\s+(?:of|for))\s+)["']?([a-zA-Z][a-zA-Z\s'.-]{1,45}?)["']?(?:\s+means?|\s+in\s+(?:simple|easy)\s+(?:english|words|terms))?$/i
   ) || clean.match(
-    /^what\s+(?:is\s+)?(?:the\s+word\s+)?["']?([a-zA-Z][a-zA-Z'-]{1,35})["']?\s+means?(?:\s+in\s+(?:simple|easy)\s+(?:english|words|terms))?$/i
+    /^what\s+(?:is\s+)?(?:the\s+word\s+)?["']?([a-zA-Z][a-zA-Z'-]{1,35})["']?\s+(?:means?|meaning|definition)(?:\s+in\s+(?:simple|easy)\s+(?:english|words|terms))?$/i
   ) || clean.match(
     /^["']?([a-zA-Z][a-zA-Z'-]{1,35})["']?\s+(?:meaning|definition)$/i
   );

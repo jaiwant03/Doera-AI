@@ -514,7 +514,7 @@ export function generateConversationalResponse(text = '', options = {}) {
             if (dictQuery.isWordPromptRequest) {
                 return {
                     conversationalIntent: intent,
-                    response: `Which word would you like me to explain? Just type the word (for example, *"transparency"* or *"resilience"*), and I'll share its meaning and an example.`,
+                    response: `Which word or concept would you like me to explain?`,
                     topicId: null,
                     topicTitle: null,
                     listedItems: [],
@@ -553,6 +553,30 @@ export function generateConversationalResponse(text = '', options = {}) {
                 response: special,
                 topicId: convState.lastTopicId || null,
                 topicTitle: convState.lastTopicTitle || null,
+                listedItems: convState.lastListedItems || [],
+            };
+        }
+    }
+
+    // 3b. Summarize previous assistant explanation faithfully
+    if (
+        intent === CONVERSATIONAL_INTENTS.SUMMARIZATION
+        && convState.lastAssistantMessage
+        && /\b(?:your\s+explanation|previous|that|it|this|above)\b/i.test(lower)
+    ) {
+        const rawLines = convState.lastAssistantMessage
+            .split(/\r?\n+/)
+            .map((l) => l.replace(/^#{1,4}\s*/, '').replace(/^[-*]\s*/, '').trim())
+            .filter((l) => l.length > 15);
+        const keyPoints = rawLines.slice(0, 3);
+        if (keyPoints.length > 0) {
+            const label = convState.lastTopicTitle || convState.lastDictionaryWord || 'the previous explanation';
+            return {
+                conversationalIntent: intent,
+                response: `Here is a concise summary of **${label}**:\n\n${keyPoints.map((p) => `- ${p}`).join('\n')}`,
+                topicId: convState.lastTopicId || null,
+                topicTitle: convState.lastTopicTitle || null,
+                lastDictionaryWord: convState.lastDictionaryWord || null,
                 listedItems: convState.lastListedItems || [],
             };
         }
