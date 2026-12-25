@@ -969,5 +969,45 @@ describe('DOERA AI 2.0 — Conversational Intelligence, Dictionary & Universal Q
       expect(cRes.statusCode).toBe(200);
       expect(cRes.payload.aiMessage.content).toMatch(/ENIAC|Grace Hopper|binary/i);
     });
+
+    test('executes Section 12 Science, Business, EDA, React Hooks, Proper-Name & Routing Collision Tests via sendMessage', async () => {
+      const s12User = await User.create({ name: 'Sec12', email: `s12-${Date.now()}@example.com`, password: 'Password123!' });
+      const checks = [
+        ['What is the meaning of Jaiwant?', /personal given name|given name/i],
+        ['Give me the specific meaning of the name Jaiwant.', /personal given name|given name/i],
+        ['What is quantum physics?', /atomic|subatomic|quanta|wave-particle/i],
+        ['What is quantum computing?', /qubits|superposition/i],
+        ['What is business strategy?', /long-term|competitive advantage|objectives/i],
+        ['What is statistics?', /descriptive|inferential|quantitative data/i],
+        ['What is EDA?', /Exploratory Data Analysis/i],
+        ['What are hooks in React?', /useState|useEffect|functional components/i],
+        ['What is distributed systems?', /independent computers|nodes|network/i],
+        ['What is software architecture?', /structural design|components|blueprint/i],
+        ['What is cryptography?', /encryption|hashing|keys/i],
+        ['What is GraphQL?', /query language|typed endpoint|APIs/i],
+        ['What is CI/CD pipelines?', /Continuous Integration|automated builds|tests/i],
+        ['What is the meaning of copper?', /reddish-brown|Cu|metal/i],
+        ['What is full stack development?', /frontend|backend|database/i],
+        ['What is pebbles?', /rounded rock|Pebble/i],
+        ['What is interoperability?', /exchange and use information/i],
+        ['What is ephemeral?', /short time|short-lived/i],
+      ];
+
+      for (const [q, re] of checks) {
+        const res = await callSendMessage({ message: q }, s12User);
+        expect(res.statusCode).toBe(200);
+        expect(res.payload.aiMessage.content).not.toMatch(/Dataset Required/i);
+        expect(res.payload.aiMessage.content).not.toMatch(/don't have enough reliable information/i);
+        expect(res.payload.aiMessage.content).toMatch(re);
+      }
+
+      // Routing collision: "Perform EDA on this uploaded Excel file." MUST route to DATA_ANALYSIS
+      const edaRoute = await universalIntentService.understandRequest(
+        'Perform EDA on this uploaded Excel file.',
+        [],
+        ''
+      );
+      expect(edaRoute.primaryCategory).toBe(CATEGORIES.DATA_ANALYSIS);
+    });
   });
 });
