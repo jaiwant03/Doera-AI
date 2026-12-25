@@ -918,5 +918,56 @@ describe('DOERA AI 2.0 — Conversational Intelligence, Dictionary & Universal Q
 
       console.log('=== SECTION 11 ENTITY & TRANSLATION OUTPUTS ===', JSON.stringify(s11Outputs, null, 2));
     });
+
+    test('fixes all 7 audit failures: transparency meaning, now explain resilience, contextless it, another example, summarize, same concept, computer facts', async () => {
+      const aUser = await User.create({ name: 'AuditFix', email: `af-${Date.now()}@example.com`, password: 'Password123!' });
+
+      // 1. "What is transparency meaning?"
+      const tm = await callSendMessage({ message: 'What is transparency meaning?' }, aUser);
+      expect(tm.statusCode).toBe(200);
+      expect(tm.payload.aiMessage.content).toMatch(/openness|honesty|clarity/i);
+
+      // 2. Contextless "what does it means?"
+      const itUser = await User.create({ name: 'AuditIt', email: `ait-${Date.now()}@example.com`, password: 'Password123!' });
+      const itRes = await callSendMessage({ message: 'what does it means?' }, itUser);
+      expect(itRes.statusCode).toBe(200);
+      expect(itRes.payload.aiMessage.content).toMatch(/Which word or concept/i);
+
+      // 3. Multi-turn: honesty -> another example -> now explain resilience -> opposite of resilience (not honesty)
+      const hUser = await User.create({ name: 'AuditHon', email: `ahon-${Date.now()}@example.com`, password: 'Password123!' });
+      const h1 = await callSendMessage({ message: 'What does honesty mean?' }, hUser);
+      const hCid = h1.payload.conversation._id;
+      expect(h1.payload.aiMessage.content).toMatch(/truthful|sincere/i);
+
+      const h2 = await callSendMessage({ conversationId: hCid, message: 'Give me another example.' }, hUser);
+      expect(h2.payload.aiMessage.content).toMatch(/accidentally break|admit it/i);
+
+      const h3 = await callSendMessage({ conversationId: hCid, message: 'Now explain resilience.' }, hUser);
+      expect(h3.payload.aiMessage.content).toMatch(/Resilience/i);
+      expect(h3.payload.aiMessage.content).toMatch(/recover|adapt/i);
+
+      const h4 = await callSendMessage({ conversationId: hCid, message: 'What is its opposite?' }, hUser);
+      expect(h4.payload.aiMessage.content).toMatch(/Resilience/i);
+      expect(h4.payload.aiMessage.content).not.toMatch(/dishonesty/i);
+
+      // 4. Multi-turn: machine learning -> summarize your explanation -> explain the same concept in more detail
+      const mlUser = await User.create({ name: 'AuditML', email: `aml-${Date.now()}@example.com`, password: 'Password123!' });
+      const m1 = await callSendMessage({ message: 'What is machine learning?' }, mlUser);
+      const mlCid = m1.payload.conversation._id;
+      expect(m1.payload.aiMessage.content).toMatch(/learn patterns/i);
+
+      const m2 = await callSendMessage({ conversationId: mlCid, message: 'Can you summarize your explanation?' }, mlUser);
+      expect(m2.payload.aiMessage.content).toMatch(/summary/i);
+      expect(m2.payload.aiMessage.content).toMatch(/Machine Learning|machine learning/i);
+
+      const m3 = await callSendMessage({ conversationId: mlCid, message: 'Explain the same concept in more detail.' }, mlUser);
+      expect(m3.payload.aiMessage.content).toMatch(/Machine Learning/i);
+      expect(m3.payload.aiMessage.content).not.toMatch(/couldn't find/i);
+
+      // 5. Interesting facts about computers
+      const cRes = await callSendMessage({ message: 'Tell me something interesting about computers.' }, aUser);
+      expect(cRes.statusCode).toBe(200);
+      expect(cRes.payload.aiMessage.content).toMatch(/ENIAC|Grace Hopper|binary/i);
+    });
   });
 });
