@@ -180,11 +180,26 @@ export function extractConversationalStateFromHistory(historyContext = '', rawMe
                 const items = extractListedItemsFromText(content);
                 if (items.length > 0) state.lastListedItems = items;
             }
-            if (!state.lastTopicId) {
+            if (!state.lastTopicId && role === 'user') {
                 const found = findKnowledgeTopic(content);
                 if (found) {
                     state.lastTopicId = found.id;
                     state.lastTopicTitle = found.entry.title;
+                }
+            }
+        }
+        // Fallback: if no user message directly named a topic, inspect assistant messages
+        if (!state.lastTopicId) {
+            for (let i = messages.length - 1; i >= 0; i--) {
+                const msg = messages[i];
+                const role = String(msg?.role || msg?.sender || '').toLowerCase();
+                if (role !== 'assistant') continue;
+                const content = String(msg?.content || msg?.text || '');
+                const found = findKnowledgeTopic(content);
+                if (found) {
+                    state.lastTopicId = found.id;
+                    state.lastTopicTitle = found.entry.title;
+                    break;
                 }
             }
         }
@@ -562,7 +577,7 @@ export function generateConversationalResponse(text = '', options = {}) {
     if (
         intent === CONVERSATIONAL_INTENTS.SUMMARIZATION
         && convState.lastAssistantMessage
-        && /\b(?:your\s+explanation|previous|that|it|this|above)\b/i.test(lower)
+        && /\b(?:your\s+explanation|previous|that|it|this|above)\b/i.test(trimmed)
     ) {
         const rawLines = convState.lastAssistantMessage
             .split(/\r?\n+/)
