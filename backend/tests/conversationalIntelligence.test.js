@@ -866,5 +866,57 @@ describe('DOERA AI 2.0 — Conversational Intelligence, Dictionary & Universal Q
 
       console.log('=== SECTION 14 ACCEPTANCE OUTPUTS ===', JSON.stringify(acceptanceOutputs, null, 2));
     });
+
+    test('executes Section 11 Proper Nouns, AI Models, Tech Concepts, Parser Variations & 6-Language Translation via sendMessage', async () => {
+      const s11User1 = await User.create({ name: 'S11A', email: `s11a-${Date.now()}@example.com`, password: 'Password123!' });
+      const s11User2 = await User.create({ name: 'S11B', email: `s11b-${Date.now()}@example.com`, password: 'Password123!' });
+
+      const entityAndTechChecks = [
+        // Proper nouns, personal names, brands & AI models
+        ['What is Jaiwant?', /personal given name|given name/i, s11User1],
+        ['What is Chrome?', /web browser|Google/i, s11User1],
+        ['What is ChatGPT?', /OpenAI|conversational AI/i, s11User1],
+        ['What is Gemini?', /Google|multimodal AI/i, s11User1],
+        ['What is Claude?', /Anthropic|AI/i, s11User1],
+        ['What is OpenAI?', /research|ChatGPT|GPT/i, s11User1],
+        ['What is Python?', /programming language/i, s11User1],
+        ['What is Java?', /object-oriented programming language|JVM/i, s11User1],
+        ['What is React?', /JavaScript library|user interfaces|Meta/i, s11User1],
+        ['What is Node.js?', /JavaScript runtime|V8/i, s11User1],
+        ['What is MongoDB?', /NoSQL document database|MERN/i, s11User1],
+        // Additional technical & dictionary concepts
+        ['What is MERN stack?', /MongoDB|Express|React|Node\.js/i, s11User1],
+        ['What is encapsulation?', /bundling data|private|methods/i, s11User1],
+        ['What is prompt engineering?', /prompts|AI models|instructions/i, s11User1],
+        ['What is anachronism?', /historical period|time period/i, s11User1],
+        ['What is negotiation?', /discussion|agreement|deal/i, s11User1],
+        // Natural-language parser variations
+        ['What is the meaning for relentless?', /continuing|without stopping|unyielding/i, s11User2],
+        ['What means aesthetic?', /beauty|visual|visually pleasing/i, s11User2],
+        ['Tell me copper meaning.', /reddish-brown|metal|Cu/i, s11User2],
+        ['What is copper used for?', /electrical wires|copper/i, s11User2],
+        // 6-Language Translation (English, Tamil, Telugu, Malayalam, Kannada, Hindi + cross-language pivot + honest boundary)
+        ['Translate honesty into Tamil.', /நேர்மை/, s11User2],
+        ['Copper meaning in Telugu.', /రాగి/, s11User2],
+        ['How do I say thank you in Malayalam?', /നന്ദി/, s11User2],
+        ['Translate How are you? into Kannada.', /ನೀವು ಹೇಗಿದ್ದೀರಿ/, s11User2],
+        ['Translate I do not know into Hindi.', /मुझे नहीं पता/, s11User2],
+        ['Translate from Hindi to Telugu: धन्यवाद', /ధన్యవాదాలు/, s11User2],
+        ['Convert காலை வணக்கம் into English.', /Good morning/i, s11User2],
+        ['Translate this arbitrary long sentence about quantum thermodynamics into Hindi.', /without external translation APIs|offline file-based lexicon/i, s11User2],
+      ];
+
+      const s11Outputs = {};
+      for (const [q, re, u] of entityAndTechChecks) {
+        const res = await callSendMessage({ message: q }, u);
+        expect(res.statusCode).toBe(200);
+        expect(res.payload.aiMessage.content).not.toMatch(/Dataset Required/i);
+        expect(res.payload.aiMessage.content).not.toMatch(/don't have a verified built-in knowledge entry/i);
+        expect(res.payload.aiMessage.content).toMatch(re);
+        s11Outputs[q] = res.payload.aiMessage.content.slice(0, 160);
+      }
+
+      console.log('=== SECTION 11 ENTITY & TRANSLATION OUTPUTS ===', JSON.stringify(s11Outputs, null, 2));
+    });
   });
 });

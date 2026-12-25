@@ -316,7 +316,7 @@ export function classifyConversationalIntent(text = '', { convState = {} } = {})
     if (/\b(?:write\s+(?:a\s+)?(?:short\s+)?(?:poem|story|haiku|slogan|tagline|quote|caption|welcome\s+note|thank\s*you\s+note)|tell\s+me\s+a\s+joke)\b/i.test(lower)) {
         return CONVERSATIONAL_INTENTS.CREATIVE_REQUEST;
     }
-    if (/\b(?:translate|in\s+(?:tamil|hindi|spanish|french|german|simple\s+english))\b/i.test(lower)) {
+    if (/\b(?:translate|in\s+(?:tamil|telugu|malayalam|kannada|hindi|spanish|french|german|simple\s+english))\b/i.test(lower)) {
         return CONVERSATIONAL_INTENTS.TRANSLATION;
     }
     if (/\b(?:summarize|summary|in\s+\d+\s+lines?|tldr|tl;dr)\b/i.test(lower)) {
