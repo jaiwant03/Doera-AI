@@ -3,7 +3,7 @@
     "domain": "ai_and_data_science",
     "license": "DOERA AI Curated Reference Knowledge (CC0-1.0 compatible)",
     "version": "2.0.0",
-    "recordCount": 1055,
+    "recordCount": 1057,
     "domains": 5,
     "subdomains": 56,
     "lastUpdated": "2026-12-25"
@@ -1700,6 +1700,44 @@
       "relatedConcepts": [
         "Bar Chart & Grouped / Stacked Bars",
         "Donut, Sunburst, Radar & Funnel Details"
+      ],
+      "source": "DOERA AI Curated Reference Knowledge (CC0-1.0 compatible)"
+    },
+    {
+      "id": "treemap_def",
+      "title": "Treemap",
+      "category": "Data Science & Analytics",
+      "domain": "Data Science & Analytics",
+      "subdomain": "Data Visualization",
+      "aliases": [
+        "treemap"
+      ],
+      "alternativeTerms": [
+        "Nested Rectangle Map"
+      ],
+      "definition": "A treemap packs hierarchical part-to-whole data as nested proportional rectangles filling 100% of a rectangular canvas—displaying dozens of categories and sub-categories compactly in one glance (color often encodes a 2nd metric like growth!).",
+      "simple": "Packing a budget or stock market into nested sized boxes—big boxes = biggest share, color = winning green vs falling red.",
+      "howItWorks": "Subdivides space recursively (\"squarified\" algorithm) preserving readable aspect ratios across nested hierarchy levels.",
+      "components": [
+        {
+          "name": "Space-Efficient Hierarchy",
+          "detail": "Shows 20–50 parts far cleaner than unreadable pie charts."
+        },
+        {
+          "name": "Area Precision Limit",
+          "detail": "Pair with tooltips for exact comparisons of close rectangles."
+        }
+      ],
+      "example": "Classic example: S&P 500 stock sector map or cloud storage folder space analyzer.",
+      "applications": [
+        "Market maps, disk analyzers, budgets"
+      ],
+      "misconceptions": [
+        "Fails gracefully on tiny sliver labels and negative values (cannot draw negative area!)."
+      ],
+      "relatedConcepts": [
+        "Donut, Sunburst, Radar & Funnel Details",
+        "Data Visualization & Grammar of Graphics"
       ],
       "source": "DOERA AI Curated Reference Knowledge (CC0-1.0 compatible)"
     },
@@ -25560,6 +25598,48 @@
       "source": "DOERA AI Curated Reference Knowledge (CC0-1.0 compatible)"
     },
     {
+      "id": "data_visualization_grammar",
+      "title": "Data Visualization & Grammar of Graphics",
+      "category": "Data Science & Analytics",
+      "domain": "Data Science & Analytics",
+      "subdomain": "Data Visualization",
+      "aliases": [
+        "grammar of graphics",
+        "colorblind safe palettes"
+      ],
+      "alternativeTerms": [
+        "InfoVis"
+      ],
+      "definition": "Data visualization encodes quantitative patterns, comparisons, distributions, and relationships into visual marks (position, length, angle, color, area) grounded in perceptual science—structured systematically by the **Grammar of Graphics** (data → aesthetics → geometry → scales → facets).",
+      "simple": "Turning tables of numbers into clear, honest pictures that let human eyes spot patterns, trends, and anomalies in seconds.",
+      "howItWorks": "Human perception decodes shared position/length far more accurately than angles/areas; choose colorblind-safe perceptually uniform palettes (Viridis, Okabe-Ito).",
+      "components": [
+        {
+          "name": "Visual Channels",
+          "detail": "Position > Length > Angle > Area > Color shade."
+        },
+        {
+          "name": "Honest Scales",
+          "detail": "Bar charts MUST start baselines at zero!"
+        }
+      ],
+      "example": "ggplot2, Vega-Lite, Altair, Plotly, and interactive BI analytics dashboards.",
+      "applications": [
+        "EDA & reporting",
+        "Interactive dashboards",
+        "Scientific publishing"
+      ],
+      "misconceptions": [
+        "3D pie charts and truncated bar axes mislead audiences wildly—simpler 2D aligned views win clarity."
+      ],
+      "relatedConcepts": [
+        "Bar Chart & Histogram",
+        "Scatter & Box Plot",
+        "Exploratory Data Analysis"
+      ],
+      "source": "DOERA AI Curated Reference Knowledge (CC0-1.0 compatible)"
+    },
+    {
       "id": "bar_histogram_line",
       "title": "Bar Chart, Histogram & Line Chart",
       "category": "Data Science & Analytics",
@@ -25691,7 +25771,6 @@
       "domain": "Data Science & Analytics",
       "subdomain": "Data Visualization",
       "aliases": [
-        "treemap",
         "funnel chart"
       ],
       "alternativeTerms": [
