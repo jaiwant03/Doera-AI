@@ -1,0 +1,114 @@
+{
+  "metadata": {
+    "domain": "proper_nouns_brands_products_ai_models_and_names",
+    "license": "Original DOERA AI Reference Entity Knowledge (CC0-1.0 compatible)",
+    "version": "1.0.0"
+  },
+  "entities": [
+    {
+      "id": "jaiwant",
+      "name": "Jaiwant",
+      "entityType": "Personal Name",
+      "aliases": ["jaiwant"],
+      "summary": "**Jaiwant** is a personal given name (commonly used in India).",
+      "details": "As a personal name, it identifies an individual rather than a standard English dictionary word. Because DOERA does not fabricate unverified name etymologies, I can only note that it is a given name; if you are asking about a specific person or meaning in a family/cultural context, feel free to share more details.",
+      "secondaryNote": null
+    },
+    {
+      "id": "chatgpt",
+      "name": "ChatGPT",
+      "entityType": "AI Model / Product",
+      "aliases": ["chatgpt", "chat gpt"],
+      "summary": "**ChatGPT** is a conversational AI assistant developed by **OpenAI**, powered by OpenAI's GPT (Generative Pre-trained Transformer) family of large language models.",
+      "details": "It is designed to understand natural-language prompts and generate human-like responses for writing, coding, summarizing, brainstorming, and question answering.",
+      "related": ["OpenAI", "Large Language Model (LLM)", "Generative AI", "Gemini", "Claude"]
+    },
+    {
+      "id": "gemini",
+      "name": "Gemini",
+      "entityType": "AI Model / Product",
+      "aliases": ["gemini", "google gemini"],
+      "summary": "**Gemini** is a family of multimodal AI models and conversational AI assistant developed by **Google** (Google DeepMind).",
+      "details": "It can understand and reason across text, code, images, audio, and video.",
+      "secondaryNote": "In astronomy and astrology, *Gemini* also refers to a constellation and the third zodiac sign (represented by twins), though in technology contexts it usually refers to Google's Gemini AI.",
+      "related": ["ChatGPT", "Claude", "Artificial Intelligence", "Large Language Model (LLM)"]
+    },
+    {
+      "id": "claude",
+      "name": "Claude",
+      "entityType": "AI Model / Product",
+      "aliases": ["claude", "claude ai"],
+      "summary": "**Claude** is a family of large language models and conversational AI assistant developed by **Anthropic**.",
+      "details": "It is designed for helpful, harmless, and honest natural-language reasoning, coding, analysis, and writing.",
+      "secondaryNote": "In general usage, *Claude* is also a given name of French/Latin origin.",
+      "related": ["ChatGPT", "Gemini", "Large Language Model (LLM)", "Generative AI"]
+    },
+    {
+      "id": "openai",
+      "name": "OpenAI",
+      "entityType": "AI Company / Organization",
+      "aliases": ["openai", "open ai"],
+      "summary": "**OpenAI** is an artificial intelligence research and deployment organization founded in 2015, best known for creating **ChatGPT**, the **GPT** language models, and **DALL·E**.",
+      "details": "It develops large-scale AI models and APIs for natural-language processing, code generation, and multimodal reasoning.",
+      "related": ["ChatGPT", "Artificial Intelligence", "Large Language Model (LLM)"]
+    },
+    {
+      "id": "chrome",
+      "name": "Google Chrome",
+      "entityType": "Web Browser / Software Product",
+      "aliases": ["chrome", "google chrome"],
+      "summary": "**Google Chrome** is a widely used cross-platform web browser developed by Google, built on the open-source Chromium project and the V8 JavaScript engine.",
+      "details": "It lets users browse websites, run web applications, manage extensions, and sync bookmarks across devices.",
+      "secondaryNote": "As an ordinary English word, *chrome* also refers to chromium metal or shiny metallic plating (e.g., chrome bumper), as well as the surrounding frame/UI of a software window.",
+      "related": ["JavaScript", "Web Development", "Node.js"]
+    },
+    {
+      "id": "python",
+      "name": "Python",
+      "entityType": "Programming Language",
+      "aliases": ["python", "python programming"],
+      "summary": "**Python** is a high-level, interpreted, general-purpose programming language known for its clean, readable syntax and vast ecosystem.",
+      "details": "Created by Guido van Rossum (first released in 1991), Python is widely used in web backends (Django, FastAPI), data science, machine learning, automation, and scripting.",
+      "secondaryNote": "In zoology, *python* is also a large non-venomous constrictor snake.",
+      "related": ["Machine Learning", "Data Science", "Java", "JavaScript"]
+    },
+    {
+      "id": "java",
+      "name": "Java",
+      "entityType": "Programming Language & Platform",
+      "aliases": ["java", "java programming"],
+      "summary": "**Java** is a strongly typed, object-oriented programming language and computing platform originally developed by Sun Microsystems (now maintained by Oracle).",
+      "details": "Java code compiles to bytecode that runs on the Java Virtual Machine (JVM), enabling \"write once, run anywhere\" portability for enterprise backends, Android apps, and large-scale systems.",
+      "secondaryNote": "In geography and everyday speech, *Java* is also an Indonesian island and an informal word for coffee.",
+      "related": ["Object-Oriented Programming (OOP)", "Polymorphism", "Python", "Compiler"]
+    },
+    {
+      "id": "react",
+      "name": "React",
+      "entityType": "Frontend JavaScript Library",
+      "aliases": ["react", "reactjs", "react.js"],
+      "summary": "**React** (React.js) is a popular open-source JavaScript library created by Meta for building interactive, component-based user interfaces for web applications.",
+      "details": "React uses declarative components, state/props, and a virtual DOM to update UI views efficiently when data changes.",
+      "secondaryNote": "As an ordinary English verb, *react* means to respond to a stimulus or event.",
+      "related": ["Frontend Development", "Full Stack Development", "MERN Stack", "Node.js"]
+    },
+    {
+      "id": "nodejs",
+      "name": "Node.js",
+      "entityType": "JavaScript Runtime Environment",
+      "aliases": ["node.js", "nodejs", "node js"],
+      "summary": "**Node.js** is an open-source, cross-platform JavaScript runtime environment built on Chrome's V8 engine that allows developers to run JavaScript on the server side.",
+      "details": "Its non-blocking, event-driven I/O model makes it well suited for building REST APIs, real-time apps, and scalable backend services.",
+      "related": ["Backend Development", "Full Stack Development", "MERN Stack", "Runtime Environment"]
+    },
+    {
+      "id": "mongodb",
+      "name": "MongoDB",
+      "entityType": "NoSQL Document Database",
+      "aliases": ["mongodb", "mongo db", "mongo"],
+      "summary": "**MongoDB** is a popular open-source NoSQL document database that stores data as flexible JSON-like (BSON) documents rather than rigid relational tables.",
+      "details": "It supports rich queries, indexing, horizontal scaling, and is the \"M\" in the MERN stack (MongoDB, Express, React, Node.js).",
+      "related": ["Database", "MERN Stack", "Backend Development", "Full Stack Development"]
+    }
+  ]
+}

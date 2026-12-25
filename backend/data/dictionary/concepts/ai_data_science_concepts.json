@@ -147,6 +147,16 @@
       "simple": "A neural network is a computing model loosely inspired by the brain, made of layers of connected nodes that learn patterns from examples.",
       "example": "A multi-layer neural network classifying handwritten digits from pixel values.",
       "relatedConcepts": ["Deep Learning", "Machine Learning", "Artificial Intelligence"]
+    },
+    {
+      "id": "prompt_engineering",
+      "title": "Prompt Engineering",
+      "category": "Artificial Intelligence",
+      "aliases": ["prompt engineering"],
+      "definition": "Prompt engineering is the practice of designing, structuring, and refining inputs (prompts) given to AI models so they produce accurate, relevant, and reliably formatted outputs.",
+      "simple": "Prompt engineering is crafting clear, specific instructions and examples for an AI model so it gives you the exact kind of answer you need.",
+      "example": "Giving an AI model a clear role, step-by-step constraints, and an output format specification before asking it to summarize a report.",
+      "relatedConcepts": ["Large Language Model (LLM)", "Generative AI", "Natural Language Processing (NLP)"]
     }
   ]
 }

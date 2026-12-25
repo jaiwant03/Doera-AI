@@ -411,6 +411,32 @@
       ],
       "example": "Hosting a Node.js backend on Render and storing application data in MongoDB Atlas.",
       "relatedConcepts": ["Scalability", "DevOps", "Backend Development", "Cybersecurity"]
+    },
+    {
+      "id": "mern_stack",
+      "title": "MERN Stack",
+      "category": "Web & Full Stack Development",
+      "aliases": ["mern stack", "mern"],
+      "definition": "The MERN stack is a popular JavaScript-based full-stack web development technology stack consisting of MongoDB, Express.js, React, and Node.js.",
+      "simple": "MERN is a 4-part JavaScript toolkit for building complete web apps: MongoDB (database), Express (backend framework), React (frontend UI), and Node.js (server runtime).",
+      "components": [
+        { "name": "MongoDB", "detail": "NoSQL document database storing JSON-like records." },
+        { "name": "Express.js", "detail": "Minimal Node.js web framework for APIs and routing." },
+        { "name": "React", "detail": "Component-based library for building user interfaces." },
+        { "name": "Node.js", "detail": "Server-side JavaScript runtime environment." }
+      ],
+      "example": "Building a task-management web app where React sends requests to an Express/Node.js API backed by MongoDB.",
+      "relatedConcepts": ["Full Stack Development", "Frontend Development", "Backend Development", "API"]
+    },
+    {
+      "id": "encapsulation",
+      "title": "Encapsulation",
+      "category": "Object-Oriented Programming",
+      "aliases": ["encapsulation"],
+      "definition": "Encapsulation is an object-oriented programming principle of bundling data (attributes) and the methods that operate on that data inside a single class while restricting direct external access to internal state.",
+      "simple": "Encapsulation means keeping an object's internal data private and only allowing controlled access through public methods—like a protective capsule.",
+      "example": "A `BankAccount` class keeping `balance` private and allowing updates only through `deposit()` and `withdraw()` validation methods.",
+      "relatedConcepts": ["Object-Oriented Programming (OOP)", "Polymorphism"]
     }
   ]
 }

@@ -210,6 +210,24 @@
       "exampleSentence": "Temperatures dropped down after sunset, and the team brought the server back up.",
       "synonyms": ["downward", "below", "lower", "underneath"],
       "antonyms": ["up", "upward", "above"]
+    },
+    "anachronism": {
+      "word": "Anachronism",
+      "partOfSpeech": "Noun",
+      "meaning": "A person, object, custom, or idea placed in a historical period where it does not belong—usually something old-fashioned in modern times or modern in a historical setting.",
+      "simpleExplanation": "An anachronism is something out of its proper time period—like a character in an ancient Roman movie wearing a digital wristwatch.",
+      "exampleSentence": "A smartphone appearing in a 19th-century historical drama would be an obvious anachronism.",
+      "synonyms": ["chronological error", "misplacement", "throwback"],
+      "relatedForms": ["anachronistic (adjective)"]
+    },
+    "negotiation": {
+      "word": "Negotiation",
+      "partOfSpeech": "Noun",
+      "meaning": "A formal or informal discussion between parties aimed at reaching a mutually acceptable agreement or resolving a disagreement.",
+      "simpleExplanation": "Negotiation is a back-and-forth conversation where people try to reach a fair deal or agreement.",
+      "exampleSentence": "After two days of negotiation, both teams agreed on the project timeline and budget.",
+      "synonyms": ["discussion", "bargaining", "mediation", "dialogue"],
+      "relatedForms": ["negotiate (verb)", "negotiator (noun)", "negotiable (adjective)"]
     }
   }
 }
