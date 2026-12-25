@@ -13,6 +13,7 @@ import {
   findAcronym,
   findConceptByPhrase,
   findGrammarTopic,
+  findEntityEntry,
 } from './conceptKnowledgeLoader.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -766,9 +767,20 @@ export function parseDictionaryQuery(text = '', convState = {}) {
     return { word: usageMatch[1].trim(), contextDomain: null, isUsageRequest: true };
   }
 
-  // Informal & standard definition patterns ("what is the meaning of X", "what is meant by X", "meaning X", "what is X means", "what does X mean", "X meaning", etc.)
+  // "What is <word> used for?"
+  const usedForMatch = clean.match(/^what\s+(?:is|are)\s+["']?([a-zA-Z][a-zA-Z'-]{1,35})["']?\s+used\s+for$/i);
+  if (usedForMatch && !PRONOUN_STOPWORDS.has(usedForMatch[1].trim().toLowerCase())) {
+    return {
+      word: usedForMatch[1].trim(),
+      contextDomain: null,
+      isSimple: false,
+      isUsageRequest: true,
+    };
+  }
+
+  // Informal & standard definition patterns ("what is the meaning of/for X", "what means X", "what is meant by X", "meaning X", "what is X means", "what does X mean", "X meaning", etc.)
   const defMatch = clean.match(
-    /^(?:(?:give\s+(?:me\s+)?(?:a\s+|the\s+)?)?(?:dictionary\s+)?(?:meaning|definition)\s+(?:of\s+)?|what\s+is\s+(?:the\s+)?(?:dictionary\s+)?(?:meaning|definition)\s+of\s+|what\s+is\s+meant\s+by\s+|what's\s+(?:the\s+)?(?:meaning|definition)\s+of\s+|what\s+do\s+(?:you|u)\s+mean\s+by\s+|define\s+(?:the\s+word\s+)?|what\s+does\s+(?:the\s+word\s+)?|explain\s+the\s+(?:word|term|meaning\s+of)\s+)["']?([a-zA-Z][a-zA-Z\s'-]{1,45}?)["']?(?:\s+means?|\s+in\s+(?:simple|easy)\s+(?:english|words|terms))?$/i
+    /^(?:(?:give\s+(?:me\s+)?(?:a\s+|the\s+)?)?(?:dictionary\s+)?(?:meaning|definition)\s+(?:(?:of|for)\s+)?|what\s+is\s+(?:the\s+)?(?:dictionary\s+)?(?:meaning|definition)\s+(?:of|for)\s+|what\s+is\s+meant\s+by\s+|what's\s+(?:the\s+)?(?:meaning|definition)\s+(?:of|for)\s+|what\s+do\s+(?:you|u)\s+mean\s+by\s+|what\s+means\s+|define\s+(?:the\s+word\s+)?|what\s+does\s+(?:the\s+word\s+)?|explain\s+the\s+(?:word|term|meaning\s+(?:of|for))\s+)["']?([a-zA-Z][a-zA-Z\s'.-]{1,45}?)["']?(?:\s+means?|\s+in\s+(?:simple|easy)\s+(?:english|words|terms))?$/i
   ) || clean.match(
     /^what\s+(?:is\s+)?(?:the\s+word\s+)?["']?([a-zA-Z][a-zA-Z'-]{1,35})["']?\s+means?(?:\s+in\s+(?:simple|easy)\s+(?:english|words|terms))?$/i
   ) || clean.match(
@@ -777,8 +789,8 @@ export function parseDictionaryQuery(text = '', convState = {}) {
   if (defMatch) {
     const wordCandidate = defMatch[1].trim();
     if (!PRONOUN_STOPWORDS.has(wordCandidate.toLowerCase())) {
-      // Defer multi-word concepts (e.g. "full stack development") to the Concept & Knowledge Engine
-      if (/\s/.test(wordCandidate) && findConceptByPhrase(wordCandidate)) {
+      // Defer multi-word concepts or named entities (e.g. "full stack development", "ChatGPT") to the Concept & Entity Engine
+      if ((/\s/.test(wordCandidate) && findConceptByPhrase(wordCandidate)) || findEntityEntry(wordCandidate)) {
         return null;
       }
       return {
@@ -815,15 +827,16 @@ export function parseDictionaryQuery(text = '', convState = {}) {
     };
   }
 
-  // "What is <single-word>?" (excluding multi-word topics handled by KB unless in LEXICON)
-  const whatIsMatch = clean.match(/^what\s+is\s+["']?([a-zA-Z][a-zA-Z'-]{2,35})["']?$/i);
+  // "What is <single-word>?" (excluding multi-word topics, concepts, grammar, and named entities)
+  const whatIsMatch = clean.match(/^what\s+is\s+["']?([a-zA-Z][a-zA-Z'.-]{2,35})["']?$/i);
   if (whatIsMatch && !PRONOUN_STOPWORDS.has(whatIsMatch[1].trim().toLowerCase())) {
     const candidate = whatIsMatch[1].trim().toLowerCase();
-    // Only treat "What is <word>?" as dictionary if not a KB-only acronym/topic or structured Concept/Grammar entry
+    // Only treat "What is <word>?" as dictionary if not a KB-only acronym/topic or structured Concept/Grammar/Entity entry
     if (
       !/^(?:electricity|blockchain|internet|cybersecurity|dbms|sleep|teamwork)$/i.test(candidate) &&
       !findConceptByPhrase(candidate) &&
-      !findGrammarTopic(candidate)
+      !findGrammarTopic(candidate) &&
+      !findEntityEntry(candidate)
     ) {
       return {
         word: whatIsMatch[1].trim(),

@@ -12,6 +12,8 @@ import {
   findConfusablePair,
   findIrregularVerbQuery,
   extractCandidateConceptPhrase,
+  findEntityEntry,
+  formatEntityResponse,
 } from './conceptKnowledgeLoader.js';
 
 const KNOWLEDGE_TOPICS = {
@@ -624,6 +626,18 @@ export function answerGeneralQuestion(query = '', convState = {}) {
   if (confusable) {
     const answer = `### ${confusable.title}\n\n${confusable.summary}\n\n${confusable.details.map((d) => `- ${d}`).join('\n')}`;
     return { handled: true, topicId: null, topicTitle: confusable.title, listedItems: [], answer };
+  }
+
+  // 0c. Proper nouns, brands, AI models, programming languages & personal names
+  const entityHit = findEntityEntry(raw);
+  if (entityHit && /\b(?:what\s+is|who\s+is|what\s+does|explain|define|tell\s+me\s+about)\b/i.test(lower)) {
+    return {
+      handled: true,
+      topicId: `entity:${entityHit.id}`,
+      topicTitle: entityHit.name,
+      listedItems: [],
+      answer: formatEntityResponse(entityHit),
+    };
   }
 
   // 1. Check comparison first (including follow-up "Compare it with machine learning" or "What is its difference from frontend development?")

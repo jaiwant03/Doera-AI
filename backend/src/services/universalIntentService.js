@@ -17,7 +17,7 @@ import { classifyConversationalIntent, CONVERSATIONAL_INTENTS } from './conversa
 import { findKnowledgeTopic } from './conversational/knowledgeBaseService.js';
 import { isEmotionalSupportQuery } from './conversational/emotionalSupportService.js';
 import { parseDictionaryQuery } from './conversational/dictionaryService.js';
-import { findConceptByPhrase, findGrammarTopic, findConfusablePair, findIrregularVerbQuery } from './conversational/conceptKnowledgeLoader.js';
+import { findConceptByPhrase, findGrammarTopic, findConfusablePair, findIrregularVerbQuery, findEntityEntry } from './conversational/conceptKnowledgeLoader.js';
 
 export const CATEGORIES = {
   RESEARCH: 'RESEARCH',
@@ -162,10 +162,10 @@ class UniversalIntentService {
     const isLinguisticMeaning =
       !hasSpreadsheetAttachment &&
       (/^\s*i\s+mean\b/i.test(lower) ||
-        (isConceptQuestionShape && (Boolean(findConceptByPhrase(text)) || Boolean(findGrammarTopic(text)))) ||
+        (isConceptQuestionShape && (Boolean(findConceptByPhrase(text)) || Boolean(findGrammarTopic(text)) || Boolean(findEntityEntry(text)))) ||
         Boolean(findConfusablePair(text)) ||
         Boolean(findIrregularVerbQuery(text)) ||
-        /\b(?:what\s+(?:is\s+|does\s+)?.+\s+means?\b|what\s+is\s+meant\s+(?:by|my)\b|what\s+do\s+(?:you|u)\s+mean\s+by|tell\s+(?:me\s+)?what\s+.+\s+means?|mean\s+in\b|meaning\s+of|[a-z]+\s+(?:meaning|definition)$|define\s+|definition\s+of|synonyms?\s+(?:of|for)|opposite\s+(?:of|for)|antonym\s+(?:of|for)|(?:noun|verb|adjective|adverb)\s+form\s+of|translate\s+.+\s+(?:into|in|to)\s+|in\s+tamil\b)/i.test(lower));
+        /\b(?:what\s+(?:is\s+|does\s+)?.+\s+means?\b|what\s+is\s+meant\s+(?:by|my)\b|what\s+do\s+(?:you|u)\s+mean\s+by|tell\s+(?:me\s+)?what\s+.+\s+means?|mean\s+in\b|meaning\s+(?:of|for)\b|[a-z]+\s+(?:meaning|definition)$|define\s+|definition\s+of|synonyms?\s+(?:of|for)|opposite\s+(?:of|for)|antonym\s+(?:of|for)|(?:noun|verb|adjective|adverb)\s+form\s+of|translate\s+|in\s+(?:tamil|telugu|malayalam|kannada|hindi)\b|how\s+(?:do\s+i|to)\s+say\s+.+\s+in\s+)/i.test(lower));
 
     const isDataAnalysis = hasSpreadsheetAttachment ||
       (!isDocAnalysis && !hasImageAttachment && !isImageTextRequest && !isEventOrBudgetPlanContext && !isLinguisticMeaning && (isStatisticalCalculation || nlu.detectedFeatures.includes('DATA_ANALYSIS'))) || (
