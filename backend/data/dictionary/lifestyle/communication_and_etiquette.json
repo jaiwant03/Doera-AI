@@ -1,0 +1,46 @@
+{
+  "metadata": {
+    "datasetId": "lifestyle_communication_and_etiquette",
+    "domain": "lifestyle",
+    "category": "lifestyle",
+    "subcategory": "communication_and_etiquette",
+    "title": "Communication and Etiquette",
+    "domainLabel": "Personal Development and Social Life",
+    "description": "Social manners, active listening, introductions, cultural courtesy, and polite conversation norms.",
+    "schemaVersion": "1.0.0",
+    "datasetVersion": "0.1.0",
+    "language": [
+      "en"
+    ],
+    "recordCount": 0,
+    "contentStatus": "scaffold_empty",
+    "lastUpdated": "2026-12-26",
+    "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+    "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+    "specializedFieldsNote": "Optional specialized fields: setting, regionalVariation, doAndDont.",
+    "recordSchema": {
+      "required": [
+        "id",
+        "canonicalName",
+        "domain",
+        "definition",
+        "provenance",
+        "lastVerifiedDate"
+      ],
+      "optional": [
+        "aliases",
+        "category",
+        "subcategory",
+        "simpleExplanation",
+        "detailedExplanation",
+        "practicalExample",
+        "relatedConcepts",
+        "commonQuestions",
+        "searchKeywords",
+        "difficulty",
+        "language"
+      ]
+    }
+  },
+  "records": []
+}

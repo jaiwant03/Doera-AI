@@ -1,0 +1,46 @@
+{
+  "metadata": {
+    "datasetId": "languages_common_language_errors",
+    "domain": "languages",
+    "category": "languages",
+    "subcategory": "common_language_errors",
+    "title": "Common Language Errors",
+    "domainLabel": "Language and Communication Expansion",
+    "description": "Frequent learner errors in spelling, prepositions, collocations, and phrasing complementary to grammar/english_grammar.json.",
+    "schemaVersion": "1.0.0",
+    "datasetVersion": "0.1.0",
+    "language": [
+      "en"
+    ],
+    "recordCount": 0,
+    "contentStatus": "scaffold_empty",
+    "lastUpdated": "2026-12-26",
+    "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+    "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+    "specializedFieldsNote": "Optional specialized fields: incorrectExample, correctedExample, errorType, grammarRef.",
+    "recordSchema": {
+      "required": [
+        "id",
+        "canonicalName",
+        "domain",
+        "definition",
+        "provenance",
+        "lastVerifiedDate"
+      ],
+      "optional": [
+        "aliases",
+        "category",
+        "subcategory",
+        "simpleExplanation",
+        "detailedExplanation",
+        "practicalExample",
+        "relatedConcepts",
+        "commonQuestions",
+        "searchKeywords",
+        "difficulty",
+        "language"
+      ]
+    }
+  },
+  "records": []
+}

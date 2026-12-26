@@ -1,0 +1,46 @@
+{
+  "metadata": {
+    "datasetId": "reasoning_problem_solving",
+    "domain": "reasoning",
+    "category": "reasoning",
+    "subcategory": "problem_solving",
+    "title": "Problem Solving",
+    "domainLabel": "Reasoning and Problem Solving",
+    "description": "Root-cause analysis, 5 Whys, first-principles thinking, troubleshooting, and iterative testing.",
+    "schemaVersion": "1.0.0",
+    "datasetVersion": "0.1.0",
+    "language": [
+      "en"
+    ],
+    "recordCount": 0,
+    "contentStatus": "scaffold_empty",
+    "lastUpdated": "2026-12-26",
+    "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+    "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+    "specializedFieldsNote": "Optional specialized fields: methodSteps, bestDomain, outputArtifact.",
+    "recordSchema": {
+      "required": [
+        "id",
+        "canonicalName",
+        "domain",
+        "definition",
+        "provenance",
+        "lastVerifiedDate"
+      ],
+      "optional": [
+        "aliases",
+        "category",
+        "subcategory",
+        "simpleExplanation",
+        "detailedExplanation",
+        "practicalExample",
+        "relatedConcepts",
+        "commonQuestions",
+        "searchKeywords",
+        "difficulty",
+        "language"
+      ]
+    }
+  },
+  "records": []
+}

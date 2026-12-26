@@ -1,0 +1,46 @@
+{
+  "metadata": {
+    "datasetId": "career_professional_skills",
+    "domain": "career",
+    "category": "career",
+    "subcategory": "professional_skills",
+    "title": "Professional Skills",
+    "domainLabel": "Career and Professional Development",
+    "description": "Transferable soft and technical workplace skills such as negotiation, collaboration, and problem solving.",
+    "schemaVersion": "1.0.0",
+    "datasetVersion": "0.1.0",
+    "language": [
+      "en"
+    ],
+    "recordCount": 0,
+    "contentStatus": "scaffold_empty",
+    "lastUpdated": "2026-12-26",
+    "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+    "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+    "specializedFieldsNote": "Optional specialized fields: skillType, practiceExercises, proficiencyLevels.",
+    "recordSchema": {
+      "required": [
+        "id",
+        "canonicalName",
+        "domain",
+        "definition",
+        "provenance",
+        "lastVerifiedDate"
+      ],
+      "optional": [
+        "aliases",
+        "category",
+        "subcategory",
+        "simpleExplanation",
+        "detailedExplanation",
+        "practicalExample",
+        "relatedConcepts",
+        "commonQuestions",
+        "searchKeywords",
+        "difficulty",
+        "language"
+      ]
+    }
+  },
+  "records": []
+}

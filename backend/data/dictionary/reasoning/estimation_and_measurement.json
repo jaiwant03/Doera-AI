@@ -1,0 +1,46 @@
+{
+  "metadata": {
+    "datasetId": "reasoning_estimation_and_measurement",
+    "domain": "reasoning",
+    "category": "reasoning",
+    "subcategory": "estimation_and_measurement",
+    "title": "Estimation and Measurement",
+    "domainLabel": "Reasoning and Problem Solving",
+    "description": "Fermi estimation, rounding, orders of magnitude, SI/imperial systems, and measurement tools.",
+    "schemaVersion": "1.0.0",
+    "datasetVersion": "0.1.0",
+    "language": [
+      "en"
+    ],
+    "recordCount": 0,
+    "contentStatus": "scaffold_empty",
+    "lastUpdated": "2026-12-26",
+    "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+    "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+    "specializedFieldsNote": "Optional specialized fields: unitFamily, benchmarkValue, estimationSteps.",
+    "recordSchema": {
+      "required": [
+        "id",
+        "canonicalName",
+        "domain",
+        "definition",
+        "provenance",
+        "lastVerifiedDate"
+      ],
+      "optional": [
+        "aliases",
+        "category",
+        "subcategory",
+        "simpleExplanation",
+        "detailedExplanation",
+        "practicalExample",
+        "relatedConcepts",
+        "commonQuestions",
+        "searchKeywords",
+        "difficulty",
+        "language"
+      ]
+    }
+  },
+  "records": []
+}

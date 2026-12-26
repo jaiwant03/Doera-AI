@@ -1,0 +1,46 @@
+{
+  "metadata": {
+    "datasetId": "creative_poetry_and_storytelling",
+    "domain": "creative",
+    "category": "creative",
+    "subcategory": "poetry_and_storytelling",
+    "title": "Poetry and Storytelling",
+    "domainLabel": "Creative Knowledge and Content Creation",
+    "description": "Poetic forms, meter, rhyme schemes, oral traditions, folklore arcs, and storytelling devices.",
+    "schemaVersion": "1.0.0",
+    "datasetVersion": "0.1.0",
+    "language": [
+      "en"
+    ],
+    "recordCount": 0,
+    "contentStatus": "scaffold_empty",
+    "lastUpdated": "2026-12-26",
+    "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+    "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+    "specializedFieldsNote": "Optional specialized fields: poeticForm, rhymeOrMeter, lineStructure, exampleExcerpt.",
+    "recordSchema": {
+      "required": [
+        "id",
+        "canonicalName",
+        "domain",
+        "definition",
+        "provenance",
+        "lastVerifiedDate"
+      ],
+      "optional": [
+        "aliases",
+        "category",
+        "subcategory",
+        "simpleExplanation",
+        "detailedExplanation",
+        "practicalExample",
+        "relatedConcepts",
+        "commonQuestions",
+        "searchKeywords",
+        "difficulty",
+        "language"
+      ]
+    }
+  },
+  "records": []
+}

@@ -1,0 +1,46 @@
+{
+  "metadata": {
+    "datasetId": "entertainment_celebrities_and_pop_culture",
+    "domain": "entertainment",
+    "category": "entertainment",
+    "subcategory": "celebrities_and_pop_culture",
+    "title": "Celebrities and Pop Culture",
+    "domainLabel": "Entertainment and Games",
+    "description": "Well-known cultural phenomena, fandom terms, awards, trends, and verified public pop-culture facts.",
+    "schemaVersion": "1.0.0",
+    "datasetVersion": "0.1.0",
+    "language": [
+      "en"
+    ],
+    "recordCount": 0,
+    "contentStatus": "scaffold_empty",
+    "lastUpdated": "2026-12-26",
+    "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+    "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+    "specializedFieldsNote": "Optional specialized fields: medium, era, culturalContext, verificationNote.",
+    "recordSchema": {
+      "required": [
+        "id",
+        "canonicalName",
+        "domain",
+        "definition",
+        "provenance",
+        "lastVerifiedDate"
+      ],
+      "optional": [
+        "aliases",
+        "category",
+        "subcategory",
+        "simpleExplanation",
+        "detailedExplanation",
+        "practicalExample",
+        "relatedConcepts",
+        "commonQuestions",
+        "searchKeywords",
+        "difficulty",
+        "language"
+      ]
+    }
+  },
+  "records": []
+}

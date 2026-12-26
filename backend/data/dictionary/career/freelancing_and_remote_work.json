@@ -1,0 +1,46 @@
+{
+  "metadata": {
+    "datasetId": "career_freelancing_and_remote_work",
+    "domain": "career",
+    "category": "career",
+    "subcategory": "freelancing_and_remote_work",
+    "title": "Freelancing and Remote Work",
+    "domainLabel": "Career and Professional Development",
+    "description": "Independent contracting, client communication, asynchronous collaboration, and remote work practices.",
+    "schemaVersion": "1.0.0",
+    "datasetVersion": "0.1.0",
+    "language": [
+      "en"
+    ],
+    "recordCount": 0,
+    "contentStatus": "scaffold_empty",
+    "lastUpdated": "2026-12-26",
+    "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+    "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+    "specializedFieldsNote": "Optional specialized fields: workModel, toolingConcepts, clientLifecycleStage, riskNotes.",
+    "recordSchema": {
+      "required": [
+        "id",
+        "canonicalName",
+        "domain",
+        "definition",
+        "provenance",
+        "lastVerifiedDate"
+      ],
+      "optional": [
+        "aliases",
+        "category",
+        "subcategory",
+        "simpleExplanation",
+        "detailedExplanation",
+        "practicalExample",
+        "relatedConcepts",
+        "commonQuestions",
+        "searchKeywords",
+        "difficulty",
+        "language"
+      ]
+    }
+  },
+  "records": []
+}

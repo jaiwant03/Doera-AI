@@ -1,0 +1,46 @@
+{
+  "metadata": {
+    "datasetId": "practical_cooking_and_recipes",
+    "domain": "practical",
+    "category": "practical",
+    "subcategory": "cooking_and_recipes",
+    "title": "Cooking and Recipes",
+    "domainLabel": "Practical Everyday Knowledge",
+    "description": "Cooking techniques, kitchen basics, flavor pairings, and verified structured recipes.",
+    "schemaVersion": "1.0.0",
+    "datasetVersion": "0.1.0",
+    "language": [
+      "en"
+    ],
+    "recordCount": 0,
+    "contentStatus": "scaffold_empty",
+    "lastUpdated": "2026-12-26",
+    "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+    "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+    "specializedFieldsNote": "Optional specialized fields: cuisine, ingredients, prepTime, cookTime, servings, steps, dietaryTags.",
+    "recordSchema": {
+      "required": [
+        "id",
+        "canonicalName",
+        "domain",
+        "definition",
+        "provenance",
+        "lastVerifiedDate"
+      ],
+      "optional": [
+        "aliases",
+        "category",
+        "subcategory",
+        "simpleExplanation",
+        "detailedExplanation",
+        "practicalExample",
+        "relatedConcepts",
+        "commonQuestions",
+        "searchKeywords",
+        "difficulty",
+        "language"
+      ]
+    }
+  },
+  "records": []
+}

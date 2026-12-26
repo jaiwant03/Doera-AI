@@ -1,0 +1,46 @@
+{
+  "metadata": {
+    "datasetId": "practical_personal_finance",
+    "domain": "practical",
+    "category": "practical",
+    "subcategory": "personal_finance",
+    "title": "Personal Finance",
+    "domainLabel": "Practical Everyday Knowledge",
+    "description": "Budgeting, saving, compound interest, emergency funds, debt concepts, and tax literacy (non-advisory).",
+    "schemaVersion": "1.0.0",
+    "datasetVersion": "0.1.0",
+    "language": [
+      "en"
+    ],
+    "recordCount": 0,
+    "contentStatus": "scaffold_empty",
+    "lastUpdated": "2026-12-26",
+    "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+    "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+    "specializedFieldsNote": "Optional specialized fields: formula, riskLevel, disclaimer, exampleCalculation.",
+    "recordSchema": {
+      "required": [
+        "id",
+        "canonicalName",
+        "domain",
+        "definition",
+        "provenance",
+        "lastVerifiedDate"
+      ],
+      "optional": [
+        "aliases",
+        "category",
+        "subcategory",
+        "simpleExplanation",
+        "detailedExplanation",
+        "practicalExample",
+        "relatedConcepts",
+        "commonQuestions",
+        "searchKeywords",
+        "difficulty",
+        "language"
+      ]
+    }
+  },
+  "records": []
+}

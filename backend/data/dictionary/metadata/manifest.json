@@ -1,20 +1,34 @@
 {
   "schemaVersion": "2.0.0",
-  "manifestVersion": "2.0.0",
+  "manifestVersion": "2.1.0",
   "lastUpdated": "2026-12-26",
   "storageBackend": "file-based-only (zero MongoDB dictionary/concept storage)",
   "dictionaryRoot": "backend/data/dictionary",
   "totals": {
-    "localJsonDatasets": 11,
+    "localJsonDatasets": 131,
+    "populatedDatasets": 11,
+    "scaffoldDatasets": 120,
     "localJsonRecords": 11577,
-    "localJsonBytes": 14396644,
+    "localJsonBytes": 14562668,
     "localJsonByCategory": {
       "abbreviations": 1098,
       "concepts": 4282,
       "entities": 1130,
       "grammar": 1288,
       "translation": 1377,
-      "vocabulary": 2402
+      "vocabulary": 2402,
+      "education": 0,
+      "career": 0,
+      "lifestyle": 0,
+      "health": 0,
+      "entertainment": 0,
+      "society": 0,
+      "practical": 0,
+      "environment": 0,
+      "creative": 0,
+      "reasoning": 0,
+      "general": 0,
+      "languages": 0
     },
     "externalWordNetUniqueLemmas": 147478,
     "externalWordNetPosIndexEntries": 155467
@@ -82,6 +96,10 @@
     {
       "path": "README_ATTRIBUTION.md",
       "description": "Attribution, license notes, and storage guarantees for local lexical resources."
+    },
+    {
+      "path": "README_ARCHITECTURE.md",
+      "description": "Architecture guide for the 12-domain, 120-file empty knowledge library scaffold, record schemas, ownership rules, and lazy-loading design."
     }
   ],
   "datasets": [
@@ -464,6 +482,4451 @@
           "words",
           "phrases"
         ]
+      }
+    },
+    {
+      "id": "education_school_subjects",
+      "path": "education/school_subjects.json",
+      "domain": "education",
+      "category": "education",
+      "subcategory": "school_subjects",
+      "description": "Primary and secondary school subjects, curriculum topics, and foundational concepts.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1351,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 60,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "education_college_academics",
+      "path": "education/college_academics.json",
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "description": "Undergraduate and postgraduate disciplines, courses, credits, and academic structures.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1352,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 60,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "education_examinations",
+      "path": "education/examinations.json",
+      "domain": "education",
+      "category": "education",
+      "subcategory": "examinations",
+      "description": "Exam formats, grading systems, assessment styles, and exam preparation concepts.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1334,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 60,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "education_study_skills",
+      "path": "education/study_skills.json",
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "description": "Evidence-based learning methods, memory techniques, note-taking, and time management for students.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1347,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 60,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "education_academic_writing",
+      "path": "education/academic_writing.json",
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "description": "Essays, reports, citations, literature reviews, formatting styles, and scholarly tone rules.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1358,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 60,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "education_competitive_examinations",
+      "path": "education/competitive_examinations.json",
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "description": "Major entrance, civil service, graduate, and certification exams and their structures.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1381,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 60,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "education_scholarships_and_admissions",
+      "path": "education/scholarships_and_admissions.json",
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "description": "University admissions processes, scholarship types, financial aid concepts, and application terms.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1404,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 60,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "education_research_and_thesis",
+      "path": "education/research_and_thesis.json",
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "description": "Research methodologies, hypothesis design, theses, dissertations, peer review, and publishing.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1375,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 60,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "education_laboratory_experiments",
+      "path": "education/laboratory_experiments.json",
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "description": "Standard school and college laboratory procedures, apparatus, safety rules, and experimental concepts.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1394,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 60,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "education_educational_terminology",
+      "path": "education/educational_terminology.json",
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "description": "Pedagogy, institutional roles, qualification terminology, and general education glossary terms.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1373,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 60,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "career_careers_and_professions",
+      "path": "career/careers_and_professions.json",
+      "domain": "career",
+      "category": "career",
+      "subcategory": "careers_and_professions",
+      "description": "Career paths, role responsibilities, qualification pathways, and industry overviews.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1397,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 61,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "career_job_interviews",
+      "path": "career/job_interviews.json",
+      "domain": "career",
+      "category": "career",
+      "subcategory": "job_interviews",
+      "description": "Interview formats, question frameworks, behavioral answers, and preparation concepts.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1367,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 61,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "career_resume_and_jobs",
+      "path": "career/resume_and_jobs.json",
+      "domain": "career",
+      "category": "career",
+      "subcategory": "resume_and_jobs",
+      "description": "Resumes, CVs, cover letters, job descriptions, applications, and recruiting terms.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1367,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 61,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "career_workplace_knowledge",
+      "path": "career/workplace_knowledge.json",
+      "domain": "career",
+      "category": "career",
+      "subcategory": "workplace_knowledge",
+      "description": "Workplace norms, employment types, performance reviews, HR policies, and organizational life.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1374,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 61,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "career_professional_skills",
+      "path": "career/professional_skills.json",
+      "domain": "career",
+      "category": "career",
+      "subcategory": "professional_skills",
+      "description": "Transferable soft and technical workplace skills such as negotiation, collaboration, and problem solving.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1386,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 61,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "career_internships_and_training",
+      "path": "career/internships_and_training.json",
+      "domain": "career",
+      "category": "career",
+      "subcategory": "internships_and_training",
+      "description": "Internships, apprenticeships, onboarding, certifications, and workplace learning programs.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1402,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 61,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "career_freelancing_and_remote_work",
+      "path": "career/freelancing_and_remote_work.json",
+      "domain": "career",
+      "category": "career",
+      "subcategory": "freelancing_and_remote_work",
+      "description": "Independent contracting, client communication, asynchronous collaboration, and remote work practices.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1418,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 61,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "career_leadership_and_management",
+      "path": "career/leadership_and_management.json",
+      "domain": "career",
+      "category": "career",
+      "subcategory": "leadership_and_management",
+      "description": "Team leadership, coaching, delegation, feedback, and people management frameworks.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1382,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 61,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "career_office_communication",
+      "path": "career/office_communication.json",
+      "domain": "career",
+      "category": "career",
+      "subcategory": "office_communication",
+      "description": "Workplace emails, meeting agendas, status updates, escalation etiquette, and cross-team messaging.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1391,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 61,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "career_career_planning",
+      "path": "career/career_planning.json",
+      "domain": "career",
+      "category": "career",
+      "subcategory": "career_planning",
+      "description": "Goal setting, career transitions, upskilling roadmaps, mentorship, and long-term professional growth.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1368,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 61,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "lifestyle_personal_development",
+      "path": "lifestyle/personal_development.json",
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "personal_development",
+      "description": "Self-improvement, goal setting, confidence building, reflection, and lifelong growth concepts.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1393,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 62,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "lifestyle_relationships_and_social_life",
+      "path": "lifestyle/relationships_and_social_life.json",
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "relationships_and_social_life",
+      "description": "Friendship, family dynamics, boundaries, conflict resolution, and healthy social connection.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1422,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 62,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "lifestyle_daily_life",
+      "path": "lifestyle/daily_life.json",
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "description": "Everyday routines, chores, errands, scheduling, and practical daily living concepts.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1345,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 62,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "lifestyle_home_and_household",
+      "path": "lifestyle/home_and_household.json",
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "description": "Home organization, cleaning fundamentals, maintenance basics, and living space care.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1372,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 62,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "lifestyle_fashion_and_personal_care",
+      "path": "lifestyle/fashion_and_personal_care.json",
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "fashion_and_personal_care",
+      "description": "Clothing styles, fabrics, grooming, skincare basics, and dressing for different occasions.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1392,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 62,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "lifestyle_personality_and_behavior",
+      "path": "lifestyle/personality_and_behavior.json",
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "personality_and_behavior",
+      "description": "Temperament concepts, behavioral tendencies, interpersonal styles, and self-awareness models.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1402,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 62,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "lifestyle_emotions_and_feelings",
+      "path": "lifestyle/emotions_and_feelings.json",
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "emotions_and_feelings",
+      "description": "Human emotions, emotional literacy, coping strategies, empathy, and affective terminology.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1398,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 62,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "lifestyle_communication_and_etiquette",
+      "path": "lifestyle/communication_and_etiquette.json",
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "communication_and_etiquette",
+      "description": "Social manners, active listening, introductions, cultural courtesy, and polite conversation norms.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1403,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 62,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "lifestyle_habits_and_productivity",
+      "path": "lifestyle/habits_and_productivity.json",
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "description": "Habit formation, focus strategies, prioritization frameworks, and overcoming procrastination.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1387,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 62,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "lifestyle_life_skills",
+      "path": "lifestyle/life_skills.json",
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "life_skills",
+      "description": "Essential independent-living skills for students, teens, and adults across practical situations.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1360,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 62,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "health_human_health",
+      "path": "health/human_health.json",
+      "domain": "health",
+      "category": "health",
+      "subcategory": "human_health",
+      "description": "General preventive health, wellness fundamentals, and public health awareness concepts (informational only, not medical diagnosis).",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1370,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 63,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "health_nutrition_and_food",
+      "path": "health/nutrition_and_food.json",
+      "domain": "health",
+      "category": "health",
+      "subcategory": "nutrition_and_food",
+      "description": "Macronutrients, micronutrients, dietary balance, hydration, and food science nutrition facts.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1371,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 63,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "health_fitness_and_exercise",
+      "path": "health/fitness_and_exercise.json",
+      "domain": "health",
+      "category": "health",
+      "subcategory": "fitness_and_exercise",
+      "description": "Aerobic, strength, flexibility, and mobility training concepts and safe exercise basics.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1370,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 63,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "health_mental_wellness",
+      "path": "health/mental_wellness.json",
+      "domain": "health",
+      "category": "health",
+      "subcategory": "mental_wellness",
+      "description": "Stress management, mindfulness, burnout awareness, resilience, and supportive mental health literacy.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1358,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 63,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "health_medical_terminology",
+      "path": "health/medical_terminology.json",
+      "domain": "health",
+      "category": "health",
+      "subcategory": "medical_terminology",
+      "description": "Standard clinical roots, prefixes, suffixes, diagnostic terms, and healthcare vocabulary.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1353,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 63,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "health_human_anatomy",
+      "path": "health/human_anatomy.json",
+      "domain": "health",
+      "category": "health",
+      "subcategory": "human_anatomy",
+      "description": "Human organ systems, anatomical structures, bones, muscles, and anatomical orientation terms.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1344,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 63,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "health_human_physiology",
+      "path": "health/human_physiology.json",
+      "domain": "health",
+      "category": "health",
+      "subcategory": "human_physiology",
+      "description": "How human cells, organs, and body systems function and maintain homeostasis.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1336,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 63,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "health_first_aid_and_safety",
+      "path": "health/first_aid_and_safety.json",
+      "domain": "health",
+      "category": "health",
+      "subcategory": "first_aid_and_safety",
+      "description": "General emergency preparedness, basic first aid awareness, and personal safety guidelines.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1372,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 63,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "health_sleep_and_hygiene",
+      "path": "health/sleep_and_hygiene.json",
+      "domain": "health",
+      "category": "health",
+      "subcategory": "sleep_and_hygiene",
+      "description": "Sleep cycles, sleep hygiene habits, oral care, handwashing, and everyday personal hygiene.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1355,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 63,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "health_healthcare_systems",
+      "path": "health/healthcare_systems.json",
+      "domain": "health",
+      "category": "health",
+      "subcategory": "healthcare_systems",
+      "description": "Clinics, hospitals, primary/specialist care, insurance terminology, and navigating healthcare services.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1364,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 63,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "entertainment_games_and_gaming",
+      "path": "entertainment/games_and_gaming.json",
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "games_and_gaming",
+      "description": "Video game genres, mechanics, platforms, terminology, and gaming culture concepts.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1359,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 64,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "entertainment_sports_and_rules",
+      "path": "entertainment/sports_and_rules.json",
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "sports_and_rules",
+      "description": "Team and individual sports, official rules, positions, scoring systems, and playing fields.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1386,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 64,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "entertainment_movies_and_television",
+      "path": "entertainment/movies_and_television.json",
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "description": "Film genres, cinema terminology, filmmaking roles, television formats, and media history.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1380,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 64,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "entertainment_music_and_art",
+      "path": "entertainment/music_and_art.json",
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "music_and_art",
+      "description": "Music theory basics, genres, instruments, visual art movements, and artistic techniques.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1369,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 64,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "entertainment_books_and_literature",
+      "path": "entertainment/books_and_literature.json",
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "description": "Literary genres, movements, narrative devices, notable works, and reading concepts.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1376,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 64,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "entertainment_anime_and_animation",
+      "path": "entertainment/anime_and_animation.json",
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "description": "Animation styles, studio traditions, anime demographics, genres, and production terminology.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1393,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 64,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "entertainment_esports",
+      "path": "entertainment/esports.json",
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "description": "Competitive gaming formats, tournament structures, team roles, leagues, and esports terminology.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1355,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 64,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "entertainment_puzzles_and_board_games",
+      "path": "entertainment/puzzles_and_board_games.json",
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "puzzles_and_board_games",
+      "description": "Classic and modern board games, card games, puzzle families, rules, and strategy basics.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1396,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 64,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "entertainment_celebrities_and_pop_culture",
+      "path": "entertainment/celebrities_and_pop_culture.json",
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "celebrities_and_pop_culture",
+      "description": "Well-known cultural phenomena, fandom terms, awards, trends, and verified public pop-culture facts.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1412,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 64,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "entertainment_entertainment_terminology",
+      "path": "entertainment/entertainment_terminology.json",
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "description": "Cross-media vocabulary spanning stage, screen, streaming, music, gaming, and publishing.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1384,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 64,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "society_history_and_civilization",
+      "path": "society/history_and_civilization.json",
+      "domain": "society",
+      "category": "society",
+      "subcategory": "history_and_civilization",
+      "description": "Historical eras, civilizations, major global events, timelines, and historiographical concepts.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1388,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 65,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "society_culture_and_traditions",
+      "path": "society/culture_and_traditions.json",
+      "domain": "society",
+      "category": "society",
+      "subcategory": "culture_and_traditions",
+      "description": "Cultural practices, customs, heritage, folklore, and respectful cross-cultural knowledge.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1381,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 65,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "society_law_and_citizenship",
+      "path": "society/law_and_citizenship.json",
+      "domain": "society",
+      "category": "society",
+      "subcategory": "law_and_citizenship",
+      "description": "Foundational legal concepts, constitutional principles, civic duties, and legal terminology (non-legal-advice).",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1401,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 65,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "society_religion_and_philosophy",
+      "path": "society/religion_and_philosophy.json",
+      "domain": "society",
+      "category": "society",
+      "subcategory": "religion_and_philosophy",
+      "description": "World philosophies, schools of thought, comparative religion concepts, and philosophical terms.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1386,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 65,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "society_sociology_and_psychology",
+      "path": "society/sociology_and_psychology.json",
+      "domain": "society",
+      "category": "society",
+      "subcategory": "sociology_and_psychology",
+      "description": "Social structures, cognitive processes, psychological theories, biases, and group dynamics.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1392,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 65,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "society_politics_and_government",
+      "path": "society/politics_and_government.json",
+      "domain": "society",
+      "category": "society",
+      "subcategory": "politics_and_government",
+      "description": "Systems of government, governance institutions, public policy concepts, and civic terminology.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1385,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 65,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "society_human_rights",
+      "path": "society/human_rights.json",
+      "domain": "society",
+      "category": "society",
+      "subcategory": "human_rights",
+      "description": "Universal human rights concepts, international charters, protections, and advocacy history.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1355,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 65,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "society_international_relations",
+      "path": "society/international_relations.json",
+      "domain": "society",
+      "category": "society",
+      "subcategory": "international_relations",
+      "description": "Diplomacy, treaties, international bodies, geopolitics concepts, and global cooperation.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1380,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 65,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "society_social_issues",
+      "path": "society/social_issues.json",
+      "domain": "society",
+      "category": "society",
+      "subcategory": "social_issues",
+      "description": "Balanced overview of contemporary and historical social challenges, causes, and policy approaches.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1372,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 65,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "society_ethics_and_morality",
+      "path": "society/ethics_and_morality.json",
+      "domain": "society",
+      "category": "society",
+      "subcategory": "ethics_and_morality",
+      "description": "Ethical frameworks, moral dilemmas, applied ethics (AI, bioethics, business), and principles.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1370,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 65,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "practical_travel_and_tourism",
+      "path": "practical/travel_and_tourism.json",
+      "domain": "practical",
+      "category": "practical",
+      "subcategory": "travel_and_tourism",
+      "description": "Trip planning concepts, travel documents, airport/hotel basics, safety tips, and tourism types.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1381,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 66,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "practical_cooking_and_recipes",
+      "path": "practical/cooking_and_recipes.json",
+      "domain": "practical",
+      "category": "practical",
+      "subcategory": "cooking_and_recipes",
+      "description": "Cooking techniques, kitchen basics, flavor pairings, and verified structured recipes.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1391,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 66,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "practical_personal_finance",
+      "path": "practical/personal_finance.json",
+      "domain": "practical",
+      "category": "practical",
+      "subcategory": "personal_finance",
+      "description": "Budgeting, saving, compound interest, emergency funds, debt concepts, and tax literacy (non-advisory).",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1379,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 66,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "practical_everyday_how_to",
+      "path": "practical/everyday_how_to.json",
+      "domain": "practical",
+      "category": "practical",
+      "subcategory": "everyday_how_to",
+      "description": "Practical step-by-step guides for common household, administrative, and daily tasks.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1372,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 66,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "practical_digital_literacy",
+      "path": "practical/digital_literacy.json",
+      "domain": "practical",
+      "category": "practical",
+      "subcategory": "digital_literacy",
+      "description": "Safe internet use, device fundamentals, passwords, privacy settings, phishing awareness, and digital tools.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1374,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 66,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "practical_shopping_and_products",
+      "path": "practical/shopping_and_products.json",
+      "domain": "practical",
+      "category": "practical",
+      "subcategory": "shopping_and_products",
+      "description": "Buying criteria, product specifications, warranties, comparison terms, and smart shopping literacy.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1390,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 66,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "practical_transportation",
+      "path": "practical/transportation.json",
+      "domain": "practical",
+      "category": "practical",
+      "subcategory": "transportation",
+      "description": "Transit systems, commuting, ticketing, navigation terms, traffic signs, and travel modes.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1357,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 66,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "practical_household_management",
+      "path": "practical/household_management.json",
+      "domain": "practical",
+      "category": "practical",
+      "subcategory": "household_management",
+      "description": "Utility management, inventory planning, budgeting chores, seasonal upkeep, and shared living.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1377,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 66,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "practical_banking_and_payments",
+      "path": "practical/banking_and_payments.json",
+      "domain": "practical",
+      "category": "practical",
+      "subcategory": "banking_and_payments",
+      "description": "Bank accounts, digital payments, cards, interest, transfers, UPI/ACH concepts, and fee literacy.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1388,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 66,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "practical_consumer_awareness",
+      "path": "practical/consumer_awareness.json",
+      "domain": "practical",
+      "category": "practical",
+      "subcategory": "consumer_awareness",
+      "description": "Consumer rights, returns, refunds, scam recognition, product labeling, and grievance processes.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1380,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 66,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "environment_animals_and_birds",
+      "path": "environment/animals_and_birds.json",
+      "domain": "environment",
+      "category": "environment",
+      "subcategory": "animals_and_birds",
+      "description": "Verified zoological profiles of mammals, birds, reptiles, amphibians, and land fauna.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1407,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 67,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "environment_plants_and_nature",
+      "path": "environment/plants_and_nature.json",
+      "domain": "environment",
+      "category": "environment",
+      "subcategory": "plants_and_nature",
+      "description": "Trees, flowers, crops, herbs, fungi, plant anatomy, and natural land phenomena.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1385,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 67,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "environment_ecology_and_environment",
+      "path": "environment/ecology_and_environment.json",
+      "domain": "environment",
+      "category": "environment",
+      "subcategory": "ecology_and_environment",
+      "description": "Ecosystems, food webs, pollution types, sustainability, and environmental science concepts.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1399,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 67,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "environment_agriculture",
+      "path": "environment/agriculture.json",
+      "domain": "environment",
+      "category": "environment",
+      "subcategory": "agriculture",
+      "description": "Farming systems, crop cycles, soil health, irrigation, sustainable agronomy, and livestock basics.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1372,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 67,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "environment_geography_and_places",
+      "path": "environment/geography_and_places.json",
+      "domain": "environment",
+      "category": "environment",
+      "subcategory": "geography_and_places",
+      "description": "Landforms, climates, regions, cartography terms, and geographic concepts complementary to named entities.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1420,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 67,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "environment_marine_life",
+      "path": "environment/marine_life.json",
+      "domain": "environment",
+      "category": "environment",
+      "subcategory": "marine_life",
+      "description": "Oceanic fish, mammals, coral reefs, invertebrates, and coastal/deep-sea habitats.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1362,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 67,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "environment_insects_and_wildlife",
+      "path": "environment/insects_and_wildlife.json",
+      "domain": "environment",
+      "category": "environment",
+      "subcategory": "insects_and_wildlife",
+      "description": "Insects, arachnids, pollinators, wildlife behavior, tracks, and ecosystem services.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1394,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 67,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "environment_biodiversity_and_conservation",
+      "path": "environment/biodiversity_and_conservation.json",
+      "domain": "environment",
+      "category": "environment",
+      "subcategory": "biodiversity_and_conservation",
+      "description": "Species richness, protected areas, restoration ecology, endangered-species concepts, and conservation.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1437,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 67,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "environment_weather_and_climate",
+      "path": "environment/weather_and_climate.json",
+      "domain": "environment",
+      "category": "environment",
+      "subcategory": "weather_and_climate",
+      "description": "Meteorological phenomena, seasons, climate zones, forecasting terms, and climate change concepts.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1415,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 67,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "environment_natural_resources",
+      "path": "environment/natural_resources.json",
+      "domain": "environment",
+      "category": "environment",
+      "subcategory": "natural_resources",
+      "description": "Renewable and non-renewable resources, minerals, water, forests, energy, and stewardship.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1405,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 67,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "creative_creative_writing",
+      "path": "creative/creative_writing.json",
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "creative_writing",
+      "description": "Fiction techniques, plotting, character arcs, dialogue, worldbuilding, and narrative craft.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1378,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 68,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "creative_communication_and_speeches",
+      "path": "creative/communication_and_speeches.json",
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "communication_and_speeches",
+      "description": "Public speaking, speech structures, rhetoric, persuasion, debate, and stage delivery.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1392,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 68,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "creative_design_and_creativity",
+      "path": "creative/design_and_creativity.json",
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "design_and_creativity",
+      "description": "Design thinking, color theory, ideation methods, composition, and creative problem solving.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1390,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 68,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "creative_content_creation",
+      "path": "creative/content_creation.json",
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "content_creation",
+      "description": "Blogging, podcasting, video scripting, editorial calendars, and audience-focused publishing.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1374,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 68,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "creative_photography_and_video",
+      "path": "creative/photography_and_video.json",
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "photography_and_video",
+      "description": "Exposure, lighting, lenses, framing, video codecs, editing, and audio capture fundamentals.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1384,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 68,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "creative_graphic_and_ui_design",
+      "path": "creative/graphic_and_ui_design.json",
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "graphic_and_ui_design",
+      "description": "Typography, grids, layout hierarchy, UX heuristics, accessibility contrast, and design systems.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1401,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 68,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "creative_poetry_and_storytelling",
+      "path": "creative/poetry_and_storytelling.json",
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "poetry_and_storytelling",
+      "description": "Poetic forms, meter, rhyme schemes, oral traditions, folklore arcs, and storytelling devices.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1404,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 68,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "creative_marketing_content",
+      "path": "creative/marketing_content.json",
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "marketing_content",
+      "description": "Copywriting frameworks, brand voice, landing-page structure, campaigns, and audience messaging.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1389,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 68,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "creative_art_and_crafts",
+      "path": "creative/art_and_crafts.json",
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "art_and_crafts",
+      "description": "Drawing, painting, origami, knitting, pottery, DIY crafts, tools, and material guidance.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1380,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 68,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "creative_presentation_and_documentation",
+      "path": "creative/presentation_and_documentation.json",
+      "domain": "creative",
+      "category": "creative",
+      "subcategory": "presentation_and_documentation",
+      "description": "Slide design, technical documentation, diagrams, visual storytelling, and clarity guidelines.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1417,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 68,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "reasoning_logic_and_reasoning",
+      "path": "reasoning/logic_and_reasoning.json",
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "logic_and_reasoning",
+      "description": "Formal and informal logic, deduction, induction, abduction, and logical fallacies.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1378,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 69,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "reasoning_puzzles_and_riddles",
+      "path": "reasoning/puzzles_and_riddles.json",
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "description": "Classic logic puzzles, lateral-thinking riddles, verified solutions, and step-by-step explanations.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1385,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 69,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "reasoning_decision_making",
+      "path": "reasoning/decision_making.json",
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "description": "Decision matrices, trade-off analysis, expected value, cognitive bias checks, and frameworks.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1357,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 69,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "reasoning_everyday_calculations",
+      "path": "reasoning/everyday_calculations.json",
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "description": "Unit conversions, percentages, discounts, ratios, tips, averages, and practical mental math.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1379,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 69,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "reasoning_critical_thinking",
+      "path": "reasoning/critical_thinking.json",
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "description": "Source evaluation, evidence grading, argument mapping, and separating facts from assumptions.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1378,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 69,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "reasoning_analytical_reasoning",
+      "path": "reasoning/analytical_reasoning.json",
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "analytical_reasoning",
+      "description": "Structured decomposition, constraint satisfaction, cause-and-effect trees, and seating/order logic.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1385,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 69,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "reasoning_problem_solving",
+      "path": "reasoning/problem_solving.json",
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "description": "Root-cause analysis, 5 Whys, first-principles thinking, troubleshooting, and iterative testing.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1359,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 69,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "reasoning_estimation_and_measurement",
+      "path": "reasoning/estimation_and_measurement.json",
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "description": "Fermi estimation, rounding, orders of magnitude, SI/imperial systems, and measurement tools.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1393,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 69,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "reasoning_patterns_and_sequences",
+      "path": "reasoning/patterns_and_sequences.json",
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "description": "Number sequences, geometric patterns, visual analogies, recurrences, and pattern recognition rules.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1400,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 69,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "reasoning_scenario_analysis",
+      "path": "reasoning/scenario_analysis.json",
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "description": "Best/base/worst-case planning, contingency mapping, sensitivity thinking, and risk walkthroughs.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1365,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 69,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "general_inventions_and_discoveries",
+      "path": "general/inventions_and_discoveries.json",
+      "domain": "general",
+      "category": "general",
+      "subcategory": "inventions_and_discoveries",
+      "description": "Historical inventions, breakthroughs, discoveries, inventors, dates, and societal impact.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1394,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 70,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "general_famous_personalities",
+      "path": "general/famous_personalities.json",
+      "domain": "general",
+      "category": "general",
+      "subcategory": "famous_personalities",
+      "description": "Supplementary biographical profiles not already covered in entities/proper_nouns_and_entities.json.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1395,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 70,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "general_organizations_and_institutions",
+      "path": "general/organizations_and_institutions.json",
+      "domain": "general",
+      "category": "general",
+      "subcategory": "organizations_and_institutions",
+      "description": "Supplementary profiles of global bodies, universities, nonprofits, and agencies not in entities/.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1412,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 70,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "general_festivals_and_celebrations",
+      "path": "general/festivals_and_celebrations.json",
+      "domain": "general",
+      "category": "general",
+      "subcategory": "festivals_and_celebrations",
+      "description": "Cultural, seasonal, national, and global observances, origins, customs, and calendar timing.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1388,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 70,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "general_transportation_and_vehicles",
+      "path": "general/transportation_and_vehicles.json",
+      "domain": "general",
+      "category": "general",
+      "subcategory": "transportation_and_vehicles",
+      "description": "Vehicle classes, engineering basics (cars, trains, aircraft, ships), and transport innovations.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1406,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 70,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "general_materials_and_substances",
+      "path": "general/materials_and_substances.json",
+      "domain": "general",
+      "category": "general",
+      "subcategory": "materials_and_substances",
+      "description": "Metals, alloys, polymers, ceramics, textiles, natural materials, and physical properties.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1385,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 70,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "general_products_and_brands",
+      "path": "general/products_and_brands.json",
+      "domain": "general",
+      "category": "general",
+      "subcategory": "products_and_brands",
+      "description": "Everyday product categories and notable historical/public brand background information.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1365,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 70,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "general_occupations_and_trades",
+      "path": "general/occupations_and_trades.json",
+      "domain": "general",
+      "category": "general",
+      "subcategory": "occupations_and_trades",
+      "description": "Skilled trades, crafts, vocational roles, tools, and community service occupations.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1376,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 70,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "general_architecture_and_buildings",
+      "path": "general/architecture_and_buildings.json",
+      "domain": "general",
+      "category": "general",
+      "subcategory": "architecture_and_buildings",
+      "description": "Architectural styles, structural elements, building types, and engineering heritage.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1393,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 70,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "general_general_knowledge",
+      "path": "general/general_knowledge.json",
+      "domain": "general",
+      "category": "general",
+      "subcategory": "general_knowledge",
+      "description": "Cross-domain verified facts, records, world trivia, and miscellaneous reference entries.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1347,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 70,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "languages_world_languages",
+      "path": "languages/world_languages.json",
+      "domain": "languages",
+      "category": "languages",
+      "subcategory": "world_languages",
+      "description": "Major global language families, scripts, writing directions, speakers, and linguistic features.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1374,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 71,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "languages_pronunciation_and_phonetics",
+      "path": "languages/pronunciation_and_phonetics.json",
+      "domain": "languages",
+      "category": "languages",
+      "subcategory": "pronunciation_and_phonetics",
+      "description": "IPA symbols, vowel/consonant articulation, syllable stress, intonation, and pronunciation tips.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1424,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 71,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "languages_linguistics",
+      "path": "languages/linguistics.json",
+      "domain": "languages",
+      "category": "languages",
+      "subcategory": "linguistics",
+      "description": "Morphology, syntax, semantics, pragmatics, sociolinguistics, and historical linguistics concepts.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1360,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 71,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "languages_sentence_patterns",
+      "path": "languages/sentence_patterns.json",
+      "domain": "languages",
+      "category": "languages",
+      "subcategory": "sentence_patterns",
+      "description": "Reusable clause and sentence frames for questions, explanations, requests, and academic prose.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1382,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 71,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "languages_conversational_english",
+      "path": "languages/conversational_english.json",
+      "domain": "languages",
+      "category": "languages",
+      "subcategory": "conversational_english",
+      "description": "Natural everyday spoken expressions, greetings, small talk, politeness markers, and turn-taking.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1399,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 71,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "languages_business_english",
+      "path": "languages/business_english.json",
+      "domain": "languages",
+      "category": "languages",
+      "subcategory": "business_english",
+      "description": "Professional phrasing for meetings, negotiations, presentations, emails, and executive writing.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1387,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 71,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "languages_writing_and_composition",
+      "path": "languages/writing_and_composition.json",
+      "domain": "languages",
+      "category": "languages",
+      "subcategory": "writing_and_composition",
+      "description": "Paragraph structure, cohesion, transitions, tone control, editing checklists, and composition craft.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1411,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 71,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "languages_translation_examples",
+      "path": "languages/translation_examples.json",
+      "domain": "languages",
+      "category": "languages",
+      "subcategory": "translation_examples",
+      "description": "Supplementary contextual six-language sentence/phrase usage examples complementary to translation/six_language_lexicon.json.",
+      "language": [
+        "en",
+        "ta",
+        "te",
+        "ml",
+        "kn",
+        "hi"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1491,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 71,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "languages_common_language_errors",
+      "path": "languages/common_language_errors.json",
+      "domain": "languages",
+      "category": "languages",
+      "subcategory": "common_language_errors",
+      "description": "Frequent learner errors in spelling, prepositions, collocations, and phrasing complementary to grammar/english_grammar.json.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1434,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 71,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
+      }
+    },
+    {
+      "id": "languages_vocabulary_relationships",
+      "path": "languages/vocabulary_relationships.json",
+      "domain": "languages",
+      "category": "languages",
+      "subcategory": "vocabulary_relationships",
+      "description": "Semantic relations (hyponyms, meronyms, collocations, word families, semantic fields) complementary to WordNet.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 0,
+      "recordCountUnit": "records",
+      "breakdown": {
+        "records": 0
+      },
+      "byteSize": 1420,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "0.1.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "contentStatus": "scaffold_empty",
+      "searchPriority": 71,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "keyword_search",
+        "context_match",
+        "related_concepts"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "records"
       }
     }
   ]

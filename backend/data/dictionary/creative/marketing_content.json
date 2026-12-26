@@ -1,0 +1,46 @@
+{
+  "metadata": {
+    "datasetId": "creative_marketing_content",
+    "domain": "creative",
+    "category": "creative",
+    "subcategory": "marketing_content",
+    "title": "Marketing Content",
+    "domainLabel": "Creative Knowledge and Content Creation",
+    "description": "Copywriting frameworks, brand voice, landing-page structure, campaigns, and audience messaging.",
+    "schemaVersion": "1.0.0",
+    "datasetVersion": "0.1.0",
+    "language": [
+      "en"
+    ],
+    "recordCount": 0,
+    "contentStatus": "scaffold_empty",
+    "lastUpdated": "2026-12-26",
+    "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+    "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+    "specializedFieldsNote": "Optional specialized fields: copyFramework, channel, targetAudience, callToActionNote.",
+    "recordSchema": {
+      "required": [
+        "id",
+        "canonicalName",
+        "domain",
+        "definition",
+        "provenance",
+        "lastVerifiedDate"
+      ],
+      "optional": [
+        "aliases",
+        "category",
+        "subcategory",
+        "simpleExplanation",
+        "detailedExplanation",
+        "practicalExample",
+        "relatedConcepts",
+        "commonQuestions",
+        "searchKeywords",
+        "difficulty",
+        "language"
+      ]
+    }
+  },
+  "records": []
+}

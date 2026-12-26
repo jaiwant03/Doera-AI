@@ -1,0 +1,46 @@
+{
+  "metadata": {
+    "datasetId": "reasoning_decision_making",
+    "domain": "reasoning",
+    "category": "reasoning",
+    "subcategory": "decision_making",
+    "title": "Decision Making",
+    "domainLabel": "Reasoning and Problem Solving",
+    "description": "Decision matrices, trade-off analysis, expected value, cognitive bias checks, and frameworks.",
+    "schemaVersion": "1.0.0",
+    "datasetVersion": "0.1.0",
+    "language": [
+      "en"
+    ],
+    "recordCount": 0,
+    "contentStatus": "scaffold_empty",
+    "lastUpdated": "2026-12-26",
+    "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+    "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+    "specializedFieldsNote": "Optional specialized fields: frameworkSteps, whenToUse, biasWarnings.",
+    "recordSchema": {
+      "required": [
+        "id",
+        "canonicalName",
+        "domain",
+        "definition",
+        "provenance",
+        "lastVerifiedDate"
+      ],
+      "optional": [
+        "aliases",
+        "category",
+        "subcategory",
+        "simpleExplanation",
+        "detailedExplanation",
+        "practicalExample",
+        "relatedConcepts",
+        "commonQuestions",
+        "searchKeywords",
+        "difficulty",
+        "language"
+      ]
+    }
+  },
+  "records": []
+}

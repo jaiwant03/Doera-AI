@@ -1,0 +1,46 @@
+{
+  "metadata": {
+    "datasetId": "lifestyle_habits_and_productivity",
+    "domain": "lifestyle",
+    "category": "lifestyle",
+    "subcategory": "habits_and_productivity",
+    "title": "Habits and Productivity",
+    "domainLabel": "Personal Development and Social Life",
+    "description": "Habit formation, focus strategies, prioritization frameworks, and overcoming procrastination.",
+    "schemaVersion": "1.0.0",
+    "datasetVersion": "0.1.0",
+    "language": [
+      "en"
+    ],
+    "recordCount": 0,
+    "contentStatus": "scaffold_empty",
+    "lastUpdated": "2026-12-26",
+    "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+    "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+    "specializedFieldsNote": "Optional specialized fields: habitLoop, frameworkSteps, bestUseCase.",
+    "recordSchema": {
+      "required": [
+        "id",
+        "canonicalName",
+        "domain",
+        "definition",
+        "provenance",
+        "lastVerifiedDate"
+      ],
+      "optional": [
+        "aliases",
+        "category",
+        "subcategory",
+        "simpleExplanation",
+        "detailedExplanation",
+        "practicalExample",
+        "relatedConcepts",
+        "commonQuestions",
+        "searchKeywords",
+        "difficulty",
+        "language"
+      ]
+    }
+  },
+  "records": []
+}

@@ -1,0 +1,46 @@
+{
+  "metadata": {
+    "datasetId": "languages_writing_and_composition",
+    "domain": "languages",
+    "category": "languages",
+    "subcategory": "writing_and_composition",
+    "title": "Writing and Composition",
+    "domainLabel": "Language and Communication Expansion",
+    "description": "Paragraph structure, cohesion, transitions, tone control, editing checklists, and composition craft.",
+    "schemaVersion": "1.0.0",
+    "datasetVersion": "0.1.0",
+    "language": [
+      "en"
+    ],
+    "recordCount": 0,
+    "contentStatus": "scaffold_empty",
+    "lastUpdated": "2026-12-26",
+    "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+    "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+    "specializedFieldsNote": "Optional specialized fields: compositionStage, transitionMarkers, beforeAfterExample.",
+    "recordSchema": {
+      "required": [
+        "id",
+        "canonicalName",
+        "domain",
+        "definition",
+        "provenance",
+        "lastVerifiedDate"
+      ],
+      "optional": [
+        "aliases",
+        "category",
+        "subcategory",
+        "simpleExplanation",
+        "detailedExplanation",
+        "practicalExample",
+        "relatedConcepts",
+        "commonQuestions",
+        "searchKeywords",
+        "difficulty",
+        "language"
+      ]
+    }
+  },
+  "records": []
+}

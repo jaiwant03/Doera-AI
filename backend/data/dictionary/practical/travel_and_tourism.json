@@ -1,0 +1,46 @@
+{
+  "metadata": {
+    "datasetId": "practical_travel_and_tourism",
+    "domain": "practical",
+    "category": "practical",
+    "subcategory": "travel_and_tourism",
+    "title": "Travel and Tourism",
+    "domainLabel": "Practical Everyday Knowledge",
+    "description": "Trip planning concepts, travel documents, airport/hotel basics, safety tips, and tourism types.",
+    "schemaVersion": "1.0.0",
+    "datasetVersion": "0.1.0",
+    "language": [
+      "en"
+    ],
+    "recordCount": 0,
+    "contentStatus": "scaffold_empty",
+    "lastUpdated": "2026-12-26",
+    "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+    "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+    "specializedFieldsNote": "Optional specialized fields: travelStage, checklistItems, regionalNote, safetyTips.",
+    "recordSchema": {
+      "required": [
+        "id",
+        "canonicalName",
+        "domain",
+        "definition",
+        "provenance",
+        "lastVerifiedDate"
+      ],
+      "optional": [
+        "aliases",
+        "category",
+        "subcategory",
+        "simpleExplanation",
+        "detailedExplanation",
+        "practicalExample",
+        "relatedConcepts",
+        "commonQuestions",
+        "searchKeywords",
+        "difficulty",
+        "language"
+      ]
+    }
+  },
+  "records": []
+}

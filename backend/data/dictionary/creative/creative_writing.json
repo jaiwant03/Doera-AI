@@ -1,0 +1,46 @@
+{
+  "metadata": {
+    "datasetId": "creative_creative_writing",
+    "domain": "creative",
+    "category": "creative",
+    "subcategory": "creative_writing",
+    "title": "Creative Writing",
+    "domainLabel": "Creative Knowledge and Content Creation",
+    "description": "Fiction techniques, plotting, character arcs, dialogue, worldbuilding, and narrative craft.",
+    "schemaVersion": "1.0.0",
+    "datasetVersion": "0.1.0",
+    "language": [
+      "en"
+    ],
+    "recordCount": 0,
+    "contentStatus": "scaffold_empty",
+    "lastUpdated": "2026-12-26",
+    "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+    "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+    "specializedFieldsNote": "Optional specialized fields: narrativeElement, writingExercise, structuralExample.",
+    "recordSchema": {
+      "required": [
+        "id",
+        "canonicalName",
+        "domain",
+        "definition",
+        "provenance",
+        "lastVerifiedDate"
+      ],
+      "optional": [
+        "aliases",
+        "category",
+        "subcategory",
+        "simpleExplanation",
+        "detailedExplanation",
+        "practicalExample",
+        "relatedConcepts",
+        "commonQuestions",
+        "searchKeywords",
+        "difficulty",
+        "language"
+      ]
+    }
+  },
+  "records": []
+}

@@ -1,0 +1,46 @@
+{
+  "metadata": {
+    "datasetId": "environment_insects_and_wildlife",
+    "domain": "environment",
+    "category": "environment",
+    "subcategory": "insects_and_wildlife",
+    "title": "Insects and Wildlife",
+    "domainLabel": "Environment, Geography and Living Things",
+    "description": "Insects, arachnids, pollinators, wildlife behavior, tracks, and ecosystem services.",
+    "schemaVersion": "1.0.0",
+    "datasetVersion": "0.1.0",
+    "language": [
+      "en"
+    ],
+    "recordCount": 0,
+    "contentStatus": "scaffold_empty",
+    "lastUpdated": "2026-12-26",
+    "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+    "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+    "specializedFieldsNote": "Optional specialized fields: scientificName, taxonomyOrder, habitat, ecologicalRole.",
+    "recordSchema": {
+      "required": [
+        "id",
+        "canonicalName",
+        "domain",
+        "definition",
+        "provenance",
+        "lastVerifiedDate"
+      ],
+      "optional": [
+        "aliases",
+        "category",
+        "subcategory",
+        "simpleExplanation",
+        "detailedExplanation",
+        "practicalExample",
+        "relatedConcepts",
+        "commonQuestions",
+        "searchKeywords",
+        "difficulty",
+        "language"
+      ]
+    }
+  },
+  "records": []
+}

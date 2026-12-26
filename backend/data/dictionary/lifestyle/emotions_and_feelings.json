@@ -1,0 +1,46 @@
+{
+  "metadata": {
+    "datasetId": "lifestyle_emotions_and_feelings",
+    "domain": "lifestyle",
+    "category": "lifestyle",
+    "subcategory": "emotions_and_feelings",
+    "title": "Emotions and Feelings",
+    "domainLabel": "Personal Development and Social Life",
+    "description": "Human emotions, emotional literacy, coping strategies, empathy, and affective terminology.",
+    "schemaVersion": "1.0.0",
+    "datasetVersion": "0.1.0",
+    "language": [
+      "en"
+    ],
+    "recordCount": 0,
+    "contentStatus": "scaffold_empty",
+    "lastUpdated": "2026-12-26",
+    "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+    "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
+    "specializedFieldsNote": "Optional specialized fields: valence, intensityLevel, physicalCues, supportiveResponses.",
+    "recordSchema": {
+      "required": [
+        "id",
+        "canonicalName",
+        "domain",
+        "definition",
+        "provenance",
+        "lastVerifiedDate"
+      ],
+      "optional": [
+        "aliases",
+        "category",
+        "subcategory",
+        "simpleExplanation",
+        "detailedExplanation",
+        "practicalExample",
+        "relatedConcepts",
+        "commonQuestions",
+        "searchKeywords",
+        "difficulty",
+        "language"
+      ]
+    }
+  },
+  "records": []
+}
