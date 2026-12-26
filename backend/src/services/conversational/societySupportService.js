@@ -73,7 +73,7 @@ function isProtectedNonSocietyQuery(text = '') {
     return true;
   }
   // Preserve contextual dictionary & word-meaning lookups ("What is the meaning of X?", "What is culture in anthropology?")
-  if (/^\s*(?:what\s+(?:is|are)\s+the\s+(?:meaning|definition)\s+of|meaning\s+of|definition\s+of|define\s+|synonyms?\s+(?:of|for)|antonyms?\s+(?:of|for)|opposite\s+(?:of|for))\b/i.test(lower)) {
+  if (/^\s*(?:what\s+(?:is|are)\s+the\s+(?:meaning|definition)\s+of|what\s+does\s+[a-z][a-z\s-]{1,30}\s+mean\b|tell\s+(?:me\s+)?what\s+[a-z][a-z\s-]{1,30}\s+means?\b|meaning\s+of|definition\s+of|define\s+|synonyms?\s+(?:of|for)|antonyms?\s+(?:of|for)|opposite\s+(?:of|for))\b/i.test(lower)) {
     return true;
   }
   if (/^\s*what\s+(?:is|does)\s+[a-z]+\s+(?:mean\s+)?in\s+(?:anthropology|sociology|psychology|biology|programming|business|english|general\s+english)\??\s*$/i.test(lower)) {
