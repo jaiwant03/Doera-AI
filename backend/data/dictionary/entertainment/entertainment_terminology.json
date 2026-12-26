@@ -8,14 +8,14 @@
     "domainLabel": "Entertainment and Games",
     "description": "Cross-media vocabulary spanning stage, screen, streaming, music, gaming, and publishing.",
     "schemaVersion": "1.0.0",
-    "datasetVersion": "0.1.0",
+    "datasetVersion": "1.0.0",
     "language": [
       "en"
     ],
-    "recordCount": 0,
-    "contentStatus": "scaffold_empty",
+    "recordCount": 102,
+    "contentStatus": "populated",
     "lastUpdated": "2026-12-26",
-    "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+    "provenance": "DOERA AI Verified Games, Sports & Entertainment Reference (standard rules, genres, design theory & verified historical facts; NO live scores, rankings, fixtures or new releases)",
     "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
     "specializedFieldsNote": "Optional specialized fields: mediaDomain, usageExample, synonyms.",
     "recordSchema": {
@@ -31,6 +31,7 @@
         "aliases",
         "category",
         "subcategory",
+        "topic",
         "simpleExplanation",
         "detailedExplanation",
         "practicalExample",
@@ -38,9 +39,3618 @@
         "commonQuestions",
         "searchKeywords",
         "difficulty",
-        "language"
+        "language",
+        "genre",
+        "platform",
+        "releaseYear",
+        "coreMechanics",
+        "playerCount",
+        "averageDuration",
+        "gameCategory",
+        "coreRules",
+        "teamSize",
+        "playingArea",
+        "equipment",
+        "scoringRules",
+        "matchDuration",
+        "mediaFormat",
+        "keyRoles",
+        "notableWorks",
+        "artForm",
+        "eraOrMovement",
+        "instrumentsOrMedium",
+        "keyElements",
+        "author",
+        "publicationYear",
+        "literaryDevices",
+        "animationStyle",
+        "demographic",
+        "productionTerm",
+        "originCountry",
+        "tournamentFormat",
+        "roleName",
+        "gameGenre",
+        "broadcastTerm",
+        "medium",
+        "era",
+        "culturalContext",
+        "verificationNote",
+        "mediaDomain",
+        "usageExample",
+        "synonyms"
       ]
     }
   },
-  "records": []
+  "records": [
+    {
+      "id": "ent_term_cliffhanger",
+      "canonicalName": "Cliffhanger",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Storytelling",
+      "definition": "Unresolved dramatic moment placed at an episode, chapter, or season end driving eagerness to see what happens next.",
+      "simpleExplanation": "Unresolved dramatic moment placed at an episode, chapter, or season end driving eagerness to see what happens next.",
+      "detailedExplanation": "Unresolved dramatic moment placed at an episode, chapter, or season end driving eagerness to see what happens next.\n\n**Media Domain:** TV / Books / Film\n**Usage Example:** Ending a season finale right as the locked vault creaks open.\n**Related Terms / Synonyms:** Suspense hook",
+      "practicalExample": "Ending a season finale right as the locked vault creaks open.",
+      "mediaDomain": "TV / Books / Film",
+      "usageExample": "Ending a season finale right as the locked vault creaks open.",
+      "synonyms": "Suspense hook",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does cliffhanger mean?",
+        "How is cliffhanger used?"
+      ],
+      "searchKeywords": [
+        "cliffhanger",
+        "storytelling",
+        "tv / books / film"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_plot_hole",
+      "canonicalName": "Plot Hole",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Storytelling",
+      "definition": "Logical gap or contradiction violating a story’s own established internal rules or prior events.",
+      "simpleExplanation": "Logical gap or contradiction violating a story’s own established internal rules or prior events.",
+      "detailedExplanation": "Logical gap or contradiction violating a story’s own established internal rules or prior events.\n\n**Media Domain:** Film / Books / Games\n**Usage Example:** A character suddenly uses a key lost two chapters earlier with zero explanation.\n**Related Terms / Synonyms:** Continuity flaw, inconsistency",
+      "practicalExample": "A character suddenly uses a key lost two chapters earlier with zero explanation.",
+      "mediaDomain": "Film / Books / Games",
+      "usageExample": "A character suddenly uses a key lost two chapters earlier with zero explanation.",
+      "synonyms": "Continuity flaw, inconsistency",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does plot hole mean?",
+        "How is plot hole used?"
+      ],
+      "searchKeywords": [
+        "plot hole",
+        "storytelling",
+        "film / books / games"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_retcon",
+      "canonicalName": "Retcon (Retroactive Continuity)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Franchises",
+      "definition": "Adding or altering past fictional canon later to fix flaws or open fresh storytelling directions.",
+      "simpleExplanation": "Adding or altering past fictional canon later to fix flaws or open fresh storytelling directions.",
+      "detailedExplanation": "Adding or altering past fictional canon later to fix flaws or open fresh storytelling directions.\n\n**Media Domain:** Comics / TV / Film\n**Usage Example:** Revealing a presumed-lost mentor quietly survived earlier events.\n**Related Terms / Synonyms:** Continuity rewrite",
+      "practicalExample": "Revealing a presumed-lost mentor quietly survived earlier events.",
+      "mediaDomain": "Comics / TV / Film",
+      "usageExample": "Revealing a presumed-lost mentor quietly survived earlier events.",
+      "synonyms": "Continuity rewrite",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does retcon (retroactive continuity) mean?",
+        "How is retcon (retroactive continuity) used?"
+      ],
+      "searchKeywords": [
+        "retcon (retroactive continuity)",
+        "franchises",
+        "comics / tv / film"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_deus_ex_machina",
+      "canonicalName": "Deus ex Machina",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Storytelling",
+      "definition": "Latin for *\"god from the machine\"*—an abrupt external savior resolving an impossible conflict without earned setup.",
+      "simpleExplanation": "Latin for *\"god from the machine\"*—an abrupt external savior resolving an impossible conflict without earned setup.",
+      "detailedExplanation": "Latin for *\"god from the machine\"*—an abrupt external savior resolving an impossible conflict without earned setup.\n\n**Media Domain:** Theatre / Film / Lit\n**Usage Example:** An un-foreshadowed storm conveniently solves every hero’s crisis at minute 119.\n**Related Terms / Synonyms:** Contrived rescue",
+      "practicalExample": "An un-foreshadowed storm conveniently solves every hero’s crisis at minute 119.",
+      "mediaDomain": "Theatre / Film / Lit",
+      "usageExample": "An un-foreshadowed storm conveniently solves every hero’s crisis at minute 119.",
+      "synonyms": "Contrived rescue",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does deus ex machina mean?",
+        "How is deus ex machina used?"
+      ],
+      "searchKeywords": [
+        "deus ex machina",
+        "storytelling",
+        "theatre / film / lit"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_trope_vs_cliche",
+      "canonicalName": "Trope vs. Cliché",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Storytelling",
+      "definition": "A **trope** is a neutral recognizable storytelling tool; a **cliché** is an overused stale execution lacking fresh life.",
+      "simpleExplanation": "A **trope** is a neutral recognizable storytelling tool; a **cliché** is an overused stale execution lacking fresh life.",
+      "detailedExplanation": "A **trope** is a neutral recognizable storytelling tool; a **cliché** is an overused stale execution lacking fresh life.\n\n**Media Domain:** All Media\n**Usage Example:** \"Found family\" is a beloved trope; lazy zero-twist villains become clichés.\n**Related Terms / Synonyms:** Motif, convention",
+      "practicalExample": "\"Found family\" is a beloved trope; lazy zero-twist villains become clichés.",
+      "mediaDomain": "All Media",
+      "usageExample": "\"Found family\" is a beloved trope; lazy zero-twist villains become clichés.",
+      "synonyms": "Motif, convention",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does trope vs. cliché mean?",
+        "How is trope vs. cliché used?"
+      ],
+      "searchKeywords": [
+        "trope vs. cliché",
+        "storytelling",
+        "all media"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_mcguffin_alt",
+      "canonicalName": "Bottle Episode",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Television",
+      "definition": "Low-cost single-location episode originally crafted to manage TV budgets—often yielding unforgettable character dialogue!",
+      "simpleExplanation": "Low-cost single-location episode originally crafted to manage TV budgets—often yielding unforgettable character dialogue!",
+      "detailedExplanation": "Low-cost single-location episode originally crafted to manage TV budgets—often yielding unforgettable character dialogue!\n\n**Media Domain:** TV / Web\n**Usage Example:** Setting an entire tense episode inside one stalled elevator saving budget.\n**Related Terms / Synonyms:** Contained episode",
+      "practicalExample": "Setting an entire tense episode inside one stalled elevator saving budget.",
+      "mediaDomain": "TV / Web",
+      "usageExample": "Setting an entire tense episode inside one stalled elevator saving budget.",
+      "synonyms": "Contained episode",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does bottle episode mean?",
+        "How is bottle episode used?"
+      ],
+      "searchKeywords": [
+        "bottle episode",
+        "television",
+        "tv / web"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_cold_open",
+      "canonicalName": "Cold Open (Teaser)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Television",
+      "definition": "Brief gripping or funny scene launching straight ahead of opening credits and theme music.",
+      "simpleExplanation": "Brief gripping or funny scene launching straight ahead of opening credits and theme music.",
+      "detailedExplanation": "Brief gripping or funny scene launching straight ahead of opening credits and theme music.\n\n**Media Domain:** TV / Film / Comedy\n**Usage Example:** Opening comedy sketch dropping laughs before the title song plays.\n**Related Terms / Synonyms:** Teaser scene",
+      "practicalExample": "Opening comedy sketch dropping laughs before the title song plays.",
+      "mediaDomain": "TV / Film / Comedy",
+      "usageExample": "Opening comedy sketch dropping laughs before the title song plays.",
+      "synonyms": "Teaser scene",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does cold open (teaser) mean?",
+        "How is cold open (teaser) used?"
+      ],
+      "searchKeywords": [
+        "cold open (teaser)",
+        "television",
+        "tv / film / comedy"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_post_credits",
+      "canonicalName": "Post-Credits Scene (Stinger)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Movies",
+      "definition": "Short bonus clip embedded during or after end credits rewarding patient viewers with humor or franchise hints.",
+      "simpleExplanation": "Short bonus clip embedded during or after end credits rewarding patient viewers with humor or franchise hints.",
+      "detailedExplanation": "Short bonus clip embedded during or after end credits rewarding patient viewers with humor or franchise hints.\n\n**Media Domain:** Cinema / TV\n**Usage Example:** A cheeky bonus gag or teaser tucked after the final scrolling names.\n**Related Terms / Synonyms:** Mid-credits scene, tag",
+      "practicalExample": "A cheeky bonus gag or teaser tucked after the final scrolling names.",
+      "mediaDomain": "Cinema / TV",
+      "usageExample": "A cheeky bonus gag or teaser tucked after the final scrolling names.",
+      "synonyms": "Mid-credits scene, tag",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does post-credits scene (stinger) mean?",
+        "How is post-credits scene (stinger) used?"
+      ],
+      "searchKeywords": [
+        "post-credits scene (stinger)",
+        "movies",
+        "cinema / tv"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_bottle_filler",
+      "canonicalName": "Filler Arc",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Television",
+      "definition": "Extra episodic detour unrelated to central narrative arc—fun occasionally, frustrating when excessive.",
+      "simpleExplanation": "Extra episodic detour unrelated to central narrative arc—fun occasionally, frustrating when excessive.",
+      "detailedExplanation": "Extra episodic detour unrelated to central narrative arc—fun occasionally, frustrating when excessive.\n\n**Media Domain:** TV / Anime\n**Usage Example:** Side beach trip stalling main plot while source manga catches up.\n**Related Terms / Synonyms:** Standalone padding",
+      "practicalExample": "Side beach trip stalling main plot while source manga catches up.",
+      "mediaDomain": "TV / Anime",
+      "usageExample": "Side beach trip stalling main plot while source manga catches up.",
+      "synonyms": "Standalone padding",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does filler arc mean?",
+        "How is filler arc used?"
+      ],
+      "searchKeywords": [
+        "filler arc",
+        "television",
+        "tv / anime"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_ensemble_cast",
+      "canonicalName": "Ensemble Cast",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Acting",
+      "definition": "Production granting roughly balanced emotional weight and story arcs across multiple principal performers.",
+      "simpleExplanation": "Production granting roughly balanced emotional weight and story arcs across multiple principal performers.",
+      "detailedExplanation": "Production granting roughly balanced emotional weight and story arcs across multiple principal performers.\n\n**Media Domain:** Film / TV / Theatre\n**Usage Example:** Sharing lead spotlight equally across six distinct friends or crew members.\n**Related Terms / Synonyms:** Group cast",
+      "practicalExample": "Sharing lead spotlight equally across six distinct friends or crew members.",
+      "mediaDomain": "Film / TV / Theatre",
+      "usageExample": "Sharing lead spotlight equally across six distinct friends or crew members.",
+      "synonyms": "Group cast",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does ensemble cast mean?",
+        "How is ensemble cast used?"
+      ],
+      "searchKeywords": [
+        "ensemble cast",
+        "acting",
+        "film / tv / theatre"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_cameo_role",
+      "canonicalName": "Cameo Appearance",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Casting",
+      "definition": "Short recognizable surprise appearance by a famous creator, actor, or character inside another work.",
+      "simpleExplanation": "Short recognizable surprise appearance by a famous creator, actor, or character inside another work.",
+      "detailedExplanation": "Short recognizable surprise appearance by a famous creator, actor, or character inside another work.\n\n**Media Domain:** Film / TV / Games\n**Usage Example:** Original author waving playfully from a café table in the adaptation.\n**Related Terms / Synonyms:** Brief guest spot",
+      "practicalExample": "Original author waving playfully from a café table in the adaptation.",
+      "mediaDomain": "Film / TV / Games",
+      "usageExample": "Original author waving playfully from a café table in the adaptation.",
+      "synonyms": "Brief guest spot",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does cameo appearance mean?",
+        "How is cameo appearance used?"
+      ],
+      "searchKeywords": [
+        "cameo appearance",
+        "casting",
+        "film / tv / games"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_typecasting",
+      "canonicalName": "Typecasting",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Acting",
+      "definition": "Industry habit repeatedly offering performers narrow roles echoing one past memorable performance.",
+      "simpleExplanation": "Industry habit repeatedly offering performers narrow roles echoing one past memorable performance.",
+      "detailedExplanation": "Industry habit repeatedly offering performers narrow roles echoing one past memorable performance.\n\n**Media Domain:** Film / TV / Theatre\n**Usage Example:** An actor repeatedly cast solely as stern villains after one breakout hit.\n**Related Terms / Synonyms:** Pigeonholing",
+      "practicalExample": "An actor repeatedly cast solely as stern villains after one breakout hit.",
+      "mediaDomain": "Film / TV / Theatre",
+      "usageExample": "An actor repeatedly cast solely as stern villains after one breakout hit.",
+      "synonyms": "Pigeonholing",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does typecasting mean?",
+        "How is typecasting used?"
+      ],
+      "searchKeywords": [
+        "typecasting",
+        "acting",
+        "film / tv / theatre"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_method_break_char",
+      "canonicalName": "Breaking Character & Corpsing",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Acting",
+      "definition": "Momentarily slipping out of fictional persona—often causing contagious audience delight in live theatre or bloopers.",
+      "simpleExplanation": "Momentarily slipping out of fictional persona—often causing contagious audience delight in live theatre or bloopers.",
+      "detailedExplanation": "Momentarily slipping out of fictional persona—often causing contagious audience delight in live theatre or bloopers.\n\n**Media Domain:** Live Theatre / TV\n**Usage Example:** Two comedians cracking up silently mid-scene trying not to laugh aloud.\n**Related Terms / Synonyms:** Cracking up",
+      "practicalExample": "Two comedians cracking up silently mid-scene trying not to laugh aloud.",
+      "mediaDomain": "Live Theatre / TV",
+      "usageExample": "Two comedians cracking up silently mid-scene trying not to laugh aloud.",
+      "synonyms": "Cracking up",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does breaking character & corpsing mean?",
+        "How is breaking character & corpsing used?"
+      ],
+      "searchKeywords": [
+        "breaking character & corpsing",
+        "acting",
+        "live theatre / tv"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_blooper_outtake",
+      "canonicalName": "Bloopers & Outtakes (Gag Reel)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Film Production",
+      "definition": "Hilarious accidental mistakes or unscripted giggles left on the cutting-room floor during filming.",
+      "simpleExplanation": "Hilarious accidental mistakes or unscripted giggles left on the cutting-room floor during filming.",
+      "detailedExplanation": "Hilarious accidental mistakes or unscripted giggles left on the cutting-room floor during filming.\n\n**Media Domain:** Film / TV\n**Usage Example:** Flubbed tongue-twisters and collapsing fake props shared warmly after credits.\n**Related Terms / Synonyms:** Gag reel, outtake",
+      "practicalExample": "Flubbed tongue-twisters and collapsing fake props shared warmly after credits.",
+      "mediaDomain": "Film / TV",
+      "usageExample": "Flubbed tongue-twisters and collapsing fake props shared warmly after credits.",
+      "synonyms": "Gag reel, outtake",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does bloopers & outtakes (gag reel) mean?",
+        "How is bloopers & outtakes (gag reel) used?"
+      ],
+      "searchKeywords": [
+        "bloopers & outtakes (gag reel)",
+        "film production",
+        "film / tv"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_boom_mic_visible",
+      "canonicalName": "Boom Mic in Frame (Technical Goof)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Film Production",
+      "definition": "Minor production error accidentally revealing off-camera microphones, crew reflections, or modern watches in period sets.",
+      "simpleExplanation": "Minor production error accidentally revealing off-camera microphones, crew reflections, or modern watches in period sets.",
+      "detailedExplanation": "Minor production error accidentally revealing off-camera microphones, crew reflections, or modern watches in period sets.\n\n**Media Domain:** Film / TV\n**Usage Example:** Fuzzy overhead mic peeking gently along the top frame edge.\n**Related Terms / Synonyms:** Continuity goof",
+      "practicalExample": "Fuzzy overhead mic peeking gently along the top frame edge.",
+      "mediaDomain": "Film / TV",
+      "usageExample": "Fuzzy overhead mic peeking gently along the top frame edge.",
+      "synonyms": "Continuity goof",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does boom mic in frame (technical goof) mean?",
+        "How is boom mic in frame (technical goof) used?"
+      ],
+      "searchKeywords": [
+        "boom mic in frame (technical goof)",
+        "film production",
+        "film / tv"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_wilhelm_scream",
+      "canonicalName": "Wilhelm Scream (Sound In-Joke)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Sound Design",
+      "definition": "Famous archival 1951 sound effect lovingly slipped into hundreds of films and games as an industry insider wink.",
+      "simpleExplanation": "Famous archival 1951 sound effect lovingly slipped into hundreds of films and games as an industry insider wink.",
+      "detailedExplanation": "Famous archival 1951 sound effect lovingly slipped into hundreds of films and games as an industry insider wink.\n\n**Media Domain:** Film / Games\n**Usage Example:** Classic playful shriek slipped subtly into action battles by sound editors.\n**Related Terms / Synonyms:** Sound easter egg",
+      "practicalExample": "Classic playful shriek slipped subtly into action battles by sound editors.",
+      "mediaDomain": "Film / Games",
+      "usageExample": "Classic playful shriek slipped subtly into action battles by sound editors.",
+      "synonyms": "Sound easter egg",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does wilhelm scream (sound in-joke) mean?",
+        "How is wilhelm scream (sound in-joke) used?"
+      ],
+      "searchKeywords": [
+        "wilhelm scream (sound in-joke)",
+        "sound design",
+        "film / games"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_diegetic_sound",
+      "canonicalName": "Diegetic vs. Non-Diegetic Sound",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Sound Design",
+      "definition": "**Diegetic** sound exists physically inside the story world so characters hear it; **non-diegetic** sound speaks strictly to viewers.",
+      "simpleExplanation": "**Diegetic** sound exists physically inside the story world so characters hear it; **non-diegetic** sound speaks strictly to viewers.",
+      "detailedExplanation": "**Diegetic** sound exists physically inside the story world so characters hear it; **non-diegetic** sound speaks strictly to viewers.\n\n**Media Domain:** Film / TV / Games\n**Usage Example:** Song playing from a car radio (*diegetic*) vs dramatic orchestra score (*non-diegetic*).\n**Related Terms / Synonyms:** Source music vs score",
+      "practicalExample": "Song playing from a car radio (*diegetic*) vs dramatic orchestra score (*non-diegetic*).",
+      "mediaDomain": "Film / TV / Games",
+      "usageExample": "Song playing from a car radio (*diegetic*) vs dramatic orchestra score (*non-diegetic*).",
+      "synonyms": "Source music vs score",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does diegetic vs. non-diegetic sound mean?",
+        "How is diegetic vs. non-diegetic sound used?"
+      ],
+      "searchKeywords": [
+        "diegetic vs. non-diegetic sound",
+        "sound design",
+        "film / tv / games"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_leitmotif",
+      "canonicalName": "Leitmotif (Character Theme)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Music",
+      "definition": "Short recurring musical phrase tied closely to a character, place, threat, or emotional memory.",
+      "simpleExplanation": "Short recurring musical phrase tied closely to a character, place, threat, or emotional memory.",
+      "detailedExplanation": "Short recurring musical phrase tied closely to a character, place, threat, or emotional memory.\n\n**Media Domain:** Film / Opera / Games\n**Usage Example:** A gentle flute melody returning whenever a hero recalls home.\n**Related Terms / Synonyms:** Musical motif",
+      "practicalExample": "A gentle flute melody returning whenever a hero recalls home.",
+      "mediaDomain": "Film / Opera / Games",
+      "usageExample": "A gentle flute melody returning whenever a hero recalls home.",
+      "synonyms": "Musical motif",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does leitmotif (character theme) mean?",
+        "How is leitmotif (character theme) used?"
+      ],
+      "searchKeywords": [
+        "leitmotif (character theme)",
+        "music",
+        "film / opera / games"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_earworm_music",
+      "canonicalName": "Earworm & Musical Hook",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Music",
+      "definition": "Irresistible melodic or rhythmic phrase lodging effortlessly inside short-term musical memory.",
+      "simpleExplanation": "Irresistible melodic or rhythmic phrase lodging effortlessly inside short-term musical memory.",
+      "detailedExplanation": "Irresistible melodic or rhythmic phrase lodging effortlessly inside short-term musical memory.\n\n**Media Domain:** Popular Music\n**Usage Example:** A catchy 4-note chorus riff you keep humming hours after turning off radio.\n**Related Terms / Synonyms:** Catchy hook",
+      "practicalExample": "A catchy 4-note chorus riff you keep humming hours after turning off radio.",
+      "mediaDomain": "Popular Music",
+      "usageExample": "A catchy 4-note chorus riff you keep humming hours after turning off radio.",
+      "synonyms": "Catchy hook",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does earworm & musical hook mean?",
+        "How is earworm & musical hook used?"
+      ],
+      "searchKeywords": [
+        "earworm & musical hook",
+        "music",
+        "popular music"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_b_side_sleeper",
+      "canonicalName": "Single, EP, LP & B-Side",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Music",
+      "definition": "**Single** (1–3 tracks), **EP** (short ~4–6 track mini-release), **LP/Album** (full cohesive collection), **B-side** (flip-side bonus track).",
+      "simpleExplanation": "**Single** (1–3 tracks), **EP** (short ~4–6 track mini-release), **LP/Album** (full cohesive collection), **B-side** (flip-side bonus track).",
+      "detailedExplanation": "**Single** (1–3 tracks), **EP** (short ~4–6 track mini-release), **LP/Album** (full cohesive collection), **B-side** (flip-side bonus track).\n\n**Media Domain:** Music Publishing\n**Usage Example:** Dropping a 4-song EP testing fresh sound ahead of a full 12-track LP album.\n**Related Terms / Synonyms:** Extended play, album",
+      "practicalExample": "Dropping a 4-song EP testing fresh sound ahead of a full 12-track LP album.",
+      "mediaDomain": "Music Publishing",
+      "usageExample": "Dropping a 4-song EP testing fresh sound ahead of a full 12-track LP album.",
+      "synonyms": "Extended play, album",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does single, ep, lp & b-side mean?",
+        "How is single, ep, lp & b-side used?"
+      ],
+      "searchKeywords": [
+        "single, ep, lp & b-side",
+        "music",
+        "music publishing"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_acappella",
+      "canonicalName": "A Cappella",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Music",
+      "definition": "Italian *\"in the chapel style\"*—vocal performances singing both melody and percussion/bass parts entirely unaccompanied.",
+      "simpleExplanation": "Italian *\"in the chapel style\"*—vocal performances singing both melody and percussion/bass parts entirely unaccompanied.",
+      "detailedExplanation": "Italian *\"in the chapel style\"*—vocal performances singing both melody and percussion/bass parts entirely unaccompanied.\n\n**Media Domain:** Vocal Music\n**Usage Example:** Tight four-part harmony performed purely with voices and zero instruments.\n**Related Terms / Synonyms:** Unaccompanied vocal",
+      "practicalExample": "Tight four-part harmony performed purely with voices and zero instruments.",
+      "mediaDomain": "Vocal Music",
+      "usageExample": "Tight four-part harmony performed purely with voices and zero instruments.",
+      "synonyms": "Unaccompanied vocal",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does a cappella mean?",
+        "How is a cappella used?"
+      ],
+      "searchKeywords": [
+        "a cappella",
+        "music",
+        "vocal music"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_acoustic_unplugged",
+      "canonicalName": "Acoustic / Unplugged Set",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Music",
+      "definition": "Performance relying on natural un-amplified wooden/string resonance highlighting lyrical intimacy and vocal warmth.",
+      "simpleExplanation": "Performance relying on natural un-amplified wooden/string resonance highlighting lyrical intimacy and vocal warmth.",
+      "detailedExplanation": "Performance relying on natural un-amplified wooden/string resonance highlighting lyrical intimacy and vocal warmth.\n\n**Media Domain:** Live Music\n**Usage Example:** Swapping roaring distorted amps for wooden guitars, piano, and soft Cajón.\n**Related Terms / Synonyms:** Stripped-back live",
+      "practicalExample": "Swapping roaring distorted amps for wooden guitars, piano, and soft Cajón.",
+      "mediaDomain": "Live Music",
+      "usageExample": "Swapping roaring distorted amps for wooden guitars, piano, and soft Cajón.",
+      "synonyms": "Stripped-back live",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does acoustic / unplugged set mean?",
+        "How is acoustic / unplugged set used?"
+      ],
+      "searchKeywords": [
+        "acoustic / unplugged set",
+        "music",
+        "live music"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_encore_concert",
+      "canonicalName": "Encore (Live Concert)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Live Music",
+      "definition": "Additional celebratory performance played after the scheduled main set following sustained enthusiastic applause.",
+      "simpleExplanation": "Additional celebratory performance played after the scheduled main set following sustained enthusiastic applause.",
+      "detailedExplanation": "Additional celebratory performance played after the scheduled main set following sustained enthusiastic applause.\n\n**Media Domain:** Concerts / Theatre\n**Usage Example:** Crowd chanting warmly brings the band back onto stage for two final classics.\n**Related Terms / Synonyms:** Curtain call bonus",
+      "practicalExample": "Crowd chanting warmly brings the band back onto stage for two final classics.",
+      "mediaDomain": "Concerts / Theatre",
+      "usageExample": "Crowd chanting warmly brings the band back onto stage for two final classics.",
+      "synonyms": "Curtain call bonus",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does encore (live concert) mean?",
+        "How is encore (live concert) used?"
+      ],
+      "searchKeywords": [
+        "encore (live concert)",
+        "live music",
+        "concerts / theatre"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_curtain_call",
+      "canonicalName": "Curtain Call & Standing Ovation",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Theatre",
+      "definition": "Warm Closing ritual honoring performers, crew, and shared magic between stage and audience.",
+      "simpleExplanation": "Warm Closing ritual honoring performers, crew, and shared magic between stage and audience.",
+      "detailedExplanation": "Warm Closing ritual honoring performers, crew, and shared magic between stage and audience.\n\n**Media Domain:** Live Stage\n**Usage Example:** Cast stepping hand-in-hand downstage to soak in crowd gratitude.\n**Related Terms / Synonyms:** Final bow",
+      "practicalExample": "Cast stepping hand-in-hand downstage to soak in crowd gratitude.",
+      "mediaDomain": "Live Stage",
+      "usageExample": "Cast stepping hand-in-hand downstage to soak in crowd gratitude.",
+      "synonyms": "Final bow",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does curtain call & standing ovation mean?",
+        "How is curtain call & standing ovation used?"
+      ],
+      "searchKeywords": [
+        "curtain call & standing ovation",
+        "theatre",
+        "live stage"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_dress_circle_balcony",
+      "canonicalName": "Orchestra / Stalls, Mezzanine & Balcony",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Theatre",
+      "definition": "Classic tiered auditorium zones shaping ticket sights, acoustics, and stage proximity.",
+      "simpleExplanation": "Classic tiered auditorium zones shaping ticket sights, acoustics, and stage proximity.",
+      "detailedExplanation": "Classic tiered auditorium zones shaping ticket sights, acoustics, and stage proximity.\n\n**Media Domain:** Venues\n**Usage Example:** Choosing center mezzanine rows for crisp full-stage lighting views.\n**Related Terms / Synonyms:** House seating",
+      "practicalExample": "Choosing center mezzanine rows for crisp full-stage lighting views.",
+      "mediaDomain": "Venues",
+      "usageExample": "Choosing center mezzanine rows for crisp full-stage lighting views.",
+      "synonyms": "House seating",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does orchestra / stalls, mezzanine & balcony mean?",
+        "How is orchestra / stalls, mezzanine & balcony used?"
+      ],
+      "searchKeywords": [
+        "orchestra / stalls, mezzanine & balcony",
+        "theatre",
+        "venues"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_green_room",
+      "canonicalName": "Green Room (Backstage Lounge)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Theatre",
+      "definition": "Calm off-stage sanctuary for performers, musicians, and TV interview guests before stepping under lights.",
+      "simpleExplanation": "Calm off-stage sanctuary for performers, musicians, and TV interview guests before stepping under lights.",
+      "detailedExplanation": "Calm off-stage sanctuary for performers, musicians, and TV interview guests before stepping under lights.\n\n**Media Domain:** Stage / Broadcast\n**Usage Example:** Quiet backstage room where guests sip tea awaiting their cue.\n**Related Terms / Synonyms:** Waiting lounge",
+      "practicalExample": "Quiet backstage room where guests sip tea awaiting their cue.",
+      "mediaDomain": "Stage / Broadcast",
+      "usageExample": "Quiet backstage room where guests sip tea awaiting their cue.",
+      "synonyms": "Waiting lounge",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does green room (backstage lounge) mean?",
+        "How is green room (backstage lounge) used?"
+      ],
+      "searchKeywords": [
+        "green room (backstage lounge)",
+        "theatre",
+        "stage / broadcast"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_stage_fright",
+      "canonicalName": "Stage Fright (Performance Nerves)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Performance",
+      "definition": "Everyday surge of adrenaline before crowds—commonly channeled productively by seasoned actors and musicians.",
+      "simpleExplanation": "Everyday surge of adrenaline before crowds—commonly channeled productively by seasoned actors and musicians.",
+      "detailedExplanation": "Everyday surge of adrenaline before crowds—commonly channeled productively by seasoned actors and musicians.\n\n**Media Domain:** Theatre / Music / Sports\n**Usage Example:** Fluttering butterflies right before step-one bow—channeled via calm breath.\n**Related Terms / Synonyms:** Performance anxiety",
+      "practicalExample": "Fluttering butterflies right before step-one bow—channeled via calm breath.",
+      "mediaDomain": "Theatre / Music / Sports",
+      "usageExample": "Fluttering butterflies right before step-one bow—channeled via calm breath.",
+      "synonyms": "Performance anxiety",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does stage fright (performance nerves) mean?",
+        "How is stage fright (performance nerves) used?"
+      ],
+      "searchKeywords": [
+        "stage fright (performance nerves)",
+        "performance",
+        "theatre / music / sports"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_matinee_show",
+      "canonicalName": "Matinee vs. Evening Performance",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Theatre",
+      "definition": "Daytime cinema or theatrical showing traditionally offering calmer schedules and accessible family ticket prices.",
+      "simpleExplanation": "Daytime cinema or theatrical showing traditionally offering calmer schedules and accessible family ticket prices.",
+      "detailedExplanation": "Daytime cinema or theatrical showing traditionally offering calmer schedules and accessible family ticket prices.\n\n**Media Domain:** Cinema / Stage\n**Usage Example:** Catching a relaxed 2 PM Sunday matinee play with family.\n**Related Terms / Synonyms:** Afternoon show",
+      "practicalExample": "Catching a relaxed 2 PM Sunday matinee play with family.",
+      "mediaDomain": "Cinema / Stage",
+      "usageExample": "Catching a relaxed 2 PM Sunday matinee play with family.",
+      "synonyms": "Afternoon show",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does matinee vs. evening performance mean?",
+        "How is matinee vs. evening performance used?"
+      ],
+      "searchKeywords": [
+        "matinee vs. evening performance",
+        "theatre",
+        "cinema / stage"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_intermission",
+      "canonicalName": "Intermission (Interval)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Theatre",
+      "definition": "Scheduled mid-performance pause allowing audiences to refresh while crews smoothly shift large elaborate sets.",
+      "simpleExplanation": "Scheduled mid-performance pause allowing audiences to refresh while crews smoothly shift large elaborate sets.",
+      "detailedExplanation": "Scheduled mid-performance pause allowing audiences to refresh while crews smoothly shift large elaborate sets.\n\n**Media Domain:** Stage / Cinema\n**Usage Example:** 15-minute stretch break between Act I and Act II resetting props and legs.\n**Related Terms / Synonyms:** Break, interval",
+      "practicalExample": "15-minute stretch break between Act I and Act II resetting props and legs.",
+      "mediaDomain": "Stage / Cinema",
+      "usageExample": "15-minute stretch break between Act I and Act II resetting props and legs.",
+      "synonyms": "Break, interval",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does intermission (interval) mean?",
+        "How is intermission (interval) used?"
+      ],
+      "searchKeywords": [
+        "intermission (interval)",
+        "theatre",
+        "stage / cinema"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_premiere_gala",
+      "canonicalName": "World Premiere vs. Wide Release",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Movies",
+      "definition": "**Premiere** is the very first public screening; **wide release** rolls across broad cinema chains simultaneously.",
+      "simpleExplanation": "**Premiere** is the very first public screening; **wide release** rolls across broad cinema chains simultaneously.",
+      "detailedExplanation": "**Premiere** is the very first public screening; **wide release** rolls across broad cinema chains simultaneously.\n\n**Media Domain:** Distribution\n**Usage Example:** Festival debut preceding global opening across thousands of cinemas.\n**Related Terms / Synonyms:** Launch, rollout",
+      "practicalExample": "Festival debut preceding global opening across thousands of cinemas.",
+      "mediaDomain": "Distribution",
+      "usageExample": "Festival debut preceding global opening across thousands of cinemas.",
+      "synonyms": "Launch, rollout",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does world premiere vs. wide release mean?",
+        "How is world premiere vs. wide release used?"
+      ],
+      "searchKeywords": [
+        "world premiere vs. wide release",
+        "movies",
+        "distribution"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_box_office_gross",
+      "canonicalName": "Gross vs. Net & Opening Weekend",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Movies",
+      "definition": "**Gross** counts total ticket sales prior to theater splits and marketing spend—separate from overall film profitability.",
+      "simpleExplanation": "**Gross** counts total ticket sales prior to theater splits and marketing spend—separate from overall film profitability.",
+      "detailedExplanation": "**Gross** counts total ticket sales prior to theater splits and marketing spend—separate from overall film profitability.\n\n**Media Domain:** Industry\n**Usage Example:** Strong ticket buzz over Fri–Sun debut reflects marketing reach, not quality.\n**Related Terms / Synonyms:** Ticket revenue",
+      "practicalExample": "Strong ticket buzz over Fri–Sun debut reflects marketing reach, not quality.",
+      "mediaDomain": "Industry",
+      "usageExample": "Strong ticket buzz over Fri–Sun debut reflects marketing reach, not quality.",
+      "synonyms": "Ticket revenue",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does gross vs. net & opening weekend mean?",
+        "How is gross vs. net & opening weekend used?"
+      ],
+      "searchKeywords": [
+        "gross vs. net & opening weekend",
+        "movies",
+        "industry"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_rotten_fresh_term",
+      "canonicalName": "Critical Consensus & Word-of-Mouth",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Movies",
+      "definition": "Organic viewer recommendations carrying enduring weight far past initial opening-week trailers.",
+      "simpleExplanation": "Organic viewer recommendations carrying enduring weight far past initial opening-week trailers.",
+      "detailedExplanation": "Organic viewer recommendations carrying enduring weight far past initial opening-week trailers.\n\n**Media Domain:** Media Criticism\n**Usage Example:** Strong word-of-mouth stretches small films across months of full seats.\n**Related Terms / Synonyms:** Audience buzz",
+      "practicalExample": "Strong word-of-mouth stretches small films across months of full seats.",
+      "mediaDomain": "Media Criticism",
+      "usageExample": "Strong word-of-mouth stretches small films across months of full seats.",
+      "synonyms": "Audience buzz",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does critical consensus & word-of-mouth mean?",
+        "How is critical consensus & word-of-mouth used?"
+      ],
+      "searchKeywords": [
+        "critical consensus & word-of-mouth",
+        "movies",
+        "media criticism"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_teaser_vs_trailer",
+      "canonicalName": "Teaser vs. Official Trailer",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Movies",
+      "definition": "**Teaser** sparks curiosity quietly without revealing plot; **trailer** showcases tone, cast, and premise hooks.",
+      "simpleExplanation": "**Teaser** sparks curiosity quietly without revealing plot; **trailer** showcases tone, cast, and premise hooks.",
+      "detailedExplanation": "**Teaser** sparks curiosity quietly without revealing plot; **trailer** showcases tone, cast, and premise hooks.\n\n**Media Domain:** Marketing\n**Usage Example:** A moody 45-second logo tease months ahead of the full 2.5-minute trailer.\n**Related Terms / Synonyms:** Preview, promo",
+      "practicalExample": "A moody 45-second logo tease months ahead of the full 2.5-minute trailer.",
+      "mediaDomain": "Marketing",
+      "usageExample": "A moody 45-second logo tease months ahead of the full 2.5-minute trailer.",
+      "synonyms": "Preview, promo",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does teaser vs. official trailer mean?",
+        "How is teaser vs. official trailer used?"
+      ],
+      "searchKeywords": [
+        "teaser vs. official trailer",
+        "movies",
+        "marketing"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_logline_vs_synopsis",
+      "canonicalName": "Logline vs. Synopsis vs. Treatment",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Writing",
+      "definition": "**Logline** = 1–2 sentences; **synopsis** = brief full-story summary (incl. ending); **treatment** = vivid scene-by-scene prose sketch.",
+      "simpleExplanation": "**Logline** = 1–2 sentences; **synopsis** = brief full-story summary (incl. ending); **treatment** = vivid scene-by-scene prose sketch.",
+      "detailedExplanation": "**Logline** = 1–2 sentences; **synopsis** = brief full-story summary (incl. ending); **treatment** = vivid scene-by-scene prose sketch.\n\n**Media Domain:** Film / TV / Books\n**Usage Example:** Pitching a 1-line hook before writing a 3-page synopsis or full script.\n**Related Terms / Synonyms:** Pitch docs",
+      "practicalExample": "Pitching a 1-line hook before writing a 3-page synopsis or full script.",
+      "mediaDomain": "Film / TV / Books",
+      "usageExample": "Pitching a 1-line hook before writing a 3-page synopsis or full script.",
+      "synonyms": "Pitch docs",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does logline vs. synopsis vs. treatment mean?",
+        "How is logline vs. synopsis vs. treatment used?"
+      ],
+      "searchKeywords": [
+        "logline vs. synopsis vs. treatment",
+        "writing",
+        "film / tv / books"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_spec_script",
+      "canonicalName": "Spec Script & Pitch Deck",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Film Production",
+      "definition": "Script penned *on speculation* (before purchase) showcasing a writer’s talent and vision to producers.",
+      "simpleExplanation": "Script penned *on speculation* (before purchase) showcasing a writer’s talent and vision to producers.",
+      "detailedExplanation": "Script penned *on speculation* (before purchase) showcasing a writer’s talent and vision to producers.\n\n**Media Domain:** Development\n**Usage Example:** Writing an unsolicited sample script showing off sharp comedic voice.\n**Related Terms / Synonyms:** Speculative script",
+      "practicalExample": "Writing an unsolicited sample script showing off sharp comedic voice.",
+      "mediaDomain": "Development",
+      "usageExample": "Writing an unsolicited sample script showing off sharp comedic voice.",
+      "synonyms": "Speculative script",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does spec script & pitch deck mean?",
+        "How is spec script & pitch deck used?"
+      ],
+      "searchKeywords": [
+        "spec script & pitch deck",
+        "film production",
+        "development"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_call_sheet",
+      "canonicalName": "Call Sheet (Production Schedule)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Film Production",
+      "definition": "Essential single-page daily dispatch coordinating cast, crew, locations, safety notices, and meal breaks on set.",
+      "simpleExplanation": "Essential single-page daily dispatch coordinating cast, crew, locations, safety notices, and meal breaks on set.",
+      "detailedExplanation": "Essential single-page daily dispatch coordinating cast, crew, locations, safety notices, and meal breaks on set.\n\n**Media Domain:** On-Set\n**Usage Example:** Daily sheet listing crew arrival times, weather, scenes, and nearest hospital.\n**Related Terms / Synonyms:** Daily schedule",
+      "practicalExample": "Daily sheet listing crew arrival times, weather, scenes, and nearest hospital.",
+      "mediaDomain": "On-Set",
+      "usageExample": "Daily sheet listing crew arrival times, weather, scenes, and nearest hospital.",
+      "synonyms": "Daily schedule",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does call sheet (production schedule) mean?",
+        "How is call sheet (production schedule) used?"
+      ],
+      "searchKeywords": [
+        "call sheet (production schedule)",
+        "film production",
+        "on-set"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_craft_services",
+      "canonicalName": "Craft Services (\"Crafty\")",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Film Production",
+      "definition": "Dedicated snack/beverage support keeping crew steady between formal hot meals across long shooting days.",
+      "simpleExplanation": "Dedicated snack/beverage support keeping crew steady between formal hot meals across long shooting days.",
+      "detailedExplanation": "Dedicated snack/beverage support keeping crew steady between formal hot meals across long shooting days.\n\n**Media Domain:** On-Set Crew\n**Usage Example:** Snacks, hydration, and coffee fueling crew energy through early setups.\n**Related Terms / Synonyms:** On-set catering",
+      "practicalExample": "Snacks, hydration, and coffee fueling crew energy through early setups.",
+      "mediaDomain": "On-Set Crew",
+      "usageExample": "Snacks, hydration, and coffee fueling crew energy through early setups.",
+      "synonyms": "On-set catering",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does craft services (\"crafty\") mean?",
+        "How is craft services (\"crafty\") used?"
+      ],
+      "searchKeywords": [
+        "craft services (\"crafty\")",
+        "film production",
+        "on-set crew"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_gaffer_tape",
+      "canonicalName": "Gaffer Tape (vs. Duct Tape)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Film Production",
+      "definition": "Non-reflective strong cloth tape adhering firmly yet peeling cleanly off hardwood stages and gear!",
+      "simpleExplanation": "Non-reflective strong cloth tape adhering firmly yet peeling cleanly off hardwood stages and gear!",
+      "detailedExplanation": "Non-reflective strong cloth tape adhering firmly yet peeling cleanly off hardwood stages and gear!\n\n**Media Domain:** On-Set / Stage\n**Usage Example:** Taping floor cables safely flat so actors never trip or leave gummy glue.\n**Related Terms / Synonyms:** Matte stage tape",
+      "practicalExample": "Taping floor cables safely flat so actors never trip or leave gummy glue.",
+      "mediaDomain": "On-Set / Stage",
+      "usageExample": "Taping floor cables safely flat so actors never trip or leave gummy glue.",
+      "synonyms": "Matte stage tape",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does gaffer tape (vs. duct tape) mean?",
+        "How is gaffer tape (vs. duct tape) used?"
+      ],
+      "searchKeywords": [
+        "gaffer tape (vs. duct tape)",
+        "film production",
+        "on-set / stage"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_picture_lock",
+      "canonicalName": "Picture Lock",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Film Production",
+      "definition": "Milestone moment declaring visual editing complete—allowing color grading, Foley, VFX, and scoring to lock frame-accurately.",
+      "simpleExplanation": "Milestone moment declaring visual editing complete—allowing color grading, Foley, VFX, and scoring to lock frame-accurately.",
+      "detailedExplanation": "Milestone moment declaring visual editing complete—allowing color grading, Foley, VFX, and scoring to lock frame-accurately.\n\n**Media Domain:** Post-Production\n**Usage Example:** Freezing exact shot timing so composers and sound designers sync cleanly.\n**Related Terms / Synonyms:** Final edit lock",
+      "practicalExample": "Freezing exact shot timing so composers and sound designers sync cleanly.",
+      "mediaDomain": "Post-Production",
+      "usageExample": "Freezing exact shot timing so composers and sound designers sync cleanly.",
+      "synonyms": "Final edit lock",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does picture lock mean?",
+        "How is picture lock used?"
+      ],
+      "searchKeywords": [
+        "picture lock",
+        "film production",
+        "post-production"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_rough_fine_cut",
+      "canonicalName": "Assembly, Rough Cut & Fine Cut",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Film Production",
+      "definition": "Progressive editorial narrowing: **Assembly** (all scripted scenes) → **Rough Cut** (structure) → **Fine Cut** (frame-level polish).",
+      "simpleExplanation": "Progressive editorial narrowing: **Assembly** (all scripted scenes) → **Rough Cut** (structure) → **Fine Cut** (frame-level polish).",
+      "detailedExplanation": "Progressive editorial narrowing: **Assembly** (all scripted scenes) → **Rough Cut** (structure) → **Fine Cut** (frame-level polish).\n\n**Media Domain:** Editing\n**Usage Example:** Trimming a 4-hour raw assembly down into a tight gripping 110-minute film.\n**Related Terms / Synonyms:** Edit stages",
+      "practicalExample": "Trimming a 4-hour raw assembly down into a tight gripping 110-minute film.",
+      "mediaDomain": "Editing",
+      "usageExample": "Trimming a 4-hour raw assembly down into a tight gripping 110-minute film.",
+      "synonyms": "Edit stages",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does assembly, rough cut & fine cut mean?",
+        "How is assembly, rough cut & fine cut used?"
+      ],
+      "searchKeywords": [
+        "assembly, rough cut & fine cut",
+        "film production",
+        "editing"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_jump_cut",
+      "canonicalName": "Jump Cut",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Film Production",
+      "definition": "Deliberate abrupt cut skipping brief seconds inside the exact same camera angle—used in vlog pacing and artistic films.",
+      "simpleExplanation": "Deliberate abrupt cut skipping brief seconds inside the exact same camera angle—used in vlog pacing and artistic films.",
+      "detailedExplanation": "Deliberate abrupt cut skipping brief seconds inside the exact same camera angle—used in vlog pacing and artistic films.\n\n**Media Domain:** Editing\n**Usage Example:** Snipping tiny awkward pauses mid-sentence giving lively YouTube energy.\n**Related Terms / Synonyms:** Elliptical cut",
+      "practicalExample": "Snipping tiny awkward pauses mid-sentence giving lively YouTube energy.",
+      "mediaDomain": "Editing",
+      "usageExample": "Snipping tiny awkward pauses mid-sentence giving lively YouTube energy.",
+      "synonyms": "Elliptical cut",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does jump cut mean?",
+        "How is jump cut used?"
+      ],
+      "searchKeywords": [
+        "jump cut",
+        "film production",
+        "editing"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_smash_cut",
+      "canonicalName": "Smash Cut",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Film Production",
+      "definition": "Sharp dramatic transition leaping instantly from calm silence to loud chaos (or opposite) for punchy contrast.",
+      "simpleExplanation": "Sharp dramatic transition leaping instantly from calm silence to loud chaos (or opposite) for punchy contrast.",
+      "detailedExplanation": "Sharp dramatic transition leaping instantly from calm silence to loud chaos (or opposite) for punchy contrast.\n\n**Media Domain:** Editing\n**Usage Example:** Shouting alarm wakes quiet sleeper instantly in a jarring comedic slice.\n**Related Terms / Synonyms:** Hard abrupt cut",
+      "practicalExample": "Shouting alarm wakes quiet sleeper instantly in a jarring comedic slice.",
+      "mediaDomain": "Editing",
+      "usageExample": "Shouting alarm wakes quiet sleeper instantly in a jarring comedic slice.",
+      "synonyms": "Hard abrupt cut",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does smash cut mean?",
+        "How is smash cut used?"
+      ],
+      "searchKeywords": [
+        "smash cut",
+        "film production",
+        "editing"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_cross_cut_parallel",
+      "canonicalName": "Cross-Cutting (Parallel Editing)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Film Production",
+      "definition": "Interweaving two separate concurrent locations tightly to hint they will soon collide dramatically.",
+      "simpleExplanation": "Interweaving two separate concurrent locations tightly to hint they will soon collide dramatically.",
+      "detailedExplanation": "Interweaving two separate concurrent locations tightly to hint they will soon collide dramatically.\n\n**Media Domain:** Editing\n**Usage Example:** Alternating rapidly between rescue team and ticking clock building pulse.\n**Related Terms / Synonyms:** Parallel montage",
+      "practicalExample": "Alternating rapidly between rescue team and ticking clock building pulse.",
+      "mediaDomain": "Editing",
+      "usageExample": "Alternating rapidly between rescue team and ticking clock building pulse.",
+      "synonyms": "Parallel montage",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does cross-cutting (parallel editing) mean?",
+        "How is cross-cutting (parallel editing) used?"
+      ],
+      "searchKeywords": [
+        "cross-cutting (parallel editing)",
+        "film production",
+        "editing"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_fade_dissolve_wipe",
+      "canonicalName": "Fade, Cross-Dissolve & Wipe",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Film Production",
+      "definition": "Classic visual connectors: **fade** (to/from black), **dissolve** (soft overlap showing time passing), **wipe** (playful graphic push).",
+      "simpleExplanation": "Classic visual connectors: **fade** (to/from black), **dissolve** (soft overlap showing time passing), **wipe** (playful graphic push).",
+      "detailedExplanation": "Classic visual connectors: **fade** (to/from black), **dissolve** (soft overlap showing time passing), **wipe** (playful graphic push).\n\n**Media Domain:** Editing\n**Usage Example:** Slow dreamy cross-dissolve hinting hours gently drifting past.\n**Related Terms / Synonyms:** Transitions",
+      "practicalExample": "Slow dreamy cross-dissolve hinting hours gently drifting past.",
+      "mediaDomain": "Editing",
+      "usageExample": "Slow dreamy cross-dissolve hinting hours gently drifting past.",
+      "synonyms": "Transitions",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does fade, cross-dissolve & wipe mean?",
+        "How is fade, cross-dissolve & wipe used?"
+      ],
+      "searchKeywords": [
+        "fade, cross-dissolve & wipe",
+        "film production",
+        "editing"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_eye_level_low_high",
+      "canonicalName": "Low-Angle vs. High-Angle Shots",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Film Production",
+      "definition": "Simple geometric tilt shaping instant viewer psychology around power, isolation, or wonder.",
+      "simpleExplanation": "Simple geometric tilt shaping instant viewer psychology around power, isolation, or wonder.",
+      "detailedExplanation": "Simple geometric tilt shaping instant viewer psychology around power, isolation, or wonder.\n\n**Media Domain:** Cinematography\n**Usage Example:** Aiming upward makes monuments tower heroically; downward reads small/vulnerable.\n**Related Terms / Synonyms:** Camera angles",
+      "practicalExample": "Aiming upward makes monuments tower heroically; downward reads small/vulnerable.",
+      "mediaDomain": "Cinematography",
+      "usageExample": "Aiming upward makes monuments tower heroically; downward reads small/vulnerable.",
+      "synonyms": "Camera angles",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does low-angle vs. high-angle shots mean?",
+        "How is low-angle vs. high-angle shots used?"
+      ],
+      "searchKeywords": [
+        "low-angle vs. high-angle shots",
+        "film production",
+        "cinematography"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_dutch_angle",
+      "canonicalName": "Dutch Angle (Tilted Horizon)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Film Production",
+      "definition": "Deliberately tilted camera horizon signaling disorientation, suspense, or surreal imbalance.",
+      "simpleExplanation": "Deliberately tilted camera horizon signaling disorientation, suspense, or surreal imbalance.",
+      "detailedExplanation": "Deliberately tilted camera horizon signaling disorientation, suspense, or surreal imbalance.\n\n**Media Domain:** Cinematography\n**Usage Example:** Slightly canted hallway shot conveys sudden dizzy unease cleanly.\n**Related Terms / Synonyms:** Canted angle",
+      "practicalExample": "Slightly canted hallway shot conveys sudden dizzy unease cleanly.",
+      "mediaDomain": "Cinematography",
+      "usageExample": "Slightly canted hallway shot conveys sudden dizzy unease cleanly.",
+      "synonyms": "Canted angle",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does dutch angle (tilted horizon) mean?",
+        "How is dutch angle (tilted horizon) used?"
+      ],
+      "searchKeywords": [
+        "dutch angle (tilted horizon)",
+        "film production",
+        "cinematography"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_rack_focus",
+      "canonicalName": "Rack Focus (Pull Focus)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Film Production",
+      "definition": "Smoothly refocusing lens sharpness between foreground and background guiding attention wordlessly.",
+      "simpleExplanation": "Smoothly refocusing lens sharpness between foreground and background guiding attention wordlessly.",
+      "detailedExplanation": "Smoothly refocusing lens sharpness between foreground and background guiding attention wordlessly.\n\n**Media Domain:** Cinematography\n**Usage Example:** Shifting sharpness swiftly from tea mug to eavesdropping shadow behind.\n**Related Terms / Synonyms:** Focus pull",
+      "practicalExample": "Shifting sharpness swiftly from tea mug to eavesdropping shadow behind.",
+      "mediaDomain": "Cinematography",
+      "usageExample": "Shifting sharpness swiftly from tea mug to eavesdropping shadow behind.",
+      "synonyms": "Focus pull",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does rack focus (pull focus) mean?",
+        "How is rack focus (pull focus) used?"
+      ],
+      "searchKeywords": [
+        "rack focus (pull focus)",
+        "film production",
+        "cinematography"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_depth_of_field",
+      "canonicalName": "Shallow vs. Deep Depth of Field",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Film Production",
+      "definition": "**Shallow DoF** blurs distractions artistically behind subjects; **deep focus** keeps crisp foreground and distant vistas equally sharp.",
+      "simpleExplanation": "**Shallow DoF** blurs distractions artistically behind subjects; **deep focus** keeps crisp foreground and distant vistas equally sharp.",
+      "detailedExplanation": "**Shallow DoF** blurs distractions artistically behind subjects; **deep focus** keeps crisp foreground and distant vistas equally sharp.\n\n**Media Domain:** Camera / Photo\n**Usage Example:** Creamy blurred background (*bokeh*) isolates intimate portrait feelings.\n**Related Terms / Synonyms:** Bokeh, focus depth",
+      "practicalExample": "Creamy blurred background (*bokeh*) isolates intimate portrait feelings.",
+      "mediaDomain": "Camera / Photo",
+      "usageExample": "Creamy blurred background (*bokeh*) isolates intimate portrait feelings.",
+      "synonyms": "Bokeh, focus depth",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does shallow vs. deep depth of field mean?",
+        "How is shallow vs. deep depth of field used?"
+      ],
+      "searchKeywords": [
+        "shallow vs. deep depth of field",
+        "film production",
+        "camera / photo"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_lens_focal_length",
+      "canonicalName": "Wide-Angle vs. Telephoto Lenses",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Film Production",
+      "definition": "**Wide** opens spaciousness; **telephoto** flattens apparent distance isolating far action cleanly.",
+      "simpleExplanation": "**Wide** opens spaciousness; **telephoto** flattens apparent distance isolating far action cleanly.",
+      "detailedExplanation": "**Wide** opens spaciousness; **telephoto** flattens apparent distance isolating far action cleanly.\n\n**Media Domain:** Camera\n**Usage Example:** Telephoto compresses crowd tension tightly; wide-angle sweeps grand landscapes.\n**Related Terms / Synonyms:** Focal length",
+      "practicalExample": "Telephoto compresses crowd tension tightly; wide-angle sweeps grand landscapes.",
+      "mediaDomain": "Camera",
+      "usageExample": "Telephoto compresses crowd tension tightly; wide-angle sweeps grand landscapes.",
+      "synonyms": "Focal length",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does wide-angle vs. telephoto lenses mean?",
+        "How is wide-angle vs. telephoto lenses used?"
+      ],
+      "searchKeywords": [
+        "wide-angle vs. telephoto lenses",
+        "film production",
+        "camera"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_gimbal_stabilizer",
+      "canonicalName": "Gimbal & Dolly Stabilizers",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Film Production",
+      "definition": "Gyroscopic rigs smoothing handheld walking jolts into sleek floating cinema movement.",
+      "simpleExplanation": "Gyroscopic rigs smoothing handheld walking jolts into sleek floating cinema movement.",
+      "detailedExplanation": "Gyroscopic rigs smoothing handheld walking jolts into sleek floating cinema movement.\n\n**Media Domain:** Camera Gear\n**Usage Example:** Motorized gimbal glides smoothly walking backwards ahead of running actors.\n**Related Terms / Synonyms:** Stabilizer",
+      "practicalExample": "Motorized gimbal glides smoothly walking backwards ahead of running actors.",
+      "mediaDomain": "Camera Gear",
+      "usageExample": "Motorized gimbal glides smoothly walking backwards ahead of running actors.",
+      "synonyms": "Stabilizer",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does gimbal & dolly stabilizers mean?",
+        "How is gimbal & dolly stabilizers used?"
+      ],
+      "searchKeywords": [
+        "gimbal & dolly stabilizers",
+        "film production",
+        "camera gear"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_teleprompter",
+      "canonicalName": "Teleprompter (Autocue)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Television",
+      "definition": "Two-way mirror monitor letting presenters read seamlessly while keeping warm natural eye contact with viewers.",
+      "simpleExplanation": "Two-way mirror monitor letting presenters read seamlessly while keeping warm natural eye contact with viewers.",
+      "detailedExplanation": "Two-way mirror monitor letting presenters read seamlessly while keeping warm natural eye contact with viewers.\n\n**Media Domain:** Broadcast\n**Usage Example:** Reflecting crisp scrolling script straight across news anchor lens glass.\n**Related Terms / Synonyms:** Autocue",
+      "practicalExample": "Reflecting crisp scrolling script straight across news anchor lens glass.",
+      "mediaDomain": "Broadcast",
+      "usageExample": "Reflecting crisp scrolling script straight across news anchor lens glass.",
+      "synonyms": "Autocue",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does teleprompter (autocue) mean?",
+        "How is teleprompter (autocue) used?"
+      ],
+      "searchKeywords": [
+        "teleprompter (autocue)",
+        "television",
+        "broadcast"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_chyron_lower_third",
+      "canonicalName": "Lower Third (Chyron)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Television",
+      "definition": "Graphic caption strip grounding speaker identity, live stats, or breaking context effortlessly during broadcasts.",
+      "simpleExplanation": "Graphic caption strip grounding speaker identity, live stats, or breaking context effortlessly during broadcasts.",
+      "detailedExplanation": "Graphic caption strip grounding speaker identity, live stats, or breaking context effortlessly during broadcasts.\n\n**Media Domain:** Broadcast\n**Usage Example:** Clean rectangular bar displaying guest name & title across bottom screen edge.\n**Related Terms / Synonyms:** Name strap",
+      "practicalExample": "Clean rectangular bar displaying guest name & title across bottom screen edge.",
+      "mediaDomain": "Broadcast",
+      "usageExample": "Clean rectangular bar displaying guest name & title across bottom screen edge.",
+      "synonyms": "Name strap",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does lower third (chyron) mean?",
+        "How is lower third (chyron) used?"
+      ],
+      "searchKeywords": [
+        "lower third (chyron)",
+        "television",
+        "broadcast"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_soundbite",
+      "canonicalName": "Soundbite",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Media",
+      "definition": "Short memorable punchy quote clipped smoothly for highlights, promos, or news recaps.",
+      "simpleExplanation": "Short memorable punchy quote clipped smoothly for highlights, promos, or news recaps.",
+      "detailedExplanation": "Short memorable punchy quote clipped smoothly for highlights, promos, or news recaps.\n\n**Media Domain:** Broadcast / Doc\n**Usage Example:** Crisp 12-second quote encapsulating an athlete’s joy right after winning.\n**Related Terms / Synonyms:** Audio clip",
+      "practicalExample": "Crisp 12-second quote encapsulating an athlete’s joy right after winning.",
+      "mediaDomain": "Broadcast / Doc",
+      "usageExample": "Crisp 12-second quote encapsulating an athlete’s joy right after winning.",
+      "synonyms": "Audio clip",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does soundbite mean?",
+        "How is soundbite used?"
+      ],
+      "searchKeywords": [
+        "soundbite",
+        "media",
+        "broadcast / doc"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_embargo_review",
+      "canonicalName": "Review Embargo",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Media",
+      "definition": "Agreed release date keeping early press impressions fair and un-rushed before audiences decide.",
+      "simpleExplanation": "Agreed release date keeping early press impressions fair and un-rushed before audiences decide.",
+      "detailedExplanation": "Agreed release date keeping early press impressions fair and un-rushed before audiences decide.\n\n**Media Domain:** Publishing / Games\n**Usage Example:** Lifting all critic reviews simultaneously two days before global launch.\n**Related Terms / Synonyms:** Press hold",
+      "practicalExample": "Lifting all critic reviews simultaneously two days before global launch.",
+      "mediaDomain": "Publishing / Games",
+      "usageExample": "Lifting all critic reviews simultaneously two days before global launch.",
+      "synonyms": "Press hold",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does review embargo mean?",
+        "How is review embargo used?"
+      ],
+      "searchKeywords": [
+        "review embargo",
+        "media",
+        "publishing / games"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_syndication_reruns",
+      "canonicalName": "Syndication & Reruns",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Television",
+      "definition": "Re-broadcasting completed TV libraries across regional networks and platforms generating long enduring reach.",
+      "simpleExplanation": "Re-broadcasting completed TV libraries across regional networks and platforms generating long enduring reach.",
+      "detailedExplanation": "Re-broadcasting completed TV libraries across regional networks and platforms generating long enduring reach.\n\n**Media Domain:** Broadcast\n**Usage Example:** Licensing beloved classic comedies to air warmly on stations worldwide.\n**Related Terms / Synonyms:** Licensing",
+      "practicalExample": "Licensing beloved classic comedies to air warmly on stations worldwide.",
+      "mediaDomain": "Broadcast",
+      "usageExample": "Licensing beloved classic comedies to air warmly on stations worldwide.",
+      "synonyms": "Licensing",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does syndication & reruns mean?",
+        "How is syndication & reruns used?"
+      ],
+      "searchKeywords": [
+        "syndication & reruns",
+        "television",
+        "broadcast"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_residuals_royalty",
+      "canonicalName": "Residuals & Royalties",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Industry",
+      "definition": "Ongoing compensation protecting writers, actors, musicians, and authors across ongoing replays, streams, and sales.",
+      "simpleExplanation": "Ongoing compensation protecting writers, actors, musicians, and authors across ongoing replays, streams, and sales.",
+      "detailedExplanation": "Ongoing compensation protecting writers, actors, musicians, and authors across ongoing replays, streams, and sales.\n\n**Media Domain:** Creator Rights\n**Usage Example:** Ongoing fair payments whenever licensed shows re-air or books reprint.\n**Related Terms / Synonyms:** Secondary pay",
+      "practicalExample": "Ongoing fair payments whenever licensed shows re-air or books reprint.",
+      "mediaDomain": "Creator Rights",
+      "usageExample": "Ongoing fair payments whenever licensed shows re-air or books reprint.",
+      "synonyms": "Secondary pay",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does residuals & royalties mean?",
+        "How is residuals & royalties used?"
+      ],
+      "searchKeywords": [
+        "residuals & royalties",
+        "industry",
+        "creator rights"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_credits_above_below",
+      "canonicalName": "Above-the-Line vs. Below-the-Line Costs",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Film Production",
+      "definition": "Classic production accounting split distinguishing early creative talent rights from physical shoot execution craft.",
+      "simpleExplanation": "Classic production accounting split distinguishing early creative talent rights from physical shoot execution craft.",
+      "detailedExplanation": "Classic production accounting split distinguishing early creative talent rights from physical shoot execution craft.\n\n**Media Domain:** Budgeting\n**Usage Example:** Writers/cast/director (*above*) vs camera/lighting/edit crews (*below*).\n**Related Terms / Synonyms:** Film budget",
+      "practicalExample": "Writers/cast/director (*above*) vs camera/lighting/edit crews (*below*).",
+      "mediaDomain": "Budgeting",
+      "usageExample": "Writers/cast/director (*above*) vs camera/lighting/edit crews (*below*).",
+      "synonyms": "Film budget",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does above-the-line vs. below-the-line costs mean?",
+        "How is above-the-line vs. below-the-line costs used?"
+      ],
+      "searchKeywords": [
+        "above-the-line vs. below-the-line costs",
+        "film production",
+        "budgeting"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_ip_franchise",
+      "canonicalName": "IP (Intellectual Property) in Entertainment",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Industry",
+      "definition": "Legally recognized creative worlds, brands, songs, scripts, and characters powering cross-media adaptation safely.",
+      "simpleExplanation": "Legally recognized creative worlds, brands, songs, scripts, and characters powering cross-media adaptation safely.",
+      "detailedExplanation": "Legally recognized creative worlds, brands, songs, scripts, and characters powering cross-media adaptation safely.\n\n**Media Domain:** Business\n**Usage Example:** Licensing an iconic book’s characters cleanly into film, stage & toys.\n**Related Terms / Synonyms:** Creative rights",
+      "practicalExample": "Licensing an iconic book’s characters cleanly into film, stage & toys.",
+      "mediaDomain": "Business",
+      "usageExample": "Licensing an iconic book’s characters cleanly into film, stage & toys.",
+      "synonyms": "Creative rights",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does ip (intellectual property) in entertainment mean?",
+        "How is ip (intellectual property) in entertainment used?"
+      ],
+      "searchKeywords": [
+        "ip (intellectual property) in entertainment",
+        "industry",
+        "business"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_adaptation_fidelity",
+      "canonicalName": "Faithful vs. Loose Adaptation",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Movies",
+      "definition": "Good adaptations respect the *spirit* and core heart of source works even while adapting structure sensibly to a new medium.",
+      "simpleExplanation": "Good adaptations respect the *spirit* and core heart of source works even while adapting structure sensibly to a new medium.",
+      "detailedExplanation": "Good adaptations respect the *spirit* and core heart of source works even while adapting structure sensibly to a new medium.\n\n**Media Domain:** Cross-Media\n**Usage Example:** Trimming long novel subplots cleanly so a 2-hour movie keeps brisk pulse.\n**Related Terms / Synonyms:** Screen adaptation",
+      "practicalExample": "Trimming long novel subplots cleanly so a 2-hour movie keeps brisk pulse.",
+      "mediaDomain": "Cross-Media",
+      "usageExample": "Trimming long novel subplots cleanly so a 2-hour movie keeps brisk pulse.",
+      "synonyms": "Screen adaptation",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does faithful vs. loose adaptation mean?",
+        "How is faithful vs. loose adaptation used?"
+      ],
+      "searchKeywords": [
+        "faithful vs. loose adaptation",
+        "movies",
+        "cross-media"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_canon_lore_bible",
+      "canonicalName": "Series Bible (Lore Document)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Television",
+      "definition": "Living internal reference preserving ironclad continuity across seasons and rotating guest writers.",
+      "simpleExplanation": "Living internal reference preserving ironclad continuity across seasons and rotating guest writers.",
+      "detailedExplanation": "Living internal reference preserving ironclad continuity across seasons and rotating guest writers.\n\n**Media Domain:** Writing\n**Usage Example:** Shared binder tracking character birthdays, magic rules, and past twists.\n**Related Terms / Synonyms:** Show bible",
+      "practicalExample": "Shared binder tracking character birthdays, magic rules, and past twists.",
+      "mediaDomain": "Writing",
+      "usageExample": "Shared binder tracking character birthdays, magic rules, and past twists.",
+      "synonyms": "Show bible",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does series bible (lore document) mean?",
+        "How is series bible (lore document) used?"
+      ],
+      "searchKeywords": [
+        "series bible (lore document)",
+        "television",
+        "writing"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_show_dont_tell_t",
+      "canonicalName": "Exposition Dump (\"Info-Dump\")",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Storytelling",
+      "definition": "Warning sign packing excessive backstory rigidly into stiff dialogue rather than weaving context smoothly through action.",
+      "simpleExplanation": "Warning sign packing excessive backstory rigidly into stiff dialogue rather than weaving context smoothly through action.",
+      "detailedExplanation": "Warning sign packing excessive backstory rigidly into stiff dialogue rather than weaving context smoothly through action.\n\n**Media Domain:** Writing Critique\n**Usage Example:** Two characters explaining shared family history awkwardly just for viewers.\n**Related Terms / Synonyms:** Clunky exposition",
+      "practicalExample": "Two characters explaining shared family history awkwardly just for viewers.",
+      "mediaDomain": "Writing Critique",
+      "usageExample": "Two characters explaining shared family history awkwardly just for viewers.",
+      "synonyms": "Clunky exposition",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does exposition dump (\"info-dump\") mean?",
+        "How is exposition dump (\"info-dump\") used?"
+      ],
+      "searchKeywords": [
+        "exposition dump (\"info-dump\")",
+        "storytelling",
+        "writing critique"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_redemption_arc",
+      "canonicalName": "Redemption Arc",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Storytelling",
+      "definition": "Deeply moving growth journey transforming an antagonist or flawed hero through honest remorse and changed behavior.",
+      "simpleExplanation": "Deeply moving growth journey transforming an antagonist or flawed hero through honest remorse and changed behavior.",
+      "detailedExplanation": "Deeply moving growth journey transforming an antagonist or flawed hero through honest remorse and changed behavior.\n\n**Media Domain:** Character Arc\n**Usage Example:** Former rival genuinely earning trust back through quiet costly sacrifice.\n**Related Terms / Synonyms:** Moral turn",
+      "practicalExample": "Former rival genuinely earning trust back through quiet costly sacrifice.",
+      "mediaDomain": "Character Arc",
+      "usageExample": "Former rival genuinely earning trust back through quiet costly sacrifice.",
+      "synonyms": "Moral turn",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does redemption arc mean?",
+        "How is redemption arc used?"
+      ],
+      "searchKeywords": [
+        "redemption arc",
+        "storytelling",
+        "character arc"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_cheesy_melodrama",
+      "canonicalName": "Melodrama vs. Nuance",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Theatre",
+      "definition": "Heightened emotionally bold storytelling celebrating big clear morals—distinct from quiet naturalistic restraint.",
+      "simpleExplanation": "Heightened emotionally bold storytelling celebrating big clear morals—distinct from quiet naturalistic restraint.",
+      "detailedExplanation": "Heightened emotionally bold storytelling celebrating big clear morals—distinct from quiet naturalistic restraint.\n\n**Media Domain:** Style\n**Usage Example:** Big sweeping villain sneers contrasted with subtle understated drama.\n**Related Terms / Synonyms:** Heightened drama",
+      "practicalExample": "Big sweeping villain sneers contrasted with subtle understated drama.",
+      "mediaDomain": "Style",
+      "usageExample": "Big sweeping villain sneers contrasted with subtle understated drama.",
+      "synonyms": "Heightened drama",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does melodrama vs. nuance mean?",
+        "How is melodrama vs. nuance used?"
+      ],
+      "searchKeywords": [
+        "melodrama vs. nuance",
+        "theatre",
+        "style"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_comic_relief",
+      "canonicalName": "Comic Relief",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Storytelling",
+      "definition": "Gentle humorous moment granting audiences emotional breathing room so later solemn scenes hit even harder!",
+      "simpleExplanation": "Gentle humorous moment granting audiences emotional breathing room so later solemn scenes hit even harder!",
+      "detailedExplanation": "Gentle humorous moment granting audiences emotional breathing room so later solemn scenes hit even harder!\n\n**Media Domain:** All Media\n**Usage Example:** A warm witty friend cracking tension briefly inside a somber adventure.\n**Related Terms / Synonyms:** Levity",
+      "practicalExample": "A warm witty friend cracking tension briefly inside a somber adventure.",
+      "mediaDomain": "All Media",
+      "usageExample": "A warm witty friend cracking tension briefly inside a somber adventure.",
+      "synonyms": "Levity",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does comic relief mean?",
+        "How is comic relief used?"
+      ],
+      "searchKeywords": [
+        "comic relief",
+        "storytelling",
+        "all media"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_callback_comedy",
+      "canonicalName": "Callback (Comedy Craft)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Comedy",
+      "definition": "Rewarding attentive audiences by echoing an earlier funny line inside a surprisingly fresh closing twist.",
+      "simpleExplanation": "Rewarding attentive audiences by echoing an earlier funny line inside a surprisingly fresh closing twist.",
+      "detailedExplanation": "Rewarding attentive audiences by echoing an earlier funny line inside a surprisingly fresh closing twist.\n\n**Media Domain:** Stand-Up / TV\n**Usage Example:** Referencing a tiny joke from minute 3 neatly as the closing punchline at minute 58.\n**Related Terms / Synonyms:** Running gag",
+      "practicalExample": "Referencing a tiny joke from minute 3 neatly as the closing punchline at minute 58.",
+      "mediaDomain": "Stand-Up / TV",
+      "usageExample": "Referencing a tiny joke from minute 3 neatly as the closing punchline at minute 58.",
+      "synonyms": "Running gag",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does callback (comedy craft) mean?",
+        "How is callback (comedy craft) used?"
+      ],
+      "searchKeywords": [
+        "callback (comedy craft)",
+        "comedy",
+        "stand-up / tv"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_punchline_setup",
+      "canonicalName": "Setup & Punchline",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Comedy",
+      "definition": "Basic building rhythm of jokes: **setup** builds expectation; **punchline** delivers crisp surprising resolution (**tag** = extra laugh right after).",
+      "simpleExplanation": "Basic building rhythm of jokes: **setup** builds expectation; **punchline** delivers crisp surprising resolution (**tag** = extra laugh right after).",
+      "detailedExplanation": "Basic building rhythm of jokes: **setup** builds expectation; **punchline** delivers crisp surprising resolution (**tag** = extra laugh right after).\n\n**Media Domain:** Writing\n**Usage Example:** Steering expectations gently one direction before flipping left crisply.\n**Related Terms / Synonyms:** Premise / Tag",
+      "practicalExample": "Steering expectations gently one direction before flipping left crisply.",
+      "mediaDomain": "Writing",
+      "usageExample": "Steering expectations gently one direction before flipping left crisply.",
+      "synonyms": "Premise / Tag",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does setup & punchline mean?",
+        "How is setup & punchline used?"
+      ],
+      "searchKeywords": [
+        "setup & punchline",
+        "comedy",
+        "writing"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_crowd_work",
+      "canonicalName": "Crowd Work (Stand-Up)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Comedy",
+      "definition": "High-skill spontaneous live warmth distinguishing intimate comedy-club evenings from scripted specials.",
+      "simpleExplanation": "High-skill spontaneous live warmth distinguishing intimate comedy-club evenings from scripted specials.",
+      "detailedExplanation": "High-skill spontaneous live warmth distinguishing intimate comedy-club evenings from scripted specials.\n\n**Media Domain:** Live Comedy\n**Usage Example:** Playful friendly banter weaving an audience member’s job into live riffs.\n**Related Terms / Synonyms:** Improvised banter",
+      "practicalExample": "Playful friendly banter weaving an audience member’s job into live riffs.",
+      "mediaDomain": "Live Comedy",
+      "usageExample": "Playful friendly banter weaving an audience member’s job into live riffs.",
+      "synonyms": "Improvised banter",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does crowd work (stand-up) mean?",
+        "How is crowd work (stand-up) used?"
+      ],
+      "searchKeywords": [
+        "crowd work (stand-up)",
+        "comedy",
+        "live comedy"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_heckler_handle",
+      "canonicalName": "Heckler Etiquette",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Comedy",
+      "definition": "Basic respect keeping live theatre, comedy, and music enjoyable for the whole room—not just one loud seat.",
+      "simpleExplanation": "Basic respect keeping live theatre, comedy, and music enjoyable for the whole room—not just one loud seat.",
+      "detailedExplanation": "Basic respect keeping live theatre, comedy, and music enjoyable for the whole room—not just one loud seat.\n\n**Media Domain:** Live Etiquette\n**Usage Example:** Letting performers shine rather than shouting uninvited interruptions.\n**Related Terms / Synonyms:** Audience norm",
+      "practicalExample": "Letting performers shine rather than shouting uninvited interruptions.",
+      "mediaDomain": "Live Etiquette",
+      "usageExample": "Letting performers shine rather than shouting uninvited interruptions.",
+      "synonyms": "Audience norm",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does heckler etiquette mean?",
+        "How is heckler etiquette used?"
+      ],
+      "searchKeywords": [
+        "heckler etiquette",
+        "comedy",
+        "live etiquette"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_timing_beats",
+      "canonicalName": "Comedic Timing & The \"Beat\"",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Comedy",
+      "definition": "Mastery of silence, breath, and cadence separating flat reading from unforgettable laughter.",
+      "simpleExplanation": "Mastery of silence, breath, and cadence separating flat reading from unforgettable laughter.",
+      "detailedExplanation": "Mastery of silence, breath, and cadence separating flat reading from unforgettable laughter.\n\n**Media Domain:** Performance\n**Usage Example:** Holding one silent second deadpan before reacting doubles the laugh!\n**Related Terms / Synonyms:** Pause, rhythm",
+      "practicalExample": "Holding one silent second deadpan before reacting doubles the laugh!",
+      "mediaDomain": "Performance",
+      "usageExample": "Holding one silent second deadpan before reacting doubles the laugh!",
+      "synonyms": "Pause, rhythm",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does comedic timing & the \"beat\" mean?",
+        "How is comedic timing & the \"beat\" used?"
+      ],
+      "searchKeywords": [
+        "comedic timing & the \"beat\"",
+        "comedy",
+        "performance"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_fourth_wall_game",
+      "canonicalName": "Breaking the Fourth Wall in Games",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Games",
+      "definition": "Playful self-aware wink momentarily acknowledging the player holding the screen outside the fiction.",
+      "simpleExplanation": "Playful self-aware wink momentarily acknowledging the player holding the screen outside the fiction.",
+      "detailedExplanation": "Playful self-aware wink momentarily acknowledging the player holding the screen outside the fiction.\n\n**Media Domain:** Game Narrative\n**Usage Example:** An NPC cheekily winking straight toward your actual controller or save file.\n**Related Terms / Synonyms:** Meta narrative",
+      "practicalExample": "An NPC cheekily winking straight toward your actual controller or save file.",
+      "mediaDomain": "Game Narrative",
+      "usageExample": "An NPC cheekily winking straight toward your actual controller or save file.",
+      "synonyms": "Meta narrative",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does breaking the fourth wall in games mean?",
+        "How is breaking the fourth wall in games used?"
+      ],
+      "searchKeywords": [
+        "breaking the fourth wall in games",
+        "games",
+        "game narrative"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_cutscene_qte",
+      "canonicalName": "Cutscene & QTE (Quick-Time Event)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Games",
+      "definition": "**Cutscene** advances story non-interactively; **QTE** mixes crisp timed button taps into dramatic moments.",
+      "simpleExplanation": "**Cutscene** advances story non-interactively; **QTE** mixes crisp timed button taps into dramatic moments.",
+      "detailedExplanation": "**Cutscene** advances story non-interactively; **QTE** mixes crisp timed button taps into dramatic moments.\n\n**Media Domain:** Game Design\n**Usage Example:** Pressing a timed button prompt seamlessly mid-cinematic chase.\n**Related Terms / Synonyms:** Cinematic sequence",
+      "practicalExample": "Pressing a timed button prompt seamlessly mid-cinematic chase.",
+      "mediaDomain": "Game Design",
+      "usageExample": "Pressing a timed button prompt seamlessly mid-cinematic chase.",
+      "synonyms": "Cinematic sequence",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does cutscene & qte (quick-time event) mean?",
+        "How is cutscene & qte (quick-time event) used?"
+      ],
+      "searchKeywords": [
+        "cutscene & qte (quick-time event)",
+        "games",
+        "game design"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_dlc_expansion",
+      "canonicalName": "DLC, Expansion Pack & Season Pass",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Games",
+      "definition": "Post-launch downloadable quests, maps, or items expanding replayability long past release day.",
+      "simpleExplanation": "Post-launch downloadable quests, maps, or items expanding replayability long past release day.",
+      "detailedExplanation": "Post-launch downloadable quests, maps, or items expanding replayability long past release day.\n\n**Media Domain:** Game Publishing\n**Usage Example:** Adding a fresh 15-hour island story expansion after main game release.\n**Related Terms / Synonyms:** Add-on content",
+      "practicalExample": "Adding a fresh 15-hour island story expansion after main game release.",
+      "mediaDomain": "Game Publishing",
+      "usageExample": "Adding a fresh 15-hour island story expansion after main game release.",
+      "synonyms": "Add-on content",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does dlc, expansion pack & season pass mean?",
+        "How is dlc, expansion pack & season pass used?"
+      ],
+      "searchKeywords": [
+        "dlc, expansion pack & season pass",
+        "games",
+        "game publishing"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_patch_hotfix",
+      "canonicalName": "Patch, Hotfix & Balance Update",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Games",
+      "definition": "**Hotfix** rushes urgent crash repairs; scheduled **patches** polish performance, features, and competitive fairness.",
+      "simpleExplanation": "**Hotfix** rushes urgent crash repairs; scheduled **patches** polish performance, features, and competitive fairness.",
+      "detailedExplanation": "**Hotfix** rushes urgent crash repairs; scheduled **patches** polish performance, features, and competitive fairness.\n\n**Media Domain:** Game Dev\n**Usage Example:** Shipping a tiny overnight hotfix repairing an accidental crash bug.\n**Related Terms / Synonyms:** Software update",
+      "practicalExample": "Shipping a tiny overnight hotfix repairing an accidental crash bug.",
+      "mediaDomain": "Game Dev",
+      "usageExample": "Shipping a tiny overnight hotfix repairing an accidental crash bug.",
+      "synonyms": "Software update",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does patch, hotfix & balance update mean?",
+        "How is patch, hotfix & balance update used?"
+      ],
+      "searchKeywords": [
+        "patch, hotfix & balance update",
+        "games",
+        "game dev"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_early_access",
+      "canonicalName": "Early Access (Open Development)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Games",
+      "definition": "Release model inviting players to play and shape unfinished indie/AA games transparently prior to 1.0 launch.",
+      "simpleExplanation": "Release model inviting players to play and shape unfinished indie/AA games transparently prior to 1.0 launch.",
+      "detailedExplanation": "Release model inviting players to play and shape unfinished indie/AA games transparently prior to 1.0 launch.\n\n**Media Domain:** Game Publishing\n**Usage Example:** Players testing a growing alpha build offering feedback guiding final polish.\n**Related Terms / Synonyms:** Live beta",
+      "practicalExample": "Players testing a growing alpha build offering feedback guiding final polish.",
+      "mediaDomain": "Game Publishing",
+      "usageExample": "Players testing a growing alpha build offering feedback guiding final polish.",
+      "synonyms": "Live beta",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does early access (open development) mean?",
+        "How is early access (open development) used?"
+      ],
+      "searchKeywords": [
+        "early access (open development)",
+        "games",
+        "game publishing"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_remaster_remake",
+      "canonicalName": "Port vs. Remaster vs. Remake (Games)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Games",
+      "definition": "**Port** adapts platforms; **remaster** polishes resolution/audio; **remake** rebuilds assets, controls, and engines afresh.",
+      "simpleExplanation": "**Port** adapts platforms; **remaster** polishes resolution/audio; **remake** rebuilds assets, controls, and engines afresh.",
+      "detailedExplanation": "**Port** adapts platforms; **remaster** polishes resolution/audio; **remake** rebuilds assets, controls, and engines afresh.\n\n**Media Domain:** Game Preservation\n**Usage Example:** Upgrading crisp HD textures (*remaster*) vs rebuilding from scratch (*remake*).\n**Related Terms / Synonyms:** Re-release tiers",
+      "practicalExample": "Upgrading crisp HD textures (*remaster*) vs rebuilding from scratch (*remake*).",
+      "mediaDomain": "Game Preservation",
+      "usageExample": "Upgrading crisp HD textures (*remaster*) vs rebuilding from scratch (*remake*).",
+      "synonyms": "Re-release tiers",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does port vs. remaster vs. remake (games) mean?",
+        "How is port vs. remaster vs. remake (games) used?"
+      ],
+      "searchKeywords": [
+        "port vs. remaster vs. remake (games)",
+        "games",
+        "game preservation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_ng_plus",
+      "canonicalName": "New Game Plus (NG+)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Games",
+      "definition": "Rewarding replay option letting fans experience story choices or higher challenge keeping unlocked equipment.",
+      "simpleExplanation": "Rewarding replay option letting fans experience story choices or higher challenge keeping unlocked equipment.",
+      "detailedExplanation": "Rewarding replay option letting fans experience story choices or higher challenge keeping unlocked equipment.\n\n**Media Domain:** Game Modes\n**Usage Example:** Replaying campaign with earned late-game gear against tougher foes.\n**Related Terms / Synonyms:** Replay mode",
+      "practicalExample": "Replaying campaign with earned late-game gear against tougher foes.",
+      "mediaDomain": "Game Modes",
+      "usageExample": "Replaying campaign with earned late-game gear against tougher foes.",
+      "synonyms": "Replay mode",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does new game plus (ng+) mean?",
+        "How is new game plus (ng+) used?"
+      ],
+      "searchKeywords": [
+        "new game plus (ng+)",
+        "games",
+        "game modes"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_boss_phase",
+      "canonicalName": "Boss Fight & Attack Telegraphing",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Games",
+      "definition": "Fair dramatic climax testing learned skills—clear wind-up **telegraphs** reward attentive timing rather than cheap guesses.",
+      "simpleExplanation": "Fair dramatic climax testing learned skills—clear wind-up **telegraphs** reward attentive timing rather than cheap guesses.",
+      "detailedExplanation": "Fair dramatic climax testing learned skills—clear wind-up **telegraphs** reward attentive timing rather than cheap guesses.\n\n**Media Domain:** Game Design\n**Usage Example:** Glowing sword raise signaling players clearly when to dodge or parry.\n**Related Terms / Synonyms:** Signifier",
+      "practicalExample": "Glowing sword raise signaling players clearly when to dodge or parry.",
+      "mediaDomain": "Game Design",
+      "usageExample": "Glowing sword raise signaling players clearly when to dodge or parry.",
+      "synonyms": "Signifier",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does boss fight & attack telegraphing mean?",
+        "How is boss fight & attack telegraphing used?"
+      ],
+      "searchKeywords": [
+        "boss fight & attack telegraphing",
+        "games",
+        "game design"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_sandbox_emerge",
+      "canonicalName": "Emergent Gameplay",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Games",
+      "definition": "Unscripted surprising player solutions springing naturally from clean interlocking game-physics rules.",
+      "simpleExplanation": "Unscripted surprising player solutions springing naturally from clean interlocking game-physics rules.",
+      "detailedExplanation": "Unscripted surprising player solutions springing naturally from clean interlocking game-physics rules.\n\n**Media Domain:** Game Design\n**Usage Example:** Combining rain + lightning + metal crates inventively to solve a puzzle!\n**Related Terms / Synonyms:** Systemic play",
+      "practicalExample": "Combining rain + lightning + metal crates inventively to solve a puzzle!",
+      "mediaDomain": "Game Design",
+      "usageExample": "Combining rain + lightning + metal crates inventively to solve a puzzle!",
+      "synonyms": "Systemic play",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does emergent gameplay mean?",
+        "How is emergent gameplay used?"
+      ],
+      "searchKeywords": [
+        "emergent gameplay",
+        "games",
+        "game design"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_achievements_trophies",
+      "canonicalName": "Achievements & Trophies",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Games",
+      "definition": "Cross-platform badges celebrating milestones, secrets, clever challenges, or complete mastery.",
+      "simpleExplanation": "Cross-platform badges celebrating milestones, secrets, clever challenges, or complete mastery.",
+      "detailedExplanation": "Cross-platform badges celebrating milestones, secrets, clever challenges, or complete mastery.\n\n**Media Domain:** Systems\n**Usage Example:** Playful optional goals encouraging exploration without forcing tedious chores.\n**Related Terms / Synonyms:** Badges",
+      "practicalExample": "Playful optional goals encouraging exploration without forcing tedious chores.",
+      "mediaDomain": "Systems",
+      "usageExample": "Playful optional goals encouraging exploration without forcing tedious chores.",
+      "synonyms": "Badges",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does achievements & trophies mean?",
+        "How is achievements & trophies used?"
+      ],
+      "searchKeywords": [
+        "achievements & trophies",
+        "games",
+        "systems"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_save_scum_ironman",
+      "canonicalName": "Save Points, Autosave & Ironman Mode",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Games",
+      "definition": "Shapes emotional stakes from stress-free instant quicksaves through unforgiving permanent-choice runs.",
+      "simpleExplanation": "Shapes emotional stakes from stress-free instant quicksaves through unforgiving permanent-choice runs.",
+      "detailedExplanation": "Shapes emotional stakes from stress-free instant quicksaves through unforgiving permanent-choice runs.\n\n**Media Domain:** Game Design\n**Usage Example:** Single-slot **Ironman** locks every choice permanently heightening tension.\n**Related Terms / Synonyms:** Save systems",
+      "practicalExample": "Single-slot **Ironman** locks every choice permanently heightening tension.",
+      "mediaDomain": "Game Design",
+      "usageExample": "Single-slot **Ironman** locks every choice permanently heightening tension.",
+      "synonyms": "Save systems",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does save points, autosave & ironman mode mean?",
+        "How is save points, autosave & ironman mode used?"
+      ],
+      "searchKeywords": [
+        "save points, autosave & ironman mode",
+        "games",
+        "game design"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_hat_trick_sport",
+      "canonicalName": "Hat-Trick (Sports Term)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Sports",
+      "definition": "Iconic triumphant milestone shared across cricket, football, ice hockey, and rugby (with distinct exact definitions per sport).",
+      "simpleExplanation": "Iconic triumphant milestone shared across cricket, football, ice hockey, and rugby (with distinct exact definitions per sport).",
+      "detailedExplanation": "Iconic triumphant milestone shared across cricket, football, ice hockey, and rugby (with distinct exact definitions per sport).\n\n**Media Domain:** Multi-Sport\n**Usage Example:** Scoring three goals in football/hockey or taking three wickets in three consecutive balls (cricket)!\n**Related Terms / Synonyms:** Triple feat",
+      "practicalExample": "Scoring three goals in football/hockey or taking three wickets in three consecutive balls (cricket)!",
+      "mediaDomain": "Multi-Sport",
+      "usageExample": "Scoring three goals in football/hockey or taking three wickets in three consecutive balls (cricket)!",
+      "synonyms": "Triple feat",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does hat-trick (sports term) mean?",
+        "How is hat-trick (sports term) used?"
+      ],
+      "searchKeywords": [
+        "hat-trick (sports term)",
+        "sports",
+        "multi-sport"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_underdog_upset",
+      "canonicalName": "Underdog & \"Giant-Killing\" Upset",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Sports",
+      "definition": "Timeless universal magic of sport—reminding fans why matches are played on the field, never on paper!",
+      "simpleExplanation": "Timeless universal magic of sport—reminding fans why matches are played on the field, never on paper!",
+      "detailedExplanation": "Timeless universal magic of sport—reminding fans why matches are played on the field, never on paper!\n\n**Media Domain:** Multi-Sport\n**Usage Example:** An unheralded club knocking out a favored powerhouse in a knockout cup.\n**Related Terms / Synonyms:** Shock win",
+      "practicalExample": "An unheralded club knocking out a favored powerhouse in a knockout cup.",
+      "mediaDomain": "Multi-Sport",
+      "usageExample": "An unheralded club knocking out a favored powerhouse in a knockout cup.",
+      "synonyms": "Shock win",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does underdog & \"giant-killing\" upset mean?",
+        "How is underdog & \"giant-killing\" upset used?"
+      ],
+      "searchKeywords": [
+        "underdog & \"giant-killing\" upset",
+        "sports",
+        "multi-sport"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_clean_sheet_shutout",
+      "canonicalName": "Clean Sheet / Shutout",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Sports",
+      "definition": "Defensive pride badge celebrated across football/hockey (**clean sheet**), baseball, basketball, and ice hockey (**shutout**).",
+      "simpleExplanation": "Defensive pride badge celebrated across football/hockey (**clean sheet**), baseball, basketball, and ice hockey (**shutout**).",
+      "detailedExplanation": "Defensive pride badge celebrated across football/hockey (**clean sheet**), baseball, basketball, and ice hockey (**shutout**).\n\n**Media Domain:** Multi-Sport\n**Usage Example:** Goalkeeper and back four conceding **zero goals** across 90 minutes.\n**Related Terms / Synonyms:** Blank scoreline",
+      "practicalExample": "Goalkeeper and back four conceding **zero goals** across 90 minutes.",
+      "mediaDomain": "Multi-Sport",
+      "usageExample": "Goalkeeper and back four conceding **zero goals** across 90 minutes.",
+      "synonyms": "Blank scoreline",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does clean sheet / shutout mean?",
+        "How is clean sheet / shutout used?"
+      ],
+      "searchKeywords": [
+        "clean sheet / shutout",
+        "sports",
+        "multi-sport"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_home_field_adv",
+      "canonicalName": "Home-Field / Home-Court Advantage",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Sports",
+      "definition": "Measurable psychological and familiarity boost enjoyed when hosting rivals on home ground.",
+      "simpleExplanation": "Measurable psychological and familiarity boost enjoyed when hosting rivals on home ground.",
+      "detailedExplanation": "Measurable psychological and familiarity boost enjoyed when hosting rivals on home ground.\n\n**Media Domain:** Multi-Sport\n**Usage Example:** Familiar pitch turf, zero travel fatigue, and roaring local support.\n**Related Terms / Synonyms:** Venue edge",
+      "practicalExample": "Familiar pitch turf, zero travel fatigue, and roaring local support.",
+      "mediaDomain": "Multi-Sport",
+      "usageExample": "Familiar pitch turf, zero travel fatigue, and roaring local support.",
+      "synonyms": "Venue edge",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does home-field / home-court advantage mean?",
+        "How is home-field / home-court advantage used?"
+      ],
+      "searchKeywords": [
+        "home-field / home-court advantage",
+        "sports",
+        "multi-sport"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_draft_free_agency",
+      "canonicalName": "Sports Draft & Free Agency",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Sports",
+      "definition": "Structured league mechanisms moving emerging prospects and uncontracted veterans fairly across balanced competitions.",
+      "simpleExplanation": "Structured league mechanisms moving emerging prospects and uncontracted veterans fairly across balanced competitions.",
+      "detailedExplanation": "Structured league mechanisms moving emerging prospects and uncontracted veterans fairly across balanced competitions.\n\n**Media Domain:** Sports Business\n**Usage Example:** Lower-finishing clubs picking promising young talent early promoting parity.\n**Related Terms / Synonyms:** Talent system",
+      "practicalExample": "Lower-finishing clubs picking promising young talent early promoting parity.",
+      "mediaDomain": "Sports Business",
+      "usageExample": "Lower-finishing clubs picking promising young talent early promoting parity.",
+      "synonyms": "Talent system",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does sports draft & free agency mean?",
+        "How is sports draft & free agency used?"
+      ],
+      "searchKeywords": [
+        "sports draft & free agency",
+        "sports",
+        "sports business"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_salary_cap_parity",
+      "canonicalName": "Salary Cap & Competitive Parity",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Sports",
+      "definition": "Financial fairness rule keeping leagues lively with unpredictable fresh champions year after year.",
+      "simpleExplanation": "Financial fairness rule keeping leagues lively with unpredictable fresh champions year after year.",
+      "detailedExplanation": "Financial fairness rule keeping leagues lively with unpredictable fresh champions year after year.\n\n**Media Domain:** Sports Business\n**Usage Example:** Capping total team payroll so rich cities cannot monopolize every trophy.\n**Related Terms / Synonyms:** Spending limit",
+      "practicalExample": "Capping total team payroll so rich cities cannot monopolize every trophy.",
+      "mediaDomain": "Sports Business",
+      "usageExample": "Capping total team payroll so rich cities cannot monopolize every trophy.",
+      "synonyms": "Spending limit",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does salary cap & competitive parity mean?",
+        "How is salary cap & competitive parity used?"
+      ],
+      "searchKeywords": [
+        "salary cap & competitive parity",
+        "sports",
+        "sports business"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_aggregate_away",
+      "canonicalName": "Two-Legged Tie & Aggregate Score",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Sports",
+      "definition": "Home-and-away knockout format summing both match scores fairly canceling single-venue luck.",
+      "simpleExplanation": "Home-and-away knockout format summing both match scores fairly canceling single-venue luck.",
+      "detailedExplanation": "Home-and-away knockout format summing both match scores fairly canceling single-venue luck.\n\n**Media Domain:** Tournament Format\n**Usage Example:** Winning 2–0 home then losing 0–1 away advances cleanly 2–1 on aggregate.\n**Related Terms / Synonyms:** Combined score",
+      "practicalExample": "Winning 2–0 home then losing 0–1 away advances cleanly 2–1 on aggregate.",
+      "mediaDomain": "Tournament Format",
+      "usageExample": "Winning 2–0 home then losing 0–1 away advances cleanly 2–1 on aggregate.",
+      "synonyms": "Combined score",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does two-legged tie & aggregate score mean?",
+        "How is two-legged tie & aggregate score used?"
+      ],
+      "searchKeywords": [
+        "two-legged tie & aggregate score",
+        "sports",
+        "tournament format"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_seed_bracket_buster",
+      "canonicalName": "Bracket & Playoff Format",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Sports",
+      "definition": "Visual tournament tree narrowing contenders down round-by-round to crown a single decisive champion.",
+      "simpleExplanation": "Visual tournament tree narrowing contenders down round-by-round to crown a single decisive champion.",
+      "detailedExplanation": "Visual tournament tree narrowing contenders down round-by-round to crown a single decisive champion.\n\n**Media Domain:** Multi-Sport\n**Usage Example:** Top league finishers entering high-stakes elimination playoffs for the trophy.\n**Related Terms / Synonyms:** Post-season",
+      "practicalExample": "Top league finishers entering high-stakes elimination playoffs for the trophy.",
+      "mediaDomain": "Multi-Sport",
+      "usageExample": "Top league finishers entering high-stakes elimination playoffs for the trophy.",
+      "synonyms": "Post-season",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does bracket & playoff format mean?",
+        "How is bracket & playoff format used?"
+      ],
+      "searchKeywords": [
+        "bracket & playoff format",
+        "sports",
+        "multi-sport"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_halftime_break",
+      "canonicalName": "Halftime & Timeouts",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Sports",
+      "definition": "Planned tactical recovery intervals giving athletes water, breath, and strategic adjustments.",
+      "simpleExplanation": "Planned tactical recovery intervals giving athletes water, breath, and strategic adjustments.",
+      "detailedExplanation": "Planned tactical recovery intervals giving athletes water, breath, and strategic adjustments.\n\n**Media Domain:** Multi-Sport\n**Usage Example:** Coaches redraw defensive setups calmly on whiteboards during the 15-min break.\n**Related Terms / Synonyms:** Mid-match pause",
+      "practicalExample": "Coaches redraw defensive setups calmly on whiteboards during the 15-min break.",
+      "mediaDomain": "Multi-Sport",
+      "usageExample": "Coaches redraw defensive setups calmly on whiteboards during the 15-min break.",
+      "synonyms": "Mid-match pause",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does halftime & timeouts mean?",
+        "How is halftime & timeouts used?"
+      ],
+      "searchKeywords": [
+        "halftime & timeouts",
+        "sports",
+        "multi-sport"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_substitution_bench",
+      "canonicalName": "Substitution & Bench Depth",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Sports",
+      "definition": "Swapping fresh reserves seamlessly maintaining high tempo, tactical tweaks, and injury safety.",
+      "simpleExplanation": "Swapping fresh reserves seamlessly maintaining high tempo, tactical tweaks, and injury safety.",
+      "detailedExplanation": "Swapping fresh reserves seamlessly maintaining high tempo, tactical tweaks, and injury safety.\n\n**Media Domain:** Multi-Sport\n**Usage Example:** Fresh 70th-minute sprint sub unlocking tired defenders late in matches.\n**Related Terms / Synonyms:** Squad depth",
+      "practicalExample": "Fresh 70th-minute sprint sub unlocking tired defenders late in matches.",
+      "mediaDomain": "Multi-Sport",
+      "usageExample": "Fresh 70th-minute sprint sub unlocking tired defenders late in matches.",
+      "synonyms": "Squad depth",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does substitution & bench depth mean?",
+        "How is substitution & bench depth used?"
+      ],
+      "searchKeywords": [
+        "substitution & bench depth",
+        "sports",
+        "multi-sport"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_injury_stoppage",
+      "canonicalName": "Stoppage Time (Injury Time)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Sports",
+      "definition": "Fair clock adjustment recovering lost playable seconds inside running-clock sports like football.",
+      "simpleExplanation": "Fair clock adjustment recovering lost playable seconds inside running-clock sports like football.",
+      "detailedExplanation": "Fair clock adjustment recovering lost playable seconds inside running-clock sports like football.\n\n**Media Domain:** Football / Rugby\n**Usage Example:** Adding \"+4 minutes\" covering substitutions, goals, and medical stops.\n**Related Terms / Synonyms:** Added time",
+      "practicalExample": "Adding \"+4 minutes\" covering substitutions, goals, and medical stops.",
+      "mediaDomain": "Football / Rugby",
+      "usageExample": "Adding \"+4 minutes\" covering substitutions, goals, and medical stops.",
+      "synonyms": "Added time",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does stoppage time (injury time) mean?",
+        "How is stoppage time (injury time) used?"
+      ],
+      "searchKeywords": [
+        "stoppage time (injury time)",
+        "sports",
+        "football / rugby"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_golden_goal_sd",
+      "canonicalName": "Sudden Death (Overtime Rule)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Sports",
+      "definition": "Electric tie-breaking finish where one decisive flash of skill immediately seals victory.",
+      "simpleExplanation": "Electric tie-breaking finish where one decisive flash of skill immediately seals victory.",
+      "detailedExplanation": "Electric tie-breaking finish where one decisive flash of skill immediately seals victory.\n\n**Media Domain:** Multi-Sport\n**Usage Example:** First goal, point, or score in extra time ends the nail-biting match instantly!\n**Related Terms / Synonyms:** Next-score-wins",
+      "practicalExample": "First goal, point, or score in extra time ends the nail-biting match instantly!",
+      "mediaDomain": "Multi-Sport",
+      "usageExample": "First goal, point, or score in extra time ends the nail-biting match instantly!",
+      "synonyms": "Next-score-wins",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does sudden death (overtime rule) mean?",
+        "How is sudden death (overtime rule) used?"
+      ],
+      "searchKeywords": [
+        "sudden death (overtime rule)",
+        "sports",
+        "multi-sport"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_wildcard_entry",
+      "canonicalName": "Wildcard Entry",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Sports",
+      "definition": "Discretionary tournament invitation recognizing recovery, local merit, or exciting wild-card potential.",
+      "simpleExplanation": "Discretionary tournament invitation recognizing recovery, local merit, or exciting wild-card potential.",
+      "detailedExplanation": "Discretionary tournament invitation recognizing recovery, local merit, or exciting wild-card potential.\n\n**Media Domain:** Multi-Sport\n**Usage Example:** Granting a promising returning champion or local talent a main-draw slot.\n**Related Terms / Synonyms:** Special invite",
+      "practicalExample": "Granting a promising returning champion or local talent a main-draw slot.",
+      "mediaDomain": "Multi-Sport",
+      "usageExample": "Granting a promising returning champion or local talent a main-draw slot.",
+      "synonyms": "Special invite",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does wildcard entry mean?",
+        "How is wildcard entry used?"
+      ],
+      "searchKeywords": [
+        "wildcard entry",
+        "sports",
+        "multi-sport"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_photo_finish",
+      "canonicalName": "Photo Finish",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Sports",
+      "definition": "Precision timing tech capturing the exact torso/wheel line crossing pixel-by-pixel accurately.",
+      "simpleExplanation": "Precision timing tech capturing the exact torso/wheel line crossing pixel-by-pixel accurately.",
+      "detailedExplanation": "Precision timing tech capturing the exact torso/wheel line crossing pixel-by-pixel accurately.\n\n**Media Domain:** Track / Racing / Cycling\n**Usage Example:** High-speed slit-camera strips separating sprinters by thousandths of a second!\n**Related Terms / Synonyms:** Camera tie-break",
+      "practicalExample": "High-speed slit-camera strips separating sprinters by thousandths of a second!",
+      "mediaDomain": "Track / Racing / Cycling",
+      "usageExample": "High-speed slit-camera strips separating sprinters by thousandths of a second!",
+      "synonyms": "Camera tie-break",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does photo finish mean?",
+        "How is photo finish used?"
+      ],
+      "searchKeywords": [
+        "photo finish",
+        "sports",
+        "track / racing / cycling"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_split_lap_pb",
+      "canonicalName": "Personal Best (PB), Season Best (SB) & World Record",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Sports",
+      "definition": "Clear motivating tiers honoring personal improvement alongside historic all-time global standards.",
+      "simpleExplanation": "Clear motivating tiers honoring personal improvement alongside historic all-time global standards.",
+      "detailedExplanation": "Clear motivating tiers honoring personal improvement alongside historic all-time global standards.\n\n**Media Domain:** Athletics / Swimming\n**Usage Example:** Celebrating knocking two seconds off your own PB even finishing fifth!\n**Related Terms / Synonyms:** Benchmarks",
+      "practicalExample": "Celebrating knocking two seconds off your own PB even finishing fifth!",
+      "mediaDomain": "Athletics / Swimming",
+      "usageExample": "Celebrating knocking two seconds off your own PB even finishing fifth!",
+      "synonyms": "Benchmarks",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does personal best (pb), season best (sb) & world record mean?",
+        "How is personal best (pb), season best (sb) & world record used?"
+      ],
+      "searchKeywords": [
+        "personal best (pb), season best (sb) & world record",
+        "sports",
+        "athletics / swimming"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_pace_rabbit_draft",
+      "canonicalName": "Drafting & Slipstreaming",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Sports",
+      "definition": "Smart energy-saving physics technique shaping race tactics across cycling, motorsports, and distance running.",
+      "simpleExplanation": "Smart energy-saving physics technique shaping race tactics across cycling, motorsports, and distance running.",
+      "detailedExplanation": "Smart energy-saving physics technique shaping race tactics across cycling, motorsports, and distance running.\n\n**Media Domain:** Cycling / Motorsport / Running\n**Usage Example:** Tucking smoothly behind a lead cyclist slicing fierce wind resistance.\n**Related Terms / Synonyms:** Aerodynamic tow",
+      "practicalExample": "Tucking smoothly behind a lead cyclist slicing fierce wind resistance.",
+      "mediaDomain": "Cycling / Motorsport / Running",
+      "usageExample": "Tucking smoothly behind a lead cyclist slicing fierce wind resistance.",
+      "synonyms": "Aerodynamic tow",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does drafting & slipstreaming mean?",
+        "How is drafting & slipstreaming used?"
+      ],
+      "searchKeywords": [
+        "drafting & slipstreaming",
+        "sports",
+        "cycling / motorsport / running"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_warmup_lap_grid",
+      "canonicalName": "Pole Position & Qualifying Grid",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Sports",
+      "definition": "Timed pre-race session earning clear clean-air starting spots ahead of the field.",
+      "simpleExplanation": "Timed pre-race session earning clear clean-air starting spots ahead of the field.",
+      "detailedExplanation": "Timed pre-race session earning clear clean-air starting spots ahead of the field.\n\n**Media Domain:** Motorsport\n**Usage Example:** Fastest Saturday qualifying lap claims front-left start for Sunday’s race.\n**Related Terms / Synonyms:** Grid order",
+      "practicalExample": "Fastest Saturday qualifying lap claims front-left start for Sunday’s race.",
+      "mediaDomain": "Motorsport",
+      "usageExample": "Fastest Saturday qualifying lap claims front-left start for Sunday’s race.",
+      "synonyms": "Grid order",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does pole position & qualifying grid mean?",
+        "How is pole position & qualifying grid used?"
+      ],
+      "searchKeywords": [
+        "pole position & qualifying grid",
+        "sports",
+        "motorsport"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_pit_stop_undercut",
+      "canonicalName": "Pit Stop Strategy (\"Undercut\")",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Sports",
+      "definition": "Chess-like timing dance blending fresh tire grip, clean track air, and lightning 2-second crew teamwork.",
+      "simpleExplanation": "Chess-like timing dance blending fresh tire grip, clean track air, and lightning 2-second crew teamwork.",
+      "detailedExplanation": "Chess-like timing dance blending fresh tire grip, clean track air, and lightning 2-second crew teamwork.\n\n**Media Domain:** Motorsport\n**Usage Example:** Pitting early for crisp fresh tires to leapfrog rivals staying out longer.\n**Related Terms / Synonyms:** Race strategy",
+      "practicalExample": "Pitting early for crisp fresh tires to leapfrog rivals staying out longer.",
+      "mediaDomain": "Motorsport",
+      "usageExample": "Pitting early for crisp fresh tires to leapfrog rivals staying out longer.",
+      "synonyms": "Race strategy",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does pit stop strategy (\"undercut\") mean?",
+        "How is pit stop strategy (\"undercut\") used?"
+      ],
+      "searchKeywords": [
+        "pit stop strategy (\"undercut\")",
+        "sports",
+        "motorsport"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_offside_trap",
+      "canonicalName": "Offside Trap (Football Tactic)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Sports",
+      "definition": "Synchronized risky back-four step compressing playing space and forcing pinpoint pass timing.",
+      "simpleExplanation": "Synchronized risky back-four step compressing playing space and forcing pinpoint pass timing.",
+      "detailedExplanation": "Synchronized risky back-four step compressing playing space and forcing pinpoint pass timing.\n\n**Media Domain:** Football\n**Usage Example:** Defenders stepping up smoothly in unison catching lazy forwards offside.\n**Related Terms / Synonyms:** Defensive line",
+      "practicalExample": "Defenders stepping up smoothly in unison catching lazy forwards offside.",
+      "mediaDomain": "Football",
+      "usageExample": "Defenders stepping up smoothly in unison catching lazy forwards offside.",
+      "synonyms": "Defensive line",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does offside trap (football tactic) mean?",
+        "How is offside trap (football tactic) used?"
+      ],
+      "searchKeywords": [
+        "offside trap (football tactic)",
+        "sports",
+        "football"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_counter_attack",
+      "canonicalName": "Counter-Attack (Fast Break)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Sports",
+      "definition": "Explosive rapid switch from compact defense into outnumbered open-field attack.",
+      "simpleExplanation": "Explosive rapid switch from compact defense into outnumbered open-field attack.",
+      "detailedExplanation": "Explosive rapid switch from compact defense into outnumbered open-field attack.\n\n**Media Domain:** Football / Basketball / Hockey\n**Usage Example:** Turning a crisp interception into a lightning sprint goal before foes recover.\n**Related Terms / Synonyms:** Transition attack",
+      "practicalExample": "Turning a crisp interception into a lightning sprint goal before foes recover.",
+      "mediaDomain": "Football / Basketball / Hockey",
+      "usageExample": "Turning a crisp interception into a lightning sprint goal before foes recover.",
+      "synonyms": "Transition attack",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does counter-attack (fast break) mean?",
+        "How is counter-attack (fast break) used?"
+      ],
+      "searchKeywords": [
+        "counter-attack (fast break)",
+        "sports",
+        "football / basketball / hockey"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_press_high_block",
+      "canonicalName": "High Press vs. Low Block",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Sports",
+      "definition": "Strategic philosophies trading bold aggressive turnovers against patient compact counter-attacking security.",
+      "simpleExplanation": "Strategic philosophies trading bold aggressive turnovers against patient compact counter-attacking security.",
+      "detailedExplanation": "Strategic philosophies trading bold aggressive turnovers against patient compact counter-attacking security.\n\n**Media Domain:** Team Tactics\n**Usage Example:** Smothering passes near rival box (*high press*) vs packing goal tight (*low block*).\n**Related Terms / Synonyms:** Defensive shape",
+      "practicalExample": "Smothering passes near rival box (*high press*) vs packing goal tight (*low block*).",
+      "mediaDomain": "Team Tactics",
+      "usageExample": "Smothering passes near rival box (*high press*) vs packing goal tight (*low block*).",
+      "synonyms": "Defensive shape",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does high press vs. low block mean?",
+        "How is high press vs. low block used?"
+      ],
+      "searchKeywords": [
+        "high press vs. low block",
+        "sports",
+        "team tactics"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_zone_vs_man",
+      "canonicalName": "Zone Defense vs. Man-to-Man",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "entertainment_terminology",
+      "topic": "Sports",
+      "definition": "Universal team-defense choice matching squad strengths, stamina, and rival star threats.",
+      "simpleExplanation": "Universal team-defense choice matching squad strengths, stamina, and rival star threats.",
+      "detailedExplanation": "Universal team-defense choice matching squad strengths, stamina, and rival star threats.\n\n**Media Domain:** Basketball / Football\n**Usage Example:** Guarding *spaces* calmly (*zone*) vs shadowing *specific players* (*man*).\n**Related Terms / Synonyms:** Defensive scheme",
+      "practicalExample": "Guarding *spaces* calmly (*zone*) vs shadowing *specific players* (*man*).",
+      "mediaDomain": "Basketball / Football",
+      "usageExample": "Guarding *spaces* calmly (*zone*) vs shadowing *specific players* (*man*).",
+      "synonyms": "Defensive scheme",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What does zone defense vs. man-to-man mean?",
+        "How is zone defense vs. man-to-man used?"
+      ],
+      "searchKeywords": [
+        "zone defense vs. man-to-man",
+        "sports",
+        "basketball / football"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Entertainment Terminology Reference (standard cross-media glossaries across film, TV, audio, theatre, publishing, gaming & sports)",
+      "lastVerifiedDate": "2026-12-26"
+    }
+  ]
 }

@@ -8,14 +8,14 @@
     "domainLabel": "Entertainment and Games",
     "description": "Film genres, cinema terminology, filmmaking roles, television formats, and media history.",
     "schemaVersion": "1.0.0",
-    "datasetVersion": "0.1.0",
+    "datasetVersion": "1.0.0",
     "language": [
       "en"
     ],
-    "recordCount": 0,
-    "contentStatus": "scaffold_empty",
+    "recordCount": 106,
+    "contentStatus": "populated",
     "lastUpdated": "2026-12-26",
-    "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+    "provenance": "DOERA AI Verified Games, Sports & Entertainment Reference (standard rules, genres, design theory & verified historical facts; NO live scores, rankings, fixtures or new releases)",
     "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
     "specializedFieldsNote": "Optional specialized fields: mediaFormat, genre, keyRoles, notableWorks.",
     "recordSchema": {
@@ -31,6 +31,7 @@
         "aliases",
         "category",
         "subcategory",
+        "topic",
         "simpleExplanation",
         "detailedExplanation",
         "practicalExample",
@@ -38,9 +39,3769 @@
         "commonQuestions",
         "searchKeywords",
         "difficulty",
-        "language"
+        "language",
+        "genre",
+        "platform",
+        "releaseYear",
+        "coreMechanics",
+        "playerCount",
+        "averageDuration",
+        "gameCategory",
+        "coreRules",
+        "teamSize",
+        "playingArea",
+        "equipment",
+        "scoringRules",
+        "matchDuration",
+        "mediaFormat",
+        "keyRoles",
+        "notableWorks",
+        "artForm",
+        "eraOrMovement",
+        "instrumentsOrMedium",
+        "keyElements",
+        "author",
+        "publicationYear",
+        "literaryDevices",
+        "animationStyle",
+        "demographic",
+        "productionTerm",
+        "originCountry",
+        "tournamentFormat",
+        "roleName",
+        "gameGenre",
+        "broadcastTerm",
+        "medium",
+        "era",
+        "culturalContext",
+        "verificationNote",
+        "mediaDomain",
+        "usageExample",
+        "synonyms"
       ]
     }
   },
-  "records": []
+  "records": [
+    {
+      "id": "ent_documentary_overview",
+      "canonicalName": "Documentary Film & Series",
+      "aliases": [
+        "documentary",
+        "what is a documentary",
+        "documentaries",
+        "documentary film",
+        "explain documentary"
+      ],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Documentaries",
+      "definition": "A **documentary** is a non-fiction film, TV episode, or web series designed to **document, investigate, preserve, or explain real events, people, science, history, nature, or society** using factual footage, interviews, archives, or direct observation.",
+      "simpleExplanation": "Unlike fictional movies made up with actors, a **documentary explores real life**—like wildlife behavior, historical turning points, inspiring biographies, or investigative journalism—through real footage, interviews, and archives.",
+      "detailedExplanation": "### Common Documentary Modes (Bill Nichols Taxonomy)\n1. **Expository:** Voice-of-God narration clearly guiding facts and evidence (classic science & nature docs).\n2. **Observational (\"Fly-on-the-Wall\"):** Minimal narration, simply capturing real life unfolding naturally.\n3. **Participatory:** Filmmaker actively steps on camera interviewing subjects or investigating alongside events.\n4. **Reflexive:** Openly explores how filmmaking itself shapes perception and truth.\n5. **Poetic:** Mood, rhythm, imagery, and sound collage evoking real places over linear arguments.\n6. **Performative:** Blends personal experience with broader social/historical insight.\n\n*Accuracy & Ethics:* Good documentaries distinguish confirmed facts from opinion or dramatic re-enactments, verify archival sources, and respect participants’ informed consent.",
+      "practicalExample": "A wildlife nature documentary filming migrating birds across seasons with expert biologist commentary, or an archival history series pairing historic recordings with eyewitness interviews.",
+      "mediaFormat": "Film / TV / Web Series",
+      "genre": "Non-Fiction",
+      "keyRoles": "Director, Researcher, Cinematographer, Editor, Fact-Checker",
+      "relatedConcepts": [
+        "ent_biopic_vs_doc",
+        "ent_docudrama_hybrid",
+        "ent_archival_footage",
+        "ent_non_fiction_lit"
+      ],
+      "commonQuestions": [
+        "What is a documentary?",
+        "What are the main types of documentaries?"
+      ],
+      "searchKeywords": [
+        "documentary film & series",
+        "documentaries",
+        "non-fiction",
+        "documentary",
+        "what is a documentary",
+        "documentary film",
+        "explain documentary",
+        "non-fiction film",
+        "documentary types",
+        "docuseries"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_feature_film",
+      "canonicalName": "Feature Film",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Movies",
+      "definition": "Full-length narrative or documentary movie traditionally built for theatrical exhibition (typically running ~70–180+ minutes).",
+      "simpleExplanation": "Full-length narrative or documentary movie traditionally built for theatrical exhibition (typically running ~70–180+ minutes).",
+      "detailedExplanation": "Full-length narrative or documentary movie traditionally built for theatrical exhibition (typically running ~70–180+ minutes).\n\n**Format:** Cinema / Streaming | **Genre/Area:** All Genres\n**Key Roles:** Director, Producer, Cast & Crew",
+      "practicalExample": "You can spot **Feature Film** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Cinema / Streaming",
+      "genre": "All Genres",
+      "keyRoles": "Director, Producer, Cast & Crew",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is feature film?",
+        "How is feature film used in film or TV?"
+      ],
+      "searchKeywords": [
+        "feature film",
+        "movies",
+        "all genres"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_short_film",
+      "canonicalName": "Short Film",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Movies",
+      "definition": "Compact motion picture too brief for feature status (commonly under 40 minutes under Academy guidelines), prized at festivals and showcases.",
+      "simpleExplanation": "Compact motion picture too brief for feature status (commonly under 40 minutes under Academy guidelines), prized at festivals and showcases.",
+      "detailedExplanation": "Compact motion picture too brief for feature status (commonly under 40 minutes under Academy guidelines), prized at festivals and showcases.\n\n**Format:** Film | **Genre/Area:** All Genres\n**Key Roles:** Small nimble crew",
+      "practicalExample": "You can spot **Short Film** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Film",
+      "genre": "All Genres",
+      "keyRoles": "Small nimble crew",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is short film?",
+        "How is short film used in film or TV?"
+      ],
+      "searchKeywords": [
+        "short film",
+        "movies",
+        "all genres"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_television_series",
+      "canonicalName": "Television Series (Episodic vs. Serial)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Television",
+      "definition": "**Episodic** shows reset self-contained plots each week; **serialized** dramas weave continuous story arcs across episodes and seasons.",
+      "simpleExplanation": "**Episodic** shows reset self-contained plots each week; **serialized** dramas weave continuous story arcs across episodes and seasons.",
+      "detailedExplanation": "**Episodic** shows reset self-contained plots each week; **serialized** dramas weave continuous story arcs across episodes and seasons.\n\n**Format:** TV / Broadcast | **Genre/Area:** All Genres\n**Key Roles:** Showrunner, Writers Room, Cast",
+      "practicalExample": "You can spot **Television Series (Episodic vs. Serial)** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "TV / Broadcast",
+      "genre": "All Genres",
+      "keyRoles": "Showrunner, Writers Room, Cast",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is television series (episodic vs. serial)?",
+        "How is television series (episodic vs. serial) used in film or TV?"
+      ],
+      "searchKeywords": [
+        "television series (episodic vs. serial)",
+        "television",
+        "all genres"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_web_series",
+      "canonicalName": "Web Series & Streaming Originals",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Web Series",
+      "definition": "Scripted or unscripted multi-episode shows released directly on internet streaming platforms—often adopting tighter 6–10 episode seasons.",
+      "simpleExplanation": "Scripted or unscripted multi-episode shows released directly on internet streaming platforms—often adopting tighter 6–10 episode seasons.",
+      "detailedExplanation": "Scripted or unscripted multi-episode shows released directly on internet streaming platforms—often adopting tighter 6–10 episode seasons.\n\n**Format:** Digital / OTT | **Genre/Area:** All Genres\n**Key Roles:** Showrunner, Streamer, Crew",
+      "practicalExample": "You can spot **Web Series & Streaming Originals** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Digital / OTT",
+      "genre": "All Genres",
+      "keyRoles": "Showrunner, Streamer, Crew",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is web series & streaming originals?",
+        "How is web series & streaming originals used in film or TV?"
+      ],
+      "searchKeywords": [
+        "web series & streaming originals",
+        "web series",
+        "all genres"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_miniseries_limited",
+      "canonicalName": "Limited Series (Miniseries)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Television",
+      "definition": "Closed-ended story told completely in one planned season (commonly 4–10 episodes) without endless open renewal hooks.",
+      "simpleExplanation": "Closed-ended story told completely in one planned season (commonly 4–10 episodes) without endless open renewal hooks.",
+      "detailedExplanation": "Closed-ended story told completely in one planned season (commonly 4–10 episodes) without endless open renewal hooks.\n\n**Format:** TV / Streaming | **Genre/Area:** Drama / Mystery\n**Key Roles:** Director, Writers, Cast",
+      "practicalExample": "You can spot **Limited Series (Miniseries)** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "TV / Streaming",
+      "genre": "Drama / Mystery",
+      "keyRoles": "Director, Writers, Cast",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is limited series (miniseries)?",
+        "How is limited series (miniseries) used in film or TV?"
+      ],
+      "searchKeywords": [
+        "limited series (miniseries)",
+        "television",
+        "drama / mystery"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_sitcom_format",
+      "canonicalName": "Sitcom (Situation Comedy)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Comedy",
+      "definition": "Half-hour comedy anchoring recurring characters in familiar everyday settings (home, office, café) generating fresh humorous misunderstandings weekly.",
+      "simpleExplanation": "Half-hour comedy anchoring recurring characters in familiar everyday settings (home, office, café) generating fresh humorous misunderstandings weekly.",
+      "detailedExplanation": "Half-hour comedy anchoring recurring characters in familiar everyday settings (home, office, café) generating fresh humorous misunderstandings weekly.\n\n**Format:** TV / Web | **Genre/Area:** Comedy\n**Key Roles:** Writers Room, Comedic Cast",
+      "practicalExample": "You can spot **Sitcom (Situation Comedy)** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "TV / Web",
+      "genre": "Comedy",
+      "keyRoles": "Writers Room, Comedic Cast",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is sitcom (situation comedy)?",
+        "How is sitcom (situation comedy) used in film or TV?"
+      ],
+      "searchKeywords": [
+        "sitcom (situation comedy)",
+        "comedy"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anthology_series",
+      "canonicalName": "Anthology Series",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Television",
+      "definition": "Series presenting a brand-new standalone story, cast, or world each episode or season united by a shared theme.",
+      "simpleExplanation": "Series presenting a brand-new standalone story, cast, or world each episode or season united by a shared theme.",
+      "detailedExplanation": "Series presenting a brand-new standalone story, cast, or world each episode or season united by a shared theme.\n\n**Format:** TV / Streaming | **Genre/Area:** Varied\n**Key Roles:** Creators, Rotating Cast",
+      "practicalExample": "You can spot **Anthology Series** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "TV / Streaming",
+      "genre": "Varied",
+      "keyRoles": "Creators, Rotating Cast",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is anthology series?",
+        "How is anthology series used in film or TV?"
+      ],
+      "searchKeywords": [
+        "anthology series",
+        "television",
+        "varied"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_reality_tv_format",
+      "canonicalName": "Reality Television & Unscripted TV",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Television",
+      "definition": "Non-fiction entertainment capturing competitions, renovations, travel, cooking, or everyday lives—shaped strongly in editing.",
+      "simpleExplanation": "Non-fiction entertainment capturing competitions, renovations, travel, cooking, or everyday lives—shaped strongly in editing.",
+      "detailedExplanation": "Non-fiction entertainment capturing competitions, renovations, travel, cooking, or everyday lives—shaped strongly in editing.\n\n**Format:** Broadcast / OTT | **Genre/Area:** Unscripted\n**Key Roles:** Producers, Hosts, Contestants",
+      "practicalExample": "You can spot **Reality Television & Unscripted TV** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Broadcast / OTT",
+      "genre": "Unscripted",
+      "keyRoles": "Producers, Hosts, Contestants",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is reality television & unscripted tv?",
+        "How is reality television & unscripted tv used in film or TV?"
+      ],
+      "searchKeywords": [
+        "reality television & unscripted tv",
+        "television",
+        "unscripted"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_talk_show_format",
+      "canonicalName": "Talk Show & Panel Format",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Television",
+      "definition": "Conversation-led programming mixing topical monologues, interviews, live music, and cultural commentary.",
+      "simpleExplanation": "Conversation-led programming mixing topical monologues, interviews, live music, and cultural commentary.",
+      "detailedExplanation": "Conversation-led programming mixing topical monologues, interviews, live music, and cultural commentary.\n\n**Format:** Broadcast / Web | **Genre/Area:** Interview / Variety\n**Key Roles:** Host, Guests, Producers",
+      "practicalExample": "You can spot **Talk Show & Panel Format** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Broadcast / Web",
+      "genre": "Interview / Variety",
+      "keyRoles": "Host, Guests, Producers",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is talk show & panel format?",
+        "How is talk show & panel format used in film or TV?"
+      ],
+      "searchKeywords": [
+        "talk show & panel format",
+        "television",
+        "interview / variety"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_soap_opera_daily",
+      "canonicalName": "Soap Opera / Daily Serial Drama",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Television",
+      "definition": "Continuous weekday serialized dramas juggling interwoven family, romance, and cliffhanger storylines over years.",
+      "simpleExplanation": "Continuous weekday serialized dramas juggling interwoven family, romance, and cliffhanger storylines over years.",
+      "detailedExplanation": "Continuous weekday serialized dramas juggling interwoven family, romance, and cliffhanger storylines over years.\n\n**Format:** Broadcast | **Genre/Area:** Melodrama\n**Key Roles:** Large ensemble & rapid crew",
+      "practicalExample": "You can spot **Soap Opera / Daily Serial Drama** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Broadcast",
+      "genre": "Melodrama",
+      "keyRoles": "Large ensemble & rapid crew",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is soap opera / daily serial drama?",
+        "How is soap opera / daily serial drama used in film or TV?"
+      ],
+      "searchKeywords": [
+        "soap opera / daily serial drama",
+        "television",
+        "melodrama"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_biopic_vs_doc",
+      "canonicalName": "Biopic vs. Biographical Documentary",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Movies",
+      "definition": "A **biopic** dramatizes a real person’s life using actors and creative compression; a **biographical documentary** relies on real records and interviews.",
+      "simpleExplanation": "A **biopic** dramatizes a real person’s life using actors and creative compression; a **biographical documentary** relies on real records and interviews.",
+      "detailedExplanation": "A **biopic** dramatizes a real person’s life using actors and creative compression; a **biographical documentary** relies on real records and interviews.\n\n**Format:** Film | **Genre/Area:** Biography\n**Key Roles:** Screenwriter, Actors vs Archivists",
+      "practicalExample": "You can spot **Biopic vs. Biographical Documentary** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Film",
+      "genre": "Biography",
+      "keyRoles": "Screenwriter, Actors vs Archivists",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is biopic vs. biographical documentary?",
+        "How is biopic vs. biographical documentary used in film or TV?"
+      ],
+      "searchKeywords": [
+        "biopic vs. biographical documentary",
+        "movies",
+        "biography"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_docudrama_hybrid",
+      "canonicalName": "Docudrama (Dramatized Fact)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Documentaries",
+      "definition": "Blends documented historical events with scripted dramatic dialogue—should clearly note which moments are artistic reconstruction.",
+      "simpleExplanation": "Blends documented historical events with scripted dramatic dialogue—should clearly note which moments are artistic reconstruction.",
+      "detailedExplanation": "Blends documented historical events with scripted dramatic dialogue—should clearly note which moments are artistic reconstruction.\n\n**Format:** Film / TV | **Genre/Area:** Hybrid\n**Key Roles:** Actors + Researchers",
+      "practicalExample": "You can spot **Docudrama (Dramatized Fact)** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Film / TV",
+      "genre": "Hybrid",
+      "keyRoles": "Actors + Researchers",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is docudrama (dramatized fact)?",
+        "How is docudrama (dramatized fact) used in film or TV?"
+      ],
+      "searchKeywords": [
+        "docudrama (dramatized fact)",
+        "documentaries",
+        "hybrid"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_ott_streaming_model",
+      "canonicalName": "OTT (Over-the-Top) Streaming Platforms",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Television",
+      "definition": "Direct internet media delivery bypassing traditional cable/satellite bundles, spanning subscription (**SVOD**), ad-supported (**AVOD**), and rental (**TVOD**).",
+      "simpleExplanation": "Direct internet media delivery bypassing traditional cable/satellite bundles, spanning subscription (**SVOD**), ad-supported (**AVOD**), and rental (**TVOD**).",
+      "detailedExplanation": "Direct internet media delivery bypassing traditional cable/satellite bundles, spanning subscription (**SVOD**), ad-supported (**AVOD**), and rental (**TVOD**).\n\n**Format:** Distribution | **Genre/Area:** Digital Media\n**Key Roles:** Platforms, Licensors, Viewers",
+      "practicalExample": "You can spot **OTT (Over-the-Top) Streaming Platforms** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Distribution",
+      "genre": "Digital Media",
+      "keyRoles": "Platforms, Licensors, Viewers",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is ott (over-the-top) streaming platforms?",
+        "How is ott (over-the-top) streaming platforms used in film or TV?"
+      ],
+      "searchKeywords": [
+        "ott (over-the-top) streaming platforms",
+        "television",
+        "digital media"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_pilot_episode",
+      "canonicalName": "Pilot Episode",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Television",
+      "definition": "First standalone test episode pitched to prove a series’ tone, characters, visual world, and long-term viability.",
+      "simpleExplanation": "First standalone test episode pitched to prove a series’ tone, characters, visual world, and long-term viability.",
+      "detailedExplanation": "First standalone test episode pitched to prove a series’ tone, characters, visual world, and long-term viability.\n\n**Format:** Production | **Genre/Area:** Development\n**Key Roles:** Showrunner, Network",
+      "practicalExample": "You can spot **Pilot Episode** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Production",
+      "genre": "Development",
+      "keyRoles": "Showrunner, Network",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is pilot episode?",
+        "How is pilot episode used in film or TV?"
+      ],
+      "searchKeywords": [
+        "pilot episode",
+        "television",
+        "development"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_showrunner_role",
+      "canonicalName": "Showrunner (TV)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Television",
+      "definition": "Top creative and day-to-day authority on a series uniting writers’ room vision with production budgets and schedules.",
+      "simpleExplanation": "Top creative and day-to-day authority on a series uniting writers’ room vision with production budgets and schedules.",
+      "detailedExplanation": "Top creative and day-to-day authority on a series uniting writers’ room vision with production budgets and schedules.\n\n**Format:** Leadership | **Genre/Area:** All TV/Web\n**Key Roles:** Lead Writer + Executive Producer",
+      "practicalExample": "You can spot **Showrunner (TV)** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Leadership",
+      "genre": "All TV/Web",
+      "keyRoles": "Lead Writer + Executive Producer",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is showrunner (tv)?",
+        "How is showrunner (tv) used in film or TV?"
+      ],
+      "searchKeywords": [
+        "showrunner (tv)",
+        "television",
+        "all tv/web"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_franchise_sequel_reboot",
+      "canonicalName": "Sequel, Prequel, Spin-Off & Reboot",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Movies",
+      "definition": "**Sequel** continues forward; **prequel** explores earlier history; **spin-off** follows a side character; **reboot** resets continuity afresh.",
+      "simpleExplanation": "**Sequel** continues forward; **prequel** explores earlier history; **spin-off** follows a side character; **reboot** resets continuity afresh.",
+      "detailedExplanation": "**Sequel** continues forward; **prequel** explores earlier history; **spin-off** follows a side character; **reboot** resets continuity afresh.\n\n**Format:** Franchises | **Genre/Area:** Cinema / TV\n**Key Roles:** Studios, Rights Holders",
+      "practicalExample": "You can spot **Sequel, Prequel, Spin-Off & Reboot** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Franchises",
+      "genre": "Cinema / TV",
+      "keyRoles": "Studios, Rights Holders",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is sequel, prequel, spin-off & reboot?",
+        "How is sequel, prequel, spin-off & reboot used in film or TV?"
+      ],
+      "searchKeywords": [
+        "sequel, prequel, spin-off & reboot",
+        "movies",
+        "cinema / tv"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_drama_genre",
+      "canonicalName": "Drama Genre",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Movies",
+      "definition": "Character-driven storytelling exploring realistic emotional conflict, relationships, ethics, and personal growth.",
+      "simpleExplanation": "Character-driven storytelling exploring realistic emotional conflict, relationships, ethics, and personal growth.",
+      "detailedExplanation": "Character-driven storytelling exploring realistic emotional conflict, relationships, ethics, and personal growth.\n\n**Format:** Film / TV | **Genre/Area:** Drama\n**Key Roles:** Screenwriters, Actors, Director",
+      "practicalExample": "You can spot **Drama Genre** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Film / TV",
+      "genre": "Drama",
+      "keyRoles": "Screenwriters, Actors, Director",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is drama genre?",
+        "How is drama genre used in film or TV?"
+      ],
+      "searchKeywords": [
+        "drama genre",
+        "movies",
+        "drama"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_comedy_genre",
+      "canonicalName": "Comedy Genre",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Comedy",
+      "definition": "Work crafted to amuse and delight via timing, irony, absurdity, relatable awkwardness, surprise, and wordplay.",
+      "simpleExplanation": "Work crafted to amuse and delight via timing, irony, absurdity, relatable awkwardness, surprise, and wordplay.",
+      "detailedExplanation": "Work crafted to amuse and delight via timing, irony, absurdity, relatable awkwardness, surprise, and wordplay.\n\n**Format:** Film / TV / Stage | **Genre/Area:** Comedy\n**Key Roles:** Comedians, Writers, Directors",
+      "practicalExample": "You can spot **Comedy Genre** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Film / TV / Stage",
+      "genre": "Comedy",
+      "keyRoles": "Comedians, Writers, Directors",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is comedy genre?",
+        "How is comedy genre used in film or TV?"
+      ],
+      "searchKeywords": [
+        "comedy genre",
+        "comedy"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_standup_comedy",
+      "canonicalName": "Stand-Up Comedy",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Comedy",
+      "definition": "Live spoken comedy art combining setups, punchlines, crowd work, callbacks, and rhythmic timing on stage.",
+      "simpleExplanation": "Live spoken comedy art combining setups, punchlines, crowd work, callbacks, and rhythmic timing on stage.",
+      "detailedExplanation": "Live spoken comedy art combining setups, punchlines, crowd work, callbacks, and rhythmic timing on stage.\n\n**Format:** Live / Specials | **Genre/Area:** Live Comedy\n**Key Roles:** Solo Comedian",
+      "practicalExample": "You can spot **Stand-Up Comedy** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Live / Specials",
+      "genre": "Live Comedy",
+      "keyRoles": "Solo Comedian",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is stand-up comedy?",
+        "How is stand-up comedy used in film or TV?"
+      ],
+      "searchKeywords": [
+        "stand-up comedy",
+        "comedy",
+        "live comedy"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_slapstick_vs_satire",
+      "canonicalName": "Slapstick vs. Satire",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Comedy",
+      "definition": "**Slapstick** uses physical exaggerated mishaps for laughs; **satire** sharpens humor/irony to critique social, political, or cultural flaws.",
+      "simpleExplanation": "**Slapstick** uses physical exaggerated mishaps for laughs; **satire** sharpens humor/irony to critique social, political, or cultural flaws.",
+      "detailedExplanation": "**Slapstick** uses physical exaggerated mishaps for laughs; **satire** sharpens humor/irony to critique social, political, or cultural flaws.\n\n**Format:** Comedy Subgenres | **Genre/Area:** Comedy\n**Key Roles:** Performers / Writers",
+      "practicalExample": "You can spot **Slapstick vs. Satire** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Comedy Subgenres",
+      "genre": "Comedy",
+      "keyRoles": "Performers / Writers",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is slapstick vs. satire?",
+        "How is slapstick vs. satire used in film or TV?"
+      ],
+      "searchKeywords": [
+        "slapstick vs. satire",
+        "comedy"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_romcom_genre",
+      "canonicalName": "Romantic Comedy (Rom-Com)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Movies",
+      "definition": "Lighthearted story pairing romantic chemistry with witty misunderstandings moving warmly toward hopeful connection.",
+      "simpleExplanation": "Lighthearted story pairing romantic chemistry with witty misunderstandings moving warmly toward hopeful connection.",
+      "detailedExplanation": "Lighthearted story pairing romantic chemistry with witty misunderstandings moving warmly toward hopeful connection.\n\n**Format:** Film / TV | **Genre/Area:** Romance / Comedy\n**Key Roles:** Ensemble, Writers",
+      "practicalExample": "You can spot **Romantic Comedy (Rom-Com)** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Film / TV",
+      "genre": "Romance / Comedy",
+      "keyRoles": "Ensemble, Writers",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is romantic comedy (rom-com)?",
+        "How is romantic comedy (rom-com) used in film or TV?"
+      ],
+      "searchKeywords": [
+        "romantic comedy (rom-com)",
+        "movies",
+        "romance / comedy"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_thriller_genre",
+      "canonicalName": "Thriller & Suspense Genre",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Movies",
+      "definition": "High-stakes storytelling sustaining anticipation, ticking clocks, secrets, and twists keeping audiences on edge.",
+      "simpleExplanation": "High-stakes storytelling sustaining anticipation, ticking clocks, secrets, and twists keeping audiences on edge.",
+      "detailedExplanation": "High-stakes storytelling sustaining anticipation, ticking clocks, secrets, and twists keeping audiences on edge.\n\n**Format:** Film / TV | **Genre/Area:** Thriller\n**Key Roles:** Director, Editor, Composer",
+      "practicalExample": "You can spot **Thriller & Suspense Genre** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Film / TV",
+      "genre": "Thriller",
+      "keyRoles": "Director, Editor, Composer",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is thriller & suspense genre?",
+        "How is thriller & suspense genre used in film or TV?"
+      ],
+      "searchKeywords": [
+        "thriller & suspense genre",
+        "movies",
+        "thriller"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_mystery_whodunit",
+      "canonicalName": "Mystery & Whodunit",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Movies",
+      "definition": "Puzzle-structured narrative inviting audiences to spot clues alongside a detective before the solution reveal.",
+      "simpleExplanation": "Puzzle-structured narrative inviting audiences to spot clues alongside a detective before the solution reveal.",
+      "detailedExplanation": "Puzzle-structured narrative inviting audiences to spot clues alongside a detective before the solution reveal.\n\n**Format:** Film / TV / Lit | **Genre/Area:** Mystery\n**Key Roles:** Writer, Director",
+      "practicalExample": "You can spot **Mystery & Whodunit** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Film / TV / Lit",
+      "genre": "Mystery",
+      "keyRoles": "Writer, Director",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is mystery & whodunit?",
+        "How is mystery & whodunit used in film or TV?"
+      ],
+      "searchKeywords": [
+        "mystery & whodunit",
+        "movies",
+        "mystery"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_horror_cinema",
+      "canonicalName": "Horror Cinema",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Movies",
+      "definition": "Genre aiming to evoke fear, suspense, and dread using sound design, shadow, pacing, and unseen threats.",
+      "simpleExplanation": "Genre aiming to evoke fear, suspense, and dread using sound design, shadow, pacing, and unseen threats.",
+      "detailedExplanation": "Genre aiming to evoke fear, suspense, and dread using sound design, shadow, pacing, and unseen threats.\n\n**Format:** Film / TV | **Genre/Area:** Horror\n**Key Roles:** Director, Sound/VFX",
+      "practicalExample": "You can spot **Horror Cinema** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Film / TV",
+      "genre": "Horror",
+      "keyRoles": "Director, Sound/VFX",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is horror cinema?",
+        "How is horror cinema used in film or TV?"
+      ],
+      "searchKeywords": [
+        "horror cinema",
+        "movies",
+        "horror"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_scifi_cinema",
+      "canonicalName": "Science Fiction (Sci-Fi)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Movies",
+      "definition": "Speculative storytelling asking \"what if?\" about science, space, AI, time, biology, and future societies.",
+      "simpleExplanation": "Speculative storytelling asking \"what if?\" about science, space, AI, time, biology, and future societies.",
+      "detailedExplanation": "Speculative storytelling asking \"what if?\" about science, space, AI, time, biology, and future societies.\n\n**Format:** Film / TV / Lit | **Genre/Area:** Sci-Fi\n**Key Roles:** Writers, Concept Artists, VFX",
+      "practicalExample": "You can spot **Science Fiction (Sci-Fi)** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Film / TV / Lit",
+      "genre": "Sci-Fi",
+      "keyRoles": "Writers, Concept Artists, VFX",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is science fiction (sci-fi)?",
+        "How is science fiction (sci-fi) used in film or TV?"
+      ],
+      "searchKeywords": [
+        "science fiction (sci-fi)",
+        "movies",
+        "sci-fi"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_fantasy_cinema",
+      "canonicalName": "Fantasy Genre",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Movies",
+      "definition": "Imaginative stories featuring magic, mythic creatures, and invented secondary worlds governed by consistent internal rules.",
+      "simpleExplanation": "Imaginative stories featuring magic, mythic creatures, and invented secondary worlds governed by consistent internal rules.",
+      "detailedExplanation": "Imaginative stories featuring magic, mythic creatures, and invented secondary worlds governed by consistent internal rules.\n\n**Format:** Film / TV / Lit | **Genre/Area:** Fantasy\n**Key Roles:** Worldbuilders, Art Dept",
+      "practicalExample": "You can spot **Fantasy Genre** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Film / TV / Lit",
+      "genre": "Fantasy",
+      "keyRoles": "Worldbuilders, Art Dept",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is fantasy genre?",
+        "How is fantasy genre used in film or TV?"
+      ],
+      "searchKeywords": [
+        "fantasy genre",
+        "movies",
+        "fantasy"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_action_cinema",
+      "canonicalName": "Action & Stunt Cinema",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Movies",
+      "definition": "High-energy visual genre spotlighting choreography, chases, physical tension, and clear spatial staging.",
+      "simpleExplanation": "High-energy visual genre spotlighting choreography, chases, physical tension, and clear spatial staging.",
+      "detailedExplanation": "High-energy visual genre spotlighting choreography, chases, physical tension, and clear spatial staging.\n\n**Format:** Film | **Genre/Area:** Action\n**Key Roles:** Stunt Coord, Cinematographer, Editor",
+      "practicalExample": "You can spot **Action & Stunt Cinema** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Film",
+      "genre": "Action",
+      "keyRoles": "Stunt Coord, Cinematographer, Editor",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is action & stunt cinema?",
+        "How is action & stunt cinema used in film or TV?"
+      ],
+      "searchKeywords": [
+        "action & stunt cinema",
+        "movies",
+        "action"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_musical_cinema",
+      "canonicalName": "Musical Film",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Movies",
+      "definition": "Narrative blending spoken scenes seamlessly with song-and-dance numbers advancing character feeling or plot.",
+      "simpleExplanation": "Narrative blending spoken scenes seamlessly with song-and-dance numbers advancing character feeling or plot.",
+      "detailedExplanation": "Narrative blending spoken scenes seamlessly with song-and-dance numbers advancing character feeling or plot.\n\n**Format:** Film / Stage | **Genre/Area:** Musical\n**Key Roles:** Composer, Lyricist, Choreographer",
+      "practicalExample": "You can spot **Musical Film** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Film / Stage",
+      "genre": "Musical",
+      "keyRoles": "Composer, Lyricist, Choreographer",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is musical film?",
+        "How is musical film used in film or TV?"
+      ],
+      "searchKeywords": [
+        "musical film",
+        "movies",
+        "musical"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_film_noir",
+      "canonicalName": "Film Noir",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Movies",
+      "definition": "Stylized 1940s–50s crime style famous for stark high-contrast shadows, moral ambiguity, rain-slick alleys, and cynical narration.",
+      "simpleExplanation": "Stylized 1940s–50s crime style famous for stark high-contrast shadows, moral ambiguity, rain-slick alleys, and cynical narration.",
+      "detailedExplanation": "Stylized 1940s–50s crime style famous for stark high-contrast shadows, moral ambiguity, rain-slick alleys, and cynical narration.\n\n**Format:** Classic Cinema | **Genre/Area:** Crime / Drama\n**Key Roles:** Cinematographer, Director",
+      "practicalExample": "You can spot **Film Noir** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Classic Cinema",
+      "genre": "Crime / Drama",
+      "keyRoles": "Cinematographer, Director",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is film noir?",
+        "How is film noir used in film or TV?"
+      ],
+      "searchKeywords": [
+        "film noir",
+        "movies",
+        "crime / drama"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_historical_period_drama",
+      "canonicalName": "Historical / Period Drama",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Movies",
+      "definition": "Stories set in past eras anchored by authentic costumes, architecture, language cadence, and cultural context.",
+      "simpleExplanation": "Stories set in past eras anchored by authentic costumes, architecture, language cadence, and cultural context.",
+      "detailedExplanation": "Stories set in past eras anchored by authentic costumes, architecture, language cadence, and cultural context.\n\n**Format:** Film / TV | **Genre/Area:** Period\n**Key Roles:** Production Design, Costumes",
+      "practicalExample": "You can spot **Historical / Period Drama** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Film / TV",
+      "genre": "Period",
+      "keyRoles": "Production Design, Costumes",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is historical / period drama?",
+        "How is historical / period drama used in film or TV?"
+      ],
+      "searchKeywords": [
+        "historical / period drama",
+        "movies",
+        "period"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_mockumentary_style",
+      "canonicalName": "Mockumentary",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Comedy",
+      "definition": "Fictional comedy deliberately styled like a serious documentary with shaky cams and candid confessional interviews.",
+      "simpleExplanation": "Fictional comedy deliberately styled like a serious documentary with shaky cams and candid confessional interviews.",
+      "detailedExplanation": "Fictional comedy deliberately styled like a serious documentary with shaky cams and candid confessional interviews.\n\n**Format:** Film / TV | **Genre/Area:** Comedy Hybrid\n**Key Roles:** Director, Cast",
+      "practicalExample": "You can spot **Mockumentary** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Film / TV",
+      "genre": "Comedy Hybrid",
+      "keyRoles": "Director, Cast",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is mockumentary?",
+        "How is mockumentary used in film or TV?"
+      ],
+      "searchKeywords": [
+        "mockumentary",
+        "comedy",
+        "comedy hybrid"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_indie_arthouse_cinema",
+      "canonicalName": "Independent & Arthouse Cinema",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Movies",
+      "definition": "Films produced outside major studio formulas prioritizing distinct artistic voice, intimate stories, or experimental form.",
+      "simpleExplanation": "Films produced outside major studio formulas prioritizing distinct artistic voice, intimate stories, or experimental form.",
+      "detailedExplanation": "Films produced outside major studio formulas prioritizing distinct artistic voice, intimate stories, or experimental form.\n\n**Format:** Film | **Genre/Area:** Independent\n**Key Roles:** Auteur Director, Indie Crew",
+      "practicalExample": "You can spot **Independent & Arthouse Cinema** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Film",
+      "genre": "Independent",
+      "keyRoles": "Auteur Director, Indie Crew",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is independent & arthouse cinema?",
+        "How is independent & arthouse cinema used in film or TV?"
+      ],
+      "searchKeywords": [
+        "independent & arthouse cinema",
+        "movies",
+        "independent"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_parody_spoof",
+      "canonicalName": "Parody & Spoof",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Comedy",
+      "definition": "Playful imitation exaggerating familiar tropes of an existing genre or famous work to poke affectionate fun.",
+      "simpleExplanation": "Playful imitation exaggerating familiar tropes of an existing genre or famous work to poke affectionate fun.",
+      "detailedExplanation": "Playful imitation exaggerating familiar tropes of an existing genre or famous work to poke affectionate fun.\n\n**Format:** Film / TV / Web | **Genre/Area:** Comedy\n**Key Roles:** Writers, Performers",
+      "practicalExample": "You can spot **Parody & Spoof** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Film / TV / Web",
+      "genre": "Comedy",
+      "keyRoles": "Writers, Performers",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is parody & spoof?",
+        "How is parody & spoof used in film or TV?"
+      ],
+      "searchKeywords": [
+        "parody & spoof",
+        "comedy"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_improv_sketch_comedy",
+      "canonicalName": "Sketch Comedy & Improv",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Comedy",
+      "definition": "**Sketch** scripts crisp short comedic vignettes; **improv** invents scenes live using collaborative \"Yes, and…\" acceptance.",
+      "simpleExplanation": "**Sketch** scripts crisp short comedic vignettes; **improv** invents scenes live using collaborative \"Yes, and…\" acceptance.",
+      "detailedExplanation": "**Sketch** scripts crisp short comedic vignettes; **improv** invents scenes live using collaborative \"Yes, and…\" acceptance.\n\n**Format:** Stage / TV | **Genre/Area:** Live / TV\n**Key Roles:** Troupe Performers",
+      "practicalExample": "You can spot **Sketch Comedy & Improv** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Stage / TV",
+      "genre": "Live / TV",
+      "keyRoles": "Troupe Performers",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is sketch comedy & improv?",
+        "How is sketch comedy & improv used in film or TV?"
+      ],
+      "searchKeywords": [
+        "sketch comedy & improv",
+        "comedy",
+        "live / tv"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_three_act_structure",
+      "canonicalName": "Three-Act Structure",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Storytelling",
+      "definition": "Classic dramatic blueprint splitting stories into **Act I (Setup)**, **Act II (Confrontation & Rising Stakes)**, and **Act III (Climax & Resolution)**.",
+      "simpleExplanation": "Classic dramatic blueprint splitting stories into **Act I (Setup)**, **Act II (Confrontation & Rising Stakes)**, and **Act III (Climax & Resolution)**.",
+      "detailedExplanation": "Classic dramatic blueprint splitting stories into **Act I (Setup)**, **Act II (Confrontation & Rising Stakes)**, and **Act III (Climax & Resolution)**.\n\n**Format:** Screenwriting / Lit | **Genre/Area:** Narrative Craft\n**Key Roles:** Screenwriter, Editor",
+      "practicalExample": "You can spot **Three-Act Structure** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Screenwriting / Lit",
+      "genre": "Narrative Craft",
+      "keyRoles": "Screenwriter, Editor",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is three-act structure?",
+        "How is three-act structure used in film or TV?"
+      ],
+      "searchKeywords": [
+        "three-act structure",
+        "storytelling",
+        "narrative craft"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_heros_journey",
+      "canonicalName": "The Hero’s Journey (Monomyth)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Storytelling",
+      "definition": "Circular story pattern popularized by Joseph Campbell moving a protagonist from ordinary world → call → trials → transformation → return.",
+      "simpleExplanation": "Circular story pattern popularized by Joseph Campbell moving a protagonist from ordinary world → call → trials → transformation → return.",
+      "detailedExplanation": "Circular story pattern popularized by Joseph Campbell moving a protagonist from ordinary world → call → trials → transformation → return.\n\n**Format:** Narrative Theory | **Genre/Area:** Myth / Film / Lit\n**Key Roles:** Storyteller",
+      "practicalExample": "You can spot **The Hero’s Journey (Monomyth)** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Narrative Theory",
+      "genre": "Myth / Film / Lit",
+      "keyRoles": "Storyteller",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is the hero’s journey (monomyth)?",
+        "How is the hero’s journey (monomyth) used in film or TV?"
+      ],
+      "searchKeywords": [
+        "the hero’s journey (monomyth)",
+        "storytelling",
+        "myth / film / lit"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_screenplay_format",
+      "canonicalName": "Screenplay / Script Format",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Film Production",
+      "definition": "Standardized visual blueprint (`INT./EXT.`, action lines, centered dialogue); historically ~1 formatted page ≈ 1 minute of screen time.",
+      "simpleExplanation": "Standardized visual blueprint (`INT./EXT.`, action lines, centered dialogue); historically ~1 formatted page ≈ 1 minute of screen time.",
+      "detailedExplanation": "Standardized visual blueprint (`INT./EXT.`, action lines, centered dialogue); historically ~1 formatted page ≈ 1 minute of screen time.\n\n**Format:** Pre-Production | **Genre/Area:** Writing\n**Key Roles:** Screenwriter",
+      "practicalExample": "You can spot **Screenplay / Script Format** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Pre-Production",
+      "genre": "Writing",
+      "keyRoles": "Screenwriter",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is screenplay / script format?",
+        "How is screenplay / script format used in film or TV?"
+      ],
+      "searchKeywords": [
+        "screenplay / script format",
+        "film production",
+        "writing"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_inciting_incident",
+      "canonicalName": "Inciting Incident",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Storytelling",
+      "definition": "Early turning event disrupting the hero’s normal routine and launching the central question of the story.",
+      "simpleExplanation": "Early turning event disrupting the hero’s normal routine and launching the central question of the story.",
+      "detailedExplanation": "Early turning event disrupting the hero’s normal routine and launching the central question of the story.\n\n**Format:** Craft | **Genre/Area:** Narrative\n**Key Roles:** Writer",
+      "practicalExample": "You can spot **Inciting Incident** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Craft",
+      "genre": "Narrative",
+      "keyRoles": "Writer",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is inciting incident?",
+        "How is inciting incident used in film or TV?"
+      ],
+      "searchKeywords": [
+        "inciting incident",
+        "storytelling",
+        "narrative"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_climax_resolution",
+      "canonicalName": "Climax, Falling Action & Denouement",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Storytelling",
+      "definition": "Peak decisive confrontation (**climax**) followed by emotional aftermath and loose-end settling (**denouement**).",
+      "simpleExplanation": "Peak decisive confrontation (**climax**) followed by emotional aftermath and loose-end settling (**denouement**).",
+      "detailedExplanation": "Peak decisive confrontation (**climax**) followed by emotional aftermath and loose-end settling (**denouement**).\n\n**Format:** Craft | **Genre/Area:** Narrative\n**Key Roles:** Writer, Director",
+      "practicalExample": "You can spot **Climax, Falling Action & Denouement** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Craft",
+      "genre": "Narrative",
+      "keyRoles": "Writer, Director",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is climax, falling action & denouement?",
+        "How is climax, falling action & denouement used in film or TV?"
+      ],
+      "searchKeywords": [
+        "climax, falling action & denouement",
+        "storytelling",
+        "narrative"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_plot_twist_foreshadow",
+      "canonicalName": "Foreshadowing & Plot Twist",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Storytelling",
+      "definition": "Subtle early clues (**foreshadowing**) making a surprise turn (**plot twist**) feel shocking yet retroactively earned.",
+      "simpleExplanation": "Subtle early clues (**foreshadowing**) making a surprise turn (**plot twist**) feel shocking yet retroactively earned.",
+      "detailedExplanation": "Subtle early clues (**foreshadowing**) making a surprise turn (**plot twist**) feel shocking yet retroactively earned.\n\n**Format:** Craft | **Genre/Area:** Narrative\n**Key Roles:** Writer",
+      "practicalExample": "You can spot **Foreshadowing & Plot Twist** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Craft",
+      "genre": "Narrative",
+      "keyRoles": "Writer",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is foreshadowing & plot twist?",
+        "How is foreshadowing & plot twist used in film or TV?"
+      ],
+      "searchKeywords": [
+        "foreshadowing & plot twist",
+        "storytelling",
+        "narrative"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_red_herring",
+      "canonicalName": "Red Herring",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Storytelling",
+      "definition": "Deliberate misleading clue diverting characters and audiences away from the true solution temporarily.",
+      "simpleExplanation": "Deliberate misleading clue diverting characters and audiences away from the true solution temporarily.",
+      "detailedExplanation": "Deliberate misleading clue diverting characters and audiences away from the true solution temporarily.\n\n**Format:** Mystery Craft | **Genre/Area:** Narrative\n**Key Roles:** Writer",
+      "practicalExample": "You can spot **Red Herring** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Mystery Craft",
+      "genre": "Narrative",
+      "keyRoles": "Writer",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is red herring?",
+        "How is red herring used in film or TV?"
+      ],
+      "searchKeywords": [
+        "red herring",
+        "storytelling",
+        "narrative"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_macguffin_device",
+      "canonicalName": "MacGuffin",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Storytelling",
+      "definition": "Popularized by Alfred Hitchcock: an object/goal driving characters forward even when its exact nature barely matters itself.",
+      "simpleExplanation": "Popularized by Alfred Hitchcock: an object/goal driving characters forward even when its exact nature barely matters itself.",
+      "detailedExplanation": "Popularized by Alfred Hitchcock: an object/goal driving characters forward even when its exact nature barely matters itself.\n\n**Format:** Film Term | **Genre/Area:** Narrative\n**Key Roles:** Director / Writer",
+      "practicalExample": "You can spot **MacGuffin** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Film Term",
+      "genre": "Narrative",
+      "keyRoles": "Director / Writer",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is macguffin?",
+        "How is macguffin used in film or TV?"
+      ],
+      "searchKeywords": [
+        "macguffin",
+        "storytelling",
+        "narrative"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_chekhovs_gun",
+      "canonicalName": "Chekhov’s Gun Principle",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Storytelling",
+      "definition": "Economy rule asserting every prominent detail introduced early should meaningfully pay off later—cut distracting promises.",
+      "simpleExplanation": "Economy rule asserting every prominent detail introduced early should meaningfully pay off later—cut distracting promises.",
+      "detailedExplanation": "Economy rule asserting every prominent detail introduced early should meaningfully pay off later—cut distracting promises.\n\n**Format:** Craft | **Genre/Area:** Narrative\n**Key Roles:** Writer",
+      "practicalExample": "You can spot **Chekhov’s Gun Principle** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Craft",
+      "genre": "Narrative",
+      "keyRoles": "Writer",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is chekhov’s gun principle?",
+        "How is chekhov’s gun principle used in film or TV?"
+      ],
+      "searchKeywords": [
+        "chekhov’s gun principle",
+        "storytelling",
+        "narrative"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_character_arc",
+      "canonicalName": "Character Arc (Positive, Flat, Negative)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Storytelling",
+      "definition": "Internal emotional change (or steadiness!) a character undergoes through external story trials.",
+      "simpleExplanation": "Internal emotional change (or steadiness!) a character undergoes through external story trials.",
+      "detailedExplanation": "Internal emotional change (or steadiness!) a character undergoes through external story trials.\n\n**Format:** Character Craft | **Genre/Area:** Narrative\n**Key Roles:** Writer, Actor",
+      "practicalExample": "You can spot **Character Arc (Positive, Flat, Negative)** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Character Craft",
+      "genre": "Narrative",
+      "keyRoles": "Writer, Actor",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is character arc (positive, flat, negative)?",
+        "How is character arc (positive, flat, negative) used in film or TV?"
+      ],
+      "searchKeywords": [
+        "character arc (positive, flat, negative)",
+        "storytelling",
+        "narrative"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_protagonist_antagonist",
+      "canonicalName": "Protagonist, Antagonist & Foil",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Storytelling",
+      "definition": "**Protagonist** drives the story goal; **antagonist** opposes it; a **foil** highlights traits through sharp contrast.",
+      "simpleExplanation": "**Protagonist** drives the story goal; **antagonist** opposes it; a **foil** highlights traits through sharp contrast.",
+      "detailedExplanation": "**Protagonist** drives the story goal; **antagonist** opposes it; a **foil** highlights traits through sharp contrast.\n\n**Format:** Character Roles | **Genre/Area:** Narrative\n**Key Roles:** Writer",
+      "practicalExample": "You can spot **Protagonist, Antagonist & Foil** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Character Roles",
+      "genre": "Narrative",
+      "keyRoles": "Writer",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is protagonist, antagonist & foil?",
+        "How is protagonist, antagonist & foil used in film or TV?"
+      ],
+      "searchKeywords": [
+        "protagonist, antagonist & foil",
+        "storytelling",
+        "narrative"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_show_dont_tell",
+      "canonicalName": "\"Show, Don’t Tell\" (Visual Storytelling)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Storytelling",
+      "definition": "Revealing emotion and character via actions, silences, and sensory cues rather than stiff explanatory dialogue.",
+      "simpleExplanation": "Revealing emotion and character via actions, silences, and sensory cues rather than stiff explanatory dialogue.",
+      "detailedExplanation": "Revealing emotion and character via actions, silences, and sensory cues rather than stiff explanatory dialogue.\n\n**Format:** Cinema / Lit | **Genre/Area:** Craft\n**Key Roles:** Director, Writer, Actor",
+      "practicalExample": "You can spot **\"Show, Don’t Tell\" (Visual Storytelling)** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Cinema / Lit",
+      "genre": "Craft",
+      "keyRoles": "Director, Writer, Actor",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is \"show, don’t tell\" (visual storytelling)?",
+        "How is \"show, don’t tell\" (visual storytelling) used in film or TV?"
+      ],
+      "searchKeywords": [
+        "\"show, don’t tell\" (visual storytelling)",
+        "storytelling",
+        "craft"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_subtext_dialogue",
+      "canonicalName": "Subtext in Dialogue",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Storytelling",
+      "definition": "The unspoken true meaning underneath polite or guarded spoken words—charging scenes with tension.",
+      "simpleExplanation": "The unspoken true meaning underneath polite or guarded spoken words—charging scenes with tension.",
+      "detailedExplanation": "The unspoken true meaning underneath polite or guarded spoken words—charging scenes with tension.\n\n**Format:** Craft | **Genre/Area:** Writing / Acting\n**Key Roles:** Writer, Actor",
+      "practicalExample": "You can spot **Subtext in Dialogue** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Craft",
+      "genre": "Writing / Acting",
+      "keyRoles": "Writer, Actor",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is subtext in dialogue?",
+        "How is subtext in dialogue used in film or TV?"
+      ],
+      "searchKeywords": [
+        "subtext in dialogue",
+        "storytelling",
+        "writing / acting"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_logline_pitch",
+      "canonicalName": "Logline (One-Sentence Pitch)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Film Production",
+      "definition": "Crisp 1–2 sentence hook naming protagonist, inciting challenge, goal, and stakes clearly.",
+      "simpleExplanation": "Crisp 1–2 sentence hook naming protagonist, inciting challenge, goal, and stakes clearly.",
+      "detailedExplanation": "Crisp 1–2 sentence hook naming protagonist, inciting challenge, goal, and stakes clearly.\n\n**Format:** Development | **Genre/Area:** Pitching\n**Key Roles:** Writer, Producer",
+      "practicalExample": "You can spot **Logline (One-Sentence Pitch)** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Development",
+      "genre": "Pitching",
+      "keyRoles": "Writer, Producer",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is logline (one-sentence pitch)?",
+        "How is logline (one-sentence pitch) used in film or TV?"
+      ],
+      "searchKeywords": [
+        "logline (one-sentence pitch)",
+        "film production",
+        "pitching"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_storyboard_animatic",
+      "canonicalName": "Storyboard & Animatic",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Film Production",
+      "definition": "Comic-like sequential panels sketching shot framing; timed with scratch audio they form an **animatic**.",
+      "simpleExplanation": "Comic-like sequential panels sketching shot framing; timed with scratch audio they form an **animatic**.",
+      "detailedExplanation": "Comic-like sequential panels sketching shot framing; timed with scratch audio they form an **animatic**.\n\n**Format:** Pre-Production | **Genre/Area:** Visual Planning\n**Key Roles:** Storyboard Artist, Director",
+      "practicalExample": "You can spot **Storyboard & Animatic** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Pre-Production",
+      "genre": "Visual Planning",
+      "keyRoles": "Storyboard Artist, Director",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is storyboard & animatic?",
+        "How is storyboard & animatic used in film or TV?"
+      ],
+      "searchKeywords": [
+        "storyboard & animatic",
+        "film production",
+        "visual planning"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_worldbuilding_rules",
+      "canonicalName": "Worldbuilding & Internal Consistency",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Storytelling",
+      "definition": "Crafting believable societies, history, geography, and firm rules so audiences stay immersed inside invented settings.",
+      "simpleExplanation": "Crafting believable societies, history, geography, and firm rules so audiences stay immersed inside invented settings.",
+      "detailedExplanation": "Crafting believable societies, history, geography, and firm rules so audiences stay immersed inside invented settings.\n\n**Format:** Speculative Craft | **Genre/Area:** All Media\n**Key Roles:** Creator, Art Dept",
+      "practicalExample": "You can spot **Worldbuilding & Internal Consistency** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Speculative Craft",
+      "genre": "All Media",
+      "keyRoles": "Creator, Art Dept",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is worldbuilding & internal consistency?",
+        "How is worldbuilding & internal consistency used in film or TV?"
+      ],
+      "searchKeywords": [
+        "worldbuilding & internal consistency",
+        "storytelling",
+        "all media"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_film_prod_five_stages",
+      "canonicalName": "Five Stages of Film Production",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Film Production",
+      "definition": "End-to-end journey: **Development → Pre-Production → Production (Principal Photography) → Post-Production → Distribution**.",
+      "simpleExplanation": "End-to-end journey: **Development → Pre-Production → Production (Principal Photography) → Post-Production → Distribution**.",
+      "detailedExplanation": "End-to-end journey: **Development → Pre-Production → Production (Principal Photography) → Post-Production → Distribution**.\n\n**Format:** Pipeline | **Genre/Area:** Cinema / TV\n**Key Roles:** Full Crew",
+      "practicalExample": "You can spot **Five Stages of Film Production** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Pipeline",
+      "genre": "Cinema / TV",
+      "keyRoles": "Full Crew",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is five stages of film production?",
+        "How is five stages of film production used in film or TV?"
+      ],
+      "searchKeywords": [
+        "five stages of film production",
+        "film production",
+        "cinema / tv"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_film_director_role",
+      "canonicalName": "Film Director",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Film Production",
+      "definition": "Guides unified artistic vision across performances, camera language, pacing, design, and final edit tone.",
+      "simpleExplanation": "Guides unified artistic vision across performances, camera language, pacing, design, and final edit tone.",
+      "detailedExplanation": "Guides unified artistic vision across performances, camera language, pacing, design, and final edit tone.\n\n**Format:** Crew Role | **Genre/Area:** Cinema / TV\n**Key Roles:** Creative Lead",
+      "practicalExample": "You can spot **Film Director** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Crew Role",
+      "genre": "Cinema / TV",
+      "keyRoles": "Creative Lead",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is film director?",
+        "How is film director used in film or TV?"
+      ],
+      "searchKeywords": [
+        "film director",
+        "film production",
+        "cinema / tv"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_film_producer_role",
+      "canonicalName": "Film Producer",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Film Production",
+      "definition": "Shepherds financing, rights, schedules, hiring, budgets, safety, and distribution from pitch to release.",
+      "simpleExplanation": "Shepherds financing, rights, schedules, hiring, budgets, safety, and distribution from pitch to release.",
+      "detailedExplanation": "Shepherds financing, rights, schedules, hiring, budgets, safety, and distribution from pitch to release.\n\n**Format:** Crew Role | **Genre/Area:** Cinema / TV\n**Key Roles:** Business & Logistics Lead",
+      "practicalExample": "You can spot **Film Producer** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Crew Role",
+      "genre": "Cinema / TV",
+      "keyRoles": "Business & Logistics Lead",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is film producer?",
+        "How is film producer used in film or TV?"
+      ],
+      "searchKeywords": [
+        "film producer",
+        "film production",
+        "cinema / tv"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_cinematographer_dop",
+      "canonicalName": "Cinematographer (Director of Photography / DoP)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Film Production",
+      "definition": "Shapes visual mood selecting lenses, framing, camera movement, color contrast, and lighting setups.",
+      "simpleExplanation": "Shapes visual mood selecting lenses, framing, camera movement, color contrast, and lighting setups.",
+      "detailedExplanation": "Shapes visual mood selecting lenses, framing, camera movement, color contrast, and lighting setups.\n\n**Format:** Camera & Light | **Genre/Area:** Cinema / TV\n**Key Roles:** DoP, Gaffer, Camera Op",
+      "practicalExample": "You can spot **Cinematographer (Director of Photography / DoP)** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Camera & Light",
+      "genre": "Cinema / TV",
+      "keyRoles": "DoP, Gaffer, Camera Op",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is cinematographer (director of photography / dop)?",
+        "How is cinematographer (director of photography / dop) used in film or TV?"
+      ],
+      "searchKeywords": [
+        "cinematographer (director of photography / dop)",
+        "film production",
+        "cinema / tv"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_film_editor_role",
+      "canonicalName": "Film Editor (The \"Final Rewrite\")",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Film Production",
+      "definition": "Assembles raw takes choosing cuts, rhythm, reaction timing, and structure shaping final emotional impact.",
+      "simpleExplanation": "Assembles raw takes choosing cuts, rhythm, reaction timing, and structure shaping final emotional impact.",
+      "detailedExplanation": "Assembles raw takes choosing cuts, rhythm, reaction timing, and structure shaping final emotional impact.\n\n**Format:** Post-Production | **Genre/Area:** Cinema / TV\n**Key Roles:** Editor, Director",
+      "practicalExample": "You can spot **Film Editor (The \"Final Rewrite\")** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Post-Production",
+      "genre": "Cinema / TV",
+      "keyRoles": "Editor, Director",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is film editor (the \"final rewrite\")?",
+        "How is film editor (the \"final rewrite\") used in film or TV?"
+      ],
+      "searchKeywords": [
+        "film editor (the \"final rewrite\")",
+        "film production",
+        "cinema / tv"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_screenwriter_role",
+      "canonicalName": "Screenwriter",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Film Production",
+      "definition": "Authors screenplay dialogue, action, scene structure, and revisions turning concepts into shootable blueprints.",
+      "simpleExplanation": "Authors screenplay dialogue, action, scene structure, and revisions turning concepts into shootable blueprints.",
+      "detailedExplanation": "Authors screenplay dialogue, action, scene structure, and revisions turning concepts into shootable blueprints.\n\n**Format:** Development | **Genre/Area:** Writing\n**Key Roles:** Writer",
+      "practicalExample": "You can spot **Screenwriter** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Development",
+      "genre": "Writing",
+      "keyRoles": "Writer",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is screenwriter?",
+        "How is screenwriter used in film or TV?"
+      ],
+      "searchKeywords": [
+        "screenwriter",
+        "film production",
+        "writing"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_production_designer",
+      "canonicalName": "Production Designer & Art Department",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Film Production",
+      "definition": "Creates the tactile physical world—sets, architecture, palettes, furnishings, and story-telling props.",
+      "simpleExplanation": "Creates the tactile physical world—sets, architecture, palettes, furnishings, and story-telling props.",
+      "detailedExplanation": "Creates the tactile physical world—sets, architecture, palettes, furnishings, and story-telling props.\n\n**Format:** Art | **Genre/Area:** Cinema / TV\n**Key Roles:** Designer, Set Builders, Props",
+      "practicalExample": "You can spot **Production Designer & Art Department** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Art",
+      "genre": "Cinema / TV",
+      "keyRoles": "Designer, Set Builders, Props",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is production designer & art department?",
+        "How is production designer & art department used in film or TV?"
+      ],
+      "searchKeywords": [
+        "production designer & art department",
+        "film production",
+        "cinema / tv"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_costume_makeup_dept",
+      "canonicalName": "Costume Design & Makeup/Hair",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Film Production",
+      "definition": "Communicates era, status, psychology, and continuity silently through wardrobe textures, aging, and prosthetics.",
+      "simpleExplanation": "Communicates era, status, psychology, and continuity silently through wardrobe textures, aging, and prosthetics.",
+      "detailedExplanation": "Communicates era, status, psychology, and continuity silently through wardrobe textures, aging, and prosthetics.\n\n**Format:** Department | **Genre/Area:** Cinema / TV\n**Key Roles:** Designers, Artists",
+      "practicalExample": "You can spot **Costume Design & Makeup/Hair** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Department",
+      "genre": "Cinema / TV",
+      "keyRoles": "Designers, Artists",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is costume design & makeup/hair?",
+        "How is costume design & makeup/hair used in film or TV?"
+      ],
+      "searchKeywords": [
+        "costume design & makeup/hair",
+        "film production",
+        "cinema / tv"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_gaffer_key_grip",
+      "canonicalName": "Gaffer & Key Grip",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Film Production",
+      "definition": "**Gaffer** leads electrical lighting execution; **Key Grip** oversees camera rigs, dollies, cranes, and non-electrical light shaping.",
+      "simpleExplanation": "**Gaffer** leads electrical lighting execution; **Key Grip** oversees camera rigs, dollies, cranes, and non-electrical light shaping.",
+      "detailedExplanation": "**Gaffer** leads electrical lighting execution; **Key Grip** oversees camera rigs, dollies, cranes, and non-electrical light shaping.\n\n**Format:** On-Set Crew | **Genre/Area:** Lighting & Rigging\n**Key Roles:** Electrical / Grip Teams",
+      "practicalExample": "You can spot **Gaffer & Key Grip** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "On-Set Crew",
+      "genre": "Lighting & Rigging",
+      "keyRoles": "Electrical / Grip Teams",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is gaffer & key grip?",
+        "How is gaffer & key grip used in film or TV?"
+      ],
+      "searchKeywords": [
+        "gaffer & key grip",
+        "film production",
+        "lighting & rigging"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_sound_mixer_boom",
+      "canonicalName": "Production Sound Mixer & Boom Operator",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Film Production",
+      "definition": "Captures clean crisp dialogue on set—saving productions from costly noisy studio re-recording later.",
+      "simpleExplanation": "Captures clean crisp dialogue on set—saving productions from costly noisy studio re-recording later.",
+      "detailedExplanation": "Captures clean crisp dialogue on set—saving productions from costly noisy studio re-recording later.\n\n**Format:** Audio | **Genre/Area:** On-Set\n**Key Roles:** Sound Crew",
+      "practicalExample": "You can spot **Production Sound Mixer & Boom Operator** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Audio",
+      "genre": "On-Set",
+      "keyRoles": "Sound Crew",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is production sound mixer & boom operator?",
+        "How is production sound mixer & boom operator used in film or TV?"
+      ],
+      "searchKeywords": [
+        "production sound mixer & boom operator",
+        "film production",
+        "on-set"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_foley_adr_post",
+      "canonicalName": "Foley, ADR & Sound Mixing",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Film Production",
+      "definition": "**Foley** recreates footsteps/cloth live; **ADR** re-records clean dialogue in booths; **mixing** balances voice, effects, and score.",
+      "simpleExplanation": "**Foley** recreates footsteps/cloth live; **ADR** re-records clean dialogue in booths; **mixing** balances voice, effects, and score.",
+      "detailedExplanation": "**Foley** recreates footsteps/cloth live; **ADR** re-records clean dialogue in booths; **mixing** balances voice, effects, and score.\n\n**Format:** Post-Production | **Genre/Area:** Audio\n**Key Roles:** Foley Artists, Re-Recording Mixers",
+      "practicalExample": "You can spot **Foley, ADR & Sound Mixing** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Post-Production",
+      "genre": "Audio",
+      "keyRoles": "Foley Artists, Re-Recording Mixers",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is foley, adr & sound mixing?",
+        "How is foley, adr & sound mixing used in film or TV?"
+      ],
+      "searchKeywords": [
+        "foley, adr & sound mixing",
+        "film production",
+        "audio"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_film_score_composer",
+      "canonicalName": "Film Composer & Original Score",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Film Production",
+      "definition": "Writes tailored instrumental themes (**leitmotifs**) reinforcing tension, nostalgia, and character emotion.",
+      "simpleExplanation": "Writes tailored instrumental themes (**leitmotifs**) reinforcing tension, nostalgia, and character emotion.",
+      "detailedExplanation": "Writes tailored instrumental themes (**leitmotifs**) reinforcing tension, nostalgia, and character emotion.\n\n**Format:** Music | **Genre/Area:** Post-Production\n**Key Roles:** Composer, Orchestra",
+      "practicalExample": "You can spot **Film Composer & Original Score** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Music",
+      "genre": "Post-Production",
+      "keyRoles": "Composer, Orchestra",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is film composer & original score?",
+        "How is film composer & original score used in film or TV?"
+      ],
+      "searchKeywords": [
+        "film composer & original score",
+        "film production",
+        "post-production"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_color_grading_di",
+      "canonicalName": "Color Grading (Digital Intermediate)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Film Production",
+      "definition": "Fine-tunes exposure, contrast, skin tones, and cohesive color mood after picture lock.",
+      "simpleExplanation": "Fine-tunes exposure, contrast, skin tones, and cohesive color mood after picture lock.",
+      "detailedExplanation": "Fine-tunes exposure, contrast, skin tones, and cohesive color mood after picture lock.\n\n**Format:** Post-Production | **Genre/Area:** Color\n**Key Roles:** Colorist, DoP",
+      "practicalExample": "You can spot **Color Grading (Digital Intermediate)** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Post-Production",
+      "genre": "Color",
+      "keyRoles": "Colorist, DoP",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is color grading (digital intermediate)?",
+        "How is color grading (digital intermediate) used in film or TV?"
+      ],
+      "searchKeywords": [
+        "color grading (digital intermediate)",
+        "film production",
+        "color"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_vfx_vs_practical",
+      "canonicalName": "Practical Effects vs. VFX (CGI)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Film Production",
+      "definition": "**Practical** executes physical stunts, miniatures, or makeup on camera; **VFX/CGI** adds or extends digital imagery in post.",
+      "simpleExplanation": "**Practical** executes physical stunts, miniatures, or makeup on camera; **VFX/CGI** adds or extends digital imagery in post.",
+      "detailedExplanation": "**Practical** executes physical stunts, miniatures, or makeup on camera; **VFX/CGI** adds or extends digital imagery in post.\n\n**Format:** Effects | **Genre/Area:** Production / Post\n**Key Roles:** SFX / VFX Teams",
+      "practicalExample": "You can spot **Practical Effects vs. VFX (CGI)** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Effects",
+      "genre": "Production / Post",
+      "keyRoles": "SFX / VFX Teams",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is practical effects vs. vfx (cgi)?",
+        "How is practical effects vs. vfx (cgi) used in film or TV?"
+      ],
+      "searchKeywords": [
+        "practical effects vs. vfx (cgi)",
+        "film production",
+        "production / post"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_green_screen_chroma",
+      "canonicalName": "Green Screen (Chroma Key)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Film Production",
+      "definition": "Evenly lit bright green/blue backdrop isolated digitally so environments, skies, or virtual worlds replace it cleanly.",
+      "simpleExplanation": "Evenly lit bright green/blue backdrop isolated digitally so environments, skies, or virtual worlds replace it cleanly.",
+      "detailedExplanation": "Evenly lit bright green/blue backdrop isolated digitally so environments, skies, or virtual worlds replace it cleanly.\n\n**Format:** VFX | **Genre/Area:** Compositing\n**Key Roles:** Compositors, DoP",
+      "practicalExample": "You can spot **Green Screen (Chroma Key)** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "VFX",
+      "genre": "Compositing",
+      "keyRoles": "Compositors, DoP",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is green screen (chroma key)?",
+        "How is green screen (chroma key) used in film or TV?"
+      ],
+      "searchKeywords": [
+        "green screen (chroma key)",
+        "film production",
+        "compositing"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_aspect_ratio_cinema",
+      "canonicalName": "Aspect Ratio (e.g., 16:9, 2.39:1)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Film Production",
+      "definition": "Proportional width-to-height frame shape—classic TV/web **16:9** vs sweeping widescreen cinema **2.39:1**.",
+      "simpleExplanation": "Proportional width-to-height frame shape—classic TV/web **16:9** vs sweeping widescreen cinema **2.39:1**.",
+      "detailedExplanation": "Proportional width-to-height frame shape—classic TV/web **16:9** vs sweeping widescreen cinema **2.39:1**.\n\n**Format:** Framing | **Genre/Area:** Cinema / TV\n**Key Roles:** DoP, Distributor",
+      "practicalExample": "You can spot **Aspect Ratio (e.g., 16:9, 2.39:1)** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Framing",
+      "genre": "Cinema / TV",
+      "keyRoles": "DoP, Distributor",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is aspect ratio (e.g., 16:9, 2.39:1)?",
+        "How is aspect ratio (e.g., 16:9, 2.39:1) used in film or TV?"
+      ],
+      "searchKeywords": [
+        "aspect ratio (e.g., 16:9, 2.39:1)",
+        "film production",
+        "cinema / tv"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_frame_rate_24fps",
+      "canonicalName": "Frame Rate (24 fps Cinema Standard)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Film Production",
+      "definition": "Standard cinema motion cadence of **24 frames per second** gives films familiar soft motion blur distinct from crisp 60 fps sports.",
+      "simpleExplanation": "Standard cinema motion cadence of **24 frames per second** gives films familiar soft motion blur distinct from crisp 60 fps sports.",
+      "detailedExplanation": "Standard cinema motion cadence of **24 frames per second** gives films familiar soft motion blur distinct from crisp 60 fps sports.\n\n**Format:** Camera | **Genre/Area:** Cinema / TV\n**Key Roles:** Camera Crew",
+      "practicalExample": "You can spot **Frame Rate (24 fps Cinema Standard)** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Camera",
+      "genre": "Cinema / TV",
+      "keyRoles": "Camera Crew",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is frame rate (24 fps cinema standard)?",
+        "How is frame rate (24 fps cinema standard) used in film or TV?"
+      ],
+      "searchKeywords": [
+        "frame rate (24 fps cinema standard)",
+        "film production",
+        "cinema / tv"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_camera_shot_sizes",
+      "canonicalName": "Camera Shot Sizes (Wide, Medium, Close-Up)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Film Production",
+      "definition": "**Wide** establishes space; **Medium** shows body interaction; **Close-Up** magnifies subtle facial emotion intimately.",
+      "simpleExplanation": "**Wide** establishes space; **Medium** shows body interaction; **Close-Up** magnifies subtle facial emotion intimately.",
+      "detailedExplanation": "**Wide** establishes space; **Medium** shows body interaction; **Close-Up** magnifies subtle facial emotion intimately.\n\n**Format:** Cinematography | **Genre/Area:** Visual Language\n**Key Roles:** Director, DoP",
+      "practicalExample": "You can spot **Camera Shot Sizes (Wide, Medium, Close-Up)** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Cinematography",
+      "genre": "Visual Language",
+      "keyRoles": "Director, DoP",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is camera shot sizes (wide, medium, close-up)?",
+        "How is camera shot sizes (wide, medium, close-up) used in film or TV?"
+      ],
+      "searchKeywords": [
+        "camera shot sizes (wide, medium, close-up)",
+        "film production",
+        "visual language"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_camera_movements",
+      "canonicalName": "Pan, Tilt, Dolly, Tracking & Steadicam",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Film Production",
+      "definition": "**Pan** rotates left/right; **Tilt** up/down; **Dolly** glides smoothly on tracks; **Steadicam** floats fluidly on-body.",
+      "simpleExplanation": "**Pan** rotates left/right; **Tilt** up/down; **Dolly** glides smoothly on tracks; **Steadicam** floats fluidly on-body.",
+      "detailedExplanation": "**Pan** rotates left/right; **Tilt** up/down; **Dolly** glides smoothly on tracks; **Steadicam** floats fluidly on-body.\n\n**Format:** Cinematography | **Genre/Area:** Movement\n**Key Roles:** Camera Op, Grip",
+      "practicalExample": "You can spot **Pan, Tilt, Dolly, Tracking & Steadicam** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Cinematography",
+      "genre": "Movement",
+      "keyRoles": "Camera Op, Grip",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is pan, tilt, dolly, tracking & steadicam?",
+        "How is pan, tilt, dolly, tracking & steadicam used in film or TV?"
+      ],
+      "searchKeywords": [
+        "pan, tilt, dolly, tracking & steadicam",
+        "film production",
+        "movement"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_rule_of_thirds",
+      "canonicalName": "Rule of Thirds (Composition)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Film Production",
+      "definition": "Dividing frame into a 3×3 grid aligning eyes or horizons along intersections creates balanced natural framing.",
+      "simpleExplanation": "Dividing frame into a 3×3 grid aligning eyes or horizons along intersections creates balanced natural framing.",
+      "detailedExplanation": "Dividing frame into a 3×3 grid aligning eyes or horizons along intersections creates balanced natural framing.\n\n**Format:** Composition | **Genre/Area:** Visual Arts\n**Key Roles:** DoP, Photographers",
+      "practicalExample": "You can spot **Rule of Thirds (Composition)** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Composition",
+      "genre": "Visual Arts",
+      "keyRoles": "DoP, Photographers",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is rule of thirds (composition)?",
+        "How is rule of thirds (composition) used in film or TV?"
+      ],
+      "searchKeywords": [
+        "rule of thirds (composition)",
+        "film production",
+        "visual arts"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_three_point_lighting",
+      "canonicalName": "Three-Point Lighting (Key, Fill, Back)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Film Production",
+      "definition": "Classic setup blending bright **Key** light, softer shadow-taming **Fill**, and rim-separating **Back** light.",
+      "simpleExplanation": "Classic setup blending bright **Key** light, softer shadow-taming **Fill**, and rim-separating **Back** light.",
+      "detailedExplanation": "Classic setup blending bright **Key** light, softer shadow-taming **Fill**, and rim-separating **Back** light.\n\n**Format:** Lighting | **Genre/Area:** Cinema / Photo\n**Key Roles:** DoP, Gaffer",
+      "practicalExample": "You can spot **Three-Point Lighting (Key, Fill, Back)** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Lighting",
+      "genre": "Cinema / Photo",
+      "keyRoles": "DoP, Gaffer",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is three-point lighting (key, fill, back)?",
+        "How is three-point lighting (key, fill, back) used in film or TV?"
+      ],
+      "searchKeywords": [
+        "three-point lighting (key, fill, back)",
+        "film production",
+        "cinema / photo"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_180_degree_rule",
+      "canonicalName": "180-Degree Rule (Screen Direction)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Film Production",
+      "definition": "Keeping cameras on one side of the imaginary character line ensures eye-lines and movement stay geographically coherent.",
+      "simpleExplanation": "Keeping cameras on one side of the imaginary character line ensures eye-lines and movement stay geographically coherent.",
+      "detailedExplanation": "Keeping cameras on one side of the imaginary character line ensures eye-lines and movement stay geographically coherent.\n\n**Format:** Continuity | **Genre/Area:** Editing / Camera\n**Key Roles:** Director, DoP, Editor",
+      "practicalExample": "You can spot **180-Degree Rule (Screen Direction)** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Continuity",
+      "genre": "Editing / Camera",
+      "keyRoles": "Director, DoP, Editor",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is 180-degree rule (screen direction)?",
+        "How is 180-degree rule (screen direction) used in film or TV?"
+      ],
+      "searchKeywords": [
+        "180-degree rule (screen direction)",
+        "film production",
+        "editing / camera"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_continuity_editing",
+      "canonicalName": "Continuity Editing & Match Cuts",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Film Production",
+      "definition": "Invisible editing matching action momentum, props, and eyelines across cuts; **match cuts** link echoing shapes or motion poetically.",
+      "simpleExplanation": "Invisible editing matching action momentum, props, and eyelines across cuts; **match cuts** link echoing shapes or motion poetically.",
+      "detailedExplanation": "Invisible editing matching action momentum, props, and eyelines across cuts; **match cuts** link echoing shapes or motion poetically.\n\n**Format:** Editing | **Genre/Area:** Post-Production\n**Key Roles:** Editor",
+      "practicalExample": "You can spot **Continuity Editing & Match Cuts** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Editing",
+      "genre": "Post-Production",
+      "keyRoles": "Editor",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is continuity editing & match cuts?",
+        "How is continuity editing & match cuts used in film or TV?"
+      ],
+      "searchKeywords": [
+        "continuity editing & match cuts",
+        "film production",
+        "post-production"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_montage_editing",
+      "canonicalName": "Montage Technique",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Film Production",
+      "definition": "Rapid juxtaposition compressing months of growth, training, or emotional association into seconds.",
+      "simpleExplanation": "Rapid juxtaposition compressing months of growth, training, or emotional association into seconds.",
+      "detailedExplanation": "Rapid juxtaposition compressing months of growth, training, or emotional association into seconds.\n\n**Format:** Editing | **Genre/Area:** Film Craft\n**Key Roles:** Editor, Director",
+      "practicalExample": "You can spot **Montage Technique** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Editing",
+      "genre": "Film Craft",
+      "keyRoles": "Editor, Director",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is montage technique?",
+        "How is montage technique used in film or TV?"
+      ],
+      "searchKeywords": [
+        "montage technique",
+        "film production",
+        "film craft"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_j_cut_l_cut",
+      "canonicalName": "J-Cut & L-Cut (Audio Transitions)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Film Production",
+      "definition": "**J-cut** lets the next scene’s audio enter *before* picture switches; **L-cut** lets current audio linger *past* the visual cut.",
+      "simpleExplanation": "**J-cut** lets the next scene’s audio enter *before* picture switches; **L-cut** lets current audio linger *past* the visual cut.",
+      "detailedExplanation": "**J-cut** lets the next scene’s audio enter *before* picture switches; **L-cut** lets current audio linger *past* the visual cut.\n\n**Format:** Editing | **Genre/Area:** Sound / Edit\n**Key Roles:** Editor",
+      "practicalExample": "You can spot **J-Cut & L-Cut (Audio Transitions)** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Editing",
+      "genre": "Sound / Edit",
+      "keyRoles": "Editor",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is j-cut & l-cut (audio transitions)?",
+        "How is j-cut & l-cut (audio transitions) used in film or TV?"
+      ],
+      "searchKeywords": [
+        "j-cut & l-cut (audio transitions)",
+        "film production",
+        "sound / edit"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_dolly_zoom_effect",
+      "canonicalName": "Dolly Zoom (\"Vertigo Effect\")",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Film Production",
+      "definition": "Moving camera forward while zooming out (or reverse) keeps subject fixed while warping background perspective dramatically.",
+      "simpleExplanation": "Moving camera forward while zooming out (or reverse) keeps subject fixed while warping background perspective dramatically.",
+      "detailedExplanation": "Moving camera forward while zooming out (or reverse) keeps subject fixed while warping background perspective dramatically.\n\n**Format:** Cinematography | **Genre/Area:** Camera Trick\n**Key Roles:** DoP, Grip",
+      "practicalExample": "You can spot **Dolly Zoom (\"Vertigo Effect\")** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Cinematography",
+      "genre": "Camera Trick",
+      "keyRoles": "DoP, Grip",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is dolly zoom (\"vertigo effect\")?",
+        "How is dolly zoom (\"vertigo effect\") used in film or TV?"
+      ],
+      "searchKeywords": [
+        "dolly zoom (\"vertigo effect\")",
+        "film production",
+        "camera trick"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_long_take_oner",
+      "canonicalName": "Long Take (\"Oner\")",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Film Production",
+      "definition": "Uninterrupted extended camera shot immersing viewers in real-time tension and virtuosic blocking.",
+      "simpleExplanation": "Uninterrupted extended camera shot immersing viewers in real-time tension and virtuosic blocking.",
+      "detailedExplanation": "Uninterrupted extended camera shot immersing viewers in real-time tension and virtuosic blocking.\n\n**Format:** Cinematography | **Genre/Area:** Direction\n**Key Roles:** Director, Choreographers",
+      "practicalExample": "You can spot **Long Take (\"Oner\")** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Cinematography",
+      "genre": "Direction",
+      "keyRoles": "Director, Choreographers",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is long take (\"oner\")?",
+        "How is long take (\"oner\") used in film or TV?"
+      ],
+      "searchKeywords": [
+        "long take (\"oner\")",
+        "film production",
+        "direction"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_casting_director",
+      "canonicalName": "Casting Director",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Film Production",
+      "definition": "Auditions, balances chemistry, and proposes actors suited to every principal and supporting character.",
+      "simpleExplanation": "Auditions, balances chemistry, and proposes actors suited to every principal and supporting character.",
+      "detailedExplanation": "Auditions, balances chemistry, and proposes actors suited to every principal and supporting character.\n\n**Format:** Pre-Production | **Genre/Area:** Talent\n**Key Roles:** Casting, Director",
+      "practicalExample": "You can spot **Casting Director** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Pre-Production",
+      "genre": "Talent",
+      "keyRoles": "Casting, Director",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is casting director?",
+        "How is casting director used in film or TV?"
+      ],
+      "searchKeywords": [
+        "casting director",
+        "film production",
+        "talent"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_script_supervisor",
+      "canonicalName": "Script Supervisor (Continuity)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Film Production",
+      "definition": "Tracks props, wardrobe, eyelines, lens notes, and spoken lines meticulously between non-linear shooting days.",
+      "simpleExplanation": "Tracks props, wardrobe, eyelines, lens notes, and spoken lines meticulously between non-linear shooting days.",
+      "detailedExplanation": "Tracks props, wardrobe, eyelines, lens notes, and spoken lines meticulously between non-linear shooting days.\n\n**Format:** On-Set Crew | **Genre/Area:** Continuity\n**Key Roles:** Supervisor",
+      "practicalExample": "You can spot **Script Supervisor (Continuity)** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "On-Set Crew",
+      "genre": "Continuity",
+      "keyRoles": "Supervisor",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is script supervisor (continuity)?",
+        "How is script supervisor (continuity) used in film or TV?"
+      ],
+      "searchKeywords": [
+        "script supervisor (continuity)",
+        "film production",
+        "continuity"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_clapperboard_slate",
+      "canonicalName": "Clapperboard (Slate)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Film Production",
+      "definition": "Snap-claps visual + audible spike synchronizing separate camera video and boom audio files cleanly in editing.",
+      "simpleExplanation": "Snap-claps visual + audible spike synchronizing separate camera video and boom audio files cleanly in editing.",
+      "detailedExplanation": "Snap-claps visual + audible spike synchronizing separate camera video and boom audio files cleanly in editing.\n\n**Format:** On-Set Tool | **Genre/Area:** Sync\n**Key Roles:** 2nd AC",
+      "practicalExample": "You can spot **Clapperboard (Slate)** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "On-Set Tool",
+      "genre": "Sync",
+      "keyRoles": "2nd AC",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is clapperboard (slate)?",
+        "How is clapperboard (slate) used in film or TV?"
+      ],
+      "searchKeywords": [
+        "clapperboard (slate)",
+        "film production",
+        "sync"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_b_roll_footage",
+      "canonicalName": "A-Roll vs. B-Roll Footage",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Film Production",
+      "definition": "**A-roll** carries main interview/narrative spine; **B-roll** layers atmospheric cutaway visuals reinforcing what is said.",
+      "simpleExplanation": "**A-roll** carries main interview/narrative spine; **B-roll** layers atmospheric cutaway visuals reinforcing what is said.",
+      "detailedExplanation": "**A-roll** carries main interview/narrative spine; **B-roll** layers atmospheric cutaway visuals reinforcing what is said.\n\n**Format:** Terminology | **Genre/Area:** Doc / TV / Web\n**Key Roles:** Editor, Crew",
+      "practicalExample": "You can spot **A-Roll vs. B-Roll Footage** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Terminology",
+      "genre": "Doc / TV / Web",
+      "keyRoles": "Editor, Crew",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is a-roll vs. b-roll footage?",
+        "How is a-roll vs. b-roll footage used in film or TV?"
+      ],
+      "searchKeywords": [
+        "a-roll vs. b-roll footage",
+        "film production",
+        "doc / tv / web"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_location_scouting",
+      "canonicalName": "Location Scouting & Soundstage",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Film Production",
+      "definition": "Choosing real-world settings vs building controllable interior sets on soundproofed **soundstages**.",
+      "simpleExplanation": "Choosing real-world settings vs building controllable interior sets on soundproofed **soundstages**.",
+      "detailedExplanation": "Choosing real-world settings vs building controllable interior sets on soundproofed **soundstages**.\n\n**Format:** Pre-Production | **Genre/Area:** Logistics\n**Key Roles:** Locations Manager",
+      "practicalExample": "You can spot **Location Scouting & Soundstage** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Pre-Production",
+      "genre": "Logistics",
+      "keyRoles": "Locations Manager",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is location scouting & soundstage?",
+        "How is location scouting & soundstage used in film or TV?"
+      ],
+      "searchKeywords": [
+        "location scouting & soundstage",
+        "film production",
+        "logistics"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_principal_photography",
+      "canonicalName": "Principal Photography",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Film Production",
+      "definition": "Main filming phase capturing core script scenes—distinct from smaller later pickup/reshoot units.",
+      "simpleExplanation": "Main filming phase capturing core script scenes—distinct from smaller later pickup/reshoot units.",
+      "detailedExplanation": "Main filming phase capturing core script scenes—distinct from smaller later pickup/reshoot units.\n\n**Format:** Production | **Genre/Area:** Shoot\n**Key Roles:** Entire Cast & Crew",
+      "practicalExample": "You can spot **Principal Photography** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Production",
+      "genre": "Shoot",
+      "keyRoles": "Entire Cast & Crew",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is principal photography?",
+        "How is principal photography used in film or TV?"
+      ],
+      "searchKeywords": [
+        "principal photography",
+        "film production",
+        "shoot"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_table_read",
+      "canonicalName": "Table Read",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Film Production",
+      "definition": "First seated read-through letting creators hear dialogue rhythm, jokes, and pacing live before cameras roll.",
+      "simpleExplanation": "First seated read-through letting creators hear dialogue rhythm, jokes, and pacing live before cameras roll.",
+      "detailedExplanation": "First seated read-through letting creators hear dialogue rhythm, jokes, and pacing live before cameras roll.\n\n**Format:** Pre-Production | **Genre/Area:** Rehearsal\n**Key Roles:** Cast, Writers, Director",
+      "practicalExample": "You can spot **Table Read** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Pre-Production",
+      "genre": "Rehearsal",
+      "keyRoles": "Cast, Writers, Director",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is table read?",
+        "How is table read used in film or TV?"
+      ],
+      "searchKeywords": [
+        "table read",
+        "film production",
+        "rehearsal"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_dailies_rushes",
+      "canonicalName": "Dailies (Rushes)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Film Production",
+      "definition": "Raw/lightly synced footage screened rapidly after each shooting day to confirm focus, exposure, and performance.",
+      "simpleExplanation": "Raw/lightly synced footage screened rapidly after each shooting day to confirm focus, exposure, and performance.",
+      "detailedExplanation": "Raw/lightly synced footage screened rapidly after each shooting day to confirm focus, exposure, and performance.\n\n**Format:** Production | **Genre/Area:** Review\n**Key Roles:** Director, Editor, DIT",
+      "practicalExample": "You can spot **Dailies (Rushes)** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Production",
+      "genre": "Review",
+      "keyRoles": "Director, Editor, DIT",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is dailies (rushes)?",
+        "How is dailies (rushes) used in film or TV?"
+      ],
+      "searchKeywords": [
+        "dailies (rushes)",
+        "film production",
+        "review"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_box_office_vs_streaming",
+      "canonicalName": "Theatrical Window vs. Streaming Release",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Movies",
+      "definition": "Traditional exclusive cinema run (**theatrical window**) preceding home rental and streaming availability.",
+      "simpleExplanation": "Traditional exclusive cinema run (**theatrical window**) preceding home rental and streaming availability.",
+      "detailedExplanation": "Traditional exclusive cinema run (**theatrical window**) preceding home rental and streaming availability.\n\n**Format:** Distribution | **Genre/Area:** Business\n**Key Roles:** Studios, Exhibitors",
+      "practicalExample": "You can spot **Theatrical Window vs. Streaming Release** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Distribution",
+      "genre": "Business",
+      "keyRoles": "Studios, Exhibitors",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is theatrical window vs. streaming release?",
+        "How is theatrical window vs. streaming release used in film or TV?"
+      ],
+      "searchKeywords": [
+        "theatrical window vs. streaming release",
+        "movies",
+        "business"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_oscars_academy_awards",
+      "canonicalName": "Academy Awards (The Oscars)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Entertainment Awards",
+      "definition": "Prestigious annual film honors presented since 1929 recognizing excellence across directing, acting, writing, editing, sound, music, and craft.",
+      "simpleExplanation": "Prestigious annual film honors presented since 1929 recognizing excellence across directing, acting, writing, editing, sound, music, and craft.",
+      "detailedExplanation": "Prestigious annual film honors presented since 1929 recognizing excellence across directing, acting, writing, editing, sound, music, and craft.\n\n**Format:** Film Award | **Genre/Area:** International / US\n**Key Roles:** AMPAS Voting Members",
+      "practicalExample": "You can spot **Academy Awards (The Oscars)** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Film Award",
+      "genre": "International / US",
+      "keyRoles": "AMPAS Voting Members",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is academy awards (the oscars)?",
+        "How is academy awards (the oscars) used in film or TV?"
+      ],
+      "searchKeywords": [
+        "academy awards (the oscars)",
+        "entertainment awards",
+        "international / us"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_emmys_tv_awards",
+      "canonicalName": "Emmy Awards",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Entertainment Awards",
+      "definition": "Major television industry honors celebrating scripted, comedy, limited, documentary, news, and craft excellence.",
+      "simpleExplanation": "Major television industry honors celebrating scripted, comedy, limited, documentary, news, and craft excellence.",
+      "detailedExplanation": "Major television industry honors celebrating scripted, comedy, limited, documentary, news, and craft excellence.\n\n**Format:** TV Award | **Genre/Area:** Television / Streaming\n**Key Roles:** Television Academies",
+      "practicalExample": "You can spot **Emmy Awards** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "TV Award",
+      "genre": "Television / Streaming",
+      "keyRoles": "Television Academies",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is emmy awards?",
+        "How is emmy awards used in film or TV?"
+      ],
+      "searchKeywords": [
+        "emmy awards",
+        "entertainment awards",
+        "television / streaming"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_cannes_bafta_national",
+      "canonicalName": "Major Global Film Honors (Cannes, BAFTA, Venice, National Film Awards)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Entertainment Awards",
+      "definition": "Prestigious international awards spanning **Palme d’Or (Cannes)**, **Golden Lion (Venice)**, **BAFTA (UK)**, and India’s **National Film Awards**.",
+      "simpleExplanation": "Prestigious international awards spanning **Palme d’Or (Cannes)**, **Golden Lion (Venice)**, **BAFTA (UK)**, and India’s **National Film Awards**.",
+      "detailedExplanation": "Prestigious international awards spanning **Palme d’Or (Cannes)**, **Golden Lion (Venice)**, **BAFTA (UK)**, and India’s **National Film Awards**.\n\n**Format:** Festivals & Honors | **Genre/Area:** International Cinema\n**Key Roles:** Juries / Academies",
+      "practicalExample": "You can spot **Major Global Film Honors (Cannes, BAFTA, Venice, National Film Awards)** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Festivals & Honors",
+      "genre": "International Cinema",
+      "keyRoles": "Juries / Academies",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is major global film honors (cannes, bafta, venice, national film awards)?",
+        "How is major global film honors (cannes, bafta, venice, national film awards) used in film or TV?"
+      ],
+      "searchKeywords": [
+        "major global film honors (cannes, bafta, venice, national film awards)",
+        "entertainment awards",
+        "international cinema"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_silent_era_cinema",
+      "canonicalName": "Silent Film Era (Historical Context)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Movies",
+      "definition": "Early cinema (~1895–late 1920s) lacking synchronized dialogue—relying on expressive pantomime, title cards, and live theater music.",
+      "simpleExplanation": "Early cinema (~1895–late 1920s) lacking synchronized dialogue—relying on expressive pantomime, title cards, and live theater music.",
+      "detailedExplanation": "Early cinema (~1895–late 1920s) lacking synchronized dialogue—relying on expressive pantomime, title cards, and live theater music.\n\n**Format:** Film History | **Genre/Area:** History\n**Key Roles:** Chaplin, Keaton, Pioneers",
+      "practicalExample": "You can spot **Silent Film Era (Historical Context)** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Film History",
+      "genre": "History",
+      "keyRoles": "Chaplin, Keaton, Pioneers",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is silent film era (historical context)?",
+        "How is silent film era (historical context) used in film or TV?"
+      ],
+      "searchKeywords": [
+        "silent film era (historical context)",
+        "movies",
+        "history"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_talkies_transition",
+      "canonicalName": "Arrival of Synchronized Sound (\"Talkies\", 1927)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Movies",
+      "definition": "Milestone shift transforming cinema from purely visual accompaniment into spoken dialogue, soundscapes, and musical storytelling.",
+      "simpleExplanation": "Milestone shift transforming cinema from purely visual accompaniment into spoken dialogue, soundscapes, and musical storytelling.",
+      "detailedExplanation": "Milestone shift transforming cinema from purely visual accompaniment into spoken dialogue, soundscapes, and musical storytelling.\n\n**Format:** Film History | **Genre/Area:** History\n**Key Roles:** Audio Engineers, Studios",
+      "practicalExample": "You can spot **Arrival of Synchronized Sound (\"Talkies\", 1927)** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Film History",
+      "genre": "History",
+      "keyRoles": "Audio Engineers, Studios",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is arrival of synchronized sound (\"talkies\", 1927)?",
+        "How is arrival of synchronized sound (\"talkies\", 1927) used in film or TV?"
+      ],
+      "searchKeywords": [
+        "arrival of synchronized sound (\"talkies\", 1927)",
+        "movies",
+        "history"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_technicolor_history",
+      "canonicalName": "Color Cinema Pioneers (Technicolor)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Movies",
+      "definition": "Early multi-strip dye-transfer processes elevating vibrant color storytelling in mid-20th-century classics.",
+      "simpleExplanation": "Early multi-strip dye-transfer processes elevating vibrant color storytelling in mid-20th-century classics.",
+      "detailedExplanation": "Early multi-strip dye-transfer processes elevating vibrant color storytelling in mid-20th-century classics.\n\n**Format:** Film History | **Genre/Area:** History\n**Key Roles:** Engineers, DoPs",
+      "practicalExample": "You can spot **Color Cinema Pioneers (Technicolor)** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Film History",
+      "genre": "History",
+      "keyRoles": "Engineers, DoPs",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is color cinema pioneers (technicolor)?",
+        "How is color cinema pioneers (technicolor) used in film or TV?"
+      ],
+      "searchKeywords": [
+        "color cinema pioneers (technicolor)",
+        "movies",
+        "history"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_film_ratings_systems",
+      "canonicalName": "Age Classification & Content Ratings",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Movies",
+      "definition": "Advisory age labels guiding families regarding violence, language, fear, or mature themes without judging artistic merit.",
+      "simpleExplanation": "Advisory age labels guiding families regarding violence, language, fear, or mature themes without judging artistic merit.",
+      "detailedExplanation": "Advisory age labels guiding families regarding violence, language, fear, or mature themes without judging artistic merit.\n\n**Format:** Distribution | **Genre/Area:** Public Guide\n**Key Roles:** Ratings Boards (e.g., CBFC/MPAA/BBFC)",
+      "practicalExample": "You can spot **Age Classification & Content Ratings** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Distribution",
+      "genre": "Public Guide",
+      "keyRoles": "Ratings Boards (e.g., CBFC/MPAA/BBFC)",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is age classification & content ratings?",
+        "How is age classification & content ratings used in film or TV?"
+      ],
+      "searchKeywords": [
+        "age classification & content ratings",
+        "movies",
+        "public guide"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_spoiler_etiquette",
+      "canonicalName": "Spoiler Etiquette & First-Time Viewing",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Pop Culture",
+      "definition": "Respectful community norm warning others before revealing major twists, endings, or deaths.",
+      "simpleExplanation": "Respectful community norm warning others before revealing major twists, endings, or deaths.",
+      "detailedExplanation": "Respectful community norm warning others before revealing major twists, endings, or deaths.\n\n**Format:** Media Culture | **Genre/Area:** Discussion\n**Key Roles:** Audiences, Critics",
+      "practicalExample": "You can spot **Spoiler Etiquette & First-Time Viewing** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Media Culture",
+      "genre": "Discussion",
+      "keyRoles": "Audiences, Critics",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is spoiler etiquette & first-time viewing?",
+        "How is spoiler etiquette & first-time viewing used in film or TV?"
+      ],
+      "searchKeywords": [
+        "spoiler etiquette & first-time viewing",
+        "pop culture",
+        "discussion"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_end_credits_roles",
+      "canonicalName": "Film End Credits & Below-the-Line Crew",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Film Production",
+      "definition": "Scrolling tribute crediting craft teams—grips, caterers, accountants, drivers, VFX artists, stunt doubles—essential to cinema.",
+      "simpleExplanation": "Scrolling tribute crediting craft teams—grips, caterers, accountants, drivers, VFX artists, stunt doubles—essential to cinema.",
+      "detailedExplanation": "Scrolling tribute crediting craft teams—grips, caterers, accountants, drivers, VFX artists, stunt doubles—essential to cinema.\n\n**Format:** Industry | **Genre/Area:** Cinema\n**Key Roles:** Hundreds of Specialists",
+      "practicalExample": "You can spot **Film End Credits & Below-the-Line Crew** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Industry",
+      "genre": "Cinema",
+      "keyRoles": "Hundreds of Specialists",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is film end credits & below-the-line crew?",
+        "How is film end credits & below-the-line crew used in film or TV?"
+      ],
+      "searchKeywords": [
+        "film end credits & below-the-line crew",
+        "film production",
+        "cinema"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_director_cut_term",
+      "canonicalName": "Theatrical Cut vs. Director’s Cut",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Movies",
+      "definition": "Alternate release edit restoring scenes or pacing favored by the director beyond studio theatrical runtime constraints.",
+      "simpleExplanation": "Alternate release edit restoring scenes or pacing favored by the director beyond studio theatrical runtime constraints.",
+      "detailedExplanation": "Alternate release edit restoring scenes or pacing favored by the director beyond studio theatrical runtime constraints.\n\n**Format:** Distribution | **Genre/Area:** Edition\n**Key Roles:** Director, Studio",
+      "practicalExample": "You can spot **Theatrical Cut vs. Director’s Cut** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Distribution",
+      "genre": "Edition",
+      "keyRoles": "Director, Studio",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is theatrical cut vs. director’s cut?",
+        "How is theatrical cut vs. director’s cut used in film or TV?"
+      ],
+      "searchKeywords": [
+        "theatrical cut vs. director’s cut",
+        "movies",
+        "edition"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_imax_large_format",
+      "canonicalName": "Large-Format Cinema (e.g., IMAX)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Movies",
+      "definition": "Tall expanded aspect ratios and massive high-brightness screens engineered for maximum peripheral immersion.",
+      "simpleExplanation": "Tall expanded aspect ratios and massive high-brightness screens engineered for maximum peripheral immersion.",
+      "detailedExplanation": "Tall expanded aspect ratios and massive high-brightness screens engineered for maximum peripheral immersion.\n\n**Format:** Exhibition | **Genre/Area:** Technology\n**Key Roles:** Exhibitors, DoPs",
+      "practicalExample": "You can spot **Large-Format Cinema (e.g., IMAX)** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Exhibition",
+      "genre": "Technology",
+      "keyRoles": "Exhibitors, DoPs",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is large-format cinema (e.g., imax)?",
+        "How is large-format cinema (e.g., imax) used in film or TV?"
+      ],
+      "searchKeywords": [
+        "large-format cinema (e.g., imax)",
+        "movies",
+        "technology"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_surround_sound_atmos",
+      "canonicalName": "Object-Based Spatial Cinema Audio",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Film Production",
+      "definition": "Modern theater audio placing sounds anywhere inside 3D overhead speaker arrays rather than fixed left/right channels alone.",
+      "simpleExplanation": "Modern theater audio placing sounds anywhere inside 3D overhead speaker arrays rather than fixed left/right channels alone.",
+      "detailedExplanation": "Modern theater audio placing sounds anywhere inside 3D overhead speaker arrays rather than fixed left/right channels alone.\n\n**Format:** Sound | **Genre/Area:** Exhibition\n**Key Roles:** Sound Engineers",
+      "practicalExample": "You can spot **Object-Based Spatial Cinema Audio** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Sound",
+      "genre": "Exhibition",
+      "keyRoles": "Sound Engineers",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is object-based spatial cinema audio?",
+        "How is object-based spatial cinema audio used in film or TV?"
+      ],
+      "searchKeywords": [
+        "object-based spatial cinema audio",
+        "film production",
+        "exhibition"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_remake_adaptation",
+      "canonicalName": "Adaptation vs. Remake",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Movies",
+      "definition": "**Adaptation** translates a book, comic, play, or game into film; **remake** re-interprets an earlier movie afresh.",
+      "simpleExplanation": "**Adaptation** translates a book, comic, play, or game into film; **remake** re-interprets an earlier movie afresh.",
+      "detailedExplanation": "**Adaptation** translates a book, comic, play, or game into film; **remake** re-interprets an earlier movie afresh.\n\n**Format:** Storytelling | **Genre/Area:** Cross-Media\n**Key Roles:** Screenwriters, Studios",
+      "practicalExample": "You can spot **Adaptation vs. Remake** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Storytelling",
+      "genre": "Cross-Media",
+      "keyRoles": "Screenwriters, Studios",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is adaptation vs. remake?",
+        "How is adaptation vs. remake used in film or TV?"
+      ],
+      "searchKeywords": [
+        "adaptation vs. remake",
+        "movies",
+        "cross-media"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_public_domain_cinema",
+      "canonicalName": "Public Domain Films & Copyright Basics",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Movies",
+      "definition": "Works whose copyright term expired enter the public domain enabling free screening, restoration, and adaptation.",
+      "simpleExplanation": "Works whose copyright term expired enter the public domain enabling free screening, restoration, and adaptation.",
+      "detailedExplanation": "Works whose copyright term expired enter the public domain enabling free screening, restoration, and adaptation.\n\n**Format:** Media Law | **Genre/Area:** Rights\n**Key Roles:** Legal / Archives",
+      "practicalExample": "You can spot **Public Domain Films & Copyright Basics** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Media Law",
+      "genre": "Rights",
+      "keyRoles": "Legal / Archives",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is public domain films & copyright basics?",
+        "How is public domain films & copyright basics used in film or TV?"
+      ],
+      "searchKeywords": [
+        "public domain films & copyright basics",
+        "movies",
+        "rights"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_film_festival_circuit",
+      "canonicalName": "Film Festivals (Discovery & Distribution)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Movies",
+      "definition": "Curated international showcases where independent directors premiere films seeking audience acclaim and distribution deals.",
+      "simpleExplanation": "Curated international showcases where independent directors premiere films seeking audience acclaim and distribution deals.",
+      "detailedExplanation": "Curated international showcases where independent directors premiere films seeking audience acclaim and distribution deals.\n\n**Format:** Industry | **Genre/Area:** Independent\n**Key Roles:** Curators, Buyers, Press",
+      "practicalExample": "You can spot **Film Festivals (Discovery & Distribution)** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Industry",
+      "genre": "Independent",
+      "keyRoles": "Curators, Buyers, Press",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is film festivals (discovery & distribution)?",
+        "How is film festivals (discovery & distribution) used in film or TV?"
+      ],
+      "searchKeywords": [
+        "film festivals (discovery & distribution)",
+        "movies",
+        "independent"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_cinema_verite",
+      "canonicalName": "Cinéma Vérité (Direct Truth Style)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Documentaries",
+      "definition": "Intimate documentary style utilizing portable lightweight gear capturing raw candid moments without polished sets.",
+      "simpleExplanation": "Intimate documentary style utilizing portable lightweight gear capturing raw candid moments without polished sets.",
+      "detailedExplanation": "Intimate documentary style utilizing portable lightweight gear capturing raw candid moments without polished sets.\n\n**Format:** Film Movement | **Genre/Area:** Documentary\n**Key Roles:** Handheld Pioneers",
+      "practicalExample": "You can spot **Cinéma Vérité (Direct Truth Style)** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Film Movement",
+      "genre": "Documentary",
+      "keyRoles": "Handheld Pioneers",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is cinéma vérité (direct truth style)?",
+        "How is cinéma vérité (direct truth style) used in film or TV?"
+      ],
+      "searchKeywords": [
+        "cinéma vérité (direct truth style)",
+        "documentaries",
+        "documentary"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_indian_parallel_regional",
+      "canonicalName": "World Cinema Diversity (e.g., Parallel, Regional & Global New Waves)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Movies",
+      "definition": "Cinema thrives globally across vibrant regional traditions—from French New Wave and Italian Neorealism to India’s multilingual cinemas.",
+      "simpleExplanation": "Cinema thrives globally across vibrant regional traditions—from French New Wave and Italian Neorealism to India’s multilingual cinemas.",
+      "detailedExplanation": "Cinema thrives globally across vibrant regional traditions—from French New Wave and Italian Neorealism to India’s multilingual cinemas.\n\n**Format:** Film History | **Genre/Area:** International\n**Key Roles:** Global Auteurs",
+      "practicalExample": "You can spot **World Cinema Diversity (e.g., Parallel, Regional & Global New Waves)** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Film History",
+      "genre": "International",
+      "keyRoles": "Global Auteurs",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is world cinema diversity (e.g., parallel, regional & global new waves)?",
+        "How is world cinema diversity (e.g., parallel, regional & global new waves) used in film or TV?"
+      ],
+      "searchKeywords": [
+        "world cinema diversity (e.g., parallel, regional & global new waves)",
+        "movies",
+        "international"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_binge_vs_weekly_drop",
+      "canonicalName": "Weekly Release vs. Full-Season Drop",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Web Series",
+      "definition": "**Full drops** allow rapid binge watching; **weekly episodes** sustain communal watercooler speculation and theories longer.",
+      "simpleExplanation": "**Full drops** allow rapid binge watching; **weekly episodes** sustain communal watercooler speculation and theories longer.",
+      "detailedExplanation": "**Full drops** allow rapid binge watching; **weekly episodes** sustain communal watercooler speculation and theories longer.\n\n**Format:** Distribution | **Genre/Area:** Streaming\n**Key Roles:** Platforms, Viewers",
+      "practicalExample": "You can spot **Weekly Release vs. Full-Season Drop** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Distribution",
+      "genre": "Streaming",
+      "keyRoles": "Platforms, Viewers",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is weekly release vs. full-season drop?",
+        "How is weekly release vs. full-season drop used in film or TV?"
+      ],
+      "searchKeywords": [
+        "weekly release vs. full-season drop",
+        "web series",
+        "streaming"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_media_live_release_note",
+      "canonicalName": "About Upcoming Releases & Current Box Office",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "movies_and_television",
+      "topic": "Movies",
+      "definition": "DOERA’s offline film library covers durable craft, genres, and historical milestones—not live box-office numbers or brand-new release schedules.",
+      "simpleExplanation": "DOERA’s offline film library covers durable craft, genres, and historical milestones—not live box-office numbers or brand-new release schedules.",
+      "detailedExplanation": "DOERA’s offline film library covers durable craft, genres, and historical milestones—not live box-office numbers or brand-new release schedules.\n\n**Format:** Verification Boundary | **Genre/Area:** Offline Reference\n**Key Roles:** Reference Notice",
+      "practicalExample": "You can spot **About Upcoming Releases & Current Box Office** easily by noticing how framing, pacing, editing, and sound shape audience emotion.",
+      "mediaFormat": "Verification Boundary",
+      "genre": "Offline Reference",
+      "keyRoles": "Reference Notice",
+      "relatedConcepts": [
+        "ent_documentary_overview",
+        "ent_three_act_structure"
+      ],
+      "commonQuestions": [
+        "What is about upcoming releases & current box office?",
+        "How is about upcoming releases & current box office used in film or TV?"
+      ],
+      "searchKeywords": [
+        "about upcoming releases & current box office",
+        "movies",
+        "offline reference"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Film, TV & Media Reference (established craft concepts, crew roles & historical award facts; no fabricated latest releases/box office)",
+      "lastVerifiedDate": "2026-12-26"
+    }
+  ]
 }

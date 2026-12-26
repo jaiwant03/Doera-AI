@@ -8,14 +8,14 @@
     "domainLabel": "Entertainment and Games",
     "description": "Competitive gaming formats, tournament structures, team roles, leagues, and esports terminology.",
     "schemaVersion": "1.0.0",
-    "datasetVersion": "0.1.0",
+    "datasetVersion": "1.0.0",
     "language": [
       "en"
     ],
-    "recordCount": 0,
-    "contentStatus": "scaffold_empty",
+    "recordCount": 102,
+    "contentStatus": "populated",
     "lastUpdated": "2026-12-26",
-    "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+    "provenance": "DOERA AI Verified Games, Sports & Entertainment Reference (standard rules, genres, design theory & verified historical facts; NO live scores, rankings, fixtures or new releases)",
     "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
     "specializedFieldsNote": "Optional specialized fields: tournamentFormat, roleName, gameGenre, broadcastTerm.",
     "recordSchema": {
@@ -31,6 +31,7 @@
         "aliases",
         "category",
         "subcategory",
+        "topic",
         "simpleExplanation",
         "detailedExplanation",
         "practicalExample",
@@ -38,9 +39,3735 @@
         "commonQuestions",
         "searchKeywords",
         "difficulty",
-        "language"
+        "language",
+        "genre",
+        "platform",
+        "releaseYear",
+        "coreMechanics",
+        "playerCount",
+        "averageDuration",
+        "gameCategory",
+        "coreRules",
+        "teamSize",
+        "playingArea",
+        "equipment",
+        "scoringRules",
+        "matchDuration",
+        "mediaFormat",
+        "keyRoles",
+        "notableWorks",
+        "artForm",
+        "eraOrMovement",
+        "instrumentsOrMedium",
+        "keyElements",
+        "author",
+        "publicationYear",
+        "literaryDevices",
+        "animationStyle",
+        "demographic",
+        "productionTerm",
+        "originCountry",
+        "tournamentFormat",
+        "roleName",
+        "gameGenre",
+        "broadcastTerm",
+        "medium",
+        "era",
+        "culturalContext",
+        "verificationNote",
+        "mediaDomain",
+        "usageExample",
+        "synonyms"
       ]
     }
   },
-  "records": []
+  "records": [
+    {
+      "id": "ent_esports_overview",
+      "canonicalName": "Esports (Electronic Sports)",
+      "aliases": [
+        "esports",
+        "what is esports",
+        "electronic sports",
+        "e-sports",
+        "competitive gaming"
+      ],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Esports",
+      "definition": "**Esports** (electronic sports) is **organized, competitive video gaming** played by amateur or professional players and teams inside structured tournaments governed by standardized rules, referees, anti-cheat controls, and live broadcasts.",
+      "simpleExplanation": "**Esports** turns competitive video games into organized sports—complete with **teams, coaches, referees, structured leagues, arena crowds, prize pools, and live commentators**. Players compete on identical rules and equipment requiring split-second tactics, teamwork, and stamina.",
+      "detailedExplanation": "### Core Pillars of Esports\n- **Standardized Competition:** Fixed rulebooks, patch-locked versions, tournament referees, and strict fair-play/anti-cheat enforcement.\n- **Major Genres:** **MOBA** (5v5 lane strategy), **Tactical FPS** (round-based aiming & utility), **Fighting Games** (1v1 frame-data duels), **RTS** (army/economy control), **Battle Royale**, **Sports/Racing Sims**, and **Mobile Esports**.\n- **Ecosystem Roles:** Beyond pro players—coaches, analysts, sports psychologists, tournament admins, **observers** (in-game camerapersons), shoutcasters, broadcast producers, and sponsors.\n- **Live vs. Offline Reference:** DOERA explains stable esports structure, roles, and formats—*not* live match scores, current team rosters, or upcoming tournament schedules.",
+      "practicalExample": "Two five-player teams flying onto an arena stage to play a best-of-five LAN grand final before thousands of spectators while commentators call plays live to global viewers.",
+      "tournamentFormat": "Leagues, Majors, LAN Finals & Online Qualifiers",
+      "roleName": "Players, Coaches, Analysts, Casters, Observers & Officials",
+      "gameGenre": "MOBA, Tactical FPS, Fighting, RTS, Sports Sim, Battle Royale, Mobile",
+      "broadcastTerm": "Livestream Broadcasts & Arena LANs",
+      "relatedConcepts": [
+        "ent_esports_lan_vs_online",
+        "ent_esports_double_elim",
+        "ent_esports_shoutcaster",
+        "ent_esports_anti_cheat"
+      ],
+      "commonQuestions": [
+        "What is esports?",
+        "How do esports tournaments work?",
+        "What are the main esports genres?"
+      ],
+      "searchKeywords": [
+        "esports (electronic sports)",
+        "esports",
+        "moba, tactical fps, fighting, rts, sports sim, battle royale, mobile",
+        "what is esports",
+        "electronic sports",
+        "e-sports",
+        "competitive gaming",
+        "esports tournaments",
+        "pro gaming"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_single_elim",
+      "canonicalName": "Single-Elimination Bracket",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Tournament Formats",
+      "definition": "One match loss eliminates a team immediately—fast and dramatic, though less forgiving for early bad matchups.",
+      "simpleExplanation": "One match loss eliminates a team immediately—fast and dramatic, though less forgiving for early bad matchups.",
+      "detailedExplanation": "One match loss eliminates a team immediately—fast and dramatic, though less forgiving for early bad matchups.\n\n**Format:** Knockout | **Role / Focus:** All\n**Genre Scope:** All Genres | **Broadcast / Term:** Bracket Graphic",
+      "practicalExample": "In organized events, **Single-Elimination Bracket** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "Knockout",
+      "roleName": "All",
+      "gameGenre": "All Genres",
+      "broadcastTerm": "Bracket Graphic",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is single-elimination bracket?",
+        "How is single-elimination bracket used in esports?"
+      ],
+      "searchKeywords": [
+        "single-elimination bracket",
+        "tournament formats",
+        "all genres"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_double_elim",
+      "canonicalName": "Double-Elimination Bracket",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Tournament Formats",
+      "definition": "Teams drop from Upper Bracket to **Lower Bracket** after one loss; two losses eliminate—classic format in fighting games and majors.",
+      "simpleExplanation": "Teams drop from Upper Bracket to **Lower Bracket** after one loss; two losses eliminate—classic format in fighting games and majors.",
+      "detailedExplanation": "Teams drop from Upper Bracket to **Lower Bracket** after one loss; two losses eliminate—classic format in fighting games and majors.\n\n**Format:** Upper & Lower Bracket | **Role / Focus:** All\n**Genre Scope:** All Genres | **Broadcast / Term:** Bracket Reset",
+      "practicalExample": "In organized events, **Double-Elimination Bracket** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "Upper & Lower Bracket",
+      "roleName": "All",
+      "gameGenre": "All Genres",
+      "broadcastTerm": "Bracket Reset",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is double-elimination bracket?",
+        "How is double-elimination bracket used in esports?"
+      ],
+      "searchKeywords": [
+        "double-elimination bracket",
+        "tournament formats",
+        "all genres"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_swiss_system",
+      "canonicalName": "Swiss-System Format",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Tournament Formats",
+      "definition": "Pairs teams with identical current win–loss records across rounds (e.g., 3 wins advance, 3 losses exit) guaranteeing fair balanced schedules.",
+      "simpleExplanation": "Pairs teams with identical current win–loss records across rounds (e.g., 3 wins advance, 3 losses exit) guaranteeing fair balanced schedules.",
+      "detailedExplanation": "Pairs teams with identical current win–loss records across rounds (e.g., 3 wins advance, 3 losses exit) guaranteeing fair balanced schedules.\n\n**Format:** Paired Rounds | **Role / Focus:** All\n**Genre Scope:** FPS / Chess / TCG | **Broadcast / Term:** Win–Loss Pools",
+      "practicalExample": "In organized events, **Swiss-System Format** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "Paired Rounds",
+      "roleName": "All",
+      "gameGenre": "FPS / Chess / TCG",
+      "broadcastTerm": "Win–Loss Pools",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is swiss-system format?",
+        "How is swiss-system format used in esports?"
+      ],
+      "searchKeywords": [
+        "swiss-system format",
+        "tournament formats",
+        "fps / chess / tcg"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_round_robin",
+      "canonicalName": "Round-Robin Group Stage",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Tournament Formats",
+      "definition": "Every squad plays every other opponent inside the group—measuring true consistency better than single knockout shocks.",
+      "simpleExplanation": "Every squad plays every other opponent inside the group—measuring true consistency better than single knockout shocks.",
+      "detailedExplanation": "Every squad plays every other opponent inside the group—measuring true consistency better than single knockout shocks.\n\n**Format:** All-Play-All | **Role / Focus:** All\n**Genre Scope:** Leagues / Groups | **Broadcast / Term:** Standings Table",
+      "practicalExample": "In organized events, **Round-Robin Group Stage** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "All-Play-All",
+      "roleName": "All",
+      "gameGenre": "Leagues / Groups",
+      "broadcastTerm": "Standings Table",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is round-robin group stage?",
+        "How is round-robin group stage used in esports?"
+      ],
+      "searchKeywords": [
+        "round-robin group stage",
+        "tournament formats",
+        "leagues / groups"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_bo1_bo3_bo5",
+      "canonicalName": "Best-of-1, Best-of-3 & Best-of-5 (Bo1/Bo3/Bo5)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Tournament Formats",
+      "definition": "Series formats reducing luck: **Bo3** (first to 2 wins) dominates playoffs while **Bo5** crowns grand finals reliably.",
+      "simpleExplanation": "Series formats reducing luck: **Bo3** (first to 2 wins) dominates playoffs while **Bo5** crowns grand finals reliably.",
+      "detailedExplanation": "Series formats reducing luck: **Bo3** (first to 2 wins) dominates playoffs while **Bo5** crowns grand finals reliably.\n\n**Format:** Series Length | **Role / Focus:** All\n**Genre Scope:** All Genres | **Broadcast / Term:** Series Score",
+      "practicalExample": "In organized events, **Best-of-1, Best-of-3 & Best-of-5 (Bo1/Bo3/Bo5)** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "Series Length",
+      "roleName": "All",
+      "gameGenre": "All Genres",
+      "broadcastTerm": "Series Score",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is best-of-1, best-of-3 & best-of-5 (bo1/bo3/bo5)?",
+        "How is best-of-1, best-of-3 & best-of-5 (bo1/bo3/bo5) used in esports?"
+      ],
+      "searchKeywords": [
+        "best-of-1, best-of-3 & best-of-5 (bo1/bo3/bo5)",
+        "tournament formats",
+        "all genres"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_bracket_reset",
+      "canonicalName": "Grand Finals Bracket Reset",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Tournament Formats",
+      "definition": "When the Lower Bracket champion defeats the undefeated Upper Bracket finalist once, both hold 1 loss—triggering a dramatic final rematch!",
+      "simpleExplanation": "When the Lower Bracket champion defeats the undefeated Upper Bracket finalist once, both hold 1 loss—triggering a dramatic final rematch!",
+      "detailedExplanation": "When the Lower Bracket champion defeats the undefeated Upper Bracket finalist once, both hold 1 loss—triggering a dramatic final rematch!\n\n**Format:** Double Elim | **Role / Focus:** Finalists\n**Genre Scope:** Fighting Games | **Broadcast / Term:** True Final",
+      "practicalExample": "In organized events, **Grand Finals Bracket Reset** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "Double Elim",
+      "roleName": "Finalists",
+      "gameGenre": "Fighting Games",
+      "broadcastTerm": "True Final",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is grand finals bracket reset?",
+        "How is grand finals bracket reset used in esports?"
+      ],
+      "searchKeywords": [
+        "grand finals bracket reset",
+        "tournament formats",
+        "fighting games"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_map_veto",
+      "canonicalName": "Map Veto / Pick–Ban Phase",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Tournament Formats",
+      "definition": "Structured alternating bans and picks letting teams contest favored arenas and deny opponent comfort maps.",
+      "simpleExplanation": "Structured alternating bans and picks letting teams contest favored arenas and deny opponent comfort maps.",
+      "detailedExplanation": "Structured alternating bans and picks letting teams contest favored arenas and deny opponent comfort maps.\n\n**Format:** Pre-Match | **Role / Focus:** Coaches / Captains\n**Genre Scope:** FPS / RTS | **Broadcast / Term:** Draft Screen",
+      "practicalExample": "In organized events, **Map Veto / Pick–Ban Phase** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "Pre-Match",
+      "roleName": "Coaches / Captains",
+      "gameGenre": "FPS / RTS",
+      "broadcastTerm": "Draft Screen",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is map veto / pick–ban phase?",
+        "How is map veto / pick–ban phase used in esports?"
+      ],
+      "searchKeywords": [
+        "map veto / pick–ban phase",
+        "tournament formats",
+        "fps / rts"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_hero_draft",
+      "canonicalName": "Hero / Champion Pick–Ban Draft",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Tournament Formats",
+      "definition": "Strategic pre-game chess match securing synergies while banning oppressive meta threats before minute zero.",
+      "simpleExplanation": "Strategic pre-game chess match securing synergies while banning oppressive meta threats before minute zero.",
+      "detailedExplanation": "Strategic pre-game chess match securing synergies while banning oppressive meta threats before minute zero.\n\n**Format:** Pre-Match | **Role / Focus:** Captains / Coaches\n**Genre Scope:** MOBA | **Broadcast / Term:** Draft Board",
+      "practicalExample": "In organized events, **Hero / Champion Pick–Ban Draft** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "Pre-Match",
+      "roleName": "Captains / Coaches",
+      "gameGenre": "MOBA",
+      "broadcastTerm": "Draft Board",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is hero / champion pick–ban draft?",
+        "How is hero / champion pick–ban draft used in esports?"
+      ],
+      "searchKeywords": [
+        "hero / champion pick–ban draft",
+        "tournament formats",
+        "moba"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_seeding_concept",
+      "canonicalName": "Tournament Seeding",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Tournament Formats",
+      "definition": "Ranking initial bracket placement so strongest qualifiers meet in late rounds rather than knocking each other out immediately.",
+      "simpleExplanation": "Ranking initial bracket placement so strongest qualifiers meet in late rounds rather than knocking each other out immediately.",
+      "detailedExplanation": "Ranking initial bracket placement so strongest qualifiers meet in late rounds rather than knocking each other out immediately.\n\n**Format:** Pairing | **Role / Focus:** Admins\n**Genre Scope:** All Genres | **Broadcast / Term:** Seed #",
+      "practicalExample": "In organized events, **Tournament Seeding** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "Pairing",
+      "roleName": "Admins",
+      "gameGenre": "All Genres",
+      "broadcastTerm": "Seed #",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is tournament seeding?",
+        "How is tournament seeding used in esports?"
+      ],
+      "searchKeywords": [
+        "tournament seeding",
+        "tournament formats",
+        "all genres"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_lan_vs_online",
+      "canonicalName": "LAN vs. Online Competition",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Tournament Formats",
+      "definition": "**LAN** (local network on-stage) guarantees ultra-low equal latency, standardized PCs, and strict admin oversight over online qualifiers.",
+      "simpleExplanation": "**LAN** (local network on-stage) guarantees ultra-low equal latency, standardized PCs, and strict admin oversight over online qualifiers.",
+      "detailedExplanation": "**LAN** (local network on-stage) guarantees ultra-low equal latency, standardized PCs, and strict admin oversight over online qualifiers.\n\n**Format:** Venue | **Role / Focus:** Players / Admins\n**Genre Scope:** All Genres | **Broadcast / Term:** Zero-Ping Stage",
+      "practicalExample": "In organized events, **LAN vs. Online Competition** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "Venue",
+      "roleName": "Players / Admins",
+      "gameGenre": "All Genres",
+      "broadcastTerm": "Zero-Ping Stage",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is lan vs. online competition?",
+        "How is lan vs. online competition used in esports?"
+      ],
+      "searchKeywords": [
+        "lan vs. online competition",
+        "tournament formats",
+        "all genres"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_open_qualifier",
+      "canonicalName": "Open vs. Closed Qualifiers",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Tournament Formats",
+      "definition": "Open brackets welcome grassroots teams; closed qualifiers invite top-seeded contenders fighting for main-event slots.",
+      "simpleExplanation": "Open brackets welcome grassroots teams; closed qualifiers invite top-seeded contenders fighting for main-event slots.",
+      "detailedExplanation": "Open brackets welcome grassroots teams; closed qualifiers invite top-seeded contenders fighting for main-event slots.\n\n**Format:** Pathway | **Role / Focus:** Amateurs / Pros\n**Genre Scope:** All Genres | **Broadcast / Term:** Qualifier Path",
+      "practicalExample": "In organized events, **Open vs. Closed Qualifiers** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "Pathway",
+      "roleName": "Amateurs / Pros",
+      "gameGenre": "All Genres",
+      "broadcastTerm": "Qualifier Path",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is open vs. closed qualifiers?",
+        "How is open vs. closed qualifiers used in esports?"
+      ],
+      "searchKeywords": [
+        "open vs. closed qualifiers",
+        "tournament formats",
+        "all genres"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_major_vs_minor",
+      "canonicalName": "Franchised Leagues vs. Open-Circuit Majors",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Tournament Formats",
+      "definition": "**Franchised leagues** feature permanent partnered teams; **open circuits** promote fresh rosters purely through tournament qualification.",
+      "simpleExplanation": "**Franchised leagues** feature permanent partnered teams; **open circuits** promote fresh rosters purely through tournament qualification.",
+      "detailedExplanation": "**Franchised leagues** feature permanent partnered teams; **open circuits** promote fresh rosters purely through tournament qualification.\n\n**Format:** Ecosystem | **Role / Focus:** Org / League\n**Genre Scope:** All Genres | **Broadcast / Term:** Circuit",
+      "practicalExample": "In organized events, **Franchised Leagues vs. Open-Circuit Majors** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "Ecosystem",
+      "roleName": "Org / League",
+      "gameGenre": "All Genres",
+      "broadcastTerm": "Circuit",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is franchised leagues vs. open-circuit majors?",
+        "How is franchised leagues vs. open-circuit majors used in esports?"
+      ],
+      "searchKeywords": [
+        "franchised leagues vs. open-circuit majors",
+        "tournament formats",
+        "all genres"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_patch_lock",
+      "canonicalName": "Tournament Realm & Patch Lock",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Tournament Formats",
+      "definition": "Locking championships onto one tested game patch prevents sudden mid-event balance updates from ruining months of team prep.",
+      "simpleExplanation": "Locking championships onto one tested game patch prevents sudden mid-event balance updates from ruining months of team prep.",
+      "detailedExplanation": "Locking championships onto one tested game patch prevents sudden mid-event balance updates from ruining months of team prep.\n\n**Format:** Stability | **Role / Focus:** Admins / Devs\n**Genre Scope:** Live-Service | **Broadcast / Term:** Stable Build",
+      "practicalExample": "In organized events, **Tournament Realm & Patch Lock** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "Stability",
+      "roleName": "Admins / Devs",
+      "gameGenre": "Live-Service",
+      "broadcastTerm": "Stable Build",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is tournament realm & patch lock?",
+        "How is tournament realm & patch lock used in esports?"
+      ],
+      "searchKeywords": [
+        "tournament realm & patch lock",
+        "tournament formats",
+        "live-service"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_overtime_tiebreak",
+      "canonicalName": "Overtime & Tiebreaker Rules",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Tournament Formats",
+      "definition": "Preset rules (head-to-head, round differential, sudden-death OT) guaranteeing unambiguous advancement out of tied pools.",
+      "simpleExplanation": "Preset rules (head-to-head, round differential, sudden-death OT) guaranteeing unambiguous advancement out of tied pools.",
+      "detailedExplanation": "Preset rules (head-to-head, round differential, sudden-death OT) guaranteeing unambiguous advancement out of tied pools.\n\n**Format:** Tie Resolution | **Role / Focus:** Admins\n**Genre Scope:** FPS / Sports Sim | **Broadcast / Term:** OT Rounds",
+      "practicalExample": "In organized events, **Overtime & Tiebreaker Rules** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "Tie Resolution",
+      "roleName": "Admins",
+      "gameGenre": "FPS / Sports Sim",
+      "broadcastTerm": "OT Rounds",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is overtime & tiebreaker rules?",
+        "How is overtime & tiebreaker rules used in esports?"
+      ],
+      "searchKeywords": [
+        "overtime & tiebreaker rules",
+        "tournament formats",
+        "fps / sports sim"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_bye_round",
+      "canonicalName": "Tournament \"Bye\" & Walkover",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Tournament Formats",
+      "definition": "A **bye** advances a top seed directly past round 1 when bracket counts are uneven; a **walkover (FF)** records a forfeit win.",
+      "simpleExplanation": "A **bye** advances a top seed directly past round 1 when bracket counts are uneven; a **walkover (FF)** records a forfeit win.",
+      "detailedExplanation": "A **bye** advances a top seed directly past round 1 when bracket counts are uneven; a **walkover (FF)** records a forfeit win.\n\n**Format:** Bracket | **Role / Focus:** Admins\n**Genre Scope:** All Genres | **Broadcast / Term:** FF / Bye",
+      "practicalExample": "In organized events, **Tournament \"Bye\" & Walkover** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "Bracket",
+      "roleName": "Admins",
+      "gameGenre": "All Genres",
+      "broadcastTerm": "FF / Bye",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is tournament \"bye\" & walkover?",
+        "How is tournament \"bye\" & walkover used in esports?"
+      ],
+      "searchKeywords": [
+        "tournament \"bye\" & walkover",
+        "tournament formats",
+        "all genres"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_showmatch",
+      "canonicalName": "Exhibition / Showmatch",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Tournament Formats",
+      "definition": "Non-championship creative match (all-stars, streamers, custom rules) delighting crowds between high-stakes playoff sets.",
+      "simpleExplanation": "Non-championship creative match (all-stars, streamers, custom rules) delighting crowds between high-stakes playoff sets.",
+      "detailedExplanation": "Non-championship creative match (all-stars, streamers, custom rules) delighting crowds between high-stakes playoff sets.\n\n**Format:** Entertainment | **Role / Focus:** Guests / Pros\n**Genre Scope:** All Genres | **Broadcast / Term:** Fun Segment",
+      "practicalExample": "In organized events, **Exhibition / Showmatch** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "Entertainment",
+      "roleName": "Guests / Pros",
+      "gameGenre": "All Genres",
+      "broadcastTerm": "Fun Segment",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is exhibition / showmatch?",
+        "How is exhibition / showmatch used in esports?"
+      ],
+      "searchKeywords": [
+        "exhibition / showmatch",
+        "tournament formats",
+        "all genres"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_circuit_points",
+      "canonicalName": "Championship Points & Play-Ins",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Tournament Formats",
+      "definition": "Accumulating consistency points across a full competitive year unlocks direct main-stage invites or last-chance **play-in** stages.",
+      "simpleExplanation": "Accumulating consistency points across a full competitive year unlocks direct main-stage invites or last-chance **play-in** stages.",
+      "detailedExplanation": "Accumulating consistency points across a full competitive year unlocks direct main-stage invites or last-chance **play-in** stages.\n\n**Format:** Season Arc | **Role / Focus:** Teams\n**Genre Scope:** All Genres | **Broadcast / Term:** Qualification",
+      "practicalExample": "In organized events, **Championship Points & Play-Ins** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "Season Arc",
+      "roleName": "Teams",
+      "gameGenre": "All Genres",
+      "broadcastTerm": "Qualification",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is championship points & play-ins?",
+        "How is championship points & play-ins used in esports?"
+      ],
+      "searchKeywords": [
+        "championship points & play-ins",
+        "tournament formats",
+        "all genres"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_scrim_blocks",
+      "canonicalName": "Scrimmages (\"Scrims\")",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Training",
+      "definition": "Scheduled private practice matches against rival pro squads testing tactics secretly without revealing strategies publicly.",
+      "simpleExplanation": "Scheduled private practice matches against rival pro squads testing tactics secretly without revealing strategies publicly.",
+      "detailedExplanation": "Scheduled private practice matches against rival pro squads testing tactics secretly without revealing strategies publicly.\n\n**Format:** Practice | **Role / Focus:** Teams / Coaches\n**Genre Scope:** Team Esports | **Broadcast / Term:** Private Lobby",
+      "practicalExample": "In organized events, **Scrimmages (\"Scrims\")** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "Practice",
+      "roleName": "Teams / Coaches",
+      "gameGenre": "Team Esports",
+      "broadcastTerm": "Private Lobby",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is scrimmages (\"scrims\")?",
+        "How is scrimmages (\"scrims\") used in esports?"
+      ],
+      "searchKeywords": [
+        "scrimmages (\"scrims\")",
+        "training",
+        "team esports"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_moba_macro",
+      "canonicalName": "MOBA Esports Structure (Lanes, Jungle, Objectives)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Esports Genres",
+      "definition": "Strategic duel juggling wave control, neutral boss objectives, vision wards, item timing spikes, and base sieges.",
+      "simpleExplanation": "Strategic duel juggling wave control, neutral boss objectives, vision wards, item timing spikes, and base sieges.",
+      "detailedExplanation": "Strategic duel juggling wave control, neutral boss objectives, vision wards, item timing spikes, and base sieges.\n\n**Format:** 5v5 Matches | **Role / Focus:** Team\n**Genre Scope:** MOBA | **Broadcast / Term:** Minimap View",
+      "practicalExample": "In organized events, **MOBA Esports Structure (Lanes, Jungle, Objectives)** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "5v5 Matches",
+      "roleName": "Team",
+      "gameGenre": "MOBA",
+      "broadcastTerm": "Minimap View",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is moba esports structure (lanes, jungle, objectives)?",
+        "How is moba esports structure (lanes, jungle, objectives) used in esports?"
+      ],
+      "searchKeywords": [
+        "moba esports structure (lanes, jungle, objectives)",
+        "esports genres",
+        "moba"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_tac_fps",
+      "canonicalName": "Tactical Shooter Esports (Economy & Utility)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Esports Genres",
+      "definition": "Alternating attack/defense rounds demanding crisp aim, smoke/flash coordination, and disciplined multi-round **economy management**.",
+      "simpleExplanation": "Alternating attack/defense rounds demanding crisp aim, smoke/flash coordination, and disciplined multi-round **economy management**.",
+      "detailedExplanation": "Alternating attack/defense rounds demanding crisp aim, smoke/flash coordination, and disciplined multi-round **economy management**.\n\n**Format:** Round-Based 5v5 | **Role / Focus:** Team\n**Genre Scope:** Tactical FPS | **Broadcast / Term:** Tactical Hud",
+      "practicalExample": "In organized events, **Tactical Shooter Esports (Economy & Utility)** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "Round-Based 5v5",
+      "roleName": "Team",
+      "gameGenre": "Tactical FPS",
+      "broadcastTerm": "Tactical Hud",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is tactical shooter esports (economy & utility)?",
+        "How is tactical shooter esports (economy & utility) used in esports?"
+      ],
+      "searchKeywords": [
+        "tactical shooter esports (economy & utility)",
+        "esports genres",
+        "tactical fps"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_arena_fps",
+      "canonicalName": "Hero & Arena Shooters",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Esports Genres",
+      "definition": "Objective-driven shooters layering distinct movement and team ultimate abilities atop rapid spatial positioning.",
+      "simpleExplanation": "Objective-driven shooters layering distinct movement and team ultimate abilities atop rapid spatial positioning.",
+      "detailedExplanation": "Objective-driven shooters layering distinct movement and team ultimate abilities atop rapid spatial positioning.\n\n**Format:** Team Objective | **Role / Focus:** Team\n**Genre Scope:** Hero FPS | **Broadcast / Term:** Killfeed / Cam",
+      "practicalExample": "In organized events, **Hero & Arena Shooters** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "Team Objective",
+      "roleName": "Team",
+      "gameGenre": "Hero FPS",
+      "broadcastTerm": "Killfeed / Cam",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is hero & arena shooters?",
+        "How is hero & arena shooters used in esports?"
+      ],
+      "searchKeywords": [
+        "hero & arena shooters",
+        "esports genres",
+        "hero fps"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_fgc_duels",
+      "canonicalName": "Fighting Game Community (FGC)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Esports Genres",
+      "definition": "Intimate head-to-head mind games reading spacing (**footsies**), frame advantage, anti-airs, and calm composure in close sets.",
+      "simpleExplanation": "Intimate head-to-head mind games reading spacing (**footsies**), frame advantage, anti-airs, and calm composure in close sets.",
+      "detailedExplanation": "Intimate head-to-head mind games reading spacing (**footsies**), frame advantage, anti-airs, and calm composure in close sets.\n\n**Format:** 1v1 Sets | **Role / Focus:** Solo\n**Genre Scope:** Fighting | **Broadcast / Term:** Frame/Life Bar",
+      "practicalExample": "In organized events, **Fighting Game Community (FGC)** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "1v1 Sets",
+      "roleName": "Solo",
+      "gameGenre": "Fighting",
+      "broadcastTerm": "Frame/Life Bar",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is fighting game community (fgc)?",
+        "How is fighting game community (fgc) used in esports?"
+      ],
+      "searchKeywords": [
+        "fighting game community (fgc)",
+        "esports genres",
+        "fighting"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_rts_macro_micro",
+      "canonicalName": "RTS Esports (Macro vs. Micro)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Esports Genres",
+      "definition": "**Macro** manages economy, expansions, and production; **micro** finely controls fragile units mid-skirmish simultaneously.",
+      "simpleExplanation": "**Macro** manages economy, expansions, and production; **micro** finely controls fragile units mid-skirmish simultaneously.",
+      "detailedExplanation": "**Macro** manages economy, expansions, and production; **micro** finely controls fragile units mid-skirmish simultaneously.\n\n**Format:** 1v1 / 2v2 | **Role / Focus:** Solo / Duo\n**Genre Scope:** RTS | **Broadcast / Term:** APM Overlay",
+      "practicalExample": "In organized events, **RTS Esports (Macro vs. Micro)** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "1v1 / 2v2",
+      "roleName": "Solo / Duo",
+      "gameGenre": "RTS",
+      "broadcastTerm": "APM Overlay",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is rts esports (macro vs. micro)?",
+        "How is rts esports (macro vs. micro) used in esports?"
+      ],
+      "searchKeywords": [
+        "rts esports (macro vs. micro)",
+        "esports genres",
+        "rts"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_br_scoring",
+      "canonicalName": "Battle Royale Esports (Placement + Eliminations)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Esports Genres",
+      "definition": "Combines elimination points with survival placement across multiple matches so aggressive fights and smart rotations both matter.",
+      "simpleExplanation": "Combines elimination points with survival placement across multiple matches so aggressive fights and smart rotations both matter.",
+      "detailedExplanation": "Combines elimination points with survival placement across multiple matches so aggressive fights and smart rotations both matter.\n\n**Format:** Multi-Lobby | **Role / Focus:** Squad / Solo\n**Genre Scope:** Battle Royale | **Broadcast / Term:** Drop Map",
+      "practicalExample": "In organized events, **Battle Royale Esports (Placement + Eliminations)** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "Multi-Lobby",
+      "roleName": "Squad / Solo",
+      "gameGenre": "Battle Royale",
+      "broadcastTerm": "Drop Map",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is battle royale esports (placement + eliminations)?",
+        "How is battle royale esports (placement + eliminations) used in esports?"
+      ],
+      "searchKeywords": [
+        "battle royale esports (placement + eliminations)",
+        "esports genres",
+        "battle royale"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_sim_racing_esport",
+      "canonicalName": "Sim Racing Esports",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Esports Genres",
+      "definition": "Precision virtual motorsport using force-feedback wheels, tire/fuel strategy, clean racing etiquette, and laser-scanned tracks.",
+      "simpleExplanation": "Precision virtual motorsport using force-feedback wheels, tire/fuel strategy, clean racing etiquette, and laser-scanned tracks.",
+      "detailedExplanation": "Precision virtual motorsport using force-feedback wheels, tire/fuel strategy, clean racing etiquette, and laser-scanned tracks.\n\n**Format:** Time / Laps | **Role / Focus:** Drivers\n**Genre Scope:** Racing Sim | **Broadcast / Term:** Telemetry HUD",
+      "practicalExample": "In organized events, **Sim Racing Esports** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "Time / Laps",
+      "roleName": "Drivers",
+      "gameGenre": "Racing Sim",
+      "broadcastTerm": "Telemetry HUD",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is sim racing esports?",
+        "How is sim racing esports used in esports?"
+      ],
+      "searchKeywords": [
+        "sim racing esports",
+        "esports genres",
+        "racing sim"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_mobile_esports",
+      "canonicalName": "Mobile Esports Ecosystem",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Esports Genres",
+      "definition": "Massive global accessible competition thriving across South Asia, Southeast Asia, and Latin America on standardized tournament phones.",
+      "simpleExplanation": "Massive global accessible competition thriving across South Asia, Southeast Asia, and Latin America on standardized tournament phones.",
+      "detailedExplanation": "Massive global accessible competition thriving across South Asia, Southeast Asia, and Latin America on standardized tournament phones.\n\n**Format:** LAN / Online | **Role / Focus:** Teams / Solo\n**Genre Scope:** Mobile MOBA / BR | **Broadcast / Term:** Stream Feed",
+      "practicalExample": "In organized events, **Mobile Esports Ecosystem** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "LAN / Online",
+      "roleName": "Teams / Solo",
+      "gameGenre": "Mobile MOBA / BR",
+      "broadcastTerm": "Stream Feed",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is mobile esports ecosystem?",
+        "How is mobile esports ecosystem used in esports?"
+      ],
+      "searchKeywords": [
+        "mobile esports ecosystem",
+        "esports genres",
+        "mobile moba / br"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_sports_sim_esport",
+      "canonicalName": "Sports Simulation Esports",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Esports Genres",
+      "definition": "Digital football, basketball, and cricket championships mirroring real-world club leagues and international federations.",
+      "simpleExplanation": "Digital football, basketball, and cricket championships mirroring real-world club leagues and international federations.",
+      "detailedExplanation": "Digital football, basketball, and cricket championships mirroring real-world club leagues and international federations.\n\n**Format:** 1v1 / Co-op | **Role / Focus:** Players\n**Genre Scope:** Sports Sim | **Broadcast / Term:** Broadcast Cam",
+      "practicalExample": "In organized events, **Sports Simulation Esports** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "1v1 / Co-op",
+      "roleName": "Players",
+      "gameGenre": "Sports Sim",
+      "broadcastTerm": "Broadcast Cam",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is sports simulation esports?",
+        "How is sports simulation esports used in esports?"
+      ],
+      "searchKeywords": [
+        "sports simulation esports",
+        "esports genres",
+        "sports sim"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_digital_ccg",
+      "canonicalName": "Digital Card Game Esports",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Esports Genres",
+      "definition": "High-level probability tracking, lineups, counter-decking, and reading opponent hidden hands under tight turn ropes.",
+      "simpleExplanation": "High-level probability tracking, lineups, counter-decking, and reading opponent hidden hands under tight turn ropes.",
+      "detailedExplanation": "High-level probability tracking, lineups, counter-decking, and reading opponent hidden hands under tight turn ropes.\n\n**Format:** 1v1 / Conquest | **Role / Focus:** Solo\n**Genre Scope:** TCG / CCG | **Broadcast / Term:** Hand Overlay",
+      "practicalExample": "In organized events, **Digital Card Game Esports** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "1v1 / Conquest",
+      "roleName": "Solo",
+      "gameGenre": "TCG / CCG",
+      "broadcastTerm": "Hand Overlay",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is digital card game esports?",
+        "How is digital card game esports used in esports?"
+      ],
+      "searchKeywords": [
+        "digital card game esports",
+        "esports genres",
+        "tcg / ccg"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_eco_round_save",
+      "canonicalName": "Eco Round, Force Buy & Save (FPS)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Esports Terms",
+      "definition": "Disciplined decisions saving weak pistols/light gear on poor rounds so the team affords full rifles and utility next round!",
+      "simpleExplanation": "Disciplined decisions saving weak pistols/light gear on poor rounds so the team affords full rifles and utility next round!",
+      "detailedExplanation": "Disciplined decisions saving weak pistols/light gear on poor rounds so the team affords full rifles and utility next round!\n\n**Format:** Tactical FPS | **Role / Focus:** IGL / Team\n**Genre Scope:** Tactical FPS | **Broadcast / Term:** Bank Hud",
+      "practicalExample": "In organized events, **Eco Round, Force Buy & Save (FPS)** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "Tactical FPS",
+      "roleName": "IGL / Team",
+      "gameGenre": "Tactical FPS",
+      "broadcastTerm": "Bank Hud",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is eco round, force buy & save (fps)?",
+        "How is eco round, force buy & save (fps) used in esports?"
+      ],
+      "searchKeywords": [
+        "eco round, force buy & save (fps)",
+        "esports terms",
+        "tactical fps"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_clutch_ace",
+      "canonicalName": "Clutch, Ace & Trade Kill",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Esports Terms",
+      "definition": "**Clutch** wins an outnumbered round (e.g., 1v3); **Ace** eliminates all 5 rivals; **Trade** immediately avenges a fallen teammate.",
+      "simpleExplanation": "**Clutch** wins an outnumbered round (e.g., 1v3); **Ace** eliminates all 5 rivals; **Trade** immediately avenges a fallen teammate.",
+      "detailedExplanation": "**Clutch** wins an outnumbered round (e.g., 1v3); **Ace** eliminates all 5 rivals; **Trade** immediately avenges a fallen teammate.\n\n**Format:** In-Game Moment | **Role / Focus:** All\n**Genre Scope:** FPS / Tactical | **Broadcast / Term:** Replay Highlight",
+      "practicalExample": "In organized events, **Clutch, Ace & Trade Kill** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "In-Game Moment",
+      "roleName": "All",
+      "gameGenre": "FPS / Tactical",
+      "broadcastTerm": "Replay Highlight",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is clutch, ace & trade kill?",
+        "How is clutch, ace & trade kill used in esports?"
+      ],
+      "searchKeywords": [
+        "clutch, ace & trade kill",
+        "esports terms",
+        "fps / tactical"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_wave_control_gank",
+      "canonicalName": "Wave Control, Gank & Split-Push",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Esports Terms",
+      "definition": "Manipulating minion lanes to trap enemies, launching surprise ambushes (**ganks**), or pressuring opposite towers solo.",
+      "simpleExplanation": "Manipulating minion lanes to trap enemies, launching surprise ambushes (**ganks**), or pressuring opposite towers solo.",
+      "detailedExplanation": "Manipulating minion lanes to trap enemies, launching surprise ambushes (**ganks**), or pressuring opposite towers solo.\n\n**Format:** MOBA | **Role / Focus:** Team\n**Genre Scope:** MOBA | **Broadcast / Term:** Minimap",
+      "practicalExample": "In organized events, **Wave Control, Gank & Split-Push** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "MOBA",
+      "roleName": "Team",
+      "gameGenre": "MOBA",
+      "broadcastTerm": "Minimap",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is wave control, gank & split-push?",
+        "How is wave control, gank & split-push used in esports?"
+      ],
+      "searchKeywords": [
+        "wave control, gank & split-push",
+        "esports terms",
+        "moba"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_footsies_neutral",
+      "canonicalName": "Neutral Game, Footsies & Mix-Up",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Esports Terms",
+      "definition": "Mind-game spacing battle teasing whiffs and blending unpredictable high/low/throw attacks (**mix-ups**).",
+      "simpleExplanation": "Mind-game spacing battle teasing whiffs and blending unpredictable high/low/throw attacks (**mix-ups**).",
+      "detailedExplanation": "Mind-game spacing battle teasing whiffs and blending unpredictable high/low/throw attacks (**mix-ups**).\n\n**Format:** Fighting | **Role / Focus:** Solo\n**Genre Scope:** Fighting | **Broadcast / Term:** Commentary",
+      "practicalExample": "In organized events, **Neutral Game, Footsies & Mix-Up** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "Fighting",
+      "roleName": "Solo",
+      "gameGenre": "Fighting",
+      "broadcastTerm": "Commentary",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is neutral game, footsies & mix-up?",
+        "How is neutral game, footsies & mix-up used in esports?"
+      ],
+      "searchKeywords": [
+        "neutral game, footsies & mix-up",
+        "esports terms",
+        "fighting"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_win_condition",
+      "canonicalName": "Win Condition (Strategic Focus)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Esports Terms",
+      "definition": "Identifying *exactly* how your lineup beats the rival composition (late scaling vs early snowball vs objective control).",
+      "simpleExplanation": "Identifying *exactly* how your lineup beats the rival composition (late scaling vs early snowball vs objective control).",
+      "detailedExplanation": "Identifying *exactly* how your lineup beats the rival composition (late scaling vs early snowball vs objective control).\n\n**Format:** All Esports | **Role / Focus:** Analyst / Coach\n**Genre Scope:** Strategy | **Broadcast / Term:** Desk Segment",
+      "practicalExample": "In organized events, **Win Condition (Strategic Focus)** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "All Esports",
+      "roleName": "Analyst / Coach",
+      "gameGenre": "Strategy",
+      "broadcastTerm": "Desk Segment",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is win condition (strategic focus)?",
+        "How is win condition (strategic focus) used in esports?"
+      ],
+      "searchKeywords": [
+        "win condition (strategic focus)",
+        "esports terms",
+        "strategy"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_fog_of_war",
+      "canonicalName": "Fog of War & Vision Control",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Esports Terms",
+      "definition": "Hidden un-scouted map regions where wards and scouts turn blind guesses into informed safe macro plays.",
+      "simpleExplanation": "Hidden un-scouted map regions where wards and scouts turn blind guesses into informed safe macro plays.",
+      "detailedExplanation": "Hidden un-scouted map regions where wards and scouts turn blind guesses into informed safe macro plays.\n\n**Format:** All Strategy | **Role / Focus:** Support / Scout\n**Genre Scope:** MOBA / RTS | **Broadcast / Term:** X-Ray Observer",
+      "practicalExample": "In organized events, **Fog of War & Vision Control** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "All Strategy",
+      "roleName": "Support / Scout",
+      "gameGenre": "MOBA / RTS",
+      "broadcastTerm": "X-Ray Observer",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is fog of war & vision control?",
+        "How is fog of war & vision control used in esports?"
+      ],
+      "searchKeywords": [
+        "fog of war & vision control",
+        "esports terms",
+        "moba / rts"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_tempo_snowball",
+      "canonicalName": "Tempo & Snowballing",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Esports Terms",
+      "definition": "Turning tiny early advantages into compounding map control, economic leads, and unrelenting initiative.",
+      "simpleExplanation": "Turning tiny early advantages into compounding map control, economic leads, and unrelenting initiative.",
+      "detailedExplanation": "Turning tiny early advantages into compounding map control, economic leads, and unrelenting initiative.\n\n**Format:** Match Flow | **Role / Focus:** All\n**Genre Scope:** MOBA / RTS / FPS | **Broadcast / Term:** Gold/Net-Worth Graph",
+      "practicalExample": "In organized events, **Tempo & Snowballing** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "Match Flow",
+      "roleName": "All",
+      "gameGenre": "MOBA / RTS / FPS",
+      "broadcastTerm": "Gold/Net-Worth Graph",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is tempo & snowballing?",
+        "How is tempo & snowballing used in esports?"
+      ],
+      "searchKeywords": [
+        "tempo & snowballing",
+        "esports terms",
+        "moba / rts / fps"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_comeback_throw",
+      "canonicalName": "Comeback Mechanics & \"Throws\"",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Esports Terms",
+      "definition": "Bounty/catch-up rules preserve thrilling late suspense while punishing complacent risky over-extensions by leading teams.",
+      "simpleExplanation": "Bounty/catch-up rules preserve thrilling late suspense while punishing complacent risky over-extensions by leading teams.",
+      "detailedExplanation": "Bounty/catch-up rules preserve thrilling late suspense while punishing complacent risky over-extensions by leading teams.\n\n**Format:** Match Flow | **Role / Focus:** All\n**Genre Scope:** All Esports | **Broadcast / Term:** Momentum Graph",
+      "practicalExample": "In organized events, **Comeback Mechanics & \"Throws\"** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "Match Flow",
+      "roleName": "All",
+      "gameGenre": "All Esports",
+      "broadcastTerm": "Momentum Graph",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is comeback mechanics & \"throws\"?",
+        "How is comeback mechanics & \"throws\" used in esports?"
+      ],
+      "searchKeywords": [
+        "comeback mechanics & \"throws\"",
+        "esports terms",
+        "all esports"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_igl_role",
+      "canonicalName": "IGL (In-Game Leader / Shotcaller)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Team Roles",
+      "definition": "Tactical floor general reading live patterns, calling rotations, pacing economy, and steadying morale amid pressure.",
+      "simpleExplanation": "Tactical floor general reading live patterns, calling rotations, pacing economy, and steadying morale amid pressure.",
+      "detailedExplanation": "Tactical floor general reading live patterns, calling rotations, pacing economy, and steadying morale amid pressure.\n\n**Format:** Match Execution | **Role / Focus:** Captain\n**Genre Scope:** FPS / MOBA / BR | **Broadcast / Term:** Player Comms",
+      "practicalExample": "In organized events, **IGL (In-Game Leader / Shotcaller)** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "Match Execution",
+      "roleName": "Captain",
+      "gameGenre": "FPS / MOBA / BR",
+      "broadcastTerm": "Player Comms",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is igl (in-game leader / shotcaller)?",
+        "How is igl (in-game leader / shotcaller) used in esports?"
+      ],
+      "searchKeywords": [
+        "igl (in-game leader / shotcaller)",
+        "team roles",
+        "fps / moba / br"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_entry_fragger",
+      "canonicalName": "Entry Fragger / Initiator",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Team Roles",
+      "definition": "Fearless opener cracking tight defenses first to gather intel and create space for teammates trading right behind.",
+      "simpleExplanation": "Fearless opener cracking tight defenses first to gather intel and create space for teammates trading right behind.",
+      "detailedExplanation": "Fearless opener cracking tight defenses first to gather intel and create space for teammates trading right behind.\n\n**Format:** FPS | **Role / Focus:** Vanguard\n**Genre Scope:** Tactical FPS | **Broadcast / Term:** POV Cam",
+      "practicalExample": "In organized events, **Entry Fragger / Initiator** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "FPS",
+      "roleName": "Vanguard",
+      "gameGenre": "Tactical FPS",
+      "broadcastTerm": "POV Cam",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is entry fragger / initiator?",
+        "How is entry fragger / initiator used in esports?"
+      ],
+      "searchKeywords": [
+        "entry fragger / initiator",
+        "team roles",
+        "tactical fps"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_support_utility",
+      "canonicalName": "Support / Utility Specialist",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Team Roles",
+      "definition": "Selfless enabler anchoring vision, flashes, healing, peels, and timing windows empowering star teammates to shine.",
+      "simpleExplanation": "Selfless enabler anchoring vision, flashes, healing, peels, and timing windows empowering star teammates to shine.",
+      "detailedExplanation": "Selfless enabler anchoring vision, flashes, healing, peels, and timing windows empowering star teammates to shine.\n\n**Format:** Team Play | **Role / Focus:** Enabler\n**Genre Scope:** MOBA / FPS | **Broadcast / Term:** Assists Stat",
+      "practicalExample": "In organized events, **Support / Utility Specialist** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "Team Play",
+      "roleName": "Enabler",
+      "gameGenre": "MOBA / FPS",
+      "broadcastTerm": "Assists Stat",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is support / utility specialist?",
+        "How is support / utility specialist used in esports?"
+      ],
+      "searchKeywords": [
+        "support / utility specialist",
+        "team roles",
+        "moba / fps"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_sniper_awp",
+      "canonicalName": "Primary Sniper / Marksman",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Team Roles",
+      "definition": "High-precision anchor holding critical sightlines or delivering reliable late-game sustained damage safely from positioning.",
+      "simpleExplanation": "High-precision anchor holding critical sightlines or delivering reliable late-game sustained damage safely from positioning.",
+      "detailedExplanation": "High-precision anchor holding critical sightlines or delivering reliable late-game sustained damage safely from positioning.\n\n**Format:** FPS / MOBA | **Role / Focus:** Long-Range\n**Genre Scope:** Tactical FPS | **Broadcast / Term:** Highlight Clip",
+      "practicalExample": "In organized events, **Primary Sniper / Marksman** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "FPS / MOBA",
+      "roleName": "Long-Range",
+      "gameGenre": "Tactical FPS",
+      "broadcastTerm": "Highlight Clip",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is primary sniper / marksman?",
+        "How is primary sniper / marksman used in esports?"
+      ],
+      "searchKeywords": [
+        "primary sniper / marksman",
+        "team roles",
+        "tactical fps"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_lurker_anchor",
+      "canonicalName": "Lurker & Site Anchor",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Team Roles",
+      "definition": "**Anchor** holds sites bravely buying rotation seconds; **lurker** catches rotating foes off-guard quietly across opposite lanes.",
+      "simpleExplanation": "**Anchor** holds sites bravely buying rotation seconds; **lurker** catches rotating foes off-guard quietly across opposite lanes.",
+      "detailedExplanation": "**Anchor** holds sites bravely buying rotation seconds; **lurker** catches rotating foes off-guard quietly across opposite lanes.\n\n**Format:** FPS | **Role / Focus:** Map Control\n**Genre Scope:** Tactical FPS | **Broadcast / Term:** Minimap",
+      "practicalExample": "In organized events, **Lurker & Site Anchor** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "FPS",
+      "roleName": "Map Control",
+      "gameGenre": "Tactical FPS",
+      "broadcastTerm": "Minimap",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is lurker & site anchor?",
+        "How is lurker & site anchor used in esports?"
+      ],
+      "searchKeywords": [
+        "lurker & site anchor",
+        "team roles",
+        "tactical fps"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_head_coach",
+      "canonicalName": "Head Coach & Strategic Staff",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Team Roles",
+      "definition": "Guides team culture, draft prep, timeout resets, scrim review, and emotional steadiness between high-pressure maps.",
+      "simpleExplanation": "Guides team culture, draft prep, timeout resets, scrim review, and emotional steadiness between high-pressure maps.",
+      "detailedExplanation": "Guides team culture, draft prep, timeout resets, scrim review, and emotional steadiness between high-pressure maps.\n\n**Format:** Staff | **Role / Focus:** Head Coach\n**Genre Scope:** All Team Esports | **Broadcast / Term:** Coach Cam",
+      "practicalExample": "In organized events, **Head Coach & Strategic Staff** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "Staff",
+      "roleName": "Head Coach",
+      "gameGenre": "All Team Esports",
+      "broadcastTerm": "Coach Cam",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is head coach & strategic staff?",
+        "How is head coach & strategic staff used in esports?"
+      ],
+      "searchKeywords": [
+        "head coach & strategic staff",
+        "team roles",
+        "all team esports"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_vod_analyst",
+      "canonicalName": "Analyst & VOD Review",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Team Roles",
+      "definition": "Dissects past matches (**VODs**) tracking opponent habits, set plays, economy patterns, and tiny recurring mistakes.",
+      "simpleExplanation": "Dissects past matches (**VODs**) tracking opponent habits, set plays, economy patterns, and tiny recurring mistakes.",
+      "detailedExplanation": "Dissects past matches (**VODs**) tracking opponent habits, set plays, economy patterns, and tiny recurring mistakes.\n\n**Format:** Staff | **Role / Focus:** Analyst\n**Genre Scope:** All Genres | **Broadcast / Term:** Replay Breakdown",
+      "practicalExample": "In organized events, **Analyst & VOD Review** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "Staff",
+      "roleName": "Analyst",
+      "gameGenre": "All Genres",
+      "broadcastTerm": "Replay Breakdown",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is analyst & vod review?",
+        "How is analyst & vod review used in esports?"
+      ],
+      "searchKeywords": [
+        "analyst & vod review",
+        "team roles",
+        "all genres"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_substitute_academy",
+      "canonicalName": "Substitute, Sixth Man & Academy Rosters",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Team Roles",
+      "definition": "Developmental B-teams scouting emerging youth talent while preparing versatile backups smoothly for illness or strategy swaps.",
+      "simpleExplanation": "Developmental B-teams scouting emerging youth talent while preparing versatile backups smoothly for illness or strategy swaps.",
+      "detailedExplanation": "Developmental B-teams scouting emerging youth talent while preparing versatile backups smoothly for illness or strategy swaps.\n\n**Format:** Org Structure | **Role / Focus:** Development\n**Genre Scope:** All Leagues | **Broadcast / Term:** Roster Depth",
+      "practicalExample": "In organized events, **Substitute, Sixth Man & Academy Rosters** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "Org Structure",
+      "roleName": "Development",
+      "gameGenre": "All Leagues",
+      "broadcastTerm": "Roster Depth",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is substitute, sixth man & academy rosters?",
+        "How is substitute, sixth man & academy rosters used in esports?"
+      ],
+      "searchKeywords": [
+        "substitute, sixth man & academy rosters",
+        "team roles",
+        "all leagues"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_manager_gm",
+      "canonicalName": "Team Manager & General Manager",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Team Roles",
+      "definition": "Coordinates travel, visas, bootcamp scheduling, player welfare, contracts, and healthy daily routines off the server.",
+      "simpleExplanation": "Coordinates travel, visas, bootcamp scheduling, player welfare, contracts, and healthy daily routines off the server.",
+      "detailedExplanation": "Coordinates travel, visas, bootcamp scheduling, player welfare, contracts, and healthy daily routines off the server.\n\n**Format:** Org Operations | **Role / Focus:** Operations\n**Genre Scope:** All Leagues | **Broadcast / Term:** Behind Scenes",
+      "practicalExample": "In organized events, **Team Manager & General Manager** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "Org Operations",
+      "roleName": "Operations",
+      "gameGenre": "All Leagues",
+      "broadcastTerm": "Behind Scenes",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is team manager & general manager?",
+        "How is team manager & general manager used in esports?"
+      ],
+      "searchKeywords": [
+        "team manager & general manager",
+        "team roles",
+        "all leagues"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_sports_psych",
+      "canonicalName": "Esports Performance & Mental Coaches",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Team Roles",
+      "definition": "Helps competitors sustain sleep, posture, tilt-resistance, breathing focus, and balanced life outside high-stress stages.",
+      "simpleExplanation": "Helps competitors sustain sleep, posture, tilt-resistance, breathing focus, and balanced life outside high-stress stages.",
+      "detailedExplanation": "Helps competitors sustain sleep, posture, tilt-resistance, breathing focus, and balanced life outside high-stress stages.\n\n**Format:** Wellness | **Role / Focus:** Support Staff\n**Genre Scope:** All Leagues | **Broadcast / Term:** Prep",
+      "practicalExample": "In organized events, **Esports Performance & Mental Coaches** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "Wellness",
+      "roleName": "Support Staff",
+      "gameGenre": "All Leagues",
+      "broadcastTerm": "Prep",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is esports performance & mental coaches?",
+        "How is esports performance & mental coaches used in esports?"
+      ],
+      "searchKeywords": [
+        "esports performance & mental coaches",
+        "team roles",
+        "all leagues"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_shoutcaster",
+      "canonicalName": "Shoutcaster (Play-by-Play vs. Color Caster)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Broadcast Roles",
+      "definition": "**Play-by-play** captures frantic live action thrillingly; **color caster** unpacks deeper tactical *why* during calmer beats.",
+      "simpleExplanation": "**Play-by-play** captures frantic live action thrillingly; **color caster** unpacks deeper tactical *why* during calmer beats.",
+      "detailedExplanation": "**Play-by-play** captures frantic live action thrillingly; **color caster** unpacks deeper tactical *why* during calmer beats.\n\n**Format:** Broadcast | **Role / Focus:** Commentary\n**Genre Scope:** All Genres | **Broadcast / Term:** Audio Desk",
+      "practicalExample": "In organized events, **Shoutcaster (Play-by-Play vs. Color Caster)** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "Broadcast",
+      "roleName": "Commentary",
+      "gameGenre": "All Genres",
+      "broadcastTerm": "Audio Desk",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is shoutcaster (play-by-play vs. color caster)?",
+        "How is shoutcaster (play-by-play vs. color caster) used in esports?"
+      ],
+      "searchKeywords": [
+        "shoutcaster (play-by-play vs. color caster)",
+        "broadcast roles",
+        "all genres"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_analyst_desk",
+      "canonicalName": "Host & Analyst Desk",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Broadcast Roles",
+      "definition": "Transitions matches smoothly between series unpacking drafts, win conditions, storylines, and instant tactical replays.",
+      "simpleExplanation": "Transitions matches smoothly between series unpacking drafts, win conditions, storylines, and instant tactical replays.",
+      "detailedExplanation": "Transitions matches smoothly between series unpacking drafts, win conditions, storylines, and instant tactical replays.\n\n**Format:** Broadcast | **Role / Focus:** Studio Talent\n**Genre Scope:** All Genres | **Broadcast / Term:** Desk Segment",
+      "practicalExample": "In organized events, **Host & Analyst Desk** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "Broadcast",
+      "roleName": "Studio Talent",
+      "gameGenre": "All Genres",
+      "broadcastTerm": "Desk Segment",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is host & analyst desk?",
+        "How is host & analyst desk used in esports?"
+      ],
+      "searchKeywords": [
+        "host & analyst desk",
+        "broadcast roles",
+        "all genres"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_observer_cam",
+      "canonicalName": "In-Game Observer (Esports Camera Operator)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Broadcast Roles",
+      "definition": "Unsung storyteller piloting spectator cameras smoothly in real time so viewers catch decisive duels and utility combos cleanly!",
+      "simpleExplanation": "Unsung storyteller piloting spectator cameras smoothly in real time so viewers catch decisive duels and utility combos cleanly!",
+      "detailedExplanation": "Unsung storyteller piloting spectator cameras smoothly in real time so viewers catch decisive duels and utility combos cleanly!\n\n**Format:** Broadcast | **Role / Focus:** Observer\n**Genre Scope:** All Genres | **Broadcast / Term:** Spectator Feed",
+      "practicalExample": "In organized events, **In-Game Observer (Esports Camera Operator)** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "Broadcast",
+      "roleName": "Observer",
+      "gameGenre": "All Genres",
+      "broadcastTerm": "Spectator Feed",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is in-game observer (esports camera operator)?",
+        "How is in-game observer (esports camera operator) used in esports?"
+      ],
+      "searchKeywords": [
+        "in-game observer (esports camera operator)",
+        "broadcast roles",
+        "all genres"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_stage_referee",
+      "canonicalName": "Tournament Admin & Stage Referee",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Officials",
+      "definition": "Enforces headset isolation, legal settings, fair technical pauses, anti-cheat inspections, and impartial rule rulings.",
+      "simpleExplanation": "Enforces headset isolation, legal settings, fair technical pauses, anti-cheat inspections, and impartial rule rulings.",
+      "detailedExplanation": "Enforces headset isolation, legal settings, fair technical pauses, anti-cheat inspections, and impartial rule rulings.\n\n**Format:** Officiating | **Role / Focus:** Referee\n**Genre Scope:** All Genres | **Broadcast / Term:** Rulebook",
+      "practicalExample": "In organized events, **Tournament Admin & Stage Referee** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "Officiating",
+      "roleName": "Referee",
+      "gameGenre": "All Genres",
+      "broadcastTerm": "Rulebook",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is tournament admin & stage referee?",
+        "How is tournament admin & stage referee used in esports?"
+      ],
+      "searchKeywords": [
+        "tournament admin & stage referee",
+        "officials",
+        "all genres"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_broadcast_prod",
+      "canonicalName": "Broadcast Director & Technical Crew",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Broadcast Roles",
+      "definition": "Coordinates live graphics overlays, replays, stage LEDs, sound-isolation booths, and low-latency multi-language streams.",
+      "simpleExplanation": "Coordinates live graphics overlays, replays, stage LEDs, sound-isolation booths, and low-latency multi-language streams.",
+      "detailedExplanation": "Coordinates live graphics overlays, replays, stage LEDs, sound-isolation booths, and low-latency multi-language streams.\n\n**Format:** Production | **Role / Focus:** Crew\n**Genre Scope:** LAN Events | **Broadcast / Term:** Control Room",
+      "practicalExample": "In organized events, **Broadcast Director & Technical Crew** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "Production",
+      "roleName": "Crew",
+      "gameGenre": "LAN Events",
+      "broadcastTerm": "Control Room",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is broadcast director & technical crew?",
+        "How is broadcast director & technical crew used in esports?"
+      ],
+      "searchKeywords": [
+        "broadcast director & technical crew",
+        "broadcast roles",
+        "lan events"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_team_org",
+      "canonicalName": "Esports Organization (Org)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Industry",
+      "definition": "Structured club managing multi-game teams, creators, sponsors, coaching facilities, merchandising, and player salaries.",
+      "simpleExplanation": "Structured club managing multi-game teams, creators, sponsors, coaching facilities, merchandising, and player salaries.",
+      "detailedExplanation": "Structured club managing multi-game teams, creators, sponsors, coaching facilities, merchandising, and player salaries.\n\n**Format:** Business | **Role / Focus:** Ownership\n**Genre Scope:** All Genres | **Broadcast / Term:** Jersey / Brand",
+      "practicalExample": "In organized events, **Esports Organization (Org)** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "Business",
+      "roleName": "Ownership",
+      "gameGenre": "All Genres",
+      "broadcastTerm": "Jersey / Brand",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is esports organization (org)?",
+        "How is esports organization (org) used in esports?"
+      ],
+      "searchKeywords": [
+        "esports organization (org)",
+        "industry",
+        "all genres"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_collegiate_grass",
+      "canonicalName": "Collegiate & Grassroots Esports",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Industry",
+      "definition": "University leagues fostering teamwork, broadcast clubs, event organization, and safe balanced campus competition.",
+      "simpleExplanation": "University leagues fostering teamwork, broadcast clubs, event organization, and safe balanced campus competition.",
+      "detailedExplanation": "University leagues fostering teamwork, broadcast clubs, event organization, and safe balanced campus competition.\n\n**Format:** Pathway | **Role / Focus:** Students / Clubs\n**Genre Scope:** All Genres | **Broadcast / Term:** Campus Cups",
+      "practicalExample": "In organized events, **Collegiate & Grassroots Esports** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "Pathway",
+      "roleName": "Students / Clubs",
+      "gameGenre": "All Genres",
+      "broadcastTerm": "Campus Cups",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is collegiate & grassroots esports?",
+        "How is collegiate & grassroots esports used in esports?"
+      ],
+      "searchKeywords": [
+        "collegiate & grassroots esports",
+        "industry",
+        "all genres"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_esports_ergonomics",
+      "canonicalName": "Player Health & Wrist Ergonomics",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Wellness",
+      "definition": "Stretching, neutral desk height, eye breaks, steady sleep, and exercise protect competitive longevity far beyond grinding 14 hrs/day.",
+      "simpleExplanation": "Stretching, neutral desk height, eye breaks, steady sleep, and exercise protect competitive longevity far beyond grinding 14 hrs/day.",
+      "detailedExplanation": "Stretching, neutral desk height, eye breaks, steady sleep, and exercise protect competitive longevity far beyond grinding 14 hrs/day.\n\n**Format:** Longevity | **Role / Focus:** All Players\n**Genre Scope:** All Genres | **Broadcast / Term:** Training",
+      "practicalExample": "In organized events, **Player Health & Wrist Ergonomics** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "Longevity",
+      "roleName": "All Players",
+      "gameGenre": "All Genres",
+      "broadcastTerm": "Training",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is player health & wrist ergonomics?",
+        "How is player health & wrist ergonomics used in esports?"
+      ],
+      "searchKeywords": [
+        "player health & wrist ergonomics",
+        "wellness",
+        "all genres"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_bootcamp",
+      "canonicalName": "Bootcamp (Pre-Tournament Prep)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Training",
+      "definition": "Focused multi-week in-person gathering synchronizing sleep, communication, strategies, and team chemistry ahead of majors.",
+      "simpleExplanation": "Focused multi-week in-person gathering synchronizing sleep, communication, strategies, and team chemistry ahead of majors.",
+      "detailedExplanation": "Focused multi-week in-person gathering synchronizing sleep, communication, strategies, and team chemistry ahead of majors.\n\n**Format:** Preparation | **Role / Focus:** Team\n**Genre Scope:** All Genres | **Broadcast / Term:** Camp",
+      "practicalExample": "In organized events, **Bootcamp (Pre-Tournament Prep)** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "Preparation",
+      "roleName": "Team",
+      "gameGenre": "All Genres",
+      "broadcastTerm": "Camp",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is bootcamp (pre-tournament prep)?",
+        "How is bootcamp (pre-tournament prep) used in esports?"
+      ],
+      "searchKeywords": [
+        "bootcamp (pre-tournament prep)",
+        "training",
+        "all genres"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_comms_clarity",
+      "canonicalName": "Team Comms & Information Discipline",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Skills",
+      "definition": "Concise unemotional callouts (location + count + HP/utility) prevent chaotic panic cluttering teammates’ audio awareness.",
+      "simpleExplanation": "Concise unemotional callouts (location + count + HP/utility) prevent chaotic panic cluttering teammates’ audio awareness.",
+      "detailedExplanation": "Concise unemotional callouts (location + count + HP/utility) prevent chaotic panic cluttering teammates’ audio awareness.\n\n**Format:** Gameplay | **Role / Focus:** All Players\n**Genre Scope:** Team Esports | **Broadcast / Term:** Mic Check",
+      "practicalExample": "In organized events, **Team Comms & Information Discipline** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "Gameplay",
+      "roleName": "All Players",
+      "gameGenre": "Team Esports",
+      "broadcastTerm": "Mic Check",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is team comms & information discipline?",
+        "How is team comms & information discipline used in esports?"
+      ],
+      "searchKeywords": [
+        "team comms & information discipline",
+        "skills",
+        "team esports"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_anti_cheat",
+      "canonicalName": "Anti-Cheat Systems & Integrity",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Integrity",
+      "definition": "Software and hardware inspections detecting unauthorized aim/wall modifications preserving trustworthy competition.",
+      "simpleExplanation": "Software and hardware inspections detecting unauthorized aim/wall modifications preserving trustworthy competition.",
+      "detailedExplanation": "Software and hardware inspections detecting unauthorized aim/wall modifications preserving trustworthy competition.\n\n**Format:** Fair Play | **Role / Focus:** Officials / Devs\n**Genre Scope:** Online / LAN | **Broadcast / Term:** Security Check",
+      "practicalExample": "In organized events, **Anti-Cheat Systems & Integrity** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "Fair Play",
+      "roleName": "Officials / Devs",
+      "gameGenre": "Online / LAN",
+      "broadcastTerm": "Security Check",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is anti-cheat systems & integrity?",
+        "How is anti-cheat systems & integrity used in esports?"
+      ],
+      "searchKeywords": [
+        "anti-cheat systems & integrity",
+        "integrity",
+        "online / lan"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_match_fixing_ban",
+      "canonicalName": "Anti-Match-Fixing & Integrity Bodies",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Integrity",
+      "definition": "Strict independent investigations and permanent sanctions guarding esports from bribery, tanking, or illegal insider leaks.",
+      "simpleExplanation": "Strict independent investigations and permanent sanctions guarding esports from bribery, tanking, or illegal insider leaks.",
+      "detailedExplanation": "Strict independent investigations and permanent sanctions guarding esports from bribery, tanking, or illegal insider leaks.\n\n**Format:** Governance | **Role / Focus:** Regulators\n**Genre Scope:** All Genres | **Broadcast / Term:** Ethics Code",
+      "practicalExample": "In organized events, **Anti-Match-Fixing & Integrity Bodies** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "Governance",
+      "roleName": "Regulators",
+      "gameGenre": "All Genres",
+      "broadcastTerm": "Ethics Code",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is anti-match-fixing & integrity bodies?",
+        "How is anti-match-fixing & integrity bodies used in esports?"
+      ],
+      "searchKeywords": [
+        "anti-match-fixing & integrity bodies",
+        "integrity",
+        "all genres"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_soundproof_booths",
+      "canonicalName": "Soundproof Booths & White-Noise Headsets",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "LAN Tech",
+      "definition": "Dual-layer acoustic isolation plus aviation headsets preventing crowd roars from tipping off sneaky flanks or hidden plays!",
+      "simpleExplanation": "Dual-layer acoustic isolation plus aviation headsets preventing crowd roars from tipping off sneaky flanks or hidden plays!",
+      "detailedExplanation": "Dual-layer acoustic isolation plus aviation headsets preventing crowd roars from tipping off sneaky flanks or hidden plays!\n\n**Format:** Stage Integrity | **Role / Focus:** Admins / Players\n**Genre Scope:** LAN Finals | **Broadcast / Term:** Stage Hardware",
+      "practicalExample": "In organized events, **Soundproof Booths & White-Noise Headsets** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "Stage Integrity",
+      "roleName": "Admins / Players",
+      "gameGenre": "LAN Finals",
+      "broadcastTerm": "Stage Hardware",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is soundproof booths & white-noise headsets?",
+        "How is soundproof booths & white-noise headsets used in esports?"
+      ],
+      "searchKeywords": [
+        "soundproof booths & white-noise headsets",
+        "lan tech",
+        "lan finals"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_technical_pause",
+      "canonicalName": "Technical Pause Protocol",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Rules",
+      "definition": "Approved halt for genuine PC crashes, peripheral failures, or server drops—never abused for free mid-round coaching talks.",
+      "simpleExplanation": "Approved halt for genuine PC crashes, peripheral failures, or server drops—never abused for free mid-round coaching talks.",
+      "detailedExplanation": "Approved halt for genuine PC crashes, peripheral failures, or server drops—never abused for free mid-round coaching talks.\n\n**Format:** Fair Play | **Role / Focus:** Referees\n**Genre Scope:** LAN / Online | **Broadcast / Term:** Pause Screen",
+      "practicalExample": "In organized events, **Technical Pause Protocol** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "Fair Play",
+      "roleName": "Referees",
+      "gameGenre": "LAN / Online",
+      "broadcastTerm": "Pause Screen",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is technical pause protocol?",
+        "How is technical pause protocol used in esports?"
+      ],
+      "searchKeywords": [
+        "technical pause protocol",
+        "rules",
+        "lan / online"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_stats_kda_adr",
+      "canonicalName": "Common Esports Stats (K/D/A, ADR, CS/min)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Broadcast Terms",
+      "definition": "**K/D/A** tracks kills/deaths/assists; **ADR** tracks average damage per round (FPS); **CS/min** tracks farm efficiency (MOBA).",
+      "simpleExplanation": "**K/D/A** tracks kills/deaths/assists; **ADR** tracks average damage per round (FPS); **CS/min** tracks farm efficiency (MOBA).",
+      "detailedExplanation": "**K/D/A** tracks kills/deaths/assists; **ADR** tracks average damage per round (FPS); **CS/min** tracks farm efficiency (MOBA).\n\n**Format:** Analytics | **Role / Focus:** Analysts / Viewers\n**Genre Scope:** MOBA / FPS | **Broadcast / Term:** Scoreboard",
+      "practicalExample": "In organized events, **Common Esports Stats (K/D/A, ADR, CS/min)** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "Analytics",
+      "roleName": "Analysts / Viewers",
+      "gameGenre": "MOBA / FPS",
+      "broadcastTerm": "Scoreboard",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is common esports stats (k/d/a, adr, cs/min)?",
+        "How is common esports stats (k/d/a, adr, cs/min) used in esports?"
+      ],
+      "searchKeywords": [
+        "common esports stats (k/d/a, adr, cs/min)",
+        "broadcast terms",
+        "moba / fps"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_win_prob_overlay",
+      "canonicalName": "Live Win-Probability & Gold-Diff Graphs",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Broadcast Terms",
+      "definition": "Dynamic curves estimating momentum shifts visually while reminding viewers numbers never capture brave clutch execution!",
+      "simpleExplanation": "Dynamic curves estimating momentum shifts visually while reminding viewers numbers never capture brave clutch execution!",
+      "detailedExplanation": "Dynamic curves estimating momentum shifts visually while reminding viewers numbers never capture brave clutch execution!\n\n**Format:** Analytics | **Role / Focus:** Broadcast\n**Genre Scope:** All Genres | **Broadcast / Term:** Overlay",
+      "practicalExample": "In organized events, **Live Win-Probability & Gold-Diff Graphs** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "Analytics",
+      "roleName": "Broadcast",
+      "gameGenre": "All Genres",
+      "broadcastTerm": "Overlay",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is live win-probability & gold-diff graphs?",
+        "How is live win-probability & gold-diff graphs used in esports?"
+      ],
+      "searchKeywords": [
+        "live win-probability & gold-diff graphs",
+        "broadcast terms",
+        "all genres"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_watch_party_costream",
+      "canonicalName": "Co-Streaming & Watch Parties",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Broadcast Terms",
+      "definition": "Licensed creators broadcasting official tournament feeds with relaxed personality commentary broadening community reach.",
+      "simpleExplanation": "Licensed creators broadcasting official tournament feeds with relaxed personality commentary broadening community reach.",
+      "detailedExplanation": "Licensed creators broadcasting official tournament feeds with relaxed personality commentary broadening community reach.\n\n**Format:** Distribution | **Role / Focus:** Creators\n**Genre Scope:** Online | **Broadcast / Term:** Community Feed",
+      "practicalExample": "In organized events, **Co-Streaming & Watch Parties** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "Distribution",
+      "roleName": "Creators",
+      "gameGenre": "Online",
+      "broadcastTerm": "Community Feed",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is co-streaming & watch parties?",
+        "How is co-streaming & watch parties used in esports?"
+      ],
+      "searchKeywords": [
+        "co-streaming & watch parties",
+        "broadcast terms",
+        "online"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_clean_feed_world",
+      "canonicalName": "World Feed vs. Regional Broadcasts",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Broadcast Terms",
+      "definition": "Clean observer video shipped globally so independent regional crews layer tailored commentary in dozens of languages.",
+      "simpleExplanation": "Clean observer video shipped globally so independent regional crews layer tailored commentary in dozens of languages.",
+      "detailedExplanation": "Clean observer video shipped globally so independent regional crews layer tailored commentary in dozens of languages.\n\n**Format:** Production | **Role / Focus:** Crew\n**Genre Scope:** International | **Broadcast / Term:** Multi-Lang",
+      "practicalExample": "In organized events, **World Feed vs. Regional Broadcasts** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "Production",
+      "roleName": "Crew",
+      "gameGenre": "International",
+      "broadcastTerm": "Multi-Lang",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is world feed vs. regional broadcasts?",
+        "How is world feed vs. regional broadcasts used in esports?"
+      ],
+      "searchKeywords": [
+        "world feed vs. regional broadcasts",
+        "broadcast terms",
+        "international"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_replay_vod_lib",
+      "canonicalName": "Instant Replays & Post-Match Highlights",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Broadcast Terms",
+      "definition": "Dedicated operators cutting slow-motion key angles moments after frantic teamfights conclude to illuminate subtle skill.",
+      "simpleExplanation": "Dedicated operators cutting slow-motion key angles moments after frantic teamfights conclude to illuminate subtle skill.",
+      "detailedExplanation": "Dedicated operators cutting slow-motion key angles moments after frantic teamfights conclude to illuminate subtle skill.\n\n**Format:** Production | **Role / Focus:** Replay Ops\n**Genre Scope:** LAN / Stream | **Broadcast / Term:** Replay Wipe",
+      "practicalExample": "In organized events, **Instant Replays & Post-Match Highlights** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "Production",
+      "roleName": "Replay Ops",
+      "gameGenre": "LAN / Stream",
+      "broadcastTerm": "Replay Wipe",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is instant replays & post-match highlights?",
+        "How is instant replays & post-match highlights used in esports?"
+      ],
+      "searchKeywords": [
+        "instant replays & post-match highlights",
+        "broadcast terms",
+        "lan / stream"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_lan_cafe_roots",
+      "canonicalName": "Early LAN & Arcade Origins (History)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "History",
+      "definition": "Competitive gaming evolved naturally from 1970s–80s arcade scoreboards and 1990s campus LAN rooms into modern stadium broadcasts.",
+      "simpleExplanation": "Competitive gaming evolved naturally from 1970s–80s arcade scoreboards and 1990s campus LAN rooms into modern stadium broadcasts.",
+      "detailedExplanation": "Competitive gaming evolved naturally from 1970s–80s arcade scoreboards and 1990s campus LAN rooms into modern stadium broadcasts.\n\n**Format:** Evolution | **Role / Focus:** Grassroots\n**Genre Scope:** Arcade / PC / RTS | **Broadcast / Term:** Historic Scene",
+      "practicalExample": "In organized events, **Early LAN & Arcade Origins (History)** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "Evolution",
+      "roleName": "Grassroots",
+      "gameGenre": "Arcade / PC / RTS",
+      "broadcastTerm": "Historic Scene",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is early lan & arcade origins (history)?",
+        "How is early lan & arcade origins (history) used in esports?"
+      ],
+      "searchKeywords": [
+        "early lan & arcade origins (history)",
+        "history",
+        "arcade / pc / rts"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_multi_sport_events",
+      "canonicalName": "Esports in Multi-Sport Games",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "History",
+      "definition": "Growing international recognition including formal medal events at the **Asian Games** and evolving Olympic esports initiatives.",
+      "simpleExplanation": "Growing international recognition including formal medal events at the **Asian Games** and evolving Olympic esports initiatives.",
+      "detailedExplanation": "Growing international recognition including formal medal events at the **Asian Games** and evolving Olympic esports initiatives.\n\n**Format:** Recognition | **Role / Focus:** Federations\n**Genre Scope:** Varied | **Broadcast / Term:** Medal Events",
+      "practicalExample": "In organized events, **Esports in Multi-Sport Games** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "Recognition",
+      "roleName": "Federations",
+      "gameGenre": "Varied",
+      "broadcastTerm": "Medal Events",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is esports in multi-sport games?",
+        "How is esports in multi-sport games used in esports?"
+      ],
+      "searchKeywords": [
+        "esports in multi-sport games",
+        "history",
+        "varied"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_prize_pool_crowdfund",
+      "canonicalName": "Prize Pools & Revenue Diversification",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Industry",
+      "definition": "Healthy ecosystems balance sponsorships, media rights, live tickets, merch, and in-game team items beyond headline prize totals alone.",
+      "simpleExplanation": "Healthy ecosystems balance sponsorships, media rights, live tickets, merch, and in-game team items beyond headline prize totals alone.",
+      "detailedExplanation": "Healthy ecosystems balance sponsorships, media rights, live tickets, merch, and in-game team items beyond headline prize totals alone.\n\n**Format:** Business | **Role / Focus:** Publishers / Orgs\n**Genre Scope:** All Genres | **Broadcast / Term:** Sponsorship",
+      "practicalExample": "In organized events, **Prize Pools & Revenue Diversification** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "Business",
+      "roleName": "Publishers / Orgs",
+      "gameGenre": "All Genres",
+      "broadcastTerm": "Sponsorship",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is prize pools & revenue diversification?",
+        "How is prize pools & revenue diversification used in esports?"
+      ],
+      "searchKeywords": [
+        "prize pools & revenue diversification",
+        "industry",
+        "all genres"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_publisher_ip",
+      "canonicalName": "Publisher Control vs. Traditional Open Sports",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Industry",
+      "definition": "Unlike football (owned by nobody), every video game’s code and IP belongs to its **publisher**, shaping rules, patches, and leagues tightly.",
+      "simpleExplanation": "Unlike football (owned by nobody), every video game’s code and IP belongs to its **publisher**, shaping rules, patches, and leagues tightly.",
+      "detailedExplanation": "Unlike football (owned by nobody), every video game’s code and IP belongs to its **publisher**, shaping rules, patches, and leagues tightly.\n\n**Format:** Governance | **Role / Focus:** Publishers\n**Genre Scope:** All Genres | **Broadcast / Term:** IP Law",
+      "practicalExample": "In organized events, **Publisher Control vs. Traditional Open Sports** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "Governance",
+      "roleName": "Publishers",
+      "gameGenre": "All Genres",
+      "broadcastTerm": "IP Law",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is publisher control vs. traditional open sports?",
+        "How is publisher control vs. traditional open sports used in esports?"
+      ],
+      "searchKeywords": [
+        "publisher control vs. traditional open sports",
+        "industry",
+        "all genres"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_roster_shuffle",
+      "canonicalName": "Transfer Windows & Roster Moves",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Industry",
+      "definition": "Scheduled periods when squads negotiate buyouts, loans, or free-agent signings without destabilizing active mid-tournament integrity.",
+      "simpleExplanation": "Scheduled periods when squads negotiate buyouts, loans, or free-agent signings without destabilizing active mid-tournament integrity.",
+      "detailedExplanation": "Scheduled periods when squads negotiate buyouts, loans, or free-agent signings without destabilizing active mid-tournament integrity.\n\n**Format:** Ecosystem | **Role / Focus:** Orgs / Players\n**Genre Scope:** All Leagues | **Broadcast / Term:** Off-Season",
+      "practicalExample": "In organized events, **Transfer Windows & Roster Moves** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "Ecosystem",
+      "roleName": "Orgs / Players",
+      "gameGenre": "All Leagues",
+      "broadcastTerm": "Off-Season",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is transfer windows & roster moves?",
+        "How is transfer windows & roster moves used in esports?"
+      ],
+      "searchKeywords": [
+        "transfer windows & roster moves",
+        "industry",
+        "all leagues"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_tilt_recovery",
+      "canonicalName": "\"Tilt\" & Emotional Reset",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Psychology",
+      "definition": "Frustration spiraling mistakes downward—countered via steady breath resets, short breaks, and supportive teammates.",
+      "simpleExplanation": "Frustration spiraling mistakes downward—countered via steady breath resets, short breaks, and supportive teammates.",
+      "detailedExplanation": "Frustration spiraling mistakes downward—countered via steady breath resets, short breaks, and supportive teammates.\n\n**Format:** Performance | **Role / Focus:** Players\n**Genre Scope:** All Genres | **Broadcast / Term:** Mental Game",
+      "practicalExample": "In organized events, **\"Tilt\" & Emotional Reset** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "Performance",
+      "roleName": "Players",
+      "gameGenre": "All Genres",
+      "broadcastTerm": "Mental Game",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is \"tilt\" & emotional reset?",
+        "How is \"tilt\" & emotional reset used in esports?"
+      ],
+      "searchKeywords": [
+        "\"tilt\" & emotional reset",
+        "psychology",
+        "all genres"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_burnout_esports",
+      "canonicalName": "Competitive Burnout & Career Transitions",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Wellness",
+      "definition": "Smart organizations foster healthy schedules, education paths, and transitions into coaching, content, broadcasting, or dev careers.",
+      "simpleExplanation": "Smart organizations foster healthy schedules, education paths, and transitions into coaching, content, broadcasting, or dev careers.",
+      "detailedExplanation": "Smart organizations foster healthy schedules, education paths, and transitions into coaching, content, broadcasting, or dev careers.\n\n**Format:** Longevity | **Role / Focus:** Players / Orgs\n**Genre Scope:** All Genres | **Broadcast / Term:** Welfare",
+      "practicalExample": "In organized events, **Competitive Burnout & Career Transitions** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "Longevity",
+      "roleName": "Players / Orgs",
+      "gameGenre": "All Genres",
+      "broadcastTerm": "Welfare",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is competitive burnout & career transitions?",
+        "How is competitive burnout & career transitions used in esports?"
+      ],
+      "searchKeywords": [
+        "competitive burnout & career transitions",
+        "wellness",
+        "all genres"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_server_lag_ping_fair",
+      "canonicalName": "Ping Fairness & Server Regions",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "LAN Tech",
+      "definition": "Online regional cups pick central neutral servers minimizing unfair latency gaps across continents.",
+      "simpleExplanation": "Online regional cups pick central neutral servers minimizing unfair latency gaps across continents.",
+      "detailedExplanation": "Online regional cups pick central neutral servers minimizing unfair latency gaps across continents.\n\n**Format:** Networking | **Role / Focus:** Admins\n**Genre Scope:** Online | **Broadcast / Term:** Latency",
+      "practicalExample": "In organized events, **Ping Fairness & Server Regions** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "Networking",
+      "roleName": "Admins",
+      "gameGenre": "Online",
+      "broadcastTerm": "Latency",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is ping fairness & server regions?",
+        "How is ping fairness & server regions used in esports?"
+      ],
+      "searchKeywords": [
+        "ping fairness & server regions",
+        "lan tech",
+        "online"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_colorblind_hud_cast",
+      "canonicalName": "Accessible Esports Broadcast Overlays",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Broadcast Terms",
+      "definition": "Crisp team-colored silhouettes, large minimaps, and colorblind-safe contrast help first-time viewers follow frantic action immediately.",
+      "simpleExplanation": "Crisp team-colored silhouettes, large minimaps, and colorblind-safe contrast help first-time viewers follow frantic action immediately.",
+      "detailedExplanation": "Crisp team-colored silhouettes, large minimaps, and colorblind-safe contrast help first-time viewers follow frantic action immediately.\n\n**Format:** UX | **Role / Focus:** Broadcasters\n**Genre Scope:** All Genres | **Broadcast / Term:** Team Colors",
+      "practicalExample": "In organized events, **Accessible Esports Broadcast Overlays** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "UX",
+      "roleName": "Broadcasters",
+      "gameGenre": "All Genres",
+      "broadcastTerm": "Team Colors",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is accessible esports broadcast overlays?",
+        "How is accessible esports broadcast overlays used in esports?"
+      ],
+      "searchKeywords": [
+        "accessible esports broadcast overlays",
+        "broadcast terms",
+        "all genres"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_walkout_ceremony",
+      "canonicalName": "Walkouts, Opening Ceremonies & Storytelling",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Broadcast Terms",
+      "definition": "Live music, hype films, and dramatic player introductions frame matches like unforgettable championship prize fights.",
+      "simpleExplanation": "Live music, hype films, and dramatic player introductions frame matches like unforgettable championship prize fights.",
+      "detailedExplanation": "Live music, hype films, and dramatic player introductions frame matches like unforgettable championship prize fights.\n\n**Format:** Showmanship | **Role / Focus:** Production\n**Genre Scope:** Arena LANs | **Broadcast / Term:** Stage Show",
+      "practicalExample": "In organized events, **Walkouts, Opening Ceremonies & Storytelling** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "Showmanship",
+      "roleName": "Production",
+      "gameGenre": "Arena LANs",
+      "broadcastTerm": "Stage Show",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is walkouts, opening ceremonies & storytelling?",
+        "How is walkouts, opening ceremonies & storytelling used in esports?"
+      ],
+      "searchKeywords": [
+        "walkouts, opening ceremonies & storytelling",
+        "broadcast terms",
+        "arena lans"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_smurf_grief_ethics",
+      "canonicalName": "Sportsmanship (GG / GLHF) vs. Griefing",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Integrity",
+      "definition": "**GLHF** (\"good luck, have fun\") and **GG** (\"good game\") uphold timeless mutual respect rejecting toxicity, smurfing, or abuse.",
+      "simpleExplanation": "**GLHF** (\"good luck, have fun\") and **GG** (\"good game\") uphold timeless mutual respect rejecting toxicity, smurfing, or abuse.",
+      "detailedExplanation": "**GLHF** (\"good luck, have fun\") and **GG** (\"good game\") uphold timeless mutual respect rejecting toxicity, smurfing, or abuse.\n\n**Format:** Etiquette | **Role / Focus:** Community\n**Genre Scope:** All Genres | **Broadcast / Term:** Match Chat",
+      "practicalExample": "In organized events, **Sportsmanship (GG / GLHF) vs. Griefing** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "Etiquette",
+      "roleName": "Community",
+      "gameGenre": "All Genres",
+      "broadcastTerm": "Match Chat",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is sportsmanship (gg / glhf) vs. griefing?",
+        "How is sportsmanship (gg / glhf) vs. griefing used in esports?"
+      ],
+      "searchKeywords": [
+        "sportsmanship (gg / glhf) vs. griefing",
+        "integrity",
+        "all genres"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_coaching_comms_rules",
+      "canonicalName": "Coach-In-Game vs. Timeout-Only Rules",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Rules",
+      "definition": "Many titles limit coach speech strictly to pre-match drafts and tactical timeouts so in-game decisions stay squarely on players’ minds.",
+      "simpleExplanation": "Many titles limit coach speech strictly to pre-match drafts and tactical timeouts so in-game decisions stay squarely on players’ minds.",
+      "detailedExplanation": "Many titles limit coach speech strictly to pre-match drafts and tactical timeouts so in-game decisions stay squarely on players’ minds.\n\n**Format:** Competitive Rules | **Role / Focus:** Coaches\n**Genre Scope:** FPS / MOBA | **Broadcast / Term:** Rulebook",
+      "practicalExample": "In organized events, **Coach-In-Game vs. Timeout-Only Rules** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "Competitive Rules",
+      "roleName": "Coaches",
+      "gameGenre": "FPS / MOBA",
+      "broadcastTerm": "Rulebook",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is coach-in-game vs. timeout-only rules?",
+        "How is coach-in-game vs. timeout-only rules used in esports?"
+      ],
+      "searchKeywords": [
+        "coach-in-game vs. timeout-only rules",
+        "rules",
+        "fps / moba"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_match_mvps",
+      "canonicalName": "MVP & Tournament Awards (Concept)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Broadcast Terms",
+      "definition": "Honors standout consistency and clutch impact across playoffs—distinguished clearly from live current-season leaderboards.",
+      "simpleExplanation": "Honors standout consistency and clutch impact across playoffs—distinguished clearly from live current-season leaderboards.",
+      "detailedExplanation": "Honors standout consistency and clutch impact across playoffs—distinguished clearly from live current-season leaderboards.\n\n**Format:** Recognition | **Role / Focus:** Panel / Stats\n**Genre Scope:** All Genres | **Broadcast / Term:** Award",
+      "practicalExample": "In organized events, **MVP & Tournament Awards (Concept)** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "Recognition",
+      "roleName": "Panel / Stats",
+      "gameGenre": "All Genres",
+      "broadcastTerm": "Award",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is mvp & tournament awards (concept)?",
+        "How is mvp & tournament awards (concept) used in esports?"
+      ],
+      "searchKeywords": [
+        "mvp & tournament awards (concept)",
+        "broadcast terms",
+        "all genres"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_dual_monitor_gear",
+      "canonicalName": "Tournament-Grade Peripherals (Consistency)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "LAN Tech",
+      "definition": "Standardized high-refresh monitors and identical PC specs ensure skill—never hardware disparity—decides victories.",
+      "simpleExplanation": "Standardized high-refresh monitors and identical PC specs ensure skill—never hardware disparity—decides victories.",
+      "detailedExplanation": "Standardized high-refresh monitors and identical PC specs ensure skill—never hardware disparity—decides victories.\n\n**Format:** Hardware | **Role / Focus:** Players\n**Genre Scope:** PC / Console | **Broadcast / Term:** Rig Check",
+      "practicalExample": "In organized events, **Tournament-Grade Peripherals (Consistency)** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "Hardware",
+      "roleName": "Players",
+      "gameGenre": "PC / Console",
+      "broadcastTerm": "Rig Check",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is tournament-grade peripherals (consistency)?",
+        "How is tournament-grade peripherals (consistency) used in esports?"
+      ],
+      "searchKeywords": [
+        "tournament-grade peripherals (consistency)",
+        "lan tech",
+        "pc / console"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_arcade_stick_hitbox",
+      "canonicalName": "Arcade Sticks & Leverless Controllers",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "LAN Tech",
+      "definition": "Specialized low-latency durable microswitch panels tailored for crisp fighting-game inputs and tournament reliability.",
+      "simpleExplanation": "Specialized low-latency durable microswitch panels tailored for crisp fighting-game inputs and tournament reliability.",
+      "detailedExplanation": "Specialized low-latency durable microswitch panels tailored for crisp fighting-game inputs and tournament reliability.\n\n**Format:** Peripherals | **Role / Focus:** FGC Players\n**Genre Scope:** Fighting | **Broadcast / Term:** Hardware",
+      "practicalExample": "In organized events, **Arcade Sticks & Leverless Controllers** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "Peripherals",
+      "roleName": "FGC Players",
+      "gameGenre": "Fighting",
+      "broadcastTerm": "Hardware",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is arcade sticks & leverless controllers?",
+        "How is arcade sticks & leverless controllers used in esports?"
+      ],
+      "searchKeywords": [
+        "arcade sticks & leverless controllers",
+        "lan tech",
+        "fighting"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_handheld_gyro_mobile",
+      "canonicalName": "Mobile Triggers, Cooling & Touch Layouts",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "LAN Tech",
+      "definition": "Tournament organizers specify exact official devices, cooling rules, and permitted finger-grip settings keeping fairness tight.",
+      "simpleExplanation": "Tournament organizers specify exact official devices, cooling rules, and permitted finger-grip settings keeping fairness tight.",
+      "detailedExplanation": "Tournament organizers specify exact official devices, cooling rules, and permitted finger-grip settings keeping fairness tight.\n\n**Format:** Hardware | **Role / Focus:** Mobile Pros\n**Genre Scope:** Mobile Esports | **Broadcast / Term:** Rig Check",
+      "practicalExample": "In organized events, **Mobile Triggers, Cooling & Touch Layouts** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "Hardware",
+      "roleName": "Mobile Pros",
+      "gameGenre": "Mobile Esports",
+      "broadcastTerm": "Rig Check",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is mobile triggers, cooling & touch layouts?",
+        "How is mobile triggers, cooling & touch layouts used in esports?"
+      ],
+      "searchKeywords": [
+        "mobile triggers, cooling & touch layouts",
+        "lan tech",
+        "mobile esports"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_dual_language_cast",
+      "canonicalName": "Dual-Feed & Sign-Language Accessibility",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Broadcast Terms",
+      "definition": "Expanding esports broadcasts with clean closed captions, varied languages, and clear visual cues welcomes global audiences.",
+      "simpleExplanation": "Expanding esports broadcasts with clean closed captions, varied languages, and clear visual cues welcomes global audiences.",
+      "detailedExplanation": "Expanding esports broadcasts with clean closed captions, varied languages, and clear visual cues welcomes global audiences.\n\n**Format:** Inclusion | **Role / Focus:** Broadcasters\n**Genre Scope:** LAN Events | **Broadcast / Term:** Access",
+      "practicalExample": "In organized events, **Dual-Feed & Sign-Language Accessibility** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "Inclusion",
+      "roleName": "Broadcasters",
+      "gameGenre": "LAN Events",
+      "broadcastTerm": "Access",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is dual-feed & sign-language accessibility?",
+        "How is dual-feed & sign-language accessibility used in esports?"
+      ],
+      "searchKeywords": [
+        "dual-feed & sign-language accessibility",
+        "broadcast terms",
+        "lan events"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_content_creator_role",
+      "canonicalName": "Content Creators vs. Pro Competitors",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Industry",
+      "definition": "**Pros** chase peak competitive titles; **creators** entertain, teach, and grow communities—both nourish thriving ecosystems!",
+      "simpleExplanation": "**Pros** chase peak competitive titles; **creators** entertain, teach, and grow communities—both nourish thriving ecosystems!",
+      "detailedExplanation": "**Pros** chase peak competitive titles; **creators** entertain, teach, and grow communities—both nourish thriving ecosystems!\n\n**Format:** Ecosystem | **Role / Focus:** Creators\n**Genre Scope:** All Genres | **Broadcast / Term:** Streaming",
+      "practicalExample": "In organized events, **Content Creators vs. Pro Competitors** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "Ecosystem",
+      "roleName": "Creators",
+      "gameGenre": "All Genres",
+      "broadcastTerm": "Streaming",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is content creators vs. pro competitors?",
+        "How is content creators vs. pro competitors used in esports?"
+      ],
+      "searchKeywords": [
+        "content creators vs. pro competitors",
+        "industry",
+        "all genres"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_grassroots_to_pro",
+      "canonicalName": "Path-to-Pro Ecosystem",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Industry",
+      "definition": "Healthy ladders move players calmly from ranked queues → college/amateur cups → semi-pro → academy → premier stages.",
+      "simpleExplanation": "Healthy ladders move players calmly from ranked queues → college/amateur cups → semi-pro → academy → premier stages.",
+      "detailedExplanation": "Healthy ladders move players calmly from ranked queues → college/amateur cups → semi-pro → academy → premier stages.\n\n**Format:** Development | **Role / Focus:** Amateurs\n**Genre Scope:** All Genres | **Broadcast / Term:** Ladder → Cup",
+      "practicalExample": "In organized events, **Path-to-Pro Ecosystem** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "Development",
+      "roleName": "Amateurs",
+      "gameGenre": "All Genres",
+      "broadcastTerm": "Ladder → Cup",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is path-to-pro ecosystem?",
+        "How is path-to-pro ecosystem used in esports?"
+      ],
+      "searchKeywords": [
+        "path-to-pro ecosystem",
+        "industry",
+        "all genres"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_match_point_format",
+      "canonicalName": "Match Point Format (Battle Royale)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Tournament Formats",
+      "definition": "Teams crossing a set point threshold must then earn **one outright match victory** to claim the championship—guaranteed thrilling climaxes!",
+      "simpleExplanation": "Teams crossing a set point threshold must then earn **one outright match victory** to claim the championship—guaranteed thrilling climaxes!",
+      "detailedExplanation": "Teams crossing a set point threshold must then earn **one outright match victory** to claim the championship—guaranteed thrilling climaxes!\n\n**Format:** Finals Twist | **Role / Focus:** Squads\n**Genre Scope:** Battle Royale | **Broadcast / Term:** Threshold",
+      "practicalExample": "In organized events, **Match Point Format (Battle Royale)** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "Finals Twist",
+      "roleName": "Squads",
+      "gameGenre": "Battle Royale",
+      "broadcastTerm": "Threshold",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is match point format (battle royale)?",
+        "How is match point format (battle royale) used in esports?"
+      ],
+      "searchKeywords": [
+        "match point format (battle royale)",
+        "tournament formats",
+        "battle royale"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_gauntlet_format",
+      "canonicalName": "King-of-the-Hill / Gauntlet Bracket",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Tournament Formats",
+      "definition": "Rewards higher regular-season finishers heavily—lower seeds fight upward sequentially while top seed awaits at the summit.",
+      "simpleExplanation": "Rewards higher regular-season finishers heavily—lower seeds fight upward sequentially while top seed awaits at the summit.",
+      "detailedExplanation": "Rewards higher regular-season finishers heavily—lower seeds fight upward sequentially while top seed awaits at the summit.\n\n**Format:** Playoffs | **Role / Focus:** Seeds\n**Genre Scope:** All Genres | **Broadcast / Term:** Climb",
+      "practicalExample": "In organized events, **King-of-the-Hill / Gauntlet Bracket** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "Playoffs",
+      "roleName": "Seeds",
+      "gameGenre": "All Genres",
+      "broadcastTerm": "Climb",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is king-of-the-hill / gauntlet bracket?",
+        "How is king-of-the-hill / gauntlet bracket used in esports?"
+      ],
+      "searchKeywords": [
+        "king-of-the-hill / gauntlet bracket",
+        "tournament formats",
+        "all genres"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_mirror_match",
+      "canonicalName": "Mirror Match vs. Counter-Pick",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Esports Terms",
+      "definition": "Identical character matchups test pure execution (**mirror**); tailored picks exploit rival structural flaws (**counter-pick**).",
+      "simpleExplanation": "Identical character matchups test pure execution (**mirror**); tailored picks exploit rival structural flaws (**counter-pick**).",
+      "detailedExplanation": "Identical character matchups test pure execution (**mirror**); tailored picks exploit rival structural flaws (**counter-pick**).\n\n**Format:** Matchup | **Role / Focus:** Players\n**Genre Scope:** Fighting / MOBA / RTS | **Broadcast / Term:** Draft",
+      "practicalExample": "In organized events, **Mirror Match vs. Counter-Pick** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "Matchup",
+      "roleName": "Players",
+      "gameGenre": "Fighting / MOBA / RTS",
+      "broadcastTerm": "Draft",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is mirror match vs. counter-pick?",
+        "How is mirror match vs. counter-pick used in esports?"
+      ],
+      "searchKeywords": [
+        "mirror match vs. counter-pick",
+        "esports terms",
+        "fighting / moba / rts"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_speedrun_charity",
+      "canonicalName": "Charity Speedrun Marathons (Culture)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Community",
+      "definition": "Warmhearted marathon broadcasts uniting clever game mastery with global charitable fundraising and joy.",
+      "simpleExplanation": "Warmhearted marathon broadcasts uniting clever game mastery with global charitable fundraising and joy.",
+      "detailedExplanation": "Warmhearted marathon broadcasts uniting clever game mastery with global charitable fundraising and joy.\n\n**Format:** Events | **Role / Focus:** Runners\n**Genre Scope:** All Genres | **Broadcast / Term:** Donation Show",
+      "practicalExample": "In organized events, **Charity Speedrun Marathons (Culture)** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "Events",
+      "roleName": "Runners",
+      "gameGenre": "All Genres",
+      "broadcastTerm": "Donation Show",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is charity speedrun marathons (culture)?",
+        "How is charity speedrun marathons (culture) used in esports?"
+      ],
+      "searchKeywords": [
+        "charity speedrun marathons (culture)",
+        "community",
+        "all genres"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_esports_women_init",
+      "canonicalName": "Inclusive Women’s & Mixed Circuits",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Industry",
+      "definition": "Dedicated competitive pathways and zero-harassment codes expand safe access and representation across competitive gaming.",
+      "simpleExplanation": "Dedicated competitive pathways and zero-harassment codes expand safe access and representation across competitive gaming.",
+      "detailedExplanation": "Dedicated competitive pathways and zero-harassment codes expand safe access and representation across competitive gaming.\n\n**Format:** Inclusion | **Role / Focus:** Leagues\n**Genre Scope:** All Genres | **Broadcast / Term:** Circuit",
+      "practicalExample": "In organized events, **Inclusive Women’s & Mixed Circuits** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "Inclusion",
+      "roleName": "Leagues",
+      "gameGenre": "All Genres",
+      "broadcastTerm": "Circuit",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is inclusive women’s & mixed circuits?",
+        "How is inclusive women’s & mixed circuits used in esports?"
+      ],
+      "searchKeywords": [
+        "inclusive women’s & mixed circuits",
+        "industry",
+        "all genres"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_broadcast_delay",
+      "canonicalName": "Spectator Broadcast Delay (Anti-Ghosting)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Integrity",
+      "definition": "Holding public livestreams slightly behind real time prevents sneaky viewers from relaying live hidden positions (\"stream sniping\").",
+      "simpleExplanation": "Holding public livestreams slightly behind real time prevents sneaky viewers from relaying live hidden positions (\"stream sniping\").",
+      "detailedExplanation": "Holding public livestreams slightly behind real time prevents sneaky viewers from relaying live hidden positions (\"stream sniping\").\n\n**Format:** Anti-Cheat | **Role / Focus:** Admins\n**Genre Scope:** Online / Live | **Broadcast / Term:** Delay Timer",
+      "practicalExample": "In organized events, **Spectator Broadcast Delay (Anti-Ghosting)** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "Anti-Cheat",
+      "roleName": "Admins",
+      "gameGenre": "Online / Live",
+      "broadcastTerm": "Delay Timer",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is spectator broadcast delay (anti-ghosting)?",
+        "How is spectator broadcast delay (anti-ghosting) used in esports?"
+      ],
+      "searchKeywords": [
+        "spectator broadcast delay (anti-ghosting)",
+        "integrity",
+        "online / live"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_clutch_factor_stats",
+      "canonicalName": "Impact Rating vs. Raw Kills",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Broadcast Terms",
+      "definition": "Modern analytics weigh context—opening duels, bomb plants, assists, and trades—rather than inflating raw scoreboard kills blindly.",
+      "simpleExplanation": "Modern analytics weigh context—opening duels, bomb plants, assists, and trades—rather than inflating raw scoreboard kills blindly.",
+      "detailedExplanation": "Modern analytics weigh context—opening duels, bomb plants, assists, and trades—rather than inflating raw scoreboard kills blindly.\n\n**Format:** Analytics | **Role / Focus:** Analysts\n**Genre Scope:** All Genres | **Broadcast / Term:** Stats",
+      "practicalExample": "In organized events, **Impact Rating vs. Raw Kills** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "Analytics",
+      "roleName": "Analysts",
+      "gameGenre": "All Genres",
+      "broadcastTerm": "Stats",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is impact rating vs. raw kills?",
+        "How is impact rating vs. raw kills used in esports?"
+      ],
+      "searchKeywords": [
+        "impact rating vs. raw kills",
+        "broadcast terms",
+        "all genres"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_clutch_crowd_etiquette",
+      "canonicalName": "Live Arena Crowd Etiquette",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Community",
+      "definition": "Electric cheers celebrate bold plays respectfully while honoring quiet integrity norms during blind clutches or audio moments.",
+      "simpleExplanation": "Electric cheers celebrate bold plays respectfully while honoring quiet integrity norms during blind clutches or audio moments.",
+      "detailedExplanation": "Electric cheers celebrate bold plays respectfully while honoring quiet integrity norms during blind clutches or audio moments.\n\n**Format:** Culture | **Role / Focus:** Spectators\n**Genre Scope:** LAN Events | **Broadcast / Term:** Venue",
+      "practicalExample": "In organized events, **Live Arena Crowd Etiquette** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "Culture",
+      "roleName": "Spectators",
+      "gameGenre": "LAN Events",
+      "broadcastTerm": "Venue",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is live arena crowd etiquette?",
+        "How is live arena crowd etiquette used in esports?"
+      ],
+      "searchKeywords": [
+        "live arena crowd etiquette",
+        "community",
+        "lan events"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_lan_setup_checklist",
+      "canonicalName": "Esports Event Logistics Basics",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Industry",
+      "definition": "Requires wired gigabit power/network redundancy, spares, backup streams, stage rules, fair brackets, and accessible seating.",
+      "simpleExplanation": "Requires wired gigabit power/network redundancy, spares, backup streams, stage rules, fair brackets, and accessible seating.",
+      "detailedExplanation": "Requires wired gigabit power/network redundancy, spares, backup streams, stage rules, fair brackets, and accessible seating.\n\n**Format:** Operations | **Role / Focus:** Organizers\n**Genre Scope:** Campus / Pro | **Broadcast / Term:** Run of Show",
+      "practicalExample": "In organized events, **Esports Event Logistics Basics** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "Operations",
+      "roleName": "Organizers",
+      "gameGenre": "Campus / Pro",
+      "broadcastTerm": "Run of Show",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is esports event logistics basics?",
+        "How is esports event logistics basics used in esports?"
+      ],
+      "searchKeywords": [
+        "esports event logistics basics",
+        "industry",
+        "campus / pro"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_glossary_glhf_gg",
+      "canonicalName": "Classic Esports Chat Shorthand (GLHF, GG, WP, NT)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Broadcast Terms",
+      "definition": "*GLHF* (Good Luck Have Fun), *GG* (Good Game), *WP* (Well Played), *NT* (Nice Try)—sportsmanship in two quick keystrokes.",
+      "simpleExplanation": "*GLHF* (Good Luck Have Fun), *GG* (Good Game), *WP* (Well Played), *NT* (Nice Try)—sportsmanship in two quick keystrokes.",
+      "detailedExplanation": "*GLHF* (Good Luck Have Fun), *GG* (Good Game), *WP* (Well Played), *NT* (Nice Try)—sportsmanship in two quick keystrokes.\n\n**Format:** Language | **Role / Focus:** Community\n**Genre Scope:** All Genres | **Broadcast / Term:** Etiquette",
+      "practicalExample": "In organized events, **Classic Esports Chat Shorthand (GLHF, GG, WP, NT)** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "Language",
+      "roleName": "Community",
+      "gameGenre": "All Genres",
+      "broadcastTerm": "Etiquette",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is classic esports chat shorthand (glhf, gg, wp, nt)?",
+        "How is classic esports chat shorthand (glhf, gg, wp, nt) used in esports?"
+      ],
+      "searchKeywords": [
+        "classic esports chat shorthand (glhf, gg, wp, nt)",
+        "broadcast terms",
+        "all genres"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_glossary_nerf_meta",
+      "canonicalName": "Patch Meta Shifts in Championships",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Esports Terms",
+      "definition": "Minor percentage changes rebalance entire global pick-rates and team identities between competitive splits.",
+      "simpleExplanation": "Minor percentage changes rebalance entire global pick-rates and team identities between competitive splits.",
+      "detailedExplanation": "Minor percentage changes rebalance entire global pick-rates and team identities between competitive splits.\n\n**Format:** Strategy | **Role / Focus:** Coaches\n**Genre Scope:** Live-Service | **Broadcast / Term:** Patch Notes",
+      "practicalExample": "In organized events, **Patch Meta Shifts in Championships** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "Strategy",
+      "roleName": "Coaches",
+      "gameGenre": "Live-Service",
+      "broadcastTerm": "Patch Notes",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is patch meta shifts in championships?",
+        "How is patch meta shifts in championships used in esports?"
+      ],
+      "searchKeywords": [
+        "patch meta shifts in championships",
+        "esports terms",
+        "live-service"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_glossary_afk_dc",
+      "canonicalName": "Disconnect (DC), Lag Spike & Reconnect Rules",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Rules",
+      "definition": "Clear rules specifying maximum pause windows and remake thresholds whenever unexpected ISP outages interrupt active play.",
+      "simpleExplanation": "Clear rules specifying maximum pause windows and remake thresholds whenever unexpected ISP outages interrupt active play.",
+      "detailedExplanation": "Clear rules specifying maximum pause windows and remake thresholds whenever unexpected ISP outages interrupt active play.\n\n**Format:** Fair Play | **Role / Focus:** Admins\n**Genre Scope:** Online | **Broadcast / Term:** Match Rules",
+      "practicalExample": "In organized events, **Disconnect (DC), Lag Spike & Reconnect Rules** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "Fair Play",
+      "roleName": "Admins",
+      "gameGenre": "Online",
+      "broadcastTerm": "Match Rules",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is disconnect (dc), lag spike & reconnect rules?",
+        "How is disconnect (dc), lag spike & reconnect rules used in esports?"
+      ],
+      "searchKeywords": [
+        "disconnect (dc), lag spike & reconnect rules",
+        "rules",
+        "online"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_glossary_roster_lock",
+      "canonicalName": "Roster Lock Deadline",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Rules",
+      "definition": "Cutoff date fixing registered starting and sub players before playoffs—blocking desperate last-minute hired replacements.",
+      "simpleExplanation": "Cutoff date fixing registered starting and sub players before playoffs—blocking desperate last-minute hired replacements.",
+      "detailedExplanation": "Cutoff date fixing registered starting and sub players before playoffs—blocking desperate last-minute hired replacements.\n\n**Format:** Governance | **Role / Focus:** Orgs\n**Genre Scope:** Leagues | **Broadcast / Term:** Submission",
+      "practicalExample": "In organized events, **Roster Lock Deadline** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "Governance",
+      "roleName": "Orgs",
+      "gameGenre": "Leagues",
+      "broadcastTerm": "Submission",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is roster lock deadline?",
+        "How is roster lock deadline used in esports?"
+      ],
+      "searchKeywords": [
+        "roster lock deadline",
+        "rules",
+        "leagues"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_glossary_doping_rules",
+      "canonicalName": "Esports Anti-Doping & Health Standards",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Integrity",
+      "definition": "Leading international circuits adopt clean-competition guidelines guarding focus, fair health, and long-term player wellbeing.",
+      "simpleExplanation": "Leading international circuits adopt clean-competition guidelines guarding focus, fair health, and long-term player wellbeing.",
+      "detailedExplanation": "Leading international circuits adopt clean-competition guidelines guarding focus, fair health, and long-term player wellbeing.\n\n**Format:** Governance | **Role / Focus:** Officials\n**Genre Scope:** Major LANs | **Broadcast / Term:** Compliance",
+      "practicalExample": "In organized events, **Esports Anti-Doping & Health Standards** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "Governance",
+      "roleName": "Officials",
+      "gameGenre": "Major LANs",
+      "broadcastTerm": "Compliance",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is esports anti-doping & health standards?",
+        "How is esports anti-doping & health standards used in esports?"
+      ],
+      "searchKeywords": [
+        "esports anti-doping & health standards",
+        "integrity",
+        "major lans"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_glossary_dual_cast_desk",
+      "canonicalName": "Broadcast Talent Pipeline & Preparation",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Broadcast Roles",
+      "definition": "Great casters research team tendencies, head-to-head histories, and pronunciation sheets diligently hours before hitting the mic.",
+      "simpleExplanation": "Great casters research team tendencies, head-to-head histories, and pronunciation sheets diligently hours before hitting the mic.",
+      "detailedExplanation": "Great casters research team tendencies, head-to-head histories, and pronunciation sheets diligently hours before hitting the mic.\n\n**Format:** Craft | **Role / Focus:** Casters\n**Genre Scope:** All Genres | **Broadcast / Term:** Prep Notes",
+      "practicalExample": "In organized events, **Broadcast Talent Pipeline & Preparation** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "Craft",
+      "roleName": "Casters",
+      "gameGenre": "All Genres",
+      "broadcastTerm": "Prep Notes",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is broadcast talent pipeline & preparation?",
+        "How is broadcast talent pipeline & preparation used in esports?"
+      ],
+      "searchKeywords": [
+        "broadcast talent pipeline & preparation",
+        "broadcast roles",
+        "all genres"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_glossary_no_live_scores",
+      "canonicalName": "About Current Esports Scores & Rankings",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Reference Note",
+      "definition": "DOERA stores durable esports rules, formats, roles, and terminology offline—verify live scores, team standings, rosters, and fixtures via live trackers!",
+      "simpleExplanation": "DOERA stores durable esports rules, formats, roles, and terminology offline—verify live scores, team standings, rosters, and fixtures via live trackers!",
+      "detailedExplanation": "DOERA stores durable esports rules, formats, roles, and terminology offline—verify live scores, team standings, rosters, and fixtures via live trackers!\n\n**Format:** Verification Boundary | **Role / Focus:** Offline Reference\n**Genre Scope:** All Genres | **Broadcast / Term:** Disclaimer",
+      "practicalExample": "In organized events, **About Current Esports Scores & Rankings** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "Verification Boundary",
+      "roleName": "Offline Reference",
+      "gameGenre": "All Genres",
+      "broadcastTerm": "Disclaimer",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is about current esports scores & rankings?",
+        "How is about current esports scores & rankings used in esports?"
+      ],
+      "searchKeywords": [
+        "about current esports scores & rankings",
+        "reference note",
+        "all genres"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_esports_glossary_grassroots_orgs",
+      "canonicalName": "School & College Esports Club Charter",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "esports",
+      "topic": "Industry",
+      "definition": "Healthy campus clubs balance academics, sleep, sportsmanship, rotating leadership, broadcast learning, and welcoming beginner brackets.",
+      "simpleExplanation": "Healthy campus clubs balance academics, sleep, sportsmanship, rotating leadership, broadcast learning, and welcoming beginner brackets.",
+      "detailedExplanation": "Healthy campus clubs balance academics, sleep, sportsmanship, rotating leadership, broadcast learning, and welcoming beginner brackets.\n\n**Format:** Pathway | **Role / Focus:** Clubs\n**Genre Scope:** All Genres | **Broadcast / Term:** Student Guide",
+      "practicalExample": "In organized events, **School & College Esports Club Charter** keeps competition clear, fair, and exciting to watch.",
+      "tournamentFormat": "Pathway",
+      "roleName": "Clubs",
+      "gameGenre": "All Genres",
+      "broadcastTerm": "Student Guide",
+      "relatedConcepts": [
+        "ent_esports_overview",
+        "ent_esports_swiss_system"
+      ],
+      "commonQuestions": [
+        "What is school & college esports club charter?",
+        "How is school & college esports club charter used in esports?"
+      ],
+      "searchKeywords": [
+        "school & college esports club charter",
+        "industry",
+        "all genres"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Esports Reference (established tournament structures, roles, genres & integrity principles; zero live rankings/scores/upcoming fixtures)",
+      "lastVerifiedDate": "2026-12-26"
+    }
+  ]
 }

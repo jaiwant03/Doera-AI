@@ -40,6 +40,12 @@ import {
   getHealthTopicById,
   isExplicitHealthTrigger,
 } from './healthSupportService.js';
+import {
+  answerEntertainmentQuery,
+  findEntertainmentRecord,
+  getEntertainmentTopicById,
+  isExplicitEntertainmentTrigger,
+} from './entertainmentSupportService.js';
 
 const KNOWLEDGE_TOPICS = {
   artificial_intelligence: {
@@ -600,6 +606,9 @@ function getTopicById(id) {
   if (String(id).startsWith('health:')) {
     return getHealthTopicById(id);
   }
+  if (String(id).startsWith('ent:')) {
+    return getEntertainmentTopicById(id);
+  }
   if (KNOWLEDGE_TOPICS[id]) return KNOWLEDGE_TOPICS[id];
   const fileConcept = getConceptById(id);
   return fileConcept ? adaptConceptEntry(fileConcept) : null;
@@ -633,6 +642,13 @@ export function findKnowledgeTopic(query = '') {
     if (healthPriorityHit && healthPriorityHit.score >= 60) {
       const adapted = getHealthTopicById(`health:${healthPriorityHit.record.id}`);
       if (adapted) return { id: `health:${healthPriorityHit.record.id}`, entry: adapted };
+    }
+  }
+  if (isExplicitEntertainmentTrigger(query)) {
+    const entPriorityHit = findEntertainmentRecord(query);
+    if (entPriorityHit && entPriorityHit.score >= 60) {
+      const adapted = getEntertainmentTopicById(`ent:${entPriorityHit.record.id}`);
+      if (adapted) return { id: `ent:${entPriorityHit.record.id}`, entry: adapted };
     }
   }
   let best = null;
@@ -682,6 +698,11 @@ export function findKnowledgeTopic(query = '') {
       if (healthHit && healthHit.score >= 82) {
         const adapted = getHealthTopicById(`health:${healthHit.record.id}`);
         if (adapted) return { id: `health:${healthHit.record.id}`, entry: adapted };
+      }
+      const entHit = findEntertainmentRecord(query);
+      if (entHit && entHit.score >= 82) {
+        const adapted = getEntertainmentTopicById(`ent:${entHit.record.id}`);
+        if (adapted) return { id: `ent:${entHit.record.id}`, entry: adapted };
       }
     }
   }
@@ -744,6 +765,14 @@ export function answerGeneralQuestion(query = '', convState = {}) {
     const healthPriority = answerHealthQuery(raw, convState, { allowFallbackMatch: false });
     if (healthPriority && healthPriority.handled) {
       return healthPriority;
+    }
+  }
+
+  // 0a5. Explicit Games, Sports & Entertainment triggers ONLY (offline static rules/history)
+  if (isExplicitEntertainmentTrigger(raw)) {
+    const entPriority = answerEntertainmentQuery(raw, convState, { allowFallbackMatch: false });
+    if (entPriority && entPriority.handled) {
+      return entPriority;
     }
   }
 
@@ -931,6 +960,10 @@ export function answerGeneralQuestion(query = '', convState = {}) {
       if (healthFallback && healthFallback.handled) {
         return healthFallback;
       }
+      const entFallback = answerEntertainmentQuery(raw, convState, { allowFallbackMatch: true });
+      if (entFallback && entFallback.handled) {
+        return entFallback;
+      }
     }
 
     return {
@@ -969,6 +1002,14 @@ export function answerGeneralQuestion(query = '', convState = {}) {
     const healthStyled = answerHealthQuery(raw, convState, { allowFallbackMatch: true });
     if (healthStyled && healthStyled.handled) {
       return healthStyled;
+    }
+  }
+
+  // If the matched topic is an entertainment record (including multi-turn pronoun follow-ups), render full structured guide!
+  if (matched.entry?.isEntertainmentRecord && matched.entry.entertainmentRecord) {
+    const entStyled = answerEntertainmentQuery(raw, convState, { allowFallbackMatch: true });
+    if (entStyled && entStyled.handled) {
+      return entStyled;
     }
   }
 

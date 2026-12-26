@@ -8,14 +8,14 @@
     "domainLabel": "Entertainment and Games",
     "description": "Literary genres, movements, narrative devices, notable works, and reading concepts.",
     "schemaVersion": "1.0.0",
-    "datasetVersion": "0.1.0",
+    "datasetVersion": "1.0.0",
     "language": [
       "en"
     ],
-    "recordCount": 0,
-    "contentStatus": "scaffold_empty",
+    "recordCount": 105,
+    "contentStatus": "populated",
     "lastUpdated": "2026-12-26",
-    "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+    "provenance": "DOERA AI Verified Games, Sports & Entertainment Reference (standard rules, genres, design theory & verified historical facts; NO live scores, rankings, fixtures or new releases)",
     "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
     "specializedFieldsNote": "Optional specialized fields: genre, author, publicationYear, literaryDevices.",
     "recordSchema": {
@@ -31,6 +31,7 @@
         "aliases",
         "category",
         "subcategory",
+        "topic",
         "simpleExplanation",
         "detailedExplanation",
         "practicalExample",
@@ -38,9 +39,3618 @@
         "commonQuestions",
         "searchKeywords",
         "difficulty",
-        "language"
+        "language",
+        "genre",
+        "platform",
+        "releaseYear",
+        "coreMechanics",
+        "playerCount",
+        "averageDuration",
+        "gameCategory",
+        "coreRules",
+        "teamSize",
+        "playingArea",
+        "equipment",
+        "scoringRules",
+        "matchDuration",
+        "mediaFormat",
+        "keyRoles",
+        "notableWorks",
+        "artForm",
+        "eraOrMovement",
+        "instrumentsOrMedium",
+        "keyElements",
+        "author",
+        "publicationYear",
+        "literaryDevices",
+        "animationStyle",
+        "demographic",
+        "productionTerm",
+        "originCountry",
+        "tournamentFormat",
+        "roleName",
+        "gameGenre",
+        "broadcastTerm",
+        "medium",
+        "era",
+        "culturalContext",
+        "verificationNote",
+        "mediaDomain",
+        "usageExample",
+        "synonyms"
       ]
     }
   },
-  "records": []
+  "records": [
+    {
+      "id": "ent_fiction_vs_nonfiction",
+      "canonicalName": "Fiction vs. Non-Fiction",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Literature",
+      "definition": "**Fiction** invents characters, events, or worlds imaginatively; **non-fiction** presents real events, facts, science, history, biography, or ideas truthfully.",
+      "simpleExplanation": "**Fiction** invents characters, events, or worlds imaginatively; **non-fiction** presents real events, facts, science, history, biography, or ideas truthfully.",
+      "detailedExplanation": "**Fiction** invents characters, events, or worlds imaginatively; **non-fiction** presents real events, facts, science, history, biography, or ideas truthfully.\n\n**Genre / Area:** Foundational\n**Key Elements / Devices:** Imagined narrative vs factual inquiry",
+      "practicalExample": "Recognizing **Fiction vs. Non-Fiction** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Foundational",
+      "literaryDevices": "Imagined narrative vs factual inquiry",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is fiction vs. non-fiction?",
+        "Give an example of fiction vs. non-fiction."
+      ],
+      "searchKeywords": [
+        "fiction vs. non-fiction",
+        "literature",
+        "foundational"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_novel_novella_short",
+      "canonicalName": "Novel, Novella & Short Story (Length Forms)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Books",
+      "definition": "**Short stories** spotlight one sharp moment; **novellas** bridge compact arcs; **novels** weave expansive multi-layered worlds and character journeys.",
+      "simpleExplanation": "**Short stories** spotlight one sharp moment; **novellas** bridge compact arcs; **novels** weave expansive multi-layered worlds and character journeys.",
+      "detailedExplanation": "**Short stories** spotlight one sharp moment; **novellas** bridge compact arcs; **novels** weave expansive multi-layered worlds and character journeys.\n\n**Genre / Area:** Prose Forms\n**Key Elements / Devices:** Scope, subplots & single-effect focus",
+      "practicalExample": "Recognizing **Novel, Novella & Short Story (Length Forms)** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Prose Forms",
+      "literaryDevices": "Scope, subplots & single-effect focus",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is novel, novella & short story (length forms)?",
+        "Give an example of novel, novella & short story (length forms)."
+      ],
+      "searchKeywords": [
+        "novel, novella & short story (length forms)",
+        "books",
+        "prose forms"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_poetry_forms_overview",
+      "canonicalName": "Poetry (Imagery, Meter & Free Verse)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Literature",
+      "definition": "Condensed musical language harnessing line breaks, imagery, rhyme, meter, or free verse to evoke deep resonance in few words.",
+      "simpleExplanation": "Condensed musical language harnessing line breaks, imagery, rhyme, meter, or free verse to evoke deep resonance in few words.",
+      "detailedExplanation": "Condensed musical language harnessing line breaks, imagery, rhyme, meter, or free verse to evoke deep resonance in few words.\n\n**Genre / Area:** Poetry\n**Key Elements / Devices:** Sound, rhythm, metaphor & compressed meaning",
+      "practicalExample": "Recognizing **Poetry (Imagery, Meter & Free Verse)** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Poetry",
+      "literaryDevices": "Sound, rhythm, metaphor & compressed meaning",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is poetry (imagery, meter & free verse)?",
+        "Give an example of poetry (imagery, meter & free verse)."
+      ],
+      "searchKeywords": [
+        "poetry (imagery, meter & free verse)",
+        "literature",
+        "poetry"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_drama_play_text",
+      "canonicalName": "Playscript & Dramatic Literature",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Literature",
+      "definition": "Literature crafted primarily for live stage voice and action rather than private prose narration alone.",
+      "simpleExplanation": "Literature crafted primarily for live stage voice and action rather than private prose narration alone.",
+      "detailedExplanation": "Literature crafted primarily for live stage voice and action rather than private prose narration alone.\n\n**Genre / Area:** Drama\n**Key Elements / Devices:** Dialogue, stage directions & acts",
+      "practicalExample": "Recognizing **Playscript & Dramatic Literature** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Drama",
+      "literaryDevices": "Dialogue, stage directions & acts",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is playscript & dramatic literature?",
+        "Give an example of playscript & dramatic literature."
+      ],
+      "searchKeywords": [
+        "playscript & dramatic literature",
+        "literature",
+        "drama"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_biography_autobiography",
+      "canonicalName": "Biography, Autobiography & Memoir",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Books",
+      "definition": "**Biography** chronicles another person’s life; **autobiography** spans one’s full life; **memoir** zooms closely onto one vivid theme or chapter.",
+      "simpleExplanation": "**Biography** chronicles another person’s life; **autobiography** spans one’s full life; **memoir** zooms closely onto one vivid theme or chapter.",
+      "detailedExplanation": "**Biography** chronicles another person’s life; **autobiography** spans one’s full life; **memoir** zooms closely onto one vivid theme or chapter.\n\n**Genre / Area:** Non-Fiction\n**Key Elements / Devices:** Life narrative, memory & historical context",
+      "practicalExample": "Recognizing **Biography, Autobiography & Memoir** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Non-Fiction",
+      "literaryDevices": "Life narrative, memory & historical context",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is biography, autobiography & memoir?",
+        "Give an example of biography, autobiography & memoir."
+      ],
+      "searchKeywords": [
+        "biography, autobiography & memoir",
+        "books",
+        "non-fiction"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_essay_form",
+      "canonicalName": "The Essay (Personal, Persuasive & Analytical)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Literature",
+      "definition": "Flexible focused prose exploring an argument, memory, science topic, or cultural observation with clarity and distinct authorial voice.",
+      "simpleExplanation": "Flexible focused prose exploring an argument, memory, science topic, or cultural observation with clarity and distinct authorial voice.",
+      "detailedExplanation": "Flexible focused prose exploring an argument, memory, science topic, or cultural observation with clarity and distinct authorial voice.\n\n**Genre / Area:** Non-Fiction\n**Key Elements / Devices:** Thesis, voice, evidence & reflection",
+      "practicalExample": "Recognizing **The Essay (Personal, Persuasive & Analytical)** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Non-Fiction",
+      "literaryDevices": "Thesis, voice, evidence & reflection",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is the essay (personal, persuasive & analytical)?",
+        "Give an example of the essay (personal, persuasive & analytical)."
+      ],
+      "searchKeywords": [
+        "the essay (personal, persuasive & analytical)",
+        "literature",
+        "non-fiction"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_epic_poetry_global",
+      "canonicalName": "Epics (World Heritage Narratives)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Literature",
+      "definition": "Grand foundational narratives preserved across centuries—including the *Mahabharata*, *Ramayana*, *Iliad*, *Odyssey*, and *Silappadikaram*.",
+      "simpleExplanation": "Grand foundational narratives preserved across centuries—including the *Mahabharata*, *Ramayana*, *Iliad*, *Odyssey*, and *Silappadikaram*.",
+      "detailedExplanation": "Grand foundational narratives preserved across centuries—including the *Mahabharata*, *Ramayana*, *Iliad*, *Odyssey*, and *Silappadikaram*.\n\n**Genre / Area:** Epic Poetry\n**Key Elements / Devices:** Heroic scale, memory & cultural values",
+      "practicalExample": "Recognizing **Epics (World Heritage Narratives)** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Epic Poetry",
+      "literaryDevices": "Heroic scale, memory & cultural values",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is epics (world heritage narratives)?",
+        "Give an example of epics (world heritage narratives)."
+      ],
+      "searchKeywords": [
+        "epics (world heritage narratives)",
+        "literature",
+        "epic poetry"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_graphic_novel_comics",
+      "canonicalName": "Graphic Novels & Comics Literature",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Books",
+      "definition": "Sophisticated storytelling fusing sequential illustration with succinct dialogue where silence between frames carries meaning.",
+      "simpleExplanation": "Sophisticated storytelling fusing sequential illustration with succinct dialogue where silence between frames carries meaning.",
+      "detailedExplanation": "Sophisticated storytelling fusing sequential illustration with succinct dialogue where silence between frames carries meaning.\n\n**Genre / Area:** Sequential Art\n**Key Elements / Devices:** Panels, gutters, speech balloons & visual pacing",
+      "practicalExample": "Recognizing **Graphic Novels & Comics Literature** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Sequential Art",
+      "literaryDevices": "Panels, gutters, speech balloons & visual pacing",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is graphic novels & comics literature?",
+        "Give an example of graphic novels & comics literature."
+      ],
+      "searchKeywords": [
+        "graphic novels & comics literature",
+        "books",
+        "sequential art"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_picture_book_ya",
+      "canonicalName": "Children’s Books, Middle Grade & Young Adult (YA)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Books",
+      "definition": "Distinct readership bands—not genres—ranging from illustrated read-aloud picture books to coming-of-age YA fiction.",
+      "simpleExplanation": "Distinct readership bands—not genres—ranging from illustrated read-aloud picture books to coming-of-age YA fiction.",
+      "detailedExplanation": "Distinct readership bands—not genres—ranging from illustrated read-aloud picture books to coming-of-age YA fiction.\n\n**Genre / Area:** Age Categories\n**Key Elements / Devices:** Developmental voice, empathy & wonder",
+      "practicalExample": "Recognizing **Children’s Books, Middle Grade & Young Adult (YA)** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Age Categories",
+      "literaryDevices": "Developmental voice, empathy & wonder",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is children’s books, middle grade & young adult (ya)?",
+        "Give an example of children’s books, middle grade & young adult (ya)."
+      ],
+      "searchKeywords": [
+        "children’s books, middle grade & young adult (ya)",
+        "books",
+        "age categories"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anthology_compendium",
+      "canonicalName": "Anthology vs. Collection",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Books",
+      "definition": "An **anthology** gathers stories/poems by *different* writers around a theme; a **collection** gathers works by *one* author.",
+      "simpleExplanation": "An **anthology** gathers stories/poems by *different* writers around a theme; a **collection** gathers works by *one* author.",
+      "detailedExplanation": "An **anthology** gathers stories/poems by *different* writers around a theme; a **collection** gathers works by *one* author.\n\n**Genre / Area:** Publishing Form\n**Key Elements / Devices:** Curated multiple voices vs single author",
+      "practicalExample": "Recognizing **Anthology vs. Collection** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Publishing Form",
+      "literaryDevices": "Curated multiple voices vs single author",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is anthology vs. collection?",
+        "Give an example of anthology vs. collection."
+      ],
+      "searchKeywords": [
+        "anthology vs. collection",
+        "books",
+        "publishing form"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_audiobook_format",
+      "canonicalName": "Audiobooks & Oral Storytelling Heritage",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Books",
+      "definition": "Spoken books returning literature to humanity’s oldest oral tradition—great for commutes and visual-print accessibility.",
+      "simpleExplanation": "Spoken books returning literature to humanity’s oldest oral tradition—great for commutes and visual-print accessibility.",
+      "detailedExplanation": "Spoken books returning literature to humanity’s oldest oral tradition—great for commutes and visual-print accessibility.\n\n**Genre / Area:** Format\n**Key Elements / Devices:** Narration, pacing, voice acting & accessibility",
+      "practicalExample": "Recognizing **Audiobooks & Oral Storytelling Heritage** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Format",
+      "literaryDevices": "Narration, pacing, voice acting & accessibility",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is audiobooks & oral storytelling heritage?",
+        "Give an example of audiobooks & oral storytelling heritage."
+      ],
+      "searchKeywords": [
+        "audiobooks & oral storytelling heritage",
+        "books",
+        "format"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_self_help_pop_science",
+      "canonicalName": "Popular Science, History & Reference Books",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Books",
+      "definition": "Non-fiction translating specialized research, history, economics, or nature into engaging accessible prose for everyday readers.",
+      "simpleExplanation": "Non-fiction translating specialized research, history, economics, or nature into engaging accessible prose for everyday readers.",
+      "detailedExplanation": "Non-fiction translating specialized research, history, economics, or nature into engaging accessible prose for everyday readers.\n\n**Genre / Area:** Non-Fiction\n**Key Elements / Devices:** Clear explanation, verified citations & narrative",
+      "practicalExample": "Recognizing **Popular Science, History & Reference Books** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Non-Fiction",
+      "literaryDevices": "Clear explanation, verified citations & narrative",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is popular science, history & reference books?",
+        "Give an example of popular science, history & reference books."
+      ],
+      "searchKeywords": [
+        "popular science, history & reference books",
+        "books",
+        "non-fiction"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_diary_epistolary",
+      "canonicalName": "Epistolary Novel (Letters & Diaries)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Books",
+      "definition": "Story assembled through diary entries, letters, emails, or news clippings immersing readers directly in characters’ shifting perspectives.",
+      "simpleExplanation": "Story assembled through diary entries, letters, emails, or news clippings immersing readers directly in characters’ shifting perspectives.",
+      "detailedExplanation": "Story assembled through diary entries, letters, emails, or news clippings immersing readers directly in characters’ shifting perspectives.\n\n**Genre / Area:** Fiction Form\n**Key Elements / Devices:** First-person intimacy, dates & documents",
+      "practicalExample": "Recognizing **Epistolary Novel (Letters & Diaries)** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Fiction Form",
+      "literaryDevices": "First-person intimacy, dates & documents",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is epistolary novel (letters & diaries)?",
+        "Give an example of epistolary novel (letters & diaries)."
+      ],
+      "searchKeywords": [
+        "epistolary novel (letters & diaries)",
+        "books",
+        "fiction form"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_fable_parable_myth",
+      "canonicalName": "Fables, Parables, Myths & Folklore",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Literature",
+      "definition": "**Fables** often use talking animals with clear morals; **parables** illustrate human ethics; **myths** explain cosmology and heroes.",
+      "simpleExplanation": "**Fables** often use talking animals with clear morals; **parables** illustrate human ethics; **myths** explain cosmology and heroes.",
+      "detailedExplanation": "**Fables** often use talking animals with clear morals; **parables** illustrate human ethics; **myths** explain cosmology and heroes.\n\n**Genre / Area:** Traditional Tales\n**Key Elements / Devices:** Symbolism, moral wisdom & cultural origins",
+      "practicalExample": "Recognizing **Fables, Parables, Myths & Folklore** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Traditional Tales",
+      "literaryDevices": "Symbolism, moral wisdom & cultural origins",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is fables, parables, myths & folklore?",
+        "Give an example of fables, parables, myths & folklore."
+      ],
+      "searchKeywords": [
+        "fables, parables, myths & folklore",
+        "literature",
+        "traditional tales"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_magic_realism",
+      "canonicalName": "Magical Realism",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Books",
+      "definition": "Literary tradition treating impossible miraculous touches calmly within grounded realistic communities.",
+      "simpleExplanation": "Literary tradition treating impossible miraculous touches calmly within grounded realistic communities.",
+      "detailedExplanation": "Literary tradition treating impossible miraculous touches calmly within grounded realistic communities.\n\n**Genre / Area:** Fiction Genre\n**Key Elements / Devices:** Matter-of-fact wonder blended into everyday life",
+      "practicalExample": "Recognizing **Magical Realism** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Fiction Genre",
+      "literaryDevices": "Matter-of-fact wonder blended into everyday life",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is magical realism?",
+        "Give an example of magical realism."
+      ],
+      "searchKeywords": [
+        "magical realism",
+        "books",
+        "fiction genre"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_dystopian_utopian",
+      "canonicalName": "Dystopian & Utopian Fiction",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Books",
+      "definition": "**Utopias** envision ideal societies; **dystopias** exaggerate authoritarianism, surveillance, or ecological ruin to spark reflection today.",
+      "simpleExplanation": "**Utopias** envision ideal societies; **dystopias** exaggerate authoritarianism, surveillance, or ecological ruin to spark reflection today.",
+      "detailedExplanation": "**Utopias** envision ideal societies; **dystopias** exaggerate authoritarianism, surveillance, or ecological ruin to spark reflection today.\n\n**Genre / Area:** Speculative Fiction\n**Key Elements / Devices:** Social critique, warnings & alternate governance",
+      "practicalExample": "Recognizing **Dystopian & Utopian Fiction** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Speculative Fiction",
+      "literaryDevices": "Social critique, warnings & alternate governance",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is dystopian & utopian fiction?",
+        "Give an example of dystopian & utopian fiction."
+      ],
+      "searchKeywords": [
+        "dystopian & utopian fiction",
+        "books",
+        "speculative fiction"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_historical_fiction_lit",
+      "canonicalName": "Historical Fiction",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Books",
+      "definition": "Immersive novels grounding fictional characters cleanly inside accurately researched real historical periods.",
+      "simpleExplanation": "Immersive novels grounding fictional characters cleanly inside accurately researched real historical periods.",
+      "detailedExplanation": "Immersive novels grounding fictional characters cleanly inside accurately researched real historical periods.\n\n**Genre / Area:** Fiction Genre\n**Key Elements / Devices:** Period research woven around invented arcs",
+      "practicalExample": "Recognizing **Historical Fiction** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Fiction Genre",
+      "literaryDevices": "Period research woven around invented arcs",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is historical fiction?",
+        "Give an example of historical fiction."
+      ],
+      "searchKeywords": [
+        "historical fiction",
+        "books",
+        "fiction genre"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_detective_cozy_noir",
+      "canonicalName": "Crime, Detective & Cozy Mystery Fiction",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Books",
+      "definition": "Spans gritty noir procedurals through gentle village \"cozy mysteries\" honoring fair-play puzzle storytelling.",
+      "simpleExplanation": "Spans gritty noir procedurals through gentle village \"cozy mysteries\" honoring fair-play puzzle storytelling.",
+      "detailedExplanation": "Spans gritty noir procedurals through gentle village \"cozy mysteries\" honoring fair-play puzzle storytelling.\n\n**Genre / Area:** Fiction Genre\n**Key Elements / Devices:** Fair-play clues, deduction & pacing",
+      "practicalExample": "Recognizing **Crime, Detective & Cozy Mystery Fiction** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Fiction Genre",
+      "literaryDevices": "Fair-play clues, deduction & pacing",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is crime, detective & cozy mystery fiction?",
+        "Give an example of crime, detective & cozy mystery fiction."
+      ],
+      "searchKeywords": [
+        "crime, detective & cozy mystery fiction",
+        "books",
+        "fiction genre"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_literary_devices_overview",
+      "canonicalName": "Literary Devices (Overview)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Literature",
+      "definition": "Intentional writer’s tools shaping imagery, rhythm, irony, emphasis, and emotional layering beneath plain literal statements.",
+      "simpleExplanation": "Intentional writer’s tools shaping imagery, rhythm, irony, emphasis, and emotional layering beneath plain literal statements.",
+      "detailedExplanation": "Intentional writer’s tools shaping imagery, rhythm, irony, emphasis, and emotional layering beneath plain literal statements.\n\n**Genre / Area:** Craft & Rhetoric\n**Key Elements / Devices:** Figurative language, sound & structure",
+      "practicalExample": "Recognizing **Literary Devices (Overview)** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Craft & Rhetoric",
+      "literaryDevices": "Figurative language, sound & structure",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is literary devices (overview)?",
+        "Give an example of literary devices (overview)."
+      ],
+      "searchKeywords": [
+        "literary devices (overview)",
+        "literature",
+        "craft & rhetoric"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_metaphor_simile",
+      "canonicalName": "Metaphor vs. Simile",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Literature",
+      "definition": "**Simile** links via *like/as* (\"brave as a lion\"); **metaphor** equates directly (\"time is a thief\").",
+      "simpleExplanation": "**Simile** links via *like/as* (\"brave as a lion\"); **metaphor** equates directly (\"time is a thief\").",
+      "detailedExplanation": "**Simile** links via *like/as* (\"brave as a lion\"); **metaphor** equates directly (\"time is a thief\").\n\n**Genre / Area:** Figurative Language\n**Key Elements / Devices:** Direct equivalence vs \"like/as\" comparison",
+      "practicalExample": "Recognizing **Metaphor vs. Simile** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Figurative Language",
+      "literaryDevices": "Direct equivalence vs \"like/as\" comparison",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is metaphor vs. simile?",
+        "Give an example of metaphor vs. simile."
+      ],
+      "searchKeywords": [
+        "metaphor vs. simile",
+        "literature",
+        "figurative language"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_personification_lit",
+      "canonicalName": "Personification",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Literature",
+      "definition": "Bringing non-human things vividly to life (e.g., *\"the tired wind sighed across empty roofs\"*).",
+      "simpleExplanation": "Bringing non-human things vividly to life (e.g., *\"the tired wind sighed across empty roofs\"*).",
+      "detailedExplanation": "Bringing non-human things vividly to life (e.g., *\"the tired wind sighed across empty roofs\"*).\n\n**Genre / Area:** Figurative Language\n**Key Elements / Devices:** Human qualities granted to nature/objects",
+      "practicalExample": "Recognizing **Personification** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Figurative Language",
+      "literaryDevices": "Human qualities granted to nature/objects",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is personification?",
+        "Give an example of personification."
+      ],
+      "searchKeywords": [
+        "personification",
+        "literature",
+        "figurative language"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_symbolism_motif",
+      "canonicalName": "Symbol vs. Motif",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Literature",
+      "definition": "A **symbol** represents deeper meaning (a locked door = secrecy); a **motif** repeats across chapters amplifying the book’s core **theme**.",
+      "simpleExplanation": "A **symbol** represents deeper meaning (a locked door = secrecy); a **motif** repeats across chapters amplifying the book’s core **theme**.",
+      "detailedExplanation": "A **symbol** represents deeper meaning (a locked door = secrecy); a **motif** repeats across chapters amplifying the book’s core **theme**.\n\n**Genre / Area:** Literary Analysis\n**Key Elements / Devices:** Single emblem vs recurring reinforcing pattern",
+      "practicalExample": "Recognizing **Symbol vs. Motif** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Literary Analysis",
+      "literaryDevices": "Single emblem vs recurring reinforcing pattern",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is symbol vs. motif?",
+        "Give an example of symbol vs. motif."
+      ],
+      "searchKeywords": [
+        "symbol vs. motif",
+        "literature",
+        "literary analysis"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_allegory_lit",
+      "canonicalName": "Allegory",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Literature",
+      "definition": "Entire narrative operating simultaneously as surface plot and extended moral, social, or political metaphor.",
+      "simpleExplanation": "Entire narrative operating simultaneously as surface plot and extended moral, social, or political metaphor.",
+      "detailedExplanation": "Entire narrative operating simultaneously as surface plot and extended moral, social, or political metaphor.\n\n**Genre / Area:** Narrative Form\n**Key Elements / Devices:** Sustained parallel symbolic story",
+      "practicalExample": "Recognizing **Allegory** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Narrative Form",
+      "literaryDevices": "Sustained parallel symbolic story",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is allegory?",
+        "Give an example of allegory."
+      ],
+      "searchKeywords": [
+        "allegory",
+        "literature",
+        "narrative form"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_irony_three_types",
+      "canonicalName": "Verbal, Situational & Dramatic Irony",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Literature",
+      "definition": "Contrast between words meant (**verbal**), expected outcome (**situational**), or hidden truth known to readers (**dramatic**).",
+      "simpleExplanation": "Contrast between words meant (**verbal**), expected outcome (**situational**), or hidden truth known to readers (**dramatic**).",
+      "detailedExplanation": "Contrast between words meant (**verbal**), expected outcome (**situational**), or hidden truth known to readers (**dramatic**).\n\n**Genre / Area:** Rhetoric\n**Key Elements / Devices:** Appearance vs underlying reality",
+      "practicalExample": "Recognizing **Verbal, Situational & Dramatic Irony** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Rhetoric",
+      "literaryDevices": "Appearance vs underlying reality",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is verbal, situational & dramatic irony?",
+        "Give an example of verbal, situational & dramatic irony."
+      ],
+      "searchKeywords": [
+        "verbal, situational & dramatic irony",
+        "literature",
+        "rhetoric"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_hyperbole_understatement",
+      "canonicalName": "Hyperbole & Understatement",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Literature",
+      "definition": "**Hyperbole** inflates for vivid humor/feeling; **understatement** cools massive events down for sharp wit or poignancy.",
+      "simpleExplanation": "**Hyperbole** inflates for vivid humor/feeling; **understatement** cools massive events down for sharp wit or poignancy.",
+      "detailedExplanation": "**Hyperbole** inflates for vivid humor/feeling; **understatement** cools massive events down for sharp wit or poignancy.\n\n**Genre / Area:** Rhetoric\n**Key Elements / Devices:** Playful exaggeration vs calm restraint",
+      "practicalExample": "Recognizing **Hyperbole & Understatement** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Rhetoric",
+      "literaryDevices": "Playful exaggeration vs calm restraint",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is hyperbole & understatement?",
+        "Give an example of hyperbole & understatement."
+      ],
+      "searchKeywords": [
+        "hyperbole & understatement",
+        "literature",
+        "rhetoric"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_alliteration_assonance",
+      "canonicalName": "Alliteration, Assonance & Consonance",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Literature",
+      "definition": "Acoustic echoes enriching poetry, proverbs, headlines, and memorable speech (*\"silken sad uncertain rustling\"*).",
+      "simpleExplanation": "Acoustic echoes enriching poetry, proverbs, headlines, and memorable speech (*\"silken sad uncertain rustling\"*).",
+      "detailedExplanation": "Acoustic echoes enriching poetry, proverbs, headlines, and memorable speech (*\"silken sad uncertain rustling\"*).\n\n**Genre / Area:** Sound Devices\n**Key Elements / Devices:** Repeated consonant or vowel music",
+      "practicalExample": "Recognizing **Alliteration, Assonance & Consonance** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Sound Devices",
+      "literaryDevices": "Repeated consonant or vowel music",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is alliteration, assonance & consonance?",
+        "Give an example of alliteration, assonance & consonance."
+      ],
+      "searchKeywords": [
+        "alliteration, assonance & consonance",
+        "literature",
+        "sound devices"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_onomatopoeia_lit",
+      "canonicalName": "Onomatopoeia",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Literature",
+      "definition": "Sensory sound-imitating words like *buzz*, *splash*, *clatter*, *murmur*, and *crunch*.",
+      "simpleExplanation": "Sensory sound-imitating words like *buzz*, *splash*, *clatter*, *murmur*, and *crunch*.",
+      "detailedExplanation": "Sensory sound-imitating words like *buzz*, *splash*, *clatter*, *murmur*, and *crunch*.\n\n**Genre / Area:** Sound Devices\n**Key Elements / Devices:** Words echoing real sounds",
+      "practicalExample": "Recognizing **Onomatopoeia** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Sound Devices",
+      "literaryDevices": "Words echoing real sounds",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is onomatopoeia?",
+        "Give an example of onomatopoeia."
+      ],
+      "searchKeywords": [
+        "onomatopoeia",
+        "literature",
+        "sound devices"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_imagery_five_senses",
+      "canonicalName": "Sensory Imagery",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Literature",
+      "definition": "Concrete tactile phrasing making invented rooms and weather feel physically inhabitable inside a reader’s mind.",
+      "simpleExplanation": "Concrete tactile phrasing making invented rooms and weather feel physically inhabitable inside a reader’s mind.",
+      "detailedExplanation": "Concrete tactile phrasing making invented rooms and weather feel physically inhabitable inside a reader’s mind.\n\n**Genre / Area:** Craft\n**Key Elements / Devices:** Sight, sound, smell, taste & touch detail",
+      "practicalExample": "Recognizing **Sensory Imagery** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Craft",
+      "literaryDevices": "Sight, sound, smell, taste & touch detail",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is sensory imagery?",
+        "Give an example of sensory imagery."
+      ],
+      "searchKeywords": [
+        "sensory imagery",
+        "literature",
+        "craft"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_oxymoron_paradox",
+      "canonicalName": "Oxymoron vs. Paradox",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Literature",
+      "definition": "**Oxymoron** pairs opposites tightly (*\"deafening silence\"*); **paradox** states an apparent contradiction revealing deeper insight (*\"less is more\"*).",
+      "simpleExplanation": "**Oxymoron** pairs opposites tightly (*\"deafening silence\"*); **paradox** states an apparent contradiction revealing deeper insight (*\"less is more\"*).",
+      "detailedExplanation": "**Oxymoron** pairs opposites tightly (*\"deafening silence\"*); **paradox** states an apparent contradiction revealing deeper insight (*\"less is more\"*).\n\n**Genre / Area:** Rhetoric\n**Key Elements / Devices:** Two-word clash vs self-contradictory truth",
+      "practicalExample": "Recognizing **Oxymoron vs. Paradox** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Rhetoric",
+      "literaryDevices": "Two-word clash vs self-contradictory truth",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is oxymoron vs. paradox?",
+        "Give an example of oxymoron vs. paradox."
+      ],
+      "searchKeywords": [
+        "oxymoron vs. paradox",
+        "literature",
+        "rhetoric"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_juxtaposition_contrast",
+      "canonicalName": "Juxtaposition",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Literature",
+      "definition": "Placing wealth beside poverty or feast beside solitude to let readers draw emotional insight silently.",
+      "simpleExplanation": "Placing wealth beside poverty or feast beside solitude to let readers draw emotional insight silently.",
+      "detailedExplanation": "Placing wealth beside poverty or feast beside solitude to let readers draw emotional insight silently.\n\n**Genre / Area:** Structural Device\n**Key Elements / Devices:** Side-by-side sharp contrast",
+      "practicalExample": "Recognizing **Juxtaposition** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Structural Device",
+      "literaryDevices": "Side-by-side sharp contrast",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is juxtaposition?",
+        "Give an example of juxtaposition."
+      ],
+      "searchKeywords": [
+        "juxtaposition",
+        "literature",
+        "structural device"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_allusion_intertext",
+      "canonicalName": "Allusion",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Literature",
+      "definition": "Nodding subtly toward myths, classic books, or history to borrow rich resonance in just a word or two.",
+      "simpleExplanation": "Nodding subtly toward myths, classic books, or history to borrow rich resonance in just a word or two.",
+      "detailedExplanation": "Nodding subtly toward myths, classic books, or history to borrow rich resonance in just a word or two.\n\n**Genre / Area:** Rhetoric\n**Key Elements / Devices:** Brief unspoken reference to shared culture",
+      "practicalExample": "Recognizing **Allusion** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Rhetoric",
+      "literaryDevices": "Brief unspoken reference to shared culture",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is allusion?",
+        "Give an example of allusion."
+      ],
+      "searchKeywords": [
+        "allusion",
+        "literature",
+        "rhetoric"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_pov_first_second_third",
+      "canonicalName": "Point of View (1st, 2nd, 3rd Limited & Omniscient)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Storytelling",
+      "definition": "**1st person (\"I\")** offers intimacy; **3rd limited** rides one mind at a time; **omniscient** sees every room and thought cleanly.",
+      "simpleExplanation": "**1st person (\"I\")** offers intimacy; **3rd limited** rides one mind at a time; **omniscient** sees every room and thought cleanly.",
+      "detailedExplanation": "**1st person (\"I\")** offers intimacy; **3rd limited** rides one mind at a time; **omniscient** sees every room and thought cleanly.\n\n**Genre / Area:** Narrative Craft\n**Key Elements / Devices:** Pronouns & camera proximity inside prose",
+      "practicalExample": "Recognizing **Point of View (1st, 2nd, 3rd Limited & Omniscient)** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Narrative Craft",
+      "literaryDevices": "Pronouns & camera proximity inside prose",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is point of view (1st, 2nd, 3rd limited & omniscient)?",
+        "Give an example of point of view (1st, 2nd, 3rd limited & omniscient)."
+      ],
+      "searchKeywords": [
+        "point of view (1st, 2nd, 3rd limited & omniscient)",
+        "storytelling",
+        "narrative craft"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_unreliable_narrator",
+      "canonicalName": "Unreliable Narrator",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Literature",
+      "definition": "First-person voice whose slant, naiveté, or deception invites sharp readers to decode the truer story underneath.",
+      "simpleExplanation": "First-person voice whose slant, naiveté, or deception invites sharp readers to decode the truer story underneath.",
+      "detailedExplanation": "First-person voice whose slant, naiveté, or deception invites sharp readers to decode the truer story underneath.\n\n**Genre / Area:** Narrative Craft\n**Key Elements / Devices:** Bias, memory gaps & hidden agenda",
+      "practicalExample": "Recognizing **Unreliable Narrator** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Narrative Craft",
+      "literaryDevices": "Bias, memory gaps & hidden agenda",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is unreliable narrator?",
+        "Give an example of unreliable narrator."
+      ],
+      "searchKeywords": [
+        "unreliable narrator",
+        "literature",
+        "narrative craft"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_theme_vs_plot",
+      "canonicalName": "Plot vs. Theme",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Storytelling",
+      "definition": "**Plot** tracks causal events and choices; **theme** captures the human truth or question resonating afterward (e.g., forgiveness vs pride).",
+      "simpleExplanation": "**Plot** tracks causal events and choices; **theme** captures the human truth or question resonating afterward (e.g., forgiveness vs pride).",
+      "detailedExplanation": "**Plot** tracks causal events and choices; **theme** captures the human truth or question resonating afterward (e.g., forgiveness vs pride).\n\n**Genre / Area:** Narrative Craft\n**Key Elements / Devices:** *What happens* vs *what it means*",
+      "practicalExample": "Recognizing **Plot vs. Theme** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Narrative Craft",
+      "literaryDevices": "*What happens* vs *what it means*",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is plot vs. theme?",
+        "Give an example of plot vs. theme."
+      ],
+      "searchKeywords": [
+        "plot vs. theme",
+        "storytelling",
+        "narrative craft"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_tone_vs_mood",
+      "canonicalName": "Tone vs. Mood",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Literature",
+      "definition": "**Tone** reflects narrator voice (wry, tender, stern); **mood** captures the emotional weather felt by the reader (eerie, cozy, tense).",
+      "simpleExplanation": "**Tone** reflects narrator voice (wry, tender, stern); **mood** captures the emotional weather felt by the reader (eerie, cozy, tense).",
+      "detailedExplanation": "**Tone** reflects narrator voice (wry, tender, stern); **mood** captures the emotional weather felt by the reader (eerie, cozy, tense).\n\n**Genre / Area:** Style\n**Key Elements / Devices:** Author’s attitude vs reader’s felt atmosphere",
+      "practicalExample": "Recognizing **Tone vs. Mood** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Style",
+      "literaryDevices": "Author’s attitude vs reader’s felt atmosphere",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is tone vs. mood?",
+        "Give an example of tone vs. mood."
+      ],
+      "searchKeywords": [
+        "tone vs. mood",
+        "literature",
+        "style"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_in_medias_res",
+      "canonicalName": "In Medias Res (\"Into the Middle\")",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Storytelling",
+      "definition": "Drops audiences straight into urgent motion—catching up smoothly through later dialogue or crisp flashbacks.",
+      "simpleExplanation": "Drops audiences straight into urgent motion—catching up smoothly through later dialogue or crisp flashbacks.",
+      "detailedExplanation": "Drops audiences straight into urgent motion—catching up smoothly through later dialogue or crisp flashbacks.\n\n**Genre / Area:** Opening Technique\n**Key Elements / Devices:** Starts mid-action before backstory",
+      "practicalExample": "Recognizing **In Medias Res (\"Into the Middle\")** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Opening Technique",
+      "literaryDevices": "Starts mid-action before backstory",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is in medias res (\"into the middle\")?",
+        "Give an example of in medias res (\"into the middle\")."
+      ],
+      "searchKeywords": [
+        "in medias res (\"into the middle\")",
+        "storytelling",
+        "opening technique"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_stream_of_consciousness",
+      "canonicalName": "Stream of Consciousness",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Literature",
+      "definition": "Captures jumping thoughts, sensations, and half-memories continuously without stiff formal filtering.",
+      "simpleExplanation": "Captures jumping thoughts, sensations, and half-memories continuously without stiff formal filtering.",
+      "detailedExplanation": "Captures jumping thoughts, sensations, and half-memories continuously without stiff formal filtering.\n\n**Genre / Area:** Modernist Style\n**Key Elements / Devices:** Fluid associative inner monologue",
+      "practicalExample": "Recognizing **Stream of Consciousness** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Modernist Style",
+      "literaryDevices": "Fluid associative inner monologue",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is stream of consciousness?",
+        "Give an example of stream of consciousness."
+      ],
+      "searchKeywords": [
+        "stream of consciousness",
+        "literature",
+        "modernist style"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_cliffhanger_pacing",
+      "canonicalName": "Pacing & Cliffhangers",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Storytelling",
+      "definition": "Varying crisp short bursts with lingering reflection—ending chapters right on unanswered turns keeps pages flipping.",
+      "simpleExplanation": "Varying crisp short bursts with lingering reflection—ending chapters right on unanswered turns keeps pages flipping.",
+      "detailedExplanation": "Varying crisp short bursts with lingering reflection—ending chapters right on unanswered turns keeps pages flipping.\n\n**Genre / Area:** Structure\n**Key Elements / Devices:** Sentence rhythm & chapter-end tension",
+      "practicalExample": "Recognizing **Pacing & Cliffhangers** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Structure",
+      "literaryDevices": "Sentence rhythm & chapter-end tension",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is pacing & cliffhangers?",
+        "Give an example of pacing & cliffhangers."
+      ],
+      "searchKeywords": [
+        "pacing & cliffhangers",
+        "storytelling",
+        "structure"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_conflict_types_lit",
+      "canonicalName": "Classic Literary Conflict Types",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Storytelling",
+      "definition": "Central opposition driving dramatic choices—internal conscience struggles paired with external obstacles.",
+      "simpleExplanation": "Central opposition driving dramatic choices—internal conscience struggles paired with external obstacles.",
+      "detailedExplanation": "Central opposition driving dramatic choices—internal conscience struggles paired with external obstacles.\n\n**Genre / Area:** Narrative Core\n**Key Elements / Devices:** Self, Person, Society, Nature, Technology",
+      "practicalExample": "Recognizing **Classic Literary Conflict Types** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Narrative Core",
+      "literaryDevices": "Self, Person, Society, Nature, Technology",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is classic literary conflict types?",
+        "Give an example of classic literary conflict types."
+      ],
+      "searchKeywords": [
+        "classic literary conflict types",
+        "storytelling",
+        "narrative core"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_sonnet_haiku_forms",
+      "canonicalName": "Sonnet & Haiku (Poetic Forms)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Literature",
+      "definition": "Disciplined classic shapes: **sonnets** turn a question/answer inside 14 lines; Japanese **haiku** crystallize fleeting nature moments in 3 brief lines.",
+      "simpleExplanation": "Disciplined classic shapes: **sonnets** turn a question/answer inside 14 lines; Japanese **haiku** crystallize fleeting nature moments in 3 brief lines.",
+      "detailedExplanation": "Disciplined classic shapes: **sonnets** turn a question/answer inside 14 lines; Japanese **haiku** crystallize fleeting nature moments in 3 brief lines.\n\n**Genre / Area:** Poetry Forms\n**Key Elements / Devices:** 14-line rhymed meter vs 5-7-5 seasonal brevity",
+      "practicalExample": "Recognizing **Sonnet & Haiku (Poetic Forms)** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Poetry Forms",
+      "literaryDevices": "14-line rhymed meter vs 5-7-5 seasonal brevity",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is sonnet & haiku (poetic forms)?",
+        "Give an example of sonnet & haiku (poetic forms)."
+      ],
+      "searchKeywords": [
+        "sonnet & haiku (poetic forms)",
+        "literature",
+        "poetry forms"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_free_verse_blank_verse",
+      "canonicalName": "Blank Verse vs. Free Verse",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Literature",
+      "definition": "**Blank verse** keeps steady rhythm without end-rhyme (common in Shakespeare!); **free verse** breaks rigid meter and rhyme alike.",
+      "simpleExplanation": "**Blank verse** keeps steady rhythm without end-rhyme (common in Shakespeare!); **free verse** breaks rigid meter and rhyme alike.",
+      "detailedExplanation": "**Blank verse** keeps steady rhythm without end-rhyme (common in Shakespeare!); **free verse** breaks rigid meter and rhyme alike.\n\n**Genre / Area:** Poetry Forms\n**Key Elements / Devices:** Unrhymed iambic meter vs open rhythm",
+      "practicalExample": "Recognizing **Blank Verse vs. Free Verse** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Poetry Forms",
+      "literaryDevices": "Unrhymed iambic meter vs open rhythm",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is blank verse vs. free verse?",
+        "Give an example of blank verse vs. free verse."
+      ],
+      "searchKeywords": [
+        "blank verse vs. free verse",
+        "literature",
+        "poetry forms"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_setting_atmosphere",
+      "canonicalName": "Setting (Time, Place & Social Climate)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Storytelling",
+      "definition": "More than painted scenery—setting actively creates rules, threats, loyalties, and opportunities shaping characters.",
+      "simpleExplanation": "More than painted scenery—setting actively creates rules, threats, loyalties, and opportunities shaping characters.",
+      "detailedExplanation": "More than painted scenery—setting actively creates rules, threats, loyalties, and opportunities shaping characters.\n\n**Genre / Area:** Craft\n**Key Elements / Devices:** Physical geography, era & culture",
+      "practicalExample": "Recognizing **Setting (Time, Place & Social Climate)** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Craft",
+      "literaryDevices": "Physical geography, era & culture",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is setting (time, place & social climate)?",
+        "Give an example of setting (time, place & social climate)."
+      ],
+      "searchKeywords": [
+        "setting (time, place & social climate)",
+        "storytelling",
+        "craft"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_flashback_frame_story",
+      "canonicalName": "Flashback & Frame Narrative",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Storytelling",
+      "definition": "**Flashbacks** illuminate past scars; **frame narratives** wrap inner tales inside an outer teller’s world (e.g., *One Thousand and One Nights*).",
+      "simpleExplanation": "**Flashbacks** illuminate past scars; **frame narratives** wrap inner tales inside an outer teller’s world (e.g., *One Thousand and One Nights*).",
+      "detailedExplanation": "**Flashbacks** illuminate past scars; **frame narratives** wrap inner tales inside an outer teller’s world (e.g., *One Thousand and One Nights*).\n\n**Genre / Area:** Structure\n**Key Elements / Devices:** Nested time layers & story-within-a-story",
+      "practicalExample": "Recognizing **Flashback & Frame Narrative** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Structure",
+      "literaryDevices": "Nested time layers & story-within-a-story",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is flashback & frame narrative?",
+        "Give an example of flashback & frame narrative."
+      ],
+      "searchKeywords": [
+        "flashback & frame narrative",
+        "storytelling",
+        "structure"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_catharsis_tragedy",
+      "canonicalName": "Catharsis & Tragic Flaw (Hamartia)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Literature",
+      "definition": "Aristotelian insights noting how great tragedies evoke pity and reflection leading toward bittersweet emotional release.",
+      "simpleExplanation": "Aristotelian insights noting how great tragedies evoke pity and reflection leading toward bittersweet emotional release.",
+      "detailedExplanation": "Aristotelian insights noting how great tragedies evoke pity and reflection leading toward bittersweet emotional release.\n\n**Genre / Area:** Classical Theory\n**Key Elements / Devices:** Emotional release & noble blind spot",
+      "practicalExample": "Recognizing **Catharsis & Tragic Flaw (Hamartia)** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Classical Theory",
+      "literaryDevices": "Emotional release & noble blind spot",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is catharsis & tragic flaw (hamartia)?",
+        "Give an example of catharsis & tragic flaw (hamartia)."
+      ],
+      "searchKeywords": [
+        "catharsis & tragic flaw (hamartia)",
+        "literature",
+        "classical theory"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_satire_ironic_prose",
+      "canonicalName": "Literary Satire (Horatian vs. Juvenalian)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Literature",
+      "definition": "Two classic satirical moods ranging from playful teasing (*Horatian*) to sharp condemnation of injustice (*Juvenalian*).",
+      "simpleExplanation": "Two classic satirical moods ranging from playful teasing (*Horatian*) to sharp condemnation of injustice (*Juvenalian*).",
+      "detailedExplanation": "Two classic satirical moods ranging from playful teasing (*Horatian*) to sharp condemnation of injustice (*Juvenalian*).\n\n**Genre / Area:** Rhetoric\n**Key Elements / Devices:** Gentle affectionate wit vs biting moral critique",
+      "practicalExample": "Recognizing **Literary Satire (Horatian vs. Juvenalian)** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Rhetoric",
+      "literaryDevices": "Gentle affectionate wit vs biting moral critique",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is literary satire (horatian vs. juvenalian)?",
+        "Give an example of literary satire (horatian vs. juvenalian)."
+      ],
+      "searchKeywords": [
+        "literary satire (horatian vs. juvenalian)",
+        "literature",
+        "rhetoric"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_diction_syntax_voice",
+      "canonicalName": "Diction, Syntax & Authorial Voice",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Literature",
+      "definition": "Distinctive fingerprint combining formal/colloquial words (**diction**) and cadence (**syntax**) making pages unmistakable.",
+      "simpleExplanation": "Distinctive fingerprint combining formal/colloquial words (**diction**) and cadence (**syntax**) making pages unmistakable.",
+      "detailedExplanation": "Distinctive fingerprint combining formal/colloquial words (**diction**) and cadence (**syntax**) making pages unmistakable.\n\n**Genre / Area:** Style\n**Key Elements / Devices:** Word choice & sentence geometry",
+      "practicalExample": "Recognizing **Diction, Syntax & Authorial Voice** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Style",
+      "literaryDevices": "Word choice & sentence geometry",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is diction, syntax & authorial voice?",
+        "Give an example of diction, syntax & authorial voice."
+      ],
+      "searchKeywords": [
+        "diction, syntax & authorial voice",
+        "literature",
+        "style"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_hypertext_interactive_lit",
+      "canonicalName": "Branching & Interactive Storytelling",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Storytelling",
+      "definition": "Choose-your-own-path books and narrative games weaving multiple legitimate endings from moral or practical choices.",
+      "simpleExplanation": "Choose-your-own-path books and narrative games weaving multiple legitimate endings from moral or practical choices.",
+      "detailedExplanation": "Choose-your-own-path books and narrative games weaving multiple legitimate endings from moral or practical choices.\n\n**Genre / Area:** Modern Form\n**Key Elements / Devices:** Player/reader agency shapes plot",
+      "practicalExample": "Recognizing **Branching & Interactive Storytelling** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Modern Form",
+      "literaryDevices": "Player/reader agency shapes plot",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is branching & interactive storytelling?",
+        "Give an example of branching & interactive storytelling."
+      ],
+      "searchKeywords": [
+        "branching & interactive storytelling",
+        "storytelling",
+        "modern form"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_proverbs_aphorisms",
+      "canonicalName": "Proverb, Maxim & Aphorism",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Literature",
+      "definition": "Short rhythmic sayings crystallizing cultural observation (e.g., *Thirukkural* couplets celebrating ethics across 1,330 verses).",
+      "simpleExplanation": "Short rhythmic sayings crystallizing cultural observation (e.g., *Thirukkural* couplets celebrating ethics across 1,330 verses).",
+      "detailedExplanation": "Short rhythmic sayings crystallizing cultural observation (e.g., *Thirukkural* couplets celebrating ethics across 1,330 verses).\n\n**Genre / Area:** Oral Wisdom\n**Key Elements / Devices:** Crisp memorable life truth",
+      "practicalExample": "Recognizing **Proverb, Maxim & Aphorism** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Oral Wisdom",
+      "literaryDevices": "Crisp memorable life truth",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is proverb, maxim & aphorism?",
+        "Give an example of proverb, maxim & aphorism."
+      ],
+      "searchKeywords": [
+        "proverb, maxim & aphorism",
+        "literature",
+        "oral wisdom"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_translation_literary",
+      "canonicalName": "Literary Translation & Fidelity",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Literature",
+      "definition": "Subtle art transferring poetry and emotion across languages without flattening rhythm or cultural warmth.",
+      "simpleExplanation": "Subtle art transferring poetry and emotion across languages without flattening rhythm or cultural warmth.",
+      "detailedExplanation": "Subtle art transferring poetry and emotion across languages without flattening rhythm or cultural warmth.\n\n**Genre / Area:** World Literature\n**Key Elements / Devices:** Meaning, cadence, idiom & cultural voice",
+      "practicalExample": "Recognizing **Literary Translation & Fidelity** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "World Literature",
+      "literaryDevices": "Meaning, cadence, idiom & cultural voice",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is literary translation & fidelity?",
+        "Give an example of literary translation & fidelity."
+      ],
+      "searchKeywords": [
+        "literary translation & fidelity",
+        "literature",
+        "world literature"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_book_parts_anatomy",
+      "canonicalName": "Anatomy of a Book (Preface, Foreword, Prologue, Epilogue)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Books",
+      "definition": "**Foreword** = guest intro; **Preface** = author’s note; **Prologue/Epilogue** = story frames before Ch. 1 / after final chapter.",
+      "simpleExplanation": "**Foreword** = guest intro; **Preface** = author’s note; **Prologue/Epilogue** = story frames before Ch. 1 / after final chapter.",
+      "detailedExplanation": "**Foreword** = guest intro; **Preface** = author’s note; **Prologue/Epilogue** = story frames before Ch. 1 / after final chapter.\n\n**Genre / Area:** Publishing\n**Key Elements / Devices:** Front & back matter structure",
+      "practicalExample": "Recognizing **Anatomy of a Book (Preface, Foreword, Prologue, Epilogue)** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Publishing",
+      "literaryDevices": "Front & back matter structure",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is anatomy of a book (preface, foreword, prologue, epilogue)?",
+        "Give an example of anatomy of a book (preface, foreword, prologue, epilogue)."
+      ],
+      "searchKeywords": [
+        "anatomy of a book (preface, foreword, prologue, epilogue)",
+        "books",
+        "publishing"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_lit_thirukkural",
+      "canonicalName": "Thirukkural (Classic Tamil Work)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Literature",
+      "definition": "Timeless Tamil literary masterpiece by **Thiruvalluvar** organized cleanly into Virtue (*Aram*), Wealth (*Porul*), and Love (*Inbam*).",
+      "simpleExplanation": "Timeless Tamil literary masterpiece by **Thiruvalluvar** organized cleanly into Virtue (*Aram*), Wealth (*Porul*), and Love (*Inbam*).",
+      "detailedExplanation": "Timeless Tamil literary masterpiece by **Thiruvalluvar** organized cleanly into Virtue (*Aram*), Wealth (*Porul*), and Love (*Inbam*).\n\n**Genre / Area:** Classical Ethics & Poetry\n**Key Elements / Devices:** 1,330 concise two-line *kurals*",
+      "practicalExample": "Recognizing **Thirukkural (Classic Tamil Work)** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Classical Ethics & Poetry",
+      "literaryDevices": "1,330 concise two-line *kurals*",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is thirukkural (classic tamil work)?",
+        "Give an example of thirukkural (classic tamil work)."
+      ],
+      "searchKeywords": [
+        "thirukkural (classic tamil work)",
+        "literature",
+        "classical ethics & poetry"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_lit_panchatantra",
+      "canonicalName": "Panchatantra (Ancient Indian Fables)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Literature",
+      "definition": "Celebrated Sanskrit collection of interwoven animal fables attributed to Vishnu Sharma teaching practical wisdom and friendship worldwide.",
+      "simpleExplanation": "Celebrated Sanskrit collection of interwoven animal fables attributed to Vishnu Sharma teaching practical wisdom and friendship worldwide.",
+      "detailedExplanation": "Celebrated Sanskrit collection of interwoven animal fables attributed to Vishnu Sharma teaching practical wisdom and friendship worldwide.\n\n**Genre / Area:** Classical Fables\n**Key Elements / Devices:** Frame narrative & talking animals",
+      "practicalExample": "Recognizing **Panchatantra (Ancient Indian Fables)** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Classical Fables",
+      "literaryDevices": "Frame narrative & talking animals",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is panchatantra (ancient indian fables)?",
+        "Give an example of panchatantra (ancient indian fables)."
+      ],
+      "searchKeywords": [
+        "panchatantra (ancient indian fables)",
+        "literature",
+        "classical fables"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_lit_mahabharata_ramayana",
+      "canonicalName": "Mahabharata & Ramayana (Overview)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Literature",
+      "definition": "Towering foundational South Asian epics exploring duty, justice, devotion, governance, family bonds, and human fallibility.",
+      "simpleExplanation": "Towering foundational South Asian epics exploring duty, justice, devotion, governance, family bonds, and human fallibility.",
+      "detailedExplanation": "Towering foundational South Asian epics exploring duty, justice, devotion, governance, family bonds, and human fallibility.\n\n**Genre / Area:** Classical Epics\n**Key Elements / Devices:** Oral epics, dharma & moral dilemma",
+      "practicalExample": "Recognizing **Mahabharata & Ramayana (Overview)** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Classical Epics",
+      "literaryDevices": "Oral epics, dharma & moral dilemma",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is mahabharata & ramayana (overview)?",
+        "Give an example of mahabharata & ramayana (overview)."
+      ],
+      "searchKeywords": [
+        "mahabharata & ramayana (overview)",
+        "literature",
+        "classical epics"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_lit_shakespeare_hamlet",
+      "canonicalName": "William Shakespeare (Playwright & Poet)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Literature",
+      "definition": "Landmark English dramatist (1564–1616) authoring enduring tragedies (*Hamlet*, *Macbeth*), comedies (*Twelfth Night*), and 154 sonnets.",
+      "simpleExplanation": "Landmark English dramatist (1564–1616) authoring enduring tragedies (*Hamlet*, *Macbeth*), comedies (*Twelfth Night*), and 154 sonnets.",
+      "detailedExplanation": "Landmark English dramatist (1564–1616) authoring enduring tragedies (*Hamlet*, *Macbeth*), comedies (*Twelfth Night*), and 154 sonnets.\n\n**Genre / Area:** Renaissance Drama\n**Key Elements / Devices:** Blank verse, soliloquy, word coinage",
+      "practicalExample": "Recognizing **William Shakespeare (Playwright & Poet)** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Renaissance Drama",
+      "literaryDevices": "Blank verse, soliloquy, word coinage",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is william shakespeare (playwright & poet)?",
+        "Give an example of william shakespeare (playwright & poet)."
+      ],
+      "searchKeywords": [
+        "william shakespeare (playwright & poet)",
+        "literature",
+        "renaissance drama"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_lit_jane_austen",
+      "canonicalName": "Jane Austen (Social Satire & Novels)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Literature",
+      "definition": "Influential English novelist (1775–1817) celebrated for razor-sharp social observation in *Pride and Prejudice* (1813) and *Emma* (1815).",
+      "simpleExplanation": "Influential English novelist (1775–1817) celebrated for razor-sharp social observation in *Pride and Prejudice* (1813) and *Emma* (1815).",
+      "detailedExplanation": "Influential English novelist (1775–1817) celebrated for razor-sharp social observation in *Pride and Prejudice* (1813) and *Emma* (1815).\n\n**Genre / Area:** Classic Novel\n**Key Elements / Devices:** Free indirect speech & crisp irony",
+      "practicalExample": "Recognizing **Jane Austen (Social Satire & Novels)** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Classic Novel",
+      "literaryDevices": "Free indirect speech & crisp irony",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is jane austen (social satire & novels)?",
+        "Give an example of jane austen (social satire & novels)."
+      ],
+      "searchKeywords": [
+        "jane austen (social satire & novels)",
+        "literature",
+        "classic novel"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_lit_charles_dickens",
+      "canonicalName": "Charles Dickens (Victorian Realism)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Literature",
+      "definition": "Prolific British author (1812–1870) spotlighting urban poverty, kindness, and resilience in *Oliver Twist* and *Great Expectations*.",
+      "simpleExplanation": "Prolific British author (1812–1870) spotlighting urban poverty, kindness, and resilience in *Oliver Twist* and *Great Expectations*.",
+      "detailedExplanation": "Prolific British author (1812–1870) spotlighting urban poverty, kindness, and resilience in *Oliver Twist* and *Great Expectations*.\n\n**Genre / Area:** Classic Novel\n**Key Elements / Devices:** Memorable characters & social empathy",
+      "practicalExample": "Recognizing **Charles Dickens (Victorian Realism)** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Classic Novel",
+      "literaryDevices": "Memorable characters & social empathy",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is charles dickens (victorian realism)?",
+        "Give an example of charles dickens (victorian realism)."
+      ],
+      "searchKeywords": [
+        "charles dickens (victorian realism)",
+        "literature",
+        "classic novel"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_lit_mary_shelley_frank",
+      "canonicalName": "Frankenstein (Mary Shelley, 1818)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Books",
+      "definition": "Landmark early science-fiction novel exploring scientific responsibility, isolation, and compassion beyond its simplified horror trope.",
+      "simpleExplanation": "Landmark early science-fiction novel exploring scientific responsibility, isolation, and compassion beyond its simplified horror trope.",
+      "detailedExplanation": "Landmark early science-fiction novel exploring scientific responsibility, isolation, and compassion beyond its simplified horror trope.\n\n**Genre / Area:** Gothic / Sci-Fi Origin\n**Key Elements / Devices:** Frame narrative & ethical hubris",
+      "practicalExample": "Recognizing **Frankenstein (Mary Shelley, 1818)** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Gothic / Sci-Fi Origin",
+      "literaryDevices": "Frame narrative & ethical hubris",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is frankenstein (mary shelley, 1818)?",
+        "Give an example of frankenstein (mary shelley, 1818)."
+      ],
+      "searchKeywords": [
+        "frankenstein (mary shelley, 1818)",
+        "books",
+        "gothic / sci-fi origin"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_lit_george_orwell_1984",
+      "canonicalName": "George Orwell (*Animal Farm* & *1984*)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Books",
+      "definition": "20th-century English writer (1903–1950) examining propaganda, language distortion, and freedom across *Animal Farm* (1945) and *1984* (1949).",
+      "simpleExplanation": "20th-century English writer (1903–1950) examining propaganda, language distortion, and freedom across *Animal Farm* (1945) and *1984* (1949).",
+      "detailedExplanation": "20th-century English writer (1903–1950) examining propaganda, language distortion, and freedom across *Animal Farm* (1945) and *1984* (1949).\n\n**Genre / Area:** Dystopian / Satire\n**Key Elements / Devices:** Allegory, political language & irony",
+      "practicalExample": "Recognizing **George Orwell (*Animal Farm* & *1984*)** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Dystopian / Satire",
+      "literaryDevices": "Allegory, political language & irony",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is george orwell (*animal farm* & *1984*)?",
+        "Give an example of george orwell (*animal farm* & *1984*)."
+      ],
+      "searchKeywords": [
+        "george orwell (*animal farm* & *1984*)",
+        "books",
+        "dystopian / satire"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_lit_leo_tolstoy",
+      "canonicalName": "Leo Tolstoy (*War and Peace* & *Anna Karenina*)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Literature",
+      "definition": "Russian master (1828–1910) weaving sweeping historical moments tightly around intimate family and moral choices.",
+      "simpleExplanation": "Russian master (1828–1910) weaving sweeping historical moments tightly around intimate family and moral choices.",
+      "detailedExplanation": "Russian master (1828–1910) weaving sweeping historical moments tightly around intimate family and moral choices.\n\n**Genre / Area:** Realist Novel\n**Key Elements / Devices:** Panoramic psychological depth",
+      "practicalExample": "Recognizing **Leo Tolstoy (*War and Peace* & *Anna Karenina*)** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Realist Novel",
+      "literaryDevices": "Panoramic psychological depth",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is leo tolstoy (*war and peace* & *anna karenina*)?",
+        "Give an example of leo tolstoy (*war and peace* & *anna karenina*)."
+      ],
+      "searchKeywords": [
+        "leo tolstoy (*war and peace* & *anna karenina*)",
+        "literature",
+        "realist novel"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_lit_fyodor_dostoevsky",
+      "canonicalName": "Fyodor Dostoevsky (Psychological Novel)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Literature",
+      "definition": "19th-century Russian novelist probing guilt, conscience, faith, and free will in *Crime and Punishment* (1866).",
+      "simpleExplanation": "19th-century Russian novelist probing guilt, conscience, faith, and free will in *Crime and Punishment* (1866).",
+      "detailedExplanation": "19th-century Russian novelist probing guilt, conscience, faith, and free will in *Crime and Punishment* (1866).\n\n**Genre / Area:** Classic Novel\n**Key Elements / Devices:** Inner conflict & philosophical dialogue",
+      "practicalExample": "Recognizing **Fyodor Dostoevsky (Psychological Novel)** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Classic Novel",
+      "literaryDevices": "Inner conflict & philosophical dialogue",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is fyodor dostoevsky (psychological novel)?",
+        "Give an example of fyodor dostoevsky (psychological novel)."
+      ],
+      "searchKeywords": [
+        "fyodor dostoevsky (psychological novel)",
+        "literature",
+        "classic novel"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_lit_tagore_gitanjali",
+      "canonicalName": "Rabindranath Tagore (*Gitanjali*)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Literature",
+      "definition": "Bengali polymath (1861–1941) who became the first non-European Nobel laureate in Literature (1913) for *Gitanjali*.",
+      "simpleExplanation": "Bengali polymath (1861–1941) who became the first non-European Nobel laureate in Literature (1913) for *Gitanjali*.",
+      "detailedExplanation": "Bengali polymath (1861–1941) who became the first non-European Nobel laureate in Literature (1913) for *Gitanjali*.\n\n**Genre / Area:** Poetry & Prose\n**Key Elements / Devices:** Lyrical humanism & nature imagery",
+      "practicalExample": "Recognizing **Rabindranath Tagore (*Gitanjali*)** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Poetry & Prose",
+      "literaryDevices": "Lyrical humanism & nature imagery",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is rabindranath tagore (*gitanjali*)?",
+        "Give an example of rabindranath tagore (*gitanjali*)."
+      ],
+      "searchKeywords": [
+        "rabindranath tagore (*gitanjali*)",
+        "literature",
+        "poetry & prose"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_lit_rk_narayan",
+      "canonicalName": "R. K. Narayan (Malgudi Stories)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Books",
+      "definition": "Beloved storyteller (1906–2001) conjuring the vivid fictional South Indian town of **Malgudi** in *Swami and Friends* (1935) and *The Guide*.",
+      "simpleExplanation": "Beloved storyteller (1906–2001) conjuring the vivid fictional South Indian town of **Malgudi** in *Swami and Friends* (1935) and *The Guide*.",
+      "detailedExplanation": "Beloved storyteller (1906–2001) conjuring the vivid fictional South Indian town of **Malgudi** in *Swami and Friends* (1935) and *The Guide*.\n\n**Genre / Area:** Indian English Fiction\n**Key Elements / Devices:** Gentle humor & everyday warmth",
+      "practicalExample": "Recognizing **R. K. Narayan (Malgudi Stories)** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Indian English Fiction",
+      "literaryDevices": "Gentle humor & everyday warmth",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is r. k. narayan (malgudi stories)?",
+        "Give an example of r. k. narayan (malgudi stories)."
+      ],
+      "searchKeywords": [
+        "r. k. narayan (malgudi stories)",
+        "books",
+        "indian english fiction"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_lit_kalki_ponniyin",
+      "canonicalName": "Kalki Krishnamurthy (*Ponniyin Selvan*)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Books",
+      "definition": "Celebrated Tamil writer (1899–1954) crafting the sweeping 5-volume Chola-era historical epic serialized in the 1950s.",
+      "simpleExplanation": "Celebrated Tamil writer (1899–1954) crafting the sweeping 5-volume Chola-era historical epic serialized in the 1950s.",
+      "detailedExplanation": "Celebrated Tamil writer (1899–1954) crafting the sweeping 5-volume Chola-era historical epic serialized in the 1950s.\n\n**Genre / Area:** Tamil Historical Fiction\n**Key Elements / Devices:** Serialized intrigue & Chola heritage",
+      "practicalExample": "Recognizing **Kalki Krishnamurthy (*Ponniyin Selvan*)** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Tamil Historical Fiction",
+      "literaryDevices": "Serialized intrigue & Chola heritage",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is kalki krishnamurthy (*ponniyin selvan*)?",
+        "Give an example of kalki krishnamurthy (*ponniyin selvan*)."
+      ],
+      "searchKeywords": [
+        "kalki krishnamurthy (*ponniyin selvan*)",
+        "books",
+        "tamil historical fiction"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_lit_agatha_christie",
+      "canonicalName": "Agatha Christie (Mystery Classics)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Books",
+      "definition": "Renowned mystery novelist (1890–1976) creating Hercule Poirot and Miss Marple across enduring whodunits like *Murder on the Orient Express* (1934).",
+      "simpleExplanation": "Renowned mystery novelist (1890–1976) creating Hercule Poirot and Miss Marple across enduring whodunits like *Murder on the Orient Express* (1934).",
+      "detailedExplanation": "Renowned mystery novelist (1890–1976) creating Hercule Poirot and Miss Marple across enduring whodunits like *Murder on the Orient Express* (1934).\n\n**Genre / Area:** Detective Fiction\n**Key Elements / Devices:** Fair-play puzzles & plot twists",
+      "practicalExample": "Recognizing **Agatha Christie (Mystery Classics)** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Detective Fiction",
+      "literaryDevices": "Fair-play puzzles & plot twists",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is agatha christie (mystery classics)?",
+        "Give an example of agatha christie (mystery classics)."
+      ],
+      "searchKeywords": [
+        "agatha christie (mystery classics)",
+        "books",
+        "detective fiction"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_lit_arthur_conan_doyle",
+      "canonicalName": "Arthur Conan Doyle (*Sherlock Holmes*)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Books",
+      "definition": "Scottish author (1859–1930) establishing the iconic detective-plus-chronicler partnership in modern mystery fiction.",
+      "simpleExplanation": "Scottish author (1859–1930) establishing the iconic detective-plus-chronicler partnership in modern mystery fiction.",
+      "detailedExplanation": "Scottish author (1859–1930) establishing the iconic detective-plus-chronicler partnership in modern mystery fiction.\n\n**Genre / Area:** Detective Fiction\n**Key Elements / Devices:** Deductive observation & Watson frame",
+      "practicalExample": "Recognizing **Arthur Conan Doyle (*Sherlock Holmes*)** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Detective Fiction",
+      "literaryDevices": "Deductive observation & Watson frame",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is arthur conan doyle (*sherlock holmes*)?",
+        "Give an example of arthur conan doyle (*sherlock holmes*)."
+      ],
+      "searchKeywords": [
+        "arthur conan doyle (*sherlock holmes*)",
+        "books",
+        "detective fiction"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_lit_jules_verne_wells",
+      "canonicalName": "Jules Verne & H. G. Wells (Early Sci-Fi)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Books",
+      "definition": "19th-century pioneers igniting technological adventure (*Twenty Thousand Leagues Under the Seas*) and social sci-fi (*The Time Machine*).",
+      "simpleExplanation": "19th-century pioneers igniting technological adventure (*Twenty Thousand Leagues Under the Seas*) and social sci-fi (*The Time Machine*).",
+      "detailedExplanation": "19th-century pioneers igniting technological adventure (*Twenty Thousand Leagues Under the Seas*) and social sci-fi (*The Time Machine*).\n\n**Genre / Area:** Science Fiction\n**Key Elements / Devices:** Voyages, invention & time travel",
+      "practicalExample": "Recognizing **Jules Verne & H. G. Wells (Early Sci-Fi)** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Science Fiction",
+      "literaryDevices": "Voyages, invention & time travel",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is jules verne & h. g. wells (early sci-fi)?",
+        "Give an example of jules verne & h. g. wells (early sci-fi)."
+      ],
+      "searchKeywords": [
+        "jules verne & h. g. wells (early sci-fi)",
+        "books",
+        "science fiction"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_lit_tolkien_lotr",
+      "canonicalName": "J. R. R. Tolkien (*The Hobbit* & *LOTR*)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Books",
+      "definition": "Oxford philologist (1892–1973) shaping modern high-fantasy worldbuilding in *The Hobbit* (1937) and *The Lord of the Rings* (1954–55).",
+      "simpleExplanation": "Oxford philologist (1892–1973) shaping modern high-fantasy worldbuilding in *The Hobbit* (1937) and *The Lord of the Rings* (1954–55).",
+      "detailedExplanation": "Oxford philologist (1892–1973) shaping modern high-fantasy worldbuilding in *The Hobbit* (1937) and *The Lord of the Rings* (1954–55).\n\n**Genre / Area:** High Fantasy\n**Key Elements / Devices:** Deep languages, lore & fellowship",
+      "practicalExample": "Recognizing **J. R. R. Tolkien (*The Hobbit* & *LOTR*)** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "High Fantasy",
+      "literaryDevices": "Deep languages, lore & fellowship",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is j. r. r. tolkien (*the hobbit* & *lotr*)?",
+        "Give an example of j. r. r. tolkien (*the hobbit* & *lotr*)."
+      ],
+      "searchKeywords": [
+        "j. r. r. tolkien (*the hobbit* & *lotr*)",
+        "books",
+        "high fantasy"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_lit_ursula_le_guin",
+      "canonicalName": "Ursula K. Le Guin (Earthsea & Sci-Fi)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Books",
+      "definition": "Master speculative writer (1929–2018) exploring power, equilibrium, and society across *A Wizard of Earthsea* and *The Left Hand of Darkness*.",
+      "simpleExplanation": "Master speculative writer (1929–2018) exploring power, equilibrium, and society across *A Wizard of Earthsea* and *The Left Hand of Darkness*.",
+      "detailedExplanation": "Master speculative writer (1929–2018) exploring power, equilibrium, and society across *A Wizard of Earthsea* and *The Left Hand of Darkness*.\n\n**Genre / Area:** Fantasy / Sci-Fi\n**Key Elements / Devices:** Anthropological depth & balance",
+      "practicalExample": "Recognizing **Ursula K. Le Guin (Earthsea & Sci-Fi)** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Fantasy / Sci-Fi",
+      "literaryDevices": "Anthropological depth & balance",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is ursula k. le guin (earthsea & sci-fi)?",
+        "Give an example of ursula k. le guin (earthsea & sci-fi)."
+      ],
+      "searchKeywords": [
+        "ursula k. le guin (earthsea & sci-fi)",
+        "books",
+        "fantasy / sci-fi"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_lit_isaac_asimov",
+      "canonicalName": "Isaac Asimov (Robots & Foundation)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Books",
+      "definition": "Prolific science communicator and novelist (1920–1992) shaping ethical-robotics discussions across classic sci-fi stories.",
+      "simpleExplanation": "Prolific science communicator and novelist (1920–1992) shaping ethical-robotics discussions across classic sci-fi stories.",
+      "detailedExplanation": "Prolific science communicator and novelist (1920–1992) shaping ethical-robotics discussions across classic sci-fi stories.\n\n**Genre / Area:** Science Fiction\n**Key Elements / Devices:** Three Laws & puzzle logic",
+      "practicalExample": "Recognizing **Isaac Asimov (Robots & Foundation)** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Science Fiction",
+      "literaryDevices": "Three Laws & puzzle logic",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is isaac asimov (robots & foundation)?",
+        "Give an example of isaac asimov (robots & foundation)."
+      ],
+      "searchKeywords": [
+        "isaac asimov (robots & foundation)",
+        "books",
+        "science fiction"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_lit_gabriel_garcia_m",
+      "canonicalName": "Gabriel García Márquez (*One Hundred Years of Solitude*)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Books",
+      "definition": "Colombian Nobel laureate (1927–2014) landmarking Latin American magical realism in *Macondo* (1967).",
+      "simpleExplanation": "Colombian Nobel laureate (1927–2014) landmarking Latin American magical realism in *Macondo* (1967).",
+      "detailedExplanation": "Colombian Nobel laureate (1927–2014) landmarking Latin American magical realism in *Macondo* (1967).\n\n**Genre / Area:** Magical Realism\n**Key Elements / Devices:** Circular time & generational myth",
+      "practicalExample": "Recognizing **Gabriel García Márquez (*One Hundred Years of Solitude*)** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Magical Realism",
+      "literaryDevices": "Circular time & generational myth",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is gabriel garcía márquez (*one hundred years of solitude*)?",
+        "Give an example of gabriel garcía márquez (*one hundred years of solitude*)."
+      ],
+      "searchKeywords": [
+        "gabriel garcía márquez (*one hundred years of solitude*)",
+        "books",
+        "magical realism"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_lit_chinua_achebe",
+      "canonicalName": "Chinua Achebe (*Things Fall Apart*, 1958)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Books",
+      "definition": "Nigerian novelist (1930–2013) restoring nuanced African voice and dignity inside global literary canon.",
+      "simpleExplanation": "Nigerian novelist (1930–2013) restoring nuanced African voice and dignity inside global literary canon.",
+      "detailedExplanation": "Nigerian novelist (1930–2013) restoring nuanced African voice and dignity inside global literary canon.\n\n**Genre / Area:** Postcolonial Classic\n**Key Elements / Devices:** Proverbs, tragedy & Igbo heritage",
+      "practicalExample": "Recognizing **Chinua Achebe (*Things Fall Apart*, 1958)** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Postcolonial Classic",
+      "literaryDevices": "Proverbs, tragedy & Igbo heritage",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is chinua achebe (*things fall apart*, 1958)?",
+        "Give an example of chinua achebe (*things fall apart*, 1958)."
+      ],
+      "searchKeywords": [
+        "chinua achebe (*things fall apart*, 1958)",
+        "books",
+        "postcolonial classic"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_lit_harper_lee",
+      "canonicalName": "Harper Lee (*To Kill a Mockingbird*, 1960)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Books",
+      "definition": "Enduring American novel examining prejudice, empathy, and quiet integrity through Scout Finch’s eyes.",
+      "simpleExplanation": "Enduring American novel examining prejudice, empathy, and quiet integrity through Scout Finch’s eyes.",
+      "detailedExplanation": "Enduring American novel examining prejudice, empathy, and quiet integrity through Scout Finch’s eyes.\n\n**Genre / Area:** Classic Novel\n**Key Elements / Devices:** Child narrator & moral courage",
+      "practicalExample": "Recognizing **Harper Lee (*To Kill a Mockingbird*, 1960)** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Classic Novel",
+      "literaryDevices": "Child narrator & moral courage",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is harper lee (*to kill a mockingbird*, 1960)?",
+        "Give an example of harper lee (*to kill a mockingbird*, 1960)."
+      ],
+      "searchKeywords": [
+        "harper lee (*to kill a mockingbird*, 1960)",
+        "books",
+        "classic novel"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_lit_antoine_little_prince",
+      "canonicalName": "The Little Prince (Saint-Exupéry, 1943)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Books",
+      "definition": "Beloved illustrated French fable celebrating friendship, wonder, and seeing *\"rightly with the heart.\"*",
+      "simpleExplanation": "Beloved illustrated French fable celebrating friendship, wonder, and seeing *\"rightly with the heart.\"*",
+      "detailedExplanation": "Beloved illustrated French fable celebrating friendship, wonder, and seeing *\"rightly with the heart.\"*\n\n**Genre / Area:** Poetic Fable\n**Key Elements / Devices:** Simplicity, stars & metaphor",
+      "practicalExample": "Recognizing **The Little Prince (Saint-Exupéry, 1943)** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Poetic Fable",
+      "literaryDevices": "Simplicity, stars & metaphor",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is the little prince (saint-exupéry, 1943)?",
+        "Give an example of the little prince (saint-exupéry, 1943)."
+      ],
+      "searchKeywords": [
+        "the little prince (saint-exupéry, 1943)",
+        "books",
+        "poetic fable"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_lit_homer_odyssey",
+      "canonicalName": "The Iliad & The Odyssey (Homer)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Books",
+      "definition": "Twin cornerstone Mediterranean epics shaping millennia of storytelling on war, cunning, endurance, and home.",
+      "simpleExplanation": "Twin cornerstone Mediterranean epics shaping millennia of storytelling on war, cunning, endurance, and home.",
+      "detailedExplanation": "Twin cornerstone Mediterranean epics shaping millennia of storytelling on war, cunning, endurance, and home.\n\n**Genre / Area:** Ancient Greek Epic\n**Key Elements / Devices:** Epithets, hubris & homecoming",
+      "practicalExample": "Recognizing **The Iliad & The Odyssey (Homer)** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Ancient Greek Epic",
+      "literaryDevices": "Epithets, hubris & homecoming",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is the iliad & the odyssey (homer)?",
+        "Give an example of the iliad & the odyssey (homer)."
+      ],
+      "searchKeywords": [
+        "the iliad & the odyssey (homer)",
+        "books",
+        "ancient greek epic"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_lit_dante_divine",
+      "canonicalName": "Dante Alighieri (*The Divine Comedy*)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Books",
+      "definition": "14th-century Italian masterpiece synthesizing classical myth, moral reflection, and vernacular literary power.",
+      "simpleExplanation": "14th-century Italian masterpiece synthesizing classical myth, moral reflection, and vernacular literary power.",
+      "detailedExplanation": "14th-century Italian masterpiece synthesizing classical myth, moral reflection, and vernacular literary power.\n\n**Genre / Area:** Medieval Epic\n**Key Elements / Devices:** Terza rima rhyme & allegory",
+      "practicalExample": "Recognizing **Dante Alighieri (*The Divine Comedy*)** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Medieval Epic",
+      "literaryDevices": "Terza rima rhyme & allegory",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is dante alighieri (*the divine comedy*)?",
+        "Give an example of dante alighieri (*the divine comedy*)."
+      ],
+      "searchKeywords": [
+        "dante alighieri (*the divine comedy*)",
+        "books",
+        "medieval epic"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_lit_cervantes_quixote",
+      "canonicalName": "Miguel de Cervantes (*Don Quixote*)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Books",
+      "definition": "Widely recognized landmark modern novel (1605/1615) pairing dreamy knight-errantry with grounded loyal Sancho Panza.",
+      "simpleExplanation": "Widely recognized landmark modern novel (1605/1615) pairing dreamy knight-errantry with grounded loyal Sancho Panza.",
+      "detailedExplanation": "Widely recognized landmark modern novel (1605/1615) pairing dreamy knight-errantry with grounded loyal Sancho Panza.\n\n**Genre / Area:** Early Modern Novel\n**Key Elements / Devices:** Meta-fiction, satire & idealism",
+      "practicalExample": "Recognizing **Miguel de Cervantes (*Don Quixote*)** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Early Modern Novel",
+      "literaryDevices": "Meta-fiction, satire & idealism",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is miguel de cervantes (*don quixote*)?",
+        "Give an example of miguel de cervantes (*don quixote*)."
+      ],
+      "searchKeywords": [
+        "miguel de cervantes (*don quixote*)",
+        "books",
+        "early modern novel"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_lit_matsuo_basho",
+      "canonicalName": "Matsuo Bashō (Master of Haiku)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Literature",
+      "definition": "17th-century poet elevating concise 17-syllable *haiku* travel sketches into profound global poetry.",
+      "simpleExplanation": "17th-century poet elevating concise 17-syllable *haiku* travel sketches into profound global poetry.",
+      "detailedExplanation": "17th-century poet elevating concise 17-syllable *haiku* travel sketches into profound global poetry.\n\n**Genre / Area:** Japanese Poetry\n**Key Elements / Devices:** Nature imagery & stillness",
+      "practicalExample": "Recognizing **Matsuo Bashō (Master of Haiku)** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Japanese Poetry",
+      "literaryDevices": "Nature imagery & stillness",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is matsuo bashō (master of haiku)?",
+        "Give an example of matsuo bashō (master of haiku)."
+      ],
+      "searchKeywords": [
+        "matsuo bashō (master of haiku)",
+        "literature",
+        "japanese poetry"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_lit_emily_dickinson",
+      "canonicalName": "Emily Dickinson & Robert Frost",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Literature",
+      "definition": "Accessible classic poets turning everyday frost, birds, roads, and quiet rooms into vivid universal reflections.",
+      "simpleExplanation": "Accessible classic poets turning everyday frost, birds, roads, and quiet rooms into vivid universal reflections.",
+      "detailedExplanation": "Accessible classic poets turning everyday frost, birds, roads, and quiet rooms into vivid universal reflections.\n\n**Genre / Area:** Lyric Poetry\n**Key Elements / Devices:** Dashes, slant rhyme & rural metaphor",
+      "practicalExample": "Recognizing **Emily Dickinson & Robert Frost** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Lyric Poetry",
+      "literaryDevices": "Dashes, slant rhyme & rural metaphor",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is emily dickinson & robert frost?",
+        "Give an example of emily dickinson & robert frost."
+      ],
+      "searchKeywords": [
+        "emily dickinson & robert frost",
+        "literature",
+        "lyric poetry"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_lit_maya_angelou",
+      "canonicalName": "Maya Angelou (Memoir & Poetry)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Books",
+      "definition": "Acclaimed writer and poet (1928–2014) known globally for *I Know Why the Caged Bird Sings* (1969) and hopeful civic verse.",
+      "simpleExplanation": "Acclaimed writer and poet (1928–2014) known globally for *I Know Why the Caged Bird Sings* (1969) and hopeful civic verse.",
+      "detailedExplanation": "Acclaimed writer and poet (1928–2014) known globally for *I Know Why the Caged Bird Sings* (1969) and hopeful civic verse.\n\n**Genre / Area:** Autobiography / Poetry\n**Key Elements / Devices:** Resilience, cadence & voice",
+      "practicalExample": "Recognizing **Maya Angelou (Memoir & Poetry)** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Autobiography / Poetry",
+      "literaryDevices": "Resilience, cadence & voice",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is maya angelou (memoir & poetry)?",
+        "Give an example of maya angelou (memoir & poetry)."
+      ],
+      "searchKeywords": [
+        "maya angelou (memoir & poetry)",
+        "books",
+        "autobiography / poetry"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_lit_anne_frank_diary",
+      "canonicalName": "The Diary of a Young Girl (Anne Frank)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Books",
+      "definition": "Real wartime journal offering enduring poignant testimony to humanity, courage, and memory during the Holocaust.",
+      "simpleExplanation": "Real wartime journal offering enduring poignant testimony to humanity, courage, and memory during the Holocaust.",
+      "detailedExplanation": "Real wartime journal offering enduring poignant testimony to humanity, courage, and memory during the Holocaust.\n\n**Genre / Area:** Historical Memoir\n**Key Elements / Devices:** Direct witness & young voice",
+      "practicalExample": "Recognizing **The Diary of a Young Girl (Anne Frank)** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Historical Memoir",
+      "literaryDevices": "Direct witness & young voice",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is the diary of a young girl (anne frank)?",
+        "Give an example of the diary of a young girl (anne frank)."
+      ],
+      "searchKeywords": [
+        "the diary of a young girl (anne frank)",
+        "books",
+        "historical memoir"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_lit_nonfic_darwin_rachel",
+      "canonicalName": "Landmark Science Non-Fiction (e.g., *Silent Spring*, 1962)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Books",
+      "definition": "Shows how lucid research-grounded writing—such as Rachel Carson’s *Silent Spring*—shapes environmental awareness worldwide.",
+      "simpleExplanation": "Shows how lucid research-grounded writing—such as Rachel Carson’s *Silent Spring*—shapes environmental awareness worldwide.",
+      "detailedExplanation": "Shows how lucid research-grounded writing—such as Rachel Carson’s *Silent Spring*—shapes environmental awareness worldwide.\n\n**Genre / Area:** Science Non-Fiction\n**Key Elements / Devices:** Evidence + clear public storytelling",
+      "practicalExample": "Recognizing **Landmark Science Non-Fiction (e.g., *Silent Spring*, 1962)** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Science Non-Fiction",
+      "literaryDevices": "Evidence + clear public storytelling",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is landmark science non-fiction (e.g., *silent spring*, 1962)?",
+        "Give an example of landmark science non-fiction (e.g., *silent spring*, 1962)."
+      ],
+      "searchKeywords": [
+        "landmark science non-fiction (e.g., *silent spring*, 1962)",
+        "books",
+        "science non-fiction"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_lit_nobel_prize",
+      "canonicalName": "Nobel Prize in Literature",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Entertainment Awards",
+      "definition": "International literary award established by Alfred Nobel’s will and first awarded in 1901 honoring enduring literary achievement.",
+      "simpleExplanation": "International literary award established by Alfred Nobel’s will and first awarded in 1901 honoring enduring literary achievement.",
+      "detailedExplanation": "International literary award established by Alfred Nobel’s will and first awarded in 1901 honoring enduring literary achievement.\n\n**Genre / Area:** Literary Honor\n**Key Elements / Devices:** Lifetime body of work",
+      "practicalExample": "Recognizing **Nobel Prize in Literature** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Literary Honor",
+      "literaryDevices": "Lifetime body of work",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is nobel prize in literature?",
+        "Give an example of nobel prize in literature."
+      ],
+      "searchKeywords": [
+        "nobel prize in literature",
+        "entertainment awards",
+        "literary honor"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_lit_booker_pulitzer",
+      "canonicalName": "Booker Prize & Pulitzer Prize (Literature)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Entertainment Awards",
+      "definition": "**Booker** honors English-language fiction published in UK/Ireland (+ International translated edition); **Pulitzer** recognizes US letters, drama & journalism.",
+      "simpleExplanation": "**Booker** honors English-language fiction published in UK/Ireland (+ International translated edition); **Pulitzer** recognizes US letters, drama & journalism.",
+      "detailedExplanation": "**Booker** honors English-language fiction published in UK/Ireland (+ International translated edition); **Pulitzer** recognizes US letters, drama & journalism.\n\n**Genre / Area:** Literary Honors\n**Key Elements / Devices:** Annual excellence awards",
+      "practicalExample": "Recognizing **Booker Prize & Pulitzer Prize (Literature)** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Literary Honors",
+      "literaryDevices": "Annual excellence awards",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is booker prize & pulitzer prize (literature)?",
+        "Give an example of booker prize & pulitzer prize (literature)."
+      ],
+      "searchKeywords": [
+        "booker prize & pulitzer prize (literature)",
+        "entertainment awards",
+        "literary honors"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_lit_sahitya_akademi",
+      "canonicalName": "Jnanpith & Sahitya Akademi Awards (India)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Entertainment Awards",
+      "definition": "Distinguished Indian literary honors celebrating masterpieces across India’s rich diverse recognized languages.",
+      "simpleExplanation": "Distinguished Indian literary honors celebrating masterpieces across India’s rich diverse recognized languages.",
+      "detailedExplanation": "Distinguished Indian literary honors celebrating masterpieces across India’s rich diverse recognized languages.\n\n**Genre / Area:** Literary Honors\n**Key Elements / Devices:** Multilingual literary recognition",
+      "practicalExample": "Recognizing **Jnanpith & Sahitya Akademi Awards (India)** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Literary Honors",
+      "literaryDevices": "Multilingual literary recognition",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is jnanpith & sahitya akademi awards (india)?",
+        "Give an example of jnanpith & sahitya akademi awards (india)."
+      ],
+      "searchKeywords": [
+        "jnanpith & sahitya akademi awards (india)",
+        "entertainment awards",
+        "literary honors"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_lit_isbn_library_dewey",
+      "canonicalName": "ISBN, Public Libraries & Publishing Steps",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Books",
+      "definition": "Unique **ISBN** identifiers catalog editions cleanly across bookstores and free community public libraries worldwide.",
+      "simpleExplanation": "Unique **ISBN** identifiers catalog editions cleanly across bookstores and free community public libraries worldwide.",
+      "detailedExplanation": "Unique **ISBN** identifiers catalog editions cleanly across bookstores and free community public libraries worldwide.\n\n**Genre / Area:** Publishing\n**Key Elements / Devices:** Acquire → Edit → Typeset → ISBN → Print/Digital",
+      "practicalExample": "Recognizing **ISBN, Public Libraries & Publishing Steps** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Publishing",
+      "literaryDevices": "Acquire → Edit → Typeset → ISBN → Print/Digital",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is isbn, public libraries & publishing steps?",
+        "Give an example of isbn, public libraries & publishing steps."
+      ],
+      "searchKeywords": [
+        "isbn, public libraries & publishing steps",
+        "books",
+        "publishing"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_book_editor_roles",
+      "canonicalName": "Developmental, Copy Editing & Proofreading",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Books",
+      "definition": "Three sequential editorial passes ensuring plot works structurally, sentences read cleanly, and punctuation stays spotless.",
+      "simpleExplanation": "Three sequential editorial passes ensuring plot works structurally, sentences read cleanly, and punctuation stays spotless.",
+      "detailedExplanation": "Three sequential editorial passes ensuring plot works structurally, sentences read cleanly, and punctuation stays spotless.\n\n**Genre / Area:** Publishing\n**Key Elements / Devices:** Big picture → sentence clarity → typos",
+      "practicalExample": "Recognizing **Developmental, Copy Editing & Proofreading** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Publishing",
+      "literaryDevices": "Big picture → sentence clarity → typos",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is developmental, copy editing & proofreading?",
+        "Give an example of developmental, copy editing & proofreading."
+      ],
+      "searchKeywords": [
+        "developmental, copy editing & proofreading",
+        "books",
+        "publishing"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_book_cliff_subgenres",
+      "canonicalName": "Hard vs. Soft Sci-Fi & High vs. Low Fantasy",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Books",
+      "definition": "**Hard sci-fi** hugs plausible physics; **soft sci-fi** emphasizes society/psychology; **high fantasy** builds full secondary worlds.",
+      "simpleExplanation": "**Hard sci-fi** hugs plausible physics; **soft sci-fi** emphasizes society/psychology; **high fantasy** builds full secondary worlds.",
+      "detailedExplanation": "**Hard sci-fi** hugs plausible physics; **soft sci-fi** emphasizes society/psychology; **high fantasy** builds full secondary worlds.\n\n**Genre / Area:** Genre Taxonomy\n**Key Elements / Devices:** Scientific rigor / world rules",
+      "practicalExample": "Recognizing **Hard vs. Soft Sci-Fi & High vs. Low Fantasy** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Genre Taxonomy",
+      "literaryDevices": "Scientific rigor / world rules",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is hard vs. soft sci-fi & high vs. low fantasy?",
+        "Give an example of hard vs. soft sci-fi & high vs. low fantasy."
+      ],
+      "searchKeywords": [
+        "hard vs. soft sci-fi & high vs. low fantasy",
+        "books",
+        "genre taxonomy"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_book_chapter_hooks",
+      "canonicalName": "Chapter Architecture & Scene Beats",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Storytelling",
+      "definition": "Practical prose rhythm ensuring scenes carry purposeful stakes rather than wandering without momentum.",
+      "simpleExplanation": "Practical prose rhythm ensuring scenes carry purposeful stakes rather than wandering without momentum.",
+      "detailedExplanation": "Practical prose rhythm ensuring scenes carry purposeful stakes rather than wandering without momentum.\n\n**Genre / Area:** Writing Craft\n**Key Elements / Devices:** Goal → Conflict → Disaster → Reaction",
+      "practicalExample": "Recognizing **Chapter Architecture & Scene Beats** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Writing Craft",
+      "literaryDevices": "Goal → Conflict → Disaster → Reaction",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is chapter architecture & scene beats?",
+        "Give an example of chapter architecture & scene beats."
+      ],
+      "searchKeywords": [
+        "chapter architecture & scene beats",
+        "storytelling",
+        "writing craft"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_book_dialogue_tags",
+      "canonicalName": "Dialogue Punctuation & Beats",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Storytelling",
+      "definition": "Clean transparent attribution keeps character voices front and center without distracting flowery adverbs.",
+      "simpleExplanation": "Clean transparent attribution keeps character voices front and center without distracting flowery adverbs.",
+      "detailedExplanation": "Clean transparent attribution keeps character voices front and center without distracting flowery adverbs.\n\n**Genre / Area:** Writing Craft\n**Key Elements / Devices:** Simple `\"said\"` + revealing physical action",
+      "practicalExample": "Recognizing **Dialogue Punctuation & Beats** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Writing Craft",
+      "literaryDevices": "Simple `\"said\"` + revealing physical action",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is dialogue punctuation & beats?",
+        "Give an example of dialogue punctuation & beats."
+      ],
+      "searchKeywords": [
+        "dialogue punctuation & beats",
+        "storytelling",
+        "writing craft"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_book_literary_canon",
+      "canonicalName": "What Makes a Book a \"Classic\"?",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Literature",
+      "definition": "Works that stay alive across generations because their human insight speaks freshly to new eras and cultures.",
+      "simpleExplanation": "Works that stay alive across generations because their human insight speaks freshly to new eras and cultures.",
+      "detailedExplanation": "Works that stay alive across generations because their human insight speaks freshly to new eras and cultures.\n\n**Genre / Area:** Criticism\n**Key Elements / Devices:** Longevity, resonance & re-readability",
+      "practicalExample": "Recognizing **What Makes a Book a \"Classic\"?** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Criticism",
+      "literaryDevices": "Longevity, resonance & re-readability",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is what makes a book a \"classic\"??",
+        "Give an example of what makes a book a \"classic\"?."
+      ],
+      "searchKeywords": [
+        "what makes a book a \"classic\"?",
+        "literature",
+        "criticism"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_book_annotated_editions",
+      "canonicalName": "Annotated Editions & Footnotes",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Books",
+      "definition": "Helpful scholarly companions illuminating archaic idioms, customs, and allusions smoothly for first-time readers.",
+      "simpleExplanation": "Helpful scholarly companions illuminating archaic idioms, customs, and allusions smoothly for first-time readers.",
+      "detailedExplanation": "Helpful scholarly companions illuminating archaic idioms, customs, and allusions smoothly for first-time readers.\n\n**Genre / Area:** Reading Aids\n**Key Elements / Devices:** Historical notes, glossaries & maps",
+      "practicalExample": "Recognizing **Annotated Editions & Footnotes** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Reading Aids",
+      "literaryDevices": "Historical notes, glossaries & maps",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is annotated editions & footnotes?",
+        "Give an example of annotated editions & footnotes."
+      ],
+      "searchKeywords": [
+        "annotated editions & footnotes",
+        "books",
+        "reading aids"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_book_reading_formats",
+      "canonicalName": "Print, E-Books & Audiobooks (Comparison)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Books",
+      "definition": "Each format excels differently—deep annotation in print, adjustable dyslexia-friendly fonts in e-books, effortless listening in audio.",
+      "simpleExplanation": "Each format excels differently—deep annotation in print, adjustable dyslexia-friendly fonts in e-books, effortless listening in audio.",
+      "detailedExplanation": "Each format excels differently—deep annotation in print, adjustable dyslexia-friendly fonts in e-books, effortless listening in audio.\n\n**Genre / Area:** Formats\n**Key Elements / Devices:** Tactile memory, portable fonts & listening",
+      "practicalExample": "Recognizing **Print, E-Books & Audiobooks (Comparison)** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Formats",
+      "literaryDevices": "Tactile memory, portable fonts & listening",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is print, e-books & audiobooks (comparison)?",
+        "Give an example of print, e-books & audiobooks (comparison)."
+      ],
+      "searchKeywords": [
+        "print, e-books & audiobooks (comparison)",
+        "books",
+        "formats"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_book_book_clubs",
+      "canonicalName": "Book Clubs & Discussion Questions",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Books",
+      "definition": "Community reading circles sparking curiosity around character motives, themes, and unforgettable passages.",
+      "simpleExplanation": "Community reading circles sparking curiosity around character motives, themes, and unforgettable passages.",
+      "detailedExplanation": "Community reading circles sparking curiosity around character motives, themes, and unforgettable passages.\n\n**Genre / Area:** Reading Culture\n**Key Elements / Devices:** Open interpretation & diverse viewpoints",
+      "practicalExample": "Recognizing **Book Clubs & Discussion Questions** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Reading Culture",
+      "literaryDevices": "Open interpretation & diverse viewpoints",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is book clubs & discussion questions?",
+        "Give an example of book clubs & discussion questions."
+      ],
+      "searchKeywords": [
+        "book clubs & discussion questions",
+        "books",
+        "reading culture"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_book_genre_blurb",
+      "canonicalName": "Book Blurbs, Jackets & Loglines",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Books",
+      "definition": "Concise back-cover teaser conveying tone, premise, and central tension without giving away climax twists.",
+      "simpleExplanation": "Concise back-cover teaser conveying tone, premise, and central tension without giving away climax twists.",
+      "detailedExplanation": "Concise back-cover teaser conveying tone, premise, and central tension without giving away climax twists.\n\n**Genre / Area:** Publishing\n**Key Elements / Devices:** Spoiler-free hook & stakes",
+      "practicalExample": "Recognizing **Book Blurbs, Jackets & Loglines** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Publishing",
+      "literaryDevices": "Spoiler-free hook & stakes",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is book blurbs, jackets & loglines?",
+        "Give an example of book blurbs, jackets & loglines."
+      ],
+      "searchKeywords": [
+        "book blurbs, jackets & loglines",
+        "books",
+        "publishing"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_book_ghostwriting_pen",
+      "canonicalName": "Pen Names (Pseudonyms) & Ghostwriting",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Books",
+      "definition": "Authors use pen names to write across distinct genres cleanly or maintain privacy; ghostwriters craft prose credited to public figures.",
+      "simpleExplanation": "Authors use pen names to write across distinct genres cleanly or maintain privacy; ghostwriters craft prose credited to public figures.",
+      "detailedExplanation": "Authors use pen names to write across distinct genres cleanly or maintain privacy; ghostwriters craft prose credited to public figures.\n\n**Genre / Area:** Publishing\n**Key Elements / Devices:** Genre separation & privacy",
+      "practicalExample": "Recognizing **Pen Names (Pseudonyms) & Ghostwriting** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Publishing",
+      "literaryDevices": "Genre separation & privacy",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is pen names (pseudonyms) & ghostwriting?",
+        "Give an example of pen names (pseudonyms) & ghostwriting."
+      ],
+      "searchKeywords": [
+        "pen names (pseudonyms) & ghostwriting",
+        "books",
+        "publishing"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_book_translation_rights",
+      "canonicalName": "Copyright, Public Domain & Fair Use Basics",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Books",
+      "definition": "Protects authors’ creative text while allowing limited quotation/criticism; expired works enter public domain freely.",
+      "simpleExplanation": "Protects authors’ creative text while allowing limited quotation/criticism; expired works enter public domain freely.",
+      "detailedExplanation": "Protects authors’ creative text while allowing limited quotation/criticism; expired works enter public domain freely.\n\n**Genre / Area:** Publishing Law\n**Key Elements / Devices:** Protection of original expression",
+      "practicalExample": "Recognizing **Copyright, Public Domain & Fair Use Basics** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Publishing Law",
+      "literaryDevices": "Protection of original expression",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is copyright, public domain & fair use basics?",
+        "Give an example of copyright, public domain & fair use basics."
+      ],
+      "searchKeywords": [
+        "copyright, public domain & fair use basics",
+        "books",
+        "publishing law"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_book_literary_analysis",
+      "canonicalName": "Close Reading & Textual Evidence",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Literature",
+      "definition": "Active analytical method grounding claims directly in passages rather than vague plot summaries.",
+      "simpleExplanation": "Active analytical method grounding claims directly in passages rather than vague plot summaries.",
+      "detailedExplanation": "Active analytical method grounding claims directly in passages rather than vague plot summaries.\n\n**Genre / Area:** Study Craft\n**Key Elements / Devices:** Quote → Analyze word choice → Link theme",
+      "practicalExample": "Recognizing **Close Reading & Textual Evidence** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Study Craft",
+      "literaryDevices": "Quote → Analyze word choice → Link theme",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is close reading & textual evidence?",
+        "Give an example of close reading & textual evidence."
+      ],
+      "searchKeywords": [
+        "close reading & textual evidence",
+        "literature",
+        "study craft"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_book_glossary_index_bib",
+      "canonicalName": "Glossary, Index & Bibliography",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Books",
+      "definition": "Back-matter tools defining domain terms (**glossary**), locating pages (**index**), and citing verified references (**bibliography**).",
+      "simpleExplanation": "Back-matter tools defining domain terms (**glossary**), locating pages (**index**), and citing verified references (**bibliography**).",
+      "detailedExplanation": "Back-matter tools defining domain terms (**glossary**), locating pages (**index**), and citing verified references (**bibliography**).\n\n**Genre / Area:** Non-Fiction Parts\n**Key Elements / Devices:** Navigation & source transparency",
+      "practicalExample": "Recognizing **Glossary, Index & Bibliography** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Non-Fiction Parts",
+      "literaryDevices": "Navigation & source transparency",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is glossary, index & bibliography?",
+        "Give an example of glossary, index & bibliography."
+      ],
+      "searchKeywords": [
+        "glossary, index & bibliography",
+        "books",
+        "non-fiction parts"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_book_narrative_arc_freytag",
+      "canonicalName": "Freytag’s Pyramid (Plot Arc)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Storytelling",
+      "definition": "Classic five-part visualization tracking how tension ascends cleanly toward peak crisis before unwinding.",
+      "simpleExplanation": "Classic five-part visualization tracking how tension ascends cleanly toward peak crisis before unwinding.",
+      "detailedExplanation": "Classic five-part visualization tracking how tension ascends cleanly toward peak crisis before unwinding.\n\n**Genre / Area:** Narrative Theory\n**Key Elements / Devices:** Exposition → Rising → Climax → Falling → Resolution",
+      "practicalExample": "Recognizing **Freytag’s Pyramid (Plot Arc)** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Narrative Theory",
+      "literaryDevices": "Exposition → Rising → Climax → Falling → Resolution",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is freytag’s pyramid (plot arc)?",
+        "Give an example of freytag’s pyramid (plot arc)."
+      ],
+      "searchKeywords": [
+        "freytag’s pyramid (plot arc)",
+        "storytelling",
+        "narrative theory"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_book_coming_of_age",
+      "canonicalName": "Bildungsroman (Coming-of-Age Novel)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Books",
+      "definition": "Timeless narrative tracing a young protagonist’s moral, emotional, and social maturation through real trials.",
+      "simpleExplanation": "Timeless narrative tracing a young protagonist’s moral, emotional, and social maturation through real trials.",
+      "detailedExplanation": "Timeless narrative tracing a young protagonist’s moral, emotional, and social maturation through real trials.\n\n**Genre / Area:** Fiction Genre\n**Key Elements / Devices:** Growth from youth toward self-awareness",
+      "practicalExample": "Recognizing **Bildungsroman (Coming-of-Age Novel)** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Fiction Genre",
+      "literaryDevices": "Growth from youth toward self-awareness",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is bildungsroman (coming-of-age novel)?",
+        "Give an example of bildungsroman (coming-of-age novel)."
+      ],
+      "searchKeywords": [
+        "bildungsroman (coming-of-age novel)",
+        "books",
+        "fiction genre"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_book_speculative_umbrella",
+      "canonicalName": "Speculative Fiction (Umbrella Term)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Books",
+      "definition": "Broad family exploring *\"what if?\"* realities unbound by strict present-day literal constraints.",
+      "simpleExplanation": "Broad family exploring *\"what if?\"* realities unbound by strict present-day literal constraints.",
+      "detailedExplanation": "Broad family exploring *\"what if?\"* realities unbound by strict present-day literal constraints.\n\n**Genre / Area:** Genre Taxonomy\n**Key Elements / Devices:** Sci-Fi + Fantasy + Horror + Alternate History",
+      "practicalExample": "Recognizing **Speculative Fiction (Umbrella Term)** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Genre Taxonomy",
+      "literaryDevices": "Sci-Fi + Fantasy + Horror + Alternate History",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is speculative fiction (umbrella term)?",
+        "Give an example of speculative fiction (umbrella term)."
+      ],
+      "searchKeywords": [
+        "speculative fiction (umbrella term)",
+        "books",
+        "genre taxonomy"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_book_nonfiction_citations",
+      "canonicalName": "Evaluating Non-Fiction Credibility",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Books",
+      "definition": "Quick reader habit checking author expertise, footnotes, dates, and whether extraordinary claims show transparent evidence.",
+      "simpleExplanation": "Quick reader habit checking author expertise, footnotes, dates, and whether extraordinary claims show transparent evidence.",
+      "detailedExplanation": "Quick reader habit checking author expertise, footnotes, dates, and whether extraordinary claims show transparent evidence.\n\n**Genre / Area:** Media Literacy\n**Key Elements / Devices:** Primary sources, peer review & balanced notes",
+      "practicalExample": "Recognizing **Evaluating Non-Fiction Credibility** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Media Literacy",
+      "literaryDevices": "Primary sources, peer review & balanced notes",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is evaluating non-fiction credibility?",
+        "Give an example of evaluating non-fiction credibility."
+      ],
+      "searchKeywords": [
+        "evaluating non-fiction credibility",
+        "books",
+        "media literacy"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_book_poetry_slam",
+      "canonicalName": "Spoken Word & Slam Poetry",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Literature",
+      "definition": "Vibrant live poetic stage art fusing vivid wordcraft with dramatic breath, passion, and social storytelling.",
+      "simpleExplanation": "Vibrant live poetic stage art fusing vivid wordcraft with dramatic breath, passion, and social storytelling.",
+      "detailedExplanation": "Vibrant live poetic stage art fusing vivid wordcraft with dramatic breath, passion, and social storytelling.\n\n**Genre / Area:** Performance Poetry\n**Key Elements / Devices:** Rhythm, vocal cadence & live audience",
+      "practicalExample": "Recognizing **Spoken Word & Slam Poetry** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Performance Poetry",
+      "literaryDevices": "Rhythm, vocal cadence & live audience",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is spoken word & slam poetry?",
+        "Give an example of spoken word & slam poetry."
+      ],
+      "searchKeywords": [
+        "spoken word & slam poetry",
+        "literature",
+        "performance poetry"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_book_oral_epics_folklore",
+      "canonicalName": "Oral Tradition & Preserving Folk Tales",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Literature",
+      "definition": "Pre-literate storytelling heritage passing history, humor, ecology, and songs vividly across generations.",
+      "simpleExplanation": "Pre-literate storytelling heritage passing history, humor, ecology, and songs vividly across generations.",
+      "detailedExplanation": "Pre-literate storytelling heritage passing history, humor, ecology, and songs vividly across generations.\n\n**Genre / Area:** Heritage\n**Key Elements / Devices:** Rhythm, refrain & communal memory",
+      "practicalExample": "Recognizing **Oral Tradition & Preserving Folk Tales** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Heritage",
+      "literaryDevices": "Rhythm, refrain & communal memory",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is oral tradition & preserving folk tales?",
+        "Give an example of oral tradition & preserving folk tales."
+      ],
+      "searchKeywords": [
+        "oral tradition & preserving folk tales",
+        "literature",
+        "heritage"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_book_indie_self_publish",
+      "canonicalName": "Traditional Publishing vs. Self-Publishing",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "books_and_literature",
+      "topic": "Books",
+      "definition": "**Traditional** handles advances, editing, and bookstore reach; **self-publishing** empowers creators directly with full royalties and speed.",
+      "simpleExplanation": "**Traditional** handles advances, editing, and bookstore reach; **self-publishing** empowers creators directly with full royalties and speed.",
+      "detailedExplanation": "**Traditional** handles advances, editing, and bookstore reach; **self-publishing** empowers creators directly with full royalties and speed.\n\n**Genre / Area:** Publishing\n**Key Elements / Devices:** Editorial advance vs full author control",
+      "practicalExample": "Recognizing **Traditional Publishing vs. Self-Publishing** deepens reading comprehension and appreciation across classic and modern books.",
+      "genre": "Publishing",
+      "literaryDevices": "Editorial advance vs full author control",
+      "relatedConcepts": [
+        "ent_fiction_vs_nonfiction",
+        "ent_literary_devices_overview"
+      ],
+      "commonQuestions": [
+        "What is traditional publishing vs. self-publishing?",
+        "Give an example of traditional publishing vs. self-publishing."
+      ],
+      "searchKeywords": [
+        "traditional publishing vs. self-publishing",
+        "books",
+        "publishing"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Literature & Books Reference (standard literary craft, genres & long-verified classic works/publication years)",
+      "lastVerifiedDate": "2026-12-26"
+    }
+  ]
 }

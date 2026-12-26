@@ -1,15 +1,15 @@
 {
   "schemaVersion": "2.0.0",
-  "manifestVersion": "2.5.0",
+  "manifestVersion": "2.6.0",
   "lastUpdated": "2026-12-26",
   "storageBackend": "file-based-only (zero MongoDB dictionary/concept storage)",
   "dictionaryRoot": "backend/data/dictionary",
   "totals": {
     "localJsonDatasets": 131,
-    "populatedDatasets": 51,
-    "scaffoldDatasets": 80,
-    "localJsonRecords": 15882,
-    "localJsonBytes": 23729910,
+    "populatedDatasets": 61,
+    "scaffoldDatasets": 70,
+    "localJsonRecords": 16919,
+    "localJsonBytes": 25642984,
     "localJsonByCategory": {
       "abbreviations": 1098,
       "vocabulary": 2402,
@@ -21,7 +21,7 @@
       "career": 1082,
       "lifestyle": 1035,
       "health": 1034,
-      "entertainment": 0,
+      "entertainment": 1037,
       "society": 0,
       "practical": 0,
       "environment": 0,
@@ -1974,20 +1974,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 105,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 105
       },
-      "byteSize": 1359,
+      "byteSize": 190293,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
+      "datasetVersion": "1.0.0",
       "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "provenance": "DOERA AI Verified Games, Sports & Entertainment Reference (standard rules, genres, design theory & verified historical facts; NO live scores, rankings, fixtures or new releases)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 64,
+      "contentStatus": "populated",
+      "searchPriority": 33,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -2011,20 +2011,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 100,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 100
       },
-      "byteSize": 1386,
+      "byteSize": 203435,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
+      "datasetVersion": "1.0.0",
       "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "provenance": "DOERA AI Verified Games, Sports & Entertainment Reference (standard rules, genres, design theory & verified historical facts; NO live scores, rankings, fixtures or new releases)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 64,
+      "contentStatus": "populated",
+      "searchPriority": 33,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -2048,20 +2048,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 106,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 106
       },
-      "byteSize": 1380,
+      "byteSize": 187083,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
+      "datasetVersion": "1.0.0",
       "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "provenance": "DOERA AI Verified Games, Sports & Entertainment Reference (standard rules, genres, design theory & verified historical facts; NO live scores, rankings, fixtures or new releases)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 64,
+      "contentStatus": "populated",
+      "searchPriority": 33,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -2085,20 +2085,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 105,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 105
       },
-      "byteSize": 1369,
+      "byteSize": 201686,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
+      "datasetVersion": "1.0.0",
       "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "provenance": "DOERA AI Verified Games, Sports & Entertainment Reference (standard rules, genres, design theory & verified historical facts; NO live scores, rankings, fixtures or new releases)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 64,
+      "contentStatus": "populated",
+      "searchPriority": 33,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -2122,20 +2122,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 105,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 105
       },
-      "byteSize": 1376,
+      "byteSize": 185241,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
+      "datasetVersion": "1.0.0",
       "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "provenance": "DOERA AI Verified Games, Sports & Entertainment Reference (standard rules, genres, design theory & verified historical facts; NO live scores, rankings, fixtures or new releases)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 64,
+      "contentStatus": "populated",
+      "searchPriority": 33,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -2159,20 +2159,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 105,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 105
       },
-      "byteSize": 1393,
+      "byteSize": 192274,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
+      "datasetVersion": "1.0.0",
       "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "provenance": "DOERA AI Verified Games, Sports & Entertainment Reference (standard rules, genres, design theory & verified historical facts; NO live scores, rankings, fixtures or new releases)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 64,
+      "contentStatus": "populated",
+      "searchPriority": 33,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -2196,20 +2196,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 102,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 102
       },
-      "byteSize": 1355,
+      "byteSize": 187666,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
+      "datasetVersion": "1.0.0",
       "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "provenance": "DOERA AI Verified Games, Sports & Entertainment Reference (standard rules, genres, design theory & verified historical facts; NO live scores, rankings, fixtures or new releases)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 64,
+      "contentStatus": "populated",
+      "searchPriority": 33,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -2233,20 +2233,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 105,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 105
       },
-      "byteSize": 1396,
+      "byteSize": 193170,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
+      "datasetVersion": "1.0.0",
       "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "provenance": "DOERA AI Verified Games, Sports & Entertainment Reference (standard rules, genres, design theory & verified historical facts; NO live scores, rankings, fixtures or new releases)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 64,
+      "contentStatus": "populated",
+      "searchPriority": 33,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -2270,20 +2270,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 102,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 102
       },
-      "byteSize": 1412,
+      "byteSize": 202542,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
+      "datasetVersion": "1.0.0",
       "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "provenance": "DOERA AI Verified Games, Sports & Entertainment Reference (standard rules, genres, design theory & verified historical facts; NO live scores, rankings, fixtures or new releases)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 64,
+      "contentStatus": "populated",
+      "searchPriority": 33,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -2307,20 +2307,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 102,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 102
       },
-      "byteSize": 1384,
+      "byteSize": 183494,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
+      "datasetVersion": "1.0.0",
       "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "provenance": "DOERA AI Verified Games, Sports & Entertainment Reference (standard rules, genres, design theory & verified historical facts; NO live scores, rankings, fixtures or new releases)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 64,
+      "contentStatus": "populated",
+      "searchPriority": 33,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",

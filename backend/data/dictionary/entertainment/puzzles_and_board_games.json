@@ -8,14 +8,14 @@
     "domainLabel": "Entertainment and Games",
     "description": "Classic and modern board games, card games, puzzle families, rules, and strategy basics.",
     "schemaVersion": "1.0.0",
-    "datasetVersion": "0.1.0",
+    "datasetVersion": "1.0.0",
     "language": [
       "en"
     ],
-    "recordCount": 0,
-    "contentStatus": "scaffold_empty",
+    "recordCount": 105,
+    "contentStatus": "populated",
     "lastUpdated": "2026-12-26",
-    "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+    "provenance": "DOERA AI Verified Games, Sports & Entertainment Reference (standard rules, genres, design theory & verified historical facts; NO live scores, rankings, fixtures or new releases)",
     "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
     "specializedFieldsNote": "Optional specialized fields: playerCount, averageDuration, gameCategory, coreRules.",
     "recordSchema": {
@@ -31,6 +31,7 @@
         "aliases",
         "category",
         "subcategory",
+        "topic",
         "simpleExplanation",
         "detailedExplanation",
         "practicalExample",
@@ -38,9 +39,3860 @@
         "commonQuestions",
         "searchKeywords",
         "difficulty",
-        "language"
+        "language",
+        "genre",
+        "platform",
+        "releaseYear",
+        "coreMechanics",
+        "playerCount",
+        "averageDuration",
+        "gameCategory",
+        "coreRules",
+        "teamSize",
+        "playingArea",
+        "equipment",
+        "scoringRules",
+        "matchDuration",
+        "mediaFormat",
+        "keyRoles",
+        "notableWorks",
+        "artForm",
+        "eraOrMovement",
+        "instrumentsOrMedium",
+        "keyElements",
+        "author",
+        "publicationYear",
+        "literaryDevices",
+        "animationStyle",
+        "demographic",
+        "productionTerm",
+        "originCountry",
+        "tournamentFormat",
+        "roleName",
+        "gameGenre",
+        "broadcastTerm",
+        "medium",
+        "era",
+        "culturalContext",
+        "verificationNote",
+        "mediaDomain",
+        "usageExample",
+        "synonyms"
       ]
     }
   },
-  "records": []
+  "records": [
+    {
+      "id": "ent_how_to_play_chess",
+      "canonicalName": "How to Play Chess (Complete Beginner Guide)",
+      "aliases": [
+        "how do you play chess",
+        "how to play chess",
+        "chess rules",
+        "rules of chess",
+        "chess basics"
+      ],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Chess",
+      "definition": "Chess is a classic two-player **abstract strategy board game** played on an **8×8 checkered board (64 squares)** where each side commands **16 pieces** with distinct movement rules, aiming to trap the rival **King** in **checkmate**.",
+      "simpleExplanation": "Place the board so a **light square sits in each player’s bottom-right corner**. White moves first. Take turns moving one piece to capture rivals, control the center, protect your King, and win by **checkmate** (attacking the enemy King with no legal escape).",
+      "detailedExplanation": "### 1. Setup\nEach player begins with **16 pieces**: 1 King, 1 Queen, 2 Rooks, 2 Bishops, 2 Knights, and 8 Pawns.\n- **Bottom-right rule:** Right-hand corner square must be light (\"white on right\").\n- **Queen rule:** The Queen starts on her own color (White Queen on light square, Black Queen on dark square).\n\n### 2. How Each Piece Moves\n- **King (1 sq):** Moves 1 square in any direction (never into attack).\n- **Queen:** Any number of squares straight or diagonally.\n- **Rook:** Any number of squares horizontally or vertically.\n- **Bishop:** Any number of squares diagonally (stays on its starting color).\n- **Knight:** L-shape (2 squares one way + 1 perpendicular); the **only piece that can jump over others**.\n- **Pawn:** Forward 1 square (optional 2 squares from its starting rank); **captures diagonally 1 square forward**.\n\n### 3. Special Rules\n- **Castling:** Moves King 2 squares toward an unmoved Rook (with clear unattacked path, neither moved yet).\n- **En Passant:** Special pawn capture immediately after an adjacent rival pawn jumps 2 squares from start.\n- **Pawn Promotion:** A pawn reaching the far rank promotes to a Queen, Rook, Bishop, or Knight.\n\n### 4. Winning & Draws\n- **Check:** King is attacked—you *must* escape, block, or capture the attacker.\n- **Checkmate:** Check with zero legal escapes (game over—win!).\n- **Draw:** Stalemate, threefold repetition, insufficient material, 50-move rule, or mutual agreement.",
+      "practicalExample": "Control the center squares early (e.g., e4 or d4), develop Knights and Bishops before the Queen, castle early for King safety, and watch out for hanging undefended pieces.",
+      "gameCategory": "Strategy Board Game",
+      "playerCount": "2 players",
+      "averageDuration": "10–60+ minutes (varies by clock)",
+      "coreRules": "Alternating turns starting with White; move one piece legally (except castling) aiming to checkmate the opponent’s King while protecting your own.",
+      "relatedConcepts": [
+        "ent_chess_checkmate",
+        "ent_chess_stalemate",
+        "ent_chess_castling",
+        "ent_chess_en_passant"
+      ],
+      "commonQuestions": [
+        "How do you play chess?",
+        "How is the chessboard set up?",
+        "How does each chess piece move?"
+      ],
+      "searchKeywords": [
+        "how to play chess (complete beginner guide)",
+        "chess",
+        "strategy board game",
+        "how do you play chess",
+        "how to play chess",
+        "chess rules",
+        "rules of chess",
+        "chess basics",
+        "chess pieces",
+        "learn chess"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_chess_checkmate",
+      "canonicalName": "Checkmate (Chess)",
+      "aliases": [
+        "checkmate",
+        "what is a checkmate",
+        "what is checkmate",
+        "checkmate in chess",
+        "mate in chess"
+      ],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Chess",
+      "definition": "**Checkmate** is the decisive winning condition in chess: the opposing **King is attacked (in check)** and **no legal move exists** to get out of check.",
+      "simpleExplanation": "A **checkmate** happens when the opponent’s King is threatened **right now** and cannot move away, block the attack, or capture the attacking piece—so the game ends immediately in a win.",
+      "detailedExplanation": "To verify whether a position is truly checkmate, check **all three legal escapes** (CPR mnemonic: **C**apture, **P**rotect/Block, **R**un):\n1. **Can the King move (\"Run\")** to any safe adjacent square not attacked by a rival piece?\n2. **Can a friendly piece capture** the checking piece (note: double check can *only* be escaped by moving the King!)?\n3. **Can a friendly piece block** the line between the attacker and the King (impossible against Knight or adjacent pawn checks)?\n\nIf **none of these three options is legal**, it is **checkmate**—regardless of how many other pieces remain on the board! *(By contrast, if the player has **no legal moves** while their King is **NOT in check**, that is **stalemate**, which is a **draw**.)*",
+      "practicalExample": "In the **Back-Rank Mate**, a Rook or Queen attacks a King trapped behind three unmoved pawns on the first rank with no escape square and no defender able to block or capture.",
+      "gameCategory": "Chess Rule / Goal",
+      "playerCount": "2 players",
+      "averageDuration": "Ends the game immediately",
+      "coreRules": "A King is currently under attack (in check) and has NO legal move—no escape square, no blocking piece, and no capture of the checking piece.",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_stalemate",
+        "ent_chess_back_rank_mate",
+        "ent_chess_fools_mate"
+      ],
+      "commonQuestions": [
+        "What is a checkmate?",
+        "What is the difference between check, checkmate, and stalemate?"
+      ],
+      "searchKeywords": [
+        "checkmate (chess)",
+        "chess",
+        "chess rule / goal",
+        "checkmate",
+        "what is a checkmate",
+        "what is checkmate",
+        "checkmate in chess",
+        "mate in chess",
+        "check vs checkmate",
+        "escape check",
+        "chess win"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_chess_king",
+      "canonicalName": "King (Chess Piece)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Chess",
+      "definition": "The most vital piece in chess—it can never be captured outright, only trapped in checkmate.",
+      "simpleExplanation": "The most vital piece in chess—it can never be captured outright, only trapped in checkmate.",
+      "detailedExplanation": "The most vital piece in chess—it can never be captured outright, only trapped in checkmate.\n\n**Category:** Chess Piece | **Players:** 2 players | **Typical Duration:** Full game\n**Core Rules:** 1 square any direction; cannot enter check",
+      "practicalExample": "Learning the simple objective and legal moves first makes **King (Chess Piece)** easy to enjoy with friends or solo.",
+      "gameCategory": "Chess Piece",
+      "playerCount": "2 players",
+      "averageDuration": "Full game",
+      "coreRules": "1 square any direction; cannot enter check",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is king (chess piece)?",
+        "How do you play king (chess piece)?"
+      ],
+      "searchKeywords": [
+        "king (chess piece)",
+        "chess",
+        "chess piece"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_chess_queen",
+      "canonicalName": "Queen (Chess Piece)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Chess",
+      "definition": "The most powerful piece combining Rook and Bishop movement (traditionally valued around 9 points).",
+      "simpleExplanation": "The most powerful piece combining Rook and Bishop movement (traditionally valued around 9 points).",
+      "detailedExplanation": "The most powerful piece combining Rook and Bishop movement (traditionally valued around 9 points).\n\n**Category:** Chess Piece | **Players:** 2 players | **Typical Duration:** Full game\n**Core Rules:** Any unobstructed squares straight or diagonal",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Queen (Chess Piece)** easy to enjoy with friends or solo.",
+      "gameCategory": "Chess Piece",
+      "playerCount": "2 players",
+      "averageDuration": "Full game",
+      "coreRules": "Any unobstructed squares straight or diagonal",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is queen (chess piece)?",
+        "How do you play queen (chess piece)?"
+      ],
+      "searchKeywords": [
+        "queen (chess piece)",
+        "chess",
+        "chess piece"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_chess_rook",
+      "canonicalName": "Rook (Chess Piece)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Chess",
+      "definition": "Major piece essential for back-rank control, castling, and open files (roughly 5 points).",
+      "simpleExplanation": "Major piece essential for back-rank control, castling, and open files (roughly 5 points).",
+      "detailedExplanation": "Major piece essential for back-rank control, castling, and open files (roughly 5 points).\n\n**Category:** Chess Piece | **Players:** 2 players | **Typical Duration:** Full game\n**Core Rules:** Straight horizontal or vertical ranks and files",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Rook (Chess Piece)** easy to enjoy with friends or solo.",
+      "gameCategory": "Chess Piece",
+      "playerCount": "2 players",
+      "averageDuration": "Full game",
+      "coreRules": "Straight horizontal or vertical ranks and files",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is rook (chess piece)?",
+        "How do you play rook (chess piece)?"
+      ],
+      "searchKeywords": [
+        "rook (chess piece)",
+        "chess",
+        "chess piece"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_chess_bishop",
+      "canonicalName": "Bishop (Chess Piece)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Chess",
+      "definition": "Minor piece strongest in open positions; working together as the \"bishop pair\" covers every square color (roughly 3 points).",
+      "simpleExplanation": "Minor piece strongest in open positions; working together as the \"bishop pair\" covers every square color (roughly 3 points).",
+      "detailedExplanation": "Minor piece strongest in open positions; working together as the \"bishop pair\" covers every square color (roughly 3 points).\n\n**Category:** Chess Piece | **Players:** 2 players | **Typical Duration:** Full game\n**Core Rules:** Diagonals of its starting square color",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Bishop (Chess Piece)** easy to enjoy with friends or solo.",
+      "gameCategory": "Chess Piece",
+      "playerCount": "2 players",
+      "averageDuration": "Full game",
+      "coreRules": "Diagonals of its starting square color",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is bishop (chess piece)?",
+        "How do you play bishop (chess piece)?"
+      ],
+      "searchKeywords": [
+        "bishop (chess piece)",
+        "chess",
+        "chess piece"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_chess_knight",
+      "canonicalName": "Knight (Chess Piece)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Chess",
+      "definition": "Unique jumping minor piece thriving in closed positions and tactical forks (roughly 3 points).",
+      "simpleExplanation": "Unique jumping minor piece thriving in closed positions and tactical forks (roughly 3 points).",
+      "detailedExplanation": "Unique jumping minor piece thriving in closed positions and tactical forks (roughly 3 points).\n\n**Category:** Chess Piece | **Players:** 2 players | **Typical Duration:** Full game\n**Core Rules:** L-shape (2+1); jumps over pieces",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Knight (Chess Piece)** easy to enjoy with friends or solo.",
+      "gameCategory": "Chess Piece",
+      "playerCount": "2 players",
+      "averageDuration": "Full game",
+      "coreRules": "L-shape (2+1); jumps over pieces",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is knight (chess piece)?",
+        "How do you play knight (chess piece)?"
+      ],
+      "searchKeywords": [
+        "knight (chess piece)",
+        "chess",
+        "chess piece"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_chess_pawn",
+      "canonicalName": "Pawn (Chess Piece)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Chess",
+      "definition": "Humblest yet structurally decisive piece (1 point) shaping space, shields, and endgame promotion threats.",
+      "simpleExplanation": "Humblest yet structurally decisive piece (1 point) shaping space, shields, and endgame promotion threats.",
+      "detailedExplanation": "Humblest yet structurally decisive piece (1 point) shaping space, shields, and endgame promotion threats.\n\n**Category:** Chess Piece | **Players:** 2 players | **Typical Duration:** Full game\n**Core Rules:** Forward 1 (or 2 on start); captures diagonally; promotes on far rank",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Pawn (Chess Piece)** easy to enjoy with friends or solo.",
+      "gameCategory": "Chess Piece",
+      "playerCount": "2 players",
+      "averageDuration": "Full game",
+      "coreRules": "Forward 1 (or 2 on start); captures diagonally; promotes on far rank",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is pawn (chess piece)?",
+        "How do you play pawn (chess piece)?"
+      ],
+      "searchKeywords": [
+        "pawn (chess piece)",
+        "chess",
+        "chess piece"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_chess_check",
+      "canonicalName": "Check (Chess)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Chess",
+      "definition": "Warning state where a King is directly attacked—leaving it in check is strictly illegal.",
+      "simpleExplanation": "Warning state where a King is directly attacked—leaving it in check is strictly illegal.",
+      "detailedExplanation": "Warning state where a King is directly attacked—leaving it in check is strictly illegal.\n\n**Category:** Chess Rule | **Players:** 2 players | **Typical Duration:** Immediate response required\n**Core Rules:** Escape, block, or capture the checking piece",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Check (Chess)** easy to enjoy with friends or solo.",
+      "gameCategory": "Chess Rule",
+      "playerCount": "2 players",
+      "averageDuration": "Immediate response required",
+      "coreRules": "Escape, block, or capture the checking piece",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is check (chess)?",
+        "How do you play check (chess)?"
+      ],
+      "searchKeywords": [
+        "check (chess)",
+        "chess",
+        "chess rule"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_chess_stalemate",
+      "canonicalName": "Stalemate (Chess Draw)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Chess",
+      "definition": "Crucial draw rule rewarding resourceful defenders when an attacker traps the King carelessly without check.",
+      "simpleExplanation": "Crucial draw rule rewarding resourceful defenders when an attacker traps the King carelessly without check.",
+      "detailedExplanation": "Crucial draw rule rewarding resourceful defenders when an attacker traps the King carelessly without check.\n\n**Category:** Chess Draw | **Players:** 2 players | **Typical Duration:** Ends game as draw\n**Core Rules:** Player to move is NOT in check and has zero legal moves",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Stalemate (Chess Draw)** easy to enjoy with friends or solo.",
+      "gameCategory": "Chess Draw",
+      "playerCount": "2 players",
+      "averageDuration": "Ends game as draw",
+      "coreRules": "Player to move is NOT in check and has zero legal moves",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is stalemate (chess draw)?",
+        "How do you play stalemate (chess draw)?"
+      ],
+      "searchKeywords": [
+        "stalemate (chess draw)",
+        "chess",
+        "chess draw"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_chess_castling",
+      "canonicalName": "Castling (Chess)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Chess",
+      "definition": "Special double move tucking the King safely away while activating a Rook toward the center.",
+      "simpleExplanation": "Special double move tucking the King safely away while activating a Rook toward the center.",
+      "detailedExplanation": "Special double move tucking the King safely away while activating a Rook toward the center.\n\n**Category:** Special Move | **Players:** 2 players | **Typical Duration:** Once per game per side\n**Core Rules:** King moves 2 squares toward unmoved Rook; no check crossed/started/ended",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Castling (Chess)** easy to enjoy with friends or solo.",
+      "gameCategory": "Special Move",
+      "playerCount": "2 players",
+      "averageDuration": "Once per game per side",
+      "coreRules": "King moves 2 squares toward unmoved Rook; no check crossed/started/ended",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is castling (chess)?",
+        "How do you play castling (chess)?"
+      ],
+      "searchKeywords": [
+        "castling (chess)",
+        "chess",
+        "special move"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_chess_en_passant",
+      "canonicalName": "En Passant (Chess)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Chess",
+      "definition": "French for \"in passing\"—prevents pawns from dodging capture on their opening double move.",
+      "simpleExplanation": "French for \"in passing\"—prevents pawns from dodging capture on their opening double move.",
+      "detailedExplanation": "French for \"in passing\"—prevents pawns from dodging capture on their opening double move.\n\n**Category:** Special Move | **Players:** 2 players | **Typical Duration:** Immediate next turn only\n**Core Rules:** Captures adjacent pawn passing through attacked square after 2-step push",
+      "practicalExample": "Learning the simple objective and legal moves first makes **En Passant (Chess)** easy to enjoy with friends or solo.",
+      "gameCategory": "Special Move",
+      "playerCount": "2 players",
+      "averageDuration": "Immediate next turn only",
+      "coreRules": "Captures adjacent pawn passing through attacked square after 2-step push",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is en passant (chess)?",
+        "How do you play en passant (chess)?"
+      ],
+      "searchKeywords": [
+        "en passant (chess)",
+        "chess",
+        "special move"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_chess_promotion",
+      "canonicalName": "Pawn Promotion (Chess)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Chess",
+      "definition": "Turns humble pawns crossing the board into decisive winning pieces (underpromotion avoids stalemate tricks).",
+      "simpleExplanation": "Turns humble pawns crossing the board into decisive winning pieces (underpromotion avoids stalemate tricks).",
+      "detailedExplanation": "Turns humble pawns crossing the board into decisive winning pieces (underpromotion avoids stalemate tricks).\n\n**Category:** Special Move | **Players:** 2 players | **Typical Duration:** Upon reaching 8th/1st rank\n**Core Rules:** Replaces pawn with Queen, Rook, Bishop, or Knight",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Pawn Promotion (Chess)** easy to enjoy with friends or solo.",
+      "gameCategory": "Special Move",
+      "playerCount": "2 players",
+      "averageDuration": "Upon reaching 8th/1st rank",
+      "coreRules": "Replaces pawn with Queen, Rook, Bishop, or Knight",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is pawn promotion (chess)?",
+        "How do you play pawn promotion (chess)?"
+      ],
+      "searchKeywords": [
+        "pawn promotion (chess)",
+        "chess",
+        "special move"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_chess_fork",
+      "canonicalName": "Fork (Chess Tactic)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Chess",
+      "definition": "Classic tactic—especially lethal with Knights checking the King while attacking a Queen or Rook.",
+      "simpleExplanation": "Classic tactic—especially lethal with Knights checking the King while attacking a Queen or Rook.",
+      "detailedExplanation": "Classic tactic—especially lethal with Knights checking the King while attacking a Queen or Rook.\n\n**Category:** Tactic | **Players:** 2 players | **Typical Duration:** Tactical motif\n**Core Rules:** One piece attacks two or more valuable targets at once",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Fork (Chess Tactic)** easy to enjoy with friends or solo.",
+      "gameCategory": "Tactic",
+      "playerCount": "2 players",
+      "averageDuration": "Tactical motif",
+      "coreRules": "One piece attacks two or more valuable targets at once",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is fork (chess tactic)?",
+        "How do you play fork (chess tactic)?"
+      ],
+      "searchKeywords": [
+        "fork (chess tactic)",
+        "chess",
+        "tactic"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_chess_pin",
+      "canonicalName": "Pin (Chess Tactic)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Chess",
+      "definition": "An **absolute pin** traps a piece in front of the King; a **relative pin** shields a Queen or Rook.",
+      "simpleExplanation": "An **absolute pin** traps a piece in front of the King; a **relative pin** shields a Queen or Rook.",
+      "detailedExplanation": "An **absolute pin** traps a piece in front of the King; a **relative pin** shields a Queen or Rook.\n\n**Category:** Tactic | **Players:** 2 players | **Typical Duration:** Tactical motif\n**Core Rules:** Immobilizes a piece shielding a higher-value piece behind it",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Pin (Chess Tactic)** easy to enjoy with friends or solo.",
+      "gameCategory": "Tactic",
+      "playerCount": "2 players",
+      "averageDuration": "Tactical motif",
+      "coreRules": "Immobilizes a piece shielding a higher-value piece behind it",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is pin (chess tactic)?",
+        "How do you play pin (chess tactic)?"
+      ],
+      "searchKeywords": [
+        "pin (chess tactic)",
+        "chess",
+        "tactic"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_chess_skewer",
+      "canonicalName": "Skewer (Chess Tactic)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Chess",
+      "definition": "Reverse pin where the more valuable piece sits *in front* along a file, rank, or diagonal.",
+      "simpleExplanation": "Reverse pin where the more valuable piece sits *in front* along a file, rank, or diagonal.",
+      "detailedExplanation": "Reverse pin where the more valuable piece sits *in front* along a file, rank, or diagonal.\n\n**Category:** Tactic | **Players:** 2 players | **Typical Duration:** Tactical motif\n**Core Rules:** Attacks high-value piece forcing it off the line exposing target behind",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Skewer (Chess Tactic)** easy to enjoy with friends or solo.",
+      "gameCategory": "Tactic",
+      "playerCount": "2 players",
+      "averageDuration": "Tactical motif",
+      "coreRules": "Attacks high-value piece forcing it off the line exposing target behind",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is skewer (chess tactic)?",
+        "How do you play skewer (chess tactic)?"
+      ],
+      "searchKeywords": [
+        "skewer (chess tactic)",
+        "chess",
+        "tactic"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_chess_discovered_attack",
+      "canonicalName": "Discovered Attack (Chess)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Chess",
+      "definition": "Can create devastating double threats, especially when delivered as a **discovered check**.",
+      "simpleExplanation": "Can create devastating double threats, especially when delivered as a **discovered check**.",
+      "detailedExplanation": "Can create devastating double threats, especially when delivered as a **discovered check**.\n\n**Category:** Tactic | **Players:** 2 players | **Typical Duration:** Tactical motif\n**Core Rules:** Moving one piece unmasks a latent line attack from behind",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Discovered Attack (Chess)** easy to enjoy with friends or solo.",
+      "gameCategory": "Tactic",
+      "playerCount": "2 players",
+      "averageDuration": "Tactical motif",
+      "coreRules": "Moving one piece unmasks a latent line attack from behind",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is discovered attack (chess)?",
+        "How do you play discovered attack (chess)?"
+      ],
+      "searchKeywords": [
+        "discovered attack (chess)",
+        "chess",
+        "tactic"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_chess_back_rank_mate",
+      "canonicalName": "Back-Rank Mate (Pattern)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Chess",
+      "definition": "Famous pattern solved easily by creating a small escape square (\"luft\") for the King.",
+      "simpleExplanation": "Famous pattern solved easily by creating a small escape square (\"luft\") for the King.",
+      "detailedExplanation": "Famous pattern solved easily by creating a small escape square (\"luft\") for the King.\n\n**Category:** Checkmate Pattern | **Players:** 2 players | **Typical Duration:** Tactical pattern\n**Core Rules:** Rook/Queen mates King trapped behind unmoved pawns",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Back-Rank Mate (Pattern)** easy to enjoy with friends or solo.",
+      "gameCategory": "Checkmate Pattern",
+      "playerCount": "2 players",
+      "averageDuration": "Tactical pattern",
+      "coreRules": "Rook/Queen mates King trapped behind unmoved pawns",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is back-rank mate (pattern)?",
+        "How do you play back-rank mate (pattern)?"
+      ],
+      "searchKeywords": [
+        "back-rank mate (pattern)",
+        "chess",
+        "checkmate pattern"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_chess_fools_mate",
+      "canonicalName": "Fool’s Mate (Fastest Checkmate)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Chess",
+      "definition": "The shortest possible checkmate in chess, illustrating why exposing the King’s diagonal early is dangerous.",
+      "simpleExplanation": "The shortest possible checkmate in chess, illustrating why exposing the King’s diagonal early is dangerous.",
+      "detailedExplanation": "The shortest possible checkmate in chess, illustrating why exposing the King’s diagonal early is dangerous.\n\n**Category:** Checkmate Pattern | **Players:** 2 players | **Typical Duration:** 2 moves\n**Core Rules:** 1.f3 e5 2.g4 Qh4#",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Fool’s Mate (Fastest Checkmate)** easy to enjoy with friends or solo.",
+      "gameCategory": "Checkmate Pattern",
+      "playerCount": "2 players",
+      "averageDuration": "2 moves",
+      "coreRules": "1.f3 e5 2.g4 Qh4#",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is fool’s mate (fastest checkmate)?",
+        "How do you play fool’s mate (fastest checkmate)?"
+      ],
+      "searchKeywords": [
+        "fool’s mate (fastest checkmate)",
+        "chess",
+        "checkmate pattern"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_chess_scholars_mate",
+      "canonicalName": "Scholar’s Mate (4-Move Check)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Chess",
+      "definition": "Common beginner trap easily refuted by calm natural development defending f7 and attacking the Queen.",
+      "simpleExplanation": "Common beginner trap easily refuted by calm natural development defending f7 and attacking the Queen.",
+      "detailedExplanation": "Common beginner trap easily refuted by calm natural development defending f7 and attacking the Queen.\n\n**Category:** Checkmate Pattern | **Players:** 2 players | **Typical Duration:** 4 moves\n**Core Rules:** Targets weak f7/f2 pawn with Queen + Bishop",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Scholar’s Mate (4-Move Check)** easy to enjoy with friends or solo.",
+      "gameCategory": "Checkmate Pattern",
+      "playerCount": "2 players",
+      "averageDuration": "4 moves",
+      "coreRules": "Targets weak f7/f2 pawn with Queen + Bishop",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is scholar’s mate (4-move check)?",
+        "How do you play scholar’s mate (4-move check)?"
+      ],
+      "searchKeywords": [
+        "scholar’s mate (4-move check)",
+        "chess",
+        "checkmate pattern"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_chess_draw_rules",
+      "canonicalName": "Other Chess Draw Conditions",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Chess",
+      "definition": "Prevents endless games when neither side can force a decisive checkmate.",
+      "simpleExplanation": "Prevents endless games when neither side can force a decisive checkmate.",
+      "detailedExplanation": "Prevents endless games when neither side can force a decisive checkmate.\n\n**Category:** Chess Rules | **Players:** 2 players | **Typical Duration:** Ends game as draw\n**Core Rules:** Threefold repetition, 50-move rule, insufficient material, mutual agreement",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Other Chess Draw Conditions** easy to enjoy with friends or solo.",
+      "gameCategory": "Chess Rules",
+      "playerCount": "2 players",
+      "averageDuration": "Ends game as draw",
+      "coreRules": "Threefold repetition, 50-move rule, insufficient material, mutual agreement",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is other chess draw conditions?",
+        "How do you play other chess draw conditions?"
+      ],
+      "searchKeywords": [
+        "other chess draw conditions",
+        "chess",
+        "chess rules"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_chess_opening_principles",
+      "canonicalName": "Chess Opening Principles",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Chess",
+      "definition": "Foundational habits guiding beginners cleanly without memorizing dozens of deep opening lines.",
+      "simpleExplanation": "Foundational habits guiding beginners cleanly without memorizing dozens of deep opening lines.",
+      "detailedExplanation": "Foundational habits guiding beginners cleanly without memorizing dozens of deep opening lines.\n\n**Category:** Strategy | **Players:** 2 players | **Typical Duration:** First ~10 moves\n**Core Rules:** Control center, develop minor pieces, castle early, connect rooks",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Chess Opening Principles** easy to enjoy with friends or solo.",
+      "gameCategory": "Strategy",
+      "playerCount": "2 players",
+      "averageDuration": "First ~10 moves",
+      "coreRules": "Control center, develop minor pieces, castle early, connect rooks",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is chess opening principles?",
+        "How do you play chess opening principles?"
+      ],
+      "searchKeywords": [
+        "chess opening principles",
+        "chess",
+        "strategy"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_chess_algebraic_notation",
+      "canonicalName": "Algebraic Chess Notation",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Chess",
+      "definition": "Universal compact language recording every game unambiguously (e.g., `Nf3`, `exd5`, `O-O`, `Qh4#`).",
+      "simpleExplanation": "Universal compact language recording every game unambiguously (e.g., `Nf3`, `exd5`, `O-O`, `Qh4#`).",
+      "detailedExplanation": "Universal compact language recording every game unambiguously (e.g., `Nf3`, `exd5`, `O-O`, `Qh4#`).\n\n**Category:** Notation | **Players:** 1–2 players | **Typical Duration:** Reference system\n**Core Rules:** Files a–h, ranks 1–8; K/Q/R/B/N, x capture, + check, # mate",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Algebraic Chess Notation** easy to enjoy with friends or solo.",
+      "gameCategory": "Notation",
+      "playerCount": "1–2 players",
+      "averageDuration": "Reference system",
+      "coreRules": "Files a–h, ranks 1–8; K/Q/R/B/N, x capture, + check, # mate",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is algebraic chess notation?",
+        "How do you play algebraic chess notation?"
+      ],
+      "searchKeywords": [
+        "algebraic chess notation",
+        "chess",
+        "notation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_chess_time_controls",
+      "canonicalName": "Chess Time Controls (Bullet, Blitz, Rapid, Classical)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Chess",
+      "definition": "Categorizes games from ultra-fast **Bullet** and **Blitz** through thoughtful **Rapid** and **Classical** tournaments.",
+      "simpleExplanation": "Categorizes games from ultra-fast **Bullet** and **Blitz** through thoughtful **Rapid** and **Classical** tournaments.",
+      "detailedExplanation": "Categorizes games from ultra-fast **Bullet** and **Blitz** through thoughtful **Rapid** and **Classical** tournaments.\n\n**Category:** Format | **Players:** 2 players | **Typical Duration:** 1 min to 2+ hours\n**Core Rules:** Clock increment/delay formats under FIDE play",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Chess Time Controls (Bullet, Blitz, Rapid, Classical)** easy to enjoy with friends or solo.",
+      "gameCategory": "Format",
+      "playerCount": "2 players",
+      "averageDuration": "1 min to 2+ hours",
+      "coreRules": "Clock increment/delay formats under FIDE play",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is chess time controls (bullet, blitz, rapid, classical)?",
+        "How do you play chess time controls (bullet, blitz, rapid, classical)?"
+      ],
+      "searchKeywords": [
+        "chess time controls (bullet, blitz, rapid, classical)",
+        "chess",
+        "format"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_chess_endgame_opposition",
+      "canonicalName": "Opposition & Passed Pawns (Endgame)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Chess",
+      "definition": "Endgame concepts showing how Kings become strong attacking pieces once Queens leave the board.",
+      "simpleExplanation": "Endgame concepts showing how Kings become strong attacking pieces once Queens leave the board.",
+      "detailedExplanation": "Endgame concepts showing how Kings become strong attacking pieces once Queens leave the board.\n\n**Category:** Endgame | **Players:** 2 players | **Typical Duration:** Final phase\n**Core Rules:** Active King ahead of passed pawn secures promotion",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Opposition & Passed Pawns (Endgame)** easy to enjoy with friends or solo.",
+      "gameCategory": "Endgame",
+      "playerCount": "2 players",
+      "averageDuration": "Final phase",
+      "coreRules": "Active King ahead of passed pawn secures promotion",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is opposition & passed pawns (endgame)?",
+        "How do you play opposition & passed pawns (endgame)?"
+      ],
+      "searchKeywords": [
+        "opposition & passed pawns (endgame)",
+        "chess",
+        "endgame"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_board_go_weiqi",
+      "canonicalName": "Go (Weiqi / Baduk)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Board Games",
+      "definition": "Ancient East Asian strategy game prized for profound spatial depth emerging from remarkably simple placement and capture rules.",
+      "simpleExplanation": "Ancient East Asian strategy game prized for profound spatial depth emerging from remarkably simple placement and capture rules.",
+      "detailedExplanation": "Ancient East Asian strategy game prized for profound spatial depth emerging from remarkably simple placement and capture rules.\n\n**Category:** Abstract Strategy | **Players:** 2 players | **Typical Duration:** 30–90 min\n**Core Rules:** Black/White stones surround territory on 19×19 grid",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Go (Weiqi / Baduk)** easy to enjoy with friends or solo.",
+      "gameCategory": "Abstract Strategy",
+      "playerCount": "2 players",
+      "averageDuration": "30–90 min",
+      "coreRules": "Black/White stones surround territory on 19×19 grid",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is go (weiqi / baduk)?",
+        "How do you play go (weiqi / baduk)?"
+      ],
+      "searchKeywords": [
+        "go (weiqi / baduk)",
+        "board games",
+        "abstract strategy"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_board_checkers_draughts",
+      "canonicalName": "Checkers (Draughts)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Board Games",
+      "definition": "Accessible classic board game honing forward vision and multi-jump chain tactics.",
+      "simpleExplanation": "Accessible classic board game honing forward vision and multi-jump chain tactics.",
+      "detailedExplanation": "Accessible classic board game honing forward vision and multi-jump chain tactics.\n\n**Category:** Abstract Strategy | **Players:** 2 players | **Typical Duration:** 15–30 min\n**Core Rules:** Diagonal jumps capture rival discs; reaching far edge crowns a King",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Checkers (Draughts)** easy to enjoy with friends or solo.",
+      "gameCategory": "Abstract Strategy",
+      "playerCount": "2 players",
+      "averageDuration": "15–30 min",
+      "coreRules": "Diagonal jumps capture rival discs; reaching far edge crowns a King",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is checkers (draughts)?",
+        "How do you play checkers (draughts)?"
+      ],
+      "searchKeywords": [
+        "checkers (draughts)",
+        "board games",
+        "abstract strategy"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_board_shogi",
+      "canonicalName": "Shogi (Japanese Chess)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Board Games",
+      "definition": "Distinct chess relative where recycling captured pieces keeps attacks dynamic right to the finish.",
+      "simpleExplanation": "Distinct chess relative where recycling captured pieces keeps attacks dynamic right to the finish.",
+      "detailedExplanation": "Distinct chess relative where recycling captured pieces keeps attacks dynamic right to the finish.\n\n**Category:** Abstract Strategy | **Players:** 2 players | **Typical Duration:** 30–90 min\n**Core Rules:** 9×9 board; captured enemy pieces can be dropped back as allies!",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Shogi (Japanese Chess)** easy to enjoy with friends or solo.",
+      "gameCategory": "Abstract Strategy",
+      "playerCount": "2 players",
+      "averageDuration": "30–90 min",
+      "coreRules": "9×9 board; captured enemy pieces can be dropped back as allies!",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is shogi (japanese chess)?",
+        "How do you play shogi (japanese chess)?"
+      ],
+      "searchKeywords": [
+        "shogi (japanese chess)",
+        "board games",
+        "abstract strategy"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_board_xiangqi",
+      "canonicalName": "Xiangqi (Chinese Chess)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Board Games",
+      "definition": "Traditional strategy game featuring unique Cannons that jump over one screen piece to capture.",
+      "simpleExplanation": "Traditional strategy game featuring unique Cannons that jump over one screen piece to capture.",
+      "detailedExplanation": "Traditional strategy game featuring unique Cannons that jump over one screen piece to capture.\n\n**Category:** Abstract Strategy | **Players:** 2 players | **Typical Duration:** 20–60 min\n**Core Rules:** Pieces sit on intersections across a central \"river\"; Palace limits King",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Xiangqi (Chinese Chess)** easy to enjoy with friends or solo.",
+      "gameCategory": "Abstract Strategy",
+      "playerCount": "2 players",
+      "averageDuration": "20–60 min",
+      "coreRules": "Pieces sit on intersections across a central \"river\"; Palace limits King",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is xiangqi (chinese chess)?",
+        "How do you play xiangqi (chinese chess)?"
+      ],
+      "searchKeywords": [
+        "xiangqi (chinese chess)",
+        "board games",
+        "abstract strategy"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_board_carrom",
+      "canonicalName": "Carrom (Indoor Tabletop)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Indoor Games",
+      "definition": "Beloved South Asian tabletop game blending billiards-like angles, gentle touch, and precise finger flicks.",
+      "simpleExplanation": "Beloved South Asian tabletop game blending billiards-like angles, gentle touch, and precise finger flicks.",
+      "detailedExplanation": "Beloved South Asian tabletop game blending billiards-like angles, gentle touch, and precise finger flicks.\n\n**Category:** Dexterity Tabletop | **Players:** 2 or 4 players | **Typical Duration:** 15–30 min\n**Core Rules:** Flick striker across smooth board pocketing assigned discs + red Queen",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Carrom (Indoor Tabletop)** easy to enjoy with friends or solo.",
+      "gameCategory": "Dexterity Tabletop",
+      "playerCount": "2 or 4 players",
+      "averageDuration": "15–30 min",
+      "coreRules": "Flick striker across smooth board pocketing assigned discs + red Queen",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is carrom (indoor tabletop)?",
+        "How do you play carrom (indoor tabletop)?"
+      ],
+      "searchKeywords": [
+        "carrom (indoor tabletop)",
+        "indoor games",
+        "dexterity tabletop"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_board_ludo_pachisi",
+      "canonicalName": "Ludo (and Pachisi Heritage)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Board Games",
+      "definition": "Light social family game derived from ancient Indian cross-and-circle game **Pachisi**.",
+      "simpleExplanation": "Light social family game derived from ancient Indian cross-and-circle game **Pachisi**.",
+      "detailedExplanation": "Light social family game derived from ancient Indian cross-and-circle game **Pachisi**.\n\n**Category:** Family Race Game | **Players:** 2–4 players | **Typical Duration:** 20–45 min\n**Core Rules:** Roll die to race four tokens safely around track to center home",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Ludo (and Pachisi Heritage)** easy to enjoy with friends or solo.",
+      "gameCategory": "Family Race Game",
+      "playerCount": "2–4 players",
+      "averageDuration": "20–45 min",
+      "coreRules": "Roll die to race four tokens safely around track to center home",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is ludo (and pachisi heritage)?",
+        "How do you play ludo (and pachisi heritage)?"
+      ],
+      "searchKeywords": [
+        "ludo (and pachisi heritage)",
+        "board games",
+        "family race game"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_board_snakes_ladders",
+      "canonicalName": "Snakes and Ladders",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Board Games",
+      "definition": "Pure-luck children’s counting game originating historically in ancient India (**Moksha Patam**).",
+      "simpleExplanation": "Pure-luck children’s counting game originating historically in ancient India (**Moksha Patam**).",
+      "detailedExplanation": "Pure-luck children’s counting game originating historically in ancient India (**Moksha Patam**).\n\n**Category:** Family Game | **Players:** 2+ players | **Typical Duration:** 10–25 min\n**Core Rules:** Roll and advance; ladders boost up, snakes slide down",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Snakes and Ladders** easy to enjoy with friends or solo.",
+      "gameCategory": "Family Game",
+      "playerCount": "2+ players",
+      "averageDuration": "10–25 min",
+      "coreRules": "Roll and advance; ladders boost up, snakes slide down",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is snakes and ladders?",
+        "How do you play snakes and ladders?"
+      ],
+      "searchKeywords": [
+        "snakes and ladders",
+        "board games",
+        "family game"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_board_scrabble",
+      "canonicalName": "Scrabble",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Board Games",
+      "definition": "Classic vocabulary and board-control game rewarding spatial blocking and high-value tile synergy.",
+      "simpleExplanation": "Classic vocabulary and board-control game rewarding spatial blocking and high-value tile synergy.",
+      "detailedExplanation": "Classic vocabulary and board-control game rewarding spatial blocking and high-value tile synergy.\n\n**Category:** Word Game | **Players:** 2–4 players | **Typical Duration:** 45–90 min\n**Core Rules:** Form crossword words with letter tiles scoring bonuses",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Scrabble** easy to enjoy with friends or solo.",
+      "gameCategory": "Word Game",
+      "playerCount": "2–4 players",
+      "averageDuration": "45–90 min",
+      "coreRules": "Form crossword words with letter tiles scoring bonuses",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is scrabble?",
+        "How do you play scrabble?"
+      ],
+      "searchKeywords": [
+        "scrabble",
+        "board games",
+        "word game"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_board_monopoly",
+      "canonicalName": "Monopoly (Property Trading)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Board Games",
+      "definition": "Famous economic game centered on cash management, color-set monopolies, and trade negotiation.",
+      "simpleExplanation": "Famous economic game centered on cash management, color-set monopolies, and trade negotiation.",
+      "detailedExplanation": "Famous economic game centered on cash management, color-set monopolies, and trade negotiation.\n\n**Category:** Economic Board Game | **Players:** 2–6 players | **Typical Duration:** 60–180 min\n**Core Rules:** Roll, buy/trade property sets, charge rent, avoid bankruptcy",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Monopoly (Property Trading)** easy to enjoy with friends or solo.",
+      "gameCategory": "Economic Board Game",
+      "playerCount": "2–6 players",
+      "averageDuration": "60–180 min",
+      "coreRules": "Roll, buy/trade property sets, charge rent, avoid bankruptcy",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is monopoly (property trading)?",
+        "How do you play monopoly (property trading)?"
+      ],
+      "searchKeywords": [
+        "monopoly (property trading)",
+        "board games",
+        "economic board game"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_board_catan",
+      "canonicalName": "Catan (Euro-Style Strategy)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Board Games",
+      "definition": "Landmark modern gateway board game blending dice resources, negotiation, and modular board replayability.",
+      "simpleExplanation": "Landmark modern gateway board game blending dice resources, negotiation, and modular board replayability.",
+      "detailedExplanation": "Landmark modern gateway board game blending dice resources, negotiation, and modular board replayability.\n\n**Category:** Modern Board Game | **Players:** 3–4 players (expandable) | **Typical Duration:** 60–90 min\n**Core Rules:** Hex tile resources, trading, roads, settlements to reach 10 points",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Catan (Euro-Style Strategy)** easy to enjoy with friends or solo.",
+      "gameCategory": "Modern Board Game",
+      "playerCount": "3–4 players (expandable)",
+      "averageDuration": "60–90 min",
+      "coreRules": "Hex tile resources, trading, roads, settlements to reach 10 points",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is catan (euro-style strategy)?",
+        "How do you play catan (euro-style strategy)?"
+      ],
+      "searchKeywords": [
+        "catan (euro-style strategy)",
+        "board games",
+        "modern board game"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_board_ticket_to_ride",
+      "canonicalName": "Ticket to Ride",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Board Games",
+      "definition": "Accessible route-building favorite popular with families and new tabletop groups.",
+      "simpleExplanation": "Accessible route-building favorite popular with families and new tabletop groups.",
+      "detailedExplanation": "Accessible route-building favorite popular with families and new tabletop groups.\n\n**Category:** Modern Board Game | **Players:** 2–5 players | **Typical Duration:** 30–60 min\n**Core Rules:** Collect colored train cards to claim routes completing secret tickets",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Ticket to Ride** easy to enjoy with friends or solo.",
+      "gameCategory": "Modern Board Game",
+      "playerCount": "2–5 players",
+      "averageDuration": "30–60 min",
+      "coreRules": "Collect colored train cards to claim routes completing secret tickets",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is ticket to ride?",
+        "How do you play ticket to ride?"
+      ],
+      "searchKeywords": [
+        "ticket to ride",
+        "board games",
+        "modern board game"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_board_risk",
+      "canonicalName": "Risk (Area Control)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Board Games",
+      "definition": "Grand global board game exploring alliances, expansion timing, and risk-vs-reward attacks.",
+      "simpleExplanation": "Grand global board game exploring alliances, expansion timing, and risk-vs-reward attacks.",
+      "detailedExplanation": "Grand global board game exploring alliances, expansion timing, and risk-vs-reward attacks.\n\n**Category:** Area Control | **Players:** 2–6 players | **Typical Duration:** 90–180 min\n**Core Rules:** Reinforce territories, resolve dice battles, claim continent bonuses",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Risk (Area Control)** easy to enjoy with friends or solo.",
+      "gameCategory": "Area Control",
+      "playerCount": "2–6 players",
+      "averageDuration": "90–180 min",
+      "coreRules": "Reinforce territories, resolve dice battles, claim continent bonuses",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is risk (area control)?",
+        "How do you play risk (area control)?"
+      ],
+      "searchKeywords": [
+        "risk (area control)",
+        "board games",
+        "area control"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_board_clue_cluedo",
+      "canonicalName": "Clue / Cluedo",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Board Games",
+      "definition": "Iconic mystery deduction game built around note-taking and logical elimination.",
+      "simpleExplanation": "Iconic mystery deduction game built around note-taking and logical elimination.",
+      "detailedExplanation": "Iconic mystery deduction game built around note-taking and logical elimination.\n\n**Category:** Deduction Game | **Players:** 3–6 players | **Typical Duration:** 40–60 min\n**Core Rules:** Process-of-elimination questioning identifying culprit, weapon & room",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Clue / Cluedo** easy to enjoy with friends or solo.",
+      "gameCategory": "Deduction Game",
+      "playerCount": "3–6 players",
+      "averageDuration": "40–60 min",
+      "coreRules": "Process-of-elimination questioning identifying culprit, weapon & room",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is clue / cluedo?",
+        "How do you play clue / cluedo?"
+      ],
+      "searchKeywords": [
+        "clue / cluedo",
+        "board games",
+        "deduction game"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_board_othello_reversi",
+      "canonicalName": "Reversi / Othello",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Board Games",
+      "definition": "Fast-learning reversal game—\"a minute to learn, a lifetime to master.\"",
+      "simpleExplanation": "Fast-learning reversal game—\"a minute to learn, a lifetime to master.\"",
+      "detailedExplanation": "Fast-learning reversal game—\"a minute to learn, a lifetime to master.\"\n\n**Category:** Abstract Strategy | **Players:** 2 players | **Typical Duration:** 15–30 min\n**Core Rules:** Flank rival discs flipping them to your color; corners stay permanent",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Reversi / Othello** easy to enjoy with friends or solo.",
+      "gameCategory": "Abstract Strategy",
+      "playerCount": "2 players",
+      "averageDuration": "15–30 min",
+      "coreRules": "Flank rival discs flipping them to your color; corners stay permanent",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is reversi / othello?",
+        "How do you play reversi / othello?"
+      ],
+      "searchKeywords": [
+        "reversi / othello",
+        "board games",
+        "abstract strategy"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_board_backgammon",
+      "canonicalName": "Backgammon",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Board Games",
+      "definition": "One of the oldest known board games blending probability calculation with positional control.",
+      "simpleExplanation": "One of the oldest known board games blending probability calculation with positional control.",
+      "detailedExplanation": "One of the oldest known board games blending probability calculation with positional control.\n\n**Category:** Race & Strategy | **Players:** 2 players | **Typical Duration:** 15–30 min\n**Core Rules:** Roll two dice moving checkers home while blocking or hitting blots",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Backgammon** easy to enjoy with friends or solo.",
+      "gameCategory": "Race & Strategy",
+      "playerCount": "2 players",
+      "averageDuration": "15–30 min",
+      "coreRules": "Roll two dice moving checkers home while blocking or hitting blots",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is backgammon?",
+        "How do you play backgammon?"
+      ],
+      "searchKeywords": [
+        "backgammon",
+        "board games",
+        "race & strategy"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_board_mancala",
+      "canonicalName": "Mancala (Sowing Games)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Board Games",
+      "definition": "Global family of ancient seed-sowing count-and-capture games including Pallanguzhi and Oware.",
+      "simpleExplanation": "Global family of ancient seed-sowing count-and-capture games including Pallanguzhi and Oware.",
+      "detailedExplanation": "Global family of ancient seed-sowing count-and-capture games including Pallanguzhi and Oware.\n\n**Category:** Abstract Family | **Players:** 2 players | **Typical Duration:** 10–20 min\n**Core Rules:** Scoop & drop seeds one-by-one around pits capturing into store",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Mancala (Sowing Games)** easy to enjoy with friends or solo.",
+      "gameCategory": "Abstract Family",
+      "playerCount": "2 players",
+      "averageDuration": "10–20 min",
+      "coreRules": "Scoop & drop seeds one-by-one around pits capturing into store",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is mancala (sowing games)?",
+        "How do you play mancala (sowing games)?"
+      ],
+      "searchKeywords": [
+        "mancala (sowing games)",
+        "board games",
+        "abstract family"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_board_connect_four",
+      "canonicalName": "Connect Four",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Board Games",
+      "definition": "Compact gravity-assisted line game teaching fork threats and odd/even column planning.",
+      "simpleExplanation": "Compact gravity-assisted line game teaching fork threats and odd/even column planning.",
+      "detailedExplanation": "Compact gravity-assisted line game teaching fork threats and odd/even column planning.\n\n**Category:** Connection Game | **Players:** 2 players | **Typical Duration:** 5–15 min\n**Core Rules:** Drop discs vertically aiming for 4 in a row first",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Connect Four** easy to enjoy with friends or solo.",
+      "gameCategory": "Connection Game",
+      "playerCount": "2 players",
+      "averageDuration": "5–15 min",
+      "coreRules": "Drop discs vertically aiming for 4 in a row first",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is connect four?",
+        "How do you play connect four?"
+      ],
+      "searchKeywords": [
+        "connect four",
+        "board games",
+        "connection game"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_board_battleship",
+      "canonicalName": "Battleship",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Board Games",
+      "definition": "Classic paper-or-plastic grid game emphasizing parity search patterns and spatial logic.",
+      "simpleExplanation": "Classic paper-or-plastic grid game emphasizing parity search patterns and spatial logic.",
+      "detailedExplanation": "Classic paper-or-plastic grid game emphasizing parity search patterns and spatial logic.\n\n**Category:** Grid Deduction | **Players:** 2 players | **Typical Duration:** 15–30 min\n**Core Rules:** Coordinate guesses (\"B4\") locating hidden enemy fleet",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Battleship** easy to enjoy with friends or solo.",
+      "gameCategory": "Grid Deduction",
+      "playerCount": "2 players",
+      "averageDuration": "15–30 min",
+      "coreRules": "Coordinate guesses (\"B4\") locating hidden enemy fleet",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is battleship?",
+        "How do you play battleship?"
+      ],
+      "searchKeywords": [
+        "battleship",
+        "board games",
+        "grid deduction"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_board_dominoes",
+      "canonicalName": "Dominoes",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Indoor Games",
+      "definition": "Versatile rectangular tile family played worldwide across blocking, scoring, and draw variants.",
+      "simpleExplanation": "Versatile rectangular tile family played worldwide across blocking, scoring, and draw variants.",
+      "detailedExplanation": "Versatile rectangular tile family played worldwide across blocking, scoring, and draw variants.\n\n**Category:** Tile Game | **Players:** 2–4 players | **Typical Duration:** 15–30 min\n**Core Rules:** Match equal pip ends sequentially building chains or blocking",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Dominoes** easy to enjoy with friends or solo.",
+      "gameCategory": "Tile Game",
+      "playerCount": "2–4 players",
+      "averageDuration": "15–30 min",
+      "coreRules": "Match equal pip ends sequentially building chains or blocking",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is dominoes?",
+        "How do you play dominoes?"
+      ],
+      "searchKeywords": [
+        "dominoes",
+        "indoor games",
+        "tile game"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_board_mahjong",
+      "canonicalName": "Mahjong",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Board Games",
+      "definition": "Rich traditional Chinese four-player tile game balancing pattern building, memory, and reading discards.",
+      "simpleExplanation": "Rich traditional Chinese four-player tile game balancing pattern building, memory, and reading discards.",
+      "detailedExplanation": "Rich traditional Chinese four-player tile game balancing pattern building, memory, and reading discards.\n\n**Category:** Tile Strategy | **Players:** 4 players | **Typical Duration:** 60–120 min\n**Core Rules:** Draw & discard tiles assembling winning sets + a pair",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Mahjong** easy to enjoy with friends or solo.",
+      "gameCategory": "Tile Strategy",
+      "playerCount": "4 players",
+      "averageDuration": "60–120 min",
+      "coreRules": "Draw & discard tiles assembling winning sets + a pair",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is mahjong?",
+        "How do you play mahjong?"
+      ],
+      "searchKeywords": [
+        "mahjong",
+        "board games",
+        "tile strategy"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_board_jenga",
+      "canonicalName": "Jenga",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Indoor Games",
+      "definition": "Simple tactile balance game testing steady hands and structural intuition.",
+      "simpleExplanation": "Simple tactile balance game testing steady hands and structural intuition.",
+      "detailedExplanation": "Simple tactile balance game testing steady hands and structural intuition.\n\n**Category:** Dexterity Party | **Players:** 1+ players | **Typical Duration:** 10–20 min\n**Core Rules:** Pull one wooden block carefully & stack on top without collapse",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Jenga** easy to enjoy with friends or solo.",
+      "gameCategory": "Dexterity Party",
+      "playerCount": "1+ players",
+      "averageDuration": "10–20 min",
+      "coreRules": "Pull one wooden block carefully & stack on top without collapse",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is jenga?",
+        "How do you play jenga?"
+      ],
+      "searchKeywords": [
+        "jenga",
+        "indoor games",
+        "dexterity party"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_board_euro_vs_ameritrash",
+      "canonicalName": "Eurogames vs. Thematic (\"Ameritrash\") Board Games",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Board Games",
+      "definition": "**Eurogames** favor tight economics and indirect competition; **thematic** games lean into immersive story, miniatures, and dramatic chance.",
+      "simpleExplanation": "**Eurogames** favor tight economics and indirect competition; **thematic** games lean into immersive story, miniatures, and dramatic chance.",
+      "detailedExplanation": "**Eurogames** favor tight economics and indirect competition; **thematic** games lean into immersive story, miniatures, and dramatic chance.\n\n**Category:** Design Taxonomy | **Players:** 2–6+ players | **Typical Duration:** 30–180 min\n**Core Rules:** Indirect efficiency & low luck vs drama, dice & direct conflict",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Eurogames vs. Thematic (\"Ameritrash\") Board Games** easy to enjoy with friends or solo.",
+      "gameCategory": "Design Taxonomy",
+      "playerCount": "2–6+ players",
+      "averageDuration": "30–180 min",
+      "coreRules": "Indirect efficiency & low luck vs drama, dice & direct conflict",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is eurogames vs. thematic (\"ameritrash\") board games?",
+        "How do you play eurogames vs. thematic (\"ameritrash\") board games?"
+      ],
+      "searchKeywords": [
+        "eurogames vs. thematic (\"ameritrash\") board games",
+        "board games",
+        "design taxonomy"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_card_standard_deck",
+      "canonicalName": "Standard 52-Card Playing Deck",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Card Games",
+      "definition": "Universal foundation powering hundreds of global trick-taking, shedding, matching, and solitaire games.",
+      "simpleExplanation": "Universal foundation powering hundreds of global trick-taking, shedding, matching, and solitaire games.",
+      "detailedExplanation": "Universal foundation powering hundreds of global trick-taking, shedding, matching, and solitaire games.\n\n**Category:** Equipment | **Players:** 1–10+ players | **Typical Duration:** Varies\n**Core Rules:** 4 suits (♠ ♥ ♦ ♣) × 13 ranks (A, 2–10, J, Q, K) + optional Jokers",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Standard 52-Card Playing Deck** easy to enjoy with friends or solo.",
+      "gameCategory": "Equipment",
+      "playerCount": "1–10+ players",
+      "averageDuration": "Varies",
+      "coreRules": "4 suits (♠ ♥ ♦ ♣) × 13 ranks (A, 2–10, J, Q, K) + optional Jokers",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is standard 52-card playing deck?",
+        "How do you play standard 52-card playing deck?"
+      ],
+      "searchKeywords": [
+        "standard 52-card playing deck",
+        "card games",
+        "equipment"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_card_uno",
+      "canonicalName": "UNO (Color/Number Shedding)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Card Games",
+      "definition": "Fast energetic shedding game welcoming all ages immediately.",
+      "simpleExplanation": "Fast energetic shedding game welcoming all ages immediately.",
+      "detailedExplanation": "Fast energetic shedding game welcoming all ages immediately.\n\n**Category:** Family Card Game | **Players:** 2–10 players | **Typical Duration:** 15–30 min\n**Core Rules:** Match color or rank; Action cards reverse/skip/draw; call \"UNO!\" at 1 card",
+      "practicalExample": "Learning the simple objective and legal moves first makes **UNO (Color/Number Shedding)** easy to enjoy with friends or solo.",
+      "gameCategory": "Family Card Game",
+      "playerCount": "2–10 players",
+      "averageDuration": "15–30 min",
+      "coreRules": "Match color or rank; Action cards reverse/skip/draw; call \"UNO!\" at 1 card",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is uno (color/number shedding)?",
+        "How do you play uno (color/number shedding)?"
+      ],
+      "searchKeywords": [
+        "uno (color/number shedding)",
+        "card games",
+        "family card game"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_card_rummy",
+      "canonicalName": "Rummy (Set & Run Card Family)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Card Games",
+      "definition": "Popular classic card family emphasizing hand planning, discard tracking, and clean melding.",
+      "simpleExplanation": "Popular classic card family emphasizing hand planning, discard tracking, and clean melding.",
+      "detailedExplanation": "Popular classic card family emphasizing hand planning, discard tracking, and clean melding.\n\n**Category:** Card Game | **Players:** 2–6 players | **Typical Duration:** 20–45 min\n**Core Rules:** Draw & discard assembling sequences (runs) and matching sets",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Rummy (Set & Run Card Family)** easy to enjoy with friends or solo.",
+      "gameCategory": "Card Game",
+      "playerCount": "2–6 players",
+      "averageDuration": "20–45 min",
+      "coreRules": "Draw & discard assembling sequences (runs) and matching sets",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is rummy (set & run card family)?",
+        "How do you play rummy (set & run card family)?"
+      ],
+      "searchKeywords": [
+        "rummy (set & run card family)",
+        "card games",
+        "card game"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_card_hearts",
+      "canonicalName": "Hearts (Trick-Avoidance)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Card Games",
+      "definition": "Smart social trick-taking game rewarding lowest score—unless boldly capturing *all* penalty cards (\"Shoot the Moon\").",
+      "simpleExplanation": "Smart social trick-taking game rewarding lowest score—unless boldly capturing *all* penalty cards (\"Shoot the Moon\").",
+      "detailedExplanation": "Smart social trick-taking game rewarding lowest score—unless boldly capturing *all* penalty cards (\"Shoot the Moon\").\n\n**Category:** Trick-Taking | **Players:** 4 players | **Typical Duration:** 30–45 min\n**Core Rules:** Follow suit; avoid winning Hearts or the Queen of Spades",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Hearts (Trick-Avoidance)** easy to enjoy with friends or solo.",
+      "gameCategory": "Trick-Taking",
+      "playerCount": "4 players",
+      "averageDuration": "30–45 min",
+      "coreRules": "Follow suit; avoid winning Hearts or the Queen of Spades",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is hearts (trick-avoidance)?",
+        "How do you play hearts (trick-avoidance)?"
+      ],
+      "searchKeywords": [
+        "hearts (trick-avoidance)",
+        "card games",
+        "trick-taking"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_card_spades",
+      "canonicalName": "Spades (Partnership Trick-Taking)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Card Games",
+      "definition": "Strategic teamwork game balancing bold bidding accuracy against communication restraints.",
+      "simpleExplanation": "Strategic teamwork game balancing bold bidding accuracy against communication restraints.",
+      "detailedExplanation": "Strategic teamwork game balancing bold bidding accuracy against communication restraints.\n\n**Category:** Trick-Taking | **Players:** 4 players (2v2) | **Typical Duration:** 30–45 min\n**Core Rules:** Predict exact tricks won; Spades always trump other suits",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Spades (Partnership Trick-Taking)** easy to enjoy with friends or solo.",
+      "gameCategory": "Trick-Taking",
+      "playerCount": "4 players (2v2)",
+      "averageDuration": "30–45 min",
+      "coreRules": "Predict exact tricks won; Spades always trump other suits",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is spades (partnership trick-taking)?",
+        "How do you play spades (partnership trick-taking)?"
+      ],
+      "searchKeywords": [
+        "spades (partnership trick-taking)",
+        "card games",
+        "trick-taking"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_card_bridge",
+      "canonicalName": "Contract Bridge",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Card Games",
+      "definition": "Deepest classic competitive partnership card game blending logic, signaling, and deduction.",
+      "simpleExplanation": "Deepest classic competitive partnership card game blending logic, signaling, and deduction.",
+      "detailedExplanation": "Deepest classic competitive partnership card game blending logic, signaling, and deduction.\n\n**Category:** Trick-Taking | **Players:** 4 players (2v2) | **Typical Duration:** 60+ min\n**Core Rules:** Auction bidding phase followed by partnership trick play with dummy hand",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Contract Bridge** easy to enjoy with friends or solo.",
+      "gameCategory": "Trick-Taking",
+      "playerCount": "4 players (2v2)",
+      "averageDuration": "60+ min",
+      "coreRules": "Auction bidding phase followed by partnership trick play with dummy hand",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is contract bridge?",
+        "How do you play contract bridge?"
+      ],
+      "searchKeywords": [
+        "contract bridge",
+        "card games",
+        "trick-taking"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_card_solitaire_klondike",
+      "canonicalName": "Solitaire (Klondike Patience)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Card Games",
+      "definition": "Iconic solo card puzzle popularized digitally worldwide across decades.",
+      "simpleExplanation": "Iconic solo card puzzle popularized digitally worldwide across decades.",
+      "detailedExplanation": "Iconic solo card puzzle popularized digitally worldwide across decades.\n\n**Category:** Solo Card Game | **Players:** 1 player | **Typical Duration:** 5–15 min\n**Core Rules:** Build alternating-color descending columns & ascending suit foundations",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Solitaire (Klondike Patience)** easy to enjoy with friends or solo.",
+      "gameCategory": "Solo Card Game",
+      "playerCount": "1 player",
+      "averageDuration": "5–15 min",
+      "coreRules": "Build alternating-color descending columns & ascending suit foundations",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is solitaire (klondike patience)?",
+        "How do you play solitaire (klondike patience)?"
+      ],
+      "searchKeywords": [
+        "solitaire (klondike patience)",
+        "card games",
+        "solo card game"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_card_crazy_eights",
+      "canonicalName": "Crazy Eights",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Card Games",
+      "definition": "Traditional public-domain predecessor directly inspiring modern commercial shedding games.",
+      "simpleExplanation": "Traditional public-domain predecessor directly inspiring modern commercial shedding games.",
+      "detailedExplanation": "Traditional public-domain predecessor directly inspiring modern commercial shedding games.\n\n**Category:** Shedding Game | **Players:** 2–7 players | **Typical Duration:** 10–20 min\n**Core Rules:** Match suit/rank; 8s act as wild suit changers",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Crazy Eights** easy to enjoy with friends or solo.",
+      "gameCategory": "Shedding Game",
+      "playerCount": "2–7 players",
+      "averageDuration": "10–20 min",
+      "coreRules": "Match suit/rank; 8s act as wild suit changers",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is crazy eights?",
+        "How do you play crazy eights?"
+      ],
+      "searchKeywords": [
+        "crazy eights",
+        "card games",
+        "shedding game"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_card_go_fish",
+      "canonicalName": "Go Fish",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Card Games",
+      "definition": "Friendly memory-and-turn-taking card game ideal for young learners.",
+      "simpleExplanation": "Friendly memory-and-turn-taking card game ideal for young learners.",
+      "detailedExplanation": "Friendly memory-and-turn-taking card game ideal for young learners.\n\n**Category:** Children’s Game | **Players:** 2–6 players | **Typical Duration:** 10–20 min\n**Core Rules:** Ask peers for matching ranks assembling 4-card books",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Go Fish** easy to enjoy with friends or solo.",
+      "gameCategory": "Children’s Game",
+      "playerCount": "2–6 players",
+      "averageDuration": "10–20 min",
+      "coreRules": "Ask peers for matching ranks assembling 4-card books",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is go fish?",
+        "How do you play go fish?"
+      ],
+      "searchKeywords": [
+        "go fish",
+        "card games",
+        "children’s game"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_card_old_maid",
+      "canonicalName": "Old Maid",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Card Games",
+      "definition": "Simple lighthearted matching game built around suspense and reading reactions.",
+      "simpleExplanation": "Simple lighthearted matching game built around suspense and reading reactions.",
+      "detailedExplanation": "Simple lighthearted matching game built around suspense and reading reactions.\n\n**Category:** Children’s Game | **Players:** 2–8 players | **Typical Duration:** 10–15 min\n**Core Rules:** Pair up cards drawing blind; avoid holding the lone unpaired card",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Old Maid** easy to enjoy with friends or solo.",
+      "gameCategory": "Children’s Game",
+      "playerCount": "2–8 players",
+      "averageDuration": "10–15 min",
+      "coreRules": "Pair up cards drawing blind; avoid holding the lone unpaired card",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is old maid?",
+        "How do you play old maid?"
+      ],
+      "searchKeywords": [
+        "old maid",
+        "card games",
+        "children’s game"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_card_blackjack_concept",
+      "canonicalName": "Blackjack (\"21\" — Rules Concept Only)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Card Games",
+      "definition": "Classic comparing card game illustrating simple probability rules—pure rule education, no gambling advice.",
+      "simpleExplanation": "Classic comparing card game illustrating simple probability rules—pure rule education, no gambling advice.",
+      "detailedExplanation": "Classic comparing card game illustrating simple probability rules—pure rule education, no gambling advice.\n\n**Category:** Card Game Concept | **Players:** 2+ players | **Typical Duration:** Short rounds\n**Core Rules:** Reach closest to 21 without busting (>21); education only",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Blackjack (\"21\" — Rules Concept Only)** easy to enjoy with friends or solo.",
+      "gameCategory": "Card Game Concept",
+      "playerCount": "2+ players",
+      "averageDuration": "Short rounds",
+      "coreRules": "Reach closest to 21 without busting (>21); education only",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is blackjack (\"21\" — rules concept only)?",
+        "How do you play blackjack (\"21\" — rules concept only)?"
+      ],
+      "searchKeywords": [
+        "blackjack (\"21\" — rules concept only)",
+        "card games",
+        "card game concept"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_card_poker_hands",
+      "canonicalName": "Standard Poker Hand Rankings (Educational Reference)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Card Games",
+      "definition": "Well-known 5-card probability hierarchy ordered strictly from most common to rarest combination.",
+      "simpleExplanation": "Well-known 5-card probability hierarchy ordered strictly from most common to rarest combination.",
+      "detailedExplanation": "Well-known 5-card probability hierarchy ordered strictly from most common to rarest combination.\n\n**Category:** Card Game Concept | **Players:** 2–10 players | **Typical Duration:** Varies\n**Core Rules:** High Card < Pair < Two Pair < 3-of-a-Kind < Straight < Flush < Full House < 4-of-a-Kind < Straight Flush < Royal Flush",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Standard Poker Hand Rankings (Educational Reference)** easy to enjoy with friends or solo.",
+      "gameCategory": "Card Game Concept",
+      "playerCount": "2–10 players",
+      "averageDuration": "Varies",
+      "coreRules": "High Card < Pair < Two Pair < 3-of-a-Kind < Straight < Flush < Full House < 4-of-a-Kind < Straight Flush < Royal Flush",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is standard poker hand rankings (educational reference)?",
+        "How do you play standard poker hand rankings (educational reference)?"
+      ],
+      "searchKeywords": [
+        "standard poker hand rankings (educational reference)",
+        "card games",
+        "card game concept"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_card_trick_taking_term",
+      "canonicalName": "Trick-Taking Mechanic",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Card Games",
+      "definition": "Foundational mechanic behind Hearts, Spades, Bridge, Whist, and Euchre.",
+      "simpleExplanation": "Foundational mechanic behind Hearts, Spades, Bridge, Whist, and Euchre.",
+      "detailedExplanation": "Foundational mechanic behind Hearts, Spades, Bridge, Whist, and Euchre.\n\n**Category:** Game Mechanic | **Players:** 3–6 players | **Typical Duration:** Per round\n**Core Rules:** Each player plays 1 card; highest legal card/trump wins the trick",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Trick-Taking Mechanic** easy to enjoy with friends or solo.",
+      "gameCategory": "Game Mechanic",
+      "playerCount": "3–6 players",
+      "averageDuration": "Per round",
+      "coreRules": "Each player plays 1 card; highest legal card/trump wins the trick",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is trick-taking mechanic?",
+        "How do you play trick-taking mechanic?"
+      ],
+      "searchKeywords": [
+        "trick-taking mechanic",
+        "card games",
+        "game mechanic"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_card_deck_building",
+      "canonicalName": "Deck-Building Card Games",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Card Games",
+      "definition": "Innovative genre combining card synergy with dynamic engine growth across every game.",
+      "simpleExplanation": "Innovative genre combining card synergy with dynamic engine growth across every game.",
+      "detailedExplanation": "Innovative genre combining card synergy with dynamic engine growth across every game.\n\n**Category:** Modern Mechanic | **Players:** 1–4 players | **Typical Duration:** 30–60 min\n**Core Rules:** Start weak; draft stronger cards mid-match into your personal cycling deck",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Deck-Building Card Games** easy to enjoy with friends or solo.",
+      "gameCategory": "Modern Mechanic",
+      "playerCount": "1–4 players",
+      "averageDuration": "30–60 min",
+      "coreRules": "Start weak; draft stronger cards mid-match into your personal cycling deck",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is deck-building card games?",
+        "How do you play deck-building card games?"
+      ],
+      "searchKeywords": [
+        "deck-building card games",
+        "card games",
+        "modern mechanic"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_card_tcg_ccg",
+      "canonicalName": "Trading / Collectible Card Games (TCG / CCG)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Card Games",
+      "definition": "Deep expandable hobby genres combining deck construction theory with tactical head-to-head play.",
+      "simpleExplanation": "Deep expandable hobby genres combining deck construction theory with tactical head-to-head play.",
+      "detailedExplanation": "Deep expandable hobby genres combining deck construction theory with tactical head-to-head play.\n\n**Category:** Competitive Strategy | **Players:** 2 players | **Typical Duration:** 15–45 min\n**Core Rules:** Pre-constructed custom decks clash using mana/resources & creatures/spells",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Trading / Collectible Card Games (TCG / CCG)** easy to enjoy with friends or solo.",
+      "gameCategory": "Competitive Strategy",
+      "playerCount": "2 players",
+      "averageDuration": "15–45 min",
+      "coreRules": "Pre-constructed custom decks clash using mana/resources & creatures/spells",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is trading / collectible card games (tcg / ccg)?",
+        "How do you play trading / collectible card games (tcg / ccg)?"
+      ],
+      "searchKeywords": [
+        "trading / collectible card games (tcg / ccg)",
+        "card games",
+        "competitive strategy"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_card_memory_match",
+      "canonicalName": "Concentration (Memory Pair Game)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Indoor Games",
+      "definition": "Accessible family game sharpening visual working memory across all ages.",
+      "simpleExplanation": "Accessible family game sharpening visual working memory across all ages.",
+      "detailedExplanation": "Accessible family game sharpening visual working memory across all ages.\n\n**Category:** Memory Game | **Players:** 1–6 players | **Typical Duration:** 10–15 min\n**Core Rules:** Flip two face-down cards seeking identical pairs by spatial recall",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Concentration (Memory Pair Game)** easy to enjoy with friends or solo.",
+      "gameCategory": "Memory Game",
+      "playerCount": "1–6 players",
+      "averageDuration": "10–15 min",
+      "coreRules": "Flip two face-down cards seeking identical pairs by spatial recall",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is concentration (memory pair game)?",
+        "How do you play concentration (memory pair game)?"
+      ],
+      "searchKeywords": [
+        "concentration (memory pair game)",
+        "indoor games",
+        "memory game"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_card_bluffing_mechanic",
+      "canonicalName": "Bluffing & Social Deduction Games",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Board Games",
+      "definition": "Lively group games (like Mafia/Werewolf concepts) emphasizing communication, logic, and playful deception.",
+      "simpleExplanation": "Lively group games (like Mafia/Werewolf concepts) emphasizing communication, logic, and playful deception.",
+      "detailedExplanation": "Lively group games (like Mafia/Werewolf concepts) emphasizing communication, logic, and playful deception.\n\n**Category:** Party / Strategy | **Players:** 4–12 players | **Typical Duration:** 15–45 min\n**Core Rules:** Hidden roles, claims, persuasion & reading tells",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Bluffing & Social Deduction Games** easy to enjoy with friends or solo.",
+      "gameCategory": "Party / Strategy",
+      "playerCount": "4–12 players",
+      "averageDuration": "15–45 min",
+      "coreRules": "Hidden roles, claims, persuasion & reading tells",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is bluffing & social deduction games?",
+        "How do you play bluffing & social deduction games?"
+      ],
+      "searchKeywords": [
+        "bluffing & social deduction games",
+        "board games",
+        "party / strategy"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_card_drafting_mechanic",
+      "canonicalName": "Card Drafting Mechanic",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Board Games",
+      "definition": "Tactical drafting mechanism rewarding adaptability and spotting what opponents pass.",
+      "simpleExplanation": "Tactical drafting mechanism rewarding adaptability and spotting what opponents pass.",
+      "detailedExplanation": "Tactical drafting mechanism rewarding adaptability and spotting what opponents pass.\n\n**Category:** Game Mechanic | **Players:** 2–7 players | **Typical Duration:** Varies\n**Core Rules:** Pick 1 card, pass remaining hand to neighbor repeatedly",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Card Drafting Mechanic** easy to enjoy with friends or solo.",
+      "gameCategory": "Game Mechanic",
+      "playerCount": "2–7 players",
+      "averageDuration": "Varies",
+      "coreRules": "Pick 1 card, pass remaining hand to neighbor repeatedly",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is card drafting mechanic?",
+        "How do you play card drafting mechanic?"
+      ],
+      "searchKeywords": [
+        "card drafting mechanic",
+        "board games",
+        "game mechanic"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_indoor_charades",
+      "canonicalName": "Charades (Pantomime Guessing)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Indoor Games",
+      "definition": "Zero-equipment classic relying on expressive body language and creative teamwork.",
+      "simpleExplanation": "Zero-equipment classic relying on expressive body language and creative teamwork.",
+      "detailedExplanation": "Zero-equipment classic relying on expressive body language and creative teamwork.\n\n**Category:** Party Game | **Players:** 4+ players | **Typical Duration:** 15–30 min\n**Core Rules:** Act clues silently without words/sounds while team guesses",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Charades (Pantomime Guessing)** easy to enjoy with friends or solo.",
+      "gameCategory": "Party Game",
+      "playerCount": "4+ players",
+      "averageDuration": "15–30 min",
+      "coreRules": "Act clues silently without words/sounds while team guesses",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is charades (pantomime guessing)?",
+        "How do you play charades (pantomime guessing)?"
+      ],
+      "searchKeywords": [
+        "charades (pantomime guessing)",
+        "indoor games",
+        "party game"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_indoor_pictionary",
+      "canonicalName": "Pictionary / Sketch Guessing",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Indoor Games",
+      "definition": "Fast-paced social drawing game rewarding clarity over fine-art skill.",
+      "simpleExplanation": "Fast-paced social drawing game rewarding clarity over fine-art skill.",
+      "detailedExplanation": "Fast-paced social drawing game rewarding clarity over fine-art skill.\n\n**Category:** Party Game | **Players:** 4+ players | **Typical Duration:** 20–40 min\n**Core Rules:** Draw timed visual clues without letters/numbers for teammates",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Pictionary / Sketch Guessing** easy to enjoy with friends or solo.",
+      "gameCategory": "Party Game",
+      "playerCount": "4+ players",
+      "averageDuration": "20–40 min",
+      "coreRules": "Draw timed visual clues without letters/numbers for teammates",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is pictionary / sketch guessing?",
+        "How do you play pictionary / sketch guessing?"
+      ],
+      "searchKeywords": [
+        "pictionary / sketch guessing",
+        "indoor games",
+        "party game"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_indoor_trivia_quiz",
+      "canonicalName": "Trivia & Quiz Games",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Indoor Games",
+      "definition": "Engaging social format covering history, science, literature, sports, music, and cinema.",
+      "simpleExplanation": "Engaging social format covering history, science, literature, sports, music, and cinema.",
+      "detailedExplanation": "Engaging social format covering history, science, literature, sports, music, and cinema.\n\n**Category:** Knowledge Game | **Players:** 2+ players | **Typical Duration:** 15–60 min\n**Core Rules:** Answer themed factual questions solo or in teams",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Trivia & Quiz Games** easy to enjoy with friends or solo.",
+      "gameCategory": "Knowledge Game",
+      "playerCount": "2+ players",
+      "averageDuration": "15–60 min",
+      "coreRules": "Answer themed factual questions solo or in teams",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is trivia & quiz games?",
+        "How do you play trivia & quiz games?"
+      ],
+      "searchKeywords": [
+        "trivia & quiz games",
+        "indoor games",
+        "knowledge game"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_indoor_table_foosball",
+      "canonicalName": "Foosball (Table Football)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Indoor Games",
+      "definition": "High-reflex indoor recreation sharpening crisp wrist timing and quick passing angles.",
+      "simpleExplanation": "High-reflex indoor recreation sharpening crisp wrist timing and quick passing angles.",
+      "detailedExplanation": "High-reflex indoor recreation sharpening crisp wrist timing and quick passing angles.\n\n**Category:** Dexterity Table Game | **Players:** 2 or 4 players | **Typical Duration:** 10–20 min\n**Core Rules:** Spin rod-mounted miniature players striking ball into rival goal",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Foosball (Table Football)** easy to enjoy with friends or solo.",
+      "gameCategory": "Dexterity Table Game",
+      "playerCount": "2 or 4 players",
+      "averageDuration": "10–20 min",
+      "coreRules": "Spin rod-mounted miniature players striking ball into rival goal",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is foosball (table football)?",
+        "How do you play foosball (table football)?"
+      ],
+      "searchKeywords": [
+        "foosball (table football)",
+        "indoor games",
+        "dexterity table game"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_indoor_air_hockey",
+      "canonicalName": "Air Hockey",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Indoor Games",
+      "definition": "Lightning-fast reflex game built on crisp bank shots and goal protection.",
+      "simpleExplanation": "Lightning-fast reflex game built on crisp bank shots and goal protection.",
+      "detailedExplanation": "Lightning-fast reflex game built on crisp bank shots and goal protection.\n\n**Category:** Arcade Table Game | **Players:** 2 players | **Typical Duration:** 5–15 min\n**Core Rules:** Low-friction air cushion table; strike puck cleanly with mallet",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Air Hockey** easy to enjoy with friends or solo.",
+      "gameCategory": "Arcade Table Game",
+      "playerCount": "2 players",
+      "averageDuration": "5–15 min",
+      "coreRules": "Low-friction air cushion table; strike puck cleanly with mallet",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is air hockey?",
+        "How do you play air hockey?"
+      ],
+      "searchKeywords": [
+        "air hockey",
+        "indoor games",
+        "arcade table game"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_indoor_darts_basics",
+      "canonicalName": "Darts (Indoor Target Basics)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Indoor Games",
+      "definition": "Classic precision target game highlighting consistent release rhythm and mental subtraction (doubles/triples).",
+      "simpleExplanation": "Classic precision target game highlighting consistent release rhythm and mental subtraction (doubles/triples).",
+      "detailedExplanation": "Classic precision target game highlighting consistent release rhythm and mental subtraction (doubles/triples).\n\n**Category:** Precision Game | **Players:** 1+ players | **Typical Duration:** 10–30 min\n**Core Rules:** Throw darts at numbered board sectors aiming down exact counts (e.g., 501)",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Darts (Indoor Target Basics)** easy to enjoy with friends or solo.",
+      "gameCategory": "Precision Game",
+      "playerCount": "1+ players",
+      "averageDuration": "10–30 min",
+      "coreRules": "Throw darts at numbered board sectors aiming down exact counts (e.g., 501)",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is darts (indoor target basics)?",
+        "How do you play darts (indoor target basics)?"
+      ],
+      "searchKeywords": [
+        "darts (indoor target basics)",
+        "indoor games",
+        "precision game"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_indoor_billiards_snooker",
+      "canonicalName": "Cue Sports (Pool, Billiards & Snooker Overview)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Indoor Games",
+      "definition": "Precision geometry family spanning 8-ball pool, carom billiards, and strategic colored-ball **snooker**.",
+      "simpleExplanation": "Precision geometry family spanning 8-ball pool, carom billiards, and strategic colored-ball **snooker**.",
+      "detailedExplanation": "Precision geometry family spanning 8-ball pool, carom billiards, and strategic colored-ball **snooker**.\n\n**Category:** Cue Sports | **Players:** 2 players | **Typical Duration:** 15–60 min\n**Core Rules:** Use cue stick hitting white cue ball to pocket target balls under rules",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Cue Sports (Pool, Billiards & Snooker Overview)** easy to enjoy with friends or solo.",
+      "gameCategory": "Cue Sports",
+      "playerCount": "2 players",
+      "averageDuration": "15–60 min",
+      "coreRules": "Use cue stick hitting white cue ball to pocket target balls under rules",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is cue sports (pool, billiards & snooker overview)?",
+        "How do you play cue sports (pool, billiards & snooker overview)?"
+      ],
+      "searchKeywords": [
+        "cue sports (pool, billiards & snooker overview)",
+        "indoor games",
+        "cue sports"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_indoor_bowling",
+      "canonicalName": "Ten-Pin Bowling",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Indoor Games",
+      "definition": "Accessible indoor league and casual pastime where a **strike** knocks all 10 on roll 1 and a **spare** clears them in 2.",
+      "simpleExplanation": "Accessible indoor league and casual pastime where a **strike** knocks all 10 on roll 1 and a **spare** clears them in 2.",
+      "detailedExplanation": "Accessible indoor league and casual pastime where a **strike** knocks all 10 on roll 1 and a **spare** clears them in 2.\n\n**Category:** Target Sport / Indoor | **Players:** 1+ players | **Typical Duration:** 30–60 min\n**Core Rules:** 10 frames; roll ball down lane knocking down 10 pins (Strike/Spare bonuses)",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Ten-Pin Bowling** easy to enjoy with friends or solo.",
+      "gameCategory": "Target Sport / Indoor",
+      "playerCount": "1+ players",
+      "averageDuration": "30–60 min",
+      "coreRules": "10 frames; roll ball down lane knocking down 10 pins (Strike/Spare bonuses)",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is ten-pin bowling?",
+        "How do you play ten-pin bowling?"
+      ],
+      "searchKeywords": [
+        "ten-pin bowling",
+        "indoor games",
+        "target sport / indoor"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_indoor_antakshari_word",
+      "canonicalName": "Word Chain & Antakshari-Style Group Games",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Indoor Games",
+      "definition": "Classic travel and family pastime built purely on memory, quick thinking, and shared singing or words.",
+      "simpleExplanation": "Classic travel and family pastime built purely on memory, quick thinking, and shared singing or words.",
+      "detailedExplanation": "Classic travel and family pastime built purely on memory, quick thinking, and shared singing or words.\n\n**Category:** Social Game | **Players:** 2+ players | **Typical Duration:** 15–45 min\n**Core Rules:** Respond sequentially starting with the final letter/syllable of prior entry",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Word Chain & Antakshari-Style Group Games** easy to enjoy with friends or solo.",
+      "gameCategory": "Social Game",
+      "playerCount": "2+ players",
+      "averageDuration": "15–45 min",
+      "coreRules": "Respond sequentially starting with the final letter/syllable of prior entry",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is word chain & antakshari-style group games?",
+        "How do you play word chain & antakshari-style group games?"
+      ],
+      "searchKeywords": [
+        "word chain & antakshari-style group games",
+        "indoor games",
+        "social game"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_outdoor_hide_and_seek",
+      "canonicalName": "Hide and Seek",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Outdoor Games",
+      "definition": "Timeless universal outdoor childhood game teaching spatial awareness, patience, and boundary fairness.",
+      "simpleExplanation": "Timeless universal outdoor childhood game teaching spatial awareness, patience, and boundary fairness.",
+      "detailedExplanation": "Timeless universal outdoor childhood game teaching spatial awareness, patience, and boundary fairness.\n\n**Category:** Playground Classic | **Players:** 3+ players | **Typical Duration:** 10–20 min\n**Core Rules:** Seeker counts eyes closed; others conceal safely within bounds",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Hide and Seek** easy to enjoy with friends or solo.",
+      "gameCategory": "Playground Classic",
+      "playerCount": "3+ players",
+      "averageDuration": "10–20 min",
+      "coreRules": "Seeker counts eyes closed; others conceal safely within bounds",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is hide and seek?",
+        "How do you play hide and seek?"
+      ],
+      "searchKeywords": [
+        "hide and seek",
+        "outdoor games",
+        "playground classic"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_outdoor_tag_variants",
+      "canonicalName": "Tag & Chase Games",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Outdoor Games",
+      "definition": "High-energy playground cardio game sharpening agility and fair gentle tagging rules.",
+      "simpleExplanation": "High-energy playground cardio game sharpening agility and fair gentle tagging rules.",
+      "detailedExplanation": "High-energy playground cardio game sharpening agility and fair gentle tagging rules.\n\n**Category:** Playground Classic | **Players:** 3+ players | **Typical Duration:** 10–20 min\n**Core Rules:** One \"It\" gently tags runner to transfer role (incl. Freeze Tag)",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Tag & Chase Games** easy to enjoy with friends or solo.",
+      "gameCategory": "Playground Classic",
+      "playerCount": "3+ players",
+      "averageDuration": "10–20 min",
+      "coreRules": "One \"It\" gently tags runner to transfer role (incl. Freeze Tag)",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is tag & chase games?",
+        "How do you play tag & chase games?"
+      ],
+      "searchKeywords": [
+        "tag & chase games",
+        "outdoor games",
+        "playground classic"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_outdoor_tug_of_war",
+      "canonicalName": "Tug of War",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Outdoor Games",
+      "definition": "Classic festival and sports-day contest emphasizing synchronized group rhythm and safe footwork (never wrap rope around wrists!).",
+      "simpleExplanation": "Classic festival and sports-day contest emphasizing synchronized group rhythm and safe footwork (never wrap rope around wrists!).",
+      "detailedExplanation": "Classic festival and sports-day contest emphasizing synchronized group rhythm and safe footwork (never wrap rope around wrists!).\n\n**Category:** Team Strength Game | **Players:** 2 equal teams | **Typical Duration:** 5–15 min\n**Core Rules:** Pull thick rope together drawing center marker past your line",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Tug of War** easy to enjoy with friends or solo.",
+      "gameCategory": "Team Strength Game",
+      "playerCount": "2 equal teams",
+      "averageDuration": "5–15 min",
+      "coreRules": "Pull thick rope together drawing center marker past your line",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is tug of war?",
+        "How do you play tug of war?"
+      ],
+      "searchKeywords": [
+        "tug of war",
+        "outdoor games",
+        "team strength game"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_outdoor_kho_kho",
+      "canonicalName": "Kho-Kho (Traditional Indian Tag Sport)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Outdoor Games",
+      "definition": "Blistering traditional Indian sprint-and-dodging team sport demanding razor-sharp reflexes and cooperative relays.",
+      "simpleExplanation": "Blistering traditional Indian sprint-and-dodging team sport demanding razor-sharp reflexes and cooperative relays.",
+      "detailedExplanation": "Blistering traditional Indian sprint-and-dodging team sport demanding razor-sharp reflexes and cooperative relays.\n\n**Category:** Team Tag Sport | **Players:** 9 active (+3 subs) | **Typical Duration:** 2 innings × 9-min turns\n**Core Rules:** Chasers sit alternating facing directions; touch runner passing \"Kho\"",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Kho-Kho (Traditional Indian Tag Sport)** easy to enjoy with friends or solo.",
+      "gameCategory": "Team Tag Sport",
+      "playerCount": "9 active (+3 subs)",
+      "averageDuration": "2 innings × 9-min turns",
+      "coreRules": "Chasers sit alternating facing directions; touch runner passing \"Kho\"",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is kho-kho (traditional indian tag sport)?",
+        "How do you play kho-kho (traditional indian tag sport)?"
+      ],
+      "searchKeywords": [
+        "kho-kho (traditional indian tag sport)",
+        "outdoor games",
+        "team tag sport"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_outdoor_lagori_seven_stones",
+      "canonicalName": "Lagori / Seven Stones (Pithu)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Outdoor Games",
+      "definition": "Beloved traditional neighborhood game blending accurate throwing, dodging, and frantic teamwork.",
+      "simpleExplanation": "Beloved traditional neighborhood game blending accurate throwing, dodging, and frantic teamwork.",
+      "detailedExplanation": "Beloved traditional neighborhood game blending accurate throwing, dodging, and frantic teamwork.\n\n**Category:** Traditional Outdoor | **Players:** 2 teams | **Typical Duration:** 15–30 min\n**Core Rules:** Knock stacked flat stones down with soft ball, then rebuild before getting tagged",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Lagori / Seven Stones (Pithu)** easy to enjoy with friends or solo.",
+      "gameCategory": "Traditional Outdoor",
+      "playerCount": "2 teams",
+      "averageDuration": "15–30 min",
+      "coreRules": "Knock stacked flat stones down with soft ball, then rebuild before getting tagged",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is lagori / seven stones (pithu)?",
+        "How do you play lagori / seven stones (pithu)?"
+      ],
+      "searchKeywords": [
+        "lagori / seven stones (pithu)",
+        "outdoor games",
+        "traditional outdoor"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_outdoor_hopscotch",
+      "canonicalName": "Hopscotch",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Outdoor Games",
+      "definition": "Low-cost balance and coordination game played worldwide under dozens of regional names.",
+      "simpleExplanation": "Low-cost balance and coordination game played worldwide under dozens of regional names.",
+      "detailedExplanation": "Low-cost balance and coordination game played worldwide under dozens of regional names.\n\n**Category:** Playground Game | **Players:** 1+ players | **Typical Duration:** 10–20 min\n**Core Rules:** Toss marker onto chalk grid, hop single/double feet skipping marker box",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Hopscotch** easy to enjoy with friends or solo.",
+      "gameCategory": "Playground Game",
+      "playerCount": "1+ players",
+      "averageDuration": "10–20 min",
+      "coreRules": "Toss marker onto chalk grid, hop single/double feet skipping marker box",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is hopscotch?",
+        "How do you play hopscotch?"
+      ],
+      "searchKeywords": [
+        "hopscotch",
+        "outdoor games",
+        "playground game"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_outdoor_frisbee_ultimate",
+      "canonicalName": "Ultimate Frisbee (Overview)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Outdoor Games",
+      "definition": "Fast athletic disc sport prized for sportsmanship and continuous end-to-end passing.",
+      "simpleExplanation": "Fast athletic disc sport prized for sportsmanship and continuous end-to-end passing.",
+      "detailedExplanation": "Fast athletic disc sport prized for sportsmanship and continuous end-to-end passing.\n\n**Category:** Non-Contact Team | **Players:** 7 vs 7 | **Typical Duration:** 60–90 min\n**Core Rules:** Advance disc via passes into endzone; zero running with disc; self-officiated Spirit of the Game",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Ultimate Frisbee (Overview)** easy to enjoy with friends or solo.",
+      "gameCategory": "Non-Contact Team",
+      "playerCount": "7 vs 7",
+      "averageDuration": "60–90 min",
+      "coreRules": "Advance disc via passes into endzone; zero running with disc; self-officiated Spirit of the Game",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is ultimate frisbee (overview)?",
+        "How do you play ultimate frisbee (overview)?"
+      ],
+      "searchKeywords": [
+        "ultimate frisbee (overview)",
+        "outdoor games",
+        "non-contact team"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_outdoor_capture_the_flag",
+      "canonicalName": "Capture the Flag",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Outdoor Games",
+      "definition": "Large-field teamwork classic blending stealth, defense, rescue runs, and territorial strategy.",
+      "simpleExplanation": "Large-field teamwork classic blending stealth, defense, rescue runs, and territorial strategy.",
+      "detailedExplanation": "Large-field teamwork classic blending stealth, defense, rescue runs, and territorial strategy.\n\n**Category:** Outdoor Team Strategy | **Players:** 6+ players | **Typical Duration:** 20–45 min\n**Core Rules:** Sneak across midpoint retrieving rival flag without being tagged/jailed",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Capture the Flag** easy to enjoy with friends or solo.",
+      "gameCategory": "Outdoor Team Strategy",
+      "playerCount": "6+ players",
+      "averageDuration": "20–45 min",
+      "coreRules": "Sneak across midpoint retrieving rival flag without being tagged/jailed",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is capture the flag?",
+        "How do you play capture the flag?"
+      ],
+      "searchKeywords": [
+        "capture the flag",
+        "outdoor games",
+        "outdoor team strategy"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_outdoor_dodgeball",
+      "canonicalName": "Dodgeball (Soft-Ball Recreational)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Outdoor Games",
+      "definition": "Fast recreational school game requiring soft foam balls and strictly avoiding head shots.",
+      "simpleExplanation": "Fast recreational school game requiring soft foam balls and strictly avoiding head shots.",
+      "detailedExplanation": "Fast recreational school game requiring soft foam balls and strictly avoiding head shots.\n\n**Category:** Team Agility Game | **Players:** 2 teams | **Typical Duration:** 10–20 min\n**Core Rules:** Eliminate opponents with soft foam balls; catching flies revives teammate",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Dodgeball (Soft-Ball Recreational)** easy to enjoy with friends or solo.",
+      "gameCategory": "Team Agility Game",
+      "playerCount": "2 teams",
+      "averageDuration": "10–20 min",
+      "coreRules": "Eliminate opponents with soft foam balls; catching flies revives teammate",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is dodgeball (soft-ball recreational)?",
+        "How do you play dodgeball (soft-ball recreational)?"
+      ],
+      "searchKeywords": [
+        "dodgeball (soft-ball recreational)",
+        "outdoor games",
+        "team agility game"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_outdoor_gilli_danda",
+      "canonicalName": "Gilli-Danda (Traditional Stick Game)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Outdoor Games",
+      "definition": "Historic South Asian field pastime played with simple carved wooden sticks and careful safety spacing.",
+      "simpleExplanation": "Historic South Asian field pastime played with simple carved wooden sticks and careful safety spacing.",
+      "detailedExplanation": "Historic South Asian field pastime played with simple carved wooden sticks and careful safety spacing.\n\n**Category:** Traditional Outdoor | **Players:** 2+ players | **Typical Duration:** 15–30 min\n**Core Rules:** Flip small tapered peg (gilli) with stick (danda) and strike distance",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Gilli-Danda (Traditional Stick Game)** easy to enjoy with friends or solo.",
+      "gameCategory": "Traditional Outdoor",
+      "playerCount": "2+ players",
+      "averageDuration": "15–30 min",
+      "coreRules": "Flip small tapered peg (gilli) with stick (danda) and strike distance",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is gilli-danda (traditional stick game)?",
+        "How do you play gilli-danda (traditional stick game)?"
+      ],
+      "searchKeywords": [
+        "gilli-danda (traditional stick game)",
+        "outdoor games",
+        "traditional outdoor"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_outdoor_scavenger_hunt",
+      "canonicalName": "Scavenger & Treasure Hunts",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Outdoor Games",
+      "definition": "Creative group adventure adaptable to parks, campuses, museums, or rainy indoors.",
+      "simpleExplanation": "Creative group adventure adaptable to parks, campuses, museums, or rainy indoors.",
+      "detailedExplanation": "Creative group adventure adaptable to parks, campuses, museums, or rainy indoors.\n\n**Category:** Exploration Game | **Players:** 2+ players/teams | **Typical Duration:** 20–60 min\n**Core Rules:** Solve sequential riddles or photograph checklist items safely",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Scavenger & Treasure Hunts** easy to enjoy with friends or solo.",
+      "gameCategory": "Exploration Game",
+      "playerCount": "2+ players/teams",
+      "averageDuration": "20–60 min",
+      "coreRules": "Solve sequential riddles or photograph checklist items safely",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is scavenger & treasure hunts?",
+        "How do you play scavenger & treasure hunts?"
+      ],
+      "searchKeywords": [
+        "scavenger & treasure hunts",
+        "outdoor games",
+        "exploration game"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_puzzle_sudoku",
+      "canonicalName": "Sudoku",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Puzzle Games",
+      "definition": "Globally beloved deductive placement puzzle requiring zero arithmetic—pure logic and elimination.",
+      "simpleExplanation": "Globally beloved deductive placement puzzle requiring zero arithmetic—pure logic and elimination.",
+      "detailedExplanation": "Globally beloved deductive placement puzzle requiring zero arithmetic—pure logic and elimination.\n\n**Category:** Logic Number Puzzle | **Players:** 1 player | **Typical Duration:** 10–45 min\n**Core Rules:** 9×9 grid: digits 1–9 appear exactly once per row, column & 3×3 box",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Sudoku** easy to enjoy with friends or solo.",
+      "gameCategory": "Logic Number Puzzle",
+      "playerCount": "1 player",
+      "averageDuration": "10–45 min",
+      "coreRules": "9×9 grid: digits 1–9 appear exactly once per row, column & 3×3 box",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is sudoku?",
+        "How do you play sudoku?"
+      ],
+      "searchKeywords": [
+        "sudoku",
+        "puzzle games",
+        "logic number puzzle"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_puzzle_crossword",
+      "canonicalName": "Crossword Puzzle",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Puzzle Games",
+      "definition": "Classic vocabulary, trivia, and wordplay challenge spanning gentle dailies to cryptic grids.",
+      "simpleExplanation": "Classic vocabulary, trivia, and wordplay challenge spanning gentle dailies to cryptic grids.",
+      "detailedExplanation": "Classic vocabulary, trivia, and wordplay challenge spanning gentle dailies to cryptic grids.\n\n**Category:** Word Puzzle | **Players:** 1+ players | **Typical Duration:** 15–60 min\n**Core Rules:** Fill interlocking Across/Down grid cells using clever clues",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Crossword Puzzle** easy to enjoy with friends or solo.",
+      "gameCategory": "Word Puzzle",
+      "playerCount": "1+ players",
+      "averageDuration": "15–60 min",
+      "coreRules": "Fill interlocking Across/Down grid cells using clever clues",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is crossword puzzle?",
+        "How do you play crossword puzzle?"
+      ],
+      "searchKeywords": [
+        "crossword puzzle",
+        "puzzle games",
+        "word puzzle"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_puzzle_rubiks_cube",
+      "canonicalName": "Rubik’s Cube (3×3 Twist Puzzle)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Puzzle Games",
+      "definition": "Iconic 3D combination puzzle invented by Ernő Rubik (1974) solvable cleanly via layered algorithms.",
+      "simpleExplanation": "Iconic 3D combination puzzle invented by Ernő Rubik (1974) solvable cleanly via layered algorithms.",
+      "detailedExplanation": "Iconic 3D combination puzzle invented by Ernő Rubik (1974) solvable cleanly via layered algorithms.\n\n**Category:** Mechanical 3D Puzzle | **Players:** 1 player | **Typical Duration:** 1–30+ min\n**Core Rules:** Rotate 6 colored faces restoring uniform solid colors per side",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Rubik’s Cube (3×3 Twist Puzzle)** easy to enjoy with friends or solo.",
+      "gameCategory": "Mechanical 3D Puzzle",
+      "playerCount": "1 player",
+      "averageDuration": "1–30+ min",
+      "coreRules": "Rotate 6 colored faces restoring uniform solid colors per side",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is rubik’s cube (3×3 twist puzzle)?",
+        "How do you play rubik’s cube (3×3 twist puzzle)?"
+      ],
+      "searchKeywords": [
+        "rubik’s cube (3×3 twist puzzle)",
+        "puzzle games",
+        "mechanical 3d puzzle"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_puzzle_jigsaw",
+      "canonicalName": "Jigsaw Puzzle",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Puzzle Games",
+      "definition": "Calm tactile family pastime engaging visual-spatial memory, sorting, and patience.",
+      "simpleExplanation": "Calm tactile family pastime engaging visual-spatial memory, sorting, and patience.",
+      "detailedExplanation": "Calm tactile family pastime engaging visual-spatial memory, sorting, and patience.\n\n**Category:** Spatial Assembly | **Players:** 1+ players | **Typical Duration:** 30 min–days\n**Core Rules:** Interlock curved edge & interior image tiles matching colors/shapes",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Jigsaw Puzzle** easy to enjoy with friends or solo.",
+      "gameCategory": "Spatial Assembly",
+      "playerCount": "1+ players",
+      "averageDuration": "30 min–days",
+      "coreRules": "Interlock curved edge & interior image tiles matching colors/shapes",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is jigsaw puzzle?",
+        "How do you play jigsaw puzzle?"
+      ],
+      "searchKeywords": [
+        "jigsaw puzzle",
+        "puzzle games",
+        "spatial assembly"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_puzzle_tangram",
+      "canonicalName": "Tangram",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Puzzle Games",
+      "definition": "Classic Chinese dissection puzzle nurturing spatial reasoning and creative geometry.",
+      "simpleExplanation": "Classic Chinese dissection puzzle nurturing spatial reasoning and creative geometry.",
+      "detailedExplanation": "Classic Chinese dissection puzzle nurturing spatial reasoning and creative geometry.\n\n**Category:** Geometric Puzzle | **Players:** 1 player | **Typical Duration:** 5–20 min\n**Core Rules:** Arrange all 7 flat geometric tans forming target silhouettes without overlap",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Tangram** easy to enjoy with friends or solo.",
+      "gameCategory": "Geometric Puzzle",
+      "playerCount": "1 player",
+      "averageDuration": "5–20 min",
+      "coreRules": "Arrange all 7 flat geometric tans forming target silhouettes without overlap",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is tangram?",
+        "How do you play tangram?"
+      ],
+      "searchKeywords": [
+        "tangram",
+        "puzzle games",
+        "geometric puzzle"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_puzzle_word_search",
+      "canonicalName": "Word Search",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Puzzle Games",
+      "definition": "Relaxing pattern-scanning puzzle friendly for learners of every age.",
+      "simpleExplanation": "Relaxing pattern-scanning puzzle friendly for learners of every age.",
+      "detailedExplanation": "Relaxing pattern-scanning puzzle friendly for learners of every age.\n\n**Category:** Visual Word Puzzle | **Players:** 1 player | **Typical Duration:** 5–15 min\n**Core Rules:** Locate hidden words horizontally, vertically, or diagonally in letter grid",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Word Search** easy to enjoy with friends or solo.",
+      "gameCategory": "Visual Word Puzzle",
+      "playerCount": "1 player",
+      "averageDuration": "5–15 min",
+      "coreRules": "Locate hidden words horizontally, vertically, or diagonally in letter grid",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is word search?",
+        "How do you play word search?"
+      ],
+      "searchKeywords": [
+        "word search",
+        "puzzle games",
+        "visual word puzzle"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_puzzle_anagram",
+      "canonicalName": "Anagrams",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Puzzle Games",
+      "definition": "Witty linguistic challenge (e.g., *listen* ↔ *silent*).",
+      "simpleExplanation": "Witty linguistic challenge (e.g., *listen* ↔ *silent*).",
+      "detailedExplanation": "Witty linguistic challenge (e.g., *listen* ↔ *silent*).\n\n**Category:** Wordplay Puzzle | **Players:** 1+ players | **Typical Duration:** 2–10 min\n**Core Rules:** Rearrange every exact letter of a word/phrase forming a new one",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Anagrams** easy to enjoy with friends or solo.",
+      "gameCategory": "Wordplay Puzzle",
+      "playerCount": "1+ players",
+      "averageDuration": "2–10 min",
+      "coreRules": "Rearrange every exact letter of a word/phrase forming a new one",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is anagrams?",
+        "How do you play anagrams?"
+      ],
+      "searchKeywords": [
+        "anagrams",
+        "puzzle games",
+        "wordplay puzzle"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_puzzle_nonogram",
+      "canonicalName": "Nonogram (Picross / Griddlers)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Puzzle Games",
+      "definition": "Satisfying deductive grid puzzle blending simple counts with pixel-art discovery.",
+      "simpleExplanation": "Satisfying deductive grid puzzle blending simple counts with pixel-art discovery.",
+      "detailedExplanation": "Satisfying deductive grid puzzle blending simple counts with pixel-art discovery.\n\n**Category:** Logic Grid Puzzle | **Players:** 1 player | **Typical Duration:** 10–30 min\n**Core Rules:** Row/column run-length clues reveal shaded hidden pixel pictures",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Nonogram (Picross / Griddlers)** easy to enjoy with friends or solo.",
+      "gameCategory": "Logic Grid Puzzle",
+      "playerCount": "1 player",
+      "averageDuration": "10–30 min",
+      "coreRules": "Row/column run-length clues reveal shaded hidden pixel pictures",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is nonogram (picross / griddlers)?",
+        "How do you play nonogram (picross / griddlers)?"
+      ],
+      "searchKeywords": [
+        "nonogram (picross / griddlers)",
+        "puzzle games",
+        "logic grid puzzle"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_puzzle_minesweeper",
+      "canonicalName": "Minesweeper",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Puzzle Games",
+      "definition": "Classic PC deduction staple illustrating local constraint propagation and safe flagging.",
+      "simpleExplanation": "Classic PC deduction staple illustrating local constraint propagation and safe flagging.",
+      "detailedExplanation": "Classic PC deduction staple illustrating local constraint propagation and safe flagging.\n\n**Category:** Logic Video Puzzle | **Players:** 1 player | **Typical Duration:** 2–15 min\n**Core Rules:** Numbers show adjacent hidden mines; deduce safe tiles without detonating",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Minesweeper** easy to enjoy with friends or solo.",
+      "gameCategory": "Logic Video Puzzle",
+      "playerCount": "1 player",
+      "averageDuration": "2–15 min",
+      "coreRules": "Numbers show adjacent hidden mines; deduce safe tiles without detonating",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is minesweeper?",
+        "How do you play minesweeper?"
+      ],
+      "searchKeywords": [
+        "minesweeper",
+        "puzzle games",
+        "logic video puzzle"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_puzzle_kakuro",
+      "canonicalName": "Kakuro",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Puzzle Games",
+      "definition": "Logical blend pairing Sudoku uniqueness with neat arithmetic sum combinations.",
+      "simpleExplanation": "Logical blend pairing Sudoku uniqueness with neat arithmetic sum combinations.",
+      "detailedExplanation": "Logical blend pairing Sudoku uniqueness with neat arithmetic sum combinations.\n\n**Category:** Math-Logic Grid | **Players:** 1 player | **Typical Duration:** 15–40 min\n**Core Rules:** Fill unique digits 1–9 summing exactly to crossword-style clue totals",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Kakuro** easy to enjoy with friends or solo.",
+      "gameCategory": "Math-Logic Grid",
+      "playerCount": "1 player",
+      "averageDuration": "15–40 min",
+      "coreRules": "Fill unique digits 1–9 summing exactly to crossword-style clue totals",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is kakuro?",
+        "How do you play kakuro?"
+      ],
+      "searchKeywords": [
+        "kakuro",
+        "puzzle games",
+        "math-logic grid"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_puzzle_kenken",
+      "canonicalName": "KenKen / Calcudoku",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Puzzle Games",
+      "definition": "Classroom-friendly logic grid strengthening mental arithmetic flexibly.",
+      "simpleExplanation": "Classroom-friendly logic grid strengthening mental arithmetic flexibly.",
+      "detailedExplanation": "Classroom-friendly logic grid strengthening mental arithmetic flexibly.\n\n**Category:** Math-Logic Grid | **Players:** 1 player | **Typical Duration:** 10–30 min\n**Core Rules:** Unique digits per row/col satisfying caged +, −, ×, ÷ targets",
+      "practicalExample": "Learning the simple objective and legal moves first makes **KenKen / Calcudoku** easy to enjoy with friends or solo.",
+      "gameCategory": "Math-Logic Grid",
+      "playerCount": "1 player",
+      "averageDuration": "10–30 min",
+      "coreRules": "Unique digits per row/col satisfying caged +, −, ×, ÷ targets",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is kenken / calcudoku?",
+        "How do you play kenken / calcudoku?"
+      ],
+      "searchKeywords": [
+        "kenken / calcudoku",
+        "puzzle games",
+        "math-logic grid"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_puzzle_match3",
+      "canonicalName": "Match-3 Puzzle Genre",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Puzzle Games",
+      "definition": "Hugely popular accessible mobile/casual format balancing clear goals with lively chain reactions.",
+      "simpleExplanation": "Hugely popular accessible mobile/casual format balancing clear goals with lively chain reactions.",
+      "detailedExplanation": "Hugely popular accessible mobile/casual format balancing clear goals with lively chain reactions.\n\n**Category:** Casual Video Puzzle | **Players:** 1 player | **Typical Duration:** 2–15 min\n**Core Rules:** Swap adjacent tiles forming lines of 3+ clearing cascades & combos",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Match-3 Puzzle Genre** easy to enjoy with friends or solo.",
+      "gameCategory": "Casual Video Puzzle",
+      "playerCount": "1 player",
+      "averageDuration": "2–15 min",
+      "coreRules": "Swap adjacent tiles forming lines of 3+ clearing cascades & combos",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is match-3 puzzle genre?",
+        "How do you play match-3 puzzle genre?"
+      ],
+      "searchKeywords": [
+        "match-3 puzzle genre",
+        "puzzle games",
+        "casual video puzzle"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_puzzle_tetris_falling",
+      "canonicalName": "Falling-Block Puzzles (e.g., Tetris Concept)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Puzzle Games",
+      "definition": "Timeless spatial speed puzzle rewarding foresight, flat stacking, and swift rotation.",
+      "simpleExplanation": "Timeless spatial speed puzzle rewarding foresight, flat stacking, and swift rotation.",
+      "detailedExplanation": "Timeless spatial speed puzzle rewarding foresight, flat stacking, and swift rotation.\n\n**Category:** Arcade Puzzle | **Players:** 1 player | **Typical Duration:** 2–30 min\n**Core Rules:** Rotate descending polyomino shapes clearing complete horizontal lines",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Falling-Block Puzzles (e.g., Tetris Concept)** easy to enjoy with friends or solo.",
+      "gameCategory": "Arcade Puzzle",
+      "playerCount": "1 player",
+      "averageDuration": "2–30 min",
+      "coreRules": "Rotate descending polyomino shapes clearing complete horizontal lines",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is falling-block puzzles (e.g., tetris concept)?",
+        "How do you play falling-block puzzles (e.g., tetris concept)?"
+      ],
+      "searchKeywords": [
+        "falling-block puzzles (e.g., tetris concept)",
+        "puzzle games",
+        "arcade puzzle"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_puzzle_sokoban",
+      "canonicalName": "Sokoban (Box-Pushing Puzzle)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Puzzle Games",
+      "definition": "Classic Japanese warehouse puzzle demonstrating planning ahead to avoid irreversible corner deadlocks.",
+      "simpleExplanation": "Classic Japanese warehouse puzzle demonstrating planning ahead to avoid irreversible corner deadlocks.",
+      "detailedExplanation": "Classic Japanese warehouse puzzle demonstrating planning ahead to avoid irreversible corner deadlocks.\n\n**Category:** Spatial Logic | **Players:** 1 player | **Typical Duration:** 5–30 min\n**Core Rules:** Push (never pull!) crates onto goal tiles inside tight corridors",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Sokoban (Box-Pushing Puzzle)** easy to enjoy with friends or solo.",
+      "gameCategory": "Spatial Logic",
+      "playerCount": "1 player",
+      "averageDuration": "5–30 min",
+      "coreRules": "Push (never pull!) crates onto goal tiles inside tight corridors",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is sokoban (box-pushing puzzle)?",
+        "How do you play sokoban (box-pushing puzzle)?"
+      ],
+      "searchKeywords": [
+        "sokoban (box-pushing puzzle)",
+        "puzzle games",
+        "spatial logic"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_puzzle_tower_of_hanoi",
+      "canonicalName": "Tower of Hanoi",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Puzzle Games",
+      "definition": "Famous math & computer-science puzzle illustrating clean **recursion** ($2^n - 1$ minimum moves).",
+      "simpleExplanation": "Famous math & computer-science puzzle illustrating clean **recursion** ($2^n - 1$ minimum moves).",
+      "detailedExplanation": "Famous math & computer-science puzzle illustrating clean **recursion** ($2^n - 1$ minimum moves).\n\n**Category:** Recursive Puzzle | **Players:** 1 player | **Typical Duration:** 5–15 min\n**Core Rules:** Shift stacked discs between 3 pegs 1 at a time; never place larger on smaller",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Tower of Hanoi** easy to enjoy with friends or solo.",
+      "gameCategory": "Recursive Puzzle",
+      "playerCount": "1 player",
+      "averageDuration": "5–15 min",
+      "coreRules": "Shift stacked discs between 3 pegs 1 at a time; never place larger on smaller",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is tower of hanoi?",
+        "How do you play tower of hanoi?"
+      ],
+      "searchKeywords": [
+        "tower of hanoi",
+        "puzzle games",
+        "recursive puzzle"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_puzzle_escape_room",
+      "canonicalName": "Escape Room (Live & Tabletop)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Puzzle Games",
+      "definition": "Immersive themed problem-solving adventure celebrating communication and lateral thinking.",
+      "simpleExplanation": "Immersive themed problem-solving adventure celebrating communication and lateral thinking.",
+      "detailedExplanation": "Immersive themed problem-solving adventure celebrating communication and lateral thinking.\n\n**Category:** Cooperative Mystery | **Players:** 2–8 players | **Typical Duration:** 45–60 min\n**Core Rules:** Find hidden clues, decode locks, collaborate before timer ends",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Escape Room (Live & Tabletop)** easy to enjoy with friends or solo.",
+      "gameCategory": "Cooperative Mystery",
+      "playerCount": "2–8 players",
+      "averageDuration": "45–60 min",
+      "coreRules": "Find hidden clues, decode locks, collaborate before timer ends",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is escape room (live & tabletop)?",
+        "How do you play escape room (live & tabletop)?"
+      ],
+      "searchKeywords": [
+        "escape room (live & tabletop)",
+        "puzzle games",
+        "cooperative mystery"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_puzzle_lateral_riddles",
+      "canonicalName": "Riddles & Lateral-Thinking Puzzles",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Puzzle Games",
+      "definition": "Playful mental stretch teaching flexible perspective-taking outside routine habits.",
+      "simpleExplanation": "Playful mental stretch teaching flexible perspective-taking outside routine habits.",
+      "detailedExplanation": "Playful mental stretch teaching flexible perspective-taking outside routine habits.\n\n**Category:** Verbal Puzzle | **Players:** 1+ players | **Typical Duration:** 2–15 min\n**Core Rules:** Challenge literal assumptions spotting clever wordplay or alternate frames",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Riddles & Lateral-Thinking Puzzles** easy to enjoy with friends or solo.",
+      "gameCategory": "Verbal Puzzle",
+      "playerCount": "1+ players",
+      "averageDuration": "2–15 min",
+      "coreRules": "Challenge literal assumptions spotting clever wordplay or alternate frames",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is riddles & lateral-thinking puzzles?",
+        "How do you play riddles & lateral-thinking puzzles?"
+      ],
+      "searchKeywords": [
+        "riddles & lateral-thinking puzzles",
+        "puzzle games",
+        "verbal puzzle"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_puzzle_sliding_15",
+      "canonicalName": "15-Puzzle (Sliding Tile Grid)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Puzzle Games",
+      "definition": "Historic 19th-century mechanical puzzle illustrating parity solvability in mathematics.",
+      "simpleExplanation": "Historic 19th-century mechanical puzzle illustrating parity solvability in mathematics.",
+      "detailedExplanation": "Historic 19th-century mechanical puzzle illustrating parity solvability in mathematics.\n\n**Category:** Classic Sliding Puzzle | **Players:** 1 player | **Typical Duration:** 5–20 min\n**Core Rules:** Slide 15 numbered tiles inside 4×4 tray via one blank gap restoring order",
+      "practicalExample": "Learning the simple objective and legal moves first makes **15-Puzzle (Sliding Tile Grid)** easy to enjoy with friends or solo.",
+      "gameCategory": "Classic Sliding Puzzle",
+      "playerCount": "1 player",
+      "averageDuration": "5–20 min",
+      "coreRules": "Slide 15 numbered tiles inside 4×4 tray via one blank gap restoring order",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is 15-puzzle (sliding tile grid)?",
+        "How do you play 15-puzzle (sliding tile grid)?"
+      ],
+      "searchKeywords": [
+        "15-puzzle (sliding tile grid)",
+        "puzzle games",
+        "classic sliding puzzle"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_puzzle_wordle_style",
+      "canonicalName": "Letter-Deduction Word Puzzles",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Puzzle Games",
+      "definition": "Compact modern deduction loop merging mastermind-style color clues with vocabulary.",
+      "simpleExplanation": "Compact modern deduction loop merging mastermind-style color clues with vocabulary.",
+      "detailedExplanation": "Compact modern deduction loop merging mastermind-style color clues with vocabulary.\n\n**Category:** Daily Word Puzzle | **Players:** 1 player | **Typical Duration:** 3–10 min\n**Core Rules:** Color feedback flags exact-spot, wrong-spot & absent letters in limited tries",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Letter-Deduction Word Puzzles** easy to enjoy with friends or solo.",
+      "gameCategory": "Daily Word Puzzle",
+      "playerCount": "1 player",
+      "averageDuration": "3–10 min",
+      "coreRules": "Color feedback flags exact-spot, wrong-spot & absent letters in limited tries",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is letter-deduction word puzzles?",
+        "How do you play letter-deduction word puzzles?"
+      ],
+      "searchKeywords": [
+        "letter-deduction word puzzles",
+        "puzzle games",
+        "daily word puzzle"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_puzzle_cryptogram",
+      "canonicalName": "Cryptogram (Substitution Cipher Puzzle)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "puzzles_and_board_games",
+      "topic": "Puzzle Games",
+      "definition": "Engaging word puzzle using frequency, short words, and contractions like *it’s* or *the*.",
+      "simpleExplanation": "Engaging word puzzle using frequency, short words, and contractions like *it’s* or *the*.",
+      "detailedExplanation": "Engaging word puzzle using frequency, short words, and contractions like *it’s* or *the*.\n\n**Category:** Cipher Puzzle | **Players:** 1 player | **Typical Duration:** 10–30 min\n**Core Rules:** Crack letter-swap cipher decoding famous quote via letter patterns",
+      "practicalExample": "Learning the simple objective and legal moves first makes **Cryptogram (Substitution Cipher Puzzle)** easy to enjoy with friends or solo.",
+      "gameCategory": "Cipher Puzzle",
+      "playerCount": "1 player",
+      "averageDuration": "10–30 min",
+      "coreRules": "Crack letter-swap cipher decoding famous quote via letter patterns",
+      "relatedConcepts": [
+        "ent_how_to_play_chess",
+        "ent_chess_checkmate"
+      ],
+      "commonQuestions": [
+        "What is cryptogram (substitution cipher puzzle)?",
+        "How do you play cryptogram (substitution cipher puzzle)?"
+      ],
+      "searchKeywords": [
+        "cryptogram (substitution cipher puzzle)",
+        "puzzle games",
+        "cipher puzzle"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Board, Card, Chess & Puzzle Reference (aligned with standard FIDE chess laws & established classic rules; no fabricated tournaments)",
+      "lastVerifiedDate": "2026-12-26"
+    }
+  ]
 }

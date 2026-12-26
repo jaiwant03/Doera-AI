@@ -8,14 +8,14 @@
     "domainLabel": "Entertainment and Games",
     "description": "Video game genres, mechanics, platforms, terminology, and gaming culture concepts.",
     "schemaVersion": "1.0.0",
-    "datasetVersion": "0.1.0",
+    "datasetVersion": "1.0.0",
     "language": [
       "en"
     ],
-    "recordCount": 0,
-    "contentStatus": "scaffold_empty",
+    "recordCount": 105,
+    "contentStatus": "populated",
     "lastUpdated": "2026-12-26",
-    "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+    "provenance": "DOERA AI Verified Games, Sports & Entertainment Reference (standard rules, genres, design theory & verified historical facts; NO live scores, rankings, fixtures or new releases)",
     "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
     "specializedFieldsNote": "Optional specialized fields: genre, platform, releaseYear, coreMechanics.",
     "recordSchema": {
@@ -31,6 +31,7 @@
         "aliases",
         "category",
         "subcategory",
+        "topic",
         "simpleExplanation",
         "detailedExplanation",
         "practicalExample",
@@ -38,9 +39,3750 @@
         "commonQuestions",
         "searchKeywords",
         "difficulty",
-        "language"
+        "language",
+        "genre",
+        "platform",
+        "releaseYear",
+        "coreMechanics",
+        "playerCount",
+        "averageDuration",
+        "gameCategory",
+        "coreRules",
+        "teamSize",
+        "playingArea",
+        "equipment",
+        "scoringRules",
+        "matchDuration",
+        "mediaFormat",
+        "keyRoles",
+        "notableWorks",
+        "artForm",
+        "eraOrMovement",
+        "instrumentsOrMedium",
+        "keyElements",
+        "author",
+        "publicationYear",
+        "literaryDevices",
+        "animationStyle",
+        "demographic",
+        "productionTerm",
+        "originCountry",
+        "tournamentFormat",
+        "roleName",
+        "gameGenre",
+        "broadcastTerm",
+        "medium",
+        "era",
+        "culturalContext",
+        "verificationNote",
+        "mediaDomain",
+        "usageExample",
+        "synonyms"
       ]
     }
   },
-  "records": []
+  "records": [
+    {
+      "id": "ent_game_genres_overview",
+      "canonicalName": "Video Game Genres (Overview)",
+      "aliases": [
+        "game genres",
+        "video game genres",
+        "different game genres",
+        "types of games",
+        "what are the different game genres"
+      ],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Game Genres",
+      "definition": "Game genres categorize video games primarily by **how they are played** (core gameplay loop and interactivity) rather than solely by story setting or art style.",
+      "simpleExplanation": "A game’s genre describes **what you actually do moment-to-moment**—fighting, solving puzzles, building cities, exploring stories, racing, or competing in strategy.",
+      "detailedExplanation": "Major recognized game genres include:\n- **Action & Platformers:** Reflexes, timing, jumping, combat (e.g., side-scrollers, beat ’em ups, hack-and-slash).\n- **Shooter (FPS / TPS):** Aiming and spatial combat from first-person or third-person perspectives.\n- **Action-Adventure & Exploration:** Combines real-time action with story, puzzles, and open-world discovery.\n- **Role-Playing Games (RPG / ARPG / JRPG / CRPG):** Character progression, stats, inventory, builds, quests, and narrative choices.\n- **Strategy (RTS / Turn-Based / 4X / Tower Defense):** Resource control, tactical positioning, and long-horizon planning.\n- **Simulation & Sandbox:** Systems modeling (life sims, flight sims, city builders, farming, creative building).\n- **Racing & Sports:** Timed track/vehicle mastery or digital adaptations of real-world athletics.\n- **Puzzle & Casual:** Pattern recognition, logic, match-3, spatial deduction, and accessible short sessions.\n- **MOBA & Battle Royale:** Competitive multiplayer team-arena or last-player-standing elimination formats.\n- **Survival, Horror & Roguelike:** Scarcity, tension, atmosphere, procedural runs, and high-stakes risk/reward.\n- **Rhythm, Visual Novel & Educational:** Musical timing, interactive branching narrative, or structured skill learning.\n\n*Note:* Modern releases frequently blend genres (hybrid games such as **Action-RPG** or **Deck-Building Roguelike**).",
+      "practicalExample": "A sci-fi setting can host completely different genres—a turn-based strategy game, a first-person shooter, or a relaxing colony simulation—depending on its rules and verbs.",
+      "genre": "All Genres",
+      "platform": "PC, Console, Mobile, VR, Web",
+      "coreMechanics": "Interaction patterns, pacing, goals & player fantasy",
+      "relatedConcepts": [
+        "ent_game_design_elements",
+        "ent_rpg_genre",
+        "ent_strategy_genre",
+        "ent_simulation_genre"
+      ],
+      "commonQuestions": [
+        "What are the different game genres?",
+        "How are video games grouped into genres?"
+      ],
+      "searchKeywords": [
+        "video game genres (overview)",
+        "game genres",
+        "all genres",
+        "video game genres",
+        "different game genres",
+        "types of games",
+        "what are the different game genres",
+        "types of video games",
+        "genre list"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_game_design_elements",
+      "canonicalName": "Elements of Game Design",
+      "aliases": [
+        "elements of game design",
+        "what are the elements of game design",
+        "game design elements",
+        "pillars of game design",
+        "mda framework"
+      ],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Game Design",
+      "definition": "The elements of game design are the **interconnected structural building blocks** designers assemble to create meaningful, engaging, fair, and memorable player experiences.",
+      "simpleExplanation": "Great games combine clear **goals**, fair **rules**, fun **actions (mechanics)**, crisp **feedback**, balanced **challenge**, an engaging **world/story**, and **iteration through playtesting**.",
+      "detailedExplanation": "Core elements widely taught in game design:\n1. **Objectives & Goals:** Clear short-term and long-term outcomes players strive to reach.\n2. **Rules & Constraints:** Boundaries defining what is legal, possible, rewarded, or penalized.\n3. **Core Mechanics (Player Verbs):** Repeated actions—jump, trade, aim, craft, bluff, block—that power the moment-to-moment **core loop**.\n4. **Dynamics (Emergent Play):** How mechanics interact in real play (risk vs. reward, teamwork, bluffing, resource pressure).\n5. **Challenge, Pacing & Balance:** Fair difficulty curves, flow state, counterplay, and preventing dominant unfair strategies.\n6. **Feedback & Signifiers:** Visual, audio, haptic, and UI cues showing health, progress, hits, warnings, and consequences instantly.\n7. **Space & Level Design:** Layouts guiding sightlines, landmarks, discovery, cover, and spatial rhythm.\n8. **Narrative, Theme & Aesthetics:** Art direction, sound, characters, and emotional tone (**Aesthetics** in the **MDA Framework**: Mechanics → Dynamics → Aesthetics).\n9. **Player Controls & Accessibility:** Responsive input, remappable keys, readability, subtitles, and colorblind-safe palettes.\n10. **Iteration & Playtesting:** Observing real players, spotting confusion, and refining systems repeatedly.",
+      "practicalExample": "In a platformer, jumping over a pit integrates a clear goal (reach the ledge), mechanic (jump), constraint (gravity), signifier (contrasting ledge edge), and feedback (sound + animation on landing).",
+      "genre": "Game Design",
+      "platform": "All Platforms",
+      "coreMechanics": "Rules, goals, mechanics, feedback, balance, aesthetics & playtesting",
+      "relatedConcepts": [
+        "ent_core_gameplay_loop",
+        "ent_mda_framework",
+        "ent_game_balance",
+        "ent_playtesting"
+      ],
+      "commonQuestions": [
+        "What are the elements of game design?",
+        "How does the MDA framework describe games?"
+      ],
+      "searchKeywords": [
+        "elements of game design",
+        "game design",
+        "what are the elements of game design",
+        "game design elements",
+        "pillars of game design",
+        "mda framework",
+        "core loop",
+        "game mechanics",
+        "game balance"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_action_game_genre",
+      "canonicalName": "Action Game Genre",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Game Genres",
+      "definition": "Genre centered on physical real-time challenges including combat, dodging, jumping, and reaction speed.",
+      "simpleExplanation": "Genre centered on physical real-time challenges including combat, dodging, jumping, and reaction speed.",
+      "detailedExplanation": "Genre centered on physical real-time challenges including combat, dodging, jumping, and reaction speed.\n\n**Genre / Area:** Action\n**Platforms:** PC, Console, Mobile\n**Core Mechanics:** Hand-eye coordination, timing & quick reflexes",
+      "practicalExample": "In practice, **Action Game Genre** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Action",
+      "platform": "PC, Console, Mobile",
+      "coreMechanics": "Hand-eye coordination, timing & quick reflexes",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is action game genre?",
+        "How does action game genre work in games?"
+      ],
+      "searchKeywords": [
+        "action game genre",
+        "game genres",
+        "action"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_platformer_genre",
+      "canonicalName": "Platformer Genre",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Game Genres",
+      "definition": "Action subgenre where players navigate suspended platforms, hazards, and vertical geometry through timed leaps.",
+      "simpleExplanation": "Action subgenre where players navigate suspended platforms, hazards, and vertical geometry through timed leaps.",
+      "detailedExplanation": "Action subgenre where players navigate suspended platforms, hazards, and vertical geometry through timed leaps.\n\n**Genre / Area:** Platformer\n**Platforms:** PC, Console, Mobile\n**Core Mechanics:** Jumping precision, momentum & obstacle navigation",
+      "practicalExample": "In practice, **Platformer Genre** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Platformer",
+      "platform": "PC, Console, Mobile",
+      "coreMechanics": "Jumping precision, momentum & obstacle navigation",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is platformer genre?",
+        "How does platformer genre work in games?"
+      ],
+      "searchKeywords": [
+        "platformer genre",
+        "game genres",
+        "platformer"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_fps_genre",
+      "canonicalName": "First-Person Shooter (FPS)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Game Genres",
+      "definition": "Shooter experienced directly through the protagonist’s eyes, emphasizing precision aiming and spatial awareness.",
+      "simpleExplanation": "Shooter experienced directly through the protagonist’s eyes, emphasizing precision aiming and spatial awareness.",
+      "detailedExplanation": "Shooter experienced directly through the protagonist’s eyes, emphasizing precision aiming and spatial awareness.\n\n**Genre / Area:** Shooter\n**Platforms:** PC, Console\n**Core Mechanics:** Eye-level aiming, positioning, movement & recoil",
+      "practicalExample": "In practice, **First-Person Shooter (FPS)** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Shooter",
+      "platform": "PC, Console",
+      "coreMechanics": "Eye-level aiming, positioning, movement & recoil",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is first-person shooter (fps)?",
+        "How does first-person shooter (fps) work in games?"
+      ],
+      "searchKeywords": [
+        "first-person shooter (fps)",
+        "game genres",
+        "shooter"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_tps_genre",
+      "canonicalName": "Third-Person Shooter (TPS)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Game Genres",
+      "definition": "Shooter framing the character on screen, favoring situational awareness, dodging, and cover mechanics.",
+      "simpleExplanation": "Shooter framing the character on screen, favoring situational awareness, dodging, and cover mechanics.",
+      "detailedExplanation": "Shooter framing the character on screen, favoring situational awareness, dodging, and cover mechanics.\n\n**Genre / Area:** Shooter\n**Platforms:** PC, Console, Mobile\n**Core Mechanics:** Over-shoulder camera, cover & tactical movement",
+      "practicalExample": "In practice, **Third-Person Shooter (TPS)** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Shooter",
+      "platform": "PC, Console, Mobile",
+      "coreMechanics": "Over-shoulder camera, cover & tactical movement",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is third-person shooter (tps)?",
+        "How does third-person shooter (tps) work in games?"
+      ],
+      "searchKeywords": [
+        "third-person shooter (tps)",
+        "game genres",
+        "shooter"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_rpg_genre",
+      "canonicalName": "Role-Playing Game (RPG)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Game Genres",
+      "definition": "Genre rooted in tabletop storytelling where players assume character roles, develop abilities, and shape quests or builds.",
+      "simpleExplanation": "Genre rooted in tabletop storytelling where players assume character roles, develop abilities, and shape quests or builds.",
+      "detailedExplanation": "Genre rooted in tabletop storytelling where players assume character roles, develop abilities, and shape quests or builds.\n\n**Genre / Area:** RPG\n**Platforms:** PC, Console, Mobile\n**Core Mechanics:** Character stats, leveling, quests, gear & choices",
+      "practicalExample": "In practice, **Role-Playing Game (RPG)** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "RPG",
+      "platform": "PC, Console, Mobile",
+      "coreMechanics": "Character stats, leveling, quests, gear & choices",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is role-playing game (rpg)?",
+        "How does role-playing game (rpg) work in games?"
+      ],
+      "searchKeywords": [
+        "role-playing game (rpg)",
+        "game genres",
+        "rpg"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_jrpg_vs_wrpg",
+      "canonicalName": "JRPG vs. Western RPG (Subgenres)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Game Genres",
+      "definition": "Broad stylistic traditions: JRPGs often emphasize authored party stories and stylized turn-based/action combat; WRPGs often stress blank-slate builds and branching quests.",
+      "simpleExplanation": "Broad stylistic traditions: JRPGs often emphasize authored party stories and stylized turn-based/action combat; WRPGs often stress blank-slate builds and branching quests.",
+      "detailedExplanation": "Broad stylistic traditions: JRPGs often emphasize authored party stories and stylized turn-based/action combat; WRPGs often stress blank-slate builds and branching quests.\n\n**Genre / Area:** RPG\n**Platforms:** PC, Console\n**Core Mechanics:** Party narratives vs open character creation/choice",
+      "practicalExample": "In practice, **JRPG vs. Western RPG (Subgenres)** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "RPG",
+      "platform": "PC, Console",
+      "coreMechanics": "Party narratives vs open character creation/choice",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is jrpg vs. western rpg (subgenres)?",
+        "How does jrpg vs. western rpg (subgenres) work in games?"
+      ],
+      "searchKeywords": [
+        "jrpg vs. western rpg (subgenres)",
+        "game genres",
+        "rpg"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_arpg_genre",
+      "canonicalName": "Action RPG (ARPG)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Game Genres",
+      "definition": "Hybrid combining twitch-responsive dodging/striking with deep loot, stats, and build customization.",
+      "simpleExplanation": "Hybrid combining twitch-responsive dodging/striking with deep loot, stats, and build customization.",
+      "detailedExplanation": "Hybrid combining twitch-responsive dodging/striking with deep loot, stats, and build customization.\n\n**Genre / Area:** Action-RPG\n**Platforms:** PC, Console, Mobile\n**Core Mechanics:** Real-time combat blended with RPG gear & skill trees",
+      "practicalExample": "In practice, **Action RPG (ARPG)** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Action-RPG",
+      "platform": "PC, Console, Mobile",
+      "coreMechanics": "Real-time combat blended with RPG gear & skill trees",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is action rpg (arpg)?",
+        "How does action rpg (arpg) work in games?"
+      ],
+      "searchKeywords": [
+        "action rpg (arpg)",
+        "game genres",
+        "action-rpg"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_adventure_genre",
+      "canonicalName": "Adventure Game Genre",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Game Genres",
+      "definition": "Story-driven genre prioritizing discovery, inventory logic, clue reading, and character interaction over reflex combat.",
+      "simpleExplanation": "Story-driven genre prioritizing discovery, inventory logic, clue reading, and character interaction over reflex combat.",
+      "detailedExplanation": "Story-driven genre prioritizing discovery, inventory logic, clue reading, and character interaction over reflex combat.\n\n**Genre / Area:** Adventure\n**Platforms:** PC, Console, Mobile\n**Core Mechanics:** Exploration, puzzle solving, dialogue & narrative",
+      "practicalExample": "In practice, **Adventure Game Genre** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Adventure",
+      "platform": "PC, Console, Mobile",
+      "coreMechanics": "Exploration, puzzle solving, dialogue & narrative",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is adventure game genre?",
+        "How does adventure game genre work in games?"
+      ],
+      "searchKeywords": [
+        "adventure game genre",
+        "game genres",
+        "adventure"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_action_adventure_genre",
+      "canonicalName": "Action-Adventure Genre",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Game Genres",
+      "definition": "Broad flagship genre weaving traversal, environmental puzzles, boss encounters, and cinematic storytelling.",
+      "simpleExplanation": "Broad flagship genre weaving traversal, environmental puzzles, boss encounters, and cinematic storytelling.",
+      "detailedExplanation": "Broad flagship genre weaving traversal, environmental puzzles, boss encounters, and cinematic storytelling.\n\n**Genre / Area:** Action-Adventure\n**Platforms:** PC, Console, Mobile\n**Core Mechanics:** Exploration, puzzles, combat & world progression",
+      "practicalExample": "In practice, **Action-Adventure Genre** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Action-Adventure",
+      "platform": "PC, Console, Mobile",
+      "coreMechanics": "Exploration, puzzles, combat & world progression",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is action-adventure genre?",
+        "How does action-adventure genre work in games?"
+      ],
+      "searchKeywords": [
+        "action-adventure genre",
+        "game genres",
+        "action-adventure"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_open_world_design",
+      "canonicalName": "Open-World Games",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Game Genres",
+      "definition": "Design approach letting players freely roam interconnected regions and choose task order rather than linear stages.",
+      "simpleExplanation": "Design approach letting players freely roam interconnected regions and choose task order rather than linear stages.",
+      "detailedExplanation": "Design approach letting players freely roam interconnected regions and choose task order rather than linear stages.\n\n**Genre / Area:** World Design\n**Platforms:** PC, Console, Mobile\n**Core Mechanics:** Non-linear maps, side activities & emergent travel",
+      "practicalExample": "In practice, **Open-World Games** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "World Design",
+      "platform": "PC, Console, Mobile",
+      "coreMechanics": "Non-linear maps, side activities & emergent travel",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is open-world games?",
+        "How does open-world games work in games?"
+      ],
+      "searchKeywords": [
+        "open-world games",
+        "game genres",
+        "world design"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_strategy_genre",
+      "canonicalName": "Strategy Game Genre",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Game Genres",
+      "definition": "Genre rewarding tactical thinking, resource optimization, unit counters, and foresight over pure reaction speed.",
+      "simpleExplanation": "Genre rewarding tactical thinking, resource optimization, unit counters, and foresight over pure reaction speed.",
+      "detailedExplanation": "Genre rewarding tactical thinking, resource optimization, unit counters, and foresight over pure reaction speed.\n\n**Genre / Area:** Strategy\n**Platforms:** PC, Console, Mobile\n**Core Mechanics:** Planning, economy, positioning & counterplay",
+      "practicalExample": "In practice, **Strategy Game Genre** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Strategy",
+      "platform": "PC, Console, Mobile",
+      "coreMechanics": "Planning, economy, positioning & counterplay",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is strategy game genre?",
+        "How does strategy game genre work in games?"
+      ],
+      "searchKeywords": [
+        "strategy game genre",
+        "game genres",
+        "strategy"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_rts_genre",
+      "canonicalName": "Real-Time Strategy (RTS)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Game Genres",
+      "definition": "Continuous-time strategy where all players build, scout, and command armies simultaneously without taking turns.",
+      "simpleExplanation": "Continuous-time strategy where all players build, scout, and command armies simultaneously without taking turns.",
+      "detailedExplanation": "Continuous-time strategy where all players build, scout, and command armies simultaneously without taking turns.\n\n**Genre / Area:** Strategy\n**Platforms:** PC, Console\n**Core Mechanics:** Simultaneous economy, base building & unit micro",
+      "practicalExample": "In practice, **Real-Time Strategy (RTS)** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Strategy",
+      "platform": "PC, Console",
+      "coreMechanics": "Simultaneous economy, base building & unit micro",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is real-time strategy (rts)?",
+        "How does real-time strategy (rts) work in games?"
+      ],
+      "searchKeywords": [
+        "real-time strategy (rts)",
+        "game genres",
+        "strategy"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_turn_based_strategy",
+      "canonicalName": "Turn-Based Strategy (TBS)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Game Genres",
+      "definition": "Strategy pausing between players’ actions so decisions hinge purely on analysis rather than click speed.",
+      "simpleExplanation": "Strategy pausing between players’ actions so decisions hinge purely on analysis rather than click speed.",
+      "detailedExplanation": "Strategy pausing between players’ actions so decisions hinge purely on analysis rather than click speed.\n\n**Genre / Area:** Strategy\n**Platforms:** PC, Console, Mobile\n**Core Mechanics:** Discrete alternating turns & deliberate tactics",
+      "practicalExample": "In practice, **Turn-Based Strategy (TBS)** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Strategy",
+      "platform": "PC, Console, Mobile",
+      "coreMechanics": "Discrete alternating turns & deliberate tactics",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is turn-based strategy (tbs)?",
+        "How does turn-based strategy (tbs) work in games?"
+      ],
+      "searchKeywords": [
+        "turn-based strategy (tbs)",
+        "game genres",
+        "strategy"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_4x_strategy",
+      "canonicalName": "4X Strategy Games",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Game Genres",
+      "definition": "Empire-building subgenre spanning exploration, territorial expansion, economic development, and diplomacy or conflict.",
+      "simpleExplanation": "Empire-building subgenre spanning exploration, territorial expansion, economic development, and diplomacy or conflict.",
+      "detailedExplanation": "Empire-building subgenre spanning exploration, territorial expansion, economic development, and diplomacy or conflict.\n\n**Genre / Area:** Grand Strategy\n**Platforms:** PC\n**Core Mechanics:** eXplore, eXpand, eXploit, eXterminate",
+      "practicalExample": "In practice, **4X Strategy Games** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Grand Strategy",
+      "platform": "PC",
+      "coreMechanics": "eXplore, eXpand, eXploit, eXterminate",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is 4x strategy games?",
+        "How does 4x strategy games work in games?"
+      ],
+      "searchKeywords": [
+        "4x strategy games",
+        "game genres",
+        "grand strategy"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_tower_defense",
+      "canonicalName": "Tower Defense Genre",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Game Genres",
+      "definition": "Strategy subgenre protecting a goal by constructing and upgrading automated defenses along enemy routes.",
+      "simpleExplanation": "Strategy subgenre protecting a goal by constructing and upgrading automated defenses along enemy routes.",
+      "detailedExplanation": "Strategy subgenre protecting a goal by constructing and upgrading automated defenses along enemy routes.\n\n**Genre / Area:** Strategy\n**Platforms:** PC, Mobile, Web\n**Core Mechanics:** Path placement, wave counters & upgrade economy",
+      "practicalExample": "In practice, **Tower Defense Genre** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Strategy",
+      "platform": "PC, Mobile, Web",
+      "coreMechanics": "Path placement, wave counters & upgrade economy",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is tower defense genre?",
+        "How does tower defense genre work in games?"
+      ],
+      "searchKeywords": [
+        "tower defense genre",
+        "game genres",
+        "strategy"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_simulation_genre",
+      "canonicalName": "Simulation Game Genre",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Game Genres",
+      "definition": "Genre mimicking real-world systems—cities, aviation, farming, businesses, or daily life—with minimal linear scripting.",
+      "simpleExplanation": "Genre mimicking real-world systems—cities, aviation, farming, businesses, or daily life—with minimal linear scripting.",
+      "detailedExplanation": "Genre mimicking real-world systems—cities, aviation, farming, businesses, or daily life—with minimal linear scripting.\n\n**Genre / Area:** Simulation\n**Platforms:** PC, Console, Mobile\n**Core Mechanics:** Systems modeling, physics, routines & realism",
+      "practicalExample": "In practice, **Simulation Game Genre** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Simulation",
+      "platform": "PC, Console, Mobile",
+      "coreMechanics": "Systems modeling, physics, routines & realism",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is simulation game genre?",
+        "How does simulation game genre work in games?"
+      ],
+      "searchKeywords": [
+        "simulation game genre",
+        "game genres",
+        "simulation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_sandbox_genre",
+      "canonicalName": "Sandbox Games",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Game Genres",
+      "definition": "Flexible design giving players tools to experiment, build, and invent personal objectives freely.",
+      "simpleExplanation": "Flexible design giving players tools to experiment, build, and invent personal objectives freely.",
+      "detailedExplanation": "Flexible design giving players tools to experiment, build, and invent personal objectives freely.\n\n**Genre / Area:** Sandbox\n**Platforms:** PC, Console, Mobile\n**Core Mechanics:** Open toolsets, player-defined goals & creation",
+      "practicalExample": "In practice, **Sandbox Games** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Sandbox",
+      "platform": "PC, Console, Mobile",
+      "coreMechanics": "Open toolsets, player-defined goals & creation",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is sandbox games?",
+        "How does sandbox games work in games?"
+      ],
+      "searchKeywords": [
+        "sandbox games",
+        "game genres",
+        "sandbox"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_racing_genre",
+      "canonicalName": "Racing Game Genre",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Game Genres",
+      "definition": "Vehicle competition split broadly between forgiving **arcade racers** and physics-authentic **sim racers**.",
+      "simpleExplanation": "Vehicle competition split broadly between forgiving **arcade racers** and physics-authentic **sim racers**.",
+      "detailedExplanation": "Vehicle competition split broadly between forgiving **arcade racers** and physics-authentic **sim racers**.\n\n**Genre / Area:** Racing\n**Platforms:** PC, Console, Mobile\n**Core Mechanics:** Braking lines, grip, drifting, lap pace & tuning",
+      "practicalExample": "In practice, **Racing Game Genre** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Racing",
+      "platform": "PC, Console, Mobile",
+      "coreMechanics": "Braking lines, grip, drifting, lap pace & tuning",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is racing game genre?",
+        "How does racing game genre work in games?"
+      ],
+      "searchKeywords": [
+        "racing game genre",
+        "game genres",
+        "racing"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_survival_genre",
+      "canonicalName": "Survival & Crafting Games",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Game Genres",
+      "definition": "Genre challenging players to endure harsh worlds by managing vital needs, tools, and progressive bases.",
+      "simpleExplanation": "Genre challenging players to endure harsh worlds by managing vital needs, tools, and progressive bases.",
+      "detailedExplanation": "Genre challenging players to endure harsh worlds by managing vital needs, tools, and progressive bases.\n\n**Genre / Area:** Survival\n**Platforms:** PC, Console, Mobile\n**Core Mechanics:** Gathering, shelter, hunger/weather & crafting",
+      "practicalExample": "In practice, **Survival & Crafting Games** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Survival",
+      "platform": "PC, Console, Mobile",
+      "coreMechanics": "Gathering, shelter, hunger/weather & crafting",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is survival & crafting games?",
+        "How does survival & crafting games work in games?"
+      ],
+      "searchKeywords": [
+        "survival & crafting games",
+        "game genres",
+        "survival"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_horror_game_genre",
+      "canonicalName": "Survival Horror Genre",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Game Genres",
+      "definition": "Genre using suspense, sparse supplies, lighting, and sound design to create atmospheric dread rather than empowerment.",
+      "simpleExplanation": "Genre using suspense, sparse supplies, lighting, and sound design to create atmospheric dread rather than empowerment.",
+      "detailedExplanation": "Genre using suspense, sparse supplies, lighting, and sound design to create atmospheric dread rather than empowerment.\n\n**Genre / Area:** Horror\n**Platforms:** PC, Console\n**Core Mechanics:** Tension, scarcity, audio cues & vulnerability",
+      "practicalExample": "In practice, **Survival Horror Genre** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Horror",
+      "platform": "PC, Console",
+      "coreMechanics": "Tension, scarcity, audio cues & vulnerability",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is survival horror genre?",
+        "How does survival horror genre work in games?"
+      ],
+      "searchKeywords": [
+        "survival horror genre",
+        "game genres",
+        "horror"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_roguelike_roguelite",
+      "canonicalName": "Roguelike vs. Roguelite",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Game Genres",
+      "definition": "**Roguelikes** reset runs completely upon defeat with procedural layouts; **roguelites** carry permanent upgrades across runs.",
+      "simpleExplanation": "**Roguelikes** reset runs completely upon defeat with procedural layouts; **roguelites** carry permanent upgrades across runs.",
+      "detailedExplanation": "**Roguelikes** reset runs completely upon defeat with procedural layouts; **roguelites** carry permanent upgrades across runs.\n\n**Genre / Area:** Roguelike\n**Platforms:** PC, Console, Mobile\n**Core Mechanics:** Procedural maps, permadeath & meta-progression",
+      "practicalExample": "In practice, **Roguelike vs. Roguelite** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Roguelike",
+      "platform": "PC, Console, Mobile",
+      "coreMechanics": "Procedural maps, permadeath & meta-progression",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is roguelike vs. roguelite?",
+        "How does roguelike vs. roguelite work in games?"
+      ],
+      "searchKeywords": [
+        "roguelike vs. roguelite",
+        "game genres",
+        "roguelike"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_metroidvania_genre",
+      "canonicalName": "Metroidvania Genre",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Game Genres",
+      "definition": "Side-scrolling interconnected world design where newly unlocked powers open previously unreachable paths.",
+      "simpleExplanation": "Side-scrolling interconnected world design where newly unlocked powers open previously unreachable paths.",
+      "detailedExplanation": "Side-scrolling interconnected world design where newly unlocked powers open previously unreachable paths.\n\n**Genre / Area:** Action-Adventure\n**Platforms:** PC, Console\n**Core Mechanics:** Ability-gated exploration & interconnected maps",
+      "practicalExample": "In practice, **Metroidvania Genre** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Action-Adventure",
+      "platform": "PC, Console",
+      "coreMechanics": "Ability-gated exploration & interconnected maps",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is metroidvania genre?",
+        "How does metroidvania genre work in games?"
+      ],
+      "searchKeywords": [
+        "metroidvania genre",
+        "game genres",
+        "action-adventure"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_rhythm_game_genre",
+      "canonicalName": "Rhythm & Music Games",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Game Genres",
+      "definition": "Games challenging players to match physical inputs precisely to musical beats, melodies, or choreography.",
+      "simpleExplanation": "Games challenging players to match physical inputs precisely to musical beats, melodies, or choreography.",
+      "detailedExplanation": "Games challenging players to match physical inputs precisely to musical beats, melodies, or choreography.\n\n**Genre / Area:** Rhythm\n**Platforms:** PC, Console, Arcade, Mobile\n**Core Mechanics:** Beat-synced inputs, audio cues & combo scoring",
+      "practicalExample": "In practice, **Rhythm & Music Games** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Rhythm",
+      "platform": "PC, Console, Arcade, Mobile",
+      "coreMechanics": "Beat-synced inputs, audio cues & combo scoring",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is rhythm & music games?",
+        "How does rhythm & music games work in games?"
+      ],
+      "searchKeywords": [
+        "rhythm & music games",
+        "game genres",
+        "rhythm"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_visual_novel_genre",
+      "canonicalName": "Visual Novel & Interactive Fiction",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Game Genres",
+      "definition": "Text-centric story format where reader decisions unlock alternate scenes, relationships, and endings.",
+      "simpleExplanation": "Text-centric story format where reader decisions unlock alternate scenes, relationships, and endings.",
+      "detailedExplanation": "Text-centric story format where reader decisions unlock alternate scenes, relationships, and endings.\n\n**Genre / Area:** Narrative\n**Platforms:** PC, Console, Mobile\n**Core Mechanics:** Branching dialogue, character art & choices",
+      "practicalExample": "In practice, **Visual Novel & Interactive Fiction** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Narrative",
+      "platform": "PC, Console, Mobile",
+      "coreMechanics": "Branching dialogue, character art & choices",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is visual novel & interactive fiction?",
+        "How does visual novel & interactive fiction work in games?"
+      ],
+      "searchKeywords": [
+        "visual novel & interactive fiction",
+        "game genres",
+        "narrative"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_pc_gaming",
+      "canonicalName": "PC Gaming",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Platforms",
+      "definition": "Gaming on general-purpose computers prized for flexibility, high refresh rates, strategy/FPS precision, indie libraries, and user mods.",
+      "simpleExplanation": "Gaming on general-purpose computers prized for flexibility, high refresh rates, strategy/FPS precision, indie libraries, and user mods.",
+      "detailedExplanation": "Gaming on general-purpose computers prized for flexibility, high refresh rates, strategy/FPS precision, indie libraries, and user mods.\n\n**Genre / Area:** Platform\n**Platforms:** Desktop / Laptop PC\n**Core Mechanics:** Upgradable hardware, keyboard/mouse & modding",
+      "practicalExample": "In practice, **PC Gaming** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Platform",
+      "platform": "Desktop / Laptop PC",
+      "coreMechanics": "Upgradable hardware, keyboard/mouse & modding",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is pc gaming?",
+        "How does pc gaming work in games?"
+      ],
+      "searchKeywords": [
+        "pc gaming",
+        "platforms",
+        "platform"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_console_gaming",
+      "canonicalName": "Console Gaming",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Platforms",
+      "definition": "Dedicated gaming hardware engineered for simple couch setup, standardized controllers, and optimized software releases.",
+      "simpleExplanation": "Dedicated gaming hardware engineered for simple couch setup, standardized controllers, and optimized software releases.",
+      "detailedExplanation": "Dedicated gaming hardware engineered for simple couch setup, standardized controllers, and optimized software releases.\n\n**Genre / Area:** Platform\n**Platforms:** Dedicated Living-Room Hardware\n**Core Mechanics:** Plug-and-play controllers, fixed specs & exclusives",
+      "practicalExample": "In practice, **Console Gaming** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Platform",
+      "platform": "Dedicated Living-Room Hardware",
+      "coreMechanics": "Plug-and-play controllers, fixed specs & exclusives",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is console gaming?",
+        "How does console gaming work in games?"
+      ],
+      "searchKeywords": [
+        "console gaming",
+        "platforms",
+        "platform"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_handheld_console",
+      "canonicalName": "Handheld & Hybrid Gaming Devices",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Platforms",
+      "definition": "Portable gaming systems built for on-the-go play, many docking seamlessly to external displays.",
+      "simpleExplanation": "Portable gaming systems built for on-the-go play, many docking seamlessly to external displays.",
+      "detailedExplanation": "Portable gaming systems built for on-the-go play, many docking seamlessly to external displays.\n\n**Genre / Area:** Platform\n**Platforms:** Portable Console / Handheld PC\n**Core Mechanics:** Integrated screen, battery limits & pick-up play",
+      "practicalExample": "In practice, **Handheld & Hybrid Gaming Devices** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Platform",
+      "platform": "Portable Console / Handheld PC",
+      "coreMechanics": "Integrated screen, battery limits & pick-up play",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is handheld & hybrid gaming devices?",
+        "How does handheld & hybrid gaming devices work in games?"
+      ],
+      "searchKeywords": [
+        "handheld & hybrid gaming devices",
+        "platforms",
+        "platform"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_mobile_gaming",
+      "canonicalName": "Mobile Gaming",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Platforms",
+      "definition": "Massive accessible platform spanning casual puzzles, strategy titles, cloud streams, and competitive mobile esports.",
+      "simpleExplanation": "Massive accessible platform spanning casual puzzles, strategy titles, cloud streams, and competitive mobile esports.",
+      "detailedExplanation": "Massive accessible platform spanning casual puzzles, strategy titles, cloud streams, and competitive mobile esports.\n\n**Genre / Area:** Platform\n**Platforms:** Smartphones & Tablets\n**Core Mechanics:** Touch controls, short sessions & wide accessibility",
+      "practicalExample": "In practice, **Mobile Gaming** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Platform",
+      "platform": "Smartphones & Tablets",
+      "coreMechanics": "Touch controls, short sessions & wide accessibility",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is mobile gaming?",
+        "How does mobile gaming work in games?"
+      ],
+      "searchKeywords": [
+        "mobile gaming",
+        "platforms",
+        "platform"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_cloud_gaming",
+      "canonicalName": "Cloud Gaming",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Platforms",
+      "definition": "Technology executing games on remote data centers and streaming frames to local screens while sending inputs back.",
+      "simpleExplanation": "Technology executing games on remote data centers and streaming frames to local screens while sending inputs back.",
+      "detailedExplanation": "Technology executing games on remote data centers and streaming frames to local screens while sending inputs back.\n\n**Genre / Area:** Platform\n**Platforms:** Streaming Client\n**Core Mechanics:** Remote server rendering + low-latency video stream",
+      "practicalExample": "In practice, **Cloud Gaming** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Platform",
+      "platform": "Streaming Client",
+      "coreMechanics": "Remote server rendering + low-latency video stream",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is cloud gaming?",
+        "How does cloud gaming work in games?"
+      ],
+      "searchKeywords": [
+        "cloud gaming",
+        "platforms",
+        "platform"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_vr_ar_gaming",
+      "canonicalName": "VR & AR Gaming",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Platforms",
+      "definition": "Virtual Reality replaces real surroundings inside a headset; Augmented Reality overlays digital objects onto the real world.",
+      "simpleExplanation": "Virtual Reality replaces real surroundings inside a headset; Augmented Reality overlays digital objects onto the real world.",
+      "detailedExplanation": "Virtual Reality replaces real surroundings inside a headset; Augmented Reality overlays digital objects onto the real world.\n\n**Genre / Area:** Spatial Gaming\n**Platforms:** VR Headsets / AR Mobile\n**Core Mechanics:** 6-DoF head/hand tracking, immersion & motion comfort",
+      "practicalExample": "In practice, **VR & AR Gaming** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Spatial Gaming",
+      "platform": "VR Headsets / AR Mobile",
+      "coreMechanics": "6-DoF head/hand tracking, immersion & motion comfort",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is vr & ar gaming?",
+        "How does vr & ar gaming work in games?"
+      ],
+      "searchKeywords": [
+        "vr & ar gaming",
+        "platforms",
+        "spatial gaming"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_single_player_mode",
+      "canonicalName": "Single-Player Games",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Game Modes",
+      "definition": "Experiences designed for one player against computer-controlled AI systems, puzzles, or story arcs.",
+      "simpleExplanation": "Experiences designed for one player against computer-controlled AI systems, puzzles, or story arcs.",
+      "detailedExplanation": "Experiences designed for one player against computer-controlled AI systems, puzzles, or story arcs.\n\n**Genre / Area:** Mode\n**Platforms:** All Platforms\n**Core Mechanics:** Solo pacing, pauseability & authored narrative",
+      "practicalExample": "In practice, **Single-Player Games** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Mode",
+      "platform": "All Platforms",
+      "coreMechanics": "Solo pacing, pauseability & authored narrative",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is single-player games?",
+        "How does single-player games work in games?"
+      ],
+      "searchKeywords": [
+        "single-player games",
+        "game modes",
+        "mode"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_multiplayer_games",
+      "canonicalName": "Multiplayer Games",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Game Modes",
+      "definition": "Games enabling two or more humans to compete, cooperate, or socialize in shared digital spaces.",
+      "simpleExplanation": "Games enabling two or more humans to compete, cooperate, or socialize in shared digital spaces.",
+      "detailedExplanation": "Games enabling two or more humans to compete, cooperate, or socialize in shared digital spaces.\n\n**Genre / Area:** Multiplayer\n**Platforms:** Online / Local\n**Core Mechanics:** Synchronized rules across multiple human players",
+      "practicalExample": "In practice, **Multiplayer Games** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Multiplayer",
+      "platform": "Online / Local",
+      "coreMechanics": "Synchronized rules across multiple human players",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is multiplayer games?",
+        "How does multiplayer games work in games?"
+      ],
+      "searchKeywords": [
+        "multiplayer games",
+        "game modes",
+        "multiplayer"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_coop_gaming",
+      "canonicalName": "Co-op (Cooperative) Play",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Game Modes",
+      "definition": "Multiplayer format uniting players against AI environments or puzzles rather than each other.",
+      "simpleExplanation": "Multiplayer format uniting players against AI environments or puzzles rather than each other.",
+      "detailedExplanation": "Multiplayer format uniting players against AI environments or puzzles rather than each other.\n\n**Genre / Area:** Multiplayer\n**Platforms:** Local Couch / Online\n**Core Mechanics:** Shared goals, complementary roles & mutual rescue",
+      "practicalExample": "In practice, **Co-op (Cooperative) Play** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Multiplayer",
+      "platform": "Local Couch / Online",
+      "coreMechanics": "Shared goals, complementary roles & mutual rescue",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is co-op (cooperative) play?",
+        "How does co-op (cooperative) play work in games?"
+      ],
+      "searchKeywords": [
+        "co-op (cooperative) play",
+        "game modes",
+        "multiplayer"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_pvp_vs_pve",
+      "canonicalName": "PvP vs. PvE",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Game Terminology",
+      "definition": "**PvP** (Player vs. Player) pits humans against humans; **PvE** (Player vs. Environment) pits players against AI foes and world hazards.",
+      "simpleExplanation": "**PvP** (Player vs. Player) pits humans against humans; **PvE** (Player vs. Environment) pits players against AI foes and world hazards.",
+      "detailedExplanation": "**PvP** (Player vs. Player) pits humans against humans; **PvE** (Player vs. Environment) pits players against AI foes and world hazards.\n\n**Genre / Area:** Multiplayer\n**Platforms:** All Platforms\n**Core Mechanics:** Human competition vs AI challenge",
+      "practicalExample": "In practice, **PvP vs. PvE** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Multiplayer",
+      "platform": "All Platforms",
+      "coreMechanics": "Human competition vs AI challenge",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is pvp vs. pve?",
+        "How does pvp vs. pve work in games?"
+      ],
+      "searchKeywords": [
+        "pvp vs. pve",
+        "game terminology",
+        "multiplayer"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_mmo_mmorpg",
+      "canonicalName": "MMO & MMORPG",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Game Genres",
+      "definition": "Massively Multiplayer Online games hosting large populations simultaneously across persistent economies and cooperative quests.",
+      "simpleExplanation": "Massively Multiplayer Online games hosting large populations simultaneously across persistent economies and cooperative quests.",
+      "detailedExplanation": "Massively Multiplayer Online games hosting large populations simultaneously across persistent economies and cooperative quests.\n\n**Genre / Area:** Online Persistent\n**Platforms:** PC, Console, Mobile\n**Core Mechanics:** Persistent shared worlds, guilds, raids & economy",
+      "practicalExample": "In practice, **MMO & MMORPG** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Online Persistent",
+      "platform": "PC, Console, Mobile",
+      "coreMechanics": "Persistent shared worlds, guilds, raids & economy",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is mmo & mmorpg?",
+        "How does mmo & mmorpg work in games?"
+      ],
+      "searchKeywords": [
+        "mmo & mmorpg",
+        "game genres",
+        "online persistent"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_battle_royale_genre",
+      "canonicalName": "Battle Royale Genre",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Game Genres",
+      "definition": "Last-player-or-squad-standing format funneling dozens of competitors into tighter terrain until one survives.",
+      "simpleExplanation": "Last-player-or-squad-standing format funneling dozens of competitors into tighter terrain until one survives.",
+      "detailedExplanation": "Last-player-or-squad-standing format funneling dozens of competitors into tighter terrain until one survives.\n\n**Genre / Area:** Competitive Shooter\n**Platforms:** PC, Console, Mobile\n**Core Mechanics:** Scavenging, shrinking safe zone & elimination",
+      "practicalExample": "In practice, **Battle Royale Genre** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Competitive Shooter",
+      "platform": "PC, Console, Mobile",
+      "coreMechanics": "Scavenging, shrinking safe zone & elimination",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is battle royale genre?",
+        "How does battle royale genre work in games?"
+      ],
+      "searchKeywords": [
+        "battle royale genre",
+        "game genres",
+        "competitive shooter"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_moba_genre",
+      "canonicalName": "MOBA (Multiplayer Online Battle Arena)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Game Genres",
+      "definition": "Team arena genre where players control specialized characters pushing lanes to destroy the opposing base core.",
+      "simpleExplanation": "Team arena genre where players control specialized characters pushing lanes to destroy the opposing base core.",
+      "detailedExplanation": "Team arena genre where players control specialized characters pushing lanes to destroy the opposing base core.\n\n**Genre / Area:** Strategy-Action\n**Platforms:** PC, Mobile\n**Core Mechanics:** Lanes, unique heroes/champions, objectives & teamplay",
+      "practicalExample": "In practice, **MOBA (Multiplayer Online Battle Arena)** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Strategy-Action",
+      "platform": "PC, Mobile",
+      "coreMechanics": "Lanes, unique heroes/champions, objectives & teamplay",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is moba (multiplayer online battle arena)?",
+        "How does moba (multiplayer online battle arena) work in games?"
+      ],
+      "searchKeywords": [
+        "moba (multiplayer online battle arena)",
+        "game genres",
+        "strategy-action"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_cross_play_progression",
+      "canonicalName": "Cross-Play & Cross-Progression",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Game Terminology",
+      "definition": "**Cross-play** lets players on different hardware share matches; **cross-progression** carries unlocks and saves between platforms.",
+      "simpleExplanation": "**Cross-play** lets players on different hardware share matches; **cross-progression** carries unlocks and saves between platforms.",
+      "detailedExplanation": "**Cross-play** lets players on different hardware share matches; **cross-progression** carries unlocks and saves between platforms.\n\n**Genre / Area:** Online Services\n**Platforms:** Multi-platform\n**Core Mechanics:** Shared lobbies & synced account saves across devices",
+      "practicalExample": "In practice, **Cross-Play & Cross-Progression** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Online Services",
+      "platform": "Multi-platform",
+      "coreMechanics": "Shared lobbies & synced account saves across devices",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is cross-play & cross-progression?",
+        "How does cross-play & cross-progression work in games?"
+      ],
+      "searchKeywords": [
+        "cross-play & cross-progression",
+        "game terminology",
+        "online services"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_couch_split_screen",
+      "canonicalName": "Local Split-Screen Multiplayer",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Game Modes",
+      "definition": "Classic in-person multiplayer partitioning one screen or sharing one camera frame without internet latency.",
+      "simpleExplanation": "Classic in-person multiplayer partitioning one screen or sharing one camera frame without internet latency.",
+      "detailedExplanation": "Classic in-person multiplayer partitioning one screen or sharing one camera frame without internet latency.\n\n**Genre / Area:** Local Multiplayer\n**Platforms:** Console, PC\n**Core Mechanics:** Shared display divided per player",
+      "practicalExample": "In practice, **Local Split-Screen Multiplayer** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Local Multiplayer",
+      "platform": "Console, PC",
+      "coreMechanics": "Shared display divided per player",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is local split-screen multiplayer?",
+        "How does local split-screen multiplayer work in games?"
+      ],
+      "searchKeywords": [
+        "local split-screen multiplayer",
+        "game modes",
+        "local multiplayer"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_indie_vs_aaa",
+      "canonicalName": "Indie vs. AAA Games",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Game Industry",
+      "definition": "**AAA** denotes high-budget blockbuster studio productions; **indie** refers to smaller independent teams often experimenting creatively.",
+      "simpleExplanation": "**AAA** denotes high-budget blockbuster studio productions; **indie** refers to smaller independent teams often experimenting creatively.",
+      "detailedExplanation": "**AAA** denotes high-budget blockbuster studio productions; **indie** refers to smaller independent teams often experimenting creatively.\n\n**Genre / Area:** Production Scale\n**Platforms:** All Platforms\n**Core Mechanics:** Team size, budget, creative risk & scope",
+      "practicalExample": "In practice, **Indie vs. AAA Games** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Production Scale",
+      "platform": "All Platforms",
+      "coreMechanics": "Team size, budget, creative risk & scope",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is indie vs. aaa games?",
+        "How does indie vs. aaa games work in games?"
+      ],
+      "searchKeywords": [
+        "indie vs. aaa games",
+        "game industry",
+        "production scale"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_core_gameplay_loop",
+      "canonicalName": "Core Gameplay Loop",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Game Design",
+      "definition": "The repeating micro-sequence players perform hundreds of times (e.g., explore → fight → loot → upgrade).",
+      "simpleExplanation": "The repeating micro-sequence players perform hundreds of times (e.g., explore → fight → loot → upgrade).",
+      "detailedExplanation": "The repeating micro-sequence players perform hundreds of times (e.g., explore → fight → loot → upgrade).\n\n**Genre / Area:** Design Concept\n**Platforms:** All Platforms\n**Core Mechanics:** Action → Feedback → Reward → Upgrade repeat cycle",
+      "practicalExample": "In practice, **Core Gameplay Loop** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Design Concept",
+      "platform": "All Platforms",
+      "coreMechanics": "Action → Feedback → Reward → Upgrade repeat cycle",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is core gameplay loop?",
+        "How does core gameplay loop work in games?"
+      ],
+      "searchKeywords": [
+        "core gameplay loop",
+        "game design",
+        "design concept"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_mda_framework",
+      "canonicalName": "MDA Framework",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Game Design",
+      "definition": "Classic formal game-design model linking code-level **Mechanics** to emergent **Dynamics** and player-felt **Aesthetics**.",
+      "simpleExplanation": "Classic formal game-design model linking code-level **Mechanics** to emergent **Dynamics** and player-felt **Aesthetics**.",
+      "detailedExplanation": "Classic formal game-design model linking code-level **Mechanics** to emergent **Dynamics** and player-felt **Aesthetics**.\n\n**Genre / Area:** Theory\n**Platforms:** All Platforms\n**Core Mechanics:** Mechanics → Dynamics → Aesthetics",
+      "practicalExample": "In practice, **MDA Framework** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Theory",
+      "platform": "All Platforms",
+      "coreMechanics": "Mechanics → Dynamics → Aesthetics",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is mda framework?",
+        "How does mda framework work in games?"
+      ],
+      "searchKeywords": [
+        "mda framework",
+        "game design",
+        "theory"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_game_mechanics_def",
+      "canonicalName": "Game Mechanics",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Game Design",
+      "definition": "The formal verbs and rule systems (jumping, stamina, deck shuffling, cooldowns) constraining what players can do.",
+      "simpleExplanation": "The formal verbs and rule systems (jumping, stamina, deck shuffling, cooldowns) constraining what players can do.",
+      "detailedExplanation": "The formal verbs and rule systems (jumping, stamina, deck shuffling, cooldowns) constraining what players can do.\n\n**Genre / Area:** Mechanics\n**Platforms:** All Platforms\n**Core Mechanics:** Executable rules, actions, states & interactions",
+      "practicalExample": "In practice, **Game Mechanics** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Mechanics",
+      "platform": "All Platforms",
+      "coreMechanics": "Executable rules, actions, states & interactions",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is game mechanics?",
+        "How does game mechanics work in games?"
+      ],
+      "searchKeywords": [
+        "game mechanics",
+        "game design",
+        "mechanics"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_game_balance",
+      "canonicalName": "Game Balance",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Game Design",
+      "definition": "Tuning numbers, counters, and rules so no single strategy dominates effortlessly and skilled decisions feel rewarding.",
+      "simpleExplanation": "Tuning numbers, counters, and rules so no single strategy dominates effortlessly and skilled decisions feel rewarding.",
+      "detailedExplanation": "Tuning numbers, counters, and rules so no single strategy dominates effortlessly and skilled decisions feel rewarding.\n\n**Genre / Area:** Design Concept\n**Platforms:** All Platforms\n**Core Mechanics:** Fairness, viable choices & risk–reward tuning",
+      "practicalExample": "In practice, **Game Balance** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Design Concept",
+      "platform": "All Platforms",
+      "coreMechanics": "Fairness, viable choices & risk–reward tuning",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is game balance?",
+        "How does game balance work in games?"
+      ],
+      "searchKeywords": [
+        "game balance",
+        "game design",
+        "design concept"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_difficulty_curve",
+      "canonicalName": "Difficulty Curve & Flow State",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Game Design",
+      "definition": "Pacing challenges to stay aligned with rising player skill—keeping players absorbed in focused \"flow.\"",
+      "simpleExplanation": "Pacing challenges to stay aligned with rising player skill—keeping players absorbed in focused \"flow.\"",
+      "detailedExplanation": "Pacing challenges to stay aligned with rising player skill—keeping players absorbed in focused \"flow.\"\n\n**Genre / Area:** Design Concept\n**Platforms:** All Platforms\n**Core Mechanics:** Gradual mastery scaling avoiding boredom or frustration",
+      "practicalExample": "In practice, **Difficulty Curve & Flow State** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Design Concept",
+      "platform": "All Platforms",
+      "coreMechanics": "Gradual mastery scaling avoiding boredom or frustration",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is difficulty curve & flow state?",
+        "How does difficulty curve & flow state work in games?"
+      ],
+      "searchKeywords": [
+        "difficulty curve & flow state",
+        "game design",
+        "design concept"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_level_design",
+      "canonicalName": "Level Design",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Game Design",
+      "definition": "Architecting game spaces that guide attention organically, pace tension and rest, and teach mechanics without walls of text.",
+      "simpleExplanation": "Architecting game spaces that guide attention organically, pace tension and rest, and teach mechanics without walls of text.",
+      "detailedExplanation": "Architecting game spaces that guide attention organically, pace tension and rest, and teach mechanics without walls of text.\n\n**Genre / Area:** Level Design\n**Platforms:** All Platforms\n**Core Mechanics:** Sightlines, landmarks, pacing, cover & teaching play",
+      "practicalExample": "In practice, **Level Design** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Level Design",
+      "platform": "All Platforms",
+      "coreMechanics": "Sightlines, landmarks, pacing, cover & teaching play",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is level design?",
+        "How does level design work in games?"
+      ],
+      "searchKeywords": [
+        "level design",
+        "game design"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_onboarding_tutorial",
+      "canonicalName": "Player Onboarding & Diegetic Teaching",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Game Design",
+      "definition": "Helping new players grasp core verbs cleanly inside safe play spaces rather than overwhelming upfront manuals.",
+      "simpleExplanation": "Helping new players grasp core verbs cleanly inside safe play spaces rather than overwhelming upfront manuals.",
+      "detailedExplanation": "Helping new players grasp core verbs cleanly inside safe play spaces rather than overwhelming upfront manuals.\n\n**Genre / Area:** UX / Design\n**Platforms:** All Platforms\n**Core Mechanics:** Safe early trials introducing mechanics naturally",
+      "practicalExample": "In practice, **Player Onboarding & Diegetic Teaching** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "UX / Design",
+      "platform": "All Platforms",
+      "coreMechanics": "Safe early trials introducing mechanics naturally",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is player onboarding & diegetic teaching?",
+        "How does player onboarding & diegetic teaching work in games?"
+      ],
+      "searchKeywords": [
+        "player onboarding & diegetic teaching",
+        "game design",
+        "ux / design"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_hud_and_diegetic_ui",
+      "canonicalName": "HUD vs. Diegetic UI",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Game Design",
+      "definition": "**HUD** displays stats over the screen (health bars, minimaps); **diegetic UI** embeds info inside the game world itself (e.g., glowing backpack gauge).",
+      "simpleExplanation": "**HUD** displays stats over the screen (health bars, minimaps); **diegetic UI** embeds info inside the game world itself (e.g., glowing backpack gauge).",
+      "detailedExplanation": "**HUD** displays stats over the screen (health bars, minimaps); **diegetic UI** embeds info inside the game world itself (e.g., glowing backpack gauge).\n\n**Genre / Area:** UI / UX\n**Platforms:** All Platforms\n**Core Mechanics:** Overlay indicators vs in-world gauges",
+      "practicalExample": "In practice, **HUD vs. Diegetic UI** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "UI / UX",
+      "platform": "All Platforms",
+      "coreMechanics": "Overlay indicators vs in-world gauges",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is hud vs. diegetic ui?",
+        "How does hud vs. diegetic ui work in games?"
+      ],
+      "searchKeywords": [
+        "hud vs. diegetic ui",
+        "game design",
+        "ui / ux"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_game_feel_juice",
+      "canonicalName": "Game Feel (\"Juice\")",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Game Design",
+      "definition": "Tactile micro-feedback making controls feel responsive, weighty, and satisfying independent of visual realism.",
+      "simpleExplanation": "Tactile micro-feedback making controls feel responsive, weighty, and satisfying independent of visual realism.",
+      "detailedExplanation": "Tactile micro-feedback making controls feel responsive, weighty, and satisfying independent of visual realism.\n\n**Genre / Area:** Polish\n**Platforms:** All Platforms\n**Core Mechanics:** Hit-stop, screen shake, sound & crisp input timing",
+      "practicalExample": "In practice, **Game Feel (\"Juice\")** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Polish",
+      "platform": "All Platforms",
+      "coreMechanics": "Hit-stop, screen shake, sound & crisp input timing",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is game feel (\"juice\")?",
+        "How does game feel (\"juice\") work in games?"
+      ],
+      "searchKeywords": [
+        "game feel (\"juice\")",
+        "game design",
+        "polish"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_coyote_time_input_buffer",
+      "canonicalName": "Coyote Time & Input Buffering",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Game Design",
+      "definition": "Subtle assists letting players jump a few frames after leaving a ledge (**coyote time**) or queue actions slightly early (**buffering**).",
+      "simpleExplanation": "Subtle assists letting players jump a few frames after leaving a ledge (**coyote time**) or queue actions slightly early (**buffering**).",
+      "detailedExplanation": "Subtle assists letting players jump a few frames after leaving a ledge (**coyote time**) or queue actions slightly early (**buffering**).\n\n**Genre / Area:** Platformer Polish\n**Platforms:** All Platforms\n**Core Mechanics:** Forgiving grace frames matching human expectations",
+      "practicalExample": "In practice, **Coyote Time & Input Buffering** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Platformer Polish",
+      "platform": "All Platforms",
+      "coreMechanics": "Forgiving grace frames matching human expectations",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is coyote time & input buffering?",
+        "How does coyote time & input buffering work in games?"
+      ],
+      "searchKeywords": [
+        "coyote time & input buffering",
+        "game design",
+        "platformer polish"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_rng_and_pity",
+      "canonicalName": "RNG (Random Number Generation) in Games",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Game Mechanics",
+      "definition": "Dice-roll systems keeping encounters varied—balanced carefully so pure luck never erases tactical agency.",
+      "simpleExplanation": "Dice-roll systems keeping encounters varied—balanced carefully so pure luck never erases tactical agency.",
+      "detailedExplanation": "Dice-roll systems keeping encounters varied—balanced carefully so pure luck never erases tactical agency.\n\n**Genre / Area:** Probability\n**Platforms:** All Platforms\n**Core Mechanics:** Controlled randomness, loot tables & replayability",
+      "practicalExample": "In practice, **RNG (Random Number Generation) in Games** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Probability",
+      "platform": "All Platforms",
+      "coreMechanics": "Controlled randomness, loot tables & replayability",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is rng (random number generation) in games?",
+        "How does rng (random number generation) in games work in games?"
+      ],
+      "searchKeywords": [
+        "rng (random number generation) in games",
+        "game mechanics",
+        "probability"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_economy_design_faucets",
+      "canonicalName": "Virtual Economy (Sources & Sinks)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Game Design",
+      "definition": "Designing resource creation (**faucets**) and consumption (**sinks**) to stop runaway inflation inside games.",
+      "simpleExplanation": "Designing resource creation (**faucets**) and consumption (**sinks**) to stop runaway inflation inside games.",
+      "detailedExplanation": "Designing resource creation (**faucets**) and consumption (**sinks**) to stop runaway inflation inside games.\n\n**Genre / Area:** Systems\n**Platforms:** All Platforms\n**Core Mechanics:** Currency inflow balanced against spending outlets",
+      "practicalExample": "In practice, **Virtual Economy (Sources & Sinks)** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Systems",
+      "platform": "All Platforms",
+      "coreMechanics": "Currency inflow balanced against spending outlets",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is virtual economy (sources & sinks)?",
+        "How does virtual economy (sources & sinks) work in games?"
+      ],
+      "searchKeywords": [
+        "virtual economy (sources & sinks)",
+        "game design",
+        "systems"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_risk_reward_mechanic",
+      "canonicalName": "Risk–Reward Design",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Game Design",
+      "definition": "Inviting players to gamble resources, time, or positioning for greater rewards—fueling excitement and tension.",
+      "simpleExplanation": "Inviting players to gamble resources, time, or positioning for greater rewards—fueling excitement and tension.",
+      "detailedExplanation": "Inviting players to gamble resources, time, or positioning for greater rewards—fueling excitement and tension.\n\n**Genre / Area:** Design Concept\n**Platforms:** All Platforms\n**Core Mechanics:** Meaningful trade-offs between safety & payoff",
+      "practicalExample": "In practice, **Risk–Reward Design** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Design Concept",
+      "platform": "All Platforms",
+      "coreMechanics": "Meaningful trade-offs between safety & payoff",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is risk–reward design?",
+        "How does risk–reward design work in games?"
+      ],
+      "searchKeywords": [
+        "risk–reward design",
+        "game design",
+        "design concept"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_procedural_generation",
+      "canonicalName": "Procedural Content Generation (PCG)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Game Development",
+      "definition": "Using algorithmic rules and random seeds to generate fresh levels, textures, or worlds dynamically.",
+      "simpleExplanation": "Using algorithmic rules and random seeds to generate fresh levels, textures, or worlds dynamically.",
+      "detailedExplanation": "Using algorithmic rules and random seeds to generate fresh levels, textures, or worlds dynamically.\n\n**Genre / Area:** Algorithms\n**Platforms:** All Platforms\n**Core Mechanics:** Rule-driven automatic map, dungeon & terrain creation",
+      "practicalExample": "In practice, **Procedural Content Generation (PCG)** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Algorithms",
+      "platform": "All Platforms",
+      "coreMechanics": "Rule-driven automatic map, dungeon & terrain creation",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is procedural content generation (pcg)?",
+        "How does procedural content generation (pcg) work in games?"
+      ],
+      "searchKeywords": [
+        "procedural content generation (pcg)",
+        "game development",
+        "algorithms"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_skill_tree_progression",
+      "canonicalName": "Skill Trees & Progression Systems",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Game Mechanics",
+      "definition": "Structured unlock graphs giving players visible growth and distinct playstyles over a campaign.",
+      "simpleExplanation": "Structured unlock graphs giving players visible growth and distinct playstyles over a campaign.",
+      "detailedExplanation": "Structured unlock graphs giving players visible growth and distinct playstyles over a campaign.\n\n**Genre / Area:** RPG / Systems\n**Platforms:** All Platforms\n**Core Mechanics:** XP, branching upgrades & build specialization",
+      "practicalExample": "In practice, **Skill Trees & Progression Systems** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "RPG / Systems",
+      "platform": "All Platforms",
+      "coreMechanics": "XP, branching upgrades & build specialization",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is skill trees & progression systems?",
+        "How does skill trees & progression systems work in games?"
+      ],
+      "searchKeywords": [
+        "skill trees & progression systems",
+        "game mechanics",
+        "rpg / systems"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_crafting_tech_tree",
+      "canonicalName": "Crafting & Tech Trees",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Game Mechanics",
+      "definition": "Systems transforming gathered items into stronger tools or unlocking advanced research sequentially.",
+      "simpleExplanation": "Systems transforming gathered items into stronger tools or unlocking advanced research sequentially.",
+      "detailedExplanation": "Systems transforming gathered items into stronger tools or unlocking advanced research sequentially.\n\n**Genre / Area:** Strategy / Survival\n**Platforms:** All Platforms\n**Core Mechanics:** Ingredient conversion & phased capability unlocks",
+      "practicalExample": "In practice, **Crafting & Tech Trees** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Strategy / Survival",
+      "platform": "All Platforms",
+      "coreMechanics": "Ingredient conversion & phased capability unlocks",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is crafting & tech trees?",
+        "How does crafting & tech trees work in games?"
+      ],
+      "searchKeywords": [
+        "crafting & tech trees",
+        "game mechanics",
+        "strategy / survival"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_status_effects_buffs",
+      "canonicalName": "Buffs, Debuffs & Status Effects",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Game Mechanics",
+      "definition": "Visualized modifiers temporarily altering speed, defense, damage, or control during combat.",
+      "simpleExplanation": "Visualized modifiers temporarily altering speed, defense, damage, or control during combat.",
+      "detailedExplanation": "Visualized modifiers temporarily altering speed, defense, damage, or control during combat.\n\n**Genre / Area:** Combat Systems\n**Platforms:** All Platforms\n**Core Mechanics:** Temporary stat boosts, poison, stun or shield states",
+      "practicalExample": "In practice, **Buffs, Debuffs & Status Effects** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Combat Systems",
+      "platform": "All Platforms",
+      "coreMechanics": "Temporary stat boosts, poison, stun or shield states",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is buffs, debuffs & status effects?",
+        "How does buffs, debuffs & status effects work in games?"
+      ],
+      "searchKeywords": [
+        "buffs, debuffs & status effects",
+        "game mechanics",
+        "combat systems"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_stealth_mechanics",
+      "canonicalName": "Stealth Mechanics",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Game Mechanics",
+      "definition": "Systems rewarding unseen infiltration, timing, and patience over direct open confrontation.",
+      "simpleExplanation": "Systems rewarding unseen infiltration, timing, and patience over direct open confrontation.",
+      "detailedExplanation": "Systems rewarding unseen infiltration, timing, and patience over direct open confrontation.\n\n**Genre / Area:** Action / Adventure\n**Platforms:** All Platforms\n**Core Mechanics:** Sight cones, sound meters, lighting & distraction",
+      "practicalExample": "In practice, **Stealth Mechanics** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Action / Adventure",
+      "platform": "All Platforms",
+      "coreMechanics": "Sight cones, sound meters, lighting & distraction",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is stealth mechanics?",
+        "How does stealth mechanics work in games?"
+      ],
+      "searchKeywords": [
+        "stealth mechanics",
+        "game mechanics",
+        "action / adventure"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_hitbox_hurtbox",
+      "canonicalName": "Hitboxes & Hurtboxes",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Game Development",
+      "definition": "A **hitbox** deals attack checks; a **hurtbox** receives damage—tuned carefully so impacts feel fair.",
+      "simpleExplanation": "A **hitbox** deals attack checks; a **hurtbox** receives damage—tuned carefully so impacts feel fair.",
+      "detailedExplanation": "A **hitbox** deals attack checks; a **hurtbox** receives damage—tuned carefully so impacts feel fair.\n\n**Genre / Area:** Physics / Combat\n**Platforms:** All Platforms\n**Core Mechanics:** Invisible collision boxes driving strikes & damage",
+      "practicalExample": "In practice, **Hitboxes & Hurtboxes** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Physics / Combat",
+      "platform": "All Platforms",
+      "coreMechanics": "Invisible collision boxes driving strikes & damage",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is hitboxes & hurtboxes?",
+        "How does hitboxes & hurtboxes work in games?"
+      ],
+      "searchKeywords": [
+        "hitboxes & hurtboxes",
+        "game development",
+        "physics / combat"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_accessibility_gaming",
+      "canonicalName": "Video Game Accessibility",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Game Design",
+      "definition": "Inclusive options—captions, input remapping, speed toggles, high-contrast outlines—opening play to disabled players worldwide.",
+      "simpleExplanation": "Inclusive options—captions, input remapping, speed toggles, high-contrast outlines—opening play to disabled players worldwide.",
+      "detailedExplanation": "Inclusive options—captions, input remapping, speed toggles, high-contrast outlines—opening play to disabled players worldwide.\n\n**Genre / Area:** UX / Inclusion\n**Platforms:** All Platforms\n**Core Mechanics:** Subtitles, remapping, contrast & assist toggles",
+      "practicalExample": "In practice, **Video Game Accessibility** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "UX / Inclusion",
+      "platform": "All Platforms",
+      "coreMechanics": "Subtitles, remapping, contrast & assist toggles",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is video game accessibility?",
+        "How does video game accessibility work in games?"
+      ],
+      "searchKeywords": [
+        "video game accessibility",
+        "game design",
+        "ux / inclusion"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_monetization_models",
+      "canonicalName": "Game Monetization Models",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Game Industry",
+      "definition": "Revenue structures spanning upfront purchase, expansion DLC, subscriptions, and free-to-play cosmetic stores (distinct from pay-to-win concerns).",
+      "simpleExplanation": "Revenue structures spanning upfront purchase, expansion DLC, subscriptions, and free-to-play cosmetic stores (distinct from pay-to-win concerns).",
+      "detailedExplanation": "Revenue structures spanning upfront purchase, expansion DLC, subscriptions, and free-to-play cosmetic stores (distinct from pay-to-win concerns).\n\n**Genre / Area:** Business\n**Platforms:** All Platforms\n**Core Mechanics:** Buy-to-play, subscription, F2P cosmetics & DLC",
+      "practicalExample": "In practice, **Game Monetization Models** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Business",
+      "platform": "All Platforms",
+      "coreMechanics": "Buy-to-play, subscription, F2P cosmetics & DLC",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is game monetization models?",
+        "How does game monetization models work in games?"
+      ],
+      "searchKeywords": [
+        "game monetization models",
+        "game industry",
+        "business"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_playtesting",
+      "canonicalName": "Playtesting & QA Testing",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Game Development",
+      "definition": "**Playtesting** evaluates enjoyment, clarity, and balance with real players; **QA** hunts technical crashes, exploits, and regressions.",
+      "simpleExplanation": "**Playtesting** evaluates enjoyment, clarity, and balance with real players; **QA** hunts technical crashes, exploits, and regressions.",
+      "detailedExplanation": "**Playtesting** evaluates enjoyment, clarity, and balance with real players; **QA** hunts technical crashes, exploits, and regressions.\n\n**Genre / Area:** Production\n**Platforms:** All Platforms\n**Core Mechanics:** Player observation for fun vs bug-hunting QA",
+      "practicalExample": "In practice, **Playtesting & QA Testing** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Production",
+      "platform": "All Platforms",
+      "coreMechanics": "Player observation for fun vs bug-hunting QA",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is playtesting & qa testing?",
+        "How does playtesting & qa testing work in games?"
+      ],
+      "searchKeywords": [
+        "playtesting & qa testing",
+        "game development",
+        "production"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_game_development_pipeline",
+      "canonicalName": "Game Development Pipeline",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Game Development",
+      "definition": "Multi-disciplinary workflow uniting design, programming, art, audio, narrative, QA, and publishing from prototype to release.",
+      "simpleExplanation": "Multi-disciplinary workflow uniting design, programming, art, audio, narrative, QA, and publishing from prototype to release.",
+      "detailedExplanation": "Multi-disciplinary workflow uniting design, programming, art, audio, narrative, QA, and publishing from prototype to release.\n\n**Genre / Area:** Production\n**Platforms:** All Platforms\n**Core Mechanics:** Pre-production → Production → Alpha/Beta → Launch",
+      "practicalExample": "In practice, **Game Development Pipeline** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Production",
+      "platform": "All Platforms",
+      "coreMechanics": "Pre-production → Production → Alpha/Beta → Launch",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is game development pipeline?",
+        "How does game development pipeline work in games?"
+      ],
+      "searchKeywords": [
+        "game development pipeline",
+        "game development",
+        "production"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_game_engine",
+      "canonicalName": "Game Engine",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Game Development",
+      "definition": "Core software framework (e.g., Unity, Unreal Engine, Godot) saving teams from rebuilding foundational math, physics, and graphics pipelines from scratch.",
+      "simpleExplanation": "Core software framework (e.g., Unity, Unreal Engine, Godot) saving teams from rebuilding foundational math, physics, and graphics pipelines from scratch.",
+      "detailedExplanation": "Core software framework (e.g., Unity, Unreal Engine, Godot) saving teams from rebuilding foundational math, physics, and graphics pipelines from scratch.\n\n**Genre / Area:** Software\n**Platforms:** PC, Console, Mobile\n**Core Mechanics:** Rendering, physics, audio, input & scripting runtime",
+      "practicalExample": "In practice, **Game Engine** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Software",
+      "platform": "PC, Console, Mobile",
+      "coreMechanics": "Rendering, physics, audio, input & scripting runtime",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is game engine?",
+        "How does game engine work in games?"
+      ],
+      "searchKeywords": [
+        "game engine",
+        "game development",
+        "software"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_game_loop_code",
+      "canonicalName": "The Real-Time Game Loop",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Game Development",
+      "definition": "Continuous repeating cycle running dozens of times per second to sample controls, advance physics, and draw new frames.",
+      "simpleExplanation": "Continuous repeating cycle running dozens of times per second to sample controls, advance physics, and draw new frames.",
+      "detailedExplanation": "Continuous repeating cycle running dozens of times per second to sample controls, advance physics, and draw new frames.\n\n**Genre / Area:** Programming\n**Platforms:** All Platforms\n**Core Mechanics:** Process Input → Update State (delta time) → Render",
+      "practicalExample": "In practice, **The Real-Time Game Loop** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Programming",
+      "platform": "All Platforms",
+      "coreMechanics": "Process Input → Update State (delta time) → Render",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is the real-time game loop?",
+        "How does the real-time game loop work in games?"
+      ],
+      "searchKeywords": [
+        "the real-time game loop",
+        "game development",
+        "programming"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_delta_time_physics",
+      "canonicalName": "Delta Time (Frame-Rate Independence)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Game Development",
+      "definition": "Multiplying speed by elapsed frame time ensures characters move identically on 30 FPS and 144 FPS screens.",
+      "simpleExplanation": "Multiplying speed by elapsed frame time ensures characters move identically on 30 FPS and 144 FPS screens.",
+      "detailedExplanation": "Multiplying speed by elapsed frame time ensures characters move identically on 30 FPS and 144 FPS screens.\n\n**Genre / Area:** Programming\n**Platforms:** All Platforms\n**Core Mechanics:** Scaling movement by elapsed frame duration",
+      "practicalExample": "In practice, **Delta Time (Frame-Rate Independence)** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Programming",
+      "platform": "All Platforms",
+      "coreMechanics": "Scaling movement by elapsed frame duration",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is delta time (frame-rate independence)?",
+        "How does delta time (frame-rate independence) work in games?"
+      ],
+      "searchKeywords": [
+        "delta time (frame-rate independence)",
+        "game development",
+        "programming"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_game_ai_behavior_trees",
+      "canonicalName": "Game AI (Finite State Machines & Behavior Trees)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Game Development",
+      "definition": "Structured decision frameworks giving non-player characters believable tactical responses without unpredictable randomness.",
+      "simpleExplanation": "Structured decision frameworks giving non-player characters believable tactical responses without unpredictable randomness.",
+      "detailedExplanation": "Structured decision frameworks giving non-player characters believable tactical responses without unpredictable randomness.\n\n**Genre / Area:** Programming\n**Platforms:** All Platforms\n**Core Mechanics:** Patrol → Detect → Chase → Search NPC logic",
+      "practicalExample": "In practice, **Game AI (Finite State Machines & Behavior Trees)** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Programming",
+      "platform": "All Platforms",
+      "coreMechanics": "Patrol → Detect → Chase → Search NPC logic",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is game ai (finite state machines & behavior trees)?",
+        "How does game ai (finite state machines & behavior trees) work in games?"
+      ],
+      "searchKeywords": [
+        "game ai (finite state machines & behavior trees)",
+        "game development",
+        "programming"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_pathfinding_astar",
+      "canonicalName": "Pathfinding (e.g., A* Search) in Games",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Game Development",
+      "definition": "Algorithm guiding NPCs smoothly around walls and hazards toward targets using weighted movement graphs.",
+      "simpleExplanation": "Algorithm guiding NPCs smoothly around walls and hazards toward targets using weighted movement graphs.",
+      "detailedExplanation": "Algorithm guiding NPCs smoothly around walls and hazards toward targets using weighted movement graphs.\n\n**Genre / Area:** Algorithms\n**Platforms:** All Platforms\n**Core Mechanics:** Grid/navmesh shortest-path navigation around obstacles",
+      "practicalExample": "In practice, **Pathfinding (e.g., A* Search) in Games** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Algorithms",
+      "platform": "All Platforms",
+      "coreMechanics": "Grid/navmesh shortest-path navigation around obstacles",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is pathfinding (e.g., a* search) in games?",
+        "How does pathfinding (e.g., a* search) in games work in games?"
+      ],
+      "searchKeywords": [
+        "pathfinding (e.g., a* search) in games",
+        "game development",
+        "algorithms"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_shader_graphics",
+      "canonicalName": "Shaders & Rendering Pipeline",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Game Development",
+      "definition": "Small parallel GPU programs computing vertex positions and surface pixel colors in real time.",
+      "simpleExplanation": "Small parallel GPU programs computing vertex positions and surface pixel colors in real time.",
+      "detailedExplanation": "Small parallel GPU programs computing vertex positions and surface pixel colors in real time.\n\n**Genre / Area:** Graphics\n**Platforms:** All Platforms\n**Core Mechanics:** GPU programs driving lighting, shadows, water & stylization",
+      "practicalExample": "In practice, **Shaders & Rendering Pipeline** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Graphics",
+      "platform": "All Platforms",
+      "coreMechanics": "GPU programs driving lighting, shadows, water & stylization",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is shaders & rendering pipeline?",
+        "How does shaders & rendering pipeline work in games?"
+      ],
+      "searchKeywords": [
+        "shaders & rendering pipeline",
+        "game development",
+        "graphics"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_texture_mapping_pbr",
+      "canonicalName": "PBR (Physically Based Rendering)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Game Development",
+      "definition": "Material workflow simulating light consistently across metals, wood, stone, and fabric under varying lighting.",
+      "simpleExplanation": "Material workflow simulating light consistently across metals, wood, stone, and fabric under varying lighting.",
+      "detailedExplanation": "Material workflow simulating light consistently across metals, wood, stone, and fabric under varying lighting.\n\n**Genre / Area:** Art / Graphics\n**Platforms:** PC, Console\n**Core Mechanics:** Albedo, roughness, metallic & normal maps",
+      "practicalExample": "In practice, **PBR (Physically Based Rendering)** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Art / Graphics",
+      "platform": "PC, Console",
+      "coreMechanics": "Albedo, roughness, metallic & normal maps",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is pbr (physically based rendering)?",
+        "How does pbr (physically based rendering) work in games?"
+      ],
+      "searchKeywords": [
+        "pbr (physically based rendering)",
+        "game development",
+        "art / graphics"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_skeletal_animation_rig",
+      "canonicalName": "3D Rigging & Skeletal Animation",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Game Development",
+      "definition": "Binding 3D character models to virtual skeletons so animators can pose walks, strikes, and expressions fluidly.",
+      "simpleExplanation": "Binding 3D character models to virtual skeletons so animators can pose walks, strikes, and expressions fluidly.",
+      "detailedExplanation": "Binding 3D character models to virtual skeletons so animators can pose walks, strikes, and expressions fluidly.\n\n**Genre / Area:** Animation\n**Platforms:** PC, Console, Mobile\n**Core Mechanics:** Digital bone hierarchies driving mesh poses",
+      "practicalExample": "In practice, **3D Rigging & Skeletal Animation** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Animation",
+      "platform": "PC, Console, Mobile",
+      "coreMechanics": "Digital bone hierarchies driving mesh poses",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is 3d rigging & skeletal animation?",
+        "How does 3d rigging & skeletal animation work in games?"
+      ],
+      "searchKeywords": [
+        "3d rigging & skeletal animation",
+        "game development",
+        "animation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_sprite_2d_animation",
+      "canonicalName": "2D Sprites & Tilemaps",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Game Development",
+      "definition": "Memory-efficient 2D visual construction reusing tiles and sprite-sheet frames across rich levels.",
+      "simpleExplanation": "Memory-efficient 2D visual construction reusing tiles and sprite-sheet frames across rich levels.",
+      "detailedExplanation": "Memory-efficient 2D visual construction reusing tiles and sprite-sheet frames across rich levels.\n\n**Genre / Area:** Art / 2D\n**Platforms:** All Platforms\n**Core Mechanics:** Layered image frames & modular grid tiles",
+      "practicalExample": "In practice, **2D Sprites & Tilemaps** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Art / 2D",
+      "platform": "All Platforms",
+      "coreMechanics": "Layered image frames & modular grid tiles",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is 2d sprites & tilemaps?",
+        "How does 2d sprites & tilemaps work in games?"
+      ],
+      "searchKeywords": [
+        "2d sprites & tilemaps",
+        "game development",
+        "art / 2d"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_game_audio_foley",
+      "canonicalName": "Game Audio, Foley & Dynamic Soundtracks",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Game Development",
+      "definition": "Audio engineering using footsteps, hit cues, and tempo-shifting music to convey emotion and off-screen danger.",
+      "simpleExplanation": "Audio engineering using footsteps, hit cues, and tempo-shifting music to convey emotion and off-screen danger.",
+      "detailedExplanation": "Audio engineering using footsteps, hit cues, and tempo-shifting music to convey emotion and off-screen danger.\n\n**Genre / Area:** Audio\n**Platforms:** All Platforms\n**Core Mechanics:** Adaptive music layers & positional 3D sound effects",
+      "practicalExample": "In practice, **Game Audio, Foley & Dynamic Soundtracks** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Audio",
+      "platform": "All Platforms",
+      "coreMechanics": "Adaptive music layers & positional 3D sound effects",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is game audio, foley & dynamic soundtracks?",
+        "How does game audio, foley & dynamic soundtracks work in games?"
+      ],
+      "searchKeywords": [
+        "game audio, foley & dynamic soundtracks",
+        "game development",
+        "audio"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_netcode_rollback",
+      "canonicalName": "Multiplayer Netcode (Delay vs. Rollback)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Game Development",
+      "definition": "**Delay-based** waits for remote inputs; **rollback** predicts locally and smoothly rewinds mismatches—prized in fighting games.",
+      "simpleExplanation": "**Delay-based** waits for remote inputs; **rollback** predicts locally and smoothly rewinds mismatches—prized in fighting games.",
+      "detailedExplanation": "**Delay-based** waits for remote inputs; **rollback** predicts locally and smoothly rewinds mismatches—prized in fighting games.\n\n**Genre / Area:** Networking\n**Platforms:** Online\n**Core Mechanics:** Latency hiding via prediction & state correction",
+      "practicalExample": "In practice, **Multiplayer Netcode (Delay vs. Rollback)** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Networking",
+      "platform": "Online",
+      "coreMechanics": "Latency hiding via prediction & state correction",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is multiplayer netcode (delay vs. rollback)?",
+        "How does multiplayer netcode (delay vs. rollback) work in games?"
+      ],
+      "searchKeywords": [
+        "multiplayer netcode (delay vs. rollback)",
+        "game development",
+        "networking"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_client_server_tick",
+      "canonicalName": "Server Tick Rate & Client Prediction",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Game Development",
+      "definition": "Tick rate measures how often servers update simulation state; higher ticks yield tighter competitive hit registration.",
+      "simpleExplanation": "Tick rate measures how often servers update simulation state; higher ticks yield tighter competitive hit registration.",
+      "detailedExplanation": "Tick rate measures how often servers update simulation state; higher ticks yield tighter competitive hit registration.\n\n**Genre / Area:** Networking\n**Platforms:** Online\n**Core Mechanics:** Authoritative server snapshots per second",
+      "practicalExample": "In practice, **Server Tick Rate & Client Prediction** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Networking",
+      "platform": "Online",
+      "coreMechanics": "Authoritative server snapshots per second",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is server tick rate & client prediction?",
+        "How does server tick rate & client prediction work in games?"
+      ],
+      "searchKeywords": [
+        "server tick rate & client prediction",
+        "game development",
+        "networking"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_collision_detection",
+      "canonicalName": "Collision Detection & Physics Engines",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Game Development",
+      "definition": "Math subsystems computing object contact, bounces, ragdolls, and raycasts reliably in real time.",
+      "simpleExplanation": "Math subsystems computing object contact, bounces, ragdolls, and raycasts reliably in real time.",
+      "detailedExplanation": "Math subsystems computing object contact, bounces, ragdolls, and raycasts reliably in real time.\n\n**Genre / Area:** Physics\n**Platforms:** All Platforms\n**Core Mechanics:** Bounding boxes, rigid bodies, gravity & friction",
+      "practicalExample": "In practice, **Collision Detection & Physics Engines** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Physics",
+      "platform": "All Platforms",
+      "coreMechanics": "Bounding boxes, rigid bodies, gravity & friction",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is collision detection & physics engines?",
+        "How does collision detection & physics engines work in games?"
+      ],
+      "searchKeywords": [
+        "collision detection & physics engines",
+        "game development",
+        "physics"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_level_of_detail_lod",
+      "canonicalName": "LOD (Level of Detail) & Occlusion Culling",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Game Development",
+      "definition": "Performance optimizations keeping frame rates smooth by not rendering invisible or overly tiny distant polygons.",
+      "simpleExplanation": "Performance optimizations keeping frame rates smooth by not rendering invisible or overly tiny distant polygons.",
+      "detailedExplanation": "Performance optimizations keeping frame rates smooth by not rendering invisible or overly tiny distant polygons.\n\n**Genre / Area:** Optimization\n**Platforms:** All Platforms\n**Core Mechanics:** Simpler distant meshes & skipping hidden objects",
+      "practicalExample": "In practice, **LOD (Level of Detail) & Occlusion Culling** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Optimization",
+      "platform": "All Platforms",
+      "coreMechanics": "Simpler distant meshes & skipping hidden objects",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is lod (level of detail) & occlusion culling?",
+        "How does lod (level of detail) & occlusion culling work in games?"
+      ],
+      "searchKeywords": [
+        "lod (level of detail) & occlusion culling",
+        "game development",
+        "optimization"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_alpha_beta_gold",
+      "canonicalName": "Alpha, Beta & Gold Master Milestones",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Game Development",
+      "definition": "**Alpha** = feature complete (rough); **Beta** = content complete focusing on bug fixes/tuning; **Gold** = certified release candidate.",
+      "simpleExplanation": "**Alpha** = feature complete (rough); **Beta** = content complete focusing on bug fixes/tuning; **Gold** = certified release candidate.",
+      "detailedExplanation": "**Alpha** = feature complete (rough); **Beta** = content complete focusing on bug fixes/tuning; **Gold** = certified release candidate.\n\n**Genre / Area:** Production\n**Platforms:** All Platforms\n**Core Mechanics:** Feature-complete vs polish/bug-fix vs release build",
+      "practicalExample": "In practice, **Alpha, Beta & Gold Master Milestones** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Production",
+      "platform": "All Platforms",
+      "coreMechanics": "Feature-complete vs polish/bug-fix vs release build",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is alpha, beta & gold master milestones?",
+        "How does alpha, beta & gold master milestones work in games?"
+      ],
+      "searchKeywords": [
+        "alpha, beta & gold master milestones",
+        "game development",
+        "production"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_vertical_slice_proto",
+      "canonicalName": "Prototype vs. Vertical Slice",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Game Development",
+      "definition": "A **prototype** tests whether one mechanic feels fun using grey shapes; a **vertical slice** shows a small section at target final quality.",
+      "simpleExplanation": "A **prototype** tests whether one mechanic feels fun using grey shapes; a **vertical slice** shows a small section at target final quality.",
+      "detailedExplanation": "A **prototype** tests whether one mechanic feels fun using grey shapes; a **vertical slice** shows a small section at target final quality.\n\n**Genre / Area:** Production\n**Platforms:** All Platforms\n**Core Mechanics:** Core mechanic test vs one polished sample level",
+      "practicalExample": "In practice, **Prototype vs. Vertical Slice** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Production",
+      "platform": "All Platforms",
+      "coreMechanics": "Core mechanic test vs one polished sample level",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is prototype vs. vertical slice?",
+        "How does prototype vs. vertical slice work in games?"
+      ],
+      "searchKeywords": [
+        "prototype vs. vertical slice",
+        "game development",
+        "production"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_localization_games",
+      "canonicalName": "Game Localization (L10n)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Game Development",
+      "definition": "Adapting dialogue, fonts, humor, symbols, and regional rules cleanly for international audiences beyond raw word translation.",
+      "simpleExplanation": "Adapting dialogue, fonts, humor, symbols, and regional rules cleanly for international audiences beyond raw word translation.",
+      "detailedExplanation": "Adapting dialogue, fonts, humor, symbols, and regional rules cleanly for international audiences beyond raw word translation.\n\n**Genre / Area:** Publishing\n**Platforms:** All Platforms\n**Core Mechanics:** Translating text, cultural idioms, voices & UI layout",
+      "practicalExample": "In practice, **Game Localization (L10n)** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Publishing",
+      "platform": "All Platforms",
+      "coreMechanics": "Translating text, cultural idioms, voices & UI layout",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is game localization (l10n)?",
+        "How does game localization (l10n) work in games?"
+      ],
+      "searchKeywords": [
+        "game localization (l10n)",
+        "game development",
+        "publishing"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_gpu_graphics_card",
+      "canonicalName": "GPU (Graphics Processing Unit)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Gaming Hardware",
+      "definition": "Specialized processor rendering 3D scenes, textures, and post-processing frames rapidly in parallel.",
+      "simpleExplanation": "Specialized processor rendering 3D scenes, textures, and post-processing frames rapidly in parallel.",
+      "detailedExplanation": "Specialized processor rendering 3D scenes, textures, and post-processing frames rapidly in parallel.\n\n**Genre / Area:** Hardware\n**Platforms:** PC, Console, Mobile\n**Core Mechanics:** Massively parallel pixel, geometry & lighting math",
+      "practicalExample": "In practice, **GPU (Graphics Processing Unit)** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Hardware",
+      "platform": "PC, Console, Mobile",
+      "coreMechanics": "Massively parallel pixel, geometry & lighting math",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is gpu (graphics processing unit)?",
+        "How does gpu (graphics processing unit) work in games?"
+      ],
+      "searchKeywords": [
+        "gpu (graphics processing unit)",
+        "gaming hardware",
+        "hardware"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_cpu_gaming_role",
+      "canonicalName": "CPU Role in Gaming",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Gaming Hardware",
+      "definition": "Central processor steering simulation rules, NPC logic, input, and feeding work efficiently to the GPU.",
+      "simpleExplanation": "Central processor steering simulation rules, NPC logic, input, and feeding work efficiently to the GPU.",
+      "detailedExplanation": "Central processor steering simulation rules, NPC logic, input, and feeding work efficiently to the GPU.\n\n**Genre / Area:** Hardware\n**Platforms:** PC, Console, Mobile\n**Core Mechanics:** Game logic, physics, AI, draw calls & frame pacing",
+      "practicalExample": "In practice, **CPU Role in Gaming** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Hardware",
+      "platform": "PC, Console, Mobile",
+      "coreMechanics": "Game logic, physics, AI, draw calls & frame pacing",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is cpu role in gaming?",
+        "How does cpu role in gaming work in games?"
+      ],
+      "searchKeywords": [
+        "cpu role in gaming",
+        "gaming hardware",
+        "hardware"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_ram_vs_vram",
+      "canonicalName": "System RAM vs. GPU VRAM",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Gaming Hardware",
+      "definition": "**RAM** holds active OS and game code/state; **VRAM** sits right beside the GPU storing high-res textures, shaders, and frame buffers.",
+      "simpleExplanation": "**RAM** holds active OS and game code/state; **VRAM** sits right beside the GPU storing high-res textures, shaders, and frame buffers.",
+      "detailedExplanation": "**RAM** holds active OS and game code/state; **VRAM** sits right beside the GPU storing high-res textures, shaders, and frame buffers.\n\n**Genre / Area:** Hardware\n**Platforms:** PC, Console\n**Core Mechanics:** Fast active program memory vs texture/frame memory",
+      "practicalExample": "In practice, **System RAM vs. GPU VRAM** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Hardware",
+      "platform": "PC, Console",
+      "coreMechanics": "Fast active program memory vs texture/frame memory",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is system ram vs. gpu vram?",
+        "How does system ram vs. gpu vram work in games?"
+      ],
+      "searchKeywords": [
+        "system ram vs. gpu vram",
+        "gaming hardware",
+        "hardware"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_ssd_load_times",
+      "canonicalName": "SSD / NVMe Storage in Gaming",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Gaming Hardware",
+      "definition": "Solid-state storage streams textures and huge open worlds vastly faster than spinning hard drives.",
+      "simpleExplanation": "Solid-state storage streams textures and huge open worlds vastly faster than spinning hard drives.",
+      "detailedExplanation": "Solid-state storage streams textures and huge open worlds vastly faster than spinning hard drives.\n\n**Genre / Area:** Hardware\n**Platforms:** PC, Console\n**Core Mechanics:** Rapid asset streaming & minimal loading screens",
+      "practicalExample": "In practice, **SSD / NVMe Storage in Gaming** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Hardware",
+      "platform": "PC, Console",
+      "coreMechanics": "Rapid asset streaming & minimal loading screens",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is ssd / nvme storage in gaming?",
+        "How does ssd / nvme storage in gaming work in games?"
+      ],
+      "searchKeywords": [
+        "ssd / nvme storage in gaming",
+        "gaming hardware",
+        "hardware"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_fps_vs_hz",
+      "canonicalName": "FPS vs. Refresh Rate (Hz)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Gaming Hardware",
+      "definition": "**FPS** counts frames drawn by hardware; **Hz** counts how often the monitor refreshes—smoother motion benefits when both stay high and synced.",
+      "simpleExplanation": "**FPS** counts frames drawn by hardware; **Hz** counts how often the monitor refreshes—smoother motion benefits when both stay high and synced.",
+      "detailedExplanation": "**FPS** counts frames drawn by hardware; **Hz** counts how often the monitor refreshes—smoother motion benefits when both stay high and synced.\n\n**Genre / Area:** Display\n**Platforms:** PC, Console, Mobile\n**Core Mechanics:** Rendered frames/sec vs screen updates/sec",
+      "practicalExample": "In practice, **FPS vs. Refresh Rate (Hz)** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Display",
+      "platform": "PC, Console, Mobile",
+      "coreMechanics": "Rendered frames/sec vs screen updates/sec",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is fps vs. refresh rate (hz)?",
+        "How does fps vs. refresh rate (hz) work in games?"
+      ],
+      "searchKeywords": [
+        "fps vs. refresh rate (hz)",
+        "gaming hardware",
+        "display"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_vrr_vsync_tearing",
+      "canonicalName": "Screen Tearing, V-Sync & VRR",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Gaming Hardware",
+      "definition": "Variable Refresh Rate (VRR) adapts monitor refresh timing to live GPU output, smoothing motion with low input lag.",
+      "simpleExplanation": "Variable Refresh Rate (VRR) adapts monitor refresh timing to live GPU output, smoothing motion with low input lag.",
+      "detailedExplanation": "Variable Refresh Rate (VRR) adapts monitor refresh timing to live GPU output, smoothing motion with low input lag.\n\n**Genre / Area:** Display\n**Platforms:** PC, Console\n**Core Mechanics:** Syncing frame delivery to eliminate horizontal splits",
+      "practicalExample": "In practice, **Screen Tearing, V-Sync & VRR** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Display",
+      "platform": "PC, Console",
+      "coreMechanics": "Syncing frame delivery to eliminate horizontal splits",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is screen tearing, v-sync & vrr?",
+        "How does screen tearing, v-sync & vrr work in games?"
+      ],
+      "searchKeywords": [
+        "screen tearing, v-sync & vrr",
+        "gaming hardware",
+        "display"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_input_lag_latency",
+      "canonicalName": "Input Lag vs. Network Ping",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Game Terminology",
+      "definition": "**Input lag** is local delay from button press to pixel change; **ping** (ms) measures internet round-trip travel to game servers.",
+      "simpleExplanation": "**Input lag** is local delay from button press to pixel change; **ping** (ms) measures internet round-trip travel to game servers.",
+      "detailedExplanation": "**Input lag** is local delay from button press to pixel change; **ping** (ms) measures internet round-trip travel to game servers.\n\n**Genre / Area:** Performance\n**Platforms:** All Platforms\n**Core Mechanics:** Local device delay vs internet round-trip time",
+      "practicalExample": "In practice, **Input Lag vs. Network Ping** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Performance",
+      "platform": "All Platforms",
+      "coreMechanics": "Local device delay vs internet round-trip time",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is input lag vs. network ping?",
+        "How does input lag vs. network ping work in games?"
+      ],
+      "searchKeywords": [
+        "input lag vs. network ping",
+        "game terminology",
+        "performance"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_ray_tracing",
+      "canonicalName": "Ray Tracing in Real-Time Graphics",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Gaming Hardware",
+      "definition": "Rendering technique tracing light rays for physically accurate reflections and shadows at steep GPU compute cost.",
+      "simpleExplanation": "Rendering technique tracing light rays for physically accurate reflections and shadows at steep GPU compute cost.",
+      "detailedExplanation": "Rendering technique tracing light rays for physically accurate reflections and shadows at steep GPU compute cost.\n\n**Genre / Area:** Graphics\n**Platforms:** PC, Console\n**Core Mechanics:** Simulating physical light bounces, reflections & shadows",
+      "practicalExample": "In practice, **Ray Tracing in Real-Time Graphics** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Graphics",
+      "platform": "PC, Console",
+      "coreMechanics": "Simulating physical light bounces, reflections & shadows",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is ray tracing in real-time graphics?",
+        "How does ray tracing in real-time graphics work in games?"
+      ],
+      "searchKeywords": [
+        "ray tracing in real-time graphics",
+        "gaming hardware",
+        "graphics"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_gamepad_controller",
+      "canonicalName": "Gamepad / Controller Anatomy",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Gaming Hardware",
+      "definition": "Ergonomic handheld input ideal for analog movement, racing throttle control, and couch comfort.",
+      "simpleExplanation": "Ergonomic handheld input ideal for analog movement, racing throttle control, and couch comfort.",
+      "detailedExplanation": "Ergonomic handheld input ideal for analog movement, racing throttle control, and couch comfort.\n\n**Genre / Area:** Peripherals\n**Platforms:** Console, PC, Mobile\n**Core Mechanics:** Analog sticks, D-pad, face buttons, triggers & haptics",
+      "practicalExample": "In practice, **Gamepad / Controller Anatomy** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Peripherals",
+      "platform": "Console, PC, Mobile",
+      "coreMechanics": "Analog sticks, D-pad, face buttons, triggers & haptics",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is gamepad / controller anatomy?",
+        "How does gamepad / controller anatomy work in games?"
+      ],
+      "searchKeywords": [
+        "gamepad / controller anatomy",
+        "gaming hardware",
+        "peripherals"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_mouse_keyboard_gaming",
+      "canonicalName": "Mechanical Keyboard & Gaming Mouse",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Gaming Hardware",
+      "definition": "Precision control pairing prized for fast camera aiming in FPS games and hotkeys in RTS/MOBA play.",
+      "simpleExplanation": "Precision control pairing prized for fast camera aiming in FPS games and hotkeys in RTS/MOBA play.",
+      "detailedExplanation": "Precision control pairing prized for fast camera aiming in FPS games and hotkeys in RTS/MOBA play.\n\n**Genre / Area:** Peripherals\n**Platforms:** PC\n**Core Mechanics:** Low-latency optical sensors & fast switch actuation",
+      "practicalExample": "In practice, **Mechanical Keyboard & Gaming Mouse** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Peripherals",
+      "platform": "PC",
+      "coreMechanics": "Low-latency optical sensors & fast switch actuation",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is mechanical keyboard & gaming mouse?",
+        "How does mechanical keyboard & gaming mouse work in games?"
+      ],
+      "searchKeywords": [
+        "mechanical keyboard & gaming mouse",
+        "gaming hardware",
+        "peripherals"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_upscaling_tech",
+      "canonicalName": "Upscaling (Rendering Lower & Reconstructing Sharp)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Gaming Hardware",
+      "definition": "Modern techniques render frames at lower internal resolution then reconstruct crisp detail to boost smooth frame rates.",
+      "simpleExplanation": "Modern techniques render frames at lower internal resolution then reconstruct crisp detail to boost smooth frame rates.",
+      "detailedExplanation": "Modern techniques render frames at lower internal resolution then reconstruct crisp detail to boost smooth frame rates.\n\n**Genre / Area:** Graphics\n**Platforms:** PC, Console\n**Core Mechanics:** AI/temporal reconstruction balancing FPS & clarity",
+      "practicalExample": "In practice, **Upscaling (Rendering Lower & Reconstructing Sharp)** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Graphics",
+      "platform": "PC, Console",
+      "coreMechanics": "AI/temporal reconstruction balancing FPS & clarity",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is upscaling (rendering lower & reconstructing sharp)?",
+        "How does upscaling (rendering lower & reconstructing sharp) work in games?"
+      ],
+      "searchKeywords": [
+        "upscaling (rendering lower & reconstructing sharp)",
+        "gaming hardware",
+        "graphics"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_resolution_1080_4k",
+      "canonicalName": "Display Resolution (1080p, 1440p, 4K)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Gaming Hardware",
+      "definition": "Higher resolution packs more pixels for sharper edges while increasing rendering workload quadratically.",
+      "simpleExplanation": "Higher resolution packs more pixels for sharper edges while increasing rendering workload quadratically.",
+      "detailedExplanation": "Higher resolution packs more pixels for sharper edges while increasing rendering workload quadratically.\n\n**Genre / Area:** Display\n**Platforms:** PC, Console\n**Core Mechanics:** Pixel grid density shaping sharpness & GPU load",
+      "practicalExample": "In practice, **Display Resolution (1080p, 1440p, 4K)** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Display",
+      "platform": "PC, Console",
+      "coreMechanics": "Pixel grid density shaping sharpness & GPU load",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is display resolution (1080p, 1440p, 4k)?",
+        "How does display resolution (1080p, 1440p, 4k) work in games?"
+      ],
+      "searchKeywords": [
+        "display resolution (1080p, 1440p, 4k)",
+        "gaming hardware",
+        "display"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_headset_spatial_audio",
+      "canonicalName": "Gaming Headset & Spatial Audio",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Gaming Hardware",
+      "definition": "Headsets isolate sound and model directional cues (footsteps left/right/behind) vital for competitive awareness.",
+      "simpleExplanation": "Headsets isolate sound and model directional cues (footsteps left/right/behind) vital for competitive awareness.",
+      "detailedExplanation": "Headsets isolate sound and model directional cues (footsteps left/right/behind) vital for competitive awareness.\n\n**Genre / Area:** Peripherals\n**Platforms:** All Platforms\n**Core Mechanics:** Stereo/HRTF directional cues + clear voice mic",
+      "practicalExample": "In practice, **Gaming Headset & Spatial Audio** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Peripherals",
+      "platform": "All Platforms",
+      "coreMechanics": "Stereo/HRTF directional cues + clear voice mic",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is gaming headset & spatial audio?",
+        "How does gaming headset & spatial audio work in games?"
+      ],
+      "searchKeywords": [
+        "gaming headset & spatial audio",
+        "gaming hardware",
+        "peripherals"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_aggro",
+      "canonicalName": "Aggro (Game Terminology)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Game Terminology",
+      "definition": "Short for aggravation—how strongly AI enemies prioritize attacking a specific character (often managed by \"tanks\").",
+      "simpleExplanation": "Short for aggravation—how strongly AI enemies prioritize attacking a specific character (often managed by \"tanks\").",
+      "detailedExplanation": "Short for aggravation—how strongly AI enemies prioritize attacking a specific character (often managed by \"tanks\").\n\n**Genre / Area:** Gameplay Term\n**Platforms:** RPG / MMO\n**Core Mechanics:** Enemy threat priority targeting a player",
+      "practicalExample": "In practice, **Aggro (Game Terminology)** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Gameplay Term",
+      "platform": "RPG / MMO",
+      "coreMechanics": "Enemy threat priority targeting a player",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is aggro (game terminology)?",
+        "How does aggro (game terminology) work in games?"
+      ],
+      "searchKeywords": [
+        "aggro (game terminology)",
+        "game terminology",
+        "gameplay term"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_nerf_buff",
+      "canonicalName": "Nerf & Buff (Balance Terminology)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Game Terminology",
+      "definition": "**Buff** strengthens an underused option; **nerf** dials back an overly dominant mechanic for fairer balance.",
+      "simpleExplanation": "**Buff** strengthens an underused option; **nerf** dials back an overly dominant mechanic for fairer balance.",
+      "detailedExplanation": "**Buff** strengthens an underused option; **nerf** dials back an overly dominant mechanic for fairer balance.\n\n**Genre / Area:** Meta Term\n**Platforms:** Online / Patch Notes\n**Core Mechanics:** Weakening or strengthening items/abilities in patches",
+      "practicalExample": "In practice, **Nerf & Buff (Balance Terminology)** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Meta Term",
+      "platform": "Online / Patch Notes",
+      "coreMechanics": "Weakening or strengthening items/abilities in patches",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is nerf & buff (balance terminology)?",
+        "How does nerf & buff (balance terminology) work in games?"
+      ],
+      "searchKeywords": [
+        "nerf & buff (balance terminology)",
+        "game terminology",
+        "meta term"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_meta",
+      "canonicalName": "The \"Meta\" (Metagame)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Game Terminology",
+      "definition": "Broad shorthand for the \"game outside the game\"—popular tactics shaped by patches, counters, and tournament trends.",
+      "simpleExplanation": "Broad shorthand for the \"game outside the game\"—popular tactics shaped by patches, counters, and tournament trends.",
+      "detailedExplanation": "Broad shorthand for the \"game outside the game\"—popular tactics shaped by patches, counters, and tournament trends.\n\n**Genre / Area:** Strategy Term\n**Platforms:** Competitive Games\n**Core Mechanics:** Community’s prevailing optimal strategies & picks",
+      "practicalExample": "In practice, **The \"Meta\" (Metagame)** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Strategy Term",
+      "platform": "Competitive Games",
+      "coreMechanics": "Community’s prevailing optimal strategies & picks",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is the \"meta\" (metagame)?",
+        "How does the \"meta\" (metagame) work in games?"
+      ],
+      "searchKeywords": [
+        "the \"meta\" (metagame)",
+        "game terminology",
+        "strategy term"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_npc",
+      "canonicalName": "NPC (Non-Player Character)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Game Terminology",
+      "definition": "Any character in a game world governed by scripts or AI rather than a human player.",
+      "simpleExplanation": "Any character in a game world governed by scripts or AI rather than a human player.",
+      "detailedExplanation": "Any character in a game world governed by scripts or AI rather than a human player.\n\n**Genre / Area:** Core Term\n**Platforms:** All Platforms\n**Core Mechanics:** Computer-controlled ally, merchant, quest-giver or foe",
+      "practicalExample": "In practice, **NPC (Non-Player Character)** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Core Term",
+      "platform": "All Platforms",
+      "coreMechanics": "Computer-controlled ally, merchant, quest-giver or foe",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is npc (non-player character)?",
+        "How does npc (non-player character) work in games?"
+      ],
+      "searchKeywords": [
+        "npc (non-player character)",
+        "game terminology",
+        "core term"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_cooldown",
+      "canonicalName": "Cooldown (CD)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Game Terminology",
+      "definition": "Time restriction preventing infinite spamming of powerful moves, encouraging rhythmic decision-making.",
+      "simpleExplanation": "Time restriction preventing infinite spamming of powerful moves, encouraging rhythmic decision-making.",
+      "detailedExplanation": "Time restriction preventing infinite spamming of powerful moves, encouraging rhythmic decision-making.\n\n**Genre / Area:** Mechanics\n**Platforms:** Action / MOBA / RPG\n**Core Mechanics:** Mandatory wait timer before reusing an ability",
+      "practicalExample": "In practice, **Cooldown (CD)** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Mechanics",
+      "platform": "Action / MOBA / RPG",
+      "coreMechanics": "Mandatory wait timer before reusing an ability",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is cooldown (cd)?",
+        "How does cooldown (cd) work in games?"
+      ],
+      "searchKeywords": [
+        "cooldown (cd)",
+        "game terminology",
+        "mechanics"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_spawn_respawn",
+      "canonicalName": "Spawn, Respawn & Checkpoint",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Game Terminology",
+      "definition": "Where entities enter the world (**spawn**), re-enter after defeat (**respawn**), or resume progress safely (**checkpoint**).",
+      "simpleExplanation": "Where entities enter the world (**spawn**), re-enter after defeat (**respawn**), or resume progress safely (**checkpoint**).",
+      "detailedExplanation": "Where entities enter the world (**spawn**), re-enter after defeat (**respawn**), or resume progress safely (**checkpoint**).\n\n**Genre / Area:** Core Term\n**Platforms:** All Platforms\n**Core Mechanics:** Entry point, revival & saved progress anchor",
+      "practicalExample": "In practice, **Spawn, Respawn & Checkpoint** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Core Term",
+      "platform": "All Platforms",
+      "coreMechanics": "Entry point, revival & saved progress anchor",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is spawn, respawn & checkpoint?",
+        "How does spawn, respawn & checkpoint work in games?"
+      ],
+      "searchKeywords": [
+        "spawn, respawn & checkpoint",
+        "game terminology",
+        "core term"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_hitbox_frames",
+      "canonicalName": "Startup, Active & Recovery Frames",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Game Terminology",
+      "definition": "Moves cycle from wind-up (**startup**), to damaging window (**active**), to vulnerable finish (**recovery**).",
+      "simpleExplanation": "Moves cycle from wind-up (**startup**), to damaging window (**active**), to vulnerable finish (**recovery**).",
+      "detailedExplanation": "Moves cycle from wind-up (**startup**), to damaging window (**active**), to vulnerable finish (**recovery**).\n\n**Genre / Area:** Fighting / Action\n**Platforms:** PC, Console, Arcade\n**Core Mechanics:** Frame-data timing anatomy of any attack",
+      "practicalExample": "In practice, **Startup, Active & Recovery Frames** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Fighting / Action",
+      "platform": "PC, Console, Arcade",
+      "coreMechanics": "Frame-data timing anatomy of any attack",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is startup, active & recovery frames?",
+        "How does startup, active & recovery frames work in games?"
+      ],
+      "searchKeywords": [
+        "startup, active & recovery frames",
+        "game terminology",
+        "fighting / action"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_easter_egg",
+      "canonicalName": "Easter Egg (Games & Media)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Game Terminology",
+      "definition": "Deliberate concealed message, reference, or mini-room rewarding curious explorers.",
+      "simpleExplanation": "Deliberate concealed message, reference, or mini-room rewarding curious explorers.",
+      "detailedExplanation": "Deliberate concealed message, reference, or mini-room rewarding curious explorers.\n\n**Genre / Area:** Culture\n**Platforms:** All Media\n**Core Mechanics:** Hidden secret, joke, or tribute tucked by creators",
+      "practicalExample": "In practice, **Easter Egg (Games & Media)** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Culture",
+      "platform": "All Media",
+      "coreMechanics": "Hidden secret, joke, or tribute tucked by creators",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is easter egg (games & media)?",
+        "How does easter egg (games & media) work in games?"
+      ],
+      "searchKeywords": [
+        "easter egg (games & media)",
+        "game terminology",
+        "culture"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_speedrun",
+      "canonicalName": "Speedrunning",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Game Terminology",
+      "definition": "Competitive community discipline mastering optimal routes, execution, and category rules (e.g., Any% vs. 100%).",
+      "simpleExplanation": "Competitive community discipline mastering optimal routes, execution, and category rules (e.g., Any% vs. 100%).",
+      "detailedExplanation": "Competitive community discipline mastering optimal routes, execution, and category rules (e.g., Any% vs. 100%).\n\n**Genre / Area:** Community\n**Platforms:** All Platforms\n**Core Mechanics:** Completing games as rapidly as possible under rules",
+      "practicalExample": "In practice, **Speedrunning** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "Community",
+      "platform": "All Platforms",
+      "coreMechanics": "Completing games as rapidly as possible under rules",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is speedrunning?",
+        "How does speedrunning work in games?"
+      ],
+      "searchKeywords": [
+        "speedrunning",
+        "game terminology",
+        "community"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_term_modding",
+      "canonicalName": "Game Modding",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "games",
+      "subcategory": "games_and_gaming",
+      "topic": "Game Terminology",
+      "definition": "Community patches, skins, maps, or total conversions extending a game’s lifespan creatively.",
+      "simpleExplanation": "Community patches, skins, maps, or total conversions extending a game’s lifespan creatively.",
+      "detailedExplanation": "Community patches, skins, maps, or total conversions extending a game’s lifespan creatively.\n\n**Genre / Area:** PC / Community\n**Platforms:** PC (select console)\n**Core Mechanics:** Player-created modifications extending content or QoL",
+      "practicalExample": "In practice, **Game Modding** shapes how players interact, make decisions, and receive feedback during play.",
+      "genre": "PC / Community",
+      "platform": "PC (select console)",
+      "coreMechanics": "Player-created modifications extending content or QoL",
+      "relatedConcepts": [
+        "ent_game_genres_overview",
+        "ent_game_design_elements"
+      ],
+      "commonQuestions": [
+        "What is game modding?",
+        "How does game modding work in games?"
+      ],
+      "searchKeywords": [
+        "game modding",
+        "game terminology",
+        "pc / community"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Games & Entertainment Reference (standard game-design frameworks, genre conventions & hardware concepts; no live sales/rankings)",
+      "lastVerifiedDate": "2026-12-26"
+    }
+  ]
 }

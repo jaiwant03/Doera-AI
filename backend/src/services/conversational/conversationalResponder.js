@@ -17,6 +17,7 @@ import { answerEducationQuery, isExplicitEducationTrigger } from './educationSup
 import { answerCareerQuery, isExplicitCareerTrigger } from './careerSupportService.js';
 import { answerLifestyleQuery, isExplicitLifestyleTrigger } from './lifestyleSupportService.js';
 import { answerHealthQuery, isExplicitHealthTrigger } from './healthSupportService.js';
+import { answerEntertainmentQuery, isExplicitEntertainmentTrigger } from './entertainmentSupportService.js';
 
 export const CONVERSATIONAL_INTENTS = {
     GREETING: 'GREETING',
@@ -660,6 +661,23 @@ export function generateConversationalResponse(text = '', options = {}) {
                 lastDictionaryWord: null,
                 listedItems: healthDirect.listedItems && healthDirect.listedItems.length > 0
                     ? healthDirect.listedItems
+                    : (convState.lastListedItems || []),
+            };
+        }
+    }
+
+    // 2f. High-priority explicit Games, Sports & Entertainment reference requests (static rules/history; zero fabricated live scores!)
+    if (isExplicitEntertainmentTrigger(trimmed)) {
+        const entDirect = answerEntertainmentQuery(trimmed, convState, { allowFallbackMatch: false });
+        if (entDirect && entDirect.handled) {
+            return {
+                conversationalIntent: CONVERSATIONAL_INTENTS.EDUCATIONAL_QUESTION,
+                response: entDirect.answer,
+                topicId: entDirect.topicId || convState.lastTopicId || null,
+                topicTitle: entDirect.topicTitle || convState.lastTopicTitle || null,
+                lastDictionaryWord: null,
+                listedItems: entDirect.listedItems && entDirect.listedItems.length > 0
+                    ? entDirect.listedItems
                     : (convState.lastListedItems || []),
             };
         }

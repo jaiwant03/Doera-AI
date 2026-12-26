@@ -8,14 +8,14 @@
     "domainLabel": "Entertainment and Games",
     "description": "Animation styles, studio traditions, anime demographics, genres, and production terminology.",
     "schemaVersion": "1.0.0",
-    "datasetVersion": "0.1.0",
+    "datasetVersion": "1.0.0",
     "language": [
       "en"
     ],
-    "recordCount": 0,
-    "contentStatus": "scaffold_empty",
+    "recordCount": 105,
+    "contentStatus": "populated",
     "lastUpdated": "2026-12-26",
-    "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+    "provenance": "DOERA AI Verified Games, Sports & Entertainment Reference (standard rules, genres, design theory & verified historical facts; NO live scores, rankings, fixtures or new releases)",
     "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
     "specializedFieldsNote": "Optional specialized fields: animationStyle, demographic, productionTerm, originCountry.",
     "recordSchema": {
@@ -31,6 +31,7 @@
         "aliases",
         "category",
         "subcategory",
+        "topic",
         "simpleExplanation",
         "detailedExplanation",
         "practicalExample",
@@ -38,9 +39,3841 @@
         "commonQuestions",
         "searchKeywords",
         "difficulty",
-        "language"
+        "language",
+        "genre",
+        "platform",
+        "releaseYear",
+        "coreMechanics",
+        "playerCount",
+        "averageDuration",
+        "gameCategory",
+        "coreRules",
+        "teamSize",
+        "playingArea",
+        "equipment",
+        "scoringRules",
+        "matchDuration",
+        "mediaFormat",
+        "keyRoles",
+        "notableWorks",
+        "artForm",
+        "eraOrMovement",
+        "instrumentsOrMedium",
+        "keyElements",
+        "author",
+        "publicationYear",
+        "literaryDevices",
+        "animationStyle",
+        "demographic",
+        "productionTerm",
+        "originCountry",
+        "tournamentFormat",
+        "roleName",
+        "gameGenre",
+        "broadcastTerm",
+        "medium",
+        "era",
+        "culturalContext",
+        "verificationNote",
+        "mediaDomain",
+        "usageExample",
+        "synonyms"
       ]
     }
   },
-  "records": []
+  "records": [
+    {
+      "id": "ent_anime_vs_cartoons",
+      "canonicalName": "Anime vs. Cartoons (Key Differences)",
+      "aliases": [
+        "anime vs cartoons",
+        "difference between anime and cartoons",
+        "explain the difference between anime and cartoons",
+        "anime and cartoons"
+      ],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Anime & Cartoons",
+      "definition": "**Anime** refers specifically to **animation produced in or styled after Japan’s animation industry** (in Japan itself, the word *anime* simply means *all* animation!), whereas **cartoons** generally refers in English to broader (often Western) animated works—frequently emphasizing humor, stylized simplicity, or family entertainment.",
+      "simpleExplanation": "Both are animated art! In English, **anime** specifically means Japanese-made animation (covering kids’ adventures up to serious adult dramas across detailed serialized stories), while **cartoons** broadly describes non-Japanese (often Western) animated shows—usually comedy, family fun, or satirical series.",
+      "detailedExplanation": "| Aspect | Anime | Cartoons (General Western Usage) |\n| --- | --- | --- |\n| **Primary Origin** | Japan (in Japanese, *anime* means any animation) | Broadly US, Europe, and global studios |\n| **Visual Style** | Often expressive eyes, sleek linework, cinematic framing & rich backgrounds | Wide stylized variety from rubber-hose & bold outlines to 3D CGI |\n| **Storytelling Format** | Frequently serialized long-arc stories adapted from **manga / light novels** | Often episodic standalone comedies (though many modern serialized exceptions exist!) |\n| **Target Audiences** | Explicitly segmented: **Kodomo** (kids), **Shōnen**, **Shōjo**, **Seinen**, **Josei** (adults) | Heavily family/kids historically, plus adult animation comedy/drama |\n| **Animation Technique** | Often \"limited animation\" saving budget for jaw-dropping peak moments (**sakuga**) | Historically fluid full-motion classics or snappy comedic timing |\n\n*Important Nuance:* Neither format is \"better\" or limited to one age group—modern animation blurs these boundaries joyfully worldwide!",
+      "practicalExample": "A serialized mystery thriller adapted from a Japanese manga is typically labeled **anime**, while a Saturday-morning slapstick comedy series from a Western studio is commonly called a **cartoon**.",
+      "animationStyle": "2D / Hybrid Animation",
+      "demographic": "All Ages (segmented by demographic)",
+      "productionTerm": "Style & Cultural Tradition",
+      "originCountry": "Japan (Anime) vs. Global / Western (Cartoons)",
+      "relatedConcepts": [
+        "ent_anim_what_is_anime",
+        "ent_anim_manga_light_novel",
+        "ent_anim_demo_shonen",
+        "ent_anim_sakuga"
+      ],
+      "commonQuestions": [
+        "Explain the difference between anime and cartoons.",
+        "Is anime only for kids?"
+      ],
+      "searchKeywords": [
+        "anime vs. cartoons (key differences)",
+        "anime & cartoons",
+        "2d / hybrid animation",
+        "anime vs cartoons",
+        "difference between anime and cartoons",
+        "explain the difference between anime and cartoons",
+        "anime and cartoons",
+        "what is anime",
+        "what are cartoons"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_what_is_anime",
+      "canonicalName": "What Is Anime?",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Anime",
+      "definition": "Broad animated **medium** originating in Japan spanning action, romance, sports, slice-of-life, mystery, sci-fi, and quiet poetic cinema.",
+      "simpleExplanation": "Broad animated **medium** originating in Japan spanning action, romance, sports, slice-of-life, mystery, sci-fi, and quiet poetic cinema.",
+      "detailedExplanation": "Broad animated **medium** originating in Japan spanning action, romance, sports, slice-of-life, mystery, sci-fi, and quiet poetic cinema.\n\n**Style:** Japanese Animation | **Audience / Demographic:** Kids to Adults\n**Term:** Medium (not one genre!) | **Origin / Scope:** Japan",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **What Is Anime?** in action.",
+      "animationStyle": "Japanese Animation",
+      "demographic": "Kids to Adults",
+      "productionTerm": "Medium (not one genre!)",
+      "originCountry": "Japan",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is what is anime??",
+        "How does what is anime? work?"
+      ],
+      "searchKeywords": [
+        "what is anime?",
+        "anime",
+        "japanese animation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_what_is_cartoon",
+      "canonicalName": "What Is a Cartoon?",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Cartoons",
+      "definition": "Originally meant a preparatory drawing; now refers to stylized single-panel comics and lively animated shorts/series worldwide.",
+      "simpleExplanation": "Originally meant a preparatory drawing; now refers to stylized single-panel comics and lively animated shorts/series worldwide.",
+      "detailedExplanation": "Originally meant a preparatory drawing; now refers to stylized single-panel comics and lively animated shorts/series worldwide.\n\n**Style:** Animation / Illustration | **Audience / Demographic:** Family / All Ages\n**Term:** Caricature & Humor | **Origin / Scope:** Global",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **What Is a Cartoon?** in action.",
+      "animationStyle": "Animation / Illustration",
+      "demographic": "Family / All Ages",
+      "productionTerm": "Caricature & Humor",
+      "originCountry": "Global",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is what is a cartoon??",
+        "How does what is a cartoon? work?"
+      ],
+      "searchKeywords": [
+        "what is a cartoon?",
+        "cartoons",
+        "animation / illustration"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_demo_kodomo",
+      "canonicalName": "Kodomomuke (Children’s Anime)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Anime",
+      "definition": "Wholesome cheerful series crafted specifically for young children emphasizing friendship, curiosity, and gentle humor.",
+      "simpleExplanation": "Wholesome cheerful series crafted specifically for young children emphasizing friendship, curiosity, and gentle humor.",
+      "detailedExplanation": "Wholesome cheerful series crafted specifically for young children emphasizing friendship, curiosity, and gentle humor.\n\n**Style:** 2D / TV | **Audience / Demographic:** Young Children\n**Term:** Demographic | **Origin / Scope:** Japan",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Kodomomuke (Children’s Anime)** in action.",
+      "animationStyle": "2D / TV",
+      "demographic": "Young Children",
+      "productionTerm": "Demographic",
+      "originCountry": "Japan",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is kodomomuke (children’s anime)?",
+        "How does kodomomuke (children’s anime) work?"
+      ],
+      "searchKeywords": [
+        "kodomomuke (children’s anime)",
+        "anime",
+        "2d / tv"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_demo_shonen",
+      "canonicalName": "Shōnen (Demographic)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Anime",
+      "definition": "High-energy magazine demographic highlighting perseverance, teamwork, friendship, growth, and thrilling rivalries—not strictly one genre.",
+      "simpleExplanation": "High-energy magazine demographic highlighting perseverance, teamwork, friendship, growth, and thrilling rivalries—not strictly one genre.",
+      "detailedExplanation": "High-energy magazine demographic highlighting perseverance, teamwork, friendship, growth, and thrilling rivalries—not strictly one genre.\n\n**Style:** 2D / Manga | **Audience / Demographic:** Teen Boys (widely enjoyed by all!)\n**Term:** Demographic | **Origin / Scope:** Japan",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Shōnen (Demographic)** in action.",
+      "animationStyle": "2D / Manga",
+      "demographic": "Teen Boys (widely enjoyed by all!)",
+      "productionTerm": "Demographic",
+      "originCountry": "Japan",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is shōnen (demographic)?",
+        "How does shōnen (demographic) work?"
+      ],
+      "searchKeywords": [
+        "shōnen (demographic)",
+        "anime",
+        "2d / manga"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_demo_shojo",
+      "canonicalName": "Shōjo (Demographic)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Anime",
+      "definition": "Expressive demographic celebrating emotional connection, personal identity, romance, sparkle framing, and dramatic inner feeling.",
+      "simpleExplanation": "Expressive demographic celebrating emotional connection, personal identity, romance, sparkle framing, and dramatic inner feeling.",
+      "detailedExplanation": "Expressive demographic celebrating emotional connection, personal identity, romance, sparkle framing, and dramatic inner feeling.\n\n**Style:** 2D / Manga | **Audience / Demographic:** Teen Girls (widely enjoyed by all!)\n**Term:** Demographic | **Origin / Scope:** Japan",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Shōjo (Demographic)** in action.",
+      "animationStyle": "2D / Manga",
+      "demographic": "Teen Girls (widely enjoyed by all!)",
+      "productionTerm": "Demographic",
+      "originCountry": "Japan",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is shōjo (demographic)?",
+        "How does shōjo (demographic) work?"
+      ],
+      "searchKeywords": [
+        "shōjo (demographic)",
+        "anime",
+        "2d / manga"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_demo_seinen",
+      "canonicalName": "Seinen (Adult Men Demographic)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Anime",
+      "definition": "Mature demographic exploring complex ethics, workplace life, history, psychological depth, and quieter slice-of-life realism.",
+      "simpleExplanation": "Mature demographic exploring complex ethics, workplace life, history, psychological depth, and quieter slice-of-life realism.",
+      "detailedExplanation": "Mature demographic exploring complex ethics, workplace life, history, psychological depth, and quieter slice-of-life realism.\n\n**Style:** 2D / Manga | **Audience / Demographic:** Older Teens & Adults\n**Term:** Demographic | **Origin / Scope:** Japan",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Seinen (Adult Men Demographic)** in action.",
+      "animationStyle": "2D / Manga",
+      "demographic": "Older Teens & Adults",
+      "productionTerm": "Demographic",
+      "originCountry": "Japan",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is seinen (adult men demographic)?",
+        "How does seinen (adult men demographic) work?"
+      ],
+      "searchKeywords": [
+        "seinen (adult men demographic)",
+        "anime",
+        "2d / manga"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_demo_josei",
+      "canonicalName": "Josei (Adult Women Demographic)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Anime",
+      "definition": "Nuanced grounded storytelling tracing realistic adult relationships, careers, grief, humor, and personal growth.",
+      "simpleExplanation": "Nuanced grounded storytelling tracing realistic adult relationships, careers, grief, humor, and personal growth.",
+      "detailedExplanation": "Nuanced grounded storytelling tracing realistic adult relationships, careers, grief, humor, and personal growth.\n\n**Style:** 2D / Manga | **Audience / Demographic:** Adult Women & All Adults\n**Term:** Demographic | **Origin / Scope:** Japan",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Josei (Adult Women Demographic)** in action.",
+      "animationStyle": "2D / Manga",
+      "demographic": "Adult Women & All Adults",
+      "productionTerm": "Demographic",
+      "originCountry": "Japan",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is josei (adult women demographic)?",
+        "How does josei (adult women demographic) work?"
+      ],
+      "searchKeywords": [
+        "josei (adult women demographic)",
+        "anime",
+        "2d / manga"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_manga_light_novel",
+      "canonicalName": "Manga & Light Novels (Source Material)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Anime",
+      "definition": "Japanese comics (**manga**, typically read right-to-left!) and crisp illustrated novels (**light novels**) powering the majority of anime series.",
+      "simpleExplanation": "Japanese comics (**manga**, typically read right-to-left!) and crisp illustrated novels (**light novels**) powering the majority of anime series.",
+      "detailedExplanation": "Japanese comics (**manga**, typically read right-to-left!) and crisp illustrated novels (**light novels**) powering the majority of anime series.\n\n**Style:** Print / Adaptations | **Audience / Demographic:** All Ages\n**Term:** Source Media | **Origin / Scope:** Japan",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Manga & Light Novels (Source Material)** in action.",
+      "animationStyle": "Print / Adaptations",
+      "demographic": "All Ages",
+      "productionTerm": "Source Media",
+      "originCountry": "Japan",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is manga & light novels (source material)?",
+        "How does manga & light novels (source material) work?"
+      ],
+      "searchKeywords": [
+        "manga & light novels (source material)",
+        "anime",
+        "print / adaptations"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_ova_ona_cour",
+      "canonicalName": "TV Series, OVA, ONA & \"Cour\"",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Anime",
+      "definition": "**OVA** = direct-to-video; **ONA** = streaming original; a **cour** equals ~1 quarter year of TV (usually 11–13 weekly episodes).",
+      "simpleExplanation": "**OVA** = direct-to-video; **ONA** = streaming original; a **cour** equals ~1 quarter year of TV (usually 11–13 weekly episodes).",
+      "detailedExplanation": "**OVA** = direct-to-video; **ONA** = streaming original; a **cour** equals ~1 quarter year of TV (usually 11–13 weekly episodes).\n\n**Style:** Distribution | **Audience / Demographic:** All Ages\n**Term:** Release Formats | **Origin / Scope:** Japan",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **TV Series, OVA, ONA & \"Cour\"** in action.",
+      "animationStyle": "Distribution",
+      "demographic": "All Ages",
+      "productionTerm": "Release Formats",
+      "originCountry": "Japan",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is tv series, ova, ona & \"cour\"?",
+        "How does tv series, ova, ona & \"cour\" work?"
+      ],
+      "searchKeywords": [
+        "tv series, ova, ona & \"cour\"",
+        "anime",
+        "distribution"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_canon_vs_filler",
+      "canonicalName": "Canon vs. Filler Episodes",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Anime",
+      "definition": "**Canon** adapts the original author’s manga storyline; **filler** adds anime-original side episodes while waiting for new source chapters.",
+      "simpleExplanation": "**Canon** adapts the original author’s manga storyline; **filler** adds anime-original side episodes while waiting for new source chapters.",
+      "detailedExplanation": "**Canon** adapts the original author’s manga storyline; **filler** adds anime-original side episodes while waiting for new source chapters.\n\n**Style:** Series Pacing | **Audience / Demographic:** All Ages\n**Term:** Adaptation Term | **Origin / Scope:** Japan",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Canon vs. Filler Episodes** in action.",
+      "animationStyle": "Series Pacing",
+      "demographic": "All Ages",
+      "productionTerm": "Adaptation Term",
+      "originCountry": "Japan",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is canon vs. filler episodes?",
+        "How does canon vs. filler episodes work?"
+      ],
+      "searchKeywords": [
+        "canon vs. filler episodes",
+        "anime",
+        "series pacing"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_sub_vs_dub",
+      "canonicalName": "Subbed vs. Dubbed Anime",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Anime",
+      "definition": "**Sub** keeps original voice acting with translated text captions; **Dub** replaces dialogue cleanly with localized voice performers.",
+      "simpleExplanation": "**Sub** keeps original voice acting with translated text captions; **Dub** replaces dialogue cleanly with localized voice performers.",
+      "detailedExplanation": "**Sub** keeps original voice acting with translated text captions; **Dub** replaces dialogue cleanly with localized voice performers.\n\n**Style:** Localization | **Audience / Demographic:** Global Viewers\n**Term:** Audio Choice | **Origin / Scope:** International",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Subbed vs. Dubbed Anime** in action.",
+      "animationStyle": "Localization",
+      "demographic": "Global Viewers",
+      "productionTerm": "Audio Choice",
+      "originCountry": "International",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is subbed vs. dubbed anime?",
+        "How does subbed vs. dubbed anime work?"
+      ],
+      "searchKeywords": [
+        "subbed vs. dubbed anime",
+        "anime",
+        "localization"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_seiyuu_voice",
+      "canonicalName": "Seiyū & Voice Acting",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Anime",
+      "definition": "Highly respected vocal performers bringing immense emotional nuance, comedic energy, and distinct identity purely through voice.",
+      "simpleExplanation": "Highly respected vocal performers bringing immense emotional nuance, comedic energy, and distinct identity purely through voice.",
+      "detailedExplanation": "Highly respected vocal performers bringing immense emotional nuance, comedic energy, and distinct identity purely through voice.\n\n**Style:** Performance | **Audience / Demographic:** All Ages\n**Term:** Voice Craft | **Origin / Scope:** Japan / Global",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Seiyū & Voice Acting** in action.",
+      "animationStyle": "Performance",
+      "demographic": "All Ages",
+      "productionTerm": "Voice Craft",
+      "originCountry": "Japan / Global",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is seiyū & voice acting?",
+        "How does seiyū & voice acting work?"
+      ],
+      "searchKeywords": [
+        "seiyū & voice acting",
+        "anime",
+        "performance"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_studio_ghibli",
+      "canonicalName": "Studio Ghibli (Historical Milestone)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Anime",
+      "definition": "Co-founded in 1985 by Hayao Miyazaki, Isao Takahata & Toshio Suzuki—globally acclaimed for lush hand-painted wonder and ecological themes.",
+      "simpleExplanation": "Co-founded in 1985 by Hayao Miyazaki, Isao Takahata & Toshio Suzuki—globally acclaimed for lush hand-painted wonder and ecological themes.",
+      "detailedExplanation": "Co-founded in 1985 by Hayao Miyazaki, Isao Takahata & Toshio Suzuki—globally acclaimed for lush hand-painted wonder and ecological themes.\n\n**Style:** Hand-Drawn Feature | **Audience / Demographic:** All Ages\n**Term:** Landmark Studio | **Origin / Scope:** Japan",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Studio Ghibli (Historical Milestone)** in action.",
+      "animationStyle": "Hand-Drawn Feature",
+      "demographic": "All Ages",
+      "productionTerm": "Landmark Studio",
+      "originCountry": "Japan",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is studio ghibli (historical milestone)?",
+        "How does studio ghibli (historical milestone) work?"
+      ],
+      "searchKeywords": [
+        "studio ghibli (historical milestone)",
+        "anime",
+        "hand-drawn feature"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_osamu_tezuka",
+      "canonicalName": "Osamu Tezuka & Early TV Anime",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Anime",
+      "definition": "Pioneering manga artist/animator (1928–1989) who helped standardize expressive eyes and cost-effective limited TV animation (*Astro Boy*, 1963).",
+      "simpleExplanation": "Pioneering manga artist/animator (1928–1989) who helped standardize expressive eyes and cost-effective limited TV animation (*Astro Boy*, 1963).",
+      "detailedExplanation": "Pioneering manga artist/animator (1928–1989) who helped standardize expressive eyes and cost-effective limited TV animation (*Astro Boy*, 1963).\n\n**Style:** Classic 2D | **Audience / Demographic:** All Ages\n**Term:** Historical Pioneer | **Origin / Scope:** Japan",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Osamu Tezuka & Early TV Anime** in action.",
+      "animationStyle": "Classic 2D",
+      "demographic": "All Ages",
+      "productionTerm": "Historical Pioneer",
+      "originCountry": "Japan",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is osamu tezuka & early tv anime?",
+        "How does osamu tezuka & early tv anime work?"
+      ],
+      "searchKeywords": [
+        "osamu tezuka & early tv anime",
+        "anime",
+        "classic 2d"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_subgenre_mecha",
+      "canonicalName": "Mecha Genre",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Anime",
+      "definition": "Giant piloted robots exploring both thrilling spectacle and heavy human questions about duty, war, and technology.",
+      "simpleExplanation": "Giant piloted robots exploring both thrilling spectacle and heavy human questions about duty, war, and technology.",
+      "detailedExplanation": "Giant piloted robots exploring both thrilling spectacle and heavy human questions about duty, war, and technology.\n\n**Style:** Sci-Fi / Action | **Audience / Demographic:** Teen / Adult\n**Term:** Genre | **Origin / Scope:** Japan",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Mecha Genre** in action.",
+      "animationStyle": "Sci-Fi / Action",
+      "demographic": "Teen / Adult",
+      "productionTerm": "Genre",
+      "originCountry": "Japan",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is mecha genre?",
+        "How does mecha genre work?"
+      ],
+      "searchKeywords": [
+        "mecha genre",
+        "anime",
+        "sci-fi / action"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_subgenre_isekai",
+      "canonicalName": "Isekai (\"Another World\")",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Anime",
+      "definition": "Story trope transporting ordinary protagonists into magical, historical, or game-like parallel worlds to rebuild life anew.",
+      "simpleExplanation": "Story trope transporting ordinary protagonists into magical, historical, or game-like parallel worlds to rebuild life anew.",
+      "detailedExplanation": "Story trope transporting ordinary protagonists into magical, historical, or game-like parallel worlds to rebuild life anew.\n\n**Style:** Fantasy | **Audience / Demographic:** Teen / Young Adult\n**Term:** Genre | **Origin / Scope:** Japan",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Isekai (\"Another World\")** in action.",
+      "animationStyle": "Fantasy",
+      "demographic": "Teen / Young Adult",
+      "productionTerm": "Genre",
+      "originCountry": "Japan",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is isekai (\"another world\")?",
+        "How does isekai (\"another world\") work?"
+      ],
+      "searchKeywords": [
+        "isekai (\"another world\")",
+        "anime",
+        "fantasy"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_subgenre_slice_of_life",
+      "canonicalName": "Slice of Life (Nichijōkei)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Anime",
+      "definition": "Gentle soothing stories savoring ordinary school days, cafés, seasons, hobbies, and quiet small kindnesses without world-ending villains.",
+      "simpleExplanation": "Gentle soothing stories savoring ordinary school days, cafés, seasons, hobbies, and quiet small kindnesses without world-ending villains.",
+      "detailedExplanation": "Gentle soothing stories savoring ordinary school days, cafés, seasons, hobbies, and quiet small kindnesses without world-ending villains.\n\n**Style:** Drama / Calm | **Audience / Demographic:** All Ages\n**Term:** Genre | **Origin / Scope:** Japan",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Slice of Life (Nichijōkei)** in action.",
+      "animationStyle": "Drama / Calm",
+      "demographic": "All Ages",
+      "productionTerm": "Genre",
+      "originCountry": "Japan",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is slice of life (nichijōkei)?",
+        "How does slice of life (nichijōkei) work?"
+      ],
+      "searchKeywords": [
+        "slice of life (nichijōkei)",
+        "anime",
+        "drama / calm"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_subgenre_sports",
+      "canonicalName": "Sports Anime Genre",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Anime",
+      "definition": "Passionate high-stakes depictions of volleyball, basketball, cycling, boxing, or chess celebrating discipline, teamwork, and sportsmanship.",
+      "simpleExplanation": "Passionate high-stakes depictions of volleyball, basketball, cycling, boxing, or chess celebrating discipline, teamwork, and sportsmanship.",
+      "detailedExplanation": "Passionate high-stakes depictions of volleyball, basketball, cycling, boxing, or chess celebrating discipline, teamwork, and sportsmanship.\n\n**Style:** Drama / Action | **Audience / Demographic:** All Ages\n**Term:** Genre | **Origin / Scope:** Japan",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Sports Anime Genre** in action.",
+      "animationStyle": "Drama / Action",
+      "demographic": "All Ages",
+      "productionTerm": "Genre",
+      "originCountry": "Japan",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is sports anime genre?",
+        "How does sports anime genre work?"
+      ],
+      "searchKeywords": [
+        "sports anime genre",
+        "anime",
+        "drama / action"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_traditional_2d",
+      "canonicalName": "Traditional Hand-Drawn 2D Animation",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Animation",
+      "definition": "Artisans draw thousands of consecutive poses (historically on paper or digital tablets) photographed sequentially to conjure fluid life.",
+      "simpleExplanation": "Artisans draw thousands of consecutive poses (historically on paper or digital tablets) photographed sequentially to conjure fluid life.",
+      "detailedExplanation": "Artisans draw thousands of consecutive poses (historically on paper or digital tablets) photographed sequentially to conjure fluid life.\n\n**Style:** 2D Hand-Drawn | **Audience / Demographic:** All Ages\n**Term:** Frame-by-Frame | **Origin / Scope:** Global",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Traditional Hand-Drawn 2D Animation** in action.",
+      "animationStyle": "2D Hand-Drawn",
+      "demographic": "All Ages",
+      "productionTerm": "Frame-by-Frame",
+      "originCountry": "Global",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is traditional hand-drawn 2d animation?",
+        "How does traditional hand-drawn 2d animation work?"
+      ],
+      "searchKeywords": [
+        "traditional hand-drawn 2d animation",
+        "animation",
+        "2d hand-drawn"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_cel_animation",
+      "canonicalName": "Cel Animation (Historical)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Animation",
+      "definition": "Characters painted on transparent **celluloid sheets** layered over static lush backgrounds—avoiding repainting scenery on every single frame!",
+      "simpleExplanation": "Characters painted on transparent **celluloid sheets** layered over static lush backgrounds—avoiding repainting scenery on every single frame!",
+      "detailedExplanation": "Characters painted on transparent **celluloid sheets** layered over static lush backgrounds—avoiding repainting scenery on every single frame!\n\n**Style:** 2D Acetate Sheets | **Audience / Demographic:** All Ages\n**Term:** Classic Technique | **Origin / Scope:** Global",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Cel Animation (Historical)** in action.",
+      "animationStyle": "2D Acetate Sheets",
+      "demographic": "All Ages",
+      "productionTerm": "Classic Technique",
+      "originCountry": "Global",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is cel animation (historical)?",
+        "How does cel animation (historical) work?"
+      ],
+      "searchKeywords": [
+        "cel animation (historical)",
+        "animation",
+        "2d acetate sheets"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_limited_vs_full",
+      "canonicalName": "Full vs. Limited Animation (\"On 1s, 2s & 3s\")",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Animation",
+      "definition": "At 24 fps, animating **on 1s** draws 24 new frames/sec (silky); **on 2s** holds each drawing 2 frames (12/s); **on 3s** 8/s (crisp iconic anime rhythm).",
+      "simpleExplanation": "At 24 fps, animating **on 1s** draws 24 new frames/sec (silky); **on 2s** holds each drawing 2 frames (12/s); **on 3s** 8/s (crisp iconic anime rhythm).",
+      "detailedExplanation": "At 24 fps, animating **on 1s** draws 24 new frames/sec (silky); **on 2s** holds each drawing 2 frames (12/s); **on 3s** 8/s (crisp iconic anime rhythm).\n\n**Style:** 2D Timing | **Audience / Demographic:** Industry\n**Term:** Frame Cadence | **Origin / Scope:** Global",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Full vs. Limited Animation (\"On 1s, 2s & 3s\")** in action.",
+      "animationStyle": "2D Timing",
+      "demographic": "Industry",
+      "productionTerm": "Frame Cadence",
+      "originCountry": "Global",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is full vs. limited animation (\"on 1s, 2s & 3s\")?",
+        "How does full vs. limited animation (\"on 1s, 2s & 3s\") work?"
+      ],
+      "searchKeywords": [
+        "full vs. limited animation (\"on 1s, 2s & 3s\")",
+        "animation",
+        "2d timing"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_3d_cgi_anim",
+      "canonicalName": "3D CGI Animation",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Animation",
+      "definition": "Characters sculpted in virtual 3D space, rigged with bones, lit physically, and rendered via computer farms creating rich depth and camera freedom.",
+      "simpleExplanation": "Characters sculpted in virtual 3D space, rigged with bones, lit physically, and rendered via computer farms creating rich depth and camera freedom.",
+      "detailedExplanation": "Characters sculpted in virtual 3D space, rigged with bones, lit physically, and rendered via computer farms creating rich depth and camera freedom.\n\n**Style:** 3D Computer Graphics | **Audience / Demographic:** All Ages\n**Term:** Digital Pipeline | **Origin / Scope:** Global",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **3D CGI Animation** in action.",
+      "animationStyle": "3D Computer Graphics",
+      "demographic": "All Ages",
+      "productionTerm": "Digital Pipeline",
+      "originCountry": "Global",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is 3d cgi animation?",
+        "How does 3d cgi animation work?"
+      ],
+      "searchKeywords": [
+        "3d cgi animation",
+        "animation",
+        "3d computer graphics"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_hybrid_2d_3d",
+      "canonicalName": "2D/3D Hybrid & Stepped CGI",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Animation",
+      "definition": "Fuses painterly hand-drawn textures, comic halftones, and lower frame-rates atop 3D models for electrifying fresh visual flair.",
+      "simpleExplanation": "Fuses painterly hand-drawn textures, comic halftones, and lower frame-rates atop 3D models for electrifying fresh visual flair.",
+      "detailedExplanation": "Fuses painterly hand-drawn textures, comic halftones, and lower frame-rates atop 3D models for electrifying fresh visual flair.\n\n**Style:** Hybrid | **Audience / Demographic:** All Ages\n**Term:** Modern Style | **Origin / Scope:** Global",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **2D/3D Hybrid & Stepped CGI** in action.",
+      "animationStyle": "Hybrid",
+      "demographic": "All Ages",
+      "productionTerm": "Modern Style",
+      "originCountry": "Global",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is 2d/3d hybrid & stepped cgi?",
+        "How does 2d/3d hybrid & stepped cgi work?"
+      ],
+      "searchKeywords": [
+        "2d/3d hybrid & stepped cgi",
+        "animation",
+        "hybrid"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_stop_motion",
+      "canonicalName": "Stop-Motion Animation",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Animation",
+      "definition": "Tactile puppets, clay, or paper cutouts moved millimeters at a time and photographed frame-by-frame creating charming handmade weight.",
+      "simpleExplanation": "Tactile puppets, clay, or paper cutouts moved millimeters at a time and photographed frame-by-frame creating charming handmade weight.",
+      "detailedExplanation": "Tactile puppets, clay, or paper cutouts moved millimeters at a time and photographed frame-by-frame creating charming handmade weight.\n\n**Style:** Physical Models | **Audience / Demographic:** All Ages\n**Term:** Camera Capture | **Origin / Scope:** Global",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Stop-Motion Animation** in action.",
+      "animationStyle": "Physical Models",
+      "demographic": "All Ages",
+      "productionTerm": "Camera Capture",
+      "originCountry": "Global",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is stop-motion animation?",
+        "How does stop-motion animation work?"
+      ],
+      "searchKeywords": [
+        "stop-motion animation",
+        "animation",
+        "physical models"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_claymation",
+      "canonicalName": "Claymation (Plasticine Stop-Motion)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Animation",
+      "definition": "Subgenre molding expressive malleable clay figures around wire armatures—famous for fingerprints and joyful tactile charm.",
+      "simpleExplanation": "Subgenre molding expressive malleable clay figures around wire armatures—famous for fingerprints and joyful tactile charm.",
+      "detailedExplanation": "Subgenre molding expressive malleable clay figures around wire armatures—famous for fingerprints and joyful tactile charm.\n\n**Style:** Stop-Motion | **Audience / Demographic:** Family / All Ages\n**Term:** Clay Models | **Origin / Scope:** Global",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Claymation (Plasticine Stop-Motion)** in action.",
+      "animationStyle": "Stop-Motion",
+      "demographic": "Family / All Ages",
+      "productionTerm": "Clay Models",
+      "originCountry": "Global",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is claymation (plasticine stop-motion)?",
+        "How does claymation (plasticine stop-motion) work?"
+      ],
+      "searchKeywords": [
+        "claymation (plasticine stop-motion)",
+        "animation",
+        "stop-motion"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_cutout_motion_gfx",
+      "canonicalName": "Cutout & Vector Motion Graphics",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Animation",
+      "definition": "Jointed flat shapes and sleek typography animated cleanly for TV cartoons, explainer videos, and title sequences.",
+      "simpleExplanation": "Jointed flat shapes and sleek typography animated cleanly for TV cartoons, explainer videos, and title sequences.",
+      "detailedExplanation": "Jointed flat shapes and sleek typography animated cleanly for TV cartoons, explainer videos, and title sequences.\n\n**Style:** 2D Digital | **Audience / Demographic:** Education / Media\n**Term:** Rigged Puppet 2D | **Origin / Scope:** Global",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Cutout & Vector Motion Graphics** in action.",
+      "animationStyle": "2D Digital",
+      "demographic": "Education / Media",
+      "productionTerm": "Rigged Puppet 2D",
+      "originCountry": "Global",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is cutout & vector motion graphics?",
+        "How does cutout & vector motion graphics work?"
+      ],
+      "searchKeywords": [
+        "cutout & vector motion graphics",
+        "animation",
+        "2d digital"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_rotoscoping",
+      "canonicalName": "Rotoscoping",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Animation",
+      "definition": "Tracing live-action film footage frame-by-frame yielding uncannily lifelike posture, weight, and surreal artistic glow.",
+      "simpleExplanation": "Tracing live-action film footage frame-by-frame yielding uncannily lifelike posture, weight, and surreal artistic glow.",
+      "detailedExplanation": "Tracing live-action film footage frame-by-frame yielding uncannily lifelike posture, weight, and surreal artistic glow.\n\n**Style:** 2D / Hybrid | **Audience / Demographic:** All Ages\n**Term:** Tracing Footage | **Origin / Scope:** Global",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Rotoscoping** in action.",
+      "animationStyle": "2D / Hybrid",
+      "demographic": "All Ages",
+      "productionTerm": "Tracing Footage",
+      "originCountry": "Global",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is rotoscoping?",
+        "How does rotoscoping work?"
+      ],
+      "searchKeywords": [
+        "rotoscoping",
+        "animation",
+        "2d / hybrid"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_sakuga",
+      "canonicalName": "Sakuga (Standout Fluid Animation)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Anime",
+      "definition": "Celebrated burst of breathtakingly expressive hand-drawn motion—often during dramatic climaxes, tears, or intricate hair/water physics.",
+      "simpleExplanation": "Celebrated burst of breathtakingly expressive hand-drawn motion—often during dramatic climaxes, tears, or intricate hair/water physics.",
+      "detailedExplanation": "Celebrated burst of breathtakingly expressive hand-drawn motion—often during dramatic climaxes, tears, or intricate hair/water physics.\n\n**Style:** 2D Action / Craft | **Audience / Demographic:** Fans & Creators\n**Term:** Key Animation Peak | **Origin / Scope:** Japan",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Sakuga (Standout Fluid Animation)** in action.",
+      "animationStyle": "2D Action / Craft",
+      "demographic": "Fans & Creators",
+      "productionTerm": "Key Animation Peak",
+      "originCountry": "Japan",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is sakuga (standout fluid animation)?",
+        "How does sakuga (standout fluid animation) work?"
+      ],
+      "searchKeywords": [
+        "sakuga (standout fluid animation)",
+        "anime",
+        "2d action / craft"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_keyframe_inbetween",
+      "canonicalName": "Key Frames (Genga) & In-Betweens (Dōga)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Animation",
+      "definition": "**Key animators** draw vital storytelling poses; **in-betweeners** smoothly bridge missing frames linking one pose seamlessly into the next.",
+      "simpleExplanation": "**Key animators** draw vital storytelling poses; **in-betweeners** smoothly bridge missing frames linking one pose seamlessly into the next.",
+      "detailedExplanation": "**Key animators** draw vital storytelling poses; **in-betweeners** smoothly bridge missing frames linking one pose seamlessly into the next.\n\n**Style:** 2D Production | **Audience / Demographic:** Industry\n**Term:** Workflow | **Origin / Scope:** Global / Japan",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Key Frames (Genga) & In-Betweens (Dōga)** in action.",
+      "animationStyle": "2D Production",
+      "demographic": "Industry",
+      "productionTerm": "Workflow",
+      "originCountry": "Global / Japan",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is key frames (genga) & in-betweens (dōga)?",
+        "How does key frames (genga) & in-betweens (dōga) work?"
+      ],
+      "searchKeywords": [
+        "key frames (genga) & in-betweens (dōga)",
+        "animation",
+        "2d production"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_smear_frames",
+      "canonicalName": "Smear Frames",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Animation",
+      "definition": "Deliberately stretched single-frame shapes mimicking crisp camera motion blur to make punches and dashes feel blazingly fast!",
+      "simpleExplanation": "Deliberately stretched single-frame shapes mimicking crisp camera motion blur to make punches and dashes feel blazingly fast!",
+      "detailedExplanation": "Deliberately stretched single-frame shapes mimicking crisp camera motion blur to make punches and dashes feel blazingly fast!\n\n**Style:** 2D Craft | **Audience / Demographic:** Cartoons & Anime\n**Term:** Motion Illusion | **Origin / Scope:** Global",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Smear Frames** in action.",
+      "animationStyle": "2D Craft",
+      "demographic": "Cartoons & Anime",
+      "productionTerm": "Motion Illusion",
+      "originCountry": "Global",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is smear frames?",
+        "How does smear frames work?"
+      ],
+      "searchKeywords": [
+        "smear frames",
+        "animation",
+        "2d craft"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_background_art_matte",
+      "canonicalName": "Background Painting & Layout",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Animation",
+      "definition": "Painters craft rich atmospheric skies, rooms, and forests behind moving characters anchoring tone and lighting seamlessly.",
+      "simpleExplanation": "Painters craft rich atmospheric skies, rooms, and forests behind moving characters anchoring tone and lighting seamlessly.",
+      "detailedExplanation": "Painters craft rich atmospheric skies, rooms, and forests behind moving characters anchoring tone and lighting seamlessly.\n\n**Style:** Visual Art | **Audience / Demographic:** All Ages\n**Term:** Pre-Composite | **Origin / Scope:** Global",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Background Painting & Layout** in action.",
+      "animationStyle": "Visual Art",
+      "demographic": "All Ages",
+      "productionTerm": "Pre-Composite",
+      "originCountry": "Global",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is background painting & layout?",
+        "How does background painting & layout work?"
+      ],
+      "searchKeywords": [
+        "background painting & layout",
+        "animation",
+        "visual art"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_compositing_post",
+      "canonicalName": "Compositing & Camera Effects (Satsuei)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Animation",
+      "definition": "Unites layered characters, painted backgrounds, rain, dust, depth-of-field blur, and soft sunlight glow into the final finished frame.",
+      "simpleExplanation": "Unites layered characters, painted backgrounds, rain, dust, depth-of-field blur, and soft sunlight glow into the final finished frame.",
+      "detailedExplanation": "Unites layered characters, painted backgrounds, rain, dust, depth-of-field blur, and soft sunlight glow into the final finished frame.\n\n**Style:** Post-Production | **Audience / Demographic:** Industry\n**Term:** Final Integration | **Origin / Scope:** Global / Japan",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Compositing & Camera Effects (Satsuei)** in action.",
+      "animationStyle": "Post-Production",
+      "demographic": "Industry",
+      "productionTerm": "Final Integration",
+      "originCountry": "Global / Japan",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is compositing & camera effects (satsuei)?",
+        "How does compositing & camera effects (satsuei) work?"
+      ],
+      "searchKeywords": [
+        "compositing & camera effects (satsuei)",
+        "animation",
+        "post-production"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_mocap_anim",
+      "canonicalName": "Motion Capture (MoCap) in Animation",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Animation",
+      "definition": "Records real actors’ body and facial micro-movements onto digital rigs—still refined artfully by skilled animators afterward.",
+      "simpleExplanation": "Records real actors’ body and facial micro-movements onto digital rigs—still refined artfully by skilled animators afterward.",
+      "detailedExplanation": "Records real actors’ body and facial micro-movements onto digital rigs—still refined artfully by skilled animators afterward.\n\n**Style:** 3D CGI | **Audience / Demographic:** Film / Games\n**Term:** Sensor Tracking | **Origin / Scope:** Global",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Motion Capture (MoCap) in Animation** in action.",
+      "animationStyle": "3D CGI",
+      "demographic": "Film / Games",
+      "productionTerm": "Sensor Tracking",
+      "originCountry": "Global",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is motion capture (mocap) in animation?",
+        "How does motion capture (mocap) in animation work?"
+      ],
+      "searchKeywords": [
+        "motion capture (mocap) in animation",
+        "animation",
+        "3d cgi"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_pixar_disney_history",
+      "canonicalName": "Golden Age & Modern CGI Milestones",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Cartoons",
+      "definition": "Milestone arc from early silent synchronized-sound shorts (*Steamboat Willie*, 1928) and *Snow White* (1937) to first all-CGI feature *Toy Story* (1995).",
+      "simpleExplanation": "Milestone arc from early silent synchronized-sound shorts (*Steamboat Willie*, 1928) and *Snow White* (1937) to first all-CGI feature *Toy Story* (1995).",
+      "detailedExplanation": "Milestone arc from early silent synchronized-sound shorts (*Steamboat Willie*, 1928) and *Snow White* (1937) to first all-CGI feature *Toy Story* (1995).\n\n**Style:** Animation History | **Audience / Demographic:** Family / All Ages\n**Term:** Industry Evolution | **Origin / Scope:** US / Global",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Golden Age & Modern CGI Milestones** in action.",
+      "animationStyle": "Animation History",
+      "demographic": "Family / All Ages",
+      "productionTerm": "Industry Evolution",
+      "originCountry": "US / Global",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is golden age & modern cgi milestones?",
+        "How does golden age & modern cgi milestones work?"
+      ],
+      "searchKeywords": [
+        "golden age & modern cgi milestones",
+        "cartoons",
+        "animation history"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_indian_animation_trad",
+      "canonicalName": "Global & Indian Animation Heritage",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Animation",
+      "definition": "Rich traditions from European stop-motion and French graphic arts to celebrated Indian mythology, children’s features, and growing global VFX hubs.",
+      "simpleExplanation": "Rich traditions from European stop-motion and French graphic arts to celebrated Indian mythology, children’s features, and growing global VFX hubs.",
+      "detailedExplanation": "Rich traditions from European stop-motion and French graphic arts to celebrated Indian mythology, children’s features, and growing global VFX hubs.\n\n**Style:** Cultural Media | **Audience / Demographic:** All Ages\n**Term:** Diverse Traditions | **Origin / Scope:** Global / India",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Global & Indian Animation Heritage** in action.",
+      "animationStyle": "Cultural Media",
+      "demographic": "All Ages",
+      "productionTerm": "Diverse Traditions",
+      "originCountry": "Global / India",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is global & indian animation heritage?",
+        "How does global & indian animation heritage work?"
+      ],
+      "searchKeywords": [
+        "global & indian animation heritage",
+        "animation",
+        "cultural media"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_cartoon_physics",
+      "canonicalName": "Rubber-Hose & \"Cartoon Physics\"",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Cartoons",
+      "definition": "Playful bending limbs and comedic gravity delays (hovering off a cliff until looking down!) celebrating joy over literal realism.",
+      "simpleExplanation": "Playful bending limbs and comedic gravity delays (hovering off a cliff until looking down!) celebrating joy over literal realism.",
+      "detailedExplanation": "Playful bending limbs and comedic gravity delays (hovering off a cliff until looking down!) celebrating joy over literal realism.\n\n**Style:** 2D Comedy | **Audience / Demographic:** Family / All Ages\n**Term:** Stylization | **Origin / Scope:** Global",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Rubber-Hose & \"Cartoon Physics\"** in action.",
+      "animationStyle": "2D Comedy",
+      "demographic": "Family / All Ages",
+      "productionTerm": "Stylization",
+      "originCountry": "Global",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is rubber-hose & \"cartoon physics\"?",
+        "How does rubber-hose & \"cartoon physics\" work?"
+      ],
+      "searchKeywords": [
+        "rubber-hose & \"cartoon physics\"",
+        "cartoons",
+        "2d comedy"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_12_principles",
+      "canonicalName": "The 12 Principles of Animation (Overview)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Animation",
+      "definition": "Codified by Frank Thomas & Ollie Johnston (*The Illusion of Life*, 1981) to give drawings believable weight, charm, personality, and clarity.",
+      "simpleExplanation": "Codified by Frank Thomas & Ollie Johnston (*The Illusion of Life*, 1981) to give drawings believable weight, charm, personality, and clarity.",
+      "detailedExplanation": "Codified by Frank Thomas & Ollie Johnston (*The Illusion of Life*, 1981) to give drawings believable weight, charm, personality, and clarity.\n\n**Style:** Core Craft | **Audience / Demographic:** Creators / Students\n**Term:** Disney Classics Framework | **Origin / Scope:** US / Global",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **The 12 Principles of Animation (Overview)** in action.",
+      "animationStyle": "Core Craft",
+      "demographic": "Creators / Students",
+      "productionTerm": "Disney Classics Framework",
+      "originCountry": "US / Global",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is the 12 principles of animation (overview)?",
+        "How does the 12 principles of animation (overview) work?"
+      ],
+      "searchKeywords": [
+        "the 12 principles of animation (overview)",
+        "animation",
+        "core craft"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_squash_stretch",
+      "canonicalName": "Squash and Stretch",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Animation",
+      "definition": "Flattening on impact and stretching mid-flight shows flexibility and speed—always preserving *consistent overall volume*.",
+      "simpleExplanation": "Flattening on impact and stretching mid-flight shows flexibility and speed—always preserving *consistent overall volume*.",
+      "detailedExplanation": "Flattening on impact and stretching mid-flight shows flexibility and speed—always preserving *consistent overall volume*.\n\n**Style:** Principle #1 | **Audience / Demographic:** All Styles\n**Term:** Weight & Volume | **Origin / Scope:** Global",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Squash and Stretch** in action.",
+      "animationStyle": "Principle #1",
+      "demographic": "All Styles",
+      "productionTerm": "Weight & Volume",
+      "originCountry": "Global",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is squash and stretch?",
+        "How does squash and stretch work?"
+      ],
+      "searchKeywords": [
+        "squash and stretch",
+        "animation",
+        "principle #1"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_anticipation",
+      "canonicalName": "Anticipation",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Animation",
+      "definition": "Brief wind-up motion (crouching before a leap) prepares viewers’ eyes naturally for the bold action about to burst.",
+      "simpleExplanation": "Brief wind-up motion (crouching before a leap) prepares viewers’ eyes naturally for the bold action about to burst.",
+      "detailedExplanation": "Brief wind-up motion (crouching before a leap) prepares viewers’ eyes naturally for the bold action about to burst.\n\n**Style:** Principle #2 | **Audience / Demographic:** All Styles\n**Term:** Telegraphing | **Origin / Scope:** Global",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Anticipation** in action.",
+      "animationStyle": "Principle #2",
+      "demographic": "All Styles",
+      "productionTerm": "Telegraphing",
+      "originCountry": "Global",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is anticipation?",
+        "How does anticipation work?"
+      ],
+      "searchKeywords": [
+        "anticipation",
+        "animation",
+        "principle #2"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_staging_clarity",
+      "canonicalName": "Staging",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Animation",
+      "definition": "Framing pose, light, and background cleanly so the audience instantly grasps the main story idea on first glance.",
+      "simpleExplanation": "Framing pose, light, and background cleanly so the audience instantly grasps the main story idea on first glance.",
+      "detailedExplanation": "Framing pose, light, and background cleanly so the audience instantly grasps the main story idea on first glance.\n\n**Style:** Principle #3 | **Audience / Demographic:** All Styles\n**Term:** Silhouette & Read | **Origin / Scope:** Global",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Staging** in action.",
+      "animationStyle": "Principle #3",
+      "demographic": "All Styles",
+      "productionTerm": "Silhouette & Read",
+      "originCountry": "Global",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is staging?",
+        "How does staging work?"
+      ],
+      "searchKeywords": [
+        "staging",
+        "animation",
+        "principle #3"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_straight_vs_pose",
+      "canonicalName": "Straight-Ahead vs. Pose-to-Pose",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Animation",
+      "definition": "**Straight-ahead** draws fluid wild motion (fire/water); **pose-to-pose** anchors planned story beats reliably before filling gaps.",
+      "simpleExplanation": "**Straight-ahead** draws fluid wild motion (fire/water); **pose-to-pose** anchors planned story beats reliably before filling gaps.",
+      "detailedExplanation": "**Straight-ahead** draws fluid wild motion (fire/water); **pose-to-pose** anchors planned story beats reliably before filling gaps.\n\n**Style:** Principle #4 | **Audience / Demographic:** All Styles\n**Term:** Workflow | **Origin / Scope:** Global",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Straight-Ahead vs. Pose-to-Pose** in action.",
+      "animationStyle": "Principle #4",
+      "demographic": "All Styles",
+      "productionTerm": "Workflow",
+      "originCountry": "Global",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is straight-ahead vs. pose-to-pose?",
+        "How does straight-ahead vs. pose-to-pose work?"
+      ],
+      "searchKeywords": [
+        "straight-ahead vs. pose-to-pose",
+        "animation",
+        "principle #4"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_follow_through",
+      "canonicalName": "Follow-Through & Overlapping Action",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Animation",
+      "definition": "Loose hair, capes, and arms keep swinging slightly *after* the torso halts—preventing stiff robotic pauses.",
+      "simpleExplanation": "Loose hair, capes, and arms keep swinging slightly *after* the torso halts—preventing stiff robotic pauses.",
+      "detailedExplanation": "Loose hair, capes, and arms keep swinging slightly *after* the torso halts—preventing stiff robotic pauses.\n\n**Style:** Principle #5 | **Audience / Demographic:** All Styles\n**Term:** Physics Inertia | **Origin / Scope:** Global",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Follow-Through & Overlapping Action** in action.",
+      "animationStyle": "Principle #5",
+      "demographic": "All Styles",
+      "productionTerm": "Physics Inertia",
+      "originCountry": "Global",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is follow-through & overlapping action?",
+        "How does follow-through & overlapping action work?"
+      ],
+      "searchKeywords": [
+        "follow-through & overlapping action",
+        "animation",
+        "principle #5"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_slow_in_out",
+      "canonicalName": "Slow In and Slow Out (Easing)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Animation",
+      "definition": "Natural bodies accelerate smoothly out of rest and decelerate gently to a stop—more drawings cluster near start/end poses.",
+      "simpleExplanation": "Natural bodies accelerate smoothly out of rest and decelerate gently to a stop—more drawings cluster near start/end poses.",
+      "detailedExplanation": "Natural bodies accelerate smoothly out of rest and decelerate gently to a stop—more drawings cluster near start/end poses.\n\n**Style:** Principle #6 | **Audience / Demographic:** All Styles\n**Term:** Spacing | **Origin / Scope:** Global",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Slow In and Slow Out (Easing)** in action.",
+      "animationStyle": "Principle #6",
+      "demographic": "All Styles",
+      "productionTerm": "Spacing",
+      "originCountry": "Global",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is slow in and slow out (easing)?",
+        "How does slow in and slow out (easing) work?"
+      ],
+      "searchKeywords": [
+        "slow in and slow out (easing)",
+        "animation",
+        "principle #6"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_arcs_motion",
+      "canonicalName": "Arcs of Motion",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Animation",
+      "definition": "Organic swinging arms, thrown balls, and head turns curve naturally along smooth elliptical arcs rather than robotic straight lines.",
+      "simpleExplanation": "Organic swinging arms, thrown balls, and head turns curve naturally along smooth elliptical arcs rather than robotic straight lines.",
+      "detailedExplanation": "Organic swinging arms, thrown balls, and head turns curve naturally along smooth elliptical arcs rather than robotic straight lines.\n\n**Style:** Principle #7 | **Audience / Demographic:** All Styles\n**Term:** Natural Curves | **Origin / Scope:** Global",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Arcs of Motion** in action.",
+      "animationStyle": "Principle #7",
+      "demographic": "All Styles",
+      "productionTerm": "Natural Curves",
+      "originCountry": "Global",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is arcs of motion?",
+        "How does arcs of motion work?"
+      ],
+      "searchKeywords": [
+        "arcs of motion",
+        "animation",
+        "principle #7"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_secondary_action",
+      "canonicalName": "Secondary Action",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Animation",
+      "definition": "Small extra gestures (tapping fingers, whistling while walking) enrich main mood without stealing spotlight.",
+      "simpleExplanation": "Small extra gestures (tapping fingers, whistling while walking) enrich main mood without stealing spotlight.",
+      "detailedExplanation": "Small extra gestures (tapping fingers, whistling while walking) enrich main mood without stealing spotlight.\n\n**Style:** Principle #8 | **Audience / Demographic:** All Styles\n**Term:** Character Life | **Origin / Scope:** Global",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Secondary Action** in action.",
+      "animationStyle": "Principle #8",
+      "demographic": "All Styles",
+      "productionTerm": "Character Life",
+      "originCountry": "Global",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is secondary action?",
+        "How does secondary action work?"
+      ],
+      "searchKeywords": [
+        "secondary action",
+        "animation",
+        "principle #8"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_timing_weight",
+      "canonicalName": "Timing & Spacing",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Animation",
+      "definition": "Frame counts express physical mass and comedy—fast snappiness reads light/energetic; slow deliberate pauses convey heaviness or sorrow.",
+      "simpleExplanation": "Frame counts express physical mass and comedy—fast snappiness reads light/energetic; slow deliberate pauses convey heaviness or sorrow.",
+      "detailedExplanation": "Frame counts express physical mass and comedy—fast snappiness reads light/energetic; slow deliberate pauses convey heaviness or sorrow.\n\n**Style:** Principle #9 | **Audience / Demographic:** All Styles\n**Term:** Weight & Mood | **Origin / Scope:** Global",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Timing & Spacing** in action.",
+      "animationStyle": "Principle #9",
+      "demographic": "All Styles",
+      "productionTerm": "Weight & Mood",
+      "originCountry": "Global",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is timing & spacing?",
+        "How does timing & spacing work?"
+      ],
+      "searchKeywords": [
+        "timing & spacing",
+        "animation",
+        "principle #9"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_exaggeration",
+      "canonicalName": "Exaggeration",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Animation",
+      "definition": "Pushing poses, jaw drops, and silhouettes slightly beyond literal reality amplifies truthfulness and emotional clarity.",
+      "simpleExplanation": "Pushing poses, jaw drops, and silhouettes slightly beyond literal reality amplifies truthfulness and emotional clarity.",
+      "detailedExplanation": "Pushing poses, jaw drops, and silhouettes slightly beyond literal reality amplifies truthfulness and emotional clarity.\n\n**Style:** Principle #10 | **Audience / Demographic:** All Styles\n**Term:** Expressive Push | **Origin / Scope:** Global",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Exaggeration** in action.",
+      "animationStyle": "Principle #10",
+      "demographic": "All Styles",
+      "productionTerm": "Expressive Push",
+      "originCountry": "Global",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is exaggeration?",
+        "How does exaggeration work?"
+      ],
+      "searchKeywords": [
+        "exaggeration",
+        "animation",
+        "principle #10"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_solid_drawing",
+      "canonicalName": "Solid Drawing (3D Form Sense)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Animation",
+      "definition": "Thinking in cylinders, spheres, perspective, and center of gravity ensures flat 2D characters feel believably three-dimensional.",
+      "simpleExplanation": "Thinking in cylinders, spheres, perspective, and center of gravity ensures flat 2D characters feel believably three-dimensional.",
+      "detailedExplanation": "Thinking in cylinders, spheres, perspective, and center of gravity ensures flat 2D characters feel believably three-dimensional.\n\n**Style:** Principle #11 | **Audience / Demographic:** All Styles\n**Term:** Volume & Balance | **Origin / Scope:** Global",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Solid Drawing (3D Form Sense)** in action.",
+      "animationStyle": "Principle #11",
+      "demographic": "All Styles",
+      "productionTerm": "Volume & Balance",
+      "originCountry": "Global",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is solid drawing (3d form sense)?",
+        "How does solid drawing (3d form sense) work?"
+      ],
+      "searchKeywords": [
+        "solid drawing (3d form sense)",
+        "animation",
+        "principle #11"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_appeal_char",
+      "canonicalName": "Appeal (Memorable Design)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Animation",
+      "definition": "Clear inviting silhouettes and charisma keep heroes *and* villains compelling to watch (distinct from mere \"cuteness\").",
+      "simpleExplanation": "Clear inviting silhouettes and charisma keep heroes *and* villains compelling to watch (distinct from mere \"cuteness\").",
+      "detailedExplanation": "Clear inviting silhouettes and charisma keep heroes *and* villains compelling to watch (distinct from mere \"cuteness\").\n\n**Style:** Principle #12 | **Audience / Demographic:** All Styles\n**Term:** Character Design | **Origin / Scope:** Global",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Appeal (Memorable Design)** in action.",
+      "animationStyle": "Principle #12",
+      "demographic": "All Styles",
+      "productionTerm": "Character Design",
+      "originCountry": "Global",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is appeal (memorable design)?",
+        "How does appeal (memorable design) work?"
+      ],
+      "searchKeywords": [
+        "appeal (memorable design)",
+        "animation",
+        "principle #12"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_model_sheet",
+      "canonicalName": "Character Model Sheet (Turnaround)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Animation",
+      "definition": "Multi-angle sheet (front, side, ¾, back + expressions) keeping dozens of animators drawing one character identically.",
+      "simpleExplanation": "Multi-angle sheet (front, side, ¾, back + expressions) keeping dozens of animators drawing one character identically.",
+      "detailedExplanation": "Multi-angle sheet (front, side, ¾, back + expressions) keeping dozens of animators drawing one character identically.\n\n**Style:** Pre-Production | **Audience / Demographic:** Industry\n**Term:** Consistency Guide | **Origin / Scope:** Global",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Character Model Sheet (Turnaround)** in action.",
+      "animationStyle": "Pre-Production",
+      "demographic": "Industry",
+      "productionTerm": "Consistency Guide",
+      "originCountry": "Global",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is character model sheet (turnaround)?",
+        "How does character model sheet (turnaround) work?"
+      ],
+      "searchKeywords": [
+        "character model sheet (turnaround)",
+        "animation",
+        "pre-production"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_expression_sheet",
+      "canonicalName": "Expression Sheet",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Animation",
+      "definition": "Catalog of core joy, rage, shock, shyness, and weary faces guiding nuanced acting across entire series.",
+      "simpleExplanation": "Catalog of core joy, rage, shock, shyness, and weary faces guiding nuanced acting across entire series.",
+      "detailedExplanation": "Catalog of core joy, rage, shock, shyness, and weary faces guiding nuanced acting across entire series.\n\n**Style:** Pre-Production | **Audience / Demographic:** Industry\n**Term:** Acting Guide | **Origin / Scope:** Global",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Expression Sheet** in action.",
+      "animationStyle": "Pre-Production",
+      "demographic": "Industry",
+      "productionTerm": "Acting Guide",
+      "originCountry": "Global",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is expression sheet?",
+        "How does expression sheet work?"
+      ],
+      "searchKeywords": [
+        "expression sheet",
+        "animation",
+        "pre-production"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_color_script",
+      "canonicalName": "Color Script",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Animation",
+      "definition": "Miniature thumbnail row charting shifting color palettes from bright Act I joy through cold Act II storm to warm resolution.",
+      "simpleExplanation": "Miniature thumbnail row charting shifting color palettes from bright Act I joy through cold Act II storm to warm resolution.",
+      "detailedExplanation": "Miniature thumbnail row charting shifting color palettes from bright Act I joy through cold Act II storm to warm resolution.\n\n**Style:** Pre-Production | **Audience / Demographic:** Industry\n**Term:** Mood Arc | **Origin / Scope:** Global",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Color Script** in action.",
+      "animationStyle": "Pre-Production",
+      "demographic": "Industry",
+      "productionTerm": "Mood Arc",
+      "originCountry": "Global",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is color script?",
+        "How does color script work?"
+      ],
+      "searchKeywords": [
+        "color script",
+        "animation",
+        "pre-production"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_lip_sync",
+      "canonicalName": "Lip Sync & Phoneme Shapes",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Animation",
+      "definition": "Matching stylized mouth shapes to pre-recorded vowel/consonant sounds cleanly (often slightly *before* audio peak!).",
+      "simpleExplanation": "Matching stylized mouth shapes to pre-recorded vowel/consonant sounds cleanly (often slightly *before* audio peak!).",
+      "detailedExplanation": "Matching stylized mouth shapes to pre-recorded vowel/consonant sounds cleanly (often slightly *before* audio peak!).\n\n**Style:** 2D / 3D Craft | **Audience / Demographic:** Industry\n**Term:** Dialogue Sync | **Origin / Scope:** Global",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Lip Sync & Phoneme Shapes** in action.",
+      "animationStyle": "2D / 3D Craft",
+      "demographic": "Industry",
+      "productionTerm": "Dialogue Sync",
+      "originCountry": "Global",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is lip sync & phoneme shapes?",
+        "How does lip sync & phoneme shapes work?"
+      ],
+      "searchKeywords": [
+        "lip sync & phoneme shapes",
+        "animation",
+        "2d / 3d craft"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_x_sheet_dopesheet",
+      "canonicalName": "Exposure Sheet (X-Sheet / Dope Sheet)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Animation",
+      "definition": "Vertical frame-by-frame chart organizing dialogue syllables, camera moves, layers, and holds across entire scenes.",
+      "simpleExplanation": "Vertical frame-by-frame chart organizing dialogue syllables, camera moves, layers, and holds across entire scenes.",
+      "detailedExplanation": "Vertical frame-by-frame chart organizing dialogue syllables, camera moves, layers, and holds across entire scenes.\n\n**Style:** Production | **Audience / Demographic:** Industry\n**Term:** Timing Table | **Origin / Scope:** Global / Japan",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Exposure Sheet (X-Sheet / Dope Sheet)** in action.",
+      "animationStyle": "Production",
+      "demographic": "Industry",
+      "productionTerm": "Timing Table",
+      "originCountry": "Global / Japan",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is exposure sheet (x-sheet / dope sheet)?",
+        "How does exposure sheet (x-sheet / dope sheet) work?"
+      ],
+      "searchKeywords": [
+        "exposure sheet (x-sheet / dope sheet)",
+        "animation",
+        "production"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_animatic_board",
+      "canonicalName": "Animatic (Story Reel)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Animation",
+      "definition": "Rough storyboard panels synced to temporary voice/sound letting teams fix story flaws cheaply before animating!",
+      "simpleExplanation": "Rough storyboard panels synced to temporary voice/sound letting teams fix story flaws cheaply before animating!",
+      "detailedExplanation": "Rough storyboard panels synced to temporary voice/sound letting teams fix story flaws cheaply before animating!\n\n**Style:** Pre-Production | **Audience / Demographic:** Industry\n**Term:** Editorial Test | **Origin / Scope:** Global",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Animatic (Story Reel)** in action.",
+      "animationStyle": "Pre-Production",
+      "demographic": "Industry",
+      "productionTerm": "Editorial Test",
+      "originCountry": "Global",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is animatic (story reel)?",
+        "How does animatic (story reel) work?"
+      ],
+      "searchKeywords": [
+        "animatic (story reel)",
+        "animation",
+        "pre-production"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_sakuga_mad_genga",
+      "canonicalName": "Genga Man vs. Director of Animation",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Anime",
+      "definition": "Chief Animation Directors polish key animators’ varying styles consistently so characters keep uniform proportions across episodes.",
+      "simpleExplanation": "Chief Animation Directors polish key animators’ varying styles consistently so characters keep uniform proportions across episodes.",
+      "detailedExplanation": "Chief Animation Directors polish key animators’ varying styles consistently so characters keep uniform proportions across episodes.\n\n**Style:** Production | **Audience / Demographic:** Industry\n**Term:** Quality Control | **Origin / Scope:** Japan",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Genga Man vs. Director of Animation** in action.",
+      "animationStyle": "Production",
+      "demographic": "Industry",
+      "productionTerm": "Quality Control",
+      "originCountry": "Japan",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is genga man vs. director of animation?",
+        "How does genga man vs. director of animation work?"
+      ],
+      "searchKeywords": [
+        "genga man vs. director of animation",
+        "anime",
+        "production"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_chibi_sd",
+      "canonicalName": "Chibi / Super-Deformed (SD) Style",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Anime",
+      "definition": "Cute tiny-body, oversized-head caricatures swapped briefly into tense anime scenes for playful comedic relief.",
+      "simpleExplanation": "Cute tiny-body, oversized-head caricatures swapped briefly into tense anime scenes for playful comedic relief.",
+      "detailedExplanation": "Cute tiny-body, oversized-head caricatures swapped briefly into tense anime scenes for playful comedic relief.\n\n**Style:** 2D Humor | **Audience / Demographic:** All Ages\n**Term:** Exaggerated Visual | **Origin / Scope:** Japan",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Chibi / Super-Deformed (SD) Style** in action.",
+      "animationStyle": "2D Humor",
+      "demographic": "All Ages",
+      "productionTerm": "Exaggerated Visual",
+      "originCountry": "Japan",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is chibi / super-deformed (sd) style?",
+        "How does chibi / super-deformed (sd) style work?"
+      ],
+      "searchKeywords": [
+        "chibi / super-deformed (sd) style",
+        "anime",
+        "2d humor"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_speed_lines",
+      "canonicalName": "Speed Lines & Impact Frames",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Anime",
+      "definition": "Radiating black/white ink lines and stark high-contrast split-second flashes intensifying kinetic impact effortlessly.",
+      "simpleExplanation": "Radiating black/white ink lines and stark high-contrast split-second flashes intensifying kinetic impact effortlessly.",
+      "detailedExplanation": "Radiating black/white ink lines and stark high-contrast split-second flashes intensifying kinetic impact effortlessly.\n\n**Style:** 2D Visual Language | **Audience / Demographic:** Action / Manga\n**Term:** Dynamic Energy | **Origin / Scope:** Japan",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Speed Lines & Impact Frames** in action.",
+      "animationStyle": "2D Visual Language",
+      "demographic": "Action / Manga",
+      "productionTerm": "Dynamic Energy",
+      "originCountry": "Japan",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is speed lines & impact frames?",
+        "How does speed lines & impact frames work?"
+      ],
+      "searchKeywords": [
+        "speed lines & impact frames",
+        "anime",
+        "2d visual language"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_sweatdrop_tropes",
+      "canonicalName": "Visual Emotion Symbols (Sweatdrop, Blush Lines, Cross-Vein)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Anime",
+      "definition": "Playful comic symbols telegraphing awkward embarrassment, shyness, or exasperation immediately in a single glance.",
+      "simpleExplanation": "Playful comic symbols telegraphing awkward embarrassment, shyness, or exasperation immediately in a single glance.",
+      "detailedExplanation": "Playful comic symbols telegraphing awkward embarrassment, shyness, or exasperation immediately in a single glance.\n\n**Style:** 2D Iconography | **Audience / Demographic:** All Ages\n**Term:** Graphic Shorthand | **Origin / Scope:** Japan",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Visual Emotion Symbols (Sweatdrop, Blush Lines, Cross-Vein)** in action.",
+      "animationStyle": "2D Iconography",
+      "demographic": "All Ages",
+      "productionTerm": "Graphic Shorthand",
+      "originCountry": "Japan",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is visual emotion symbols (sweatdrop, blush lines, cross-vein)?",
+        "How does visual emotion symbols (sweatdrop, blush lines, cross-vein) work?"
+      ],
+      "searchKeywords": [
+        "visual emotion symbols (sweatdrop, blush lines, cross-vein)",
+        "anime",
+        "2d iconography"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_cel_shading_toon",
+      "canonicalName": "Cel Shading (Toon Rendering)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Animation",
+      "definition": "3D lighting shader quantizing smooth gradients into crisp flat color bands + bold outlines echoing classic hand-painted animation.",
+      "simpleExplanation": "3D lighting shader quantizing smooth gradients into crisp flat color bands + bold outlines echoing classic hand-painted animation.",
+      "detailedExplanation": "3D lighting shader quantizing smooth gradients into crisp flat color bands + bold outlines echoing classic hand-painted animation.\n\n**Style:** 3D CGI | **Audience / Demographic:** Anime & Games\n**Term:** Stylized Shader | **Origin / Scope:** Global",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Cel Shading (Toon Rendering)** in action.",
+      "animationStyle": "3D CGI",
+      "demographic": "Anime & Games",
+      "productionTerm": "Stylized Shader",
+      "originCountry": "Global",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is cel shading (toon rendering)?",
+        "How does cel shading (toon rendering) work?"
+      ],
+      "searchKeywords": [
+        "cel shading (toon rendering)",
+        "animation",
+        "3d cgi"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_rigging_blendshapes",
+      "canonicalName": "Facial Blendshapes (Shape Keys)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Animation",
+      "definition": "Sculpted target expressions (smile, blink, brow furrow) blended smoothly to craft lifelike 3D acting.",
+      "simpleExplanation": "Sculpted target expressions (smile, blink, brow furrow) blended smoothly to craft lifelike 3D acting.",
+      "detailedExplanation": "Sculpted target expressions (smile, blink, brow furrow) blended smoothly to craft lifelike 3D acting.\n\n**Style:** 3D CGI | **Audience / Demographic:** Industry\n**Term:** Rigging | **Origin / Scope:** Global",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Facial Blendshapes (Shape Keys)** in action.",
+      "animationStyle": "3D CGI",
+      "demographic": "Industry",
+      "productionTerm": "Rigging",
+      "originCountry": "Global",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is facial blendshapes (shape keys)?",
+        "How does facial blendshapes (shape keys) work?"
+      ],
+      "searchKeywords": [
+        "facial blendshapes (shape keys)",
+        "animation",
+        "3d cgi"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_simulation_cloth_hair",
+      "canonicalName": "Cloth, Hair & Fluid Simulation",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Animation",
+      "definition": "Automated secondary physics driving realistic fluttering capes, splashing water, smoke wisps, and rolling snow.",
+      "simpleExplanation": "Automated secondary physics driving realistic fluttering capes, splashing water, smoke wisps, and rolling snow.",
+      "detailedExplanation": "Automated secondary physics driving realistic fluttering capes, splashing water, smoke wisps, and rolling snow.\n\n**Style:** 3D FX | **Audience / Demographic:** Industry\n**Term:** Physics Solver | **Origin / Scope:** Global",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Cloth, Hair & Fluid Simulation** in action.",
+      "animationStyle": "3D FX",
+      "demographic": "Industry",
+      "productionTerm": "Physics Solver",
+      "originCountry": "Global",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is cloth, hair & fluid simulation?",
+        "How does cloth, hair & fluid simulation work?"
+      ],
+      "searchKeywords": [
+        "cloth, hair & fluid simulation",
+        "animation",
+        "3d fx"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_render_farm",
+      "canonicalName": "Render Farm (Cloud/Cluster Rendering)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Animation",
+      "definition": "Thousands of networked processors rendering final lit 3D movie frames—complex shots can take hours per single frame!",
+      "simpleExplanation": "Thousands of networked processors rendering final lit 3D movie frames—complex shots can take hours per single frame!",
+      "detailedExplanation": "Thousands of networked processors rendering final lit 3D movie frames—complex shots can take hours per single frame!\n\n**Style:** 3D Pipeline | **Audience / Demographic:** Industry\n**Term:** Compute | **Origin / Scope:** Global",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Render Farm (Cloud/Cluster Rendering)** in action.",
+      "animationStyle": "3D Pipeline",
+      "demographic": "Industry",
+      "productionTerm": "Compute",
+      "originCountry": "Global",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is render farm (cloud/cluster rendering)?",
+        "How does render farm (cloud/cluster rendering) work?"
+      ],
+      "searchKeywords": [
+        "render farm (cloud/cluster rendering)",
+        "animation",
+        "3d pipeline"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_line_art_cleanup",
+      "canonicalName": "Clean-Up Animation & Ink-and-Paint",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Animation",
+      "definition": "Transforms loose expressive animator sketches into crisp uniform closed contours ready for seamless flat color fills.",
+      "simpleExplanation": "Transforms loose expressive animator sketches into crisp uniform closed contours ready for seamless flat color fills.",
+      "detailedExplanation": "Transforms loose expressive animator sketches into crisp uniform closed contours ready for seamless flat color fills.\n\n**Style:** 2D Production | **Audience / Demographic:** Industry\n**Term:** Final Line Art | **Origin / Scope:** Global",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Clean-Up Animation & Ink-and-Paint** in action.",
+      "animationStyle": "2D Production",
+      "demographic": "Industry",
+      "productionTerm": "Final Line Art",
+      "originCountry": "Global",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is clean-up animation & ink-and-paint?",
+        "How does clean-up animation & ink-and-paint work?"
+      ],
+      "searchKeywords": [
+        "clean-up animation & ink-and-paint",
+        "animation",
+        "2d production"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_loop_cycle_walk",
+      "canonicalName": "Walk Cycle & Looping Animation",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Animation",
+      "definition": "Seamless repeating stride (Contact → Down → Passing → Up) foundational to both games and episodic cartoons.",
+      "simpleExplanation": "Seamless repeating stride (Contact → Down → Passing → Up) foundational to both games and episodic cartoons.",
+      "detailedExplanation": "Seamless repeating stride (Contact → Down → Passing → Up) foundational to both games and episodic cartoons.\n\n**Style:** 2D / 3D Basics | **Audience / Demographic:** All Ages\n**Term:** Reusable Motion | **Origin / Scope:** Global",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Walk Cycle & Looping Animation** in action.",
+      "animationStyle": "2D / 3D Basics",
+      "demographic": "All Ages",
+      "productionTerm": "Reusable Motion",
+      "originCountry": "Global",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is walk cycle & looping animation?",
+        "How does walk cycle & looping animation work?"
+      ],
+      "searchKeywords": [
+        "walk cycle & looping animation",
+        "animation",
+        "2d / 3d basics"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_parallax_scrolling",
+      "canonicalName": "Multiplane Camera & Parallax Depth",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Animation",
+      "definition": "Sliding foreground leaves fast, midground moderate, and distant mountains slowly creates breathtaking layered 3D depth in flat 2D!",
+      "simpleExplanation": "Sliding foreground leaves fast, midground moderate, and distant mountains slowly creates breathtaking layered 3D depth in flat 2D!",
+      "detailedExplanation": "Sliding foreground leaves fast, midground moderate, and distant mountains slowly creates breathtaking layered 3D depth in flat 2D!\n\n**Style:** 2D Camera | **Audience / Demographic:** Classic / Modern\n**Term:** Depth Illusion | **Origin / Scope:** Global",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Multiplane Camera & Parallax Depth** in action.",
+      "animationStyle": "2D Camera",
+      "demographic": "Classic / Modern",
+      "productionTerm": "Depth Illusion",
+      "originCountry": "Global",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is multiplane camera & parallax depth?",
+        "How does multiplane camera & parallax depth work?"
+      ],
+      "searchKeywords": [
+        "multiplane camera & parallax depth",
+        "animation",
+        "2d camera"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_adult_animation",
+      "canonicalName": "Adult Animation (Drama & Satire)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Cartoons",
+      "definition": "Mature animated comedies, political satires, and poignant dramas proving animation is a **medium**, never strictly a kids’ genre.",
+      "simpleExplanation": "Mature animated comedies, political satires, and poignant dramas proving animation is a **medium**, never strictly a kids’ genre.",
+      "detailedExplanation": "Mature animated comedies, political satires, and poignant dramas proving animation is a **medium**, never strictly a kids’ genre.\n\n**Style:** 2D / 3D | **Audience / Demographic:** Adults\n**Term:** Audience Category | **Origin / Scope:** Global",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Adult Animation (Drama & Satire)** in action.",
+      "animationStyle": "2D / 3D",
+      "demographic": "Adults",
+      "productionTerm": "Audience Category",
+      "originCountry": "Global",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is adult animation (drama & satire)?",
+        "How does adult animation (drama & satire) work?"
+      ],
+      "searchKeywords": [
+        "adult animation (drama & satire)",
+        "cartoons",
+        "2d / 3d"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_stop_mo_replacement",
+      "canonicalName": "Replacement Animation (3D-Printed Faces)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Animation",
+      "definition": "Swapping hundreds of crisp modular sculpted expressions frame-by-frame to achieve dazzling smooth speech in stop-motion.",
+      "simpleExplanation": "Swapping hundreds of crisp modular sculpted expressions frame-by-frame to achieve dazzling smooth speech in stop-motion.",
+      "detailedExplanation": "Swapping hundreds of crisp modular sculpted expressions frame-by-frame to achieve dazzling smooth speech in stop-motion.\n\n**Style:** Stop-Motion | **Audience / Demographic:** Industry\n**Term:** Modern Stop-Mo | **Origin / Scope:** Global",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Replacement Animation (3D-Printed Faces)** in action.",
+      "animationStyle": "Stop-Motion",
+      "demographic": "Industry",
+      "productionTerm": "Modern Stop-Mo",
+      "originCountry": "Global",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is replacement animation (3d-printed faces)?",
+        "How does replacement animation (3d-printed faces) work?"
+      ],
+      "searchKeywords": [
+        "replacement animation (3d-printed faces)",
+        "animation",
+        "stop-motion"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_opening_ending_op_ed",
+      "canonicalName": "Anime Opening (OP) & Ending (ED) Credits",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Anime",
+      "definition": "Artful 90-second musical mini-films weaving theme songs, visual foreshadowing, and mood tones wrapping each episode.",
+      "simpleExplanation": "Artful 90-second musical mini-films weaving theme songs, visual foreshadowing, and mood tones wrapping each episode.",
+      "detailedExplanation": "Artful 90-second musical mini-films weaving theme songs, visual foreshadowing, and mood tones wrapping each episode.\n\n**Style:** TV Format | **Audience / Demographic:** All Ages\n**Term:** Signature Ritual | **Origin / Scope:** Japan",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Anime Opening (OP) & Ending (ED) Credits** in action.",
+      "animationStyle": "TV Format",
+      "demographic": "All Ages",
+      "productionTerm": "Signature Ritual",
+      "originCountry": "Japan",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is anime opening (op) & ending (ed) credits?",
+        "How does anime opening (op) & ending (ed) credits work?"
+      ],
+      "searchKeywords": [
+        "anime opening (op) & ending (ed) credits",
+        "anime",
+        "tv format"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_eyecatch_bumper",
+      "canonicalName": "Eyecatch (Commercial Bumper)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Anime",
+      "definition": "Snappy 2–5 second illustrated card announcing ad breaks mid-episode with memorable sound cues.",
+      "simpleExplanation": "Snappy 2–5 second illustrated card announcing ad breaks mid-episode with memorable sound cues.",
+      "detailedExplanation": "Snappy 2–5 second illustrated card announcing ad breaks mid-episode with memorable sound cues.\n\n**Style:** TV Format | **Audience / Demographic:** All Ages\n**Term:** Transition | **Origin / Scope:** Japan",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Eyecatch (Commercial Bumper)** in action.",
+      "animationStyle": "TV Format",
+      "demographic": "All Ages",
+      "productionTerm": "Transition",
+      "originCountry": "Japan",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is eyecatch (commercial bumper)?",
+        "How does eyecatch (commercial bumper) work?"
+      ],
+      "searchKeywords": [
+        "eyecatch (commercial bumper)",
+        "anime",
+        "tv format"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_production_committee",
+      "canonicalName": "Production Committee Model",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Anime",
+      "definition": "Consortium of publishers, broadcasters, music labels, and toy firms sharing investment risk and rights across anime releases.",
+      "simpleExplanation": "Consortium of publishers, broadcasters, music labels, and toy firms sharing investment risk and rights across anime releases.",
+      "detailedExplanation": "Consortium of publishers, broadcasters, music labels, and toy firms sharing investment risk and rights across anime releases.\n\n**Style:** Industry Business | **Audience / Demographic:** Industry\n**Term:** Co-Financing | **Origin / Scope:** Japan",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Production Committee Model** in action.",
+      "animationStyle": "Industry Business",
+      "demographic": "Industry",
+      "productionTerm": "Co-Financing",
+      "originCountry": "Japan",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is production committee model?",
+        "How does production committee model work?"
+      ],
+      "searchKeywords": [
+        "production committee model",
+        "anime",
+        "industry business"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_simuldub_simulcast",
+      "canonicalName": "Simulcast Streaming",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Anime",
+      "definition": "Authorized streaming translating and airing episodes worldwide shortly after Japanese broadcast—shrinking historic multi-year waits.",
+      "simpleExplanation": "Authorized streaming translating and airing episodes worldwide shortly after Japanese broadcast—shrinking historic multi-year waits.",
+      "detailedExplanation": "Authorized streaming translating and airing episodes worldwide shortly after Japanese broadcast—shrinking historic multi-year waits.\n\n**Style:** Distribution | **Audience / Demographic:** Global Fans\n**Term:** Near-Simultaneous Release | **Origin / Scope:** International",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Simulcast Streaming** in action.",
+      "animationStyle": "Distribution",
+      "demographic": "Global Fans",
+      "productionTerm": "Near-Simultaneous Release",
+      "originCountry": "International",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is simulcast streaming?",
+        "How does simulcast streaming work?"
+      ],
+      "searchKeywords": [
+        "simulcast streaming",
+        "anime",
+        "distribution"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_amv_fanart",
+      "canonicalName": "Fanart, AMVs & Respecting Creator Rights",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Anime",
+      "definition": "Creative community tributes—always distinguish appreciative non-commercial fan works from infringing full-episode piracy.",
+      "simpleExplanation": "Creative community tributes—always distinguish appreciative non-commercial fan works from infringing full-episode piracy.",
+      "detailedExplanation": "Creative community tributes—always distinguish appreciative non-commercial fan works from infringing full-episode piracy.\n\n**Style:** Fandom | **Audience / Demographic:** Community\n**Term:** Fan Culture | **Origin / Scope:** Global",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Fanart, AMVs & Respecting Creator Rights** in action.",
+      "animationStyle": "Fandom",
+      "demographic": "Community",
+      "productionTerm": "Fan Culture",
+      "originCountry": "Global",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is fanart, amvs & respecting creator rights?",
+        "How does fanart, amvs & respecting creator rights work?"
+      ],
+      "searchKeywords": [
+        "fanart, amvs & respecting creator rights",
+        "anime",
+        "fandom"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_cosplay_intro",
+      "canonicalName": "Cosplay (Costume Play)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Anime",
+      "definition": "Craft-focused hobby designing handmade costumes, props, wigs, and makeup celebrating beloved anime, game, or film characters.",
+      "simpleExplanation": "Craft-focused hobby designing handmade costumes, props, wigs, and makeup celebrating beloved anime, game, or film characters.",
+      "detailedExplanation": "Craft-focused hobby designing handmade costumes, props, wigs, and makeup celebrating beloved anime, game, or film characters.\n\n**Style:** Fandom | **Audience / Demographic:** Conventions\n**Term:** Creative Craft | **Origin / Scope:** Global",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Cosplay (Costume Play)** in action.",
+      "animationStyle": "Fandom",
+      "demographic": "Conventions",
+      "productionTerm": "Creative Craft",
+      "originCountry": "Global",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is cosplay (costume play)?",
+        "How does cosplay (costume play) work?"
+      ],
+      "searchKeywords": [
+        "cosplay (costume play)",
+        "anime",
+        "fandom"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_anim_academy_award",
+      "canonicalName": "Best Animated Feature (Oscar Category)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Entertainment Awards",
+      "definition": "Introduced by the Academy for 2001 films honoring feature-length theatrical achievements across 2D, CGI, and stop-motion.",
+      "simpleExplanation": "Introduced by the Academy for 2001 films honoring feature-length theatrical achievements across 2D, CGI, and stop-motion.",
+      "detailedExplanation": "Introduced by the Academy for 2001 films honoring feature-length theatrical achievements across 2D, CGI, and stop-motion.\n\n**Style:** Film Honors | **Audience / Demographic:** Global\n**Term:** Annual Award | **Origin / Scope:** International / US",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Best Animated Feature (Oscar Category)** in action.",
+      "animationStyle": "Film Honors",
+      "demographic": "Global",
+      "productionTerm": "Annual Award",
+      "originCountry": "International / US",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is best animated feature (oscar category)?",
+        "How does best animated feature (oscar category) work?"
+      ],
+      "searchKeywords": [
+        "best animated feature (oscar category)",
+        "entertainment awards",
+        "film honors"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_annie_annecy",
+      "canonicalName": "Annie Awards & Annecy Festival",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Entertainment Awards",
+      "definition": "**Annecy** (France) is the premier international animation festival; **Annie Awards** celebrate craft across directing, storyboarding, and FX.",
+      "simpleExplanation": "**Annecy** (France) is the premier international animation festival; **Annie Awards** celebrate craft across directing, storyboarding, and FX.",
+      "detailedExplanation": "**Annecy** (France) is the premier international animation festival; **Annie Awards** celebrate craft across directing, storyboarding, and FX.\n\n**Style:** Animation Honors | **Audience / Demographic:** Industry\n**Term:** Dedicated Honors | **Origin / Scope:** US / France",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Annie Awards & Annecy Festival** in action.",
+      "animationStyle": "Animation Honors",
+      "demographic": "Industry",
+      "productionTerm": "Dedicated Honors",
+      "originCountry": "US / France",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is annie awards & annecy festival?",
+        "How does annie awards & annecy festival work?"
+      ],
+      "searchKeywords": [
+        "annie awards & annecy festival",
+        "entertainment awards",
+        "animation honors"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_storyboard_vs_layout",
+      "canonicalName": "Storyboard vs. Layout Artist",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Animation",
+      "definition": "**Storyboard** maps rough story beats and jokes; **Layout** refines precise camera lens perspective, scale, and background guides.",
+      "simpleExplanation": "**Storyboard** maps rough story beats and jokes; **Layout** refines precise camera lens perspective, scale, and background guides.",
+      "detailedExplanation": "**Storyboard** maps rough story beats and jokes; **Layout** refines precise camera lens perspective, scale, and background guides.\n\n**Style:** Pre-Production | **Audience / Demographic:** Industry\n**Term:** Camera Staging | **Origin / Scope:** Global",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Storyboard vs. Layout Artist** in action.",
+      "animationStyle": "Pre-Production",
+      "demographic": "Industry",
+      "productionTerm": "Camera Staging",
+      "originCountry": "Global",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is storyboard vs. layout artist?",
+        "How does storyboard vs. layout artist work?"
+      ],
+      "searchKeywords": [
+        "storyboard vs. layout artist",
+        "animation",
+        "pre-production"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_aspect_safe_title",
+      "canonicalName": "Title Safe & Action Safe Margins",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Animation",
+      "definition": "Historical frame guides ensuring vital eyes and subtitles never clip off older TV screen edges.",
+      "simpleExplanation": "Historical frame guides ensuring vital eyes and subtitles never clip off older TV screen edges.",
+      "detailedExplanation": "Historical frame guides ensuring vital eyes and subtitles never clip off older TV screen edges.\n\n**Style:** Broadcast | **Audience / Demographic:** Industry\n**Term:** Technical Spec | **Origin / Scope:** Global",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Title Safe & Action Safe Margins** in action.",
+      "animationStyle": "Broadcast",
+      "demographic": "Industry",
+      "productionTerm": "Technical Spec",
+      "originCountry": "Global",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is title safe & action safe margins?",
+        "How does title safe & action safe margins work?"
+      ],
+      "searchKeywords": [
+        "title safe & action safe margins",
+        "animation",
+        "broadcast"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_squash_facial_rubber",
+      "canonicalName": "Overshoot & Settling",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Animation",
+      "definition": "Letting a swinging head or menu pop slightly past its target before easing gently back gives lively elastic spring.",
+      "simpleExplanation": "Letting a swinging head or menu pop slightly past its target before easing gently back gives lively elastic spring.",
+      "detailedExplanation": "Letting a swinging head or menu pop slightly past its target before easing gently back gives lively elastic spring.\n\n**Style:** Motion Polish | **Audience / Demographic:** All Styles\n**Term:** Organic Finish | **Origin / Scope:** Global",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Overshoot & Settling** in action.",
+      "animationStyle": "Motion Polish",
+      "demographic": "All Styles",
+      "productionTerm": "Organic Finish",
+      "originCountry": "Global",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is overshoot & settling?",
+        "How does overshoot & settling work?"
+      ],
+      "searchKeywords": [
+        "overshoot & settling",
+        "animation",
+        "motion polish"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_silent_visual_gags",
+      "canonicalName": "Visual Gag & Pantomime Storytelling",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Cartoons",
+      "definition": "Silent slapstick sequences crossing language barriers effortlessly without translating a single line of speech.",
+      "simpleExplanation": "Silent slapstick sequences crossing language barriers effortlessly without translating a single line of speech.",
+      "detailedExplanation": "Silent slapstick sequences crossing language barriers effortlessly without translating a single line of speech.\n\n**Style:** Comedy | **Audience / Demographic:** All Ages\n**Term:** Universal Language | **Origin / Scope:** Global",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Visual Gag & Pantomime Storytelling** in action.",
+      "animationStyle": "Comedy",
+      "demographic": "All Ages",
+      "productionTerm": "Universal Language",
+      "originCountry": "Global",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is visual gag & pantomime storytelling?",
+        "How does visual gag & pantomime storytelling work?"
+      ],
+      "searchKeywords": [
+        "visual gag & pantomime storytelling",
+        "cartoons",
+        "comedy"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_chroma_lighting_mood",
+      "canonicalName": "Color Keys & Lighting Continuity",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Animation",
+      "definition": "Establishing directional sun, warm lamp pools, and shadow hues keeping every frame inside one believable atmosphere.",
+      "simpleExplanation": "Establishing directional sun, warm lamp pools, and shadow hues keeping every frame inside one believable atmosphere.",
+      "detailedExplanation": "Establishing directional sun, warm lamp pools, and shadow hues keeping every frame inside one believable atmosphere.\n\n**Style:** Art Direction | **Audience / Demographic:** Industry\n**Term:** Visual Coherence | **Origin / Scope:** Global",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Color Keys & Lighting Continuity** in action.",
+      "animationStyle": "Art Direction",
+      "demographic": "Industry",
+      "productionTerm": "Visual Coherence",
+      "originCountry": "Global",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is color keys & lighting continuity?",
+        "How does color keys & lighting continuity work?"
+      ],
+      "searchKeywords": [
+        "color keys & lighting continuity",
+        "animation",
+        "art direction"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_frame_interpolation",
+      "canonicalName": "24 fps Hand-Animation vs. AI Frame Interpolation",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Animation",
+      "definition": "Smooth automated frame-blending often breaks intentional stepped timing (*on 2s/3s*) and smear frames chosen deliberately by artists.",
+      "simpleExplanation": "Smooth automated frame-blending often breaks intentional stepped timing (*on 2s/3s*) and smear frames chosen deliberately by artists.",
+      "detailedExplanation": "Smooth automated frame-blending often breaks intentional stepped timing (*on 2s/3s*) and smear frames chosen deliberately by artists.\n\n**Style:** Technical Debate | **Audience / Demographic:** Industry\n**Term:** Artistic Intent | **Origin / Scope:** Global",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **24 fps Hand-Animation vs. AI Frame Interpolation** in action.",
+      "animationStyle": "Technical Debate",
+      "demographic": "Industry",
+      "productionTerm": "Artistic Intent",
+      "originCountry": "Global",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is 24 fps hand-animation vs. ai frame interpolation?",
+        "How does 24 fps hand-animation vs. ai frame interpolation work?"
+      ],
+      "searchKeywords": [
+        "24 fps hand-animation vs. ai frame interpolation",
+        "animation",
+        "technical debate"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_pixel_art_animation",
+      "canonicalName": "Pixel Art Animation (Indie Games)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Animation",
+      "definition": "Crisp intentional grid craft maximizing silhouette clarity, limited palettes, and expressive tiny sprite frames.",
+      "simpleExplanation": "Crisp intentional grid craft maximizing silhouette clarity, limited palettes, and expressive tiny sprite frames.",
+      "detailedExplanation": "Crisp intentional grid craft maximizing silhouette clarity, limited palettes, and expressive tiny sprite frames.\n\n**Style:** Low-Res 2D | **Audience / Demographic:** All Ages\n**Term:** Grid Craft | **Origin / Scope:** Global",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Pixel Art Animation (Indie Games)** in action.",
+      "animationStyle": "Low-Res 2D",
+      "demographic": "All Ages",
+      "productionTerm": "Grid Craft",
+      "originCountry": "Global",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is pixel art animation (indie games)?",
+        "How does pixel art animation (indie games) work?"
+      ],
+      "searchKeywords": [
+        "pixel art animation (indie games)",
+        "animation",
+        "low-res 2d"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_motion_comic",
+      "canonicalName": "Motion Comic",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Animation",
+      "definition": "Static comic artwork layered lightly with gentle pans, voices, music, and particle glows bridging print and full TV.",
+      "simpleExplanation": "Static comic artwork layered lightly with gentle pans, voices, music, and particle glows bridging print and full TV.",
+      "detailedExplanation": "Static comic artwork layered lightly with gentle pans, voices, music, and particle glows bridging print and full TV.\n\n**Style:** Hybrid | **Audience / Demographic:** All Ages\n**Term:** Minimal Anim | **Origin / Scope:** Global",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Motion Comic** in action.",
+      "animationStyle": "Hybrid",
+      "demographic": "All Ages",
+      "productionTerm": "Minimal Anim",
+      "originCountry": "Global",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is motion comic?",
+        "How does motion comic work?"
+      ],
+      "searchKeywords": [
+        "motion comic",
+        "animation",
+        "hybrid"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_shadow_puppet_anim",
+      "canonicalName": "Silhouette / Paper-Cutout Animation",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Animation",
+      "definition": "Backlit dramatic flat silhouettes—pioneered notably in early 1926 feature *The Adventures of Prince Achmed*.",
+      "simpleExplanation": "Backlit dramatic flat silhouettes—pioneered notably in early 1926 feature *The Adventures of Prince Achmed*.",
+      "detailedExplanation": "Backlit dramatic flat silhouettes—pioneered notably in early 1926 feature *The Adventures of Prince Achmed*.\n\n**Style:** 2D Craft | **Audience / Demographic:** All Ages\n**Term:** Historic Art | **Origin / Scope:** Global",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Silhouette / Paper-Cutout Animation** in action.",
+      "animationStyle": "2D Craft",
+      "demographic": "All Ages",
+      "productionTerm": "Historic Art",
+      "originCountry": "Global",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is silhouette / paper-cutout animation?",
+        "How does silhouette / paper-cutout animation work?"
+      ],
+      "searchKeywords": [
+        "silhouette / paper-cutout animation",
+        "animation",
+        "2d craft"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_sand_glass_anim",
+      "canonicalName": "Sand & Paint-on-Glass Animation",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Animation",
+      "definition": "Poetic direct-under-camera technique reshaping backlit sand or wet oil paint live for mesmerizing dreamlike morphs.",
+      "simpleExplanation": "Poetic direct-under-camera technique reshaping backlit sand or wet oil paint live for mesmerizing dreamlike morphs.",
+      "detailedExplanation": "Poetic direct-under-camera technique reshaping backlit sand or wet oil paint live for mesmerizing dreamlike morphs.\n\n**Style:** Experimental | **Audience / Demographic:** Art / Festivals\n**Term:** Tactile Fine Art | **Origin / Scope:** Global",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Sand & Paint-on-Glass Animation** in action.",
+      "animationStyle": "Experimental",
+      "demographic": "Art / Festivals",
+      "productionTerm": "Tactile Fine Art",
+      "originCountry": "Global",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is sand & paint-on-glass animation?",
+        "How does sand & paint-on-glass animation work?"
+      ],
+      "searchKeywords": [
+        "sand & paint-on-glass animation",
+        "animation",
+        "experimental"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_experimental_abstract",
+      "canonicalName": "Abstract & Experimental Animation",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Animation",
+      "definition": "Non-narrative dancing geometry, ink, and colors choreographed purely to musical rhythm and emotion.",
+      "simpleExplanation": "Non-narrative dancing geometry, ink, and colors choreographed purely to musical rhythm and emotion.",
+      "detailedExplanation": "Non-narrative dancing geometry, ink, and colors choreographed purely to musical rhythm and emotion.\n\n**Style:** Art Film | **Audience / Demographic:** Festivals\n**Term:** Visual Music | **Origin / Scope:** Global",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Abstract & Experimental Animation** in action.",
+      "animationStyle": "Art Film",
+      "demographic": "Festivals",
+      "productionTerm": "Visual Music",
+      "originCountry": "Global",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is abstract & experimental animation?",
+        "How does abstract & experimental animation work?"
+      ],
+      "searchKeywords": [
+        "abstract & experimental animation",
+        "animation",
+        "art film"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_anim_script_v_board",
+      "canonicalName": "Script-Driven vs. Board-Driven Animation",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Cartoons",
+      "definition": "**Script-driven** locks written dialogue first; **board-driven** lets storyboard artists improvise visual gags and heart directly on panels.",
+      "simpleExplanation": "**Script-driven** locks written dialogue first; **board-driven** lets storyboard artists improvise visual gags and heart directly on panels.",
+      "detailedExplanation": "**Script-driven** locks written dialogue first; **board-driven** lets storyboard artists improvise visual gags and heart directly on panels.\n\n**Style:** TV Writing | **Audience / Demographic:** Industry\n**Term:** Two Pipelines | **Origin / Scope:** Global",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Script-Driven vs. Board-Driven Animation** in action.",
+      "animationStyle": "TV Writing",
+      "demographic": "Industry",
+      "productionTerm": "Two Pipelines",
+      "originCountry": "Global",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is script-driven vs. board-driven animation?",
+        "How does script-driven vs. board-driven animation work?"
+      ],
+      "searchKeywords": [
+        "script-driven vs. board-driven animation",
+        "cartoons",
+        "tv writing"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_anime_sound_effects",
+      "canonicalName": "Anime Soundscapes & Foley Rhythm",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Anime",
+      "definition": "Signature crystalline chimes, wind gusts, cicada summers, and booming kinetic clashes define anime atmosphere instantly.",
+      "simpleExplanation": "Signature crystalline chimes, wind gusts, cicada summers, and booming kinetic clashes define anime atmosphere instantly.",
+      "detailedExplanation": "Signature crystalline chimes, wind gusts, cicada summers, and booming kinetic clashes define anime atmosphere instantly.\n\n**Style:** Audio | **Audience / Demographic:** All Ages\n**Term:** Sonic Craft | **Origin / Scope:** Japan",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Anime Soundscapes & Foley Rhythm** in action.",
+      "animationStyle": "Audio",
+      "demographic": "All Ages",
+      "productionTerm": "Sonic Craft",
+      "originCountry": "Japan",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is anime soundscapes & foley rhythm?",
+        "How does anime soundscapes & foley rhythm work?"
+      ],
+      "searchKeywords": [
+        "anime soundscapes & foley rhythm",
+        "anime",
+        "audio"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_pre_vis_anim",
+      "canonicalName": "Pre-Visualization (Previs) for Live Action",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Animation",
+      "definition": "Rough 3D animated shots helping directors choreograph complex cameras, cranes, and VFX sequences before costly set days.",
+      "simpleExplanation": "Rough 3D animated shots helping directors choreograph complex cameras, cranes, and VFX sequences before costly set days.",
+      "detailedExplanation": "Rough 3D animated shots helping directors choreograph complex cameras, cranes, and VFX sequences before costly set days.\n\n**Style:** Hybrid Cinema | **Audience / Demographic:** Industry\n**Term:** 3D Blueprint | **Origin / Scope:** Global",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Pre-Visualization (Previs) for Live Action** in action.",
+      "animationStyle": "Hybrid Cinema",
+      "demographic": "Industry",
+      "productionTerm": "3D Blueprint",
+      "originCountry": "Global",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is pre-visualization (previs) for live action?",
+        "How does pre-visualization (previs) for live action work?"
+      ],
+      "searchKeywords": [
+        "pre-visualization (previs) for live action",
+        "animation",
+        "hybrid cinema"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_concept_art_visdev",
+      "canonicalName": "Visual Development (VisDev) & Concept Art",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Animation",
+      "definition": "Early exploratory paintings testing world architecture, flora, costumes, and emotional palettes guiding final production.",
+      "simpleExplanation": "Early exploratory paintings testing world architecture, flora, costumes, and emotional palettes guiding final production.",
+      "detailedExplanation": "Early exploratory paintings testing world architecture, flora, costumes, and emotional palettes guiding final production.\n\n**Style:** Pre-Production | **Audience / Demographic:** Industry\n**Term:** Look Exploration | **Origin / Scope:** Global",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Visual Development (VisDev) & Concept Art** in action.",
+      "animationStyle": "Pre-Production",
+      "demographic": "Industry",
+      "productionTerm": "Look Exploration",
+      "originCountry": "Global",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is visual development (visdev) & concept art?",
+        "How does visual development (visdev) & concept art work?"
+      ],
+      "searchKeywords": [
+        "visual development (visdev) & concept art",
+        "animation",
+        "pre-production"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_show_bible_pitch",
+      "canonicalName": "Animation Pitch Bible",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Animation",
+      "definition": "Compact visual deck summarizing premise, lead cast, episode arcs, tone, and target audience to greenlight shows.",
+      "simpleExplanation": "Compact visual deck summarizing premise, lead cast, episode arcs, tone, and target audience to greenlight shows.",
+      "detailedExplanation": "Compact visual deck summarizing premise, lead cast, episode arcs, tone, and target audience to greenlight shows.\n\n**Style:** Development | **Audience / Demographic:** Industry\n**Term:** Series Proposal | **Origin / Scope:** Global",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Animation Pitch Bible** in action.",
+      "animationStyle": "Development",
+      "demographic": "Industry",
+      "productionTerm": "Series Proposal",
+      "originCountry": "Global",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is animation pitch bible?",
+        "How does animation pitch bible work?"
+      ],
+      "searchKeywords": [
+        "animation pitch bible",
+        "animation",
+        "development"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_anim_dubbing_sync",
+      "canonicalName": "ADR Lip-Flap Adaptation (Dubbing)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Anime",
+      "definition": "Translators craft natural phrasing matching characters’ exact animated mouth-open and mouth-close beats seamlessly.",
+      "simpleExplanation": "Translators craft natural phrasing matching characters’ exact animated mouth-open and mouth-close beats seamlessly.",
+      "detailedExplanation": "Translators craft natural phrasing matching characters’ exact animated mouth-open and mouth-close beats seamlessly.\n\n**Style:** Localization | **Audience / Demographic:** International\n**Term:** Dialogue Timing | **Origin / Scope:** Global",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **ADR Lip-Flap Adaptation (Dubbing)** in action.",
+      "animationStyle": "Localization",
+      "demographic": "International",
+      "productionTerm": "Dialogue Timing",
+      "originCountry": "Global",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is adr lip-flap adaptation (dubbing)?",
+        "How does adr lip-flap adaptation (dubbing) work?"
+      ],
+      "searchKeywords": [
+        "adr lip-flap adaptation (dubbing)",
+        "anime",
+        "localization"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_webtoon_vertical",
+      "canonicalName": "Webtoons (Vertical Scroll Comics)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Anime",
+      "definition": "Smartphone-native vertical color comics adapted increasingly into global animated series and live-action dramas.",
+      "simpleExplanation": "Smartphone-native vertical color comics adapted increasingly into global animated series and live-action dramas.",
+      "detailedExplanation": "Smartphone-native vertical color comics adapted increasingly into global animated series and live-action dramas.\n\n**Style:** Digital Comics | **Audience / Demographic:** Teen / Adult\n**Term:** Modern Format | **Origin / Scope:** South Korea / Global",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Webtoons (Vertical Scroll Comics)** in action.",
+      "animationStyle": "Digital Comics",
+      "demographic": "Teen / Adult",
+      "productionTerm": "Modern Format",
+      "originCountry": "South Korea / Global",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is webtoons (vertical scroll comics)?",
+        "How does webtoons (vertical scroll comics) work?"
+      ],
+      "searchKeywords": [
+        "webtoons (vertical scroll comics)",
+        "anime",
+        "digital comics"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_anime_films_vs_tv",
+      "canonicalName": "Theatrical Anime Films vs. Weekly TV",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Anime",
+      "definition": "Movies concentrate higher frame counts, lighting polish, and orchestral budgets into ~90–130 minutes vs rapid weekly TV sprints.",
+      "simpleExplanation": "Movies concentrate higher frame counts, lighting polish, and orchestral budgets into ~90–130 minutes vs rapid weekly TV sprints.",
+      "detailedExplanation": "Movies concentrate higher frame counts, lighting polish, and orchestral budgets into ~90–130 minutes vs rapid weekly TV sprints.\n\n**Style:** Format Comparison | **Audience / Demographic:** All Ages\n**Term:** Budget & Schedule | **Origin / Scope:** Japan",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Theatrical Anime Films vs. Weekly TV** in action.",
+      "animationStyle": "Format Comparison",
+      "demographic": "All Ages",
+      "productionTerm": "Budget & Schedule",
+      "originCountry": "Japan",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is theatrical anime films vs. weekly tv?",
+        "How does theatrical anime films vs. weekly tv work?"
+      ],
+      "searchKeywords": [
+        "theatrical anime films vs. weekly tv",
+        "anime",
+        "format comparison"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_turnaround_depth",
+      "canonicalName": "Shape Language (Circles, Squares, Triangles)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Animation",
+      "definition": "Rounded silhouettes read warm/friendly; boxy squares feel sturdy/reliable; sharp triangles signal energy, wit, or danger.",
+      "simpleExplanation": "Rounded silhouettes read warm/friendly; boxy squares feel sturdy/reliable; sharp triangles signal energy, wit, or danger.",
+      "detailedExplanation": "Rounded silhouettes read warm/friendly; boxy squares feel sturdy/reliable; sharp triangles signal energy, wit, or danger.\n\n**Style:** Character Design | **Audience / Demographic:** All Ages\n**Term:** Visual Psychology | **Origin / Scope:** Global",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Shape Language (Circles, Squares, Triangles)** in action.",
+      "animationStyle": "Character Design",
+      "demographic": "All Ages",
+      "productionTerm": "Visual Psychology",
+      "originCountry": "Global",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is shape language (circles, squares, triangles)?",
+        "How does shape language (circles, squares, triangles) work?"
+      ],
+      "searchKeywords": [
+        "shape language (circles, squares, triangles)",
+        "animation",
+        "character design"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_eye_line_anim",
+      "canonicalName": "Eye-Lines & Screen Direction in 2D",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Animation",
+      "definition": "Consistent gaze direction and left–right movement orient viewers seamlessly even inside frantic action montages.",
+      "simpleExplanation": "Consistent gaze direction and left–right movement orient viewers seamlessly even inside frantic action montages.",
+      "detailedExplanation": "Consistent gaze direction and left–right movement orient viewers seamlessly even inside frantic action montages.\n\n**Style:** Continuity | **Audience / Demographic:** Industry\n**Term:** Staging | **Origin / Scope:** Global",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Eye-Lines & Screen Direction in 2D** in action.",
+      "animationStyle": "Continuity",
+      "demographic": "Industry",
+      "productionTerm": "Staging",
+      "originCountry": "Global",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is eye-lines & screen direction in 2d?",
+        "How does eye-lines & screen direction in 2d work?"
+      ],
+      "searchKeywords": [
+        "eye-lines & screen direction in 2d",
+        "animation",
+        "continuity"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_tangent_error",
+      "canonicalName": "Visual Tangents (Design Pitfall)",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Animation",
+      "definition": "Accidental kissing edges (e.g., lamp pole sprouting out of a character’s head) flatten 3D depth—fixed cleanly by overlapping or separating.",
+      "simpleExplanation": "Accidental kissing edges (e.g., lamp pole sprouting out of a character’s head) flatten 3D depth—fixed cleanly by overlapping or separating.",
+      "detailedExplanation": "Accidental kissing edges (e.g., lamp pole sprouting out of a character’s head) flatten 3D depth—fixed cleanly by overlapping or separating.\n\n**Style:** Composition | **Audience / Demographic:** Creators\n**Term:** Clarity Fix | **Origin / Scope:** Global",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Visual Tangents (Design Pitfall)** in action.",
+      "animationStyle": "Composition",
+      "demographic": "Creators",
+      "productionTerm": "Clarity Fix",
+      "originCountry": "Global",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is visual tangents (design pitfall)?",
+        "How does visual tangents (design pitfall) work?"
+      ],
+      "searchKeywords": [
+        "visual tangents (design pitfall)",
+        "animation",
+        "composition"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_color_separation_fg",
+      "canonicalName": "Figure–Ground Separation",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Animation",
+      "definition": "Softening background contrast/saturation makes vivid foreground characters pop effortlessly against lush scenery.",
+      "simpleExplanation": "Softening background contrast/saturation makes vivid foreground characters pop effortlessly against lush scenery.",
+      "detailedExplanation": "Softening background contrast/saturation makes vivid foreground characters pop effortlessly against lush scenery.\n\n**Style:** Art Direction | **Audience / Demographic:** Creators\n**Term:** Readability | **Origin / Scope:** Global",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Figure–Ground Separation** in action.",
+      "animationStyle": "Art Direction",
+      "demographic": "Creators",
+      "productionTerm": "Readability",
+      "originCountry": "Global",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is figure–ground separation?",
+        "How does figure–ground separation work?"
+      ],
+      "searchKeywords": [
+        "figure–ground separation",
+        "animation",
+        "art direction"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_texture_grain_line",
+      "canonicalName": "Line Weight & Brush Texture",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Animation",
+      "definition": "Thick shadow-side lines and delicate sunlit edges give digital lines warm organic hand-drawn dimension.",
+      "simpleExplanation": "Thick shadow-side lines and delicate sunlit edges give digital lines warm organic hand-drawn dimension.",
+      "detailedExplanation": "Thick shadow-side lines and delicate sunlit edges give digital lines warm organic hand-drawn dimension.\n\n**Style:** 2D Art | **Audience / Demographic:** Creators\n**Term:** Polish | **Origin / Scope:** Global",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Line Weight & Brush Texture** in action.",
+      "animationStyle": "2D Art",
+      "demographic": "Creators",
+      "productionTerm": "Polish",
+      "originCountry": "Global",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is line weight & brush texture?",
+        "How does line weight & brush texture work?"
+      ],
+      "searchKeywords": [
+        "line weight & brush texture",
+        "animation",
+        "2d art"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_title_seq_craft",
+      "canonicalName": "Animated Title Sequences",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Movies",
+      "definition": "Iconic stylized opening credits setting mood, symbolism, and genre promise right before scene one begins.",
+      "simpleExplanation": "Iconic stylized opening credits setting mood, symbolism, and genre promise right before scene one begins.",
+      "detailedExplanation": "Iconic stylized opening credits setting mood, symbolism, and genre promise right before scene one begins.\n\n**Style:** Graphic Motion | **Audience / Demographic:** Film / TV\n**Term:** Visual Overture | **Origin / Scope:** Global",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Animated Title Sequences** in action.",
+      "animationStyle": "Graphic Motion",
+      "demographic": "Film / TV",
+      "productionTerm": "Visual Overture",
+      "originCountry": "Global",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is animated title sequences?",
+        "How does animated title sequences work?"
+      ],
+      "searchKeywords": [
+        "animated title sequences",
+        "movies",
+        "graphic motion"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_anim_restoration",
+      "canonicalName": "Archival Animation Restoration",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Animation",
+      "definition": "Scanning fragile vintage acetate cels and nitrate reels carefully preserves irreplaceable handmade cultural history.",
+      "simpleExplanation": "Scanning fragile vintage acetate cels and nitrate reels carefully preserves irreplaceable handmade cultural history.",
+      "detailedExplanation": "Scanning fragile vintage acetate cels and nitrate reels carefully preserves irreplaceable handmade cultural history.\n\n**Style:** Preservation | **Audience / Demographic:** Film History\n**Term:** Conservation | **Origin / Scope:** Global",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Archival Animation Restoration** in action.",
+      "animationStyle": "Preservation",
+      "demographic": "Film History",
+      "productionTerm": "Conservation",
+      "originCountry": "Global",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is archival animation restoration?",
+        "How does archival animation restoration work?"
+      ],
+      "searchKeywords": [
+        "archival animation restoration",
+        "animation",
+        "preservation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_live_action_hybrid",
+      "canonicalName": "Live-Action / Animation Hybrids",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Movies",
+      "definition": "Seamlessly compositing drawn or CGI animated protagonists right into real filmed streets using matched shadows and eyelines.",
+      "simpleExplanation": "Seamlessly compositing drawn or CGI animated protagonists right into real filmed streets using matched shadows and eyelines.",
+      "detailedExplanation": "Seamlessly compositing drawn or CGI animated protagonists right into real filmed streets using matched shadows and eyelines.\n\n**Style:** Mixed Media | **Audience / Demographic:** Family / All Ages\n**Term:** Integration | **Origin / Scope:** Global",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Live-Action / Animation Hybrids** in action.",
+      "animationStyle": "Mixed Media",
+      "demographic": "Family / All Ages",
+      "productionTerm": "Integration",
+      "originCountry": "Global",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is live-action / animation hybrids?",
+        "How does live-action / animation hybrids work?"
+      ],
+      "searchKeywords": [
+        "live-action / animation hybrids",
+        "movies",
+        "mixed media"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "ent_anim_voice_ensemble_rec",
+      "canonicalName": "Solo Booth vs. Ensemble Voice Recording",
+      "aliases": [],
+      "domain": "entertainment",
+      "category": "entertainment",
+      "subcategory": "anime_and_animation",
+      "topic": "Anime",
+      "definition": "Japan traditionally records cast **together** around mics boosting live chemistry; Western pipelines often capture actors solo.",
+      "simpleExplanation": "Japan traditionally records cast **together** around mics boosting live chemistry; Western pipelines often capture actors solo.",
+      "detailedExplanation": "Japan traditionally records cast **together** around mics boosting live chemistry; Western pipelines often capture actors solo.\n\n**Style:** Audio | **Audience / Demographic:** Industry\n**Term:** Acting Method | **Origin / Scope:** Japan / Global",
+      "practicalExample": "Look closely at motion timing, expressions, and framing to see **Solo Booth vs. Ensemble Voice Recording** in action.",
+      "animationStyle": "Audio",
+      "demographic": "Industry",
+      "productionTerm": "Acting Method",
+      "originCountry": "Japan / Global",
+      "relatedConcepts": [
+        "ent_anime_vs_cartoons",
+        "ent_anim_12_principles"
+      ],
+      "commonQuestions": [
+        "What is solo booth vs. ensemble voice recording?",
+        "How does solo booth vs. ensemble voice recording work?"
+      ],
+      "searchKeywords": [
+        "solo booth vs. ensemble voice recording",
+        "anime",
+        "audio"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Animation & Anime Reference (standard 12 principles, industry production terms & verified historical milestones; no live season charts)",
+      "lastVerifiedDate": "2026-12-26"
+    }
+  ]
 }

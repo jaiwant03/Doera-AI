@@ -1,6 +1,6 @@
 # DOERA AI — General-Purpose Offline Knowledge Library Architecture
 
-> **Status Notice:** Of the 12 domain directories introduced in this architecture expansion, **`education/` (`10` files, `1,154` records)**, **`career/` (`10` files, `1,082` records)**, **`lifestyle/` (`10` files, `1,035` records)**, and **`health/` (`10` files, `1,034` records)** are now populated (`contentStatus: "populated"`). The remaining **8 domains (`80` files)** remain **empty scaffolds only (`records: []`, `recordCount: 0`)** awaiting separate content prompts.
+> **Status Notice:** Of the 12 domain directories introduced in this architecture expansion, **`education/` (`10` files, `1,154` records)**, **`career/` (`10` files, `1,082` records)**, **`lifestyle/` (`10` files, `1,035` records)**, **`health/` (`10` files, `1,034` records)**, and **`entertainment/` (`10` files, `1,037` records)** are now populated (`contentStatus: "populated"`). The remaining **7 domains (`70` files)** remain **empty scaffolds only (`records: []`, `recordCount: 0`)** awaiting separate content prompts.
 
 All datasets are stored strictly as local UTF-8 JSON files under `backend/data/dictionary/` (zero MongoDB dictionary storage, zero external AI APIs, zero downloaded LLM weights).
 
@@ -106,17 +106,17 @@ All new files follow the versioned `schemaVersion: "1.0.0"` container:
 - `health/human_health.json` — Human Health *(105 records)*
 - `health/healthcare_systems.json` — Healthcare Systems *(102 records)*
 
-#### `entertainment/` — Entertainment and Games (priority 64, 10 files)
-- `entertainment/games_and_gaming.json` — Games and Gaming *(0 records, scaffold)*
-- `entertainment/sports_and_rules.json` — Sports and Rules *(0 records, scaffold)*
-- `entertainment/movies_and_television.json` — Movies and Television *(0 records, scaffold)*
-- `entertainment/music_and_art.json` — Music and Art *(0 records, scaffold)*
-- `entertainment/books_and_literature.json` — Books and Literature *(0 records, scaffold)*
-- `entertainment/anime_and_animation.json` — Anime and Animation *(0 records, scaffold)*
-- `entertainment/esports.json` — Esports *(0 records, scaffold)*
-- `entertainment/puzzles_and_board_games.json` — Puzzles and Board Games *(0 records, scaffold)*
-- `entertainment/celebrities_and_pop_culture.json` — Celebrities and Pop Culture *(0 records, scaffold)*
-- `entertainment/entertainment_terminology.json` — Entertainment Terminology *(0 records, scaffold)*
+#### `entertainment/` — Entertainment and Games (priority 33, 10 files — **POPULATED: 1,037 records**)
+- `entertainment/games_and_gaming.json` — Games and Gaming *(105 records)*
+- `entertainment/sports_and_rules.json` — Sports and Rules *(100 records)*
+- `entertainment/movies_and_television.json` — Movies and Television *(106 records)*
+- `entertainment/music_and_art.json` — Music and Art *(105 records)*
+- `entertainment/books_and_literature.json` — Books and Literature *(105 records)*
+- `entertainment/anime_and_animation.json` — Anime and Animation *(105 records)*
+- `entertainment/esports.json` — Esports *(102 records)*
+- `entertainment/puzzles_and_board_games.json` — Puzzles and Board Games *(105 records)*
+- `entertainment/celebrities_and_pop_culture.json` — Celebrities and Pop Culture *(102 records)*
+- `entertainment/entertainment_terminology.json` — Entertainment Terminology *(102 records)*
 
 #### `society/` — Society, History and Culture (priority 65, 10 files)
 - `society/history_and_civilization.json` — History and Civilization *(0 records, scaffold)*
