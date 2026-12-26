@@ -1,6 +1,3 @@
-import fs from 'fs';
-import path from 'path';
-import { fileURLToPath } from 'url';
 import {
   lookupInWordNet,
   generateMorphologicalCandidates,
@@ -14,20 +11,14 @@ import {
   findConceptByPhrase,
   findGrammarTopic,
   findEntityEntry,
+  loadDatasetById,
 } from './conceptKnowledgeLoader.js';
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const IDIOMS_FILE_PATH = path.resolve(__dirname, '../../../data/dictionary/idioms_and_phrasal_verbs.json');
 
 let cachedIdioms = null;
 function getIdiomsMap() {
   if (cachedIdioms) return cachedIdioms;
-  try {
-    cachedIdioms = JSON.parse(fs.readFileSync(IDIOMS_FILE_PATH, 'utf8'));
-  } catch {
-    cachedIdioms = {};
-  }
+  const loaded = loadDatasetById('idioms_and_phrasal_verbs');
+  cachedIdioms = loaded.ok && loaded.data && typeof loaded.data === 'object' ? loaded.data : {};
   return cachedIdioms;
 }
 

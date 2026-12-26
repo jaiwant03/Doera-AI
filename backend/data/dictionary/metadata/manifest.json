@@ -1,25 +1,470 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "2.0.0",
+  "manifestVersion": "2.0.0",
+  "lastUpdated": "2026-12-26",
   "storageBackend": "file-based-only (zero MongoDB dictionary/concept storage)",
+  "dictionaryRoot": "backend/data/dictionary",
+  "totals": {
+    "localJsonDatasets": 11,
+    "localJsonRecords": 9021,
+    "localJsonBytes": 12207841,
+    "localJsonByCategory": {
+      "abbreviations": 1098,
+      "concepts": 4282,
+      "entities": 1130,
+      "grammar": 1288,
+      "translation": 1191,
+      "vocabulary": 32
+    },
+    "externalWordNetUniqueLemmas": 147478,
+    "externalWordNetPosIndexEntries": 155467
+  },
   "sources": [
     {
       "name": "Princeton WordNet 3.1 (via wordnet-db@3.1.14)",
-      "license": "Princeton WordNet License (MIT-compatible permissive open lexical license)",
-      "coverage": "147,478 unique English lemmas across Noun, Verb, Adjective, and Adverb"
+      "license": "Princeton WordNet License / MIT-compatible permissive open lexical license",
+      "coverage": "147,478 unique English lemmas (155,467 POS index entries across Noun, Verb, Adjective, and Adverb)"
     },
     {
-      "name": "DOERA AI Curated Multi-Word Concepts, Grammar & Vocabulary Datasets",
+      "name": "DOERA AI Curated Concepts, Entities, Grammar, Translation, Acronyms & Vocabulary Datasets",
       "license": "CC0-1.0 / Original DOERA AI Reference Data",
       "files": [
+        "abbreviations/acronyms.json",
+        "vocabulary/everyday_and_expressive.json",
+        "idioms_and_phrasal_verbs.json",
+        "entities/proper_nouns_and_entities.json",
         "concepts/technology_concepts.json",
         "concepts/ai_data_science_concepts.json",
         "concepts/business_professional_concepts.json",
+        "concepts/science_and_math_concepts.json",
         "grammar/english_grammar.json",
-        "vocabulary/everyday_and_expressive.json",
-        "abbreviations/acronyms.json",
-        "idioms_and_phrasal_verbs.json",
+        "translation/six_language_lexicon.json",
         "multilingual_tamil.json"
       ]
+    }
+  ],
+  "externalResources": [
+    {
+      "id": "princeton_wordnet_3_1",
+      "name": "Princeton WordNet 3.1 (wordnet-db@3.1.14)",
+      "packageName": "wordnet-db",
+      "packageVersion": "3.1.14",
+      "location": "backend/node_modules/wordnet-db/dict",
+      "category": "lexical_dictionary",
+      "subcategory": "english_wordnet",
+      "description": "Open-vocabulary English lexical database accessed via zero-RAM on-disk binary search and a 500-entry bounded LRU cache.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 147478,
+      "recordCountUnit": "unique_lemmas",
+      "breakdown": {
+        "noun": 117953,
+        "verb": 11540,
+        "adj": 21499,
+        "adv": 4475,
+        "totalPosIndexEntries": 155467,
+        "uniqueLemmas": 147478
+      },
+      "license": "MIT (wordnet-db package) / Princeton WordNet 3.1 License",
+      "provenance": "Princeton University WordNet 3.1 distributed via npm wordnet-db",
+      "validationStatus": "valid",
+      "searchPriority": 50,
+      "supportedLookupTypes": [
+        "binary_search_exact",
+        "morphological_normalization",
+        "fuzzy_suggestion"
+      ],
+      "loadStrategy": "on_disk_binary_search_lru_cache"
+    }
+  ],
+  "documentationFiles": [
+    {
+      "path": "README_ATTRIBUTION.md",
+      "description": "Attribution, license notes, and storage guarantees for local lexical resources."
+    }
+  ],
+  "datasets": [
+    {
+      "id": "acronyms",
+      "path": "abbreviations/acronyms.json",
+      "category": "abbreviations",
+      "subcategory": "acronyms_and_initialisms",
+      "description": "Comprehensive offline glossary of technical, AI/ML, CS, web, security, math, science, engineering, business, finance, education, government, medical, legal, and environmental acronyms and abbreviations.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 1098,
+      "recordCountUnit": "acronyms",
+      "breakdown": {
+        "acronyms": 1098
+      },
+      "byteSize": 793508,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "2.0.0",
+      "lastUpdated": "2026-12-25",
+      "provenance": "DOERA AI curated offline acronym and abbreviation reference library",
+      "license": "Original DOERA AI Reference Curated Glossary (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "searchPriority": 10,
+      "supportedLookupTypes": [
+        "exact_key",
+        "normalized_key",
+        "acronym_expansion"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "object_keys",
+        "field": "acronyms"
+      }
+    },
+    {
+      "id": "everyday_vocabulary",
+      "path": "vocabulary/everyday_and_expressive.json",
+      "category": "vocabulary",
+      "subcategory": "everyday_and_expressive_words",
+      "description": "Curated high-clarity everyday, emotional, action, and polysemous English word explanations complementing WordNet 3.1 lookup.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 17,
+      "recordCountUnit": "words",
+      "breakdown": {
+        "words": 17
+      },
+      "byteSize": 15753,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "1.0.0",
+      "lastUpdated": "2026-12-25",
+      "provenance": "DOERA AI curated everyday and expressive vocabulary entries",
+      "license": "Original DOERA AI Reference Curated Lexicon (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "searchPriority": 12,
+      "supportedLookupTypes": [
+        "exact_word"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "object_keys",
+        "field": "words"
+      }
+    },
+    {
+      "id": "idioms_and_phrasal_verbs",
+      "path": "idioms_and_phrasal_verbs.json",
+      "category": "vocabulary",
+      "subcategory": "idioms_and_phrasal_verbs",
+      "description": "Curated multi-word English idioms, proverbs, phrasal verbs, and common expressions with figurative meanings and usage examples (15 keyed entries representing 14 unique phrases; \"a blessing in disguise\" / \"blessing in disguise\" share one phrase).",
+      "language": [
+        "en"
+      ],
+      "recordCount": 15,
+      "recordCountUnit": "keyed_entries",
+      "breakdown": {
+        "keyedEntries": 15,
+        "uniquePhrases": 14
+      },
+      "byteSize": 5515,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "1.0.0",
+      "lastUpdated": "2026-12-21",
+      "provenance": "DOERA AI project-authored idioms and phrasal verb entries",
+      "license": "Original DOERA AI Reference Data (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "searchPriority": 14,
+      "supportedLookupTypes": [
+        "exact_phrase",
+        "multi_word_expression"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "root_object_keys"
+      }
+    },
+    {
+      "id": "proper_nouns_entities",
+      "path": "entities/proper_nouns_and_entities.json",
+      "category": "entities",
+      "subcategory": "proper_nouns_and_named_entities",
+      "description": "Offline named-entity reference covering historical/scientific people, geography, organizations, animals/plants, books, events, astronomy, software products, and technologies with disambiguation notes.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 1130,
+      "recordCountUnit": "entities",
+      "breakdown": {
+        "entities": 1130
+      },
+      "byteSize": 1051587,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "2.0.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI curated named-entity reference library",
+      "license": "DOERA AI Curated Reference Entity Knowledge (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "searchPriority": 15,
+      "supportedLookupTypes": [
+        "exact_name",
+        "normalized_alias"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "entities"
+      }
+    },
+    {
+      "id": "technology_concepts",
+      "path": "concepts/technology_concepts.json",
+      "category": "concepts",
+      "subcategory": "technology_and_software_engineering",
+      "description": "Offline technical knowledge library covering computer science fundamentals, programming languages, web/full-stack development, databases, cloud/DevOps, networking, security, and software engineering.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 1115,
+      "recordCountUnit": "concepts",
+      "breakdown": {
+        "concepts": 1115
+      },
+      "byteSize": 2393959,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "2.0.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI curated technology and software engineering reference library",
+      "license": "DOERA AI Curated Reference Knowledge (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "searchPriority": 18,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "longest_phrase"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "concepts"
+      }
+    },
+    {
+      "id": "ai_data_science_concepts",
+      "path": "concepts/ai_data_science_concepts.json",
+      "category": "concepts",
+      "subcategory": "ai_ml_and_data_science",
+      "description": "Offline concept library covering Artificial Intelligence, Machine Learning, Deep Learning, NLP, Computer Vision, Generative AI, LLMs, Data Science, Statistics, and Data Analytics.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 1055,
+      "recordCountUnit": "concepts",
+      "breakdown": {
+        "concepts": 1055
+      },
+      "byteSize": 1865602,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "2.0.0",
+      "lastUpdated": "2026-12-25",
+      "provenance": "DOERA AI curated AI/ML and Data Science reference library",
+      "license": "DOERA AI Curated Reference Knowledge (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "searchPriority": 20,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "longest_phrase"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "concepts"
+      }
+    },
+    {
+      "id": "business_professional_concepts",
+      "path": "concepts/business_professional_concepts.json",
+      "category": "concepts",
+      "subcategory": "business_management_and_finance",
+      "description": "Offline concept library covering business fundamentals, strategy, operations, management, finance, accounting, economics, marketing, sales, HR, and professional communication.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 1047,
+      "recordCountUnit": "concepts",
+      "breakdown": {
+        "concepts": 1047
+      },
+      "byteSize": 1733367,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "2.0.0",
+      "lastUpdated": "2026-12-25",
+      "provenance": "DOERA AI curated business, management, and finance reference library",
+      "license": "DOERA AI Curated Reference Knowledge (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "searchPriority": 22,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "longest_phrase"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "concepts"
+      }
+    },
+    {
+      "id": "science_and_math_concepts",
+      "path": "concepts/science_and_math_concepts.json",
+      "category": "concepts",
+      "subcategory": "science_mathematics_and_academic",
+      "description": "Offline academic reference library covering mathematics, physics, chemistry, biology, earth/space science, engineering principles, and data analysis, including verified formulas where applicable.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 1065,
+      "recordCountUnit": "concepts",
+      "breakdown": {
+        "concepts": 1065
+      },
+      "byteSize": 2305915,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "2.0.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI curated science, mathematics, and academic reference library",
+      "license": "DOERA AI Curated Reference Knowledge (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "searchPriority": 24,
+      "supportedLookupTypes": [
+        "exact_id",
+        "normalized_alias",
+        "longest_phrase"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "array_length",
+        "field": "concepts"
+      }
+    },
+    {
+      "id": "english_grammar",
+      "path": "grammar/english_grammar.json",
+      "category": "grammar",
+      "subcategory": "english_grammar_and_usage",
+      "description": "Comprehensive offline English grammar reference including parts of speech, nouns, verbs, modals, phrasal verbs, all 12 tenses, sentence structure, voice, speech, conditionals, SVA, punctuation, word formation, registers, collocations, idioms, common errors, confusable word pairs, and irregular verb forms.",
+      "language": [
+        "en"
+      ],
+      "recordCount": 1288,
+      "recordCountUnit": "grammar_records",
+      "breakdown": {
+        "topics": 642,
+        "confusablePairs": 384,
+        "irregularVerbs": 262
+      },
+      "byteSize": 1329125,
+      "schemaVersion": "2.0.0",
+      "datasetVersion": "2.0.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI curated English grammar and usage reference library",
+      "license": "Original DOERA AI Reference Curated Grammar Knowledge (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "searchPriority": 28,
+      "supportedLookupTypes": [
+        "exact_topic_id",
+        "normalized_alias",
+        "longest_phrase",
+        "confusable_pair",
+        "irregular_verb"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "sum_collections",
+        "fields": [
+          "topics",
+          "confusablePairs",
+          "irregularVerbs"
+        ]
+      }
+    },
+    {
+      "id": "six_language_lexicon",
+      "path": "translation/six_language_lexicon.json",
+      "category": "translation",
+      "subcategory": "six_language_parallel_lexicon",
+      "description": "Curated six-language parallel lexicon supporting bidirectional word and common phrase lookup across English, Tamil, Telugu, Malayalam, Kannada, and Hindi.",
+      "language": [
+        "en",
+        "ta",
+        "te",
+        "ml",
+        "kn",
+        "hi"
+      ],
+      "recordCount": 1153,
+      "recordCountUnit": "entries",
+      "breakdown": {
+        "words": 1036,
+        "phrases": 117
+      },
+      "byteSize": 708272,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "2.0.0",
+      "lastUpdated": "2026-12-26",
+      "provenance": "DOERA AI curated six-language parallel vocabulary and phrase lexicon",
+      "license": "Original DOERA AI Reference Multilingual Lexicon (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "searchPriority": 30,
+      "supportedLookupTypes": [
+        "exact_word",
+        "exact_phrase",
+        "multilingual_script_lookup"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "sum_collections",
+        "fields": [
+          "words",
+          "phrases"
+        ]
+      }
+    },
+    {
+      "id": "multilingual_tamil",
+      "path": "multilingual_tamil.json",
+      "category": "translation",
+      "subcategory": "bilingual_english_tamil",
+      "description": "Curated English–Tamil bilingual vocabulary and common everyday phrases with transliteration, merged as supplementary fallback into the translation lexicon.",
+      "language": [
+        "en",
+        "ta"
+      ],
+      "recordCount": 38,
+      "recordCountUnit": "entries",
+      "breakdown": {
+        "words": 30,
+        "phrases": 8
+      },
+      "byteSize": 5238,
+      "schemaVersion": "1.0.0",
+      "datasetVersion": "1.0.0",
+      "lastUpdated": "2026-12-21",
+      "provenance": "DOERA AI project-authored English–Tamil bilingual entries",
+      "license": "Original DOERA AI Reference Data (CC0-1.0 compatible)",
+      "validationStatus": "valid",
+      "searchPriority": 32,
+      "supportedLookupTypes": [
+        "exact_word",
+        "exact_phrase",
+        "tamil_script_lookup"
+      ],
+      "loadStrategy": "lazy_cached",
+      "countSpec": {
+        "type": "sum_collections",
+        "fields": [
+          "words",
+          "phrases"
+        ]
+      }
     }
   ]
 }
