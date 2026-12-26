@@ -15,11 +15,120 @@ import {
 } from './conceptKnowledgeLoader.js';
 
 let cachedIdioms = null;
+let cachedIdiomMeta = null;
+function normalizeExprKey(str = '') {
+  return String(str || '').toLowerCase().trim().replace(/[\u2018\u2019]/g, "'").replace(/\s+/g, ' ');
+}
+function escapeRegex(str) {
+  return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
 function getIdiomsMap() {
   if (cachedIdioms) return cachedIdioms;
   const loaded = loadDatasetById('idioms_and_phrasal_verbs');
   cachedIdioms = loaded.ok && loaded.data && typeof loaded.data === 'object' ? loaded.data : {};
   return cachedIdioms;
+}
+function getIdiomIndex() {
+  if (cachedIdiomMeta) return cachedIdiomMeta;
+  const map = getIdiomsMap();
+  const exactByNorm = new Map();
+  for (const [k, entry] of Object.entries(map)) {
+    exactByNorm.set(normalizeExprKey(k), { key: k, entry });
+  }
+  const sortedNormKeys = [...exactByNorm.keys()].sort((a, b) => b.length - a.length);
+  cachedIdiomMeta = { map, exactByNorm, sortedNormKeys };
+  return cachedIdiomMeta;
+}
+function findExactIdiom(rawPhrase = '') {
+  const norm = normalizeExprKey(rawPhrase).replace(/^["'“”‘’]+|["'“”‘’]+$/g, '');
+  if (!norm) return null;
+  const { exactByNorm } = getIdiomIndex();
+  return exactByNorm.get(norm) || null;
+}
+function findQuotedOrWrappedIdiom(rawText = '') {
+  const normText = normalizeExprKey(rawText);
+  // 1. Exact quoted phrase: "break the ice", 'look after'
+  const quoted = String(rawText || '').match(/["“”'‘’]([^"“”'‘’]{2,80})["“”'‘’]/g);
+  if (quoted) {
+    for (const q of quoted) {
+      const inner = q.slice(1, -1).trim();
+      const hit = findExactIdiom(inner);
+      if (hit) return hit;
+    }
+  }
+  // 2. Direct exact match against entire cleaned query
+  const direct = findExactIdiom(normText);
+  if (direct) return direct;
+
+  // 3. Explicit dictionary/meaning/explain/usage wrapper extraction
+  const wrapperPatterns = [
+    /^(?:what\s+(?:does|is\s+the\s+meaning\s+of|is\s+meant\s+by|is)|meaning\s+of|definition\s+of|explain(?:\s+the\s+(?:meaning\s+of|idiom|phrasal\s+verb|proverb|expression|phrase))?|define(?:\s+the\s+(?:idiom|phrasal\s+verb|proverb|expression|phrase))?)\s+(.+?)(?:\s+mean|\s+means|\s+in\s+(?:simple|easy)\s+(?:english|words|terms))?$/i,
+    /^(.+?)\s+(?:meaning|definition)$/i,
+    /^(?:use|make\s+a\s+sentence\s+with|give\s+(?:me\s+)?an?\s+example\s+(?:sentence\s+)?(?:of|with|using))\s+(.+?)(?:\s+in\s+a\s+sentence)?$/i,
+  ];
+  for (const re of wrapperPatterns) {
+    const m = normText.match(re);
+    if (m && m[1]) {
+      const inner = m[1].trim().replace(/^["']+|["']+$/g, '').replace(/^(?:the\s+(?:idiom|phrasal\s+verb|proverb|expression|phrase)\s+)/i, '');
+      const hit = findExactIdiom(inner);
+      if (hit) return hit;
+    }
+  }
+  return null;
+}
+
+const FEATURED_EXAMPLES = {
+  'phrasal verb': ['look after', 'give up', 'carry out', 'come across', 'break down', 'put off', 'figure out', 'look forward to', 'pick up', 'turn down'],
+  idiom: ['break the ice', 'once in a blue moon', 'piece of cake', 'under the weather', 'bite the bullet', 'hit the nail on the head', 'spill the beans', 'cost an arm and a leg'],
+  proverb: ['actions speak louder than words', 'a stitch in time saves nine', 'better late than never', 'practice makes perfect', 'time will tell', 'look before you leap', 'honesty is the best policy'],
+  expression: ['take into account', 'fair enough', 'in other words', 'all things considered', 'weigh the pros and cons', 'by the way', 'step by step'],
+};
+
+function collectExpressionExamples(targetType, count = 5, sepFilter = null) {
+  const { exactByNorm } = getIdiomIndex();
+  const limit = Math.max(1, Math.min(15, Number(count) || 5));
+  const matchesType = (entry) => {
+    const t = String(entry.type || '').toLowerCase();
+    if (targetType === 'expression') return t === 'expression' || t === 'phrase';
+    return t === targetType;
+  };
+  const matchesSep = (entry) => {
+    if (!sepFilter) return true;
+    const sep = String(entry.separability || '').toLowerCase();
+    if (sepFilter === 'separable') return /\bseparable\b/.test(sep);
+    if (sepFilter === 'inseparable') return /\binseparable\b/.test(sep);
+    return true;
+  };
+  const picked = [];
+  const used = new Set();
+  const preferred = FEATURED_EXAMPLES[targetType] || [];
+  for (const pk of preferred) {
+    const item = exactByNorm.get(pk);
+    if (item && matchesType(item.entry) && matchesSep(item.entry) && !used.has(item.entry.phrase.toLowerCase())) {
+      picked.push(item.entry);
+      used.add(item.entry.phrase.toLowerCase());
+      if (picked.length >= limit) return picked;
+    }
+  }
+  const usedCats = new Set(picked.map((e) => e.category));
+  for (const { entry } of exactByNorm.values()) {
+    const lk = entry.phrase.toLowerCase();
+    if (used.has(lk) || !matchesType(entry) || !matchesSep(entry)) continue;
+    if (!usedCats.has(entry.category)) {
+      picked.push(entry);
+      used.add(lk);
+      usedCats.add(entry.category);
+      if (picked.length >= limit) return picked;
+    }
+  }
+  for (const { entry } of exactByNorm.values()) {
+    const lk = entry.phrase.toLowerCase();
+    if (used.has(lk) || !matchesType(entry) || !matchesSep(entry)) continue;
+    picked.push(entry);
+    used.add(lk);
+    if (picked.length >= limit) return picked;
+  }
+  return picked;
 }
 
 /**
@@ -719,12 +828,42 @@ export function parseDictionaryQuery(text = '', convState = {}) {
     };
   }
 
-  // Direct phrase/idiom/phrasal-verb check first (before "in <context>" regex can split idioms like "once in a blue moon")
-  const idiomsMap = getIdiomsMap();
-  for (const idiomKey of Object.keys(idiomsMap)) {
-    if (lower.includes(idiomKey)) {
-      return { word: idiomKey, contextDomain: null, isSimple: false, isUsageRequest: false, isIdiom: true };
-    }
+  // Expression-list requests: "Give five examples of phrasal verbs", "List 5 idioms", "Give 5 separable phrasal verbs", etc.
+  const listWordNums = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10 };
+  const listMatch = clean.match(
+    /^(?:(?:give(?:\s+me)?|list|show(?:\s+me)?|name|share|provide)\s+(?:(one|two|three|four|five|six|seven|eight|nine|ten|\d+)\s+)?(?:common\s+|popular\s+|useful\s+|everyday\s+|english\s+)?(?:examples?\s+of\s+|samples?\s+of\s+)?|(?:examples?\s+of\s+))(?:(separable|inseparable)\s+)?(phrasal\s+verbs?|idioms?|proverbs?|sayings?|expressions?)(?:\s+with\s+(?:examples?|meanings?|sentences?)|\s+and\s+their\s+meanings?)?$/i
+  );
+  if (listMatch) {
+    const rawNum = listMatch[1] ? listMatch[1].toLowerCase() : null;
+    const count = rawNum ? (listWordNums[rawNum] || parseInt(rawNum, 10) || 5) : 5;
+    const sepFilter = listMatch[2] ? listMatch[2].toLowerCase() : null;
+    const rawKind = listMatch[3].toLowerCase();
+    const kind = rawKind.startsWith('phrasal') ? 'phrasal verb'
+      : rawKind.startsWith('idiom') ? 'idiom'
+      : (rawKind.startsWith('proverb') || rawKind.startsWith('saying')) ? 'proverb'
+      : 'expression';
+    return {
+      word: `__expr_list__:${kind}:${count}:${sepFilter || ''}`,
+      contextDomain: null,
+      isSimple: false,
+      isUsageRequest: false,
+      isIdiomList: true,
+      requestedCount: count,
+    };
+  }
+
+  // Direct phrase/idiom/phrasal-verb check (exact, quoted, or wrapped — avoids false substring matches & preserves longest match)
+  const idiomHit = findQuotedOrWrappedIdiom(clean);
+  if (idiomHit) {
+    const wantsUsage = /^(?:use|make\s+a\s+sentence\s+with|give\s+(?:me\s+)?an?\s+example\s+(?:sentence\s+)?(?:of|with|using))\b/i.test(clean);
+    const wantsSimple = /\b(?:simple|easy)\s+(?:english|words|terms)\b/i.test(clean);
+    return {
+      word: idiomHit.key,
+      contextDomain: null,
+      isSimple: wantsSimple,
+      isUsageRequest: wantsUsage,
+      isIdiom: true,
+    };
   }
 
   // Check contextual phrase: "What does <word> mean in <context>?" or "<word> meaning in <context>" or "Explain <word> in <context>" or "What is <word> in <context>?"
@@ -894,14 +1033,35 @@ export function lookupWord(word, contextDomain = null, { includeAllMeanings = fa
     return { found: false, word: '', reason: 'EMPTY_WORD' };
   }
 
-  // 1. Check idioms / phrases / phrasal verbs from file
-  const idiomsMap = getIdiomsMap();
-  if (idiomsMap[key]) {
+  // 0. Expression example list sentinel ("__expr_list__:<type>:<count>:<sepFilter>")
+  if (rawInput.startsWith('__expr_list__:')) {
+    const [, kind, countStr, sepFilter] = rawInput.split(':');
+    const count = parseInt(countStr, 10) || 5;
+    const items = collectExpressionExamples(kind, count, sepFilter || null);
+    const labelBase = kind === 'phrasal verb' ? 'Phrasal Verbs'
+      : kind === 'idiom' ? 'Idioms'
+      : kind === 'proverb' ? 'Proverbs'
+      : 'Expressions';
+    const label = sepFilter ? `${sepFilter.charAt(0).toUpperCase() + sepFilter.slice(1)} ${labelBase}` : labelBase;
+    return {
+      found: items.length > 0,
+      isIdiomList: true,
+      word: label,
+      listLabel: label,
+      expressionType: kind,
+      items,
+      source: 'File-Based Idiom & Phrasal Verb Lexicon',
+    };
+  }
+
+  // 1. Check idioms / phrases / phrasal verbs from file (case- and apostrophe-insensitive)
+  const idiomHit = findExactIdiom(rawInput);
+  if (idiomHit) {
     return {
       found: true,
       isIdiom: true,
-      word: idiomsMap[key].phrase,
-      idiom: idiomsMap[key],
+      word: idiomHit.entry.phrase,
+      idiom: idiomHit.entry,
       source: 'File-Based Idiom & Phrasal Verb Lexicon',
     };
   }
@@ -1105,15 +1265,59 @@ export function formatDictionaryResponse(result, {
     return `**${result.abbreviation.term}**\n\n**Meaning:** ${result.abbreviation.meaning}`;
   }
 
-  // Idiom formatting
+  // Expression example list formatting
+  if (result.isIdiomList && Array.isArray(result.items)) {
+    const lines = [`Here are **${result.items.length} examples of ${result.listLabel}**:`];
+    result.items.forEach((idm, idx) => {
+      const metaTags = [idm.type];
+      if (idm.separability) metaTags.push(idm.separability);
+      const meaning = idm.simpleExplanation || idm.figurativeMeaning;
+      lines.push(`${idx + 1}. **${idm.phrase}** *(${metaTags.join(' · ')})* — ${meaning}\n   - *Example:* "${idm.example}"`);
+    });
+    return lines.join('\n\n');
+  }
+
+  // Idiom / phrasal verb / proverb / expression formatting
   if (result.isIdiom && result.idiom) {
     const idm = result.idiom;
-    return [
-      `**${idm.phrase}** *(idiom / expression)*`,
-      `**Figurative meaning:** ${idm.figurativeMeaning}`,
-      `**Note:** ${idm.literalNote}`,
-      `**Example:** "${idm.example}"`,
-    ].join('\n\n');
+    const typeTagParts = [idm.type || 'expression'];
+    if (idm.pattern) typeTagParts.push(idm.pattern);
+    if (idm.separability) typeTagParts.push(idm.separability);
+    const typeLabel = typeTagParts.join(' · ');
+
+    if (isUsageRequest && idm.example) {
+      const usageParts = [
+        `Here is an example sentence using **${idm.phrase}** *(${typeLabel})*:`,
+        `> "${idm.example}"`,
+        `**Meaning:** ${idm.simpleExplanation || idm.figurativeMeaning}`,
+      ];
+      if (idm.commonMistakes) usageParts.push(`**Usage tip:** ${idm.commonMistakes}`);
+      return usageParts.join('\n\n');
+    }
+
+    const parts = [`**${idm.phrase}** *(${typeLabel})*`];
+    if (Array.isArray(idm.meanings) && idm.meanings.length > 1) {
+      parts.push(`**Meanings:**\n${idm.meanings.map((m) => `- ${m}`).join('\n')}`);
+    } else {
+      parts.push(`**Figurative meaning:** ${idm.figurativeMeaning}`);
+    }
+    if (idm.simpleExplanation) parts.push(`**In simple English:** ${idm.simpleExplanation}`);
+    if (idm.example) parts.push(`**Example:** "${idm.example}"`);
+    if (idm.contextOfUse || idm.formality) {
+      const ctxBits = [];
+      if (idm.contextOfUse) ctxBits.push(`**Context:** ${idm.contextOfUse}`);
+      if (idm.formality) ctxBits.push(`**Formality:** ${idm.formality}`);
+      parts.push(ctxBits.join(' | '));
+    }
+    if (Array.isArray(idm.alternativeExpressions) && idm.alternativeExpressions.length > 0) {
+      parts.push(`**Alternative expressions:** ${idm.alternativeExpressions.join(', ')}`);
+    }
+    if (Array.isArray(idm.relatedExpressions) && idm.relatedExpressions.length > 0) {
+      parts.push(`**Related expressions:** ${idm.relatedExpressions.join(', ')}`);
+    }
+    if (idm.commonMistakes) parts.push(`**Common mistake to avoid:** ${idm.commonMistakes}`);
+    if (idm.literalNote) parts.push(`**Note:** ${idm.literalNote}`);
+    return parts.join('\n\n');
   }
 
   const e = result.entry;
