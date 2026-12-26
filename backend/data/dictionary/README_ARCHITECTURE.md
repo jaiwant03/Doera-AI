@@ -1,6 +1,6 @@
 # DOERA AI — General-Purpose Offline Knowledge Library Architecture
 
-> **Status Notice:** Of the 12 domain directories introduced in this architecture expansion, **`education/` (`10` files, `1,154` records)**, **`career/` (`10` files, `1,082` records)**, **`lifestyle/` (`10` files, `1,035` records)**, **`health/` (`10` files, `1,034` records)**, and **`entertainment/` (`10` files, `1,037` records)** are now populated (`contentStatus: "populated"`). The remaining **7 domains (`70` files)** remain **empty scaffolds only (`records: []`, `recordCount: 0`)** awaiting separate content prompts.
+> **Status Notice:** Of the 12 domain directories introduced in this architecture expansion, **`education/` (`10` files, `1,154` records)**, **`career/` (`10` files, `1,082` records)**, **`lifestyle/` (`10` files, `1,035` records)**, **`health/` (`10` files, `1,034` records)**, **`entertainment/` (`10` files, `1,037` records)**, and **`society/` (`10` files, `1,038` records)** are now populated (`contentStatus: "populated"`). The remaining **6 domains (`60` files)** remain **empty scaffolds only (`records: []`, `recordCount: 0`)** awaiting separate content prompts.
 
 All datasets are stored strictly as local UTF-8 JSON files under `backend/data/dictionary/` (zero MongoDB dictionary storage, zero external AI APIs, zero downloaded LLM weights).
 
@@ -118,17 +118,17 @@ All new files follow the versioned `schemaVersion: "1.0.0"` container:
 - `entertainment/celebrities_and_pop_culture.json` — Celebrities and Pop Culture *(102 records)*
 - `entertainment/entertainment_terminology.json` — Entertainment Terminology *(102 records)*
 
-#### `society/` — Society, History and Culture (priority 65, 10 files)
-- `society/history_and_civilization.json` — History and Civilization *(0 records, scaffold)*
-- `society/culture_and_traditions.json` — Culture and Traditions *(0 records, scaffold)*
-- `society/law_and_citizenship.json` — Law and Citizenship *(0 records, scaffold)*
-- `society/religion_and_philosophy.json` — Religion and Philosophy *(0 records, scaffold)*
-- `society/sociology_and_psychology.json` — Sociology and Psychology *(0 records, scaffold)*
-- `society/politics_and_government.json` — Politics and Government *(0 records, scaffold)*
-- `society/human_rights.json` — Human Rights *(0 records, scaffold)*
-- `society/international_relations.json` — International Relations *(0 records, scaffold)*
-- `society/social_issues.json` — Social Issues *(0 records, scaffold)*
-- `society/ethics_and_morality.json` — Ethics and Morality *(0 records, scaffold)*
+#### `society/` — Society, History and Culture (priority 35, 10 files — **POPULATED: 1,038 records**)
+- `society/history_and_civilization.json` — History and Civilization *(108 records)*
+- `society/culture_and_traditions.json` — Culture and Traditions *(104 records)*
+- `society/law_and_citizenship.json` — Law and Citizenship *(108 records)*
+- `society/religion_and_philosophy.json` — Religion and Philosophy *(106 records)*
+- `society/sociology_and_psychology.json` — Sociology and Psychology *(102 records)*
+- `society/politics_and_government.json` — Politics and Government *(102 records)*
+- `society/human_rights.json` — Human Rights *(102 records)*
+- `society/international_relations.json` — International Relations *(102 records)*
+- `society/social_issues.json` — Social Issues *(102 records)*
+- `society/ethics_and_morality.json` — Ethics and Morality *(102 records)*
 
 #### `practical/` — Practical Everyday Knowledge (priority 66, 10 files)
 - `practical/travel_and_tourism.json` — Travel and Tourism *(0 records, scaffold)*

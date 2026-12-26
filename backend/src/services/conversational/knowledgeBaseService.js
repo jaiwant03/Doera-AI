@@ -46,6 +46,12 @@ import {
   getEntertainmentTopicById,
   isExplicitEntertainmentTrigger,
 } from './entertainmentSupportService.js';
+import {
+  answerSocietyQuery,
+  findSocietyRecord,
+  getSocietyTopicById,
+  isExplicitSocietyTrigger,
+} from './societySupportService.js';
 
 const KNOWLEDGE_TOPICS = {
   artificial_intelligence: {
@@ -609,6 +615,9 @@ function getTopicById(id) {
   if (String(id).startsWith('ent:')) {
     return getEntertainmentTopicById(id);
   }
+  if (String(id).startsWith('soc:')) {
+    return getSocietyTopicById(id);
+  }
   if (KNOWLEDGE_TOPICS[id]) return KNOWLEDGE_TOPICS[id];
   const fileConcept = getConceptById(id);
   return fileConcept ? adaptConceptEntry(fileConcept) : null;
@@ -649,6 +658,13 @@ export function findKnowledgeTopic(query = '') {
     if (entPriorityHit && entPriorityHit.score >= 60) {
       const adapted = getEntertainmentTopicById(`ent:${entPriorityHit.record.id}`);
       if (adapted) return { id: `ent:${entPriorityHit.record.id}`, entry: adapted };
+    }
+  }
+  if (isExplicitSocietyTrigger(query)) {
+    const socPriorityHit = findSocietyRecord(query);
+    if (socPriorityHit && socPriorityHit.score >= 60) {
+      const adapted = getSocietyTopicById(`soc:${socPriorityHit.record.id}`);
+      if (adapted) return { id: `soc:${socPriorityHit.record.id}`, entry: adapted };
     }
   }
   let best = null;
@@ -703,6 +719,11 @@ export function findKnowledgeTopic(query = '') {
       if (entHit && entHit.score >= 82) {
         const adapted = getEntertainmentTopicById(`ent:${entHit.record.id}`);
         if (adapted) return { id: `ent:${entHit.record.id}`, entry: adapted };
+      }
+      const socHit = findSocietyRecord(query);
+      if (socHit && socHit.score >= 82) {
+        const adapted = getSocietyTopicById(`soc:${socHit.record.id}`);
+        if (adapted) return { id: `soc:${socHit.record.id}`, entry: adapted };
       }
     }
   }
@@ -773,6 +794,14 @@ export function answerGeneralQuestion(query = '', convState = {}) {
     const entPriority = answerEntertainmentQuery(raw, convState, { allowFallbackMatch: false });
     if (entPriority && entPriority.handled) {
       return entPriority;
+    }
+  }
+
+  // 0a6. Explicit Society, History, Culture, Law, Religion & Philosophy triggers ONLY (neutral & NOT legal advice)
+  if (isExplicitSocietyTrigger(raw)) {
+    const socPriority = answerSocietyQuery(raw, convState, { allowFallbackMatch: false });
+    if (socPriority && socPriority.handled) {
+      return socPriority;
     }
   }
 
@@ -964,6 +993,10 @@ export function answerGeneralQuestion(query = '', convState = {}) {
       if (entFallback && entFallback.handled) {
         return entFallback;
       }
+      const socFallback = answerSocietyQuery(raw, convState, { allowFallbackMatch: true });
+      if (socFallback && socFallback.handled) {
+        return socFallback;
+      }
     }
 
     return {
@@ -1010,6 +1043,14 @@ export function answerGeneralQuestion(query = '', convState = {}) {
     const entStyled = answerEntertainmentQuery(raw, convState, { allowFallbackMatch: true });
     if (entStyled && entStyled.handled) {
       return entStyled;
+    }
+  }
+
+  // If the matched topic is a society record (including multi-turn pronoun follow-ups), render neutral & jurisdiction-aware guide!
+  if (matched.entry?.isSocietyRecord && matched.entry.societyRecord) {
+    const socStyled = answerSocietyQuery(raw, convState, { allowFallbackMatch: true });
+    if (socStyled && socStyled.handled) {
+      return socStyled;
     }
   }
 

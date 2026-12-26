@@ -18,6 +18,7 @@ import { answerCareerQuery, isExplicitCareerTrigger } from './careerSupportServi
 import { answerLifestyleQuery, isExplicitLifestyleTrigger } from './lifestyleSupportService.js';
 import { answerHealthQuery, isExplicitHealthTrigger } from './healthSupportService.js';
 import { answerEntertainmentQuery, isExplicitEntertainmentTrigger } from './entertainmentSupportService.js';
+import { answerSocietyQuery, isExplicitSocietyTrigger } from './societySupportService.js';
 
 export const CONVERSATIONAL_INTENTS = {
     GREETING: 'GREETING',
@@ -678,6 +679,23 @@ export function generateConversationalResponse(text = '', options = {}) {
                 lastDictionaryWord: null,
                 listedItems: entDirect.listedItems && entDirect.listedItems.length > 0
                     ? entDirect.listedItems
+                    : (convState.lastListedItems || []),
+            };
+        }
+    }
+
+    // 2g. High-priority explicit Society, History, Culture, Law, Religion & Philosophy requests (neutral, jurisdiction-aware, NOT legal advice!)
+    if (isExplicitSocietyTrigger(trimmed)) {
+        const socDirect = answerSocietyQuery(trimmed, convState, { allowFallbackMatch: false });
+        if (socDirect && socDirect.handled) {
+            return {
+                conversationalIntent: CONVERSATIONAL_INTENTS.EDUCATIONAL_QUESTION,
+                response: socDirect.answer,
+                topicId: socDirect.topicId || convState.lastTopicId || null,
+                topicTitle: socDirect.topicTitle || convState.lastTopicTitle || null,
+                lastDictionaryWord: null,
+                listedItems: socDirect.listedItems && socDirect.listedItems.length > 0
+                    ? socDirect.listedItems
                     : (convState.lastListedItems || []),
             };
         }
