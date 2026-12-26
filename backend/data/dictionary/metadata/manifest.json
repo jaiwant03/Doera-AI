@@ -6,15 +6,15 @@
   "dictionaryRoot": "backend/data/dictionary",
   "totals": {
     "localJsonDatasets": 11,
-    "localJsonRecords": 10280,
-    "localJsonBytes": 13200342,
+    "localJsonRecords": 11391,
+    "localJsonBytes": 14263565,
     "localJsonByCategory": {
       "abbreviations": 1098,
       "concepts": 4282,
       "entities": 1130,
       "grammar": 1288,
       "translation": 1191,
-      "vocabulary": 1291
+      "vocabulary": 2402
     },
     "externalWordNetUniqueLemmas": 147478,
     "externalWordNetPosIndexEntries": 155467
@@ -158,16 +158,16 @@
       "language": [
         "en"
       ],
-      "recordCount": 15,
+      "recordCount": 1126,
       "recordCountUnit": "keyed_entries",
       "breakdown": {
-        "keyedEntries": 15,
-        "uniquePhrases": 14
+        "keyedEntries": 1126,
+        "uniquePhrases": 1125
       },
-      "byteSize": 5515,
+      "byteSize": 1068738,
       "schemaVersion": "1.0.0",
       "datasetVersion": "1.0.0",
-      "lastUpdated": "2026-12-21",
+      "lastUpdated": "2026-12-26",
       "provenance": "DOERA AI project-authored idioms and phrasal verb entries",
       "license": "Original DOERA AI Reference Data (CC0-1.0 compatible)",
       "validationStatus": "valid",
