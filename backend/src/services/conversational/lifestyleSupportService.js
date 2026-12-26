@@ -76,8 +76,10 @@ function getLifestyleIndex() {
       const titleWords = new Set(titleKw.split(' ').filter(Boolean));
       const titleStems = new Set();
       for (const w of titleWords) titleStems.add(lightStem(w));
+      const defKw = normalizePhraseKey([rec.definition || '', rec.simpleExplanation || ''].join(' '));
+      const defWords = new Set(defKw.split(' ').filter((w) => w.length >= 4));
 
-      preindexed.push({ rec, nameNorm, noParenNorm, aliases: aliasesNorm, keywords: keywordsNorm, questions: questionsNorm, titleWords, titleStems });
+      preindexed.push({ rec, nameNorm, noParenNorm, aliases: aliasesNorm, keywords: keywordsNorm, questions: questionsNorm, titleWords, titleStems, defWords });
     }
   }
 
@@ -142,7 +144,7 @@ function cleanLifestyleCandidate(text = '') {
 }
 
 function scorePreindexed(entry, normCandidate, queryTokens, rawQuery = '') {
-  const { rec, nameNorm, noParenNorm, aliases, keywords, questions, titleWords, titleStems } = entry;
+  const { rec, nameNorm, noParenNorm, aliases, keywords, questions, titleWords, titleStems, defWords } = entry;
   const paddedName = ` ${nameNorm} `;
   const paddedNoParen = ` ${noParenNorm} `;
   let score = 0;
@@ -174,6 +176,15 @@ function scorePreindexed(entry, normCandidate, queryTokens, rawQuery = '') {
     }
     if (queryTokens.length >= 2 && questions.some((q) => queryTokens.every((t) => q.includes(t) || (lightStem(t).length >= 5 && q.includes(lightStem(t)))))) {
       score += 30;
+    }
+    if (score >= 15 && score < 52 && queryTokens.length >= 2 && hits >= 1 && defWords) {
+      let defHits = 0;
+      for (const t of queryTokens) {
+        if (t.length >= 4 && !titleWords.has(t) && defWords.has(t)) defHits += 1;
+      }
+      if (defHits >= 1 && hits + defHits >= Math.min(3, queryTokens.length)) {
+        score += Math.min(28, defHits * 14);
+      }
     }
   }
 
