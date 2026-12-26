@@ -6,15 +6,15 @@
   "dictionaryRoot": "backend/data/dictionary",
   "totals": {
     "localJsonDatasets": 11,
-    "localJsonRecords": 9021,
-    "localJsonBytes": 12207841,
+    "localJsonRecords": 10280,
+    "localJsonBytes": 13200342,
     "localJsonByCategory": {
       "abbreviations": 1098,
       "concepts": 4282,
       "entities": 1130,
       "grammar": 1288,
       "translation": 1191,
-      "vocabulary": 32
+      "vocabulary": 1291
     },
     "externalWordNetUniqueLemmas": 147478,
     "externalWordNetPosIndexEntries": 155467
@@ -127,15 +127,15 @@
       "language": [
         "en"
       ],
-      "recordCount": 17,
+      "recordCount": 1276,
       "recordCountUnit": "words",
       "breakdown": {
-        "words": 17
+        "words": 1276
       },
-      "byteSize": 15753,
+      "byteSize": 1008254,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "1.0.0",
-      "lastUpdated": "2026-12-25",
+      "datasetVersion": "2.0.0",
+      "lastUpdated": "2026-12-26",
       "provenance": "DOERA AI curated everyday and expressive vocabulary entries",
       "license": "Original DOERA AI Reference Curated Lexicon (CC0-1.0 compatible)",
       "validationStatus": "valid",

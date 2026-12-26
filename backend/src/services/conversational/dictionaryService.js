@@ -748,8 +748,12 @@ export function parseDictionaryQuery(text = '', convState = {}) {
     }
   }
 
-  // Opposite / antonym / synonym queries
-  const oppMatch = clean.match(/^(?:what\s+is\s+(?:the\s+)?|give\s+(?:me\s+)?(?:the\s+)?)?(?:opposite|antonym)\s+(?:of|for)\s+["']?([a-zA-Z][a-zA-Z-]{1,35})["']?$/i);
+  // Combined synonyms & antonyms, opposite / antonym, or synonym queries
+  const bothMatch = clean.match(/^(?:what\s+(?:are|is)\s+(?:the\s+)?|give\s+(?:me\s+)?(?:the\s+)?)?(?:synonyms?\s+(?:and|&)\s+antonyms?|antonyms?\s+(?:and|&)\s+synonyms?)\s+(?:of|for)\s+["']?([a-zA-Z][a-zA-Z-]{1,35})["']?$/i);
+  if (bothMatch && !PRONOUN_STOPWORDS.has(bothMatch[1].trim().toLowerCase())) {
+    return { word: bothMatch[1].trim(), contextDomain: null, isSimple: false, isUsageRequest: false, relationType: 'synonyms_and_antonyms' };
+  }
+  const oppMatch = clean.match(/^(?:what\s+(?:is|are)\s+(?:the\s+)?|give\s+(?:me\s+)?(?:the\s+)?)?(?:opposites?|antonyms?)\s+(?:of|for)\s+["']?([a-zA-Z][a-zA-Z-]{1,35})["']?$/i);
   if (oppMatch && !PRONOUN_STOPWORDS.has(oppMatch[1].trim().toLowerCase())) {
     return { word: oppMatch[1].trim(), contextDomain: null, isSimple: false, isUsageRequest: false, relationType: 'antonyms' };
   }
@@ -1120,6 +1124,16 @@ export function formatDictionaryResponse(result, {
       return `The **${requestedPosForm}** form related to **${e.word}** is: **${matches.join(', ')}**.`;
     }
     return `Related forms for **${e.word}** include: ${(e.relatedForms || []).join(', ') || 'none listed'}.`;
+  }
+
+  if (relationType === 'synonyms_and_antonyms') {
+    const synLine = e.synonyms && e.synonyms.length > 0
+      ? `**Synonyms:** ${e.synonyms.join(', ')}`
+      : '**Synonyms:** none listed in this entry.';
+    const antLine = e.antonyms && e.antonyms.length > 0
+      ? `**Antonyms:** ${e.antonyms.join(', ')}`
+      : '**Antonyms:** none listed in this entry.';
+    return `For **${e.word}** (${e.partOfSpeech.toLowerCase()}):\n- ${synLine}\n- ${antLine}`;
   }
 
   if (relationType === 'antonyms') {
