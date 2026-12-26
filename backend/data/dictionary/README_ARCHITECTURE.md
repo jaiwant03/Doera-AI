@@ -1,6 +1,6 @@
 # DOERA AI — General-Purpose Offline Knowledge Library Architecture
 
-> **Status Notice:** Of the 12 domain directories introduced in this architecture expansion, **`education/` (`10` files, `1,154` verified records)** and **`career/` (`10` files, `1,082` verified records)** are now populated (`contentStatus: "populated"`). The remaining **10 domains (`100` files)** remain **empty scaffolds only (`records: []`, `recordCount: 0`)** awaiting separate content prompts.
+> **Status Notice:** Of the 12 domain directories introduced in this architecture expansion, **`education/` (`10` files, `1,154` records)**, **`career/` (`10` files, `1,082` records)**, and **`lifestyle/` (`10` files, `1,035` records)** are now populated (`contentStatus: "populated"`). The remaining **9 domains (`90` files)** remain **empty scaffolds only (`records: []`, `recordCount: 0`)** awaiting separate content prompts.
 
 All datasets are stored strictly as local UTF-8 JSON files under `backend/data/dictionary/` (zero MongoDB dictionary storage, zero external AI APIs, zero downloaded LLM weights).
 
@@ -82,17 +82,17 @@ All new files follow the versioned `schemaVersion: "1.0.0"` container:
 - `career/office_communication.json` — Office Communication *(103 records)*
 - `career/career_planning.json` — Career Planning *(105 records)*
 
-#### `lifestyle/` — Personal Development and Social Life (priority 62, 10 files)
-- `lifestyle/personal_development.json` — Personal Development *(0 records, scaffold)*
-- `lifestyle/relationships_and_social_life.json` — Relationships and Social Life *(0 records, scaffold)*
-- `lifestyle/daily_life.json` — Daily Life *(0 records, scaffold)*
-- `lifestyle/home_and_household.json` — Home and Household *(0 records, scaffold)*
-- `lifestyle/fashion_and_personal_care.json` — Fashion and Personal Care *(0 records, scaffold)*
-- `lifestyle/personality_and_behavior.json` — Personality and Behavior *(0 records, scaffold)*
-- `lifestyle/emotions_and_feelings.json` — Emotions and Feelings *(0 records, scaffold)*
-- `lifestyle/communication_and_etiquette.json` — Communication and Etiquette *(0 records, scaffold)*
-- `lifestyle/habits_and_productivity.json` — Habits and Productivity *(0 records, scaffold)*
-- `lifestyle/life_skills.json` — Life Skills *(0 records, scaffold)*
+#### `lifestyle/` — Personal Development and Social Life (priority 29, 10 files — **POPULATED: 1,035 records**)
+- `lifestyle/personal_development.json` — Personal Development *(105 records)*
+- `lifestyle/relationships_and_social_life.json` — Relationships and Social Life *(105 records)*
+- `lifestyle/daily_life.json` — Daily Life *(102 records)*
+- `lifestyle/home_and_household.json` — Home and Household *(102 records)*
+- `lifestyle/fashion_and_personal_care.json` — Fashion and Personal Care *(105 records)*
+- `lifestyle/personality_and_behavior.json` — Personality and Behavior *(102 records)*
+- `lifestyle/emotions_and_feelings.json` — Emotions and Feelings *(105 records)*
+- `lifestyle/communication_and_etiquette.json` — Communication and Etiquette *(102 records)*
+- `lifestyle/habits_and_productivity.json` — Habits and Productivity *(105 records)*
+- `lifestyle/life_skills.json` — Life Skills *(102 records)*
 
 #### `health/` — Health and Wellness (priority 63, 10 files)
 - `health/human_health.json` — Human Health *(0 records, scaffold)*

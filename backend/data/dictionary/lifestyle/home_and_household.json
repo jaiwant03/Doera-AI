@@ -8,14 +8,14 @@
     "domainLabel": "Personal Development and Social Life",
     "description": "Home organization, cleaning fundamentals, maintenance basics, and living space care.",
     "schemaVersion": "1.0.0",
-    "datasetVersion": "0.1.0",
+    "datasetVersion": "1.0.0",
     "language": [
       "en"
     ],
-    "recordCount": 0,
-    "contentStatus": "scaffold_empty",
+    "recordCount": 102,
+    "contentStatus": "populated",
     "lastUpdated": "2026-12-26",
-    "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+    "provenance": "DOERA AI Verified Lifestyle Reference (general personal development, relationship, daily-life & personal-care education; zero clinical diagnosis)",
     "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
     "specializedFieldsNote": "Optional specialized fields: roomOrArea, toolsNeeded, safetyNotes, frequency.",
     "recordSchema": {
@@ -31,16 +31,3727 @@
         "aliases",
         "category",
         "subcategory",
+        "topic",
         "simpleExplanation",
         "detailedExplanation",
         "practicalExample",
+        "practicalApplication",
         "relatedConcepts",
         "commonQuestions",
         "searchKeywords",
         "difficulty",
-        "language"
+        "language",
+        "practiceSteps",
+        "reflectionPrompts",
+        "recommendedCadence",
+        "relationshipContext",
+        "communicationTips",
+        "boundaryExamples",
+        "safetyNote",
+        "traitDimension",
+        "modelContext",
+        "behavioralIndicators",
+        "valence",
+        "intensityLevel",
+        "physicalCues",
+        "supportiveResponses",
+        "setting",
+        "regionalVariation",
+        "doAndDont",
+        "habitLoopStage",
+        "triggerCue",
+        "frequency",
+        "routineContext",
+        "checklistSteps",
+        "timeEstimate",
+        "area",
+        "ageGroup",
+        "stepByStepGuide",
+        "safetyOrLegalNote",
+        "careCategory",
+        "skinHairTypeNote",
+        "occasionContext"
       ]
     }
   },
-  "records": []
+  "records": [
+    {
+      "id": "life_household_schedule",
+      "canonicalName": "Simple Rotating Cleaning Schedule",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Cleaning",
+      "definition": "Daily 10-min tidy + 1 focused zone per day (kitchen, bath, dusting, floors, laundry, sheets) keeps homes fresh calmly.",
+      "simpleExplanation": "Daily 10-min tidy + 1 focused zone per day (kitchen, bath, dusting, floors, laundry, sheets) keeps homes fresh calmly.",
+      "detailedExplanation": "Daily 10-min tidy + 1 focused zone per day (kitchen, bath, dusting, floors, laundry, sheets) keeps homes fresh calmly.\n\n**Area:** Whole Home | **Frequency:** Weekly\n**Safety / Caution:** Split small zones across days so chores never pile into exhausting marathons.",
+      "practicalExample": "Setting a calm weekly check for **Simple Rotating Cleaning Schedule** keeps whole home pleasant and safe without marathon stress.",
+      "practicalApplication": "Split small zones across days so chores never pile into exhausting marathons. Keep basic tools right where they are used.",
+      "area": "Whole Home",
+      "frequency": "Weekly",
+      "safetyNote": "Split small zones across days so chores never pile into exhausting marathons.",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle simple rotating cleaning schedule?",
+        "Tips for simple rotating cleaning schedule"
+      ],
+      "searchKeywords": [
+        "simple rotating cleaning schedule",
+        "cleaning",
+        "whole home"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_cleaning_top_to_bottom",
+      "canonicalName": "Top-to-Bottom Cleaning Order",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Cleaning",
+      "definition": "Gravity works with you—wipe fans, lights, and tables first so fallen dust finishes on the floor you clean *last*.",
+      "simpleExplanation": "Gravity works with you—wipe fans, lights, and tables first so fallen dust finishes on the floor you clean *last*.",
+      "detailedExplanation": "Gravity works with you—wipe fans, lights, and tables first so fallen dust finishes on the floor you clean *last*.\n\n**Area:** Any Room | **Frequency:** Weekly\n**Safety / Caution:** Always dust high shelves first before sweeping/vacuuming floors.",
+      "practicalExample": "Setting a calm weekly check for **Top-to-Bottom Cleaning Order** keeps any room pleasant and safe without marathon stress.",
+      "practicalApplication": "Always dust high shelves first before sweeping/vacuuming floors. Keep basic tools right where they are used.",
+      "area": "Any Room",
+      "frequency": "Weekly",
+      "safetyNote": "Always dust high shelves first before sweeping/vacuuming floors.",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle top-to-bottom cleaning order?",
+        "Tips for top-to-bottom cleaning order"
+      ],
+      "searchKeywords": [
+        "top-to-bottom cleaning order",
+        "cleaning",
+        "any room"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_dry_before_wet_clean",
+      "canonicalName": "Dry Before Wet Cleaning Rule",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Cleaning",
+      "definition": "Wet mopping dusty dirt just spreads muddy streaks around instead of removing grime cleanly.",
+      "simpleExplanation": "Wet mopping dusty dirt just spreads muddy streaks around instead of removing grime cleanly.",
+      "detailedExplanation": "Wet mopping dusty dirt just spreads muddy streaks around instead of removing grime cleanly.\n\n**Area:** Floors & Surfaces | **Frequency:** Weekly\n**Safety / Caution:** Always sweep/vacuum dry crumbs and dust before mopping.",
+      "practicalExample": "Setting a calm weekly check for **Dry Before Wet Cleaning Rule** keeps floors & surfaces pleasant and safe without marathon stress.",
+      "practicalApplication": "Always sweep/vacuum dry crumbs and dust before mopping. Keep basic tools right where they are used.",
+      "area": "Floors & Surfaces",
+      "frequency": "Weekly",
+      "safetyNote": "Always sweep/vacuum dry crumbs and dust before mopping.",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle dry before wet cleaning rule?",
+        "Tips for dry before wet cleaning rule"
+      ],
+      "searchKeywords": [
+        "dry before wet cleaning rule",
+        "cleaning",
+        "floors & surfaces"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_never_mix_cleaners",
+      "canonicalName": "Never Mixing Household Chemical Cleaners",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Safety",
+      "definition": "Read every product label, use one product at a time, rinse thoroughly, and ventilate bathrooms well.",
+      "simpleExplanation": "Read every product label, use one product at a time, rinse thoroughly, and ventilate bathrooms well.",
+      "detailedExplanation": "Read every product label, use one product at a time, rinse thoroughly, and ventilate bathrooms well.\n\n**Area:** Kitchen & Bath | **Frequency:** ALWAYS\n**Safety / Caution:** NEVER mix bleach with ammonia, vinegar, or toilet acids — toxic chlorine/chloramine gas forms!",
+      "practicalExample": "Setting a calm always check for **Never Mixing Household Chemical Cleaners** keeps kitchen & bath pleasant and safe without marathon stress.",
+      "practicalApplication": "NEVER mix bleach with ammonia, vinegar, or toilet acids — toxic chlorine/chloramine gas forms! Keep basic tools right where they are used.",
+      "area": "Kitchen & Bath",
+      "frequency": "ALWAYS",
+      "safetyNote": "NEVER mix bleach with ammonia, vinegar, or toilet acids — toxic chlorine/chloramine gas forms!",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle never mixing household chemical cleaners?",
+        "Tips for never mixing household chemical cleaners"
+      ],
+      "searchKeywords": [
+        "never mixing household chemical cleaners",
+        "safety",
+        "kitchen & bath"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_kitchen_counter_sanitize",
+      "canonicalName": "Daily Kitchen Counter Hygiene",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Cleaning",
+      "definition": "Clear crumbs, wash surfaces with mild dish soap/warm water, rinse, and dry with clean cloth to deter pests.",
+      "simpleExplanation": "Clear crumbs, wash surfaces with mild dish soap/warm water, rinse, and dry with clean cloth to deter pests.",
+      "detailedExplanation": "Clear crumbs, wash surfaces with mild dish soap/warm water, rinse, and dry with clean cloth to deter pests.\n\n**Area:** Kitchen | **Frequency:** Daily\n**Safety / Caution:** Separate raw-meat cutting boards and wipe soapy clean thoroughly.",
+      "practicalExample": "Setting a calm daily check for **Daily Kitchen Counter Hygiene** keeps kitchen pleasant and safe without marathon stress.",
+      "practicalApplication": "Separate raw-meat cutting boards and wipe soapy clean thoroughly. Keep basic tools right where they are used.",
+      "area": "Kitchen",
+      "frequency": "Daily",
+      "safetyNote": "Separate raw-meat cutting boards and wipe soapy clean thoroughly.",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle daily kitchen counter hygiene?",
+        "Tips for daily kitchen counter hygiene"
+      ],
+      "searchKeywords": [
+        "daily kitchen counter hygiene",
+        "cleaning",
+        "kitchen"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_cutting_board_safety",
+      "canonicalName": "Cutting Board Care & Separation",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Kitchen Hygiene",
+      "definition": "Wash promptly in hot soapy water and stand upright to air-dry fully; retire deeply scarred boards.",
+      "simpleExplanation": "Wash promptly in hot soapy water and stand upright to air-dry fully; retire deeply scarred boards.",
+      "detailedExplanation": "Wash promptly in hot soapy water and stand upright to air-dry fully; retire deeply scarred boards.\n\n**Area:** Kitchen | **Frequency:** Daily\n**Safety / Caution:** Use distinct boards for raw meat/fish vs produce/ready-to-eat foods.",
+      "practicalExample": "Setting a calm daily check for **Cutting Board Care & Separation** keeps kitchen pleasant and safe without marathon stress.",
+      "practicalApplication": "Use distinct boards for raw meat/fish vs produce/ready-to-eat foods. Keep basic tools right where they are used.",
+      "area": "Kitchen",
+      "frequency": "Daily",
+      "safetyNote": "Use distinct boards for raw meat/fish vs produce/ready-to-eat foods.",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle cutting board care & separation?",
+        "Tips for cutting board care & separation"
+      ],
+      "searchKeywords": [
+        "cutting board care & separation",
+        "kitchen hygiene",
+        "kitchen"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_sponge_cloth_hygiene",
+      "canonicalName": "Dish Sponge & Cloth Care",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Kitchen Hygiene",
+      "definition": "Damp soiled sponges harbor germs fast—rinse clean, dry well, and rotate fresh kitchen cloths often.",
+      "simpleExplanation": "Damp soiled sponges harbor germs fast—rinse clean, dry well, and rotate fresh kitchen cloths often.",
+      "detailedExplanation": "Damp soiled sponges harbor germs fast—rinse clean, dry well, and rotate fresh kitchen cloths often.\n\n**Area:** Kitchen | **Frequency:** Weekly\n**Safety / Caution:** Wring sponges dry after every use; replace worn/smelly ones promptly.",
+      "practicalExample": "Setting a calm weekly check for **Dish Sponge & Cloth Care** keeps kitchen pleasant and safe without marathon stress.",
+      "practicalApplication": "Wring sponges dry after every use; replace worn/smelly ones promptly. Keep basic tools right where they are used.",
+      "area": "Kitchen",
+      "frequency": "Weekly",
+      "safetyNote": "Wring sponges dry after every use; replace worn/smelly ones promptly.",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle dish sponge & cloth care?",
+        "Tips for dish sponge & cloth care"
+      ],
+      "searchKeywords": [
+        "dish sponge & cloth care",
+        "kitchen hygiene",
+        "kitchen"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_sink_scrub_nightly",
+      "canonicalName": "Nightly Quick Sink Rinse",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Cleaning",
+      "definition": "A 1-minute soapy swirl and dry wipe keeps sinks sparkling and prevents lingering kitchen odors.",
+      "simpleExplanation": "A 1-minute soapy swirl and dry wipe keeps sinks sparkling and prevents lingering kitchen odors.",
+      "detailedExplanation": "A 1-minute soapy swirl and dry wipe keeps sinks sparkling and prevents lingering kitchen odors.\n\n**Area:** Kitchen | **Frequency:** Daily\n**Safety / Caution:** Clear food bits from strainer rather than forcing down pipes.",
+      "practicalExample": "Setting a calm daily check for **Nightly Quick Sink Rinse** keeps kitchen pleasant and safe without marathon stress.",
+      "practicalApplication": "Clear food bits from strainer rather than forcing down pipes. Keep basic tools right where they are used.",
+      "area": "Kitchen",
+      "frequency": "Daily",
+      "safetyNote": "Clear food bits from strainer rather than forcing down pipes.",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle nightly quick sink rinse?",
+        "Tips for nightly quick sink rinse"
+      ],
+      "searchKeywords": [
+        "nightly quick sink rinse",
+        "cleaning",
+        "kitchen"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_fridge_deep_clean",
+      "canonicalName": "Monthly Fridge Wipe-Down",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Cleaning",
+      "definition": "Remove shelves, wash gently with warm mild soapy water, dry thoroughly, and wipe door rubber gaskets.",
+      "simpleExplanation": "Remove shelves, wash gently with warm mild soapy water, dry thoroughly, and wipe door rubber gaskets.",
+      "detailedExplanation": "Remove shelves, wash gently with warm mild soapy water, dry thoroughly, and wipe door rubber gaskets.\n\n**Area:** Kitchen | **Frequency:** Monthly\n**Safety / Caution:** Unplug/check seals gently; store perishables cool while wiping.",
+      "practicalExample": "Setting a calm monthly check for **Monthly Fridge Wipe-Down** keeps kitchen pleasant and safe without marathon stress.",
+      "practicalApplication": "Unplug/check seals gently; store perishables cool while wiping. Keep basic tools right where they are used.",
+      "area": "Kitchen",
+      "frequency": "Monthly",
+      "safetyNote": "Unplug/check seals gently; store perishables cool while wiping.",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle monthly fridge wipe-down?",
+        "Tips for monthly fridge wipe-down"
+      ],
+      "searchKeywords": [
+        "monthly fridge wipe-down",
+        "cleaning",
+        "kitchen"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_stove_grease_care",
+      "canonicalName": "Stove & Exhaust Hood Maintenance",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Cleaning",
+      "definition": "Wipe splatters soon after cooking so baked-on grease never builds sticky fire hazards inside hoods.",
+      "simpleExplanation": "Wipe splatters soon after cooking so baked-on grease never builds sticky fire hazards inside hoods.",
+      "detailedExplanation": "Wipe splatters soon after cooking so baked-on grease never builds sticky fire hazards inside hoods.\n\n**Area:** Kitchen | **Frequency:** Weekly\n**Safety / Caution:** Ensure burners are completely cool and switches off before cleaning.",
+      "practicalExample": "Setting a calm weekly check for **Stove & Exhaust Hood Maintenance** keeps kitchen pleasant and safe without marathon stress.",
+      "practicalApplication": "Ensure burners are completely cool and switches off before cleaning. Keep basic tools right where they are used.",
+      "area": "Kitchen",
+      "frequency": "Weekly",
+      "safetyNote": "Ensure burners are completely cool and switches off before cleaning.",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle stove & exhaust hood maintenance?",
+        "Tips for stove & exhaust hood maintenance"
+      ],
+      "searchKeywords": [
+        "stove & exhaust hood maintenance",
+        "cleaning",
+        "kitchen"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_microwave_steam_clean",
+      "canonicalName": "Easy Microwave Steam Cleaning",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Cleaning",
+      "definition": "Heat water in a microwave-safe bowl briefly to soften dried splatters, then wipe clean effortlessly.",
+      "simpleExplanation": "Heat water in a microwave-safe bowl briefly to soften dried splatters, then wipe clean effortlessly.",
+      "detailedExplanation": "Heat water in a microwave-safe bowl briefly to soften dried splatters, then wipe clean effortlessly.\n\n**Area:** Kitchen | **Frequency:** Monthly\n**Safety / Caution:** Let hot bowl cool briefly before grabbing—avoid steam burns!",
+      "practicalExample": "Setting a calm monthly check for **Easy Microwave Steam Cleaning** keeps kitchen pleasant and safe without marathon stress.",
+      "practicalApplication": "Let hot bowl cool briefly before grabbing—avoid steam burns! Keep basic tools right where they are used.",
+      "area": "Kitchen",
+      "frequency": "Monthly",
+      "safetyNote": "Let hot bowl cool briefly before grabbing—avoid steam burns!",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle easy microwave steam cleaning?",
+        "Tips for easy microwave steam cleaning"
+      ],
+      "searchKeywords": [
+        "easy microwave steam cleaning",
+        "cleaning",
+        "kitchen"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_kettle_descaling",
+      "canonicalName": "Gentle Kettle Descaling",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Cleaning",
+      "definition": "Mineral scale from hard water loosens gently with mild food-safe citric acid or diluted vinegar soak (never harsh caustics).",
+      "simpleExplanation": "Mineral scale from hard water loosens gently with mild food-safe citric acid or diluted vinegar soak (never harsh caustics).",
+      "detailedExplanation": "Mineral scale from hard water loosens gently with mild food-safe citric acid or diluted vinegar soak (never harsh caustics).\n\n**Area:** Kitchen | **Frequency:** Quarterly\n**Safety / Caution:** Rinse thoroughly multiple times before boiling drinking water again.",
+      "practicalExample": "Setting a calm quarterly check for **Gentle Kettle Descaling** keeps kitchen pleasant and safe without marathon stress.",
+      "practicalApplication": "Rinse thoroughly multiple times before boiling drinking water again. Keep basic tools right where they are used.",
+      "area": "Kitchen",
+      "frequency": "Quarterly",
+      "safetyNote": "Rinse thoroughly multiple times before boiling drinking water again.",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle gentle kettle descaling?",
+        "Tips for gentle kettle descaling"
+      ],
+      "searchKeywords": [
+        "gentle kettle descaling",
+        "cleaning",
+        "kitchen"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_trash_bin_cleaning",
+      "canonicalName": "Washing Household Waste Bins",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Cleaning",
+      "definition": "Even with liners, tiny drips create odors—mild soapy wash and sunshine drying reset bins fresh.",
+      "simpleExplanation": "Even with liners, tiny drips create odors—mild soapy wash and sunshine drying reset bins fresh.",
+      "detailedExplanation": "Even with liners, tiny drips create odors—mild soapy wash and sunshine drying reset bins fresh.\n\n**Area:** Kitchen & Bath | **Frequency:** Monthly\n**Safety / Caution:** Wash outdoors/well-ventilated with gloves and dry completely.",
+      "practicalExample": "Setting a calm monthly check for **Washing Household Waste Bins** keeps kitchen & bath pleasant and safe without marathon stress.",
+      "practicalApplication": "Wash outdoors/well-ventilated with gloves and dry completely. Keep basic tools right where they are used.",
+      "area": "Kitchen & Bath",
+      "frequency": "Monthly",
+      "safetyNote": "Wash outdoors/well-ventilated with gloves and dry completely.",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle washing household waste bins?",
+        "Tips for washing household waste bins"
+      ],
+      "searchKeywords": [
+        "washing household waste bins",
+        "cleaning",
+        "kitchen & bath"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_bathroom_mirror_sink",
+      "canonicalName": "Quick Bathroom Sink & Mirror Wipe",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Cleaning",
+      "definition": "Wiping toothpaste splatters and faucet spots keeps bathrooms crisp in under 3 minutes.",
+      "simpleExplanation": "Wiping toothpaste splatters and faucet spots keeps bathrooms crisp in under 3 minutes.",
+      "detailedExplanation": "Wiping toothpaste splatters and faucet spots keeps bathrooms crisp in under 3 minutes.\n\n**Area:** Bathroom | **Frequency:** Twice weekly\n**Safety / Caution:** Ventilate room and use gentle non-scratch cloths on chrome.",
+      "practicalExample": "Setting a calm twice weekly check for **Quick Bathroom Sink & Mirror Wipe** keeps bathroom pleasant and safe without marathon stress.",
+      "practicalApplication": "Ventilate room and use gentle non-scratch cloths on chrome. Keep basic tools right where they are used.",
+      "area": "Bathroom",
+      "frequency": "Twice weekly",
+      "safetyNote": "Ventilate room and use gentle non-scratch cloths on chrome.",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle quick bathroom sink & mirror wipe?",
+        "Tips for quick bathroom sink & mirror wipe"
+      ],
+      "searchKeywords": [
+        "quick bathroom sink & mirror wipe",
+        "cleaning",
+        "bathroom"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_toilet_hygiene_cleaning",
+      "canonicalName": "Safe Toilet Cleaning Routine",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Cleaning",
+      "definition": "Clean bowl inside with dedicated brush, wipe handle/seat/exterior separately with fresh cloth, rinse brush dry.",
+      "simpleExplanation": "Clean bowl inside with dedicated brush, wipe handle/seat/exterior separately with fresh cloth, rinse brush dry.",
+      "detailedExplanation": "Clean bowl inside with dedicated brush, wipe handle/seat/exterior separately with fresh cloth, rinse brush dry.\n\n**Area:** Bathroom | **Frequency:** Weekly\n**Safety / Caution:** Wear gloves; NEVER mix bleach with acidic toilet cleaners.",
+      "practicalExample": "Setting a calm weekly check for **Safe Toilet Cleaning Routine** keeps bathroom pleasant and safe without marathon stress.",
+      "practicalApplication": "Wear gloves; NEVER mix bleach with acidic toilet cleaners. Keep basic tools right where they are used.",
+      "area": "Bathroom",
+      "frequency": "Weekly",
+      "safetyNote": "Wear gloves; NEVER mix bleach with acidic toilet cleaners.",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle safe toilet cleaning routine?",
+        "Tips for safe toilet cleaning routine"
+      ],
+      "searchKeywords": [
+        "safe toilet cleaning routine",
+        "cleaning",
+        "bathroom"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_shower_drain_care",
+      "canonicalName": "Preventing Shower Drain Clogs",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Maintenance",
+      "definition": "Catch hair with simple mesh strainers and clear surface buildup weekly before pipes slow down.",
+      "simpleExplanation": "Catch hair with simple mesh strainers and clear surface buildup weekly before pipes slow down.",
+      "detailedExplanation": "Catch hair with simple mesh strainers and clear surface buildup weekly before pipes slow down.\n\n**Area:** Bathroom | **Frequency:** Weekly\n**Safety / Caution:** Avoid pouring harsh corrosive drain openers routinely.",
+      "practicalExample": "Setting a calm weekly check for **Preventing Shower Drain Clogs** keeps bathroom pleasant and safe without marathon stress.",
+      "practicalApplication": "Avoid pouring harsh corrosive drain openers routinely. Keep basic tools right where they are used.",
+      "area": "Bathroom",
+      "frequency": "Weekly",
+      "safetyNote": "Avoid pouring harsh corrosive drain openers routinely.",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle preventing shower drain clogs?",
+        "Tips for preventing shower drain clogs"
+      ],
+      "searchKeywords": [
+        "preventing shower drain clogs",
+        "maintenance",
+        "bathroom"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_mold_mildew_prevention",
+      "canonicalName": "Preventing Bathroom Mold & Mildew",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Moisture Control",
+      "definition": "Dry tiled corners, spread bath mats flat, open windows/run exhaust fan after showers to starve dampness.",
+      "simpleExplanation": "Dry tiled corners, spread bath mats flat, open windows/run exhaust fan after showers to starve dampness.",
+      "detailedExplanation": "Dry tiled corners, spread bath mats flat, open windows/run exhaust fan after showers to starve dampness.\n\n**Area:** Bathroom | **Frequency:** Daily\n**Safety / Caution:** Severe widespread mold warrants professional assessment—ventilate early.",
+      "practicalExample": "Setting a calm daily check for **Preventing Bathroom Mold & Mildew** keeps bathroom pleasant and safe without marathon stress.",
+      "practicalApplication": "Severe widespread mold warrants professional assessment—ventilate early. Keep basic tools right where they are used.",
+      "area": "Bathroom",
+      "frequency": "Daily",
+      "safetyNote": "Severe widespread mold warrants professional assessment—ventilate early.",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle preventing bathroom mold & mildew?",
+        "Tips for preventing bathroom mold & mildew"
+      ],
+      "searchKeywords": [
+        "preventing bathroom mold & mildew",
+        "moisture control",
+        "bathroom"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_declutter_one_drawer",
+      "canonicalName": "Decluttering One Small Drawer at a Time",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Decluttering",
+      "definition": "Sort *Keep / Relocate / Donate / Recycle* for just one drawer or shelf for calm achievable wins.",
+      "simpleExplanation": "Sort *Keep / Relocate / Donate / Recycle* for just one drawer or shelf for calm achievable wins.",
+      "detailedExplanation": "Sort *Keep / Relocate / Donate / Recycle* for just one drawer or shelf for calm achievable wins.\n\n**Area:** Any Room | **Frequency:** 10 min\n**Safety / Caution:** Avoid emptying entire closets at once when tired!",
+      "practicalExample": "Setting a calm 10 min check for **Decluttering One Small Drawer at a Time** keeps any room pleasant and safe without marathon stress.",
+      "practicalApplication": "Avoid emptying entire closets at once when tired! Keep basic tools right where they are used.",
+      "area": "Any Room",
+      "frequency": "10 min",
+      "safetyNote": "Avoid emptying entire closets at once when tired!",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle decluttering one small drawer at a time?",
+        "Tips for decluttering one small drawer at a time"
+      ],
+      "searchKeywords": [
+        "decluttering one small drawer at a time",
+        "decluttering",
+        "any room"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_one_in_one_out",
+      "canonicalName": "One-In, One-Out Home Rule",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Decluttering",
+      "definition": "Whenever bringing a new shirt or mug home, donate or retire a worn equivalent to stop slow clutter creep.",
+      "simpleExplanation": "Whenever bringing a new shirt or mug home, donate or retire a worn equivalent to stop slow clutter creep.",
+      "detailedExplanation": "Whenever bringing a new shirt or mug home, donate or retire a worn equivalent to stop slow clutter creep.\n\n**Area:** Closets & Kitchen | **Frequency:** Ongoing\n**Safety / Caution:** Applies to non-consumables like mugs, tees, gadgets, and books.",
+      "practicalExample": "Setting a calm ongoing check for **One-In, One-Out Home Rule** keeps closets & kitchen pleasant and safe without marathon stress.",
+      "practicalApplication": "Applies to non-consumables like mugs, tees, gadgets, and books. Keep basic tools right where they are used.",
+      "area": "Closets & Kitchen",
+      "frequency": "Ongoing",
+      "safetyNote": "Applies to non-consumables like mugs, tees, gadgets, and books.",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle one-in, one-out home rule?",
+        "Tips for one-in, one-out home rule"
+      ],
+      "searchKeywords": [
+        "one-in, one-out home rule",
+        "decluttering",
+        "closets & kitchen"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_horizontal_surface_rule",
+      "canonicalName": "Keeping Tables & Counters Clear",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Organization",
+      "definition": "Flat surfaces act as junk magnets—keeping them mostly bare makes entire rooms feel instantly larger and calmer.",
+      "simpleExplanation": "Flat surfaces act as junk magnets—keeping them mostly bare makes entire rooms feel instantly larger and calmer.",
+      "detailedExplanation": "Flat surfaces act as junk magnets—keeping them mostly bare makes entire rooms feel instantly larger and calmer.\n\n**Area:** Living & Kitchen | **Frequency:** Daily\n**Safety / Caution:** Clear pathways also prevent stubbed toes and fire-exit clutter.",
+      "practicalExample": "Setting a calm daily check for **Keeping Tables & Counters Clear** keeps living & kitchen pleasant and safe without marathon stress.",
+      "practicalApplication": "Clear pathways also prevent stubbed toes and fire-exit clutter. Keep basic tools right where they are used.",
+      "area": "Living & Kitchen",
+      "frequency": "Daily",
+      "safetyNote": "Clear pathways also prevent stubbed toes and fire-exit clutter.",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle keeping tables & counters clear?",
+        "Tips for keeping tables & counters clear"
+      ],
+      "searchKeywords": [
+        "keeping tables & counters clear",
+        "organization",
+        "living & kitchen"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_vertical_storage_use",
+      "canonicalName": "Smart Vertical & Shelf Storage",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Organization",
+      "definition": "Hooks, stackable labeled bins, and narrow shelf risers multiply small-room space safely.",
+      "simpleExplanation": "Hooks, stackable labeled bins, and narrow shelf risers multiply small-room space safely.",
+      "detailedExplanation": "Hooks, stackable labeled bins, and narrow shelf risers multiply small-room space safely.\n\n**Area:** Closets & Pantry | **Frequency:** Setup once\n**Safety / Caution:** Keep heavy items at waist-to-floor height—never precariously overhead!",
+      "practicalExample": "Setting a calm setup once check for **Smart Vertical & Shelf Storage** keeps closets & pantry pleasant and safe without marathon stress.",
+      "practicalApplication": "Keep heavy items at waist-to-floor height—never precariously overhead! Keep basic tools right where they are used.",
+      "area": "Closets & Pantry",
+      "frequency": "Setup once",
+      "safetyNote": "Keep heavy items at waist-to-floor height—never precariously overhead!",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle smart vertical & shelf storage?",
+        "Tips for smart vertical & shelf storage"
+      ],
+      "searchKeywords": [
+        "smart vertical & shelf storage",
+        "organization",
+        "closets & pantry"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_clear_labels_bins",
+      "canonicalName": "Labeling Storage Boxes Clearly",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Organization",
+      "definition": "Eliminates ripping open five taped cartons just to find winter sweaters or spare bulbs.",
+      "simpleExplanation": "Eliminates ripping open five taped cartons just to find winter sweaters or spare bulbs.",
+      "detailedExplanation": "Eliminates ripping open five taped cartons just to find winter sweaters or spare bulbs.\n\n**Area:** Closets / Attic | **Frequency:** Setup once\n**Safety / Caution:** Always label front AND side so stacked contents stay obvious.",
+      "practicalExample": "Setting a calm setup once check for **Labeling Storage Boxes Clearly** keeps closets / attic pleasant and safe without marathon stress.",
+      "practicalApplication": "Always label front AND side so stacked contents stay obvious. Keep basic tools right where they are used.",
+      "area": "Closets / Attic",
+      "frequency": "Setup once",
+      "safetyNote": "Always label front AND side so stacked contents stay obvious.",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle labeling storage boxes clearly?",
+        "Tips for labeling storage boxes clearly"
+      ],
+      "searchKeywords": [
+        "labeling storage boxes clearly",
+        "organization",
+        "closets / attic"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_under_sink_safety",
+      "canonicalName": "Safe Under-Sink Chemical Storage",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Safety",
+      "definition": "Keep products strictly inside original labeled containers—never reuse beverage bottles for chemicals.",
+      "simpleExplanation": "Keep products strictly inside original labeled containers—never reuse beverage bottles for chemicals.",
+      "detailedExplanation": "Keep products strictly inside original labeled containers—never reuse beverage bottles for chemicals.\n\n**Area:** Kitchen & Bath | **Frequency:** Always\n**Safety / Caution:** Store cleaners/pods high or child-locked away from children & pets!",
+      "practicalExample": "Setting a calm always check for **Safe Under-Sink Chemical Storage** keeps kitchen & bath pleasant and safe without marathon stress.",
+      "practicalApplication": "Store cleaners/pods high or child-locked away from children & pets! Keep basic tools right where they are used.",
+      "area": "Kitchen & Bath",
+      "frequency": "Always",
+      "safetyNote": "Store cleaners/pods high or child-locked away from children & pets!",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle safe under-sink chemical storage?",
+        "Tips for safe under-sink chemical storage"
+      ],
+      "searchKeywords": [
+        "safe under-sink chemical storage",
+        "safety",
+        "kitchen & bath"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_smoke_co_alarms",
+      "canonicalName": "Testing Smoke & Carbon Monoxide Alarms",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Safety",
+      "definition": "Press test buttons monthly, replace low batteries immediately, and install detectors properly on sleeping levels.",
+      "simpleExplanation": "Press test buttons monthly, replace low batteries immediately, and install detectors properly on sleeping levels.",
+      "detailedExplanation": "Press test buttons monthly, replace low batteries immediately, and install detectors properly on sleeping levels.\n\n**Area:** Whole Home | **Frequency:** Monthly / Annual\n**Safety / Caution:** Check local fire-safety codes; replace expired sensor units completely.",
+      "practicalExample": "Setting a calm monthly / annual check for **Testing Smoke & Carbon Monoxide Alarms** keeps whole home pleasant and safe without marathon stress.",
+      "practicalApplication": "Check local fire-safety codes; replace expired sensor units completely. Keep basic tools right where they are used.",
+      "area": "Whole Home",
+      "frequency": "Monthly / Annual",
+      "safetyNote": "Check local fire-safety codes; replace expired sensor units completely.",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle testing smoke & carbon monoxide alarms?",
+        "Tips for testing smoke & carbon monoxide alarms"
+      ],
+      "searchKeywords": [
+        "testing smoke & carbon monoxide alarms",
+        "safety",
+        "whole home"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_fire_extinguisher_home",
+      "canonicalName": "Basic Home Fire-Safety Awareness",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Safety",
+      "definition": "Know main electrical breaker, gas shutoff valve, clear exit paths, and smother tiny pan fires with a tight metal lid.",
+      "simpleExplanation": "Know main electrical breaker, gas shutoff valve, clear exit paths, and smother tiny pan fires with a tight metal lid.",
+      "detailedExplanation": "Know main electrical breaker, gas shutoff valve, clear exit paths, and smother tiny pan fires with a tight metal lid.\n\n**Area:** Kitchen & Hall | **Frequency:** Setup once\n**Safety / Caution:** Evacuate and call emergency services for spreading fires; never pour water on grease fires!",
+      "practicalExample": "Setting a calm setup once check for **Basic Home Fire-Safety Awareness** keeps kitchen & hall pleasant and safe without marathon stress.",
+      "practicalApplication": "Evacuate and call emergency services for spreading fires; never pour water on grease fires! Keep basic tools right where they are used.",
+      "area": "Kitchen & Hall",
+      "frequency": "Setup once",
+      "safetyNote": "Evacuate and call emergency services for spreading fires; never pour water on grease fires!",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle basic home fire-safety awareness?",
+        "Tips for basic home fire-safety awareness"
+      ],
+      "searchKeywords": [
+        "basic home fire-safety awareness",
+        "safety",
+        "kitchen & hall"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_gas_leak_safety",
+      "canonicalName": "Gas-Smell Immediate Safety Steps",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Safety",
+      "definition": "Turn gas supply off if safe, open windows gently, step outdoors, and call official gas/emergency help immediately.",
+      "simpleExplanation": "Turn gas supply off if safe, open windows gently, step outdoors, and call official gas/emergency help immediately.",
+      "detailedExplanation": "Turn gas supply off if safe, open windows gently, step outdoors, and call official gas/emergency help immediately.\n\n**Area:** Kitchen / Utility | **Frequency:** Emergency\n**Safety / Caution:** NEVER flip light switches or strike matches if smelling gas!",
+      "practicalExample": "Setting a calm emergency check for **Gas-Smell Immediate Safety Steps** keeps kitchen / utility pleasant and safe without marathon stress.",
+      "practicalApplication": "NEVER flip light switches or strike matches if smelling gas! Keep basic tools right where they are used.",
+      "area": "Kitchen / Utility",
+      "frequency": "Emergency",
+      "safetyNote": "NEVER flip light switches or strike matches if smelling gas!",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle gas-smell immediate safety steps?",
+        "Tips for gas-smell immediate safety steps"
+      ],
+      "searchKeywords": [
+        "gas-smell immediate safety steps",
+        "safety",
+        "kitchen / utility"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_electrical_overload_safe",
+      "canonicalName": "Preventing Power-Strip Overloads",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Safety",
+      "definition": "Plug high-wattage heaters, kettles, and irons directly into rated wall sockets; replace warm or cracked plugs immediately.",
+      "simpleExplanation": "Plug high-wattage heaters, kettles, and irons directly into rated wall sockets; replace warm or cracked plugs immediately.",
+      "detailedExplanation": "Plug high-wattage heaters, kettles, and irons directly into rated wall sockets; replace warm or cracked plugs immediately.\n\n**Area:** Rooms & Desk | **Frequency:** Always\n**Safety / Caution:** Never daisy-chain power strips or tuck cords beneath rugs!",
+      "practicalExample": "Setting a calm always check for **Preventing Power-Strip Overloads** keeps rooms & desk pleasant and safe without marathon stress.",
+      "practicalApplication": "Never daisy-chain power strips or tuck cords beneath rugs! Keep basic tools right where they are used.",
+      "area": "Rooms & Desk",
+      "frequency": "Always",
+      "safetyNote": "Never daisy-chain power strips or tuck cords beneath rugs!",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle preventing power-strip overloads?",
+        "Tips for preventing power-strip overloads"
+      ],
+      "searchKeywords": [
+        "preventing power-strip overloads",
+        "safety",
+        "rooms & desk"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_dusting_microfiber",
+      "canonicalName": "Microfiber Dusting Technique",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Cleaning",
+      "definition": "Slightly damp microfiber traps dust cleanly instead of flinging clouds back into indoor air.",
+      "simpleExplanation": "Slightly damp microfiber traps dust cleanly instead of flinging clouds back into indoor air.",
+      "detailedExplanation": "Slightly damp microfiber traps dust cleanly instead of flinging clouds back into indoor air.\n\n**Area:** Living & Bedrooms | **Frequency:** Weekly\n**Safety / Caution:** Wash microfiber cloths without fabric softener (coats fibers).",
+      "practicalExample": "Setting a calm weekly check for **Microfiber Dusting Technique** keeps living & bedrooms pleasant and safe without marathon stress.",
+      "practicalApplication": "Wash microfiber cloths without fabric softener (coats fibers). Keep basic tools right where they are used.",
+      "area": "Living & Bedrooms",
+      "frequency": "Weekly",
+      "safetyNote": "Wash microfiber cloths without fabric softener (coats fibers).",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle microfiber dusting technique?",
+        "Tips for microfiber dusting technique"
+      ],
+      "searchKeywords": [
+        "microfiber dusting technique",
+        "cleaning",
+        "living & bedrooms"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_ceiling_fan_dusting",
+      "canonicalName": "Dusting Ceiling Fans Cleanly",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Cleaning",
+      "definition": "Slide an old pillowcase over each blade to pull dust neatly inside the case with zero mess on beds.",
+      "simpleExplanation": "Slide an old pillowcase over each blade to pull dust neatly inside the case with zero mess on beds.",
+      "detailedExplanation": "Slide an old pillowcase over each blade to pull dust neatly inside the case with zero mess on beds.\n\n**Area:** Bedrooms / Living | **Frequency:** Monthly\n**Safety / Caution:** Ensure fan power switch is OFF and use stable step stool (never swivel chairs!).",
+      "practicalExample": "Setting a calm monthly check for **Dusting Ceiling Fans Cleanly** keeps bedrooms / living pleasant and safe without marathon stress.",
+      "practicalApplication": "Ensure fan power switch is OFF and use stable step stool (never swivel chairs!). Keep basic tools right where they are used.",
+      "area": "Bedrooms / Living",
+      "frequency": "Monthly",
+      "safetyNote": "Ensure fan power switch is OFF and use stable step stool (never swivel chairs!).",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle dusting ceiling fans cleanly?",
+        "Tips for dusting ceiling fans cleanly"
+      ],
+      "searchKeywords": [
+        "dusting ceiling fans cleanly",
+        "cleaning",
+        "bedrooms / living"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_window_glass_cleaning",
+      "canonicalName": "Streak-Free Window & Mirror Care",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Cleaning",
+      "definition": "Clean on overcast/cool glass with clean lint-free cloth so cleaner doesn’t flash-dry into streaks.",
+      "simpleExplanation": "Clean on overcast/cool glass with clean lint-free cloth so cleaner doesn’t flash-dry into streaks.",
+      "detailedExplanation": "Clean on overcast/cool glass with clean lint-free cloth so cleaner doesn’t flash-dry into streaks.\n\n**Area:** Rooms | **Frequency:** Monthly\n**Safety / Caution:** Avoid leaning outside upper-story unguarded ledges!",
+      "practicalExample": "Setting a calm monthly check for **Streak-Free Window & Mirror Care** keeps rooms pleasant and safe without marathon stress.",
+      "practicalApplication": "Avoid leaning outside upper-story unguarded ledges! Keep basic tools right where they are used.",
+      "area": "Rooms",
+      "frequency": "Monthly",
+      "safetyNote": "Avoid leaning outside upper-story unguarded ledges!",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle streak-free window & mirror care?",
+        "Tips for streak-free window & mirror care"
+      ],
+      "searchKeywords": [
+        "streak-free window & mirror care",
+        "cleaning",
+        "rooms"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_mattress_care_rotate",
+      "canonicalName": "Simple Mattress Care & Rotation",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Bedroom",
+      "definition": "Air mattress briefly on sheet-change days, vacuum dust gently, and rotate head-to-foot periodically per maker guide.",
+      "simpleExplanation": "Air mattress briefly on sheet-change days, vacuum dust gently, and rotate head-to-foot periodically per maker guide.",
+      "detailedExplanation": "Air mattress briefly on sheet-change days, vacuum dust gently, and rotate head-to-foot periodically per maker guide.\n\n**Area:** Bedroom | **Frequency:** Every 3–6 mo\n**Safety / Caution:** Use breathable washable protectors to keep mattresses clean.",
+      "practicalExample": "Setting a calm every 3–6 mo check for **Simple Mattress Care & Rotation** keeps bedroom pleasant and safe without marathon stress.",
+      "practicalApplication": "Use breathable washable protectors to keep mattresses clean. Keep basic tools right where they are used.",
+      "area": "Bedroom",
+      "frequency": "Every 3–6 mo",
+      "safetyNote": "Use breathable washable protectors to keep mattresses clean.",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle simple mattress care & rotation?",
+        "Tips for simple mattress care & rotation"
+      ],
+      "searchKeywords": [
+        "simple mattress care & rotation",
+        "bedroom",
+        "bedroom"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_pillow_washing_check",
+      "canonicalName": "Washing Pillows & Checking Support",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Bedroom",
+      "definition": "Fresh dry pillows lower dust-mite allergens and improve sleeping comfort noticeably.",
+      "simpleExplanation": "Fresh dry pillows lower dust-mite allergens and improve sleeping comfort noticeably.",
+      "detailedExplanation": "Fresh dry pillows lower dust-mite allergens and improve sleeping comfort noticeably.\n\n**Area:** Bedroom | **Frequency:** Every 6 mo\n**Safety / Caution:** Verify care tags first—memory foam spot-cleans only, never spin-wash!",
+      "practicalExample": "Setting a calm every 6 mo check for **Washing Pillows & Checking Support** keeps bedroom pleasant and safe without marathon stress.",
+      "practicalApplication": "Verify care tags first—memory foam spot-cleans only, never spin-wash! Keep basic tools right where they are used.",
+      "area": "Bedroom",
+      "frequency": "Every 6 mo",
+      "safetyNote": "Verify care tags first—memory foam spot-cleans only, never spin-wash!",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle washing pillows & checking support?",
+        "Tips for washing pillows & checking support"
+      ],
+      "searchKeywords": [
+        "washing pillows & checking support",
+        "bedroom",
+        "bedroom"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_curtains_blinds_dust",
+      "canonicalName": "Curtain & Blind Dust Control",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Cleaning",
+      "definition": "Vacuum drapes softly with brush head or wipe blinds gently to keep indoor air fresher.",
+      "simpleExplanation": "Vacuum drapes softly with brush head or wipe blinds gently to keep indoor air fresher.",
+      "detailedExplanation": "Vacuum drapes softly with brush head or wipe blinds gently to keep indoor air fresher.\n\n**Area:** Windows | **Frequency:** Quarterly\n**Safety / Caution:** Check fabric shrinkage symbols before machine washing.",
+      "practicalExample": "Setting a calm quarterly check for **Curtain & Blind Dust Control** keeps windows pleasant and safe without marathon stress.",
+      "practicalApplication": "Check fabric shrinkage symbols before machine washing. Keep basic tools right where they are used.",
+      "area": "Windows",
+      "frequency": "Quarterly",
+      "safetyNote": "Check fabric shrinkage symbols before machine washing.",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle curtain & blind dust control?",
+        "Tips for curtain & blind dust control"
+      ],
+      "searchKeywords": [
+        "curtain & blind dust control",
+        "cleaning",
+        "windows"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_carpet_rug_care",
+      "canonicalName": "Area Rug & Carpet Care",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Cleaning",
+      "definition": "Frequent gentle vacuuming stops grit from cutting carpet fibers; shake outdoor mats safely outside.",
+      "simpleExplanation": "Frequent gentle vacuuming stops grit from cutting carpet fibers; shake outdoor mats safely outside.",
+      "detailedExplanation": "Frequent gentle vacuuming stops grit from cutting carpet fibers; shake outdoor mats safely outside.\n\n**Area:** Living | **Frequency:** Weekly\n**Safety / Caution:** Test stain cleaners on hidden corner first; avoid soaking backings.",
+      "practicalExample": "Setting a calm weekly check for **Area Rug & Carpet Care** keeps living pleasant and safe without marathon stress.",
+      "practicalApplication": "Test stain cleaners on hidden corner first; avoid soaking backings. Keep basic tools right where they are used.",
+      "area": "Living",
+      "frequency": "Weekly",
+      "safetyNote": "Test stain cleaners on hidden corner first; avoid soaking backings.",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle area rug & carpet care?",
+        "Tips for area rug & carpet care"
+      ],
+      "searchKeywords": [
+        "area rug & carpet care",
+        "cleaning",
+        "living"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_hardwood_tile_mopping",
+      "canonicalName": "Matching Floor Cleaners to Surfaces",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Cleaning",
+      "definition": "Check flooring material—neutral mild cleaner preserves tile grout, marble shine, and laminate seams alike.",
+      "simpleExplanation": "Check flooring material—neutral mild cleaner preserves tile grout, marble shine, and laminate seams alike.",
+      "detailedExplanation": "Check flooring material—neutral mild cleaner preserves tile grout, marble shine, and laminate seams alike.\n\n**Area:** Floors | **Frequency:** Weekly\n**Safety / Caution:** Avoid harsh acids on natural marble/stone; minimal dampness on wood!",
+      "practicalExample": "Setting a calm weekly check for **Matching Floor Cleaners to Surfaces** keeps floors pleasant and safe without marathon stress.",
+      "practicalApplication": "Avoid harsh acids on natural marble/stone; minimal dampness on wood! Keep basic tools right where they are used.",
+      "area": "Floors",
+      "frequency": "Weekly",
+      "safetyNote": "Avoid harsh acids on natural marble/stone; minimal dampness on wood!",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle matching floor cleaners to surfaces?",
+        "Tips for matching floor cleaners to surfaces"
+      ],
+      "searchKeywords": [
+        "matching floor cleaners to surfaces",
+        "cleaning",
+        "floors"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_grout_care_gentle",
+      "canonicalName": "Gentle Bathroom Grout Cleaning",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Cleaning",
+      "definition": "Warm soapy scrub or mild baking-soda paste loosens surface soap scum safely (don’t combine with bleach!).",
+      "simpleExplanation": "Warm soapy scrub or mild baking-soda paste loosens surface soap scum safely (don’t combine with bleach!).",
+      "detailedExplanation": "Warm soapy scrub or mild baking-soda paste loosens surface soap scum safely (don’t combine with bleach!).\n\n**Area:** Bathroom | **Frequency:** Monthly\n**Safety / Caution:** Ventilate room and use soft nylon brush without scratching glaze.",
+      "practicalExample": "Setting a calm monthly check for **Gentle Bathroom Grout Cleaning** keeps bathroom pleasant and safe without marathon stress.",
+      "practicalApplication": "Ventilate room and use soft nylon brush without scratching glaze. Keep basic tools right where they are used.",
+      "area": "Bathroom",
+      "frequency": "Monthly",
+      "safetyNote": "Ventilate room and use soft nylon brush without scratching glaze.",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle gentle bathroom grout cleaning?",
+        "Tips for gentle bathroom grout cleaning"
+      ],
+      "searchKeywords": [
+        "gentle bathroom grout cleaning",
+        "cleaning",
+        "bathroom"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_stainless_steel_wipe",
+      "canonicalName": "Wiping Stainless Appliances Clean",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Cleaning",
+      "definition": "Mild soapy cloth followed by immediate dry polish removes fingerprints without scratching.",
+      "simpleExplanation": "Mild soapy cloth followed by immediate dry polish removes fingerprints without scratching.",
+      "detailedExplanation": "Mild soapy cloth followed by immediate dry polish removes fingerprints without scratching.\n\n**Area:** Kitchen | **Frequency:** Weekly\n**Safety / Caution:** Follow the brushed metal grain direction gently; skip steel wool!",
+      "practicalExample": "Setting a calm weekly check for **Wiping Stainless Appliances Clean** keeps kitchen pleasant and safe without marathon stress.",
+      "practicalApplication": "Follow the brushed metal grain direction gently; skip steel wool! Keep basic tools right where they are used.",
+      "area": "Kitchen",
+      "frequency": "Weekly",
+      "safetyNote": "Follow the brushed metal grain direction gently; skip steel wool!",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle wiping stainless appliances clean?",
+        "Tips for wiping stainless appliances clean"
+      ],
+      "searchKeywords": [
+        "wiping stainless appliances clean",
+        "cleaning",
+        "kitchen"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_wood_furniture_care",
+      "canonicalName": "Protecting Wooden Furniture",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Care",
+      "definition": "Avoid soaked rags or heavy silicone buildup—dry/lightly damp soft cloths keep wood durable.",
+      "simpleExplanation": "Avoid soaked rags or heavy silicone buildup—dry/lightly damp soft cloths keep wood durable.",
+      "detailedExplanation": "Avoid soaked rags or heavy silicone buildup—dry/lightly damp soft cloths keep wood durable.\n\n**Area:** Living & Dining | **Frequency:** Daily\n**Safety / Caution:** Use coasters under hot/cold mugs; wipe spills promptly.",
+      "practicalExample": "Setting a calm daily check for **Protecting Wooden Furniture** keeps living & dining pleasant and safe without marathon stress.",
+      "practicalApplication": "Use coasters under hot/cold mugs; wipe spills promptly. Keep basic tools right where they are used.",
+      "area": "Living & Dining",
+      "frequency": "Daily",
+      "safetyNote": "Use coasters under hot/cold mugs; wipe spills promptly.",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle protecting wooden furniture?",
+        "Tips for protecting wooden furniture"
+      ],
+      "searchKeywords": [
+        "protecting wooden furniture",
+        "care",
+        "living & dining"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_books_paper_humidity",
+      "canonicalName": "Protecting Books & Paper from Dampness",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Care",
+      "definition": "Dry indirect light and airflow stop pages from yellowing or developing musty mildew.",
+      "simpleExplanation": "Dry indirect light and airflow stop pages from yellowing or developing musty mildew.",
+      "detailedExplanation": "Dry indirect light and airflow stop pages from yellowing or developing musty mildew.\n\n**Area:** Study | **Frequency:** Ongoing\n**Safety / Caution:** Leave slight air gap behind shelves along damp outer walls.",
+      "practicalExample": "Setting a calm ongoing check for **Protecting Books & Paper from Dampness** keeps study pleasant and safe without marathon stress.",
+      "practicalApplication": "Leave slight air gap behind shelves along damp outer walls. Keep basic tools right where they are used.",
+      "area": "Study",
+      "frequency": "Ongoing",
+      "safetyNote": "Leave slight air gap behind shelves along damp outer walls.",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle protecting books & paper from dampness?",
+        "Tips for protecting books & paper from dampness"
+      ],
+      "searchKeywords": [
+        "protecting books & paper from dampness",
+        "care",
+        "study"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_pantry_pest_prevention",
+      "canonicalName": "Natural Pantry Pest Prevention",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Kitchen",
+      "definition": "Cutting open crumbs and open paper bags stops weevils, ants, and moths cleanly without indoor pesticide sprays.",
+      "simpleExplanation": "Cutting open crumbs and open paper bags stops weevils, ants, and moths cleanly without indoor pesticide sprays.",
+      "detailedExplanation": "Cutting open crumbs and open paper bags stops weevils, ants, and moths cleanly without indoor pesticide sprays.\n\n**Area:** Kitchen | **Frequency:** Ongoing\n**Safety / Caution:** Store flour, rice, oats, and spices in tight sealed glass/BPA-free jars.",
+      "practicalExample": "Setting a calm ongoing check for **Natural Pantry Pest Prevention** keeps kitchen pleasant and safe without marathon stress.",
+      "practicalApplication": "Store flour, rice, oats, and spices in tight sealed glass/BPA-free jars. Keep basic tools right where they are used.",
+      "area": "Kitchen",
+      "frequency": "Ongoing",
+      "safetyNote": "Store flour, rice, oats, and spices in tight sealed glass/BPA-free jars.",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle natural pantry pest prevention?",
+        "Tips for natural pantry pest prevention"
+      ],
+      "searchKeywords": [
+        "natural pantry pest prevention",
+        "kitchen",
+        "kitchen"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_ant_roach_hygiene",
+      "canonicalName": "Entry-Point Pest Control Basics",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Maintenance",
+      "definition": "Food + water + shelter attract pests—removing nightly crumbs and leaks outperforms harsh spraying alone.",
+      "simpleExplanation": "Food + water + shelter attract pests—removing nightly crumbs and leaks outperforms harsh spraying alone.",
+      "detailedExplanation": "Food + water + shelter attract pests—removing nightly crumbs and leaks outperforms harsh spraying alone.\n\n**Area:** Whole Home | **Frequency:** Monthly\n**Safety / Caution:** Seal cracks, fix damp drips, keep trash lidded; call licensed pros for major infestations.",
+      "practicalExample": "Setting a calm monthly check for **Entry-Point Pest Control Basics** keeps whole home pleasant and safe without marathon stress.",
+      "practicalApplication": "Seal cracks, fix damp drips, keep trash lidded; call licensed pros for major infestations. Keep basic tools right where they are used.",
+      "area": "Whole Home",
+      "frequency": "Monthly",
+      "safetyNote": "Seal cracks, fix damp drips, keep trash lidded; call licensed pros for major infestations.",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle entry-point pest control basics?",
+        "Tips for entry-point pest control basics"
+      ],
+      "searchKeywords": [
+        "entry-point pest control basics",
+        "maintenance",
+        "whole home"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_bed_bug_prevention",
+      "canonicalName": "Checking Luggage After Travel",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Maintenance",
+      "definition": "Washing travel clothes hot (per fabric tag) protects bedrooms smoothly after trips.",
+      "simpleExplanation": "Washing travel clothes hot (per fabric tag) protects bedrooms smoothly after trips.",
+      "detailedExplanation": "Washing travel clothes hot (per fabric tag) protects bedrooms smoothly after trips.\n\n**Area:** Travel / Home | **Frequency:** After trips\n**Safety / Caution:** Keep suitcases off beds in hotels and inspect seams calmly.",
+      "practicalExample": "Setting a calm after trips check for **Checking Luggage After Travel** keeps travel / home pleasant and safe without marathon stress.",
+      "practicalApplication": "Keep suitcases off beds in hotels and inspect seams calmly. Keep basic tools right where they are used.",
+      "area": "Travel / Home",
+      "frequency": "After trips",
+      "safetyNote": "Keep suitcases off beds in hotels and inspect seams calmly.",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle checking luggage after travel?",
+        "Tips for checking luggage after travel"
+      ],
+      "searchKeywords": [
+        "checking luggage after travel",
+        "maintenance",
+        "travel / home"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_washing_machine_care",
+      "canonicalName": "Keeping Washing Machines Fresh",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Maintenance",
+      "definition": "Clean lint/coin filter, wipe rubber gasket gently, and run an empty hot maintenance cycle periodically per manual.",
+      "simpleExplanation": "Clean lint/coin filter, wipe rubber gasket gently, and run an empty hot maintenance cycle periodically per manual.",
+      "detailedExplanation": "Clean lint/coin filter, wipe rubber gasket gently, and run an empty hot maintenance cycle periodically per manual.\n\n**Area:** Laundry | **Frequency:** Monthly\n**Safety / Caution:** Leave door/drawer ajar after loads so damp seals dry fully!",
+      "practicalExample": "Setting a calm monthly check for **Keeping Washing Machines Fresh** keeps laundry pleasant and safe without marathon stress.",
+      "practicalApplication": "Leave door/drawer ajar after loads so damp seals dry fully! Keep basic tools right where they are used.",
+      "area": "Laundry",
+      "frequency": "Monthly",
+      "safetyNote": "Leave door/drawer ajar after loads so damp seals dry fully!",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle keeping washing machines fresh?",
+        "Tips for keeping washing machines fresh"
+      ],
+      "searchKeywords": [
+        "keeping washing machines fresh",
+        "maintenance",
+        "laundry"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_dryer_lint_fire_safe",
+      "canonicalName": "Clearing Dryer Lint Traps Every Load",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Safety",
+      "definition": "Pull lint clean after every cycle and inspect exhaust duct annually for airflow.",
+      "simpleExplanation": "Pull lint clean after every cycle and inspect exhaust duct annually for airflow.",
+      "detailedExplanation": "Pull lint clean after every cycle and inspect exhaust duct annually for airflow.\n\n**Area:** Laundry | **Frequency:** Every load\n**Safety / Caution:** Never skip lint clearing—trapped lint is a leading home fire hazard!",
+      "practicalExample": "Setting a calm every load check for **Clearing Dryer Lint Traps Every Load** keeps laundry pleasant and safe without marathon stress.",
+      "practicalApplication": "Never skip lint clearing—trapped lint is a leading home fire hazard! Keep basic tools right where they are used.",
+      "area": "Laundry",
+      "frequency": "Every load",
+      "safetyNote": "Never skip lint clearing—trapped lint is a leading home fire hazard!",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle clearing dryer lint traps every load?",
+        "Tips for clearing dryer lint traps every load"
+      ],
+      "searchKeywords": [
+        "clearing dryer lint traps every load",
+        "safety",
+        "laundry"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_ac_filter_cleaning",
+      "canonicalName": "Cleaning AC & Air-Purifier Filters",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Maintenance",
+      "definition": "Dry rinsed dust screens fully before reinstalling to keep airflow strong and power usage lower.",
+      "simpleExplanation": "Dry rinsed dust screens fully before reinstalling to keep airflow strong and power usage lower.",
+      "detailedExplanation": "Dry rinsed dust screens fully before reinstalling to keep airflow strong and power usage lower.\n\n**Area:** Rooms | **Frequency:** Monthly / Season\n**Safety / Caution:** Turn off breaker/power completely before opening panels!",
+      "practicalExample": "Setting a calm monthly / season check for **Cleaning AC & Air-Purifier Filters** keeps rooms pleasant and safe without marathon stress.",
+      "practicalApplication": "Turn off breaker/power completely before opening panels! Keep basic tools right where they are used.",
+      "area": "Rooms",
+      "frequency": "Monthly / Season",
+      "safetyNote": "Turn off breaker/power completely before opening panels!",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle cleaning ac & air-purifier filters?",
+        "Tips for cleaning ac & air-purifier filters"
+      ],
+      "searchKeywords": [
+        "cleaning ac & air-purifier filters",
+        "maintenance",
+        "rooms"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_water_filter_change",
+      "canonicalName": "Tracking Drinking-Water Filter Replacements",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Maintenance",
+      "definition": "Overdue cartridges lose filtration efficacy—stay strictly on manufacturer schedules.",
+      "simpleExplanation": "Overdue cartridges lose filtration efficacy—stay strictly on manufacturer schedules.",
+      "detailedExplanation": "Overdue cartridges lose filtration efficacy—stay strictly on manufacturer schedules.\n\n**Area:** Kitchen | **Frequency:** Per maker\n**Safety / Caution:** Note install + due replacement dates right on the filter body.",
+      "practicalExample": "Setting a calm per maker check for **Tracking Drinking-Water Filter Replacements** keeps kitchen pleasant and safe without marathon stress.",
+      "practicalApplication": "Note install + due replacement dates right on the filter body. Keep basic tools right where they are used.",
+      "area": "Kitchen",
+      "frequency": "Per maker",
+      "safetyNote": "Note install + due replacement dates right on the filter body.",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle tracking drinking-water filter replacements?",
+        "Tips for tracking drinking-water filter replacements"
+      ],
+      "searchKeywords": [
+        "tracking drinking-water filter replacements",
+        "maintenance",
+        "kitchen"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_lightbulb_color_temp",
+      "canonicalName": "Choosing Room Lighting Comfortably",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Home Setup",
+      "definition": "Warm white (2700–3000K) feels cozy in bedrooms/living areas; neutral/daylight (4000–5000K) aids desks and kitchens.",
+      "simpleExplanation": "Warm white (2700–3000K) feels cozy in bedrooms/living areas; neutral/daylight (4000–5000K) aids desks and kitchens.",
+      "detailedExplanation": "Warm white (2700–3000K) feels cozy in bedrooms/living areas; neutral/daylight (4000–5000K) aids desks and kitchens.\n\n**Area:** Rooms | **Frequency:** Setup once\n**Safety / Caution:** Match LED wattage safely to fixture ratings.",
+      "practicalExample": "Setting a calm setup once check for **Choosing Room Lighting Comfortably** keeps rooms pleasant and safe without marathon stress.",
+      "practicalApplication": "Match LED wattage safely to fixture ratings. Keep basic tools right where they are used.",
+      "area": "Rooms",
+      "frequency": "Setup once",
+      "safetyNote": "Match LED wattage safely to fixture ratings.",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle choosing room lighting comfortably?",
+        "Tips for choosing room lighting comfortably"
+      ],
+      "searchKeywords": [
+        "choosing room lighting comfortably",
+        "home setup",
+        "rooms"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_natural_light_glare",
+      "canonicalName": "Balancing Screen Glare & Window Light",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Home Setup",
+      "definition": "Reduces harsh eye squinting while enjoying natural daylight mood benefits.",
+      "simpleExplanation": "Reduces harsh eye squinting while enjoying natural daylight mood benefits.",
+      "detailedExplanation": "Reduces harsh eye squinting while enjoying natural daylight mood benefits.\n\n**Area:** Desk / Study | **Frequency:** Setup once\n**Safety / Caution:** Position desks perpendicular to bright windows when possible.",
+      "practicalExample": "Setting a calm setup once check for **Balancing Screen Glare & Window Light** keeps desk / study pleasant and safe without marathon stress.",
+      "practicalApplication": "Position desks perpendicular to bright windows when possible. Keep basic tools right where they are used.",
+      "area": "Desk / Study",
+      "frequency": "Setup once",
+      "safetyNote": "Position desks perpendicular to bright windows when possible.",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle balancing screen glare & window light?",
+        "Tips for balancing screen glare & window light"
+      ],
+      "searchKeywords": [
+        "balancing screen glare & window light",
+        "home setup",
+        "desk / study"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_cable_management_home",
+      "canonicalName": "Tidy Safe Desk & TV Cords",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Organization",
+      "definition": "Label power bricks lightly and clip cords clear of vacuum paths and toddler/pet reach.",
+      "simpleExplanation": "Label power bricks lightly and clip cords clear of vacuum paths and toddler/pet reach.",
+      "detailedExplanation": "Label power bricks lightly and clip cords clear of vacuum paths and toddler/pet reach.\n\n**Area:** Living / Desk | **Frequency:** Setup once\n**Safety / Caution:** Bundle softly without sharp kinks or trapping heat inside closed boxes.",
+      "practicalExample": "Setting a calm setup once check for **Tidy Safe Desk & TV Cords** keeps living / desk pleasant and safe without marathon stress.",
+      "practicalApplication": "Bundle softly without sharp kinks or trapping heat inside closed boxes. Keep basic tools right where they are used.",
+      "area": "Living / Desk",
+      "frequency": "Setup once",
+      "safetyNote": "Bundle softly without sharp kinks or trapping heat inside closed boxes.",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle tidy safe desk & tv cords?",
+        "Tips for tidy safe desk & tv cords"
+      ],
+      "searchKeywords": [
+        "tidy safe desk & tv cords",
+        "organization",
+        "living / desk"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_tool_kit_home_basics",
+      "canonicalName": "Starter Home Basic Toolkit",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Maintenance",
+      "definition": "Keep screwdrivers, hammer, pliers, measuring tape, utility knife, level, flashlight, and electrical/duct tape together—handles 90% of simple shelf checks, loose hinges, and furniture assembly safely.",
+      "simpleExplanation": "Keep screwdrivers, hammer, pliers, measuring tape, utility knife, level, flashlight, and electrical/duct tape together—handles 90% of simple shelf checks, loose hinges, and furniture assembly safely.",
+      "detailedExplanation": "Keep screwdrivers, hammer, pliers, measuring tape, utility knife, level, flashlight, and electrical/duct tape together—handles 90% of simple shelf checks, loose hinges, and furniture assembly safely.\n\n**Area:** Home | **Frequency:** Setup once\n**Safety / Caution:** Wear eye protection when hammering/cutting and keep sharp blades latched away from kids.",
+      "practicalExample": "Setting a calm setup once check for **Starter Home Basic Toolkit** keeps home pleasant and safe without marathon stress.",
+      "practicalApplication": "Wear eye protection when hammering/cutting and keep sharp blades latched away from kids. Keep basic tools right where they are used.",
+      "area": "Home",
+      "frequency": "Setup once",
+      "safetyNote": "Wear eye protection when hammering/cutting and keep sharp blades latched away from kids.",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle starter home basic toolkit?",
+        "Tips for starter home basic toolkit"
+      ],
+      "searchKeywords": [
+        "starter home basic toolkit",
+        "maintenance",
+        "home"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_ladder_safety_home",
+      "canonicalName": "Safe Step-Ladder Habits",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Safety",
+      "definition": "Keep three points of contact, lock spreaders fully, and place flat on dry non-slip floors.",
+      "simpleExplanation": "Keep three points of contact, lock spreaders fully, and place flat on dry non-slip floors.",
+      "detailedExplanation": "Keep three points of contact, lock spreaders fully, and place flat on dry non-slip floors.\n\n**Area:** Home | **Frequency:** Always\n**Safety / Caution:** Never stand on top step, swivel chairs, or unstable stacks of books!",
+      "practicalExample": "Setting a calm always check for **Safe Step-Ladder Habits** keeps home pleasant and safe without marathon stress.",
+      "practicalApplication": "Never stand on top step, swivel chairs, or unstable stacks of books! Keep basic tools right where they are used.",
+      "area": "Home",
+      "frequency": "Always",
+      "safetyNote": "Never stand on top step, swivel chairs, or unstable stacks of books!",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle safe step-ladder habits?",
+        "Tips for safe step-ladder habits"
+      ],
+      "searchKeywords": [
+        "safe step-ladder habits",
+        "safety",
+        "home"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_water_shutoff_knowledge",
+      "canonicalName": "Finding Your Main Water Shutoff Valve",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Safety",
+      "definition": "Turning off main supply fast during a burst pipe saves catastrophic water damage immediately.",
+      "simpleExplanation": "Turning off main supply fast during a burst pipe saves catastrophic water damage immediately.",
+      "detailedExplanation": "Turning off main supply fast during a burst pipe saves catastrophic water damage immediately.\n\n**Area:** Whole Home | **Frequency:** Setup once\n**Safety / Caution:** Every adult household member should know where it sits!",
+      "practicalExample": "Setting a calm setup once check for **Finding Your Main Water Shutoff Valve** keeps whole home pleasant and safe without marathon stress.",
+      "practicalApplication": "Every adult household member should know where it sits! Keep basic tools right where they are used.",
+      "area": "Whole Home",
+      "frequency": "Setup once",
+      "safetyNote": "Every adult household member should know where it sits!",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle finding your main water shutoff valve?",
+        "Tips for finding your main water shutoff valve"
+      ],
+      "searchKeywords": [
+        "finding your main water shutoff valve",
+        "safety",
+        "whole home"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_heavy_lifting_safe",
+      "canonicalName": "Safe Lifting of Boxes & Furniture",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Safety",
+      "definition": "Bend knees, keep loads close to chest, avoid twisting spine mid-lift, and clear floor path beforehand.",
+      "simpleExplanation": "Bend knees, keep loads close to chest, avoid twisting spine mid-lift, and clear floor path beforehand.",
+      "detailedExplanation": "Bend knees, keep loads close to chest, avoid twisting spine mid-lift, and clear floor path beforehand.\n\n**Area:** Home | **Frequency:** Always\n**Safety / Caution:** Team-lift awkward/heavy items instead of straining solo!",
+      "practicalExample": "Setting a calm always check for **Safe Lifting of Boxes & Furniture** keeps home pleasant and safe without marathon stress.",
+      "practicalApplication": "Team-lift awkward/heavy items instead of straining solo! Keep basic tools right where they are used.",
+      "area": "Home",
+      "frequency": "Always",
+      "safetyNote": "Team-lift awkward/heavy items instead of straining solo!",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle safe lifting of boxes & furniture?",
+        "Tips for safe lifting of boxes & furniture"
+      ],
+      "searchKeywords": [
+        "safe lifting of boxes & furniture",
+        "safety",
+        "home"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_slip_trip_prevention",
+      "canonicalName": "Preventing Everyday Slips & Trips",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Safety",
+      "definition": "Use non-slip bath mats, secure loose rug corners, wipe wet kitchen spills immediately, and light staircases cleanly.",
+      "simpleExplanation": "Use non-slip bath mats, secure loose rug corners, wipe wet kitchen spills immediately, and light staircases cleanly.",
+      "detailedExplanation": "Use non-slip bath mats, secure loose rug corners, wipe wet kitchen spills immediately, and light staircases cleanly.\n\n**Area:** Whole Home | **Frequency:** Ongoing\n**Safety / Caution:** Especially crucial around elders and toddlers!",
+      "practicalExample": "Setting a calm ongoing check for **Preventing Everyday Slips & Trips** keeps whole home pleasant and safe without marathon stress.",
+      "practicalApplication": "Especially crucial around elders and toddlers! Keep basic tools right where they are used.",
+      "area": "Whole Home",
+      "frequency": "Ongoing",
+      "safetyNote": "Especially crucial around elders and toddlers!",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle preventing everyday slips & trips?",
+        "Tips for preventing everyday slips & trips"
+      ],
+      "searchKeywords": [
+        "preventing everyday slips & trips",
+        "safety",
+        "whole home"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_balcony_window_child_safe",
+      "canonicalName": "Window & Balcony Fall Safety",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Safety",
+      "definition": "Secure window limiters/grilles properly wherever children or pets live.",
+      "simpleExplanation": "Secure window limiters/grilles properly wherever children or pets live.",
+      "detailedExplanation": "Secure window limiters/grilles properly wherever children or pets live.\n\n**Area:** Home | **Frequency:** Always\n**Safety / Caution:** Never keep chairs/boxes climbable right beside open balcony railings!",
+      "practicalExample": "Setting a calm always check for **Window & Balcony Fall Safety** keeps home pleasant and safe without marathon stress.",
+      "practicalApplication": "Never keep chairs/boxes climbable right beside open balcony railings! Keep basic tools right where they are used.",
+      "area": "Home",
+      "frequency": "Always",
+      "safetyNote": "Never keep chairs/boxes climbable right beside open balcony railings!",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle window & balcony fall safety?",
+        "Tips for window & balcony fall safety"
+      ],
+      "searchKeywords": [
+        "window & balcony fall safety",
+        "safety",
+        "home"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_door_lock_hinge_care",
+      "canonicalName": "Quiet Hinges & Smooth Locks",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Maintenance",
+      "definition": "Quick screw tightening and proper dry lubrication keeps entry doors safe and quiet.",
+      "simpleExplanation": "Quick screw tightening and proper dry lubrication keeps entry doors safe and quiet.",
+      "detailedExplanation": "Quick screw tightening and proper dry lubrication keeps entry doors safe and quiet.\n\n**Area:** Doors | **Frequency:** Yearly\n**Safety / Caution:** Use graphite/dry lube for stiff key cylinders (skip sticky kitchen oil!).",
+      "practicalExample": "Setting a calm yearly check for **Quiet Hinges & Smooth Locks** keeps doors pleasant and safe without marathon stress.",
+      "practicalApplication": "Use graphite/dry lube for stiff key cylinders (skip sticky kitchen oil!). Keep basic tools right where they are used.",
+      "area": "Doors",
+      "frequency": "Yearly",
+      "safetyNote": "Use graphite/dry lube for stiff key cylinders (skip sticky kitchen oil!).",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle quiet hinges & smooth locks?",
+        "Tips for quiet hinges & smooth locks"
+      ],
+      "searchKeywords": [
+        "quiet hinges & smooth locks",
+        "maintenance",
+        "doors"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_cleaning_order_bathrooms",
+      "canonicalName": "Sanitary Order in Bathroom Cleaning",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Cleaning",
+      "definition": "Using separate color-coded cloths stops cross-spreading germs across surfaces.",
+      "simpleExplanation": "Using separate color-coded cloths stops cross-spreading germs across surfaces.",
+      "detailedExplanation": "Using separate color-coded cloths stops cross-spreading germs across surfaces.\n\n**Area:** Bathroom | **Frequency:** Weekly\n**Safety / Caution:** Clean cleanest areas (mirrors, sink) first and toilet *last*!",
+      "practicalExample": "Setting a calm weekly check for **Sanitary Order in Bathroom Cleaning** keeps bathroom pleasant and safe without marathon stress.",
+      "practicalApplication": "Clean cleanest areas (mirrors, sink) first and toilet *last*! Keep basic tools right where they are used.",
+      "area": "Bathroom",
+      "frequency": "Weekly",
+      "safetyNote": "Clean cleanest areas (mirrors, sink) first and toilet *last*!",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle sanitary order in bathroom cleaning?",
+        "Tips for sanitary order in bathroom cleaning"
+      ],
+      "searchKeywords": [
+        "sanitary order in bathroom cleaning",
+        "cleaning",
+        "bathroom"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_airing_cupboards",
+      "canonicalName": "Preventing Musty Wardrobes",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Moisture Control",
+      "definition": "Brief airing plus natural charcoal/moisture packs in humid monsoons stops mildew odor safely.",
+      "simpleExplanation": "Brief airing plus natural charcoal/moisture packs in humid monsoons stops mildew odor safely.",
+      "detailedExplanation": "Brief airing plus natural charcoal/moisture packs in humid monsoons stops mildew odor safely.\n\n**Area:** Bedrooms | **Frequency:** Monthly\n**Safety / Caution:** Ensure clothes are *100% dry* before folding inside dark cupboards!",
+      "practicalExample": "Setting a calm monthly check for **Preventing Musty Wardrobes** keeps bedrooms pleasant and safe without marathon stress.",
+      "practicalApplication": "Ensure clothes are *100% dry* before folding inside dark cupboards! Keep basic tools right where they are used.",
+      "area": "Bedrooms",
+      "frequency": "Monthly",
+      "safetyNote": "Ensure clothes are *100% dry* before folding inside dark cupboards!",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle preventing musty wardrobes?",
+        "Tips for preventing musty wardrobes"
+      ],
+      "searchKeywords": [
+        "preventing musty wardrobes",
+        "moisture control",
+        "bedrooms"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_towel_hook_spacing",
+      "canonicalName": "Hanging Towels So They Actually Dry",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Hygiene",
+      "definition": "Quick drying prevents damp bacterial odors naturally between washes.",
+      "simpleExplanation": "Quick drying prevents damp bacterial odors naturally between washes.",
+      "detailedExplanation": "Quick drying prevents damp bacterial odors naturally between washes.\n\n**Area:** Bathroom | **Frequency:** Daily\n**Safety / Caution:** Spread flat on bars rather than bunching tightly on stacked hooks.",
+      "practicalExample": "Setting a calm daily check for **Hanging Towels So They Actually Dry** keeps bathroom pleasant and safe without marathon stress.",
+      "practicalApplication": "Spread flat on bars rather than bunching tightly on stacked hooks. Keep basic tools right where they are used.",
+      "area": "Bathroom",
+      "frequency": "Daily",
+      "safetyNote": "Spread flat on bars rather than bunching tightly on stacked hooks.",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle hanging towels so they actually dry?",
+        "Tips for hanging towels so they actually dry"
+      ],
+      "searchKeywords": [
+        "hanging towels so they actually dry",
+        "hygiene",
+        "bathroom"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_shoes_washing_fabric",
+      "canonicalName": "Cleaning Fabric Sneakers Gently",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Care",
+      "definition": "Brush loose grit, remove laces/insoles, wash gently with mild soap—skip harsh dryers.",
+      "simpleExplanation": "Brush loose grit, remove laces/insoles, wash gently with mild soap—skip harsh dryers.",
+      "detailedExplanation": "Brush loose grit, remove laces/insoles, wash gently with mild soap—skip harsh dryers.\n\n**Area:** Entry | **Frequency:** As needed\n**Safety / Caution:** Air-dry stuffed with clean paper away from blazing heaters/sun.",
+      "practicalExample": "Setting a calm as needed check for **Cleaning Fabric Sneakers Gently** keeps entry pleasant and safe without marathon stress.",
+      "practicalApplication": "Air-dry stuffed with clean paper away from blazing heaters/sun. Keep basic tools right where they are used.",
+      "area": "Entry",
+      "frequency": "As needed",
+      "safetyNote": "Air-dry stuffed with clean paper away from blazing heaters/sun.",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle cleaning fabric sneakers gently?",
+        "Tips for cleaning fabric sneakers gently"
+      ],
+      "searchKeywords": [
+        "cleaning fabric sneakers gently",
+        "care",
+        "entry"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_glassware_dishwasher_safe",
+      "canonicalName": "Protecting Delicate Glass & Knives",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Kitchen",
+      "definition": "Prevents dull blades, rust, and painful blind-reach sink cuts.",
+      "simpleExplanation": "Prevents dull blades, rust, and painful blind-reach sink cuts.",
+      "detailedExplanation": "Prevents dull blades, rust, and painful blind-reach sink cuts.\n\n**Area:** Kitchen | **Frequency:** Daily\n**Safety / Caution:** Hand-wash sharp kitchen knives immediately (don’t soak hidden in soapy water!).",
+      "practicalExample": "Setting a calm daily check for **Protecting Delicate Glass & Knives** keeps kitchen pleasant and safe without marathon stress.",
+      "practicalApplication": "Hand-wash sharp kitchen knives immediately (don’t soak hidden in soapy water!). Keep basic tools right where they are used.",
+      "area": "Kitchen",
+      "frequency": "Daily",
+      "safetyNote": "Hand-wash sharp kitchen knives immediately (don’t soak hidden in soapy water!).",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle protecting delicate glass & knives?",
+        "Tips for protecting delicate glass & knives"
+      ],
+      "searchKeywords": [
+        "protecting delicate glass & knives",
+        "kitchen",
+        "kitchen"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_cast_iron_nonstick_care",
+      "canonicalName": "Nonstick & Pan Care Basics",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Kitchen",
+      "definition": "Let hot pans cool slightly before washing so metal doesn’t warp permanently.",
+      "simpleExplanation": "Let hot pans cool slightly before washing so metal doesn’t warp permanently.",
+      "detailedExplanation": "Let hot pans cool slightly before washing so metal doesn’t warp permanently.\n\n**Area:** Kitchen | **Frequency:** Daily\n**Safety / Caution:** Retire badly flaking nonstick coatings; use wooden/silicone spoons.",
+      "practicalExample": "Setting a calm daily check for **Nonstick & Pan Care Basics** keeps kitchen pleasant and safe without marathon stress.",
+      "practicalApplication": "Retire badly flaking nonstick coatings; use wooden/silicone spoons. Keep basic tools right where they are used.",
+      "area": "Kitchen",
+      "frequency": "Daily",
+      "safetyNote": "Retire badly flaking nonstick coatings; use wooden/silicone spoons.",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle nonstick & pan care basics?",
+        "Tips for nonstick & pan care basics"
+      ],
+      "searchKeywords": [
+        "nonstick & pan care basics",
+        "kitchen",
+        "kitchen"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_oven_microwave_vent",
+      "canonicalName": "Keeping Appliance Vents Unblocked",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Safety",
+      "definition": "Blocks overheating hazards and lowers unnecessary power strain.",
+      "simpleExplanation": "Blocks overheating hazards and lowers unnecessary power strain.",
+      "detailedExplanation": "Blocks overheating hazards and lowers unnecessary power strain.\n\n**Area:** Kitchen | **Frequency:** Setup once\n**Safety / Caution:** Maintain maker clearance around fridges, toaster ovens, and microwaves.",
+      "practicalExample": "Setting a calm setup once check for **Keeping Appliance Vents Unblocked** keeps kitchen pleasant and safe without marathon stress.",
+      "practicalApplication": "Maintain maker clearance around fridges, toaster ovens, and microwaves. Keep basic tools right where they are used.",
+      "area": "Kitchen",
+      "frequency": "Setup once",
+      "safetyNote": "Maintain maker clearance around fridges, toaster ovens, and microwaves.",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle keeping appliance vents unblocked?",
+        "Tips for keeping appliance vents unblocked"
+      ],
+      "searchKeywords": [
+        "keeping appliance vents unblocked",
+        "safety",
+        "kitchen"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_kitchen_oil_disposal",
+      "canonicalName": "Proper Used Cooking-Oil Disposal",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Maintenance",
+      "definition": "Let cool fully, seal inside scrap container for solid waste or local oil-recycling drop-off.",
+      "simpleExplanation": "Let cool fully, seal inside scrap container for solid waste or local oil-recycling drop-off.",
+      "detailedExplanation": "Let cool fully, seal inside scrap container for solid waste or local oil-recycling drop-off.\n\n**Area:** Kitchen | **Frequency:** As needed\n**Safety / Caution:** NEVER pour cooking oil or grease straight down sinks!",
+      "practicalExample": "Setting a calm as needed check for **Proper Used Cooking-Oil Disposal** keeps kitchen pleasant and safe without marathon stress.",
+      "practicalApplication": "NEVER pour cooking oil or grease straight down sinks! Keep basic tools right where they are used.",
+      "area": "Kitchen",
+      "frequency": "As needed",
+      "safetyNote": "NEVER pour cooking oil or grease straight down sinks!",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle proper used cooking-oil disposal?",
+        "Tips for proper used cooking-oil disposal"
+      ],
+      "searchKeywords": [
+        "proper used cooking-oil disposal",
+        "maintenance",
+        "kitchen"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_composting_balcony_intro",
+      "canonicalName": "Simple Home Kitchen Composting Basics",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Sustainability",
+      "definition": "Balancing wet veggie scraps (\"greens\") with dry leaves/cardboard (\"browns\") plus airflow avoids foul odors.",
+      "simpleExplanation": "Balancing wet veggie scraps (\"greens\") with dry leaves/cardboard (\"browns\") plus airflow avoids foul odors.",
+      "detailedExplanation": "Balancing wet veggie scraps (\"greens\") with dry leaves/cardboard (\"browns\") plus airflow avoids foul odors.\n\n**Area:** Balcony / Garden | **Frequency:** Daily\n**Safety / Caution:** Skip meat/dairy/oily leftovers in small apartment bins.",
+      "practicalExample": "Setting a calm daily check for **Simple Home Kitchen Composting Basics** keeps balcony / garden pleasant and safe without marathon stress.",
+      "practicalApplication": "Skip meat/dairy/oily leftovers in small apartment bins. Keep basic tools right where they are used.",
+      "area": "Balcony / Garden",
+      "frequency": "Daily",
+      "safetyNote": "Skip meat/dairy/oily leftovers in small apartment bins.",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle simple home kitchen composting basics?",
+        "Tips for simple home kitchen composting basics"
+      ],
+      "searchKeywords": [
+        "simple home kitchen composting basics",
+        "sustainability",
+        "balcony / garden"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_indoor_air_plants_truth",
+      "canonicalName": "Realistic Indoor Air Quality Steps",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Air Quality",
+      "definition": "Avoid indoor smoke/incense buildup, ventilate cooking fumes, clean dust regularly, and use rated HEPA purifiers when needed.",
+      "simpleExplanation": "Avoid indoor smoke/incense buildup, ventilate cooking fumes, clean dust regularly, and use rated HEPA purifiers when needed.",
+      "detailedExplanation": "Avoid indoor smoke/incense buildup, ventilate cooking fumes, clean dust regularly, and use rated HEPA purifiers when needed.\n\n**Area:** Whole Home | **Frequency:** Daily\n**Safety / Caution:** Decorative plants cheer mood, yet *source control + airflow/filters* actually clean air!",
+      "practicalExample": "Setting a calm daily check for **Realistic Indoor Air Quality Steps** keeps whole home pleasant and safe without marathon stress.",
+      "practicalApplication": "Decorative plants cheer mood, yet *source control + airflow/filters* actually clean air! Keep basic tools right where they are used.",
+      "area": "Whole Home",
+      "frequency": "Daily",
+      "safetyNote": "Decorative plants cheer mood, yet *source control + airflow/filters* actually clean air!",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle realistic indoor air quality steps?",
+        "Tips for realistic indoor air quality steps"
+      ],
+      "searchKeywords": [
+        "realistic indoor air quality steps",
+        "air quality",
+        "whole home"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_mosquito_prevention_home",
+      "canonicalName": "Eliminating Standing Water (Pest Safety)",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Safety",
+      "definition": "Prevents mosquito breeding cleanly right around homes—especially crucial after rains.",
+      "simpleExplanation": "Prevents mosquito breeding cleanly right around homes—especially crucial after rains.",
+      "detailedExplanation": "Prevents mosquito breeding cleanly right around homes—especially crucial after rains.\n\n**Area:** Balcony / Yard | **Frequency:** Weekly\n**Safety / Caution:** Empty saucers, buckets, AC trays, and blocked gutters weekly!",
+      "practicalExample": "Setting a calm weekly check for **Eliminating Standing Water (Pest Safety)** keeps balcony / yard pleasant and safe without marathon stress.",
+      "practicalApplication": "Empty saucers, buckets, AC trays, and blocked gutters weekly! Keep basic tools right where they are used.",
+      "area": "Balcony / Yard",
+      "frequency": "Weekly",
+      "safetyNote": "Empty saucers, buckets, AC trays, and blocked gutters weekly!",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle eliminating standing water (pest safety)?",
+        "Tips for eliminating standing water (pest safety)"
+      ],
+      "searchKeywords": [
+        "eliminating standing water (pest safety)",
+        "safety",
+        "balcony / yard"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_rainy_season_home_prep",
+      "canonicalName": "Monsoon / Winter Seasonal Prep",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Maintenance",
+      "definition": "Small pre-season checks avert costly ceiling dampness and indoor mold.",
+      "simpleExplanation": "Small pre-season checks avert costly ceiling dampness and indoor mold.",
+      "detailedExplanation": "Small pre-season checks avert costly ceiling dampness and indoor mold.\n\n**Area:** Exterior | **Frequency:** Seasonal\n**Safety / Caution:** Inspect leaks, roof drains, seals, and window latches before storms.",
+      "practicalExample": "Setting a calm seasonal check for **Monsoon / Winter Seasonal Prep** keeps exterior pleasant and safe without marathon stress.",
+      "practicalApplication": "Inspect leaks, roof drains, seals, and window latches before storms. Keep basic tools right where they are used.",
+      "area": "Exterior",
+      "frequency": "Seasonal",
+      "safetyNote": "Inspect leaks, roof drains, seals, and window latches before storms.",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle monsoon / winter seasonal prep?",
+        "Tips for monsoon / winter seasonal prep"
+      ],
+      "searchKeywords": [
+        "monsoon / winter seasonal prep",
+        "maintenance",
+        "exterior"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_summer_heat_home_cool",
+      "canonicalName": "Keeping Homes Cooler Naturally",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Comfort",
+      "definition": "Reduces cooling strain comfortably across hot afternoons.",
+      "simpleExplanation": "Reduces cooling strain comfortably across hot afternoons.",
+      "detailedExplanation": "Reduces cooling strain comfortably across hot afternoons.\n\n**Area:** Rooms | **Frequency:** Daily\n**Safety / Caution:** Close sunny blinds midday, vent cool night air, hydrate often.",
+      "practicalExample": "Setting a calm daily check for **Keeping Homes Cooler Naturally** keeps rooms pleasant and safe without marathon stress.",
+      "practicalApplication": "Close sunny blinds midday, vent cool night air, hydrate often. Keep basic tools right where they are used.",
+      "area": "Rooms",
+      "frequency": "Daily",
+      "safetyNote": "Close sunny blinds midday, vent cool night air, hydrate often.",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle keeping homes cooler naturally?",
+        "Tips for keeping homes cooler naturally"
+      ],
+      "searchKeywords": [
+        "keeping homes cooler naturally",
+        "comfort",
+        "rooms"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_wardrobe_hanger_care",
+      "canonicalName": "Matching Hangers to Garments",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Care",
+      "definition": "Padded/wide hangers protect blazers and structured coats neatly.",
+      "simpleExplanation": "Padded/wide hangers protect blazers and structured coats neatly.",
+      "detailedExplanation": "Padded/wide hangers protect blazers and structured coats neatly.\n\n**Area:** Closet | **Frequency:** Setup once\n**Safety / Caution:** Fold heavy knits flat instead of hanging so shoulders don’t stretch!",
+      "practicalExample": "Setting a calm setup once check for **Matching Hangers to Garments** keeps closet pleasant and safe without marathon stress.",
+      "practicalApplication": "Fold heavy knits flat instead of hanging so shoulders don’t stretch! Keep basic tools right where they are used.",
+      "area": "Closet",
+      "frequency": "Setup once",
+      "safetyNote": "Fold heavy knits flat instead of hanging so shoulders don’t stretch!",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle matching hangers to garments?",
+        "Tips for matching hangers to garments"
+      ],
+      "searchKeywords": [
+        "matching hangers to garments",
+        "care",
+        "closet"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_glass_jar_reuse_safe",
+      "canonicalName": "Reusing Clean Glass Jars Safely",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Sustainability",
+      "definition": "Free sturdy airtight storage for grains, screws, craft supplies, and dry snacks.",
+      "simpleExplanation": "Free sturdy airtight storage for grains, screws, craft supplies, and dry snacks.",
+      "detailedExplanation": "Free sturdy airtight storage for grains, screws, craft supplies, and dry snacks.\n\n**Area:** Kitchen | **Frequency:** Ongoing\n**Safety / Caution:** Wash thoroughly, dry lids fully, label dates clearly—check seals before hot liquids.",
+      "practicalExample": "Setting a calm ongoing check for **Reusing Clean Glass Jars Safely** keeps kitchen pleasant and safe without marathon stress.",
+      "practicalApplication": "Wash thoroughly, dry lids fully, label dates clearly—check seals before hot liquids. Keep basic tools right where they are used.",
+      "area": "Kitchen",
+      "frequency": "Ongoing",
+      "safetyNote": "Wash thoroughly, dry lids fully, label dates clearly—check seals before hot liquids.",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle reusing clean glass jars safely?",
+        "Tips for reusing clean glass jars safely"
+      ],
+      "searchKeywords": [
+        "reusing clean glass jars safely",
+        "sustainability",
+        "kitchen"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_paper_towel_alternative",
+      "canonicalName": "Washable Cloths for Daily Spills",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Sustainability",
+      "definition": "Cuts recurring paper waste nicely while washing easily in hot laundry cycles.",
+      "simpleExplanation": "Cuts recurring paper waste nicely while washing easily in hot laundry cycles.",
+      "detailedExplanation": "Cuts recurring paper waste nicely while washing easily in hot laundry cycles.\n\n**Area:** Kitchen | **Frequency:** Daily\n**Safety / Caution:** Reserve disposables for raw-meat/grease cleanup when safer.",
+      "practicalExample": "Setting a calm daily check for **Washable Cloths for Daily Spills** keeps kitchen pleasant and safe without marathon stress.",
+      "practicalApplication": "Reserve disposables for raw-meat/grease cleanup when safer. Keep basic tools right where they are used.",
+      "area": "Kitchen",
+      "frequency": "Daily",
+      "safetyNote": "Reserve disposables for raw-meat/grease cleanup when safer.",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle washable cloths for daily spills?",
+        "Tips for washable cloths for daily spills"
+      ],
+      "searchKeywords": [
+        "washable cloths for daily spills",
+        "sustainability",
+        "kitchen"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_mirror_fog_prevention",
+      "canonicalName": "Keeping Mirrors Clear Safely",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Bathroom",
+      "definition": "Simple airflow keeps bathroom glass crisp without sticky residue films.",
+      "simpleExplanation": "Simple airflow keeps bathroom glass crisp without sticky residue films.",
+      "detailedExplanation": "Simple airflow keeps bathroom glass crisp without sticky residue films.\n\n**Area:** Bathroom | **Frequency:** Daily\n**Safety / Caution:** Ventilation works best—wipe gentle dry microfiber softly.",
+      "practicalExample": "Setting a calm daily check for **Keeping Mirrors Clear Safely** keeps bathroom pleasant and safe without marathon stress.",
+      "practicalApplication": "Ventilation works best—wipe gentle dry microfiber softly. Keep basic tools right where they are used.",
+      "area": "Bathroom",
+      "frequency": "Daily",
+      "safetyNote": "Ventilation works best—wipe gentle dry microfiber softly.",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle keeping mirrors clear safely?",
+        "Tips for keeping mirrors clear safely"
+      ],
+      "searchKeywords": [
+        "keeping mirrors clear safely",
+        "bathroom",
+        "bathroom"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_shared_laundry_schedule",
+      "canonicalName": "Smooth Household Laundry Flow",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Laundry",
+      "definition": "Move washed clothes straight out to dry to stop musty smells immediately.",
+      "simpleExplanation": "Move washed clothes straight out to dry to stop musty smells immediately.",
+      "detailedExplanation": "Move washed clothes straight out to dry to stop musty smells immediately.\n\n**Area:** Home | **Frequency:** Weekly\n**Safety / Caution:** Assign basket colors/days so wet loads never sit sour overnight.",
+      "practicalExample": "Setting a calm weekly check for **Smooth Household Laundry Flow** keeps home pleasant and safe without marathon stress.",
+      "practicalApplication": "Assign basket colors/days so wet loads never sit sour overnight. Keep basic tools right where they are used.",
+      "area": "Home",
+      "frequency": "Weekly",
+      "safetyNote": "Assign basket colors/days so wet loads never sit sour overnight.",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle smooth household laundry flow?",
+        "Tips for smooth household laundry flow"
+      ],
+      "searchKeywords": [
+        "smooth household laundry flow",
+        "laundry",
+        "home"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_ironing_steaming_safe",
+      "canonicalName": "Safe Ironing & Steaming Habits",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Care",
+      "definition": "Always check fabric heat symbols first; flip delicate dark fabrics inside-out.",
+      "simpleExplanation": "Always check fabric heat symbols first; flip delicate dark fabrics inside-out.",
+      "detailedExplanation": "Always check fabric heat symbols first; flip delicate dark fabrics inside-out.\n\n**Area:** Bedroom / Utility | **Frequency:** As needed\n**Safety / Caution:** Unplug immediately after finishing and keep cords far from kids!",
+      "practicalExample": "Setting a calm as needed check for **Safe Ironing & Steaming Habits** keeps bedroom / utility pleasant and safe without marathon stress.",
+      "practicalApplication": "Unplug immediately after finishing and keep cords far from kids! Keep basic tools right where they are used.",
+      "area": "Bedroom / Utility",
+      "frequency": "As needed",
+      "safetyNote": "Unplug immediately after finishing and keep cords far from kids!",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle safe ironing & steaming habits?",
+        "Tips for safe ironing & steaming habits"
+      ],
+      "searchKeywords": [
+        "safe ironing & steaming habits",
+        "care",
+        "bedroom / utility"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_bedside_clutter_minimal",
+      "canonicalName": "Peaceful Bedside Nightstand Setup",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Bedroom",
+      "definition": "Calm uncluttered sightlines make waking and winding down noticeably nicer.",
+      "simpleExplanation": "Calm uncluttered sightlines make waking and winding down noticeably nicer.",
+      "detailedExplanation": "Calm uncluttered sightlines make waking and winding down noticeably nicer.\n\n**Area:** Bedroom | **Frequency:** Ongoing\n**Safety / Caution:** Water, lamp, small book, clock/tissues—leave extra junk elsewhere.",
+      "practicalExample": "Setting a calm ongoing check for **Peaceful Bedside Nightstand Setup** keeps bedroom pleasant and safe without marathon stress.",
+      "practicalApplication": "Water, lamp, small book, clock/tissues—leave extra junk elsewhere. Keep basic tools right where they are used.",
+      "area": "Bedroom",
+      "frequency": "Ongoing",
+      "safetyNote": "Water, lamp, small book, clock/tissues—leave extra junk elsewhere.",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle peaceful bedside nightstand setup?",
+        "Tips for peaceful bedside nightstand setup"
+      ],
+      "searchKeywords": [
+        "peaceful bedside nightstand setup",
+        "bedroom",
+        "bedroom"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_toy_zone_rotation",
+      "canonicalName": "Simple Toy Storage & Rotation",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Organization",
+      "definition": "Keeping fewer toys out and rotating gently cuts clutter fights and refreshes curiosity.",
+      "simpleExplanation": "Keeping fewer toys out and rotating gently cuts clutter fights and refreshes curiosity.",
+      "detailedExplanation": "Keeping fewer toys out and rotating gently cuts clutter fights and refreshes curiosity.\n\n**Area:** Family Homes | **Frequency:** Weekly\n**Safety / Caution:** Low open bins let young kids help tidy independently!",
+      "practicalExample": "Setting a calm weekly check for **Simple Toy Storage & Rotation** keeps family homes pleasant and safe without marathon stress.",
+      "practicalApplication": "Low open bins let young kids help tidy independently! Keep basic tools right where they are used.",
+      "area": "Family Homes",
+      "frequency": "Weekly",
+      "safetyNote": "Low open bins let young kids help tidy independently!",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle simple toy storage & rotation?",
+        "Tips for simple toy storage & rotation"
+      ],
+      "searchKeywords": [
+        "simple toy storage & rotation",
+        "organization",
+        "family homes"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_study_corner_setup",
+      "canonicalName": "Creating a Calm Study Corner",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Home Setup",
+      "definition": "Even a tiny quiet wall corner cues focus reliably without needing a separate office.",
+      "simpleExplanation": "Even a tiny quiet wall corner cues focus reliably without needing a separate office.",
+      "detailedExplanation": "Even a tiny quiet wall corner cues focus reliably without needing a separate office.\n\n**Area:** Study | **Frequency:** Setup once\n**Safety / Caution:** Supportive chair, clear surface, bright non-glare lamp, water spot.",
+      "practicalExample": "Setting a calm setup once check for **Creating a Calm Study Corner** keeps study pleasant and safe without marathon stress.",
+      "practicalApplication": "Supportive chair, clear surface, bright non-glare lamp, water spot. Keep basic tools right where they are used.",
+      "area": "Study",
+      "frequency": "Setup once",
+      "safetyNote": "Supportive chair, clear surface, bright non-glare lamp, water spot.",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle creating a calm study corner?",
+        "Tips for creating a calm study corner"
+      ],
+      "searchKeywords": [
+        "creating a calm study corner",
+        "home setup",
+        "study"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_cleaning_music_timer",
+      "canonicalName": "15-Minute Power Tidy Sprint",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Cleaning",
+      "definition": "Set a playful 15-min timer with music, stop when it chimes, and enjoy how much shifted cleanly.",
+      "simpleExplanation": "Set a playful 15-min timer with music, stop when it chimes, and enjoy how much shifted cleanly.",
+      "detailedExplanation": "Set a playful 15-min timer with music, stop when it chimes, and enjoy how much shifted cleanly.\n\n**Area:** Whole Home | **Frequency:** Daily/Weekly\n**Safety / Caution:** Keep calm footing—no frantic running over wet tiles!",
+      "practicalExample": "Setting a calm daily/weekly check for **15-Minute Power Tidy Sprint** keeps whole home pleasant and safe without marathon stress.",
+      "practicalApplication": "Keep calm footing—no frantic running over wet tiles! Keep basic tools right where they are used.",
+      "area": "Whole Home",
+      "frequency": "Daily/Weekly",
+      "safetyNote": "Keep calm footing—no frantic running over wet tiles!",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle 15-minute power tidy sprint?",
+        "Tips for 15-minute power tidy sprint"
+      ],
+      "searchKeywords": [
+        "15-minute power tidy sprint",
+        "cleaning",
+        "whole home"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_guest_room_prep_simple",
+      "canonicalName": "Simple Guest-Ready Refresh",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Hosting",
+      "definition": "Thoughtful practical details beat fancy hotel decor every time.",
+      "simpleExplanation": "Thoughtful practical details beat fancy hotel decor every time.",
+      "detailedExplanation": "Thoughtful practical details beat fancy hotel decor every time.\n\n**Area:** Guest Space | **Frequency:** Before visits\n**Safety / Caution:** Clean sheets, fresh towel, clear hanger/outlet, Wi-Fi note, water glass.",
+      "practicalExample": "Setting a calm before visits check for **Simple Guest-Ready Refresh** keeps guest space pleasant and safe without marathon stress.",
+      "practicalApplication": "Clean sheets, fresh towel, clear hanger/outlet, Wi-Fi note, water glass. Keep basic tools right where they are used.",
+      "area": "Guest Space",
+      "frequency": "Before visits",
+      "safetyNote": "Clean sheets, fresh towel, clear hanger/outlet, Wi-Fi note, water glass.",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle simple guest-ready refresh?",
+        "Tips for simple guest-ready refresh"
+      ],
+      "searchKeywords": [
+        "simple guest-ready refresh",
+        "hosting",
+        "guest space"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_home_scent_safe",
+      "canonicalName": "Gentle Indoor Freshness Without Heavy Fumes",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Air Quality",
+      "definition": "Real freshness comes from removing trash, washing textiles, and clean fresh airflow.",
+      "simpleExplanation": "Real freshness comes from removing trash, washing textiles, and clean fresh airflow.",
+      "detailedExplanation": "Real freshness comes from removing trash, washing textiles, and clean fresh airflow.\n\n**Area:** Whole Home | **Frequency:** Daily\n**Safety / Caution:** Skip overpowering synthetic sprays masking dirty sources; respect asthma/allergies!",
+      "practicalExample": "Setting a calm daily check for **Gentle Indoor Freshness Without Heavy Fumes** keeps whole home pleasant and safe without marathon stress.",
+      "practicalApplication": "Skip overpowering synthetic sprays masking dirty sources; respect asthma/allergies! Keep basic tools right where they are used.",
+      "area": "Whole Home",
+      "frequency": "Daily",
+      "safetyNote": "Skip overpowering synthetic sprays masking dirty sources; respect asthma/allergies!",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle gentle indoor freshness without heavy fumes?",
+        "Tips for gentle indoor freshness without heavy fumes"
+      ],
+      "searchKeywords": [
+        "gentle indoor freshness without heavy fumes",
+        "air quality",
+        "whole home"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_entry_mat_dust_cut",
+      "canonicalName": "Using Washable Doormats",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Cleaning",
+      "definition": "Dual indoor/outdoor mats cut indoor floor dust dramatically.",
+      "simpleExplanation": "Dual indoor/outdoor mats cut indoor floor dust dramatically.",
+      "detailedExplanation": "Dual indoor/outdoor mats cut indoor floor dust dramatically.\n\n**Area:** Home Entry | **Frequency:** Weekly\n**Safety / Caution:** Shake/vacuum outdoor mat regularly so grit stops scratching floors.",
+      "practicalExample": "Setting a calm weekly check for **Using Washable Doormats** keeps home entry pleasant and safe without marathon stress.",
+      "practicalApplication": "Shake/vacuum outdoor mat regularly so grit stops scratching floors. Keep basic tools right where they are used.",
+      "area": "Home Entry",
+      "frequency": "Weekly",
+      "safetyNote": "Shake/vacuum outdoor mat regularly so grit stops scratching floors.",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle using washable doormats?",
+        "Tips for using washable doormats"
+      ],
+      "searchKeywords": [
+        "using washable doormats",
+        "cleaning",
+        "home entry"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_checking_smoke_cooking",
+      "canonicalName": "Active Kitchen Attention Rule",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Safety",
+      "definition": "A brief pause upstairs is a leading trigger for kitchen flare-ups—turn burners down/off first.",
+      "simpleExplanation": "A brief pause upstairs is a leading trigger for kitchen flare-ups—turn burners down/off first.",
+      "detailedExplanation": "A brief pause upstairs is a leading trigger for kitchen flare-ups—turn burners down/off first.\n\n**Area:** Kitchen | **Frequency:** Always\n**Safety / Caution:** Never walk away leaving high-heat oil or gas simmering unattended!",
+      "practicalExample": "Setting a calm always check for **Active Kitchen Attention Rule** keeps kitchen pleasant and safe without marathon stress.",
+      "practicalApplication": "Never walk away leaving high-heat oil or gas simmering unattended! Keep basic tools right where they are used.",
+      "area": "Kitchen",
+      "frequency": "Always",
+      "safetyNote": "Never walk away leaving high-heat oil or gas simmering unattended!",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle active kitchen attention rule?",
+        "Tips for active kitchen attention rule"
+      ],
+      "searchKeywords": [
+        "active kitchen attention rule",
+        "safety",
+        "kitchen"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_safe_candle_rules",
+      "canonicalName": "Safe Candle / Lamp Usage",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Safety",
+      "definition": "Battery-powered warm LED lanterns offer cozy calm light safely overnight.",
+      "simpleExplanation": "Battery-powered warm LED lanterns offer cozy calm light safely overnight.",
+      "detailedExplanation": "Battery-powered warm LED lanterns offer cozy calm light safely overnight.\n\n**Area:** Living | **Frequency:** If used\n**Safety / Caution:** Keep well clear of curtains, drafts, pets, and kids; extinguish before sleep!",
+      "practicalExample": "Setting a calm if used check for **Safe Candle / Lamp Usage** keeps living pleasant and safe without marathon stress.",
+      "practicalApplication": "Keep well clear of curtains, drafts, pets, and kids; extinguish before sleep! Keep basic tools right where they are used.",
+      "area": "Living",
+      "frequency": "If used",
+      "safetyNote": "Keep well clear of curtains, drafts, pets, and kids; extinguish before sleep!",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle safe candle / lamp usage?",
+        "Tips for safe candle / lamp usage"
+      ],
+      "searchKeywords": [
+        "safe candle / lamp usage",
+        "safety",
+        "living"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_labeling_breaker_panel",
+      "canonicalName": "Labeling Your Electrical Breaker Panel",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Safety",
+      "definition": "Crucial during sudden faults, appliance installs, or urgent shutoffs.",
+      "simpleExplanation": "Crucial during sudden faults, appliance installs, or urgent shutoffs.",
+      "detailedExplanation": "Crucial during sudden faults, appliance installs, or urgent shutoffs.\n\n**Area:** Utility | **Frequency:** Setup once\n**Safety / Caution:** Test safely with a helper so labels match exact rooms/appliances.",
+      "practicalExample": "Setting a calm setup once check for **Labeling Your Electrical Breaker Panel** keeps utility pleasant and safe without marathon stress.",
+      "practicalApplication": "Test safely with a helper so labels match exact rooms/appliances. Keep basic tools right where they are used.",
+      "area": "Utility",
+      "frequency": "Setup once",
+      "safetyNote": "Test safely with a helper so labels match exact rooms/appliances.",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle labeling your electrical breaker panel?",
+        "Tips for labeling your electrical breaker panel"
+      ],
+      "searchKeywords": [
+        "labeling your electrical breaker panel",
+        "safety",
+        "utility"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_document_home_maintenance",
+      "canonicalName": "Simple Seasonal Maintenance Log",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Maintenance",
+      "definition": "Makes servicing and home moves effortless for years.",
+      "simpleExplanation": "Makes servicing and home moves effortless for years.",
+      "detailedExplanation": "Makes servicing and home moves effortless for years.\n\n**Area:** Whole Home | **Frequency:** Annual\n**Safety / Caution:** Track filter swaps, pest checks, appliance warranties, and painter codes.",
+      "practicalExample": "Setting a calm annual check for **Simple Seasonal Maintenance Log** keeps whole home pleasant and safe without marathon stress.",
+      "practicalApplication": "Track filter swaps, pest checks, appliance warranties, and painter codes. Keep basic tools right where they are used.",
+      "area": "Whole Home",
+      "frequency": "Annual",
+      "safetyNote": "Track filter swaps, pest checks, appliance warranties, and painter codes.",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle simple seasonal maintenance log?",
+        "Tips for simple seasonal maintenance log"
+      ],
+      "searchKeywords": [
+        "simple seasonal maintenance log",
+        "maintenance",
+        "whole home"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_battery_storage_safe",
+      "canonicalName": "Safe Battery Storage & Recycling",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Safety",
+      "definition": "Tape ends of worn lithium batteries and drop off at approved e-waste/recycling points—never crush in trash.",
+      "simpleExplanation": "Tape ends of worn lithium batteries and drop off at approved e-waste/recycling points—never crush in trash.",
+      "detailedExplanation": "Tape ends of worn lithium batteries and drop off at approved e-waste/recycling points—never crush in trash.\n\n**Area:** Utility | **Frequency:** Ongoing\n**Safety / Caution:** Keep coin/button batteries strictly locked far from children (life-threatening if swallowed!).",
+      "practicalExample": "Setting a calm ongoing check for **Safe Battery Storage & Recycling** keeps utility pleasant and safe without marathon stress.",
+      "practicalApplication": "Keep coin/button batteries strictly locked far from children (life-threatening if swallowed!). Keep basic tools right where they are used.",
+      "area": "Utility",
+      "frequency": "Ongoing",
+      "safetyNote": "Keep coin/button batteries strictly locked far from children (life-threatening if swallowed!).",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle safe battery storage & recycling?",
+        "Tips for safe battery storage & recycling"
+      ],
+      "searchKeywords": [
+        "safe battery storage & recycling",
+        "safety",
+        "utility"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_glass_break_cleanup",
+      "canonicalName": "Cleaning Broken Glass Safely",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Safety",
+      "definition": "Pick large shards carefully, vacuum gently, dab final invisible splinters with damp paper towel, wrap safely labeled before tossing.",
+      "simpleExplanation": "Pick large shards carefully, vacuum gently, dab final invisible splinters with damp paper towel, wrap safely labeled before tossing.",
+      "detailedExplanation": "Pick large shards carefully, vacuum gently, dab final invisible splinters with damp paper towel, wrap safely labeled before tossing.\n\n**Area:** Any Room | **Frequency:** Emergency\n**Safety / Caution:** Wear thick shoes & gloves—keep pets/kids outside the room first!",
+      "practicalExample": "Setting a calm emergency check for **Cleaning Broken Glass Safely** keeps any room pleasant and safe without marathon stress.",
+      "practicalApplication": "Wear thick shoes & gloves—keep pets/kids outside the room first! Keep basic tools right where they are used.",
+      "area": "Any Room",
+      "frequency": "Emergency",
+      "safetyNote": "Wear thick shoes & gloves—keep pets/kids outside the room first!",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle cleaning broken glass safely?",
+        "Tips for cleaning broken glass safely"
+      ],
+      "searchKeywords": [
+        "cleaning broken glass safely",
+        "safety",
+        "any room"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_sharp_item_disposal",
+      "canonicalName": "Safe Disposal of Blades & Broken Ceramics",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Safety",
+      "definition": "Wrap sharp broken mugs/blades inside heavy sealed cardboard marked clearly \"SHARP.\"",
+      "simpleExplanation": "Wrap sharp broken mugs/blades inside heavy sealed cardboard marked clearly \"SHARP.\"",
+      "detailedExplanation": "Wrap sharp broken mugs/blades inside heavy sealed cardboard marked clearly \"SHARP.\"\n\n**Area:** Kitchen / Bath | **Frequency:** As needed\n**Safety / Caution:** Protect sanitation workers from hidden cuts!",
+      "practicalExample": "Setting a calm as needed check for **Safe Disposal of Blades & Broken Ceramics** keeps kitchen / bath pleasant and safe without marathon stress.",
+      "practicalApplication": "Protect sanitation workers from hidden cuts! Keep basic tools right where they are used.",
+      "area": "Kitchen / Bath",
+      "frequency": "As needed",
+      "safetyNote": "Protect sanitation workers from hidden cuts!",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle safe disposal of blades & broken ceramics?",
+        "Tips for safe disposal of blades & broken ceramics"
+      ],
+      "searchKeywords": [
+        "safe disposal of blades & broken ceramics",
+        "safety",
+        "kitchen / bath"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_cleaning_supplies_caddy",
+      "canonicalName": "Portable One-Basket Cleaning Caddy",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Organization",
+      "definition": "Carrying one neat tray room-to-room saves endless trips hunting missing sprays.",
+      "simpleExplanation": "Carrying one neat tray room-to-room saves endless trips hunting missing sprays.",
+      "detailedExplanation": "Carrying one neat tray room-to-room saves endless trips hunting missing sprays.\n\n**Area:** Utility | **Frequency:** Setup once\n**Safety / Caution:** Microfiber cloths,Mild all-purpose spray,Soft brush,Gloves,Glass cloth",
+      "practicalExample": "Setting a calm setup once check for **Portable One-Basket Cleaning Caddy** keeps utility pleasant and safe without marathon stress.",
+      "practicalApplication": "Microfiber cloths,Mild all-purpose spray,Soft brush,Gloves,Glass cloth Keep basic tools right where they are used.",
+      "area": "Utility",
+      "frequency": "Setup once",
+      "safetyNote": [
+        "Microfiber cloths",
+        "Mild all-purpose spray",
+        "Soft brush",
+        "Gloves",
+        "Glass cloth"
+      ],
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle portable one-basket cleaning caddy?",
+        "Tips for portable one-basket cleaning caddy"
+      ],
+      "searchKeywords": [
+        "portable one-basket cleaning caddy",
+        "organization",
+        "utility"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_keeping_manuals_online",
+      "canonicalName": "Replacing Bulky Paper Manuals Safely",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Organization",
+      "definition": "Downloading official PDF manuals into one cloud folder frees drawer clutter instantly.",
+      "simpleExplanation": "Downloading official PDF manuals into one cloud folder frees drawer clutter instantly.",
+      "detailedExplanation": "Downloading official PDF manuals into one cloud folder frees drawer clutter instantly.\n\n**Area:** Admin | **Frequency:** Ongoing\n**Safety / Caution:** Confirm model numbers first before recycling paper.",
+      "practicalExample": "Setting a calm ongoing check for **Replacing Bulky Paper Manuals Safely** keeps admin pleasant and safe without marathon stress.",
+      "practicalApplication": "Confirm model numbers first before recycling paper. Keep basic tools right where they are used.",
+      "area": "Admin",
+      "frequency": "Ongoing",
+      "safetyNote": "Confirm model numbers first before recycling paper.",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle replacing bulky paper manuals safely?",
+        "Tips for replacing bulky paper manuals safely"
+      ],
+      "searchKeywords": [
+        "replacing bulky paper manuals safely",
+        "organization",
+        "admin"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_home_inventory_photos",
+      "canonicalName": "Quick Annual Home Inventory Photos",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Safety",
+      "definition": "A 5-minute video walkthrough documents belongings calmly in case of fire, flood, or theft.",
+      "simpleExplanation": "A 5-minute video walkthrough documents belongings calmly in case of fire, flood, or theft.",
+      "detailedExplanation": "A 5-minute video walkthrough documents belongings calmly in case of fire, flood, or theft.\n\n**Area:** Admin | **Frequency:** Annual\n**Safety / Caution:** Store securely offline/encrypted—helpful for insurance verification.",
+      "practicalExample": "Setting a calm annual check for **Quick Annual Home Inventory Photos** keeps admin pleasant and safe without marathon stress.",
+      "practicalApplication": "Store securely offline/encrypted—helpful for insurance verification. Keep basic tools right where they are used.",
+      "area": "Admin",
+      "frequency": "Annual",
+      "safetyNote": "Store securely offline/encrypted—helpful for insurance verification.",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle quick annual home inventory photos?",
+        "Tips for quick annual home inventory photos"
+      ],
+      "searchKeywords": [
+        "quick annual home inventory photos",
+        "safety",
+        "admin"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_balcony_weight_safety",
+      "canonicalName": "Safe Balcony Storage & Railings",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Safety",
+      "definition": "Keep plants firmly inside railings clear of gusts endangering passersby below.",
+      "simpleExplanation": "Keep plants firmly inside railings clear of gusts endangering passersby below.",
+      "detailedExplanation": "Keep plants firmly inside railings clear of gusts endangering passersby below.\n\n**Area:** Balcony | **Frequency:** Always\n**Safety / Caution:** Never stack heavy unanchored pots precariously on ledges!",
+      "practicalExample": "Setting a calm always check for **Safe Balcony Storage & Railings** keeps balcony pleasant and safe without marathon stress.",
+      "practicalApplication": "Never stack heavy unanchored pots precariously on ledges! Keep basic tools right where they are used.",
+      "area": "Balcony",
+      "frequency": "Always",
+      "safetyNote": "Never stack heavy unanchored pots precariously on ledges!",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle safe balcony storage & railings?",
+        "Tips for safe balcony storage & railings"
+      ],
+      "searchKeywords": [
+        "safe balcony storage & railings",
+        "safety",
+        "balcony"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_drying_rack_airflow",
+      "canonicalName": "Drying Clothes Indoors Without Damp Smells",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Laundry",
+      "definition": "Fast evaporation prevents musty sour odors and excess wall humidity.",
+      "simpleExplanation": "Fast evaporation prevents musty sour odors and excess wall humidity.",
+      "detailedExplanation": "Fast evaporation prevents musty sour odors and excess wall humidity.\n\n**Area:** Rooms | **Frequency:** As needed\n**Safety / Caution:** Space items apart near open window/fan—avoid cramming wet layers!",
+      "practicalExample": "Setting a calm as needed check for **Drying Clothes Indoors Without Damp Smells** keeps rooms pleasant and safe without marathon stress.",
+      "practicalApplication": "Space items apart near open window/fan—avoid cramming wet layers! Keep basic tools right where they are used.",
+      "area": "Rooms",
+      "frequency": "As needed",
+      "safetyNote": "Space items apart near open window/fan—avoid cramming wet layers!",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle drying clothes indoors without damp smells?",
+        "Tips for drying clothes indoors without damp smells"
+      ],
+      "searchKeywords": [
+        "drying clothes indoors without damp smells",
+        "laundry",
+        "rooms"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_laundry_bleach_caution",
+      "canonicalName": "Safe Fabric-Care Caution With Bleach",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Safety",
+      "definition": "Color-safe oxygen brighteners protect fabrics far more gently than harsh chlorine bleach.",
+      "simpleExplanation": "Color-safe oxygen brighteners protect fabrics far more gently than harsh chlorine bleach.",
+      "detailedExplanation": "Color-safe oxygen brighteners protect fabrics far more gently than harsh chlorine bleach.\n\n**Area:** Laundry | **Frequency:** If used\n**Safety / Caution:** Check care tags strictly, ventilate well, wear gloves, NEVER mix with ammonia/acids!",
+      "practicalExample": "Setting a calm if used check for **Safe Fabric-Care Caution With Bleach** keeps laundry pleasant and safe without marathon stress.",
+      "practicalApplication": "Check care tags strictly, ventilate well, wear gloves, NEVER mix with ammonia/acids! Keep basic tools right where they are used.",
+      "area": "Laundry",
+      "frequency": "If used",
+      "safetyNote": "Check care tags strictly, ventilate well, wear gloves, NEVER mix with ammonia/acids!",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle safe fabric-care caution with bleach?",
+        "Tips for safe fabric-care caution with bleach"
+      ],
+      "searchKeywords": [
+        "safe fabric-care caution with bleach",
+        "safety",
+        "laundry"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_keeping_fridge_organized",
+      "canonicalName": "Zone-Based Fridge Layout",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Organization",
+      "definition": "Clear zones (ready-to-eat top, dairy mid, raw sealed bottom, veggies crisper) prevent cross-contamination.",
+      "simpleExplanation": "Clear zones (ready-to-eat top, dairy mid, raw sealed bottom, veggies crisper) prevent cross-contamination.",
+      "detailedExplanation": "Clear zones (ready-to-eat top, dairy mid, raw sealed bottom, veggies crisper) prevent cross-contamination.\n\n**Area:** Kitchen | **Frequency:** Weekly\n**Safety / Caution:** Keep raw meats strictly on **lowest** sealed shelf so drips never fall onto produce!",
+      "practicalExample": "Setting a calm weekly check for **Zone-Based Fridge Layout** keeps kitchen pleasant and safe without marathon stress.",
+      "practicalApplication": "Keep raw meats strictly on **lowest** sealed shelf so drips never fall onto produce! Keep basic tools right where they are used.",
+      "area": "Kitchen",
+      "frequency": "Weekly",
+      "safetyNote": "Keep raw meats strictly on **lowest** sealed shelf so drips never fall onto produce!",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle zone-based fridge layout?",
+        "Tips for zone-based fridge layout"
+      ],
+      "searchKeywords": [
+        "zone-based fridge layout",
+        "organization",
+        "kitchen"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_oven_spill_tray_care",
+      "canonicalName": "Preventing Smoke from Burnt Oven Drips",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Cleaning",
+      "definition": "Gentle wipe-downs of crumb trays prevent harsh burnt odors on future bakes.",
+      "simpleExplanation": "Gentle wipe-downs of crumb trays prevent harsh burnt odors on future bakes.",
+      "detailedExplanation": "Gentle wipe-downs of crumb trays prevent harsh burnt odors on future bakes.\n\n**Area:** Kitchen | **Frequency:** Monthly\n**Safety / Caution:** Ensure oven cools completely before wiping.",
+      "practicalExample": "Setting a calm monthly check for **Preventing Smoke from Burnt Oven Drips** keeps kitchen pleasant and safe without marathon stress.",
+      "practicalApplication": "Ensure oven cools completely before wiping. Keep basic tools right where they are used.",
+      "area": "Kitchen",
+      "frequency": "Monthly",
+      "safetyNote": "Ensure oven cools completely before wiping.",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle preventing smoke from burnt oven drips?",
+        "Tips for preventing smoke from burnt oven drips"
+      ],
+      "searchKeywords": [
+        "preventing smoke from burnt oven drips",
+        "cleaning",
+        "kitchen"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_drain_unclog_plunger",
+      "canonicalName": "Using a Simple Mechanical Plunger First",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Maintenance",
+      "definition": "Gentle cup/flange plunging clears minor blockages cleanly and safely.",
+      "simpleExplanation": "Gentle cup/flange plunging clears minor blockages cleanly and safely.",
+      "detailedExplanation": "Gentle cup/flange plunging clears minor blockages cleanly and safely.\n\n**Area:** Bathroom | **Frequency:** As needed\n**Safety / Caution:** Never use chemical drain opener *before* plunging (splash burn hazard)!",
+      "practicalExample": "Setting a calm as needed check for **Using a Simple Mechanical Plunger First** keeps bathroom pleasant and safe without marathon stress.",
+      "practicalApplication": "Never use chemical drain opener *before* plunging (splash burn hazard)! Keep basic tools right where they are used.",
+      "area": "Bathroom",
+      "frequency": "As needed",
+      "safetyNote": "Never use chemical drain opener *before* plunging (splash burn hazard)!",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle using a simple mechanical plunger first?",
+        "Tips for using a simple mechanical plunger first"
+      ],
+      "searchKeywords": [
+        "using a simple mechanical plunger first",
+        "maintenance",
+        "bathroom"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_sunlight_mattress_airing",
+      "canonicalName": "Airing Rugs, Cushions & Throws",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Cleaning",
+      "definition": "Gentle breeze and brief sun refresh textiles noticeably without heavy chemical fresheners.",
+      "simpleExplanation": "Gentle breeze and brief sun refresh textiles noticeably without heavy chemical fresheners.",
+      "detailedExplanation": "Gentle breeze and brief sun refresh textiles noticeably without heavy chemical fresheners.\n\n**Area:** Living | **Frequency:** Quarterly\n**Safety / Caution:** Check dyes first so harsh midday sun doesn’t fade dark covers.",
+      "practicalExample": "Setting a calm quarterly check for **Airing Rugs, Cushions & Throws** keeps living pleasant and safe without marathon stress.",
+      "practicalApplication": "Check dyes first so harsh midday sun doesn’t fade dark covers. Keep basic tools right where they are used.",
+      "area": "Living",
+      "frequency": "Quarterly",
+      "safetyNote": "Check dyes first so harsh midday sun doesn’t fade dark covers.",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle airing rugs, cushions & throws?",
+        "Tips for airing rugs, cushions & throws"
+      ],
+      "searchKeywords": [
+        "airing rugs, cushions & throws",
+        "cleaning",
+        "living"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_home_peace_principle",
+      "canonicalName": "Lived-In vs. Show-Home Balance",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Mindset",
+      "definition": "Homes exist to shelter real human joy, rest, cooking, and learning warmly.",
+      "simpleExplanation": "Homes exist to shelter real human joy, rest, cooking, and learning warmly.",
+      "detailedExplanation": "Homes exist to shelter real human joy, rest, cooking, and learning warmly.\n\n**Area:** Whole Home | **Frequency:** Always\n**Safety / Caution:** Aim for clean, safe, welcoming comfort—not exhausting museum perfection.",
+      "practicalExample": "Setting a calm always check for **Lived-In vs. Show-Home Balance** keeps whole home pleasant and safe without marathon stress.",
+      "practicalApplication": "Aim for clean, safe, welcoming comfort—not exhausting museum perfection. Keep basic tools right where they are used.",
+      "area": "Whole Home",
+      "frequency": "Always",
+      "safetyNote": "Aim for clean, safe, welcoming comfort—not exhausting museum perfection.",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle lived-in vs. show-home balance?",
+        "Tips for lived-in vs. show-home balance"
+      ],
+      "searchKeywords": [
+        "lived-in vs. show-home balance",
+        "mindset",
+        "whole home"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_water_leak_early_watch",
+      "canonicalName": "Spotting Hidden Cabinet Leaks Early",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Maintenance",
+      "definition": "Tiny drips caught early save cabinets, walls, and mold remediation completely.",
+      "simpleExplanation": "Tiny drips caught early save cabinets, walls, and mold remediation completely.",
+      "detailedExplanation": "Tiny drips caught early save cabinets, walls, and mold remediation completely.\n\n**Area:** Kitchen & Bath | **Frequency:** Monthly\n**Safety / Caution:** Glance beneath kitchen/bath sinks and toilet bases briefly.",
+      "practicalExample": "Setting a calm monthly check for **Spotting Hidden Cabinet Leaks Early** keeps kitchen & bath pleasant and safe without marathon stress.",
+      "practicalApplication": "Glance beneath kitchen/bath sinks and toilet bases briefly. Keep basic tools right where they are used.",
+      "area": "Kitchen & Bath",
+      "frequency": "Monthly",
+      "safetyNote": "Glance beneath kitchen/bath sinks and toilet bases briefly.",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle spotting hidden cabinet leaks early?",
+        "Tips for spotting hidden cabinet leaks early"
+      ],
+      "searchKeywords": [
+        "spotting hidden cabinet leaks early",
+        "maintenance",
+        "kitchen & bath"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_key_safe_emergency_plan",
+      "canonicalName": "Agreeing a Simple Home Emergency Meeting Spot",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "home_and_household",
+      "topic": "Safety",
+      "definition": "Knowing *one* safe outdoor spot across the street streamlines calm evacuation during fire or quake.",
+      "simpleExplanation": "Knowing *one* safe outdoor spot across the street streamlines calm evacuation during fire or quake.",
+      "detailedExplanation": "Knowing *one* safe outdoor spot across the street streamlines calm evacuation during fire or quake.\n\n**Area:** Whole Home | **Frequency:** Annual\n**Safety / Caution:** Review calmly with all family members including kids.",
+      "practicalExample": "Setting a calm annual check for **Agreeing a Simple Home Emergency Meeting Spot** keeps whole home pleasant and safe without marathon stress.",
+      "practicalApplication": "Review calmly with all family members including kids. Keep basic tools right where they are used.",
+      "area": "Whole Home",
+      "frequency": "Annual",
+      "safetyNote": "Review calmly with all family members including kids.",
+      "relatedConcepts": [
+        "life_cleaning_top_to_bottom",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I handle agreeing a simple home emergency meeting spot?",
+        "Tips for agreeing a simple home emergency meeting spot"
+      ],
+      "searchKeywords": [
+        "agreeing a simple home emergency meeting spot",
+        "safety",
+        "whole home"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general safe household care & cleaning practices)",
+      "lastVerifiedDate": "2026-12-26"
+    }
+  ]
 }

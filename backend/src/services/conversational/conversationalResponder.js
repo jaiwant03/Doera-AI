@@ -15,6 +15,7 @@ import {
 import { handleTranslationQuery, parseTranslationQuery } from './translationService.js';
 import { answerEducationQuery, isExplicitEducationTrigger } from './educationSupportService.js';
 import { answerCareerQuery, isExplicitCareerTrigger } from './careerSupportService.js';
+import { answerLifestyleQuery, isExplicitLifestyleTrigger } from './lifestyleSupportService.js';
 
 export const CONVERSATIONAL_INTENTS = {
     GREETING: 'GREETING',
@@ -620,6 +621,23 @@ export function generateConversationalResponse(text = '', options = {}) {
                 lastDictionaryWord: null,
                 listedItems: careerDirect.listedItems && careerDirect.listedItems.length > 0
                     ? careerDirect.listedItems
+                    : (convState.lastListedItems || []),
+            };
+        }
+    }
+
+    // 2d. High-priority explicit Personal Development, Relationships & Lifestyle requests (strictly after Emotional Support safety check!)
+    if (isExplicitLifestyleTrigger(trimmed)) {
+        const lifeDirect = answerLifestyleQuery(trimmed, convState, { allowFallbackMatch: false });
+        if (lifeDirect && lifeDirect.handled) {
+            return {
+                conversationalIntent: CONVERSATIONAL_INTENTS.EDUCATIONAL_QUESTION,
+                response: lifeDirect.answer,
+                topicId: lifeDirect.topicId || convState.lastTopicId || null,
+                topicTitle: lifeDirect.topicTitle || convState.lastTopicTitle || null,
+                lastDictionaryWord: null,
+                listedItems: lifeDirect.listedItems && lifeDirect.listedItems.length > 0
+                    ? lifeDirect.listedItems
                     : (convState.lastListedItems || []),
             };
         }

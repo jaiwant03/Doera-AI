@@ -20,6 +20,7 @@ import { parseDictionaryQuery } from './conversational/dictionaryService.js';
 import { findConceptByPhrase, findGrammarTopic, findConfusablePair, findIrregularVerbQuery, findEntityEntry } from './conversational/conceptKnowledgeLoader.js';
 import { isEducationQuestion } from './conversational/educationSupportService.js';
 import { isCareerQuestion, isCareerWritingRequest } from './conversational/careerSupportService.js';
+import { isLifestyleQuestion } from './conversational/lifestyleSupportService.js';
 
 export const CATEGORIES = {
   RESEARCH: 'RESEARCH',
@@ -163,12 +164,14 @@ class UniversalIntentService {
     const isEduQuery = !hasAttachments && !hasSpreadsheetAttachment && !hasImageAttachment && isEducationQuestion(text);
     const isCareerDocWrite = !hasAttachments && !hasSpreadsheetAttachment && !hasImageAttachment && isCareerWritingRequest(text);
     const isCareerQuery = !hasAttachments && !hasSpreadsheetAttachment && !hasImageAttachment && isCareerQuestion(text);
+    const isLifestyleQuery = !hasAttachments && !hasSpreadsheetAttachment && !hasImageAttachment && isLifestyleQuestion(text);
     const isConceptQuestionShape = /^\s*(?:what\s+(?:is|are|does)|explain|define|describe|tell\s+me\s+(?:about|the\s+meaning)|meaning\s+of)\b/i.test(lower);
     const isLinguisticMeaning =
       !hasSpreadsheetAttachment &&
       (isEduQuery ||
         isCareerQuery ||
         isCareerDocWrite ||
+        isLifestyleQuery ||
         /^\s*i\s+mean\b/i.test(lower) ||
         (isConceptQuestionShape && (Boolean(findConceptByPhrase(text)) || Boolean(findGrammarTopic(text)) || Boolean(findEntityEntry(text)))) ||
         Boolean(findConfusablePair(text)) ||
@@ -311,6 +314,7 @@ class UniversalIntentService {
         convIntent === CONVERSATIONAL_INTENTS.CREATIVE_REQUEST ||
         (isEduQuery && !isMissionPlanning && !isRoadmapPlanning && !isBudgetOnly) ||
         ((isCareerQuery || isCareerDocWrite) && !isMissionPlanning && !isRoadmapPlanning && !isBudgetOnly && !isEmailDraftOnly && !isEmailSendExplicit) ||
+        (isLifestyleQuery && !isMissionPlanning && !isRoadmapPlanning && !isBudgetOnly && !isEmailDraftOnly && !isEmailSendExplicit) ||
         (isLinguisticMeaning && (convIntent === CONVERSATIONAL_INTENTS.CONCEPT_EXPLANATION || convIntent === CONVERSATIONAL_INTENTS.EDUCATIONAL_QUESTION || convIntent === CONVERSATIONAL_INTENTS.FOLLOW_UP_QUESTION)) ||
         (convIntent === CONVERSATIONAL_INTENTS.COMPARISON && !/\b(?:near|nearby|clinic|hospital|restaurant|hotel|shop|store|plumber|electrician|dentist|repair|service\s+cent(?:er|re))\b/i.test(lower))
       );

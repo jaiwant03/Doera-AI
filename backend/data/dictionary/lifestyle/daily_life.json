@@ -8,14 +8,14 @@
     "domainLabel": "Personal Development and Social Life",
     "description": "Everyday routines, chores, errands, scheduling, and practical daily living concepts.",
     "schemaVersion": "1.0.0",
-    "datasetVersion": "0.1.0",
+    "datasetVersion": "1.0.0",
     "language": [
       "en"
     ],
-    "recordCount": 0,
-    "contentStatus": "scaffold_empty",
+    "recordCount": 102,
+    "contentStatus": "populated",
     "lastUpdated": "2026-12-26",
-    "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+    "provenance": "DOERA AI Verified Lifestyle Reference (general personal development, relationship, daily-life & personal-care education; zero clinical diagnosis)",
     "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
     "specializedFieldsNote": "Optional specialized fields: routineContext, checklistSteps, timeEstimate.",
     "recordSchema": {
@@ -31,16 +31,4172 @@
         "aliases",
         "category",
         "subcategory",
+        "topic",
         "simpleExplanation",
         "detailedExplanation",
         "practicalExample",
+        "practicalApplication",
         "relatedConcepts",
         "commonQuestions",
         "searchKeywords",
         "difficulty",
-        "language"
+        "language",
+        "practiceSteps",
+        "reflectionPrompts",
+        "recommendedCadence",
+        "relationshipContext",
+        "communicationTips",
+        "boundaryExamples",
+        "safetyNote",
+        "traitDimension",
+        "modelContext",
+        "behavioralIndicators",
+        "valence",
+        "intensityLevel",
+        "physicalCues",
+        "supportiveResponses",
+        "setting",
+        "regionalVariation",
+        "doAndDont",
+        "habitLoopStage",
+        "triggerCue",
+        "frequency",
+        "routineContext",
+        "checklistSteps",
+        "timeEstimate",
+        "area",
+        "ageGroup",
+        "stepByStepGuide",
+        "safetyOrLegalNote",
+        "careCategory",
+        "skinHairTypeNote",
+        "occasionContext"
       ]
     }
   },
-  "records": []
+  "records": [
+    {
+      "id": "life_morning_routine_simple",
+      "canonicalName": "Calm Morning Routine",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Daily Routines",
+      "definition": "A repeatable morning flow starting calmly before feeds or chaos so the day begins grounded.",
+      "simpleExplanation": "A repeatable morning flow starting calmly before feeds or chaos so the day begins grounded.",
+      "detailedExplanation": "A repeatable morning flow starting calmly before feeds or chaos so the day begins grounded.\n\n**Context:** Morning | **Typical Time:** 20–45 min\n**Quick Checklist:** Hydrate → Daylight & stretch → Wash/groom → Balanced breakfast → Check Top 3",
+      "practicalExample": "Using **Calm Morning Routine** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Hydrate; Daylight & stretch; Wash/groom; Balanced breakfast; Check Top 3",
+      "routineContext": "Morning",
+      "checklistSteps": [
+        "Hydrate",
+        "Daylight & stretch",
+        "Wash/groom",
+        "Balanced breakfast",
+        "Check Top 3"
+      ],
+      "timeEstimate": "20–45 min",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize calm morning routine?",
+        "Tips for calm morning routine"
+      ],
+      "searchKeywords": [
+        "calm morning routine",
+        "daily routines",
+        "morning"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_evening_routine_simple",
+      "canonicalName": "Restorative Evening Routine",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Daily Routines",
+      "definition": "Consistent wind-down steps helping both home and mind reset smoothly for tomorrow.",
+      "simpleExplanation": "Consistent wind-down steps helping both home and mind reset smoothly for tomorrow.",
+      "detailedExplanation": "Consistent wind-down steps helping both home and mind reset smoothly for tomorrow.\n\n**Context:** Night | **Typical Time:** 20–30 min\n**Quick Checklist:** 5-min tidy → Prep bag/clothes → Light dinner cleanup → Dim screens → Read/sleep",
+      "practicalExample": "Using **Restorative Evening Routine** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "5-min tidy; Prep bag/clothes; Light dinner cleanup; Dim screens; Read/sleep",
+      "routineContext": "Night",
+      "checklistSteps": [
+        "5-min tidy",
+        "Prep bag/clothes",
+        "Light dinner cleanup",
+        "Dim screens",
+        "Read/sleep"
+      ],
+      "timeEstimate": "20–30 min",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize restorative evening routine?",
+        "Tips for restorative evening routine"
+      ],
+      "searchKeywords": [
+        "restorative evening routine",
+        "daily routines",
+        "night"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_weekend_reset_routine",
+      "canonicalName": "Simple Weekend Reset",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Daily Routines",
+      "definition": "A calm weekend anchor keeping the upcoming work or school week remarkably effortless.",
+      "simpleExplanation": "A calm weekend anchor keeping the upcoming work or school week remarkably effortless.",
+      "detailedExplanation": "A calm weekend anchor keeping the upcoming work or school week remarkably effortless.\n\n**Context:** Weekend | **Typical Time:** 60–90 min\n**Quick Checklist:** Laundry load → Fresh sheets check → Grocery list → Quick bill check → Plan week",
+      "practicalExample": "Using **Simple Weekend Reset** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Laundry load; Fresh sheets check; Grocery list; Quick bill check; Plan week",
+      "routineContext": "Weekend",
+      "checklistSteps": [
+        "Laundry load",
+        "Fresh sheets check",
+        "Grocery list",
+        "Quick bill check",
+        "Plan week"
+      ],
+      "timeEstimate": "60–90 min",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize simple weekend reset?",
+        "Tips for simple weekend reset"
+      ],
+      "searchKeywords": [
+        "simple weekend reset",
+        "daily routines",
+        "weekend"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_daily_scheduling_basics",
+      "canonicalName": "Realistic Personal Scheduling",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Personal Scheduling",
+      "definition": "Mapping real hours honestly—including transit, meals, and downtime—prevents chronic lateness.",
+      "simpleExplanation": "Mapping real hours honestly—including transit, meals, and downtime—prevents chronic lateness.",
+      "detailedExplanation": "Mapping real hours honestly—including transit, meals, and downtime—prevents chronic lateness.\n\n**Context:** Daily | **Typical Time:** 5 min\n**Quick Checklist:** Anchor fixed events → Place 1–3 priorities → Add meals/rest → Pad buffers",
+      "practicalExample": "Using **Realistic Personal Scheduling** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Anchor fixed events; Place 1–3 priorities; Add meals/rest; Pad buffers",
+      "routineContext": "Daily",
+      "checklistSteps": [
+        "Anchor fixed events",
+        "Place 1–3 priorities",
+        "Add meals/rest",
+        "Pad buffers"
+      ],
+      "timeEstimate": "5 min",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize realistic personal scheduling?",
+        "Tips for realistic personal scheduling"
+      ],
+      "searchKeywords": [
+        "realistic personal scheduling",
+        "personal scheduling",
+        "daily"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_packing_work_study_bag",
+      "canonicalName": "Night-Before Bag & Essentials Prep",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Personal Organization",
+      "definition": "Dropping essentials in one launch pad tonight turns frantic morning hunts into calm departures.",
+      "simpleExplanation": "Dropping essentials in one launch pad tonight turns frantic morning hunts into calm departures.",
+      "detailedExplanation": "Dropping essentials in one launch pad tonight turns frantic morning hunts into calm departures.\n\n**Context:** Evening | **Typical Time:** 3 min\n**Quick Checklist:** Keys/wallet/ID → Charger & cable → Water bottle → Notebook/laptop → Umbrella check",
+      "practicalExample": "Using **Night-Before Bag & Essentials Prep** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Keys/wallet/ID; Charger & cable; Water bottle; Notebook/laptop; Umbrella check",
+      "routineContext": "Evening",
+      "checklistSteps": [
+        "Keys/wallet/ID",
+        "Charger & cable",
+        "Water bottle",
+        "Notebook/laptop",
+        "Umbrella check"
+      ],
+      "timeEstimate": "3 min",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize night-before bag & essentials prep?",
+        "Tips for night-before bag & essentials prep"
+      ],
+      "searchKeywords": [
+        "night-before bag & essentials prep",
+        "personal organization",
+        "evening"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_entryway_launch_pad",
+      "canonicalName": "Home Entryway \"Launch Pad\"",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Personal Organization",
+      "definition": "Giving keys, wallets, badges, and umbrellas one permanent home near the door prevents misplacing essentials forever.",
+      "simpleExplanation": "Giving keys, wallets, badges, and umbrellas one permanent home near the door prevents misplacing essentials forever.",
+      "detailedExplanation": "Giving keys, wallets, badges, and umbrellas one permanent home near the door prevents misplacing essentials forever.\n\n**Context:** Home Entry | **Typical Time:** Setup once\n**Quick Checklist:** Key hook → Tray for wallet/glasses → Bag spot → Shoe rack",
+      "practicalExample": "Using **Home Entryway \"Launch Pad\"** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Key hook; Tray for wallet/glasses; Bag spot; Shoe rack",
+      "routineContext": "Home Entry",
+      "checklistSteps": [
+        "Key hook",
+        "Tray for wallet/glasses",
+        "Bag spot",
+        "Shoe rack"
+      ],
+      "timeEstimate": "Setup once",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize home entryway \"launch pad\"?",
+        "Tips for home entryway \"launch pad\""
+      ],
+      "searchKeywords": [
+        "home entryway \"launch pad\"",
+        "personal organization",
+        "home entry"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_grocery_list_by_zone",
+      "canonicalName": "Smart Grocery Shopping List",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Shopping",
+      "definition": "Checking what is already at home and shopping by store section cuts impulse waste and duplicate buys.",
+      "simpleExplanation": "Checking what is already at home and shopping by store section cuts impulse waste and duplicate buys.",
+      "detailedExplanation": "Checking what is already at home and shopping by store section cuts impulse waste and duplicate buys.\n\n**Context:** Groceries | **Typical Time:** 5 min\n**Quick Checklist:** Check fridge/pantry first → Plan 4–5 meals → Group by aisle → Add staples",
+      "practicalExample": "Using **Smart Grocery Shopping List** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Check fridge/pantry first; Plan 4–5 meals; Group by aisle; Add staples",
+      "routineContext": "Groceries",
+      "checklistSteps": [
+        "Check fridge/pantry first",
+        "Plan 4–5 meals",
+        "Group by aisle",
+        "Add staples"
+      ],
+      "timeEstimate": "5 min",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize smart grocery shopping list?",
+        "Tips for smart grocery shopping list"
+      ],
+      "searchKeywords": [
+        "smart grocery shopping list",
+        "shopping",
+        "groceries"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_never_shop_hungry",
+      "canonicalName": "Avoiding Impulse Grocery Overspending",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Shopping",
+      "definition": "Shopping hungry triggers sugary impulse baskets; checking cost per 100g/kg compares pack sizes honestly.",
+      "simpleExplanation": "Shopping hungry triggers sugary impulse baskets; checking cost per 100g/kg compares pack sizes honestly.",
+      "detailedExplanation": "Shopping hungry triggers sugary impulse baskets; checking cost per 100g/kg compares pack sizes honestly.\n\n**Context:** Groceries | **Typical Time:** Habit\n**Quick Checklist:** Eat lightly first → Stick to list → Compare unit price → Check expiry",
+      "practicalExample": "Using **Avoiding Impulse Grocery Overspending** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Eat lightly first; Stick to list; Compare unit price; Check expiry",
+      "routineContext": "Groceries",
+      "checklistSteps": [
+        "Eat lightly first",
+        "Stick to list",
+        "Compare unit price",
+        "Check expiry"
+      ],
+      "timeEstimate": "Habit",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize avoiding impulse grocery overspending?",
+        "Tips for avoiding impulse grocery overspending"
+      ],
+      "searchKeywords": [
+        "avoiding impulse grocery overspending",
+        "shopping",
+        "groceries"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_reading_food_labels",
+      "canonicalName": "Reading Basic Food Labels",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Shopping",
+      "definition": "Spotting allergens, true serving sizes, and sealed-pack integrity keeps household food safe.",
+      "simpleExplanation": "Spotting allergens, true serving sizes, and sealed-pack integrity keeps household food safe.",
+      "detailedExplanation": "Spotting allergens, true serving sizes, and sealed-pack integrity keeps household food safe.\n\n**Context:** Groceries | **Typical Time:** 1 min\n**Quick Checklist:** Expiry/best-before date → Allergen bold text → Serving size vs pack → Added sugar/sodium",
+      "practicalExample": "Using **Reading Basic Food Labels** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Expiry/best-before date; Allergen bold text; Serving size vs pack; Added sugar/sodium",
+      "routineContext": "Groceries",
+      "checklistSteps": [
+        "Expiry/best-before date",
+        "Allergen bold text",
+        "Serving size vs pack",
+        "Added sugar/sodium"
+      ],
+      "timeEstimate": "1 min",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize reading basic food labels?",
+        "Tips for reading basic food labels"
+      ],
+      "searchKeywords": [
+        "reading basic food labels",
+        "shopping",
+        "groceries"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_24_hour_purchase_pause",
+      "canonicalName": "24–72 Hour Pause on Non-Essential Buys",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Shopping",
+      "definition": "Brief cooling-off windows filter out clever marketing urgency on gadgets, clothes, and decor.",
+      "simpleExplanation": "Brief cooling-off windows filter out clever marketing urgency on gadgets, clothes, and decor.",
+      "detailedExplanation": "Brief cooling-off windows filter out clever marketing urgency on gadgets, clothes, and decor.\n\n**Context:** Personal Finance Habit | **Typical Time:** Wait rule\n**Quick Checklist:** Save link/wish list → Check need vs impulse → Verify budget room → Decide calmly",
+      "practicalExample": "Using **24–72 Hour Pause on Non-Essential Buys** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Save link/wish list; Check need vs impulse; Verify budget room; Decide calmly",
+      "routineContext": "Personal Finance Habit",
+      "checklistSteps": [
+        "Save link/wish list",
+        "Check need vs impulse",
+        "Verify budget room",
+        "Decide calmly"
+      ],
+      "timeEstimate": "Wait rule",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize 24–72 hour pause on non-essential buys?",
+        "Tips for 24–72 hour pause on non-essential buys"
+      ],
+      "searchKeywords": [
+        "24–72 hour pause on non-essential buys",
+        "shopping",
+        "personal finance habit"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_comparing_quality_cost",
+      "canonicalName": "Cost-Per-Use Thinking for Shopping",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Shopping",
+      "definition": "Sturdy everyday shoes or cookware often cost far less long term than cheap items needing repeat replacement.",
+      "simpleExplanation": "Sturdy everyday shoes or cookware often cost far less long term than cheap items needing repeat replacement.",
+      "detailedExplanation": "Sturdy everyday shoes or cookware often cost far less long term than cheap items needing repeat replacement.\n\n**Context:** Value | **Typical Time:** 2 min\n**Quick Checklist:** Assess durability → Check repair/warranty → Count real weekly uses → Compare used/borrowed",
+      "practicalExample": "Using **Cost-Per-Use Thinking for Shopping** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Assess durability; Check repair/warranty; Count real weekly uses; Compare used/borrowed",
+      "routineContext": "Value",
+      "checklistSteps": [
+        "Assess durability",
+        "Check repair/warranty",
+        "Count real weekly uses",
+        "Compare used/borrowed"
+      ],
+      "timeEstimate": "2 min",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize cost-per-use thinking for shopping?",
+        "Tips for cost-per-use thinking for shopping"
+      ],
+      "searchKeywords": [
+        "cost-per-use thinking for shopping",
+        "shopping",
+        "value"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_checking_return_policies",
+      "canonicalName": "Keeping Receipts & Checking Return Terms",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Shopping",
+      "definition": "Saving digital receipt scans simplifies warranty claims and defective returns effortlessly.",
+      "simpleExplanation": "Saving digital receipt scans simplifies warranty claims and defective returns effortlessly.",
+      "detailedExplanation": "Saving digital receipt scans simplifies warranty claims and defective returns effortlessly.\n\n**Context:** Consumer Habit | **Typical Time:** At checkout\n**Quick Checklist:** Read return window → Inspect warranty card → Snap receipt photo → Test item early",
+      "practicalExample": "Using **Keeping Receipts & Checking Return Terms** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Read return window; Inspect warranty card; Snap receipt photo; Test item early",
+      "routineContext": "Consumer Habit",
+      "checklistSteps": [
+        "Read return window",
+        "Inspect warranty card",
+        "Snap receipt photo",
+        "Test item early"
+      ],
+      "timeEstimate": "At checkout",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize keeping receipts & checking return terms?",
+        "Tips for keeping receipts & checking return terms"
+      ],
+      "searchKeywords": [
+        "keeping receipts & checking return terms",
+        "shopping",
+        "consumer habit"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_avoiding_online_shopping_scams",
+      "canonicalName": "Safe Online Shopping Checks",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Shopping",
+      "definition": "Checking seller credibility and using safe payment protections prevents counterfeit and phishing losses.",
+      "simpleExplanation": "Checking seller credibility and using safe payment protections prevents counterfeit and phishing losses.",
+      "detailedExplanation": "Checking seller credibility and using safe payment protections prevents counterfeit and phishing losses.\n\n**Context:** Online Safety | **Typical Time:** 1 min\n**Quick Checklist:** Verify HTTPS domain → Read independent reviews → Avoid strange bank transfers → Guard OTPs",
+      "practicalExample": "Using **Safe Online Shopping Checks** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Verify HTTPS domain; Read independent reviews; Avoid strange bank transfers; Guard OTPs",
+      "routineContext": "Online Safety",
+      "checklistSteps": [
+        "Verify HTTPS domain",
+        "Read independent reviews",
+        "Avoid strange bank transfers",
+        "Guard OTPs"
+      ],
+      "timeEstimate": "1 min",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize safe online shopping checks?",
+        "Tips for safe online shopping checks"
+      ],
+      "searchKeywords": [
+        "safe online shopping checks",
+        "shopping",
+        "online safety"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_unit_price_comparison",
+      "canonicalName": "Checking Unit Pricing (Per kg / Per L)",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Shopping",
+      "definition": "Bigger packs aren’t always cheaper per unit—and perishables bought too large waste money if spoiled.",
+      "simpleExplanation": "Bigger packs aren’t always cheaper per unit—and perishables bought too large waste money if spoiled.",
+      "detailedExplanation": "Bigger packs aren’t always cheaper per unit—and perishables bought too large waste money if spoiled.\n\n**Context:** Smart Buying | **Typical Time:** 10 sec\n**Quick Checklist:** Check net weight → Divide price by units → Notice hidden shrinkage → Check real need",
+      "practicalExample": "Using **Checking Unit Pricing (Per kg / Per L)** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Check net weight; Divide price by units; Notice hidden shrinkage; Check real need",
+      "routineContext": "Smart Buying",
+      "checklistSteps": [
+        "Check net weight",
+        "Divide price by units",
+        "Notice hidden shrinkage",
+        "Check real need"
+      ],
+      "timeEstimate": "10 sec",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize checking unit pricing (per kg / per l)?",
+        "Tips for checking unit pricing (per kg / per l)"
+      ],
+      "searchKeywords": [
+        "checking unit pricing (per kg / per l)",
+        "shopping",
+        "smart buying"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_seasonal_produce_buying",
+      "canonicalName": "Buying Fresh Seasonal Produce",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Shopping",
+      "definition": "Local seasonal produce typically tastes fresher, travels shorter distances, and costs less.",
+      "simpleExplanation": "Local seasonal produce typically tastes fresher, travels shorter distances, and costs less.",
+      "detailedExplanation": "Local seasonal produce typically tastes fresher, travels shorter distances, and costs less.\n\n**Context:** Groceries | **Typical Time:** Weekly\n**Quick Checklist:** Pick firm bruise-free items → Check local season → Store properly → Use ripest first",
+      "practicalExample": "Using **Buying Fresh Seasonal Produce** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Pick firm bruise-free items; Check local season; Store properly; Use ripest first",
+      "routineContext": "Groceries",
+      "checklistSteps": [
+        "Pick firm bruise-free items",
+        "Check local season",
+        "Store properly",
+        "Use ripest first"
+      ],
+      "timeEstimate": "Weekly",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize buying fresh seasonal produce?",
+        "Tips for buying fresh seasonal produce"
+      ],
+      "searchKeywords": [
+        "buying fresh seasonal produce",
+        "shopping",
+        "groceries"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_meal_planning_simple",
+      "canonicalName": "Flexible 5-Day Meal Outline",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Daily Routines",
+      "definition": "Sketches—not rigid menus—cut expensive tired takeout decisions at 8 PM drastically.",
+      "simpleExplanation": "Sketches—not rigid menus—cut expensive tired takeout decisions at 8 PM drastically.",
+      "detailedExplanation": "Sketches—not rigid menus—cut expensive tired takeout decisions at 8 PM drastically.\n\n**Context:** Kitchen | **Typical Time:** 10 min\n**Quick Checklist:** Check busy nights → Reuse shared ingredients → Keep 1 emergency pantry meal → Prep basics",
+      "practicalExample": "Using **Flexible 5-Day Meal Outline** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Check busy nights; Reuse shared ingredients; Keep 1 emergency pantry meal; Prep basics",
+      "routineContext": "Kitchen",
+      "checklistSteps": [
+        "Check busy nights",
+        "Reuse shared ingredients",
+        "Keep 1 emergency pantry meal",
+        "Prep basics"
+      ],
+      "timeEstimate": "10 min",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize flexible 5-day meal outline?",
+        "Tips for flexible 5-day meal outline"
+      ],
+      "searchKeywords": [
+        "flexible 5-day meal outline",
+        "daily routines",
+        "kitchen"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_laundry_sorting_basics",
+      "canonicalName": "Basic Laundry Sorting",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Personal Organization",
+      "definition": "Checking pockets saves tissues, pens, and earbuds while gentle sorting keeps clothes lasting longer.",
+      "simpleExplanation": "Checking pockets saves tissues, pens, and earbuds while gentle sorting keeps clothes lasting longer.",
+      "detailedExplanation": "Checking pockets saves tissues, pens, and earbuds while gentle sorting keeps clothes lasting longer.\n\n**Context:** Laundry | **Typical Time:** 5 min\n**Quick Checklist:** Separate dark/light/delicate → Check pockets! → Read care tags → Zip zippers",
+      "practicalExample": "Using **Basic Laundry Sorting** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Separate dark/light/delicate; Check pockets!; Read care tags; Zip zippers",
+      "routineContext": "Laundry",
+      "checklistSteps": [
+        "Separate dark/light/delicate",
+        "Check pockets!",
+        "Read care tags",
+        "Zip zippers"
+      ],
+      "timeEstimate": "5 min",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize basic laundry sorting?",
+        "Tips for basic laundry sorting"
+      ],
+      "searchKeywords": [
+        "basic laundry sorting",
+        "personal organization",
+        "laundry"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_reading_clothing_care_tags",
+      "canonicalName": "Reading Garment Care Labels",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Personal Organization",
+      "definition": "Following care icons prevents shrunk wool sweaters, faded dark jeans, and melted synthetics.",
+      "simpleExplanation": "Following care icons prevents shrunk wool sweaters, faded dark jeans, and melted synthetics.",
+      "detailedExplanation": "Following care icons prevents shrunk wool sweaters, faded dark jeans, and melted synthetics.\n\n**Context:** Clothing Care | **Typical Time:** 10 sec\n**Quick Checklist:** Wash temp symbol → Bleach/no-bleach → Dry flat vs tumble → Iron heat icon",
+      "practicalExample": "Using **Reading Garment Care Labels** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Wash temp symbol; Bleach/no-bleach; Dry flat vs tumble; Iron heat icon",
+      "routineContext": "Clothing Care",
+      "checklistSteps": [
+        "Wash temp symbol",
+        "Bleach/no-bleach",
+        "Dry flat vs tumble",
+        "Iron heat icon"
+      ],
+      "timeEstimate": "10 sec",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize reading garment care labels?",
+        "Tips for reading garment care labels"
+      ],
+      "searchKeywords": [
+        "reading garment care labels",
+        "personal organization",
+        "clothing care"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_stain_first_aid_clothes",
+      "canonicalName": "Quick Clothing Stain Response",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Daily Life",
+      "definition": "Never put a stained garment into hot drying before the stain lifts, as heat sets stains permanently.",
+      "simpleExplanation": "Never put a stained garment into hot drying before the stain lifts, as heat sets stains permanently.",
+      "detailedExplanation": "Never put a stained garment into hot drying before the stain lifts, as heat sets stains permanently.\n\n**Context:** Clothing Care | **Typical Time:** 3 min\n**Quick Checklist:** Blot gently—never rub! → Use cool water for blood/protein → Pre-treat before drying → Check label",
+      "practicalExample": "Using **Quick Clothing Stain Response** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Blot gently—never rub!; Use cool water for blood/protein; Pre-treat before drying; Check label",
+      "routineContext": "Clothing Care",
+      "checklistSteps": [
+        "Blot gently—never rub!",
+        "Use cool water for blood/protein",
+        "Pre-treat before drying",
+        "Check label"
+      ],
+      "timeEstimate": "3 min",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize quick clothing stain response?",
+        "Tips for quick clothing stain response"
+      ],
+      "searchKeywords": [
+        "quick clothing stain response",
+        "daily life",
+        "clothing care"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_shoe_care_rotation",
+      "canonicalName": "Everyday Shoe Care & Rotation",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Daily Life",
+      "definition": "Resting worn shoes a day to dry completely doubles lifespan and cuts unpleasant odors.",
+      "simpleExplanation": "Resting worn shoes a day to dry completely doubles lifespan and cuts unpleasant odors.",
+      "detailedExplanation": "Resting worn shoes a day to dry completely doubles lifespan and cuts unpleasant odors.\n\n**Context:** Personal Care | **Typical Time:** 2 min\n**Quick Checklist:** Air out after wear → Brush dirt lightly → Store dry away from heat → Rotate pairs",
+      "practicalExample": "Using **Everyday Shoe Care & Rotation** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Air out after wear; Brush dirt lightly; Store dry away from heat; Rotate pairs",
+      "routineContext": "Personal Care",
+      "checklistSteps": [
+        "Air out after wear",
+        "Brush dirt lightly",
+        "Store dry away from heat",
+        "Rotate pairs"
+      ],
+      "timeEstimate": "2 min",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize everyday shoe care & rotation?",
+        "Tips for everyday shoe care & rotation"
+      ],
+      "searchKeywords": [
+        "everyday shoe care & rotation",
+        "daily life",
+        "personal care"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_personal_calendar_sync",
+      "canonicalName": "One Single Trusted Calendar",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Personal Scheduling",
+      "definition": "Keeping personal, work, and family milestones in one calendar ends embarrassing double-bookings.",
+      "simpleExplanation": "Keeping personal, work, and family milestones in one calendar ends embarrassing double-bookings.",
+      "detailedExplanation": "Keeping personal, work, and family milestones in one calendar ends embarrassing double-bookings.\n\n**Context:** Organization | **Typical Time:** Setup once\n**Quick Checklist:** Put exams/appointments → Add birthdays/renewals → Set 24-hr reminders → Check nightly",
+      "practicalExample": "Using **One Single Trusted Calendar** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Put exams/appointments; Add birthdays/renewals; Set 24-hr reminders; Check nightly",
+      "routineContext": "Organization",
+      "checklistSteps": [
+        "Put exams/appointments",
+        "Add birthdays/renewals",
+        "Set 24-hr reminders",
+        "Check nightly"
+      ],
+      "timeEstimate": "Setup once",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize one single trusted calendar?",
+        "Tips for one single trusted calendar"
+      ],
+      "searchKeywords": [
+        "one single trusted calendar",
+        "personal scheduling",
+        "organization"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_appointment_reminders",
+      "canonicalName": "Managing Medical & Civic Appointments",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Personal Scheduling",
+      "definition": "Preparing questions ahead helps short clinic or bank visits cover everything important calmly.",
+      "simpleExplanation": "Preparing questions ahead helps short clinic or bank visits cover everything important calmly.",
+      "detailedExplanation": "Preparing questions ahead helps short clinic or bank visits cover everything important calmly.\n\n**Context:** Admin | **Typical Time:** 2 min\n**Quick Checklist:** Confirm time & address → Bring IDs/prior reports → List 3 questions → Note follow-up",
+      "practicalExample": "Using **Managing Medical & Civic Appointments** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Confirm time & address; Bring IDs/prior reports; List 3 questions; Note follow-up",
+      "routineContext": "Admin",
+      "checklistSteps": [
+        "Confirm time & address",
+        "Bring IDs/prior reports",
+        "List 3 questions",
+        "Note follow-up"
+      ],
+      "timeEstimate": "2 min",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize managing medical & civic appointments?",
+        "Tips for managing medical & civic appointments"
+      ],
+      "searchKeywords": [
+        "managing medical & civic appointments",
+        "personal scheduling",
+        "admin"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_bill_pay_checklist",
+      "canonicalName": "Monthly Recurring Bills Checklist",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Personal Organization",
+      "definition": "Checking recurring bills on one set day avoids late fees and exposes forgotten subscriptions early.",
+      "simpleExplanation": "Checking recurring bills on one set day avoids late fees and exposes forgotten subscriptions early.",
+      "detailedExplanation": "Checking recurring bills on one set day avoids late fees and exposes forgotten subscriptions early.\n\n**Context:** Admin | **Typical Time:** 10 min\n**Quick Checklist:** Rent/utilities → Mobile/internet → Subscriptions audit → Minimum dues paid",
+      "practicalExample": "Using **Monthly Recurring Bills Checklist** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Rent/utilities; Mobile/internet; Subscriptions audit; Minimum dues paid",
+      "routineContext": "Admin",
+      "checklistSteps": [
+        "Rent/utilities",
+        "Mobile/internet",
+        "Subscriptions audit",
+        "Minimum dues paid"
+      ],
+      "timeEstimate": "10 min",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize monthly recurring bills checklist?",
+        "Tips for monthly recurring bills checklist"
+      ],
+      "searchKeywords": [
+        "monthly recurring bills checklist",
+        "personal organization",
+        "admin"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_subscription_audit",
+      "canonicalName": "Quarterly Subscription Cleanup",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Personal Organization",
+      "definition": "Reviewing small auto-renewals quarterly stops silent annual leaks effortlessly.",
+      "simpleExplanation": "Reviewing small auto-renewals quarterly stops silent annual leaks effortlessly.",
+      "detailedExplanation": "Reviewing small auto-renewals quarterly stops silent annual leaks effortlessly.\n\n**Context:** Finance Habit | **Typical Time:** 10 min\n**Quick Checklist:** List active recurring charges → Mark used last 30 days → Cancel idle extras → Track renewals",
+      "practicalExample": "Using **Quarterly Subscription Cleanup** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "List active recurring charges; Mark used last 30 days; Cancel idle extras; Track renewals",
+      "routineContext": "Finance Habit",
+      "checklistSteps": [
+        "List active recurring charges",
+        "Mark used last 30 days",
+        "Cancel idle extras",
+        "Track renewals"
+      ],
+      "timeEstimate": "10 min",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize quarterly subscription cleanup?",
+        "Tips for quarterly subscription cleanup"
+      ],
+      "searchKeywords": [
+        "quarterly subscription cleanup",
+        "personal organization",
+        "finance habit"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_important_docs_binder",
+      "canonicalName": "Safe Personal Document Folder",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Personal Organization",
+      "definition": "Knowing exactly where certificates and insurance cards live removes panic during urgent needs.",
+      "simpleExplanation": "Knowing exactly where certificates and insurance cards live removes panic during urgent needs.",
+      "detailedExplanation": "Knowing exactly where certificates and insurance cards live removes panic during urgent needs.\n\n**Context:** Admin | **Typical Time:** Setup once\n**Quick Checklist:** Keep IDs/passports safe → Store education/health copies → Encrypted digital scan backup → Note expiry dates",
+      "practicalExample": "Using **Safe Personal Document Folder** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Keep IDs/passports safe; Store education/health copies; Encrypted digital scan backup; Note expiry dates",
+      "routineContext": "Admin",
+      "checklistSteps": [
+        "Keep IDs/passports safe",
+        "Store education/health copies",
+        "Encrypted digital scan backup",
+        "Note expiry dates"
+      ],
+      "timeEstimate": "Setup once",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize safe personal document folder?",
+        "Tips for safe personal document folder"
+      ],
+      "searchKeywords": [
+        "safe personal document folder",
+        "personal organization",
+        "admin"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_password_manager_daily",
+      "canonicalName": "Daily Digital Password Hygiene",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Daily Life",
+      "definition": "Never reusing one password across banking, email, and random shopping sites keeps daily life far safer.",
+      "simpleExplanation": "Never reusing one password across banking, email, and random shopping sites keeps daily life far safer.",
+      "detailedExplanation": "Never reusing one password across banking, email, and random shopping sites keeps daily life far safer.\n\n**Context:** Digital Safety | **Typical Time:** Setup once\n**Quick Checklist:** Unique strong passwords → Enable MFA/2FA → Use reputable manager → Avoid SMS-only when possible",
+      "practicalExample": "Using **Daily Digital Password Hygiene** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Unique strong passwords; Enable MFA/2FA; Use reputable manager; Avoid SMS-only when possible",
+      "routineContext": "Digital Safety",
+      "checklistSteps": [
+        "Unique strong passwords",
+        "Enable MFA/2FA",
+        "Use reputable manager",
+        "Avoid SMS-only when possible"
+      ],
+      "timeEstimate": "Setup once",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize daily digital password hygiene?",
+        "Tips for daily digital password hygiene"
+      ],
+      "searchKeywords": [
+        "daily digital password hygiene",
+        "daily life",
+        "digital safety"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_phone_backup_routine",
+      "canonicalName": "Simple Phone & Photo Backups",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Daily Life",
+      "definition": "Checking backups *before* dropping or losing a phone saves irreplaceable family memories permanently.",
+      "simpleExplanation": "Checking backups *before* dropping or losing a phone saves irreplaceable family memories permanently.",
+      "detailedExplanation": "Checking backups *before* dropping or losing a phone saves irreplaceable family memories permanently.\n\n**Context:** Digital Hygiene | **Typical Time:** 5 min/month\n**Quick Checklist:** Verify cloud/drive backup ran → Clear duplicate blurry shots → Check storage room → Test restore",
+      "practicalExample": "Using **Simple Phone & Photo Backups** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Verify cloud/drive backup ran; Clear duplicate blurry shots; Check storage room; Test restore",
+      "routineContext": "Digital Hygiene",
+      "checklistSteps": [
+        "Verify cloud/drive backup ran",
+        "Clear duplicate blurry shots",
+        "Check storage room",
+        "Test restore"
+      ],
+      "timeEstimate": "5 min/month",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize simple phone & photo backups?",
+        "Tips for simple phone & photo backups"
+      ],
+      "searchKeywords": [
+        "simple phone & photo backups",
+        "daily life",
+        "digital hygiene"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_commute_prep_calm",
+      "canonicalName": "Stress-Free Daily Commute Prep",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Daily Routines",
+      "definition": "Calm departure buffers transform frantic commutes into peaceful breathing room.",
+      "simpleExplanation": "Calm departure buffers transform frantic commutes into peaceful breathing room.",
+      "detailedExplanation": "Calm departure buffers transform frantic commutes into peaceful breathing room.\n\n**Context:** Transit | **Typical Time:** 5 min\n**Quick Checklist:** Check traffic/transit alerts → Pack water/card → Leave 10-min buffer → Bring audio/book",
+      "practicalExample": "Using **Stress-Free Daily Commute Prep** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Check traffic/transit alerts; Pack water/card; Leave 10-min buffer; Bring audio/book",
+      "routineContext": "Transit",
+      "checklistSteps": [
+        "Check traffic/transit alerts",
+        "Pack water/card",
+        "Leave 10-min buffer",
+        "Bring audio/book"
+      ],
+      "timeEstimate": "5 min",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize stress-free daily commute prep?",
+        "Tips for stress-free daily commute prep"
+      ],
+      "searchKeywords": [
+        "stress-free daily commute prep",
+        "daily routines",
+        "transit"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_errand_batch_loop",
+      "canonicalName": "Smart Errand Run Loop",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Daily Life",
+      "definition": "Confirming shop closing times and loading cold groceries last protects food quality effortlessly.",
+      "simpleExplanation": "Confirming shop closing times and loading cold groceries last protects food quality effortlessly.",
+      "detailedExplanation": "Confirming shop closing times and loading cold groceries last protects food quality effortlessly.\n\n**Context:** Errands | **Typical Time:** 5 min\n**Quick Checklist:** List stops → Check opening hours! → Do chilled groceries LAST → Bring reusable bags",
+      "practicalExample": "Using **Smart Errand Run Loop** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "List stops; Check opening hours!; Do chilled groceries LAST; Bring reusable bags",
+      "routineContext": "Errands",
+      "checklistSteps": [
+        "List stops",
+        "Check opening hours!",
+        "Do chilled groceries LAST",
+        "Bring reusable bags"
+      ],
+      "timeEstimate": "5 min",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize smart errand run loop?",
+        "Tips for smart errand run loop"
+      ],
+      "searchKeywords": [
+        "smart errand run loop",
+        "daily life",
+        "errands"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_reusable_bags_trunk",
+      "canonicalName": "Keeping Reusable Bags Ready",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Daily Life",
+      "definition": "Habitually replacing bags right after unloading groceries stops forgetting them on future runs.",
+      "simpleExplanation": "Habitually replacing bags right after unloading groceries stops forgetting them on future runs.",
+      "detailedExplanation": "Habitually replacing bags right after unloading groceries stops forgetting them on future runs.\n\n**Context:** Errands | **Typical Time:** 1 min\n**Quick Checklist:** Tuck foldable tote in backpack/car → Rinse produce bags weekly → Keep near door",
+      "practicalExample": "Using **Keeping Reusable Bags Ready** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Tuck foldable tote in backpack/car; Rinse produce bags weekly; Keep near door",
+      "routineContext": "Errands",
+      "checklistSteps": [
+        "Tuck foldable tote in backpack/car",
+        "Rinse produce bags weekly",
+        "Keep near door"
+      ],
+      "timeEstimate": "1 min",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize keeping reusable bags ready?",
+        "Tips for keeping reusable bags ready"
+      ],
+      "searchKeywords": [
+        "keeping reusable bags ready",
+        "daily life",
+        "errands"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_water_bottle_carry",
+      "canonicalName": "Carrying Clean Water Daily",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Daily Life",
+      "definition": "Daily gentle washing prevents stale odors and keeps easy hydration handy on commutes.",
+      "simpleExplanation": "Daily gentle washing prevents stale odors and keeps easy hydration handy on commutes.",
+      "detailedExplanation": "Daily gentle washing prevents stale odors and keeps easy hydration handy on commutes.\n\n**Context:** Wellness Habit | **Typical Time:** 1 min\n**Quick Checklist:** Wash bottle daily with soap → Air-dry lid open → Refill clean sources",
+      "practicalExample": "Using **Carrying Clean Water Daily** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Wash bottle daily with soap; Air-dry lid open; Refill clean sources",
+      "routineContext": "Wellness Habit",
+      "checklistSteps": [
+        "Wash bottle daily with soap",
+        "Air-dry lid open",
+        "Refill clean sources"
+      ],
+      "timeEstimate": "1 min",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize carrying clean water daily?",
+        "Tips for carrying clean water daily"
+      ],
+      "searchKeywords": [
+        "carrying clean water daily",
+        "daily life",
+        "wellness habit"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_sun_weather_check",
+      "canonicalName": "Daily Weather & UV Glance",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Daily Life",
+      "definition": "A 30-second morning check prevents soaking commutes, unexpected sunburns, or freezing offices.",
+      "simpleExplanation": "A 30-second morning check prevents soaking commutes, unexpected sunburns, or freezing offices.",
+      "detailedExplanation": "A 30-second morning check prevents soaking commutes, unexpected sunburns, or freezing offices.\n\n**Context:** Morning | **Typical Time:** 30 sec\n**Quick Checklist:** Check rain/heat/AQI → Grab umbrella/sunscreen/cap → Dress in layers",
+      "practicalExample": "Using **Daily Weather & UV Glance** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Check rain/heat/AQI; Grab umbrella/sunscreen/cap; Dress in layers",
+      "routineContext": "Morning",
+      "checklistSteps": [
+        "Check rain/heat/AQI",
+        "Grab umbrella/sunscreen/cap",
+        "Dress in layers"
+      ],
+      "timeEstimate": "30 sec",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize daily weather & uv glance?",
+        "Tips for daily weather & uv glance"
+      ],
+      "searchKeywords": [
+        "daily weather & uv glance",
+        "daily life",
+        "morning"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_family_calendar_shared",
+      "canonicalName": "Shared Family Responsibility Board",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Family Responsibilities",
+      "definition": "Making schedules visible cuts nagging and last-minute confusion across busy households.",
+      "simpleExplanation": "Making schedules visible cuts nagging and last-minute confusion across busy households.",
+      "detailedExplanation": "Making schedules visible cuts nagging and last-minute confusion across busy households.\n\n**Context:** Home | **Typical Time:** 10 min/week\n**Quick Checklist:** Post appointments → Assign pickups/chores → Flag travel dates → Note meal nights",
+      "practicalExample": "Using **Shared Family Responsibility Board** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Post appointments; Assign pickups/chores; Flag travel dates; Note meal nights",
+      "routineContext": "Home",
+      "checklistSteps": [
+        "Post appointments",
+        "Assign pickups/chores",
+        "Flag travel dates",
+        "Note meal nights"
+      ],
+      "timeEstimate": "10 min/week",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize shared family responsibility board?",
+        "Tips for shared family responsibility board"
+      ],
+      "searchKeywords": [
+        "shared family responsibility board",
+        "family responsibilities",
+        "home"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_chore_fairness_rotation",
+      "canonicalName": "Fair Household Chore Rotation",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Family Responsibilities",
+      "definition": "Sharing cooking, dishes, trash, laundry, and admin fairly keeps resentment out of homes.",
+      "simpleExplanation": "Sharing cooking, dishes, trash, laundry, and admin fairly keeps resentment out of homes.",
+      "detailedExplanation": "Sharing cooking, dishes, trash, laundry, and admin fairly keeps resentment out of homes.\n\n**Context:** Home | **Typical Time:** Weekly\n**Quick Checklist:** List *all* recurring tasks → Rotate heavy/dull ones → Match age safely → Review monthly",
+      "practicalExample": "Using **Fair Household Chore Rotation** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "List *all* recurring tasks; Rotate heavy/dull ones; Match age safely; Review monthly",
+      "routineContext": "Home",
+      "checklistSteps": [
+        "List *all* recurring tasks",
+        "Rotate heavy/dull ones",
+        "Match age safely",
+        "Review monthly"
+      ],
+      "timeEstimate": "Weekly",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize fair household chore rotation?",
+        "Tips for fair household chore rotation"
+      ],
+      "searchKeywords": [
+        "fair household chore rotation",
+        "family responsibilities",
+        "home"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_checking_on_elders_daily",
+      "canonicalName": "Daily Warm Check-Ins With Elders",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Family Responsibilities",
+      "definition": "Short dependable check-ins nourish belonging and catch small practical needs early.",
+      "simpleExplanation": "Short dependable check-ins nourish belonging and catch small practical needs early.",
+      "detailedExplanation": "Short dependable check-ins nourish belonging and catch small practical needs early.\n\n**Context:** Family | **Typical Time:** 5–15 min\n**Quick Checklist:** Quick call/visit → Check meds/meals lightly → Share family smiles → Watch safety hazards",
+      "practicalExample": "Using **Daily Warm Check-Ins With Elders** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Quick call/visit; Check meds/meals lightly; Share family smiles; Watch safety hazards",
+      "routineContext": "Family",
+      "checklistSteps": [
+        "Quick call/visit",
+        "Check meds/meals lightly",
+        "Share family smiles",
+        "Watch safety hazards"
+      ],
+      "timeEstimate": "5–15 min",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize daily warm check-ins with elders?",
+        "Tips for daily warm check-ins with elders"
+      ],
+      "searchKeywords": [
+        "daily warm check-ins with elders",
+        "family responsibilities",
+        "family"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_pet_care_routine",
+      "canonicalName": "Daily Pet Care Basics",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Family Responsibilities",
+      "definition": "Predictable gentle care keeps household pets healthy, calm, and well-socialized.",
+      "simpleExplanation": "Predictable gentle care keeps household pets healthy, calm, and well-socialized.",
+      "detailedExplanation": "Predictable gentle care keeps household pets healthy, calm, and well-socialized.\n\n**Context:** Home | **Typical Time:** 20–60 min\n**Quick Checklist:** Fresh water & scheduled meals → Exercise/enrichment → Litter/waste clean → Vet check reminders",
+      "practicalExample": "Using **Daily Pet Care Basics** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Fresh water & scheduled meals; Exercise/enrichment; Litter/waste clean; Vet check reminders",
+      "routineContext": "Home",
+      "checklistSteps": [
+        "Fresh water & scheduled meals",
+        "Exercise/enrichment",
+        "Litter/waste clean",
+        "Vet check reminders"
+      ],
+      "timeEstimate": "20–60 min",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize daily pet care basics?",
+        "Tips for daily pet care basics"
+      ],
+      "searchKeywords": [
+        "daily pet care basics",
+        "family responsibilities",
+        "home"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_plant_care_routine",
+      "canonicalName": "Simple Indoor Plant Care",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Daily Life",
+      "definition": "Most houseplants struggle from overwatering—checking soil depth first prevents soggy root rot.",
+      "simpleExplanation": "Most houseplants struggle from overwatering—checking soil depth first prevents soggy root rot.",
+      "detailedExplanation": "Most houseplants struggle from overwatering—checking soil depth first prevents soggy root rot.\n\n**Context:** Home | **Typical Time:** 5 min/week\n**Quick Checklist:** Check soil moisture first (not blind schedule) → Match light needs → Ensure drain holes → Wipe dusty leaves",
+      "practicalExample": "Using **Simple Indoor Plant Care** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Check soil moisture first (not blind schedule); Match light needs; Ensure drain holes; Wipe dusty leaves",
+      "routineContext": "Home",
+      "checklistSteps": [
+        "Check soil moisture first (not blind schedule)",
+        "Match light needs",
+        "Ensure drain holes",
+        "Wipe dusty leaves"
+      ],
+      "timeEstimate": "5 min/week",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize simple indoor plant care?",
+        "Tips for simple indoor plant care"
+      ],
+      "searchKeywords": [
+        "simple indoor plant care",
+        "daily life",
+        "home"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_medicine_expiry_check",
+      "canonicalName": "Safe Home Medicine Box Check",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Daily Life",
+      "definition": "Never guess unlabeled pills or hand medicines expired/prescribed to someone else; ask pharmacists about safe disposal.",
+      "simpleExplanation": "Never guess unlabeled pills or hand medicines expired/prescribed to someone else; ask pharmacists about safe disposal.",
+      "detailedExplanation": "Never guess unlabeled pills or hand medicines expired/prescribed to someone else; ask pharmacists about safe disposal.\n\n**Context:** Safety | **Typical Time:** 10 min/6 mo\n**Quick Checklist:** Check expiries → Store cool/dry high from kids → Keep original labels → Dispose safely",
+      "practicalExample": "Using **Safe Home Medicine Box Check** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Check expiries; Store cool/dry high from kids; Keep original labels; Dispose safely",
+      "routineContext": "Safety",
+      "checklistSteps": [
+        "Check expiries",
+        "Store cool/dry high from kids",
+        "Keep original labels",
+        "Dispose safely"
+      ],
+      "timeEstimate": "10 min/6 mo",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize safe home medicine box check?",
+        "Tips for safe home medicine box check"
+      ],
+      "searchKeywords": [
+        "safe home medicine box check",
+        "daily life",
+        "safety"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_repair_before_replace",
+      "canonicalName": "Simple Mending & Minor Repairs",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Daily Life",
+      "definition": "Quick small fixes save money and keep useful clothes and tools out of landfills.",
+      "simpleExplanation": "Quick small fixes save money and keep useful clothes and tools out of landfills.",
+      "detailedExplanation": "Quick small fixes save money and keep useful clothes and tools out of landfills.\n\n**Context:** Sustainability | **Typical Time:** 15 min\n**Quick Checklist:** Re-stitch loose buttons → Tighten wobbly screws → Patch small seams → Check repair guides",
+      "practicalExample": "Using **Simple Mending & Minor Repairs** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Re-stitch loose buttons; Tighten wobbly screws; Patch small seams; Check repair guides",
+      "routineContext": "Sustainability",
+      "checklistSteps": [
+        "Re-stitch loose buttons",
+        "Tighten wobbly screws",
+        "Patch small seams",
+        "Check repair guides"
+      ],
+      "timeEstimate": "15 min",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize simple mending & minor repairs?",
+        "Tips for simple mending & minor repairs"
+      ],
+      "searchKeywords": [
+        "simple mending & minor repairs",
+        "daily life",
+        "sustainability"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_sleep_environment_daily",
+      "canonicalName": "Preparing a Restful Bedroom",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Daily Routines",
+      "definition": "Associating the bed mainly with calm sleep and rest helps winding down feel natural.",
+      "simpleExplanation": "Associating the bed mainly with calm sleep and rest helps winding down feel natural.",
+      "detailedExplanation": "Associating the bed mainly with calm sleep and rest helps winding down feel natural.\n\n**Context:** Night | **Typical Time:** 5 min\n**Quick Checklist:** Cool dark quiet room → Clean pillows/bedding weekly → Clear desk laundry → Dim overhead",
+      "practicalExample": "Using **Preparing a Restful Bedroom** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Cool dark quiet room; Clean pillows/bedding weekly; Clear desk laundry; Dim overhead",
+      "routineContext": "Night",
+      "checklistSteps": [
+        "Cool dark quiet room",
+        "Clean pillows/bedding weekly",
+        "Clear desk laundry",
+        "Dim overhead"
+      ],
+      "timeEstimate": "5 min",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize preparing a restful bedroom?",
+        "Tips for preparing a restful bedroom"
+      ],
+      "searchKeywords": [
+        "preparing a restful bedroom",
+        "daily routines",
+        "night"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_morning_light_tidy",
+      "canonicalName": "Making the Bed in 60 Seconds",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Daily Routines",
+      "definition": "One tidy anchor gives bedrooms instant calm visual order on return after work or study.",
+      "simpleExplanation": "One tidy anchor gives bedrooms instant calm visual order on return after work or study.",
+      "detailedExplanation": "One tidy anchor gives bedrooms instant calm visual order on return after work or study.\n\n**Context:** Morning | **Typical Time:** 1 min\n**Quick Checklist:** Pull sheets neat → Fluff pillows → Air briefly before tucking if warm",
+      "practicalExample": "Using **Making the Bed in 60 Seconds** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Pull sheets neat; Fluff pillows; Air briefly before tucking if warm",
+      "routineContext": "Morning",
+      "checklistSteps": [
+        "Pull sheets neat",
+        "Fluff pillows",
+        "Air briefly before tucking if warm"
+      ],
+      "timeEstimate": "1 min",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize making the bed in 60 seconds?",
+        "Tips for making the bed in 60 seconds"
+      ],
+      "searchKeywords": [
+        "making the bed in 60 seconds",
+        "daily routines",
+        "morning"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_mail_paper_triage",
+      "canonicalName": "Handling Incoming Mail & Papers Daily",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Personal Organization",
+      "definition": "Handling paper *once* avoids scary towering dining-table clutter stacks.",
+      "simpleExplanation": "Handling paper *once* avoids scary towering dining-table clutter stacks.",
+      "detailedExplanation": "Handling paper *once* avoids scary towering dining-table clutter stacks.\n\n**Context:** Home Admin | **Typical Time:** 2 min\n**Quick Checklist:** Recycle junk immediately → File receipts/manuals → Place action bills in 1 tray",
+      "practicalExample": "Using **Handling Incoming Mail & Papers Daily** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Recycle junk immediately; File receipts/manuals; Place action bills in 1 tray",
+      "routineContext": "Home Admin",
+      "checklistSteps": [
+        "Recycle junk immediately",
+        "File receipts/manuals",
+        "Place action bills in 1 tray"
+      ],
+      "timeEstimate": "2 min",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize handling incoming mail & papers daily?",
+        "Tips for handling incoming mail & papers daily"
+      ],
+      "searchKeywords": [
+        "handling incoming mail & papers daily",
+        "personal organization",
+        "home admin"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_travel_packing_checklist",
+      "canonicalName": "Light Smart Travel Packing List",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Daily Life",
+      "definition": "Packing versatile layers plus essential documents/meds in carry-on bags keeps trips stress-free.",
+      "simpleExplanation": "Packing versatile layers plus essential documents/meds in carry-on bags keeps trips stress-free.",
+      "detailedExplanation": "Packing versatile layers plus essential documents/meds in carry-on bags keeps trips stress-free.\n\n**Context:** Travel | **Typical Time:** 20 min\n**Quick Checklist:** Check weather → Pack mix-and-match outfits → Keep meds/docs in carry-on → Roll neatly",
+      "practicalExample": "Using **Light Smart Travel Packing List** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Check weather; Pack mix-and-match outfits; Keep meds/docs in carry-on; Roll neatly",
+      "routineContext": "Travel",
+      "checklistSteps": [
+        "Check weather",
+        "Pack mix-and-match outfits",
+        "Keep meds/docs in carry-on",
+        "Roll neatly"
+      ],
+      "timeEstimate": "20 min",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize light smart travel packing list?",
+        "Tips for light smart travel packing list"
+      ],
+      "searchKeywords": [
+        "light smart travel packing list",
+        "daily life",
+        "travel"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_house_leave_checklist",
+      "canonicalName": "Leaving Home Safely Checklist",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Daily Life",
+      "definition": "One calm spoken walkthrough removes nagging *\"Did I turn off the stove?\"* anxiety on trips.",
+      "simpleExplanation": "One calm spoken walkthrough removes nagging *\"Did I turn off the stove?\"* anxiety on trips.",
+      "detailedExplanation": "One calm spoken walkthrough removes nagging *\"Did I turn off the stove?\"* anxiety on trips.\n\n**Context:** Safety | **Typical Time:** 3 min\n**Quick Checklist:** Stove/irons/appliances off → Windows/balconies latched → Taps closed → Trash out → Doors locked",
+      "practicalExample": "Using **Leaving Home Safely Checklist** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Stove/irons/appliances off; Windows/balconies latched; Taps closed; Trash out; Doors locked",
+      "routineContext": "Safety",
+      "checklistSteps": [
+        "Stove/irons/appliances off",
+        "Windows/balconies latched",
+        "Taps closed",
+        "Trash out",
+        "Doors locked"
+      ],
+      "timeEstimate": "3 min",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize leaving home safely checklist?",
+        "Tips for leaving home safely checklist"
+      ],
+      "searchKeywords": [
+        "leaving home safely checklist",
+        "daily life",
+        "safety"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_recycling_sorting_daily",
+      "canonicalName": "Everyday Waste & Recycling Sorting",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Daily Life",
+      "definition": "Rules differ by city—separating batteries/e-waste carefully prevents toxic leaks and fires.",
+      "simpleExplanation": "Rules differ by city—separating batteries/e-waste carefully prevents toxic leaks and fires.",
+      "detailedExplanation": "Rules differ by city—separating batteries/e-waste carefully prevents toxic leaks and fires.\n\n**Context:** Home | **Typical Time:** Daily\n**Quick Checklist:** Separate wet/organic vs dry → Rinse recyclables lightly → E-waste & batteries separately → Check local rules",
+      "practicalExample": "Using **Everyday Waste & Recycling Sorting** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Separate wet/organic vs dry; Rinse recyclables lightly; E-waste & batteries separately; Check local rules",
+      "routineContext": "Home",
+      "checklistSteps": [
+        "Separate wet/organic vs dry",
+        "Rinse recyclables lightly",
+        "E-waste & batteries separately",
+        "Check local rules"
+      ],
+      "timeEstimate": "Daily",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize everyday waste & recycling sorting?",
+        "Tips for everyday waste & recycling sorting"
+      ],
+      "searchKeywords": [
+        "everyday waste & recycling sorting",
+        "daily life",
+        "home"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_power_saving_daily",
+      "canonicalName": "Easy Home Energy & Water Habits",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Daily Life",
+      "definition": "Small daily tweaks lower monthly bills gently while easing household waste.",
+      "simpleExplanation": "Small daily tweaks lower monthly bills gently while easing household waste.",
+      "detailedExplanation": "Small daily tweaks lower monthly bills gently while easing household waste.\n\n**Context:** Home | **Typical Time:** Daily\n**Quick Checklist:** Unplug idle chargers/switch off lights → Fix dripping taps → Air-dry laundry when sunny → Use fans/shade smartly",
+      "practicalExample": "Using **Easy Home Energy & Water Habits** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Unplug idle chargers/switch off lights; Fix dripping taps; Air-dry laundry when sunny; Use fans/shade smartly",
+      "routineContext": "Home",
+      "checklistSteps": [
+        "Unplug idle chargers/switch off lights",
+        "Fix dripping taps",
+        "Air-dry laundry when sunny",
+        "Use fans/shade smartly"
+      ],
+      "timeEstimate": "Daily",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize easy home energy & water habits?",
+        "Tips for easy home energy & water habits"
+      ],
+      "searchKeywords": [
+        "easy home energy & water habits",
+        "daily life",
+        "home"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_emergency_contacts_list",
+      "canonicalName": "Home Emergency Contacts Card",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Daily Life",
+      "definition": "Keeping printed contacts on the fridge helps anyone—kids, guests, sitters—act calmly in urgent seconds.",
+      "simpleExplanation": "Keeping printed contacts on the fridge helps anyone—kids, guests, sitters—act calmly in urgent seconds.",
+      "detailedExplanation": "Keeping printed contacts on the fridge helps anyone—kids, guests, sitters—act calmly in urgent seconds.\n\n**Context:** Safety | **Typical Time:** Setup once\n**Quick Checklist:** Local emergency number → Poison/utility shutoff → Trusted neighbor/family → Doctor/pharmacy",
+      "practicalExample": "Using **Home Emergency Contacts Card** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Local emergency number; Poison/utility shutoff; Trusted neighbor/family; Doctor/pharmacy",
+      "routineContext": "Safety",
+      "checklistSteps": [
+        "Local emergency number",
+        "Poison/utility shutoff",
+        "Trusted neighbor/family",
+        "Doctor/pharmacy"
+      ],
+      "timeEstimate": "Setup once",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize home emergency contacts card?",
+        "Tips for home emergency contacts card"
+      ],
+      "searchKeywords": [
+        "home emergency contacts card",
+        "daily life",
+        "safety"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_basic_personal_budget_day",
+      "canonicalName": "Simple Weekly Spending Check",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Daily Life",
+      "definition": "Awareness beats rigid guilt—brief weekly checks prevent end-of-month financial shocks.",
+      "simpleExplanation": "Awareness beats rigid guilt—brief weekly checks prevent end-of-month financial shocks.",
+      "detailedExplanation": "Awareness beats rigid guilt—brief weekly checks prevent end-of-month financial shocks.\n\n**Context:** Finance Habit | **Typical Time:** 10 min\n**Quick Checklist:** Track cash/UPI/card totals → Compare essentials vs wants → Spot surprises → Adjust calmly",
+      "practicalExample": "Using **Simple Weekly Spending Check** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Track cash/UPI/card totals; Compare essentials vs wants; Spot surprises; Adjust calmly",
+      "routineContext": "Finance Habit",
+      "checklistSteps": [
+        "Track cash/UPI/card totals",
+        "Compare essentials vs wants",
+        "Spot surprises",
+        "Adjust calmly"
+      ],
+      "timeEstimate": "10 min",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize simple weekly spending check?",
+        "Tips for simple weekly spending check"
+      ],
+      "searchKeywords": [
+        "simple weekly spending check",
+        "daily life",
+        "finance habit"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_packing_lunch_simple",
+      "canonicalName": "Easy Home-Packed Lunches",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Daily Routines",
+      "definition": "Quick packed lunches protect food safety, energy, and budgets during busy work/school days.",
+      "simpleExplanation": "Quick packed lunches protect food safety, energy, and budgets during busy work/school days.",
+      "detailedExplanation": "Quick packed lunches protect food safety, energy, and budgets during busy work/school days.\n\n**Context:** Kitchen | **Typical Time:** 10 min\n**Quick Checklist:** Use insulated box → Balance protein + fiber + veggies → Pack spoon/napkin → Cool properly",
+      "practicalExample": "Using **Easy Home-Packed Lunches** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Use insulated box; Balance protein + fiber + veggies; Pack spoon/napkin; Cool properly",
+      "routineContext": "Kitchen",
+      "checklistSteps": [
+        "Use insulated box",
+        "Balance protein + fiber + veggies",
+        "Pack spoon/napkin",
+        "Cool properly"
+      ],
+      "timeEstimate": "10 min",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize easy home-packed lunches?",
+        "Tips for easy home-packed lunches"
+      ],
+      "searchKeywords": [
+        "easy home-packed lunches",
+        "daily routines",
+        "kitchen"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_desk_reset_nightly",
+      "canonicalName": "Clearing Study / Work Desk Daily",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Personal Organization",
+      "definition": "Waking up to an uncluttered desk invites effortless calm focus right away.",
+      "simpleExplanation": "Waking up to an uncluttered desk invites effortless calm focus right away.",
+      "detailedExplanation": "Waking up to an uncluttered desk invites effortless calm focus right away.\n\n**Context:** Desk | **Typical Time:** 2 min\n**Quick Checklist:** Return pens/chargers → Toss scrap trash → Stack active book neatly",
+      "practicalExample": "Using **Clearing Study / Work Desk Daily** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Return pens/chargers; Toss scrap trash; Stack active book neatly",
+      "routineContext": "Desk",
+      "checklistSteps": [
+        "Return pens/chargers",
+        "Toss scrap trash",
+        "Stack active book neatly"
+      ],
+      "timeEstimate": "2 min",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize clearing study / work desk daily?",
+        "Tips for clearing study / work desk daily"
+      ],
+      "searchKeywords": [
+        "clearing study / work desk daily",
+        "personal organization",
+        "desk"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_wallet_tidy_weekly",
+      "canonicalName": "Weekly Wallet & Bag Cleanout",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Personal Organization",
+      "definition": "Removes bulky junk and ensures vital cards aren’t lost silently.",
+      "simpleExplanation": "Removes bulky junk and ensures vital cards aren’t lost silently.",
+      "detailedExplanation": "Removes bulky junk and ensures vital cards aren’t lost silently.\n\n**Context:** Carry Items | **Typical Time:** 2 min\n**Quick Checklist:** Clear old receipts → Confirm key cards/ID → Restock tissues/bandage",
+      "practicalExample": "Using **Weekly Wallet & Bag Cleanout** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Clear old receipts; Confirm key cards/ID; Restock tissues/bandage",
+      "routineContext": "Carry Items",
+      "checklistSteps": [
+        "Clear old receipts",
+        "Confirm key cards/ID",
+        "Restock tissues/bandage"
+      ],
+      "timeEstimate": "2 min",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize weekly wallet & bag cleanout?",
+        "Tips for weekly wallet & bag cleanout"
+      ],
+      "searchKeywords": [
+        "weekly wallet & bag cleanout",
+        "personal organization",
+        "carry items"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_car_bike_weekly_check",
+      "canonicalName": "Basic Vehicle Safety Check",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Daily Life",
+      "definition": "Tiny weekly visual checks catch safety hazards early before road trips.",
+      "simpleExplanation": "Tiny weekly visual checks catch safety hazards early before road trips.",
+      "detailedExplanation": "Tiny weekly visual checks catch safety hazards early before road trips.\n\n**Context:** Commute | **Typical Time:** 5 min\n**Quick Checklist:** Tire pressure & tread → Lights/indicators → Brakes/mirrors/helmet → Fuel/charge & documents",
+      "practicalExample": "Using **Basic Vehicle Safety Check** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Tire pressure & tread; Lights/indicators; Brakes/mirrors/helmet; Fuel/charge & documents",
+      "routineContext": "Commute",
+      "checklistSteps": [
+        "Tire pressure & tread",
+        "Lights/indicators",
+        "Brakes/mirrors/helmet",
+        "Fuel/charge & documents"
+      ],
+      "timeEstimate": "5 min",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize basic vehicle safety check?",
+        "Tips for basic vehicle safety check"
+      ],
+      "searchKeywords": [
+        "basic vehicle safety check",
+        "daily life",
+        "commute"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_seasonal_wardrobe_swap",
+      "canonicalName": "Seasonal Wardrobe Rotation",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Personal Organization",
+      "definition": "Keeping only current-season clothes front-and-center makes dressing quick and serene.",
+      "simpleExplanation": "Keeping only current-season clothes front-and-center makes dressing quick and serene.",
+      "detailedExplanation": "Keeping only current-season clothes front-and-center makes dressing quick and serene.\n\n**Context:** Closet | **Typical Time:** 30 min\n**Quick Checklist:** Wash before storing → Donate unworn clean items → Add breathable cedar/moisture care → Bring season forward",
+      "practicalExample": "Using **Seasonal Wardrobe Rotation** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Wash before storing; Donate unworn clean items; Add breathable cedar/moisture care; Bring season forward",
+      "routineContext": "Closet",
+      "checklistSteps": [
+        "Wash before storing",
+        "Donate unworn clean items",
+        "Add breathable cedar/moisture care",
+        "Bring season forward"
+      ],
+      "timeEstimate": "30 min",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize seasonal wardrobe rotation?",
+        "Tips for seasonal wardrobe rotation"
+      ],
+      "searchKeywords": [
+        "seasonal wardrobe rotation",
+        "personal organization",
+        "closet"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_first_aid_home_refill",
+      "canonicalName": "Keeping Home First-Aid Ready",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Daily Life",
+      "definition": "For emergencies or serious injuries, seek professional medical help immediately—basic supplies handle minor scrapes safely.",
+      "simpleExplanation": "For emergencies or serious injuries, seek professional medical help immediately—basic supplies handle minor scrapes safely.",
+      "detailedExplanation": "For emergencies or serious injuries, seek professional medical help immediately—basic supplies handle minor scrapes safely.\n\n**Context:** Safety | **Typical Time:** 10 min\n**Quick Checklist:** Bandages/gauze/tape → Antiseptic wipes → Thermometer → Oral rehydration → Check expiry",
+      "practicalExample": "Using **Keeping Home First-Aid Ready** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Bandages/gauze/tape; Antiseptic wipes; Thermometer; Oral rehydration; Check expiry",
+      "routineContext": "Safety",
+      "checklistSteps": [
+        "Bandages/gauze/tape",
+        "Antiseptic wipes",
+        "Thermometer",
+        "Oral rehydration",
+        "Check expiry"
+      ],
+      "timeEstimate": "10 min",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize keeping home first-aid ready?",
+        "Tips for keeping home first-aid ready"
+      ],
+      "searchKeywords": [
+        "keeping home first-aid ready",
+        "daily life",
+        "safety"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_noise_light_sleep_prep",
+      "canonicalName": "Evening Lighting & Noise Rhythm",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Daily Routines",
+      "definition": "Gentle dusk cues help natural sleep readiness far better than bright harsh overhead glare.",
+      "simpleExplanation": "Gentle dusk cues help natural sleep readiness far better than bright harsh overhead glare.",
+      "detailedExplanation": "Gentle dusk cues help natural sleep readiness far better than bright harsh overhead glare.\n\n**Context:** Night | **Typical Time:** 2 min\n**Quick Checklist:** Switch bright white bulbs to warm lamps → Close curtains → Silence phone alerts",
+      "practicalExample": "Using **Evening Lighting & Noise Rhythm** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Switch bright white bulbs to warm lamps; Close curtains; Silence phone alerts",
+      "routineContext": "Night",
+      "checklistSteps": [
+        "Switch bright white bulbs to warm lamps",
+        "Close curtains",
+        "Silence phone alerts"
+      ],
+      "timeEstimate": "2 min",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize evening lighting & noise rhythm?",
+        "Tips for evening lighting & noise rhythm"
+      ],
+      "searchKeywords": [
+        "evening lighting & noise rhythm",
+        "daily routines",
+        "night"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_family_chores_kids_age",
+      "canonicalName": "Age-Appropriate Family Chores",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Family Responsibilities",
+      "definition": "Building light shared skills early fosters genuine pride and lifelong adult independence.",
+      "simpleExplanation": "Building light shared skills early fosters genuine pride and lifelong adult independence.",
+      "detailedExplanation": "Building light shared skills early fosters genuine pride and lifelong adult independence.\n\n**Context:** Home | **Typical Time:** Daily\n**Quick Checklist:** Toddlers: put toys in bin → Kids: wipe table/fold towels → Teens: laundry/simple cooking",
+      "practicalExample": "Using **Age-Appropriate Family Chores** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Toddlers: put toys in bin; Kids: wipe table/fold towels; Teens: laundry/simple cooking",
+      "routineContext": "Home",
+      "checklistSteps": [
+        "Toddlers: put toys in bin",
+        "Kids: wipe table/fold towels",
+        "Teens: laundry/simple cooking"
+      ],
+      "timeEstimate": "Daily",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize age-appropriate family chores?",
+        "Tips for age-appropriate family chores"
+      ],
+      "searchKeywords": [
+        "age-appropriate family chores",
+        "family responsibilities",
+        "home"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_meal_expiry_fifo",
+      "canonicalName": "FIFO Fridge Rule (First In, First Out)",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Daily Life",
+      "definition": "Simple shelf rotation slashes spoiled-food waste immediately.",
+      "simpleExplanation": "Simple shelf rotation slashes spoiled-food waste immediately.",
+      "detailedExplanation": "Simple shelf rotation slashes spoiled-food waste immediately.\n\n**Context:** Kitchen | **Typical Time:** 2 min\n**Quick Checklist:** Move older items forward → Label leftovers with date → Freeze spare portions early",
+      "practicalExample": "Using **FIFO Fridge Rule (First In, First Out)** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Move older items forward; Label leftovers with date; Freeze spare portions early",
+      "routineContext": "Kitchen",
+      "checklistSteps": [
+        "Move older items forward",
+        "Label leftovers with date",
+        "Freeze spare portions early"
+      ],
+      "timeEstimate": "2 min",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize fifo fridge rule (first in, first out)?",
+        "Tips for fifo fridge rule (first in, first out)"
+      ],
+      "searchKeywords": [
+        "fifo fridge rule (first in, first out)",
+        "daily life",
+        "kitchen"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_leftover_food_safety",
+      "canonicalName": "Cooling & Reheating Leftovers Safely",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Daily Life",
+      "definition": "Basic food-safety habits protect households from preventable stomach illness.",
+      "simpleExplanation": "Basic food-safety habits protect households from preventable stomach illness.",
+      "detailedExplanation": "Basic food-safety habits protect households from preventable stomach illness.\n\n**Context:** Kitchen | **Typical Time:** Safety\n**Quick Checklist:** Refrigerate promptly → Store in sealed clean boxes → Reheat thoroughly once → When in doubt toss",
+      "practicalExample": "Using **Cooling & Reheating Leftovers Safely** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Refrigerate promptly; Store in sealed clean boxes; Reheat thoroughly once; When in doubt toss",
+      "routineContext": "Kitchen",
+      "checklistSteps": [
+        "Refrigerate promptly",
+        "Store in sealed clean boxes",
+        "Reheat thoroughly once",
+        "When in doubt toss"
+      ],
+      "timeEstimate": "Safety",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize cooling & reheating leftovers safely?",
+        "Tips for cooling & reheating leftovers safely"
+      ],
+      "searchKeywords": [
+        "cooling & reheating leftovers safely",
+        "daily life",
+        "kitchen"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_utility_meter_check",
+      "canonicalName": "Occasional Utility Bill & Meter Sanity Check",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Daily Life",
+      "definition": "Sudden unexplained utility jumps often reveal hidden toilet leaks or failing appliances early.",
+      "simpleExplanation": "Sudden unexplained utility jumps often reveal hidden toilet leaks or failing appliances early.",
+      "detailedExplanation": "Sudden unexplained utility jumps often reveal hidden toilet leaks or failing appliances early.\n\n**Context:** Admin | **Typical Time:** 5 min\n**Quick Checklist:** Compare kWh/water vs prior month → Spot leak spikes early → Keep payment proofs",
+      "practicalExample": "Using **Occasional Utility Bill & Meter Sanity Check** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Compare kWh/water vs prior month; Spot leak spikes early; Keep payment proofs",
+      "routineContext": "Admin",
+      "checklistSteps": [
+        "Compare kWh/water vs prior month",
+        "Spot leak spikes early",
+        "Keep payment proofs"
+      ],
+      "timeEstimate": "5 min",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize occasional utility bill & meter sanity check?",
+        "Tips for occasional utility bill & meter sanity check"
+      ],
+      "searchKeywords": [
+        "occasional utility bill & meter sanity check",
+        "daily life",
+        "admin"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_grocery_pantry_staples",
+      "canonicalName": "Keeping a Modest Emergency Pantry",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Daily Life",
+      "definition": "A calm week’s shelf-stable basics buffer sick days, storms, and surprise guests without panic.",
+      "simpleExplanation": "A calm week’s shelf-stable basics buffer sick days, storms, and surprise guests without panic.",
+      "detailedExplanation": "A calm week’s shelf-stable basics buffer sick days, storms, and surprise guests without panic.\n\n**Context:** Kitchen | **Typical Time:** Setup once\n**Quick Checklist:** Grains/pasta/lentils → Canned goods → Drinking water reserve → Oil & spices → Rotate dates",
+      "practicalExample": "Using **Keeping a Modest Emergency Pantry** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Grains/pasta/lentils; Canned goods; Drinking water reserve; Oil & spices; Rotate dates",
+      "routineContext": "Kitchen",
+      "checklistSteps": [
+        "Grains/pasta/lentils",
+        "Canned goods",
+        "Drinking water reserve",
+        "Oil & spices",
+        "Rotate dates"
+      ],
+      "timeEstimate": "Setup once",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize keeping a modest emergency pantry?",
+        "Tips for keeping a modest emergency pantry"
+      ],
+      "searchKeywords": [
+        "keeping a modest emergency pantry",
+        "daily life",
+        "kitchen"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_phone_charging_safety",
+      "canonicalName": "Safe Charging & Cable Care",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Daily Life",
+      "definition": "Basic electrical caution lowers overheating and fire hazards dramatically.",
+      "simpleExplanation": "Basic electrical caution lowers overheating and fire hazards dramatically.",
+      "detailedExplanation": "Basic electrical caution lowers overheating and fire hazards dramatically.\n\n**Context:** Safety | **Typical Time:** Daily\n**Quick Checklist:** Use certified chargers → Charge on hard cool surfaces (not under pillows!) → Retire frayed cables",
+      "practicalExample": "Using **Safe Charging & Cable Care** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Use certified chargers; Charge on hard cool surfaces (not under pillows!); Retire frayed cables",
+      "routineContext": "Safety",
+      "checklistSteps": [
+        "Use certified chargers",
+        "Charge on hard cool surfaces (not under pillows!)",
+        "Retire frayed cables"
+      ],
+      "timeEstimate": "Daily",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize safe charging & cable care?",
+        "Tips for safe charging & cable care"
+      ],
+      "searchKeywords": [
+        "safe charging & cable care",
+        "daily life",
+        "safety"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_daily_outdoor_airing",
+      "canonicalName": "Briefly Airing Rooms Daily",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Daily Life",
+      "definition": "Cross-breeze airing reduces stale humidity and mildew (skip during heavy outdoor smoke/AQI alerts).",
+      "simpleExplanation": "Cross-breeze airing reduces stale humidity and mildew (skip during heavy outdoor smoke/AQI alerts).",
+      "detailedExplanation": "Cross-breeze airing reduces stale humidity and mildew (skip during heavy outdoor smoke/AQI alerts).\n\n**Context:** Home | **Typical Time:** 10 min\n**Quick Checklist:** Open opposite windows briefly when outdoor air is clean → Check damp bathrooms",
+      "practicalExample": "Using **Briefly Airing Rooms Daily** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Open opposite windows briefly when outdoor air is clean; Check damp bathrooms",
+      "routineContext": "Home",
+      "checklistSteps": [
+        "Open opposite windows briefly when outdoor air is clean",
+        "Check damp bathrooms"
+      ],
+      "timeEstimate": "10 min",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize briefly airing rooms daily?",
+        "Tips for briefly airing rooms daily"
+      ],
+      "searchKeywords": [
+        "briefly airing rooms daily",
+        "daily life",
+        "home"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_personal_health_check_log",
+      "canonicalName": "Keeping Simple Health Appointment Log",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Daily Life",
+      "definition": "One quiet calendar list keeps preventive care steady across years—follow physician schedules.",
+      "simpleExplanation": "One quiet calendar list keeps preventive care steady across years—follow physician schedules.",
+      "detailedExplanation": "One quiet calendar list keeps preventive care steady across years—follow physician schedules.\n\n**Context:** Admin | **Typical Time:** Annual\n**Quick Checklist:** Track routine checkups → Dental cleanings → Vision checks → Vaccination records",
+      "practicalExample": "Using **Keeping Simple Health Appointment Log** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Track routine checkups; Dental cleanings; Vision checks; Vaccination records",
+      "routineContext": "Admin",
+      "checklistSteps": [
+        "Track routine checkups",
+        "Dental cleanings",
+        "Vision checks",
+        "Vaccination records"
+      ],
+      "timeEstimate": "Annual",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize keeping simple health appointment log?",
+        "Tips for keeping simple health appointment log"
+      ],
+      "searchKeywords": [
+        "keeping simple health appointment log",
+        "daily life",
+        "admin"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_umbrella_bag_dry",
+      "canonicalName": "Drying Wet Gear Properly",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Daily Life",
+      "definition": "Prevents rust, musty mildew smells, and damaged seams quickly.",
+      "simpleExplanation": "Prevents rust, musty mildew smells, and damaged seams quickly.",
+      "detailedExplanation": "Prevents rust, musty mildew smells, and damaged seams quickly.\n\n**Context:** Maintenance | **Typical Time:** 2 min\n**Quick Checklist:** Open umbrellas fully to dry → Unzip wet backpacks → Stuff soaked shoes with paper",
+      "practicalExample": "Using **Drying Wet Gear Properly** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Open umbrellas fully to dry; Unzip wet backpacks; Stuff soaked shoes with paper",
+      "routineContext": "Maintenance",
+      "checklistSteps": [
+        "Open umbrellas fully to dry",
+        "Unzip wet backpacks",
+        "Stuff soaked shoes with paper"
+      ],
+      "timeEstimate": "2 min",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize drying wet gear properly?",
+        "Tips for drying wet gear properly"
+      ],
+      "searchKeywords": [
+        "drying wet gear properly",
+        "daily life",
+        "maintenance"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_wardrobe_outfit_plan_night",
+      "canonicalName": "Picking Tomorrow’s Outfit at Night",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Daily Routines",
+      "definition": "Saves busy morning energy and ensures neat comfortable dressing.",
+      "simpleExplanation": "Saves busy morning energy and ensures neat comfortable dressing.",
+      "detailedExplanation": "Saves busy morning energy and ensures neat comfortable dressing.\n\n**Context:** Evening | **Typical Time:** 2 min\n**Quick Checklist:** Check weather & calendar → Check buttons/creases → Set shoes together",
+      "practicalExample": "Using **Picking Tomorrow’s Outfit at Night** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Check weather & calendar; Check buttons/creases; Set shoes together",
+      "routineContext": "Evening",
+      "checklistSteps": [
+        "Check weather & calendar",
+        "Check buttons/creases",
+        "Set shoes together"
+      ],
+      "timeEstimate": "2 min",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize picking tomorrow’s outfit at night?",
+        "Tips for picking tomorrow’s outfit at night"
+      ],
+      "searchKeywords": [
+        "picking tomorrow’s outfit at night",
+        "daily routines",
+        "evening"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_home_keys_spare_safe",
+      "canonicalName": "Safe Spare-Key Planning",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Daily Life",
+      "definition": "Prevents both expensive lockouts and obvious break-in risks.",
+      "simpleExplanation": "Prevents both expensive lockouts and obvious break-in risks.",
+      "detailedExplanation": "Prevents both expensive lockouts and obvious break-in risks.\n\n**Context:** Safety | **Typical Time:** Setup once\n**Quick Checklist:** Never hide under obvious welcome mats! → Leave spare with trusted neighbor/family",
+      "practicalExample": "Using **Safe Spare-Key Planning** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Never hide under obvious welcome mats!; Leave spare with trusted neighbor/family",
+      "routineContext": "Safety",
+      "checklistSteps": [
+        "Never hide under obvious welcome mats!",
+        "Leave spare with trusted neighbor/family"
+      ],
+      "timeEstimate": "Setup once",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize safe spare-key planning?",
+        "Tips for safe spare-key planning"
+      ],
+      "searchKeywords": [
+        "safe spare-key planning",
+        "daily life",
+        "safety"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_trash_bin_liners_routine",
+      "canonicalName": "Taking Trash Out Before Odors Build",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Daily Life",
+      "definition": "Prevents pests and stale odors effortlessly—especially with wet kitchen waste.",
+      "simpleExplanation": "Prevents pests and stale odors effortlessly—especially with wet kitchen waste.",
+      "detailedExplanation": "Prevents pests and stale odors effortlessly—especially with wet kitchen waste.\n\n**Context:** Kitchen | **Typical Time:** Evening\n**Quick Checklist:** Tie liners firmly → Wipe lid spills → Wash bin monthly",
+      "practicalExample": "Using **Taking Trash Out Before Odors Build** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Tie liners firmly; Wipe lid spills; Wash bin monthly",
+      "routineContext": "Kitchen",
+      "checklistSteps": [
+        "Tie liners firmly",
+        "Wipe lid spills",
+        "Wash bin monthly"
+      ],
+      "timeEstimate": "Evening",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize taking trash out before odors build?",
+        "Tips for taking trash out before odors build"
+      ],
+      "searchKeywords": [
+        "taking trash out before odors build",
+        "daily life",
+        "kitchen"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_quiet_hour_household",
+      "canonicalName": "Household Quiet Hour Agreement",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Family Responsibilities",
+      "definition": "Simple predictability brings calm harmony across students, workers, and elders under one roof.",
+      "simpleExplanation": "Simple predictability brings calm harmony across students, workers, and elders under one roof.",
+      "detailedExplanation": "Simple predictability brings calm harmony across students, workers, and elders under one roof.\n\n**Context:** Home | **Typical Time:** Evening\n**Quick Checklist:** Agree start time → headphones/lower TV → respect study & rest needs.",
+      "practicalExample": "Using **Household Quiet Hour Agreement** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Agree start time; headphones/lower TV; respect study & rest needs.",
+      "routineContext": "Home",
+      "checklistSteps": [
+        "Agree start time",
+        "headphones/lower TV",
+        "respect study & rest needs."
+      ],
+      "timeEstimate": "Evening",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize household quiet hour agreement?",
+        "Tips for household quiet hour agreement"
+      ],
+      "searchKeywords": [
+        "household quiet hour agreement",
+        "family responsibilities",
+        "home"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_birthday_anniversary_list",
+      "canonicalName": "Personal Occasion Reminder Sheet",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Personal Organization",
+      "definition": "Turns thoughtful remembering effortless without last-minute scrambled rushes.",
+      "simpleExplanation": "Turns thoughtful remembering effortless without last-minute scrambled rushes.",
+      "detailedExplanation": "Turns thoughtful remembering effortless without last-minute scrambled rushes.\n\n**Context:** Social | **Typical Time:** Annual\n**Quick Checklist:** List close birthdays/anniversaries → add 1-week early reminder → jot gift notes.",
+      "practicalExample": "Using **Personal Occasion Reminder Sheet** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "List close birthdays/anniversaries; add 1-week early reminder; jot gift notes.",
+      "routineContext": "Social",
+      "checklistSteps": [
+        "List close birthdays/anniversaries",
+        "add 1-week early reminder",
+        "jot gift notes."
+      ],
+      "timeEstimate": "Annual",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize personal occasion reminder sheet?",
+        "Tips for personal occasion reminder sheet"
+      ],
+      "searchKeywords": [
+        "personal occasion reminder sheet",
+        "personal organization",
+        "social"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_library_book_due_tracker",
+      "canonicalName": "Tracking Borrowed Books & Items",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Personal Organization",
+      "definition": "Prevents late fines and awkward *\"Did you return my book?\"* confusion.",
+      "simpleExplanation": "Prevents late fines and awkward *\"Did you return my book?\"* confusion.",
+      "detailedExplanation": "Prevents late fines and awkward *\"Did you return my book?\"* confusion.\n\n**Context:** Daily | **Typical Time:** 1 min\n**Quick Checklist:** Snap quick photo when lending/borrowing → Put due date on calendar",
+      "practicalExample": "Using **Tracking Borrowed Books & Items** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Snap quick photo when lending/borrowing; Put due date on calendar",
+      "routineContext": "Daily",
+      "checklistSteps": [
+        "Snap quick photo when lending/borrowing",
+        "Put due date on calendar"
+      ],
+      "timeEstimate": "1 min",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize tracking borrowed books & items?",
+        "Tips for tracking borrowed books & items"
+      ],
+      "searchKeywords": [
+        "tracking borrowed books & items",
+        "personal organization",
+        "daily"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_daily_walk_errand_swap",
+      "canonicalName": "Swapping Short Drives for Walks",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Daily Life",
+      "definition": "Weaves natural daylight movement seamlessly into routine local errands.",
+      "simpleExplanation": "Weaves natural daylight movement seamlessly into routine local errands.",
+      "detailedExplanation": "Weaves natural daylight movement seamlessly into routine local errands.\n\n**Context:** Movement | **Typical Time:** Daily\n**Quick Checklist:** Check safe footpath → carry light tote → leave extra 10 min.",
+      "practicalExample": "Using **Swapping Short Drives for Walks** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Check safe footpath; carry light tote; leave extra 10 min.",
+      "routineContext": "Movement",
+      "checklistSteps": [
+        "Check safe footpath",
+        "carry light tote",
+        "leave extra 10 min."
+      ],
+      "timeEstimate": "Daily",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize swapping short drives for walks?",
+        "Tips for swapping short drives for walks"
+      ],
+      "searchKeywords": [
+        "swapping short drives for walks",
+        "daily life",
+        "movement"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_kitchen_clean_as_you_go",
+      "canonicalName": "Cleaning Kitchen While Cooking",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Daily Life",
+      "definition": "Leaves only plates to rinse afterward instead of a daunting sink mountain.",
+      "simpleExplanation": "Leaves only plates to rinse afterward instead of a daunting sink mountain.",
+      "detailedExplanation": "Leaves only plates to rinse afterward instead of a daunting sink mountain.\n\n**Context:** Kitchen | **Typical Time:** Continuous\n**Quick Checklist:** Rinse bowls while simmering → wipe spills right away → soak pans before eating.",
+      "practicalExample": "Using **Cleaning Kitchen While Cooking** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Rinse bowls while simmering; wipe spills right away; soak pans before eating.",
+      "routineContext": "Kitchen",
+      "checklistSteps": [
+        "Rinse bowls while simmering",
+        "wipe spills right away",
+        "soak pans before eating."
+      ],
+      "timeEstimate": "Continuous",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize cleaning kitchen while cooking?",
+        "Tips for cleaning kitchen while cooking"
+      ],
+      "searchKeywords": [
+        "cleaning kitchen while cooking",
+        "daily life",
+        "kitchen"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_grocery_inventory_photo",
+      "canonicalName": "Snapping a Quick Fridge Photo Before Shopping",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Shopping",
+      "definition": "Zero-effort trick preventing buying a fourth jar of mustard accidentally.",
+      "simpleExplanation": "Zero-effort trick preventing buying a fourth jar of mustard accidentally.",
+      "detailedExplanation": "Zero-effort trick preventing buying a fourth jar of mustard accidentally.\n\n**Context:** Groceries | **Typical Time:** 15 sec\n**Quick Checklist:** Open fridge/spice shelf → quick photo → check live in store aisle.",
+      "practicalExample": "Using **Snapping a Quick Fridge Photo Before Shopping** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Open fridge/spice shelf; quick photo; check live in store aisle.",
+      "routineContext": "Groceries",
+      "checklistSteps": [
+        "Open fridge/spice shelf",
+        "quick photo",
+        "check live in store aisle."
+      ],
+      "timeEstimate": "15 sec",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize snapping a quick fridge photo before shopping?",
+        "Tips for snapping a quick fridge photo before shopping"
+      ],
+      "searchKeywords": [
+        "snapping a quick fridge photo before shopping",
+        "shopping",
+        "groceries"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_rainy_power_cut_kit",
+      "canonicalName": "Simple Power-Cut Essentials",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Daily Life",
+      "definition": "Far safer than open flickering candles left unattended indoors.",
+      "simpleExplanation": "Far safer than open flickering candles left unattended indoors.",
+      "detailedExplanation": "Far safer than open flickering candles left unattended indoors.\n\n**Context:** Safety | **Typical Time:** Setup once\n**Quick Checklist:** Charged torch/lantern → Spare batteries → Charged power bank → Clean water",
+      "practicalExample": "Using **Simple Power-Cut Essentials** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Charged torch/lantern; Spare batteries; Charged power bank; Clean water",
+      "routineContext": "Safety",
+      "checklistSteps": [
+        "Charged torch/lantern",
+        "Spare batteries",
+        "Charged power bank",
+        "Clean water"
+      ],
+      "timeEstimate": "Setup once",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize simple power-cut essentials?",
+        "Tips for simple power-cut essentials"
+      ],
+      "searchKeywords": [
+        "simple power-cut essentials",
+        "daily life",
+        "safety"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_water_heater_stove_habit",
+      "canonicalName": "Verifying Switches Before Sleeping",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Daily Life",
+      "definition": "Quick peaceful habit protecting home safety every night.",
+      "simpleExplanation": "Quick peaceful habit protecting home safety every night.",
+      "detailedExplanation": "Quick peaceful habit protecting home safety every night.\n\n**Context:** Safety | **Typical Time:** 1 min\n**Quick Checklist:** Gas knob off → Stove clear → Heaters/irons unplugged → Doors locked",
+      "practicalExample": "Using **Verifying Switches Before Sleeping** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Gas knob off; Stove clear; Heaters/irons unplugged; Doors locked",
+      "routineContext": "Safety",
+      "checklistSteps": [
+        "Gas knob off",
+        "Stove clear",
+        "Heaters/irons unplugged",
+        "Doors locked"
+      ],
+      "timeEstimate": "1 min",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize verifying switches before sleeping?",
+        "Tips for verifying switches before sleeping"
+      ],
+      "searchKeywords": [
+        "verifying switches before sleeping",
+        "daily life",
+        "safety"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_bed_sheets_rotation",
+      "canonicalName": "Keeping a Spare Bedding Set",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Daily Life",
+      "definition": "Ensures fresh bedding reliably even during rainy drying weather.",
+      "simpleExplanation": "Ensures fresh bedding reliably even during rainy drying weather.",
+      "detailedExplanation": "Ensures fresh bedding reliably even during rainy drying weather.\n\n**Context:** Laundry | **Typical Time:** Weekly\n**Quick Checklist:** Swap straight to clean set → wash used calmly without rush.",
+      "practicalExample": "Using **Keeping a Spare Bedding Set** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Swap straight to clean set; wash used calmly without rush.",
+      "routineContext": "Laundry",
+      "checklistSteps": [
+        "Swap straight to clean set",
+        "wash used calmly without rush."
+      ],
+      "timeEstimate": "Weekly",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize keeping a spare bedding set?",
+        "Tips for keeping a spare bedding set"
+      ],
+      "searchKeywords": [
+        "keeping a spare bedding set",
+        "daily life",
+        "laundry"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_digital_receipts_folder",
+      "canonicalName": "Organizing Digital Receipts & Warranties",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Personal Organization",
+      "definition": "Saves frantic email hunts whenever electronics need service.",
+      "simpleExplanation": "Saves frantic email hunts whenever electronics need service.",
+      "detailedExplanation": "Saves frantic email hunts whenever electronics need service.\n\n**Context:** Admin | **Typical Time:** Monthly\n**Quick Checklist:** Folder named `Receipts_YYYY` → drop appliance/tax PDFs immediately.",
+      "practicalExample": "Using **Organizing Digital Receipts & Warranties** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Folder named `Receipts_YYYY`; drop appliance/tax PDFs immediately.",
+      "routineContext": "Admin",
+      "checklistSteps": [
+        "Folder named `Receipts_YYYY`",
+        "drop appliance/tax PDFs immediately."
+      ],
+      "timeEstimate": "Monthly",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize organizing digital receipts & warranties?",
+        "Tips for organizing digital receipts & warranties"
+      ],
+      "searchKeywords": [
+        "organizing digital receipts & warranties",
+        "personal organization",
+        "admin"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_morning_curtains_open",
+      "canonicalName": "Opening Curtains for Natural Light",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Daily Routines",
+      "definition": "Signals gentle wakefulness while lifting indoor energy naturally.",
+      "simpleExplanation": "Signals gentle wakefulness while lifting indoor energy naturally.",
+      "detailedExplanation": "Signals gentle wakefulness while lifting indoor energy naturally.\n\n**Context:** Morning | **Typical Time:** 30 sec\n**Quick Checklist:** Draw blinds open → Welcome natural brightness → Check sky",
+      "practicalExample": "Using **Opening Curtains for Natural Light** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Draw blinds open; Welcome natural brightness; Check sky",
+      "routineContext": "Morning",
+      "checklistSteps": [
+        "Draw blinds open",
+        "Welcome natural brightness",
+        "Check sky"
+      ],
+      "timeEstimate": "30 sec",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize opening curtains for natural light?",
+        "Tips for opening curtains for natural light"
+      ],
+      "searchKeywords": [
+        "opening curtains for natural light",
+        "daily routines",
+        "morning"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_returning_online_parcel_box",
+      "canonicalName": "Safe Parcel Unpacking & Privacy",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Daily Life",
+      "definition": "Protects household contact details from casual dumpster privacy exposure.",
+      "simpleExplanation": "Protects household contact details from casual dumpster privacy exposure.",
+      "detailedExplanation": "Protects household contact details from casual dumpster privacy exposure.\n\n**Context:** Privacy | **Typical Time:** 2 min\n**Quick Checklist:** Tear/black-out name+phone+address labels! → Recycle flattened cardboard → Inspect contents",
+      "practicalExample": "Using **Safe Parcel Unpacking & Privacy** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Tear/black-out name+phone+address labels!; Recycle flattened cardboard; Inspect contents",
+      "routineContext": "Privacy",
+      "checklistSteps": [
+        "Tear/black-out name+phone+address labels!",
+        "Recycle flattened cardboard",
+        "Inspect contents"
+      ],
+      "timeEstimate": "2 min",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize safe parcel unpacking & privacy?",
+        "Tips for safe parcel unpacking & privacy"
+      ],
+      "searchKeywords": [
+        "safe parcel unpacking & privacy",
+        "daily life",
+        "privacy"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_keeping_sewing_mini_kit",
+      "canonicalName": "Mini Home Mending Kit",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Daily Life",
+      "definition": "Fixes popped shirt buttons and ripped seams in 5 minutes flat.",
+      "simpleExplanation": "Fixes popped shirt buttons and ripped seams in 5 minutes flat.",
+      "detailedExplanation": "Fixes popped shirt buttons and ripped seams in 5 minutes flat.\n\n**Context:** Maintenance | **Typical Time:** Setup once\n**Quick Checklist:** 2 needles → Black/white/neutral thread → Tiny scissors → Safety pins → Spare buttons",
+      "practicalExample": "Using **Mini Home Mending Kit** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "2 needles; Black/white/neutral thread; Tiny scissors; Safety pins; Spare buttons",
+      "routineContext": "Maintenance",
+      "checklistSteps": [
+        "2 needles",
+        "Black/white/neutral thread",
+        "Tiny scissors",
+        "Safety pins",
+        "Spare buttons"
+      ],
+      "timeEstimate": "Setup once",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize mini home mending kit?",
+        "Tips for mini home mending kit"
+      ],
+      "searchKeywords": [
+        "mini home mending kit",
+        "daily life",
+        "maintenance"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_water_drain_strainer",
+      "canonicalName": "Using Simple Sink Hair/Food Strainers",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Daily Life",
+      "definition": "Prevents messy expensive clogged pipes simply every single day.",
+      "simpleExplanation": "Prevents messy expensive clogged pipes simply every single day.",
+      "detailedExplanation": "Prevents messy expensive clogged pipes simply every single day.\n\n**Context:** Maintenance | **Typical Time:** Daily\n**Quick Checklist:** Empty strainers straight to trash → avoid grease down drains!",
+      "practicalExample": "Using **Using Simple Sink Hair/Food Strainers** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Empty strainers straight to trash; avoid grease down drains!",
+      "routineContext": "Maintenance",
+      "checklistSteps": [
+        "Empty strainers straight to trash",
+        "avoid grease down drains!"
+      ],
+      "timeEstimate": "Daily",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize using simple sink hair/food strainers?",
+        "Tips for using simple sink hair/food strainers"
+      ],
+      "searchKeywords": [
+        "using simple sink hair/food strainers",
+        "daily life",
+        "maintenance"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_fridge_temp_awareness",
+      "canonicalName": "Quick Fridge Coolness Check",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Daily Life",
+      "definition": "Ensures perishables stay chilled safely and energy stays efficient.",
+      "simpleExplanation": "Ensures perishables stay chilled safely and energy stays efficient.",
+      "detailedExplanation": "Ensures perishables stay chilled safely and energy stays efficient.\n\n**Context:** Kitchen | **Typical Time:** Monthly\n**Quick Checklist:** Keep vents unblocked → check seal grips paper → avoid leaving hot pots inside long.",
+      "practicalExample": "Using **Quick Fridge Coolness Check** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Keep vents unblocked; check seal grips paper; avoid leaving hot pots inside long.",
+      "routineContext": "Kitchen",
+      "checklistSteps": [
+        "Keep vents unblocked",
+        "check seal grips paper",
+        "avoid leaving hot pots inside long."
+      ],
+      "timeEstimate": "Monthly",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize quick fridge coolness check?",
+        "Tips for quick fridge coolness check"
+      ],
+      "searchKeywords": [
+        "quick fridge coolness check",
+        "daily life",
+        "kitchen"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_simple_car_bag_basics",
+      "canonicalName": "Basic Commute/Car Comfort Kit",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Daily Life",
+      "definition": "Handles minor spills, delays, or evening roadside waits calmly.",
+      "simpleExplanation": "Handles minor spills, delays, or evening roadside waits calmly.",
+      "detailedExplanation": "Handles minor spills, delays, or evening roadside waits calmly.\n\n**Context:** Transit | **Typical Time:** Setup once\n**Quick Checklist:** First-aid pouch → Water → Tissues → Phone cable → Flashlight → Emergency card",
+      "practicalExample": "Using **Basic Commute/Car Comfort Kit** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "First-aid pouch; Water; Tissues; Phone cable; Flashlight; Emergency card",
+      "routineContext": "Transit",
+      "checklistSteps": [
+        "First-aid pouch",
+        "Water",
+        "Tissues",
+        "Phone cable",
+        "Flashlight",
+        "Emergency card"
+      ],
+      "timeEstimate": "Setup once",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize basic commute/car comfort kit?",
+        "Tips for basic commute/car comfort kit"
+      ],
+      "searchKeywords": [
+        "basic commute/car comfort kit",
+        "daily life",
+        "transit"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_home_notice_board",
+      "canonicalName": "Small Central Family Notice Spot",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Family Responsibilities",
+      "definition": "Stops crucial notices from vanishing underneath magazines.",
+      "simpleExplanation": "Stops crucial notices from vanishing underneath magazines.",
+      "detailedExplanation": "Stops crucial notices from vanishing underneath magazines.\n\n**Context:** Home | **Typical Time:** Daily\n**Quick Checklist:** Pin school flyers, appointment cards, emergency numbers, and grocery pad.",
+      "practicalExample": "Using **Small Central Family Notice Spot** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Pin school flyers, appointment cards, emergency numbers, and grocery pad.",
+      "routineContext": "Home",
+      "checklistSteps": [
+        "Pin school flyers, appointment cards, emergency numbers, and grocery pad."
+      ],
+      "timeEstimate": "Daily",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize small central family notice spot?",
+        "Tips for small central family notice spot"
+      ],
+      "searchKeywords": [
+        "small central family notice spot",
+        "family responsibilities",
+        "home"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_checking_expiry_spices_tea",
+      "canonicalName": "Refreshing Pantry Spices & Staples",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Daily Life",
+      "definition": "Airtight dry jars protect flavor and stop pantry moths/insects naturally.",
+      "simpleExplanation": "Airtight dry jars protect flavor and stop pantry moths/insects naturally.",
+      "detailedExplanation": "Airtight dry jars protect flavor and stop pantry moths/insects naturally.\n\n**Context:** Kitchen | **Typical Time:** 6 months\n**Quick Checklist:** Smell freshness → Check clumping/pests → Store airtight dry away from stove steam",
+      "practicalExample": "Using **Refreshing Pantry Spices & Staples** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Smell freshness; Check clumping/pests; Store airtight dry away from stove steam",
+      "routineContext": "Kitchen",
+      "checklistSteps": [
+        "Smell freshness",
+        "Check clumping/pests",
+        "Store airtight dry away from stove steam"
+      ],
+      "timeEstimate": "6 months",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize refreshing pantry spices & staples?",
+        "Tips for refreshing pantry spices & staples"
+      ],
+      "searchKeywords": [
+        "refreshing pantry spices & staples",
+        "daily life",
+        "kitchen"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_shared_meal_cleanup_swap",
+      "canonicalName": "Cook-Doesn’t-Clean Principle",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Family Responsibilities",
+      "definition": "Balances evening kitchen energy so cooking feels joyful rather than exhausting.",
+      "simpleExplanation": "Balances evening kitchen energy so cooking feels joyful rather than exhausting.",
+      "detailedExplanation": "Balances evening kitchen energy so cooking feels joyful rather than exhausting.\n\n**Context:** Home | **Typical Time:** Daily\n**Quick Checklist:** Person who cooks hands off basic dishes/wipe-down fairly when living together.",
+      "practicalExample": "Using **Cook-Doesn’t-Clean Principle** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Person who cooks hands off basic dishes/wipe-down fairly when living together.",
+      "routineContext": "Home",
+      "checklistSteps": [
+        "Person who cooks hands off basic dishes/wipe-down fairly when living together."
+      ],
+      "timeEstimate": "Daily",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize cook-doesn’t-clean principle?",
+        "Tips for cook-doesn’t-clean principle"
+      ],
+      "searchKeywords": [
+        "cook-doesn’t-clean principle",
+        "family responsibilities",
+        "home"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_packing_snacks_travel",
+      "canonicalName": "Packing Smart Snacks for Long Days",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Daily Life",
+      "definition": "Prevents grumpy blood-sugar crashes and overpriced station junk buys.",
+      "simpleExplanation": "Prevents grumpy blood-sugar crashes and overpriced station junk buys.",
+      "detailedExplanation": "Prevents grumpy blood-sugar crashes and overpriced station junk buys.\n\n**Context:** Transit | **Typical Time:** 2 min\n**Quick Checklist:** Fruit/nuts/crackers → Reusable napkin → Refillable water",
+      "practicalExample": "Using **Packing Smart Snacks for Long Days** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Fruit/nuts/crackers; Reusable napkin; Refillable water",
+      "routineContext": "Transit",
+      "checklistSteps": [
+        "Fruit/nuts/crackers",
+        "Reusable napkin",
+        "Refillable water"
+      ],
+      "timeEstimate": "2 min",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize packing smart snacks for long days?",
+        "Tips for packing smart snacks for long days"
+      ],
+      "searchKeywords": [
+        "packing smart snacks for long days",
+        "daily life",
+        "transit"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_keeping_shoes_tidy_door",
+      "canonicalName": "Doorway Shoe Hygiene",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Daily Life",
+      "definition": "Prevents tripping hazards and keeps dust off indoor living floors.",
+      "simpleExplanation": "Prevents tripping hazards and keeps dust off indoor living floors.",
+      "detailedExplanation": "Prevents tripping hazards and keeps dust off indoor living floors.\n\n**Context:** Home | **Typical Time:** Daily\n**Quick Checklist:** Line shoes neatly on rack → wipe mud outside mat → keep walkways clear.",
+      "practicalExample": "Using **Doorway Shoe Hygiene** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Line shoes neatly on rack; wipe mud outside mat; keep walkways clear.",
+      "routineContext": "Home",
+      "checklistSteps": [
+        "Line shoes neatly on rack",
+        "wipe mud outside mat",
+        "keep walkways clear."
+      ],
+      "timeEstimate": "Daily",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize doorway shoe hygiene?",
+        "Tips for doorway shoe hygiene"
+      ],
+      "searchKeywords": [
+        "doorway shoe hygiene",
+        "daily life",
+        "home"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_reading_utility_safety_tags",
+      "canonicalName": "Reading Household Chemical Labels",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Daily Life",
+      "definition": "Mixing common cleaners produces dangerous toxic fumes—always read labels carefully.",
+      "simpleExplanation": "Mixing common cleaners produces dangerous toxic fumes—always read labels carefully.",
+      "detailedExplanation": "Mixing common cleaners produces dangerous toxic fumes—always read labels carefully.\n\n**Context:** Safety | **Typical Time:** Always\n**Quick Checklist:** Ventilate room → NEVER mix bleach with ammonia/acids! → Wear gloves → Label clearly",
+      "practicalExample": "Using **Reading Household Chemical Labels** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Ventilate room; NEVER mix bleach with ammonia/acids!; Wear gloves; Label clearly",
+      "routineContext": "Safety",
+      "checklistSteps": [
+        "Ventilate room",
+        "NEVER mix bleach with ammonia/acids!",
+        "Wear gloves",
+        "Label clearly"
+      ],
+      "timeEstimate": "Always",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize reading household chemical labels?",
+        "Tips for reading household chemical labels"
+      ],
+      "searchKeywords": [
+        "reading household chemical labels",
+        "daily life",
+        "safety"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_evening_quiet_phone_dock",
+      "canonicalName": "Designated Phone Charging Corner",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Daily Routines",
+      "definition": "Protects both sleep quality and safe hard-surface charging.",
+      "simpleExplanation": "Protects both sleep quality and safe hard-surface charging.",
+      "detailedExplanation": "Protects both sleep quality and safe hard-surface charging.\n\n**Context:** Night | **Typical Time:** Nightly\n**Quick Checklist:** Charge devices away from bedside reach → calm alarm/clock ready.",
+      "practicalExample": "Using **Designated Phone Charging Corner** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Charge devices away from bedside reach; calm alarm/clock ready.",
+      "routineContext": "Night",
+      "checklistSteps": [
+        "Charge devices away from bedside reach",
+        "calm alarm/clock ready."
+      ],
+      "timeEstimate": "Nightly",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize designated phone charging corner?",
+        "Tips for designated phone charging corner"
+      ],
+      "searchKeywords": [
+        "designated phone charging corner",
+        "daily routines",
+        "night"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_weekly_fridge_wipe_quick",
+      "canonicalName": "Quick Pre-Grocery Fridge Check",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Daily Life",
+      "definition": "Clears space right before fresh groceries arrive.",
+      "simpleExplanation": "Clears space right before fresh groceries arrive.",
+      "detailedExplanation": "Clears space right before fresh groceries arrive.\n\n**Context:** Kitchen | **Typical Time:** 3 min\n**Quick Checklist:** Toss spoiled items → Wipe sticky jar rings → Group expiring food on front tray",
+      "practicalExample": "Using **Quick Pre-Grocery Fridge Check** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Toss spoiled items; Wipe sticky jar rings; Group expiring food on front tray",
+      "routineContext": "Kitchen",
+      "checklistSteps": [
+        "Toss spoiled items",
+        "Wipe sticky jar rings",
+        "Group expiring food on front tray"
+      ],
+      "timeEstimate": "3 min",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize quick pre-grocery fridge check?",
+        "Tips for quick pre-grocery fridge check"
+      ],
+      "searchKeywords": [
+        "quick pre-grocery fridge check",
+        "daily life",
+        "kitchen"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_backup_glasses_spares",
+      "canonicalName": "Spare Essentials Habit",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Daily Life",
+      "definition": "Eliminates minor lost-item panic on hectic mornings or trips.",
+      "simpleExplanation": "Eliminates minor lost-item panic on hectic mornings or trips.",
+      "detailedExplanation": "Eliminates minor lost-item panic on hectic mornings or trips.\n\n**Context:** Readiness | **Typical Time:** Setup once\n**Quick Checklist:** Spare phone cable → Extra toiletries mini-set → Backup prescription glasses if used",
+      "practicalExample": "Using **Spare Essentials Habit** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Spare phone cable; Extra toiletries mini-set; Backup prescription glasses if used",
+      "routineContext": "Readiness",
+      "checklistSteps": [
+        "Spare phone cable",
+        "Extra toiletries mini-set",
+        "Backup prescription glasses if used"
+      ],
+      "timeEstimate": "Setup once",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize spare essentials habit?",
+        "Tips for spare essentials habit"
+      ],
+      "searchKeywords": [
+        "spare essentials habit",
+        "daily life",
+        "readiness"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_morning_window_shoes_ready",
+      "canonicalName": "Checking Footwear Comfort Before Long Days",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Daily Life",
+      "definition": "Saves miserable blisters on commutes, campus days, or trips.",
+      "simpleExplanation": "Saves miserable blisters on commutes, campus days, or trips.",
+      "detailedExplanation": "Saves miserable blisters on commutes, campus days, or trips.\n\n**Context:** Morning | **Typical Time:** 30 sec\n**Quick Checklist:** Match walking distance → Pack tiny adhesive bandage if breaking in new shoes",
+      "practicalExample": "Using **Checking Footwear Comfort Before Long Days** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Match walking distance; Pack tiny adhesive bandage if breaking in new shoes",
+      "routineContext": "Morning",
+      "checklistSteps": [
+        "Match walking distance",
+        "Pack tiny adhesive bandage if breaking in new shoes"
+      ],
+      "timeEstimate": "30 sec",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize checking footwear comfort before long days?",
+        "Tips for checking footwear comfort before long days"
+      ],
+      "searchKeywords": [
+        "checking footwear comfort before long days",
+        "daily life",
+        "morning"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_home_ventilation_bath",
+      "canonicalName": "Bathroom Moisture Venting",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Daily Life",
+      "definition": "Simple airflow stops musty towels and bathroom mold effortlessly.",
+      "simpleExplanation": "Simple airflow stops musty towels and bathroom mold effortlessly.",
+      "detailedExplanation": "Simple airflow stops musty towels and bathroom mold effortlessly.\n\n**Context:** Home | **Typical Time:** After showers\n**Quick Checklist:** Run exhaust fan/open window 15–20 min → spread towel flat to dry.",
+      "practicalExample": "Using **Bathroom Moisture Venting** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Run exhaust fan/open window 15–20 min; spread towel flat to dry.",
+      "routineContext": "Home",
+      "checklistSteps": [
+        "Run exhaust fan/open window 15–20 min",
+        "spread towel flat to dry."
+      ],
+      "timeEstimate": "After showers",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize bathroom moisture venting?",
+        "Tips for bathroom moisture venting"
+      ],
+      "searchKeywords": [
+        "bathroom moisture venting",
+        "daily life",
+        "home"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_weekly_donation_bag",
+      "canonicalName": "Ongoing Small \"Give-Away\" Box",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Personal Organization",
+      "definition": "Keeps closets breathable continuously without intimidating annual purge days.",
+      "simpleExplanation": "Keeps closets breathable continuously without intimidating annual purge days.",
+      "detailedExplanation": "Keeps closets breathable continuously without intimidating annual purge days.\n\n**Context:** Home | **Typical Time:** Ongoing\n**Quick Checklist:** Drop clean outgrown clothes/books as spotted → donate/pass on once box fills.",
+      "practicalExample": "Using **Ongoing Small \"Give-Away\" Box** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Drop clean outgrown clothes/books as spotted; donate/pass on once box fills.",
+      "routineContext": "Home",
+      "checklistSteps": [
+        "Drop clean outgrown clothes/books as spotted",
+        "donate/pass on once box fills."
+      ],
+      "timeEstimate": "Ongoing",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize ongoing small \"give-away\" box?",
+        "Tips for ongoing small \"give-away\" box"
+      ],
+      "searchKeywords": [
+        "ongoing small \"give-away\" box",
+        "personal organization",
+        "home"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_keeping_keys_pocket_habit",
+      "canonicalName": "Quick 3-Point Door Tap Check",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Daily Life",
+      "definition": "Gentle effortless pause before pulling self-locking doors shut.",
+      "simpleExplanation": "Gentle effortless pause before pulling self-locking doors shut.",
+      "detailedExplanation": "Gentle effortless pause before pulling self-locking doors shut.\n\n**Context:** Departure | **Typical Time:** 5 sec\n**Quick Checklist:** Keys → Wallet/ID → Phone (plus transit card)",
+      "practicalExample": "Using **Quick 3-Point Door Tap Check** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Keys; Wallet/ID; Phone (plus transit card)",
+      "routineContext": "Departure",
+      "checklistSteps": [
+        "Keys",
+        "Wallet/ID",
+        "Phone (plus transit card)"
+      ],
+      "timeEstimate": "5 sec",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize quick 3-point door tap check?",
+        "Tips for quick 3-point door tap check"
+      ],
+      "searchKeywords": [
+        "quick 3-point door tap check",
+        "daily life",
+        "departure"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_scheduling_self_maintenance",
+      "canonicalName": "Booking Boring Admin Early",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Personal Scheduling",
+      "definition": "Prevents minor errands from snow-balling into urgent headaches.",
+      "simpleExplanation": "Prevents minor errands from snow-balling into urgent headaches.",
+      "detailedExplanation": "Prevents minor errands from snow-balling into urgent headaches.\n\n**Context:** Admin | **Typical Time:** Monthly\n**Quick Checklist:** Pick 1 quiet 30-min morning slot monthly for renewals, emails, repairs, or calls.",
+      "practicalExample": "Using **Booking Boring Admin Early** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Pick 1 quiet 30-min morning slot monthly for renewals, emails, repairs, or calls.",
+      "routineContext": "Admin",
+      "checklistSteps": [
+        "Pick 1 quiet 30-min morning slot monthly for renewals, emails, repairs, or calls."
+      ],
+      "timeEstimate": "Monthly",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize booking boring admin early?",
+        "Tips for booking boring admin early"
+      ],
+      "searchKeywords": [
+        "booking boring admin early",
+        "personal scheduling",
+        "admin"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_cooking_safety_pan_handles",
+      "canonicalName": "Stove Handle Safety Rule",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Daily Life",
+      "definition": "Tiny habit preventing devastating scalds around busy kitchens and curious children.",
+      "simpleExplanation": "Tiny habit preventing devastating scalds around busy kitchens and curious children.",
+      "detailedExplanation": "Tiny habit preventing devastating scalds around busy kitchens and curious children.\n\n**Context:** Safety | **Typical Time:** Cooking\n**Quick Checklist:** Turn pan handles *inward* away from stove edge → keep cloths away from flames.",
+      "practicalExample": "Using **Stove Handle Safety Rule** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Turn pan handles *inward* away from stove edge; keep cloths away from flames.",
+      "routineContext": "Safety",
+      "checklistSteps": [
+        "Turn pan handles *inward* away from stove edge",
+        "keep cloths away from flames."
+      ],
+      "timeEstimate": "Cooking",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize stove handle safety rule?",
+        "Tips for stove handle safety rule"
+      ],
+      "searchKeywords": [
+        "stove handle safety rule",
+        "daily life",
+        "safety"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_weekly_fresh_towels",
+      "canonicalName": "Rotating Hand & Bath Towels",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Daily Life",
+      "definition": "Fresh towels keep everyday skin, hands, and kitchens cleaner effortlessly.",
+      "simpleExplanation": "Fresh towels keep everyday skin, hands, and kitchens cleaner effortlessly.",
+      "detailedExplanation": "Fresh towels keep everyday skin, hands, and kitchens cleaner effortlessly.\n\n**Context:** Hygiene | **Typical Time:** Twice weekly\n**Quick Checklist:** Swap damp hand/kitchen towels frequently → wash well and dry fully.",
+      "practicalExample": "Using **Rotating Hand & Bath Towels** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Swap damp hand/kitchen towels frequently; wash well and dry fully.",
+      "routineContext": "Hygiene",
+      "checklistSteps": [
+        "Swap damp hand/kitchen towels frequently",
+        "wash well and dry fully."
+      ],
+      "timeEstimate": "Twice weekly",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize rotating hand & bath towels?",
+        "Tips for rotating hand & bath towels"
+      ],
+      "searchKeywords": [
+        "rotating hand & bath towels",
+        "daily life",
+        "hygiene"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_simple_shopping_budget_cap",
+      "canonicalName": "Setting One Fun-Money Allowance",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Shopping",
+      "definition": "Prevents rebellious binge overspending while keeping everyday frugality joyful.",
+      "simpleExplanation": "Prevents rebellious binge overspending while keeping everyday frugality joyful.",
+      "detailedExplanation": "Prevents rebellious binge overspending while keeping everyday frugality joyful.\n\n**Context:** Balance | **Typical Time:** Monthly\n**Quick Checklist:** Reserve a modest guilt-free treat budget separate from bills/savings.",
+      "practicalExample": "Using **Setting One Fun-Money Allowance** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Reserve a modest guilt-free treat budget separate from bills/savings.",
+      "routineContext": "Balance",
+      "checklistSteps": [
+        "Reserve a modest guilt-free treat budget separate from bills/savings."
+      ],
+      "timeEstimate": "Monthly",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize setting one fun-money allowance?",
+        "Tips for setting one fun-money allowance"
+      ],
+      "searchKeywords": [
+        "setting one fun-money allowance",
+        "shopping",
+        "balance"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_evening_tomorrow_clothes_weather",
+      "canonicalName": "Checking Tomorrow’s Plan First",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Daily Routines",
+      "definition": "One quick glance tonight clears away morning scatter instantly.",
+      "simpleExplanation": "One quick glance tonight clears away morning scatter instantly.",
+      "detailedExplanation": "One quick glance tonight clears away morning scatter instantly.\n\n**Context:** Evening | **Typical Time:** 1 min\n**Quick Checklist:** Meetings/labs/gym → Weather forecast → Meal slot",
+      "practicalExample": "Using **Checking Tomorrow’s Plan First** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Meetings/labs/gym; Weather forecast; Meal slot",
+      "routineContext": "Evening",
+      "checklistSteps": [
+        "Meetings/labs/gym",
+        "Weather forecast",
+        "Meal slot"
+      ],
+      "timeEstimate": "1 min",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize checking tomorrow’s plan first?",
+        "Tips for checking tomorrow’s plan first"
+      ],
+      "searchKeywords": [
+        "checking tomorrow’s plan first",
+        "daily routines",
+        "evening"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_keeping_calm_routine_grace",
+      "canonicalName": "Flexibility When Routines Break",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "daily_life",
+      "topic": "Daily Routines",
+      "definition": "Routines are meant to *support* you gently—never become rigid cages when life surprises you.",
+      "simpleExplanation": "Routines are meant to *support* you gently—never become rigid cages when life surprises you.",
+      "detailedExplanation": "Routines are meant to *support* you gently—never become rigid cages when life surprises you.\n\n**Context:** Mindset | **Typical Time:** Always\n**Quick Checklist:** Keep 1–2 minimum anchors (water, basic meal, sleep) on chaotic days.",
+      "practicalExample": "Using **Flexibility When Routines Break** during an ordinary week keeps errands smooth and reduces last-minute rushing.",
+      "practicalApplication": "Keep 1–2 minimum anchors (water, basic meal, sleep) on chaotic days.",
+      "routineContext": "Mindset",
+      "checklistSteps": [
+        "Keep 1–2 minimum anchors (water, basic meal, sleep) on chaotic days."
+      ],
+      "timeEstimate": "Always",
+      "relatedConcepts": [
+        "life_manage_time_guide",
+        "life_household_schedule"
+      ],
+      "commonQuestions": [
+        "How do I organize flexibility when routines break?",
+        "Tips for flexibility when routines break"
+      ],
+      "searchKeywords": [
+        "flexibility when routines break",
+        "daily routines",
+        "mindset"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (general everyday living & practical organization habits)",
+      "lastVerifiedDate": "2026-12-26"
+    }
+  ]
 }

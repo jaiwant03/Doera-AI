@@ -28,6 +28,12 @@ import {
   getCareerTopicById,
   isExplicitCareerTrigger,
 } from './careerSupportService.js';
+import {
+  answerLifestyleQuery,
+  findLifestyleRecord,
+  getLifestyleTopicById,
+  isExplicitLifestyleTrigger,
+} from './lifestyleSupportService.js';
 
 const KNOWLEDGE_TOPICS = {
   artificial_intelligence: {
@@ -582,6 +588,9 @@ function getTopicById(id) {
   if (String(id).startsWith('career:')) {
     return getCareerTopicById(id);
   }
+  if (String(id).startsWith('life:')) {
+    return getLifestyleTopicById(id);
+  }
   if (KNOWLEDGE_TOPICS[id]) return KNOWLEDGE_TOPICS[id];
   const fileConcept = getConceptById(id);
   return fileConcept ? adaptConceptEntry(fileConcept) : null;
@@ -601,6 +610,13 @@ export function findKnowledgeTopic(query = '') {
     if (careerPriorityHit && careerPriorityHit.score >= 60) {
       const adapted = getCareerTopicById(`career:${careerPriorityHit.record.id}`);
       if (adapted) return { id: `career:${careerPriorityHit.record.id}`, entry: adapted };
+    }
+  }
+  if (isExplicitLifestyleTrigger(query)) {
+    const lifePriorityHit = findLifestyleRecord(query);
+    if (lifePriorityHit && lifePriorityHit.score >= 60) {
+      const adapted = getLifestyleTopicById(`life:${lifePriorityHit.record.id}`);
+      if (adapted) return { id: `life:${lifePriorityHit.record.id}`, entry: adapted };
     }
   }
   let best = null;
@@ -640,6 +656,11 @@ export function findKnowledgeTopic(query = '') {
       if (careerHit && careerHit.score >= 76) {
         const adapted = getCareerTopicById(`career:${careerHit.record.id}`);
         if (adapted) return { id: `career:${careerHit.record.id}`, entry: adapted };
+      }
+      const lifeHit = findLifestyleRecord(query);
+      if (lifeHit && lifeHit.score >= 82) {
+        const adapted = getLifestyleTopicById(`life:${lifeHit.record.id}`);
+        if (adapted) return { id: `life:${lifeHit.record.id}`, entry: adapted };
       }
     }
   }
@@ -686,6 +707,14 @@ export function answerGeneralQuestion(query = '', convState = {}) {
     const careerPriority = answerCareerQuery(raw, convState, { allowFallbackMatch: false });
     if (careerPriority && careerPriority.handled) {
       return careerPriority;
+    }
+  }
+
+  // 0a3. Explicit Lifestyle-domain triggers ONLY (non-diagnostic personal dev, relationships & daily life)
+  if (isExplicitLifestyleTrigger(raw)) {
+    const lifePriority = answerLifestyleQuery(raw, convState, { allowFallbackMatch: false });
+    if (lifePriority && lifePriority.handled) {
+      return lifePriority;
     }
   }
 
@@ -865,6 +894,10 @@ export function answerGeneralQuestion(query = '', convState = {}) {
       if (careerFallback && careerFallback.handled) {
         return careerFallback;
       }
+      const lifeFallback = answerLifestyleQuery(raw, convState, { allowFallbackMatch: true });
+      if (lifeFallback && lifeFallback.handled) {
+        return lifeFallback;
+      }
     }
 
     return {
@@ -879,6 +912,22 @@ export function answerGeneralQuestion(query = '', convState = {}) {
     const eduStyled = answerEducationQuery(raw, convState, { allowFallbackMatch: true });
     if (eduStyled && eduStyled.handled && (eduCue.difficulty !== 'standard' || eduCue.marksRequested || eduCue.wantsMcqs || eduCue.wantsTimetable || eduCue.wantsPlacementInterviews)) {
       return eduStyled;
+    }
+  }
+
+  // If the matched topic is a career record (including multi-turn pronoun follow-ups), render rich career format!
+  if (matched.entry?.isCareerRecord && matched.entry.careerRecord) {
+    const careerStyled = answerCareerQuery(raw, convState, { allowFallbackMatch: true });
+    if (careerStyled && careerStyled.handled) {
+      return careerStyled;
+    }
+  }
+
+  // If the matched topic is a lifestyle record (including multi-turn pronoun follow-ups), render full structured guide!
+  if (matched.entry?.isLifestyleRecord && matched.entry.lifestyleRecord) {
+    const lifeStyled = answerLifestyleQuery(raw, convState, { allowFallbackMatch: true });
+    if (lifeStyled && lifeStyled.handled) {
+      return lifeStyled;
     }
   }
 

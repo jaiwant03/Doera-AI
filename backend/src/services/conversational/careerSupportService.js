@@ -232,6 +232,8 @@ function scorePreindexed(entry, normCandidate, queryTokens, rawQuery = '') {
     }
     if (hits === queryTokens.length && queryTokens.length >= 2) {
       score = Math.max(score, 68 + queryTokens.length * 4);
+    } else if (hits >= 3 && hits / queryTokens.length >= 0.45) {
+      score = Math.max(score, 32 + hits * 10);
     } else if (hits > 0 && score < 50) {
       score += Math.round((hits / queryTokens.length) * 35);
     }

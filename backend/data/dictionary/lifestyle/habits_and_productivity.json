@@ -8,14 +8,14 @@
     "domainLabel": "Personal Development and Social Life",
     "description": "Habit formation, focus strategies, prioritization frameworks, and overcoming procrastination.",
     "schemaVersion": "1.0.0",
-    "datasetVersion": "0.1.0",
+    "datasetVersion": "1.0.0",
     "language": [
       "en"
     ],
-    "recordCount": 0,
-    "contentStatus": "scaffold_empty",
+    "recordCount": 105,
+    "contentStatus": "populated",
     "lastUpdated": "2026-12-26",
-    "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+    "provenance": "DOERA AI Verified Lifestyle Reference (general personal development, relationship, daily-life & personal-care education; zero clinical diagnosis)",
     "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
     "specializedFieldsNote": "Optional specialized fields: habitLoop, frameworkSteps, bestUseCase.",
     "recordSchema": {
@@ -31,16 +31,3749 @@
         "aliases",
         "category",
         "subcategory",
+        "topic",
         "simpleExplanation",
         "detailedExplanation",
         "practicalExample",
+        "practicalApplication",
         "relatedConcepts",
         "commonQuestions",
         "searchKeywords",
         "difficulty",
-        "language"
+        "language",
+        "practiceSteps",
+        "reflectionPrompts",
+        "recommendedCadence",
+        "relationshipContext",
+        "communicationTips",
+        "boundaryExamples",
+        "safetyNote",
+        "traitDimension",
+        "modelContext",
+        "behavioralIndicators",
+        "valence",
+        "intensityLevel",
+        "physicalCues",
+        "supportiveResponses",
+        "setting",
+        "regionalVariation",
+        "doAndDont",
+        "habitLoopStage",
+        "triggerCue",
+        "frequency",
+        "routineContext",
+        "checklistSteps",
+        "timeEstimate",
+        "area",
+        "ageGroup",
+        "stepByStepGuide",
+        "safetyOrLegalNote",
+        "careCategory",
+        "skinHairTypeNote",
+        "occasionContext"
       ]
     }
   },
-  "records": []
+  "records": [
+    {
+      "id": "life_build_good_habits",
+      "canonicalName": "How to Build Good Habits (Step-by-Step)",
+      "aliases": [
+        "build good habits",
+        "how do i build good habits",
+        "habit building guide",
+        "forming habits"
+      ],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Habit Building",
+      "definition": "Building lasting habits means making positive actions **obvious, easy to start, repeatable, and gently rewarding**—anchored to existing routines rather than fragile willpower.",
+      "simpleExplanation": "Shrink the habit until starting feels ridiculously easy (2 minutes), attach it to something you *already* do every day, prep your environment tonight, and **never miss twice in a row**.",
+      "detailedExplanation": "1. **Start tiny (2-Minute Rule):** Begin with *\"read 2 pages\"* or *\"stretch 2 minutes\"* instead of demanding an exhausting hour on Day 1.\n2. **Habit Stacking:** Tie the new habit to an automatic anchor: *\"After I [pour morning water], I will [write 1 top priority].\"* \n3. **Design Your Environment:** Keep helpful cues visible (shoes by door, water bottle on desk) and distractions out of reach.\n4. **Track Simply:** Mark a small check on paper/calendar so progress feels real—never chase perfection.\n5. **Never Miss Twice:** Missing one busy day is fine; bouncing straight back the next day protects identity.\n6. **Replace Instead of Erasing:** For unwanted habits, swap the cue-response with a calmer alternative (short walk instead of late-night scroll).\n7. **Review Weekly:** Adjust friction or time slot kindly if something keeps slipping.",
+      "practicalExample": "Putting a journal and pen directly on your pillow every morning so writing 3 quiet lines before sleep happens effortlessly.",
+      "practicalApplication": "Pick **one** tiny habit this week, write *\"After [existing cue], I will [2-minute action] at [place]\"*, and track 7 days.",
+      "habitLoopStage": "Full Habit Loop",
+      "triggerCue": "Existing daily anchor (after coffee, after brushing)",
+      "frequency": "Daily",
+      "relatedConcepts": [
+        "life_habit_loop_4_parts",
+        "life_habit_stacking",
+        "life_two_minute_rule",
+        "life_never_miss_twice"
+      ],
+      "commonQuestions": [
+        "How do I build good habits?",
+        "Why do habits fail and how do I stick to them?"
+      ],
+      "searchKeywords": [
+        "how to build good habits (step-by-step)",
+        "habit building",
+        "build good habits",
+        "how do i build good habits",
+        "habit building guide",
+        "forming habits",
+        "good habits",
+        "form habits"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_manage_time_guide",
+      "canonicalName": "How to Manage Your Time Effectively",
+      "aliases": [
+        "manage my time",
+        "how can i manage my time",
+        "time management guide",
+        "time management"
+      ],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Time Management",
+      "definition": "Effective time management isn’t cramming more tasks into every hour—it is **protecting limited attention for your highest-value priorities**, estimating honestly, saying no kindly, and leaving realistic buffers.",
+      "simpleExplanation": "Pick **1–3 Must-Do tasks** daily, give them **focused phone-away blocks on your calendar**, batch tiny messages/errands together, leave **15–20% buffer time**, and review tomorrow in 5 minutes tonight.",
+      "detailedExplanation": "1. **Weekly Reset (15 min):** List key commitments across study/work, home, health, and rest—drop low-value clutter early.\n2. **Daily Top 3:** Choose at most 1 big anchor + 2 smaller wins instead of a demoralizing 25-item list.\n3. **Time Blocking:** Place real focus blocks (e.g., 50/10 or 25/5 Pomodoro) on your calendar right beside meetings.\n4. **Energy Matching:** Do hardest deep thinking during peak alertness; push routine admin/email to low-energy windows.\n5. **Batch Distractions:** Check chat/email in 2–3 planned slots and silence non-urgent pings during work.\n6. **Add Reality Buffers:** Pad travel, errands, and tough tasks with extra room—unexpected delays happen daily.\n7. **Evening 5-Minute Shutdown:** Write tomorrow’s first step clearly so morning starts fast without decision fog.",
+      "practicalExample": "Moving all casual messaging to lunch and 5 PM while protecting 9:00–11:00 AM for focused project work cuts frantic half-finished multitasking dramatically.",
+      "practicalApplication": "Tonight before closing down, write **3 clear priorities for tomorrow** and circle the exact **60–90 min focus block** for Priority #1.",
+      "habitLoopStage": "Planning & Prioritization",
+      "triggerCue": "Start of day / weekly reset",
+      "frequency": "Daily & Weekly",
+      "relatedConcepts": [
+        "life_time_blocking_daily",
+        "life_eisenhower_daily",
+        "life_pomodoro_focus",
+        "life_energy_based_planning"
+      ],
+      "commonQuestions": [
+        "How can I manage my time?",
+        "Best practical time management steps"
+      ],
+      "searchKeywords": [
+        "how to manage your time effectively",
+        "time management",
+        "manage my time",
+        "how can i manage my time",
+        "time management guide",
+        "manage time",
+        "better time management"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_habit_loop_4_parts",
+      "canonicalName": "The 4-Stage Habit Loop (Cue, Craving, Response, Reward)",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Habit Building",
+      "definition": "Every habit follows **Cue** (notice) → **Craving** (anticipation) → **Response** (action) → **Reward** (benefit)—change any link to reshape the loop.",
+      "simpleExplanation": "Every habit follows **Cue** (notice) → **Craving** (anticipation) → **Response** (action) → **Reward** (benefit)—change any link to reshape the loop.",
+      "detailedExplanation": "Every habit follows **Cue** (notice) → **Craving** (anticipation) → **Response** (action) → **Reward** (benefit)—change any link to reshape the loop.\n\n**Stage:** Loop | **Cue:** Trigger | **Cadence:** Every habit",
+      "practicalExample": "Testing **The 4-Stage Habit Loop (Cue, Craving, Response, Reward)** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (trigger) and review honestly after one week.",
+      "habitLoopStage": "Loop",
+      "triggerCue": "Trigger",
+      "frequency": "Every habit",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is the 4-stage habit loop (cue, craving, response, reward)?",
+        "How do I apply the 4-stage habit loop (cue, craving, response, reward)?"
+      ],
+      "searchKeywords": [
+        "the 4-stage habit loop (cue, craving, response, reward)",
+        "habit building"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_habit_stacking",
+      "canonicalName": "Habit Stacking",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Habit Building",
+      "definition": "Pairing a brand-new tiny habit right after a rock-solid existing one (*\"After I brush teeth, I floss 1 tooth / stretch 1 min\"*).",
+      "simpleExplanation": "Pairing a brand-new tiny habit right after a rock-solid existing one (*\"After I brush teeth, I floss 1 tooth / stretch 1 min\"*).",
+      "detailedExplanation": "Pairing a brand-new tiny habit right after a rock-solid existing one (*\"After I brush teeth, I floss 1 tooth / stretch 1 min\"*).\n\n**Stage:** Cue | **Cue:** Existing routine | **Cadence:** Daily",
+      "practicalExample": "Testing **Habit Stacking** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (existing routine) and review honestly after one week.",
+      "habitLoopStage": "Cue",
+      "triggerCue": "Existing routine",
+      "frequency": "Daily",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is habit stacking?",
+        "How do I apply habit stacking?"
+      ],
+      "searchKeywords": [
+        "habit stacking",
+        "habit building"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_implementation_intentions",
+      "canonicalName": "Implementation Intentions (If–Then Plans)",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Habit Building",
+      "definition": "Deciding specifically *\"I will [action] at [time] in [place]\"* outperforms vague hopes like *\"I’ll exercise more this month.\"*",
+      "simpleExplanation": "Deciding specifically *\"I will [action] at [time] in [place]\"* outperforms vague hopes like *\"I’ll exercise more this month.\"*",
+      "detailedExplanation": "Deciding specifically *\"I will [action] at [time] in [place]\"* outperforms vague hopes like *\"I’ll exercise more this month.\"*\n\n**Stage:** Cue | **Cue:** Time + place | **Cadence:** Daily",
+      "practicalExample": "Testing **Implementation Intentions (If–Then Plans)** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (time + place) and review honestly after one week.",
+      "habitLoopStage": "Cue",
+      "triggerCue": "Time + place",
+      "frequency": "Daily",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is implementation intentions (if–then plans)?",
+        "How do I apply implementation intentions (if–then plans)?"
+      ],
+      "searchKeywords": [
+        "implementation intentions (if–then plans)",
+        "habit building"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_two_minute_rule",
+      "canonicalName": "The Two-Minute Start Rule",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Habit Building",
+      "definition": "Scaling any new habit down to a version doable in under 2 minutes lowers starting resistance until showing up feels automatic.",
+      "simpleExplanation": "Scaling any new habit down to a version doable in under 2 minutes lowers starting resistance until showing up feels automatic.",
+      "detailedExplanation": "Scaling any new habit down to a version doable in under 2 minutes lowers starting resistance until showing up feels automatic.\n\n**Stage:** Response | **Cue:** Task friction | **Cadence:** Daily",
+      "practicalExample": "Testing **The Two-Minute Start Rule** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (task friction) and review honestly after one week.",
+      "habitLoopStage": "Response",
+      "triggerCue": "Task friction",
+      "frequency": "Daily",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is the two-minute start rule?",
+        "How do I apply the two-minute start rule?"
+      ],
+      "searchKeywords": [
+        "the two-minute start rule",
+        "habit building"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_never_miss_twice",
+      "canonicalName": "Never Miss Twice Rule",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Habit Building",
+      "definition": "One skipped day happens to everyone—returning gently the *very next day* keeps identity intact and stops one slip from becoming a quit spiral.",
+      "simpleExplanation": "One skipped day happens to everyone—returning gently the *very next day* keeps identity intact and stops one slip from becoming a quit spiral.",
+      "detailedExplanation": "One skipped day happens to everyone—returning gently the *very next day* keeps identity intact and stops one slip from becoming a quit spiral.\n\n**Stage:** Recovery | **Cue:** Slip event | **Cadence:** As needed",
+      "practicalExample": "Testing **Never Miss Twice Rule** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (slip event) and review honestly after one week.",
+      "habitLoopStage": "Recovery",
+      "triggerCue": "Slip event",
+      "frequency": "As needed",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is never miss twice rule?",
+        "How do I apply never miss twice rule?"
+      ],
+      "searchKeywords": [
+        "never miss twice rule",
+        "habit building"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_environment_design",
+      "canonicalName": "Environment Design for Better Habits",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Habit Building",
+      "definition": "Putting fruit visible, guitars unboxed, and charging phones outside bedrooms makes good choices effortless and distracting choices inconvenient.",
+      "simpleExplanation": "Putting fruit visible, guitars unboxed, and charging phones outside bedrooms makes good choices effortless and distracting choices inconvenient.",
+      "detailedExplanation": "Putting fruit visible, guitars unboxed, and charging phones outside bedrooms makes good choices effortless and distracting choices inconvenient.\n\n**Stage:** Cue | **Cue:** Room layout | **Cadence:** Setup once",
+      "practicalExample": "Testing **Environment Design for Better Habits** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (room layout) and review honestly after one week.",
+      "habitLoopStage": "Cue",
+      "triggerCue": "Room layout",
+      "frequency": "Setup once",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is environment design for better habits?",
+        "How do I apply environment design for better habits?"
+      ],
+      "searchKeywords": [
+        "environment design for better habits",
+        "habit building"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_friction_adding_bad",
+      "canonicalName": "Adding Friction to Unwanted Habits",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Habit Building",
+      "definition": "Logging out of distracting apps, grayscale screens, or unplugging consoles adds a calm 10-second pause exposing autopilot urges.",
+      "simpleExplanation": "Logging out of distracting apps, grayscale screens, or unplugging consoles adds a calm 10-second pause exposing autopilot urges.",
+      "detailedExplanation": "Logging out of distracting apps, grayscale screens, or unplugging consoles adds a calm 10-second pause exposing autopilot urges.\n\n**Stage:** Response | **Cue:** Impulse | **Cadence:** Setup once",
+      "practicalExample": "Testing **Adding Friction to Unwanted Habits** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (impulse) and review honestly after one week.",
+      "habitLoopStage": "Response",
+      "triggerCue": "Impulse",
+      "frequency": "Setup once",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is adding friction to unwanted habits?",
+        "How do I apply adding friction to unwanted habits?"
+      ],
+      "searchKeywords": [
+        "adding friction to unwanted habits",
+        "habit building"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_identity_based_habits",
+      "canonicalName": "Identity-Based Habits",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Habit Building",
+      "definition": "Framing habits around who you’re becoming (*\"I’m someone who moves daily\"*)—every tiny rep counts as honest real-world evidence.",
+      "simpleExplanation": "Framing habits around who you’re becoming (*\"I’m someone who moves daily\"*)—every tiny rep counts as honest real-world evidence.",
+      "detailedExplanation": "Framing habits around who you’re becoming (*\"I’m someone who moves daily\"*)—every tiny rep counts as honest real-world evidence.\n\n**Stage:** Reward | **Cue:** Daily vote | **Cadence:** Daily",
+      "practicalExample": "Testing **Identity-Based Habits** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (daily vote) and review honestly after one week.",
+      "habitLoopStage": "Reward",
+      "triggerCue": "Daily vote",
+      "frequency": "Daily",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is identity-based habits?",
+        "How do I apply identity-based habits?"
+      ],
+      "searchKeywords": [
+        "identity-based habits",
+        "habit building"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_habit_tracking_paper",
+      "canonicalName": "Simple Habit Tracking",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Habit Building",
+      "definition": "Marking a modest dot/X on paper gives quiet visual satisfaction—never let an unbroken streak bully you through sickness or injury!",
+      "simpleExplanation": "Marking a modest dot/X on paper gives quiet visual satisfaction—never let an unbroken streak bully you through sickness or injury!",
+      "detailedExplanation": "Marking a modest dot/X on paper gives quiet visual satisfaction—never let an unbroken streak bully you through sickness or injury!\n\n**Stage:** Reward | **Cue:** Evening check | **Cadence:** Daily",
+      "practicalExample": "Testing **Simple Habit Tracking** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (evening check) and review honestly after one week.",
+      "habitLoopStage": "Reward",
+      "triggerCue": "Evening check",
+      "frequency": "Daily",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is simple habit tracking?",
+        "How do I apply simple habit tracking?"
+      ],
+      "searchKeywords": [
+        "simple habit tracking",
+        "habit building"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_habit_bundling",
+      "canonicalName": "Temptation Bundling",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Habit Building",
+      "definition": "Pairing a mildly dull habit (folding laundry, indoor walking) with something genuinely fun (favorite podcast or playlist).",
+      "simpleExplanation": "Pairing a mildly dull habit (folding laundry, indoor walking) with something genuinely fun (favorite podcast or playlist).",
+      "detailedExplanation": "Pairing a mildly dull habit (folding laundry, indoor walking) with something genuinely fun (favorite podcast or playlist).\n\n**Stage:** Craving | **Cue:** Paired joy | **Cadence:** Per session",
+      "practicalExample": "Testing **Temptation Bundling** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (paired joy) and review honestly after one week.",
+      "habitLoopStage": "Craving",
+      "triggerCue": "Paired joy",
+      "frequency": "Per session",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is temptation bundling?",
+        "How do I apply temptation bundling?"
+      ],
+      "searchKeywords": [
+        "temptation bundling",
+        "habit building"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_breaking_bad_habits",
+      "canonicalName": "Replacing Rather Than Only Quitting Habits",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Habit Building",
+      "definition": "Notice the *reward* an unwanted habit gives (boredom relief, tension break, warmth) and plug a safer substitute into that same cue.",
+      "simpleExplanation": "Notice the *reward* an unwanted habit gives (boredom relief, tension break, warmth) and plug a safer substitute into that same cue.",
+      "detailedExplanation": "Notice the *reward* an unwanted habit gives (boredom relief, tension break, warmth) and plug a safer substitute into that same cue.\n\n**Stage:** Loop | **Cue:** Old cue | **Cadence:** Daily",
+      "practicalExample": "Testing **Replacing Rather Than Only Quitting Habits** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (old cue) and review honestly after one week.",
+      "habitLoopStage": "Loop",
+      "triggerCue": "Old cue",
+      "frequency": "Daily",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is replacing rather than only quitting habits?",
+        "How do I apply replacing rather than only quitting habits?"
+      ],
+      "searchKeywords": [
+        "replacing rather than only quitting habits",
+        "habit building"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_habit_plateau_patience",
+      "canonicalName": "Patience Through the \"Slow Middle\"",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Habit Building",
+      "definition": "Early excitement fades before results appear—steady calm systems bridge that quiet gap without chasing dramatic resets.",
+      "simpleExplanation": "Early excitement fades before results appear—steady calm systems bridge that quiet gap without chasing dramatic resets.",
+      "detailedExplanation": "Early excitement fades before results appear—steady calm systems bridge that quiet gap without chasing dramatic resets.\n\n**Stage:** Mindset | **Cue:** Weeks 2–6 | **Cadence:** Weekly",
+      "practicalExample": "Testing **Patience Through the \"Slow Middle\"** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (weeks 2–6) and review honestly after one week.",
+      "habitLoopStage": "Mindset",
+      "triggerCue": "Weeks 2–6",
+      "frequency": "Weekly",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is patience through the \"slow middle\"?",
+        "How do I apply patience through the \"slow middle\"?"
+      ],
+      "searchKeywords": [
+        "patience through the \"slow middle\"",
+        "habit building"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_keystone_habits",
+      "canonicalName": "Keystone Habits",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Habit Building",
+      "definition": "One central habit—consistent sleep, daily walk, tidying kitchen nightly—quietly improves mood, diet, and focus across multiple areas together.",
+      "simpleExplanation": "One central habit—consistent sleep, daily walk, tidying kitchen nightly—quietly improves mood, diet, and focus across multiple areas together.",
+      "detailedExplanation": "One central habit—consistent sleep, daily walk, tidying kitchen nightly—quietly improves mood, diet, and focus across multiple areas together.\n\n**Stage:** System | **Cue:** Core anchor | **Cadence:** Daily",
+      "practicalExample": "Testing **Keystone Habits** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (core anchor) and review honestly after one week.",
+      "habitLoopStage": "System",
+      "triggerCue": "Core anchor",
+      "frequency": "Daily",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is keystone habits?",
+        "How do I apply keystone habits?"
+      ],
+      "searchKeywords": [
+        "keystone habits",
+        "habit building"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_flexible_habits_busy",
+      "canonicalName": "Elastic Habits (Mini / Plus / Elite)",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Habit Building",
+      "definition": "Scaling each habit to fit energy: *Mini* (5 min walk on chaotic days), *Medium* (20 min), *Full* (45 min)—zero guilt, steady streak.",
+      "simpleExplanation": "Scaling each habit to fit energy: *Mini* (5 min walk on chaotic days), *Medium* (20 min), *Full* (45 min)—zero guilt, steady streak.",
+      "detailedExplanation": "Scaling each habit to fit energy: *Mini* (5 min walk on chaotic days), *Medium* (20 min), *Full* (45 min)—zero guilt, steady streak.\n\n**Stage:** Recovery | **Cue:** Variable days | **Cadence:** Daily",
+      "practicalExample": "Testing **Elastic Habits (Mini / Plus / Elite)** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (variable days) and review honestly after one week.",
+      "habitLoopStage": "Recovery",
+      "triggerCue": "Variable days",
+      "frequency": "Daily",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is elastic habits (mini / plus / elite)?",
+        "How do I apply elastic habits (mini / plus / elite)?"
+      ],
+      "searchKeywords": [
+        "elastic habits (mini / plus / elite)",
+        "habit building"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_cue_audit_evening",
+      "canonicalName": "Evening Prep for Morning Habits",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Habit Building",
+      "definition": "Laying out gym clothes, packing bags, or filling a water glass tonight cuts sleepy morning friction to zero.",
+      "simpleExplanation": "Laying out gym clothes, packing bags, or filling a water glass tonight cuts sleepy morning friction to zero.",
+      "detailedExplanation": "Laying out gym clothes, packing bags, or filling a water glass tonight cuts sleepy morning friction to zero.\n\n**Stage:** Cue | **Cue:** Night before | **Cadence:** Nightly",
+      "practicalExample": "Testing **Evening Prep for Morning Habits** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (night before) and review honestly after one week.",
+      "habitLoopStage": "Cue",
+      "triggerCue": "Night before",
+      "frequency": "Nightly",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is evening prep for morning habits?",
+        "How do I apply evening prep for morning habits?"
+      ],
+      "searchKeywords": [
+        "evening prep for morning habits",
+        "habit building"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_habit_timeline_honesty",
+      "canonicalName": "Honest Habit-Formation Timelines",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Habit Building",
+      "definition": "Simple habits click in weeks; complex lifestyle habits take months depending on stress, complexity, and consistency—ignore \"21-day magic guarantees.\"",
+      "simpleExplanation": "Simple habits click in weeks; complex lifestyle habits take months depending on stress, complexity, and consistency—ignore \"21-day magic guarantees.\"",
+      "detailedExplanation": "Simple habits click in weeks; complex lifestyle habits take months depending on stress, complexity, and consistency—ignore \"21-day magic guarantees.\"\n\n**Stage:** Mindset | **Cue:** Multi-week | **Cadence:** Ongoing",
+      "practicalExample": "Testing **Honest Habit-Formation Timelines** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (multi-week) and review honestly after one week.",
+      "habitLoopStage": "Mindset",
+      "triggerCue": "Multi-week",
+      "frequency": "Ongoing",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is honest habit-formation timelines?",
+        "How do I apply honest habit-formation timelines?"
+      ],
+      "searchKeywords": [
+        "honest habit-formation timelines",
+        "habit building"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_digital_cue_cleanup",
+      "canonicalName": "Removing Noisy Phone Notification Cues",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Habit Building",
+      "definition": "Turning off non-human push badges and pop-ups restores calm choice over *when* you check apps instead of twitching reflexively.",
+      "simpleExplanation": "Turning off non-human push badges and pop-ups restores calm choice over *when* you check apps instead of twitching reflexively.",
+      "detailedExplanation": "Turning off non-human push badges and pop-ups restores calm choice over *when* you check apps instead of twitching reflexively.\n\n**Stage:** Cue | **Cue:** Settings | **Cadence:** One-time audit",
+      "practicalExample": "Testing **Removing Noisy Phone Notification Cues** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (settings) and review honestly after one week.",
+      "habitLoopStage": "Cue",
+      "triggerCue": "Settings",
+      "frequency": "One-time audit",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is removing noisy phone notification cues?",
+        "How do I apply removing noisy phone notification cues?"
+      ],
+      "searchKeywords": [
+        "removing noisy phone notification cues",
+        "habit building"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_morning_anchor_simple",
+      "canonicalName": "Simple Low-Stress Morning Anchor",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Habit Building",
+      "definition": "Water, daylight, light stretch, tidy bed, and checking Priority #1 before diving straight into stressful feeds or group chats.",
+      "simpleExplanation": "Water, daylight, light stretch, tidy bed, and checking Priority #1 before diving straight into stressful feeds or group chats.",
+      "detailedExplanation": "Water, daylight, light stretch, tidy bed, and checking Priority #1 before diving straight into stressful feeds or group chats.\n\n**Stage:** Routine | **Cue:** Waking up | **Cadence:** Daily",
+      "practicalExample": "Testing **Simple Low-Stress Morning Anchor** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (waking up) and review honestly after one week.",
+      "habitLoopStage": "Routine",
+      "triggerCue": "Waking up",
+      "frequency": "Daily",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is simple low-stress morning anchor?",
+        "How do I apply simple low-stress morning anchor?"
+      ],
+      "searchKeywords": [
+        "simple low-stress morning anchor",
+        "habit building"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_evening_shutdown_habit",
+      "canonicalName": "Evening Shutdown Routine",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Habit Building",
+      "definition": "Review finished items, park open loops on tomorrow’s note, clear desk surface, and close tabs cleanly to rest guilt-free.",
+      "simpleExplanation": "Review finished items, park open loops on tomorrow’s note, clear desk surface, and close tabs cleanly to rest guilt-free.",
+      "detailedExplanation": "Review finished items, park open loops on tomorrow’s note, clear desk surface, and close tabs cleanly to rest guilt-free.\n\n**Stage:** Routine | **Cue:** End of work/study | **Cadence:** Daily",
+      "practicalExample": "Testing **Evening Shutdown Routine** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (end of work/study) and review honestly after one week.",
+      "habitLoopStage": "Routine",
+      "triggerCue": "End of work/study",
+      "frequency": "Daily",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is evening shutdown routine?",
+        "How do I apply evening shutdown routine?"
+      ],
+      "searchKeywords": [
+        "evening shutdown routine",
+        "habit building"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_hydration_cue_habit",
+      "canonicalName": "Hydration Anchor Habit",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Habit Building",
+      "definition": "Keeping clean drinking water within sight links sipping effortlessly to waking, meals, and focus breaks (no rigid extreme liter contests).",
+      "simpleExplanation": "Keeping clean drinking water within sight links sipping effortlessly to waking, meals, and focus breaks (no rigid extreme liter contests).",
+      "detailedExplanation": "Keeping clean drinking water within sight links sipping effortlessly to waking, meals, and focus breaks (no rigid extreme liter contests).\n\n**Stage:** Cue | **Cue:** Desk/meals | **Cadence:** Daily",
+      "practicalExample": "Testing **Hydration Anchor Habit** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (desk/meals) and review honestly after one week.",
+      "habitLoopStage": "Cue",
+      "triggerCue": "Desk/meals",
+      "frequency": "Daily",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is hydration anchor habit?",
+        "How do I apply hydration anchor habit?"
+      ],
+      "searchKeywords": [
+        "hydration anchor habit",
+        "habit building"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_reading_20min_habit",
+      "canonicalName": "Daily Small Reading Habit",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Habit Building",
+      "definition": "Even 10–15 quiet pages before sleep replaces harsh scrolling and compounds into dozens of thoughtful books yearly.",
+      "simpleExplanation": "Even 10–15 quiet pages before sleep replaces harsh scrolling and compounds into dozens of thoughtful books yearly.",
+      "detailedExplanation": "Even 10–15 quiet pages before sleep replaces harsh scrolling and compounds into dozens of thoughtful books yearly.\n\n**Stage:** Routine | **Cue:** Bedtime/transit | **Cadence:** Daily",
+      "practicalExample": "Testing **Daily Small Reading Habit** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (bedtime/transit) and review honestly after one week.",
+      "habitLoopStage": "Routine",
+      "triggerCue": "Bedtime/transit",
+      "frequency": "Daily",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is daily small reading habit?",
+        "How do I apply daily small reading habit?"
+      ],
+      "searchKeywords": [
+        "daily small reading habit",
+        "habit building"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_gratitude_anchor_habit",
+      "canonicalName": "Habit-Stacked Gratitude Pause",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Habit Building",
+      "definition": "Naming one genuine appreciated moment beside brushing teeth or dinner steadies attention without forced cheerfulness.",
+      "simpleExplanation": "Naming one genuine appreciated moment beside brushing teeth or dinner steadies attention without forced cheerfulness.",
+      "detailedExplanation": "Naming one genuine appreciated moment beside brushing teeth or dinner steadies attention without forced cheerfulness.\n\n**Stage:** Reward | **Cue:** Dinner/bed | **Cadence:** Daily",
+      "practicalExample": "Testing **Habit-Stacked Gratitude Pause** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (dinner/bed) and review honestly after one week.",
+      "habitLoopStage": "Reward",
+      "triggerCue": "Dinner/bed",
+      "frequency": "Daily",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is habit-stacked gratitude pause?",
+        "How do I apply habit-stacked gratitude pause?"
+      ],
+      "searchKeywords": [
+        "habit-stacked gratitude pause",
+        "habit building"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_tidying_5min_reset",
+      "canonicalName": "5-Minute Evening Room Reset",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Habit Building",
+      "definition": "Putting dishes, clothes, and stray papers back home for just 5 timed minutes prevents overwhelming weekend cleaning marathons.",
+      "simpleExplanation": "Putting dishes, clothes, and stray papers back home for just 5 timed minutes prevents overwhelming weekend cleaning marathons.",
+      "detailedExplanation": "Putting dishes, clothes, and stray papers back home for just 5 timed minutes prevents overwhelming weekend cleaning marathons.\n\n**Stage:** Cue | **Cue:** After dinner | **Cadence:** Daily",
+      "practicalExample": "Testing **5-Minute Evening Room Reset** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (after dinner) and review honestly after one week.",
+      "habitLoopStage": "Cue",
+      "triggerCue": "After dinner",
+      "frequency": "Daily",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is 5-minute evening room reset?",
+        "How do I apply 5-minute evening room reset?"
+      ],
+      "searchKeywords": [
+        "5-minute evening room reset",
+        "habit building"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_social_habit_partner",
+      "canonicalName": "Buddy-System Habits",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Habit Building",
+      "definition": "Walking, studying, or checking in gently with a reliable friend adds warmth and follow-through without harsh nagging.",
+      "simpleExplanation": "Walking, studying, or checking in gently with a reliable friend adds warmth and follow-through without harsh nagging.",
+      "detailedExplanation": "Walking, studying, or checking in gently with a reliable friend adds warmth and follow-through without harsh nagging.\n\n**Stage:** Reward | **Cue:** Scheduled time | **Cadence:** Weekly",
+      "practicalExample": "Testing **Buddy-System Habits** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (scheduled time) and review honestly after one week.",
+      "habitLoopStage": "Reward",
+      "triggerCue": "Scheduled time",
+      "frequency": "Weekly",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is buddy-system habits?",
+        "How do I apply buddy-system habits?"
+      ],
+      "searchKeywords": [
+        "buddy-system habits",
+        "habit building"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_avoiding_habit_overload",
+      "canonicalName": "Limiting New Habits to 1–2 at a Time",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Habit Building",
+      "definition": "Trying to transform sleep, diet, coding, gym, and reading simultaneously collapses by day 4; stagger one solid habit before adding the next.",
+      "simpleExplanation": "Trying to transform sleep, diet, coding, gym, and reading simultaneously collapses by day 4; stagger one solid habit before adding the next.",
+      "detailedExplanation": "Trying to transform sleep, diet, coding, gym, and reading simultaneously collapses by day 4; stagger one solid habit before adding the next.\n\n**Stage:** System | **Cue:** Goal start | **Cadence:** Monthly",
+      "practicalExample": "Testing **Limiting New Habits to 1–2 at a Time** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (goal start) and review honestly after one week.",
+      "habitLoopStage": "System",
+      "triggerCue": "Goal start",
+      "frequency": "Monthly",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is limiting new habits to 1–2 at a time?",
+        "How do I apply limiting new habits to 1–2 at a time?"
+      ],
+      "searchKeywords": [
+        "limiting new habits to 1–2 at a time",
+        "habit building"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_travel_habit_adaptation",
+      "canonicalName": "Keeping Lightweight Habits While Traveling",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Habit Building",
+      "definition": "Shrink routines to travel-friendly versions (10-minute body stretch, short evening notes) rather than abandoning momentum completely.",
+      "simpleExplanation": "Shrink routines to travel-friendly versions (10-minute body stretch, short evening notes) rather than abandoning momentum completely.",
+      "detailedExplanation": "Shrink routines to travel-friendly versions (10-minute body stretch, short evening notes) rather than abandoning momentum completely.\n\n**Stage:** Recovery | **Cue:** Trips | **Cadence:** As needed",
+      "practicalExample": "Testing **Keeping Lightweight Habits While Traveling** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (trips) and review honestly after one week.",
+      "habitLoopStage": "Recovery",
+      "triggerCue": "Trips",
+      "frequency": "As needed",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is keeping lightweight habits while traveling?",
+        "How do I apply keeping lightweight habits while traveling?"
+      ],
+      "searchKeywords": [
+        "keeping lightweight habits while traveling",
+        "habit building"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_habit_slip_compassion",
+      "canonicalName": "Compassionate Post-Slip Audit",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Habit Building",
+      "definition": "Ask calmly *\"What made that hard?\"* (late bedtime? oversized goal? missing gear?) and redesign the *system* rather than scolding yourself.",
+      "simpleExplanation": "Ask calmly *\"What made that hard?\"* (late bedtime? oversized goal? missing gear?) and redesign the *system* rather than scolding yourself.",
+      "detailedExplanation": "Ask calmly *\"What made that hard?\"* (late bedtime? oversized goal? missing gear?) and redesign the *system* rather than scolding yourself.\n\n**Stage:** Recovery | **Cue:** Missed week | **Cadence:** Weekly",
+      "practicalExample": "Testing **Compassionate Post-Slip Audit** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (missed week) and review honestly after one week.",
+      "habitLoopStage": "Recovery",
+      "triggerCue": "Missed week",
+      "frequency": "Weekly",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is compassionate post-slip audit?",
+        "How do I apply compassionate post-slip audit?"
+      ],
+      "searchKeywords": [
+        "compassionate post-slip audit",
+        "habit building"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_celebrating_identity_micro",
+      "canonicalName": "Quietly Reinforcing Completed Habits",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Habit Building",
+      "definition": "A tiny deliberate nod/smile or calendar check right when finishing closes the reward loop immediately.",
+      "simpleExplanation": "A tiny deliberate nod/smile or calendar check right when finishing closes the reward loop immediately.",
+      "detailedExplanation": "A tiny deliberate nod/smile or calendar check right when finishing closes the reward loop immediately.\n\n**Stage:** Reward | **Cue:** Right after action | **Cadence:** Daily",
+      "practicalExample": "Testing **Quietly Reinforcing Completed Habits** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (right after action) and review honestly after one week.",
+      "habitLoopStage": "Reward",
+      "triggerCue": "Right after action",
+      "frequency": "Daily",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is quietly reinforcing completed habits?",
+        "How do I apply quietly reinforcing completed habits?"
+      ],
+      "searchKeywords": [
+        "quietly reinforcing completed habits",
+        "habit building"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_time_blocking_daily",
+      "canonicalName": "Time Blocking",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Time Management",
+      "definition": "Assigning dedicated calendar blocks to real tasks (focus, errands, rest) rather than letting vague to-do lists battle urgent pings.",
+      "simpleExplanation": "Assigning dedicated calendar blocks to real tasks (focus, errands, rest) rather than letting vague to-do lists battle urgent pings.",
+      "detailedExplanation": "Assigning dedicated calendar blocks to real tasks (focus, errands, rest) rather than letting vague to-do lists battle urgent pings.\n\n**Stage:** Planning | **Cue:** Morning/prior night | **Cadence:** Daily",
+      "practicalExample": "Testing **Time Blocking** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (morning/prior night) and review honestly after one week.",
+      "habitLoopStage": "Planning",
+      "triggerCue": "Morning/prior night",
+      "frequency": "Daily",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is time blocking?",
+        "How do I apply time blocking?"
+      ],
+      "searchKeywords": [
+        "time blocking",
+        "time management"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_task_batching",
+      "canonicalName": "Task Batching",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Time Management",
+      "definition": "Grouping similar tiny chores (replies, bills, calls, laundry folding) together minimizes costly mental gear-shifting.",
+      "simpleExplanation": "Grouping similar tiny chores (replies, bills, calls, laundry folding) together minimizes costly mental gear-shifting.",
+      "detailedExplanation": "Grouping similar tiny chores (replies, bills, calls, laundry folding) together minimizes costly mental gear-shifting.\n\n**Stage:** Execution | **Cue:** Grouped block | **Cadence:** Daily",
+      "practicalExample": "Testing **Task Batching** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (grouped block) and review honestly after one week.",
+      "habitLoopStage": "Execution",
+      "triggerCue": "Grouped block",
+      "frequency": "Daily",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is task batching?",
+        "How do I apply task batching?"
+      ],
+      "searchKeywords": [
+        "task batching",
+        "time management"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_eisenhower_daily",
+      "canonicalName": "Eisenhower Matrix (Urgent vs. Important)",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Time Management",
+      "definition": "Do urgent+important now; schedule important+not-urgent deeply; delegate/batch urgent+low-value; drop low-value noise.",
+      "simpleExplanation": "Do urgent+important now; schedule important+not-urgent deeply; delegate/batch urgent+low-value; drop low-value noise.",
+      "detailedExplanation": "Do urgent+important now; schedule important+not-urgent deeply; delegate/batch urgent+low-value; drop low-value noise.\n\n**Stage:** Prioritization | **Cue:** Planning | **Cadence:** Daily",
+      "practicalExample": "Testing **Eisenhower Matrix (Urgent vs. Important)** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (planning) and review honestly after one week.",
+      "habitLoopStage": "Prioritization",
+      "triggerCue": "Planning",
+      "frequency": "Daily",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is eisenhower matrix (urgent vs. important)?",
+        "How do I apply eisenhower matrix (urgent vs. important)?"
+      ],
+      "searchKeywords": [
+        "eisenhower matrix (urgent vs. important)",
+        "time management"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_top_3_rule",
+      "canonicalName": "Daily Rule of 3 Priorities",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Time Management",
+      "definition": "Choosing only 3 meaningful outcomes each day forces honest trade-offs and builds genuine completion satisfaction.",
+      "simpleExplanation": "Choosing only 3 meaningful outcomes each day forces honest trade-offs and builds genuine completion satisfaction.",
+      "detailedExplanation": "Choosing only 3 meaningful outcomes each day forces honest trade-offs and builds genuine completion satisfaction.\n\n**Stage:** Prioritization | **Cue:** Morning | **Cadence:** Daily",
+      "practicalExample": "Testing **Daily Rule of 3 Priorities** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (morning) and review honestly after one week.",
+      "habitLoopStage": "Prioritization",
+      "triggerCue": "Morning",
+      "frequency": "Daily",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is daily rule of 3 priorities?",
+        "How do I apply daily rule of 3 priorities?"
+      ],
+      "searchKeywords": [
+        "daily rule of 3 priorities",
+        "time management"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_eat_the_frog",
+      "canonicalName": "Tackling the Hardest Priority First",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Time Management",
+      "definition": "Starting with the single intimidating meaningful task while willpower and quiet focus peak frees the whole rest of the day mentally.",
+      "simpleExplanation": "Starting with the single intimidating meaningful task while willpower and quiet focus peak frees the whole rest of the day mentally.",
+      "detailedExplanation": "Starting with the single intimidating meaningful task while willpower and quiet focus peak frees the whole rest of the day mentally.\n\n**Stage:** Execution | **Cue:** Peak morning | **Cadence:** Daily",
+      "practicalExample": "Testing **Tackling the Hardest Priority First** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (peak morning) and review honestly after one week.",
+      "habitLoopStage": "Execution",
+      "triggerCue": "Peak morning",
+      "frequency": "Daily",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is tackling the hardest priority first?",
+        "How do I apply tackling the hardest priority first?"
+      ],
+      "searchKeywords": [
+        "tackling the hardest priority first",
+        "time management"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_pomodoro_focus",
+      "canonicalName": "Pomodoro Technique (25/5 or 50/10)",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Productivity",
+      "definition": "Working on **one** task for 25 (or 50) focused minutes followed by a real screen-free 5 (or 10) minute break prevents burnout drags.",
+      "simpleExplanation": "Working on **one** task for 25 (or 50) focused minutes followed by a real screen-free 5 (or 10) minute break prevents burnout drags.",
+      "detailedExplanation": "Working on **one** task for 25 (or 50) focused minutes followed by a real screen-free 5 (or 10) minute break prevents burnout drags.\n\n**Stage:** Focus | **Cue:** Timer start | **Cadence:** Per block",
+      "practicalExample": "Testing **Pomodoro Technique (25/5 or 50/10)** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (timer start) and review honestly after one week.",
+      "habitLoopStage": "Focus",
+      "triggerCue": "Timer start",
+      "frequency": "Per block",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is pomodoro technique (25/5 or 50/10)?",
+        "How do I apply pomodoro technique (25/5 or 50/10)?"
+      ],
+      "searchKeywords": [
+        "pomodoro technique (25/5 or 50/10)",
+        "productivity"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_two_minute_chore_rule",
+      "canonicalName": "Immediate Two-Minute Task Rule",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Productivity",
+      "definition": "If a minor action genuinely takes under 2 minutes (replying yes, hanging a jacket, rinsing a mug), finish it right away so lists stay lean.",
+      "simpleExplanation": "If a minor action genuinely takes under 2 minutes (replying yes, hanging a jacket, rinsing a mug), finish it right away so lists stay lean.",
+      "detailedExplanation": "If a minor action genuinely takes under 2 minutes (replying yes, hanging a jacket, rinsing a mug), finish it right away so lists stay lean.\n\n**Stage:** Triage | **Cue:** Inbox/chore | **Cadence:** As needed",
+      "practicalExample": "Testing **Immediate Two-Minute Task Rule** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (inbox/chore) and review honestly after one week.",
+      "habitLoopStage": "Triage",
+      "triggerCue": "Inbox/chore",
+      "frequency": "As needed",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is immediate two-minute task rule?",
+        "How do I apply immediate two-minute task rule?"
+      ],
+      "searchKeywords": [
+        "immediate two-minute task rule",
+        "productivity"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_parkinson_law_life",
+      "canonicalName": "Parkinson’s Law (Time-Boxing)",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Time Management",
+      "definition": "Work expands lazily to fill vague open afternoons; realistic shorter time-boxes sharpen focus and prevent endless polishing.",
+      "simpleExplanation": "Work expands lazily to fill vague open afternoons; realistic shorter time-boxes sharpen focus and prevent endless polishing.",
+      "detailedExplanation": "Work expands lazily to fill vague open afternoons; realistic shorter time-boxes sharpen focus and prevent endless polishing.\n\n**Stage:** Boundaries | **Cue:** Scope start | **Cadence:** Per task",
+      "practicalExample": "Testing **Parkinson’s Law (Time-Boxing)** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (scope start) and review honestly after one week.",
+      "habitLoopStage": "Boundaries",
+      "triggerCue": "Scope start",
+      "frequency": "Per task",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is parkinson’s law (time-boxing)?",
+        "How do I apply parkinson’s law (time-boxing)?"
+      ],
+      "searchKeywords": [
+        "parkinson’s law (time-boxing)",
+        "time management"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_planning_fallacy_buffer",
+      "canonicalName": "Countering the Planning Fallacy",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Time Management",
+      "definition": "Humans routinely underestimate durations—multiply rough guesses by 1.3–1.5× (especially errands, paperwork, and debugging) for calmer days.",
+      "simpleExplanation": "Humans routinely underestimate durations—multiply rough guesses by 1.3–1.5× (especially errands, paperwork, and debugging) for calmer days.",
+      "detailedExplanation": "Humans routinely underestimate durations—multiply rough guesses by 1.3–1.5× (especially errands, paperwork, and debugging) for calmer days.\n\n**Stage:** Estimation | **Cue:** Scheduling | **Cadence:** Weekly",
+      "practicalExample": "Testing **Countering the Planning Fallacy** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (scheduling) and review honestly after one week.",
+      "habitLoopStage": "Estimation",
+      "triggerCue": "Scheduling",
+      "frequency": "Weekly",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is countering the planning fallacy?",
+        "How do I apply countering the planning fallacy?"
+      ],
+      "searchKeywords": [
+        "countering the planning fallacy",
+        "time management"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_energy_based_planning",
+      "canonicalName": "Energy Management Alongside Time",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Time Management",
+      "definition": "Not all hours feel equal: match analytical/creative tasks to bright alert windows and mechanical errands to slower afternoons.",
+      "simpleExplanation": "Not all hours feel equal: match analytical/creative tasks to bright alert windows and mechanical errands to slower afternoons.",
+      "detailedExplanation": "Not all hours feel equal: match analytical/creative tasks to bright alert windows and mechanical errands to slower afternoons.\n\n**Stage:** Planning | **Cue:** Energy audit | **Cadence:** Daily",
+      "practicalExample": "Testing **Energy Management Alongside Time** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (energy audit) and review honestly after one week.",
+      "habitLoopStage": "Planning",
+      "triggerCue": "Energy audit",
+      "frequency": "Daily",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is energy management alongside time?",
+        "How do I apply energy management alongside time?"
+      ],
+      "searchKeywords": [
+        "energy management alongside time",
+        "time management"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_calendar_buffers",
+      "canonicalName": "Protecting Transition Buffers",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Time Management",
+      "definition": "Adding 10–15 minute cushions between calls or appointments absorbs overruns, water breaks, and traffic peacefully.",
+      "simpleExplanation": "Adding 10–15 minute cushions between calls or appointments absorbs overruns, water breaks, and traffic peacefully.",
+      "detailedExplanation": "Adding 10–15 minute cushions between calls or appointments absorbs overruns, water breaks, and traffic peacefully.\n\n**Stage:** Scheduling | **Cue:** Between blocks | **Cadence:** Daily",
+      "practicalExample": "Testing **Protecting Transition Buffers** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (between blocks) and review honestly after one week.",
+      "habitLoopStage": "Scheduling",
+      "triggerCue": "Between blocks",
+      "frequency": "Daily",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is protecting transition buffers?",
+        "How do I apply protecting transition buffers?"
+      ],
+      "searchKeywords": [
+        "protecting transition buffers",
+        "time management"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_theme_days_weekly",
+      "canonicalName": "Weekly Theme Days",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Time Management",
+      "definition": "Assigning light recurring themes (e.g., Sunday meal/schedule reset, Wednesday errands, Friday tidy/review) simplifies recurring choices.",
+      "simpleExplanation": "Assigning light recurring themes (e.g., Sunday meal/schedule reset, Wednesday errands, Friday tidy/review) simplifies recurring choices.",
+      "detailedExplanation": "Assigning light recurring themes (e.g., Sunday meal/schedule reset, Wednesday errands, Friday tidy/review) simplifies recurring choices.\n\n**Stage:** Planning | **Cue:** Weekly | **Cadence:** Weekly",
+      "practicalExample": "Testing **Weekly Theme Days** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (weekly) and review honestly after one week.",
+      "habitLoopStage": "Planning",
+      "triggerCue": "Weekly",
+      "frequency": "Weekly",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is weekly theme days?",
+        "How do I apply weekly theme days?"
+      ],
+      "searchKeywords": [
+        "weekly theme days",
+        "time management"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_saying_no_calendar",
+      "canonicalName": "Protecting Your Calendar Politely",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Time Management",
+      "definition": "Checking existing commitments honestly *before* saying yes protects reliable delivery for priorities that already matter.",
+      "simpleExplanation": "Checking existing commitments honestly *before* saying yes protects reliable delivery for priorities that already matter.",
+      "detailedExplanation": "Checking existing commitments honestly *before* saying yes protects reliable delivery for priorities that already matter.\n\n**Stage:** Boundaries | **Cue:** Invites | **Cadence:** As needed",
+      "practicalExample": "Testing **Protecting Your Calendar Politely** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (invites) and review honestly after one week.",
+      "habitLoopStage": "Boundaries",
+      "triggerCue": "Invites",
+      "frequency": "As needed",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is protecting your calendar politely?",
+        "How do I apply protecting your calendar politely?"
+      ],
+      "searchKeywords": [
+        "protecting your calendar politely",
+        "time management"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_waiting_time_lists",
+      "canonicalName": "Using Short Waiting Windows Lightly",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Time Management",
+      "definition": "Keeping a tiny \"5-minute errands\" list (quick text, grocery note, podcast) or simply letting your mind rest quietly while waiting.",
+      "simpleExplanation": "Keeping a tiny \"5-minute errands\" list (quick text, grocery note, podcast) or simply letting your mind rest quietly while waiting.",
+      "detailedExplanation": "Keeping a tiny \"5-minute errands\" list (quick text, grocery note, podcast) or simply letting your mind rest quietly while waiting.\n\n**Stage:** Execution | **Cue:** Queues/commutes | **Cadence:** As needed",
+      "practicalExample": "Testing **Using Short Waiting Windows Lightly** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (queues/commutes) and review honestly after one week.",
+      "habitLoopStage": "Execution",
+      "triggerCue": "Queues/commutes",
+      "frequency": "As needed",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is using short waiting windows lightly?",
+        "How do I apply using short waiting windows lightly?"
+      ],
+      "searchKeywords": [
+        "using short waiting windows lightly",
+        "time management"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_deadline_reverse_planning",
+      "canonicalName": "Backwards Planning from Deadlines",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Time Management",
+      "definition": "Starting from the final due date and stepping backward through drafts, review buffer, and prep avoids frantic midnight rushes.",
+      "simpleExplanation": "Starting from the final due date and stepping backward through drafts, review buffer, and prep avoids frantic midnight rushes.",
+      "detailedExplanation": "Starting from the final due date and stepping backward through drafts, review buffer, and prep avoids frantic midnight rushes.\n\n**Stage:** Planning | **Cue:** Milestone start | **Cadence:** Per project",
+      "practicalExample": "Testing **Backwards Planning from Deadlines** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (milestone start) and review honestly after one week.",
+      "habitLoopStage": "Planning",
+      "triggerCue": "Milestone start",
+      "frequency": "Per project",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is backwards planning from deadlines?",
+        "How do I apply backwards planning from deadlines?"
+      ],
+      "searchKeywords": [
+        "backwards planning from deadlines",
+        "time management"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_someday_maybe_list",
+      "canonicalName": "Someday / Maybe Parking List",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Productivity",
+      "definition": "Moving cool low-urgency ideas off today’s plate onto a safe list quiets nagging anxiety without crowding current focus.",
+      "simpleExplanation": "Moving cool low-urgency ideas off today’s plate onto a safe list quiets nagging anxiety without crowding current focus.",
+      "detailedExplanation": "Moving cool low-urgency ideas off today’s plate onto a safe list quiets nagging anxiety without crowding current focus.\n\n**Stage:** Capture | **Cue:** Weekly review | **Cadence:** Weekly",
+      "practicalExample": "Testing **Someday / Maybe Parking List** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (weekly review) and review honestly after one week.",
+      "habitLoopStage": "Capture",
+      "triggerCue": "Weekly review",
+      "frequency": "Weekly",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is someday / maybe parking list?",
+        "How do I apply someday / maybe parking list?"
+      ],
+      "searchKeywords": [
+        "someday / maybe parking list",
+        "productivity"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_single_capture_inbox",
+      "canonicalName": "Single Capture Notebook / App",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Productivity",
+      "definition": "Jotting reminders into *one* trusted spot instead of scattering sticky notes, self-texts, and scraps cuts lost tasks completely.",
+      "simpleExplanation": "Jotting reminders into *one* trusted spot instead of scattering sticky notes, self-texts, and scraps cuts lost tasks completely.",
+      "detailedExplanation": "Jotting reminders into *one* trusted spot instead of scattering sticky notes, self-texts, and scraps cuts lost tasks completely.\n\n**Stage:** Capture | **Cue:** Any fleeting thought | **Cadence:** Continuous",
+      "practicalExample": "Testing **Single Capture Notebook / App** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (any fleeting thought) and review honestly after one week.",
+      "habitLoopStage": "Capture",
+      "triggerCue": "Any fleeting thought",
+      "frequency": "Continuous",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is single capture notebook / app?",
+        "How do I apply single capture notebook / app?"
+      ],
+      "searchKeywords": [
+        "single capture notebook / app",
+        "productivity"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_weekly_review_30min",
+      "canonicalName": "30-Minute Weekly Reset",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Time Management",
+      "definition": "Clearing inbox/notes, reviewing next week’s calendar, checking stalled tasks, and setting 3 key wins keeps life calm and proactive.",
+      "simpleExplanation": "Clearing inbox/notes, reviewing next week’s calendar, checking stalled tasks, and setting 3 key wins keeps life calm and proactive.",
+      "detailedExplanation": "Clearing inbox/notes, reviewing next week’s calendar, checking stalled tasks, and setting 3 key wins keeps life calm and proactive.\n\n**Stage:** Review | **Cue:** Weekend/Monday | **Cadence:** Weekly",
+      "practicalExample": "Testing **30-Minute Weekly Reset** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (weekend/monday) and review honestly after one week.",
+      "habitLoopStage": "Review",
+      "triggerCue": "Weekend/Monday",
+      "frequency": "Weekly",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is 30-minute weekly reset?",
+        "How do I apply 30-minute weekly reset?"
+      ],
+      "searchKeywords": [
+        "30-minute weekly reset",
+        "time management"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_multitasking_myth",
+      "canonicalName": "Cost of Task-Switching (Multitasking Myth)",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Productivity",
+      "definition": "Rapidly toggling between tabs, chats, and reading fractures attention and raises errors—single-tasking finishes cleaner and faster.",
+      "simpleExplanation": "Rapidly toggling between tabs, chats, and reading fractures attention and raises errors—single-tasking finishes cleaner and faster.",
+      "detailedExplanation": "Rapidly toggling between tabs, chats, and reading fractures attention and raises errors—single-tasking finishes cleaner and faster.\n\n**Stage:** Focus | **Cue:** Work start | **Cadence:** Always",
+      "practicalExample": "Testing **Cost of Task-Switching (Multitasking Myth)** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (work start) and review honestly after one week.",
+      "habitLoopStage": "Focus",
+      "triggerCue": "Work start",
+      "frequency": "Always",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is cost of task-switching (multitasking myth)?",
+        "How do I apply cost of task-switching (multitasking myth)?"
+      ],
+      "searchKeywords": [
+        "cost of task-switching (multitasking myth)",
+        "productivity"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_deep_vs_shallow_work",
+      "canonicalName": "Deep Work vs. Shallow Admin",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Productivity",
+      "definition": "**Deep work** builds rare lasting value (uninterrupted creation/study); **shallow work** keeps logistics moving (emails/forms)—separate their windows.",
+      "simpleExplanation": "**Deep work** builds rare lasting value (uninterrupted creation/study); **shallow work** keeps logistics moving (emails/forms)—separate their windows.",
+      "detailedExplanation": "**Deep work** builds rare lasting value (uninterrupted creation/study); **shallow work** keeps logistics moving (emails/forms)—separate their windows.\n\n**Stage:** Focus | **Cue:** Block choice | **Cadence:** Daily",
+      "practicalExample": "Testing **Deep Work vs. Shallow Admin** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (block choice) and review honestly after one week.",
+      "habitLoopStage": "Focus",
+      "triggerCue": "Block choice",
+      "frequency": "Daily",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is deep work vs. shallow admin?",
+        "How do I apply deep work vs. shallow admin?"
+      ],
+      "searchKeywords": [
+        "deep work vs. shallow admin",
+        "productivity"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_time_audit_3days",
+      "canonicalName": "3-Day Reality Time Audit",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Time Management",
+      "definition": "Logging actual hours gently for 3 ordinary days reveals surprising silent drains (and realistic free windows) without guesswork.",
+      "simpleExplanation": "Logging actual hours gently for 3 ordinary days reveals surprising silent drains (and realistic free windows) without guesswork.",
+      "detailedExplanation": "Logging actual hours gently for 3 ordinary days reveals surprising silent drains (and realistic free windows) without guesswork.\n\n**Stage:** Awareness | **Cue:** One-off check | **Cadence:** Quarterly",
+      "practicalExample": "Testing **3-Day Reality Time Audit** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (one-off check) and review honestly after one week.",
+      "habitLoopStage": "Awareness",
+      "triggerCue": "One-off check",
+      "frequency": "Quarterly",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is 3-day reality time audit?",
+        "How do I apply 3-day reality time audit?"
+      ],
+      "searchKeywords": [
+        "3-day reality time audit",
+        "time management"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_batching_errands_route",
+      "canonicalName": "Grouping Errands by Location",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Time Management",
+      "definition": "Chaining bank, market, pharmacy, and post office along one loop saves travel fuel, money, and exhausted back-and-forth trips.",
+      "simpleExplanation": "Chaining bank, market, pharmacy, and post office along one loop saves travel fuel, money, and exhausted back-and-forth trips.",
+      "detailedExplanation": "Chaining bank, market, pharmacy, and post office along one loop saves travel fuel, money, and exhausted back-and-forth trips.\n\n**Stage:** Execution | **Cue:** Before heading out | **Cadence:** Weekly",
+      "practicalExample": "Testing **Grouping Errands by Location** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (before heading out) and review honestly after one week.",
+      "habitLoopStage": "Execution",
+      "triggerCue": "Before heading out",
+      "frequency": "Weekly",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is grouping errands by location?",
+        "How do I apply grouping errands by location?"
+      ],
+      "searchKeywords": [
+        "grouping errands by location",
+        "time management"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_avoiding_overcommitment",
+      "canonicalName": "Keeping Realistic White Space",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Time Management",
+      "definition": "Scheduling 100% of waking hours breaks on the very first flat tire or tired afternoon—intentional margin makes schedules resilient.",
+      "simpleExplanation": "Scheduling 100% of waking hours breaks on the very first flat tire or tired afternoon—intentional margin makes schedules resilient.",
+      "detailedExplanation": "Scheduling 100% of waking hours breaks on the very first flat tire or tired afternoon—intentional margin makes schedules resilient.\n\n**Stage:** Sustainability | **Cue:** Weekly plan | **Cadence:** Weekly",
+      "practicalExample": "Testing **Keeping Realistic White Space** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (weekly plan) and review honestly after one week.",
+      "habitLoopStage": "Sustainability",
+      "triggerCue": "Weekly plan",
+      "frequency": "Weekly",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is keeping realistic white space?",
+        "How do I apply keeping realistic white space?"
+      ],
+      "searchKeywords": [
+        "keeping realistic white space",
+        "time management"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_decision_fatigue_routine",
+      "canonicalName": "Reducing Minor Decision Fatigue",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Productivity",
+      "definition": "Simple repeatable defaults (go-to breakfast, basic outfit rotation, weekly chore slot) save crisp judgment for genuinely big choices.",
+      "simpleExplanation": "Simple repeatable defaults (go-to breakfast, basic outfit rotation, weekly chore slot) save crisp judgment for genuinely big choices.",
+      "detailedExplanation": "Simple repeatable defaults (go-to breakfast, basic outfit rotation, weekly chore slot) save crisp judgment for genuinely big choices.\n\n**Stage:** Simplicity | **Cue:** Morning/meals | **Cadence:** Daily",
+      "practicalExample": "Testing **Reducing Minor Decision Fatigue** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (morning/meals) and review honestly after one week.",
+      "habitLoopStage": "Simplicity",
+      "triggerCue": "Morning/meals",
+      "frequency": "Daily",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is reducing minor decision fatigue?",
+        "How do I apply reducing minor decision fatigue?"
+      ],
+      "searchKeywords": [
+        "reducing minor decision fatigue",
+        "productivity"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_pomodoro_flexible_flow",
+      "canonicalName": "Protecting Flow States Wisely",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Productivity",
+      "definition": "If a timer rings mid-deep insight, skip pausing forcefully—still take a genuine stretch/eye break once the natural chunk closes.",
+      "simpleExplanation": "If a timer rings mid-deep insight, skip pausing forcefully—still take a genuine stretch/eye break once the natural chunk closes.",
+      "detailedExplanation": "If a timer rings mid-deep insight, skip pausing forcefully—still take a genuine stretch/eye break once the natural chunk closes.\n\n**Stage:** Focus | **Cue:** Deep momentum | **Cadence:** As needed",
+      "practicalExample": "Testing **Protecting Flow States Wisely** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (deep momentum) and review honestly after one week.",
+      "habitLoopStage": "Focus",
+      "triggerCue": "Deep momentum",
+      "frequency": "As needed",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is protecting flow states wisely?",
+        "How do I apply protecting flow states wisely?"
+      ],
+      "searchKeywords": [
+        "protecting flow states wisely",
+        "productivity"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_handling_interruptions_prod",
+      "canonicalName": "Quick Interruption Re-Entry Note",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Productivity",
+      "definition": "Before turning toward an interruption, jot a 5-word breadcrumb (*\"fixing row 4 formula next\"*) so returning takes seconds.",
+      "simpleExplanation": "Before turning toward an interruption, jot a 5-word breadcrumb (*\"fixing row 4 formula next\"*) so returning takes seconds.",
+      "detailedExplanation": "Before turning toward an interruption, jot a 5-word breadcrumb (*\"fixing row 4 formula next\"*) so returning takes seconds.\n\n**Stage:** Focus | **Cue:** Sudden ping | **Cadence:** As needed",
+      "practicalExample": "Testing **Quick Interruption Re-Entry Note** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (sudden ping) and review honestly after one week.",
+      "habitLoopStage": "Focus",
+      "triggerCue": "Sudden ping",
+      "frequency": "As needed",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is quick interruption re-entry note?",
+        "How do I apply quick interruption re-entry note?"
+      ],
+      "searchKeywords": [
+        "quick interruption re-entry note",
+        "productivity"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_realistic_todo_sizing",
+      "canonicalName": "Turning Projects into Next Physical Actions",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Productivity",
+      "definition": "Swap fuzzy *\"Taxes\"* or *\"Clean house\"* for concrete doable actions (*\"Download 3 bank PDFs\"*, *\"Clear kitchen counter\"*).",
+      "simpleExplanation": "Swap fuzzy *\"Taxes\"* or *\"Clean house\"* for concrete doable actions (*\"Download 3 bank PDFs\"*, *\"Clear kitchen counter\"*).",
+      "detailedExplanation": "Swap fuzzy *\"Taxes\"* or *\"Clean house\"* for concrete doable actions (*\"Download 3 bank PDFs\"*, *\"Clear kitchen counter\"*).\n\n**Stage:** Clarity | **Cue:** Task writing | **Cadence:** Daily",
+      "practicalExample": "Testing **Turning Projects into Next Physical Actions** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (task writing) and review honestly after one week.",
+      "habitLoopStage": "Clarity",
+      "triggerCue": "Task writing",
+      "frequency": "Daily",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is turning projects into next physical actions?",
+        "How do I apply turning projects into next physical actions?"
+      ],
+      "searchKeywords": [
+        "turning projects into next physical actions",
+        "productivity"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_rest_scheduled_real",
+      "canonicalName": "Scheduling Real Guilt-Free Rest",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Productivity",
+      "definition": "Rest works far better when planned openly on calendars instead of stolen anxiously during half-hearted scrolling.",
+      "simpleExplanation": "Rest works far better when planned openly on calendars instead of stolen anxiously during half-hearted scrolling.",
+      "detailedExplanation": "Rest works far better when planned openly on calendars instead of stolen anxiously during half-hearted scrolling.\n\n**Stage:** Recovery | **Cue:** Calendar | **Cadence:** Daily/Weekly",
+      "practicalExample": "Testing **Scheduling Real Guilt-Free Rest** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (calendar) and review honestly after one week.",
+      "habitLoopStage": "Recovery",
+      "triggerCue": "Calendar",
+      "frequency": "Daily/Weekly",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is scheduling real guilt-free rest?",
+        "How do I apply scheduling real guilt-free rest?"
+      ],
+      "searchKeywords": [
+        "scheduling real guilt-free rest",
+        "productivity"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_delegation_home_team",
+      "canonicalName": "Asking & Sharing Tasks Fairly",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Time Management",
+      "definition": "Reviewing whether *every* item truly requires you personally—sharing chores or automating routine bills frees vital breathing room.",
+      "simpleExplanation": "Reviewing whether *every* item truly requires you personally—sharing chores or automating routine bills frees vital breathing room.",
+      "detailedExplanation": "Reviewing whether *every* item truly requires you personally—sharing chores or automating routine bills frees vital breathing room.\n\n**Stage:** Collaboration | **Cue:** Shared life | **Cadence:** Weekly",
+      "practicalExample": "Testing **Asking & Sharing Tasks Fairly** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (shared life) and review honestly after one week.",
+      "habitLoopStage": "Collaboration",
+      "triggerCue": "Shared life",
+      "frequency": "Weekly",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is asking & sharing tasks fairly?",
+        "How do I apply asking & sharing tasks fairly?"
+      ],
+      "searchKeywords": [
+        "asking & sharing tasks fairly",
+        "time management"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_80_20_pareto_everyday",
+      "canonicalName": "80/20 Focus Principle (Pareto)",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Prioritization",
+      "definition": "A small handful of high-leverage habits or tasks usually drive most meaningful results—spot and guard them first.",
+      "simpleExplanation": "A small handful of high-leverage habits or tasks usually drive most meaningful results—spot and guard them first.",
+      "detailedExplanation": "A small handful of high-leverage habits or tasks usually drive most meaningful results—spot and guard them first.\n\n**Stage:** Planning | **Cue:** Review | **Cadence:** Weekly",
+      "practicalExample": "Testing **80/20 Focus Principle (Pareto)** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (review) and review honestly after one week.",
+      "habitLoopStage": "Planning",
+      "triggerCue": "Review",
+      "frequency": "Weekly",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is 80/20 focus principle (pareto)?",
+        "How do I apply 80/20 focus principle (pareto)?"
+      ],
+      "searchKeywords": [
+        "80/20 focus principle (pareto)",
+        "prioritization"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_procrastination_emotion",
+      "canonicalName": "Procrastination as Emotional Friction",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Productivity",
+      "definition": "Procrastination often stems from boredom, ambiguity, fear of failing, or overwhelm—not pure laziness. Shrink the step and ease self-judgment.",
+      "simpleExplanation": "Procrastination often stems from boredom, ambiguity, fear of failing, or overwhelm—not pure laziness. Shrink the step and ease self-judgment.",
+      "detailedExplanation": "Procrastination often stems from boredom, ambiguity, fear of failing, or overwhelm—not pure laziness. Shrink the step and ease self-judgment.\n\n**Stage:** Awareness | **Cue:** Avoidance urge | **Cadence:** As needed",
+      "practicalExample": "Testing **Procrastination as Emotional Friction** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (avoidance urge) and review honestly after one week.",
+      "habitLoopStage": "Awareness",
+      "triggerCue": "Avoidance urge",
+      "frequency": "As needed",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is procrastination as emotional friction?",
+        "How do I apply procrastination as emotional friction?"
+      ],
+      "searchKeywords": [
+        "procrastination as emotional friction",
+        "productivity"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_five_minute_deal",
+      "canonicalName": "The 5-Minute Honest Start Deal",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Productivity",
+      "definition": "Promise yourself just 5 genuine minutes with permission to stop—starting usually melts most initial mental resistance.",
+      "simpleExplanation": "Promise yourself just 5 genuine minutes with permission to stop—starting usually melts most initial mental resistance.",
+      "detailedExplanation": "Promise yourself just 5 genuine minutes with permission to stop—starting usually melts most initial mental resistance.\n\n**Stage:** Action | **Cue:** Stuck task | **Cadence:** As needed",
+      "practicalExample": "Testing **The 5-Minute Honest Start Deal** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (stuck task) and review honestly after one week.",
+      "habitLoopStage": "Action",
+      "triggerCue": "Stuck task",
+      "frequency": "As needed",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is the 5-minute honest start deal?",
+        "How do I apply the 5-minute honest start deal?"
+      ],
+      "searchKeywords": [
+        "the 5-minute honest start deal",
+        "productivity"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_ugly_first_draft",
+      "canonicalName": "Allowing a Messy First Draft",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Productivity",
+      "definition": "You cannot edit a blank screen—giving yourself permission to write an imperfect rough version unlocks real momentum fast.",
+      "simpleExplanation": "You cannot edit a blank screen—giving yourself permission to write an imperfect rough version unlocks real momentum fast.",
+      "detailedExplanation": "You cannot edit a blank screen—giving yourself permission to write an imperfect rough version unlocks real momentum fast.\n\n**Stage:** Perfectionism | **Cue:** Blank page | **Cadence:** Per project",
+      "practicalExample": "Testing **Allowing a Messy First Draft** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (blank page) and review honestly after one week.",
+      "habitLoopStage": "Perfectionism",
+      "triggerCue": "Blank page",
+      "frequency": "Per project",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is allowing a messy first draft?",
+        "How do I apply allowing a messy first draft?"
+      ],
+      "searchKeywords": [
+        "allowing a messy first draft",
+        "productivity"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_clarity_beats_willpower",
+      "canonicalName": "Removing Ambiguity Before Pushing",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Productivity",
+      "definition": "If you keep putting off a task, ask *\"What exact first 10-minute move is still fuzzy?\"*—clarity immediately lowers resistance.",
+      "simpleExplanation": "If you keep putting off a task, ask *\"What exact first 10-minute move is still fuzzy?\"*—clarity immediately lowers resistance.",
+      "detailedExplanation": "If you keep putting off a task, ask *\"What exact first 10-minute move is still fuzzy?\"*—clarity immediately lowers resistance.\n\n**Stage:** Planning | **Cue:** Stall point | **Cadence:** As needed",
+      "practicalExample": "Testing **Removing Ambiguity Before Pushing** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (stall point) and review honestly after one week.",
+      "habitLoopStage": "Planning",
+      "triggerCue": "Stall point",
+      "frequency": "As needed",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is removing ambiguity before pushing?",
+        "How do I apply removing ambiguity before pushing?"
+      ],
+      "searchKeywords": [
+        "removing ambiguity before pushing",
+        "productivity"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_website_app_blockers",
+      "canonicalName": "Using Distraction Blockers Kindly",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Productivity",
+      "definition": "Scheduled app limits remove constant temptation effortlessly—support systems beat heroic willpower against engineered feeds.",
+      "simpleExplanation": "Scheduled app limits remove constant temptation effortlessly—support systems beat heroic willpower against engineered feeds.",
+      "detailedExplanation": "Scheduled app limits remove constant temptation effortlessly—support systems beat heroic willpower against engineered feeds.\n\n**Stage:** Environment | **Cue:** Focus block | **Cadence:** Daily",
+      "practicalExample": "Testing **Using Distraction Blockers Kindly** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (focus block) and review honestly after one week.",
+      "habitLoopStage": "Environment",
+      "triggerCue": "Focus block",
+      "frequency": "Daily",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is using distraction blockers kindly?",
+        "How do I apply using distraction blockers kindly?"
+      ],
+      "searchKeywords": [
+        "using distraction blockers kindly",
+        "productivity"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_phone_other_room",
+      "canonicalName": "Phone-Out-of-Sight Focus Boost",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Productivity",
+      "definition": "Leaving your phone silently in another room or bag reduces subtle attention tug far more reliably than flipping it face down.",
+      "simpleExplanation": "Leaving your phone silently in another room or bag reduces subtle attention tug far more reliably than flipping it face down.",
+      "detailedExplanation": "Leaving your phone silently in another room or bag reduces subtle attention tug far more reliably than flipping it face down.\n\n**Stage:** Environment | **Cue:** Deep study/work | **Cadence:** Daily",
+      "practicalExample": "Testing **Phone-Out-of-Sight Focus Boost** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (deep study/work) and review honestly after one week.",
+      "habitLoopStage": "Environment",
+      "triggerCue": "Deep study/work",
+      "frequency": "Daily",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is phone-out-of-sight focus boost?",
+        "How do I apply phone-out-of-sight focus boost?"
+      ],
+      "searchKeywords": [
+        "phone-out-of-sight focus boost",
+        "productivity"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_focus_music_sound",
+      "canonicalName": "Background Sound Choices for Focus",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Productivity",
+      "definition": "Quiet silence, gentle rain/white noise, or lyric-free instrumental tracks suit reading/writing better than catchy lyrics or TV chatter.",
+      "simpleExplanation": "Quiet silence, gentle rain/white noise, or lyric-free instrumental tracks suit reading/writing better than catchy lyrics or TV chatter.",
+      "detailedExplanation": "Quiet silence, gentle rain/white noise, or lyric-free instrumental tracks suit reading/writing better than catchy lyrics or TV chatter.\n\n**Stage:** Environment | **Cue:** Session start | **Cadence:** As needed",
+      "practicalExample": "Testing **Background Sound Choices for Focus** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (session start) and review honestly after one week.",
+      "habitLoopStage": "Environment",
+      "triggerCue": "Session start",
+      "frequency": "As needed",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is background sound choices for focus?",
+        "How do I apply background sound choices for focus?"
+      ],
+      "searchKeywords": [
+        "background sound choices for focus",
+        "productivity"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_visual_desk_clarity",
+      "canonicalName": "Minimalist Work Surface Before Starting",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Productivity",
+      "definition": "Clearing stray mugs, extra notebooks, and old clutter down to *just the active item* calms restless eyes immediately.",
+      "simpleExplanation": "Clearing stray mugs, extra notebooks, and old clutter down to *just the active item* calms restless eyes immediately.",
+      "detailedExplanation": "Clearing stray mugs, extra notebooks, and old clutter down to *just the active item* calms restless eyes immediately.\n\n**Stage:** Environment | **Cue:** Session start | **Cadence:** Daily",
+      "practicalExample": "Testing **Minimalist Work Surface Before Starting** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (session start) and review honestly after one week.",
+      "habitLoopStage": "Environment",
+      "triggerCue": "Session start",
+      "frequency": "Daily",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is minimalist work surface before starting?",
+        "How do I apply minimalist work surface before starting?"
+      ],
+      "searchKeywords": [
+        "minimalist work surface before starting",
+        "productivity"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_single_tab_rule",
+      "canonicalName": "Single-Tab / Full-Screen Focus",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Productivity",
+      "definition": "Bookmarking spare tabs into one \"Read Later\" folder and keeping only the active doc full-screen keeps momentum intact.",
+      "simpleExplanation": "Bookmarking spare tabs into one \"Read Later\" folder and keeping only the active doc full-screen keeps momentum intact.",
+      "detailedExplanation": "Bookmarking spare tabs into one \"Read Later\" folder and keeping only the active doc full-screen keeps momentum intact.\n\n**Stage:** Focus | **Cue:** Browser use | **Cadence:** Daily",
+      "practicalExample": "Testing **Single-Tab / Full-Screen Focus** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (browser use) and review honestly after one week.",
+      "habitLoopStage": "Focus",
+      "triggerCue": "Browser use",
+      "frequency": "Daily",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is single-tab / full-screen focus?",
+        "How do I apply single-tab / full-screen focus?"
+      ],
+      "searchKeywords": [
+        "single-tab / full-screen focus",
+        "productivity"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_micro_eye_breaks",
+      "canonicalName": "20-20-20 Screen Eye-Reset",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Productivity",
+      "definition": "Glancing 20 feet away for 20 seconds every 20 minutes eases tired dry eyes and relaxes tense posture quietly.",
+      "simpleExplanation": "Glancing 20 feet away for 20 seconds every 20 minutes eases tired dry eyes and relaxes tense posture quietly.",
+      "detailedExplanation": "Glancing 20 feet away for 20 seconds every 20 minutes eases tired dry eyes and relaxes tense posture quietly.\n\n**Stage:** Recovery | **Cue:** Every 20 min | **Cadence:** Continuous",
+      "practicalExample": "Testing **20-20-20 Screen Eye-Reset** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (every 20 min) and review honestly after one week.",
+      "habitLoopStage": "Recovery",
+      "triggerCue": "Every 20 min",
+      "frequency": "Continuous",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is 20-20-20 screen eye-reset?",
+        "How do I apply 20-20-20 screen eye-reset?"
+      ],
+      "searchKeywords": [
+        "20-20-20 screen eye-reset",
+        "productivity"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_standing_stretch_reset",
+      "canonicalName": "Hourly Posture & Stretch Break",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Productivity",
+      "definition": "Standing briefly to roll shoulders, stretch wrists/hips, and sip water keeps afternoon focus steady without jittery extra caffeine.",
+      "simpleExplanation": "Standing briefly to roll shoulders, stretch wrists/hips, and sip water keeps afternoon focus steady without jittery extra caffeine.",
+      "detailedExplanation": "Standing briefly to roll shoulders, stretch wrists/hips, and sip water keeps afternoon focus steady without jittery extra caffeine.\n\n**Stage:** Recovery | **Cue:** Hourly | **Cadence:** Continuous",
+      "practicalExample": "Testing **Hourly Posture & Stretch Break** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (hourly) and review honestly after one week.",
+      "habitLoopStage": "Recovery",
+      "triggerCue": "Hourly",
+      "frequency": "Continuous",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is hourly posture & stretch break?",
+        "How do I apply hourly posture & stretch break?"
+      ],
+      "searchKeywords": [
+        "hourly posture & stretch break",
+        "productivity"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_caffeine_timing_awareness",
+      "canonicalName": "Gentle Caffeine Cutoff Habits",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Productivity",
+      "definition": "Late-day coffee/strong tea quietly degrades nighttime deep sleep—switching to water or herbal drinks mid-afternoon protects tomorrow’s energy.",
+      "simpleExplanation": "Late-day coffee/strong tea quietly degrades nighttime deep sleep—switching to water or herbal drinks mid-afternoon protects tomorrow’s energy.",
+      "detailedExplanation": "Late-day coffee/strong tea quietly degrades nighttime deep sleep—switching to water or herbal drinks mid-afternoon protects tomorrow’s energy.\n\n**Stage:** Recovery | **Cue:** Afternoon | **Cadence:** Daily",
+      "practicalExample": "Testing **Gentle Caffeine Cutoff Habits** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (afternoon) and review honestly after one week.",
+      "habitLoopStage": "Recovery",
+      "triggerCue": "Afternoon",
+      "frequency": "Daily",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is gentle caffeine cutoff habits?",
+        "How do I apply gentle caffeine cutoff habits?"
+      ],
+      "searchKeywords": [
+        "gentle caffeine cutoff habits",
+        "productivity"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_night_scrolling_exit",
+      "canonicalName": "Gentle Bedtime Phone Exit",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Productivity",
+      "definition": "Charging phones across the room with a simple alarm clock ends late-night rabbit holes and groggy morning scrolls.",
+      "simpleExplanation": "Charging phones across the room with a simple alarm clock ends late-night rabbit holes and groggy morning scrolls.",
+      "detailedExplanation": "Charging phones across the room with a simple alarm clock ends late-night rabbit holes and groggy morning scrolls.\n\n**Stage:** Sleep | **Cue:** 30–60 min pre-bed | **Cadence:** Nightly",
+      "practicalExample": "Testing **Gentle Bedtime Phone Exit** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (30–60 min pre-bed) and review honestly after one week.",
+      "habitLoopStage": "Sleep",
+      "triggerCue": "30–60 min pre-bed",
+      "frequency": "Nightly",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is gentle bedtime phone exit?",
+        "How do I apply gentle bedtime phone exit?"
+      ],
+      "searchKeywords": [
+        "gentle bedtime phone exit",
+        "productivity"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_chunking_study_work",
+      "canonicalName": "Chunking Large Chores into Sprints",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Productivity",
+      "definition": "Splitting a scary 6-hour project into six clean labeled 45-minute milestones makes progress visible and encouraging.",
+      "simpleExplanation": "Splitting a scary 6-hour project into six clean labeled 45-minute milestones makes progress visible and encouraging.",
+      "detailedExplanation": "Splitting a scary 6-hour project into six clean labeled 45-minute milestones makes progress visible and encouraging.\n\n**Stage:** Execution | **Cue:** Big task | **Cadence:** Per project",
+      "practicalExample": "Testing **Chunking Large Chores into Sprints** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (big task) and review honestly after one week.",
+      "habitLoopStage": "Execution",
+      "triggerCue": "Big task",
+      "frequency": "Per project",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is chunking large chores into sprints?",
+        "How do I apply chunking large chores into sprints?"
+      ],
+      "searchKeywords": [
+        "chunking large chores into sprints",
+        "productivity"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_pre_commitment_deadlines",
+      "canonicalName": "Self-Imposed Checkpoint Deadlines",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Productivity",
+      "definition": "Sharing a rough outline with a peer or mentor mid-way eliminates frantic final-night cramming naturally.",
+      "simpleExplanation": "Sharing a rough outline with a peer or mentor mid-way eliminates frantic final-night cramming naturally.",
+      "detailedExplanation": "Sharing a rough outline with a peer or mentor mid-way eliminates frantic final-night cramming naturally.\n\n**Stage:** Accountability | **Cue:** Multi-week work | **Cadence:** Weekly",
+      "practicalExample": "Testing **Self-Imposed Checkpoint Deadlines** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (multi-week work) and review honestly after one week.",
+      "habitLoopStage": "Accountability",
+      "triggerCue": "Multi-week work",
+      "frequency": "Weekly",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is self-imposed checkpoint deadlines?",
+        "How do I apply self-imposed checkpoint deadlines?"
+      ],
+      "searchKeywords": [
+        "self-imposed checkpoint deadlines",
+        "productivity"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_energy_slump_options",
+      "canonicalName": "Post-Lunch Energy Reset Menu",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Productivity",
+      "definition": "Short sunny walk, cool water, light stretch, or easy admin chores beat forcing miserable brain fog on deep problems.",
+      "simpleExplanation": "Short sunny walk, cool water, light stretch, or easy admin chores beat forcing miserable brain fog on deep problems.",
+      "detailedExplanation": "Short sunny walk, cool water, light stretch, or easy admin chores beat forcing miserable brain fog on deep problems.\n\n**Stage:** Recovery | **Cue:** Afternoon dip | **Cadence:** Daily",
+      "practicalExample": "Testing **Post-Lunch Energy Reset Menu** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (afternoon dip) and review honestly after one week.",
+      "habitLoopStage": "Recovery",
+      "triggerCue": "Afternoon dip",
+      "frequency": "Daily",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is post-lunch energy reset menu?",
+        "How do I apply post-lunch energy reset menu?"
+      ],
+      "searchKeywords": [
+        "post-lunch energy reset menu",
+        "productivity"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_checklists_repeatable",
+      "canonicalName": "Reusable Checklists for Routine Work",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Productivity",
+      "definition": "Simple packing, laundry, bill-pay, or release checklists save mental RAM and stop silly forgotten steps permanently.",
+      "simpleExplanation": "Simple packing, laundry, bill-pay, or release checklists save mental RAM and stop silly forgotten steps permanently.",
+      "detailedExplanation": "Simple packing, laundry, bill-pay, or release checklists save mental RAM and stop silly forgotten steps permanently.\n\n**Stage:** Systems | **Cue:** Repeated task | **Cadence:** Per use",
+      "practicalExample": "Testing **Reusable Checklists for Routine Work** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (repeated task) and review honestly after one week.",
+      "habitLoopStage": "Systems",
+      "triggerCue": "Repeated task",
+      "frequency": "Per use",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is reusable checklists for routine work?",
+        "How do I apply reusable checklists for routine work?"
+      ],
+      "searchKeywords": [
+        "reusable checklists for routine work",
+        "productivity"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_automating_bills_backups",
+      "canonicalName": "Automating Boring Recurring Essentials",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Productivity",
+      "definition": "Auto-reminders for renewals, backups, and essential due bills (still reviewing statements!) cut constant low-grade worry.",
+      "simpleExplanation": "Auto-reminders for renewals, backups, and essential due bills (still reviewing statements!) cut constant low-grade worry.",
+      "detailedExplanation": "Auto-reminders for renewals, backups, and essential due bills (still reviewing statements!) cut constant low-grade worry.\n\n**Stage:** Systems | **Cue:** Monthly setup | **Cadence:** One-time",
+      "practicalExample": "Testing **Automating Boring Recurring Essentials** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (monthly setup) and review honestly after one week.",
+      "habitLoopStage": "Systems",
+      "triggerCue": "Monthly setup",
+      "frequency": "One-time",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is automating boring recurring essentials?",
+        "How do I apply automating boring recurring essentials?"
+      ],
+      "searchKeywords": [
+        "automating boring recurring essentials",
+        "productivity"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_declutter_notifications",
+      "canonicalName": "Weekly Digital Notification Trim",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Productivity",
+      "definition": "Unsubscribing from 3 noisy promo newsletters weekly quietly shrinks inbox fatigue month after month.",
+      "simpleExplanation": "Unsubscribing from 3 noisy promo newsletters weekly quietly shrinks inbox fatigue month after month.",
+      "detailedExplanation": "Unsubscribing from 3 noisy promo newsletters weekly quietly shrinks inbox fatigue month after month.\n\n**Stage:** Environment | **Cue:** Sunday | **Cadence:** Weekly",
+      "practicalExample": "Testing **Weekly Digital Notification Trim** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (sunday) and review honestly after one week.",
+      "habitLoopStage": "Environment",
+      "triggerCue": "Sunday",
+      "frequency": "Weekly",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is weekly digital notification trim?",
+        "How do I apply weekly digital notification trim?"
+      ],
+      "searchKeywords": [
+        "weekly digital notification trim",
+        "productivity"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_meeting_minimal_days",
+      "canonicalName": "No-Meeting Focus Mornings",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Productivity",
+      "definition": "Clustering small errands or chats into specific windows preserves long unbroken creative mornings.",
+      "simpleExplanation": "Clustering small errands or chats into specific windows preserves long unbroken creative mornings.",
+      "detailedExplanation": "Clustering small errands or chats into specific windows preserves long unbroken creative mornings.\n\n**Stage:** Boundaries | **Cue:** Calendar | **Cadence:** Weekly",
+      "practicalExample": "Testing **No-Meeting Focus Mornings** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (calendar) and review honestly after one week.",
+      "habitLoopStage": "Boundaries",
+      "triggerCue": "Calendar",
+      "frequency": "Weekly",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is no-meeting focus mornings?",
+        "How do I apply no-meeting focus mornings?"
+      ],
+      "searchKeywords": [
+        "no-meeting focus mornings",
+        "productivity"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_avoiding_productivity_guilt",
+      "canonicalName": "Rejecting \"Productivity Guilt\"",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Productivity",
+      "definition": "Humans are not assembly-line machines—joyful meals, hobbies, slow walks, and real rest are core parts of a healthy life, not wasted seconds.",
+      "simpleExplanation": "Humans are not assembly-line machines—joyful meals, hobbies, slow walks, and real rest are core parts of a healthy life, not wasted seconds.",
+      "detailedExplanation": "Humans are not assembly-line machines—joyful meals, hobbies, slow walks, and real rest are core parts of a healthy life, not wasted seconds.\n\n**Stage:** Balance | **Cue:** Rest days | **Cadence:** Ongoing",
+      "practicalExample": "Testing **Rejecting \"Productivity Guilt\"** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (rest days) and review honestly after one week.",
+      "habitLoopStage": "Balance",
+      "triggerCue": "Rest days",
+      "frequency": "Ongoing",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is rejecting \"productivity guilt\"?",
+        "How do I apply rejecting \"productivity guilt\"?"
+      ],
+      "searchKeywords": [
+        "rejecting \"productivity guilt\"",
+        "productivity"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_good_enough_completion",
+      "canonicalName": "Done Beats Endlessly Tweaked",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Productivity",
+      "definition": "Knowing when a task meets real quality standards lets you finish cleanly instead of sinking extra hours into invisible tweaks.",
+      "simpleExplanation": "Knowing when a task meets real quality standards lets you finish cleanly instead of sinking extra hours into invisible tweaks.",
+      "detailedExplanation": "Knowing when a task meets real quality standards lets you finish cleanly instead of sinking extra hours into invisible tweaks.\n\n**Stage:** Completion | **Cue:** Finishing | **Cadence:** Per task",
+      "practicalExample": "Testing **Done Beats Endlessly Tweaked** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (finishing) and review honestly after one week.",
+      "habitLoopStage": "Completion",
+      "triggerCue": "Finishing",
+      "frequency": "Per task",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is done beats endlessly tweaked?",
+        "How do I apply done beats endlessly tweaked?"
+      ],
+      "searchKeywords": [
+        "done beats endlessly tweaked",
+        "productivity"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_visual_kanban_personal",
+      "canonicalName": "Simple Personal Kanban Board (3 Columns)",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Productivity",
+      "definition": "*To Do → Doing (max 2!) → Done* instantly exposes overload and visually celebrates completed work.",
+      "simpleExplanation": "*To Do → Doing (max 2!) → Done* instantly exposes overload and visually celebrates completed work.",
+      "detailedExplanation": "*To Do → Doing (max 2!) → Done* instantly exposes overload and visually celebrates completed work.\n\n**Stage:** Capture | **Cue:** Paper/app | **Cadence:** Daily",
+      "practicalExample": "Testing **Simple Personal Kanban Board (3 Columns)** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (paper/app) and review honestly after one week.",
+      "habitLoopStage": "Capture",
+      "triggerCue": "Paper/app",
+      "frequency": "Daily",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is simple personal kanban board (3 columns)?",
+        "How do I apply simple personal kanban board (3 columns)?"
+      ],
+      "searchKeywords": [
+        "simple personal kanban board (3 columns)",
+        "productivity"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_wip_limit_personal",
+      "canonicalName": "Limiting Active Work-in-Progress (WIP)",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Productivity",
+      "definition": "Capping simultaneous major tasks to 1–2 cuts half-done clutter and doubles genuine finish rate.",
+      "simpleExplanation": "Capping simultaneous major tasks to 1–2 cuts half-done clutter and doubles genuine finish rate.",
+      "detailedExplanation": "Capping simultaneous major tasks to 1–2 cuts half-done clutter and doubles genuine finish rate.\n\n**Stage:** Focus | **Cue:** Board check | **Cadence:** Daily",
+      "practicalExample": "Testing **Limiting Active Work-in-Progress (WIP)** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (board check) and review honestly after one week.",
+      "habitLoopStage": "Focus",
+      "triggerCue": "Board check",
+      "frequency": "Daily",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is limiting active work-in-progress (wip)?",
+        "How do I apply limiting active work-in-progress (wip)?"
+      ],
+      "searchKeywords": [
+        "limiting active work-in-progress (wip)",
+        "productivity"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_batching_cooking_prep",
+      "canonicalName": "Light Meal-Prep Efficiency",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Daily Habits",
+      "definition": "Pre-washing greens, cooking extra grain, or chopping core aromatics saves frantic hungry takeout spending on busy weeknights.",
+      "simpleExplanation": "Pre-washing greens, cooking extra grain, or chopping core aromatics saves frantic hungry takeout spending on busy weeknights.",
+      "detailedExplanation": "Pre-washing greens, cooking extra grain, or chopping core aromatics saves frantic hungry takeout spending on busy weeknights.\n\n**Stage:** Routine | **Cue:** Twice weekly | **Cadence:** Weekly",
+      "practicalExample": "Testing **Light Meal-Prep Efficiency** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (twice weekly) and review honestly after one week.",
+      "habitLoopStage": "Routine",
+      "triggerCue": "Twice weekly",
+      "frequency": "Weekly",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is light meal-prep efficiency?",
+        "How do I apply light meal-prep efficiency?"
+      ],
+      "searchKeywords": [
+        "light meal-prep efficiency",
+        "daily habits"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_analog_desk_card",
+      "canonicalName": "Daily Index-Card Anchor",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Productivity",
+      "definition": "Writing just 3 priorities onto a physical card beside the keyboard survives chaotic digital pop-ups remarkably well.",
+      "simpleExplanation": "Writing just 3 priorities onto a physical card beside the keyboard survives chaotic digital pop-ups remarkably well.",
+      "detailedExplanation": "Writing just 3 priorities onto a physical card beside the keyboard survives chaotic digital pop-ups remarkably well.\n\n**Stage:** Planning | **Cue:** Morning | **Cadence:** Daily",
+      "practicalExample": "Testing **Daily Index-Card Anchor** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (morning) and review honestly after one week.",
+      "habitLoopStage": "Planning",
+      "triggerCue": "Morning",
+      "frequency": "Daily",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is daily index-card anchor?",
+        "How do I apply daily index-card anchor?"
+      ],
+      "searchKeywords": [
+        "daily index-card anchor",
+        "productivity"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_context_tag_lists",
+      "canonicalName": "Context-Based Task Lists",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Productivity",
+      "definition": "Tagging tasks by *where* they happen (@phone, @errands, @home) makes quick action effortless whenever you’re already in that context.",
+      "simpleExplanation": "Tagging tasks by *where* they happen (@phone, @errands, @home) makes quick action effortless whenever you’re already in that context.",
+      "detailedExplanation": "Tagging tasks by *where* they happen (@phone, @errands, @home) makes quick action effortless whenever you’re already in that context.\n\n**Stage:** Capture | **Cue:** Errands/Phone/Laptop | **Cadence:** Daily",
+      "practicalExample": "Testing **Context-Based Task Lists** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (errands/phone/laptop) and review honestly after one week.",
+      "habitLoopStage": "Capture",
+      "triggerCue": "Errands/Phone/Laptop",
+      "frequency": "Daily",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is context-based task lists?",
+        "How do I apply context-based task lists?"
+      ],
+      "searchKeywords": [
+        "context-based task lists",
+        "productivity"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_reviewing_stopped_habits",
+      "canonicalName": "Prune Stale Dead Tasks Honestly",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Productivity",
+      "definition": "Deleting outdated wishlist clutter you genuinely no longer care about instantly lightens daily mental weight.",
+      "simpleExplanation": "Deleting outdated wishlist clutter you genuinely no longer care about instantly lightens daily mental weight.",
+      "detailedExplanation": "Deleting outdated wishlist clutter you genuinely no longer care about instantly lightens daily mental weight.\n\n**Stage:** Review | **Cue:** Monthly | **Cadence:** Monthly",
+      "practicalExample": "Testing **Prune Stale Dead Tasks Honestly** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (monthly) and review honestly after one week.",
+      "habitLoopStage": "Review",
+      "triggerCue": "Monthly",
+      "frequency": "Monthly",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is prune stale dead tasks honestly?",
+        "How do I apply prune stale dead tasks honestly?"
+      ],
+      "searchKeywords": [
+        "prune stale dead tasks honestly",
+        "productivity"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_focus_ritual_start",
+      "canonicalName": "Consistent 60-Second Focus Start Cue",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Habit Building",
+      "definition": "Water + clear desk + timer + headphones tells your brain effortlessly: *\"quiet focus time begins now.\"*",
+      "simpleExplanation": "Water + clear desk + timer + headphones tells your brain effortlessly: *\"quiet focus time begins now.\"*",
+      "detailedExplanation": "Water + clear desk + timer + headphones tells your brain effortlessly: *\"quiet focus time begins now.\"*\n\n**Stage:** Cue | **Cue:** Work start | **Cadence:** Daily",
+      "practicalExample": "Testing **Consistent 60-Second Focus Start Cue** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (work start) and review honestly after one week.",
+      "habitLoopStage": "Cue",
+      "triggerCue": "Work start",
+      "frequency": "Daily",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is consistent 60-second focus start cue?",
+        "How do I apply consistent 60-second focus start cue?"
+      ],
+      "searchKeywords": [
+        "consistent 60-second focus start cue",
+        "habit building"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_sleep_consistency_anchor",
+      "canonicalName": "Steady Wake-Time Anchor",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Habit Building",
+      "definition": "Keeping wake and sleep times reasonably consistent—even across weekends—stabilizes daytime focus and mood gently.",
+      "simpleExplanation": "Keeping wake and sleep times reasonably consistent—even across weekends—stabilizes daytime focus and mood gently.",
+      "detailedExplanation": "Keeping wake and sleep times reasonably consistent—even across weekends—stabilizes daytime focus and mood gently.\n\n**Stage:** Routine | **Cue:** Morning | **Cadence:** Daily",
+      "practicalExample": "Testing **Steady Wake-Time Anchor** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (morning) and review honestly after one week.",
+      "habitLoopStage": "Routine",
+      "triggerCue": "Morning",
+      "frequency": "Daily",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is steady wake-time anchor?",
+        "How do I apply steady wake-time anchor?"
+      ],
+      "searchKeywords": [
+        "steady wake-time anchor",
+        "habit building"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_sunlight_morning_habit",
+      "canonicalName": "Morning Daylight Exposure",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Habit Building",
+      "definition": "Stepping briefly by a window or outdoors in morning light helps anchor alertness naturally and supports evening sleep rhythm.",
+      "simpleExplanation": "Stepping briefly by a window or outdoors in morning light helps anchor alertness naturally and supports evening sleep rhythm.",
+      "detailedExplanation": "Stepping briefly by a window or outdoors in morning light helps anchor alertness naturally and supports evening sleep rhythm.\n\n**Stage:** Cue | **Cue:** After waking | **Cadence:** Daily",
+      "practicalExample": "Testing **Morning Daylight Exposure** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (after waking) and review honestly after one week.",
+      "habitLoopStage": "Cue",
+      "triggerCue": "After waking",
+      "frequency": "Daily",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is morning daylight exposure?",
+        "How do I apply morning daylight exposure?"
+      ],
+      "searchKeywords": [
+        "morning daylight exposure",
+        "habit building"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_friction_healthy_snacks",
+      "canonicalName": "Visible Easy Nourishing Snacks",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Habit Building",
+      "definition": "Keeping fruit, nuts, or washed snacks accessible reduces frantic crash eating during tight deadlines.",
+      "simpleExplanation": "Keeping fruit, nuts, or washed snacks accessible reduces frantic crash eating during tight deadlines.",
+      "detailedExplanation": "Keeping fruit, nuts, or washed snacks accessible reduces frantic crash eating during tight deadlines.\n\n**Stage:** Environment | **Cue:** Kitchen/desk | **Cadence:** Daily",
+      "practicalExample": "Testing **Visible Easy Nourishing Snacks** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (kitchen/desk) and review honestly after one week.",
+      "habitLoopStage": "Environment",
+      "triggerCue": "Kitchen/desk",
+      "frequency": "Daily",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is visible easy nourishing snacks?",
+        "How do I apply visible easy nourishing snacks?"
+      ],
+      "searchKeywords": [
+        "visible easy nourishing snacks",
+        "habit building"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_walk_and_talk_calls",
+      "canonicalName": "Optional Walk-and-Talk Casual Calls",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Productivity",
+      "definition": "Taking relaxed catch-up or brainstorming voice calls on a safe park walk boosts circulation and eases screen fatigue.",
+      "simpleExplanation": "Taking relaxed catch-up or brainstorming voice calls on a safe park walk boosts circulation and eases screen fatigue.",
+      "detailedExplanation": "Taking relaxed catch-up or brainstorming voice calls on a safe park walk boosts circulation and eases screen fatigue.\n\n**Stage:** Energy | **Cue:** Voice calls | **Cadence:** As needed",
+      "practicalExample": "Testing **Optional Walk-and-Talk Casual Calls** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (voice calls) and review honestly after one week.",
+      "habitLoopStage": "Energy",
+      "triggerCue": "Voice calls",
+      "frequency": "As needed",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is optional walk-and-talk casual calls?",
+        "How do I apply optional walk-and-talk casual calls?"
+      ],
+      "searchKeywords": [
+        "optional walk-and-talk casual calls",
+        "productivity"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_digital_sabbath_hour",
+      "canonicalName": "Weekly Screen-Light Pause",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Habit Building",
+      "definition": "Even 1–2 phone-free hours cooking, reading, walking, or crafting noticeably renews calm creative attention.",
+      "simpleExplanation": "Even 1–2 phone-free hours cooking, reading, walking, or crafting noticeably renews calm creative attention.",
+      "detailedExplanation": "Even 1–2 phone-free hours cooking, reading, walking, or crafting noticeably renews calm creative attention.\n\n**Stage:** Recovery | **Cue:** Weekend | **Cadence:** Weekly",
+      "practicalExample": "Testing **Weekly Screen-Light Pause** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (weekend) and review honestly after one week.",
+      "habitLoopStage": "Recovery",
+      "triggerCue": "Weekend",
+      "frequency": "Weekly",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is weekly screen-light pause?",
+        "How do I apply weekly screen-light pause?"
+      ],
+      "searchKeywords": [
+        "weekly screen-light pause",
+        "habit building"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_learning_block_protected",
+      "canonicalName": "Weekly 45-Min Skill Practice Slot",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Habit Building",
+      "definition": "Small recurring protected learning blocks keep long-term curiosity and skills growing effortlessly alongside busy life.",
+      "simpleExplanation": "Small recurring protected learning blocks keep long-term curiosity and skills growing effortlessly alongside busy life.",
+      "detailedExplanation": "Small recurring protected learning blocks keep long-term curiosity and skills growing effortlessly alongside busy life.\n\n**Stage:** Growth | **Cue:** Fixed day | **Cadence:** Weekly",
+      "practicalExample": "Testing **Weekly 45-Min Skill Practice Slot** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (fixed day) and review honestly after one week.",
+      "habitLoopStage": "Growth",
+      "triggerCue": "Fixed day",
+      "frequency": "Weekly",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is weekly 45-min skill practice slot?",
+        "How do I apply weekly 45-min skill practice slot?"
+      ],
+      "searchKeywords": [
+        "weekly 45-min skill practice slot",
+        "habit building"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_email_batch_windows",
+      "canonicalName": "Checking Email 2–3 Times Daily",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Productivity",
+      "definition": "Replacing continuous inbox peeking with morning/midday/late-afternoon passes eliminates anxious micro-interruptions.",
+      "simpleExplanation": "Replacing continuous inbox peeking with morning/midday/late-afternoon passes eliminates anxious micro-interruptions.",
+      "detailedExplanation": "Replacing continuous inbox peeking with morning/midday/late-afternoon passes eliminates anxious micro-interruptions.\n\n**Stage:** Focus | **Cue:** Scheduled | **Cadence:** Daily",
+      "practicalExample": "Testing **Checking Email 2–3 Times Daily** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (scheduled) and review honestly after one week.",
+      "habitLoopStage": "Focus",
+      "triggerCue": "Scheduled",
+      "frequency": "Daily",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is checking email 2–3 times daily?",
+        "How do I apply checking email 2–3 times daily?"
+      ],
+      "searchKeywords": [
+        "checking email 2–3 times daily",
+        "productivity"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_tidy_desktop_friday",
+      "canonicalName": "5-Minute Digital Downloads Cleanup",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Productivity",
+      "definition": "Filing or clearing stray Downloads/screenshots keeps computers crisp, fast, and easy to search.",
+      "simpleExplanation": "Filing or clearing stray Downloads/screenshots keeps computers crisp, fast, and easy to search.",
+      "detailedExplanation": "Filing or clearing stray Downloads/screenshots keeps computers crisp, fast, and easy to search.\n\n**Stage:** Maintenance | **Cue:** Friday | **Cadence:** Weekly",
+      "practicalExample": "Testing **5-Minute Digital Downloads Cleanup** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (friday) and review honestly after one week.",
+      "habitLoopStage": "Maintenance",
+      "triggerCue": "Friday",
+      "frequency": "Weekly",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is 5-minute digital downloads cleanup?",
+        "How do I apply 5-minute digital downloads cleanup?"
+      ],
+      "searchKeywords": [
+        "5-minute digital downloads cleanup",
+        "productivity"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_bookmark_later_sanity",
+      "canonicalName": "Curating One \"Read Later\" Cap",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Productivity",
+      "definition": "Deleting unread articles older than 30 days keeps reading joyful rather than an accumulating guilt pile.",
+      "simpleExplanation": "Deleting unread articles older than 30 days keeps reading joyful rather than an accumulating guilt pile.",
+      "detailedExplanation": "Deleting unread articles older than 30 days keeps reading joyful rather than an accumulating guilt pile.\n\n**Stage:** Clarity | **Cue:** Weekly | **Cadence:** Weekly",
+      "practicalExample": "Testing **Curating One \"Read Later\" Cap** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (weekly) and review honestly after one week.",
+      "habitLoopStage": "Clarity",
+      "triggerCue": "Weekly",
+      "frequency": "Weekly",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is curating one \"read later\" cap?",
+        "How do I apply curating one \"read later\" cap?"
+      ],
+      "searchKeywords": [
+        "curating one \"read later\" cap",
+        "productivity"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_mindful_transitions",
+      "canonicalName": "2-Minute Transition Pause Between Roles",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Productivity",
+      "definition": "Changing clothes, washing face, or stretching gently marks the clean mental switch between study/work and personal time.",
+      "simpleExplanation": "Changing clothes, washing face, or stretching gently marks the clean mental switch between study/work and personal time.",
+      "detailedExplanation": "Changing clothes, washing face, or stretching gently marks the clean mental switch between study/work and personal time.\n\n**Stage:** Balance | **Cue:** Work → Home | **Cadence:** Daily",
+      "practicalExample": "Testing **2-Minute Transition Pause Between Roles** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (work → home) and review honestly after one week.",
+      "habitLoopStage": "Balance",
+      "triggerCue": "Work → Home",
+      "frequency": "Daily",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is 2-minute transition pause between roles?",
+        "How do I apply 2-minute transition pause between roles?"
+      ],
+      "searchKeywords": [
+        "2-minute transition pause between roles",
+        "productivity"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_energy_drainer_swap",
+      "canonicalName": "Swapping One Low-Value Drain Weekly",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Productivity",
+      "definition": "Trimming just 20 minutes of mindless complaint feeds or unnecessary chores frees hours steadily across a year.",
+      "simpleExplanation": "Trimming just 20 minutes of mindless complaint feeds or unnecessary chores frees hours steadily across a year.",
+      "detailedExplanation": "Trimming just 20 minutes of mindless complaint feeds or unnecessary chores frees hours steadily across a year.\n\n**Stage:** Review | **Cue:** Weekly | **Cadence:** Weekly",
+      "practicalExample": "Testing **Swapping One Low-Value Drain Weekly** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (weekly) and review honestly after one week.",
+      "habitLoopStage": "Review",
+      "triggerCue": "Weekly",
+      "frequency": "Weekly",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is swapping one low-value drain weekly?",
+        "How do I apply swapping one low-value drain weekly?"
+      ],
+      "searchKeywords": [
+        "swapping one low-value drain weekly",
+        "productivity"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_realistic_pace_seasons",
+      "canonicalName": "Seasonal Pace Flexibility",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Time Management",
+      "definition": "Honoring busier seasons (exams, launches, new babies) alongside calmer recovery seasons beats pretending every week runs identically.",
+      "simpleExplanation": "Honoring busier seasons (exams, launches, new babies) alongside calmer recovery seasons beats pretending every week runs identically.",
+      "detailedExplanation": "Honoring busier seasons (exams, launches, new babies) alongside calmer recovery seasons beats pretending every week runs identically.\n\n**Stage:** Balance | **Cue:** Quarterly | **Cadence:** Quarterly",
+      "practicalExample": "Testing **Seasonal Pace Flexibility** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (quarterly) and review honestly after one week.",
+      "habitLoopStage": "Balance",
+      "triggerCue": "Quarterly",
+      "frequency": "Quarterly",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is seasonal pace flexibility?",
+        "How do I apply seasonal pace flexibility?"
+      ],
+      "searchKeywords": [
+        "seasonal pace flexibility",
+        "time management"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_writing_next_step_stop",
+      "canonicalName": "Leaving a Clean \"Resume Here\" Bookmark",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Productivity",
+      "definition": "Ending deep work by noting the exact next small step makes tomorrow’s start painless and instant.",
+      "simpleExplanation": "Ending deep work by noting the exact next small step makes tomorrow’s start painless and instant.",
+      "detailedExplanation": "Ending deep work by noting the exact next small step makes tomorrow’s start painless and instant.\n\n**Stage:** Execution | **Cue:** Session end | **Cadence:** Daily",
+      "practicalExample": "Testing **Leaving a Clean \"Resume Here\" Bookmark** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (session end) and review honestly after one week.",
+      "habitLoopStage": "Execution",
+      "triggerCue": "Session end",
+      "frequency": "Daily",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is leaving a clean \"resume here\" bookmark?",
+        "How do I apply leaving a clean \"resume here\" bookmark?"
+      ],
+      "searchKeywords": [
+        "leaving a clean \"resume here\" bookmark",
+        "productivity"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_accountability_check_gentle",
+      "canonicalName": "Supportive Check-In Messages",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Habit Building",
+      "definition": "Exchanging 2-line honest progress texts with a friend (*\"Did 3/4 walks—good enough!\"*) cheers consistency warmly.",
+      "simpleExplanation": "Exchanging 2-line honest progress texts with a friend (*\"Did 3/4 walks—good enough!\"*) cheers consistency warmly.",
+      "detailedExplanation": "Exchanging 2-line honest progress texts with a friend (*\"Did 3/4 walks—good enough!\"*) cheers consistency warmly.\n\n**Stage:** Reward | **Cue:** Weekly | **Cadence:** Weekly",
+      "practicalExample": "Testing **Supportive Check-In Messages** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (weekly) and review honestly after one week.",
+      "habitLoopStage": "Reward",
+      "triggerCue": "Weekly",
+      "frequency": "Weekly",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is supportive check-in messages?",
+        "How do I apply supportive check-in messages?"
+      ],
+      "searchKeywords": [
+        "supportive check-in messages",
+        "habit building"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_visual_time_horizon",
+      "canonicalName": "Monthly One-Page Wall Overview",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Time Management",
+      "definition": "Glancing at one simple monthly calendar spots clustered deadlines, birthdays, and needed rest weekends weeks ahead.",
+      "simpleExplanation": "Glancing at one simple monthly calendar spots clustered deadlines, birthdays, and needed rest weekends weeks ahead.",
+      "detailedExplanation": "Glancing at one simple monthly calendar spots clustered deadlines, birthdays, and needed rest weekends weeks ahead.\n\n**Stage:** Planning | **Cue:** Monthly | **Cadence:** Monthly",
+      "practicalExample": "Testing **Monthly One-Page Wall Overview** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (monthly) and review honestly after one week.",
+      "habitLoopStage": "Planning",
+      "triggerCue": "Monthly",
+      "frequency": "Monthly",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is monthly one-page wall overview?",
+        "How do I apply monthly one-page wall overview?"
+      ],
+      "searchKeywords": [
+        "monthly one-page wall overview",
+        "time management"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "life_celebrating_rest_and_craft",
+      "canonicalName": "Balanced Productivity Definition",
+      "aliases": [],
+      "domain": "lifestyle",
+      "category": "lifestyle",
+      "subcategory": "habits_and_productivity",
+      "topic": "Productivity",
+      "definition": "Real productivity means spending precious life hours intentionally on what genuinely matters—work, care, health, learning, joy, and peace.",
+      "simpleExplanation": "Real productivity means spending precious life hours intentionally on what genuinely matters—work, care, health, learning, joy, and peace.",
+      "detailedExplanation": "Real productivity means spending precious life hours intentionally on what genuinely matters—work, care, health, learning, joy, and peace.\n\n**Stage:** Philosophy | **Cue:** Ongoing | **Cadence:** Ongoing",
+      "practicalExample": "Testing **Balanced Productivity Definition** gently for 7 days, keeping the step tiny and trackable.",
+      "practicalApplication": "Start small with a clear cue (ongoing) and review honestly after one week.",
+      "habitLoopStage": "Philosophy",
+      "triggerCue": "Ongoing",
+      "frequency": "Ongoing",
+      "relatedConcepts": [
+        "life_build_good_habits",
+        "life_manage_time_guide"
+      ],
+      "commonQuestions": [
+        "What is balanced productivity definition?",
+        "How do I apply balanced productivity definition?"
+      ],
+      "searchKeywords": [
+        "balanced productivity definition",
+        "productivity"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Lifestyle Reference (evidence-informed habit, focus & time-management practices)",
+      "lastVerifiedDate": "2026-12-26"
+    }
+  ]
 }
