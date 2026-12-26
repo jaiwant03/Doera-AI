@@ -309,15 +309,15 @@ export function findHealthRecord(query = '') {
   }
 
   // Narrow alias fallbacks for high-frequency clinical phrasing that differs slightly from record titles
-  if (!best && /\bpreventive\s+health(?:care)?\b/i.test(rawQuery)) {
+  if (bestScore < 60 && /\bpreventive\s+health(?:care)?\b/i.test(rawQuery)) {
     const prev = idx.byId.get('health_routine_checkups_habit');
     if (prev) return { record: prev, score: 85 };
   }
-  if (!best && /\boverhydration\b|\bhyponatremia\b/i.test(rawQuery)) {
+  if (bestScore < 60 && /\boverhydration\b|\bhyponatremia\b/i.test(rawQuery)) {
     const hypo = idx.byId.get('health_overhydration_hyponatremia');
     if (hypo) return { record: hypo, score: 95 };
   }
-  if (!best && /\bhand\s*washing\b/i.test(rawQuery)) {
+  if (bestScore < 60 && /\bhand\s*washing\b/i.test(rawQuery)) {
     const hw = idx.byId.get('health_handwashing_hygiene');
     if (hw) return { record: hw, score: 95 };
   }
