@@ -13,6 +13,9 @@ import {
   findEntityEntry,
   loadDatasetById,
 } from './conceptKnowledgeLoader.js';
+import { lookupMultilingualEntry } from './translationService.js';
+
+const INDIC_SCRIPT_RE = /[\u0900-\u097F\u0B80-\u0BFF\u0C00-\u0C7F\u0C80-\u0CFF\u0D00-\u0D7F]/;
 
 let cachedIdioms = null;
 let cachedIdiomMeta = null;
@@ -969,6 +972,23 @@ export function parseDictionaryQuery(text = '', convState = {}) {
     };
   }
 
+  // Native Indic-script dictionary lookup (reuses shared translationService O(1) index — zero duplication)
+  if (INDIC_SCRIPT_RE.test(clean)) {
+    const indicWrap = clean.match(
+      /^(?:what\s+(?:does|is\s+the\s+meaning\s+of|is\s+meant\s+by|is)|meaning\s+(?:of|for)|definition\s+of|explain|define)\s+["']?(.+?)["']?(?:\s+mean|\s+means|\s+in\s+english)?$/i
+    );
+    const term = (indicWrap ? indicWrap[1] : clean).replace(/^["'“”‘’]+|["'“”‘’]+$/g, '').replace(/\s+(?:meaning|definition)$/i, '').trim();
+    if (term && INDIC_SCRIPT_RE.test(term) && term.length <= 80) {
+      return {
+        word: term,
+        contextDomain: null,
+        isSimple: /\b(?:simple|easy)\b/i.test(clean),
+        isUsageRequest: false,
+        isMultilingual: true,
+      };
+    }
+  }
+
   // "What is <single-word>?" (excluding multi-word topics, concepts, grammar, and named entities)
   const whatIsMatch = clean.match(/^what\s+is\s+["']?([a-zA-Z][a-zA-Z'.-]{2,35})["']?$/i);
   if (whatIsMatch && !PRONOUN_STOPWORDS.has(whatIsMatch[1].trim().toLowerCase())) {
@@ -1052,6 +1072,23 @@ export function lookupWord(word, contextDomain = null, { includeAllMeanings = fa
       items,
       source: 'File-Based Idiom & Phrasal Verb Lexicon',
     };
+  }
+
+  // 0b. Native Indic-script lookup via shared six-language lexicon (reuses translationService O(1) indexes)
+  if (INDIC_SCRIPT_RE.test(rawInput)) {
+    const mlHit = lookupMultilingualEntry(rawInput);
+    if (mlHit.found && mlHit.entries.length > 0) {
+      return {
+        found: true,
+        isMultilingual: true,
+        word: rawInput,
+        sourceLang: mlHit.sourceLang,
+        sourceLabel: mlHit.sourceLabel,
+        entries: mlHit.entries,
+        languageLabels: mlHit.languageLabels,
+        source: 'Shared Six-Language Lexicon',
+      };
+    }
   }
 
   // 1. Check idioms / phrases / phrasal verbs from file (case- and apostrophe-insensitive)
@@ -1263,6 +1300,36 @@ export function formatDictionaryResponse(result, {
   // Abbreviation formatting
   if (result.isAbbreviation && result.abbreviation) {
     return `**${result.abbreviation.term}**\n\n**Meaning:** ${result.abbreviation.meaning}`;
+  }
+
+  // Multilingual (Indic-script) dictionary card via shared six-language lexicon
+  if (result.isMultilingual && Array.isArray(result.entries) && result.entries.length > 0) {
+    const labels = result.languageLabels || { en: 'English', ta: 'Tamil', te: 'Telugu', ml: 'Malayalam', kn: 'Kannada', hi: 'Hindi' };
+    const formatEntry = (entry) => {
+      const meta = [entry.pos, entry.category].filter(Boolean);
+      if (entry.context) meta.push(entry.context);
+      const srcTr = entry[`${result.sourceLang}Tr`];
+      const header = `**${entry[result.sourceLang] || result.word}**${srcTr ? ` *(${srcTr})*` : ''} — **${entry.en}**` + (meta.length ? ` *(${meta.join(' · ')})*` : '');
+      const lines = [header];
+      if (entry.meaning) lines.push(`**Meaning:** ${entry.meaning}`);
+      const otherPairs = ['ta', 'te', 'ml', 'kn', 'hi']
+        .filter((c) => c !== result.sourceLang && entry[c])
+        .map((c) => `${labels[c]}: ${entry[c]}${entry[`${c}Tr`] ? ` (${entry[`${c}Tr`]})` : ''}`);
+      if (otherPairs.length) lines.push(`**Other languages:** ${otherPairs.join(' · ')}`);
+      if (entry.alt && Object.keys(entry.alt).length > 0) {
+        const altStr = Object.entries(entry.alt).map(([c, v]) => `${labels[c] || c}: ${v}`).join(', ');
+        lines.push(`**Alternative translations:** ${altStr}`);
+      }
+      if (entry.example) lines.push(`**Example:** "${entry.example}"`);
+      return lines.join('\n');
+    };
+    if (result.entries.length === 1) {
+      return `**${result.sourceLabel} → Multilingual Meaning**\n\n${formatEntry(result.entries[0])}`;
+    }
+    return [
+      `**${result.sourceLabel} → Multilingual Meanings (${result.entries.length})**`,
+      ...result.entries.map((e, i) => `**${i + 1}.** ${formatEntry(e)}`),
+    ].join('\n\n');
   }
 
   // Expression example list formatting

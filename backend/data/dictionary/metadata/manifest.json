@@ -6,14 +6,14 @@
   "dictionaryRoot": "backend/data/dictionary",
   "totals": {
     "localJsonDatasets": 11,
-    "localJsonRecords": 11391,
-    "localJsonBytes": 14263565,
+    "localJsonRecords": 11577,
+    "localJsonBytes": 14396644,
     "localJsonByCategory": {
       "abbreviations": 1098,
       "concepts": 4282,
       "entities": 1130,
       "grammar": 1288,
-      "translation": 1191,
+      "translation": 1377,
       "vocabulary": 2402
     },
     "externalWordNetUniqueLemmas": 147478,
@@ -400,15 +400,15 @@
         "kn",
         "hi"
       ],
-      "recordCount": 1153,
+      "recordCount": 1339,
       "recordCountUnit": "entries",
       "breakdown": {
-        "words": 1036,
-        "phrases": 117
+        "words": 1218,
+        "phrases": 121
       },
-      "byteSize": 708272,
+      "byteSize": 841351,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "2.0.0",
+      "datasetVersion": "2.1.0",
       "lastUpdated": "2026-12-26",
       "provenance": "DOERA AI curated six-language parallel vocabulary and phrase lexicon",
       "license": "Original DOERA AI Reference Multilingual Lexicon (CC0-1.0 compatible)",

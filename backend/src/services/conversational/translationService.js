@@ -357,6 +357,29 @@ export function handleTranslationQuery(text = '', convState = {}) {
   };
 }
 
+/**
+ * Shared read-only lookup reusing the cached O(1) six-language indexes for dictionaryService.js.
+ * Zero duplicated storage: searches six_language_lexicon.json (plus legacy multilingual_tamil fallback).
+ */
+export function lookupMultilingualEntry(rawText = '', { sourceLang = null } = {}) {
+  const clean = String(rawText || '').replace(/^[\u2018\u2019\u201C\u201D"']+|[\u2018\u2019\u201C\u201D"']+$/g, '').trim();
+  if (!clean) return { found: false, entries: [] };
+  const srcCode = (sourceLang && LANG_CODES[String(sourceLang).toLowerCase()]) || detectScriptLanguage(clean);
+  const hits = findEntriesInLexicon(clean, srcCode, 'en', null);
+  if (!hits.length) {
+    return { found: false, sourceLang: srcCode, sourceLabel: LANG_LABELS[srcCode] || 'English', query: clean, entries: [] };
+  }
+  return {
+    found: true,
+    sourceLang: srcCode,
+    sourceLabel: LANG_LABELS[srcCode] || 'English',
+    query: clean,
+    entries: hits.map((h) => h.entry),
+    languages: [...ALL_CODES],
+    languageLabels: { ...LANG_LABELS },
+  };
+}
+
 export function getTranslationInventoryStats() {
   const { words, phrases } = loadLexicon();
   const all = [...words, ...phrases];
