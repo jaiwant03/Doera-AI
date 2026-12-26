@@ -18,6 +18,7 @@ import { findKnowledgeTopic } from './conversational/knowledgeBaseService.js';
 import { isEmotionalSupportQuery } from './conversational/emotionalSupportService.js';
 import { parseDictionaryQuery } from './conversational/dictionaryService.js';
 import { findConceptByPhrase, findGrammarTopic, findConfusablePair, findIrregularVerbQuery, findEntityEntry } from './conversational/conceptKnowledgeLoader.js';
+import { isEducationQuestion } from './conversational/educationSupportService.js';
 
 export const CATEGORIES = {
   RESEARCH: 'RESEARCH',
@@ -158,10 +159,12 @@ class UniversalIntentService {
       /\b(hackathon|symposium|conference|summit|seminar|workshop|fest|meetup|colloquium|crowdfunding|fundraising|campaign|industrial\s+visit|product\s+launch|startup\s+launch|roadmap|execution\s*plan|project\s+plan|rollout|delegates|attendees|participants|students|researchers|budget|cost\s+breakdown|expense\s+plan)\b/i.test(lower) &&
       !/\b(dataset|dataframe|csv|excel|spreadsheet|variance|standard\s*deviation|std\s*dev|stdev|regression|correlation|skewness|kurtosis|quartiles?|iqr)\b/i.test(lower);
 
+    const isEduQuery = !hasAttachments && !hasSpreadsheetAttachment && !hasImageAttachment && isEducationQuestion(text);
     const isConceptQuestionShape = /^\s*(?:what\s+(?:is|are|does)|explain|define|describe|tell\s+me\s+(?:about|the\s+meaning)|meaning\s+of)\b/i.test(lower);
     const isLinguisticMeaning =
       !hasSpreadsheetAttachment &&
-      (/^\s*i\s+mean\b/i.test(lower) ||
+      (isEduQuery ||
+        /^\s*i\s+mean\b/i.test(lower) ||
         (isConceptQuestionShape && (Boolean(findConceptByPhrase(text)) || Boolean(findGrammarTopic(text)) || Boolean(findEntityEntry(text)))) ||
         Boolean(findConfusablePair(text)) ||
         Boolean(findIrregularVerbQuery(text)) ||
@@ -244,6 +247,7 @@ class UniversalIntentService {
       !isDocAnalysis &&
       !hasAttachments &&
       !isRoadmapPlanning &&
+      !isInformationalQuestion &&
       /\b(research\s+papers?|academic\s+papers?|scientific\s+papers?|papers?\s+(?:on|about)|literature\s+review|arxiv|citations?)\b/i.test(lower);
 
     const isTravel = /(plan a trip|travel to|itinerary|route from|trip to|driving to|visit.*for \d+ days|flight|road trip)/i.test(lower) && !isMissionPlanning && !isRoadmapPlanning;
@@ -299,6 +303,7 @@ class UniversalIntentService {
         convIntent === CONVERSATIONAL_INTENTS.WORD_EXPLANATION ||
         convIntent === CONVERSATIONAL_INTENTS.CALCULATION ||
         convIntent === CONVERSATIONAL_INTENTS.CREATIVE_REQUEST ||
+        (isEduQuery && !isMissionPlanning && !isRoadmapPlanning && !isBudgetOnly) ||
         (isLinguisticMeaning && (convIntent === CONVERSATIONAL_INTENTS.CONCEPT_EXPLANATION || convIntent === CONVERSATIONAL_INTENTS.EDUCATIONAL_QUESTION || convIntent === CONVERSATIONAL_INTENTS.FOLLOW_UP_QUESTION)) ||
         (convIntent === CONVERSATIONAL_INTENTS.COMPARISON && !/\b(?:near|nearby|clinic|hospital|restaurant|hotel|shop|store|plumber|electrician|dentist|repair|service\s+cent(?:er|re))\b/i.test(lower))
       );

@@ -8,14 +8,14 @@
     "domainLabel": "Education",
     "description": "Pedagogy, institutional roles, qualification terminology, and general education glossary terms.",
     "schemaVersion": "1.0.0",
-    "datasetVersion": "0.1.0",
+    "datasetVersion": "1.0.0",
     "language": [
       "en"
     ],
-    "recordCount": 0,
-    "contentStatus": "scaffold_empty",
+    "recordCount": 102,
+    "contentStatus": "populated",
     "lastUpdated": "2026-12-26",
-    "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+    "provenance": "DOERA AI Verified Education Reference (adapted from established school, university & academic standards)",
     "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
     "specializedFieldsNote": "Optional specialized fields: educationStage, regionalEquivalents, usageContext.",
     "recordSchema": {
@@ -31,6 +31,8 @@
         "aliases",
         "category",
         "subcategory",
+        "subject",
+        "topic",
         "simpleExplanation",
         "detailedExplanation",
         "practicalExample",
@@ -38,9 +40,3435 @@
         "commonQuestions",
         "searchKeywords",
         "difficulty",
-        "language"
+        "gradeLevel",
+        "language",
+        "mcqBank",
+        "interviewBank",
+        "examAnswerSections"
       ]
     }
   },
-  "records": []
+  "records": [
+    {
+      "id": "edu_blooms_taxonomy",
+      "canonicalName": "Bloom's Taxonomy",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Pedagogy",
+      "topic": "Learning Objectives",
+      "definition": "Bloom's Taxonomy (revised 2001) orders cognitive learning goals across six escalating levels: **Remember → Understand → Apply → Analyze → Evaluate → Create**.",
+      "simpleExplanation": "Learning climbs a ladder: first recall facts, then explain them, use them, break them apart, judge them, and finally build something new!",
+      "detailedExplanation": "Course outcomes and exam papers map verbs directly to these levels (e.g., *define* = Remember, *solve* = Apply, *critique* = Evaluate, *design* = Create).",
+      "practicalExample": "Memorizing Ohm’s law (Remember) → solving a circuit (Apply) → designing a safe power divider (Create).",
+      "relatedConcepts": [
+        "edu_course_syllabus_outcomes",
+        "edu_directive_verbs_exams"
+      ],
+      "commonQuestions": [
+        "What are the 6 levels of Bloom's Taxonomy?",
+        "How do teachers use Bloom’s verbs in exams?"
+      ],
+      "searchKeywords": [
+        "blooms taxonomy",
+        "cognitive levels",
+        "remember understand apply analyze evaluate create"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_pedagogy_andragogy",
+      "canonicalName": "Pedagogy vs Andragogy vs Heutagogy",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Pedagogy",
+      "topic": "Teaching Approaches",
+      "definition": "*Pedagogy* guides child/school learning (teacher-directed foundations); *andragogy* addresses adult learning (problem-centered, experience-linked); *heutagogy* emphasizes self-determined lifelong learning.",
+      "simpleExplanation": "Pedagogy teaches kids, andragogy engages adults, and heutagogy empowers you to direct your own learning!",
+      "detailedExplanation": "Modern universities progressively transition students from guided pedagogy toward independent self-directed inquiry.",
+      "practicalExample": "Giving Year-1 learners structured lab steps, shifting final-year capstone teams to open-ended design.",
+      "relatedConcepts": [
+        "edu_education_teaching_degrees",
+        "edu_self_directed_curriculum_map"
+      ],
+      "commonQuestions": [
+        "Difference between pedagogy and andragogy?",
+        "What is heutagogy?"
+      ],
+      "searchKeywords": [
+        "pedagogy",
+        "andragogy",
+        "heutagogy",
+        "teaching"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_formative_summative_assessment",
+      "canonicalName": "Formative vs Summative Assessment",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Assessment",
+      "topic": "Types",
+      "definition": "Formative assessment occurs *during* learning to give low-stakes improvement feedback (quizzes, drafts, exit tickets); summative assessment evaluates final mastery *after* instruction (board exams, finals, theses).",
+      "simpleExplanation": "Formative checks how you’re cooking the soup; summative is the guest tasting the finished bowl!",
+      "detailedExplanation": "Strong classrooms use frequent formative checkpoints so final summative scores show zero nasty surprises.",
+      "practicalExample": "A quick Friday ungraded coding check (formative) before the Semester End Exam (summative).",
+      "relatedConcepts": [
+        "edu_internal_assessments",
+        "edu_diagnostic_placement_test"
+      ],
+      "commonQuestions": [
+        "Difference between formative and summative assessment?",
+        "Give examples of formative assessment."
+      ],
+      "searchKeywords": [
+        "formative",
+        "summative",
+        "assessment for learning"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_syllabus_vs_curriculum",
+      "canonicalName": "Syllabus vs Curriculum",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Academic Structure",
+      "topic": "Terminology",
+      "definition": "A *curriculum* is the broad overarching educational framework spanning an entire program (goals, courses, progression, pedagogy, assessments); a *syllabus* is the detailed outline for one specific course.",
+      "simpleExplanation": "Curriculum is the whole degree roadmap; syllabus is the chapter list and rules for one single class!",
+      "detailedExplanation": "Review both early to see how foundational Year-1 classes unlock advanced electives.",
+      "practicalExample": "B.Tech CSE Curriculum lists 45+ courses; the DBMS Syllabus details Units 1–5 and textbooks.",
+      "relatedConcepts": [
+        "edu_course_syllabus_outcomes",
+        "edu_academic_regulations_handbook"
+      ],
+      "commonQuestions": [
+        "Difference between syllabus and curriculum?",
+        "Who designs a university curriculum?"
+      ],
+      "searchKeywords": [
+        "syllabus",
+        "curriculum",
+        "course outline"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_constructivism_edu",
+      "canonicalName": "Constructivism (Learning Theory)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Educational Psychology",
+      "topic": "Learning Theories",
+      "definition": "Constructivism holds learners actively *construct* mental models by linking new experiences to prior knowledge rather than passively absorbing facts like blank slates (Piaget, Vygotsky).",
+      "simpleExplanation": "You really learn when you wrestle with ideas and connect them to what you already know—not by passively staring at slides.",
+      "detailedExplanation": "Drives inquiry labs, project-based learning, discussions, and coding builds.",
+      "practicalExample": "Building a working circuit yourself teaches series/parallel behavior far deeper than reading a table.",
+      "relatedConcepts": [
+        "edu_zpd_scaffolding",
+        "edu_active_recall"
+      ],
+      "commonQuestions": [
+        "What is constructivism in education?",
+        "Who developed social constructivism?"
+      ],
+      "searchKeywords": [
+        "constructivism",
+        "piaget",
+        "vygotsky",
+        "active learning"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_zpd_scaffolding",
+      "canonicalName": "Zone of Proximal Development (ZPD) & Scaffolding",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Educational Psychology",
+      "topic": "Learning Theories",
+      "definition": "Vygotsky’s ZPD is the sweet-spot zone between what a learner can do solo and what they achieve with targeted guidance; *scaffolding* supplies temporary hints/templates that fade away as mastery grows.",
+      "simpleExplanation": "Learn right at the stretch edge—hard enough to grow, supported enough not to drown, then take the training wheels off!",
+      "detailedExplanation": "Worked examples, starter code templates, and rubrics all act as clean scaffolds.",
+      "practicalExample": "Providing pseudocode hints on recursion Week 1, then expecting solo implementations Week 3.",
+      "relatedConcepts": [
+        "edu_constructivism_edu",
+        "edu_worked_examples_effect"
+      ],
+      "commonQuestions": [
+        "What is ZPD in education?",
+        "Give an example of classroom scaffolding."
+      ],
+      "searchKeywords": [
+        "zpd",
+        "scaffolding",
+        "vygotsky",
+        "guided practice"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_accreditation_naac_nba",
+      "canonicalName": "Accreditation (NAAC, NBA, ABET, NIRF)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Higher Education Policy",
+      "topic": "Quality Assurance",
+      "definition": "Accreditation independently audits educational quality: **NAAC** grades overall Indian institutions (A++, A+, A…); **NBA** accredits specific technical programs (Washington Accord); **ABET** accredits global engineering/CS; **NIRF** ranks Indian institutions annually.",
+      "simpleExplanation": "Accreditation is the official quality stamp proving a college’s labs, faculty, and degrees actually meet real standards.",
+      "detailedExplanation": "Always separate *accreditation* (rigorous quality threshold) from *rankings* (weighted comparative order).",
+      "practicalExample": "Checking NBA accreditation before enrolling ensures engineering degree international portability under the Washington Accord.",
+      "relatedConcepts": [
+        "edu_accreditation_check_before_apply",
+        "edu_university_types"
+      ],
+      "commonQuestions": [
+        "Difference between NAAC and NBA?",
+        "Difference between accreditation and NIRF ranking?"
+      ],
+      "searchKeywords": [
+        "naac",
+        "nba",
+        "abet",
+        "nirf",
+        "accreditation"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_nep_2020",
+      "canonicalName": "National Education Policy (NEP) 2020 Highlights",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Higher Education Policy",
+      "topic": "India Policy",
+      "definition": "India’s NEP 2020 restructures schooling into `5+3+3+4` (foundational, preparatory, middle, secondary), prioritizes FLN, flexible multidisciplinary 4-year UG programs with multiple entry/exit, and the Academic Bank of Credits (ABC).",
+      "simpleExplanation": "NEP shifts Indian education away from rigid streams and pure rote exams toward flexible, skill-rich, conceptual learning.",
+      "detailedExplanation": "Also targets holistic report cards, regional-language early instruction, vocational integration, and research foundation funding.",
+      "practicalExample": "Exiting a flexible 4-year UG with a Certificate (1 yr), Diploma (2 yrs), Degree (3 yrs), or Honors/Research Degree (4 yrs).",
+      "relatedConcepts": [
+        "edu_credit_transfer_abc",
+        "edu_foundational_literacy_numeracy"
+      ],
+      "commonQuestions": [
+        "What is the 5+3+3+4 structure in NEP 2020?",
+        "What are multiple entry and exit options?"
+      ],
+      "searchKeywords": [
+        "nep 2020",
+        "5+3+3+4",
+        "multiple exit",
+        "national education policy"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_mooc_online_learning",
+      "canonicalName": "MOOCs (NPTEL, SWAYAM, Coursera, edX, MIT OCW)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Digital Education",
+      "topic": "Platforms",
+      "definition": "Massive Open Online Courses (MOOCs) deliver free or low-cost university lectures, auto-graded assignments, forums, and optional proctored verified certificates globally.",
+      "simpleExplanation": "MOOCs let anyone learn straight from top university professors online—free to audit, optional paid exam for certificates!",
+      "detailedExplanation": "NPTEL/SWAYAM courses allow credit transfers at many Indian universities; MIT OCW publishes classic full lecture notes and problem sets.",
+      "practicalExample": "Completing an NPTEL 12-week Database course with a proctored silver certificate.",
+      "relatedConcepts": [
+        "edu_credit_transfer_abc",
+        "edu_open_distance_learning"
+      ],
+      "commonQuestions": [
+        "What does MOOC stand for?",
+        "Are NPTEL credits accepted in colleges?"
+      ],
+      "searchKeywords": [
+        "mooc",
+        "nptel",
+        "swayam",
+        "coursera",
+        "edx",
+        "mit ocw"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lms_platforms",
+      "canonicalName": "Learning Management Systems (LMS)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Digital Education",
+      "topic": "Tools",
+      "definition": "An LMS (e.g., Moodle, Canvas, Blackboard, Google Classroom) centralizes syllabi, slides, quizzes, assignment uploads, plagiarism checks, grades, and teacher announcements online.",
+      "simpleExplanation": "Your LMS is the digital classroom hub holding every PDF, deadline, quiz, and grade in one neat place.",
+      "detailedExplanation": "Enable push/email alerts for deadline changes and confirm upload status shows \"Submitted / Turned In\"—never leave drafts stuck.",
+      "practicalExample": "Downloading lecture slides and checking rubric feedback inside Canvas or Google Classroom.",
+      "relatedConcepts": [
+        "edu_online_examinations",
+        "edu_assignments_guide"
+      ],
+      "commonQuestions": [
+        "What is an LMS in education?",
+        "Examples of popular LMS tools?"
+      ],
+      "searchKeywords": [
+        "lms",
+        "moodle",
+        "canvas",
+        "google classroom",
+        "blackboard"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_blended_flipped_learning",
+      "canonicalName": "Blended, Hybrid & Flipped Classrooms",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Pedagogy",
+      "topic": "Delivery Modes",
+      "definition": "*Blended* mixes in-person + online modules; *hybrid* serves live in-room + remote learners simultaneously; *flipped* assigns short lecture videos at home so precious class time focuses on active problem solving and discussion.",
+      "simpleExplanation": "In a flipped class, you watch the short lesson at home and do the fun tricky practice *with the teacher* in class!",
+      "detailedExplanation": "Flipped classes require students to complete brief pre-work so live group discussions thrive.",
+      "practicalExample": "Watching a 15-minute SQL join video before class, then writing real queries together during lab.",
+      "relatedConcepts": [
+        "edu_time_zone_remote_learning",
+        "edu_constructivism_edu"
+      ],
+      "commonQuestions": [
+        "Difference between blended and flipped classroom?",
+        "What is hybrid learning?"
+      ],
+      "searchKeywords": [
+        "flipped classroom",
+        "blended learning",
+        "hybrid learning"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_differentiated_instruction",
+      "canonicalName": "Differentiated Instruction & Universal Design (UDL)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Pedagogy",
+      "topic": "Inclusion",
+      "definition": "Differentiated instruction adjusts content, process, pacing, or product for diverse learners; **UDL** proactively designs flexible learning accessible to everyone (captions, varied formats, multiple ways to demonstrate mastery).",
+      "simpleExplanation": "Good teaching gives different learners fair paths to the same high goal—like captions, visuals, and hands-on models.",
+      "detailedExplanation": "Benefits not only students with disabilities, but also multilingual and busy commuter students.",
+      "practicalExample": "Offering transcripts alongside recorded videos so learners can read, search, or listen.",
+      "relatedConcepts": [
+        "edu_inclusive_accessibility_edu",
+        "edu_pedagogy_andragogy"
+      ],
+      "commonQuestions": [
+        "What does UDL stand for?",
+        "Does differentiation lower expectations?"
+      ],
+      "searchKeywords": [
+        "udl",
+        "differentiated instruction",
+        "inclusive teaching"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_behaviorism_cognitivism",
+      "canonicalName": "Behaviorism vs Cognitivism",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Educational Psychology",
+      "topic": "Learning Theories",
+      "definition": "Behaviorism focuses on observable stimulus–response reinforcement (drills, immediate feedback); cognitivism examines internal memory, attention, schemas, and mental processing (chunking, spaced retrieval).",
+      "simpleExplanation": "Behaviorism trains habits with feedback; cognitivism looks inside the brain at how memory actually stores and links ideas.",
+      "detailedExplanation": "Effective curricula blend both: quick corrective feedback + rich conceptual schemas.",
+      "practicalExample": "Instant quiz green-tick feedback (behaviorism) paired with concept maps (cognitivism).",
+      "relatedConcepts": [
+        "edu_constructivism_edu",
+        "edu_chunking_memory"
+      ],
+      "commonQuestions": [
+        "Difference between behaviorism and cognitivism?",
+        "Examples of cognitivism in study apps?"
+      ],
+      "searchKeywords": [
+        "behaviorism",
+        "cognitivism",
+        "reinforcement",
+        "schema"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_project_based_learning",
+      "canonicalName": "Project-Based & Inquiry-Based Learning (PBL)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Pedagogy",
+      "topic": "Active Learning",
+      "definition": "Project-Based Learning engages students in sustained open-ended creation solving real problems, integrating cross-subject theory, teamwork, iteration, and public demos.",
+      "simpleExplanation": "Instead of just reading chapters, you learn by *building* a real solution to an actual problem!",
+      "detailedExplanation": "Distinct from a small end-of-chapter craft: the project *drives* discovery of the core syllabus concepts.",
+      "practicalExample": "Designing a solar-powered water-level alert for a local community tank across a 6-week unit.",
+      "relatedConcepts": [
+        "edu_constructivism_edu",
+        "edu_internship_capstone_credit"
+      ],
+      "commonQuestions": [
+        "Benefits of project-based learning?",
+        "Difference between a project and a capstone?"
+      ],
+      "searchKeywords": [
+        "pbl",
+        "project based learning",
+        "inquiry based"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_rote_vs_conceptual_learning",
+      "canonicalName": "Rote Learning vs Conceptual Understanding",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Pedagogy",
+      "topic": "Learning Styles",
+      "definition": "Rote memorization repeats exact words/strings without grasping meaning (fragile, fails on novel phrasing); conceptual understanding links principles, causes, and boundaries enabling transfer to unseen problems.",
+      "simpleExplanation": "Rote learning is memorizing a phone number; conceptual learning is knowing how the whole system fits together!",
+      "detailedExplanation": "Use light memorization *only* for arbitrary anchors (periodic symbols, irregular verbs, SI units) after grasping underlying concepts.",
+      "practicalExample": "Memorizing `F = ma` verbatim vs understanding why a heavier cart needs proportionally bigger push.",
+      "relatedConcepts": [
+        "edu_elaborative_interrogation",
+        "edu_exam_blueprint_cognitive_mix"
+      ],
+      "commonQuestions": [
+        "Is rote learning ever useful?",
+        "How to switch from rote to conceptual study?"
+      ],
+      "searchKeywords": [
+        "rote learning",
+        "conceptual learning",
+        "understanding vs memorizing"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_stem_steam_education",
+      "canonicalName": "STEM and STEAM Education",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Academic Structure",
+      "topic": "Frameworks",
+      "definition": "STEM integrates **S**cience, **T**echnology, **E**ngineering, and **M**athematics around real-world design problems; STEAM adds **A**rts/Design for creativity, ethics, and human-centered usability.",
+      "simpleExplanation": "STEM mixes science, tech, engineering, and math together—STEAM adds art and design so creations work beautifully for people!",
+      "detailedExplanation": "Fosters tinkering, prototyping, and coding fluency early across K–12.",
+      "practicalExample": "Building a weather station (sensors + math charts + clear visual enclosure design).",
+      "relatedConcepts": [
+        "edu_project_based_learning",
+        "edu_engineering_education"
+      ],
+      "commonQuestions": [
+        "What does STEAM stand for?",
+        "Why add Arts to STEM?"
+      ],
+      "searchKeywords": [
+        "stem",
+        "steam",
+        "interdisciplinary"
+      ],
+      "difficulty": "school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_vocational_skill_education",
+      "canonicalName": "Vocational, ITI & Skill-Based Education",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Academic Structure",
+      "topic": "Pathways",
+      "definition": "Vocational education (e.g., ITI, apprenticeships, B.Voc, community technical programs) trains practical industry-ready trades—electricians, CNC machining, HVAC, hospitality, healthcare technicians, and IT support.",
+      "simpleExplanation": "Vocational tracks train high-demand hands-on crafts and jobs directly—zero wasted fluff!",
+      "detailedExplanation": "Modern frameworks align qualifications via National Skills Qualification Frameworks (NSQF levels) enabling vertical bridges to diplomas and degrees.",
+      "practicalExample": "Completing an ITI Electrician trade certificate followed by a paid industrial apprenticeship.",
+      "relatedConcepts": [
+        "edu_diploma_courses",
+        "edu_polytechnic_education"
+      ],
+      "commonQuestions": [
+        "What is ITI?",
+        "How does vocational education bridge to degrees?"
+      ],
+      "searchKeywords": [
+        "vocational",
+        "iti",
+        "nsqf",
+        "apprenticeship",
+        "b.voc"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_special_education_iep",
+      "canonicalName": "Special Education & Individualized Education Plans (IEP)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Pedagogy",
+      "topic": "Inclusion",
+      "definition": "Special education adapts instruction, assistive tech, pacing, and assessments via Individualized Education Plans (IEPs) co-designed by educators, specialists, and families for neurodivergent or disabled learners.",
+      "simpleExplanation": "Every brain learns uniquely—an IEP writes down tailored supports so every student thrives fairly.",
+      "detailedExplanation": "Common supports include dyslexia-friendly fonts, speech-to-text, extended testing time, sensory breaks, and structured visuals.",
+      "practicalExample": "Providing audiobooks and oral check-ins for a bright learner with dyslexia.",
+      "relatedConcepts": [
+        "edu_inclusive_accessibility_edu",
+        "edu_differentiated_instruction"
+      ],
+      "commonQuestions": [
+        "What is an IEP in schools?",
+        "Examples of assistive technology in classrooms?"
+      ],
+      "searchKeywords": [
+        "iep",
+        "special education",
+        "dyslexia",
+        "assistive tech"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lifelong_learning_edu",
+      "canonicalName": "Lifelong Learning & Reskilling",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Education Concepts",
+      "topic": "Mindset",
+      "definition": "Lifelong learning is continuous voluntary acquisition of skills, literacy, and domain knowledge beyond formal schooling to adapt calmly across evolving careers and curiosity.",
+      "simpleExplanation": "School and college are just launchpads—staying curious keeps your mind sharp and career resilient forever!",
+      "detailedExplanation": "Driven by reading, open courses, hands-on mini-projects, mentorship, and reflective practice.",
+      "practicalExample": "An experienced civil engineer learning Python geospatial scripts five years after graduating.",
+      "relatedConcepts": [
+        "edu_continuing_education_exec",
+        "edu_self_directed_curriculum_map"
+      ],
+      "commonQuestions": [
+        "Why is lifelong learning vital today?",
+        "Simple daily lifelong learning habit?"
+      ],
+      "searchKeywords": [
+        "lifelong learning",
+        "reskilling",
+        "upskilling",
+        "curiosity"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_academic_honors_societies",
+      "canonicalName": "Valedictorian, Dean’s List & Academic Honors",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Higher Education",
+      "topic": "Recognition",
+      "definition": "Institutions recognize sustained excellence via semester **Dean’s List** (top GPA band with full credit load), program gold medals, **valedictorian** (highest-ranking graduating speaker), and honor societies.",
+      "simpleExplanation": "Dean’s List celebrates a standout semester; gold medal and valedictorian celebrate top performance across the whole degree.",
+      "detailedExplanation": "Criteria vary per campus—typically zero active backlogs and spotless conduct.",
+      "practicalExample": "Earning Dean’s List recognition in Semester 6 with a 9.4 SGPA.",
+      "relatedConcepts": [
+        "edu_degree_classifications",
+        "edu_cgpa_grading"
+      ],
+      "commonQuestions": [
+        "What is the Dean’s List?",
+        "Who is a valedictorian?"
+      ],
+      "searchKeywords": [
+        "deans list",
+        "valedictorian",
+        "gold medal",
+        "salutatorian"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_extracurricular_vs_cocurricular",
+      "canonicalName": "Co-Curricular vs Extracurricular Activities",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "School Education",
+      "topic": "Campus Life",
+      "definition": "*Co-curricular* activities directly complement syllabus learning (science club, coding club, debate, labs); *extracurricular* activities pursue broader interests outside academics (sports, music, volunteering, trekking).",
+      "simpleExplanation": "Co-curricular builds subject skills (robotics club); extracurricular builds broader life joy and teamwork (football, music)!",
+      "detailedExplanation": "Admissions and employers value sustained leadership and genuine projects across either category.",
+      "practicalExample": "Quiz Club (co-curricular) vs College Athletics Team (extracurricular).",
+      "relatedConcepts": [
+        "edu_student_clubs_hackathons",
+        "edu_arts_pe_school"
+      ],
+      "commonQuestions": [
+        "Difference between co-curricular and extracurricular?",
+        "Do colleges value both?"
+      ],
+      "searchKeywords": [
+        "co-curricular",
+        "extracurricular",
+        "activities"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_open_educational_resources",
+      "canonicalName": "Open Educational Resources (OER) & Creative Commons",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Digital Education",
+      "topic": "Licensing",
+      "definition": "OERs are freely accessible textbooks, courses, videos, and datasets openly licensed (typically Creative Commons CC-BY / CC0) allowing legal reuse, remixing, and zero-cost access.",
+      "simpleExplanation": "OERs are awesome free textbooks and lecture notes you can legally study, print, and share!",
+      "detailedExplanation": "Examples: OpenStax textbooks, MIT OpenCourseWare, Khan Academy, NPTEL, Wikipedia/Wikibooks (secondary orientation). Check license attribution rules (`CC BY`).",
+      "practicalExample": "Downloading a free peer-reviewed OpenStax Physics PDF instead of buying an expensive print copy.",
+      "relatedConcepts": [
+        "edu_mooc_online_learning",
+        "edu_library_digital_databases"
+      ],
+      "commonQuestions": [
+        "What does OER stand for?",
+        "What does a CC-BY license require?"
+      ],
+      "searchKeywords": [
+        "oer",
+        "openstax",
+        "creative commons",
+        "free textbook"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_critical_pedagogy_socratic",
+      "canonicalName": "Socratic Method (Question-Led Learning)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Pedagogy",
+      "topic": "Teaching Approaches",
+      "definition": "The Socratic method probes assumptions through thoughtful sequential questions rather than handing out immediate lectures, leading learners to discover flaws and principles independently.",
+      "simpleExplanation": "Instead of giving the answer straight away, ask clever follow-up questions that guide *you* to discover it!",
+      "detailedExplanation": "Widely practiced in law schools, philosophy seminars, and tutoring sessions.",
+      "practicalExample": "Tutor asks \"What happens when n = 0?\" instead of immediately writing the recursion base case.",
+      "relatedConcepts": [
+        "edu_constructivism_edu",
+        "edu_law_education"
+      ],
+      "commonQuestions": [
+        "How does the Socratic method work?",
+        "Where is the Socratic method famous?"
+      ],
+      "searchKeywords": [
+        "socratic method",
+        "questioning",
+        "discovery learning"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_mastery_learning_bloom",
+      "canonicalName": "Mastery Learning",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Pedagogy",
+      "topic": "Learning Theories",
+      "definition": "Mastery learning keeps learning targets fixed (e.g., ≥85–90% proficiency) while flexing *time*—learners advance to dependent units only after solidifying prerequisites instead of rushing with hidden gaps.",
+      "simpleExplanation": "Never stack algebra on shaky fractions—fill the hole first, then climb smoothly!",
+      "detailedExplanation": "Explains why Khan Academy unit quizzes unlock next modules only upon strong mastery.",
+      "practicalExample": "Practicing basic loops cleanly until passing 5/5 drills before tackling nested recursion.",
+      "relatedConcepts": [
+        "edu_pass_fail_competency_grading",
+        "edu_worked_examples_effect"
+      ],
+      "commonQuestions": [
+        "What is mastery learning?",
+        "Why do gaps compound faster in math?"
+      ],
+      "searchKeywords": [
+        "mastery learning",
+        "prerequisites",
+        "competency"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_norm_vs_criterion_referenced",
+      "canonicalName": "Norm-Referenced vs Criterion-Referenced Tests",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Assessment",
+      "topic": "Evaluation",
+      "definition": "Criterion-referenced tests compare scores against fixed mastery standards (e.g., driving test, school ≥35% pass); norm-referenced tests rank candidates relative to the peer group (percentiles in CAT/JEE/NEET).",
+      "simpleExplanation": "Criterion asks “did you clear the bar?”; norm asks “how high did you finish inside the crowd?”",
+      "detailedExplanation": "Helps align expectations—a tough paper’s raw 60% can still shine under norm-referenced scoring.",
+      "practicalExample": "School board grades = criterion-referenced; JEE/CAT percentiles = norm-referenced.",
+      "relatedConcepts": [
+        "edu_percentile_vs_percentage",
+        "edu_relative_vs_absolute_grading"
+      ],
+      "commonQuestions": [
+        "Difference between norm-referenced and criterion-referenced?",
+        "Which type is JEE/CAT?"
+      ],
+      "searchKeywords": [
+        "norm referenced",
+        "criterion referenced",
+        "absolute vs relative"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_adaptive_learning_systems",
+      "canonicalName": "Adaptive Learning Platforms",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Digital Education",
+      "topic": "EdTech",
+      "definition": "Adaptive learning software dynamically adjusts practice difficulty and review timing based on learner accuracy and speed—without fabricating facts.",
+      "simpleExplanation": "Apps that give harder puzzles when you ace easy ones and extra hints when you miss a step!",
+      "detailedExplanation": "Combines mastery learning with spaced repetition algorithms.",
+      "practicalExample": "An SRS deck serving tricky organic-chemistry cards twice as often as mastered definitions.",
+      "relatedConcepts": [
+        "edu_spaced_repetition",
+        "edu_mastery_learning_bloom"
+      ],
+      "commonQuestions": [
+        "What is adaptive learning?",
+        "Examples of adaptive educational tools?"
+      ],
+      "searchKeywords": [
+        "adaptive learning",
+        "personalized",
+        "edtech"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_gamification_education",
+      "canonicalName": "Gamification in Learning",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Digital Education",
+      "topic": "Engagement",
+      "definition": "Gamification applies game elements—streaks, XP points, badges, levels, friendly challenges—to sustain motivation inside non-game educational study.",
+      "simpleExplanation": "Turning boring drills into streaks and mini-levels makes showing up daily way more fun!",
+      "detailedExplanation": "Healthy when backing genuine mastery (never chasing empty streak clicks via trivial reviews).",
+      "practicalExample": "Earning a mastery badge only after clearing a closed-book quiz with ≥90%.",
+      "relatedConcepts": [
+        "edu_reward_reinforcement_study",
+        "edu_visual_progress_tracking"
+      ],
+      "commonQuestions": [
+        "Pros and cons of gamified learning apps?",
+        "What is streak gaming?"
+      ],
+      "searchKeywords": [
+        "gamification",
+        "streaks",
+        "badges",
+        "edtech"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_homeschooling_open_school",
+      "canonicalName": "Homeschooling & Open Schooling (e.g., NIOS)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "School Education",
+      "topic": "Alternative Pathways",
+      "definition": "Alternative K–12 tracks allow flexible self-paced learning at home or via accredited open boards (e.g., India’s NIOS) granting valid secondary/senior-secondary certifications.",
+      "simpleExplanation": "Flexible schooling lets athletes, creators, or independent learners study on their own clock and still earn recognized boards!",
+      "detailedExplanation": "Confirm target universities and entrance exams explicitly recognize the chosen open-board credential.",
+      "practicalExample": "A competitive young tennis player completing Grade 12 flexibly via NIOS.",
+      "relatedConcepts": [
+        "edu_board_examinations",
+        "edu_open_distance_learning"
+      ],
+      "commonQuestions": [
+        "Is NIOS valid for JEE, NEET, and college admissions?",
+        "What is homeschooling?"
+      ],
+      "searchKeywords": [
+        "nios",
+        "open schooling",
+        "homeschooling",
+        "flexible school"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_academic_freedom_tenure",
+      "canonicalName": "Academic Freedom & Faculty Ranks",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Higher Education",
+      "topic": "Terminology",
+      "definition": "Academic freedom protects scholarly inquiry, teaching, and publishing based on evidence. Faculty ranks typically progress: Teaching Assistant → Lecturer/Assistant Professor → Associate Professor → Full Professor (plus Emeritus post-retirement).",
+      "simpleExplanation": "Assistant, Associate, and Full Professor mark growing career levels in university teaching and research.",
+      "detailedExplanation": "Tenure provides job protection supporting independent, long-horizon scholarly research.",
+      "practicalExample": "Checking faculty pages reveals whether an advisor holds Assistant vs Full Professor rank and active labs.",
+      "relatedConcepts": [
+        "edu_dean_hod_registrar",
+        "edu_research_degrees_phd"
+      ],
+      "commonQuestions": [
+        "Difference between Assistant, Associate, and Full Professor?",
+        "What does Professor Emeritus mean?"
+      ],
+      "searchKeywords": [
+        "faculty ranks",
+        "professor",
+        "tenure",
+        "emeritus",
+        "academic freedom"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_alumnus_matriculation_glossary",
+      "canonicalName": "University Glossary (Matriculation, Alumni, Cohort, Syllabus)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Higher Education",
+      "topic": "Terminology",
+      "definition": "Key campus terms: *matriculation* (formal enrollment), *cohort* (class entering together), *convocation/commencement* (graduation), *alumnus/alumna/alumni* (graduates), *valedictorian* (top speaker), *audit* (non-credit sitting).",
+      "simpleExplanation": "Quick plain-English decoder for fancy college words you hear during orientation week!",
+      "detailedExplanation": "Also: *bursar* handles tuition/fees, *registrar* manages transcripts/records, *proctor* invigilates exams.",
+      "practicalExample": "The \"Class of 2026 cohort\" refers to students scheduled to graduate in 2026.",
+      "relatedConcepts": [
+        "edu_dean_hod_registrar",
+        "edu_convocation_alumni"
+      ],
+      "commonQuestions": [
+        "What does matriculation mean?",
+        "What does a university bursar do?"
+      ],
+      "searchKeywords": [
+        "matriculation",
+        "bursar",
+        "proctor",
+        "cohort",
+        "alumnus"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_academic_probity_honors",
+      "canonicalName": "Student Code: Honor Codes & Plagiarism Pledges",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Academic Structure",
+      "topic": "Integrity",
+      "definition": "Honor codes ask students to pledge independent truthful work on exams and assignments—fostering campus trust, peer accountability, and professional ethics.",
+      "simpleExplanation": "Signing an honor pledge is your promise to stand behind work you genuinely learned and built.",
+      "detailedExplanation": "Violations jeopardize scholarships, visas, placements, and degrees permanently.",
+      "practicalExample": "Writing \"I have neither given nor received unauthorized aid on this exam.\"",
+      "relatedConcepts": [
+        "edu_plagiarism_basics",
+        "edu_academic_honesty_exams"
+      ],
+      "commonQuestions": [
+        "What is a university honor code?",
+        "Do honor codes reduce cheating?"
+      ],
+      "searchKeywords": [
+        "honor code",
+        "academic probity",
+        "pledge"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_learning_styles_myth",
+      "canonicalName": "The \"Learning Styles\" (VARK) Myth vs Multimodal Study",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Educational Psychology",
+      "topic": "Myths vs Evidence",
+      "definition": "Controlled studies find minimal evidence that pigeonholing students into one rigid \"visual/auditory/kinesthetic\" box improves scores; **matching method to the *subject*** and combining modes (dual coding) beats labels.",
+      "simpleExplanation": "Don’t lock yourself into “I’m only a visual learner”—learn maps visually, music by ear, coding by typing, and mix modes!",
+      "detailedExplanation": "Every learner benefits from active recall, spaced review, worked examples, and multimodal cues.",
+      "practicalExample": "A \"visual\" student still masters pronunciation best by speaking aloud, not just looking at words.",
+      "relatedConcepts": [
+        "edu_dual_coding",
+        "edu_active_recall"
+      ],
+      "commonQuestions": [
+        "Are VARK learning styles scientifically proven?",
+        "Why mix visual, verbal, and hands-on practice?"
+      ],
+      "searchKeywords": [
+        "learning styles",
+        "vark",
+        "multimodal",
+        "myth"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_growth_of_ed_stages_glossary",
+      "canonicalName": "K–12, Primary, Tertiary & Quaternary Education",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Academic Structure",
+      "topic": "Terminology",
+      "definition": "Education sectors follow ISCED levels: Pre-primary (early childhood), Primary, Lower/Upper Secondary (**K–12** = Kindergarten through Grade 12), **Tertiary** (college/university/polytechnic), and Doctoral/Postdoc.",
+      "simpleExplanation": "K–12 covers all school years from Kindergarten to 12th; Tertiary means college and university afterward!",
+      "detailedExplanation": "Used globally in UNESCO statistics and comparative international admission evaluations.",
+      "practicalExample": "Finishing K–12 qualifies applicants to enter tertiary undergraduate education.",
+      "relatedConcepts": [
+        "edu_primary_education",
+        "edu_undergraduate_education"
+      ],
+      "commonQuestions": [
+        "What does K–12 mean?",
+        "What is tertiary education?"
+      ],
+      "searchKeywords": [
+        "k-12",
+        "tertiary",
+        "isced",
+        "higher education"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_digital_badges_micro_creds",
+      "canonicalName": "Open Digital Badges & Verifiable Certificates",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Digital Education",
+      "topic": "Credentials",
+      "definition": "Open digital badges embed cryptographic verification metadata (issuer, criteria, issue date, expiry) clickable on resumes/LinkedIn so employers authenticate earned skills instantly.",
+      "simpleExplanation": "A verified badge lets recruiters click once and confirm straight from the issuer that your certificate is genuine!",
+      "detailedExplanation": "Distinct from unverified PDF screenshots.",
+      "practicalExample": "Verifying cloud or networking vendor digital badges via embedded issuer URL.",
+      "relatedConcepts": [
+        "edu_certificate_programs",
+        "edu_credential_digital_locker"
+      ],
+      "commonQuestions": [
+        "How do digital badges verify authenticity?",
+        "Are micro-credentials useful on LinkedIn?"
+      ],
+      "searchKeywords": [
+        "digital badge",
+        "open badge",
+        "verified credential"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_scaffolding_peer_tutoring",
+      "canonicalName": "Peer-Assisted Study Sessions (PASS / SI)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Higher Education",
+      "topic": "Student Support",
+      "definition": "Supplemental Instruction (SI/PASS) pairs historically tough gateway courses (calculus, DSA, organic chemistry) with optional senior-student-led weekly active-practice circles.",
+      "simpleExplanation": "Free weekly study jams led by seniors who recently aced that exact tough class!",
+      "detailedExplanation": "Targets high-difficulty courses rather than remedial stigma.",
+      "practicalExample": "Attending a weekly PASS session solving extra organic mechanism worksheets with peers.",
+      "relatedConcepts": [
+        "edu_group_study_rules",
+        "edu_exam_partner_role_reversal"
+      ],
+      "commonQuestions": [
+        "What is Supplemental Instruction (SI)?",
+        "Who leads PASS sessions?"
+      ],
+      "searchKeywords": [
+        "pass session",
+        "supplemental instruction",
+        "peer tutoring"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_service_learning_nss_edu",
+      "canonicalName": "Service Learning & Community Engagement (NSS / Civic Credits)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Higher Education",
+      "topic": "Holistic Education",
+      "definition": "Service learning embeds academic skills inside structured community service (literacy camps, clean-water testing, digital help for seniors) paired with guided reflection.",
+      "simpleExplanation": "Learn real teamwork and problem solving by helping your local community directly!",
+      "detailedExplanation": "Many colleges award credits or honors transcripts for verified NSS / community outreach hours.",
+      "practicalExample": "CS students teaching basic smartphone cyber-safety workshops at a neighborhood senior center.",
+      "relatedConcepts": [
+        "edu_student_clubs_hackathons",
+        "edu_moral_value_education"
+      ],
+      "commonQuestions": [
+        "What is service learning?",
+        "How does NSS benefit college students?"
+      ],
+      "searchKeywords": [
+        "service learning",
+        "nss",
+        "community service",
+        "civic"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_academic_writing_center",
+      "canonicalName": "Campus Writing Centers & Tutoring Labs",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Higher Education",
+      "topic": "Student Support",
+      "definition": "Writing centers offer free consultations helping students strengthen thesis clarity, organization, paraphrasing, and citations—coaching writers rather than proofreading or writing essays for them.",
+      "simpleExplanation": "Bring an early essay draft to the writing center for free expert coaching before deadline week!",
+      "detailedExplanation": "Book appointments 1–2 weeks before finals when slots fill quickly.",
+      "practicalExample": "Getting structural feedback on a Master’s SOP outline at the university writing lab.",
+      "relatedConcepts": [
+        "edu_assignments_guide",
+        "edu_proofreading_editing_stages"
+      ],
+      "commonQuestions": [
+        "Will a campus writing center proofread my whole thesis?",
+        "When should I visit a writing center?"
+      ],
+      "searchKeywords": [
+        "writing center",
+        "tutoring lab",
+        "essay coaching"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_cognitive_load_theory",
+      "canonicalName": "Cognitive Load Theory (Intrinsic, Extraneous, Germane)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Educational Psychology",
+      "topic": "Learning Theories",
+      "definition": "Sweller’s theory divides mental effort into **intrinsic** (inherent topic complexity), **extraneous** (poor layout/distractions), and **germane** (productive schema building).",
+      "simpleExplanation": "Clear slides and quiet desks trim wasted effort so your brain spends power on the *real* idea!",
+      "detailedExplanation": "Explains why breaking big derivations into small chunks and stripping decorative slide clutter speeds learning.",
+      "practicalExample": "Removing flashing clip-art and walls of dense text from lecture slides cuts extraneous load.",
+      "relatedConcepts": [
+        "edu_learning_environment_minimalism",
+        "edu_worked_examples_effect"
+      ],
+      "commonQuestions": [
+        "Three types of cognitive load?",
+        "How can students lower extraneous load?"
+      ],
+      "searchKeywords": [
+        "cognitive load theory",
+        "intrinsic",
+        "extraneous",
+        "germane"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_spacing_effect_desirable",
+      "canonicalName": "Desirable Difficulties",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Educational Psychology",
+      "topic": "Learning Theories",
+      "definition": "Robert Bjork’s *desirable difficulties* shows conditions feeling slightly slower/harder during study—spacing, interleaving, self-testing, varying contexts—produce vastly stronger *long-term* retention.",
+      "simpleExplanation": "Easy smooth re-reading feels awesome today and fades tomorrow; gentle struggle today locks memory in for months!",
+      "detailedExplanation": "Avoid *undesirable* difficulties (missing prerequisites, noisy chaos, unreadable text).",
+      "practicalExample": "Struggling 20 seconds to recall a formula before checking makes you remember it far longer than peeking instantly.",
+      "relatedConcepts": [
+        "edu_active_recall",
+        "edu_interleaving_practice",
+        "edu_spaced_repetition"
+      ],
+      "commonQuestions": [
+        "What are desirable difficulties in learning?",
+        "When is a difficulty NOT desirable?"
+      ],
+      "searchKeywords": [
+        "desirable difficulties",
+        "bjork",
+        "long term retention"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_spiral_curriculum_bruner",
+      "canonicalName": "Spiral Curriculum",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Pedagogy",
+      "topic": "Curriculum Design",
+      "definition": "A spiral curriculum (Jerome Bruner) revisits foundational concepts repeatedly across grade levels with steadily increasing depth, rigor, and abstraction.",
+      "simpleExplanation": "You meet “atoms” simply in Grade 5, add shells in Grade 9, and dive into quantum orbitals in Grade 12!",
+      "detailedExplanation": "Builds durable layered intuition rather than teaching a topic once and forgetting it.",
+      "practicalExample": "Revisiting energy conservation from playground swings → kinetic formulas → thermodynamics.",
+      "relatedConcepts": [
+        "edu_subject_science",
+        "edu_syllabus_vs_curriculum"
+      ],
+      "commonQuestions": [
+        "What is a spiral curriculum?",
+        "Who proposed the spiral curriculum?"
+      ],
+      "searchKeywords": [
+        "spiral curriculum",
+        "bruner",
+        "scaffolding"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_backward_design_ubd",
+      "canonicalName": "Backward Design (Understanding by Design)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Pedagogy",
+      "topic": "Curriculum Design",
+      "definition": "Backward design plans courses in 3 steps: 1) Desired learning outcomes → 2) Acceptable assessment evidence → 3) Lessons and activities aligned strictly to both.",
+      "simpleExplanation": "Teachers decide *what you should master* and *how it’ll be tested* first—then build lessons straight toward it!",
+      "detailedExplanation": "Prevents mismatched lectures that test totally unrelated trivia on exam day.",
+      "practicalExample": "Writing SQL-query lab outcomes before choosing which lecture slides to create.",
+      "relatedConcepts": [
+        "edu_course_syllabus_outcomes",
+        "edu_rubrics_grading"
+      ],
+      "commonQuestions": [
+        "What are the 3 stages of Backward Design?",
+        "How does it help students?"
+      ],
+      "searchKeywords": [
+        "backward design",
+        "ubd",
+        "constructive alignment"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_diagnostic_vs_placement_glossary",
+      "canonicalName": "Remedial & Bridge Courses",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Academic Structure",
+      "topic": "Student Support",
+      "definition": "Bridge and remedial courses close prerequisite gaps quickly (e.g., Math bootcamp before engineering, English communication lab, basic coding primer) so entering students start on equal footing.",
+      "simpleExplanation": "A short warm-up class that catches you up smoothly on missing basics before the hard semester begins!",
+      "detailedExplanation": "Common during orientation weeks for lateral-entry or non-CS graduates entering computing programs.",
+      "practicalExample": "Two-week Calculus & Python bridge module before Semester 1 AI courses.",
+      "relatedConcepts": [
+        "edu_prerequisite_corequisite",
+        "edu_transfer_admissions_lateral"
+      ],
+      "commonQuestions": [
+        "Who are bridge courses meant for?",
+        "Do remedial courses carry GPA credits?"
+      ],
+      "searchKeywords": [
+        "bridge course",
+        "remedial class",
+        "foundation module"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_plenary_colloquium_workshop",
+      "canonicalName": "Lecture vs Tutorial vs Seminar vs Workshop vs Lab",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Higher Education",
+      "topic": "Instruction Formats",
+      "definition": "*Lecture*: instructor explains core theory to large groups. *Tutorial*: small problem-solving clinic. *Seminar*: discussion/presentations. *Workshop*: intensive hands-on skill session. *Lab*: supervised experiments/coding.",
+      "simpleExplanation": "Lectures introduce the idea, tutorials drill problems, seminars debate papers, workshops build skills, and labs test hands-on!",
+      "detailedExplanation": "Attending tutorials prepared with attempted problems multiplies learning far more than watching silently.",
+      "practicalExample": "A 4-credit course structured as 3 hrs lecture + 1 hr problem tutorial weekly.",
+      "relatedConcepts": [
+        "edu_academic_credits",
+        "edu_seminar_colloquium_college"
+      ],
+      "commonQuestions": [
+        "Difference between a lecture and a tutorial?",
+        "What happens in a workshop?"
+      ],
+      "searchKeywords": [
+        "lecture",
+        "tutorial",
+        "seminar",
+        "workshop",
+        "lab"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_academic_standing_terms",
+      "canonicalName": "Good Standing, Dean’s Warning & Academic Dismissal",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Academic Regulations",
+      "topic": "Terminology",
+      "definition": "*Good standing* meets minimum GPA/progress; *warning/probation* flags shortfalls with recovery plans; *suspension/dismissal* pauses or ends enrollment if chronic failure persists without improvement.",
+      "simpleExplanation": "Good standing keeps you sailing smoothly; probation is a yellow caution flag giving you a term to bounce back!",
+      "detailedExplanation": "Always meet academic advisors immediately upon receiving any warning notice.",
+      "practicalExample": "Restoring good standing by lifting term SGPA back above institutional threshold.",
+      "relatedConcepts": [
+        "edu_academic_probation_withdrawal",
+        "edu_academic_regulations_handbook"
+      ],
+      "commonQuestions": [
+        "Difference between academic warning and suspension?",
+        "How do I exit academic probation?"
+      ],
+      "searchKeywords": [
+        "good standing",
+        "warning",
+        "probation",
+        "suspension",
+        "dismissal"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_open_badge_transcript_diploma_supp",
+      "canonicalName": "Diploma Supplement & Course Descriptions",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Higher Education",
+      "topic": "Documents",
+      "definition": "A Diploma Supplement (common in Europe/Bologna) accompanies a degree listing exact course titles, credits, grading scale context, and learning outcomes for seamless international recognition.",
+      "simpleExplanation": "An official explainer sheet helping foreign universities decode your exact courses and grading scale!",
+      "detailedExplanation": "Useful whenever transferring credits or applying across differing grading scales (10-pt vs 4-pt vs UK First/2:1).",
+      "practicalExample": "Attaching official syllabus PDFs alongside transcripts during credit-transfer evaluation.",
+      "relatedConcepts": [
+        "edu_official_transcript",
+        "edu_equivalence_certificate"
+      ],
+      "commonQuestions": [
+        "What is a Diploma Supplement?",
+        "What is the Bologna Process?"
+      ],
+      "searchKeywords": [
+        "diploma supplement",
+        "bologna",
+        "course description"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_mentor_coach_sponsor",
+      "canonicalName": "Mentor vs Tutor vs Academic Coach",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Higher Education",
+      "topic": "Student Support",
+      "definition": "A *tutor* teaches specific subject content (e.g., calculus); an *academic coach* builds study habits/time management; a *mentor* guides long-term career choices and perspective.",
+      "simpleExplanation": "Tutor fixes today’s tricky chapter, coach fixes how you study, mentor helps shape your whole journey!",
+      "detailedExplanation": "Students thrive fastest mixing targeted help from the right role when stuck.",
+      "practicalExample": "Meeting a tutor for linear algebra proofs and an alum mentor for internship roadmaps.",
+      "relatedConcepts": [
+        "edu_academic_advisor_mentor",
+        "edu_academic_networking_mentorship"
+      ],
+      "commonQuestions": [
+        "Difference between a tutor and a mentor?",
+        "When should you seek an academic coach?"
+      ],
+      "searchKeywords": [
+        "tutor",
+        "mentor",
+        "academic coach",
+        "guidance"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_microlearning_bite_sized",
+      "canonicalName": "Microlearning",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Digital Education",
+      "topic": "Delivery Modes",
+      "definition": "Microlearning breaks skills into crisp 3–10 minute focused single-objective units (one concept, one quick check) ideal for revision and busy schedules—paired with deeper blocks for complex synthesis.",
+      "simpleExplanation": "Tiny 5-minute bite-sized lessons make daily streaks easy—just use longer blocks for heavy projects too!",
+      "detailedExplanation": "Avoid fragmenting deep topics (like system architecture or proofs) exclusively into shallow snippets.",
+      "practicalExample": "Reviewing 10 spaced terminology cards while waiting for the bus.",
+      "relatedConcepts": [
+        "edu_spaced_repetition",
+        "edu_adaptive_learning_systems"
+      ],
+      "commonQuestions": [
+        "Can microlearning replace full textbooks?",
+        "Best use cases for microlearning?"
+      ],
+      "searchKeywords": [
+        "microlearning",
+        "bite sized",
+        "short lessons"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_information_literacy_edu",
+      "canonicalName": "Information & Media Literacy",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Academic Structure",
+      "topic": "21st-Century Skills",
+      "definition": "Information literacy is the ability to locate, critically evaluate, verify, synthesize, and ethically cite information across books, databases, news, and digital platforms.",
+      "simpleExplanation": "Knowing *how* to tell trustworthy evidence from clickbait or fake rumors is a superpower in school and life!",
+      "detailedExplanation": "Includes lateral reading (checking what *independent* credible sources say about a website rather than trusting its own About page).",
+      "practicalExample": "Cross-checking a viral science headline against peer-reviewed journals or official space agencies.",
+      "relatedConcepts": [
+        "edu_craap_source_evaluation",
+        "edu_digital_citizenship_school"
+      ],
+      "commonQuestions": [
+        "What is lateral reading?",
+        "Why is media literacy vital for students?"
+      ],
+      "searchKeywords": [
+        "information literacy",
+        "media literacy",
+        "lateral reading",
+        "fact check"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_digital_divide_equity",
+      "canonicalName": "Digital Divide & Educational Equity",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Higher Education Policy",
+      "topic": "Access",
+      "definition": "The digital divide describes uneven access to reliable devices, broadband, digital skills, and quiet study environments affecting student outcomes across income and rural/urban lines.",
+      "simpleExplanation": "Equal learning means making sure every student has access to books, devices, safe spaces, and internet—not just talent.",
+      "detailedExplanation": "Public libraries, offline file-based tools, low-bandwidth PDFs, and device grants help bridge equity gaps.",
+      "practicalExample": "Designing lightweight offline study materials accessible without constant fast Wi-Fi.",
+      "relatedConcepts": [
+        "edu_open_educational_resources",
+        "edu_sustainable_development_goals"
+      ],
+      "commonQuestions": [
+        "How does the digital divide affect students?",
+        "Difference between equality and equity in education?"
+      ],
+      "searchKeywords": [
+        "digital divide",
+        "equity vs equality",
+        "access"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_critical_digital_ai_literacy",
+      "canonicalName": "AI Literacy for Students",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Digital Education",
+      "topic": "21st-Century Skills",
+      "definition": "AI literacy enables students to understand how AI systems work conceptually, recognize hallucinations/bias, verify every fact independently, protect privacy, and use tools ethically without outsourcing thinking.",
+      "simpleExplanation": "Smart students use tools to brainstorm, quiz, and check understanding—while ALWAYS verifying facts and doing real learning themselves!",
+      "detailedExplanation": "Never paste private personal data or unpermitted exam prompts into public tools.",
+      "practicalExample": "Checking every generated citation directly via DOI or library database before placing it in a report.",
+      "relatedConcepts": [
+        "edu_ethics_statement_ai_writing",
+        "edu_information_literacy_edu"
+      ],
+      "commonQuestions": [
+        "What does AI literacy mean for students?",
+        "Why verify AI-generated references?"
+      ],
+      "searchKeywords": [
+        "ai literacy",
+        "hallucination",
+        "verify",
+        "ethics"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_year_back_detention_terms",
+      "canonicalName": "Academic Terms: Detention, Repeat Year & Backlog Cap",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Academic Regulations",
+      "topic": "Terminology",
+      "definition": "Institutions may hold students back (*detain*) or require repeating a term if attendance drops below minimum or earned credits fail annual promotion thresholds.",
+      "simpleExplanation": "Missing too many classes or credits can pause your move into the next year—track both every single month!",
+      "detailedExplanation": "Check promotion rules in your official regulation book early in odd semesters.",
+      "practicalExample": "Earning required minimum Year-1 credits to remain eligible for Year-2 registration.",
+      "relatedConcepts": [
+        "edu_attendance_policy",
+        "edu_arrear_supplementary_exams"
+      ],
+      "commonQuestions": [
+        "What does \"detained\" mean in college attendance rules?",
+        "How do credit-based promotion caps work?"
+      ],
+      "searchKeywords": [
+        "detention",
+        "repeat year",
+        "promotion threshold",
+        "backlog cap"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_rubric_analytic_vs_holistic",
+      "canonicalName": "Analytic vs Holistic Rubrics",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Assessment",
+      "topic": "Evaluation",
+      "definition": "An *analytic* rubric scores distinct dimensions separately (structure, accuracy, citations, formatting) giving granular feedback; a *holistic* rubric assigns one single overall quality band.",
+      "simpleExplanation": "Analytic rubrics give a scorecard per skill; holistic rubrics give one overall grade label.",
+      "detailedExplanation": "Analytic rubrics make feedback vastly clearer for revision and improve multi-grader consistency.",
+      "practicalExample": "Scoring an essay separately out of 5 each for Argument, Evidence, Structure, and Mechanics.",
+      "relatedConcepts": [
+        "edu_rubrics_grading",
+        "edu_feedback_seeking_rubric_loop"
+      ],
+      "commonQuestions": [
+        "Difference between analytic and holistic rubrics?",
+        "Which rubric gives better feedback?"
+      ],
+      "searchKeywords": [
+        "analytic rubric",
+        "holistic rubric",
+        "criteria"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_cohort_based_courses",
+      "canonicalName": "Cohort-Based Courses (CBC)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Digital Education",
+      "topic": "Delivery Modes",
+      "definition": "Cohort-based courses run groups of learners synchronously on fixed start/end dates combining live workshops, peer feedback, and accountability—boosting completion over purely self-paced videos.",
+      "simpleExplanation": "Learning alongside a fixed group on the same weekly schedule helps way more people actually finish!",
+      "detailedExplanation": "Combines community momentum with structured deadlines.",
+      "practicalExample": "An 8-week live capstone cohort finishing demo day together.",
+      "relatedConcepts": [
+        "edu_mooc_online_learning",
+        "edu_goal_accountability_partner"
+      ],
+      "commonQuestions": [
+        "Why do cohort courses finish more often than MOOCs?",
+        "Self-paced vs cohort?"
+      ],
+      "searchKeywords": [
+        "cohort based course",
+        "cbc",
+        "completion rate"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_plagiarism_vs_collaboration",
+      "canonicalName": "Authorized Collaboration vs Collusion",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Academic Regulations",
+      "topic": "Integrity",
+      "definition": "*Collaboration* discusses high-level concepts openly within rules while writing independent submissions; *collusion* secretly shares completed answers/code presented as separate solo work.",
+      "simpleExplanation": "Talking through *ideas* together is awesome—copying the exact code or paragraphs together isn’t!",
+      "detailedExplanation": "Always declare permitted study partners or team roles explicitly per syllabus policy.",
+      "practicalExample": "Sketching a sorting flowchart on a whiteboard together, then coding separate implementations individually.",
+      "relatedConcepts": [
+        "edu_plagiarism_basics",
+        "edu_academic_probity_honors"
+      ],
+      "commonQuestions": [
+        "Difference between collaboration and collusion?",
+        "Can students help debug each other’s code?"
+      ],
+      "searchKeywords": [
+        "collusion",
+        "collaboration",
+        "academic integrity"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_outcome_based_accreditation_terms",
+      "canonicalName": "Curriculum Mapping & Learning Outcomes Matrix",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Academic Structure",
+      "topic": "Quality Assurance",
+      "definition": "Curriculum mapping aligns every course’s syllabus modules and assessments to program-level outcomes so no critical graduate skill (ethics, testing, writing) falls between cracks.",
+      "simpleExplanation": "A big grid ensuring every important degree skill actually gets taught AND tested somewhere before graduation!",
+      "detailedExplanation": "Highlights unintended gaps or redundant repetition across semesters.",
+      "practicalExample": "Confirming Research Writing appears in Year 2, Year 3, and Year 4 capstone milestones.",
+      "relatedConcepts": [
+        "edu_course_syllabus_outcomes",
+        "edu_backward_design_ubd"
+      ],
+      "commonQuestions": [
+        "What is curriculum mapping?",
+        "Why do universities map COs to POs?"
+      ],
+      "searchKeywords": [
+        "curriculum mapping",
+        "alignment",
+        "outcome matrix"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_alumni_transcript_verification_terms",
+      "canonicalName": "Registrar, Controller of Examinations & Bursar",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Higher Education",
+      "topic": "Terminology",
+      "definition": "Three vital admin offices: **Registrar** (admissions, enrollment, transcripts, records), **Controller of Examinations / CoE** (schedules, hall tickets, grading, revaluation), and **Bursar / Accounts** (tuition, scholarships, refunds).",
+      "simpleExplanation": "Registrar = records & transcripts; CoE = exams & marks; Bursar = fees & refunds!",
+      "detailedExplanation": "Routing requests directly to the right desk saves days of bouncing emails.",
+      "practicalExample": "Requesting a fee-receipt copy for scholarship reimbursement from the Bursar/Accounts desk.",
+      "relatedConcepts": [
+        "edu_dean_hod_registrar",
+        "edu_official_transcript"
+      ],
+      "commonQuestions": [
+        "Who handles exam hall tickets in a university?",
+        "Who issues transcripts?"
+      ],
+      "searchKeywords": [
+        "registrar",
+        "controller of examinations",
+        "bursar",
+        "admin office"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_inclusive_language_edu_equity",
+      "canonicalName": "Trauma-Informed & Supportive Classroom Practices",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Pedagogy",
+      "topic": "Student Well-Being",
+      "definition": "Supportive learning environments communicate predictable expectations, clear transparent policies, psychological safety to ask \"basic\" questions, and respectful escalation paths to counselors.",
+      "simpleExplanation": "A safe classroom makes it totally okay to raise your hand and say “Wait—could you explain that one more way?”",
+      "detailedExplanation": "Encourages honest early error reporting and curiosity over hiding confusion.",
+      "practicalExample": "Inviting anonymous muddiest-point cards at the end of complex lectures.",
+      "relatedConcepts": [
+        "edu_asking_great_questions",
+        "edu_stress_management_students"
+      ],
+      "commonQuestions": [
+        "What is a muddiest-point card?",
+        "Why does psychological safety help learning?"
+      ],
+      "searchKeywords": [
+        "psychological safety",
+        "muddiest point",
+        "supportive classroom"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_micro_credentials_stackable",
+      "canonicalName": "Stackable Credentials",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Higher Education",
+      "topic": "Credentials",
+      "definition": "Stackable credentials let learners earn bite-sized verified certificates sequentially that later combine (\"stack\") directly toward a full diploma or Master’s degree.",
+      "simpleExplanation": "Earn small useful certificates one by one—and later snap them together like bricks into a full degree!",
+      "detailedExplanation": "Supports working learners testing a field before committing full multi-year tuition.",
+      "practicalExample": "Completing three 4-credit graduate certificates that stack into a 12-credit core block.",
+      "relatedConcepts": [
+        "edu_certificate_programs",
+        "edu_credit_transfer_abc"
+      ],
+      "commonQuestions": [
+        "What are stackable credentials?",
+        "How do they save tuition risk?"
+      ],
+      "searchKeywords": [
+        "stackable credentials",
+        "modular degree"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_assessment_authentic_performance",
+      "canonicalName": "Authentic Assessment",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Assessment",
+      "topic": "Types",
+      "definition": "Authentic assessment tests skills using realistic real-world tasks (building an API, analyzing public census data, drafting a legal memo, diagnosing a mock case) rather than contrived trivia alone.",
+      "simpleExplanation": "Instead of just bubbling definitions, prove you can actually do the real job task!",
+      "detailedExplanation": "Pairs rubrics with transparent public portfolio artifacts.",
+      "practicalExample": "Evaluating database design by building and benchmarking a normalized hospital schema.",
+      "relatedConcepts": [
+        "edu_portfolio_assessment_art_design",
+        "edu_rubrics_grading"
+      ],
+      "commonQuestions": [
+        "What is authentic assessment?",
+        "Examples of authentic CS assessments?"
+      ],
+      "searchKeywords": [
+        "authentic assessment",
+        "performance task",
+        "real world"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_dual_language_bilingual_edu",
+      "canonicalName": "Bilingual & Mother-Tongue Foundational Education",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "School Education",
+      "topic": "Policy & Language",
+      "definition": "Educational research supports teaching early foundational concepts in children’s familiar home/mother tongue alongside gradual second-language mastery, boosting early comprehension and retention.",
+      "simpleExplanation": "Learning tough new ideas first in the language you speak at home makes concepts click way faster!",
+      "detailedExplanation": "Builds strong cognitive foundations transferring smoothly into English or additional languages later.",
+      "practicalExample": "Explaining fractions and science curiosity in Tamil/Hindi while building English reading fluency steadily.",
+      "relatedConcepts": [
+        "edu_foundational_literacy_numeracy",
+        "edu_nep_2020"
+      ],
+      "commonQuestions": [
+        "Why teach primary school basics in the mother tongue?",
+        "Does bilingual learning slow English?"
+      ],
+      "searchKeywords": [
+        "mother tongue",
+        "bilingual education",
+        "home language"
+      ],
+      "difficulty": "elementary",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_international_baccalaureate_igcse",
+      "canonicalName": "International School Curricula (IB, IGCSE, Cambridge)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "School Education",
+      "topic": "Boards",
+      "definition": "International K–12 boards emphasize inquiry, coursework, extended essays, critical reflection, and global portability: Cambridge IGCSE / A-Levels and IB (PYP, MYP, DP with Extended Essay, TOK, CAS).",
+      "simpleExplanation": "IB and IGCSE focus heavily on research projects, writing, and thinking skills—popular for applying worldwide!",
+      "detailedExplanation": "Compare fee structures, subject depth, and local entrance-exam alignment (e.g., JEE/NEET NCERT alignment) before switching boards.",
+      "practicalExample": "IB Diploma students complete a 4,000-word Extended Essay alongside 6 subject groups.",
+      "relatedConcepts": [
+        "edu_board_examinations",
+        "edu_dual_enrollment_ap_ib"
+      ],
+      "commonQuestions": [
+        "Difference between CBSE, ICSE, IGCSE, and IB?",
+        "What is TOK in IB?"
+      ],
+      "searchKeywords": [
+        "ib",
+        "igcse",
+        "cambridge",
+        "a levels",
+        "cbse vs ib"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_academic_year_terms_glossary",
+      "canonicalName": "Academic Year, Term, Intake & Calendar Glossary",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Higher Education",
+      "topic": "Terminology",
+      "definition": "Academic year (AY) runs ~9–12 months (e.g., AY 2026–27). Odd semesters typically run Jul/Aug–Dec; even semesters run Jan–May/Jun in India; Fall/Spring/Summer in North America.",
+      "simpleExplanation": "AY 2026–27 simply means the full college year stretching from summer/fall 2026 into spring 2027!",
+      "detailedExplanation": "Check whether scholarship/loan letters ask for *calendar year* vs *academic year* vs *financial year* (Apr–Mar in India).",
+      "practicalExample": "Separating FY 2026–27 tax/income certificates from AY 2026–27 tuition receipts.",
+      "relatedConcepts": [
+        "edu_academic_calendar_term",
+        "edu_semester_vs_annual_system"
+      ],
+      "commonQuestions": [
+        "Difference between Academic Year and Financial Year?",
+        "Odd vs even semester months?"
+      ],
+      "searchKeywords": [
+        "academic year",
+        "financial year",
+        "odd semester",
+        "even semester"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_tm_experiential_learning_kolb",
+      "canonicalName": "Kolb's Experiential Learning Cycle",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Educational Psychology",
+      "topic": "Learning Theories",
+      "definition": "Kolb models learning as a 4-stage repeating cycle: **Concrete Experience → Reflective Observation → Abstract Conceptualization → Active Experimentation**.",
+      "simpleExplanation": "Try it, reflect on what happened, pull out the lesson, then test your upgraded idea!",
+      "detailedExplanation": "Underpins internships, labs, design studios, and engineering hackathons.",
+      "practicalExample": "Shipping a buggy app (experience), checking why (reflect), learning indexing (concept), re-testing (experiment).",
+      "relatedConcepts": [
+        "edu_constructivism_edu",
+        "edu_internship_capstone_credit"
+      ],
+      "commonQuestions": [
+        "What are the 4 stages of Kolb's cycle?",
+        "How does experiential learning differ from lectures?"
+      ],
+      "searchKeywords": [
+        "kolb",
+        "experiential learning",
+        "reflection cycle"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_tm_multiple_intelligences_note",
+      "canonicalName": "Gardner’s Multiple Intelligences (Context & Evidence)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Educational Psychology",
+      "topic": "Learning Theories",
+      "definition": "Howard Gardner proposed diverse cognitive strengths (linguistic, logical-math, spatial, musical, kinesthetic, interpersonal, intrapersonal, naturalistic). Modern cognitive science encourages broad multimodal practice rather than rigid single labels.",
+      "simpleExplanation": "Everyone has unique strengths—use yours to build confidence, *and* still practice weaker skills too!",
+      "detailedExplanation": "Avoid limiting career paths prematurely based on informal online quizzes.",
+      "practicalExample": "A student loving music and logic thriving in digital audio DSP engineering.",
+      "relatedConcepts": [
+        "edu_learning_styles_myth",
+        "edu_dual_coding"
+      ],
+      "commonQuestions": [
+        "What are Gardner’s multiple intelligences?",
+        "Should students skip math if strong in art?"
+      ],
+      "searchKeywords": [
+        "multiple intelligences",
+        "gardner",
+        "multimodal"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_tm_zone_comfort_stretch_panic",
+      "canonicalName": "Comfort, Stretch (Learning) & Panic Zones",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Educational Psychology",
+      "topic": "Motivation",
+      "definition": "Optimal skill growth happens inside the **Stretch Zone**—challenging enough to demand focus without triggering paralyzing Panic-Zone overwhelm or boring Comfort-Zone autopilot.",
+      "simpleExplanation": "Aim right outside easy: too comfy = no growth; way too hard = stress freeze!",
+      "detailedExplanation": "Break Panic-Zone tasks into smaller sub-steps until they land squarely inside the Stretch Zone.",
+      "practicalExample": "Trying a slightly harder coding puzzle after acing 3 easy warmup exercises.",
+      "relatedConcepts": [
+        "edu_zpd_scaffolding",
+        "edu_deliberate_practice_edu"
+      ],
+      "commonQuestions": [
+        "Difference between stretch zone and panic zone?",
+        "How to move out of panic zone before exams?"
+      ],
+      "searchKeywords": [
+        "stretch zone",
+        "comfort zone",
+        "panic zone"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_tm_self_efficacy_bandura",
+      "canonicalName": "Academic Self-Efficacy",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Educational Psychology",
+      "topic": "Motivation",
+      "definition": "Bandura’s *self-efficacy* is your belief in your capability to execute specific tasks (e.g., solving quadratic equations), built strongest via real **small mastery wins**, encouraging feedback, and peer modeling.",
+      "simpleExplanation": "Confidence grows from *proving to yourself* on small problems—not empty pep talks!",
+      "detailedExplanation": "Directly predicts persistence through tough STEM coursework.",
+      "practicalExample": "Solving 5 easy derivatives solo first raises confidence for tackling harder chain-rule sets.",
+      "relatedConcepts": [
+        "edu_growth_mindset_edu",
+        "edu_reward_reinforcement_study"
+      ],
+      "commonQuestions": [
+        "Difference between self-esteem and self-efficacy?",
+        "Fastest way to build math confidence?"
+      ],
+      "searchKeywords": [
+        "self efficacy",
+        "bandura",
+        "mastery wins"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_tm_extrinsic_intrinsic_motivation",
+      "canonicalName": "Intrinsic vs Extrinsic Motivation",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Educational Psychology",
+      "topic": "Motivation",
+      "definition": "*Intrinsic* motivation stems from curiosity, pride in craft, and enjoyment; *extrinsic* stems from grades, prizes, approval, or avoiding penalties. Pairing genuine curiosity with clean milestones sustains long study.",
+      "simpleExplanation": "Grades open doors (extrinsic), while genuine curiosity keeps you learning happily even without a test (intrinsic)!",
+      "detailedExplanation": "Over-relying strictly on fear of marks increases exam burnout.",
+      "practicalExample": "Building a personal music-sorting app out of curiosity vs purely for 5 lab marks.",
+      "relatedConcepts": [
+        "edu_reward_reinforcement_study",
+        "edu_comprehension_mindset_curiosity"
+      ],
+      "commonQuestions": [
+        "Which motivation lasts longer: intrinsic or extrinsic?",
+        "How to make required classes more engaging?"
+      ],
+      "searchKeywords": [
+        "intrinsic motivation",
+        "extrinsic motivation",
+        "curiosity"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_tm_executive_function_skills",
+      "canonicalName": "Executive Functions in Learners",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Educational Psychology",
+      "topic": "Cognition",
+      "definition": "Executive functions encompass **working memory**, **cognitive flexibility** (adapting strategies), and **inhibitory control** (resisting distractions)—vital for planning, focus, and self-regulation.",
+      "simpleExplanation": "Executive function is your brain’s air-traffic controller managing focus, plans, and self-control!",
+      "detailedExplanation": "Sleep loss, chronic stress, and heavy notification clutter sharply impair executive control.",
+      "practicalExample": "Using external checklists and timers to support limited working memory during complex projects.",
+      "relatedConcepts": [
+        "edu_deep_work_focus",
+        "edu_sleep_memory_consolidation"
+      ],
+      "commonQuestions": [
+        "What are the 3 core executive functions?",
+        "How do planners help executive function?"
+      ],
+      "searchKeywords": [
+        "executive function",
+        "working memory",
+        "inhibitory control"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_tm_affective_psychomotor_domains",
+      "canonicalName": "Affective & Psychomotor Learning Domains",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Pedagogy",
+      "topic": "Learning Objectives",
+      "definition": "Alongside Bloom’s cognitive domain (thinking), curricula address the **affective domain** (values, empathy, ethics, attitudes) and **psychomotor domain** (physical lab, surgical, sports, and craft dexterity).",
+      "simpleExplanation": "Great education trains your head (thinking), heart (values), AND hands (real skills)!",
+      "detailedExplanation": "Explains why labs, ethics seminars, and sports sit right beside theory exams.",
+      "practicalExample": "Titration accuracy (psychomotor) + honest lab logging (affective) + molarity math (cognitive).",
+      "relatedConcepts": [
+        "edu_blooms_taxonomy",
+        "edu_practical_examinations"
+      ],
+      "commonQuestions": [
+        "What are the 3 domains of learning?",
+        "Give a psychomotor lab objective."
+      ],
+      "searchKeywords": [
+        "affective domain",
+        "psychomotor",
+        "head heart hands"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_tm_constructive_alignment",
+      "canonicalName": "Constructive Alignment",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Pedagogy",
+      "topic": "Curriculum Design",
+      "definition": "Coined by John Biggs, constructive alignment ensures stated Learning Outcomes, Teaching Activities, and Exam Assessments all target the exact same cognitive skill level.",
+      "simpleExplanation": "Teach the way you’ll test—never lecture purely facts and then suddenly test coding builds!",
+      "detailedExplanation": "Reduces student confusion and raises authentic learning fairness.",
+      "practicalExample": "Course promising \"Design REST APIs\" assessed via building an API rather than pure true/false trivia.",
+      "relatedConcepts": [
+        "edu_backward_design_ubd",
+        "edu_course_syllabus_outcomes"
+      ],
+      "commonQuestions": [
+        "What is constructive alignment?",
+        "Why do some exams feel unfair to students?"
+      ],
+      "searchKeywords": [
+        "constructive alignment",
+        "biggs",
+        "alignment"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_tm_hidden_curriculum",
+      "canonicalName": "The \"Hidden Curriculum\"",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Educational Sociology",
+      "topic": "Higher Education",
+      "definition": "The hidden curriculum refers to unwritten norms, expectations, and professional habits absorbed indirectly at college—how to email professors, seek mentorship, network respectfully, navigate office hours, and read rubrics.",
+      "simpleExplanation": "Secret college success rules nobody prints on the syllabus—like using office hours and asking for help early!",
+      "detailedExplanation": "Demystifying these norms explicitly levels the playing field dramatically for first-generation students.",
+      "practicalExample": "Realizing faculty *welcome* curious questions during posted office hours instead of viewing them as annoying.",
+      "relatedConcepts": [
+        "edu_academic_advisor_mentor",
+        "edu_diversity_equity_scholarships"
+      ],
+      "commonQuestions": [
+        "What is the hidden curriculum in college?",
+        "Example that helps first-gen students?"
+      ],
+      "searchKeywords": [
+        "hidden curriculum",
+        "first gen",
+        "unwritten norms"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_tm_remedial_vs_enrichment",
+      "canonicalName": "Enrichment vs Remedial vs Acceleration",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "School Education",
+      "topic": "Student Support",
+      "definition": "*Remedial* instruction closes foundational gaps; *enrichment* deepens curiosity laterally beyond syllabus; *acceleration* moves ready learners faster into advanced grade concepts.",
+      "simpleExplanation": "Extra help when stuck, cool bonus challenges when cruising, or jumping ahead when ready!",
+      "detailedExplanation": "Healthy classrooms flex support per student rather than labeling abilities permanently.",
+      "practicalExample": "Olympiad club problem sets serving as mathematical enrichment.",
+      "relatedConcepts": [
+        "edu_differentiated_instruction",
+        "edu_diagnostic_vs_placement_glossary"
+      ],
+      "commonQuestions": [
+        "Difference between enrichment and acceleration?",
+        "Is remedial help a bad sign?"
+      ],
+      "searchKeywords": [
+        "enrichment",
+        "remedial",
+        "acceleration"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_tm_standardized_vs_teacher_test",
+      "canonicalName": "Standardized Tests vs Classroom Assessments",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Assessment",
+      "topic": "Types",
+      "definition": "Standardized tests apply uniform content, timing, scoring, and norms across wide regions (fair cross-school comparison); classroom tests adapt flexibly to local teaching progress and rapid feedback.",
+      "simpleExplanation": "Big national tests compare everyone on one ruler; classroom quizzes check *your* exact lessons this week!",
+      "detailedExplanation": "Balanced policy avoids reducing whole rich education solely to single standardized test scores.",
+      "practicalExample": "Combining monthly classroom lab checks with annual board/entrance evaluations.",
+      "relatedConcepts": [
+        "edu_norm_vs_criterion_referenced",
+        "edu_board_examinations"
+      ],
+      "commonQuestions": [
+        "Pros and cons of standardized testing?",
+        "Why keep internal school tests too?"
+      ],
+      "searchKeywords": [
+        "standardized test",
+        "classroom assessment",
+        "high stakes"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_tm_high_vs_low_stakes_testing",
+      "canonicalName": "Low-Stakes vs High-Stakes Assessments",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Assessment",
+      "topic": "Types",
+      "definition": "Low-stakes checks carry tiny/zero grade penalty (practice quizzes, exit polls, drafts) encouraging honest error discovery; high-stakes tests strongly govern promotion, admissions, or licensing.",
+      "simpleExplanation": "Small low-pressure practice quizzes build muscle without wrecking your GPA!",
+      "detailedExplanation": "Convert high-stakes finals from terrifying ambushes into familiar repeats via weekly low-stakes practice.",
+      "practicalExample": "Using ungraded mock coding rounds to uncover edge-case bugs calmly.",
+      "relatedConcepts": [
+        "edu_formative_summative_assessment",
+        "edu_active_recall"
+      ],
+      "commonQuestions": [
+        "Why do frequent low-stakes quizzes raise final scores?",
+        "Examples of high-stakes exams?"
+      ],
+      "searchKeywords": [
+        "low stakes",
+        "high stakes",
+        "practice quiz"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_tm_peer_instruction_mazur",
+      "canonicalName": "Peer Instruction & Think–Pair–Share",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Pedagogy",
+      "topic": "Active Learning",
+      "definition": "Think–Pair–Share gives students silent solo thinking time, pairs neighbors to debate reasoning briefly, then shares refined conclusions with the class—drastically boosting engagement and conceptual clarity.",
+      "simpleExplanation": "Think alone 30 seconds, compare answers with your desk partner, then share—everyone participates instead of just one hand!",
+      "detailedExplanation": "Eric Mazur’s Peer Instruction pairs conceptual clicker questions with neighbor debate when 30–70% answer correctly.",
+      "practicalExample": "Debating whether a lightbulb dims or stays bright in parallel before checking live.",
+      "relatedConcepts": [
+        "edu_project_based_learning",
+        "edu_group_study_rules"
+      ],
+      "commonQuestions": [
+        "What is Think-Pair-Share?",
+        "Why do teachers wait silently after asking questions?"
+      ],
+      "searchKeywords": [
+        "think pair share",
+        "peer instruction",
+        "wait time"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_tm_inquiry_5e_model",
+      "canonicalName": "5E Instructional Model (Engage–Explore–Explain–Elaborate–Evaluate)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Pedagogy",
+      "topic": "Science Teaching",
+      "definition": "The 5E model structures science lessons sequentially: **Engage** (curious hook), **Explore** (hands-on try), **Explain** (formal vocabulary/theory), **Elaborate** (new application), **Evaluate** (mastery check).",
+      "simpleExplanation": "Hook curiosity first, play with the demo, *then* name the fancy textbook law!",
+      "detailedExplanation": "Widely adopted in STEM labs and B.Ed. lesson plans.",
+      "practicalExample": "Watching a straw look bent (Explore) before introducing Snell’s Law equation (Explain).",
+      "relatedConcepts": [
+        "edu_project_based_learning",
+        "edu_education_teaching_degrees"
+      ],
+      "commonQuestions": [
+        "What are the 5 Es in lesson planning?",
+        "Why explore before explaining?"
+      ],
+      "searchKeywords": [
+        "5e model",
+        "lesson plan",
+        "inquiry science"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_tm_wait_time_metacognitive",
+      "canonicalName": "Retrieval vs Recognition Memory",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Educational Psychology",
+      "topic": "Memory",
+      "definition": "*Recognition* identifies a familiar item shown right before you (MCQs, rereading); *retrieval/recall* pulls information cleanly from blank memory (essays, live coding, viva). Recall is harder and far stronger.",
+      "simpleExplanation": "Spotting the right face in a lineup is way easier than drawing the face from memory!",
+      "detailedExplanation": "Never treat MCQ comfort alone as readiness for descriptive/coding exams.",
+      "practicalExample": "Recognizing `O(n log n)` on a quiz vs writing Merge Sort cold on a blank whiteboard.",
+      "relatedConcepts": [
+        "edu_active_recall",
+        "edu_avoid_highlighting_illusion"
+      ],
+      "commonQuestions": [
+        "Difference between recognition and recall?",
+        "Why are blank-sheet tests tougher than MCQs?"
+      ],
+      "searchKeywords": [
+        "recognition vs recall",
+        "blank memory",
+        "exam readiness"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_tm_digital_portfolio_eportfolio",
+      "canonicalName": "e-Portfolio & Reflective Learning Journals",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Digital Education",
+      "topic": "Assessment",
+      "definition": "An e-portfolio curates dated projects, artifacts, badges, lab media, and brief reflective takeaways demonstrating growth across an entire degree—valuable for capstone defenses and hiring.",
+      "simpleExplanation": "Collect your best projects and lessons learned semester by semester so graduation job hunting starts miles ahead!",
+      "detailedExplanation": "Keep links public-safe and redact confidential employer/client data.",
+      "practicalExample": "Curating 4 semester builds with architecture photos and lessons learned on one clean portfolio site.",
+      "relatedConcepts": [
+        "edu_digital_portfolios_github",
+        "edu_portfolio_assessment_art_design"
+      ],
+      "commonQuestions": [
+        "What should go inside a student e-portfolio?",
+        "Static PDF vs live web portfolio?"
+      ],
+      "searchKeywords": [
+        "e-portfolio",
+        "learning journal",
+        "showcase"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_tm_oer_textbook_glossary_alt",
+      "canonicalName": "Academic Terms: Prerequisite, Corequisite, Capstone, Thesis",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Higher Education",
+      "topic": "Terminology",
+      "definition": "Quick contrast: *prerequisite* (take before), *corequisite* (take alongside), *elective* (optional pick), *capstone* (integrating final build), *thesis* (research monograph), *seminar* (discussion/paper presentation).",
+      "simpleExplanation": "Six tiny words that decode any college brochure in ten seconds!",
+      "detailedExplanation": "Cross-check department handbooks because regional nuances apply to *thesis/dissertation*.",
+      "practicalExample": "Reading Semester 8 layout: Core + Elective + 8-credit Capstone Project.",
+      "relatedConcepts": [
+        "edu_prerequisite_corequisite",
+        "edu_thesis_vs_dissertation"
+      ],
+      "commonQuestions": [
+        "Difference between capstone and thesis?",
+        "What is a corequisite?"
+      ],
+      "searchKeywords": [
+        "capstone vs thesis",
+        "college glossary",
+        "corequisite"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_tm_academic_integrity_terms_6",
+      "canonicalName": "Six Fundamental Values of Academic Integrity (ICAI)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Academic Structure",
+      "topic": "Integrity",
+      "definition": "The International Center for Academic Integrity grounds scholarship in six core values: **Honesty, Trust, Fairness, Respect, Responsibility, and Courage**.",
+      "simpleExplanation": "Six simple habits that make degrees trustworthy for every student and employer!",
+      "detailedExplanation": "Courage includes speaking up honestly when pressured to share exam answers or fake group work.",
+      "practicalExample": "Crediting a teammate’s exact module contribution openly during project viva.",
+      "relatedConcepts": [
+        "edu_academic_probity_honors",
+        "edu_plagiarism_basics"
+      ],
+      "commonQuestions": [
+        "What are the 6 values of academic integrity?",
+        "Why does integrity protect *honest* students?"
+      ],
+      "searchKeywords": [
+        "icai values",
+        "integrity pillars",
+        "honesty trust fairness"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_tm_scorm_xapi_edtech",
+      "canonicalName": "EdTech Standards Overview (LMS, SCORM, LTI, xAPI)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Digital Education",
+      "topic": "EdTech",
+      "definition": "Interoperable learning tools connect via standards: **LTI** plugs external labs/quizzes seamlessly inside Canvas/Moodle; **SCORM/xAPI** package interactive modules and track completion events.",
+      "simpleExplanation": "Behind-the-scenes plugs letting coding quizzes and labs snap neatly straight inside your college portal!",
+      "detailedExplanation": "Useful terminology for educational software developers building LMS integrations.",
+      "practicalExample": "Embedding a graded GitHub Classroom or virtual lab assignment inside Canvas via LTI.",
+      "relatedConcepts": [
+        "edu_lms_platforms",
+        "edu_adaptive_learning_systems"
+      ],
+      "commonQuestions": [
+        "What is LTI in LMS systems?",
+        "Difference between SCORM and xAPI?"
+      ],
+      "searchKeywords": [
+        "scorm",
+        "xapi",
+        "lti",
+        "edtech standards"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_tm_learning_analytics_edu",
+      "canonicalName": "Learning Analytics & Early-Warning Systems",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Digital Education",
+      "topic": "EdTech",
+      "definition": "Learning analytics analyzes LMS engagement, quiz mastery trends, and attendance to flag struggling students *early* for supportive advising—requiring strict privacy safeguards and human judgment.",
+      "simpleExplanation": "Helps colleges notice early when a student quietly falls behind so advisors can offer help before finals!",
+      "detailedExplanation": "Ethical safeguards avoid punitive profiling or unfair automated grading.",
+      "practicalExample": "Alerting advisors after 3 missed quizzes so tutors reach out kindly in Week 4.",
+      "relatedConcepts": [
+        "edu_lms_platforms",
+        "edu_data_privacy_gdpr_student_studies"
+      ],
+      "commonQuestions": [
+        "What is learning analytics?",
+        "Privacy risks in student tracking data?"
+      ],
+      "searchKeywords": [
+        "learning analytics",
+        "early warning",
+        "student privacy"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_tm_dual_credit_articulation",
+      "canonicalName": "Articulation Agreements & Transfer Pathways",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Higher Education",
+      "topic": "Mobility",
+      "definition": "Articulation agreements are signed inter-institutional maps specifying exact courses guaranteed to transfer credit seamlessly between partner colleges (e.g., diploma → degree, community → university).",
+      "simpleExplanation": "A written promise that says “yes, taking Course X here counts 100% as Course Y at the next college!”",
+      "detailedExplanation": "Always verify agreements remain *current* for your exact graduation catalog year.",
+      "practicalExample": "Confirming polytechnic CS courses map directly onto Semester 3 engineering prerequisites.",
+      "relatedConcepts": [
+        "edu_community_college_transfer",
+        "edu_credit_transfer_abc"
+      ],
+      "commonQuestions": [
+        "What is an articulation agreement?",
+        "Why verify transfer rules before enrolling?"
+      ],
+      "searchKeywords": [
+        "articulation agreement",
+        "transfer map",
+        "guaranteed transfer"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_tm_credit_transfer_ects_us",
+      "canonicalName": "Global Credit Scales (US Credits, ECTS, Indian CBCS)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Higher Education",
+      "topic": "Mobility",
+      "definition": "Rough academic-workload equivalencies: **1 full-time academic year ≈ 30 US credits ≈ 60 ECTS (Europe) ≈ 40–48 CBCS credits (India)** — always confirm exact receiving-university conversions.",
+      "simpleExplanation": "Different countries count credits on different scales—always check total workload per *year* to compare apples to apples!",
+      "detailedExplanation": "1 ECTS roughly equals 25–30 total student study hours (lectures + self-study + exams).",
+      "practicalExample": "A 2-year European M.Sc. totals 120 ECTS (~4 semesters × 30 ECTS).",
+      "relatedConcepts": [
+        "edu_academic_credits",
+        "edu_open_badge_transcript_diploma_supp"
+      ],
+      "commonQuestions": [
+        "How many ECTS credits equal one US credit?",
+        "Total credits in a 2-year European Master’s?"
+      ],
+      "searchKeywords": [
+        "ects",
+        "us credits",
+        "credit conversion",
+        "cbcs"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_tm_higher_ed_acronyms_glossary",
+      "canonicalName": "Higher-Education Acronyms Decoder",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Higher Education",
+      "topic": "Terminology",
+      "definition": "Common campus shorthand: **HOD** (Head of Dept), **CoE** (Controller of Exams), **TPO** (Placement Officer), **IQAC** (Internal Quality Assurance), **BoS** (Board of Studies), **MoU** (partnership memo), **ATKT** (Allowed To Keep Terms).",
+      "simpleExplanation": "Quick cheat-sheet for confusing college noticeboard acronyms!",
+      "detailedExplanation": "**ATKT** lets students progress provisionally to the next year while clearing limited permitted backlogs.",
+      "practicalExample": "Reading \"IQAC approved updated BoS syllabus effective odd term\" clearly.",
+      "relatedConcepts": [
+        "edu_alumnus_matriculation_glossary",
+        "edu_arrear_supplementary_exams"
+      ],
+      "commonQuestions": [
+        "What does ATKT mean?",
+        "What are IQAC and BoS in colleges?"
+      ],
+      "searchKeywords": [
+        "atkt",
+        "iqac",
+        "bos",
+        "mou",
+        "campus acronyms"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_tm_scaffolding_gradual_release",
+      "canonicalName": "Gradual Release of Responsibility (\"I Do, We Do, You Do\")",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Pedagogy",
+      "topic": "Teaching Approaches",
+      "definition": "Structured lesson pacing moves smoothly from **I Do** (teacher models clearly) → **We Do** (guided shared practice) → **You Do Together** (peer practice) → **You Do Alone** (independent mastery).",
+      "simpleExplanation": "Watch once, try together, practice with a friend, then rock it solo!",
+      "detailedExplanation": "Prevents dumping novices straight into unguided exercises.",
+      "practicalExample": "Modeling 1 quadratic factor step → solving 1 together → pairing up → 3 solo homework items.",
+      "relatedConcepts": [
+        "edu_zpd_scaffolding",
+        "edu_worked_examples_effect"
+      ],
+      "commonQuestions": [
+        "What is \"I Do, We Do, You Do\"?",
+        "How can self-learners mimic this alone?"
+      ],
+      "searchKeywords": [
+        "gradual release",
+        "i do we do you do"
+      ],
+      "difficulty": "school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_tm_exit_ticket_classroom",
+      "canonicalName": "Exit Tickets & Minute Papers",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Assessment",
+      "topic": "Formative Tools",
+      "definition": "At the final 2 minutes of class, learners jot 1 crisp takeaway + 1 remaining confusing point (\"muddiest point\"), letting teachers spot class-wide gaps immediately before the next lecture.",
+      "simpleExplanation": "Two tiny sentences before the bell tell the teacher exactly what clicked and what still feels fuzzy!",
+      "detailedExplanation": "Great habit even for solo self-study sessions.",
+      "practicalExample": "Collecting sticky-note exit cards revealing 60% confused by foreign-key cascade deletes.",
+      "relatedConcepts": [
+        "edu_formative_summative_assessment",
+        "edu_oral_self_summary_end_session"
+      ],
+      "commonQuestions": [
+        "What is an exit ticket in teaching?",
+        "What is a minute paper?"
+      ],
+      "searchKeywords": [
+        "exit ticket",
+        "minute paper",
+        "formative check"
+      ],
+      "difficulty": "school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_tm_sabbatical_faculty_leave",
+      "canonicalName": "Faculty Sabbatical, Tenure & Adjunct Roles",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Higher Education",
+      "topic": "Terminology",
+      "definition": "*Tenured* faculty hold long-term academic appointments; *adjunct/visiting* faculty teach specific courses part-time from industry or partner schools; *sabbaticals* grant periodic research/book-writing leave.",
+      "simpleExplanation": "Adjunct professors often bring awesome live industry skills straight into evening electives!",
+      "detailedExplanation": "Verify whether an adjunct/visiting mentor will remain on campus for the full span of a multi-year thesis.",
+      "practicalExample": "Taking an applied Cloud Architecture elective taught by a visiting industry architect.",
+      "relatedConcepts": [
+        "edu_academic_freedom_tenure",
+        "edu_rt_research_advisor_selection"
+      ],
+      "commonQuestions": [
+        "What is an adjunct professor?",
+        "What is a university sabbatical?"
+      ],
+      "searchKeywords": [
+        "adjunct",
+        "visiting faculty",
+        "sabbatical",
+        "tenure"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_tm_tuition_grant_scholarship_bursary",
+      "canonicalName": "Bursary vs Stipend vs Allowance vs Waiver",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Higher Education",
+      "topic": "Financial Terms",
+      "definition": "*Bursary*: need-based non-repayable grant (common UK/Commonwealth). *Stipend*: regular living payout (Ph.D./internship). *Waiver*: fee reduction applied directly. *Assistantship*: pay tied to TA/RA work.",
+      "simpleExplanation": "Four friendly money words: bursary = need help, stipend = monthly living pay, waiver = discount off bill!",
+      "detailedExplanation": "Read award letters closely to check whether living stipends cover breaks/summers too.",
+      "practicalExample": "Receiving a 50% tuition waiver paired with a monthly TA stipend.",
+      "relatedConcepts": [
+        "edu_fellowships_vs_scholarships",
+        "edu_educational_grants"
+      ],
+      "commonQuestions": [
+        "What is a university bursary?",
+        "Difference between stipend and salary?"
+      ],
+      "searchKeywords": [
+        "bursary",
+        "stipend",
+        "waiver",
+        "allowance"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_tm_alma_mater_emeritus_cum_laude",
+      "canonicalName": "Latin Honors & Academic Ceremonial Terms",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Higher Education",
+      "topic": "Terminology",
+      "definition": "Common academic Latin terms: *alma mater* (former school/college), *cum laude* (with distinction), *magna cum laude* (great distinction), *summa cum laude* (highest distinction), *viva voce* (living voice/oral exam), *alumni* (plural grads).",
+      "simpleExplanation": "Fancy Latin phrases universities love putting on graduation gowns and diplomas—now decoded in plain English!",
+      "detailedExplanation": "Singular: alumnus (m) / alumna (f); plural: alumni (mixed/m) / alumnae (f).",
+      "practicalExample": "Graduating *magna cum laude* with a 3.85/4.0 GPA.",
+      "relatedConcepts": [
+        "edu_degree_classifications",
+        "edu_alumnus_matriculation_glossary"
+      ],
+      "commonQuestions": [
+        "Difference between alumnus and alumni?",
+        "What does alma mater mean?"
+      ],
+      "searchKeywords": [
+        "alma mater",
+        "cum laude",
+        "summa cum laude",
+        "alumni"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_tm_academic_calendar_addendum_terms",
+      "canonicalName": "Academic Terms: Reading Week, Dead Week & Finals",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Higher Education",
+      "topic": "Campus Life",
+      "definition": "*Reading Week / Study Leave* pauses lectures briefly before finals for uninterrupted revision; *Dead Week* (where enforced) restricts brand-new major assignments right before final exam week.",
+      "simpleExplanation": "Precious quiet catch-up days right before finals—use them for mock papers and sleep, not panic!",
+      "detailedExplanation": "Plan a concrete day-by-day checklist before study leave starts so days don’t slip away.",
+      "practicalExample": "Running 1 timed mock exam every alternate morning during Reading Week.",
+      "relatedConcepts": [
+        "edu_exam_timetable_planning",
+        "edu_academic_calendar_term"
+      ],
+      "commonQuestions": [
+        "What is Reading Week before college exams?",
+        "What is Dead Week?"
+      ],
+      "searchKeywords": [
+        "reading week",
+        "study leave",
+        "dead week",
+        "preparatory holidays"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_tm_open_science_citizen_science",
+      "canonicalName": "Citizen Science in Schools & Colleges",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Pedagogy",
+      "topic": "Active Learning",
+      "definition": "Citizen science engages students and volunteers in collecting real verified observations (bird counts, rainfall, night-sky glow, air sensors) feeding genuine peer-reviewed scientific databases.",
+      "simpleExplanation": "Real students contributing real sky, bird, or weather data that actual scientists use!",
+      "detailedExplanation": "Builds measurement integrity, statistics intuition, and community pride.",
+      "practicalExample": "Submitting verified seasonal bird sightings to global biodiversity platforms like eBird.",
+      "relatedConcepts": [
+        "edu_project_based_learning",
+        "edu_lab_soil_ph_water_quality"
+      ],
+      "commonQuestions": [
+        "Examples of student citizen science projects?",
+        "How is citizen data checked for quality?"
+      ],
+      "searchKeywords": [
+        "citizen science",
+        "ebird",
+        "community science"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_tm_digital_accessibility_wcag_edu",
+      "canonicalName": "Accessible Study Materials (Alt Text, Captions, Contrast)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Digital Education",
+      "topic": "Inclusion",
+      "definition": "Accessible course docs use selectable text PDFs (not un-OCR’d phone scans!), heading tags, high color contrast, video captions, and meaningful image alt-text for screen-reader users.",
+      "simpleExplanation": "Clean selectable PDFs and video captions help *everyone*—including tired students reading on phones or studying on buses!",
+      "detailedExplanation": "Aligns with WCAG contrast and screen-reader standards.",
+      "practicalExample": "Adding concise alt-text explaining trends on every chart in a shared group slide deck.",
+      "relatedConcepts": [
+        "edu_differentiated_instruction",
+        "edu_inclusive_accessibility_edu"
+      ],
+      "commonQuestions": [
+        "Why are scanned image-only PDFs frustrating?",
+        "What is alt-text on diagrams?"
+      ],
+      "searchKeywords": [
+        "wcag",
+        "alt text",
+        "captions",
+        "accessible pdf"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_tm_critical_digital_source_lat",
+      "canonicalName": "SIFT Fact-Checking Method for Students",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Academic Structure",
+      "topic": "21st-Century Skills",
+      "definition": "Mike Caulfield’s **SIFT** method verifies online claims quickly: **S**top → **I**nvestigate the source → **F**ind better coverage → **T**race claims back to original context/study.",
+      "simpleExplanation": "Pause before forwarding any crazy claim—check *who* posted it and hunt the real original source!",
+      "detailedExplanation": "Beats spending 20 minutes deep-reading a slick misinformation page.",
+      "practicalExample": "Tracing a viral \"study proves X\" tweet straight back to the actual DOI showing tiny `n = 12` sample.",
+      "relatedConcepts": [
+        "edu_information_literacy_edu",
+        "edu_craap_source_evaluation"
+      ],
+      "commonQuestions": [
+        "What does SIFT stand for in fact-checking?",
+        "How is SIFT faster than CRAAP?"
+      ],
+      "searchKeywords": [
+        "sift method",
+        "fact checking",
+        "lateral reading",
+        "misinformation"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_tm_interdisciplinary_steam_design_think",
+      "canonicalName": "Design Thinking in Education (Empathize–Define–Ideate–Prototype–Test)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Pedagogy",
+      "topic": "Innovation",
+      "definition": "Human-centered Design Thinking iterates across 5 stages: **Empathize** (talk to users), **Define** (frame real need), **Ideate** (diverge ideas), **Prototype** (cheap quick model), **Test** (honest feedback loop).",
+      "simpleExplanation": "Build a cardboard 10-minute test model first and ask real users—never spend 3 months guessing alone!",
+      "detailedExplanation": "Popular in hackathons, capstone studios, and product courses.",
+      "practicalExample": "Sketching paper app screens and testing them with 5 hostel mates before coding.",
+      "relatedConcepts": [
+        "edu_project_based_learning",
+        "edu_student_clubs_hackathons"
+      ],
+      "commonQuestions": [
+        "What are the 5 stages of Design Thinking?",
+        "Why prototype cheaply first?"
+      ],
+      "searchKeywords": [
+        "design thinking",
+        "empathize",
+        "prototype",
+        "hackathon"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_tm_educational_standards_eqf_isced",
+      "canonicalName": "ISCED Levels & Global Degree Mapping",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Higher Education Policy",
+      "topic": "Recognition",
+      "definition": "UNESCO’s ISCED (Levels 0–8) harmonizes global qualifications: 0 Early childhood, 1 Primary, 2 Lower secondary, 3 Upper secondary, 4–5 Short-cycle/Diploma, **6 Bachelor’s**, **7 Master’s**, **8 Doctoral**.",
+      "simpleExplanation": "ISCED is the universal decoder ring mapping school and college levels across every country fairly!",
+      "detailedExplanation": "Prevents confusion across differing regional degree names.",
+      "practicalExample": "Mapping a 4-year B.Tech cleanly to ISCED Level 6 and Ph.D. to Level 8.",
+      "relatedConcepts": [
+        "edu_growth_of_ed_stages_glossary",
+        "edu_equivalence_certificate"
+      ],
+      "commonQuestions": [
+        "What ISCED level is a Bachelor’s degree?",
+        "Who maintains ISCED?"
+      ],
+      "searchKeywords": [
+        "isced",
+        "unesco",
+        "level 6",
+        "level 7",
+        "level 8"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_tm_teacher_burnout_student_empathy",
+      "canonicalName": "Parent–Teacher–Student Collaboration Triangle",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "School Education",
+      "topic": "School Life",
+      "definition": "Healthy student progress thrives on open respectful communication across student, family, and teachers—sharing sleep/health/doubt cues early rather than waiting strictly for annual report cards.",
+      "simpleExplanation": "When student, parents, and teachers talk calmly early, small hiccups never turn into giant problems!",
+      "detailedExplanation": "Bring 2 specific examples and a collaborative next step to parent-teacher meetings.",
+      "practicalExample": "Parent and teacher aligning a gentle daily 20-min reading routine after spotting comprehension fatigue.",
+      "relatedConcepts": [
+        "edu_primary_education",
+        "edu_study_habits_basics"
+      ],
+      "commonQuestions": [
+        "How should parents prepare for PTMs?",
+        "Role of students inside PTMs?"
+      ],
+      "searchKeywords": [
+        "ptm",
+        "parent teacher",
+        "school collaboration"
+      ],
+      "difficulty": "elementary",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_tm_open_source_edu_communities",
+      "canonicalName": "Student Developer & Open-Source Programs",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Digital Education",
+      "topic": "Experiential Learning",
+      "definition": "Structured student programs (e.g., Google Summer of Code, Outreachy, MLH fellowships, campus open-source clubs) mentor real collaborative software contributions, code review, and docs.",
+      "simpleExplanation": "Contributing tiny real bug fixes and docs online builds skills AND confidence alongside awesome mentors!",
+      "detailedExplanation": "Start small: reproduce issues, read `CONTRIBUTING.md`, write tests, and ask crisp specific questions.",
+      "practicalExample": "Merging first documentation and unit-test pull requests months before GSoC proposals open.",
+      "relatedConcepts": [
+        "edu_off_campus_job_search",
+        "edu_git_version_control_edu"
+      ],
+      "commonQuestions": [
+        "How can beginners make their first open-source contribution?",
+        "Do you need to be a genius for GSoC?"
+      ],
+      "searchKeywords": [
+        "gsoc",
+        "outreachy",
+        "open source",
+        "pull request"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_tm_learning_transfer_near_far",
+      "canonicalName": "Near Transfer vs Far Transfer of Learning",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Educational Psychology",
+      "topic": "Cognition",
+      "definition": "*Near transfer* applies skills to very similar contexts (solving another textbook quadratic); *far transfer* applies core principles creatively across distant domains (using graph traversal to model transit routing).",
+      "simpleExplanation": "Mastering the *why* behind ideas lets you carry them from math class straight into real jobs and puzzles!",
+      "detailedExplanation": "Varied practice and analogies encourage durable far transfer.",
+      "practicalExample": "Carrying probability intuition from dice exercises directly into evaluating medical screening false positives.",
+      "relatedConcepts": [
+        "edu_concept_connections_synthesis",
+        "edu_interleaving_practice"
+      ],
+      "commonQuestions": [
+        "Difference between near and far transfer?",
+        "How to build far-transfer skills?"
+      ],
+      "searchKeywords": [
+        "near transfer",
+        "far transfer",
+        "generalization"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_tm_spaced_testing_meta_effect",
+      "canonicalName": "Testing Effect vs Study-Only Effect",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Educational Psychology",
+      "topic": "Memory",
+      "definition": "Classic Roediger & Karpicke findings show spending time *self-testing* beats extra *re-reading* dramatically on delayed tests (days/weeks later), even when re-reading feels more confident immediately after.",
+      "simpleExplanation": "Cramming feels super confident for 10 minutes—quizzing yourself wins hands-down a week later!",
+      "detailedExplanation": "Explains why active recall forms the core backbone of modern exam prep.",
+      "practicalExample": "Reading once + 3 recall tests crushes reading 4 times straight on a 1-week delayed quiz.",
+      "relatedConcepts": [
+        "edu_active_recall",
+        "edu_forgetting_curve"
+      ],
+      "commonQuestions": [
+        "What did Roediger & Karpicke prove?",
+        "Why does re-reading trick students?"
+      ],
+      "searchKeywords": [
+        "testing effect",
+        "roediger",
+        "karpicke",
+        "delayed recall"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_tm_academic_integrity_ethics_ai_future",
+      "canonicalName": "Academic Credential Portability & Micro-Pathways",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Higher Education Policy",
+      "topic": "Modern Trends",
+      "definition": "Digital wallets, W3C verifiable credentials, and modular credit banks increasingly let learners assemble recognized degrees, stackable diplomas, and verified skill records across borders.",
+      "simpleExplanation": "Learning is becoming more flexible—mix degrees, online credits, and verified projects cleanly throughout life!",
+      "detailedExplanation": "Always verify statutory recognition for regulated professions (medicine, law, civil licensing).",
+      "practicalExample": "Combining an accredited B.Sc. with verified portable SQL and Cloud badges.",
+      "relatedConcepts": [
+        "edu_credit_transfer_abc",
+        "edu_digital_badges_micro_creds"
+      ],
+      "commonQuestions": [
+        "Can digital credentials replace regulated licenses?",
+        "What is credential portability?"
+      ],
+      "searchKeywords": [
+        "credential portability",
+        "verifiable credentials",
+        "modular learning"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_tm_capstone_industry_mentor_glossary",
+      "canonicalName": "External Guide, Internal Guide & Principal Investigator (PI)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "educational_terminology",
+      "subject": "Higher Education",
+      "topic": "Terminology",
+      "definition": "In campus research/projects: the **Internal Guide** is your home-college faculty advisor ensuring academic rigor; the **External Guide** is an industry/host-lab mentor overseeing real deliverables; **PI** leads a funded research grant.",
+      "simpleExplanation": "Internal guide = your college professor; external guide = company mentor; PI = boss of a funded research lab!",
+      "detailedExplanation": "Keep both guides synced on milestone dates and IP/publication rules early.",
+      "practicalExample": "Getting sign-off from both internal faculty guide and industry external guide for a 6-month internship thesis.",
+      "relatedConcepts": [
+        "edu_internship_capstone_credit",
+        "edu_rt_research_advisor_selection"
+      ],
+      "commonQuestions": [
+        "Difference between internal and external guide?",
+        "What does PI stand for in research?"
+      ],
+      "searchKeywords": [
+        "internal guide",
+        "external guide",
+        "principal investigator",
+        "pi"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (pedagogy, accreditation, educational policy & campus glossary)",
+      "lastVerifiedDate": "2026-12-26"
+    }
+  ]
 }

@@ -1,6 +1,6 @@
 # DOERA AI — General-Purpose Offline Knowledge Library Architecture
 
-> **Status Notice:** The 12 new domain directories and 120 JSON files introduced in this architecture expansion are **empty scaffolds only (`records: []`, `recordCount: 0`)**. They are **NOT populated yet**. Verified domain content will be added incrementally in separate content prompts.
+> **Status Notice:** Of the 12 domain directories introduced in this architecture expansion, **`education/` is now populated (`10` files, `1,154` verified records, `contentStatus: "populated"`)**. The remaining **11 domains (`110` files)** remain **empty scaffolds only (`records: []`, `recordCount: 0`)** awaiting separate content prompts.
 
 All datasets are stored strictly as local UTF-8 JSON files under `backend/data/dictionary/` (zero MongoDB dictionary storage, zero external AI APIs, zero downloaded LLM weights).
 
@@ -58,17 +58,17 @@ All new files follow the versioned `schemaVersion: "1.0.0"` container:
 
 ### Folder Listing
 
-#### `education/` — Education (priority 60, 10 files)
-- `education/school_subjects.json` — School Subjects *(0 records, scaffold)*
-- `education/college_academics.json` — College Academics *(0 records, scaffold)*
-- `education/examinations.json` — Examinations *(0 records, scaffold)*
-- `education/study_skills.json` — Study Skills *(0 records, scaffold)*
-- `education/academic_writing.json` — Academic Writing *(0 records, scaffold)*
-- `education/competitive_examinations.json` — Competitive Examinations *(0 records, scaffold)*
-- `education/scholarships_and_admissions.json` — Scholarships and Admissions *(0 records, scaffold)*
-- `education/research_and_thesis.json` — Research and Thesis *(0 records, scaffold)*
-- `education/laboratory_experiments.json` — Laboratory Experiments *(0 records, scaffold)*
-- `education/educational_terminology.json` — Educational Terminology *(0 records, scaffold)*
+#### `education/` — Education (priority 26, 10 files — **POPULATED: 1,154 records**)
+- `education/school_subjects.json` — School Subjects *(221 records, incl. 85 verified MCQs)*
+- `education/college_academics.json` — College Academics *(107 records)*
+- `education/examinations.json` — Examinations *(107 records)*
+- `education/study_skills.json` — Study Skills *(105 records)*
+- `education/academic_writing.json` — Academic Writing *(104 records)*
+- `education/competitive_examinations.json` — Competitive Examinations *(102 records, incl. 20 placement interview questions)*
+- `education/scholarships_and_admissions.json` — Scholarships and Admissions *(102 records)*
+- `education/research_and_thesis.json` — Research and Thesis *(102 records)*
+- `education/laboratory_experiments.json` — Laboratory Experiments *(102 records)*
+- `education/educational_terminology.json` — Educational Terminology *(102 records)*
 
 #### `career/` — Career and Professional Development (priority 61, 10 files)
 - `career/careers_and_professions.json` — Careers and Professions *(0 records, scaffold)*

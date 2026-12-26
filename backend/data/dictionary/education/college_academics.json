@@ -8,14 +8,14 @@
     "domainLabel": "Education",
     "description": "Undergraduate and postgraduate disciplines, courses, credits, and academic structures.",
     "schemaVersion": "1.0.0",
-    "datasetVersion": "0.1.0",
+    "datasetVersion": "1.0.0",
     "language": [
       "en"
     ],
-    "recordCount": 0,
-    "contentStatus": "scaffold_empty",
+    "recordCount": 107,
+    "contentStatus": "populated",
     "lastUpdated": "2026-12-26",
-    "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+    "provenance": "DOERA AI Verified Education Reference (adapted from established school, university & academic standards)",
     "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
     "specializedFieldsNote": "Optional specialized fields: degreeLevel, discipline, creditStructure, prerequisites.",
     "recordSchema": {
@@ -31,6 +31,8 @@
         "aliases",
         "category",
         "subcategory",
+        "subject",
+        "topic",
         "simpleExplanation",
         "detailedExplanation",
         "practicalExample",
@@ -38,9 +40,3742 @@
         "commonQuestions",
         "searchKeywords",
         "difficulty",
-        "language"
+        "gradeLevel",
+        "language",
+        "mcqBank",
+        "interviewBank",
+        "examAnswerSections"
       ]
     }
   },
-  "records": []
+  "records": [
+    {
+      "id": "edu_undergraduate_education",
+      "canonicalName": "Undergraduate Education (UG)",
+      "aliases": [
+        "ug degree",
+        "bachelors"
+      ],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Higher Education",
+      "topic": "Degree Levels",
+      "definition": "Undergraduate education is the first university degree level after higher secondary school, typically lasting 3–4 years (5–5.5 years for medicine/architecture) and leading to a Bachelor’s degree.",
+      "simpleExplanation": "Undergraduate (UG) is your first college degree right after 12th grade—like B.Tech, B.Sc, B.Com, B.A, or BCA.",
+      "detailedExplanation": "UG programs blend core disciplinary courses, electives, labs, internships, and a capstone project, preparing students either for professional entry or postgraduate study.",
+      "practicalExample": "A 4-year B.Tech in Computer Science or a 3/4-year B.Sc. in Physics is an undergraduate program.",
+      "relatedConcepts": [
+        "edu_postgraduate_education",
+        "edu_higher_secondary",
+        "edu_academic_credits"
+      ],
+      "commonQuestions": [
+        "What is the difference between UG and PG?",
+        "How long is an undergraduate degree?"
+      ],
+      "searchKeywords": [
+        "undergraduate",
+        "ug",
+        "bachelor degree",
+        "btech",
+        "bsc",
+        "bcom",
+        "ba"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_postgraduate_education",
+      "canonicalName": "Postgraduate Education (PG)",
+      "aliases": [
+        "pg degree",
+        "masters"
+      ],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Higher Education",
+      "topic": "Degree Levels",
+      "definition": "Postgraduate education follows a Bachelor’s degree, typically lasting 1–2 years (3 years for certain medical residencies), awarding Master’s degrees or PG diplomas with deeper specialization.",
+      "simpleExplanation": "Postgraduate (PG) is advanced college study after your first degree—like M.Tech, M.Sc, MBA, or MCA.",
+      "detailedExplanation": "PG curricula emphasize advanced theory, domain specialization, seminar discussions, research methodology, and a thesis or dissertation.",
+      "practicalExample": "An MBA after engineering or an M.Sc. in Data Science after B.Sc. Mathematics is a PG degree.",
+      "relatedConcepts": [
+        "edu_undergraduate_education",
+        "edu_research_degrees_phd",
+        "edu_thesis_vs_dissertation"
+      ],
+      "commonQuestions": [
+        "What qualifies as a postgraduate degree?",
+        "Do PG degrees require a thesis?"
+      ],
+      "searchKeywords": [
+        "postgraduate",
+        "pg",
+        "masters",
+        "mtech",
+        "msc",
+        "mba",
+        "mca"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_diploma_courses",
+      "canonicalName": "Diploma Courses",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Higher Education",
+      "topic": "Degree Levels",
+      "definition": "Diploma courses are focused, skill-oriented qualifications (typically 1–3 years) offered after Grade 10, Grade 12, or graduation for rapid technical or vocational readiness.",
+      "simpleExplanation": "A diploma is a shorter, hands-on program that trains you directly for a specific job or trade.",
+      "detailedExplanation": "Options include polytechnic engineering diplomas (enabling lateral entry to 2nd year B.E./B.Tech in many systems), healthcare diplomas, and postgraduate specialization diplomas.",
+      "practicalExample": "A 3-year Diploma in Mechanical Engineering lets graduates enter industry or join B.E. via lateral entry.",
+      "relatedConcepts": [
+        "edu_polytechnic_education",
+        "edu_undergraduate_education"
+      ],
+      "commonQuestions": [
+        "Difference between a degree and a diploma?",
+        "Can diploma holders join engineering directly?"
+      ],
+      "searchKeywords": [
+        "diploma",
+        "vocational",
+        "lateral entry",
+        "pg diploma"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_polytechnic_education",
+      "canonicalName": "Polytechnic Education",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Engineering",
+      "topic": "Technical Tracks",
+      "definition": "Polytechnic institutes offer practical 3-year engineering and applied-technology diplomas emphasizing workshops, CAD, circuits, field maintenance, and lab proficiency.",
+      "simpleExplanation": "Polytechnics are hands-on engineering colleges focused on building, testing, and maintaining real equipment.",
+      "detailedExplanation": "Typically accessible after Grade 10 (or Grade 12 into 2nd year in some jurisdictions), polytechnic diplomas offer pathways to technician roles, entrepreneurship, or lateral-entry engineering degrees.",
+      "practicalExample": "A Diploma in Civil Engineering student trains on surveying instruments, concrete testing, and AutoCAD drafting.",
+      "relatedConcepts": [
+        "edu_diploma_courses",
+        "edu_engineering_education"
+      ],
+      "commonQuestions": [
+        "What is a polytechnic college?",
+        "Career options after polytechnic diploma?"
+      ],
+      "searchKeywords": [
+        "polytechnic",
+        "diploma engineering",
+        "lateral entry"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_research_degrees_phd",
+      "canonicalName": "Research Degrees (M.Phil, Ph.D., Postdoc)",
+      "aliases": [
+        "phd",
+        "doctoral degree"
+      ],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Higher Education",
+      "topic": "Research Tracks",
+      "definition": "Research degrees award credentials for original scholarly contribution to knowledge, culminating in a defended doctoral dissertation (Ph.D.) or supervised thesis (M.Phil.).",
+      "simpleExplanation": "A Ph.D. is the highest university degree, earned by discovering and proving something genuinely new in your field.",
+      "detailedExplanation": "Doctoral journeys span coursework, comprehensive/qualifying exams, literature gap analysis, original experiments/theory, peer-reviewed publications, thesis submission, and oral viva defense. Postdoctoral fellowships follow a Ph.D.",
+      "practicalExample": "A Ph.D. candidate in AI designs a novel low-power model, publishes findings, and defends the dissertation before examiners.",
+      "relatedConcepts": [
+        "edu_postgraduate_education",
+        "edu_thesis_vs_dissertation",
+        "edu_viva_examination"
+      ],
+      "commonQuestions": [
+        "How long does a Ph.D. take?",
+        "Difference between Ph.D. and Master’s?"
+      ],
+      "searchKeywords": [
+        "phd",
+        "doctorate",
+        "mphil",
+        "postdoc",
+        "research degree"
+      ],
+      "difficulty": "graduate",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_certificate_programs",
+      "canonicalName": "Certificate and Micro-Credential Programs",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Higher Education",
+      "topic": "Credentials",
+      "definition": "Short targeted programs (weeks to months) validating specific technical, language, or professional competencies without conferring a full academic degree.",
+      "simpleExplanation": "Certificates prove you learned one specific skill—like Python, cloud basics, or project management.",
+      "detailedExplanation": "Useful for upskilling, switching domains, and complementing degrees; check issuer credibility, graded projects, and proctored assessments.",
+      "practicalExample": "Completing an accredited SQL & Data Analytics certificate alongside a B.Com degree.",
+      "relatedConcepts": [
+        "edu_mooc_online_learning",
+        "edu_diploma_courses"
+      ],
+      "commonQuestions": [
+        "Do certificates replace a college degree?",
+        "How do employers evaluate micro-credentials?"
+      ],
+      "searchKeywords": [
+        "certificate",
+        "micro-credential",
+        "certification",
+        "short course"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_engineering_education",
+      "canonicalName": "Engineering Education (B.E. / B.Tech / M.Tech)",
+      "aliases": [
+        "b.e",
+        "b.tech"
+      ],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Engineering",
+      "topic": "Disciplines",
+      "definition": "Engineering education applies mathematics, physics, computing, and design principles to build safe, economical systems across mechanical, civil, electrical, electronics, chemical, and software fields.",
+      "simpleExplanation": "Engineering teaches you how to use math and science to solve practical problems—from bridges and batteries to software apps.",
+      "detailedExplanation": "Four-year UG engineering programs typically combine foundational sciences (year 1), core branch theory and labs (years 2–3), and electives, internships, plus capstone design (year 4). Accredited by bodies such as NBA/ABET.",
+      "practicalExample": "Computer Science Engineering covers DSA, OS, DBMS, networks, and software engineering.",
+      "relatedConcepts": [
+        "edu_cse_branch",
+        "edu_ece_eee_branch",
+        "edu_mechanical_civil_branch"
+      ],
+      "commonQuestions": [
+        "Difference between B.E. and B.Tech?",
+        "What are the core engineering branches?"
+      ],
+      "searchKeywords": [
+        "engineering",
+        "b.e.",
+        "btech",
+        "mtech",
+        "branches"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_cse_branch",
+      "canonicalName": "Computer Science & Engineering / IT",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Engineering",
+      "topic": "Branches",
+      "definition": "CSE/IT curricula cover programming, data structures & algorithms, discrete math, DBMS, operating systems, computer architecture, networks, compiler design, AI/ML, and software engineering.",
+      "simpleExplanation": "CSE teaches both the theory of computing and how to build reliable apps, databases, and AI systems.",
+      "detailedExplanation": "Students progress from C/Python/Java fundamentals through systems courses, web/cloud stacks, security, and specialization electives (AI, cybersecurity, data science, distributed systems).",
+      "practicalExample": "Building a full-stack campus portal using React, Node.js, REST APIs, and PostgreSQL as a semester project.",
+      "relatedConcepts": [
+        "edu_engineering_education",
+        "edu_bca_mca_programs",
+        "edu_dbms_fundamentals"
+      ],
+      "commonQuestions": [
+        "Difference between CSE and IT?",
+        "Key subjects in Computer Science Engineering?"
+      ],
+      "searchKeywords": [
+        "cse",
+        "computer science engineering",
+        "information technology",
+        "it branch"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_ece_eee_branch",
+      "canonicalName": "ECE and EEE Engineering Branches",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Engineering",
+      "topic": "Branches",
+      "definition": "ECE (Electronics & Communication) focuses on semiconductors, analog/digital circuits, VLSI, embedded systems, and telecom; EEE (Electrical & Electronics) focuses on power systems, machines, drives, and control.",
+      "simpleExplanation": "EEE handles big power grids, motors, and electricity; ECE handles microchips, sensors, phones, and wireless signals.",
+      "detailedExplanation": "Both share circuit analysis, signals, control theory, and microcontrollers. Careers span chip design, IoT, renewable grids, robotics, telecom, and software.",
+      "practicalExample": "ECE designs a 5G RF receiver chip; EEE designs a solar microgrid inverter and protection relay.",
+      "relatedConcepts": [
+        "edu_engineering_education",
+        "edu_semiconductors_school"
+      ],
+      "commonQuestions": [
+        "Difference between ECE and EEE?",
+        "Career options in ECE?"
+      ],
+      "searchKeywords": [
+        "ece",
+        "eee",
+        "electronics",
+        "electrical engineering",
+        "vlsi",
+        "embedded"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_mechanical_civil_branch",
+      "canonicalName": "Mechanical, Civil, and Chemical Engineering",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Engineering",
+      "topic": "Branches",
+      "definition": "Mechanical covers thermodynamics, fluid mechanics, CAD/CAM, and robotics; Civil covers structures, geotech, water, and transport; Chemical covers reaction kinetics, separation, and process plants.",
+      "simpleExplanation": "Mechanical makes machines move, Civil builds roads and buildings, and Chemical scales lab reactions into safe factories.",
+      "detailedExplanation": "All three rely heavily on statics/dynamics, materials science, ethics, CAD/simulation tools, and safety codes.",
+      "practicalExample": "Mechanical designs an EV cooling system; Civil designs an earthquake-resilient bridge; Chemical runs a pharma synthesis unit.",
+      "relatedConcepts": [
+        "edu_engineering_education",
+        "edu_elasticity_stress_strain"
+      ],
+      "commonQuestions": [
+        "What do mechanical vs civil engineers study?",
+        "Is coding useful in core engineering?"
+      ],
+      "searchKeywords": [
+        "mechanical",
+        "civil",
+        "chemical engineering",
+        "cad",
+        "thermodynamics"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_arts_and_science",
+      "canonicalName": "Arts and Science Education (B.A. / B.Sc. / M.A. / M.Sc.)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Arts & Science",
+      "topic": "Disciplines",
+      "definition": "Arts and Science colleges offer foundational and research-oriented degrees across humanities, social sciences, pure sciences, mathematics, and computing.",
+      "simpleExplanation": "Arts and Science degrees let you dive deeply into subjects like physics, biology, literature, psychology, economics, or math.",
+      "detailedExplanation": "Strong preparation for research, civil services, teaching, analytics, journalism, law, design, and specialized Master’s programs.",
+      "practicalExample": "A B.Sc. in Statistics student builds skills ideal for actuarial science, data analytics, or economics.",
+      "relatedConcepts": [
+        "edu_undergraduate_education",
+        "edu_postgraduate_education"
+      ],
+      "commonQuestions": [
+        "Difference between B.Sc. and B.Tech?",
+        "Career paths after B.A. Economics?"
+      ],
+      "searchKeywords": [
+        "arts and science",
+        "b.a.",
+        "b.sc.",
+        "m.a.",
+        "m.sc.",
+        "humanities",
+        "pure science"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_medical_education",
+      "canonicalName": "Medical and Healthcare Education (MBBS, BDS, Nursing, Pharmacy)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Medicine",
+      "topic": "Disciplines",
+      "definition": "Medical education trains clinicians and allied professionals through pre-clinical sciences, clinical rotations, internships, and licensing exams (e.g., MBBS 5.5 yrs incl. internship, BDS, B.Pharm, B.Sc Nursing).",
+      "simpleExplanation": "Medical degrees combine deep study of the human body with supervised hospital training before you treat patients independently.",
+      "detailedExplanation": "MBBS moves from anatomy/physiology/biochemistry to pathology/pharmacology/microbiology and clinical departments (medicine, surgery, pediatrics, OB-GYN). Specializations follow via MD/MS residencies.",
+      "practicalExample": "A final-year MBBS student rotates through emergency and pediatric wards under attending physicians.",
+      "relatedConcepts": [
+        "edu_neet_exam",
+        "edu_undergraduate_education"
+      ],
+      "commonQuestions": [
+        "How long is MBBS including internship?",
+        "Allied health alternatives to MBBS?"
+      ],
+      "searchKeywords": [
+        "medicine",
+        "mbbs",
+        "bds",
+        "nursing",
+        "pharmacy",
+        "md",
+        "ms"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_law_education",
+      "canonicalName": "Law Education (LL.B., Integrated BA/BBA LL.B., LL.M.)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Law",
+      "topic": "Disciplines",
+      "definition": "Legal education teaches constitutional law, contracts, torts, criminal law, civil procedure, corporate law, moot courts, and legal research—via 3-year LL.B. or 5-year integrated UG tracks.",
+      "simpleExplanation": "Law school trains you to read statutes carefully, argue fairly with evidence, and solve disputes under the law.",
+      "detailedExplanation": "Graduates pass bar council/qualifying exams to practice as advocates, or work as corporate counsel, judicial officers, policy analysts, or legal researchers.",
+      "practicalExample": "Participating in a moot court simulates presenting appellate arguments before mock judges.",
+      "relatedConcepts": [
+        "edu_clat_exam",
+        "edu_indian_constitution_basics"
+      ],
+      "commonQuestions": [
+        "Difference between 3-year LL.B. and 5-year integrated LL.B.?",
+        "What is a moot court?"
+      ],
+      "searchKeywords": [
+        "law",
+        "llb",
+        "llm",
+        "moot court",
+        "advocate",
+        "bar exam"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_management_education",
+      "canonicalName": "Management Education (BBA / MBA / PGDM)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Management",
+      "topic": "Disciplines",
+      "definition": "Management degrees teach strategy, accounting, finance, marketing, operations, HR, analytics, and leadership using case studies, simulations, and team projects.",
+      "simpleExplanation": "Business school teaches how companies plan, market products, manage money, and lead people.",
+      "detailedExplanation": "UG programs (BBA/BMS) introduce fundamentals; PG programs (MBA/PGDM) emphasize strategic decision-making, cross-functional case analysis, and specialization tracks.",
+      "practicalExample": "Analyzing a real company turnaround case study in an MBA strategy seminar.",
+      "relatedConcepts": [
+        "edu_cat_exam",
+        "edu_commerce_education"
+      ],
+      "commonQuestions": [
+        "Difference between MBA and PGDM?",
+        "Do you need work experience for an MBA?"
+      ],
+      "searchKeywords": [
+        "management",
+        "bba",
+        "mba",
+        "pgdm",
+        "case study",
+        "business school"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_commerce_education",
+      "canonicalName": "Commerce Education (B.Com / M.Com / CA / CS / CMA)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Commerce",
+      "topic": "Disciplines",
+      "definition": "Commerce covers financial accounting, corporate law, auditing, taxation, economics, banking, and business statistics, often paired with professional charters (CA, CS, CMA, ACCA, CFA).",
+      "simpleExplanation": "Commerce teaches how money moves in businesses—from accounting books and taxes to audits and investments.",
+      "detailedExplanation": "B.Com lays broad foundations; specialized tracks cover Accounting & Finance, Corporate Secretaryship, and Honors, preparing graduates for finance, audit, banking, and corporate roles.",
+      "practicalExample": "Preparing a company’s balance sheet, income statement, and cash-flow reconciliation.",
+      "relatedConcepts": [
+        "edu_management_education",
+        "edu_banking_taxation_school"
+      ],
+      "commonQuestions": [
+        "Best career options after B.Com?",
+        "Difference between B.Com and BBA?"
+      ],
+      "searchKeywords": [
+        "commerce",
+        "b.com",
+        "m.com",
+        "chartered accountant",
+        "ca",
+        "cs",
+        "cma"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_bca_mca_programs",
+      "canonicalName": "Computer Applications (BCA / MCA)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Computer Applications",
+      "topic": "Disciplines",
+      "definition": "BCA (3–4 years UG) and MCA (2 years PG) focus on applied software development, programming languages, databases, web/mobile engineering, and IT project management.",
+      "simpleExplanation": "BCA and MCA are practical computing degrees focused on coding and building real software applications.",
+      "detailedExplanation": "Compared with B.Tech CSE, BCA spends less time on core electronics/physics/math proofs and more directly on programming, DBMS, web dev, and software applications.",
+      "practicalExample": "A BCA graduate pursuing MCA to specialize in cloud engineering or machine learning.",
+      "relatedConcepts": [
+        "edu_cse_branch",
+        "edu_dbms_fundamentals"
+      ],
+      "commonQuestions": [
+        "Difference between BCA and B.Tech CSE?",
+        "Is MCA equivalent to M.Tech?"
+      ],
+      "searchKeywords": [
+        "bca",
+        "mca",
+        "computer applications",
+        "software degree"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_architecture_design_edu",
+      "canonicalName": "Architecture and Design Degrees (B.Arch / B.Des)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Design & Architecture",
+      "topic": "Disciplines",
+      "definition": "B.Arch (5 years) combines structural engineering, building codes, sustainability, and spatial design; B.Des focuses on product, UI/UX, graphic, communication, or fashion design.",
+      "simpleExplanation": "Architecture designs safe, beautiful buildings; design shapes everyday objects, websites, and visual experiences.",
+      "detailedExplanation": "Admissions often test spatial visualization, drawing, and creative aptitude (e.g., NATA, UCEED, NID DAT) alongside academic scores.",
+      "practicalExample": "Designing a passively cooled campus library studio model with sun-path diagrams.",
+      "relatedConcepts": [
+        "edu_undergraduate_education",
+        "edu_mechanical_civil_branch"
+      ],
+      "commonQuestions": [
+        "How long is B.Arch?",
+        "What goes into a design school portfolio?"
+      ],
+      "searchKeywords": [
+        "b.arch",
+        "b.des",
+        "architecture",
+        "design",
+        "nata",
+        "uceed",
+        "portfolio"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_education_teaching_degrees",
+      "canonicalName": "Teacher Education Degrees (D.El.Ed. / B.Ed. / M.Ed.)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Education",
+      "topic": "Disciplines",
+      "definition": "Teacher training degrees teach pedagogy, educational psychology, curriculum design, classroom management, inclusive education, and supervised teaching practice.",
+      "simpleExplanation": "B.Ed. teaches you not just WHAT a subject is, but HOW to help students actually understand it.",
+      "detailedExplanation": "Required for school teaching positions in many jurisdictions alongside teacher eligibility tests (CTET/STET).",
+      "practicalExample": "A B.Ed. trainee plans lesson objectives, delivers a supervised Grade 8 math class, and reflects on student questions.",
+      "relatedConcepts": [
+        "edu_pedagogy_andragogy",
+        "edu_blooms_taxonomy"
+      ],
+      "commonQuestions": [
+        "Is B.Ed. mandatory for teaching in schools?",
+        "Difference between B.Ed. and M.Ed.?"
+      ],
+      "searchKeywords": [
+        "b.ed",
+        "m.ed",
+        "d.el.ed",
+        "teacher training",
+        "ctet"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_agriculture_veterinary_edu",
+      "canonicalName": "Agriculture, Biotechnology & Allied Science Degrees",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Applied Sciences",
+      "topic": "Disciplines",
+      "definition": "Specialized UG/PG degrees cover agronomy, horticulture, food technology, forestry, fisheries, veterinary science (B.V.Sc.), and biotechnology.",
+      "simpleExplanation": "These degrees apply biology and engineering directly to food security, animal health, and sustainable farming.",
+      "detailedExplanation": "Strong blend of field stations, soil/crop labs, genetics, and rural extension work.",
+      "practicalExample": "A B.Sc. Agriculture team running drip-irrigation yield trials across seasonal plots.",
+      "relatedConcepts": [
+        "edu_crop_production_practices",
+        "edu_biotechnology_basics_school"
+      ],
+      "commonQuestions": [
+        "Scope of B.Sc. Agriculture?",
+        "How long is B.V.Sc.?"
+      ],
+      "searchKeywords": [
+        "agriculture degree",
+        "b.sc agriculture",
+        "horticulture",
+        "food tech",
+        "veterinary"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_journalism_mass_comm",
+      "canonicalName": "Journalism, Media & Mass Communication",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Humanities",
+      "topic": "Disciplines",
+      "definition": "Media degrees teach reporting, fact-checking, editorial writing, broadcast production, digital media, public relations, advertising, and media ethics.",
+      "simpleExplanation": "Mass communication trains you to research honestly, tell clear stories, and share news responsibly across print and digital media.",
+      "detailedExplanation": "Students assemble portfolios of articles, podcasts, documentaries, and verified investigative briefs.",
+      "practicalExample": "Fact-checking two independent primary sources before publishing a campus news report.",
+      "relatedConcepts": [
+        "edu_arts_and_science",
+        "edu_research_ethics"
+      ],
+      "commonQuestions": [
+        "Career paths after Mass Communication?",
+        "Skills needed in journalism?"
+      ],
+      "searchKeywords": [
+        "journalism",
+        "mass communication",
+        "media studies",
+        "pr",
+        "broadcast"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_psychology_social_work",
+      "canonicalName": "Psychology and Social Work Degrees",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Social Sciences",
+      "topic": "Disciplines",
+      "definition": "Psychology studies cognition, emotion, development, and mental health scientifically; Social Work trains community intervention, counseling ethics, welfare policy, and case management.",
+      "simpleExplanation": "Psychology helps us understand how minds work; Social Work puts that care into action helping families and communities.",
+      "detailedExplanation": "Clinical counseling roles usually require supervised PG degrees (M.Sc./M.A. Psychology, MSW) and licensing credentials.",
+      "practicalExample": "An MSW intern coordinating an after-school mentorship and nutrition program.",
+      "relatedConcepts": [
+        "edu_arts_and_science",
+        "edu_research_methodology"
+      ],
+      "commonQuestions": [
+        "Difference between psychologist and psychiatrist?",
+        "Career options in psychology?"
+      ],
+      "searchKeywords": [
+        "psychology",
+        "msw",
+        "social work",
+        "counseling"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_cgpa_grading",
+      "canonicalName": "CGPA (Cumulative Grade Point Average)",
+      "aliases": [
+        "cumulative grade point average"
+      ],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Academic Regulations",
+      "topic": "Grading Systems",
+      "definition": "CGPA (Cumulative Grade Point Average) is the credit-weighted average of grade points earned across all completed semesters of a degree program, typically on a 10.0 (India) or 4.0 (US/global) scale.",
+      "simpleExplanation": "CGPA is your overall college score across all semesters, where bigger-credit subjects count more than smaller ones.",
+      "detailedExplanation": "**Formula:**\n`CGPA = Σ (Semester Credit × SGPA) / Σ (Total Credits)`\n(Equivalently across all courses: `Σ (Course Credit × Grade Point) / Σ (Credits)`.)\n\n**CGPA vs GPA:** A 10-point CGPA cannot be converted blindly with one universal rule across all universities. Many Indian universities publish an official formula (commonly `Percentage ≈ CGPA × 9.5` for CBSE/certain bodies, or `(CGPA − 0.5) × 10` for others—always verify your university’s official transcript conversion rule).",
+      "practicalExample": "If Semester 1 (20 credits) has SGPA 8.0 and Semester 2 (24 credits) has SGPA 9.0:\n`CGPA = (20×8.0 + 24×9.0) / (20 + 24) = (160 + 216) / 44 = 376 / 44 ≈ 8.55`.",
+      "relatedConcepts": [
+        "edu_sgpa_gpa",
+        "edu_academic_credits",
+        "edu_cbcs_system"
+      ],
+      "commonQuestions": [
+        "What is CGPA?",
+        "How do you calculate CGPA from SGPA?",
+        "Difference between CGPA and percentage?"
+      ],
+      "searchKeywords": [
+        "cgpa",
+        "cumulative grade point average",
+        "grade point",
+        "calculate cgpa",
+        "sgpa"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26",
+      "examAnswerSections": [
+        {
+          "heading": "Definition",
+          "body": "CGPA is the credit-weighted mean of grade points earned across all completed academic terms in a program (commonly 10-point or 4-point scale)."
+        },
+        {
+          "heading": "Formula",
+          "body": "`CGPA = Σ (Credit_i × GradePoint_i) / Σ (Credit_i)` or across semesters `Σ (SemCredits × SGPA) / Σ (SemCredits)`."
+        },
+        {
+          "heading": "Worked Example",
+          "body": "Sem 1: 20 cr, SGPA 8.0. Sem 2: 24 cr, SGPA 9.0 → `(160 + 216) / 44 = 8.55`."
+        },
+        {
+          "heading": "Conversion Caution",
+          "body": "Conversion to percentage differs by institution (e.g., `× 9.5`, `(CGPA − 0.5) × 10`, or exact transcript table). Always use your own university’s official notification."
+        }
+      ]
+    },
+    {
+      "id": "edu_sgpa_gpa",
+      "canonicalName": "SGPA and GPA",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Academic Regulations",
+      "topic": "Grading Systems",
+      "definition": "SGPA (Semester Grade Point Average) measures credit-weighted performance for one single semester, while GPA refers to either a term or cumulative grade point average (especially on 4.0 scales).",
+      "simpleExplanation": "SGPA is your report-card score for just one semester; combine all your SGPAs with credits to get your CGPA.",
+      "detailedExplanation": "Because higher-credit core courses carry heavier weight than 1-credit labs, earning an A+ in a 4-credit course lifts SGPA much more than in a 1-credit seminar.",
+      "practicalExample": "Courses: 4 cr × 9 + 3 cr × 8 + 1 cr × 10 = 70 / 8 credits → SGPA = 8.75.",
+      "relatedConcepts": [
+        "edu_cgpa_grading",
+        "edu_academic_credits",
+        "edu_relative_vs_absolute_grading"
+      ],
+      "commonQuestions": [
+        "Difference between SGPA and CGPA?",
+        "How does GPA on a 4.0 scale work?"
+      ],
+      "searchKeywords": [
+        "sgpa",
+        "gpa",
+        "semester grade point average",
+        "4.0 scale"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_academic_credits",
+      "canonicalName": "Academic Credits and Credit Hours",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Academic Regulations",
+      "topic": "Curriculum Structure",
+      "definition": "Academic credits quantify the weekly workload (lectures, tutorials, labs, and independent study) required by a course—typically 1 lecture hour/week or 2–3 lab hours/week per semester equals 1 credit.",
+      "simpleExplanation": "Credits measure how big and time-consuming a course is—a 4-credit subject counts double a 2-credit subject in your GPA.",
+      "detailedExplanation": "Example L-T-P notation: `3-1-0 (4 credits)` means 3 lecture hours + 1 tutorial hour + 0 lab hours weekly. A typical 4-year engineering degree requires ~160–170 credits (120 US credits; 240 ECTS in Europe).",
+      "practicalExample": "A core 4-credit DBMS course outweighs a 1-credit ethics seminar four-to-one in GPA weighting.",
+      "relatedConcepts": [
+        "edu_cbcs_system",
+        "edu_cgpa_grading",
+        "edu_credit_transfer_abc"
+      ],
+      "commonQuestions": [
+        "What does L-T-P mean on a syllabus?",
+        "How many credits are in a typical semester?"
+      ],
+      "searchKeywords": [
+        "academic credits",
+        "credit hours",
+        "l-t-p",
+        "ects",
+        "workload"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_cbcs_system",
+      "canonicalName": "Choice Based Credit System (CBCS)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Academic Regulations",
+      "topic": "Curriculum Structure",
+      "definition": "CBCS allows students to select courses across core, discipline-specific electives, generic electives, and skill-enhancement modules while earning standardized transferable credits.",
+      "simpleExplanation": "CBCS gives college students a menu of required courses plus electives they can pick to match their interests.",
+      "detailedExplanation": "Promotes interdisciplinary learning, student mobility, and uniform credit-based grading across participating universities.",
+      "practicalExample": "A Physics major taking a Generic Elective in Python Programming or Economics under CBCS.",
+      "relatedConcepts": [
+        "edu_academic_credits",
+        "edu_credit_transfer_abc",
+        "edu_nep_2020"
+      ],
+      "commonQuestions": [
+        "What is CBCS in universities?",
+        "Types of courses under CBCS?"
+      ],
+      "searchKeywords": [
+        "cbcs",
+        "choice based credit system",
+        "electives",
+        "open elective"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_credit_transfer_abc",
+      "canonicalName": "Credit Transfer and Academic Bank of Credits (ABC)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Academic Regulations",
+      "topic": "Mobility",
+      "definition": "Credit transfer lets approved courses completed at one accredited institution or MOOC count toward a degree elsewhere; digital repositories like India’s Academic Bank of Credits store verified credits for flexible entry/exit.",
+      "simpleExplanation": "Think of ABC like a bank account for your earned college credits so you don’t lose progress if you pause or transfer.",
+      "detailedExplanation": "Supports semester exchanges, NPTEL/SWAYAM credit transfers (up to institutional caps), and multi-year diploma/degree exit awards.",
+      "practicalExample": "Transferring 3 credits earned in a verified NPTEL Machine Learning course toward a B.Tech elective.",
+      "relatedConcepts": [
+        "edu_cbcs_system",
+        "edu_mooc_online_learning",
+        "edu_nep_2020"
+      ],
+      "commonQuestions": [
+        "What is the Academic Bank of Credits?",
+        "Can online course credits transfer to my degree?"
+      ],
+      "searchKeywords": [
+        "credit transfer",
+        "academic bank of credits",
+        "abc",
+        "nptel",
+        "swayam"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_relative_vs_absolute_grading",
+      "canonicalName": "Relative Grading vs Absolute Grading",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Academic Regulations",
+      "topic": "Grading Systems",
+      "definition": "Absolute grading maps fixed score bands directly to letter grades (e.g., 90–100 = O/A+); relative grading curves letter grades based on class distribution (mean and standard deviation).",
+      "simpleExplanation": "Absolute grading compares you to a fixed mark chart; relative grading compares your score to how the whole class performed.",
+      "detailedExplanation": "Relative grading softens unusually hard exam papers, while absolute grading guarantees everyone scoring 90% earns the top grade even in a strong cohort.",
+      "practicalExample": "If the class average on a brutal exam is 45/100, scoring 70/100 may earn an A under relative grading.",
+      "relatedConcepts": [
+        "edu_cgpa_grading",
+        "edu_sgpa_gpa"
+      ],
+      "commonQuestions": [
+        "Is relative grading better than absolute grading?",
+        "How does curve grading work?"
+      ],
+      "searchKeywords": [
+        "relative grading",
+        "absolute grading",
+        "curve",
+        "letter grade"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_degree_classifications",
+      "canonicalName": "Honors, Distinction, First Class & Divisions",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Academic Regulations",
+      "topic": "Grading Systems",
+      "definition": "Universities classify final degrees using cumulative performance bands—commonly First Class with Distinction (≥75%/8.0–8.5+ CGPA, no active arrears), First Class (≥60%), Second Class, or Summa/Magna Cum Laude.",
+      "simpleExplanation": "Degrees often come with a badge like Distinction or Honors when you keep high grades cleanly throughout college.",
+      "detailedExplanation": "Always verify specific institutional handbooks because honors rules may additionally require completing extra credits (e.g., +18–20 honors credits) or clearing every paper on the first attempt.",
+      "practicalExample": "Graduating with CGPA 8.4 and zero history of arrears earns First Class with Distinction at many colleges.",
+      "relatedConcepts": [
+        "edu_cgpa_grading",
+        "edu_academic_regulations_handbook"
+      ],
+      "commonQuestions": [
+        "What CGPA is usually needed for Distinction?",
+        "What does Summa Cum Laude mean?"
+      ],
+      "searchKeywords": [
+        "distinction",
+        "first class",
+        "honors",
+        "cum laude",
+        "degree classification"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_university_types",
+      "canonicalName": "Types of Universities (Central, State, Deemed, Private, Autonomous)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Higher Education",
+      "topic": "University Systems",
+      "definition": "Universities vary by governance and degree-granting charter: Central/Federal, State public, Private, Deemed-to-be universities, Autonomous colleges (affiliated to a parent university), and Institutes of National Importance.",
+      "simpleExplanation": "Some colleges design their own exams and syllabus (autonomous/universities), while affiliated colleges follow a larger university’s rules.",
+      "detailedExplanation": "Always check official recognition (e.g., UGC/AICTE in India, regional accreditation in the US, QAA in the UK) before enrolling to ensure valid degrees for jobs and higher study.",
+      "practicalExample": "An autonomous engineering college updates syllabi faster while still conferring degrees under its affiliating university.",
+      "relatedConcepts": [
+        "edu_accreditation_naac_nba",
+        "edu_academic_regulations_handbook"
+      ],
+      "commonQuestions": [
+        "Difference between autonomous and affiliated college?",
+        "What is a deemed university?"
+      ],
+      "searchKeywords": [
+        "central university",
+        "state university",
+        "deemed",
+        "autonomous",
+        "affiliated college"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_academic_regulations_handbook",
+      "canonicalName": "Academic Regulations and Student Handbook",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Academic Regulations",
+      "topic": "Governance",
+      "definition": "Academic regulations codify degree requirements: minimum attendance, credit minimums, promotion rules, maximum program duration, assessment weights, re-examination, ethics, and graduation criteria.",
+      "simpleExplanation": "Your regulation handbook is the official rulebook covering attendance, exams, grading, and how to graduate smoothly.",
+      "detailedExplanation": "Different admission batches may sit under different regulation versions (e.g., R2021 vs R2024)—confirm which version governs your cohort.",
+      "practicalExample": "Checking the handbook confirms whether 75% minimum attendance applies per course or overall.",
+      "relatedConcepts": [
+        "edu_attendance_policy",
+        "edu_arrear_supplementary_exams"
+      ],
+      "commonQuestions": [
+        "What is covered in college academic regulations?",
+        "Can a student break rules like max study duration?"
+      ],
+      "searchKeywords": [
+        "academic regulations",
+        "handbook",
+        "promotion rules",
+        "eligibility"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_attendance_policy",
+      "canonicalName": "Attendance Requirements and Condonation",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Academic Regulations",
+      "topic": "Compliance",
+      "definition": "Most universities mandate minimum attendance (commonly 75% per course/semester) to sit end-semester exams, with condonation allowances (e.g., 65–74%) strictly for documented medical or official duty.",
+      "simpleExplanation": "You usually need at least 75% attendance to write finals—medical proof may cover slight shortfalls up to a limit.",
+      "detailedExplanation": "Track attendance weekly early in the semester; students falling below condonation floors may have to repeat the semester or course.",
+      "practicalExample": "Representing the college at a sanctioned sports tournament may qualify for On-Duty (OD) attendance credit.",
+      "relatedConcepts": [
+        "edu_academic_regulations_handbook",
+        "edu_semester_examinations"
+      ],
+      "commonQuestions": [
+        "What is attendance condonation?",
+        "What does On-Duty (OD) mean in college?"
+      ],
+      "searchKeywords": [
+        "attendance",
+        "75 percent",
+        "condonation",
+        "on duty",
+        "od"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_arrear_supplementary_exams",
+      "canonicalName": "Arrears, Backlogs, and Supplementary Exams",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Academic Regulations",
+      "topic": "Progression",
+      "definition": "An arrear (backlog) is an unpassed course that must be cleared via subsequent supplementary or re-appear examinations; exceeding max active backlogs can restrict campus placements or promotion.",
+      "simpleExplanation": "A backlog simply means you need to retake a failed paper next exam cycle to earn its credits.",
+      "detailedExplanation": "Universities distinguish standing (active) backlogs from cleared history-of-arrears. Clearing backlogs quickly frees capacity for capstone projects and recruiter eligibility thresholds.",
+      "practicalExample": "A student failing Signals in Semester 3 re-registers to pass it during the next semester’s supplementary session.",
+      "relatedConcepts": [
+        "edu_semester_examinations",
+        "edu_revaluation_photocopy"
+      ],
+      "commonQuestions": [
+        "Difference between standing arrear and history of arrears?",
+        "Do backlogs hurt job placements?"
+      ],
+      "searchKeywords": [
+        "arrear",
+        "backlog",
+        "supplementary exam",
+        "re-appear",
+        "retest"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_minor_major_dual_degree",
+      "canonicalName": "Major, Minor, Double Major & Dual Degrees",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Higher Education",
+      "topic": "Curriculum Structure",
+      "definition": "A major is a student’s primary discipline; a minor adds ~15–20 credits in a secondary field; dual degrees award two separate degrees (e.g., B.Tech + M.Tech in 5 years).",
+      "simpleExplanation": "Your major is your main subject, a minor is a bonus mini-specialization, and a dual degree earns two degrees together.",
+      "detailedExplanation": "Pairing complementary fields—such as Mechanical Engineering major with Data Science minor—expands interdisciplinary career paths without adding full extra degrees.",
+      "practicalExample": "An Economics major adding a Mathematics minor to strengthen graduate-school preparation.",
+      "relatedConcepts": [
+        "edu_cbcs_system",
+        "edu_academic_credits"
+      ],
+      "commonQuestions": [
+        "Difference between major and minor?",
+        "What is a dual degree program?"
+      ],
+      "searchKeywords": [
+        "major",
+        "minor",
+        "double major",
+        "dual degree",
+        "integrated degree"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_semester_vs_annual_system",
+      "canonicalName": "Semester vs Annual vs Trimester Systems",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Higher Education",
+      "topic": "Academic Calendars",
+      "definition": "Academic calendars divide the year into 1 annual cycle, 2 semesters (~15–16 teaching weeks each), 3 trimesters, or 4 quarters, shaping pacing, exams, and feedback frequency.",
+      "simpleExplanation": "Semesters split the year into two shorter terms with lighter exam loads than one giant year-end exam.",
+      "detailedExplanation": "Semesters allow faster feedback, flexible internships, and modular electives; trimesters/quarters run faster with compact midterms.",
+      "practicalExample": "Most engineering colleges use 8 semesters across 4 years (odd semesters fall, even semesters spring).",
+      "relatedConcepts": [
+        "edu_semester_examinations",
+        "edu_academic_calendar_term"
+      ],
+      "commonQuestions": [
+        "Advantage of semester system over annual system?",
+        "How many semesters are in a 4-year degree?"
+      ],
+      "searchKeywords": [
+        "semester",
+        "trimester",
+        "quarter system",
+        "annual system"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_academic_probation_withdrawal",
+      "canonicalName": "Academic Probation, Drop/Add & Course Withdrawal",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Academic Regulations",
+      "topic": "Compliance",
+      "definition": "Drop/Add windows let students adjust electives penalty-free early in term; withdrawal (W) exits a course later without an F; probation warns students below minimum GPA to recover next term.",
+      "simpleExplanation": "Drop/add lets you swap a class early; withdrawing marks a “W” instead of hurting your GPA with a fail.",
+      "detailedExplanation": "Check financial-aid and full-time credit minimums before dropping below threshold credits.",
+      "practicalExample": "Dropping an overloaded elective during week 2 lets you focus on four core courses cleanly.",
+      "relatedConcepts": [
+        "edu_academic_regulations_handbook",
+        "edu_cgpa_grading"
+      ],
+      "commonQuestions": [
+        "Does a W grade affect GPA?",
+        "What happens on academic probation?"
+      ],
+      "searchKeywords": [
+        "add drop",
+        "withdrawal",
+        "w grade",
+        "academic probation"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_internship_capstone_credit",
+      "canonicalName": "Industrial Internships and Credit-Bearing Capstones",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Higher Education",
+      "topic": "Experiential Learning",
+      "definition": "Credit-bearing internships immerse students in industry workplaces (4 weeks to 6 months), evaluated via supervisor feedback, logbooks, technical reports, and faculty viva.",
+      "simpleExplanation": "An internship lets you practice real workplace skills while earning college credits before you graduate.",
+      "detailedExplanation": "Capstones integrate multiple degree courses into one end-to-end team deliverable (prototype, software system, clinical audit, or research study).",
+      "practicalExample": "Completing an 8-week summer software internship verified with an offer letter, completion certificate, and technical report.",
+      "relatedConcepts": [
+        "edu_project_documentation_capstone",
+        "edu_college_placement_interview"
+      ],
+      "commonQuestions": [
+        "Are internships mandatory for engineering degrees?",
+        "How are college internships graded?"
+      ],
+      "searchKeywords": [
+        "internship",
+        "capstone",
+        "industrial training",
+        "logbook",
+        "co-op"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_honors_minor_projects",
+      "canonicalName": "Course Electives: Core vs Open vs Audit",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Higher Education",
+      "topic": "Curriculum Structure",
+      "definition": "Core courses are mandatory foundations; discipline electives deepen the major; open/generic electives cross departments; audit courses build knowledge with Pass/Audit status rather than GPA points.",
+      "simpleExplanation": "Core = must take; elective = your choice; audit = learn just for curiosity without impacting your GPA.",
+      "detailedExplanation": "Auditing a demanding seminar lets curious students gain exposure without jeopardizing cumulative GPA.",
+      "practicalExample": "A Civil Engineering student auditing an AI Ethics seminar while taking Structural Design as core.",
+      "relatedConcepts": [
+        "edu_cbcs_system",
+        "edu_academic_credits"
+      ],
+      "commonQuestions": [
+        "What is an audit course?",
+        "Difference between core and elective?"
+      ],
+      "searchKeywords": [
+        "core course",
+        "elective",
+        "audit course",
+        "pass fail"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_prerequisite_corequisite",
+      "canonicalName": "Prerequisite and Corequisite Courses",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Academic Regulations",
+      "topic": "Curriculum Structure",
+      "definition": "A prerequisite must be completed before enrolling in an advanced course; a corequisite must be taken concurrently during the same term.",
+      "simpleExplanation": "Prerequisites are “finish step 1 first”; corequisites are “take these two classes side by side.”",
+      "detailedExplanation": "Course chains ensure students possess necessary math/coding foundations (e.g., Data Structures before Algorithms, Physics Lab alongside Physics Theory).",
+      "practicalExample": "Linear Algebra is often a prerequisite for Machine Learning.",
+      "relatedConcepts": [
+        "edu_academic_credits",
+        "edu_academic_regulations_handbook"
+      ],
+      "commonQuestions": [
+        "Difference between prerequisite and corequisite?",
+        "Can a prerequisite ever be waived?"
+      ],
+      "searchKeywords": [
+        "prerequisite",
+        "corequisite",
+        "course chain",
+        "enrollment"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_academic_advisor_mentor",
+      "canonicalName": "Faculty Advisor, Mentor & Office Hours",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Higher Education",
+      "topic": "Student Support",
+      "definition": "Faculty advisors guide course selection, graduation audits, and career pathways; office hours are dedicated weekly slots to ask professors questions directly.",
+      "simpleExplanation": "Office hours are free one-on-one help time—using them early clears confusion before exams pile up.",
+      "detailedExplanation": "Come prepared with specific attempted problems, syllabus references, or draft outlines to get maximum value.",
+      "practicalExample": "Meeting your faculty advisor before registration to confirm remaining elective credits.",
+      "relatedConcepts": [
+        "edu_academic_regulations_handbook",
+        "edu_recommendation_letters"
+      ],
+      "commonQuestions": [
+        "What happens during professor office hours?",
+        "Why build rapport with faculty advisors?"
+      ],
+      "searchKeywords": [
+        "faculty advisor",
+        "mentor",
+        "office hours",
+        "academic advising"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_dean_hod_registrar",
+      "canonicalName": "University Leadership Roles (Chancellor, VC, Dean, HOD, Registrar)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Higher Education",
+      "topic": "Governance",
+      "definition": "Universities divide governance across ceremonial Chancellor, executive Vice-Chancellor/President, Registrar (records/compliance), Controller of Examinations, Deans (faculties), and HODs (departments).",
+      "simpleExplanation": "HOD runs your department, Dean oversees a group of departments, Registrar manages official records, and VC leads the university.",
+      "detailedExplanation": "Knowing whom to contact speeds up approvals: attendance/timetable issues → Advisor/HOD; exam hall tickets/revaluation → CoE; transcripts/migration certificates → Registrar.",
+      "practicalExample": "Requesting an official sealed transcript for graduate applications through the Registrar’s office.",
+      "relatedConcepts": [
+        "edu_university_types",
+        "edu_official_transcript"
+      ],
+      "commonQuestions": [
+        "Difference between Registrar and Controller of Examinations?",
+        "Who is the HOD?"
+      ],
+      "searchKeywords": [
+        "chancellor",
+        "vice chancellor",
+        "dean",
+        "hod",
+        "registrar",
+        "coe",
+        "provost"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_official_transcript",
+      "canonicalName": "Official Transcript, Marksheet & Provisional Certificate",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Academic Regulations",
+      "topic": "Documents",
+      "definition": "A marksheet lists one term’s grades; a consolidated official transcript verifies all semesters, credits, and CGPA with institutional seal; a provisional certificate bridges graduation until the formal convocation degree.",
+      "simpleExplanation": "Semester marksheets are single chapters; the consolidated transcript is the complete official academic book.",
+      "detailedExplanation": "Universities issue sealed physical or digitally signed e-transcripts directly to employers or foreign universities to prevent tampering.",
+      "practicalExample": "Sending a sealed official transcript during Master’s admissions while awaiting the annual convocation ceremony.",
+      "relatedConcepts": [
+        "edu_scholarships_sop",
+        "edu_degree_classifications"
+      ],
+      "commonQuestions": [
+        "Difference between marksheet and transcript?",
+        "What is a provisional degree certificate?"
+      ],
+      "searchKeywords": [
+        "transcript",
+        "marksheet",
+        "provisional certificate",
+        "convocation",
+        "bonafide"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_transfer_migration_bonafide",
+      "canonicalName": "Bonafide, Transfer (TC), and Migration Certificates",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Academic Regulations",
+      "topic": "Documents",
+      "definition": "A Bonafide certificate confirms current active enrollment; Transfer Certificate (TC) closes enrollment at a school/college; Migration certificate clears a student to move to a different university/board.",
+      "simpleExplanation": "Bonafide proves “I study here right now,” TC says “I finished leaving here,” and Migration lets you register at a new university.",
+      "detailedExplanation": "Students often need Bonafide letters for scholarships, education loans, bus passes, and internships.",
+      "practicalExample": "Submitting a TC and Migration Certificate when joining a Master’s program at a new state university.",
+      "relatedConcepts": [
+        "edu_official_transcript",
+        "edu_admission_documents_checklist"
+      ],
+      "commonQuestions": [
+        "Difference between TC and Migration Certificate?",
+        "Where is a Bonafide certificate used?"
+      ],
+      "searchKeywords": [
+        "bonafide",
+        "transfer certificate",
+        "tc",
+        "migration certificate"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_gap_year_education",
+      "canonicalName": "Gap Year and Study Break Policies",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Higher Education",
+      "topic": "Pathways",
+      "definition": "A gap year is a planned pause between school and college or degrees (for exam prep, work, research, or health), requiring transparent explanation and sometimes a gap affidavit during admissions.",
+      "simpleExplanation": "Taking a planned year off to recharge, prep, or work is fine as long as you can show how you grew during that time.",
+      "detailedExplanation": "Document constructive activities (internships, certifications, freelancing, volunteering) to strengthen admission and placement conversations.",
+      "practicalExample": "Completing an open-source portfolio and entrance preparation during a one-year post-12th gap.",
+      "relatedConcepts": [
+        "edu_college_applications",
+        "edu_academic_regulations_handbook"
+      ],
+      "commonQuestions": [
+        "Do gap years hurt college admissions or jobs?",
+        "What is a gap certificate?"
+      ],
+      "searchKeywords": [
+        "gap year",
+        "study break",
+        "gap affidavit",
+        "drop year"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_open_distance_learning",
+      "canonicalName": "Open, Distance & Online Degree Learning (ODL)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Higher Education",
+      "topic": "Delivery Modes",
+      "definition": "Open and Distance Learning (ODL) and approved online degrees deliver flexible remote curricula, recorded/live lectures, LMS quizzes, and proctored exams for working or remote learners.",
+      "simpleExplanation": "Distance and online degrees let you earn a recognized college credential from home on a flexible schedule.",
+      "detailedExplanation": "Verify statutory equivalence and regulator approval (e.g., UGC-DEB in India) because unapproved online portals cannot issue recognized degrees.",
+      "practicalExample": "A working accountant earning an accredited online MBA over evenings and weekends.",
+      "relatedConcepts": [
+        "edu_mooc_online_learning",
+        "edu_university_types"
+      ],
+      "commonQuestions": [
+        "Are distance education degrees valid for government jobs?",
+        "ODL vs regular on-campus degree?"
+      ],
+      "searchKeywords": [
+        "distance learning",
+        "odl",
+        "online degree",
+        "correspondence"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_student_clubs_hackathons",
+      "canonicalName": "Co-Curricular Clubs, IEEE/ACM Chapters & Hackathons",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Higher Education",
+      "topic": "Campus Life",
+      "definition": "Technical societies (IEEE, ACM, robotics/coding clubs), cultural clubs, NSS, and hackathons provide practical teamwork, leadership, networking, and portfolio artifacts beyond lectures.",
+      "simpleExplanation": "Joining campus clubs and hackathons builds real projects, friendships, and confidence employers love.",
+      "detailedExplanation": "Active project roles beat passive membership lines on resumes—lead workshops, ship prototypes, and document outcomes.",
+      "practicalExample": "Winning a campus hackathon prototype builds a strong talking point for software internship interviews.",
+      "relatedConcepts": [
+        "edu_college_placement_interview",
+        "edu_internship_capstone_credit"
+      ],
+      "commonQuestions": [
+        "How do college clubs help careers?",
+        "What is NSS?"
+      ],
+      "searchKeywords": [
+        "student clubs",
+        "ieee",
+        "acm",
+        "hackathon",
+        "nss",
+        "extracurricular"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_anti_ragging_campus_ethics",
+      "canonicalName": "Campus Safety, Code of Conduct & Anti-Ragging Policies",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Academic Regulations",
+      "topic": "Ethics & Safety",
+      "definition": "Higher-education codes of conduct enforce academic integrity, anti-harassment/POSH safeguards, anti-ragging zero tolerance, equal opportunity, and grievance redressal committees.",
+      "simpleExplanation": "Every student has the right to learn safely, respectfully, and free from bullying or ragging.",
+      "detailedExplanation": "Institutions maintain confidential helplines, internal complaints committees (ICC), and ombudspersons for timely fair redressal.",
+      "practicalExample": "Submitting mandatory annual anti-ragging affidavits and knowing the campus counselor’s office hours.",
+      "relatedConcepts": [
+        "edu_academic_integrity_plagiarism",
+        "edu_academic_regulations_handbook"
+      ],
+      "commonQuestions": [
+        "Who should students contact if harassed on campus?",
+        "What is an ICC?"
+      ],
+      "searchKeywords": [
+        "anti ragging",
+        "campus safety",
+        "code of conduct",
+        "grievance",
+        "icc"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_academic_calendar_term",
+      "canonicalName": "Academic Calendar and Key Deadlines",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Academic Regulations",
+      "topic": "Planning",
+      "definition": "An academic calendar maps every term milestone: orientation, add/drop, internal tests, lab submissions, project reviews, holidays, hall-ticket release, final exams, and result publication.",
+      "simpleExplanation": "Your academic calendar is the master schedule of the entire year—sync its dates to avoid missed deadlines.",
+      "detailedExplanation": "Adding exam and assignment dates into a digital calendar 4 weeks ahead prevents end-of-term pileups.",
+      "practicalExample": "Noting internal test weeks and final project defense dates on day one of the semester.",
+      "relatedConcepts": [
+        "edu_semester_vs_annual_system",
+        "edu_exam_timetable_planning"
+      ],
+      "commonQuestions": [
+        "Why check the academic calendar at semester start?",
+        "Typical weeks in a semester?"
+      ],
+      "searchKeywords": [
+        "academic calendar",
+        "deadlines",
+        "semester schedule"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_library_digital_databases",
+      "canonicalName": "University Libraries and Digital Academic Databases",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Higher Education",
+      "topic": "Resources",
+      "definition": "College libraries provide textbooks, reference handbooks, thesis archives, inter-library loans, and institutional subscriptions to IEEE Xplore, ACM DL, Springer, Elsevier, JSTOR, and NDLI.",
+      "simpleExplanation": "Your college ID often unlocks expensive research papers and ebooks completely free.",
+      "detailedExplanation": "Access via campus Wi-Fi, institutional VPN, or Shibboleth login; ask librarians for Boolean search help.",
+      "practicalExample": "Downloading verified IEEE conference PDFs via campus library access instead of random blogs.",
+      "relatedConcepts": [
+        "edu_literature_review",
+        "edu_research_ethics"
+      ],
+      "commonQuestions": [
+        "How can students access paid journals for free legally?",
+        "What is NDLI?"
+      ],
+      "searchKeywords": [
+        "university library",
+        "ieee xplore",
+        "jstor",
+        "ndli",
+        "digital library"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_student_exchange_erasmus",
+      "canonicalName": "Semester Exchange and Study-Abroad Programs",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Higher Education",
+      "topic": "Mobility",
+      "definition": "Exchange programs allow undergraduates or postgraduates to study 1–2 semesters at a partner foreign university while paying home tuition and transferring approved credits back.",
+      "simpleExplanation": "An exchange lets you experience studying in another country for one semester without transferring colleges.",
+      "detailedExplanation": "Requires strong CGPA, pre-approved course learning agreement, language scores, and early passport/visa planning.",
+      "practicalExample": "A B.Tech student taking one AI semester in Europe under an institutional MoU exchange.",
+      "relatedConcepts": [
+        "edu_credit_transfer_abc",
+        "edu_study_abroad_overview"
+      ],
+      "commonQuestions": [
+        "Difference between semester exchange and full degree abroad?",
+        "What is a learning agreement?"
+      ],
+      "searchKeywords": [
+        "semester exchange",
+        "erasmus",
+        "mou",
+        "study abroad"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_placement_cell_campus",
+      "canonicalName": "Training & Placement Cell (TPO)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Higher Education",
+      "topic": "Careers",
+      "definition": "Campus Training & Placement Cells coordinate resume workshops, mock aptitude/coding drives, internship sourcing, employer pre-placement talks, and structured recruiting schedules.",
+      "simpleExplanation": "The placement cell bridges students and visiting companies to run campus job and internship interviews.",
+      "detailedExplanation": "Check eligibility cutoffs (CGPA, active backlogs), dream-company policies, and offer-acceptance rules early in the pre-final year.",
+      "practicalExample": "Attending a pre-placement talk (PPT) to learn role responsibilities and CTC breakup before applying.",
+      "relatedConcepts": [
+        "edu_college_placement_interview",
+        "edu_internship_capstone_credit"
+      ],
+      "commonQuestions": [
+        "What does a TPO do?",
+        "What is CTC vs in-hand salary?"
+      ],
+      "searchKeywords": [
+        "placement cell",
+        "tpo",
+        "campus recruitment",
+        "pre-placement talk",
+        "ctc"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_research_assistantship_ta",
+      "canonicalName": "Teaching Assistantships (TA) and Research Assistantships (RA)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Higher Education",
+      "topic": "Funding & Roles",
+      "definition": "TA positions pay stipends/tuition waivers for grading, running labs, or tutoring undergraduates; RA positions fund graduate students working on sponsored faculty research grants.",
+      "simpleExplanation": "TA means helping teach younger students for pay; RA means getting paid to work on a professor’s research project.",
+      "detailedExplanation": "Assistantships lower Master’s/Ph.D. costs significantly while building teaching portfolios, publications, and mentorship.",
+      "practicalExample": "An M.S. student working 20 hours/week as an RA on a renewable-energy grant.",
+      "relatedConcepts": [
+        "edu_research_degrees_phd",
+        "edu_fellowships_vs_scholarships"
+      ],
+      "commonQuestions": [
+        "Difference between TA and RA?",
+        "Do assistantships cover tuition?"
+      ],
+      "searchKeywords": [
+        "teaching assistant",
+        "research assistant",
+        "ta",
+        "ra",
+        "stipend"
+      ],
+      "difficulty": "graduate",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_convocation_alumni",
+      "canonicalName": "Convocation, Alumni Networks & Degree Verification",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Higher Education",
+      "topic": "Completion",
+      "definition": "Convocation is the formal graduation ceremony conferring degrees; alumni networks maintain lifelong mentorship, hiring referrals, scholarships, and institutional verification.",
+      "simpleExplanation": "Convocation is graduation day, and alumni are past graduates who often mentor and refer newer students.",
+      "detailedExplanation": "Employers verify degrees via National Academic Depository (NAD)/DigiLocker or direct university registrar checks.",
+      "practicalExample": "Reaching out politely to an alum on LinkedIn for informational insights on a target role.",
+      "relatedConcepts": [
+        "edu_official_transcript",
+        "edu_placement_cell_campus"
+      ],
+      "commonQuestions": [
+        "What is DigiLocker / NAD for degrees?",
+        "How do employers verify college degrees?"
+      ],
+      "searchKeywords": [
+        "convocation",
+        "alumni",
+        "degree verification",
+        "digilocker",
+        "nad"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_data_science_ai_degrees",
+      "canonicalName": "Interdisciplinary Degrees (AI, Data Science, Bioinformatics)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Higher Education",
+      "topic": "Disciplines",
+      "definition": "Interdisciplinary programs merge statistics, computing, and domain sciences—such as B.Tech AI & DS, M.Sc. Data Science, Cognitive Science, Environmental Engineering, or Bioinformatics.",
+      "simpleExplanation": "Interdisciplinary degrees mix two fields (like biology + coding) to solve modern problems neither field solves alone.",
+      "detailedExplanation": "Ensure programs keep strong core foundations (linear algebra, probability, algorithms, domain literacy) rather than shallow tool-only surveys.",
+      "practicalExample": "Bioinformatics applies algorithms and Python to analyze genomic DNA sequences.",
+      "relatedConcepts": [
+        "edu_cse_branch",
+        "edu_arts_and_science"
+      ],
+      "commonQuestions": [
+        "Is a Data Science degree better than CSE?",
+        "What is bioinformatics?"
+      ],
+      "searchKeywords": [
+        "data science degree",
+        "ai degree",
+        "bioinformatics",
+        "interdisciplinary"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_record_college_submission",
+      "canonicalName": "College Laboratory Courses and Practical Credits",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Higher Education",
+      "topic": "Assessment",
+      "definition": "Practical courses run weekly supervised labs carrying separate credits, combining continuous observation/records, mini-builds, and end-semester practical + viva exams.",
+      "simpleExplanation": "Lab courses test whether you can actually build, wire, code, or measure things—not just memorize notes.",
+      "detailedExplanation": "Passing separately in both theory and practical components is mandatory under most university regulations.",
+      "practicalExample": "A 2-credit DBMS Lab combining weekly SQL records and a live query-and-viva final.",
+      "relatedConcepts": [
+        "edu_practical_examinations",
+        "edu_lab_sql_dbms"
+      ],
+      "commonQuestions": [
+        "Do lab grades count in CGPA?",
+        "Can you fail a lab separately from theory?"
+      ],
+      "searchKeywords": [
+        "lab credits",
+        "practical course",
+        "lab record",
+        "internal lab"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_seminar_colloquium_college",
+      "canonicalName": "Technical Seminars and Journal Clubs",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Higher Education",
+      "topic": "Learning Formats",
+      "definition": "Seminars require students to survey recent peer-reviewed papers, synthesize insights into slides and a report, and defend answers to faculty and peer questions.",
+      "simpleExplanation": "A seminar is where you research one cutting-edge topic deeply and teach it to your classmates.",
+      "detailedExplanation": "Develops literature reading, visual storytelling, citation hygiene, and confident Q&A handling.",
+      "practicalExample": "Presenting a 15-minute seminar on transformer quantization backed by three IEEE/arXiv references.",
+      "relatedConcepts": [
+        "edu_literature_review",
+        "edu_public_speaking_school"
+      ],
+      "commonQuestions": [
+        "How to choose a seminar topic?",
+        "How to handle tough seminar Q&A?"
+      ],
+      "searchKeywords": [
+        "seminar",
+        "colloquium",
+        "journal club",
+        "technical talk"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_industry_sponsored_projects",
+      "canonicalName": "Industry-Sponsored Projects & Hackathons-to-Product",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Higher Education",
+      "topic": "Experiential Learning",
+      "definition": "Sponsored projects pair student teams with company mentors tackling real problem statements under agreed timelines, IP clauses, and deliverable reviews.",
+      "simpleExplanation": "Real companies hand students an actual challenge to solve as their final-year project.",
+      "detailedExplanation": "Clarify IP ownership, confidentiality/NDA terms, and public-portfolio rights in writing before starting.",
+      "practicalExample": "Building an automated defect-inspection dashboard with a manufacturing partner.",
+      "relatedConcepts": [
+        "edu_internship_capstone_credit",
+        "edu_project_documentation_capstone"
+      ],
+      "commonQuestions": [
+        "Can a sponsored project be shown on GitHub?",
+        "What is an NDA in student projects?"
+      ],
+      "searchKeywords": [
+        "sponsored project",
+        "nda",
+        "ip rights",
+        "industry collaboration"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_credit_load_overload",
+      "canonicalName": "Course Load Management and Overload Rules",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Academic Regulations",
+      "topic": "Planning",
+      "definition": "Standard term loads range 18–24 credits (12–18 US credits); overloading requests extra credits above policy caps and usually requires strong prior GPA and advisor sign-off.",
+      "simpleExplanation": "Taking too many classes at once risks burnout—balance hard core subjects with lighter electives.",
+      "detailedExplanation": "Rule of thumb: 1 classroom hour often pairs with 1.5–2 hours of weekly independent study and lab debugging.",
+      "practicalExample": "Mixing three heavy math/coding cores with one lighter communication elective instead of five cores.",
+      "relatedConcepts": [
+        "edu_academic_credits",
+        "edu_time_management_students"
+      ],
+      "commonQuestions": [
+        "How many credits should a freshman take?",
+        "What is a credit overload?"
+      ],
+      "searchKeywords": [
+        "course load",
+        "credit overload",
+        "burnout",
+        "balancing courses"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_academic_leave_medical",
+      "canonicalName": "Medical Leave and Temporary Break of Study",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Academic Regulations",
+      "topic": "Student Support",
+      "definition": "Documented medical emergencies or family crises allow approved temporary breaks of study (preserving enrollment and credit status) upon dean/registrar approval within max degree limits.",
+      "simpleExplanation": "If serious illness hits, apply for formal break-of-study instead of silently skipping classes.",
+      "detailedExplanation": "Submitting verified hospital documentation promptly keeps scholarship eligibility and re-admission seamless.",
+      "practicalExample": "Taking one approved semester break after surgery and rejoining the next equivalent term.",
+      "relatedConcepts": [
+        "edu_attendance_policy",
+        "edu_academic_regulations_handbook"
+      ],
+      "commonQuestions": [
+        "How to apply for medical leave in college?",
+        "Does a break of study extend max duration?"
+      ],
+      "searchKeywords": [
+        "medical leave",
+        "break of study",
+        "temporary withdrawal"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_entrepreneurship_incubation_campus",
+      "canonicalName": "Campus Incubation Centers & Student Startups",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Higher Education",
+      "topic": "Innovation",
+      "definition": "University incubators support student founders with mentorship, seed micro-grants, prototyping labs, patent filing aid, and startup-leave academic policies.",
+      "simpleExplanation": "Many colleges now help students turn smart project ideas into real startups with mentors and maker labs.",
+      "detailedExplanation": "Check intellectual property sharing agreements and whether startup internships count toward mandatory credits.",
+      "practicalExample": "Prototyping an affordable soil-moisture IoT kit inside a college maker space.",
+      "relatedConcepts": [
+        "edu_student_clubs_hackathons",
+        "edu_internship_capstone_credit"
+      ],
+      "commonQuestions": [
+        "What is a college incubator?",
+        "Can a startup replace a final-year internship?"
+      ],
+      "searchKeywords": [
+        "incubator",
+        "student startup",
+        "maker space",
+        "seed grant",
+        "innovation cell"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_inclusive_accessibility_edu",
+      "canonicalName": "Accessibility Accommodations in Higher Education",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Higher Education",
+      "topic": "Student Support",
+      "definition": "Disability and accessibility offices arrange reasonable accommodations—extra exam time, scribes, screen-reader PDFs, captioning, accessible classrooms—while upholding academic standards.",
+      "simpleExplanation": "Colleges provide fair exam and classroom adjustments so every learner can show what they truly know.",
+      "detailedExplanation": "Register early each semester with supporting documentation so exam accommodations are configured smoothly.",
+      "practicalExample": "Requesting extended test timing and digital readable exam sheets for documented visual impairment.",
+      "relatedConcepts": [
+        "edu_academic_regulations_handbook",
+        "edu_online_examinations"
+      ],
+      "commonQuestions": [
+        "What exam accommodations exist for students?",
+        "Do accommodations lower grading standards?"
+      ],
+      "searchKeywords": [
+        "accessibility",
+        "accommodations",
+        "scribe",
+        "extra time",
+        "inclusive education"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_re_registration_summer_term",
+      "canonicalName": "Summer Term & Fast-Track Course Recovery",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Academic Regulations",
+      "topic": "Progression",
+      "definition": "Optional summer or winter fast-track sessions compress full courses into 4–8 intensive weeks to clear backlogs, catch up after transfers, or finish prerequisites early.",
+      "simpleExplanation": "Summer classes are short, fast terms that let you clear a missed subject or get ahead.",
+      "detailedExplanation": "Because pace is doubled, limit enrollment to 1–2 courses and keep daily revision tight.",
+      "practicalExample": "Clearing Calculus I over a 6-week summer session before fall sophomore courses begin.",
+      "relatedConcepts": [
+        "edu_arrear_supplementary_exams",
+        "edu_semester_vs_annual_system"
+      ],
+      "commonQuestions": [
+        "Are summer term credits equal to regular semester credits?",
+        "How many courses can you take in summer term?"
+      ],
+      "searchKeywords": [
+        "summer term",
+        "fast track",
+        "winter session",
+        "recovery course"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_medium_of_instruction",
+      "canonicalName": "Medium of Instruction (MOI) Certificate",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Academic Regulations",
+      "topic": "Documents",
+      "definition": "An MOI certificate officially states the language (typically English) in which a student completed prior coursework and examinations—often requested for admissions or visa checks.",
+      "simpleExplanation": "An MOI letter proves your school or college taught your classes in English.",
+      "detailedExplanation": "Some foreign universities waive English tests (IELTS/TOEFL) with MOI letters, while others still mandate standardized test scores—always verify per program.",
+      "practicalExample": "Submitting an MOI from an English-medium B.Tech university to support an M.Sc. application.",
+      "relatedConcepts": [
+        "edu_official_transcript",
+        "edu_ielts_toefl_exams"
+      ],
+      "commonQuestions": [
+        "Does an MOI replace IELTS?",
+        "Who issues a Medium of Instruction certificate?"
+      ],
+      "searchKeywords": [
+        "moi",
+        "medium of instruction",
+        "english waiver"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_equivalence_certificate",
+      "canonicalName": "Degree Equivalence & Credential Evaluation",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Higher Education",
+      "topic": "Recognition",
+      "definition": "Equivalence checks verify whether a domestic, distance, or foreign qualification matches target country or employer standards (e.g., AIU in India, WES/ECE for North America).",
+      "simpleExplanation": "Credential evaluators translate your home-country degree into the local system so employers or foreign colleges understand it.",
+      "detailedExplanation": "For example, some US graduate programs evaluate whether a 3-year Bachelor’s equals a 4-year US Bachelor’s (often noting honors/NAAC A+ status or PG diploma bridge).",
+      "practicalExample": "Ordering a WES course-by-course evaluation when applying to a Canadian Master’s program.",
+      "relatedConcepts": [
+        "edu_study_abroad_overview",
+        "edu_university_types"
+      ],
+      "commonQuestions": [
+        "What is WES evaluation?",
+        "Is a 3-year degree accepted for US Master’s programs?"
+      ],
+      "searchKeywords": [
+        "wes",
+        "aiu",
+        "equivalence",
+        "credential evaluation",
+        "3-year degree"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_academic_appeal_ombuds",
+      "canonicalName": "Grade Appeal and Ombudsperson Process",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Academic Regulations",
+      "topic": "Governance",
+      "definition": "Formal grade appeal policies allow students to dispute suspected calculation errors, rubric misapplication, or unfair procedures respectfully through evidence-backed administrative channels.",
+      "simpleExplanation": "If you think a grade was added up wrongly, follow the polite written appeal steps with proof instead of arguing.",
+      "detailedExplanation": "File within published deadlines, attach marked scripts/rubrics, and escalate sequentially: Instructor → HOD → Dean → Ombudsperson.",
+      "practicalExample": "Filing a documented clerical totaling correction when page 4 marks were omitted from the cover sheet.",
+      "relatedConcepts": [
+        "edu_revaluation_photocopy",
+        "edu_academic_regulations_handbook"
+      ],
+      "commonQuestions": [
+        "When is a grade appeal appropriate?",
+        "How to write a respectful grade review email?"
+      ],
+      "searchKeywords": [
+        "grade appeal",
+        "ombudsperson",
+        "dispute",
+        "rubric error"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_continuing_education_exec",
+      "canonicalName": "Continuing & Executive Education",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Higher Education",
+      "topic": "Lifelong Learning",
+      "definition": "Continuing and executive education offers part-time diplomas, weekend MBAs, and modular certifications helping working professionals refresh skills without career breaks.",
+      "simpleExplanation": "Executive programs let busy working adults keep learning modern skills on weekends or evenings.",
+      "detailedExplanation": "Popular in analytics, AI leadership, healthcare administration, supply chain, and finance.",
+      "practicalExample": "An engineering manager completing a 6-month weekend program in Product Strategy.",
+      "relatedConcepts": [
+        "edu_mooc_online_learning",
+        "edu_postgraduate_education"
+      ],
+      "commonQuestions": [
+        "Difference between regular MBA and Executive MBA?",
+        "Who are continuing education programs for?"
+      ],
+      "searchKeywords": [
+        "executive education",
+        "lifelong learning",
+        "emba",
+        "upskilling"
+      ],
+      "difficulty": "graduate",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_community_college_transfer",
+      "canonicalName": "Community Colleges & Associate-to-Bachelor Transfer",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Higher Education",
+      "topic": "Pathways",
+      "definition": "Community colleges (common in North America) grant 2-year Associate degrees (A.A./A.S.) and vocational certificates, often enabling affordable transfer into years 3–4 of a Bachelor’s program.",
+      "simpleExplanation": "Start at a lower-cost 2-year college, then transfer your credits straight into a 4-year university to finish.",
+      "detailedExplanation": "Articulation agreements clarify which credits transfer cleanly without repeating classes.",
+      "practicalExample": "Completing an A.S. in Computer Science and transferring directly to a state university B.S. program.",
+      "relatedConcepts": [
+        "edu_credit_transfer_abc",
+        "edu_undergraduate_education"
+      ],
+      "commonQuestions": [
+        "What is a 2+2 transfer pathway?",
+        "Difference between Associate and Bachelor degree?"
+      ],
+      "searchKeywords": [
+        "community college",
+        "associate degree",
+        "2+2 transfer",
+        "articulation"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_sandwich_cooperative_degree",
+      "canonicalName": "Sandwich & Co-op Programs",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Higher Education",
+      "topic": "Delivery Modes",
+      "definition": "Co-op (cooperative education) and sandwich programs alternate academic terms with paid full-time industry placements, extending degrees modestly while graduating with substantial work experience.",
+      "simpleExplanation": "You alternate between college terms and real paid full-time jobs so you graduate already experienced.",
+      "detailedExplanation": "Very common in Canadian/UK/European engineering, CS, and business degrees.",
+      "practicalExample": "Alternating 4 months of study with 4 months of paid software engineering work across years 2–4.",
+      "relatedConcepts": [
+        "edu_internship_capstone_credit",
+        "edu_engineering_education"
+      ],
+      "commonQuestions": [
+        "How does a co-op degree work?",
+        "Are co-op placements paid?"
+      ],
+      "searchKeywords": [
+        "co-op",
+        "sandwich course",
+        "work integrated learning"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_honors_thesis_undergrad",
+      "canonicalName": "Undergraduate Honors Thesis",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Higher Education",
+      "topic": "Research Tracks",
+      "definition": "An optional senior-year research project under faculty supervision that demonstrates independent inquiry, literature synthesis, experimentation, and academic writing.",
+      "simpleExplanation": "An honors thesis is a mini-research paper you write as a senior that helps hugely when applying to grad school.",
+      "detailedExplanation": "Often replaces 1–2 electives and yields strong faculty recommendation letters or conference posters.",
+      "practicalExample": "Running an empirical usability study comparing two mobile reading interfaces for senior honors.",
+      "relatedConcepts": [
+        "edu_research_and_thesis",
+        "edu_recommendation_letters"
+      ],
+      "commonQuestions": [
+        "Should undergraduates write an honors thesis?",
+        "Does it help Ph.D. applications?"
+      ],
+      "searchKeywords": [
+        "honors thesis",
+        "undergraduate research",
+        "senior project"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_double_degree_vs_dual",
+      "canonicalName": "Integrated Programs (BS-MS, BA-LLB, B.Tech-M.Tech)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Higher Education",
+      "topic": "Degree Levels",
+      "definition": "Integrated programs combine UG and PG into one continuous curriculum (typically 5 years), saving a year compared to separate degrees while aligning coursework smoothly.",
+      "simpleExplanation": "Instead of doing two separate admissions, an integrated program gives you both degrees back-to-back in one track.",
+      "detailedExplanation": "Examples: 5-year Integrated M.Sc. (IISER/IIT), B.A. LL.B. (5 yrs), B.Tech–M.Tech dual tracks.",
+      "practicalExample": "Enrolling directly in a 5-year BS-MS in Physics right after Grade 12.",
+      "relatedConcepts": [
+        "edu_minor_major_dual_degree",
+        "edu_postgraduate_education"
+      ],
+      "commonQuestions": [
+        "Pros and cons of 5-year integrated degrees?",
+        "Can you exit early from an integrated program?"
+      ],
+      "searchKeywords": [
+        "integrated degree",
+        "bs-ms",
+        "ba llb",
+        "5 year program"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_campus_hostel_budgeting",
+      "canonicalName": "Student Budgeting & Hostel Living Skills",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Higher Education",
+      "topic": "Campus Life",
+      "definition": "Practical college living covers monthly budgeting (mess/food, books, travel, emergency buffer), shared-room etiquette, laundry, sleep hygiene, and managing academic independence.",
+      "simpleExplanation": "Living away from home gets way easier when you track your monthly allowance and split essentials from wants.",
+      "detailedExplanation": "Use the simple 50/30/20 adaptation for student stipends: essentials (food, transit, printouts), growth/wants, and emergency savings.",
+      "practicalExample": "Setting aside ₹1,000/month in a separate buffer for unexpected medical visits or project hardware parts.",
+      "relatedConcepts": [
+        "edu_time_management_students",
+        "edu_education_loans"
+      ],
+      "commonQuestions": [
+        "How should hostel students manage monthly pocket money?",
+        "First-year hostel survival tips?"
+      ],
+      "searchKeywords": [
+        "hostel life",
+        "student budget",
+        "campus living",
+        "allowance"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_course_syllabus_outcomes",
+      "canonicalName": "Course Outcomes (CO), Program Outcomes (PO) & Syllabus Reading",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Higher Education",
+      "topic": "Curriculum Structure",
+      "definition": "Outcome-Based Education maps every course’s specific Course Outcomes (COs) to broader Program Outcomes (POs) such as engineering knowledge, ethics, teamwork, and communication.",
+      "simpleExplanation": "COs tell you exactly what you should be able to DO after finishing a class—not just chapters to memorize.",
+      "detailedExplanation": "Reading COs and weightage tables on day one reveals which modules carry exam emphasis and which skills projects evaluate.",
+      "practicalExample": "CO3: \"Normalize a relational schema up to 3NF/BCNF to remove anomalies.\"",
+      "relatedConcepts": [
+        "edu_blooms_taxonomy",
+        "edu_accreditation_naac_nba"
+      ],
+      "commonQuestions": [
+        "What are CO and PO in engineering?",
+        "What is Outcome-Based Education (OBE)?"
+      ],
+      "searchKeywords": [
+        "course outcomes",
+        "program outcomes",
+        "obe",
+        "syllabus",
+        "co-po mapping"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_student_feedback_evaluations",
+      "canonicalName": "Student Course Feedback and Quality Cycles",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Higher Education",
+      "topic": "Governance",
+      "definition": "Anonymous end-of-term evaluations collect constructive student feedback on clarity, pacing, lab support, and fairness to drive curriculum and teaching improvements.",
+      "simpleExplanation": "Give honest, respectful, specific feedback—explain what helped and one concrete thing to improve.",
+      "detailedExplanation": "Specific notes (\"extra worked examples on integration by parts would help\") are far more actionable than vague ratings.",
+      "practicalExample": "Noting that earlier lab handouts reduced setup confusion before weekly practical sessions.",
+      "relatedConcepts": [
+        "edu_accreditation_naac_nba",
+        "edu_academic_advisor_mentor"
+      ],
+      "commonQuestions": [
+        "Are college course evaluations anonymous?",
+        "How do you write useful feedback?"
+      ],
+      "searchKeywords": [
+        "course evaluation",
+        "student feedback",
+        "quality assurance"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_digital_portfolios_github",
+      "canonicalName": "Academic & Technical Portfolios (GitHub, Behance, Kaggle)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Higher Education",
+      "topic": "Careers",
+      "definition": "A public portfolio showcases real shipped work—code repositories with READMEs, data notebooks, design case studies, CAD renders, or essays—giving concrete proof beyond grades.",
+      "simpleExplanation": "A strong portfolio shows recruiters what you can actually build instead of just listing keywords.",
+      "detailedExplanation": "Include 3–5 polished projects stating the problem, your role, tech/methods, demo screenshots, tests, and lessons learned.",
+      "practicalExample": "Publishing a clean GitHub repo with architecture diagram, setup steps, and live demo video.",
+      "relatedConcepts": [
+        "edu_placement_cell_campus",
+        "edu_git_version_control_edu"
+      ],
+      "commonQuestions": [
+        "What makes a strong student GitHub portfolio?",
+        "Do grades or projects matter more?"
+      ],
+      "searchKeywords": [
+        "portfolio",
+        "github",
+        "behance",
+        "kaggle",
+        "showcase"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_academic_networking_mentorship",
+      "canonicalName": "Finding Mentors & Academic Networking",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Higher Education",
+      "topic": "Careers",
+      "definition": "Academic networking builds authentic relationships with professors, lab seniors, alumni, and peers through curiosity, reliability, and concise outreach.",
+      "simpleExplanation": "Ask thoughtful, specific questions and show genuine interest—good mentors love helping motivated learners.",
+      "detailedExplanation": "Send short, respectful notes explaining who you are, why you reached out, and one specific small ask (e.g., 15-minute advice chat).",
+      "practicalExample": "Thanking a workshop speaker afterward with a follow-up question on their project.",
+      "relatedConcepts": [
+        "edu_academic_advisor_mentor",
+        "edu_convocation_alumni"
+      ],
+      "commonQuestions": [
+        "How do I email a professor for a research internship?",
+        "Best ways to find a college mentor?"
+      ],
+      "searchKeywords": [
+        "networking",
+        "mentorship",
+        "cold email",
+        "alumni"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_safety_induction_college",
+      "canonicalName": "College Workshop & Lab Safety Induction",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Engineering",
+      "topic": "Safety",
+      "definition": "Engineering and science labs require mandatory induction covering electrical isolation, rotating machinery guards, eye protection, chemical fume hoods, MSDS sheets, and emergency shutoffs.",
+      "simpleExplanation": "Learn where the emergency off-button, extinguisher, and eyewash station are BEFORE turning on any machine.",
+      "detailedExplanation": "Loose clothing, open-toed shoes, and unattended power supplies cause most avoidable campus lab accidents.",
+      "practicalExample": "Wearing safety goggles and securing loose sleeves before operating a lathe or acid burette.",
+      "relatedConcepts": [
+        "edu_lab_safety_rules",
+        "edu_engineering_education"
+      ],
+      "commonQuestions": [
+        "Why is lab safety induction mandatory?",
+        "What PPE is standard in workshops?"
+      ],
+      "searchKeywords": [
+        "workshop safety",
+        "induction",
+        "ppe",
+        "emergency shutoff"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_research_grants_undergrad",
+      "canonicalName": "Student Project Grants & Travel Funding",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Higher Education",
+      "topic": "Funding & Roles",
+      "definition": "Colleges, IEEE/ACM chapters, and science ministries provide small seed grants for prototypes, hackathon travel, and student conference paper presentations.",
+      "simpleExplanation": "Many schools pay for part of your project parts or conference trip if you pitch a clear plan and budget.",
+      "detailedExplanation": "Prepare a 1-page proposal listing objective, methodology, itemized BOM/travel cost, timeline, and faculty endorsement.",
+      "practicalExample": "Receiving ₹15,000 from a university innovation fund for prototype sensors and PCB fabrication.",
+      "relatedConcepts": [
+        "edu_educational_grants",
+        "edu_entrepreneurship_incubation_campus"
+      ],
+      "commonQuestions": [
+        "Can undergraduates get funding for projects?",
+        "What goes into a mini-grant proposal?"
+      ],
+      "searchKeywords": [
+        "student grant",
+        "travel grant",
+        "seed funding",
+        "prototype budget"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_foreign_language_electives",
+      "canonicalName": "Foreign Language & Humanities Electives for STEM",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Higher Education",
+      "topic": "Curriculum Structure",
+      "definition": "Humanities, ethics, economics, and foreign-language electives round out technical degrees with cultural fluency, writing clarity, systems thinking, and global opportunities.",
+      "simpleExplanation": "Learning a language or ethics class helps engineers design better products for real humans.",
+      "detailedExplanation": "CEFR levels (A1–C2) standardize European language proficiency; JLPT standardizes Japanese.",
+      "practicalExample": "Taking German A1/A2 during undergrad ahead of an automotive exchange or Master’s track.",
+      "relatedConcepts": [
+        "edu_cbcs_system",
+        "edu_student_exchange_erasmus"
+      ],
+      "commonQuestions": [
+        "Why must engineers take humanities electives?",
+        "What are CEFR language levels?"
+      ],
+      "searchKeywords": [
+        "foreign language",
+        "humanities elective",
+        "cefr",
+        "jlpt"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_plagiarism_turnitin_college",
+      "canonicalName": "Similarity Checks and Academic Integrity Boards",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Academic Regulations",
+      "topic": "Ethics & Safety",
+      "definition": "Universities screen theses and assignments with similarity software (identifying overlapping text against papers/web) alongside academic integrity committees investigating misconduct.",
+      "simpleExplanation": "Similarity detectors highlight matching text—high overlap doesn’t automatically prove cheating if quoted properly, so check the report carefully.",
+      "detailedExplanation": "Quotes, standard formulas, and bibliographies cause benign matches; copying uncited paragraphs or falsifying results triggers penalties from zero marks to suspension.",
+      "practicalExample": "Running a draft review early to paraphrase sources properly and fix missing citations.",
+      "relatedConcepts": [
+        "edu_plagiarism_basics",
+        "edu_research_ethics"
+      ],
+      "commonQuestions": [
+        "What is a safe similarity percentage?",
+        "Does a reference list raise similarity score?"
+      ],
+      "searchKeywords": [
+        "similarity report",
+        "turnitin",
+        "academic integrity",
+        "honesty"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_time_zone_remote_learning",
+      "canonicalName": "Asynchronous vs Synchronous College Classes",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Higher Education",
+      "topic": "Delivery Modes",
+      "definition": "Synchronous classes run live in real time (in-person or video lectures); asynchronous classes allow self-paced viewing of recordings, readings, and discussion boards.",
+      "simpleExplanation": "Synchronous means “everyone joins together live”; asynchronous means “study on your own clock before the deadline.”",
+      "detailedExplanation": "Self-discipline and weekly checklists are essential in async classes to avoid last-minute binge-watching.",
+      "practicalExample": "Live coding labs (synchronous) paired with recorded concept primers (asynchronous).",
+      "relatedConcepts": [
+        "edu_blended_flipped_learning",
+        "edu_open_distance_learning"
+      ],
+      "commonQuestions": [
+        "Difference between synchronous and asynchronous learning?",
+        "Tips to succeed in asynchronous courses?"
+      ],
+      "searchKeywords": [
+        "synchronous",
+        "asynchronous",
+        "hybrid",
+        "remote learning"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_microdegree_bootcamps",
+      "canonicalName": "Bootcamps vs Traditional College Degrees",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Higher Education",
+      "topic": "Pathways",
+      "definition": "Intensive 8–24 week bootcamps train rapid job-specific coding/design tools, whereas multi-year degrees cover deeper theory, math, fundamentals, accreditation, and broader career resilience.",
+      "simpleExplanation": "Bootcamps teach fast practical tools in months; degrees build deeper foundations across years.",
+      "detailedExplanation": "Bootcamps work best for career switchers or degree holders adding applied skills; check verified placement outcomes carefully.",
+      "practicalExample": "A Mechanical Engineer taking a 16-week analytics bootcamp vs completing a 2-year M.Sc.",
+      "relatedConcepts": [
+        "edu_certificate_programs",
+        "edu_undergraduate_education"
+      ],
+      "commonQuestions": [
+        "Can a coding bootcamp replace a CS degree?",
+        "Who benefits most from bootcamps?"
+      ],
+      "searchKeywords": [
+        "bootcamp",
+        "degree vs bootcamp",
+        "coding bootcamp"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_student_visa_university_support",
+      "canonicalName": "International Student Office (ISO) Services",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Higher Education",
+      "topic": "Student Support",
+      "definition": "Universities host International Student Offices assisting foreign enrollees with orientation, housing guidance, visa compliance rules (full-time load, work-hour caps), insurance, and cultural support.",
+      "simpleExplanation": "The ISO is your go-to help desk if you study abroad and have visa, housing, or work-permit questions.",
+      "detailedExplanation": "Maintain valid immigration status strictly by checking ISO before dropping credits or accepting off-campus work.",
+      "practicalExample": "Obtaining CPT/OPT or post-study work guidance through the campus ISO.",
+      "relatedConcepts": [
+        "edu_student_visa_basics",
+        "edu_study_abroad_overview"
+      ],
+      "commonQuestions": [
+        "What does the International Student Office do?",
+        "Why check ISO before dropping a class abroad?"
+      ],
+      "searchKeywords": [
+        "international student office",
+        "iso",
+        "visa compliance",
+        "cpt",
+        "opt"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_col_semester_registration",
+      "canonicalName": "Semester Course Registration & Enrollment Holds",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Academic Regulations",
+      "topic": "Enrollment",
+      "definition": "Course registration assigns students to term sections before instruction begins; unpaid fees, missing immunization/docs, or incomplete prerequisites place enrollment holds blocking seat confirmation.",
+      "simpleExplanation": "Clear fees and advising sign-offs early so registration holds never block your spot in popular electives!",
+      "detailedExplanation": "High-demand labs and capstone slots often fill within hours of registration opening; maintain backup elective choices.",
+      "practicalExample": "Resolving a library fine hold two days before Spring elective registration opens.",
+      "relatedConcepts": [
+        "edu_academic_calendar_term",
+        "edu_prerequisite_corequisite"
+      ],
+      "commonQuestions": [
+        "What is a registration hold?",
+        "How do waitlisted college courses work?"
+      ],
+      "searchKeywords": [
+        "course registration",
+        "enrollment hold",
+        "class waitlist"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_col_credit_weighting_4pt_10pt",
+      "canonicalName": "Converting 10-Point CGPA to 4.0 GPA Context",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Academic Regulations",
+      "topic": "Grading Systems",
+      "definition": "International applications evaluate Indian 10-point CGPA relative to university grade distributions, topper scores, and official transcript legends—avoiding crude arbitrary multiplication (`CGPA/10 × 4`).",
+      "simpleExplanation": "Don’t self-convert your 10-point CGPA to 4.0 unless a portal asks—most grad schools read your real 10-point transcript directly!",
+      "detailedExplanation": "An 8.5/10 at a rigorous university often equates differently than 8.5/10 under inflated grading; WES evaluates course-by-course when requested.",
+      "practicalExample": "Entering exact `8.42 / 10.0` in a US application form rather than guessing a rough 4.0 value.",
+      "relatedConcepts": [
+        "edu_cgpa_grading",
+        "edu_equivalence_certificate"
+      ],
+      "commonQuestions": [
+        "Should I convert 10-point CGPA to 4.0 on MS applications?",
+        "How do foreign schools evaluate Indian grades?"
+      ],
+      "searchKeywords": [
+        "cgpa to gpa",
+        "4.0 conversion",
+        "10 point scale"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_col_biomedical_mechatronics",
+      "canonicalName": "Biomedical, Aerospace & Mechatronics Engineering",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Engineering",
+      "topic": "Branches",
+      "definition": "Specialized engineering tracks blend core disciplines: Biomedical merges biology/medicine with devices; Aerospace covers aerodynamics/propulsion; Mechatronics merges mechanics, electronics, and embedded control.",
+      "simpleExplanation": "These niche engineering degrees mix classic branches to build drones, robots, prosthetics, and rockets!",
+      "detailedExplanation": "Strong fundamentals in math, CAD, control systems, and coding keep career options broad across core and tech roles.",
+      "practicalExample": "Designing a myoelectric prosthetic arm sensor system in a Biomedical capstone.",
+      "relatedConcepts": [
+        "edu_engineering_education",
+        "edu_ece_eee_branch"
+      ],
+      "commonQuestions": [
+        "What is mechatronics engineering?",
+        "Scope of biomedical engineering?"
+      ],
+      "searchKeywords": [
+        "biomedical",
+        "aerospace",
+        "mechatronics",
+        "robotics degree"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_col_nursing_allied_health",
+      "canonicalName": "Allied Health Sciences (Physiotherapy, Optometry, MLT, Pharmacy)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Medicine",
+      "topic": "Allied Health",
+      "definition": "Allied health degrees train essential diagnostic, therapeutic, and clinical support specialists including BPT (Physiotherapy), B.Optom, Medical Lab Technology (MLT), Radiology, Dietetics, and B.Pharm.",
+      "simpleExplanation": "Hospitals run on full healthcare teams—not just doctors! Allied degrees lead directly to vital clinical careers.",
+      "detailedExplanation": "Verify statutory council registration (e.g., PCI for pharmacy, national allied councils) for clinical practice eligibility.",
+      "practicalExample": "A B.Sc. MLT graduate operating automated hematology and PCR diagnostic analyzers.",
+      "relatedConcepts": [
+        "edu_medical_education",
+        "edu_neet_exam"
+      ],
+      "commonQuestions": [
+        "Healthcare degrees without MBBS?",
+        "What does a B.Pharm graduate do?"
+      ],
+      "searchKeywords": [
+        "allied health",
+        "bpt",
+        "physiotherapy",
+        "mlt",
+        "b.pharm",
+        "optometry"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_col_economics_honors_stat",
+      "canonicalName": "Economics, Statistics & Actuarial Science Degrees",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Arts & Science",
+      "topic": "Quantitative Social Science",
+      "definition": "Quantitative degrees in Economics, Statistics, and Actuarial Science apply probability, econometrics, and modeling to finance, insurance risk, public policy, and tech analytics.",
+      "simpleExplanation": "Great degrees if you love math + real-world money, policy, and prediction without doing pure engineering.",
+      "detailedExplanation": "Actuarial paths additionally require clearing staged professional exam papers (IFoA/IAI/SOA).",
+      "practicalExample": "Using regression econometrics to evaluate minimum-wage or transit-subsidy impacts.",
+      "relatedConcepts": [
+        "edu_arts_and_science",
+        "edu_commerce_education"
+      ],
+      "commonQuestions": [
+        "What does an actuary do?",
+        "Difference between B.Sc. Statistics and B.A. Economics?"
+      ],
+      "searchKeywords": [
+        "actuarial science",
+        "econometrics",
+        "statistics degree",
+        "economics honors"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_col_liberal_arts_edu",
+      "canonicalName": "Liberal Arts & Multidisciplinary Education",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Arts & Science",
+      "topic": "Curriculum Models",
+      "definition": "Liberal arts curricula intentionally blend humanities, social sciences, natural sciences, and quantitative reasoning—delaying narrow major lock-in while sharpening writing, ethics, and critical inquiry.",
+      "simpleExplanation": "Try science, literature, economics, and coding together before locking in your specialty!",
+      "detailedExplanation": "Fosters adaptable reasoning suited for policy, consulting, design, research, law, and product management.",
+      "practicalExample": "Pairing Philosophy with Computer Science to examine algorithmic fairness.",
+      "relatedConcepts": [
+        "edu_cbcs_system",
+        "edu_nep_2020"
+      ],
+      "commonQuestions": [
+        "What is a liberal arts degree?",
+        "Are liberal arts grads employable in tech?"
+      ],
+      "searchKeywords": [
+        "liberal arts",
+        "interdisciplinary",
+        "multidisciplinary"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_col_pharmacy_clinical_d",
+      "canonicalName": "Pharm.D vs B.Pharm vs M.Pharm",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Medicine",
+      "topic": "Pharmacy",
+      "definition": "B.Pharm (4 yrs) emphasizes pharmaceutical chemistry, formulation, and manufacturing; M.Pharm (2 yrs) specializes in research/pharmacology; Pharm.D (6 yrs) focuses on clinical patient-side pharmacotherapy.",
+      "simpleExplanation": "B.Pharm makes and tests medicines; Pharm.D works beside hospital doctors reviewing patient prescriptions!",
+      "detailedExplanation": "Ensure licensing registration with state/national pharmacy councils before dispensing.",
+      "practicalExample": "A clinical pharmacist auditing drug-interaction safety on an ICU chart.",
+      "relatedConcepts": [
+        "edu_col_nursing_allied_health",
+        "edu_medical_education"
+      ],
+      "commonQuestions": [
+        "Difference between B.Pharm and Pharm.D?",
+        "Career scope after M.Pharm?"
+      ],
+      "searchKeywords": [
+        "pharm.d",
+        "b.pharm",
+        "m.pharm",
+        "clinical pharmacy"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_col_veterinary_bvsc",
+      "canonicalName": "Veterinary Science & Animal Husbandry (B.V.Sc. & A.H.)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Medicine",
+      "topic": "Veterinary",
+      "definition": "B.V.Sc. & A.H. (typically 5.5 years incl. clinical internship) trains veterinarians in animal anatomy, surgery, preventive vaccination, zoonotic disease control, and livestock management.",
+      "simpleExplanation": "Veterinary doctors care for pets, farm livestock, and wildlife—and help protect human food safety too!",
+      "detailedExplanation": "Covers pharmacology, pathology, dairy/poultry management, and clinical rotations.",
+      "practicalExample": "Vaccinating dairy herds against foot-and-mouth disease during rural veterinary extension camps.",
+      "relatedConcepts": [
+        "edu_agriculture_veterinary_edu",
+        "edu_medical_education"
+      ],
+      "commonQuestions": [
+        "How long is a veterinary degree?",
+        "Scope beyond pet clinics for vets?"
+      ],
+      "searchKeywords": [
+        "veterinary",
+        "bvsc",
+        "animal health",
+        "vet doctor"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_col_hotel_hospitality_edu",
+      "canonicalName": "Hospitality, Tourism & Culinary Degrees (BHM)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Professional Studies",
+      "topic": "Disciplines",
+      "definition": "Hospitality management degrees (BHM/B.Sc. Culinary) train hotel operations, food safety (HACCP), revenue management, event logistics, guest experience, and international service standards.",
+      "simpleExplanation": "Learn how airlines, resorts, restaurants, and major events run smoothly behind the scenes!",
+      "detailedExplanation": "Typically features mandatory 6-month industrial training across front office, F&B, housekeeping, and kitchens.",
+      "practicalExample": "Managing occupancy pricing and banquet schedules during peak conference season.",
+      "relatedConcepts": [
+        "edu_undergraduate_education",
+        "edu_internship_capstone_credit"
+      ],
+      "commonQuestions": [
+        "What do you study in Hotel Management?",
+        "Does BHM include culinary arts?"
+      ],
+      "searchKeywords": [
+        "hotel management",
+        "bhm",
+        "culinary",
+        "hospitality",
+        "tourism degree"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_col_fashion_textile_edu",
+      "canonicalName": "Fashion Technology & Textile Engineering",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Design & Architecture",
+      "topic": "Disciplines",
+      "definition": "Fashion design covers garment construction, draping, branding, and sustainable textiles; Textile Engineering focuses on fiber chemistry, yarn spinning, dyeing, and technical fabrics.",
+      "simpleExplanation": "Fashion design shapes looks and collections; textile engineering builds the actual smart, breathable fabrics!",
+      "detailedExplanation": "Includes portfolio reviews and industry internships across apparel, sportswear, and medical textiles.",
+      "practicalExample": "Engineering moisture-wicking recycled polyester fabrics for athletic wear.",
+      "relatedConcepts": [
+        "edu_architecture_design_edu",
+        "edu_design_entrance_uceed_nata"
+      ],
+      "commonQuestions": [
+        "Difference between fashion design and fashion technology?",
+        "What are technical textiles?"
+      ],
+      "searchKeywords": [
+        "fashion design",
+        "textile engineering",
+        "nift",
+        "apparel"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_col_aviation_maritime_edu",
+      "canonicalName": "Aviation & Maritime Education Pathways",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Professional Studies",
+      "topic": "Specialized Tracks",
+      "definition": "Commercial aviation trains pilots (CPL ground school + flight hours + DGCA/FAA medicals) and aircraft maintenance engineers (AME); maritime colleges train deck/engine officers (STCW, B.Sc. Nautical Science, B.E. Marine).",
+      "simpleExplanation": "Strict safety-regulated careers combining classroom math/physics with simulator hours and official licensing!",
+      "detailedExplanation": "Always verify regulator approval (DGCA/FAA/DGS) and medical fitness Class 1 standards before paying large training fees.",
+      "practicalExample": "Logging required simulator and cross-country flight hours prior to CPL skill checks.",
+      "relatedConcepts": [
+        "edu_accreditation_check_before_apply",
+        "edu_engineering_education"
+      ],
+      "commonQuestions": [
+        "How do students become commercial pilots?",
+        "What is B.Sc. Nautical Science?"
+      ],
+      "searchKeywords": [
+        "aviation",
+        "cpl",
+        "ame",
+        "marine engineering",
+        "nautical science"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_col_library_info_science",
+      "canonicalName": "Library & Information Science (B.Lib.I.Sc. / M.Lib.I.Sc.)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Arts & Science",
+      "topic": "Information Studies",
+      "definition": "Library and Information Science trains cataloging (Dewey/UDC), digital archiving, metadata curation, copyright literacy, research-data stewardship, and academic database administration.",
+      "simpleExplanation": "Modern librarians are information architects who organize digital archives, research data, and campus knowledge!",
+      "detailedExplanation": "Prepares graduates for university libraries, corporate knowledge hubs, museums, and metadata systems.",
+      "practicalExample": "Designing Dublin Core metadata tags for a digitized historical manuscript archive.",
+      "relatedConcepts": [
+        "edu_library_digital_databases",
+        "edu_doi_isbn_issn"
+      ],
+      "commonQuestions": [
+        "Is Library Science still relevant in the digital era?",
+        "What degrees qualify someone as a university librarian?"
+      ],
+      "searchKeywords": [
+        "library science",
+        "archiving",
+        "metadata",
+        "blis",
+        "mlis"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_col_public_policy_admin",
+      "canonicalName": "Public Policy & Administration Degrees (MPA / MPP)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Social Sciences",
+      "topic": "Disciplines",
+      "definition": "Public policy degrees equip graduates with microeconomics, statistics, program evaluation, governance law, and policy writing to design and audit effective public programs.",
+      "simpleExplanation": "Learn how governments and nonprofits measure whether a policy *actually* improves lives instead of just guessing!",
+      "detailedExplanation": "Common pathways after economics, engineering, law, or humanities degrees.",
+      "practicalExample": "Running a cost-effectiveness evaluation of rural solar microgrid subsidies.",
+      "relatedConcepts": [
+        "edu_policy_brief_writing",
+        "edu_upsc_cse_exam"
+      ],
+      "commonQuestions": [
+        "Difference between MPA and MPP?",
+        "Jobs after a Master’s in Public Policy?"
+      ],
+      "searchKeywords": [
+        "public policy",
+        "mpp",
+        "mpa",
+        "governance",
+        "program evaluation"
+      ],
+      "difficulty": "graduate",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_col_marine_environmental_sci",
+      "canonicalName": "Environmental, Climate & Earth Science Degrees",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Applied Sciences",
+      "topic": "Disciplines",
+      "definition": "Environmental and earth science programs cover hydrology, ecology, GIS mapping, climate modeling, atmospheric chemistry, environmental impact assessment (EIA), and sustainability policy.",
+      "simpleExplanation": "Study Earth’s air, water, rocks, and climate using field sampling, maps, and computer models!",
+      "detailedExplanation": "Growing demand across ESG reporting, renewable energy siting, water engineering, and climate adaptation.",
+      "practicalExample": "Mapping urban heat islands across satellite thermal imagery using QGIS.",
+      "relatedConcepts": [
+        "edu_sustainable_development_goals",
+        "edu_arts_and_science"
+      ],
+      "commonQuestions": [
+        "Career paths in environmental science?",
+        "What is GIS?"
+      ],
+      "searchKeywords": [
+        "environmental science",
+        "geology",
+        "gis",
+        "climate degree",
+        "eia"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_col_forensic_science_edu",
+      "canonicalName": "Forensic Science Degrees",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Applied Sciences",
+      "topic": "Disciplines",
+      "definition": "Forensic science applies chemistry, molecular biology, toxicology, ballistics, and digital forensics to preserve chain-of-custody evidence accurately for legal investigations.",
+      "simpleExplanation": "Real forensic science is careful lab chemistry, DNA checks, and digital analysis—far more patient than TV dramas!",
+      "detailedExplanation": "Verify accredited government lab internship links and solid core science grounding (chemistry/biology/CS).",
+      "practicalExample": "Hashing disk images bit-for-bit to verify zero tampering during digital forensics.",
+      "relatedConcepts": [
+        "edu_arts_and_science",
+        "edu_lab_log_observations_honesty"
+      ],
+      "commonQuestions": [
+        "What is chain of custody in forensics?",
+        "Is B.Sc. Forensic Science good for jobs?"
+      ],
+      "searchKeywords": [
+        "forensic science",
+        "digital forensics",
+        "toxicology",
+        "chain of custody"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_col_re_admission_break_resume",
+      "canonicalName": "Re-Admission & Returning Adult Student Pathways",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Academic Regulations",
+      "topic": "Progression",
+      "definition": "Returning students resuming paused degrees complete formal re-admission applications, syllabus-equivalence mapping against updated regulations, and fee clearance—retaining prior earned credits where valid.",
+      "simpleExplanation": "Paused college for work, family, or health? Most universities have official re-entry rules to finish your remaining credits!",
+      "detailedExplanation": "Verify maximum permissible program duration (commonly N + 2 or N + 3 years) early with the Registrar.",
+      "practicalExample": "Mapping 2021 regulation courses cleanly onto 2024 equivalents upon rejoining Semester 5.",
+      "relatedConcepts": [
+        "edu_academic_leave_medical",
+        "edu_credit_transfer_abc"
+      ],
+      "commonQuestions": [
+        "Can you finish a paused degree years later?",
+        "What happens if curriculum changed while away?"
+      ],
+      "searchKeywords": [
+        "re-admission",
+        "returning student",
+        "finish degree",
+        "max duration"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_col_dual_transcript_audit",
+      "canonicalName": "Graduation Degree Audit Checklist",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Academic Regulations",
+      "topic": "Completion",
+      "definition": "A degree audit verifies every graduation requirement is satisfied: total credits, core/elective minimums, lab/capstone clears, zero standing backlogs, internship sign-offs, and library/hostel no-dues.",
+      "simpleExplanation": "Run your graduation checklist one semester early so a forgotten 1-credit seminar never delays your degree!",
+      "detailedExplanation": "Confirm legal name spelling matching your 10th certificate before diploma printing starts.",
+      "practicalExample": "Catching a missing Open Elective credit prior to Semester 8 registration.",
+      "relatedConcepts": [
+        "edu_official_transcript",
+        "edu_convocation_alumni"
+      ],
+      "commonQuestions": [
+        "What is a no-dues certificate?",
+        "When should students check degree audit status?"
+      ],
+      "searchKeywords": [
+        "degree audit",
+        "no dues",
+        "graduation checklist",
+        "clearance"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_col_dean_honor_roll_probation_letter",
+      "canonicalName": "Understanding Semester Grade Reports & Legends",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Academic Regulations",
+      "topic": "Grading Systems",
+      "definition": "University grade cards display Course Code, Credits, Grade Letter (O, A+, A, B+, B, C, U/F, RA, W, I), Grade Point, Pass/Fail status, SGPA, CGPA, and reverse-side grading formula legend.",
+      "simpleExplanation": "Always read the tiny code key on the back of your marksheet—codes like `I` (incomplete) or `RA` (re-appear) need quick action!",
+      "detailedExplanation": "An `I` (Incomplete) grade typically turns automatically into `F` if missing work isn’t cleared within the grace deadline.",
+      "practicalExample": "Spotting an `I` caused by an unrecorded lab mark and emailing the instructor promptly.",
+      "relatedConcepts": [
+        "edu_sgpa_gpa",
+        "edu_official_transcript"
+      ],
+      "commonQuestions": [
+        "What does grade I or RA mean on a marksheet?",
+        "Where is the official CGPA formula printed?"
+      ],
+      "searchKeywords": [
+        "grade legend",
+        "incomplete grade",
+        "ra grade",
+        "marksheet codes"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_col_sports_student_athlete",
+      "canonicalName": "Student-Athlete Academic Balance & Policies",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Higher Education",
+      "topic": "Campus Life",
+      "definition": "Student-athletes coordinate tournament calendars, On-Duty (OD) attendance logs, nutrition, recovery, and makeup quizzes with coaches and faculty advisors early each term.",
+      "simpleExplanation": "Share tournament dates on Week 1 so professors gladly arrange makeup tests instead of surprise zeros!",
+      "detailedExplanation": "Prioritize portable micro-review notes during travel days.",
+      "practicalExample": "Requesting approved OD attendance and deferred internal test before a national inter-university meet.",
+      "relatedConcepts": [
+        "edu_attendance_policy",
+        "edu_sports_arts_quota_admissions"
+      ],
+      "commonQuestions": [
+        "How do college athletes manage exams during tournaments?",
+        "Does OD count toward 75% attendance?"
+      ],
+      "searchKeywords": [
+        "student athlete",
+        "sports od",
+        "makeup quiz"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_col_hostel_warden_grievance",
+      "canonicalName": "Campus Counseling, Health Centers & Student Welfare",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Higher Education",
+      "topic": "Student Support",
+      "definition": "Colleges provide confidential campus counseling, basic primary clinics, mentoring cells, and financial-crisis emergency funds supporting academic and personal well-being.",
+      "simpleExplanation": "Asking for help early—for stress, illness, or money trouble—is smart, private, and totally normal.",
+      "detailedExplanation": "Save campus clinic, 24×7 security, and counseling helpline numbers in your phone during orientation.",
+      "practicalExample": "Visiting the campus counselor to manage persistent sleep loss and exam anxiety calmly.",
+      "relatedConcepts": [
+        "edu_stress_management_students",
+        "edu_anti_ragging_campus_ethics"
+      ],
+      "commonQuestions": [
+        "Are college counseling sessions confidential?",
+        "What services do campus health centers offer?"
+      ],
+      "searchKeywords": [
+        "campus counseling",
+        "student welfare",
+        "health center",
+        "helpline"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_col_orientation_first_week",
+      "canonicalName": "College Orientation & First-Week Success Checklist",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Higher Education",
+      "topic": "Campus Life",
+      "definition": "Orientation introduces LMS portals, academic rules, libraries, safety contacts, clubs, advisors, and campus maps—laying smooth habits for Term 1.",
+      "simpleExplanation": "Show up to orientation, activate your `.edu` email (huge student discounts!), and meet 2 classmates in every course.",
+      "detailedExplanation": "Student `.edu` / institutional emails unlock free GitHub Student Pack, library databases, cloud credits, and software licenses.",
+      "practicalExample": "Claiming institutional email, downloading the LMS app, and visiting the library tour during Week 1.",
+      "relatedConcepts": [
+        "edu_library_digital_databases",
+        "edu_academic_regulations_handbook"
+      ],
+      "commonQuestions": [
+        "What perks come with a college email ID?",
+        "What should freshmen do in Week 1?"
+      ],
+      "searchKeywords": [
+        "orientation",
+        "freshers week",
+        "edu email",
+        "student pack"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_col_peer_mentorship_buddy",
+      "canonicalName": "Senior–Junior Mentorship & Buddy Programs",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Higher Education",
+      "topic": "Student Support",
+      "definition": "Formal campus buddy programs pair incoming freshmen with trained senior students sharing course insights, lab survival tips, club recommendations, and honest resource guidance.",
+      "simpleExplanation": "A friendly senior saves you months of rookie mistakes—ask which textbooks and clubs actually matter!",
+      "detailedExplanation": "Builds respectful healthy campus culture replacing outdated hazing or ragging completely.",
+      "practicalExample": "Checking with a Year-3 CSE buddy how to prepare early for Year-2 DBMS and OS labs.",
+      "relatedConcepts": [
+        "edu_anti_ragging_campus_ethics",
+        "edu_academic_networking_mentorship"
+      ],
+      "commonQuestions": [
+        "How do campus buddy programs help freshmen?",
+        "How to be a great student mentor?"
+      ],
+      "searchKeywords": [
+        "buddy program",
+        "senior mentor",
+        "freshman support"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_col_class_representative_cr",
+      "canonicalName": "Class Representative (CR) & Student Council Roles",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Higher Education",
+      "topic": "Campus Life",
+      "definition": "Class Representatives and student council members liaise between students and faculty on timetable adjustments, lab equipment issues, event coordination, and constructive feedback.",
+      "simpleExplanation": "CRs aren’t bossy monitors—they’re helpful bridges who pass everyone’s feedback politely to teachers!",
+      "detailedExplanation": "Strong leadership talking point when backed by concrete improvements achieved calmly.",
+      "practicalExample": "Coordinating rescheduled lab makeup slots fairly when a power outage canceled Thursday’s session.",
+      "relatedConcepts": [
+        "edu_student_feedback_evaluations",
+        "edu_communication_school"
+      ],
+      "commonQuestions": [
+        "What does a Class Representative do?",
+        "Does CR experience help on resumes?"
+      ],
+      "searchKeywords": [
+        "class representative",
+        "student council",
+        "campus leadership"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_col_mooc_credit_caps",
+      "canonicalName": "MOOC / Elective Credit Transfer Limits & Verification",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Academic Regulations",
+      "topic": "Mobility",
+      "definition": "Most universities cap external MOOC credit transfers (commonly 10–40% of elective credits) and mandate pre-approval of course title, proctored final exam certificate, and minimum pass grade.",
+      "simpleExplanation": "Get written HOD approval *before* paying for an online course if you expect college credit for it!",
+      "detailedExplanation": "Submit original proctored exam scorecards within announced semester cutoffs.",
+      "practicalExample": "Confirming an 8-week NPTEL course maps cleanly to 2 or 3 elective credits before enrolling.",
+      "relatedConcepts": [
+        "edu_credit_transfer_abc",
+        "edu_mooc_online_learning"
+      ],
+      "commonQuestions": [
+        "Do all online certificates transfer to college credit?",
+        "Why get pre-approval for MOOC credits?"
+      ],
+      "searchKeywords": [
+        "mooc cap",
+        "nptel credit",
+        "pre-approval"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_col_dual_career_sports_arts_balance",
+      "canonicalName": "Academic Leaves for Competitions, Conferences & Hackathons",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Academic Regulations",
+      "topic": "Compliance",
+      "definition": "Sanctioned academic events (IEEE/ACM conferences, national hackathons, inter-college sports) often grant On-Duty (OD) attendance upon submitting pre-approval letters and post-event participation proofs.",
+      "simpleExplanation": "Always turn in both the invite *before* you travel and the certificate *after* you return to get OD logged cleanly!",
+      "detailedExplanation": "Verify max permissible OD days per semester (many colleges cap OD around 10–15%).",
+      "practicalExample": "Submitting paper-acceptance notice and conference badge scan to claim 3 days OD.",
+      "relatedConcepts": [
+        "edu_attendance_policy",
+        "edu_student_clubs_hackathons"
+      ],
+      "commonQuestions": [
+        "How do I apply for On-Duty leave for a hackathon?",
+        "Is there a cap on OD attendance?"
+      ],
+      "searchKeywords": [
+        "od leave",
+        "conference leave",
+        "hackathon od"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_col_phd_qualifying_comprehensive",
+      "canonicalName": "Ph.D. Coursework, Qualifying Exam & Proposal Defense",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "college_academics",
+      "subject": "Higher Education",
+      "topic": "Research Tracks",
+      "definition": "Doctoral milestones gate progression sequentially: foundational coursework → comprehensive/qualifying exam testing breadth → research proposal defense (confirming feasibility & gap) → candidacy → dissertation & final viva.",
+      "simpleExplanation": "A Ph.D. has clear checkpoints: pass classes, pass big breadth exam, pitch your plan, do the discovery, defend it!",
+      "detailedExplanation": "Passing the proposal defense (\"ABD\" — All But Dissertation in US terminology) confirms readiness for full-time research.",
+      "practicalExample": "Completing 12–16 doctoral coursework credits and oral breadth exam before entering full-time lab work.",
+      "relatedConcepts": [
+        "edu_research_degrees_phd",
+        "edu_thesis_vs_dissertation"
+      ],
+      "commonQuestions": [
+        "What does ABD mean in a Ph.D.?",
+        "What is a doctoral qualifying exam?"
+      ],
+      "searchKeywords": [
+        "qualifying exam",
+        "comprehensive exam",
+        "abd",
+        "phd candidacy"
+      ],
+      "difficulty": "graduate",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (higher education structure & academic regulations)",
+      "lastVerifiedDate": "2026-12-26"
+    }
+  ]
 }

@@ -8,14 +8,14 @@
     "domainLabel": "Education",
     "description": "University admissions processes, scholarship types, financial aid concepts, and application terms.",
     "schemaVersion": "1.0.0",
-    "datasetVersion": "0.1.0",
+    "datasetVersion": "1.0.0",
     "language": [
       "en"
     ],
-    "recordCount": 0,
-    "contentStatus": "scaffold_empty",
+    "recordCount": 102,
+    "contentStatus": "populated",
     "lastUpdated": "2026-12-26",
-    "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+    "provenance": "DOERA AI Verified Education Reference (adapted from established school, university & academic standards)",
     "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
     "specializedFieldsNote": "Optional specialized fields: eligibilityCriteria, requiredDocuments, timelineStages, awardType.",
     "recordSchema": {
@@ -31,6 +31,8 @@
         "aliases",
         "category",
         "subcategory",
+        "subject",
+        "topic",
         "simpleExplanation",
         "detailedExplanation",
         "practicalExample",
@@ -38,9 +40,3444 @@
         "commonQuestions",
         "searchKeywords",
         "difficulty",
-        "language"
+        "gradeLevel",
+        "language",
+        "mcqBank",
+        "interviewBank",
+        "examAnswerSections"
       ]
     }
   },
-  "records": []
+  "records": [
+    {
+      "id": "edu_college_applications",
+      "canonicalName": "College Application Process Overview",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Admissions",
+      "topic": "Applications",
+      "definition": "College applications typically follow: shortlist accredited programs (Reach/Target/Safe) → verify eligibility & deadlines → prepare documents/essays/scores → submit portal forms → complete counseling/interviews → confirm seat.",
+      "simpleExplanation": "Pick a smart mix of dream, match, and safe colleges, track every deadline, and apply neatly well before the rush!",
+      "detailedExplanation": "Keep a master tracker spreadsheet listing program name, deadline, fee, required essays, LORs, test scores, and login portal status.",
+      "practicalExample": "Applying to 2 Reach, 3 Target, and 2 Safe B.Tech programs with a tracker closing 1 week early.",
+      "relatedConcepts": [
+        "edu_reach_target_safe_list",
+        "edu_admission_documents_checklist"
+      ],
+      "commonQuestions": [
+        "How many colleges should I apply to?",
+        "Steps in a college application?"
+      ],
+      "searchKeywords": [
+        "college application",
+        "admissions",
+        "apply",
+        "deadlines"
+      ],
+      "difficulty": "higher_secondary",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_reach_target_safe_list",
+      "canonicalName": "Reach, Target, and Safe College Shortlisting",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Admissions",
+      "topic": "Planning",
+      "definition": "Balanced application lists split choices into *Reach* (competitive above current profile), *Target* (strong match with historic averages), and *Safe* (high admission likelihood + affordable backup).",
+      "simpleExplanation": "Don’t apply only to dream schools—include realistic matches and affordable backups so you always land well!",
+      "detailedExplanation": "Factor total cost of attendance, accreditation, curriculum fit, lab facilities, and placement outcomes—not brand hype alone.",
+      "practicalExample": "Checking past 3-year closing ranks and net tuition across 6–8 shortlisted colleges.",
+      "relatedConcepts": [
+        "edu_college_applications",
+        "edu_cutoff_merit_list"
+      ],
+      "commonQuestions": [
+        "What is a safety school?",
+        "How to evaluate a college beyond rankings?"
+      ],
+      "searchKeywords": [
+        "reach target safe",
+        "shortlisting",
+        "safety school"
+      ],
+      "difficulty": "higher_secondary",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_admission_procedures",
+      "canonicalName": "Admission Modes (Merit, Entrance, Holistic & Management)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Admissions",
+      "topic": "Procedures",
+      "definition": "Universities admit students via board-score merit, competitive entrance ranks, holistic review (grades + essays + projects + LORs + interviews), or institutional quota seats.",
+      "simpleExplanation": "Some colleges look strictly at your exam rank; others read your whole story—grades, projects, essays, and goals.",
+      "detailedExplanation": "Always confirm official government fee ceilings and recognition status before accepting non-merit offers.",
+      "practicalExample": "IITs/NITs admit via JEE rank + counseling; US universities use holistic review combining GPA, activities, and essays.",
+      "relatedConcepts": [
+        "edu_counseling_seat_allotment",
+        "edu_holistic_admissions"
+      ],
+      "commonQuestions": [
+        "Difference between merit-based and holistic admissions?",
+        "What happens in entrance counseling?"
+      ],
+      "searchKeywords": [
+        "admission procedure",
+        "merit admission",
+        "entrance admission",
+        "holistic"
+      ],
+      "difficulty": "higher_secondary",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_holistic_admissions",
+      "canonicalName": "Holistic Admissions Review",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Admissions",
+      "topic": "Procedures",
+      "definition": "Holistic review evaluates an applicant’s full context—academic rigor, upward grade trend, extracurricular depth, research/projects, essays, recommendations, and personal circumstances—rather than one test score alone.",
+      "simpleExplanation": "Admissions committees ask “who is this person and what will they contribute to campus?”—not just “what is their score?”",
+      "detailedExplanation": "Depth in 2–3 meaningful projects or activities outperforms a superficial list of 15 club memberships.",
+      "practicalExample": "A modest GPA paired with strong published research and compelling LORs winning MS admission.",
+      "relatedConcepts": [
+        "edu_scholarships_sop",
+        "edu_recommendation_letters"
+      ],
+      "commonQuestions": [
+        "Does holistic mean grades do not matter?",
+        "Depth vs breadth in activities?"
+      ],
+      "searchKeywords": [
+        "holistic review",
+        "extracurriculars",
+        "admissions committee"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_counseling_seat_allotment",
+      "canonicalName": "Centralized Counseling & Seat Allotment (Freeze/Float/Slide)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Admissions",
+      "topic": "Procedures",
+      "definition": "Centralized counseling allocates seats across rounds based on rank and ordered preference lists: *Freeze* locks the seat, *Float* holds seat while considering higher choices across institutes, and *Slide* seeks better branch in the same institute.",
+      "simpleExplanation": "Order your choice list strictly by what you *truly* want most—not by guessing cutoffs!",
+      "detailedExplanation": "Always attend document verification windows strictly on schedule and pay seat-acceptance fees promptly to avoid automatic forfeiture.",
+      "practicalExample": "JoSAA counseling uses Freeze, Float, and Slide across multiple allotment rounds.",
+      "relatedConcepts": [
+        "edu_cutoff_merit_list",
+        "edu_admission_procedures"
+      ],
+      "commonQuestions": [
+        "Difference between Freeze, Float, and Slide?",
+        "How should I order counseling preferences?"
+      ],
+      "searchKeywords": [
+        "counseling",
+        "josaa",
+        "freeze float slide",
+        "seat allotment"
+      ],
+      "difficulty": "higher_secondary",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_eligibility_criteria_edu",
+      "canonicalName": "Eligibility Criteria Verification",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Admissions",
+      "topic": "Compliance",
+      "definition": "Eligibility defines mandatory minimum conditions for a program or scholarship—degree/stream subjects, minimum marks/CGPA, age bounds, entrance exam validity, nationality, or income ceiling.",
+      "simpleExplanation": "Always check every eligibility box *before* paying an application fee—some fees are non-refundable!",
+      "detailedExplanation": "Example traps: mandatory Mathematics in Grade 12 for BCA/CS, or minimum 60% aggregate across PCM specifically (not overall).",
+      "practicalExample": "Confirming whether a 3-year degree satisfies a specific foreign MS program’s eligibility rule.",
+      "relatedConcepts": [
+        "edu_official_transcript",
+        "edu_equivalence_certificate"
+      ],
+      "commonQuestions": [
+        "Can non-math students apply for BCA or B.Sc. CS?",
+        "Are application fees refundable if ineligible?"
+      ],
+      "searchKeywords": [
+        "eligibility",
+        "minimum marks",
+        "prerequisites",
+        "criteria"
+      ],
+      "difficulty": "higher_secondary",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_admission_documents_checklist",
+      "canonicalName": "Application Documents Master Checklist",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Admissions",
+      "topic": "Documents",
+      "definition": "Standard admission folders include 10th/12th marksheets, UG transcripts, provisional/degree certificate, TC/Migration, photo ID/passport, category/income certificates (if applicable), test scorecards, resume, SOP, and LORs.",
+      "simpleExplanation": "Keep one clean cloud folder with labeled clear PDFs (`LastName_Transcript.pdf`) ready before application season starts!",
+      "detailedExplanation": "Scan at 200–300 DPI straight and legible—never upload blurry tilted camera photos or oversized unaccepted formats.",
+      "practicalExample": "Compressing passport scan under 500 KB while preserving crisp readable text.",
+      "relatedConcepts": [
+        "edu_official_transcript",
+        "edu_transfer_migration_bonafide"
+      ],
+      "commonQuestions": [
+        "What documents are needed for college admission?",
+        "Best PDF naming habit for applications?"
+      ],
+      "searchKeywords": [
+        "admission documents",
+        "checklist",
+        "pdf scan",
+        "marksheets"
+      ],
+      "difficulty": "higher_secondary",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_scholarships_merit_need",
+      "canonicalName": "Scholarships (Merit-Based vs Need-Based)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Scholarships",
+      "topic": "Types",
+      "definition": "Merit scholarships reward high academic grades, exam ranks, research, sports, or arts; need-based scholarships assist students demonstrating verified financial need (often income ceilings).",
+      "simpleExplanation": "Free money you never have to repay—earned through strong grades, talents, or financial need!",
+      "detailedExplanation": "Stackability varies: check whether institutional aid reduces external scholarships before accepting.",
+      "practicalExample": "Merit tuition waivers for top 5% GPA alongside government post-matric need-based scholarships.",
+      "relatedConcepts": [
+        "edu_fellowships_vs_scholarships",
+        "edu_educational_grants",
+        "edu_scholarship_scam_avoidance"
+      ],
+      "commonQuestions": [
+        "Difference between merit and need-based scholarship?",
+        "Do you have to pay back a scholarship?"
+      ],
+      "searchKeywords": [
+        "scholarship",
+        "merit scholarship",
+        "need based",
+        "tuition waiver"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_fellowships_vs_scholarships",
+      "canonicalName": "Fellowships vs Scholarships vs Grants",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Scholarships",
+      "topic": "Types",
+      "definition": "Scholarships primarily cover tuition/fees for UG/PG study; fellowships fund graduate/research scholars with living stipends + research allowances; grants fund defined projects or financial need non-repayably.",
+      "simpleExplanation": "All three are non-repayable—scholarships pay study fees, fellowships support researchers, and grants fund projects or need.",
+      "detailedExplanation": "Renewability often requires maintaining minimum CGPA, satisfactory progress reports, and full-time enrollment.",
+      "practicalExample": "Ph.D. JRF fellowship paying monthly living stipend plus annual contingency allowance.",
+      "relatedConcepts": [
+        "edu_scholarships_merit_need",
+        "edu_educational_grants"
+      ],
+      "commonQuestions": [
+        "Difference between fellowship and scholarship?",
+        "What is a contingency grant?"
+      ],
+      "searchKeywords": [
+        "fellowship",
+        "scholarship",
+        "grant",
+        "stipend"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_educational_grants",
+      "canonicalName": "Educational Grants & Fee Waivers",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Scholarships",
+      "topic": "Financial Aid",
+      "definition": "Educational grants provide non-repayable public, nonprofit, or institutional funds for tuition, assistive devices, textbooks, conference travel, or lab prototypes; fee waivers remove application or tuition charges.",
+      "simpleExplanation": "Grants and fee waivers lower college costs directly without turning into future debt.",
+      "detailedExplanation": "Need-based grants (e.g., Pell-style aid, national portals like NSP) require verified family income certificates submitted annually.",
+      "practicalExample": "Requesting a GRE/application fee waiver using documented institutional financial-need verification.",
+      "relatedConcepts": [
+        "edu_scholarships_merit_need",
+        "edu_research_grants_undergrad"
+      ],
+      "commonQuestions": [
+        "How do students apply for application fee waivers?",
+        "Are grants taxable or repayable?"
+      ],
+      "searchKeywords": [
+        "educational grant",
+        "fee waiver",
+        "financial aid",
+        "nsp"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_financial_assistance_overview",
+      "canonicalName": "Financial Assistance & Net Cost Calculation",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Scholarships",
+      "topic": "Financial Aid",
+      "definition": "True affordability compares **Net Cost** = (Tuition + Housing + Food + Health Insurance + Books + Travel) − (Scholarships + Grants + Waivers), never sticker tuition alone.",
+      "simpleExplanation": "Always add rent, food, insurance, and books, then subtract free aid—that’s the real price you pay!",
+      "detailedExplanation": "Compare renewal rules across all 4 years (does the scholarship last Year 1 only, or every year with GPA ≥ 3.0?).",
+      "practicalExample": "A ₹4L sticker college offering a ₹2L renewable scholarship beats a ₹2.5L college with zero aid.",
+      "relatedConcepts": [
+        "edu_education_loans",
+        "edu_scholarships_merit_need"
+      ],
+      "commonQuestions": [
+        "What is cost of attendance (COA)?",
+        "Hidden expenses in college budgets?"
+      ],
+      "searchKeywords": [
+        "financial assistance",
+        "net cost",
+        "cost of attendance",
+        "tuition"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_education_loans",
+      "canonicalName": "Education Loans & Moratorium Basics",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Scholarships",
+      "topic": "Financial Aid",
+      "definition": "Education loans finance tuition and living costs, typically offering a *moratorium period* (course duration + 6–12 months) before principal EMI repayment starts—though interest may accrue during study.",
+      "simpleExplanation": "Borrow only what you truly need, compare interest rates carefully, and check whether interest grows while you’re still studying!",
+      "detailedExplanation": "Distinguish collateral vs collateral-free loans, fixed vs floating rates, processing fees, prepayment penalties, and government interest-subsidy schemes.",
+      "practicalExample": "Paying simple interest optionally during study reduces total loan compounding after graduation.",
+      "relatedConcepts": [
+        "edu_financial_assistance_overview",
+        "edu_campus_hostel_budgeting"
+      ],
+      "commonQuestions": [
+        "What is a moratorium period in education loans?",
+        "Collateral vs non-collateral student loan?"
+      ],
+      "searchKeywords": [
+        "education loan",
+        "moratorium",
+        "student loan",
+        "emi",
+        "interest subsidy"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_scholarships_sop",
+      "canonicalName": "Statement of Purpose (SOP)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Admissions",
+      "topic": "Essays & Documents",
+      "definition": "An SOP is a focused 500–1,000 word narrative explaining your academic preparation, relevant projects/research, specific career goals, and *why this exact program/faculty fits your path*.",
+      "simpleExplanation": "Your SOP answers three clear questions: What prepared me? What do I want to achieve? Why *this* specific university?",
+      "detailedExplanation": "Classic structure: Hook/motivation → Academic & project proof (concrete outcomes, never resume copy-paste) → Specific target faculty/labs/courses → Short- & long-term career goal → Confident close.",
+      "practicalExample": "Naming two actual labs at the target university and linking them directly to your undergrad research paper.",
+      "relatedConcepts": [
+        "edu_personal_statement_vs_sop",
+        "edu_recommendation_letters"
+      ],
+      "commonQuestions": [
+        "What makes an SOP stand out?",
+        "Ideal word count for a Master’s SOP?"
+      ],
+      "searchKeywords": [
+        "sop",
+        "statement of purpose",
+        "admission essay",
+        "ms application"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_personal_statement_vs_sop",
+      "canonicalName": "Personal Statement vs Statement of Purpose (SOP)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Admissions",
+      "topic": "Essays & Documents",
+      "definition": "A Personal Statement emphasizes personal journey, values, challenges overcome, and character (common in UG/UK admissions), whereas an SOP focuses tightly on academic background, research goals, and program fit.",
+      "simpleExplanation": "Personal statement = *who you are as a person*; SOP = *your academic mission and career plan*.",
+      "detailedExplanation": "Check each university prompt carefully—some schools ask for both as two separate uploads.",
+      "practicalExample": "UK UCAS personal statements focus heavily on subject passion and reading beyond class.",
+      "relatedConcepts": [
+        "edu_scholarships_sop",
+        "edu_ucas_common_app"
+      ],
+      "commonQuestions": [
+        "Difference between personal statement and SOP?",
+        "Can I reuse the same essay everywhere?"
+      ],
+      "searchKeywords": [
+        "personal statement",
+        "sop vs personal statement",
+        "ucas"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_recommendation_letters",
+      "canonicalName": "Letters of Recommendation (LOR)",
+      "aliases": [
+        "letter of recommendation"
+      ],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Admissions",
+      "topic": "Essays & Documents",
+      "definition": "An LOR is a confidential endorsement written by a professor, research advisor, or manager evaluating your academic ability, initiative, integrity, and readiness using *specific observed examples*.",
+      "simpleExplanation": "Ask teachers who actually *know your work*—give them 4 weeks notice plus your resume and key project highlights!",
+      "detailedExplanation": "Best recommenders cite concrete achievements (\"ranked top 5% in DBMS lab and debugged…\") rather than generic praise (\"nice polite student\"). Always send a thank-you note and outcome update.",
+      "practicalExample": "Sharing a 1-page \"brag sheet\" listing your grades, project link, SOP draft, and deadlines with your recommender.",
+      "relatedConcepts": [
+        "edu_scholarships_sop",
+        "edu_academic_advisor_mentor"
+      ],
+      "commonQuestions": [
+        "How many LORs do Master’s programs usually ask for?",
+        "How early should I ask a professor for an LOR?"
+      ],
+      "searchKeywords": [
+        "lor",
+        "recommendation letter",
+        "referee",
+        "brag sheet",
+        "confidential"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_academic_cv_vs_resume",
+      "canonicalName": "Academic CV vs Industry Resume",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Admissions",
+      "topic": "Essays & Documents",
+      "definition": "An industry resume is a crisp 1-page results highlight tailored to jobs; an academic CV is an expanding multi-page record listing education, publications, research, teaching/TA, grants, posters, and honors.",
+      "simpleExplanation": "Jobs want a tight 1-page highlight reel (resume); grad schools and Ph.D.s love a detailed academic record (CV).",
+      "detailedExplanation": "Maintain both files cleanly updated after every project, paper, or conference.",
+      "practicalExample": "Including BibTeX-clean conference paper citations and TA hours inside a Ph.D. CV.",
+      "relatedConcepts": [
+        "edu_resume_fresher_edu",
+        "edu_scholarships_sop"
+      ],
+      "commonQuestions": [
+        "Difference between CV and resume for grad school?",
+        "Should an MS CV include publications?"
+      ],
+      "searchKeywords": [
+        "academic cv",
+        "cv vs resume",
+        "grad school cv"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_study_abroad_overview",
+      "canonicalName": "Study Abroad Planning Timeline (12–18 Months)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Study Abroad",
+      "topic": "Planning",
+      "definition": "Planning an international degree takes 12–18 months: research countries/funding → take GRE/IELTS/TOEFL → shortlist programs → request LORs & transcripts → draft SOPs → apply → compare offers → arrange finances & visa.",
+      "simpleExplanation": "Start at least a year ahead—tests, transcripts, SOPs, and visas all take way longer than people expect!",
+      "detailedExplanation": "Compare post-study work rules, total cost of living (not tuition only), accreditation, curriculum, and safety objectively.",
+      "practicalExample": "Taking IELTS/GRE by July–August for Fall-intake Master’s applications due December–January.",
+      "relatedConcepts": [
+        "edu_student_visa_basics",
+        "edu_ielts_toefl_exams",
+        "edu_gre_gmat_exams"
+      ],
+      "commonQuestions": [
+        "When should I start applying for Fall intake abroad?",
+        "Major study abroad destinations?"
+      ],
+      "searchKeywords": [
+        "study abroad",
+        "fall intake",
+        "spring intake",
+        "international study"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_student_visa_basics",
+      "canonicalName": "Student Visa Essentials (I-20, CAS, Proof of Funds)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Study Abroad",
+      "topic": "Visas & Compliance",
+      "definition": "Student visas require official university admission confirmation (e.g., US Form I-20, UK CAS, Germany/Canada acceptance letters), valid passport, verified financial proof, health insurance, and truthful visa interviews.",
+      "simpleExplanation": "Get your official college admission letter first, prove honestly you can pay tuition and living costs, and answer visa questions clearly!",
+      "detailedExplanation": "Avoid fabricated financial statements or shady agents—misrepresentation carries multi-year visa bans. Note exact weekly work-hour caps.",
+      "practicalExample": "Preparing tuition + 1-year living-expense bank statements well ahead of a visa appointment.",
+      "relatedConcepts": [
+        "edu_study_abroad_overview",
+        "edu_student_visa_university_support"
+      ],
+      "commonQuestions": [
+        "What are I-20 and CAS?",
+        "Common reasons student visas get delayed?"
+      ],
+      "searchKeywords": [
+        "student visa",
+        "i-20",
+        "cas",
+        "f1 visa",
+        "proof of funds",
+        "blocked account"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_proof_of_funds_blocked",
+      "canonicalName": "Proof of Funds, Sponsors & Blocked Accounts",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Study Abroad",
+      "topic": "Financial Prep",
+      "definition": "Consulates verify liquid accessible funds (education loan sanction letters, bank savings, fixed deposits, official scholarships, or country-mandated blocked accounts such as Germany’s *Sperrkonto*).",
+      "simpleExplanation": "Embassies want to see *real* accessible money covering Year 1 costs—not speculative crypto or locked property.",
+      "detailedExplanation": "Keep funds seasoned cleanly in permitted accounts for the required months prior to visa filing.",
+      "practicalExample": "Opening an approved German blocked account depositing the legally specified annual living amount.",
+      "relatedConcepts": [
+        "edu_student_visa_basics",
+        "edu_education_loans"
+      ],
+      "commonQuestions": [
+        "What is a blocked account for Germany?",
+        "Can an approved education loan count as proof of funds?"
+      ],
+      "searchKeywords": [
+        "proof of funds",
+        "blocked account",
+        "sperrkonto",
+        "sponsor affidavit"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_scholarship_scam_avoidance",
+      "canonicalName": "Spotting Scholarship & Admission Scams",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Scholarships",
+      "topic": "Safety",
+      "definition": "Legitimate scholarships NEVER guarantee awards for upfront fees, ask for bank passwords/OTPs, or promise \"guaranteed admission\" via unofficial WhatsApp brokers.",
+      "simpleExplanation": "If a “scholarship” demands a processing fee or guarantees a win for cash—walk away immediately!",
+      "detailedExplanation": "Verify every opportunity on official `.gov`, `.edu`, `.ac`, or recognized foundation domains directly.",
+      "practicalExample": "Confirming an international scholarship directly via the university’s official financial-aid URL.",
+      "relatedConcepts": [
+        "edu_scholarships_merit_need",
+        "edu_digital_citizenship_school"
+      ],
+      "commonQuestions": [
+        "How do I spot a fake scholarship?",
+        "Do real universities charge agents for guaranteed admission?"
+      ],
+      "searchKeywords": [
+        "scholarship scam",
+        "fake agent",
+        "fraud",
+        "verify"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_government_scholarships_india",
+      "canonicalName": "National & State Scholarship Portals Overview",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Scholarships",
+      "topic": "Sources",
+      "definition": "Central and state governments run consolidated scholarship portals (e.g., India’s National Scholarship Portal — NSP) for pre-matric, post-matric, merit-cum-means, minority, and disability scholarships.",
+      "simpleExplanation": "Check official government portals once every academic year—many deadlines close earlier than people realize!",
+      "detailedExplanation": "Ensure bank account matches applicant name and seeding requirements (DBT) plus fresh annual income/bonafide certificates.",
+      "practicalExample": "Applying cleanly on NSP with verified school/college nodal-officer approval before deadline.",
+      "relatedConcepts": [
+        "edu_scholarships_merit_need",
+        "edu_transfer_migration_bonafide"
+      ],
+      "commonQuestions": [
+        "What is the National Scholarship Portal?",
+        "Documents needed for government scholarships?"
+      ],
+      "searchKeywords": [
+        "nsp",
+        "government scholarship",
+        "post matric",
+        "dbt",
+        "income certificate"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_international_scholarships_major",
+      "canonicalName": "Major International Scholarship Categories",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Scholarships",
+      "topic": "Global Funding",
+      "definition": "Flagship global funding programs include government bilateral scholarships (e.g., Fulbright, Chevening, DAAD, Erasmus Mundus, Commonwealth, MEXT) and university-specific tuition waivers/assistantships.",
+      "simpleExplanation": "Many countries offer full scholarships covering tuition, flights, and living costs—just apply nearly a full year early!",
+      "detailedExplanation": "Most assess leadership, community impact, crystal-clear study plans, and return/impact vision alongside strong academics.",
+      "practicalExample": "Preparing an Erasmus Mundus joint Master’s application highlighting multi-country academic fit.",
+      "relatedConcepts": [
+        "edu_study_abroad_overview",
+        "edu_fellowships_vs_scholarships"
+      ],
+      "commonQuestions": [
+        "Name major fully funded Master’s scholarships.",
+        "Do international scholarships need work experience?"
+      ],
+      "searchKeywords": [
+        "fulbright",
+        "chevening",
+        "daad",
+        "erasmus mundus",
+        "mext",
+        "commonwealth"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_ucas_common_app",
+      "canonicalName": "Common App & UCAS Application Systems",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Admissions",
+      "topic": "Portals",
+      "definition": "Unified portals like the US Common App and UK UCAS let students submit core personal details, grades, and main essays once across multiple universities while attaching school-specific supplements.",
+      "simpleExplanation": "One master form lets you apply to several universities neatly without retyping your address ten times.",
+      "detailedExplanation": "UCAS limits undergraduate choices (typically up to 5 programs); Common App caps direct slots (20) with school-specific deadlines.",
+      "practicalExample": "Checking UK UCAS earlier deadlines for Medicine/Oxford/Cambridge vs standard January cycle.",
+      "relatedConcepts": [
+        "edu_personal_statement_vs_sop",
+        "edu_college_applications"
+      ],
+      "commonQuestions": [
+        "What is Common App?",
+        "What is UCAS?"
+      ],
+      "searchKeywords": [
+        "common app",
+        "ucas",
+        "unified portal",
+        "supplements"
+      ],
+      "difficulty": "higher_secondary",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_early_decision_vs_action",
+      "canonicalName": "Early Decision (ED), Early Action (EA) & Rolling Admissions",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Admissions",
+      "topic": "Timelines",
+      "definition": "ED is **binding** (if admitted, you must attend and withdraw others); EA is **non-binding** early review; Rolling admits qualified applicants continuously until seats fill.",
+      "simpleExplanation": "Apply ED *only* if it is your #1 dream school AND you know the money works—EA lets you hear early without locking in!",
+      "detailedExplanation": "Applying early in Rolling admissions markedly improves seat and scholarship availability.",
+      "practicalExample": "Submitting an EA application in November to receive an offer before regular-decision rush.",
+      "relatedConcepts": [
+        "edu_college_applications",
+        "edu_financial_assistance_overview"
+      ],
+      "commonQuestions": [
+        "Difference between Early Decision and Early Action?",
+        "Benefit of rolling admissions?"
+      ],
+      "searchKeywords": [
+        "early decision",
+        "early action",
+        "rolling admission",
+        "binding"
+      ],
+      "difficulty": "higher_secondary",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_waitlist_deferral_strategy",
+      "canonicalName": "Waitlists & Deferrals Handling",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Admissions",
+      "topic": "Outcomes",
+      "definition": "A deferral shifts an early application to the regular pool; a waitlist reserves admission only if seats open after accepted students decline. Responding with a concise Letter of Continued Interest (LOCI) helps—while still securing a deposit backup.",
+      "simpleExplanation": "Always lock in a great backup seat first, then send one polite short update if you truly want the waitlist school.",
+      "detailedExplanation": "Share genuine new milestones (award, published project, strong semester GPA) without begging or emailing repeatedly.",
+      "practicalExample": "Sending a crisp 250-word LOCI highlighting a new internship offer and firm first-choice interest.",
+      "relatedConcepts": [
+        "edu_college_applications",
+        "edu_office_emails_edu"
+      ],
+      "commonQuestions": [
+        "Difference between deferral and waitlist?",
+        "What is a Letter of Continued Interest?"
+      ],
+      "searchKeywords": [
+        "waitlist",
+        "deferral",
+        "loci",
+        "continued interest"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_cold_emailing_professors",
+      "canonicalName": "Cold-Emailing Faculty for Labs & Internships",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Admissions",
+      "topic": "Outreach",
+      "definition": "Effective faculty emails are short (<150 words), tailored to 1 specific recent paper of theirs, summarize 1–2 relevant skills/projects, attach a clean CV, and ask politely about openings.",
+      "simpleExplanation": "Keep it super short, prove you actually read their work, and skip generic copy-paste blasts!",
+      "detailedExplanation": "Send mid-week mornings during active term; one polite 10-day follow-up is appropriate if unanswered.",
+      "practicalExample": "Referencing a professor’s 2025 smart-grid dataset paper before offering Python evaluation experience.",
+      "relatedConcepts": [
+        "edu_research_assistantship_ta",
+        "edu_academic_networking_mentorship"
+      ],
+      "commonQuestions": [
+        "How long should a cold email to a professor be?",
+        "Should I attach transcripts in the first email?"
+      ],
+      "searchKeywords": [
+        "cold email",
+        "professor outreach",
+        "research internship",
+        "lab opening"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_admission_interview_prep",
+      "canonicalName": "College & Grad-School Admission Interviews",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Admissions",
+      "topic": "Interviews",
+      "definition": "Admission interviews assess curiosity, genuine motivation for the program, self-awareness, communication clarity, and ethical maturity—typically conversational rather than aggressive quizzes.",
+      "simpleExplanation": "Know your own essays and projects cold, explain *why* this school fits you, and bring 2 genuine questions!",
+      "detailedExplanation": "Practice clear concise answers for \"Why this major?\", \"Why us?\", \"Tell me about a challenge\", and \"Where do you see your impact?\"",
+      "practicalExample": "Connecting a school-level robotics club directly to interest in autonomous systems coursework.",
+      "relatedConcepts": [
+        "edu_star_method_interviews",
+        "edu_scholarships_sop"
+      ],
+      "commonQuestions": [
+        "Most common college admission interview questions?",
+        "What to ask the admissions interviewer?"
+      ],
+      "searchKeywords": [
+        "admission interview",
+        "grad interview",
+        "alumni interview"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_scholarship_essay_tips",
+      "canonicalName": "Writing Winning Scholarship Essays",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Scholarships",
+      "topic": "Essays",
+      "definition": "Strong scholarship essays show concrete past impact, genuine financial/mission alignment, realistic future plans, and gratitude—answering the exact prompt directly with vivid personal specifics.",
+      "simpleExplanation": "Show *one real story* of what you already built or overcame instead of making huge vague promises.",
+      "detailedExplanation": "Reuse core stories thoughtfully, always editing names, mission keywords, and word counts strictly per funder.",
+      "practicalExample": "Describing mentoring 15 younger students in free evening math help to prove community commitment.",
+      "relatedConcepts": [
+        "edu_scholarships_merit_need",
+        "edu_personal_statement_vs_sop"
+      ],
+      "commonQuestions": [
+        "What do scholarship committees look for?",
+        "Biggest mistake in scholarship essays?"
+      ],
+      "searchKeywords": [
+        "scholarship essay",
+        "impact story",
+        "word limit"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_income_category_certificates",
+      "canonicalName": "Income, Community & Domicile Certificates",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Admissions",
+      "topic": "Documents",
+      "definition": "Public admissions and need-based scholarships require valid, current-year government-issued income, community/caste, EWS, disability (UDID), or domicile certificates signed by authorized revenue officers.",
+      "simpleExplanation": "Renew income certificates *before* application month—expired certificates cause instant disqualification!",
+      "detailedExplanation": "Keep physical originals and attested PDFs ready for physical counseling verification.",
+      "practicalExample": "Applying in April for a fresh FY income certificate ahead of July university counseling.",
+      "relatedConcepts": [
+        "edu_admission_documents_checklist",
+        "edu_government_scholarships_india"
+      ],
+      "commonQuestions": [
+        "How long is an income certificate usually valid?",
+        "Why is a domicile certificate needed?"
+      ],
+      "searchKeywords": [
+        "income certificate",
+        "domicile",
+        "ews",
+        "category certificate",
+        "udid"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_attestation_apostille_notary",
+      "canonicalName": "Attestation, Notarization & Apostille",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Study Abroad",
+      "topic": "Documents",
+      "definition": "Official cross-border validation confirms documents are genuine: notarization verifies signatures locally; attestation/HRD certifies educational provenance; Apostille (Hague Convention) certifies authenticity globally between member countries.",
+      "simpleExplanation": "Apostille is like an international stamp saying “yes, this college degree is 100% real.”",
+      "detailedExplanation": "Verify whether your destination country is a Hague Convention member (uses Apostille) or needs embassy attestation.",
+      "practicalExample": "Getting degree certificate apostilled before submitting German or Italian university visa paperwork.",
+      "relatedConcepts": [
+        "edu_official_transcript",
+        "edu_student_visa_basics"
+      ],
+      "commonQuestions": [
+        "Difference between notarization and apostille?",
+        "Who needs an apostille?"
+      ],
+      "searchKeywords": [
+        "apostille",
+        "attestation",
+        "notary",
+        "hrd"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_diversity_equity_scholarships",
+      "canonicalName": "Women-in-STEM, First-Gen & Diversity Scholarships",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Scholarships",
+      "topic": "Types",
+      "definition": "Targeted fellowships support underrepresented groups—women in engineering/CS, first-generation college students, rural scholars, and students with disabilities—through funding plus mentorship networks.",
+      "simpleExplanation": "Always search specialized scholarships matching your background, branch, or home region—fewer applicants means better odds!",
+      "detailedExplanation": "Often include conference passes, internships, and senior mentors alongside cash grants.",
+      "practicalExample": "Grace Hopper / AnitaB-style student scholarships and state first-graduate tuition concessions.",
+      "relatedConcepts": [
+        "edu_scholarships_merit_need",
+        "edu_inclusive_accessibility_edu"
+      ],
+      "commonQuestions": [
+        "What is a first-generation college student scholarship?",
+        "Examples of STEM diversity aid?"
+      ],
+      "searchKeywords": [
+        "women in stem",
+        "first gen",
+        "diversity scholarship",
+        "first graduate"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_sports_arts_quota_admissions",
+      "canonicalName": "Sports, NCC & Fine-Arts Quota Admissions",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Admissions",
+      "topic": "Pathways",
+      "definition": "Many schools and colleges reserve recognition seats or fee waivers for certified district/state/national/international athletes, NCC C-certificate holders, and distinguished performers.",
+      "simpleExplanation": "Keep every official verified sports/NCC/arts medal certificate safe—they can unlock real college seats and aid!",
+      "detailedExplanation": "Trials and point-tables usually verify recent 2–4 years of sanctioned federation participation.",
+      "practicalExample": "Presenting verified state-level badminton certificates during university sports-quota trials.",
+      "relatedConcepts": [
+        "edu_admission_procedures",
+        "edu_arts_pe_school"
+      ],
+      "commonQuestions": [
+        "How do sports quota admissions work?",
+        "Do NCC certificates carry bonus marks?"
+      ],
+      "searchKeywords": [
+        "sports quota",
+        "ncc",
+        "arts quota",
+        "trials"
+      ],
+      "difficulty": "higher_secondary",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_transfer_admissions_lateral",
+      "canonicalName": "Lateral Entry & University Transfer Admissions",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Admissions",
+      "topic": "Pathways",
+      "definition": "Transfer admissions move students mid-degree between institutions with eligible credit mapping; lateral entry admits polytechnic diploma or B.Sc. graduates directly into Year 2 of B.E./B.Tech.",
+      "simpleExplanation": "Start at a diploma or another college and jump into the middle of a degree once credits match!",
+      "detailedExplanation": "Expect syllabi matching checks; some prerequisite bridge courses may be assigned.",
+      "practicalExample": "Diploma CSE graduate entering directly into Semester 3 of B.Tech CSE.",
+      "relatedConcepts": [
+        "edu_polytechnic_education",
+        "edu_community_college_transfer"
+      ],
+      "commonQuestions": [
+        "How does diploma-to-degree lateral entry work?",
+        "Do all credits transfer when changing colleges?"
+      ],
+      "searchKeywords": [
+        "lateral entry",
+        "transfer admission",
+        "syllabus mapping"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_scholarship_renewal_compliance",
+      "canonicalName": "Maintaining & Renewing Awarded Scholarships",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Scholarships",
+      "topic": "Compliance",
+      "definition": "Renewable awards typically require maintaining a minimum CGPA, zero active disciplinary/malpractice violations, minimum credit load, and timely annual renewal filing.",
+      "simpleExplanation": "Winning the scholarship is half the job—check the GPA rule so you keep it every single year!",
+      "detailedExplanation": "If a tough semester threatens eligibility, speak immediately with financial-aid officers about probation/appeal options.",
+      "practicalExample": "Maintaining ≥7.5 CGPA and ≥75% attendance annually to renew a merit tuition waiver.",
+      "relatedConcepts": [
+        "edu_scholarships_merit_need",
+        "edu_cgpa_grading"
+      ],
+      "commonQuestions": [
+        "Can you lose a merit scholarship after Year 1?",
+        "What is scholarship probation?"
+      ],
+      "searchKeywords": [
+        "scholarship renewal",
+        "minimum gpa",
+        "keep aid"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_part_time_work_campus_aid",
+      "canonicalName": "Work-Study & On-Campus Student Jobs",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Scholarships",
+      "topic": "Financial Aid",
+      "definition": "Campus libraries, labs, IT helpdesks, tutoring centers, and research offices hire students part-time—providing modest income, flexible exam-friendly hours, and resume skills.",
+      "simpleExplanation": "Working 8–12 hours on campus earns pocket money while keeping bosses who actually understand exam weeks!",
+      "detailedExplanation": "International students must strictly obey visa work-hour caps (often 20 hrs/week during term).",
+      "practicalExample": "Working 10 hours/week as a peer coding tutor in the university learning center.",
+      "relatedConcepts": [
+        "edu_research_assistantship_ta",
+        "edu_student_visa_university_support"
+      ],
+      "commonQuestions": [
+        "Can international students work off-campus?",
+        "How many hours a week is safe during college?"
+      ],
+      "searchKeywords": [
+        "work study",
+        "on campus job",
+        "part time",
+        "20 hours"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_health_insurance_study_abroad",
+      "canonicalName": "Student Health Insurance Requirements",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Study Abroad",
+      "topic": "Compliance",
+      "definition": "Host universities commonly mandate comprehensive health/medical insurance covering hospitalization, emergencies, and repatriation before allowing course registration.",
+      "simpleExplanation": "Healthcare abroad can be shockingly expensive—never skip verifying your student insurance coverage!",
+      "detailedExplanation": "Check deductible, out-of-network exclusions, mental-health support, and approved university waiver criteria.",
+      "practicalExample": "Submitting verified annual health-insurance documentation to clear enrollment hold before orientation.",
+      "relatedConcepts": [
+        "edu_study_abroad_overview",
+        "edu_student_visa_basics"
+      ],
+      "commonQuestions": [
+        "Why is health insurance mandatory abroad?",
+        "What is a deductible in student insurance?"
+      ],
+      "searchKeywords": [
+        "health insurance",
+        "deductible",
+        "waiver",
+        "international student"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_housing_dorms_offcampus",
+      "canonicalName": "On-Campus Dorms vs Off-Campus Housing",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Study Abroad",
+      "topic": "Living Prep",
+      "definition": "First-year dorms simplify community, utilities, transit, and safety; off-campus shared apartments lower costs later but require reading leases, deposit rules, commute safety, and renter rights carefully.",
+      "simpleExplanation": "Dorms are easy and social for Year 1; shared flats save cash later once you know the city!",
+      "detailedExplanation": "Never wire deposits sight-unseen without video walkthroughs or verified university housing portals.",
+      "practicalExample": "Budgeting commute time + heating/electricity utilities alongside base rent.",
+      "relatedConcepts": [
+        "edu_campus_hostel_budgeting",
+        "edu_study_abroad_overview"
+      ],
+      "commonQuestions": [
+        "Should international students live on-campus first year?",
+        "How to avoid rental scams abroad?"
+      ],
+      "searchKeywords": [
+        "dorms",
+        "off campus housing",
+        "lease",
+        "rental scam"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_scholarship_calendar_cycles",
+      "canonicalName": "Annual Scholarship & Application Calendar",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Scholarships",
+      "topic": "Planning",
+      "definition": "Most major international and domestic intakes align predictably: US/Canada/EU Fall apps (Oct–Jan); UK UCAS (Oct/Jan); Chevening/Fulbright/DAAD (often 8–12 months prior); domestic NSP (usually Jul–Oct/Nov).",
+      "simpleExplanation": "Set calendar reminders 2 months before every cycle—missing one month often means waiting a whole year!",
+      "detailedExplanation": "Check official portals annually because exact dates shift slightly year by year.",
+      "practicalExample": "Drafting SOP and requesting LORs in August so November deadlines stay calm.",
+      "relatedConcepts": [
+        "edu_study_abroad_overview",
+        "edu_college_applications"
+      ],
+      "commonQuestions": [
+        "Why do full scholarships close so early?",
+        "When do Fall intake deadlines open?"
+      ],
+      "searchKeywords": [
+        "application calendar",
+        "scholarship deadline",
+        "intake cycle"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_english_waiver_rules",
+      "canonicalName": "English Test Waiver Eligibility",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Study Abroad",
+      "topic": "Requirements",
+      "definition": "Certain universities waive IELTS/TOEFL if applicants hold degrees taught wholly in English from recognized institutions or designated English-speaking countries—always verify per program (visa rules can differ!).",
+      "simpleExplanation": "A university might waive IELTS for admission, yet the embassy could still ask for it for your visa—check both!",
+      "detailedExplanation": "When in doubt, taking IELTS Academic once simplifies applications globally.",
+      "practicalExample": "Confirming UKVI visa English rules independently of a university’s MOI waiver.",
+      "relatedConcepts": [
+        "edu_medium_of_instruction",
+        "edu_ielts_toefl_exams"
+      ],
+      "commonQuestions": [
+        "If a college waives IELTS, does the embassy too?",
+        "When is taking IELTS still safer?"
+      ],
+      "searchKeywords": [
+        "english waiver",
+        "moi waiver",
+        "ielts waiver"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_background_verification_docs",
+      "canonicalName": "Avoiding Fraud & Name-Mismatch Issues",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Admissions",
+      "topic": "Compliance",
+      "definition": "Mismatches in name spelling, initials, or date of birth across 10th marksheet, degree, and passport trigger delays—fix discrepancies via official Gazette/affidavit corrections well ahead of admissions.",
+      "simpleExplanation": "Check that your name matches *letter-for-letter* on your marksheets and passport months before applying.",
+      "detailedExplanation": "Single-word names or expanded initials cause frequent portal glitches on global visa forms.",
+      "practicalExample": "Preparing a notarized \"Same Person Affidavit\" early when initials appear expanded on a passport.",
+      "relatedConcepts": [
+        "edu_admission_documents_checklist",
+        "edu_student_visa_basics"
+      ],
+      "commonQuestions": [
+        "What if my parent’s name has an initial on my 10th sheet?",
+        "How to handle single-name passport issues?"
+      ],
+      "searchKeywords": [
+        "name mismatch",
+        "affidavit",
+        "initials",
+        "passport"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_alumni_funding_community_trusts",
+      "canonicalName": "Private Trusts, Corporate CSR & Community Scholarships",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Scholarships",
+      "topic": "Sources",
+      "definition": "Beyond governments, charitable trusts, alumni associations, and corporate CSR programs fund tuition, laptops, books, and coaching for promising students.",
+      "simpleExplanation": "Check local trusts, rotary clubs, alumni groups, and company scholarships—they’re real hidden gems!",
+      "detailedExplanation": "Smaller regional scholarships draw vastly fewer applicants than viral global prizes.",
+      "practicalExample": "Applying to a university’s department alumni endowment fund for lab hardware or semester fees.",
+      "relatedConcepts": [
+        "edu_scholarships_merit_need",
+        "edu_convocation_alumni"
+      ],
+      "commonQuestions": [
+        "Where can I find lesser-known local scholarships?",
+        "What is a CSR scholarship?"
+      ],
+      "searchKeywords": [
+        "csr scholarship",
+        "alumni fund",
+        "private trust",
+        "laptop grant"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_study_abroad_roi_eval",
+      "canonicalName": "Evaluating Degree Return on Investment (ROI)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Study Abroad",
+      "topic": "Financial Prep",
+      "definition": "Sensible degree ROI compares total cost (tuition + living + foregone earnings + loan interest) against realistic median entry salaries, local demand, and work-visa duration—never outlier success stories alone.",
+      "simpleExplanation": "Check what *typical* graduates earn and how easily they find jobs—not just the top 1% headline story!",
+      "detailedExplanation": "Test conservative downside scenarios (e.g., 6-month job search or returning home with a loan) before borrowing heavily.",
+      "practicalExample": "Comparing a €0–low-tuition public European Master’s vs a $90k tuition option.",
+      "relatedConcepts": [
+        "edu_financial_assistance_overview",
+        "edu_education_loans"
+      ],
+      "commonQuestions": [
+        "How do I calculate ROI for a Master’s abroad?",
+        "What questions should I ask current international students?"
+      ],
+      "searchKeywords": [
+        "roi",
+        "degree return",
+        "loan risk",
+        "tuition comparison"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_dealing_with_rejections",
+      "canonicalName": "Handling Admission & Scholarship Rejections Constructively",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Admissions",
+      "topic": "Mindset",
+      "definition": "Selective admissions involve vast luck and pool fit—rejections rarely measure personal worth. Request feedback where offered, review target balance, strengthen portfolio/scores, and advance with strong alternatives.",
+      "simpleExplanation": "Even stellar students get rejected from selective schools—have solid backups and remember your career depends on *what you build*, not one logo!",
+      "detailedExplanation": "Consider Spring intake, Master’s transition, or transfer pathways if strongly tied to a later goal.",
+      "practicalExample": "Thriving academically at a Target college with research + internships and landing top roles.",
+      "relatedConcepts": [
+        "edu_reach_target_safe_list",
+        "edu_growth_mindset_edu"
+      ],
+      "commonQuestions": [
+        "Why do high-scoring students still get rejected?",
+        "What to do if rejected from all top choices?"
+      ],
+      "searchKeywords": [
+        "rejection",
+        "backup plan",
+        "selective admission"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_application_diversity_essays",
+      "canonicalName": "Supplemental \"Why Us?\" Essays",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Admissions",
+      "topic": "Essays & Documents",
+      "definition": "\"Why Us?\" essays prove genuine homework by linking your specific interests directly to named courses, labs, clubs, faculty, or clinics—never generic praise like \"prestigious ranked school.\"",
+      "simpleExplanation": "Swap test: if you could change the university’s name in your essay and it still reads fine, it’s too generic!",
+      "detailedExplanation": "Reference 2–3 exact resources plus how *you* plan to contribute to campus community.",
+      "practicalExample": "Linking an interest in assistive tech directly to the university’s specific rehabilitation engineering lab.",
+      "relatedConcepts": [
+        "edu_scholarships_sop",
+        "edu_holistic_admissions"
+      ],
+      "commonQuestions": [
+        "How do I write a strong Why Us essay?",
+        "What is the name-swap test?"
+      ],
+      "searchKeywords": [
+        "why us essay",
+        "supplemental essay",
+        "program fit"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_scholarship_interview_prep",
+      "canonicalName": "Scholarship Panel Interview Preparation",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Scholarships",
+      "topic": "Interviews",
+      "definition": "Scholarship panels test authenticity, clarity of goals, community impact, financial stewardship, and ambassador readiness—expect questions linking past actions to future public benefit.",
+      "simpleExplanation": "Panels invest in *future impact*—explain clearly how this award multiplies the good work you already started.",
+      "detailedExplanation": "Keep a 2-minute summary ready for both your study plan and why you chose that country/program.",
+      "practicalExample": "Demonstrating how a renewable-energy Master’s equips you to tackle rural microgrid reliability.",
+      "relatedConcepts": [
+        "edu_admission_interview_prep",
+        "edu_scholarship_essay_tips"
+      ],
+      "commonQuestions": [
+        "Common questions in Fulbright/Chevening interviews?",
+        "How to explain leadership modestly?"
+      ],
+      "searchKeywords": [
+        "scholarship interview",
+        "panel",
+        "impact vision"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_fee_deposit_refund_rules",
+      "canonicalName": "Seat Deposits, Refund Windows & Offer Deadlines",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Admissions",
+      "topic": "Compliance",
+      "definition": "Always read written refund calendars, withdrawal cutoffs, and hostel cancellation penalties *before* paying seat-confirmation deposits—most policies deduct escalating amounts closer to term start.",
+      "simpleExplanation": "Screenshot or save the refund policy PDF before clicking “Pay Seat Deposit.”",
+      "detailedExplanation": "Decline unwanted offers politely promptly once decided so waitlisted peers can receive seats.",
+      "practicalExample": "Knowing May 1 is the acceptance deadline and confirming full deposit credit toward Term 1 tuition.",
+      "relatedConcepts": [
+        "edu_counseling_seat_allotment",
+        "edu_college_applications"
+      ],
+      "commonQuestions": [
+        "Are college seat deposits refundable?",
+        "Can you hold two admission offers briefly?"
+      ],
+      "searchKeywords": [
+        "seat deposit",
+        "refund policy",
+        "offer deadline"
+      ],
+      "difficulty": "higher_secondary",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_pre_departure_orientation",
+      "canonicalName": "Pre-Departure Checklist for Studying Abroad",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Study Abroad",
+      "topic": "Living Prep",
+      "definition": "Final-month checklist: flight tickets, accommodation address, power adapters, forex card + small cash, prescriptions + medical letter, copies of passport/visa/I-20 in cloud + carry-on, and local SIM plan.",
+      "simpleExplanation": "Pack essentials and printed copies of your passport, visa, and college letter in your *carry-on*—never checked luggage!",
+      "detailedExplanation": "Notify banks of international travel and save emergency embassy + ISO phone numbers.",
+      "practicalExample": "Printing two backup copies of admission + insurance PDFs before heading to the airport.",
+      "relatedConcepts": [
+        "edu_student_visa_basics",
+        "edu_housing_dorms_offcampus"
+      ],
+      "commonQuestions": [
+        "What documents go in carry-on luggage for study abroad?",
+        "How to carry initial money abroad safely?"
+      ],
+      "searchKeywords": [
+        "pre departure",
+        "forex card",
+        "carry on",
+        "moving abroad"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_accreditation_check_before_apply",
+      "canonicalName": "Verifying Accreditation Before Enrolling",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Admissions",
+      "topic": "Compliance",
+      "definition": "Confirm official national/regional accreditation and program approval before paying fees (e.g., UGC/AICTE/NAAC/NBA in India; regional US bodies; UK QAA) so degrees stay valid for jobs, visas, and higher study.",
+      "simpleExplanation": "Always double-check a college’s official recognition badge—unaccredited degrees can fail job and visa checks!",
+      "detailedExplanation": "Verify directly on the regulator’s official portal rather than brochure logos.",
+      "practicalExample": "Checking NBA tier status when planning global engineering mobility (Washington Accord).",
+      "relatedConcepts": [
+        "edu_accreditation_naac_nba",
+        "edu_university_types"
+      ],
+      "commonQuestions": [
+        "How do I check if a college is genuine?",
+        "What is the Washington Accord?"
+      ],
+      "searchKeywords": [
+        "accreditation check",
+        "fake university",
+        "ugc",
+        "washington accord"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_multiple_intakes_countries",
+      "canonicalName": "Global Academic Intake Seasons (Fall, Spring, Summer)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Study Abroad",
+      "topic": "Planning",
+      "definition": "Major intakes include Fall/Autumn (Aug–Oct: widest courses & scholarships), Spring/Winter (Jan–Feb: fewer seats/funding options), and Summer (May–Jun: select programs).",
+      "simpleExplanation": "Fall intake has the biggest course menu and most scholarships; Spring works as a nice backup cycle.",
+      "detailedExplanation": "Check program-specific pages—some degrees accept *only* Fall cohorts.",
+      "practicalExample": "German universities offer Winter (Oct) as primary intake and Summer (Apr) as secondary.",
+      "relatedConcepts": [
+        "edu_study_abroad_overview",
+        "edu_scholarship_calendar_cycles"
+      ],
+      "commonQuestions": [
+        "Difference between Fall and Spring intake?",
+        "Are internships affected by Spring intake?"
+      ],
+      "searchKeywords": [
+        "fall intake",
+        "spring intake",
+        "winter intake",
+        "cpt timing"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_education_fair_questions",
+      "canonicalName": "Smart Questions to Ask at College Fairs",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Admissions",
+      "topic": "Planning",
+      "definition": "Ask concrete verifiable questions beyond brochures: average class size, faculty-to-student ratio, lab access for undergrads, internship placement rate, median salary, total net cost, and aid renewal rules.",
+      "simpleExplanation": "Skip “is your college good?”—ask specific numbers about labs, internships, class sizes, and true costs!",
+      "detailedExplanation": "Follow up briefly with admissions representatives only when you have a genuine unanswered question.",
+      "practicalExample": "Asking \"What percentage of international students landed paid internships before final semester?\"",
+      "relatedConcepts": [
+        "edu_reach_target_safe_list",
+        "edu_financial_assistance_overview"
+      ],
+      "commonQuestions": [
+        "Best questions to ask college recruiters?",
+        "How to verify placement statistics?"
+      ],
+      "searchKeywords": [
+        "college fair",
+        "open house",
+        "placement stats"
+      ],
+      "difficulty": "higher_secondary",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_credential_digital_locker",
+      "canonicalName": "Digital Academic Credentials & Verification",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Admissions",
+      "topic": "Documents",
+      "definition": "Secure government-backed digital vaults (e.g., DigiLocker/NAD in India, Parchment/NSC in the US) issue cryptographically verifiable marksheets and degrees accepted across admissions and employers.",
+      "simpleExplanation": "Digital official transcripts arrive in minutes and can’t get lost in the mail!",
+      "detailedExplanation": "Still retain original hard copies safely inside fire/water-resistant folders.",
+      "practicalExample": "Sharing a verified DigiLocker degree link directly with a background-check portal.",
+      "relatedConcepts": [
+        "edu_official_transcript",
+        "edu_convocation_alumni"
+      ],
+      "commonQuestions": [
+        "Are DigiLocker certificates legally valid?",
+        "What is Parchment?"
+      ],
+      "searchKeywords": [
+        "digilocker",
+        "parchment",
+        "e-transcript",
+        "digital degree"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_explaining_low_grades_addendum",
+      "canonicalName": "Writing an Optional Academic Addendum",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Admissions",
+      "topic": "Essays & Documents",
+      "definition": "An optional addendum briefly, factually, and non-defensively explains genuine anomalies (serious illness, family bereavement, grading-scale shift) and highlights subsequent recovery.",
+      "simpleExplanation": "Keep it short, factual, zero excuses—explain what happened once, then point straight to how you bounced back!",
+      "detailedExplanation": "Skip addenda for minor B+ dips; reserve them strictly for clear documented disruptions.",
+      "practicalExample": "150-word addendum explaining one low semester during hospitalization followed by 3 Dean’s List terms.",
+      "relatedConcepts": [
+        "edu_holistic_admissions",
+        "edu_scholarships_sop"
+      ],
+      "commonQuestions": [
+        "When should I write a GPA addendum?",
+        "How long should an addendum be?"
+      ],
+      "searchKeywords": [
+        "addendum",
+        "low gpa",
+        "explain gap",
+        "recovery"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_scholarships_undergrad_research",
+      "canonicalName": "Paid Summer Research Internships (REU, DAAD WISE, Mitacs, SURGE)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Scholarships",
+      "topic": "Research Funding",
+      "definition": "Funded summer research programs match undergraduates with host professors globally covering travel, housing, and living stipends (typically 8–12 weeks).",
+      "simpleExplanation": "Get paid to spend a summer doing real research at a top lab—looks incredible on grad apps and resumes!",
+      "detailedExplanation": "Apply 6–9 months ahead with strong transcripts, tailored research statement, and 2 faculty LORs.",
+      "practicalExample": "Applying to Mitacs Globalink or university SURGE/SRFP summer research fellowships after Year 2/3.",
+      "relatedConcepts": [
+        "edu_cold_emailing_professors",
+        "edu_honors_thesis_undergrad"
+      ],
+      "commonQuestions": [
+        "Examples of funded summer research programs?",
+        "Who is eligible for summer fellowships?"
+      ],
+      "searchKeywords": [
+        "summer research",
+        "mitacs",
+        "daad wise",
+        "reu",
+        "srfp"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_tuition_free_public_universities",
+      "canonicalName": "Low-Tuition Public Universities Abroad (Overview)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Study Abroad",
+      "topic": "Financial Prep",
+      "definition": "Several countries (e.g., Germany public universities, select Nordic/European programs for EU/specific tracks) offer zero or modest semester tuition—though living costs, language rules, and proof of funds still apply.",
+      "simpleExplanation": "Low tuition saves huge money, just budget carefully for rent, food, health insurance, and local language expectations!",
+      "detailedExplanation": "Always verify current regional state fees (e.g., Baden-Württemberg/Munich exceptions) before finalizing budgets.",
+      "practicalExample": "Budgeting monthly living expenses + semester transit contribution for an English-taught German M.Sc.",
+      "relatedConcepts": [
+        "edu_study_abroad_overview",
+        "edu_proof_of_funds_blocked"
+      ],
+      "commonQuestions": [
+        "Are German universities really free for international students?",
+        "Hidden costs of low-tuition study abroad?"
+      ],
+      "searchKeywords": [
+        "germany tuition",
+        "public universities",
+        "low cost study abroad"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_dual_enrollment_ap_ib",
+      "canonicalName": "AP, IB & Dual-Enrollment Credits (High School)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Admissions",
+      "topic": "Pathways",
+      "definition": "Advanced Placement (AP), International Baccalaureate (IB), and A-Levels let high-school students study university-level rigor and sometimes earn introductory college credit or placement waivers.",
+      "simpleExplanation": "Harder high-school tracks show colleges you’re ready—and can sometimes skip Year 1 intro classes!",
+      "detailedExplanation": "Verify minimum score thresholds (e.g., AP 4/5 or IB HL 6/7) per target university.",
+      "practicalExample": "Earning Calculus I credit via AP Calculus BC score of 5 before freshman registration.",
+      "relatedConcepts": [
+        "edu_higher_secondary",
+        "edu_credit_transfer_abc"
+      ],
+      "commonQuestions": [
+        "Difference between AP and IB?",
+        "Do AP scores always grant college credit?"
+      ],
+      "searchKeywords": [
+        "ap",
+        "ib",
+        "a levels",
+        "dual enrollment",
+        "college credit"
+      ],
+      "difficulty": "higher_secondary",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_application_proofreading_4eyes",
+      "canonicalName": "Four-Eyes Final Application Audit",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Admissions",
+      "topic": "Applications",
+      "definition": "Before hitting final Submit, cross-check wrong-school names in essays, date consistency with resume, spelling of recommenders’ emails, exact test score reports, and payment receipts.",
+      "simpleExplanation": "Read every upload PDF once from top to bottom—catching a wrong college name saves an instant rejection!",
+      "detailedExplanation": "Have one trusted mentor or parent verify personal details separately.",
+      "practicalExample": "Opening the generated portal preview PDF to confirm clean page rendering before finalizing.",
+      "relatedConcepts": [
+        "edu_college_applications",
+        "edu_admission_documents_checklist"
+      ],
+      "commonQuestions": [
+        "Most embarrassing mistakes on college applications?",
+        "Can you edit an application after submitting?"
+      ],
+      "searchKeywords": [
+        "final submit",
+        "wrong university name",
+        "portal preview"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_sa_need_blind_vs_aware",
+      "canonicalName": "Need-Blind vs Need-Aware Admissions",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Admissions",
+      "topic": "Financial Aid",
+      "definition": "Need-blind admissions evaluate applicants without checking family ability to pay; need-aware admissions consider financial-aid requirement alongside academic fit when making final offers.",
+      "simpleExplanation": "Need-blind picks purely on merit without peeking at your bank balance; need-aware factors aid budgets too.",
+      "detailedExplanation": "Verify policies specifically for *international* applicants—many colleges are need-blind domestically yet need-aware internationally.",
+      "practicalExample": "Confirming whether an Ivy/LAC extends need-blind + full-need aid to international students.",
+      "relatedConcepts": [
+        "edu_scholarships_merit_need",
+        "edu_financial_assistance_overview"
+      ],
+      "commonQuestions": [
+        "Difference between need-blind and need-aware?",
+        "Are US schools need-blind for international students?"
+      ],
+      "searchKeywords": [
+        "need blind",
+        "need aware",
+        "full need aid"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_sa_fafsa_css_profile",
+      "canonicalName": "FAFSA & CSS Profile Financial Aid Forms",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Scholarships",
+      "topic": "Financial Aid",
+      "definition": "In the US, FAFSA determines federal student aid eligibility (citizens/eligible non-citizens), while the College Board CSS Profile collects deeper family financial info for institutional private-university grants (often open to internationals).",
+      "simpleExplanation": "CSS Profile is how many private US universities check how much free financial aid to offer you!",
+      "detailedExplanation": "Note CSS Profile fees can sometimes be waived via institutional fee-waiver codes requested early.",
+      "practicalExample": "Submitting verified parent income/tax documents via CSS Profile ahead of early deadlines.",
+      "relatedConcepts": [
+        "edu_financial_assistance_overview",
+        "edu_educational_grants"
+      ],
+      "commonQuestions": [
+        "Can international students fill out FAFSA?",
+        "What is the CSS Profile?"
+      ],
+      "searchKeywords": [
+        "fafsa",
+        "css profile",
+        "us financial aid"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_sa_in_state_out_state_tuition",
+      "canonicalName": "Domestic vs International & Out-of-State Tuition Tiers",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Study Abroad",
+      "topic": "Financial Prep",
+      "definition": "Public universities commonly charge sharply lower subsidized tuition to domestic/in-state residents compared to out-of-state or international students.",
+      "simpleExplanation": "Check the *international* tuition column on university fee pages—never the local resident price by mistake!",
+      "detailedExplanation": "Some merit scholarships grant \"in-state tuition waivers\" bringing total cost down substantially.",
+      "practicalExample": "Comparing domestic EU vs non-EU fee rates before shortlisting European programs.",
+      "relatedConcepts": [
+        "edu_tuition_free_public_universities",
+        "edu_financial_assistance_overview"
+      ],
+      "commonQuestions": [
+        "Why do international students pay higher tuition?",
+        "What is an in-state tuition waiver?"
+      ],
+      "searchKeywords": [
+        "international tuition",
+        "out of state",
+        "eu vs non eu"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_sa_education_loan_moratorium_math",
+      "canonicalName": "Understanding Simple vs Compound Accrual on Student Loans",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Scholarships",
+      "topic": "Financial Aid",
+      "definition": "During study moratoriums, some loans accrue simple interest that capitalizes onto principal once repayment begins, sharply lifting lifetime interest if ignored.",
+      "simpleExplanation": "Paying tiny monthly interest while studying—when affordable—saves huge money over a 10-year loan!",
+      "detailedExplanation": "Request an exact amortization table showing principal, total interest, processing fee, forex spread, and prepayment terms before signing.",
+      "practicalExample": "Comparing zero-prepayment-penalty government bank loans vs high-fee private NBFC offers.",
+      "relatedConcepts": [
+        "edu_education_loans",
+        "edu_study_abroad_roi_eval"
+      ],
+      "commonQuestions": [
+        "Does interest grow during the loan moratorium?",
+        "What is loan amortization?"
+      ],
+      "searchKeywords": [
+        "loan interest",
+        "capitalization",
+        "amortization",
+        "co-signer"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_sa_cosigner_collateral_loans",
+      "canonicalName": "Collateral, Co-Signer & Non-Collateral Loans",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Scholarships",
+      "topic": "Financial Aid",
+      "definition": "Secured loans pledge property/FD collateral for lower rates; unsecured loans skip collateral using co-signer income/credit strength or target-university employability scoring.",
+      "simpleExplanation": "Secured loans usually cost less interest because the bank has backup security; unsecured loans trade higher rates for no property pledge.",
+      "detailedExplanation": "Protect family assets carefully—never borrow more than conservative entry-level salaries comfortably repay.",
+      "practicalExample": "Comparing PSU bank secured rate vs foreign USD-denominated non-collateral lender exchange-rate risk.",
+      "relatedConcepts": [
+        "edu_education_loans",
+        "edu_study_abroad_roi_eval"
+      ],
+      "commonQuestions": [
+        "Difference between secured and unsecured education loan?",
+        "Who can be a co-signer?"
+      ],
+      "searchKeywords": [
+        "collateral",
+        "co-signer",
+        "secured loan",
+        "nbfc"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_sa_scholarship_tracker_sheet",
+      "canonicalName": "Building a Scholarship & Admission Tracker",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Admissions",
+      "topic": "Planning",
+      "definition": "A central spreadsheet prevents missed deadlines by tracking Name, Eligibility, Amount/Coverage, Deadline, Essay Prompt, LORs, Portal URL, Fee, Status, and Renewal Rule.",
+      "simpleExplanation": "One tidy sheet beats 25 messy browser tabs—never lose track of a scholarship deadline again!",
+      "detailedExplanation": "Color-code rows due inside 14 days so essays and LOR reminders trigger early.",
+      "practicalExample": "Adding conditional reminder column flagging deadlines within 21 days.",
+      "relatedConcepts": [
+        "edu_college_applications",
+        "edu_scholarship_calendar_cycles"
+      ],
+      "commonQuestions": [
+        "Best columns for a college application tracker?",
+        "How far ahead to track LOR requests?"
+      ],
+      "searchKeywords": [
+        "application tracker",
+        "scholarship sheet",
+        "deadlines"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_sa_brag_sheet_lor",
+      "canonicalName": "Preparing a Recommender \"Brag Sheet\"",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Admissions",
+      "topic": "Essays & Documents",
+      "definition": "A 1-page brag sheet reminds busy professors of your grades in their class, top project/paper highlights, character examples, career goals, and exact deadlines/portal emails.",
+      "simpleExplanation": "Make it super easy for your teacher to write an awesome specific letter about you!",
+      "detailedExplanation": "Never draft your own glowing letter pretending to be the professor unless specifically asked to supply objective factual bullet points per ethical norms.",
+      "practicalExample": "Listing your exact DBMS project grade and bug-fix demo alongside program deadlines.",
+      "relatedConcepts": [
+        "edu_recommendation_letters",
+        "edu_academic_advisor_mentor"
+      ],
+      "commonQuestions": [
+        "What belongs on an LOR brag sheet?",
+        "How to politely remind a professor before deadline?"
+      ],
+      "searchKeywords": [
+        "brag sheet",
+        "lor packet",
+        "recommender reminder"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_sa_waive_ferpa_lor",
+      "canonicalName": "Waiving Right to View LORs (Confidentiality)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Admissions",
+      "topic": "Compliance",
+      "definition": "Portals ask applicants whether to waive rights to read submitted recommendation letters (e.g., FERPA in the US). Committees generally view waived confidential letters as more candid and trustworthy.",
+      "simpleExplanation": "Ticking “Yes, I waive access” tells universities your teacher could write honestly without pressure!",
+      "detailedExplanation": "Always pick recommenders who genuinely support you warmly so confidentiality works in your favor.",
+      "practicalExample": "Confirming with a mentor first: \"Do you feel comfortable writing a *strong* letter of recommendation?\"",
+      "relatedConcepts": [
+        "edu_recommendation_letters",
+        "edu_admission_procedures"
+      ],
+      "commonQuestions": [
+        "Should I waive my FERPA right to view LORs?",
+        "How to ask if a professor can write a strong letter?"
+      ],
+      "searchKeywords": [
+        "ferpa waiver",
+        "confidential lor",
+        "strong recommendation"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_sa_sop_cliches_avoid",
+      "canonicalName": "SOP Clichés & Mistakes to Avoid",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Admissions",
+      "topic": "Essays & Documents",
+      "definition": "Weak SOPs open with childhood nostalgia (\"Since age 5 I loved computers\"), repeat resume lines verbatim, flatter universities generically, exceed word caps, or leave typos/wrong school names.",
+      "simpleExplanation": "Skip childhood stories—start straight with real college work, clear curiosity, and why *this exact* program fits!",
+      "detailedExplanation": "Use concrete proof verbs (*designed, evaluated, discovered*) instead of vague adjectives (*passionate, prestigious*).",
+      "practicalExample": "Cutting a 120-word childhood intro to jump directly into an undergraduate research finding.",
+      "relatedConcepts": [
+        "edu_scholarships_sop",
+        "edu_application_diversity_essays"
+      ],
+      "commonQuestions": [
+        "Biggest SOP mistakes that hurt MS applications?",
+        "Should SOP mention low grades?"
+      ],
+      "searchKeywords": [
+        "sop mistakes",
+        "sop cliches",
+        "grad essay"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_sa_video_essays_admissions",
+      "canonicalName": "Recorded Video Essays & Kira Assessments",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Admissions",
+      "topic": "Interviews",
+      "definition": "Some business/grad programs assign timed 60–90 second webcam prompts (30 s prep, immediate recording) verifying genuine spoken clarity and spontaneous reasoning.",
+      "simpleExplanation": "Look at the camera lens, speak calmly for 60 seconds, hit the prompt directly, and stop smoothly!",
+      "detailedExplanation": "Run lighting/mic checks ahead using practice prompts to avoid rambling or cutting off mid-sentence.",
+      "practicalExample": "Answering \"Tell us about a recent book or project\" clearly within 75 seconds.",
+      "relatedConcepts": [
+        "edu_admission_interview_prep",
+        "edu_mock_interview_recording"
+      ],
+      "commonQuestions": [
+        "How to prepare for timed Kira video interviews?",
+        "Can you re-record video essay prompts?"
+      ],
+      "searchKeywords": [
+        "video essay",
+        "kira talent",
+        "webcam prompt"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_sa_f1_opt_cpt_basics",
+      "canonicalName": "Post-Study Work Authorization Concepts (CPT, OPT, PSW)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Study Abroad",
+      "topic": "Visas & Compliance",
+      "definition": "Key work authorizations differ by country: US **CPT** (during-degree internships) and **OPT** (12 mo post-grad, +24 mo STEM extension); UK **Graduate Route**; Canada **PGWP**; Germany **18-month job-seeker permit**.",
+      "simpleExplanation": "Always check *current* official government immigration pages—post-study work rules change periodically!",
+      "detailedExplanation": "Program eligibility (accredited public vs private college, STEM CIP code) dictates permit length decisively.",
+      "practicalExample": "Confirming a Canadian college program qualifies for PGWP *before* paying deposits.",
+      "relatedConcepts": [
+        "edu_student_visa_basics",
+        "edu_study_abroad_roi_eval"
+      ],
+      "commonQuestions": [
+        "Difference between CPT and OPT?",
+        "Do all colleges qualify for Canada PGWP?"
+      ],
+      "searchKeywords": [
+        "opt",
+        "cpt",
+        "pgwp",
+        "psw",
+        "stem opt",
+        "post study work"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_sa_visa_interview_tips",
+      "canonicalName": "Student Visa Interview Preparation",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Study Abroad",
+      "topic": "Visas & Compliance",
+      "definition": "Visa interviews assess three crisp points honestly: genuine study plan (why this course/school), clear credible funding plan, and truthful post-study intentions. Answer concisely with organized supporting papers.",
+      "simpleExplanation": "Be calm, truthful, and brief—never memorize robotic scripts or carry fake documents!",
+      "detailedExplanation": "Consistent details between DS-160/visa form, admission letter, SOP, and spoken replies build immediate trust.",
+      "practicalExample": "Explaining clearly why your Master’s courses connect directly to your bachelor degree and career plan.",
+      "relatedConcepts": [
+        "edu_student_visa_basics",
+        "edu_proof_of_funds_blocked"
+      ],
+      "commonQuestions": [
+        "Top questions in F-1 student visa interviews?",
+        "Should I memorize visa answers?"
+      ],
+      "searchKeywords": [
+        "visa interview",
+        "ds-160",
+        "honest answers",
+        "f1 interview"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_sa_aps_certificate_germany",
+      "canonicalName": "APS & Country-Specific Document Verifications",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Study Abroad",
+      "topic": "Documents",
+      "definition": "Certain destinations require pre-admission academic verification—such as Germany’s **APS certificate** verifying authenticity of Indian/Chinese/Vietnamese credentials prior to visa filing (and uni-assist portal processing).",
+      "simpleExplanation": "Check country-specific verification steps 6 months early—slow certificates can stall visas!",
+      "detailedExplanation": "Always confirm exact processing queues on official embassy/consulate pages.",
+      "practicalExample": "Applying for APS certificate early during final year before German Winter intake.",
+      "relatedConcepts": [
+        "edu_tuition_free_public_universities",
+        "edu_attestation_apostille_notary"
+      ],
+      "commonQuestions": [
+        "What is APS certificate for Germany?",
+        "What is uni-assist?"
+      ],
+      "searchKeywords": [
+        "aps certificate",
+        "uni-assist",
+        "germany study"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_sa_forex_bank_account_abroad",
+      "canonicalName": "Student Banking, Forex Cards & Tax Basics Abroad",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Study Abroad",
+      "topic": "Living Prep",
+      "definition": "Compare forex markup fees on multi-currency cards vs wire transfers, open a zero-fee student bank account quickly upon arrival, avoid carrying large loose cash, and track mandatory annual tax filings even on $0 income where required (e.g., US Form 8843).",
+      "simpleExplanation": "Don’t swipe regular home cards abroad—forex fees stack up silently! Grab a student bank account week one.",
+      "detailedExplanation": "Beware bank-fraud phone scams impersonating immigration or tax officers.",
+      "practicalExample": "Filing simple informational non-resident student tax forms annually on time.",
+      "relatedConcepts": [
+        "edu_pre_departure_orientation",
+        "edu_campus_hostel_budgeting"
+      ],
+      "commonQuestions": [
+        "Best way to carry money when moving abroad for college?",
+        "Do international students have to file taxes?"
+      ],
+      "searchKeywords": [
+        "forex card",
+        "student bank",
+        "wire transfer",
+        "form 8843"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_sa_conditional_vs_unconditional",
+      "canonicalName": "Conditional vs Unconditional Admission Offers",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Admissions",
+      "topic": "Outcomes",
+      "definition": "An *unconditional* offer confirms admission fully; a *conditional* offer reserves a seat pending specific unmet requirements (final semester degree pass, minimum CGPA, or IELTS/TOEFL score by a deadline).",
+      "simpleExplanation": "Conditional means “you’re IN as soon as you send your final marks or IELTS score!”",
+      "detailedExplanation": "Check deadline dates strictly—late final transcripts can revoke conditional offers.",
+      "practicalExample": "Submitting final 8th-semester provisional certificate in June to turn a UK conditional offer unconditional.",
+      "relatedConcepts": [
+        "edu_college_applications",
+        "edu_official_transcript"
+      ],
+      "commonQuestions": [
+        "Difference between conditional and unconditional offer?",
+        "Can final semester grades void an offer?"
+      ],
+      "searchKeywords": [
+        "conditional offer",
+        "unconditional offer",
+        "final grades"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_sa_deferring_admission_offer",
+      "canonicalName": "Deferring an Admission Offer (Gap Before Start)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Admissions",
+      "topic": "Outcomes",
+      "definition": "Admitted students facing visa delays, health issues, or service obligations may formally request a 1-semester or 1-year *deferral*—keeping seat eligibility (confirm whether scholarships defer too!).",
+      "simpleExplanation": "Ask politely in writing to start next intake instead of throwing away a great admission offer!",
+      "detailedExplanation": "Some programs require seat deposit payment first and restrict working/studying elsewhere during deferral.",
+      "practicalExample": "Deferring Fall admission to Spring cleanly when visa appointment wait times overflow.",
+      "relatedConcepts": [
+        "edu_waitlist_deferral_strategy",
+        "edu_fee_deposit_refund_rules"
+      ],
+      "commonQuestions": [
+        "Do scholarships automatically defer with admission?",
+        "Valid reasons to request deferral?"
+      ],
+      "searchKeywords": [
+        "defer admission",
+        "intake shift",
+        "deferral request"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_sa_direct_phd_after_ug",
+      "canonicalName": "Direct Ph.D. After Bachelor’s vs Master’s First",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Admissions",
+      "topic": "Pathways",
+      "definition": "Many North American/global programs admit strong Bachelor’s graduates straight into funded 5-year Ph.D. tracks (earning an MS en route), whereas European Ph.D.s typically require a completed Master’s first.",
+      "simpleExplanation": "In the US you can jump right into a paid Ph.D. after undergrad; in Europe you usually grab a Master’s first!",
+      "detailedExplanation": "Research publications, honors thesis, and strong faculty LORs carry heavy weight for direct-Ph.D. admissions.",
+      "practicalExample": "Entering a funded US Ph.D. directly after a 4-year B.Tech with two strong research internships.",
+      "relatedConcepts": [
+        "edu_research_degrees_phd",
+        "edu_honors_thesis_undergrad"
+      ],
+      "commonQuestions": [
+        "Can I do a Ph.D. without a Master’s degree?",
+        "Difference between US and European Ph.D. admission?"
+      ],
+      "searchKeywords": [
+        "direct phd",
+        "masters vs phd",
+        "funded phd"
+      ],
+      "difficulty": "graduate",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_sa_athletic_scholarship_ncaa",
+      "canonicalName": "Sports & Athletic Scholarships",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Scholarships",
+      "topic": "Types",
+      "definition": "Athletic scholarships reward competitive sporting excellence alongside academic eligibility via university coaches, highlight reels, federation records, and physical trials.",
+      "simpleExplanation": "Great athletes can earn partial or full tuition awards—just keep minimum academic grades steady too!",
+      "detailedExplanation": "Reach out to verified coaches early with concise competition timings/stats and highlight clips.",
+      "practicalExample": "Submitting verified national swimming timings and academic transcript to university sports offices.",
+      "relatedConcepts": [
+        "edu_sports_arts_quota_admissions",
+        "edu_scholarships_merit_need"
+      ],
+      "commonQuestions": [
+        "How do students apply for athletic scholarships?",
+        "Must athletes maintain a minimum GPA?"
+      ],
+      "searchKeywords": [
+        "athletic scholarship",
+        "sports scholarship",
+        "recruiting"
+      ],
+      "difficulty": "higher_secondary",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_sa_arts_portfolio_scholarship",
+      "canonicalName": "Creative, Music & Design Talent Scholarships",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Scholarships",
+      "topic": "Types",
+      "definition": "Art, architecture, film, and music schools offer portfolio/audition-based merit awards evaluating originality, technical craft, process sketchbooks, and artistic voice.",
+      "simpleExplanation": "A bold, honest portfolio showing how your ideas evolved beats flashy copied fan art!",
+      "detailedExplanation": "Follow exact upload pixel/video length limits strictly.",
+      "practicalExample": "Submitting 12 curated UI/product case studies and sketchbook pages for a B.Des merit scholarship.",
+      "relatedConcepts": [
+        "edu_portfolio_assessment_art_design",
+        "edu_design_entrance_uceed_nata"
+      ],
+      "commonQuestions": [
+        "What makes a scholarship-winning art portfolio?",
+        "How do music auditions work?"
+      ],
+      "searchKeywords": [
+        "art scholarship",
+        "design portfolio",
+        "audition"
+      ],
+      "difficulty": "higher_secondary",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_sa_employer_tuition_reimbursement",
+      "canonicalName": "Employer-Sponsored Tuition Reimbursement",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Scholarships",
+      "topic": "Financial Aid",
+      "definition": "Many corporations reimburse approved part-time Master’s, certificate, or executive education tuition for full-time employees earning minimum pass grades (often paired with 1–2 year stay clauses).",
+      "simpleExplanation": "Some companies will literally pay for your Master’s while you keep earning your salary!",
+      "detailedExplanation": "Verify eligible programs, annual tax/cap limits, and clawback rules before leaving roles early.",
+      "practicalExample": "Getting 75% of an evening MS Data Science degree reimbursed by an employer.",
+      "relatedConcepts": [
+        "edu_continuing_education_exec",
+        "edu_financial_assistance_overview"
+      ],
+      "commonQuestions": [
+        "What is tuition reimbursement?",
+        "What is a clawback clause?"
+      ],
+      "searchKeywords": [
+        "tuition reimbursement",
+        "company sponsored",
+        "clawback"
+      ],
+      "difficulty": "graduate",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_sa_study_abroad_education_agent_check",
+      "canonicalName": "Evaluating Study-Abroad Consultants vs DIY Applying",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Study Abroad",
+      "topic": "Guidance",
+      "definition": "Independent DIY applications using official university websites are completely free and transparent. If using a counselor/agent, verify zero hidden commissions, never surrender passwords/originals, and cross-check every shortlist independently.",
+      "simpleExplanation": "You can apply 100% yourself with free official pages—if you hire help, never let them push only “partner colleges”!",
+      "detailedExplanation": "Ask directly whether an agent earns referral commissions from specific private schools.",
+      "practicalExample": "Reviewing program syllabus directly on `.edu` sites instead of relying blindly on agent flyers.",
+      "relatedConcepts": [
+        "edu_scholarship_scam_avoidance",
+        "edu_study_abroad_overview"
+      ],
+      "commonQuestions": [
+        "Do you need a paid agent to study abroad?",
+        "Red flags with education consultants?"
+      ],
+      "searchKeywords": [
+        "education agent",
+        "diy application",
+        "consultant red flags"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_sa_transcript_sealed_envelope",
+      "canonicalName": "Official Sealed Envelopes vs Self-Attested Copies",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Admissions",
+      "topic": "Documents",
+      "definition": "Initial portals often accept clean scanned *unofficial* PDFs; finalized enrollments require *official* sealed-flap stamped envelopes or direct institutional e-transcripts transmitted securely.",
+      "simpleExplanation": "Scan clean PDFs to apply first, then send official stamped sealed transcripts once admitted!",
+      "detailedExplanation": "Never break the registrar’s wax/stamp seal on a physical envelope destined for a university.",
+      "practicalExample": "Requesting 3 stamped registrar-sealed copies during final semester ahead of admission deadlines.",
+      "relatedConcepts": [
+        "edu_official_transcript",
+        "edu_credential_digital_locker"
+      ],
+      "commonQuestions": [
+        "Can I open a sealed official transcript envelope?",
+        "Difference between official and unofficial transcript?"
+      ],
+      "searchKeywords": [
+        "sealed envelope",
+        "unofficial transcript",
+        "registrar stamp"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_sa_school_admission_age_criteria",
+      "canonicalName": "School Entry Age, Transfer & Admission Interviews",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Admissions",
+      "topic": "School Admissions",
+      "definition": "Primary/kindergarten admissions follow state minimum-age cutoffs, birth certificates, immunization records, residence proof, and friendly parent-child interactions rather than harsh child exams.",
+      "simpleExplanation": "Little kids shouldn’t face stressful admission tests—pick safe caring schools close to home!",
+      "detailedExplanation": "Verify board affiliation (CBSE/ICSE/State/IB), teacher-student ratio, safety policies, and transport carefully.",
+      "practicalExample": "Confirming school entry age cutoff date (e.g., age 6 for Grade 1 under NEP frameworks).",
+      "relatedConcepts": [
+        "edu_preschool_kindergarten",
+        "edu_nep_2020"
+      ],
+      "commonQuestions": [
+        "What documents are needed for school admission?",
+        "What to check when choosing a primary school?"
+      ],
+      "searchKeywords": [
+        "school admission",
+        "age cutoff",
+        "birth certificate"
+      ],
+      "difficulty": "foundational",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_sa_scholarship_tax_reporting",
+      "canonicalName": "Scholarship Stipends & Basic Tax Awareness",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Scholarships",
+      "topic": "Financial Aid",
+      "definition": "Tax treatment of scholarships varies by country: qualified tuition/books are frequently tax-exempt, whereas portions covering room, board, or work stipends (TA/RA) may be reportable/taxable.",
+      "simpleExplanation": "Tuition scholarships are usually tax-free, but living stipends and TA paychecks often need a quick tax check!",
+      "detailedExplanation": "Consult official national tax agency guidance or campus ISO tax clinics annually.",
+      "practicalExample": "Checking W-2 / 1098-T forms issued to US international TA/RA students every spring.",
+      "relatedConcepts": [
+        "edu_research_assistantship_ta",
+        "edu_sa_forex_bank_account_abroad"
+      ],
+      "commonQuestions": [
+        "Are scholarships taxable?",
+        "What is Form 1098-T?"
+      ],
+      "searchKeywords": [
+        "scholarship tax",
+        "stipend tax",
+        "1098-t"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_sa_minority_state_reimbursement",
+      "canonicalName": "Fee Reimbursement & Reservation Policy Overview",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Admissions",
+      "topic": "Compliance",
+      "definition": "Public admissions and scholarships may apply constitutional/statutory seat reservations and tuition-reimbursement programs for eligible categories (SC/ST/OBC/EWS/PwD/First-Graduate/Minority).",
+      "simpleExplanation": "Check official state/central rules carefully—verified valid certificates unlock rightful seats and fee relief!",
+      "detailedExplanation": "Keep digital and physical copies aligned with non-creamy-layer / annual renewal validity dates.",
+      "practicalExample": "Submitting updated OBC-NCL certificate issued within the required financial year.",
+      "relatedConcepts": [
+        "edu_income_category_certificates",
+        "edu_government_scholarships_india"
+      ],
+      "commonQuestions": [
+        "Why do NCL/EWS certificates need annual renewal?",
+        "Where are official reservation rules published?"
+      ],
+      "searchKeywords": [
+        "fee reimbursement",
+        "obc ncl",
+        "ews",
+        "reservation"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_sa_writing_scholarship_cv_activities",
+      "canonicalName": "Highlighting Volunteering & Community Service",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Scholarships",
+      "topic": "Essays & Documents",
+      "definition": "Document sustained community contributions honestly—role, duration, measurable beneficiaries helped, and personal growth—rather than one-day certificate chasing.",
+      "simpleExplanation": "Six months helping one local group beats ten random one-hour selfie events!",
+      "detailedExplanation": "Pair leadership stories with specific obstacles solved.",
+      "practicalExample": "Organizing free Saturday coding basics sessions for 25 nearby middle-schoolers over two terms.",
+      "relatedConcepts": [
+        "edu_scholarship_essay_tips",
+        "edu_service_learning_nss_edu"
+      ],
+      "commonQuestions": [
+        "Do scholarships value volunteering over grades?",
+        "How to quantify community service?"
+      ],
+      "searchKeywords": [
+        "volunteering",
+        "community impact",
+        "leadership"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_sa_research_statement_phd",
+      "canonicalName": "Research Statement (Ph.D. & Fellowship Apps)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Admissions",
+      "topic": "Essays & Documents",
+      "definition": "A Research Statement (1–2 pages) outlines past research contributions, methodologies mastered, open domain questions you want to pursue, and alignment with target faculty labs.",
+      "simpleExplanation": "Unlike a general SOP, a Research Statement speaks scientist-to-scientist about *what questions you’ll tackle next*!",
+      "detailedExplanation": "Include concise citation anchors and realistic feasible first-year project ideas.",
+      "practicalExample": "Linking published NLP evaluation work to a proposed low-resource Tamil benchmark.",
+      "relatedConcepts": [
+        "edu_scholarships_sop",
+        "edu_research_degrees_phd"
+      ],
+      "commonQuestions": [
+        "Difference between SOP and Research Statement?",
+        "How long should a Ph.D. research statement be?"
+      ],
+      "searchKeywords": [
+        "research statement",
+        "phd application",
+        "faculty fit"
+      ],
+      "difficulty": "graduate",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_sa_personal_diversity_statement",
+      "canonicalName": "Personal History / Resilience Statement",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Admissions",
+      "topic": "Essays & Documents",
+      "definition": "Separate from academic SOPs, Personal History statements share lived perspective, barriers navigated, mentoring contributions, or teamwork values you bring to campus.",
+      "simpleExplanation": "Show how your background shaped your grit, empathy, and voice—stay authentic and forward-looking!",
+      "detailedExplanation": "Never duplicate paragraphs verbatim from your SOP.",
+      "practicalExample": "Sharing experience bridging first-gen college hurdles to mentor incoming hostel juniors.",
+      "relatedConcepts": [
+        "edu_personal_statement_vs_sop",
+        "edu_diversity_equity_scholarships"
+      ],
+      "commonQuestions": [
+        "Difference between Personal History and SOP?",
+        "Should it repeat GPA and projects?"
+      ],
+      "searchKeywords": [
+        "personal history",
+        "diversity statement",
+        "resilience essay"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_sa_postdoc_fellowship_apps",
+      "canonicalName": "Postdoctoral Applications & Grants Overview",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Scholarships",
+      "topic": "Research Funding",
+      "definition": "Postdoctoral fellowships transition fresh Ph.D.s toward independent faculty/scientist roles via targeted 1–3 year mentored projects, competitive fellowships, and initial grant-writing leadership.",
+      "simpleExplanation": "A postdoc is paid advanced research training after a Ph.D. to publish independently and lead labs!",
+      "detailedExplanation": "Apply 6–12 months before defense; prioritize strong publication fit and supportive PI mentorship.",
+      "practicalExample": "Submitting a 3-page fellowship proposal aligned with a host biomedical institute.",
+      "relatedConcepts": [
+        "edu_research_degrees_phd",
+        "edu_fellowships_vs_scholarships"
+      ],
+      "commonQuestions": [
+        "How long is a typical postdoc?",
+        "Is a postdoc required to become a professor?"
+      ],
+      "searchKeywords": [
+        "postdoc",
+        "postdoctoral",
+        "pi",
+        "early career researcher"
+      ],
+      "difficulty": "graduate",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_sa_campus_tour_checklist",
+      "canonicalName": "Evaluating a College Campus (In-Person / Virtual)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Admissions",
+      "topic": "Planning",
+      "definition": "Look past glossy buildings: inspect working labs/equipment, library access hours, hostel sanitation & food, commute safety, Wi-Fi reliability, counseling support, and talk candidly to 2–3 current students.",
+      "simpleExplanation": "Chat with random current students walking by the canteen—they’ll tell you the real truth in two minutes!",
+      "detailedExplanation": "Ask students about faculty responsiveness, grading fairness, and real internship/placement support.",
+      "practicalExample": "Joining a university’s open-house lab tour and checking whether student hardware kits actually work.",
+      "relatedConcepts": [
+        "edu_education_fair_questions",
+        "edu_reach_target_safe_list"
+      ],
+      "commonQuestions": [
+        "Best questions to ask current college students?",
+        "What matters most on a campus visit?"
+      ],
+      "searchKeywords": [
+        "campus visit",
+        "hostel check",
+        "lab inspection"
+      ],
+      "difficulty": "higher_secondary",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_sa_scholarship_rejection_reapply",
+      "canonicalName": "Reapplying Stronger for Scholarships & Grad Schools",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Scholarships",
+      "topic": "Mindset",
+      "definition": "Turn unsuccessful cycles into upgrades: strengthen weak test scores, add 1 concrete project/paper/leadership milestone, replace lukewarm LORs, sharpen school-fit specificity, and resubmit earlier.",
+      "simpleExplanation": "Treat draft 1 as warm-up—one focused year of real output transforms borderline apps into winners!",
+      "detailedExplanation": "Keep honest notes comparing this year’s application packet to the upgraded version.",
+      "practicalExample": "Reapplying to Chevening/Fulbright after leading a measurable community engineering project.",
+      "relatedConcepts": [
+        "edu_dealing_with_rejections",
+        "edu_scholarship_essay_tips"
+      ],
+      "commonQuestions": [
+        "Can I reapply to the same scholarship next year?",
+        "What should change on a reapplication?"
+      ],
+      "searchKeywords": [
+        "reapply",
+        "stronger profile",
+        "second cycle"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_sa_student_housing_lease_terms",
+      "canonicalName": "Reading a Student Rental Lease Safely",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Study Abroad",
+      "topic": "Living Prep",
+      "definition": "Check total monthly rent + utilities, security-deposit return conditions, notice period, subletting rules, roommate joint-liability clauses, and photograph every pre-existing dent/scratch on move-in day!",
+      "simpleExplanation": "Take 20 move-in photos on Day 1 so landlords never unfairly keep your security deposit when you move out!",
+      "detailedExplanation": "Verify landlord identity and use traceable digital payment receipts only.",
+      "practicalExample": "Checking heating/internet inclusion and 60-day notice period before signing a 12-month apartment lease.",
+      "relatedConcepts": [
+        "edu_housing_dorms_offcampus",
+        "edu_pre_departure_orientation"
+      ],
+      "commonQuestions": [
+        "How to protect your security deposit?",
+        "What is joint-and-several liability?"
+      ],
+      "searchKeywords": [
+        "rental lease",
+        "security deposit",
+        "move in photos"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_sa_international_health_vaccines",
+      "canonicalName": "Immunization Records for University Enrollment",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Study Abroad",
+      "topic": "Compliance",
+      "definition": "Many host colleges require official vaccination proofs (MMR, Tdap, Meningococcal, Hepatitis B, Varicella, TB screening) signed by physicians months before clearing registration holds.",
+      "simpleExplanation": "Check your college’s vaccine form in summer—missing one shot can block signing up for classes!",
+      "detailedExplanation": "Keep original childhood vaccination cards translated cleanly into English if needed.",
+      "practicalExample": "Uploading verified physician-signed immunization PDF ahead of freshman orientation.",
+      "relatedConcepts": [
+        "edu_health_insurance_study_abroad",
+        "edu_col_semester_registration"
+      ],
+      "commonQuestions": [
+        "Which vaccines do US universities commonly require?",
+        "What if I lost childhood records?"
+      ],
+      "searchKeywords": [
+        "immunization",
+        "vaccines",
+        "tb test",
+        "health hold"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_sa_cultural_adjustment_abroad",
+      "canonicalName": "Managing Culture Shock & Homesickness Abroad",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Study Abroad",
+      "topic": "Living Prep",
+      "definition": "Moving across countries commonly cycles through excitement → friction/homesickness → steady adjustment → comfort. Join campus student clubs, cook familiar foods, stay on sleep/exercise routines, and call home regularly.",
+      "simpleExplanation": "Missing home during Month 2 is 100% normal—give yourself grace, join one friendly club, and build tiny routines!",
+      "detailedExplanation": "Use campus counseling or international student mixers early rather than isolating inside dorm rooms.",
+      "practicalExample": "Joining both a cultural association and a hobby/coding club in Month 1.",
+      "relatedConcepts": [
+        "edu_student_visa_university_support",
+        "edu_stress_management_students"
+      ],
+      "commonQuestions": [
+        "How long does homesickness last studying abroad?",
+        "Best ways to make friends at a new university?"
+      ],
+      "searchKeywords": [
+        "culture shock",
+        "homesickness",
+        "making friends"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_sa_merit_cum_means_concept",
+      "canonicalName": "Merit-cum-Means (MCM) Scholarships",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Scholarships",
+      "topic": "Types",
+      "definition": "Merit-cum-Means awards require *both* strong academic performance (e.g., top CGPA/rank cutoff) *and* verified family income below an official ceiling—bridging fairness and excellence.",
+      "simpleExplanation": "Earn good grades AND show genuine financial need—MCM rewards both together!",
+      "detailedExplanation": "Common across IITs, NITs, central universities, and state scholarship portals.",
+      "practicalExample": "IIT MCM scholarship reimbursing tuition + pocket allowance for qualifying high-performing students.",
+      "relatedConcepts": [
+        "edu_scholarships_merit_need",
+        "edu_government_scholarships_india"
+      ],
+      "commonQuestions": [
+        "What does merit-cum-means mean?",
+        "Must you renew MCM every year?"
+      ],
+      "searchKeywords": [
+        "merit cum means",
+        "mcm",
+        "income ceiling"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_sa_tuition_installments_emergency",
+      "canonicalName": "Emergency Hardship Grants & Fee Installments",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Scholarships",
+      "topic": "Financial Aid",
+      "definition": "When sudden family job loss or medical crisis strikes mid-degree, bursar/financial-aid offices offer emergency micro-grants, zero-interest hardship loans, or split semester-fee installment plans.",
+      "simpleExplanation": "Don’t quietly drop out over a sudden money shock—tell the financial-aid office immediately!",
+      "detailedExplanation": "Bring concise factual documentation of the change in circumstance.",
+      "practicalExample": "Splitting semester tuition into 3 monthly installments during a temporary family medical expense.",
+      "relatedConcepts": [
+        "edu_financial_assistance_overview",
+        "edu_col_hostel_warden_grievance"
+      ],
+      "commonQuestions": [
+        "What is a student emergency hardship grant?",
+        "Can you negotiate tuition payment installments?"
+      ],
+      "searchKeywords": [
+        "hardship grant",
+        "fee installment",
+        "emergency aid"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_sa_school_scholarship_olympiad_aid",
+      "canonicalName": "School-Level Scholarships & Fee Concessions",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Scholarships",
+      "topic": "School Aid",
+      "definition": "High-school learners access state merit prizes, sibling concessions, sports waivers, board-topper awards, and NGO/foundation stipends (plus free textbook/uniform schemes).",
+      "simpleExplanation": "Even in school, ask the office about merit, sibling, or sports fee concessions every year!",
+      "detailedExplanation": "Check state education department circulars early every academic term.",
+      "practicalExample": "Earning a 25% tuition waiver in Grades 11–12 after scoring ≥95% in Grade 10 boards.",
+      "relatedConcepts": [
+        "edu_board_examinations",
+        "edu_government_scholarships_india"
+      ],
+      "commonQuestions": [
+        "Are scholarships available before college?",
+        "What is a sibling fee concession?"
+      ],
+      "searchKeywords": [
+        "school scholarship",
+        "fee concession",
+        "board topper"
+      ],
+      "difficulty": "school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_sa_dual_citizen_nri_oci_rules",
+      "canonicalName": "OCI / NRI / International Admission Categories",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Admissions",
+      "topic": "Compliance",
+      "definition": "Universities classify applicants differently by citizenship/residency (e.g., Indian Domestic vs NRI vs OCI/PIO vs Foreign National), affecting fee currency, entrance routes (like DASA), and scholarship eligibility.",
+      "simpleExplanation": "Check which citizenship bucket you fall into first—it can change both the exam AND tuition fees!",
+      "detailedExplanation": "Verify latest ministry/university circulars annually since eligibility rulings evolve.",
+      "practicalExample": "Checking DASA / SAT requirements vs JEE Main for foreign/OCI applicants.",
+      "relatedConcepts": [
+        "edu_eligibility_criteria_edu",
+        "edu_sa_in_state_out_state_tuition"
+      ],
+      "commonQuestions": [
+        "Difference between NRI, OCI, and foreign national admissions?",
+        "What is DASA?"
+      ],
+      "searchKeywords": [
+        "nri",
+        "oci",
+        "dasa",
+        "international applicant"
+      ],
+      "difficulty": "higher_secondary",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_sa_english_test_score_sending",
+      "canonicalName": "Official Score Reporting (ETS, IELTS TRF, College Codes)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Study Abroad",
+      "topic": "Documents",
+      "definition": "Most universities require official electronic score transmissions straight from testing agencies (ETS for GRE/TOEFL using 4-digit institution codes; IELTS TRF verification)—self-reported PDFs only suffice for early screening.",
+      "simpleExplanation": "Budget extra score-sending fees and allow 1–2 weeks for agencies to deliver official scores electronically!",
+      "detailedExplanation": "Use free included score-send slots immediately on test day if target schools are already locked.",
+      "practicalExample": "Entering exact ETS 4-digit university code at test center completion.",
+      "relatedConcepts": [
+        "edu_gre_gmat_exams",
+        "edu_ielts_toefl_exams"
+      ],
+      "commonQuestions": [
+        "How long do GRE/TOEFL scores take to arrive?",
+        "Are test score-send fees extra?"
+      ],
+      "searchKeywords": [
+        "ets code",
+        "score reporting",
+        "ielts trf"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_sa_sop_ai_ethics_authenticity",
+      "canonicalName": "Keeping Admission Essays Authentic & Original",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Admissions",
+      "topic": "Ethics",
+      "definition": "Committees spot generic cookie-cutter prose instantly; authentic essays reflect *your* real experiences, specific project numbers, honest reflection, and personal voice—never ghostwritten or fabricated stories.",
+      "simpleExplanation": "Sound like *yourself* on your best day—honest imperfect stories beat slick fake-sounding perfection!",
+      "detailedExplanation": "Proofread aloud to verify every sentence sounds genuinely like you.",
+      "practicalExample": "Keeping real specific details of a messy hardware failure you fixed instead of generic buzzwords.",
+      "relatedConcepts": [
+        "edu_scholarships_sop",
+        "edu_academic_probity_honors"
+      ],
+      "commonQuestions": [
+        "Can hiring a ghostwriter cancel admission?",
+        "How to make your essay sound authentic?"
+      ],
+      "searchKeywords": [
+        "authentic essay",
+        "ghostwriting risk",
+        "personal voice"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_sa_credential_translation_certified",
+      "canonicalName": "Certified Translations of Non-English Transcripts",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Study Abroad",
+      "topic": "Documents",
+      "definition": "Documents issued in regional languages require word-for-word **certified translations** stamped by authorized translators or the issuing university—never informal self-translations.",
+      "simpleExplanation": "Never translate your own marksheet—use an official stamped translator or your college office!",
+      "detailedExplanation": "Always submit *both* the original-language scan and the certified English translation together.",
+      "practicalExample": "Pairing original regional high-school leaving certificate with a stamped translation PDF.",
+      "relatedConcepts": [
+        "edu_official_transcript",
+        "edu_attestation_apostille_notary"
+      ],
+      "commonQuestions": [
+        "Can students translate their own transcripts?",
+        "Must you submit the original scan too?"
+      ],
+      "searchKeywords": [
+        "certified translation",
+        "sworn translator",
+        "transcript"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_sa_background_check_admissions",
+      "canonicalName": "Pre-Enrollment Verification & Honest Disclosure",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Admissions",
+      "topic": "Compliance",
+      "definition": "Misrepresenting grades, work dates, awards, or disciplinary history triggers automatic offer revocation—even after enrollment starts. Disclose factually and calmly if asked.",
+      "simpleExplanation": "Always tell the exact truth on every box—tiny lies blow up huge during background checks!",
+      "detailedExplanation": "Double-check exact employment/internship start-end months against official offer/completion letters.",
+      "practicalExample": "Matching exact CGPA down to two decimal places against the official transcript.",
+      "relatedConcepts": [
+        "edu_background_verification_docs",
+        "edu_academic_probity_honors"
+      ],
+      "commonQuestions": [
+        "Do universities double-check claimed internships?",
+        "What happens if you exaggerate grades?"
+      ],
+      "searchKeywords": [
+        "offer revocation",
+        "verification",
+        "honest disclosure"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_sa_virtual_info_sessions",
+      "canonicalName": "Attending Virtual Info Sessions & Fee-Waiver Codes",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Admissions",
+      "topic": "Outreach",
+      "definition": "Official university webinars clarify curriculum nuances, connect applicants with current students, and occasionally grant legitimate application fee-waiver codes to live attendees.",
+      "simpleExplanation": "Free live Zoom sessions with colleges answer your exact doubts—and sometimes hand out free fee waivers!",
+      "detailedExplanation": "Prepare 1 sharp non-Googleable question ahead of time.",
+      "practicalExample": "Asking about thesis vs coursework MS flexibility during an official department Q&A.",
+      "relatedConcepts": [
+        "edu_educational_grants",
+        "edu_education_fair_questions"
+      ],
+      "commonQuestions": [
+        "Do colleges really give fee waivers for attending webinars?",
+        "Smart questions for grad-school webinars?"
+      ],
+      "searchKeywords": [
+        "info session",
+        "webinar",
+        "fee waiver code"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_sa_work_experience_mba_ms",
+      "canonicalName": "Work Experience Role in MS vs MBA Admissions",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Admissions",
+      "topic": "Procedures",
+      "definition": "Research/technical MS programs weigh academics, projects, and lab output heaviest (accepting fresh grads), whereas most top MBAs expect 2–5 years of meaningful post-grad work experience.",
+      "simpleExplanation": "Fresh grads shine for MS degrees; top MBAs usually want a couple years of real-world job stories first!",
+      "detailedExplanation": "Defer-style early-entry MBA programs (MiM, deferred MBA) cater specifically to final-year students.",
+      "practicalExample": "Applying to Master in Management (MiM) or MS Business Analytics straight out of undergrad.",
+      "relatedConcepts": [
+        "edu_management_education",
+        "edu_postgraduate_education"
+      ],
+      "commonQuestions": [
+        "Can freshers apply to top MBAs?",
+        "What is an MiM degree?"
+      ],
+      "searchKeywords": [
+        "mim",
+        "mba experience",
+        "deferred mba"
+      ],
+      "difficulty": "graduate",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_sa_scholarship_budgeting_stipend",
+      "canonicalName": "Living on a Graduate Stipend or Scholarship Budget",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Scholarships",
+      "topic": "Financial Prep",
+      "definition": "Build a realistic monthly budget prioritizing housing (keep near 30–40% if possible), cooking groceries, transit pass, phone, insurance, and an emergency savings cushion before discretionary spending.",
+      "simpleExplanation": "Cook simple meals, ride student transit passes, and stash a tiny safety buffer on Day 1 of your stipend!",
+      "detailedExplanation": "Check whether stipends disburse monthly, semesterly, or *after* enrollment delays—carry Day-1 arrival buffer.",
+      "practicalExample": "Keeping 6–8 weeks of arrival cash buffer in case first TA paycheck arrives late September.",
+      "relatedConcepts": [
+        "edu_campus_hostel_budgeting",
+        "edu_fellowships_vs_scholarships"
+      ],
+      "commonQuestions": [
+        "Why carry extra arrival cash with a scholarship?",
+        "Smart student saving tips abroad?"
+      ],
+      "searchKeywords": [
+        "stipend budget",
+        "arrival buffer",
+        "student savings"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_sa_application_portal_security",
+      "canonicalName": "Securing Admission & Scholarship Portal Accounts",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "scholarships_and_admissions",
+      "subject": "Admissions",
+      "topic": "Safety",
+      "definition": "Use a dedicated professional email (`firstname.lastname@`), strong unique password-manager passwords, MFA, and check spam/junk folders twice weekly so critical interview invites or offer deadlines are never missed.",
+      "simpleExplanation": "Check your Spam folder every week during admission season—missed emails cost real seats!",
+      "detailedExplanation": "Never share login credentials with strangers or unofficial agents.",
+      "practicalExample": "Starring university domains as VIP contacts inside your email inbox.",
+      "relatedConcepts": [
+        "edu_cybersecurity_basics_school",
+        "edu_college_applications"
+      ],
+      "commonQuestions": [
+        "Why create a dedicated email for applications?",
+        "How to avoid missing interview emails?"
+      ],
+      "searchKeywords": [
+        "application email",
+        "spam folder",
+        "portal security"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (college admissions, scholarships, grants & study abroad)",
+      "lastVerifiedDate": "2026-12-26"
+    }
+  ]
 }

@@ -15,6 +15,13 @@ import {
   findEntityEntry,
   formatEntityResponse,
 } from './conceptKnowledgeLoader.js';
+import {
+  answerEducationQuery,
+  findEducationRecord,
+  getEducationTopicById,
+  isExplicitEducationTrigger,
+  parseEducationRequestCue,
+} from './educationSupportService.js';
 
 const KNOWLEDGE_TOPICS = {
   artificial_intelligence: {
@@ -563,6 +570,9 @@ function adaptConceptEntry(c) {
 
 function getTopicById(id) {
   if (!id) return null;
+  if (String(id).startsWith('edu:')) {
+    return getEducationTopicById(id);
+  }
   if (KNOWLEDGE_TOPICS[id]) return KNOWLEDGE_TOPICS[id];
   const fileConcept = getConceptById(id);
   return fileConcept ? adaptConceptEntry(fileConcept) : null;
@@ -570,6 +580,13 @@ function getTopicById(id) {
 
 export function findKnowledgeTopic(query = '') {
   const lower = String(query || '').toLowerCase();
+  if (isExplicitEducationTrigger(query)) {
+    const eduPriorityHit = findEducationRecord(query);
+    if (eduPriorityHit && eduPriorityHit.score >= 60) {
+      const adapted = getEducationTopicById(`edu:${eduPriorityHit.record.id}`);
+      if (adapted) return { id: `edu:${eduPriorityHit.record.id}`, entry: adapted };
+    }
+  }
   let best = null;
   let bestLen = 0;
   for (const [id, entry] of Object.entries(KNOWLEDGE_TOPICS)) {
@@ -593,6 +610,13 @@ export function findKnowledgeTopic(query = '') {
       return { id: fileConcept.id, entry: adaptConceptEntry(fileConcept) };
     }
   }
+  if (!best) {
+    const eduHit = findEducationRecord(query);
+    if (eduHit && eduHit.score >= 70) {
+      const adapted = getEducationTopicById(`edu:${eduHit.record.id}`);
+      if (adapted) return { id: `edu:${eduHit.record.id}`, entry: adapted };
+    }
+  }
   return best;
 }
 
@@ -603,9 +627,9 @@ export function detectRequestedFormat(text = '') {
   const requestedCount = numMatch ? (wordNum[numMatch[1]] || parseInt(numMatch[1], 10)) : null;
 
   return {
-    isSimple: /\b(?:simple\s+(?:words|english|terms)|simply|eli5|for\s+a\s+beginner)\b/i.test(lower),
+    isSimple: /\b(?:simple\s+(?:words|english|terms)|simply|eli5|for\s+a\s+(?:beginner|school\s+student|kid|child))\b/i.test(lower),
     isShorter: /\b(?:shorter|more\s+concise|briefly|condense|shorten)\b/i.test(lower),
-    isDetailed: /\b(?:in\s+detail|more\s+details?|detailed|elaborate|tell\s+me\s+more|12[\s-]*marks?|10[\s-]*marks?|comprehensive|thorough)\b/i.test(lower),
+    isDetailed: /\b(?:in\s+detail|more\s+details?|detailed|elaborate|tell\s+me\s+more|16[\s-]*marks?|12[\s-]*marks?|10[\s-]*marks?|8[\s-]*marks?|comprehensive|thorough)\b/i.test(lower),
     isTable: /\b(?:in\s+(?:a\s+)?table|table\s+format|tabular)\b/i.test(lower),
     isStepByStep: /\b(?:step[\s-]+by[\s-]+step|how\s+(?:do\s+i|to|does))\b/i.test(lower),
     isThreeLines: /\b(?:three|3)\s+lines?\b/i.test(lower),
@@ -622,7 +646,14 @@ export function answerGeneralQuestion(query = '', convState = {}) {
   const lower = raw.toLowerCase();
   const fmt = detectRequestedFormat(raw);
 
-  // 0a. Irregular verb tense / form queries ("What is the past tense of go?")
+  // 0a. Explicit Education-domain formats & high-confidence education topics
+  // (e.g., 20 Biology MCQs, 7-day exam timetable, 12-mark DBMS answer, placement interviews, school-level photosynthesis, CGPA, thesis vs dissertation, literature review)
+  const eduPriority = answerEducationQuery(raw, convState, { allowFallbackMatch: false });
+  if (eduPriority && eduPriority.handled) {
+    return eduPriority;
+  }
+
+  // 0b. Irregular verb tense / form queries ("What is the past tense of go?")
   const verbQuery = findIrregularVerbQuery(raw);
   if (verbQuery && verbQuery.found) {
     const isParticiple = /participle|v3/.test(verbQuery.formType);
@@ -787,10 +818,25 @@ export function answerGeneralQuestion(query = '', convState = {}) {
   }
 
   if (!matched) {
+    // 3c. Full fallback lookup across all 1,154 populated Education datasets (zero eager reads for empty domains)
+    const eduFallback = answerEducationQuery(raw, convState, { allowFallbackMatch: true });
+    if (eduFallback && eduFallback.handled) {
+      return eduFallback;
+    }
+
     return {
       handled: false,
       answer: `I don't have enough verified reference information in my built-in knowledge base to answer **"${raw}"** reliably without guessing.\n\nIf you'd like, you can:\n- Share a bit more context or upload a related document so I can analyze it directly, or\n- Rephrase the question around a specific concept or term.`,
     };
+  }
+
+  // If the matched topic is an education record, format with difficulty/mark/example adaptation!
+  if (matched.entry?.isEducationRecord && matched.entry.educationRecord) {
+    const eduCue = parseEducationRequestCue(raw);
+    const eduStyled = answerEducationQuery(raw, convState, { allowFallbackMatch: true });
+    if (eduStyled && eduStyled.handled && (eduCue.difficulty !== 'standard' || eduCue.marksRequested || eduCue.wantsMcqs || eduCue.wantsTimetable || eduCue.wantsPlacementInterviews)) {
+      return eduStyled;
+    }
   }
 
   const { id, entry } = matched;

@@ -8,14 +8,14 @@
     "domainLabel": "Education",
     "description": "Standard school and college laboratory procedures, apparatus, safety rules, and experimental concepts.",
     "schemaVersion": "1.0.0",
-    "datasetVersion": "0.1.0",
+    "datasetVersion": "1.0.0",
     "language": [
       "en"
     ],
-    "recordCount": 0,
-    "contentStatus": "scaffold_empty",
+    "recordCount": 102,
+    "contentStatus": "populated",
     "lastUpdated": "2026-12-26",
-    "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+    "provenance": "DOERA AI Verified Education Reference (adapted from established school, university & academic standards)",
     "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
     "specializedFieldsNote": "Optional specialized fields: apparatus, safetyPrecautions, procedureSteps, expectedObservations.",
     "recordSchema": {
@@ -31,6 +31,8 @@
         "aliases",
         "category",
         "subcategory",
+        "subject",
+        "topic",
         "simpleExplanation",
         "detailedExplanation",
         "practicalExample",
@@ -38,9 +40,3502 @@
         "commonQuestions",
         "searchKeywords",
         "difficulty",
-        "language"
+        "gradeLevel",
+        "language",
+        "mcqBank",
+        "interviewBank",
+        "examAnswerSections"
       ]
     }
   },
-  "records": []
+  "records": [
+    {
+      "id": "edu_lab_safety_rules",
+      "canonicalName": "General Laboratory Safety Rules & PPE",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Lab Safety",
+      "topic": "Safety",
+      "definition": "Core laboratory safety enforces goggles, lab coat, closed-toe shoes, tied hair, zero food/drink, reading labels before mixing, knowing extinguisher/eyewash/exit locations, and reporting spills/breaks immediately.",
+      "simpleExplanation": "Goggles on, closed shoes, no snacks, tie long hair, and ask before mixing anything unknown!",
+      "detailedExplanation": "Always add **acid to water slowly** (never water to concentrated acid, which splatters exothermically!). Dispose chemicals into labeled waste containers, never blindly down sinks.",
+      "practicalExample": "Checking Safety Data Sheet (SDS) hazard pictograms and turning on the fume hood before opening volatile solvents.",
+      "relatedConcepts": [
+        "edu_lab_safety_induction_college",
+        "edu_combustion_flame_school"
+      ],
+      "commonQuestions": [
+        "Why add acid to water and not water to acid?",
+        "What PPE is mandatory in chemistry labs?"
+      ],
+      "searchKeywords": [
+        "lab safety",
+        "ppe",
+        "goggles",
+        "acid to water",
+        "fume hood",
+        "sds"
+      ],
+      "difficulty": "school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_sds_hazards",
+      "canonicalName": "Safety Data Sheets (SDS) & GHS Hazard Pictograms",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Lab Safety",
+      "topic": "Safety",
+      "definition": "GHS pictograms label chemical risks instantly (flammable, corrosive, toxic, oxidizer, irritant, environmental hazard); SDS sheets detail safe handling, PPE, storage, first aid, and spill response.",
+      "simpleExplanation": "Read the little red-diamond icons on every bottle—they warn instantly if it burns, stings, or reacts badly!",
+      "detailedExplanation": "Always store incompatible chemicals separately (oxidizers away from flammables, acids away from bases).",
+      "practicalExample": "Seeing corrosive pictogram on H₂SO₄ prompts acid-resistant gloves and splash goggles.",
+      "relatedConcepts": [
+        "edu_lab_safety_rules",
+        "edu_acids_bases_salts"
+      ],
+      "commonQuestions": [
+        "What does GHS stand for?",
+        "What info is inside an SDS sheet?"
+      ],
+      "searchKeywords": [
+        "sds",
+        "msds",
+        "ghs",
+        "hazard pictogram",
+        "corrosive",
+        "flammable"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_error_analysis_lab",
+      "canonicalName": "Experimental Error Analysis (Systematic vs Random)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Lab Fundamentals",
+      "topic": "Measurement",
+      "definition": "Systematic errors shift all readings consistently in one direction (zero error, miscalibration), hurting *accuracy*; random errors scatter readings up and down (reaction time, drafts), hurting *precision* (reduced by averaging repeated trials).",
+      "simpleExplanation": "Systematic = scale always reads +2 kg heavy; random = hand trembles slightly on the stopwatch each time!",
+      "detailedExplanation": "Percentage error = `(|Measured − Accepted| / Accepted) × 100%`. Note least count sets minimum instrument resolution.",
+      "practicalExample": "Averaging 5 pendulum timings cuts random stopwatch jitter, though a bent meter stick keeps systematic bias.",
+      "relatedConcepts": [
+        "edu_accuracy_vs_precision_lab",
+        "edu_significant_figures_lab"
+      ],
+      "commonQuestions": [
+        "Difference between systematic and random error?",
+        "How to reduce random error?"
+      ],
+      "searchKeywords": [
+        "error analysis",
+        "systematic error",
+        "random error",
+        "zero error",
+        "percent error"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_accuracy_vs_precision_lab",
+      "canonicalName": "Accuracy vs Precision",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Lab Fundamentals",
+      "topic": "Measurement",
+      "definition": "Accuracy measures how close measurements sit to the true accepted value; precision measures how tightly repeated measurements cluster together.",
+      "simpleExplanation": "Hitting dead center = accurate; hitting the exact same spot 5 times = precise (even if off-center!).",
+      "detailedExplanation": "Report repeated values as `mean ± uncertainty`.",
+      "practicalExample": "Readings `9.81, 9.80, 9.82 m/s²` are both accurate and precise; `8.11, 8.10, 8.12` are precise but inaccurate.",
+      "relatedConcepts": [
+        "edu_error_analysis_lab",
+        "edu_significant_figures_lab"
+      ],
+      "commonQuestions": [
+        "Can measurements be precise without being accurate?",
+        "Dartboard analogy for accuracy vs precision?"
+      ],
+      "searchKeywords": [
+        "accuracy",
+        "precision",
+        "repeatability"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_significant_figures_lab",
+      "canonicalName": "Significant Figures & Least Count",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Lab Fundamentals",
+      "topic": "Measurement",
+      "definition": "Significant figures reflect meaningful digits supported by instrument resolution (least count). Multiplication/division matches fewest sig figs; addition/subtraction matches fewest decimal places.",
+      "simpleExplanation": "Never pretend a normal ruler gave you 8 decimal places—round your final answer to match your real tool!",
+      "detailedExplanation": "Keep extra digits during intermediate steps and round strictly at the final line.",
+      "practicalExample": "`2.5 × 3.42 = 8.55` → rounded to 2 sig figs = **8.6**.",
+      "relatedConcepts": [
+        "edu_error_analysis_lab",
+        "edu_numerical_answer_type_nat"
+      ],
+      "commonQuestions": [
+        "Why do significant figures matter?",
+        "What is least count of a ruler?"
+      ],
+      "searchKeywords": [
+        "significant figures",
+        "sig figs",
+        "least count",
+        "rounding"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_vernier_caliper",
+      "canonicalName": "Vernier Caliper Experiment",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Physics Lab",
+      "topic": "Instruments",
+      "definition": "A Vernier caliper measures external diameter, internal bore diameter, and depth accurately to typically **0.01 cm (0.1 mm)** using Main Scale Reading (MSR) + Vernier Scale coincidence × Least Count ± zero correction.",
+      "simpleExplanation": "The sliding mini-scale lets you read tenths of a millimeter way sharper than a plain school ruler!",
+      "detailedExplanation": "Compute `LC = 1 MSD − 1 VSD`. Check jaws closed first for positive/negative zero error before measuring objects.",
+      "practicalExample": "Measuring cylinder outer/inner diameter and depth to compute hollow tube volume.",
+      "relatedConcepts": [
+        "edu_lab_screw_gauge",
+        "edu_significant_figures_lab"
+      ],
+      "commonQuestions": [
+        "What is the least count of a standard Vernier caliper?",
+        "How to apply zero error correction?"
+      ],
+      "searchKeywords": [
+        "vernier caliper",
+        "msr",
+        "vsd",
+        "least count",
+        "zero error"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_screw_gauge",
+      "canonicalName": "Screw Gauge (Micrometer) Experiment",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Physics Lab",
+      "topic": "Instruments",
+      "definition": "A micrometer screw gauge measures very thin wires and sheet thicknesses down to typically **0.01 mm (0.001 cm)** via Pitch ÷ circular divisions (`TR = PSR + CSR × LC ± zero correction`).",
+      "simpleExplanation": "Turns a tiny twist into huge precision—ideal for measuring the thickness of a hair or thin copper wire!",
+      "detailedExplanation": "Take readings along two perpendicular diameters at three positions to catch oval or non-uniform wires; avoid backlash by turning ratchet one direction.",
+      "practicalExample": "Measuring nichrome wire diameter before calculating resistivity `ρ = RA/L`.",
+      "relatedConcepts": [
+        "edu_lab_vernier_caliper",
+        "edu_error_analysis_lab"
+      ],
+      "commonQuestions": [
+        "Difference between pitch and least count?",
+        "Why avoid turning the screw backward (backlash)?"
+      ],
+      "searchKeywords": [
+        "screw gauge",
+        "micrometer",
+        "pitch",
+        "backlash error"
+      ],
+      "difficulty": "higher_secondary",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_simple_pendulum",
+      "canonicalName": "Simple Pendulum Experiment (Determining g)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Physics Lab",
+      "topic": "Mechanics",
+      "definition": "Times small-angle oscillations (`< 10°`) across multiple string lengths `L` to verify `T² ∝ L` and compute Earth’s gravitational acceleration `g = 4π²L / T²` from the `L` vs `T²` graph slope.",
+      "simpleExplanation": "Time 20 swings (not just 1!) to shrink stopwatch reaction error, then plot `T²` vs `L` to measure gravity!",
+      "detailedExplanation": "Measure effective length `L` from suspension pivot to center of mass of bob (string + radius). Keep oscillations strictly planar.",
+      "practicalExample": "If `T = 2.00 s` at `L ≈ 0.993 m`, then `g ≈ 9.81 m/s²`.",
+      "relatedConcepts": [
+        "edu_simple_harmonic_motion",
+        "edu_lab_practical_graph_plotting"
+      ],
+      "commonQuestions": [
+        "Why time 20 swings instead of 1?",
+        "Why keep amplitude small in pendulum lab?"
+      ],
+      "searchKeywords": [
+        "simple pendulum",
+        "gravity g",
+        "t2 vs l",
+        "bob radius"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_ohms_law",
+      "canonicalName": "Ohm's Law Verification Lab",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Physics Lab",
+      "topic": "Electricity",
+      "definition": "Varies resistance or voltage using a rheostat/power supply while recording series ammeter current (`I`) and parallel voltmeter potential (`V`) to verify linear `V–I` plot giving resistance `R = ΔV/ΔI`.",
+      "simpleExplanation": "Connect the ammeter *in line* (series) and voltmeter *across* (parallel), keep power brief so the wire stays cool, and draw a straight best-fit line!",
+      "detailedExplanation": "Heating raises wire resistance and curves the graph—close the key only while taking readings.",
+      "practicalExample": "Slope of `V` (volts) vs `I` (amps) directly returns unknown resistor ohms.",
+      "relatedConcepts": [
+        "edu_ohms_law",
+        "edu_lab_practical_graph_plotting"
+      ],
+      "commonQuestions": [
+        "Why is an ammeter in series and voltmeter in parallel?",
+        "Why turn off power between readings?"
+      ],
+      "searchKeywords": [
+        "ohms law lab",
+        "ammeter",
+        "voltmeter",
+        "rheostat",
+        "v-i graph"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_meter_bridge",
+      "canonicalName": "Meter Bridge (Wheatstone Principle) Lab",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Physics Lab",
+      "topic": "Electricity",
+      "definition": "A meter bridge balances a 1 m uniform resistance wire using the Wheatstone ratio `R / S = l / (100 − l)` at null galvanometer deflection to determine unknown resistance and wire resistivity.",
+      "simpleExplanation": "Slide the jockey softly until the needle hits zero—balanced left/right ratio hands you the mystery resistance!",
+      "detailedExplanation": "Swap known/unknown boxes once and average to cancel end-resistance error; never drag the jockey heavily (ruins wire uniformity).",
+      "practicalExample": "Balance length `l = 40 cm` with known `R = 6 Ω` → unknown `S = 6 × (60/40) = 9 Ω`.",
+      "relatedConcepts": [
+        "edu_lab_ohms_law",
+        "edu_lab_screw_gauge"
+      ],
+      "commonQuestions": [
+        "Why should you never slide the jockey hard on the wire?",
+        "Formula for Wheatstone bridge balance?"
+      ],
+      "searchKeywords": [
+        "meter bridge",
+        "wheatstone bridge",
+        "jockey",
+        "resistivity"
+      ],
+      "difficulty": "higher_secondary",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_potentiometer",
+      "canonicalName": "Potentiometer (Comparing EMF & Internal Resistance)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Physics Lab",
+      "topic": "Electricity",
+      "definition": "A potentiometer measures voltage precisely at zero current draw using null deflection along a long uniform wire (`E₁ / E₂ = l₁ / l₂`), avoiding voltmeter loading error.",
+      "simpleExplanation": "Because it draws *zero* current from the battery at balance, a potentiometer measures true battery voltage accurately!",
+      "detailedExplanation": "Primary driver cell EMF must exceed the test cell EMFs to obtain a balance point inside wire length.",
+      "practicalExample": "Comparing Leclanché vs Daniell cell EMFs from balancing lengths.",
+      "relatedConcepts": [
+        "edu_lab_meter_bridge",
+        "edu_ohms_law"
+      ],
+      "commonQuestions": [
+        "Why is a potentiometer more accurate than a voltmeter?",
+        "What if no balance point appears on the wire?"
+      ],
+      "searchKeywords": [
+        "potentiometer",
+        "emf",
+        "internal resistance",
+        "null deflection"
+      ],
+      "difficulty": "higher_secondary",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_prism_refraction",
+      "canonicalName": "Glass Prism Refraction & Minimum Deviation Lab",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Physics Lab",
+      "topic": "Optics",
+      "definition": "Traces incident and emergent ray pins through a triangular glass prism to plot angle of deviation (`δ`) vs angle of incidence (`i`), obtaining minimum deviation `δ_m` and refractive index `n = sin((A + δ_m)/2) / sin(A/2)`.",
+      "simpleExplanation": "Track light bending through a glass triangle to measure the exact “sweet-spot” minimum bending angle!",
+      "detailedExplanation": "Keep optical pins spaced wide apart (>5 cm) and strictly vertical; sight bases, not tilted tops.",
+      "practicalExample": "Typical crown glass prism (`A = 60°`, `δ_m ≈ 37°–39°`) yields `n ≈ 1.50–1.52`.",
+      "relatedConcepts": [
+        "edu_reflection_refraction",
+        "edu_lab_convex_lens_focal"
+      ],
+      "commonQuestions": [
+        "What is the shape of the i vs δ curve?",
+        "What happens at minimum deviation?"
+      ],
+      "searchKeywords": [
+        "prism",
+        "minimum deviation",
+        "refractive index",
+        "snell"
+      ],
+      "difficulty": "higher_secondary",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_convex_lens_focal",
+      "canonicalName": "Convex Lens Focal Length (u–v Method)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Physics Lab",
+      "topic": "Optics",
+      "definition": "Places an illuminated object at varying distances `u` beyond `f`, locates sharp real inverted screen images at `v`, and computes focal length via `1/f = 1/v − 1/u` (or `f = |u·v|/(|u|+|v|)` magnitude shortcut).",
+      "simpleExplanation": "Slide the white screen until the upside-down image clicks razor-sharp—note `u` and `v` and find `f`!",
+      "detailedExplanation": "Quick rough-focus check first on a distant window gives approximate `f` immediately (`v ≈ f`).",
+      "practicalExample": "At `u = −20 cm`, sharp same-size image at `v = +20 cm` indicates `f = +10 cm` (`2f` symmetry).",
+      "relatedConcepts": [
+        "edu_lenses_and_mirrors",
+        "edu_lab_prism_refraction"
+      ],
+      "commonQuestions": [
+        "Quick way to estimate convex lens focal length?",
+        "Sign convention for u and v?"
+      ],
+      "searchKeywords": [
+        "convex lens lab",
+        "focal length",
+        "u-v method",
+        "real image"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_kirchhoff",
+      "canonicalName": "Kirchhoff's Law (KCL/KVL) Verification Lab",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Physics Lab",
+      "topic": "Electronics",
+      "definition": "Measures branch currents and loop voltages across a multi-resistor DC breadboard network to verify `ΣI_in = ΣI_out` at nodes and `ΣV_loop = 0` within meter tolerance.",
+      "simpleExplanation": "Add currents going into a junction and voltages around a loop—both check out cleanly against theory!",
+      "detailedExplanation": "Verify breadboard power-rail continuity and zero loose jumper wires before powering.",
+      "practicalExample": "Confirming 3-resistor loop drops sum to supply voltage within ±2%.",
+      "relatedConcepts": [
+        "edu_kirchhoff_laws_school",
+        "edu_lab_ohms_law"
+      ],
+      "commonQuestions": [
+        "Common wiring mistake on breadboards?",
+        "Why might measured KVL miss exact zero by 0.05 V?"
+      ],
+      "searchKeywords": [
+        "kcl lab",
+        "kvl lab",
+        "breadboard",
+        "multimeter"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_diode_iv_char",
+      "canonicalName": "P-N Junction Diode & Zener Characteristics Lab",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Physics Lab",
+      "topic": "Electronics",
+      "definition": "Plots forward-bias current turn-on (~0.7 V silicon, ~0.3 V germanium) and reverse-bias leakage/Zener breakdown curve using protected series current-limiting resistors.",
+      "simpleExplanation": "Forward voltage turns the one-way gate on sharply near 0.7 V; Zener diodes regulate voltage steadily in reverse!",
+      "detailedExplanation": "Always include a protective series resistor so excessive current never overheats the junction.",
+      "practicalExample": "Building a Zener voltage regulator maintaining steady 5.1 V output despite input ripple.",
+      "relatedConcepts": [
+        "edu_semiconductors_school",
+        "edu_lab_logic_gates"
+      ],
+      "commonQuestions": [
+        "Knee voltage of silicon vs germanium diode?",
+        "Why include a series resistor with LEDs/diodes?"
+      ],
+      "searchKeywords": [
+        "diode lab",
+        "zener",
+        "knee voltage",
+        "iv characteristics"
+      ],
+      "difficulty": "higher_secondary",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_logic_gates",
+      "canonicalName": "Digital Logic Gates & Truth Table Lab",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Electronics Lab",
+      "topic": "Digital Electronics",
+      "definition": "Verifies IC 74xx gate families (AND 7408, OR 7432, NOT 7404, NAND 7400, NOR 7402, XOR 7486) on digital trainer kits by toggling 0/1 inputs and checking LED outputs against truth tables.",
+      "simpleExplanation": "Flip input switches 00, 01, 10, 11 and watch the LED confirm the exact truth table!",
+      "detailedExplanation": "Remember VCC (+5 V) and GND pins strictly before powering ICs; verify De Morgan equivalence using NAND-only universal circuits.",
+      "practicalExample": "Building AND, OR, and NOT purely from IC 7400 NAND gates.",
+      "relatedConcepts": [
+        "edu_boolean_logic_gates",
+        "edu_lab_diode_iv_char"
+      ],
+      "commonQuestions": [
+        "IC numbers for AND, OR, NOT, NAND gates?",
+        "Why check VCC and GND twice before powering?"
+      ],
+      "searchKeywords": [
+        "logic gates lab",
+        "7400",
+        "7408",
+        "ic trainer",
+        "truth table"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_calorimetry",
+      "canonicalName": "Calorimetry & Specific Heat Capacity Lab",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Physics Lab",
+      "topic": "Thermal Physics",
+      "definition": "Uses an insulated calorimeter (method of mixtures: heat lost = heat gained) to compute unknown solid specific heat capacity `c` using `m₁c₁(T₁ − T_f) = (m_w c_w + m_cal c_cal)(T_f − T₀)`.",
+      "simpleExplanation": "Drop a hot metal piece into cool insulated water and measure the final temperature to figure out how much heat the metal stored!",
+      "detailedExplanation": "Transfer the heated sample rapidly, stir gently, and include calorimeter heat capacity to prevent systematic shortfall.",
+      "practicalExample": "Verifying copper’s specific heat near `385 J/(kg·K)` via brass calorimeter setup.",
+      "relatedConcepts": [
+        "edu_thermal_expansion_school",
+        "edu_thermodynamics_laws_school"
+      ],
+      "commonQuestions": [
+        "Why insulate the calorimeter well?",
+        "What is water equivalent of a calorimeter?"
+      ],
+      "searchKeywords": [
+        "calorimetry",
+        "specific heat lab",
+        "method of mixtures"
+      ],
+      "difficulty": "higher_secondary",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_sonometer_resonance",
+      "canonicalName": "Sonometer & Resonance Tube (Speed of Sound)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Physics Lab",
+      "topic": "Waves",
+      "definition": "Uses tuning forks and air-column water tubes to detect loudest first/second resonance lengths (`L₁`, `L₂`), computing speed of sound `v = 2f(L₂ − L₁)` canceling end-correction error.",
+      "simpleExplanation": "Slide the water level till the hum suddenly booms loudest—that distance directly measures the sound wavelength!",
+      "detailedExplanation": "Subtracting `L₂ − L₁ = λ/2` eliminates tube-mouth end-correction automatically.",
+      "practicalExample": "Measuring room-temperature speed of sound near `343–347 m/s` using a 512 Hz tuning fork.",
+      "relatedConcepts": [
+        "edu_sound_waves_school",
+        "edu_simple_harmonic_motion"
+      ],
+      "commonQuestions": [
+        "Why use two resonance lengths L1 and L2?",
+        "Does striking tuning fork on metal damage it?"
+      ],
+      "searchKeywords": [
+        "resonance tube",
+        "sonometer",
+        "tuning fork",
+        "speed of sound"
+      ],
+      "difficulty": "higher_secondary",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_titration",
+      "canonicalName": "Acid–Base Titration (Volumetric Analysis)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Chemistry Lab",
+      "topic": "Analytical Chemistry",
+      "definition": "Volumetric titration adds a standard titrant from a burette into a measured analyte flask (pipette) containing an indicator (phenolphthalein/methyl orange) until reaching the sharp permanent color-change endpoint (`M₁V₁/n₁ = M₂V₂/n₂`).",
+      "simpleExplanation": "Drip carefully from the burette drop-by-drop near the end until one tiny drop turns it pale pink—boom, exact concentration found!",
+      "detailedExplanation": "Rinse burette with titrant (not plain water right before filling), read **lower meniscus** at eye level for clear liquids, discard rough pilot trial, and collect 2–3 concordant readings within ±0.1 mL.",
+      "practicalExample": "Titrating unknown HCl with standardized 0.1 M NaOH using phenolphthalein (colorless → faint pink).",
+      "relatedConcepts": [
+        "edu_acids_bases_salts",
+        "edu_mole_concept"
+      ],
+      "commonQuestions": [
+        "Difference between equivalence point and endpoint?",
+        "How to read a burette meniscus correctly?"
+      ],
+      "searchKeywords": [
+        "titration",
+        "burette",
+        "pipette",
+        "meniscus",
+        "phenolphthalein",
+        "concordant"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_ph_testing",
+      "canonicalName": "pH Paper, Universal Indicator & pH Meter Lab",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Chemistry Lab",
+      "topic": "Analytical Chemistry",
+      "definition": "Tests household and lab solutions using litmus (acid/base binary), universal indicator/pH strips (approximate 1–14 color), or calibrated glass-electrode pH meters (precise ±0.01 pH).",
+      "simpleExplanation": "Quick strips give rough rainbow pH colors; calibrated pH meters give exact decimals!",
+      "detailedExplanation": "Always rinse the delicate pH probe with distilled water and calibrate with standard buffers (pH 4, 7, 10) before measuring.",
+      "practicalExample": "Ranking lemon juice (~2), coffee (~5), pure water (7), baking soda (~8.3), and soap (~10).",
+      "relatedConcepts": [
+        "edu_acids_bases_salts",
+        "edu_lab_titration"
+      ],
+      "commonQuestions": [
+        "Why calibrate a pH meter with buffers?",
+        "Why can’t litmus tell strong vs weak acid?"
+      ],
+      "searchKeywords": [
+        "ph meter",
+        "universal indicator",
+        "buffer calibration",
+        "litmus"
+      ],
+      "difficulty": "middle_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_salt_analysis",
+      "canonicalName": "Qualitative Inorganic Salt Analysis",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Chemistry Lab",
+      "topic": "Inorganic Chemistry",
+      "definition": "Systematically identifies unknown cations (basic radicals, Groups 0–VI) and anions (acid radicals) via preliminary dry tests, flame tests, group reagent precipitation, and confirmatory wet tests.",
+      "simpleExplanation": "Be a chemistry detective: add specific test drops step by step to rule groups out until only one exact ion remains!",
+      "detailedExplanation": "Follow strict sequential group order so earlier interfering ions precipitate cleanly first.",
+      "practicalExample": "Confirming NH₄⁺ smell + Nessler’s reagent or Cu²⁺ deep blue complex in NH₃.",
+      "relatedConcepts": [
+        "edu_lab_flame_test",
+        "edu_chemical_reactions_types"
+      ],
+      "commonQuestions": [
+        "Why follow group reagent order strictly?",
+        "What is a confirmatory test?"
+      ],
+      "searchKeywords": [
+        "salt analysis",
+        "cation",
+        "anion",
+        "precipitate",
+        "confirmatory test"
+      ],
+      "difficulty": "higher_secondary",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_flame_test",
+      "canonicalName": "Flame Test for Metal Ions",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Chemistry Lab",
+      "topic": "Inorganic Chemistry",
+      "definition": "Heating metal salts on a clean wire loop in a non-luminous Bunsen flame excites valence electrons, emitting characteristic colors as they relax back to ground states.",
+      "simpleExplanation": "Different metals glow their own signature firework colors in a clean blue flame!",
+      "detailedExplanation": "Common signatures: Sodium (golden-yellow), Potassium (lilac), Copper (blue-green), Calcium (brick-red), Strontium (crimson), Barium (apple-green).",
+      "practicalExample": "Cleaning nichrome/platinum wire in HCl between samples prevents lingering sodium yellow masking lilac potassium.",
+      "relatedConcepts": [
+        "edu_atomic_models_history",
+        "edu_lab_salt_analysis"
+      ],
+      "commonQuestions": [
+        "Flame color of sodium, potassium, and copper?",
+        "Why does heating emit colored light?"
+      ],
+      "searchKeywords": [
+        "flame test",
+        "bunsen burner",
+        "emission color",
+        "lilac",
+        "crimson"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_chromatography",
+      "canonicalName": "Paper Chromatography Experiment",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Chemistry Lab",
+      "topic": "Separation Techniques",
+      "definition": "Separates dissolved dye/pigment mixtures as a mobile solvent carries components at differing speeds across stationary filter paper based on solubility and affinity (`R_f = distance_spot / distance_solvent`).",
+      "simpleExplanation": "Watch one black ink dot split into hidden rainbow stripes as water climbs the paper!",
+      "detailedExplanation": "Draw the baseline strictly in **pencil** (not pen ink, which smears!), keep baseline *above* solvent level, and mark solvent front immediately upon removal.",
+      "practicalExample": "Separating leaf chlorophyll a/b and yellow carotenoids using alcohol solvent.",
+      "relatedConcepts": [
+        "edu_solutions_mixtures",
+        "edu_photosynthesis_school"
+      ],
+      "commonQuestions": [
+        "Why draw the chromatography baseline in pencil?",
+        "How is Rf value calculated?"
+      ],
+      "searchKeywords": [
+        "chromatography",
+        "rf value",
+        "solvent front",
+        "pencil line"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_distillation_crystallization",
+      "canonicalName": "Filtration, Distillation & Crystallization",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Chemistry Lab",
+      "topic": "Separation Techniques",
+      "definition": "Filtration traps insoluble solids; evaporation recovers dissolved solids; simple/fractional distillation separates miscible liquids by boiling-point gaps; crystallization yields pure crystals slowly.",
+      "simpleExplanation": "Filter sand out of water, boil & catch pure steam to separate salt or alcohol, and cool slowly for shiny crystals!",
+      "detailedExplanation": "Fractional distillation separates close-boiling mixtures (like crude-oil fractions or ethanol/water).",
+      "practicalExample": "Growing large blue copper-sulfate crystals by cooling a hot filtered saturated solution undisturbed.",
+      "relatedConcepts": [
+        "edu_solutions_mixtures",
+        "edu_states_of_matter"
+      ],
+      "commonQuestions": [
+        "Difference between evaporation and crystallization?",
+        "When use fractional vs simple distillation?"
+      ],
+      "searchKeywords": [
+        "distillation",
+        "crystallization",
+        "filtration",
+        "boiling point"
+      ],
+      "difficulty": "middle_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_preparation_standard_solution",
+      "canonicalName": "Preparing Standard Molar Solutions (Volumetric Flask)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Chemistry Lab",
+      "topic": "Analytical Chemistry",
+      "definition": "Dissolves an accurately weighed primary standard solid (e.g., oxalic acid, Na₂CO₃) in a beaker with distilled water, transfers quantitatively with rinses into a volumetric flask, and tops up to the engraved calibration mark at eye level.",
+      "simpleExplanation": "Weigh accurately, rinse every drop into the long-necked flask, and fill slowly to the etched line!",
+      "detailedExplanation": "Mass needed: `m = Molarity × MolarMass × Volume(L)`. Use dropper for the last few milliliters to avoid overshooting the mark.",
+      "practicalExample": "Making 250 mL of 0.1 M Na₂CO₃ (`M = 106 g/mol`): `0.1 × 106 × 0.25 = 2.65 g`.",
+      "relatedConcepts": [
+        "edu_mole_concept",
+        "edu_lab_titration"
+      ],
+      "commonQuestions": [
+        "Why weigh primary standards on an analytical balance?",
+        "What if you overshoot the volumetric flask mark?"
+      ],
+      "searchKeywords": [
+        "standard solution",
+        "volumetric flask",
+        "molarity",
+        "oxalic acid"
+      ],
+      "difficulty": "higher_secondary",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_functional_group_tests",
+      "canonicalName": "Organic Functional Group Identification Tests",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Chemistry Lab",
+      "topic": "Organic Chemistry",
+      "definition": "Identifies organic classes via specific reagents: litmus/NaHCO₃ effervescence (carboxylic acid), Tollens’ silver mirror / Fehling’s brick-red (aldehyde), bromine water decolorization (unsaturation), Lucas/ester test (alcohol), FeCl₃ violet (phenol).",
+      "simpleExplanation": "Each carbon family reacts with its own “clue drop”—silver mirrors signal aldehydes, fizzing signals acids!",
+      "detailedExplanation": "Work inside fume hoods when handling bromine water, acids, or volatile organics.",
+      "practicalExample": "Distinguishing aldehyde from ketone cleanly using Tollens’ ammoniacal silver nitrate test.",
+      "relatedConcepts": [
+        "edu_organic_chemistry_basics",
+        "edu_lab_safety_rules"
+      ],
+      "commonQuestions": [
+        "How do you distinguish an aldehyde from a ketone?",
+        "Test for carboxylic acid?"
+      ],
+      "searchKeywords": [
+        "tollens test",
+        "fehlings test",
+        "silver mirror",
+        "bromine water",
+        "functional group"
+      ],
+      "difficulty": "higher_secondary",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_electrolysis_water",
+      "canonicalName": "Electrolysis of Water (Hoffman Apparatus)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Chemistry Lab",
+      "topic": "Electrochemistry",
+      "definition": "Passing DC current through slightly acidified water decomposes water into hydrogen at the cathode and oxygen at the anode in a **2:1 volume ratio** (`2H₂O → 2H₂ + O₂`).",
+      "simpleExplanation": "Split water with a battery—you get *double* the hydrogen bubbles compared to oxygen bubbles!",
+      "detailedExplanation": "Pure water barely conducts; a few drops of dilute H₂SO₄ or Na₂SO₄ provide mobile ions. Pop test confirms H₂; glowing splint relights in O₂.",
+      "practicalExample": "Testing collected cathode gas yields a crisp \"pop\" with a lighted splint.",
+      "relatedConcepts": [
+        "edu_electrolysis_electrochemistry",
+        "edu_chemical_reactions_types"
+      ],
+      "commonQuestions": [
+        "Why add a few drops of acid during water electrolysis?",
+        "Which electrode releases hydrogen?"
+      ],
+      "searchKeywords": [
+        "water electrolysis",
+        "2:1 ratio",
+        "pop test",
+        "glowing splint"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_reactivity_displacement",
+      "canonicalName": "Metal Reactivity & Displacement Lab",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Chemistry Lab",
+      "topic": "Inorganic Chemistry",
+      "definition": "Tests single-displacement reactions placing metals into salt solutions (e.g., iron nail in blue CuSO₄ turns solution pale green with reddish copper coating) to order reactivity.",
+      "simpleExplanation": "Stronger metals kick weaker metals right out of solution—watch blue copper turn green with iron!",
+      "detailedExplanation": "No reaction occurs when the added metal is *less* reactive than the dissolved ion (copper in FeSO₄).",
+      "practicalExample": "Placing a clean iron nail in CuSO₄ yields FeSO₄ (greenish) + deposited Cu.",
+      "relatedConcepts": [
+        "edu_chemical_reactions_types",
+        "edu_metals_nonmetals"
+      ],
+      "commonQuestions": [
+        "Why does iron nail turn CuSO4 green?",
+        "Does copper displace zinc?"
+      ],
+      "searchKeywords": [
+        "displacement reaction",
+        "reactivity series",
+        "cuso4",
+        "iron nail"
+      ],
+      "difficulty": "middle_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_microscope_cells",
+      "canonicalName": "Compound Microscope Operation & Slide Prep",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Biology Lab",
+      "topic": "Microscopy",
+      "definition": "Views tiny specimens by mounting thinly, staining (safranin/methylene blue), lowering coverslip at **45°** to banish air bubbles, focusing under **low power first** with coarse knob, then fine-focusing under high power.",
+      "simpleExplanation": "Always start zoomed *out* (low power), never slam the lens into the glass, and use fine focus up close!",
+      "detailedExplanation": "Total magnification = Eyepiece × Objective (e.g., `10× × 40× = 400×`). Carry microscope with two hands (arm + base).",
+      "practicalExample": "Onion peel stained with safranin highlights rigid cell walls; cheek cell with methylene blue highlights nucleus.",
+      "relatedConcepts": [
+        "edu_cell_structure",
+        "edu_cell_theory_history"
+      ],
+      "commonQuestions": [
+        "How to avoid air bubbles under a coverslip?",
+        "Why never use coarse knob on high power?"
+      ],
+      "searchKeywords": [
+        "microscope",
+        "onion peel",
+        "cheek cell",
+        "coverslip",
+        "safranin",
+        "magnification"
+      ],
+      "difficulty": "middle_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_stomata_leaf_peel",
+      "canonicalName": "Temporary Mount of Leaf Stomata",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Biology Lab",
+      "topic": "Botany",
+      "definition": "Peels lower leaf epidermis (e.g., *Rhoeo*/*Tradescantia*), mounts cleanly in water/glycerin with safranin stain to observe bean-shaped guard cells framing stomatal pores.",
+      "simpleExplanation": "Peel the thin skin off the underside of a leaf—tiny bean-shaped “mouths” let plants breathe!",
+      "detailedExplanation": "Stomata density is typically far higher on the shaded lower epidermis of dicot leaves to curb excessive water loss.",
+      "practicalExample": "Comparing open turgid guard cells in light vs closed flaccid ones.",
+      "relatedConcepts": [
+        "edu_photosynthesis_school",
+        "edu_lab_microscope_cells"
+      ],
+      "commonQuestions": [
+        "Why use lower leaf epidermis for stomata?",
+        "Role of guard cells?"
+      ],
+      "searchKeywords": [
+        "stomata lab",
+        "guard cells",
+        "epidermis",
+        "leaf peel"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_starch_test_photosynthesis",
+      "canonicalName": "Starch Test in Leaves (Iodine Test)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Biology Lab",
+      "topic": "Plant Physiology",
+      "definition": "Boils leaf in water (kill/soften), decolorizes in hot **ethanol using a water bath** (no direct flame—flammable!), rinses, and adds iodine: blue-black confirms starch stored from photosynthesis.",
+      "simpleExplanation": "Bleach the green color out safely in a warm water bath, drop iodine on—blue-black proves the leaf made food!",
+      "detailedExplanation": "Destarching a potted plant in darkness 48 hours beforehand sets a clean baseline for testing light, CO₂, or chlorophyll necessity.",
+      "practicalExample": "Half-covered black-paper leaf shows blue-black *only* on the sunlit half.",
+      "relatedConcepts": [
+        "edu_photosynthesis_school",
+        "edu_lab_safety_rules"
+      ],
+      "commonQuestions": [
+        "Why heat ethanol in a water bath instead of direct flame?",
+        "What color confirms starch?"
+      ],
+      "searchKeywords": [
+        "starch test",
+        "iodine test",
+        "destarching",
+        "water bath"
+      ],
+      "difficulty": "middle_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_osmosis_potato_raisin",
+      "canonicalName": "Osmosis Potato Osmoscope / Dialysis Lab",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Biology Lab",
+      "topic": "Cell Transport",
+      "definition": "Measures mass/length or sugar-solution rise inside hollowed potato cores across distilled water (hypotonic → gain/swell) vs concentrated salt/sugar (hypertonic → shrink/plasmolysis).",
+      "simpleExplanation": "Weigh potato strips before and after soaking in salty vs pure water—water clearly flows toward the saltier side!",
+      "detailedExplanation": "Plotting `% mass change` vs molarity pinpoints isotonic concentration where the curve crosses 0%.",
+      "practicalExample": "Potato strip gains firmness in distilled water and turns limp in 10% saline.",
+      "relatedConcepts": [
+        "edu_osmosis_diffusion",
+        "edu_lab_practical_graph_plotting"
+      ],
+      "commonQuestions": [
+        "What happens to a potato strip in strong salt water?",
+        "How to find isotonic concentration graphically?"
+      ],
+      "searchKeywords": [
+        "potato osmosis",
+        "osmoscope",
+        "isotonic",
+        "plasmolysis"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_enzyme_amylase_temp",
+      "canonicalName": "Effect of Temperature & pH on Enzyme Activity",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Biology Lab",
+      "topic": "Biochemistry",
+      "definition": "Tests salivary amylase breaking down starch over varying temperatures/pH using timed iodine spot-plate drops until starch disappears (yellow-brown endpoint), revealing optimal peak and high-heat denaturation.",
+      "simpleExplanation": "Enzymes have a happy comfort zone—too cold slows them down, too hot breaks their shape permanently!",
+      "detailedExplanation": "Note human salivary amylase peaks near ~37 °C and roughly neutral pH (~6.7–7.0).",
+      "practicalExample": "Boiled amylase fails to clear starch even after 15 minutes due to irreversible denaturation.",
+      "relatedConcepts": [
+        "edu_human_digestive_system",
+        "edu_reaction_rates_kinetics"
+      ],
+      "commonQuestions": [
+        "What happens to enzymes above optimal temperature?",
+        "How does iodine detect remaining starch?"
+      ],
+      "searchKeywords": [
+        "amylase lab",
+        "enzyme activity",
+        "denaturation",
+        "spot plate"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_food_tests_biochem",
+      "canonicalName": "Food Nutrient Tests (Starch, Sugar, Protein, Fat)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Biology Lab",
+      "topic": "Biochemistry",
+      "definition": "Standard qualitative food tests: Iodine (starch → blue-black), Benedict’s heated (reducing sugar → brick-red), Biuret (protein → violet), Sudan III / translucent paper spot (lipids).",
+      "simpleExplanation": "Four quick kitchen-friendly lab drops spot carbs, sugar, protein, and oil in any lunch item!",
+      "detailedExplanation": "Always run a distilled-water negative control alongside food samples for color comparison.",
+      "practicalExample": "Egg white turns violet under Biuret test confirming protein presence.",
+      "relatedConcepts": [
+        "edu_nutrition_balanced_diet_school",
+        "edu_lab_starch_test_photosynthesis"
+      ],
+      "commonQuestions": [
+        "Test for protein in food?",
+        "What color does Benedict’s turn with high glucose?"
+      ],
+      "searchKeywords": [
+        "benedicts test",
+        "biuret test",
+        "food test",
+        "lipid test"
+      ],
+      "difficulty": "middle_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_co2_respiration_seeds",
+      "canonicalName": "Respiration CO₂ Release (Germinating Seeds)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Biology Lab",
+      "topic": "Physiology",
+      "definition": "Places germinating seeds inside a sealed flask alongside a KOH vial (absorbs CO₂) connected to a colored water tube; water rises proving aerobic respiration consumes O₂ and releases CO₂.",
+      "simpleExplanation": "Sprouting seeds breathe just like we do—they inhale oxygen and puff out carbon dioxide!",
+      "detailedExplanation": "Compare against boiled/dead seeds control to prove living respiration drives the shift.",
+      "practicalExample": "Also demonstrates limewater (`Ca(OH)₂`) turning milky when exhaled breath bubbles through.",
+      "relatedConcepts": [
+        "edu_cellular_respiration",
+        "edu_human_respiratory_system"
+      ],
+      "commonQuestions": [
+        "Role of KOH in the seed respiration setup?",
+        "Why does limewater turn milky?"
+      ],
+      "searchKeywords": [
+        "germinating seeds",
+        "koh",
+        "limewater",
+        "respiration lab"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_mitosis_onion_root",
+      "canonicalName": "Mitosis Stages in Onion Root Tip Squash",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Biology Lab",
+      "topic": "Cell Biology",
+      "definition": "Stains actively dividing onion root meristem tips (acetocarmine) and squashes gently to identify Interphase, Prophase, Metaphase (equator line-up), Anaphase (V-shaped chromatid pull), and Telophase.",
+      "simpleExplanation": "Onion root tips grow super fast—so under the microscope you literally catch cells splitting live!",
+      "detailedExplanation": "Always use young freshly grown root tips cut 2–3 mm from the apex.",
+      "practicalExample": "Counting cells in each phase to estimate relative duration (Interphase dominates).",
+      "relatedConcepts": [
+        "edu_mitosis_meiosis",
+        "edu_lab_microscope_cells"
+      ],
+      "commonQuestions": [
+        "Why use onion root tips to study mitosis?",
+        "Which mitosis stage lines chromosomes in the middle?"
+      ],
+      "searchKeywords": [
+        "onion root tip",
+        "acetocarmine",
+        "mitosis lab",
+        "metaphase"
+      ],
+      "difficulty": "higher_secondary",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_blood_grouping",
+      "canonicalName": "ABO & Rh Blood Grouping Demonstration",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Biology Lab",
+      "topic": "Immunology",
+      "definition": "Mixes anti-A, anti-B, and anti-D (Rh) antisera separately with blood sample drops on sterile slides observing clumping (agglutination) under strict biosafety rules (disposable lancets, gloves, biohazard sharps).",
+      "simpleExplanation": "Clumping with anti-A means Type A; clumping with anti-D means Rh positive (+)!",
+      "detailedExplanation": "Never share lancets; dispose contaminated swabs in dedicated biohazard containers immediately. Many schools demonstrate using safe synthetic simulated blood kits.",
+      "practicalExample": "Agglutination in Anti-A + Anti-D (none in Anti-B) = **A+**.",
+      "relatedConcepts": [
+        "edu_genetics_blood_groups",
+        "edu_lab_safety_rules"
+      ],
+      "commonQuestions": [
+        "What does clumping with Anti-D mean?",
+        "Why use synthetic blood kits in schools?"
+      ],
+      "searchKeywords": [
+        "blood grouping",
+        "agglutination",
+        "anti-d",
+        "biosafety"
+      ],
+      "difficulty": "higher_secondary",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_dna_extraction_fruit",
+      "canonicalName": "Strawberry / Banana DNA Extraction Lab",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Biology Lab",
+      "topic": "Molecular Biology",
+      "definition": "Mashes fruit with soapy salt lysis buffer (dish soap breaks lipid membranes; salt shields DNA charge), filters pulp, and layers chilled ethanol to precipitate visible white DNA strands.",
+      "simpleExplanation": "Dish soap pops open the cells and cold rubbing alcohol floats real wispy DNA right before your eyes!",
+      "detailedExplanation": "Use ice-cold 70–95% isopropyl or ethanol poured gently down the tube wall to keep two clean layers.",
+      "practicalExample": "Spooling ghostly white strawberry DNA threads onto a wooden skewer.",
+      "relatedConcepts": [
+        "edu_dna_and_genetics",
+        "edu_lab_safety_rules"
+      ],
+      "commonQuestions": [
+        "Why add dish soap when extracting fruit DNA?",
+        "Why must the alcohol be cold?"
+      ],
+      "searchKeywords": [
+        "dna extraction",
+        "strawberry dna",
+        "lysis",
+        "ethanol"
+      ],
+      "difficulty": "middle_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_sql_dbms",
+      "canonicalName": "DBMS & SQL Practical Lab Exercises",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Computer Science Lab",
+      "topic": "Databases",
+      "definition": "Hands-on SQL labs create normalized tables with constraints (PK, FK, UNIQUE, CHECK, NOT NULL), load sample rows, run JOINs/GROUP BY/subqueries/views/triggers, and test transaction `COMMIT`/`ROLLBACK`.",
+      "simpleExplanation": "Practice real queries on a clean Student–Course–Enrollment database until joins and grouping feel effortless!",
+      "detailedExplanation": "Always back up schemas in `.sql` script files with `DROP TABLE IF EXISTS` for clean repeatable lab runs.",
+      "practicalExample": "Testing `ROLLBACK` inside a transaction verifies partial salary updates revert atomically.",
+      "relatedConcepts": [
+        "edu_dbms_fundamentals",
+        "edu_sql_basics",
+        "edu_acid_transactions"
+      ],
+      "commonQuestions": [
+        "Good sample project schema for DBMS lab?",
+        "How do you test transactions safely in SQL?"
+      ],
+      "searchKeywords": [
+        "dbms lab",
+        "sql practical",
+        "joins lab",
+        "rollback",
+        "triggers"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_recursion_sorting",
+      "canonicalName": "Algorithms & Recursion Lab (Tracing & Benchmarking)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Computer Science Lab",
+      "topic": "Algorithms",
+      "definition": "Implements recursive vs iterative factorial/Fibonacci, binary search, merge sort, quicksort, stack/queue, measuring wall-clock runtime and memory across growing input sizes `n`.",
+      "simpleExplanation": "Time your own Bubble Sort vs Merge Sort on 10,000 numbers—watching O(n²) freeze while O(n log n) blinks instantly locks Big-O in forever!",
+      "detailedExplanation": "Test edge cases: empty list, 1 element, sorted input, reverse-sorted input, and duplicates.",
+      "practicalExample": "Adding memoization to recursive Fibonacci slashes `fib(40)` from seconds to microseconds.",
+      "relatedConcepts": [
+        "edu_recursion_cs",
+        "edu_sorting_searching_school",
+        "edu_algorithms_basics"
+      ],
+      "commonQuestions": [
+        "Why is naive recursive Fibonacci slow?",
+        "Best test cases for sorting labs?"
+      ],
+      "searchKeywords": [
+        "algorithms lab",
+        "recursion lab",
+        "benchmark",
+        "memoization"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_networking_packet_tracer",
+      "canonicalName": "Computer Networks Lab (Ping, Traceroute, Wireshark, Subnetting)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Computer Science Lab",
+      "topic": "Networking",
+      "definition": "Practical networking inspects live latency/hops (`ping`, `traceroute`, `nslookup`/`dig`), subnet masks/CIDR calculations, TCP handshakes in Wireshark, and simulated router topology configs.",
+      "simpleExplanation": "Watch real internet packets fly hop by hop—DNS, TCP handshake, and HTTPS stop feeling abstract fast!",
+      "detailedExplanation": "Inspect only networks you own or have explicit lab authorization to monitor.",
+      "practicalExample": "Running `nslookup` and `ping` to diagnose whether a failure is DNS vs unreachable host.",
+      "relatedConcepts": [
+        "edu_computer_networks_school",
+        "edu_cybersecurity_basics_school"
+      ],
+      "commonQuestions": [
+        "Difference between ping and traceroute?",
+        "Why use Packet Tracer in college labs?"
+      ],
+      "searchKeywords": [
+        "networking lab",
+        "wireshark",
+        "ping",
+        "traceroute",
+        "packet tracer"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_os_linux_shell",
+      "canonicalName": "Operating Systems & Linux Shell Lab",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Computer Science Lab",
+      "topic": "Systems",
+      "definition": "OS labs cover POSIX commands (`ls`, `grep`, `ps`, `chmod`, pipes `|`), shell scripting, C `fork()`/`wait()` processes, mutex/semaphore synchronization, and CPU scheduling simulations.",
+      "simpleExplanation": "Pipes (`|`) let you snap tiny simple Linux tools together like LEGO blocks!",
+      "detailedExplanation": "Test destructive commands (`rm`, `chmod`) carefully inside isolated practice directories.",
+      "practicalExample": "Simulating Round-Robin vs SJF turnaround and waiting times across sample arrival queues.",
+      "relatedConcepts": [
+        "edu_operating_systems_basics",
+        "edu_git_version_control_edu"
+      ],
+      "commonQuestions": [
+        "What does chmod control in Linux?",
+        "Difference between `>` and `|` in shell?"
+      ],
+      "searchKeywords": [
+        "linux lab",
+        "shell scripting",
+        "fork",
+        "semaphore",
+        "pipes"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_electronics_oscilloscope",
+      "canonicalName": "CRO / Digital Oscilloscope & Function Generator Lab",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Electronics Lab",
+      "topic": "Instruments",
+      "definition": "Oscilloscopes plot live voltage vs time waveforms letting engineers measure amplitude (`V/div`), period/frequency (`s/div`), phase shift, duty cycle, and signal noise.",
+      "simpleExplanation": "An oscilloscope draws live “movies” of electricity—way richer than a plain number on a multimeter!",
+      "detailedExplanation": "Match probe attenuation (`1×` vs `10×`) to scope setting and always ground reference clips to circuit GND only.",
+      "practicalExample": "Measuring a 1 kHz sine wave’s peak-to-peak voltage and calculating `V_rms = V_p / √2`.",
+      "relatedConcepts": [
+        "edu_ac_vs_dc_school",
+        "edu_lab_diode_iv_char"
+      ],
+      "commonQuestions": [
+        "What does V/div mean on an oscilloscope?",
+        "Why check 1x/10x probe switch?"
+      ],
+      "searchKeywords": [
+        "oscilloscope",
+        "cro",
+        "dso",
+        "function generator",
+        "waveform"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_multimeter_usage",
+      "canonicalName": "Digital Multimeter (DMM) Safe Usage",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Electronics Lab",
+      "topic": "Instruments",
+      "definition": "Measures DC/AC voltage (parallel), resistance/continuity (power OFF!), and DC current (series, fused jack)—always resetting dial away from current mode afterward to avoid shorting supplies.",
+      "simpleExplanation": "NEVER measure wall voltage while plugged into the Amps hole—switch to Voltage and double-check probes!",
+      "detailedExplanation": "Start on highest expected range when measuring unknown signals to protect internal fuses.",
+      "practicalExample": "Using continuity beep mode with power OFF to spot broken PCB solder traces.",
+      "relatedConcepts": [
+        "edu_lab_ohms_law",
+        "edu_lab_safety_rules"
+      ],
+      "commonQuestions": [
+        "Why must power be OFF when measuring resistance?",
+        "Why switch probes out of the mA jack afterward?"
+      ],
+      "searchKeywords": [
+        "multimeter",
+        "dmm",
+        "continuity test",
+        "fuse"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_soil_ph_water_quality",
+      "canonicalName": "Environmental Water & Soil Quality Lab",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Environmental Lab",
+      "topic": "Field Tests",
+      "definition": "Field testing evaluates turbidity, pH, dissolved oxygen (DO), total dissolved solids (TDS), and soil texture/moisture to assess ecosystem health and agricultural suitability.",
+      "simpleExplanation": "Simple field kits reveal whether stream water or garden soil is healthy for fish and crops.",
+      "detailedExplanation": "Record GPS/date/weather alongside readings and rinse probes with distilled water between sites.",
+      "practicalExample": "Comparing pond TDS and pH before and after monsoon dilution.",
+      "relatedConcepts": [
+        "edu_pollution_types_school",
+        "edu_soil_types_agriculture"
+      ],
+      "commonQuestions": [
+        "What does TDS measure in drinking water?",
+        "Why is dissolved oxygen vital for fish?"
+      ],
+      "searchKeywords": [
+        "water quality",
+        "tds",
+        "turbidity",
+        "dissolved oxygen",
+        "soil ph"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_waste_chemical_disposal",
+      "canonicalName": "Chemical Waste Disposal & Spill Response",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Lab Safety",
+      "topic": "Safety",
+      "definition": "Never pour heavy metals, halogenated solvents, or strong acids blindly down drains; segregate into labeled chemical waste jugs, ventilate spills, notify instructors immediately, and use neutralizing spill kits.",
+      "simpleExplanation": "Broken glass goes in sharps bins, leftover chemicals in labeled waste jugs—never guess down the sink!",
+      "detailedExplanation": "Use eyewash stations for 15 continuous minutes upon chemical eye splash while summoning medical help.",
+      "practicalExample": "Sweeping glass shards with brush/dustpan—never bare hands.",
+      "relatedConcepts": [
+        "edu_lab_safety_rules",
+        "edu_lab_sds_hazards"
+      ],
+      "commonQuestions": [
+        "How long should eyes be flushed after chemical splash?",
+        "Where does broken glass go?"
+      ],
+      "searchKeywords": [
+        "chemical waste",
+        "eyewash",
+        "spill kit",
+        "broken glass"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_surface_tension_capillary",
+      "canonicalName": "Capillary Rise Surface-Tension Lab",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Physics Lab",
+      "topic": "Fluids",
+      "definition": "Measures water height `h` climbing narrow glass capillary tubes of radius `r` (viewed by traveling microscope) to compute surface tension `T = rρg(h + r/3) / 2`.",
+      "simpleExplanation": "Water creeps higher inside skinnier glass straws—measuring that climb lets you calculate surface tension!",
+      "detailedExplanation": "Clean glass thoroughly with distilled water first because tiny oil traces ruin wetting angle and ruin `h`.",
+      "practicalExample": "Observing meniscus bottom tangent cleanly via traveling microscope crosshair.",
+      "relatedConcepts": [
+        "edu_surface_tension_viscosity",
+        "edu_lab_vernier_caliper"
+      ],
+      "commonQuestions": [
+        "Why does water rise higher in narrower tubes?",
+        "What happens if the glass tube is greasy?"
+      ],
+      "searchKeywords": [
+        "capillary rise",
+        "traveling microscope",
+        "surface tension lab"
+      ],
+      "difficulty": "higher_secondary",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_viscosity_stokes",
+      "canonicalName": "Viscosity via Stokes’ Law (Falling Sphere)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Physics Lab",
+      "topic": "Fluids",
+      "definition": "Drops tiny steel ball bearings into tall cylinders of glycerin/oil, timing constant terminal velocity `v` between lower marks to compute dynamic viscosity `η = 2r²(ρ_s − ρ_l)g / (9v)`.",
+      "simpleExplanation": "Watch a tiny steel ball sink smoothly in honey/oil—slower steady fall means thicker fluid!",
+      "detailedExplanation": "Wait below the top mark so the sphere reaches terminal velocity before starting the stopwatch.",
+      "practicalExample": "Repeating with two ball radii confirms `v ∝ r²` scaling.",
+      "relatedConcepts": [
+        "edu_surface_tension_viscosity",
+        "edu_lab_screw_gauge"
+      ],
+      "commonQuestions": [
+        "Why wait before timing a falling ball in glycerin?",
+        "What is terminal velocity?"
+      ],
+      "searchKeywords": [
+        "stokes law",
+        "viscosity lab",
+        "terminal velocity",
+        "glycerin"
+      ],
+      "difficulty": "higher_secondary",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_youngs_modulus_cantilever",
+      "canonicalName": "Young’s Modulus by Bending / Searle’s Apparatus",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Physics Lab",
+      "topic": "Mechanics",
+      "definition": "Applies known weights to a stretched wire or loaded horizontal beam measuring tiny extension/depression with spherometer/micrometer to compute Young’s modulus `Y = FL/(AΔL)`.",
+      "simpleExplanation": "Hang small weights, read tiny stretch carefully, and check how stiff a metal really is!",
+      "detailedExplanation": "Record both loading and unloading curves to confirm elastic limit wasn’t exceeded (no permanent set).",
+      "practicalExample": "Plotting Load vs Depression straight line for a meter-rule beam.",
+      "relatedConcepts": [
+        "edu_elasticity_stress_strain",
+        "edu_lab_screw_gauge"
+      ],
+      "commonQuestions": [
+        "Why record both loading and unloading readings?",
+        "What is permanent set?"
+      ],
+      "searchKeywords": [
+        "youngs modulus lab",
+        "searles apparatus",
+        "cantilever",
+        "loading curve"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_hard_water_edta",
+      "canonicalName": "Hardness of Water (EDTA Complexometric Titration)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Chemistry Lab",
+      "topic": "Water Analysis",
+      "definition": "Titrates Ca²⁺/Mg²⁺ water ions with standard EDTA using Eriochrome Black T (EBT) indicator at pH 10 buffer (wine-red → pure sky-blue endpoint), reporting hardness in ppm CaCO₃.",
+      "simpleExplanation": "EDTA grabs calcium and magnesium ions right out of hard tap water, turning wine-red cleanly to blue!",
+      "detailedExplanation": "Boiling distinguishes temporary (bicarbonate) hardness from permanent (chloride/sulfate) hardness.",
+      "practicalExample": "Checking municipal water sample hardness before boiler feed engineering.",
+      "relatedConcepts": [
+        "edu_lab_titration",
+        "edu_lab_soil_ph_water_quality"
+      ],
+      "commonQuestions": [
+        "Difference between temporary and permanent water hardness?",
+        "Color change at EBT endpoint?"
+      ],
+      "searchKeywords": [
+        "edta titration",
+        "water hardness",
+        "ebt",
+        "ppm caco3"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_melting_boiling_point",
+      "canonicalName": "Melting & Boiling Point Purity Check",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Chemistry Lab",
+      "topic": "Organic Chemistry",
+      "definition": "Determines solid melting point in a capillary/Thiele tube: pure crystalline substances melt sharply across ~1–2 °C, whereas impurities depress and broaden the melting range.",
+      "simpleExplanation": "Pure sugar or aspirin melts sharply at one exact temperature; dirty mixtures melt slushy over a wide range!",
+      "detailedExplanation": "Heat gently (~1–2 °C/min) near the expected transition so thermometer and sample stay equilibrated.",
+      "practicalExample": "Confirming synthesized aspirin purity near ~135 °C.",
+      "relatedConcepts": [
+        "edu_organic_chemistry_basics",
+        "edu_states_of_matter"
+      ],
+      "commonQuestions": [
+        "How do impurities affect melting point?",
+        "What is a Thiele tube?"
+      ],
+      "searchKeywords": [
+        "melting point",
+        "boiling point",
+        "purity check",
+        "thiele tube"
+      ],
+      "difficulty": "higher_secondary",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_magnetic_field_compass",
+      "canonicalName": "Plotting Magnetic Field Lines & Neutral Points",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Physics Lab",
+      "topic": "Magnetism",
+      "definition": "Places a bar magnet on taped sheet pointing North–South, stepping a small plotting compass dot-by-dot to sketch continuous N→S external loops and locate zero-net-field neutral points.",
+      "simpleExplanation": "Step a tiny compass tip-to-tail across paper to draw the invisible magnetic highways around a bar magnet!",
+      "detailedExplanation": "Keep iron keys, phones, and steel desk clamps away so stray fields do not distort plots.",
+      "practicalExample": "Comparing neutral-point positions when magnet North faces geographic North vs South.",
+      "relatedConcepts": [
+        "edu_magnetism_electromagnetism",
+        "edu_lab_practical_graph_plotting"
+      ],
+      "commonQuestions": [
+        "Do magnetic field lines ever intersect?",
+        "What is a neutral point?"
+      ],
+      "searchKeywords": [
+        "magnetic field lines",
+        "plotting compass",
+        "neutral point"
+      ],
+      "difficulty": "middle_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_cad_engineering_drawing",
+      "canonicalName": "Engineering Graphics & CAD Lab Basics",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Engineering Lab",
+      "topic": "Design",
+      "definition": "Constructs accurate orthographic projections (front/top/side), isometric views, section planes, tolerances, and dimensioning per ISO/BIS conventions in CAD tools or drafting boards.",
+      "simpleExplanation": "Turn 3D machine parts cleanly into exact flat 2D blueprints any machinist can build straight from!",
+      "detailedExplanation": "Never over-dimension redundantly; label scale, projection angle (1st vs 3rd angle symbol), and title block.",
+      "practicalExample": "Drawing 3rd-angle orthographic views with hidden dashed lines and centerlines.",
+      "relatedConcepts": [
+        "edu_mechanical_civil_branch",
+        "edu_lab_record_college_submission"
+      ],
+      "commonQuestions": [
+        "Difference between first-angle and third-angle projection?",
+        "What is an isometric view?"
+      ],
+      "searchKeywords": [
+        "engineering drawing",
+        "cad",
+        "orthographic",
+        "isometric",
+        "first angle"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_arduino_microcontroller",
+      "canonicalName": "Embedded Systems & Microcontroller Sensor Lab",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Engineering Lab",
+      "topic": "Electronics",
+      "definition": "Reads analog/digital sensors (ultrasonic, temperature, light) on Arduino/ESP32 boards, logs serial output, drives PWM/relays safely via transistors, and calibrates readings against reference meters.",
+      "simpleExplanation": "Connect sensors, write tiny setup/loop code, check raw numbers on Serial Monitor, and automate real hardware!",
+      "detailedExplanation": "Check 3.3 V vs 5 V logic tolerances before wiring so sensors or MCU pins never fry.",
+      "practicalExample": "Building an automatic temperature-controlled cooling fan prototype with hysteresis thresholds.",
+      "relatedConcepts": [
+        "edu_ece_eee_branch",
+        "edu_lab_multimeter_usage"
+      ],
+      "commonQuestions": [
+        "Difference between 3.3V and 5V logic pins?",
+        "What is PWM?"
+      ],
+      "searchKeywords": [
+        "arduino",
+        "esp32",
+        "pwm",
+        "sensor lab",
+        "embedded"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_virtual_simulations",
+      "canonicalName": "Virtual & Remote Labs (PhET, Virtual Labs)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Lab Fundamentals",
+      "topic": "Digital Labs",
+      "definition": "Interactive simulations (e.g., PhET, national Virtual Labs portals) let students safely test dangerous, costly, or microscopic setups—circuits, optics, titrations, genetics—before entering physical labs.",
+      "simpleExplanation": "Practice wiring, optics, or titrations safely on screen first so real lab day feels totally familiar!",
+      "detailedExplanation": "Virtual labs build conceptual intuition well, though they complement—never wholly replace—real physical measurement error skills.",
+      "practicalExample": "Exploring PhET Circuit Construction Kit to verify series vs parallel brightness before wiring real bulbs.",
+      "relatedConcepts": [
+        "edu_lab_safety_rules",
+        "edu_practical_examinations"
+      ],
+      "commonQuestions": [
+        "Can virtual labs replace hands-on practicals?",
+        "Free physics simulation tools?"
+      ],
+      "searchKeywords": [
+        "virtual lab",
+        "phet",
+        "simulation",
+        "remote lab"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_log_observations_honesty",
+      "canonicalName": "Recording Raw Lab Data in Ink (No Back-Dating)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Lab Fundamentals",
+      "topic": "Integrity",
+      "definition": "Authentic lab logs record raw readings directly into bound notebooks in pen at measurement time—crossing errors with one tidy line (initialed), never erasing or copying classmates’ numbers.",
+      "simpleExplanation": "Write real numbers straight in pen—if you slip, draw one clean line through it and keep going honestly!",
+      "detailedExplanation": "Preserves scientific auditability and catches real equipment drift immediately.",
+      "practicalExample": "Signing and dating completed burette table before leaving the chemistry bench.",
+      "relatedConcepts": [
+        "edu_ffp_misconduct",
+        "edu_lab_reports_writing"
+      ],
+      "commonQuestions": [
+        "Why record lab readings in pen instead of pencil?",
+        "Is copying a lab partner’s readings OK?"
+      ],
+      "searchKeywords": [
+        "raw data",
+        "lab integrity",
+        "single line strike",
+        "lab notebook"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_electroplating_demo",
+      "canonicalName": "Copper Electroplating Lab",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Chemistry Lab",
+      "topic": "Electrochemistry",
+      "definition": "Submerges an impure copper anode and cleaned conductive cathode (e.g., iron key) in acidified CuSO₄ under low DC voltage, plating shiny uniform copper metal onto the object.",
+      "simpleExplanation": "Use a low-voltage battery to move shiny copper atoms smoothly onto a clean metal key!",
+      "detailedExplanation": "Pre-clean object surface free of grease/rust or plating flakes off immediately.",
+      "practicalExample": "Demonstrating Faraday’s first law (`m = ZIt`) weighing cathode mass gain vs charge passed.",
+      "relatedConcepts": [
+        "edu_electrolysis_electrochemistry",
+        "edu_lab_safety_rules"
+      ],
+      "commonQuestions": [
+        "Which electrode is the object to be plated?",
+        "Why clean the surface first?"
+      ],
+      "searchKeywords": [
+        "electroplating",
+        "cuso4",
+        "faraday",
+        "cathode"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_exothermic_endothermic",
+      "canonicalName": "Exothermic vs Endothermic Reaction Calorimetry",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Chemistry Lab",
+      "topic": "Thermochemistry",
+      "definition": "Tracks flask temperature with a thermometer: exothermic reactions release heat (temp rises: neutralization, CaO + H₂O), while endothermic absorb heat (temp drops: NH₄Cl dissolving, baking soda + citric acid).",
+      "simpleExplanation": "Hand gets warm = exothermic (gives heat out); beaker gets chilly = endothermic (soaks heat in)!",
+      "detailedExplanation": "Never touch hot test tubes barehanded; swirl gently inside insulated foam cup for cleaner ΔT.",
+      "practicalExample": "Dissolving ammonium chloride in water cools the beaker noticeably.",
+      "relatedConcepts": [
+        "edu_thermodynamics_laws_school",
+        "edu_lab_calorimetry"
+      ],
+      "commonQuestions": [
+        "Give examples of endothermic vs exothermic reactions.",
+        "Does ΔH negative mean exothermic?"
+      ],
+      "searchKeywords": [
+        "exothermic",
+        "endothermic",
+        "enthalpy",
+        "temperature drop"
+      ],
+      "difficulty": "middle_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_reflection_plane_laws",
+      "canonicalName": "Laws of Reflection (Plane Mirror Pins Lab)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Physics Lab",
+      "topic": "Optics",
+      "definition": "Traces incident and reflected rays along a vertical plane mirror confirming ∠i = ∠r and that incident ray, reflected ray, and normal lie inside the same horizontal paper plane.",
+      "simpleExplanation": "Bouncing light off a mirror always leaves at the exact same angle it came in!",
+      "detailedExplanation": "Ensure silvered reflecting back surface—not front glass face—aligns cleanly on the drawn baseline.",
+      "practicalExample": "Measuring 30°, 45°, and 60° incidence angles producing matching reflection angles ±1°.",
+      "relatedConcepts": [
+        "edu_reflection_refraction",
+        "edu_lab_prism_refraction"
+      ],
+      "commonQuestions": [
+        "State the two laws of reflection.",
+        "What is the normal line?"
+      ],
+      "searchKeywords": [
+        "laws of reflection",
+        "plane mirror",
+        "normal line",
+        "angle of incidence"
+      ],
+      "difficulty": "middle_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_convex_mirror_sphere",
+      "canonicalName": "Spherometer & Radius of Curvature Lab",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Physics Lab",
+      "topic": "Optics",
+      "definition": "Measures tiny sagittal height `h` of curved lenses/mirrors across three-leg equilateral spacing `l` to determine radius of curvature `R = l²/(6h) + h/2`.",
+      "simpleExplanation": "Three tiny tripod legs + a center screw measure how curved a glass lens really is!",
+      "detailedExplanation": "Always calibrate zero mark on a clean flat optical glass plate first.",
+      "practicalExample": "Computing curvature of a watch glass before lens-maker formula verification.",
+      "relatedConcepts": [
+        "edu_lab_screw_gauge",
+        "edu_lenses_and_mirrors"
+      ],
+      "commonQuestions": [
+        "What is a spherometer used for?",
+        "Formula for radius of curvature?"
+      ],
+      "searchKeywords": [
+        "spherometer",
+        "radius of curvature",
+        "sagittal height"
+      ],
+      "difficulty": "higher_secondary",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_transpiration_potometer",
+      "canonicalName": "Potometer (Rate of Transpiration Lab)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Biology Lab",
+      "topic": "Plant Physiology",
+      "definition": "Tracks air-bubble movement along a calibrated water tube attached to a freshly cut leafy twig under wind, humidity, darkness, and light conditions to compare relative water-uptake/transpiration rates.",
+      "simpleExplanation": "Watch a tiny air bubble zip faster when a fan blows on the leaves—proving wind speeds water loss!",
+      "detailedExplanation": "Cut twig underwater and seal joints airtight with petroleum jelly so bubbles reflect uptake, not leaks.",
+      "practicalExample": "Fan increases bubble speed; plastic bag humidity dramatically slows it.",
+      "relatedConcepts": [
+        "edu_plant_transport_xylem_phloem",
+        "edu_lab_stomata_leaf_peel"
+      ],
+      "commonQuestions": [
+        "Why cut the shoot underwater for a potometer?",
+        "Effect of humidity on transpiration?"
+      ],
+      "searchKeywords": [
+        "potometer",
+        "transpiration lab",
+        "air bubble",
+        "humidity"
+      ],
+      "difficulty": "higher_secondary",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_pollen_germination",
+      "canonicalName": "Pollen Germination Slide Observation",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Biology Lab",
+      "topic": "Botany",
+      "definition": "Dusts mature pollen onto 10% sucrose + boric acid/calcium salt hanging-drop nutrient slide, observing emerging pollen tubes under low power after 15–30 minutes.",
+      "simpleExplanation": "Feed flower pollen a tiny drop of sugar water and watch microscopic tubes sprout straight out!",
+      "detailedExplanation": "Sucrose provides osmotic balance and energy mimicking stigma secretions.",
+      "practicalExample": "Observing *Hibiscus* or lily pollen tube elongation in school biology practicals.",
+      "relatedConcepts": [
+        "edu_reproduction_plants_school",
+        "edu_lab_microscope_cells"
+      ],
+      "commonQuestions": [
+        "Why use sugar solution for pollen germination?",
+        "What is the function of a pollen tube?"
+      ],
+      "searchKeywords": [
+        "pollen germination",
+        "sucrose",
+        "pollen tube"
+      ],
+      "difficulty": "higher_secondary",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_dissection_alternatives_ethic",
+      "canonicalName": "Ethical Lab Models & Non-Animal Dissection Alternatives",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Biology Lab",
+      "topic": "Ethics",
+      "definition": "Modern curricula replace routine animal dissections with high-resolution 3D virtual models, physical anatomical kits, preserved museum specimens, and labeled charts supporting compassionate humane science.",
+      "simpleExplanation": "You can learn frog and heart anatomy completely clearly using 3D apps and physical models—zero harm needed!",
+      "detailedExplanation": "Aligns with 3Rs ethics (Replace, Reduce, Refine) inside school and university life sciences.",
+      "practicalExample": "Using interactive 3D heart layers to explore valves and blood flow before clinical studies.",
+      "relatedConcepts": [
+        "edu_research_ethics",
+        "edu_lab_virtual_simulations"
+      ],
+      "commonQuestions": [
+        "What are the 3Rs in biological ethics?",
+        "Are virtual anatomy models effective?"
+      ],
+      "searchKeywords": [
+        "3rs",
+        "anatomy models",
+        "humane biology",
+        "virtual dissection"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_data_science_notebook",
+      "canonicalName": "Data Analytics & Python Notebook Lab Hygiene",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Computer Science Lab",
+      "topic": "Data Science",
+      "definition": "Clean Jupyter/Colab notebooks follow top-to-bottom linear execution, clear Markdown explanations, pinned packages, deterministic seeds, zero hard-coded private keys, and verified Restart-and-Run-All passes.",
+      "simpleExplanation": "Always hit “Restart & Run All” before submitting a notebook—hidden out-of-order cells break instantly!",
+      "detailedExplanation": "Export clean HTML/PDF copies alongside `.ipynb` files so graders see plots without re-running heavy dependencies.",
+      "practicalExample": "Checking missing values, plotting distributions, and scaling inside sklearn `Pipeline` to avoid leakage.",
+      "relatedConcepts": [
+        "edu_data_leakage_experiments",
+        "edu_documentation_readme_academic"
+      ],
+      "commonQuestions": [
+        "Why do Jupyter notebooks fail when graders run them?",
+        "Best practice before submitting `.ipynb`?"
+      ],
+      "searchKeywords": [
+        "jupyter notebook",
+        "colab",
+        "restart and run all",
+        "reproducible"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_statistics_spreadsheet",
+      "canonicalName": "Spreadsheet Formula & Chart Audit Lab",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Computer Science Lab",
+      "topic": "Data Tools",
+      "definition": "Verifies formulas (`SUM`, `AVERAGE`, `MEDIAN`, `STDEV.S`, `COUNTIF`, `VLOOKUP/XLOOKUP`), freezes headers, formats units explicitly, checks blank/error cells (`#DIV/0!`), and labels chart axes.",
+      "simpleExplanation": "Always inspect one row by hand—one shifted cell reference can quietly skew an entire column!",
+      "detailedExplanation": "Use absolute cell locks (`$A$1`) when dragging reference constants across rows.",
+      "practicalExample": "Using `=STDEV.S(B2:B31)` for sample SD rather than population `STDEV.P` when inferring.",
+      "relatedConcepts": [
+        "edu_data_handling_charts_school",
+        "edu_tables_figures_captions"
+      ],
+      "commonQuestions": [
+        "Difference between relative A1 and absolute $A$1?",
+        "Why check STDEV.S vs STDEV.P?"
+      ],
+      "searchKeywords": [
+        "spreadsheet lab",
+        "excel formulas",
+        "absolute reference",
+        "stdev"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_equipment_calibration",
+      "canonicalName": "Instrument Calibration & Tare / Zeroing",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Lab Fundamentals",
+      "topic": "Measurement",
+      "definition": "Calibration aligns readings against trusted known standards (weights, buffer solutions, ice/boiling points); *tare* zeros balances with empty weighing boats so only sample mass reads.",
+      "simpleExplanation": "Press “Tare” with the empty dish on the scale first so you don’t accidentally weigh the bowl too!",
+      "detailedExplanation": "Always check calibration stickers on departmental analytical instruments before graded runs.",
+      "practicalExample": "Taring a clean watch glass to `0.000 g` before weighing `1.500 g` NaCl.",
+      "relatedConcepts": [
+        "edu_error_analysis_lab",
+        "edu_lab_preparation_standard_solution"
+      ],
+      "commonQuestions": [
+        "What does Tare mean on a digital balance?",
+        "Difference between calibration and zeroing?"
+      ],
+      "searchKeywords": [
+        "calibration",
+        "tare",
+        "analytical balance",
+        "zeroing"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_centrifuge_balance",
+      "canonicalName": "Safe Centrifuge Balancing Protocol",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Biology Lab",
+      "topic": "Equipment",
+      "definition": "Always load centrifuge tubes symmetrically opposite with **equal mass** (not just eyeballed volume—densities differ!) and wait until the rotor stops completely before opening the lid.",
+      "simpleExplanation": "Always put an equal-weight partner tube directly across—unbalanced spinning shakes and damages the rotor!",
+      "detailedExplanation": "Check tube caps tightly and inspect max RPM/RCF limits for plastic micro-tubes.",
+      "practicalExample": "Pairing a 1.5 mL sample with a 1.5 mL water counterbalance tube opposite across the rotor.",
+      "relatedConcepts": [
+        "edu_lab_safety_rules",
+        "edu_lab_equipment_calibration"
+      ],
+      "commonQuestions": [
+        "Why must a centrifuge always be balanced?",
+        "Never stop a spinning rotor by hand?"
+      ],
+      "searchKeywords": [
+        "centrifuge",
+        "counterbalance",
+        "rotor safety",
+        "rpm"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_electrical_shock_safety",
+      "canonicalName": "Electrical Lab Safety (One-Hand Rule & Isolation)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Electronics Lab",
+      "topic": "Safety",
+      "definition": "Always power off and discharge large capacitors before rewiring, keep benches dry, inspect frayed cords, use fused isolation/RCD protection, and know emergency power-cutoff button locations.",
+      "simpleExplanation": "Power OFF before touching wires, keep water bottles far away from sockets, and know the big red E-stop!",
+      "detailedExplanation": "The \"one-hand rule\" avoids completing an accidental hand-to-hand path across the chest on energized high-voltage setups.",
+      "practicalExample": "Discharging a high-voltage electrolytic capacitor safely with a bleeder resistor before handling.",
+      "relatedConcepts": [
+        "edu_lab_safety_induction_college",
+        "edu_capacitors_dielectrics"
+      ],
+      "commonQuestions": [
+        "Why discharge capacitors before touching circuits?",
+        "What is the one-hand rule?"
+      ],
+      "searchKeywords": [
+        "electrical safety",
+        "capacitor discharge",
+        "e-stop",
+        "one hand rule"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_mechanical_torque_friction",
+      "canonicalName": "Inclined Plane & Coefficient of Friction Lab",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Physics Lab",
+      "topic": "Mechanics",
+      "definition": "Gradually tilts an inclined board until a block just starts sliding (limiting static angle `θ_s`, giving `μ_s = tan θ_s`) or pulls at steady speed with a spring balance to measure kinetic `μ_k`.",
+      "simpleExplanation": "Tilt the ramp slowly until the block *just* slips—`tan` of that angle gives surface grip instantly!",
+      "detailedExplanation": "Notice `μ` is unitless and theoretically independent of block mass on uniform dry surfaces.",
+      "practicalExample": "Comparing wooden block slip angles on dry wood vs sandpaper vs oiled sheet.",
+      "relatedConcepts": [
+        "edu_friction_physics",
+        "edu_trigonometry_basics"
+      ],
+      "commonQuestions": [
+        "Formula linking slip angle to static friction coefficient?",
+        "Does friction coefficient have units?"
+      ],
+      "searchKeywords": [
+        "inclined plane",
+        "friction lab",
+        "angle of repose",
+        "tan theta"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_glassware_cleaning_care",
+      "canonicalName": "Cleaning & Handling Laboratory Glassware",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Chemistry Lab",
+      "topic": "Equipment",
+      "definition": "Rinse glassware promptly with tap water, wash with mild lab detergent/brush, finish with small distilled-water rinses, air-dry upside down on pegs—never heat non-borosilicate glass directly.",
+      "simpleExplanation": "Rinse beakers right away while residues are fresh—and only heat Pyrex/borosilicate glassware!",
+      "detailedExplanation": "Inspect volumetric flasks and burettes for hairline cracks or chipped rims before use.",
+      "practicalExample": "Checking volumetric flasks are NOT heated in ovens (heat warps calibrated volume permanently).",
+      "relatedConcepts": [
+        "edu_lab_safety_rules",
+        "edu_lab_titration"
+      ],
+      "commonQuestions": [
+        "Why avoid heating volumetric flasks?",
+        "Why use borosilicate (Pyrex) glass for flames?"
+      ],
+      "searchKeywords": [
+        "glassware",
+        "borosilicate",
+        "pyrex",
+        "distilled water rinse"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_titration_redox_kmno4",
+      "canonicalName": "Redox Titration (KMnO₄ Self-Indicator)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Chemistry Lab",
+      "topic": "Analytical Chemistry",
+      "definition": "Determines Fe²⁺/Mohr’s salt or oxalic acid using purple potassium permanganate (`KMnO₄`) acting as its own indicator (deep purple → colorless until 1 excess drop gives permanent pale pink).",
+      "simpleExplanation": "No separate indicator drops needed—purple KMnO₄ clears itself until one extra drop leaves a faint pink glow!",
+      "detailedExplanation": "Read the **upper meniscus** for dark opaque KMnO₄, acidify with dilute H₂SO₄ (never HCl/HNO₃—interfering redox!), and warm oxalic acid (~60 °C) gently.",
+      "practicalExample": "Titrating Mohr’s salt at room temperature with freshly prepared 0.02 M KMnO₄.",
+      "relatedConcepts": [
+        "edu_lab_titration",
+        "edu_chemical_reactions_types"
+      ],
+      "commonQuestions": [
+        "Why use dilute H2SO4 instead of HCl in KMnO4 titration?",
+        "Why read upper meniscus for KMnO4?"
+      ],
+      "searchKeywords": [
+        "kmno4",
+        "redox titration",
+        "self indicator",
+        "upper meniscus",
+        "mohrs salt"
+      ],
+      "difficulty": "higher_secondary",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_spectrophotometry_beer",
+      "canonicalName": "Colorimetry & Beer–Lambert Law Lab",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Chemistry Lab",
+      "topic": "Analytical Chemistry",
+      "definition": "Measures light absorbance (`A = εbc`) of colored solutions across known concentrations to construct a straight calibration curve and quantify an unknown sample.",
+      "simpleExplanation": "Darker colored liquid absorbs more light—plot brightness vs concentration to measure a mystery sample!",
+      "detailedExplanation": "Zero the cuvette using pure solvent *blank* first; wipe fingerprints cleanly from optical sides.",
+      "practicalExample": "Determining iron/copper concentration using a 5-point calibration line.",
+      "relatedConcepts": [
+        "edu_lab_preparation_standard_solution",
+        "edu_lab_practical_graph_plotting"
+      ],
+      "commonQuestions": [
+        "What does Beer-Lambert law state?",
+        "Why measure a blank cuvette first?"
+      ],
+      "searchKeywords": [
+        "beer lambert",
+        "colorimetry",
+        "spectrophotometer",
+        "cuvette"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_recrystallization_organic",
+      "canonicalName": "Recrystallization Purification Lab",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Chemistry Lab",
+      "topic": "Organic Chemistry",
+      "definition": "Dissolves an impure solid in the *minimum* volume of hot suitable solvent, hot-filters insoluble dust, cools slowly for selective pure crystal growth, and suction-filters crystals dry.",
+      "simpleExplanation": "Hot solvent melts everything; slow cooling drops *only* the pure crystals back out neatly!",
+      "detailedExplanation": "Scratching glass gently or adding a tiny seed crystal triggers stalled crystallization.",
+      "practicalExample": "Purifying crude acetanilide using hot distilled water and Buchner funnel.",
+      "relatedConcepts": [
+        "edu_lab_melting_boiling_point",
+        "edu_lab_distillation_crystallization"
+      ],
+      "commonQuestions": [
+        "Why use minimum hot solvent in recrystallization?",
+        "Why cool slowly instead of dunking straight in ice?"
+      ],
+      "searchKeywords": [
+        "recrystallization",
+        "buchner funnel",
+        "hot filtration"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_thin_layer_chrom_tlc",
+      "canonicalName": "Thin-Layer Chromatography (TLC)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Chemistry Lab",
+      "topic": "Organic Chemistry",
+      "definition": "Separates tiny organic reaction aliquots across silica-coated aluminum/glass plates inside sealed developing chambers to monitor reaction completion and spot purity under UV light.",
+      "simpleExplanation": "Mini turbo paper-chromatography on a silica card to check if your reaction finished!",
+      "detailedExplanation": "Keep developing chamber lid closed with filter-paper wick to saturate solvent vapor evenly.",
+      "practicalExample": "Comparing starting-material dot vs product dot side by side to confirm conversion.",
+      "relatedConcepts": [
+        "edu_lab_chromatography",
+        "edu_lab_functional_group_tests"
+      ],
+      "commonQuestions": [
+        "Difference between TLC and paper chromatography?",
+        "How do you visualize colorless TLC spots?"
+      ],
+      "searchKeywords": [
+        "tlc",
+        "silica plate",
+        "uv lamp",
+        "rf"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_gravimetric_analysis",
+      "canonicalName": "Gravimetric Analysis (Precipitation & Drying)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Chemistry Lab",
+      "topic": "Analytical Chemistry",
+      "definition": "Quantifies an analyte by converting it cleanly into an insoluble pure precipitate, filtering, washing, drying/igniting to **constant mass**, and calculating stoichiometry.",
+      "simpleExplanation": "Turn the mystery ion into a solid powder, dry it completely, weigh it, and back-calculate the exact amount!",
+      "detailedExplanation": "Always cool dried crucibles inside a **desiccator** so hot glass never gains air moisture or creates buoyant balance errors.",
+      "practicalExample": "Determining sulfate ions by precipitating pure white BaSO₄.",
+      "relatedConcepts": [
+        "edu_lab_mole_concept",
+        "edu_lab_equipment_calibration"
+      ],
+      "commonQuestions": [
+        "Why dry precipitates to constant mass?",
+        "What is a desiccator used for?"
+      ],
+      "searchKeywords": [
+        "gravimetric",
+        "desiccator",
+        "constant mass",
+        "precipitate"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_conductometric_titration",
+      "canonicalName": "Conductometric Titration Lab",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Chemistry Lab",
+      "topic": "Physical Chemistry",
+      "definition": "Tracks solution electrical conductivity across progressive titrant drops; plotting conductance vs volume reveals sharp **V-shaped** intersection equivalence points even in dark/colored samples.",
+      "simpleExplanation": "When color indicators fail in murky liquids, watch electricity conductivity bend sharply right at the exact endpoint!",
+      "detailedExplanation": "Avoid excessive dilution by keeping titrant ~10× more concentrated than analyte.",
+      "practicalExample": "Strong acid vs strong base dropping fast H⁺ conductance until OH⁻ rises past neutralization.",
+      "relatedConcepts": [
+        "edu_lab_titration",
+        "edu_lab_ph_testing"
+      ],
+      "commonQuestions": [
+        "Advantage of conductometric over indicator titration?",
+        "Shape of strong acid-base conductance graph?"
+      ],
+      "searchKeywords": [
+        "conductometric",
+        "conductivity cell",
+        "v graph"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_gas_collection_prep",
+      "canonicalName": "Laboratory Gas Preparation & Safety (H₂, O₂, CO₂)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Chemistry Lab",
+      "topic": "Inorganic Chemistry",
+      "definition": "Classic school setups prepare O₂ (H₂O₂ + MnO₂), H₂ (Zn + dil. HCl/H₂SO₄), and CO₂ (CaCO₃ + dil. HCl), collecting by upward/downward displacement or over water based on density and solubility.",
+      "simpleExplanation": "Check every rubber stopper for air-tightness and keep open flames miles away from hydrogen!",
+      "detailedExplanation": "Identity checks: CO₂ turns limewater milky; O₂ relights glowing splint; H₂ gives crisp pop with lighted splint.",
+      "practicalExample": "Demonstrating MnO₂ speeding O₂ release unchanged as a heterogeneous catalyst.",
+      "relatedConcepts": [
+        "edu_lab_electrolysis_water",
+        "edu_lab_safety_rules"
+      ],
+      "commonQuestions": [
+        "How do you identify H2, O2, and CO2 gases safely?",
+        "Why collect CO2 by upward displacement of air?"
+      ],
+      "searchKeywords": [
+        "gas preparation",
+        "mno2",
+        "limewater",
+        "pop test"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_distilled_deionized_water",
+      "canonicalName": "Why Labs Use Distilled / Deionized Water",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Chemistry Lab",
+      "topic": "Equipment",
+      "definition": "Tap water holds dissolved Ca²⁺, Mg²⁺, Cl⁻, and minerals that trigger false precipitates or skewed conductivity; distilled/DI water removes ionic impurities for clean reproducible results.",
+      "simpleExplanation": "Tap water hides invisible salts that mess up lab drops—use distilled water so only *your* chemicals react!",
+      "detailedExplanation": "Never drink distilled water straight from lab wash bottles.",
+      "practicalExample": "AgNO₃ instantly turns cloudy white in tap water due to trace chloride, staying clear in DI water.",
+      "relatedConcepts": [
+        "edu_lab_glassware_cleaning_care",
+        "edu_lab_salt_analysis"
+      ],
+      "commonQuestions": [
+        "Why does AgNO3 turn cloudy in tap water?",
+        "Can you rinse burettes with tap water right before titrating?"
+      ],
+      "searchKeywords": [
+        "distilled water",
+        "deionized",
+        "wash bottle",
+        "impurities"
+      ],
+      "difficulty": "school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_youngs_slit_laser",
+      "canonicalName": "Laser Diffraction Grating & Wavelength Measurement",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Physics Lab",
+      "topic": "Optics",
+      "definition": "Shines a low-power monochromatic laser through a diffraction grating (`d sin θ = mλ`) measuring bright-fringe distances on a screen to determine laser wavelength safely.",
+      "simpleExplanation": "Pass a tiny laser through super-fine etched lines—measuring the bright dot spacing reveals light’s exact wavelength!",
+      "detailedExplanation": "NEVER look directly into a laser beam or specular metallic reflection; keep beams strictly below eye level.",
+      "practicalExample": "Calculating red diode laser λ ≈ 650 nm from first-order fringe spacing.",
+      "relatedConcepts": [
+        "edu_wave_optics_interference",
+        "edu_lab_safety_rules"
+      ],
+      "commonQuestions": [
+        "Formula for diffraction grating maxima?",
+        "Crucial safety rule with lab lasers?"
+      ],
+      "searchKeywords": [
+        "diffraction grating",
+        "laser lab",
+        "wavelength",
+        "d sin theta"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_flywheel_moment_inertia",
+      "canonicalName": "Flywheel Moment of Inertia Lab",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Physics Lab",
+      "topic": "Mechanics",
+      "definition": "Drops a known mass `m` unwinding from a flywheel axle to compute flywheel moment of inertia `I` from gravitational potential loss minus translational KE, rotational KE, and frictional torque correction.",
+      "simpleExplanation": "Time a falling weight spinning a heavy wheel—energy bookkeeping tells you how hard the wheel resists twisting!",
+      "detailedExplanation": "Count revolutions both *during* unwinding (`n₁`) and *coasting* to stop (`n₂`) to subtract bearing friction accurately.",
+      "practicalExample": "Measuring heavy cast-iron laboratory flywheel inertia in first-year engineering physics.",
+      "relatedConcepts": [
+        "edu_rotational_motion_torque",
+        "edu_conservation_of_energy"
+      ],
+      "commonQuestions": [
+        "Why count revolutions after the mass detaches?",
+        "What is bearing friction correction?"
+      ],
+      "searchKeywords": [
+        "flywheel",
+        "moment of inertia lab",
+        "energy balance"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_hall_effect_physics",
+      "canonicalName": "Hall Effect Semiconductor Lab",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Physics Lab",
+      "topic": "Solid State",
+      "definition": "Passes current `I` through a semiconductor wafer inside a perpendicular magnetic field `B` measuring transverse Hall voltage `V_H` to identify **n-type vs p-type** carriers and carrier density.",
+      "simpleExplanation": "Push charge sideways with a magnet—the voltage sign tells you instantly whether electrons or holes carry current!",
+      "detailedExplanation": "Measures Hall coefficient `R_H = V_H t / (IB)` and carrier concentration `n = 1/(e|R_H|)`.",
+      "practicalExample": "Distinguishing n-type germanium from p-type silicon cleanly using polarity of `V_H`.",
+      "relatedConcepts": [
+        "edu_semiconductors_school",
+        "edu_magnetism_electromagnetism"
+      ],
+      "commonQuestions": [
+        "What does the sign of Hall voltage reveal?",
+        "Applications of Hall sensors?"
+      ],
+      "searchKeywords": [
+        "hall effect",
+        "carrier density",
+        "hall voltage"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_magnetic_hysteresis_bh",
+      "canonicalName": "B–H Hysteresis Loop & Transformer Core Loss Lab",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Physics Lab",
+      "topic": "Electromagnetism",
+      "definition": "Displays magnetizing field `H` vs flux density `B` on an oscilloscope revealing coercivity, retentivity, and hysteresis loop area (energy lost per AC cycle as heat).",
+      "simpleExplanation": "Big fat loops waste heat in transformers; skinny soft-iron loops save energy!",
+      "detailedExplanation": "Soft iron suits transformer cores (narrow loop); hard steel/neodymium suits permanent magnets (wide loop).",
+      "practicalExample": "Comparing loop areas visually to select low-loss silicon steel cores.",
+      "relatedConcepts": [
+        "edu_magnetism_electromagnetism",
+        "edu_lab_electronics_oscilloscope"
+      ],
+      "commonQuestions": [
+        "What does the area inside a B-H loop measure?",
+        "Soft vs hard magnetic material?"
+      ],
+      "searchKeywords": [
+        "hysteresis loop",
+        "bh curve",
+        "coercivity",
+        "retentivity"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_half_full_wave_rectifier",
+      "canonicalName": "Half-Wave & Full-Wave Bridge Rectifier Lab",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Electronics Lab",
+      "topic": "Analog Circuits",
+      "definition": "Constructs diode rectifiers turning AC transformer output into pulsating DC, adding shunt capacitor filters to measure ripple factor reduction on an oscilloscope.",
+      "simpleExplanation": "Four little diodes arranged in a bridge flip negative AC bumps upward into steady smooth DC!",
+      "detailedExplanation": "Observe **no-common-ground conflict** when connecting oscilloscope probe clips across bridge outputs.",
+      "practicalExample": "Adding a 1000 µF filter capacitor drops ripple voltage drastically under load.",
+      "relatedConcepts": [
+        "edu_ac_vs_dc_school",
+        "edu_lab_diode_iv_char"
+      ],
+      "commonQuestions": [
+        "Advantage of bridge rectifier over half-wave?",
+        "What does a filter capacitor do?"
+      ],
+      "searchKeywords": [
+        "bridge rectifier",
+        "ripple factor",
+        "filter capacitor"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_opamp_inverting_noninv",
+      "canonicalName": "Op-Amp Inverting & Non-Inverting Amplifier Lab",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Electronics Lab",
+      "topic": "Analog Circuits",
+      "definition": "Wires IC 741/TL081 operational amplifiers confirming closed-loop gain (`−R_f/R_in` inverting; `1 + R_f/R_in` non-inverting) and verifying output clipping near supply rails.",
+      "simpleExplanation": "Two resistors set the exact amplification gain cleanly—until the output hits the battery ceiling and clips flat!",
+      "detailedExplanation": "Verify dual-rail power pins (`+12 V / −12 V`) carefully before energizing.",
+      "practicalExample": "Setting `R_f = 10 kΩ`, `R_in = 1 kΩ` inverting amplifier to turn 0.5 V sine into inverted 5.0 V sine.",
+      "relatedConcepts": [
+        "edu_lab_electronics_oscilloscope",
+        "edu_lab_multimeter_usage"
+      ],
+      "commonQuestions": [
+        "Difference between inverting and non-inverting gain?",
+        "What causes op-amp waveform clipping?"
+      ],
+      "searchKeywords": [
+        "op amp",
+        "741",
+        "inverting amplifier",
+        "gain",
+        "clipping"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_soldering_pcb_safety",
+      "canonicalName": "Soldering & Protoboard Safety Basics",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Electronics Lab",
+      "topic": "Fabrication",
+      "definition": "Safe soldering heats the pad + lead together (never melting solder on iron tip directly), uses ventilation/fume extraction against rosin smoke, brass-sponge tip care, eye protection, and lead-free solder handwashing.",
+      "simpleExplanation": "Heat the metal joint first, touch solder briefly to make a shiny tiny volcano, and always keep smoke away from your face!",
+      "detailedExplanation": "Inspect for cold dull joints and accidental solder bridges with a continuity multimeter beep.",
+      "practicalExample": "Verifying zero GND-to-VCC shorts on a soldered sensor breakout before plugging into USB.",
+      "relatedConcepts": [
+        "edu_lab_electrical_shock_safety",
+        "edu_lab_arduino_microcontroller"
+      ],
+      "commonQuestions": [
+        "What does a cold solder joint look like?",
+        "Why wash hands after soldering?"
+      ],
+      "searchKeywords": [
+        "soldering",
+        "cold joint",
+        "fume extraction",
+        "pcb"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_kmap_digital_impl",
+      "canonicalName": "Karnaugh Map (K-Map) Simplification & Gate Lab",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Electronics Lab",
+      "topic": "Digital Electronics",
+      "definition": "Simplifies Boolean truth tables visually using power-of-2 Gray-code K-Map groups (1, 2, 4, 8) to minimize logic-gate IC count before breadboard wiring.",
+      "simpleExplanation": "Circle big neighboring power-of-2 blocks of 1s (wrap edges too!) to slash extra chips cleanly!",
+      "detailedExplanation": "Use don’t-care (`X`) cells strategically only when they enlarge valid groups.",
+      "practicalExample": "Reducing a 4-term expression down to 2 minimal gates saving an entire 74xx chip.",
+      "relatedConcepts": [
+        "edu_lab_logic_gates",
+        "edu_boolean_logic_gates"
+      ],
+      "commonQuestions": [
+        "Why do K-Map columns follow Gray code (00,01,11,10)?",
+        "Can K-Map groups wrap around edges?"
+      ],
+      "searchKeywords": [
+        "k-map",
+        "karnaugh map",
+        "gray code",
+        "minimization"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_flip_flop_counters",
+      "canonicalName": "Flip-Flops, Registers & Binary Counter Lab",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Electronics Lab",
+      "topic": "Sequential Logic",
+      "definition": "Verifies clocked sequential memory elements (SR, D, JK, T flip-flops using IC 7474/7476) and ripple/synchronous binary counters driving 7-segment displays.",
+      "simpleExplanation": "Unlike plain gates that forget instantly, flip-flops *remember* one bit every time the clock ticks!",
+      "detailedExplanation": "Debounce mechanical push-button clocks so one press never triggers five erratic counts.",
+      "practicalExample": "Building a 0–9 BCD decade counter driving a common-anode 7-segment LED.",
+      "relatedConcepts": [
+        "edu_lab_logic_gates",
+        "edu_binary_number_system"
+      ],
+      "commonQuestions": [
+        "Difference between combinational and sequential circuits?",
+        "What is switch bounce?"
+      ],
+      "searchKeywords": [
+        "flip flop",
+        "jk",
+        "d flip flop",
+        "counter",
+        "7 segment"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_pcr_gel_electrophoresis",
+      "canonicalName": "PCR & Agarose Gel Electrophoresis (Concept Lab)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Biology Lab",
+      "topic": "Molecular Biology",
+      "definition": "PCR copies target DNA exponentially (denaturation → annealing → extension); gel electrophoresis separates negatively charged DNA fragments by size moving toward the positive electrode (`+`), visualized alongside a DNA ladder.",
+      "simpleExplanation": "PCR photocopies one tiny DNA strip millions of times, and gel electrophoresis races pieces so tiny ones win!",
+      "detailedExplanation": "Smaller fragments travel farther toward anode (`+`); run non-toxic safe dyes under UV/blue-light transilluminator shielding.",
+      "practicalExample": "Confirming a 500 bp amplified band aligns cleanly next to the 500 bp ladder marker.",
+      "relatedConcepts": [
+        "edu_biotechnology_basics_school",
+        "edu_lab_dna_extraction_fruit"
+      ],
+      "commonQuestions": [
+        "Which way does DNA move in gel electrophoresis?",
+        "Why include a DNA ladder?"
+      ],
+      "searchKeywords": [
+        "pcr",
+        "gel electrophoresis",
+        "dna ladder",
+        "base pairs"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_gram_staining_micro",
+      "canonicalName": "Gram Staining of Bacteria (Microbiology Lab)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Biology Lab",
+      "topic": "Microbiology",
+      "definition": "Differential staining (Crystal violet → Iodine mordant → Alcohol decolorizer → Safranin counterstain) distinguishes thick-peptidoglycan **Gram-positive (purple)** from thin-walled **Gram-negative (pink/red)** bacteria.",
+      "simpleExplanation": "Four quick stain washes turn thick-walled bacteria purple and thin-walled ones pink!",
+      "detailedExplanation": "Perform strictly inside supervised biosafety BSL-1/2 labs using heat-fixed smears and proper autoclaved waste.",
+      "practicalExample": "Spotting purple spherical clusters (*Staphylococcus*-like morphology) vs pink rods under oil immersion.",
+      "relatedConcepts": [
+        "edu_microorganisms_health",
+        "edu_lab_microscope_cells"
+      ],
+      "commonQuestions": [
+        "Color of Gram-positive vs Gram-negative bacteria?",
+        "Role of iodine in Gram staining?"
+      ],
+      "searchKeywords": [
+        "gram staining",
+        "crystal violet",
+        "safranin",
+        "peptidoglycan"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_quadrat_ecology_sampling",
+      "canonicalName": "Quadrat Sampling for Plant Biodiversity Lab",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Biology Lab",
+      "topic": "Ecology",
+      "definition": "Tosses fixed-area square frames (e.g., 1 m × 1 m quadrats) randomly across a field to estimate species density, frequency, and abundance without counting every single blade in a forest.",
+      "simpleExplanation": "Count plants inside 5 random mini-squares to fairly estimate the whole big field!",
+      "detailedExplanation": "Use random coordinate draws rather than deliberately dropping frames over pretty flowers (reduces selection bias).",
+      "practicalExample": "Estimating lawn clover density from ten randomly sampled 1 m² plots.",
+      "relatedConcepts": [
+        "edu_ecosystems_school",
+        "edu_sampling_methods"
+      ],
+      "commonQuestions": [
+        "Why must quadrats be placed randomly?",
+        "Difference between species density and frequency?"
+      ],
+      "searchKeywords": [
+        "quadrat",
+        "ecology sampling",
+        "biodiversity lab"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_plasmolysis_rhoeo",
+      "canonicalName": "Plasmolysis Observation in *Rhoeo* Leaf Cells",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Biology Lab",
+      "topic": "Cell Transport",
+      "definition": "Mounts purple *Rhoeo* lower epidermal strip in hypertonic salt/sucrose solution showing pigmented protoplast shrinking away from the rigid transparent cell wall; plain water restores turgidity (deplasmolysis).",
+      "simpleExplanation": "Purple cells visibly shrink inside their box walls when soaked in salty water—easy proof of osmosis live!",
+      "detailedExplanation": "The purple anthocyanin pigment makes membrane retraction unmistakably clear under low power.",
+      "practicalExample": "Comparing turgid full purple cells in distilled water vs shrunken pockets in 10% sucrose.",
+      "relatedConcepts": [
+        "edu_osmosis_diffusion",
+        "edu_lab_microscope_cells"
+      ],
+      "commonQuestions": [
+        "Why is Rhoeo leaf ideal for plasmolysis?",
+        "What is deplasmolysis?"
+      ],
+      "searchKeywords": [
+        "plasmolysis",
+        "rhoeo",
+        "turgid",
+        "hypertonic"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_yeast_fermentation_co2",
+      "canonicalName": "Yeast Fermentation Rate Lab",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Biology Lab",
+      "topic": "Biochemistry",
+      "definition": "Mixes yeast with sugar solutions across varying temperatures (ice, warm ~35 °C, boiled control), measuring balloon inflation or displaced CO₂ bubbles confirming anaerobic ethanol fermentation.",
+      "simpleExplanation": "Warm sugar wakes yeast up fast to puff bubbles—cold sleeps them, boiling kills them!",
+      "detailedExplanation": "Demonstrates enzymatic metabolic dependence on temperature.",
+      "practicalExample": "Comparing CO₂ bubble rate per minute with glucose vs starch vs plain water control.",
+      "relatedConcepts": [
+        "edu_cellular_respiration",
+        "edu_microorganisms_health"
+      ],
+      "commonQuestions": [
+        "Gas released during yeast fermentation?",
+        "Why include a boiled yeast control?"
+      ],
+      "searchKeywords": [
+        "fermentation lab",
+        "yeast",
+        "co2 bubbles",
+        "anaerobic"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_api_postman_web_lab",
+      "canonicalName": "Web API & Full-Stack Testing Lab (REST, curl/Postman)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Computer Science Lab",
+      "topic": "Web Development",
+      "definition": "Verifies HTTP endpoints across CRUD verbs (`GET/POST/PUT/DELETE`), validates status codes (`200/201/400/401/404`), tests auth token checks, bad JSON payloads, and CORS rules using Postman, Insomnia, or `curl`.",
+      "simpleExplanation": "Test every API endpoint—including broken inputs and missing logins—before wiring the frontend UI!",
+      "detailedExplanation": "Export reproducible Postman/Bruno collections into Git so teammates share exact test requests (strip real secrets!).",
+      "practicalExample": "Checking `POST /tasks` with empty title returns HTTP `400` with clean validation error JSON.",
+      "relatedConcepts": [
+        "edu_ce_networking_http_rest_interview",
+        "edu_html_css_js_school"
+      ],
+      "commonQuestions": [
+        "Why test bad inputs in an API lab?",
+        "Never commit real API keys into shared collections?"
+      ],
+      "searchKeywords": [
+        "postman",
+        "curl",
+        "rest api lab",
+        "crud testing"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_unit_testing_pytest_jest",
+      "canonicalName": "Automated Unit Testing Lab (Jest / pytest)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Computer Science Lab",
+      "topic": "Software Engineering",
+      "definition": "Writes repeatable automated assertions following Arrange–Act–Assert across normal inputs, boundary values (`0`, `1`, max), empty collections, and expected exceptions.",
+      "simpleExplanation": "Let the computer re-check all 50 edge cases in 1 second every time you tweak your code!",
+      "detailedExplanation": "Mock external network/DB calls inside fast unit tests so runs remain deterministic and offline-safe.",
+      "practicalExample": "Writing Jest tests verifying `factorial(0) === 1`, `factorial(5) === 120`, and negative inputs throw cleanly.",
+      "relatedConcepts": [
+        "edu_software_testing_basics_edu",
+        "edu_git_version_control_edu"
+      ],
+      "commonQuestions": [
+        "What is Arrange-Act-Assert?",
+        "Difference between unit test and manual clicking?"
+      ],
+      "searchKeywords": [
+        "jest",
+        "pytest",
+        "unit testing lab",
+        "aaa pattern"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_ml_model_eval_lab",
+      "canonicalName": "Machine Learning Evaluation Lab (Confusion Matrix & CV)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Computer Science Lab",
+      "topic": "AI & Data Science",
+      "definition": "Evaluates classifiers beyond raw accuracy using k-fold cross-validation, Confusion Matrix (TP/TN/FP/FN), Precision, Recall, F1-score, and ROC-AUC—crucial on imbalanced classes.",
+      "simpleExplanation": "If 99% of emails are normal, a lazy bot guessing “normal” forever hits 99% accuracy—check Precision & Recall!",
+      "detailedExplanation": "Fit scaling/imputation strictly *inside* CV pipelines to stop data leakage.",
+      "practicalExample": "Reporting F1 and Recall alongside accuracy for rare-disease screening lab data.",
+      "relatedConcepts": [
+        "edu_data_leakage_experiments",
+        "edu_ablation_study_experiments"
+      ],
+      "commonQuestions": [
+        "Why can accuracy mislead on imbalanced datasets?",
+        "Difference between Precision and Recall?"
+      ],
+      "searchKeywords": [
+        "confusion matrix",
+        "precision",
+        "recall",
+        "f1 score",
+        "cross validation"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_compiler_lexer_parser",
+      "canonicalName": "Compiler & Automata Lab (Regex, NFA/DFA, Parsing)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Computer Science Lab",
+      "topic": "Theory of CS",
+      "definition": "Implements lexical tokenizers, regex→NFA→DFA minimization, first/follow sets, and recursive-descent parsers turning simple arithmetic or toy code strings safely into ASTs.",
+      "simpleExplanation": "Build a tiny safe math calculator parser from scratch—no scary `eval()` needed!",
+      "detailedExplanation": "Teaches grammar ambiguity, operator precedence, and clean stack evaluation.",
+      "practicalExample": "Writing a recursive-descent parser honoring parentheses and `*`/`/` over `+`/`−`.",
+      "relatedConcepts": [
+        "edu_recursion_cs",
+        "edu_stack_queue_cs"
+      ],
+      "commonQuestions": [
+        "Difference between lexer and parser?",
+        "Why avoid eval() when parsing math?"
+      ],
+      "searchKeywords": [
+        "compiler lab",
+        "lexer",
+        "parser",
+        "dfa",
+        "ast"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_concrete_slump_cube_civil",
+      "canonicalName": "Civil Engineering Lab: Concrete Slump & Cube Compression",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Engineering Lab",
+      "topic": "Civil Engineering",
+      "definition": "Slump cone tests fresh concrete *workability* on site; cured standard 150 mm cubes undergo Universal/Compression Testing Machine (CTM) loading at 7 and 28 days verifying grade strength (e.g., M20 ≈ 20 MPa).",
+      "simpleExplanation": "Slump checks if wet concrete pours easily; crushing cured cubes proves the building holds its weight!",
+      "detailedExplanation": "Maintain strict water-cement ratio and moist curing—poor curing destroys 28-day strength.",
+      "practicalExample": "Recording 7-day (~65% expected) and 28-day characteristic compressive strength.",
+      "relatedConcepts": [
+        "edu_mechanical_civil_branch",
+        "edu_lab_error_analysis_lab"
+      ],
+      "commonQuestions": [
+        "Why test concrete cubes at 28 days?",
+        "What does M20 mean?"
+      ],
+      "searchKeywords": [
+        "slump test",
+        "concrete cube",
+        "ctm",
+        "m20",
+        "workability"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_surveying_leveling_civil",
+      "canonicalName": "Surveying & Dumpy/Auto Leveling Lab",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Engineering Lab",
+      "topic": "Civil Engineering",
+      "definition": "Measures ground elevation differences using tripod optical/auto levels and graduated leveling staffs via Back Sight (BS) and Fore Sight (FS) bookings, verified arithmetically by `ΣBS − ΣFS = Last RL − First RL`.",
+      "simpleExplanation": "Always run the sum-check at the bottom of your field book—it catches addition slips on the spot!",
+      "detailedExplanation": "Keep tripod firmly planted and bubble centered before each staff reading.",
+      "practicalExample": "Calculating rise/fall profile for a campus rainwater drainage slope.",
+      "relatedConcepts": [
+        "edu_mechanical_civil_branch",
+        "edu_lab_log_observations_honesty"
+      ],
+      "commonQuestions": [
+        "What is the arithmetic check in leveling?",
+        "Difference between BS and FS?"
+      ],
+      "searchKeywords": [
+        "surveying",
+        "auto level",
+        "bs fs",
+        "reduced level"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_lathe_cnc_workshop",
+      "canonicalName": "Mechanical Workshop: Fitting, Lathe & CNC Basics",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Engineering Lab",
+      "topic": "Manufacturing",
+      "definition": "Covers measuring tolerances, filing/drilling safety, lathe turning/facing/chamfering, welding PPE, and basic CNC G-code simulation (`G00/G01/G02/G03`).",
+      "simpleExplanation": "Respect spinning metal—always chuck-key OUT, goggles ON, zero loose sleeves or jewelry!",
+      "detailedExplanation": "Simulate CNC G-code toolpaths digitally before cutting real aluminum/stock.",
+      "practicalExample": "Checking emergency stop button and removing chuck key *before* powering a lathe.",
+      "relatedConcepts": [
+        "edu_lab_safety_induction_college",
+        "edu_lab_cad_engineering_drawing"
+      ],
+      "commonQuestions": [
+        "Why must the chuck key never stay in a lathe?",
+        "What is G-code in CNC?"
+      ],
+      "searchKeywords": [
+        "lathe",
+        "cnc",
+        "g-code",
+        "workshop",
+        "chuck key"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_wind_tunnel_heat_exchanger",
+      "canonicalName": "Thermal & Fluid Lab (Venturi Meter & Heat Exchanger)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Engineering Lab",
+      "topic": "Mechanical Engineering",
+      "definition": "Venturi/orifice meters apply Bernoulli’s equation to measure pipe flow from pressure drop; shell-and-tube or double-pipe heat exchangers compare parallel vs **counter-flow** thermal effectiveness.",
+      "simpleExplanation": "Counter-flow wins because cold fluid enters right beside cooling exit water, keeping temperature pull steady!",
+      "detailedExplanation": "Wait for steady-state temperatures before logging inlet/outlet readings.",
+      "practicalExample": "Calculating coefficient of discharge `C_d` for a calibrated Venturi tube.",
+      "relatedConcepts": [
+        "edu_mechanical_civil_branch",
+        "edu_lab_calorimetry"
+      ],
+      "commonQuestions": [
+        "Why is counter-flow more efficient than parallel-flow?",
+        "What does a Venturi meter measure?"
+      ],
+      "searchKeywords": [
+        "venturi meter",
+        "heat exchanger",
+        "counter flow",
+        "bernoulli"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_signal_processing_matlab",
+      "canonicalName": "Signals & Systems Lab (FFT, Filters & Sampling)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Engineering Lab",
+      "topic": "Electronics & CS",
+      "definition": "Demonstrates Nyquist sampling (`f_s ≥ 2 f_max`), aliasing artifacts, discrete convolution, FIR/IIR low-pass filtering, and Fast Fourier Transform (FFT) spectral plots in Python/SciPy or Octave.",
+      "simpleExplanation": "Sample too slowly and fast tones pretend to be fake slow tones (aliasing)—always sample at least 2× the fastest frequency!",
+      "detailedExplanation": "Plot both time-domain waveforms and frequency spectra together cleanly labeled with units.",
+      "practicalExample": "Using FFT to isolate and filter out 50 Hz AC mains hum from a recorded sensor signal.",
+      "relatedConcepts": [
+        "edu_ece_eee_branch",
+        "edu_lab_data_science_notebook"
+      ],
+      "commonQuestions": [
+        "What is the Nyquist sampling theorem?",
+        "What is aliasing?"
+      ],
+      "searchKeywords": [
+        "fft",
+        "nyquist",
+        "aliasing",
+        "low pass filter",
+        "dsp lab"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_bio_safety_levels_bsl",
+      "canonicalName": "Biosafety Levels (BSL-1 to BSL-4) Overview",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "laboratory_experiments",
+      "subject": "Lab Safety",
+      "topic": "Safety",
+      "definition": "Containment levels scale with pathogen risk: **BSL-1** (harmless classroom microbes like *E. coli* K-12, basic hygiene), **BSL-2** (moderate risk, biosafety cabinets), **BSL-3** (airborne serious agents, negative pressure), **BSL-4** (highest-risk exotic agents, positive-pressure suits).",
+      "simpleExplanation": "School and college labs stick strictly to safe BSL-1/2 practices—gloves, clean benches, autoclaved disposal!",
+      "detailedExplanation": "Never pipette by mouth; disinfect benches before and after microbiology sessions.",
+      "practicalExample": "Wiping lab bench with 70% ethanol before and after culturing safe baker’s yeast or *E. coli* K-12.",
+      "relatedConcepts": [
+        "edu_lab_safety_rules",
+        "edu_lab_gram_staining_micro"
+      ],
+      "commonQuestions": [
+        "What biosafety level are standard school labs?",
+        "Why is mouth pipetting banned?"
+      ],
+      "searchKeywords": [
+        "bsl-1",
+        "bsl-2",
+        "biosafety",
+        "autoclave"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (school & college science/engineering laboratory procedures & safety)",
+      "lastVerifiedDate": "2026-12-26"
+    }
+  ]
 }

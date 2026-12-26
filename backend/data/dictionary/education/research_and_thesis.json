@@ -8,14 +8,14 @@
     "domainLabel": "Education",
     "description": "Research methodologies, hypothesis design, theses, dissertations, peer review, and publishing.",
     "schemaVersion": "1.0.0",
-    "datasetVersion": "0.1.0",
+    "datasetVersion": "1.0.0",
     "language": [
       "en"
     ],
-    "recordCount": 0,
-    "contentStatus": "scaffold_empty",
+    "recordCount": 102,
+    "contentStatus": "populated",
     "lastUpdated": "2026-12-26",
-    "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+    "provenance": "DOERA AI Verified Education Reference (adapted from established school, university & academic standards)",
     "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
     "specializedFieldsNote": "Optional specialized fields: methodologyType, researchPhase, validationCriteria, deliverables.",
     "recordSchema": {
@@ -31,6 +31,8 @@
         "aliases",
         "category",
         "subcategory",
+        "subject",
+        "topic",
         "simpleExplanation",
         "detailedExplanation",
         "practicalExample",
@@ -38,9 +40,3479 @@
         "commonQuestions",
         "searchKeywords",
         "difficulty",
-        "language"
+        "gradeLevel",
+        "language",
+        "mcqBank",
+        "interviewBank",
+        "examAnswerSections"
       ]
     }
   },
-  "records": []
+  "records": [
+    {
+      "id": "edu_thesis_vs_dissertation",
+      "canonicalName": "Thesis vs Dissertation",
+      "aliases": [
+        "thesis and dissertation",
+        "difference between thesis and dissertation"
+      ],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Core Distinctions",
+      "definition": "Both a thesis and a dissertation are extended research documents defended for a degree, **but their labels swap regionally**: in the **US**, a *thesis* is usually for a Master’s and a *dissertation* is for a Ph.D.; in the **UK, Commonwealth, and much of India/Europe**, a *dissertation* is commonly a Bachelor’s/Master’s project and a *thesis* is the doctoral monograph.",
+      "simpleExplanation": "Same big idea—a long original research paper—just named differently depending on country! In the US, Thesis = Master’s & Dissertation = Ph.D.; in the UK/India, Dissertation = UG/PG & Thesis = Ph.D. (though Indian M.Tech/M.Sc. also say thesis).",
+      "detailedExplanation": "| Dimension | Master’s-Level Study | Doctoral-Level (Ph.D.) Study |\n| --- | --- | --- |\n| **US Terminology** | **Thesis** | **Dissertation** |\n| **UK / Commonwealth** | **Dissertation** | **Thesis** |\n| **Typical Length** | ~40–100 pages | ~150–300+ pages |\n| **Core Purpose** | Synthesize research & demonstrate mastery of methods | Contribute **genuinely original new knowledge** to the field |\n| **Typical Duration** | 1–2 semesters | 3–6+ years |\n| **Defense** | Committee review / oral defense | Rigorous formal public/panel **viva voce** |\n\n*Note:* Always follow your own university’s handbook label (for instance, Indian engineering colleges often call UG/PG capstones *project reports* or *theses* and Ph.D. monographs *Ph.D. theses*).",
+      "practicalExample": "A US MS student submits a Master’s *thesis*; a US Ph.D. candidate defends a *dissertation*; a UK M.Sc. student submits a *dissertation* while a UK Ph.D. candidate submits a *thesis*.",
+      "relatedConcepts": [
+        "edu_research_degrees_phd",
+        "edu_project_documentation_capstone",
+        "edu_viva_examination"
+      ],
+      "commonQuestions": [
+        "Difference between a thesis and dissertation.",
+        "Thesis vs dissertation in India vs US vs UK?",
+        "Which is longer: thesis or dissertation?"
+      ],
+      "searchKeywords": [
+        "thesis",
+        "dissertation",
+        "thesis vs dissertation",
+        "masters thesis",
+        "phd dissertation"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26",
+      "examAnswerSections": [
+        {
+          "heading": "Core Similarity",
+          "body": "Both are formal, advisor-supervised, cited research manuscripts demonstrating independent inquiry and usually concluding with an oral defense."
+        },
+        {
+          "heading": "Regional Naming Difference",
+          "body": "- **US:** Thesis = Master’s; Dissertation = Ph.D.\n- **UK / Commonwealth:** Dissertation = UG/Master’s; Thesis = Ph.D.\n- **India:** Varies by university (often PG *dissertation/thesis* and Ph.D. *thesis*)."
+        },
+        {
+          "heading": "Scope & Originality",
+          "body": "Master’s works (~40–100 pages) demonstrate mastery of literature and methods on a focused question. Doctoral works (~150–300+ pages) must advance **original new knowledge**."
+        },
+        {
+          "heading": "Timeline & Defense",
+          "body": "Master’s projects span ~1–2 semesters; doctoral projects take 3–6+ years ending in formal external-examiner *viva voce*."
+        },
+        {
+          "heading": "Conclusion",
+          "body": "Check institutional guidelines for exact naming, formatting, and citation rules."
+        }
+      ]
+    },
+    {
+      "id": "edu_research_methodology",
+      "canonicalName": "Research Methodology",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Methodology",
+      "definition": "Research methodology is the systematic theoretical and practical blueprint explaining *why* and *how* a study selects its design, population, sampling, instruments, data collection, analysis, and validation.",
+      "simpleExplanation": "Methodology is your recipe for finding truthful answers—clearly explaining *how* you tested your question and *why* that method fits best.",
+      "detailedExplanation": "Distinct from *methods* (specific tools like surveys or PCR), methodology justifies the overarching strategy so readers judge rigor and reproducibility.",
+      "practicalExample": "Choosing mixed methods (survey + follow-up interviews) to capture both prevalence and student reasoning.",
+      "relatedConcepts": [
+        "edu_qualitative_vs_quantitative",
+        "edu_sampling_methods",
+        "edu_research_design_types"
+      ],
+      "commonQuestions": [
+        "Difference between research method and methodology?",
+        "What belongs in a methodology chapter?"
+      ],
+      "searchKeywords": [
+        "research methodology",
+        "methods",
+        "study design",
+        "blueprint"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_qualitative_vs_quantitative",
+      "canonicalName": "Qualitative vs Quantitative vs Mixed-Methods Research",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Methodology",
+      "definition": "Quantitative research measures numeric variables statistically to test hypotheses; qualitative research explores meanings, experiences, and context via interviews/texts; mixed methods integrates both.",
+      "simpleExplanation": "Quantitative counts numbers and stats (“how many?”); qualitative listens to stories and meanings (“why and how?”).",
+      "detailedExplanation": "Mixed-methods triangulation strengthens conclusions when statistics alone miss human nuance or small interviews lack generalizability.",
+      "practicalExample": "Measuring quiz-score delta (quantitative) alongside focus-group feedback on stress (qualitative).",
+      "relatedConcepts": [
+        "edu_research_methodology",
+        "edu_data_collection_instruments"
+      ],
+      "commonQuestions": [
+        "Difference between qualitative and quantitative research?",
+        "When should I use mixed methods?"
+      ],
+      "searchKeywords": [
+        "qualitative",
+        "quantitative",
+        "mixed methods",
+        "triangulation"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_research_design_types",
+      "canonicalName": "Exploratory, Descriptive, Correlational & Experimental Designs",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Methodology",
+      "definition": "Exploratory studies scope novel poorly understood areas; descriptive profile features; correlational examine associations (not causation); experimental manipulate independent variables with controls to test cause-and-effect.",
+      "simpleExplanation": "Explore to discover, describe to map, correlate to spot links, and run controlled experiments to prove cause!",
+      "detailedExplanation": "Randomized controlled trials (RCTs) reduce confounding bias by assigning participants randomly to treatment vs control.",
+      "practicalExample": "Randomly assigning two sections to spaced recall vs rereading tests causal effect on retention.",
+      "relatedConcepts": [
+        "edu_independent_dependent_variables",
+        "edu_correlation_vs_causation_research"
+      ],
+      "commonQuestions": [
+        "Which research design can prove causation?",
+        "Difference between exploratory and descriptive research?"
+      ],
+      "searchKeywords": [
+        "research design",
+        "experimental",
+        "correlational",
+        "descriptive",
+        "rct"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_problem_statement",
+      "canonicalName": "Research Problem Statement",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Framing",
+      "definition": "A problem statement clearly defines the real-world or scholarly gap, who/what is affected, evidence showing the issue matters, and the focused question or goal your study addresses.",
+      "simpleExplanation": "State cleanly *what is broken or missing*, *why it matters*, and *what you aim to solve*—no fluff!",
+      "detailedExplanation": "Avoid stating a solution disguised as a problem (\"We need an app\") before proving the underlying problem exists.",
+      "practicalExample": "Rural primary schools lack reliable low-bandwidth diagnostics to identify Grade-3 reading gaps early.",
+      "relatedConcepts": [
+        "edu_research_question",
+        "edu_research_gap"
+      ],
+      "commonQuestions": [
+        "How to write a clear problem statement?",
+        "Common mistake in project problem statements?"
+      ],
+      "searchKeywords": [
+        "problem statement",
+        "research problem",
+        "scope"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_research_question",
+      "canonicalName": "Formulating Research Questions (FINER / PICO)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Framing",
+      "definition": "Good research questions are **FINER** (Feasible, Interesting, Novel, Ethical, Relevant). Clinical/applied studies use **PICO** (Population, Intervention, Comparison, Outcome).",
+      "simpleExplanation": "A sharp question keeps your whole project laser-focused instead of drifting off in five directions!",
+      "detailedExplanation": "Align every objective, method, dataset, and conclusion directly back to your stated research question(s).",
+      "practicalExample": "PICO: \"In undergrads (P), does spaced quizzing (I) vs rereading (C) raise 30-day recall (O)?\"",
+      "relatedConcepts": [
+        "edu_problem_statement",
+        "edu_hypothesis_null_alt"
+      ],
+      "commonQuestions": [
+        "What does FINER stand for in research?",
+        "What is PICO?"
+      ],
+      "searchKeywords": [
+        "research question",
+        "finer",
+        "pico",
+        "objectives"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_research_gap",
+      "canonicalName": "Identifying a Research Gap",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Framing",
+      "definition": "A research gap is a specific unanswered question, untested population, methodological flaw, conflicting result, or missing dataset revealed by critically reviewing prior literature.",
+      "simpleExplanation": "Find the missing puzzle piece everyone else overlooked—that’s where your project earns real originality!",
+      "detailedExplanation": "Types include empirical, methodological, population, theoretical, and contradictory-evidence gaps.",
+      "practicalExample": "Noting existing traffic models assume dry weather while neglecting heavy monsoon flooding.",
+      "relatedConcepts": [
+        "edu_literature_review",
+        "edu_problem_statement"
+      ],
+      "commonQuestions": [
+        "How do beginners find a valid research gap?",
+        "Types of research gaps?"
+      ],
+      "searchKeywords": [
+        "research gap",
+        "novelty",
+        "future work section"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_hypothesis_null_alt",
+      "canonicalName": "Hypothesis (Null H₀ vs Alternative H₁)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Statistics & Design",
+      "definition": "A hypothesis is a testable, falsifiable prediction: the Null Hypothesis (**H₀**) assumes no effect/difference; the Alternative (**H₁**) states a predicted effect/difference.",
+      "simpleExplanation": "H₀ says “nothing changed”; H₁ says “yes, there IS a real effect”—and your data tries to reject H₀!",
+      "detailedExplanation": "Never claim data \"proves H₁ with 100% certainty\"—report whether evidence *rejects* or *fails to reject* H₀ at chosen α (e.g., 0.05).",
+      "practicalExample": "H₀: mean score A = mean score B. H₁: mean score A ≠ mean score B.",
+      "relatedConcepts": [
+        "edu_p_value_significance",
+        "edu_type1_type2_errors"
+      ],
+      "commonQuestions": [
+        "Difference between null and alternative hypothesis?",
+        "What does falsifiable mean?"
+      ],
+      "searchKeywords": [
+        "hypothesis",
+        "null hypothesis",
+        "alternative hypothesis",
+        "falsifiable"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_independent_dependent_variables",
+      "canonicalName": "Variables: Independent, Dependent, Control & Confounding",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Methodology",
+      "definition": "Independent variables (IV) are manipulated inputs; Dependent variables (DV) are measured outcomes; Control variables stay held constant; Confounders are hidden outsiders distorting cause-and-effect.",
+      "simpleExplanation": "IV = what you change, DV = what you measure, Control = what you keep identical, Confounder = sneaky troublemaker!",
+      "detailedExplanation": "Keeping room lighting, time, and test difficulty identical isolates study method as the true IV.",
+      "practicalExample": "Testing plant growth (DV) vs sunlight hours (IV) while holding water, soil, and pot size constant.",
+      "relatedConcepts": [
+        "edu_research_design_types",
+        "edu_correlation_vs_causation_research"
+      ],
+      "commonQuestions": [
+        "Difference between independent and dependent variable?",
+        "What is a confounding variable?"
+      ],
+      "searchKeywords": [
+        "independent variable",
+        "dependent variable",
+        "control variable",
+        "confounder"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_sampling_methods",
+      "canonicalName": "Sampling Methods (Probability vs Non-Probability)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Sampling",
+      "definition": "Probability sampling gives every member a known selection chance (simple random, stratified, systematic, cluster) enabling generalization; non-probability (convenience, purposive, snowball) suits exploratory/qualitative work.",
+      "simpleExplanation": "Picking only your best friends introduces bias—random or stratified picks represent the whole crowd fairly!",
+      "detailedExplanation": "Stratified sampling splits population into key strata (e.g., year/major) before random drawing so minorities stay represented.",
+      "practicalExample": "Drawing 20 random students proportionally from each engineering department instead of surveying one classroom.",
+      "relatedConcepts": [
+        "edu_sample_size_bias",
+        "edu_research_methodology"
+      ],
+      "commonQuestions": [
+        "Difference between stratified and cluster sampling?",
+        "When is convenience sampling acceptable?"
+      ],
+      "searchKeywords": [
+        "sampling",
+        "random sampling",
+        "stratified",
+        "cluster",
+        "convenience sampling"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_sample_size_bias",
+      "canonicalName": "Sample Size, Power & Selection Bias",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Sampling",
+      "definition": "Larger representative samples reduce random sampling error and boost statistical power; **bias** (selection, survivorship, response, confirmation) cannot be cured merely by making a flawed sample larger.",
+      "simpleExplanation": "A huge *biased* survey is still wrong—picking fairly beats just grabbing giant numbers!",
+      "detailedExplanation": "Voluntary internet polls skew heavily toward extreme opinions (self-selection bias).",
+      "practicalExample": "Surveying library users only misses students who study at home or work part-time.",
+      "relatedConcepts": [
+        "edu_sampling_methods",
+        "edu_research_validity"
+      ],
+      "commonQuestions": [
+        "Does a big sample eliminate bias?",
+        "What is survivorship bias?"
+      ],
+      "searchKeywords": [
+        "sample size",
+        "selection bias",
+        "survivorship bias",
+        "power"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_reliability_validity_research",
+      "canonicalName": "Reliability vs Validity in Research",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Quality Criteria",
+      "definition": "Reliability measures **consistency/repeatability** (same result on repeated measures); validity measures **accuracy/truth** (measuring the actual construct intended).",
+      "simpleExplanation": "A broken scale that always says 50 kg is *reliable* (repeatable) but NOT *valid* (wrong)!",
+      "detailedExplanation": "Subtypes: internal validity (causal integrity), external validity (generalizability), construct validity, content validity, and test-retest / Cronbach’s α reliability.",
+      "practicalExample": "Using reaction time alone to claim \"happiness\" lacks construct validity.",
+      "relatedConcepts": [
+        "edu_research_validity",
+        "edu_assessment_fairness_bias"
+      ],
+      "commonQuestions": [
+        "Can a measure be reliable without being valid?",
+        "What is Cronbach’s alpha?"
+      ],
+      "searchKeywords": [
+        "reliability",
+        "validity",
+        "internal validity",
+        "external validity",
+        "cronbach alpha"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_research_validity",
+      "canonicalName": "Internal vs External Validity",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Quality Criteria",
+      "definition": "Internal validity confirms observed effects genuinely stemmed from the tested treatment rather than confounders; external validity indicates whether findings generalize to other settings, people, or times.",
+      "simpleExplanation": "Internal = “did MY test actually cause this?” External = “does this still work out in the real world?”",
+      "detailedExplanation": "Tight lab setups boost internal validity; diverse real-world field samples boost external validity.",
+      "practicalExample": "An app tested solely on 20 CS students may have strong internal validity yet weak external validity for seniors.",
+      "relatedConcepts": [
+        "edu_reliability_validity_research",
+        "edu_research_design_types"
+      ],
+      "commonQuestions": [
+        "Difference between internal and external validity?",
+        "What hurts external validity?"
+      ],
+      "searchKeywords": [
+        "internal validity",
+        "external validity",
+        "generalizability"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_p_value_significance",
+      "canonicalName": "p-Value & Statistical Significance",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Statistical Analysis",
+      "definition": "A p-value is the probability of observing results at least as extreme as the sample data *assuming the null hypothesis H₀ is true*—commonly compared to threshold α = 0.05.",
+      "simpleExplanation": "Small p (< 0.05) means “if nothing were really going on, data this surprising would be pretty rare.”",
+      "detailedExplanation": "Crucial cautions: **p ≠ probability H₀ is true**, and statistical significance ≠ practical importance (report **effect size** and **confidence intervals** alongside p!).",
+      "practicalExample": "A huge sample can yield p = 0.01 for a tiny meaningless 0.2-point exam gain.",
+      "relatedConcepts": [
+        "edu_hypothesis_null_alt",
+        "edu_type1_type2_errors",
+        "edu_confidence_interval_effect"
+      ],
+      "commonQuestions": [
+        "Does p < 0.05 prove a hypothesis is true?",
+        "Why report effect size with p-values?"
+      ],
+      "searchKeywords": [
+        "p-value",
+        "statistical significance",
+        "alpha 0.05",
+        "p hacking"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_type1_type2_errors",
+      "canonicalName": "Type I (False Positive) & Type II (False Negative) Errors",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Statistical Analysis",
+      "definition": "Type I error (α) falsely rejects a true null hypothesis (false alarm); Type II error (β) fails to reject a false null hypothesis (missed real effect). Statistical power = 1 − β.",
+      "simpleExplanation": "Type I = crying wolf when there’s no wolf; Type II = missing the real wolf!",
+      "detailedExplanation": "Lowering α tightly reduces false alarms but raises missed-effect risk unless sample size grows.",
+      "practicalExample": "Medical screening balances sensitivity (catching real cases) against specificity (avoiding false alarms).",
+      "relatedConcepts": [
+        "edu_p_value_significance",
+        "edu_hypothesis_null_alt"
+      ],
+      "commonQuestions": [
+        "Difference between Type I and Type II errors?",
+        "What is statistical power?"
+      ],
+      "searchKeywords": [
+        "type 1 error",
+        "type 2 error",
+        "false positive",
+        "false negative",
+        "power"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_confidence_interval_effect",
+      "canonicalName": "Confidence Intervals & Effect Size",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Statistical Analysis",
+      "definition": "A 95% confidence interval estimates a plausible range around a parameter (repeated sampling method captures the true mean 95% of runs); effect size (e.g., Cohen’s *d*) quantifies *how big* the difference is.",
+      "simpleExplanation": "Instead of just yelling “Yes, significant!”, tell readers *how big* the effect is and *how uncertain* it is.",
+      "detailedExplanation": "Wide intervals warn samples are too small for firm precision.",
+      "practicalExample": "Mean gain +6.2 marks, 95% CI [3.8, 8.6], Cohen’s d = 0.65 (medium-to-large).",
+      "relatedConcepts": [
+        "edu_p_value_significance",
+        "edu_data_visualization_honesty"
+      ],
+      "commonQuestions": [
+        "What does a 95% confidence interval mean?",
+        "Why is effect size useful?"
+      ],
+      "searchKeywords": [
+        "confidence interval",
+        "effect size",
+        "cohens d"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_correlation_vs_causation_research",
+      "canonicalName": "Correlation vs Causation",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Reasoning",
+      "definition": "Correlation measures co-movement between two variables (Pearson *r* ∈ [−1, 1]); causation requires temporal precedence, covariance, AND ruling out confounding/reverse causality.",
+      "simpleExplanation": "Two things moving together doesn’t mean one caused the other—ice cream sales and sunburns rise together because of summer!",
+      "detailedExplanation": "Classic traps: lurking third variables, reverse causation, and spurious trends over time.",
+      "practicalExample": "Taller kids read better—not because height boosts reading, but because age drives both!",
+      "relatedConcepts": [
+        "edu_research_design_types",
+        "edu_independent_dependent_variables"
+      ],
+      "commonQuestions": [
+        "Why does correlation not imply causation?",
+        "Give a funny spurious correlation example."
+      ],
+      "searchKeywords": [
+        "correlation",
+        "causation",
+        "spurious",
+        "third variable"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_data_collection_instruments",
+      "canonicalName": "Data Collection Methods (Surveys, Interviews, Logs, Sensors)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Data Collection",
+      "definition": "Empirical data is collected via structured questionnaires/Likert scales, semi-structured interviews, focus groups, field observations, system logs, sensors, or secondary public archives.",
+      "simpleExplanation": "Pick the simplest honest tool that actually measures your question—pilot test surveys on 5 people first!",
+      "detailedExplanation": "Avoid leading/double-barreled survey questions (\"Do you agree the app is fast and cheap?\").",
+      "practicalExample": "Piloting a 12-item Likert questionnaire catches confusing phrasing before distributing to 200 students.",
+      "relatedConcepts": [
+        "edu_qualitative_vs_quantitative",
+        "edu_research_ethics"
+      ],
+      "commonQuestions": [
+        "What is a double-barreled survey question?",
+        "Why pilot test a questionnaire?"
+      ],
+      "searchKeywords": [
+        "survey",
+        "questionnaire",
+        "likert scale",
+        "interview",
+        "pilot test"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_thematic_analysis_qual",
+      "canonicalName": "Thematic Analysis & Coding (Qualitative)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Analysis",
+      "definition": "Thematic analysis transcribes interviews/open text, labels meaningful snippets (codes), clusters codes into recurring themes, validates via inter-coder checks, and reports illustrative quotes anonymized.",
+      "simpleExplanation": "Read interview notes closely, tag repeating ideas with sticky labels, and group them into big themes!",
+      "detailedExplanation": "Braun & Clarke’s 6-phase framework is widely standard in education and HCI qualitative work.",
+      "practicalExample": "Clustering student quotes into themes: \"Time Stress,\" \"Peer Support,\" and \"Unclear Rubrics.\"",
+      "relatedConcepts": [
+        "edu_qualitative_vs_quantitative",
+        "edu_data_collection_instruments"
+      ],
+      "commonQuestions": [
+        "What is coding in qualitative research?",
+        "Steps of Braun & Clarke thematic analysis?"
+      ],
+      "searchKeywords": [
+        "thematic analysis",
+        "qualitative coding",
+        "themes"
+      ],
+      "difficulty": "graduate",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_research_ethics",
+      "canonicalName": "Research Ethics & Core Principles",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Ethics",
+      "definition": "Research ethics protects participants, animals, society, and the scientific record around respect for persons (autonomy/consent), beneficence (minimize harm), justice (fairness), and integrity (honesty/transparency).",
+      "simpleExplanation": "Never trick, harm, or expose participants—and never tweak, hide, or fake your results!",
+      "detailedExplanation": "Key pillars: informed consent, confidentiality/anonymization, right to withdraw, honest reporting of negative results, and conflict-of-interest disclosure.",
+      "practicalExample": "Anonymizing survey rows with codes (`P01`, `P02`) instead of publishing student names and emails.",
+      "relatedConcepts": [
+        "edu_informed_consent_irb",
+        "edu_ffp_misconduct"
+      ],
+      "commonQuestions": [
+        "What are the core principles of research ethics?",
+        "Why report negative or null results?"
+      ],
+      "searchKeywords": [
+        "research ethics",
+        "belmont report",
+        "anonymization",
+        "beneficence"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_informed_consent_irb",
+      "canonicalName": "Informed Consent & IRB / Ethics Committee Approval",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Ethics",
+      "definition": "Institutional Review Boards (IRB / IEC) review human-subjects studies *before* data collection begins, verifying plain-language informed consent, minimal risk, data security, and parental assent for minors.",
+      "simpleExplanation": "Get written permission *before* surveying or testing people—and tell them clearly they can quit anytime!",
+      "detailedExplanation": "Never collect human-subject study data retrospectively hoping for ethics sign-off afterward.",
+      "practicalExample": "Explaining purpose, duration, risks, privacy, and opt-out contact on page 1 of a student survey.",
+      "relatedConcepts": [
+        "edu_research_ethics",
+        "edu_data_collection_instruments"
+      ],
+      "commonQuestions": [
+        "What is an IRB / ethics committee?",
+        "Is consent required for anonymous online surveys?"
+      ],
+      "searchKeywords": [
+        "informed consent",
+        "irb",
+        "iec",
+        "ethics approval",
+        "assent"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_ffp_misconduct",
+      "canonicalName": "Research Misconduct: FFP (Fabrication, Falsification, Plagiarism)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Ethics",
+      "definition": "FFP covers the three gravest integrity violations: **Fabrication** (inventing fake data), **Falsification** (manipulating/cherry-picking data, images, or methods), and **Plagiarism** (stealing others’ work).",
+      "simpleExplanation": "Making up numbers, quietly deleting “ugly” data points, or copying uncited work ruins scientific trust permanently.",
+      "detailedExplanation": "Honest mistakes are corrected via errata/retractions; deliberate FFP triggers expulsion, retraction, and funding bans.",
+      "practicalExample": "Deleting 5 inconvenient outliers without statistical justification to push p below 0.05 = falsification.",
+      "relatedConcepts": [
+        "edu_plagiarism_basics",
+        "edu_research_ethics"
+      ],
+      "commonQuestions": [
+        "Difference between fabrication and falsification?",
+        "What happens if a paper has an honest error?"
+      ],
+      "searchKeywords": [
+        "fabrication",
+        "falsification",
+        "ffp",
+        "misconduct",
+        "retraction"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_authorship_ethics",
+      "canonicalName": "Authorship Criteria & Ghost/Gift Authorship",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Ethics",
+      "definition": "Ethical authorship (e.g., ICMJE) credits everyone who made *substantial* contributions to design/work, drafting/revising, approval, and accountability—forbidding *gift* (uninvolved VIP) and *ghost* (omitted contributor) authorship.",
+      "simpleExplanation": "Only list people who actually did real research work and stand behind the paper—agree on author order early!",
+      "detailedExplanation": "Contributors who helped minimally (funding, casual proofing) belong in Acknowledgements.",
+      "practicalExample": "Agreeing upfront in writing whether first author is the lead student executing experiments and drafting.",
+      "relatedConcepts": [
+        "edu_academic_acknowledgements",
+        "edu_research_ethics"
+      ],
+      "commonQuestions": [
+        "What is gift authorship?",
+        "When should author order be discussed?"
+      ],
+      "searchKeywords": [
+        "authorship",
+        "icmje",
+        "gift authorship",
+        "ghost authorship"
+      ],
+      "difficulty": "graduate",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_peer_review_publishing",
+      "canonicalName": "Peer Review Process (Single-Blind, Double-Blind, Open)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Publishing",
+      "definition": "Peer review subjects submitted manuscripts to independent domain experts who evaluate validity, novelty, clarity, and ethics before journal/conference acceptance, revision, or rejection.",
+      "simpleExplanation": "Other experts read your paper critically before it’s published—catching bugs and making the science stronger!",
+      "detailedExplanation": "Types: Single-blind (author hidden? No, reviewer hidden), Double-blind (both hidden to reduce bias), Open (identities/reviews public). Beware *predatory journals* skipping real review for cash.",
+      "practicalExample": "Major Revision → addressing all 12 comments in a rebuttal letter → Accepted!",
+      "relatedConcepts": [
+        "edu_rebuttal_letter_peer_review",
+        "edu_predatory_journals"
+      ],
+      "commonQuestions": [
+        "Difference between single-blind and double-blind peer review?",
+        "What does desk rejection mean?"
+      ],
+      "searchKeywords": [
+        "peer review",
+        "double blind",
+        "desk reject",
+        "journal"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_predatory_journals",
+      "canonicalName": "Avoiding Predatory Journals & Fake Conferences",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Publishing",
+      "definition": "Predatory venues exploit researchers for publication fees while skipping genuine peer review—red flags include spam email invites, guaranteed \"48-hour acceptance,\" fake metrics, and missing indexing.",
+      "simpleExplanation": "If a journal spams your inbox promising guaranteed fast acceptance for a fee—stay far away!",
+      "detailedExplanation": "Verify indexing directly on official DOAJ, Scopus, Web of Science, IEEE, or ACM portals—never trust website badges alone.",
+      "practicalExample": "Checking a journal’s ISSN directly inside DOAJ before submitting a capstone paper.",
+      "relatedConcepts": [
+        "edu_peer_review_publishing",
+        "edu_open_access_preprints"
+      ],
+      "commonQuestions": [
+        "How do I spot a predatory journal?",
+        "What is DOAJ?"
+      ],
+      "searchKeywords": [
+        "predatory journal",
+        "fake conference",
+        "doaj",
+        "scopus"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_open_access_preprints",
+      "canonicalName": "Open Access (Gold/Green) & Preprints (arXiv, bioRxiv)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Publishing",
+      "definition": "Open access makes research free to read globally (Gold = journal open; Green = self-archived repository copy). Preprints (e.g., arXiv, bioRxiv) share early manuscripts *before* formal peer review for rapid feedback.",
+      "simpleExplanation": "Preprints let scientists share breakthroughs fast—just remember they haven’t passed final peer review yet!",
+      "detailedExplanation": "Always label citations to preprints clearly as preprints and treat conclusions with extra care until peer-reviewed.",
+      "practicalExample": "Uploading a verified ML preprint on arXiv before submitting to a peer-reviewed conference.",
+      "relatedConcepts": [
+        "edu_peer_review_publishing",
+        "edu_doi_isbn_issn"
+      ],
+      "commonQuestions": [
+        "Are arXiv preprints peer-reviewed?",
+        "Difference between Gold and Green open access?"
+      ],
+      "searchKeywords": [
+        "open access",
+        "preprint",
+        "arxiv",
+        "biorxiv",
+        "gold oa"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_bibliometrics_hindex",
+      "canonicalName": "Impact Factor, Citation Count & h-Index",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Metrics",
+      "definition": "Impact Factor averages recent citations per journal article; **h-index** = `h` papers each cited at least `h` times. Metrics vary heavily by discipline and never substitute for reading paper quality.",
+      "simpleExplanation": "An h-index of 10 means you have 10 papers cited at least 10 times each—helpful context, never the whole story!",
+      "detailedExplanation": "Fast-moving AI conferences dwarf small niche math fields in raw citation counts, so cross-field comparisons mislead.",
+      "practicalExample": "A scholar with citations `[25, 18, 12, 9, 4, 2]` has h-index = 4 (4 papers with ≥4 citations).",
+      "relatedConcepts": [
+        "edu_peer_review_publishing",
+        "edu_doi_isbn_issn"
+      ],
+      "commonQuestions": [
+        "How is h-index calculated?",
+        "Why shouldn’t Impact Factor alone judge a paper?"
+      ],
+      "searchKeywords": [
+        "h-index",
+        "impact factor",
+        "citations",
+        "bibliometrics"
+      ],
+      "difficulty": "graduate",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_project_documentation_capstone",
+      "canonicalName": "Final-Year Capstone Project Documentation",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Projects",
+      "definition": "Capstone documentation packages the full build systematically: Title/Abstract, Problem & Objectives, Literature Survey, Requirements (SRS), System Architecture & Design, Implementation, Testing & Results, Limitations, Future Work, References, and Appendices.",
+      "simpleExplanation": "Good project docs let any teacher or employer understand *what* you built, *how* it’s wired, and *proof* it actually works.",
+      "detailedExplanation": "Include architecture/ER diagrams, test matrices, screenshots, hardware BOM (if applicable), deployment commands, and honest known limitations.",
+      "practicalExample": "Pairing a clean 50-page capstone report with a working Git repo, test suite output, and demo video.",
+      "relatedConcepts": [
+        "edu_srs_requirements_doc",
+        "edu_documentation_readme_academic",
+        "edu_viva_examination"
+      ],
+      "commonQuestions": [
+        "What chapters go in a final-year project report?",
+        "How long should a capstone report be?"
+      ],
+      "searchKeywords": [
+        "project documentation",
+        "capstone report",
+        "final year project",
+        "chapters"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_srs_requirements_doc",
+      "canonicalName": "Software Requirements Specification (SRS)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Project Engineering",
+      "definition": "An SRS specifies software scope, user roles, **functional requirements** (what it does), **non-functional requirements** (latency, security, reliability), constraints, interfaces, and acceptance criteria.",
+      "simpleExplanation": "An SRS is the blueprint agreeing *exactly* what your software will build before writing a single line of code.",
+      "detailedExplanation": "Write testable statements (\"API returns HTTP 200 within 500 ms for 100 concurrent reads\"), never vague wishes (\"app should be fast\").",
+      "practicalExample": "Listing role-based auth rules and CSV schema checks clearly inside a project SRS.",
+      "relatedConcepts": [
+        "edu_project_documentation_capstone",
+        "edu_software_testing_basics_edu"
+      ],
+      "commonQuestions": [
+        "Difference between functional and non-functional requirements?",
+        "What does SRS stand for?"
+      ],
+      "searchKeywords": [
+        "srs",
+        "functional requirement",
+        "non functional",
+        "ieee 830"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_reproducibility_replicability",
+      "canonicalName": "Reproducibility, Replicability & FAIR Data",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Open Science",
+      "definition": "Reproducibility re-runs the *same* data & code to obtain identical results; replicability gathers *new* data to test whether findings hold; **FAIR** keeps data Findable, Accessible, Interoperable, and Reusable.",
+      "simpleExplanation": "If someone else downloads your data and hits “Run,” they should get your exact charts!",
+      "detailedExplanation": "Pin random seeds, dependency versions (`package-lock.json` / `requirements.txt`), and data checksums.",
+      "practicalExample": "Publishing anonymized benchmark CSV + Dockerfile alongside paper results.",
+      "relatedConcepts": [
+        "edu_documentation_readme_academic",
+        "edu_research_ethics"
+      ],
+      "commonQuestions": [
+        "Difference between reproducibility and replicability?",
+        "What does FAIR stand for?"
+      ],
+      "searchKeywords": [
+        "reproducibility",
+        "replicability",
+        "fair data",
+        "open science",
+        "random seed"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_thesis_chapters_blueprint",
+      "canonicalName": "Standard 5-to-6 Chapter Thesis Blueprint",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Structure",
+      "definition": "Classic theses organize into: Ch.1 Introduction → Ch.2 Literature Review → Ch.3 Methodology/Design → Ch.4 Implementation/Analysis & Results → Ch.5 Discussion → Ch.6 Conclusion & Future Work.",
+      "simpleExplanation": "Six clear chapters tell a smooth story: Why → What exists → How we built it → What happened → What it means → Next steps.",
+      "detailedExplanation": "Front matter holds Title, Certificate/Declaration, Abstract, Acknowledgements, TOC, List of Figures/Tables/Abbreviations. Back matter holds References and Appendices.",
+      "practicalExample": "Checking every research objective from Ch.1 receives explicit closure in Ch.6.",
+      "relatedConcepts": [
+        "edu_thesis_vs_dissertation",
+        "edu_project_documentation_capstone"
+      ],
+      "commonQuestions": [
+        "What is the standard chapter order of a thesis?",
+        "Difference between Front Matter and Back Matter?"
+      ],
+      "searchKeywords": [
+        "thesis chapters",
+        "front matter",
+        "back matter",
+        "outline"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_systematic_review_prisma",
+      "canonicalName": "Systematic Reviews & PRISMA Flow",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Review Methods",
+      "definition": "A systematic review follows a pre-defined, reproducible protocol (often PRISMA) specifying databases, exact search strings, inclusion/exclusion rules, screening counts, risk-of-bias scoring, and synthesis.",
+      "simpleExplanation": "Unlike a casual survey, a systematic review writes down exact rules so anyone repeating the search finds the same papers.",
+      "detailedExplanation": "Include a PRISMA flow diagram tracking Identified → Screened → Eligible → Included counts.",
+      "practicalExample": "Screening 420 hits down to 28 eligible RCTs using dual independent reviewers.",
+      "relatedConcepts": [
+        "edu_literature_review",
+        "edu_meta_analysis_basics"
+      ],
+      "commonQuestions": [
+        "What is PRISMA?",
+        "Difference between narrative and systematic review?"
+      ],
+      "searchKeywords": [
+        "systematic review",
+        "prisma",
+        "inclusion criteria",
+        "screening"
+      ],
+      "difficulty": "graduate",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_meta_analysis_basics",
+      "canonicalName": "Meta-Analysis Overview",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Statistical Analysis",
+      "definition": "Meta-analysis quantitatively pools effect sizes from multiple independent comparable studies—weighting larger more precise studies heavier—visualized via forest plots.",
+      "simpleExplanation": "Combine results from 20 smaller studies mathematically to see the big-picture truth far more clearly!",
+      "detailedExplanation": "Watch heterogeneity (I²) and publication bias (funnel plots—negative studies often go unpublished).",
+      "practicalExample": "Pooling 15 spaced-repetition trials to estimate overall classroom exam effect size.",
+      "relatedConcepts": [
+        "edu_systematic_review_prisma",
+        "edu_confidence_interval_effect"
+      ],
+      "commonQuestions": [
+        "What is a forest plot?",
+        "What is publication bias?"
+      ],
+      "searchKeywords": [
+        "meta analysis",
+        "forest plot",
+        "funnel plot",
+        "publication bias"
+      ],
+      "difficulty": "graduate",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_ablation_study_experiments",
+      "canonicalName": "Ablation Studies & Baseline Comparisons",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Experimentation",
+      "definition": "An ablation study removes or toggles one component of a system at a time to measure *how much* each part genuinely contributes relative to clean baselines.",
+      "simpleExplanation": "Turn off one ingredient at a time to prove your fancy feature actually helped—not just luck!",
+      "detailedExplanation": "Strong engineering papers compare against simple strong baselines before claiming superiority.",
+      "practicalExample": "Testing accuracy with and without caching, normalization, or feature X on the identical split.",
+      "relatedConcepts": [
+        "edu_research_design_types",
+        "edu_reproducibility_replicability"
+      ],
+      "commonQuestions": [
+        "What is an ablation study in ML/CS?",
+        "Why test a simple baseline first?"
+      ],
+      "searchKeywords": [
+        "ablation study",
+        "baseline",
+        "component test"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_data_leakage_experiments",
+      "canonicalName": "Avoiding Data Leakage & Train/Val/Test Splits",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Experimentation",
+      "definition": "Separate modeling data strictly into **Train** (fit), **Validation** (tune choices), and held-out **Test** (evaluated once at end). Data leakage accidentally leaks future or test clues into training, inflating fake accuracy.",
+      "simpleExplanation": "Don’t let your model peek at the exam answers while studying—lock the test set in a vault until the very end!",
+      "detailedExplanation": "Fit scalers/imputers strictly on training folds inside cross-validation pipelines.",
+      "practicalExample": "Randomly splitting time-series stock rows leaks future days into past predictions; use chronological splits.",
+      "relatedConcepts": [
+        "edu_ablation_study_experiments",
+        "edu_reliability_validity_research"
+      ],
+      "commonQuestions": [
+        "What is data leakage?",
+        "Difference between validation set and test set?"
+      ],
+      "searchKeywords": [
+        "data leakage",
+        "train test split",
+        "validation",
+        "cross validation"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_research_timeline_gantt",
+      "canonicalName": "Research Planning & Gantt Charts",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Project Management",
+      "definition": "A Gantt chart plots tasks horizontally across weeks/months showing sequence, parallel tracks, dependencies, and milestones (lit review, ethics, data collection, drafts, defense buffer).",
+      "simpleExplanation": "Draw horizontal bars showing what runs week by week so your writing month never vanishes!",
+      "detailedExplanation": "Always start drafting Methods and Literature Review early *during* data collection rather than waiting until Week 15.",
+      "practicalExample": "Setting 2-week advisor-review buffer ahead of final thesis binding deadline.",
+      "relatedConcepts": [
+        "edu_proposal_writing_academic",
+        "edu_exam_countdown_reverse_plan"
+      ],
+      "commonQuestions": [
+        "Why build a Gantt chart for a thesis?",
+        "Which chapters can be written early?"
+      ],
+      "searchKeywords": [
+        "gantt chart",
+        "thesis timeline",
+        "milestones"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_advisor_meeting_minutes",
+      "canonicalName": "Advisor Meetings & Action Minutes",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Supervision",
+      "definition": "Send a brief 3-bullet agenda 24 hours before advisor meetings (Progress, Blockers/Options, Questions) and circulate quick decision minutes afterward so agreements stay aligned.",
+      "simpleExplanation": "Walk in with 2 progress slides and 3 clear questions—and email a 4-line recap afterward!",
+      "detailedExplanation": "Documents scope approvals, timeline tweaks, and hardware/dataset requests transparently.",
+      "practicalExample": "Recap email confirming narrowed dataset size and Week-8 prototype checkpoint.",
+      "relatedConcepts": [
+        "edu_academic_advisor_mentor",
+        "edu_project_documentation_capstone"
+      ],
+      "commonQuestions": [
+        "How to prepare for thesis supervisor meetings?",
+        "Why send meeting recap notes?"
+      ],
+      "searchKeywords": [
+        "supervisor meeting",
+        "advisor",
+        "minutes",
+        "agenda"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_research_limitations_honesty",
+      "canonicalName": "Writing Threats to Validity & Limitations Honestly",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Discussion",
+      "definition": "Strong Discussion chapters disclose genuine limitations—small sample, synthetic data, regional scope, hardware caps, unmeasured confounders—and explain how future work resolves them.",
+      "simpleExplanation": "Pointing out your own limits *first* impresses examiners—it proves honesty and sharp scientific thinking!",
+      "detailedExplanation": "Frame limits specifically (not vague \"more time would be nice\").",
+      "practicalExample": "Noting single-city survey limits generalization to rural districts lacking stable broadband.",
+      "relatedConcepts": [
+        "edu_hedging_academic_writing",
+        "edu_research_validity"
+      ],
+      "commonQuestions": [
+        "Does admitting limitations lower thesis marks?",
+        "What are threats to validity?"
+      ],
+      "searchKeywords": [
+        "limitations",
+        "threats to validity",
+        "future work"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_archival_versioning_thesis",
+      "canonicalName": "Version Naming & Archiving Thesis Drafts",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Project Management",
+      "definition": "Use sortable ISO-date file naming (`Thesis_Ch3_2026-12-26_v02.docx`), never `final_FINAL_v3_reallyfinal.docx`, paired with cloud history or Git snapshots.",
+      "simpleExplanation": "Put the date `YYYY-MM-DD` in draft filenames so your computer sorts them perfectly every time!",
+      "detailedExplanation": "Keep a single `CURRENT/` folder plus `ARCHIVE/` for older milestones.",
+      "practicalExample": "`Capstone_Report_2026-04-15_v04.pdf` paired with frozen dataset checksums.",
+      "relatedConcepts": [
+        "edu_digital_backup_notes_321",
+        "edu_git_version_control_edu"
+      ],
+      "commonQuestions": [
+        "Best filename format for thesis drafts?",
+        "How to stop losing old advisor feedback?"
+      ],
+      "searchKeywords": [
+        "file naming",
+        "versioning",
+        "drafts",
+        "iso date"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_scope_creep_capstone",
+      "canonicalName": "Preventing Scope Creep in Student Projects",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Project Management",
+      "definition": "Scope creep expands features mid-semester until deadlines break; lock a minimum viable research deliverable (**MVP**) early and park nice-to-have additions in \"Future Work.\"",
+      "simpleExplanation": "Finish the core working version FIRST—fancy extras go into Future Work if time runs short!",
+      "detailedExplanation": "Protect at least 3–4 full weeks for testing, error auditing, writing, and slides.",
+      "practicalExample": "Freezing feature coding at Week 10 of a 14-week capstone to guarantee solid evaluation and clean docs.",
+      "relatedConcepts": [
+        "edu_research_timeline_gantt",
+        "edu_project_documentation_capstone"
+      ],
+      "commonQuestions": [
+        "What is scope creep in student projects?",
+        "How to handle late new feature ideas?"
+      ],
+      "searchKeywords": [
+        "scope creep",
+        "mvp",
+        "deadline protection"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_descriptive_vs_inferential_stats",
+      "canonicalName": "Descriptive vs Inferential Statistics in Research",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Statistical Analysis",
+      "definition": "Descriptive stats summarize the observed sample (mean, median, SD, IQR, charts); inferential stats generalize from sample to broader population (t-tests, ANOVA, chi-square, regression).",
+      "simpleExplanation": "Descriptive tells you about *your* group; inferential guesses safely about the *whole* population!",
+      "detailedExplanation": "Always inspect descriptive distributions and outliers visually before running inferential hypothesis tests.",
+      "practicalExample": "Reporting sample mean/SD before running an independent t-test comparing two study techniques.",
+      "relatedConcepts": [
+        "edu_p_value_significance",
+        "edu_probability_statistics_school"
+      ],
+      "commonQuestions": [
+        "Difference between descriptive and inferential stats?",
+        "When to use t-test vs ANOVA vs chi-square?"
+      ],
+      "searchKeywords": [
+        "descriptive stats",
+        "inferential stats",
+        "t-test",
+        "anova",
+        "chi square"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_operational_definition",
+      "canonicalName": "Operationalizing Abstract Constructs",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Methodology",
+      "definition": "Operationalization translates abstract ideas (like *student engagement* or *usability*) into concrete, observable, repeatable measurements (e.g., attendance %, task completion time, SUS score).",
+      "simpleExplanation": "Turn fuzzy ideas into something you can actually count or measure fairly!",
+      "detailedExplanation": "Transparent operational definitions let peers critique or replicate your measurements.",
+      "practicalExample": "Measuring \"usability\" via System Usability Scale (SUS) score + time-on-task + error count.",
+      "relatedConcepts": [
+        "edu_reliability_validity_research",
+        "edu_research_question"
+      ],
+      "commonQuestions": [
+        "What is an operational definition?",
+        "How do you measure \"understanding\" in a study?"
+      ],
+      "searchKeywords": [
+        "operationalization",
+        "construct",
+        "measurement",
+        "sus"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_longitudinal_vs_cross_sectional",
+      "canonicalName": "Cross-Sectional vs Longitudinal Studies",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Methodology",
+      "definition": "Cross-sectional studies snapshot one moment across groups (fast, cheap); longitudinal studies track the *same* cohort repeatedly over months or years to measure genuine change over time.",
+      "simpleExplanation": "Cross-sectional is one photograph; longitudinal is a time-lapse movie of the same people!",
+      "detailedExplanation": "Beware participant dropout (attrition) in long longitudinal cohorts.",
+      "practicalExample": "Tracking the same 100 freshmen’s coding confidence from Year 1 through Year 4 graduation.",
+      "relatedConcepts": [
+        "edu_research_design_types",
+        "edu_sample_size_bias"
+      ],
+      "commonQuestions": [
+        "Difference between cross-sectional and longitudinal?",
+        "What is attrition bias?"
+      ],
+      "searchKeywords": [
+        "cross sectional",
+        "longitudinal",
+        "cohort",
+        "attrition"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_secondary_data_research",
+      "canonicalName": "Using Secondary & Open Public Datasets",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Data Collection",
+      "definition": "Secondary research analyzes reputable existing datasets (World Bank, Census, UCI, Kaggle verified originals, PhysioNet, government open data)—verifying provenance, license, missingness, and definitions first.",
+      "simpleExplanation": "Save months of surveys by exploring clean official public datasets—just check who collected them and any gaps!",
+      "detailedExplanation": "Always cite original dataset authors and version date/DOI.",
+      "practicalExample": "Using World Bank education-enrollment open data with full license and year attribution.",
+      "relatedConcepts": [
+        "edu_reproducibility_replicability",
+        "edu_data_collection_instruments"
+      ],
+      "commonQuestions": [
+        "Where to find reliable open datasets for student projects?",
+        "What to check before trusting a Kaggle CSV?"
+      ],
+      "searchKeywords": [
+        "secondary data",
+        "open dataset",
+        "provenance",
+        "license"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_conceptual_theoretical_framework",
+      "canonicalName": "Theoretical vs Conceptual Framework",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Framing",
+      "definition": "A theoretical framework anchors a study inside an established published theory (e.g., Cognitive Load Theory); a conceptual framework diagrams the custom relationships among *your* study’s specific variables.",
+      "simpleExplanation": "Theoretical = borrowing a trusted existing lens; conceptual = sketching *your own* box-and-arrow map of how variables connect!",
+      "detailedExplanation": "Guides both survey design and Discussion interpretation.",
+      "practicalExample": "Drawing IV → Mediator → DV arrows mapping sleep, recall practice, and exam scores.",
+      "relatedConcepts": [
+        "edu_literature_review",
+        "edu_independent_dependent_variables"
+      ],
+      "commonQuestions": [
+        "Difference between theoretical and conceptual framework?",
+        "Do undergraduate projects need one?"
+      ],
+      "searchKeywords": [
+        "theoretical framework",
+        "conceptual framework",
+        "mediator",
+        "moderator"
+      ],
+      "difficulty": "graduate",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_patent_vs_paper_innovation",
+      "canonicalName": "Patents vs Research Papers (IP Basics for Students)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Innovation",
+      "definition": "Research papers publish discoveries openly to share knowledge; patents grant temporary legal exclusivity over novel useful inventions—**public disclosure before filing can forfeit patentability** in many jurisdictions!",
+      "simpleExplanation": "Talk to your college IP cell *before* publishing or posting online if you think you invented something patentable!",
+      "detailedExplanation": "Note mathematical formulas, pure software algorithms without technical effect, and scientific laws are generally non-patentable.",
+      "practicalExample": "Filing a provisional patent application before presenting an original hardware sensor at a conference.",
+      "relatedConcepts": [
+        "edu_entrepreneurship_incubation_campus",
+        "edu_industry_sponsored_projects"
+      ],
+      "commonQuestions": [
+        "Can you publish a paper AND file a patent?",
+        "Which comes first: patent or paper?"
+      ],
+      "searchKeywords": [
+        "patent",
+        "ip",
+        "prior art",
+        "provisional patent"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_archival_defense_slides",
+      "canonicalName": "Structuring a Thesis Defense Slide Deck",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Defense",
+      "definition": "A crisp defense deck (12–18 slides for ~15–20 min) covers Motivation & Gap → Objectives → Method/Architecture → Core Results & Baselines → Ablations/Limitations → Contributions & Future Work, plus hidden Backup slides.",
+      "simpleExplanation": "Spend 2 minutes on intro and most of your time on *what you built, proved, and learned*—keep backup slides ready for tough questions!",
+      "detailedExplanation": "Rehearse aloud strictly timed twice before defense day.",
+      "practicalExample": "Placing detailed hyper-parameter tables inside Appendix backup slides for panel deep-dives.",
+      "relatedConcepts": [
+        "edu_viva_examination",
+        "edu_oral_defense_committee"
+      ],
+      "commonQuestions": [
+        "How many slides for a 15-minute thesis defense?",
+        "What belongs in backup slides?"
+      ],
+      "searchKeywords": [
+        "defense slides",
+        "thesis presentation",
+        "backup slides"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_plagiarism_self_citation_reuse",
+      "canonicalName": "Self-Plagiarism & Thesis-to-Paper Conversion",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Ethics",
+      "definition": "Converting your own thesis into a journal paper (or vice versa) requires transparent disclosure and university/publisher copyright permission so undisclosed text recycling is avoided.",
+      "simpleExplanation": "Even reusing your *own* old published words needs a quick disclosure note—transparency keeps everything clean!",
+      "detailedExplanation": "Check institutional embargo options if publishing patents or journal articles from a thesis.",
+      "practicalExample": "Disclosing in the journal cover letter that Ch.4 of the author’s thesis formed the preliminary study.",
+      "relatedConcepts": [
+        "edu_plagiarism_basics",
+        "edu_peer_review_publishing"
+      ],
+      "commonQuestions": [
+        "Can I submit my thesis chapter directly to a journal?",
+        "What is a thesis embargo?"
+      ],
+      "searchKeywords": [
+        "thesis embargo",
+        "text recycling",
+        "thesis to paper"
+      ],
+      "difficulty": "graduate",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_replication_crisis_lessons",
+      "canonicalName": "Lessons From the Replication Crisis (No p-Hacking)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Ethics",
+      "definition": "Poor practices—*p-hacking* (trying endless tests until p < 0.05), *HARKing* (Hypothesizing After Results are Known), and cherry-picking—make findings fail replication. Pre-registration and transparency fix them.",
+      "simpleExplanation": "Write down your test plan *before* peeking at results so you don’t fool yourself with lucky noise!",
+      "detailedExplanation": "Report exploratory findings honestly as exploratory rather than pre-planned.",
+      "practicalExample": "Logging primary metric + test set once upfront before training experiments.",
+      "relatedConcepts": [
+        "edu_p_value_significance",
+        "edu_reproducibility_replicability"
+      ],
+      "commonQuestions": [
+        "What is p-hacking?",
+        "What is HARKing?"
+      ],
+      "searchKeywords": [
+        "p-hacking",
+        "harking",
+        "pre-registration",
+        "replication crisis"
+      ],
+      "difficulty": "graduate",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_data_privacy_gdpr_student_studies",
+      "canonicalName": "Data Privacy & De-Identification in Student Research",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Ethics",
+      "definition": "Collect strictly minimum personal data needed, store keys separately from anonymized records under encryption, avoid uploading raw personal data to third-party public tools, and delete raw identifiers per retention schedule.",
+      "simpleExplanation": "Don’t ask for phone numbers, roll numbers, or addresses unless your study truly needs them—protect privacy by design!",
+      "detailedExplanation": "Even stripped names can sometimes re-identify people via rare combinations (small department + gender + age).",
+      "practicalExample": "Storing survey CSV on encrypted institutional storage without collecting email logins.",
+      "relatedConcepts": [
+        "edu_informed_consent_irb",
+        "edu_research_ethics"
+      ],
+      "commonQuestions": [
+        "Difference between anonymization and pseudonymization?",
+        "How should student survey data be stored?"
+      ],
+      "searchKeywords": [
+        "data privacy",
+        "anonymization",
+        "pseudonymization",
+        "consent"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_grant_proposal_budget_justification",
+      "canonicalName": "Research Budget & Justification Basics",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Proposals",
+      "definition": "Funded project proposals itemize realistic direct costs (hardware, cloud compute, consumables, travel, participant incentives) with crisp line-by-line justification and quotes—zero padded estimates.",
+      "simpleExplanation": "Every rupee or dollar in your budget needs a one-line reason explaining *why* the experiment needs it.",
+      "detailedExplanation": "Separate one-time equipment from recurring consumables and keep contingency modest per funder rules.",
+      "practicalExample": "Quoting actual vendor links for 3 soil sensors, microcontroller, and solar battery module.",
+      "relatedConcepts": [
+        "edu_research_grants_undergrad",
+        "edu_proposal_writing_academic"
+      ],
+      "commonQuestions": [
+        "What counts as direct vs indirect grant cost?",
+        "How do reviewers check student budgets?"
+      ],
+      "searchKeywords": [
+        "grant budget",
+        "bom",
+        "justification",
+        "consumables"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_citation_chasing_snowballing",
+      "canonicalName": "Backward & Forward Snowballing in Lit Reviews",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Source Discovery",
+      "definition": "Backward snowballing scans a strong seed paper’s References for foundational earlier work; forward snowballing checks \"Cited by\" links (e.g., Google Scholar) for newer follow-up studies.",
+      "simpleExplanation": "Find 2 awesome papers—look *backward* at who they cited and *forward* at who built on them next!",
+      "detailedExplanation": "Rapidly uncovers classic benchmarks and state-of-the-art advances missed by keyword queries alone.",
+      "practicalExample": "Checking \"Cited by\" on a 2020 review paper to catch 2024–2026 breakthroughs.",
+      "relatedConcepts": [
+        "edu_literature_review",
+        "edu_literature_search_boolean"
+      ],
+      "commonQuestions": [
+        "Difference between backward and forward snowballing?",
+        "Fast way to find the newest papers on a topic?"
+      ],
+      "searchKeywords": [
+        "snowballing",
+        "cited by",
+        "seed paper",
+        "lit discovery"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_research_diary_lab_notebook",
+      "canonicalName": "Research Logbooks & Decision Diaries",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Project Management",
+      "definition": "Chronological research logs record dated experiment runs, config parameters, unexpected failures, advisor notes, and quick thoughts—turning final-month report writing effortless.",
+      "simpleExplanation": "Write 3 lines every work day about what you tried and got—you’ll never forget why run #4 beat run #2!",
+      "detailedExplanation": "Keep failed experiments logged too so you avoid repeating dead ends months later.",
+      "practicalExample": "Markdown `LOG.md` noting dataset version, commit hash, metric, and takeaway per run.",
+      "relatedConcepts": [
+        "edu_reproducibility_replicability",
+        "edu_lab_record_college_submission"
+      ],
+      "commonQuestions": [
+        "Why log failed experiments?",
+        "Paper vs digital research notebook?"
+      ],
+      "searchKeywords": [
+        "research log",
+        "lab notebook",
+        "experiment log",
+        "decision diary"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_rt_inductive_vs_deductive",
+      "canonicalName": "Inductive vs Deductive Reasoning in Research",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Philosophy of Research",
+      "definition": "Deductive research starts from general theory → testable hypothesis → empirical check (top-down); inductive research gathers patterns/observations first → generates emerging theory (bottom-up).",
+      "simpleExplanation": "Deductive tests a big rule on real data; inductive collects real clues to *build* a new rule!",
+      "detailedExplanation": "Abductive reasoning searches for the *best plausible explanation* for surprising observations.",
+      "practicalExample": "Quantitative trials are mainly deductive; grounded-theory interviews are inductive.",
+      "relatedConcepts": [
+        "edu_qualitative_vs_quantitative",
+        "edu_hypothesis_null_alt"
+      ],
+      "commonQuestions": [
+        "Difference between inductive and deductive research?",
+        "What is abductive reasoning?"
+      ],
+      "searchKeywords": [
+        "inductive",
+        "deductive",
+        "abductive",
+        "bottom up"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_rt_ontology_epistemology",
+      "canonicalName": "Positivism vs Interpretivism (Research Paradigms)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Philosophy of Research",
+      "definition": "Positivism assumes an objective measurable reality tested through controlled variables and statistics; interpretivism holds human meaning is socially constructed and understood through qualitative context.",
+      "simpleExplanation": "Positivism trusts numbers and experiments; interpretivism trusts lived human stories and context!",
+      "detailedExplanation": "Pragmatism blends both paradigms flexibly to answer applied real-world questions.",
+      "practicalExample": "Studying exam pass rates (positivist) vs student anxiety narratives (interpretivist).",
+      "relatedConcepts": [
+        "edu_qualitative_vs_quantitative",
+        "edu_research_methodology"
+      ],
+      "commonQuestions": [
+        "Difference between positivism and interpretivism?",
+        "What is pragmatism in research?"
+      ],
+      "searchKeywords": [
+        "positivism",
+        "interpretivism",
+        "pragmatism",
+        "epistemology"
+      ],
+      "difficulty": "graduate",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_rt_action_research",
+      "canonicalName": "Action Research (Plan–Act–Observe–Reflect)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Designs",
+      "definition": "Action research embeds practitioners (e.g., teachers, engineers) solving live local problems through iterative cycles: Plan → Act → Observe → Reflect → Refine.",
+      "simpleExplanation": "Test a smart tweak in your real classroom or team, measure what happens, reflect, and improve next week!",
+      "detailedExplanation": "Widely favored in B.Ed./M.Ed. projects and workplace process improvements.",
+      "practicalExample": "Testing 5-minute exit quizzes over 4 weeks and adapting lesson pacing each Friday.",
+      "relatedConcepts": [
+        "edu_research_design_types",
+        "edu_education_teaching_degrees"
+      ],
+      "commonQuestions": [
+        "What are the 4 stages of action research?",
+        "Who uses action research most?"
+      ],
+      "searchKeywords": [
+        "action research",
+        "plan act observe reflect"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_rt_case_study_research",
+      "canonicalName": "Case-Study Research Design (Single vs Multiple)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Designs",
+      "definition": "In-depth holistic investigation of a bounded contemporary unit (one school, hospital, software outage, policy) using multiple converging evidence sources (interviews, logs, docs).",
+      "simpleExplanation": "Zoom way in on one real case to learn *how and why* it worked—just remember one case doesn’t speak for the whole world!",
+      "detailedExplanation": "Multiple-case replication strengthens analytical transferability.",
+      "practicalExample": "Analyzing how three rural libraries scaled digital book lending.",
+      "relatedConcepts": [
+        "edu_qualitative_vs_quantitative",
+        "edu_research_validity"
+      ],
+      "commonQuestions": [
+        "When is case-study research ideal?",
+        "Limitation of single-case studies?"
+      ],
+      "searchKeywords": [
+        "case study research",
+        "bounded system",
+        "replication"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_rt_ethnography_grounded_theory",
+      "canonicalName": "Ethnography, Phenomenology & Grounded Theory",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Qualitative Methods",
+      "definition": "Ethnography immerses in a group’s lived culture; phenomenology explores shared essence of a lived experience; grounded theory systematically builds brand-new theory directly from coded field data.",
+      "simpleExplanation": "Watch culture closely (ethnography), ask how an experience felt (phenomenology), or grow a theory from raw interviews (grounded theory)!",
+      "detailedExplanation": "Choose strictly the tradition fitting your exact research question.",
+      "practicalExample": "Observing emergency-ward handoff workflows on-site for 3 weeks (ethnography).",
+      "relatedConcepts": [
+        "edu_thematic_analysis_qual",
+        "edu_qualitative_vs_quantitative"
+      ],
+      "commonQuestions": [
+        "Difference between ethnography and phenomenology?",
+        "What is grounded theory?"
+      ],
+      "searchKeywords": [
+        "ethnography",
+        "phenomenology",
+        "grounded theory"
+      ],
+      "difficulty": "graduate",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_rt_quasi_experimental",
+      "canonicalName": "Quasi-Experimental Designs (No Full Randomization)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Designs",
+      "definition": "When ethical or practical barriers block random assignment (e.g., whole classrooms already assigned), quasi-experiments compare existing groups via pre-test/post-test controls or difference-in-differences.",
+      "simpleExplanation": "Can’t randomly shuffle real school kids? Compare two fair similar classrooms before *and* after!",
+      "detailedExplanation": "Always discuss baseline group differences honestly as threats to internal validity.",
+      "practicalExample": "Comparing pre/post test gains across Section A (new method) vs Section B (standard lecture).",
+      "relatedConcepts": [
+        "edu_research_design_types",
+        "edu_research_limitations_honesty"
+      ],
+      "commonQuestions": [
+        "When are quasi-experiments used?",
+        "Difference between true RCT and quasi-experiment?"
+      ],
+      "searchKeywords": [
+        "quasi experimental",
+        "difference in differences",
+        "pre post"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_rt_double_blind_placebo",
+      "canonicalName": "Blinding, Controls & Placebo Effects",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Experimentation",
+      "definition": "Control groups supply the baseline comparison; *single-blind* hides group assignment from participants; *double-blind* hides it from both participants and evaluators to eliminate expectation bias.",
+      "simpleExplanation": "When nobody knows who got the real test vs dummy control, wishful thinking can’t skew results!",
+      "detailedExplanation": "In software/UX benchmarks, randomized ordering removes learning/fatigue order effects.",
+      "practicalExample": "Grading anonymized essays blindly without student names removes halo bias.",
+      "relatedConcepts": [
+        "edu_research_design_types",
+        "edu_sample_size_bias"
+      ],
+      "commonQuestions": [
+        "Difference between single-blind and double-blind?",
+        "Why use a control group?"
+      ],
+      "searchKeywords": [
+        "double blind",
+        "control group",
+        "placebo",
+        "expectation bias"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_rt_data_saturation_qual",
+      "canonicalName": "Data Saturation in Qualitative Sampling",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Sampling",
+      "definition": "Qualitative interviews stop recruiting once successive participants yield *no meaningful new themes or codes*—known as thematic saturation—rather than targeting arbitrary huge sample sizes.",
+      "simpleExplanation": "Keep interviewing until the last few chats start echoing the exact same themes you already heard!",
+      "detailedExplanation": "Typically reached within ~12–25 focused interviews in homogeneous groups.",
+      "practicalExample": "Documenting saturation explicitly at Interview 16 inside the Methodology chapter.",
+      "relatedConcepts": [
+        "edu_thematic_analysis_qual",
+        "edu_sampling_methods"
+      ],
+      "commonQuestions": [
+        "How many interviews do you need in qualitative research?",
+        "What is thematic saturation?"
+      ],
+      "searchKeywords": [
+        "saturation",
+        "interview count",
+        "qualitative sample"
+      ],
+      "difficulty": "graduate",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_rt_likert_survey_design",
+      "canonicalName": "Designing Unbiased Likert-Scale Questionnaires",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Data Collection",
+      "definition": "Balanced Likert scales pair symmetric anchors (e.g., 1 Strongly Disagree → 5 Strongly Agree), neutral phrasing, single-concept items, optional \"N/A\", and occasional reverse-coded checks.",
+      "simpleExplanation": "Ask one clear simple question per line with balanced agree/disagree buttons—zero pushy wording!",
+      "detailedExplanation": "Avoid acquiescence bias and survey fatigue (target <5–7 minutes completion).",
+      "practicalExample": "Replacing \"Don’t you agree it’s easy and useful?\" with two neutral separate statements.",
+      "relatedConcepts": [
+        "edu_data_collection_instruments",
+        "edu_reliability_validity_research"
+      ],
+      "commonQuestions": [
+        "5-point vs 7-point Likert scale?",
+        "What is a leading question?"
+      ],
+      "searchKeywords": [
+        "likert scale",
+        "survey bias",
+        "leading question"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_rt_inter_rater_kappa",
+      "canonicalName": "Inter-Rater Reliability (Cohen’s Kappa)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Quality Criteria",
+      "definition": "Cohen’s kappa (`κ`) quantifies agreement between two independent coders/graders *beyond random chance* (κ > 0.60 substantial; > 0.80 near-perfect).",
+      "simpleExplanation": "Two graders reading the same notes independently—kappa checks they agree *for real*, not just by lucky overlap!",
+      "detailedExplanation": "Essential in content analysis, systematic review screening, and qualitative coding.",
+      "practicalExample": "Reporting κ = 0.82 across 20% dual-coded interview transcripts.",
+      "relatedConcepts": [
+        "edu_reliability_validity_research",
+        "edu_thematic_analysis_qual"
+      ],
+      "commonQuestions": [
+        "Why use Cohen’s kappa instead of raw % agreement?",
+        "Good target value for kappa?"
+      ],
+      "searchKeywords": [
+        "cohens kappa",
+        "inter rater",
+        "coder agreement"
+      ],
+      "difficulty": "graduate",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_rt_normality_parametric_nonparam",
+      "canonicalName": "Parametric vs Non-Parametric Statistical Tests",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Statistical Analysis",
+      "definition": "Parametric tests (t-test, ANOVA, Pearson *r*) assume roughly normal distributions/equal variance; non-parametric alternatives (Mann–Whitney U, Kruskal–Wallis, Spearman ρ) use ranks for skewed/ordinal data.",
+      "simpleExplanation": "Bell-curve clean data → t-test/ANOVA; lumpy skewed or 1–5 star survey data → rank tests!",
+      "detailedExplanation": "Always inspect histograms/Q-Q plots and outlier causes before choosing tests.",
+      "practicalExample": "Choosing Mann–Whitney U to compare heavily skewed app response times across two groups.",
+      "relatedConcepts": [
+        "edu_descriptive_vs_inferential_stats",
+        "edu_p_value_significance"
+      ],
+      "commonQuestions": [
+        "When use Mann-Whitney U instead of t-test?",
+        "Pearson vs Spearman correlation?"
+      ],
+      "searchKeywords": [
+        "parametric",
+        "non parametric",
+        "mann whitney",
+        "spearman",
+        "anova"
+      ],
+      "difficulty": "graduate",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_rt_multiple_testing_bonferroni",
+      "canonicalName": "Multiple Comparisons Problem & Corrections",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Statistical Analysis",
+      "definition": "Running 20 independent significance tests at α = 0.05 produces a ~64% chance of ≥1 fake false positive by pure luck; corrections (Bonferroni `α/k`, Benjamini–Hochberg FDR) tighten thresholds.",
+      "simpleExplanation": "Flip enough coins and one looks magical—running dozens of tests demands stricter cutoffs!",
+      "detailedExplanation": "Classic source of accidental false discoveries in exploratory surveys.",
+      "practicalExample": "Dividing α = 0.05 by 5 comparisons → adjusted threshold `0.01`.",
+      "relatedConcepts": [
+        "edu_type1_type2_errors",
+        "edu_replication_crisis_lessons"
+      ],
+      "commonQuestions": [
+        "Why does running many t-tests create false positives?",
+        "What is Bonferroni correction?"
+      ],
+      "searchKeywords": [
+        "bonferroni",
+        "fdr",
+        "multiple testing",
+        "false positive"
+      ],
+      "difficulty": "graduate",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_rt_sensitivity_robustness_check",
+      "canonicalName": "Sensitivity & Robustness Checks",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Experimentation",
+      "definition": "Robustness checks verify headline conclusions still hold when tweaking reasonable assumptions (outlier rules, threshold choices, alternate seeds, slightly varied models).",
+      "simpleExplanation": "Shake your result slightly—if it falls apart the second you nudge one setting, it was fragile!",
+      "detailedExplanation": "Reports credible engineering and empirical rigor during thesis defense.",
+      "practicalExample": "Confirming accuracy gains hold across 5 distinct random seeds (± SD).",
+      "relatedConcepts": [
+        "edu_ablation_study_experiments",
+        "edu_research_limitations_honesty"
+      ],
+      "commonQuestions": [
+        "What is a robustness check?",
+        "Why run ML experiments with multiple seeds?"
+      ],
+      "searchKeywords": [
+        "robustness",
+        "sensitivity analysis",
+        "random seeds"
+      ],
+      "difficulty": "graduate",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_rt_missing_data_handling",
+      "canonicalName": "Handling Missing Data (MCAR, MAR, Imputation)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Analysis",
+      "definition": "Document *why* entries are missing before acting: listwise deletion shrinks bias-prone samples, mean/median imputation distorts variance, while multiple imputation/explicit indicators preserve uncertainty transparently.",
+      "simpleExplanation": "Never silently fill blank survey rows with zeros—report how many values were missing and how you handled them!",
+      "detailedExplanation": "Distinguish Missing Completely At Random (MCAR) vs systematic non-response.",
+      "practicalExample": "Reporting \"4 of 120 surveys incomplete (3.3%); sensitivity check unchanged with/without imputation.\"",
+      "relatedConcepts": [
+        "edu_data_leakage_experiments",
+        "edu_data_collection_instruments"
+      ],
+      "commonQuestions": [
+        "Difference between dropping missing rows vs imputing?",
+        "Why never blindly fill missing ages with 0?"
+      ],
+      "searchKeywords": [
+        "missing data",
+        "imputation",
+        "mcar",
+        "data cleaning"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_rt_data_management_plan_dmp",
+      "canonicalName": "Research Data Management Plan (DMP)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Open Science",
+      "definition": "A DMP documents upfront what data a project generates, formats, naming rules, privacy controls, backup locations, retention years, sharing license, and repository archiving.",
+      "simpleExplanation": "Write a 1-page plan on Day 1 for *where* your files live, *who* backs them up, and *how* they stay private!",
+      "detailedExplanation": "Required by major national science funding agencies.",
+      "practicalExample": "Archiving anonymized final CSV in Zenodo with persistent DOI.",
+      "relatedConcepts": [
+        "edu_reproducibility_replicability",
+        "edu_data_privacy_gdpr_student_studies"
+      ],
+      "commonQuestions": [
+        "What is a DMP in research?",
+        "What is Zenodo?"
+      ],
+      "searchKeywords": [
+        "data management plan",
+        "dmp",
+        "zenodo",
+        "archiving"
+      ],
+      "difficulty": "graduate",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_rt_preregistration_osf",
+      "canonicalName": "Study Pre-Registration (OSF)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Open Science",
+      "definition": "Pre-registration timestamps hypotheses, primary variables, sample-size plans, and analysis scripts publicly *before* seeing outcome data (e.g., on Open Science Framework), preventing HARKing and p-hacking.",
+      "simpleExplanation": "Lock in your exact prediction *before* opening the treasure chest so nobody thinks you moved the goalposts!",
+      "detailedExplanation": "Still allows exploratory discoveries—just labeled honestly as exploratory.",
+      "practicalExample": "Registering an A/B classroom test plan on OSF ahead of semester start.",
+      "relatedConcepts": [
+        "edu_replication_crisis_lessons",
+        "edu_hypothesis_null_alt"
+      ],
+      "commonQuestions": [
+        "Why pre-register a study?",
+        "Can you still run exploratory analysis?"
+      ],
+      "searchKeywords": [
+        "pre-registration",
+        "osf",
+        "registered report"
+      ],
+      "difficulty": "graduate",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_rt_conflict_of_interest_coi",
+      "canonicalName": "Conflict of Interest (COI) Disclosures",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Ethics",
+      "definition": "COI declarations disclose financial ties, vendor sponsorships, equity, or personal relationships that *could* perceive-ably bias study design, interpretation, or peer review.",
+      "simpleExplanation": "Honesty first: if a company funded your test or gave free gear, simply declare it right above References!",
+      "detailedExplanation": "COI disclosure doesn’t invalidate honest work—*hiding* it does.",
+      "practicalExample": "\"No competing interests declared\" or naming equipment sponsor transparently.",
+      "relatedConcepts": [
+        "edu_research_ethics",
+        "edu_peer_review_publishing"
+      ],
+      "commonQuestions": [
+        "What counts as a conflict of interest?",
+        "Does a sponsor automatically ruin a study?"
+      ],
+      "searchKeywords": [
+        "conflict of interest",
+        "coi",
+        "funding disclosure"
+      ],
+      "difficulty": "graduate",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_rt_animal_ethics_iacuc",
+      "canonicalName": "Animal Research Oversight (3Rs & IACUC)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Ethics",
+      "definition": "Ethics committees (IACUC/CPCSEA) strictly govern any vertebrate research enforcing the **3Rs**: Replace (non-animal alternatives), Reduce (minimum statistically valid count), and Refine (minimize pain/distress).",
+      "simpleExplanation": "If alternatives exist, use them; minimize count and distress strictly under approved ethical oversight!",
+      "detailedExplanation": "Students must never conduct unauthorized animal procedures.",
+      "practicalExample": "Replacing classroom frogs with interactive 3D digital anatomy simulators.",
+      "relatedConcepts": [
+        "edu_lab_dissection_alternatives_ethic",
+        "edu_informed_consent_irb"
+      ],
+      "commonQuestions": [
+        "What are the 3Rs?",
+        "What does IACUC stand for?"
+      ],
+      "searchKeywords": [
+        "iacuc",
+        "cpcsea",
+        "3rs",
+        "animal ethics"
+      ],
+      "difficulty": "graduate",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_rt_image_integrity_ethics",
+      "canonicalName": "Scientific Image Integrity (No Misleading Edits)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Ethics",
+      "definition": "Adjusting global brightness/contrast uniformly is acceptable *if disclosed and original raw images are preserved*; splicing hidden bands, cloning regions, or selectively erasing artifacts constitutes falsification.",
+      "simpleExplanation": "Save untouched raw microscope/gel images forever—never Photoshop away messy spots!",
+      "detailedExplanation": "Many journals scan submissions automatically for duplicated image patches.",
+      "practicalExample": "Marking a cropped composite gel cleanly with a visible white dividing line.",
+      "relatedConcepts": [
+        "edu_ffp_misconduct",
+        "edu_lab_log_observations_honesty"
+      ],
+      "commonQuestions": [
+        "What photo edits are allowed in science papers?",
+        "Why keep raw uncropped images?"
+      ],
+      "searchKeywords": [
+        "image integrity",
+        "gel splice",
+        "raw image"
+      ],
+      "difficulty": "graduate",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_rt_conference_vs_journal",
+      "canonicalName": "Conference Paper vs Journal Article",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Publishing",
+      "definition": "Conferences publish concise timely findings (4–12 pages, fixed deadlines, live talks/posters—huge in CS/AI/robotics); journals publish deeper extended rigorous works (rolling review, longer turnaround—core in physics/biology/medicine).",
+      "simpleExplanation": "Conferences = fast punchy debuts with live Q&A; journals = deeper full-length flagship papers!",
+      "detailedExplanation": "Many CS researchers publish initial findings at a conference, then submit a substantially extended journal version (disclosing clearly!).",
+      "practicalExample": "IEEE/NeurIPS/ACM proceedings vs IEEE Transactions / Nature / Lancet.",
+      "relatedConcepts": [
+        "edu_peer_review_publishing",
+        "edu_plagiarism_self_citation_reuse"
+      ],
+      "commonQuestions": [
+        "Are top CS conferences as respected as journals?",
+        "Can you send a conference paper straight to a journal?"
+      ],
+      "searchKeywords": [
+        "conference vs journal",
+        "proceedings",
+        "transactions"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_rt_copyright_transfer_cc",
+      "canonicalName": "Publisher Copyright vs Creative Commons Licenses",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Publishing",
+      "definition": "Traditional publishers ask authors to transfer copyright; open-access licensing (`CC BY 4.0`, `CC BY-NC`) lets authors retain copyright while granting public reuse terms with attribution.",
+      "simpleExplanation": "Check *before signing* whether you can still post your PDF on your university archive or website!",
+      "detailedExplanation": "Most funders allow posting the accepted author manuscript (Green OA) after brief embargo.",
+      "practicalExample": "Choosing `CC BY 4.0` so future educators can reuse your chart freely with credit.",
+      "relatedConcepts": [
+        "edu_open_access_preprints",
+        "edu_aw_copyright_fair_use_edu"
+      ],
+      "commonQuestions": [
+        "What is CC BY 4.0?",
+        "What is an Accepted Author Manuscript (AAM)?"
+      ],
+      "searchKeywords": [
+        "creative commons",
+        "copyright transfer",
+        "cc by",
+        "aam"
+      ],
+      "difficulty": "graduate",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_rt_orcid_researcher_id",
+      "canonicalName": "ORCID Persistent Researcher Identifier",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Publishing",
+      "definition": "ORCID provides a free permanent 16-digit scholar ID distinguishing authors who share identical names across papers, grants, theses, and institutions forever.",
+      "simpleExplanation": "Two “Priya Sharmas” in CS? ORCID gives each researcher one permanent digital fingerprint ID!",
+      "detailedExplanation": "Link degrees, preprints, peer reviews, and GitHub work neatly once early in grad school.",
+      "practicalExample": "Format: `0000-0002-1825-0097`.",
+      "relatedConcepts": [
+        "edu_doi_isbn_issn",
+        "edu_peer_review_publishing"
+      ],
+      "commonQuestions": [
+        "Why should Master’s/Ph.D. students get an ORCID?",
+        "Is ORCID free?"
+      ],
+      "searchKeywords": [
+        "orcid",
+        "author id",
+        "disambiguation"
+      ],
+      "difficulty": "graduate",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_rt_desk_reject_vs_major",
+      "canonicalName": "Journal Decision Types (Desk Reject, Revise, Accept)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Publishing",
+      "definition": "Editors issue: *Desk Reject* (out of scope/quality/missing ethics—fast), *Minor/Major Revision* (encouraging—fix carefully with rebuttal), *Reject & Resubmit*, or *Accept*.",
+      "simpleExplanation": "Getting “Major Revision” is actually good news—it means editors want to publish if you answer reviewer notes well!",
+      "detailedExplanation": "Never take a desk rejection personally; verify journal scope closely before next submission.",
+      "practicalExample": "Fixing two missing baselines during a 60-day Major Revision cycle.",
+      "relatedConcepts": [
+        "edu_rebuttal_letter_peer_review",
+        "edu_peer_review_publishing"
+      ],
+      "commonQuestions": [
+        "Is Major Revision a rejection?",
+        "Why do papers get desk rejected?"
+      ],
+      "searchKeywords": [
+        "desk reject",
+        "major revision",
+        "minor revision",
+        "decision"
+      ],
+      "difficulty": "graduate",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_rt_thesis_formatting_binding",
+      "canonicalName": "Final Thesis Formatting, Binding & Library Deposit",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Completion",
+      "definition": "Final submission verifies institutional margin/spine templates, certificate signatures, plagiarism clearance certificate, soft-bound/hard-bound copies, PDF/A archival deposit (e.g., Shodhganga), and advisor sign-off.",
+      "simpleExplanation": "Leave a full 5-day buffer just for printing, signature chasing, and binding—something *always* shifts margins!",
+      "detailedExplanation": "Shodhganga archives Indian university Ph.D. theses openly online.",
+      "practicalExample": "Exporting final PDF/A with embedded fonts and inspecting page breaks at the print shop.",
+      "relatedConcepts": [
+        "edu_thesis_chapters_blueprint",
+        "edu_plagiarism_turnitin_college"
+      ],
+      "commonQuestions": [
+        "What is Shodhganga?",
+        "Why export final thesis as PDF/A?"
+      ],
+      "searchKeywords": [
+        "shodhganga",
+        "thesis binding",
+        "pdf/a",
+        "deposit"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_rt_certificate_declaration_page",
+      "canonicalName": "Thesis Declaration, Certificate & Approval Pages",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Structure",
+      "definition": "Front matter includes the student’s signed **Declaration of Originality**, advisor/HOD **Certificate of Supervision**, and post-defense **Approval Sheet** confirming independent authentic work.",
+      "simpleExplanation": "Official signed pages confirming “I built this honestly, and my guide oversaw it.”",
+      "detailedExplanation": "Follow university boilerplate wording verbatim and collect signatures well before final binding.",
+      "practicalExample": "Attaching the similarity-report clearance page alongside supervisor signature.",
+      "relatedConcepts": [
+        "edu_thesis_chapters_blueprint",
+        "edu_academic_probity_honors"
+      ],
+      "commonQuestions": [
+        "Difference between Declaration and Certificate in a thesis?",
+        "Who signs the thesis approval sheet?"
+      ],
+      "searchKeywords": [
+        "declaration",
+        "certificate page",
+        "originality"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_rt_architecture_er_uml_docs",
+      "canonicalName": "System Architecture, ER & UML Diagrams in Capstone Reports",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Project Engineering",
+      "definition": "Clear engineering docs pair High-Level Architecture (components & data flow), **ER Diagrams** (database entities/keys/cardinality), and **UML Diagrams** (Use Case, Sequence, Class, Activity).",
+      "simpleExplanation": "Three crisp box-and-arrow diagrams explain your whole software project faster than ten pages of prose!",
+      "detailedExplanation": "Keep diagram labels consistent verbatim with actual code filenames and SQL column names.",
+      "practicalExample": "Drawing Sequence Diagram for JWT login → API validation → DB query → response.",
+      "relatedConcepts": [
+        "edu_project_documentation_capstone",
+        "edu_srs_requirements_doc"
+      ],
+      "commonQuestions": [
+        "Difference between ER diagram and Class diagram?",
+        "Top 3 diagrams for a software capstone report?"
+      ],
+      "searchKeywords": [
+        "er diagram",
+        "uml",
+        "sequence diagram",
+        "architecture"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_rt_test_plan_matrix_capstone",
+      "canonicalName": "Test Plan & Traceability Matrix in Project Reports",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Project Engineering",
+      "definition": "A test matrix maps every SRS requirement ID → Test Case Input → Expected Output → Actual Output → Pass/Fail Status across unit, integration, boundary, and error paths.",
+      "simpleExplanation": "Prove your project works honestly with a tidy table showing normal, tricky, *and* error tests!",
+      "detailedExplanation": "Never fake 100% pass tables—log real known edge defects transparently under Limitations.",
+      "practicalExample": "Testing invalid CSV upload, zero rows, and negative budget edge cases inside Table 5.1.",
+      "relatedConcepts": [
+        "edu_srs_requirements_doc",
+        "edu_software_testing_basics_edu"
+      ],
+      "commonQuestions": [
+        "What is a requirements traceability matrix?",
+        "What tests impress capstone examiners?"
+      ],
+      "searchKeywords": [
+        "test matrix",
+        "traceability",
+        "qa report"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_rt_user_study_sus_ux",
+      "canonicalName": "System Usability Scale (SUS) for Student UX Projects",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Data Collection",
+      "definition": "SUS is a quick, validated 10-item questionnaire (scored 0–100; ~68 roughly average baseline) used widely to evaluate software prototype usability consistently across small user tests.",
+      "simpleExplanation": "A free 2-minute 10-question quiz that gives your app a trusted usability score out of 100!",
+      "detailedExplanation": "Always pair quantitative SUS scores with task-completion time and brief qualitative error observations.",
+      "practicalExample": "Reporting SUS = 81.5 across 15 consented student testers alongside 3 UX friction fixes.",
+      "relatedConcepts": [
+        "edu_operational_definition",
+        "edu_informed_consent_irb"
+      ],
+      "commonQuestions": [
+        "What is a good SUS score?",
+        "How many users do you need for a basic usability test?"
+      ],
+      "searchKeywords": [
+        "sus score",
+        "usability testing",
+        "ux research"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_rt_null_negative_results_value",
+      "canonicalName": "Publishing & Reporting Null / Negative Results",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Ethics",
+      "definition": "A well-designed experiment showing *no difference* or a *failed hypothesis* is scientifically valuable—suppressing it causes publication bias (\"file-drawer effect\") and wastes peers’ time repeating dead ends.",
+      "simpleExplanation": "Proving something *doesn’t* beat a simple baseline is still real science—never bury honest results!",
+      "detailedExplanation": "Check statistical power so readers distinguish \"no meaningful effect\" from \"sample too tiny to tell.\"",
+      "practicalExample": "Publishing a careful note that extra complex layers failed to beat regularized linear baseline.",
+      "relatedConcepts": [
+        "edu_meta_analysis_basics",
+        "edu_research_ethics"
+      ],
+      "commonQuestions": [
+        "What is the file-drawer problem?",
+        "Can a thesis still pass if the hypothesis was rejected?"
+      ],
+      "searchKeywords": [
+        "null result",
+        "negative result",
+        "file drawer effect"
+      ],
+      "difficulty": "graduate",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_rt_field_research_logistics",
+      "canonicalName": "Fieldwork Safety, Permits & Community Consent",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Data Collection",
+      "definition": "Field studies (ecology, geology, sociology) require land/authority permits, buddy safety plans, local weather backups, respectful community engagement, and returning summarized findings to participating communities.",
+      "simpleExplanation": "Get local permission first, travel in pairs, check weather, and treat host communities with deep respect!",
+      "detailedExplanation": "Carry offline backup maps, waterproof notebooks, and emergency contacts.",
+      "practicalExample": "Sharing a plain-language water-quality summary poster back with the surveyed village school.",
+      "relatedConcepts": [
+        "edu_informed_consent_irb",
+        "edu_research_ethics"
+      ],
+      "commonQuestions": [
+        "What permits might fieldwork need?",
+        "Safety rule for remote field sampling?"
+      ],
+      "searchKeywords": [
+        "fieldwork",
+        "permits",
+        "community consent"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_rt_focus_group_facilitation",
+      "canonicalName": "Running Focus Group Discussions",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Qualitative Methods",
+      "definition": "Focus groups (6–8 participants, 45–60 min) surface shared norms and lively trade-off debates via neutral moderator prompts, ground rules, balanced turn-taking, and audio-transcription notes.",
+      "simpleExplanation": "Keep it small (6–8 people) and gently invite quiet voices so one loud speaker doesn’t take over!",
+      "detailedExplanation": "Watch groupthink—follow sensitive topics with anonymous surveys or 1-on-1 interviews.",
+      "practicalExample": "Hosting a 6-student focus group discussing usability barriers in an online LMS.",
+      "relatedConcepts": [
+        "edu_data_collection_instruments",
+        "edu_thematic_analysis_qual"
+      ],
+      "commonQuestions": [
+        "Ideal group size for a focus group?",
+        "Difference between focus group and interview?"
+      ],
+      "searchKeywords": [
+        "focus group",
+        "moderator",
+        "groupthink"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_rt_semi_structured_interview",
+      "canonicalName": "Structured vs Semi-Structured vs Unstructured Interviews",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Qualitative Methods",
+      "definition": "*Structured* asks exact identical scripted questions; *semi-structured* uses a core guide plus flexible follow-up probes; *unstructured* flows conversationally for exploratory depth.",
+      "simpleExplanation": "Semi-structured is the student sweet spot—stay consistent *and* chase surprising insights!",
+      "detailedExplanation": "Practice open prompts (*\"How did you handle…?\"*) instead of dead-end yes/no questions.",
+      "practicalExample": "Using 8 core guide questions plus spontaneous \"Why did that feel frustrating?\" follow-ups.",
+      "relatedConcepts": [
+        "edu_data_collection_instruments",
+        "edu_qualitative_vs_quantitative"
+      ],
+      "commonQuestions": [
+        "Why is semi-structured interviewing most popular?",
+        "Examples of open-ended interview prompts?"
+      ],
+      "searchKeywords": [
+        "semi structured",
+        "interview guide",
+        "probing"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_rt_secondary_effect_attrition",
+      "canonicalName": "Dropout, Non-Response & Attrition Handling",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Sampling",
+      "definition": "High survey non-response or longitudinal dropout skews conclusions if leavers differ systematically from stayers (e.g., struggling students dropping out). Always report response/completion rates transparently.",
+      "simpleExplanation": "If half the students quit your survey, ask *why*—maybe only the happiest fans finished!",
+      "detailedExplanation": "Compare baseline stats of finishers vs dropouts when data permits.",
+      "practicalExample": "Reporting `n = 84/120` completed (70% retention) with reasons logged cleanly.",
+      "relatedConcepts": [
+        "edu_longitudinal_vs_cross_sectional",
+        "edu_sample_size_bias"
+      ],
+      "commonQuestions": [
+        "What is non-response bias?",
+        "Must I report response rate in surveys?"
+      ],
+      "searchKeywords": [
+        "attrition",
+        "response rate",
+        "non response bias"
+      ],
+      "difficulty": "graduate",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_rt_artifact_evaluation_cs",
+      "canonicalName": "Computer Science Artifact Evaluation & Containers",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Open Science",
+      "definition": "CS conferences award Artifact Badges (Available, Functional, Reusable) when authors ship documented source code, datasets, seeds, and Docker/env specs letting independent reviewers reproduce headline numbers.",
+      "simpleExplanation": "Ship clean code + requirements + sample data so anyone can hit Run and verify your benchmarks!",
+      "detailedExplanation": "Separate light smoke-test scripts from multi-day GPU training runs.",
+      "practicalExample": "Providing a `Dockerfile` + 2-minute verify script reproducing Table 2 numbers.",
+      "relatedConcepts": [
+        "edu_reproducibility_replicability",
+        "edu_documentation_readme_academic"
+      ],
+      "commonQuestions": [
+        "What is an ACM Artifact Badge?",
+        "Why ship a Dockerfile with research code?"
+      ],
+      "searchKeywords": [
+        "artifact evaluation",
+        "docker",
+        "reproducible cs"
+      ],
+      "difficulty": "graduate",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_rt_research_scoping_review",
+      "canonicalName": "Scoping Review vs Systematic Review",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Review Methods",
+      "definition": "Scoping reviews map the *breadth*, key concepts, and evidence gaps across an emerging wide field without pooling single effect sizes; systematic reviews answer narrow focused questions with formal quality/bias grading.",
+      "simpleExplanation": "Scoping = draw the big wide map of what’s out there; systematic = zoom deep on one exact question!",
+      "detailedExplanation": "Ideal starting review for brand-new interdisciplinary Master’s or Ph.D. topics.",
+      "practicalExample": "Mapping all published uses of offline dictionaries in low-connectivity schools.",
+      "relatedConcepts": [
+        "edu_systematic_review_prisma",
+        "edu_literature_review"
+      ],
+      "commonQuestions": [
+        "When pick a scoping review over a systematic review?",
+        "Do scoping reviews use PRISMA-ScR?"
+      ],
+      "searchKeywords": [
+        "scoping review",
+        "prisma scr",
+        "evidence map"
+      ],
+      "difficulty": "graduate",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_rt_mixed_methods_designs",
+      "canonicalName": "Mixed-Methods Sequences (Explanatory vs Exploratory)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Methodology",
+      "definition": "*Explanatory sequential*: Quant → Qual (surveys first, interviews explain *why*); *Exploratory sequential*: Qual → Quant (interviews discover themes, survey measures scale); *Convergent*: collect both simultaneously and compare.",
+      "simpleExplanation": "Run numbers first then ask “why?”—OR interview first then count how common those themes are!",
+      "detailedExplanation": "Explicitly write an *integration* section synthesizing both strands rather than leaving them siloed.",
+      "practicalExample": "Finding low quiz scores in Unit 3 (Quant), then interviewing 10 students to learn notation confusion drove it (Qual).",
+      "relatedConcepts": [
+        "edu_qualitative_vs_quantitative",
+        "edu_research_methodology"
+      ],
+      "commonQuestions": [
+        "Three core mixed-methods designs?",
+        "What is data triangulation?"
+      ],
+      "searchKeywords": [
+        "explanatory sequential",
+        "exploratory sequential",
+        "convergent design"
+      ],
+      "difficulty": "graduate",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_rt_hardware_bom_testing_doc",
+      "canonicalName": "Hardware Project Docs: Schematics, BOM & Safety",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Project Engineering",
+      "definition": "Hardware capstones document labeled circuit schematics, itemized Bill of Materials (BOM with part numbers, ratings, qty, cost), PCB layout, enclosure CAD, power-budget table, thermal/safety checks, and bench test logs.",
+      "simpleExplanation": "List every wire, sensor, voltage rating, and rupee spent so anyone can rebuild your gadget safely!",
+      "detailedExplanation": "Confirm fuse/current-limit protection and spare component backups ahead of jury demo day.",
+      "practicalExample": "Documenting ESP32 + voltage-regulator heat budget plus total ₹2,450 BOM inside Appendix A.",
+      "relatedConcepts": [
+        "edu_project_documentation_capstone",
+        "edu_lab_arduino_microcontroller"
+      ],
+      "commonQuestions": [
+        "What does BOM stand for in hardware projects?",
+        "Essential specs in an engineering schematic?"
+      ],
+      "searchKeywords": [
+        "bom",
+        "bill of materials",
+        "schematic",
+        "hardware capstone"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_rt_ethical_hacking_research_scope",
+      "canonicalName": "Responsible Disclosure & Authorized Security Research",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Ethics",
+      "definition": "Cybersecurity projects test strictly *owned labs, isolated VMs, CTFs, or written-permission bug-bounty scopes*—never live unauthorized systems—and follow coordinated responsible disclosure for real flaws.",
+      "simpleExplanation": "Only test security on your *own* practice box or explicit permission scopes—stay 100% legal and ethical!",
+      "detailedExplanation": "Log written authorization memos inside project appendices before scanning any campus host.",
+      "practicalExample": "Running SQL-injection defense tests strictly on a local Dockerized vulnerable lab app.",
+      "relatedConcepts": [
+        "edu_cybersecurity_basics_school",
+        "edu_research_ethics"
+      ],
+      "commonQuestions": [
+        "What is coordinated responsible disclosure?",
+        "Can students test live college websites for a project?"
+      ],
+      "searchKeywords": [
+        "responsible disclosure",
+        "ctf",
+        "authorized scope",
+        "security ethics"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_rt_delphi_expert_consensus",
+      "canonicalName": "Delphi Method (Expert Consensus Surveys)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Methodology",
+      "definition": "The Delphi technique runs 2–3 anonymous iterative rounds of structured questionnaires with domain experts—sharing group medians between rounds—to converge toward informed consensus without dominant voices swaying others.",
+      "simpleExplanation": "Ask experts privately in rounds so loud voices don’t bully the room into fake agreement!",
+      "detailedExplanation": "Widely used in healthcare guidelines, curriculum design, and tech roadmapping.",
+      "practicalExample": "Reaching consensus among 15 educators on essential Grade-8 digital-safety competencies.",
+      "relatedConcepts": [
+        "edu_data_collection_instruments",
+        "edu_qualitative_vs_quantitative"
+      ],
+      "commonQuestions": [
+        "Why is Delphi kept anonymous?",
+        "How many rounds does a Delphi study run?"
+      ],
+      "searchKeywords": [
+        "delphi method",
+        "expert consensus",
+        "iterative survey"
+      ],
+      "difficulty": "graduate",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_rt_design_science_research",
+      "canonicalName": "Design Science Research (DSR — IT & Engineering)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Methodology",
+      "definition": "DSR generates scholarly knowledge by *building and rigorously evaluating novel artifacts* (algorithms, software frameworks, architectures, models) solving important real-world problems.",
+      "simpleExplanation": "In engineering/CS, building a clever tested tool IS real research—as long as you evaluate it honestly!",
+      "detailedExplanation": "Six phases: Problem → Objectives → Design & Develop → Demonstrate → Evaluate → Communicate.",
+      "practicalExample": "Creating and benchmarking an offline lexical engine across RAM cap and latency constraints.",
+      "relatedConcepts": [
+        "edu_project_documentation_capstone",
+        "edu_ablation_study_experiments"
+      ],
+      "commonQuestions": [
+        "What counts as an artifact in DSR?",
+        "Difference between just coding an app and DSR?"
+      ],
+      "searchKeywords": [
+        "design science research",
+        "dsr",
+        "artifact evaluation"
+      ],
+      "difficulty": "graduate",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_rt_confounding_matching_strat",
+      "canonicalName": "Controlling Confounders (Randomization, Matching, Stratification)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Experimentation",
+      "definition": "Minimize confounding via randomization (best for unknown confounders), matching pairs (e.g., same prior GPA), stratification, or multivariable statistical adjustment.",
+      "simpleExplanation": "Keep unfair hidden extras balanced across both groups so your comparison stays apples-to-apples!",
+      "detailedExplanation": "Report baseline table comparing demographics/prior scores across groups.",
+      "practicalExample": "Ensuring both control and test classrooms contain balanced mixes of prior math scores.",
+      "relatedConcepts": [
+        "edu_independent_dependent_variables",
+        "edu_research_design_types"
+      ],
+      "commonQuestions": [
+        "Best way to control *unknown* confounders?",
+        "What is a baseline balance table?"
+      ],
+      "searchKeywords": [
+        "confounding",
+        "randomization",
+        "matching",
+        "stratification"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_rt_meta_ethics_human_ai_data",
+      "canonicalName": "Scraping & Terms-of-Service Ethics in Data Collection",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Ethics",
+      "definition": "Before collecting online text or profiles for research, check site Terms of Service, `robots.txt`, API terms, copyright, and user privacy expectations—preferring consented or licensed public research dumps.",
+      "simpleExplanation": "Just because a page is public online doesn’t mean you can scrape personal posts freely—respect privacy and rules!",
+      "detailedExplanation": "Avoid redistributing raw copyrighted text or private forum usernames inside student datasets.",
+      "practicalExample": "Using official open-API endpoints or licensed corpora instead of aggressive scraping.",
+      "relatedConcepts": [
+        "edu_data_privacy_gdpr_student_studies",
+        "edu_secondary_data_research"
+      ],
+      "commonQuestions": [
+        "Is scraping public social media automatically ethical?",
+        "What to check before scraping?"
+      ],
+      "searchKeywords": [
+        "web scraping ethics",
+        "robots.txt",
+        "tos",
+        "dataset ethics"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_rt_literature_saturation_stop",
+      "canonicalName": "Knowing When to Stop Reading & Start Writing",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Project Management",
+      "definition": "Stop expansive lit searching once new retrieved papers mainly cite the *exact same core sources* you already summarized and stop introducing fresh frameworks—switch into synthesis writing.",
+      "simpleExplanation": "When every new paper quotes the same 5 authors you already read, you’ve covered the core—start writing!",
+      "detailedExplanation": "Run one brief freshness sweep right before final submission to catch brand-new releases.",
+      "practicalExample": "Transitioning from Zotero collection to Ch.2 drafting after two consecutive queries yield repeats.",
+      "relatedConcepts": [
+        "edu_literature_review",
+        "edu_scope_creep_capstone"
+      ],
+      "commonQuestions": [
+        "How many papers should be in a Master’s lit review?",
+        "When is reading procrastination?"
+      ],
+      "searchKeywords": [
+        "how many references",
+        "stop searching",
+        "start writing"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_rt_time_series_validation",
+      "canonicalName": "Chronological Splitting for Time-Series Projects",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Experimentation",
+      "definition": "Forecasting models must evaluate strictly on *future* held-out windows (rolling/expanding origin splits), never random shuffled k-fold splits that leak future trends backward.",
+      "simpleExplanation": "You can’t peek at tomorrow’s weather to “predict” today—always test strictly on newer dates!",
+      "detailedExplanation": "Beats artificially inflated random-split scores that crash instantly in live deployment.",
+      "practicalExample": "Training on 2021–2024 sales, validating on 2025, testing strictly on 2026.",
+      "relatedConcepts": [
+        "edu_data_leakage_experiments",
+        "edu_ablation_study_experiments"
+      ],
+      "commonQuestions": [
+        "Why does random k-fold break time series?",
+        "What is walk-forward validation?"
+      ],
+      "searchKeywords": [
+        "time series split",
+        "walk forward",
+        "future leakage"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_rt_abstract_conference_submission",
+      "canonicalName": "Extended Abstract vs Full Paper Submission",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Publishing",
+      "definition": "Workshops and symposiums frequently invite 1–2 page *extended abstracts* summarizing early findings or demos for feedback before authors invest months expanding into full 8–12 page papers.",
+      "simpleExplanation": "Extended abstracts are a friendly fast way to share promising early project wins at student conferences!",
+      "detailedExplanation": "Include one crisp key table or diagram proving feasibility.",
+      "practicalExample": "Submitting a 2-page IEEE student symposium extended abstract with benchmark highlights.",
+      "relatedConcepts": [
+        "edu_abstract_writing",
+        "edu_rt_conference_vs_journal"
+      ],
+      "commonQuestions": [
+        "Difference between abstract and extended abstract?",
+        "Can extended abstracts include figures?"
+      ],
+      "searchKeywords": [
+        "extended abstract",
+        "workshop paper",
+        "early work"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_rt_research_advisor_selection",
+      "canonicalName": "Choosing a Good Thesis Advisor / Guide",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Supervision",
+      "definition": "Look beyond famous titles: evaluate advisor mentoring style, feedback turnaround speed, active current funding/labs, alumni graduation timelines, and candid chats with current students.",
+      "simpleExplanation": "Talk privately to 2 current students in the lab before picking a guide—happy mentored students finish stronger!",
+      "detailedExplanation": "Clarify meeting cadence (biweekly?) and authorship expectations upfront.",
+      "practicalExample": "Choosing an approachable Associate Professor with crisp feedback over an unreachable superstar.",
+      "relatedConcepts": [
+        "edu_academic_advisor_mentor",
+        "edu_advisor_meeting_minutes"
+      ],
+      "commonQuestions": [
+        "Questions to ask before picking a thesis guide?",
+        "Biggest red flag in research supervision?"
+      ],
+      "searchKeywords": [
+        "choose advisor",
+        "thesis guide",
+        "supervisor fit"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_rt_thesis_editing_defense_qa",
+      "canonicalName": "Handling \"I Don’t Know\" Gracefully in a Defense",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Defense",
+      "definition": "When examiners raise an unanticipated question during viva/defense: pause calmly, restate clearly what your study *did* establish, acknowledge honestly what lies outside scope, and suggest how to test the question rigorously.",
+      "simpleExplanation": "Never bluff a Ph.D. panel—saying “Great question; we didn’t test that, and here’s how I’d check it” wins massive respect!",
+      "detailedExplanation": "Bluffing invites immediate follow-up exposure and undermines trust across valid chapters.",
+      "practicalExample": "\"That lies beyond our single-term dataset; a follow-up stratified trial would measure it directly.\"",
+      "relatedConcepts": [
+        "edu_viva_examination",
+        "edu_oral_defense_committee"
+      ],
+      "commonQuestions": [
+        "How should you answer a question you cannot solve in viva?",
+        "Is admitting unknowns okay in Ph.D. defense?"
+      ],
+      "searchKeywords": [
+        "viva unknown",
+        "defense poise",
+        "no bluffing"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_rt_citation_audit_final_thesis",
+      "canonicalName": "Final Citation & Number Audit Before Defense",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Quality Criteria",
+      "definition": "Verify 100% 1-to-1 match between in-text citations and References, check zero dead DOIs/typos in author names, ensure abstract/table/text metrics match identically, and confirm zero leftover `[TBD]` notes.",
+      "simpleExplanation": "One mismatched number between your Abstract and Table 4 makes graders nervous—audit every digit once!",
+      "detailedExplanation": "Ctrl+F for `TODO`, `TBD`, `???`, `Error! Reference source not found` before exporting final PDF.",
+      "practicalExample": "Confirming Table 3’s `92.4%` matches exact text in Abstract, Results, and Conclusion.",
+      "relatedConcepts": [
+        "edu_citation_reference_bibliography",
+        "edu_style_consistency_check"
+      ],
+      "commonQuestions": [
+        "Quick Ctrl+F checks before submitting a thesis?",
+        "Why verify abstract numbers against tables?"
+      ],
+      "searchKeywords": [
+        "citation audit",
+        "number check",
+        "final pdf qa"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_rt_research_poster_elevator_pitch",
+      "canonicalName": "60-Second Elevator Pitch for Posters & Demos",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "research_and_thesis",
+      "subject": "Research & Thesis",
+      "topic": "Defense",
+      "definition": "Structure conference/expo pitches cleanly: 10s Hook/Problem → 15s Core Approach → 20s Key Measured Result → 15s Limitation/So-What + open invitation to explore details.",
+      "simpleExplanation": "Hook passersby in one warm clear minute—save deep formulas for whoever leans in asking more!",
+      "detailedExplanation": "Rehearse until it sounds natural and conversational, never rushed.",
+      "practicalExample": "Summarizing a 50-page capstone demo cleanly in 55 seconds during an industry expo.",
+      "relatedConcepts": [
+        "edu_poster_academic_design",
+        "edu_oral_presentation_grading"
+      ],
+      "commonQuestions": [
+        "How long should a poster pitch be?",
+        "What should you say in the first 10 seconds?"
+      ],
+      "searchKeywords": [
+        "elevator pitch",
+        "demo pitch",
+        "expo"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (research methodology, thesis/dissertation & scholarly ethics)",
+      "lastVerifiedDate": "2026-12-26"
+    }
+  ]
 }

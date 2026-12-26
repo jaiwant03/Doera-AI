@@ -13,6 +13,7 @@ import {
     generateEmotionalSupportResponse,
 } from './emotionalSupportService.js';
 import { handleTranslationQuery, parseTranslationQuery } from './translationService.js';
+import { answerEducationQuery, isExplicitEducationTrigger } from './educationSupportService.js';
 
 export const CONVERSATIONAL_INTENTS = {
     GREETING: 'GREETING',
@@ -409,7 +410,7 @@ export function classifyConversationalIntent(text = '', { convState = {} } = {})
     if (/\b(?:should\s+i|which\s+(?:one\s+)?is\s+better|recommend|your\s+opinion|best\s+way\s+to)\b/i.test(lower)) {
         return CONVERSATIONAL_INTENTS.OPINION_OR_RECOMMENDATION;
     }
-    if (/\b(?:12[- ]mark|exam|syllabus|notes|key\s+points|advantage|disadvantage|example|examples)\b/i.test(lower)) {
+    if (/\b(?:12[- ]mark|16[- ]mark|10[- ]mark|5[- ]mark|2[- ]mark|mcqs?|multiple[\s-]+choice|timetable|time\s*table|study\s+plan|revision\s+plan|interview\s+questions?|placement|cgpa|sgpa|exam|syllabus|notes|key\s+points|advantage|disadvantage|example|examples)\b/i.test(lower)) {
         return CONVERSATIONAL_INTENTS.EDUCATIONAL_QUESTION;
     }
     if (/^(?:what\s+is|what\s+are|explain|describe|tell\s+me\s+about)\b/i.test(lower)) {
@@ -585,6 +586,23 @@ export function generateConversationalResponse(text = '', options = {}) {
                 topicTitle: convState.lastTopicTitle || null,
                 lastDictionaryWord: convState.lastDictionaryWord || null,
                 listedItems: convState.lastListedItems || [],
+            };
+        }
+    }
+
+    // 2b. High-priority explicit Education domain requests (e.g., CGPA, SGPA, 12-mark DBMS, 20 Biology MCQs, 7-day timetable, placement interviews, recursion with examples)
+    if (isExplicitEducationTrigger(trimmed)) {
+        const eduDirect = answerEducationQuery(trimmed, convState, { allowFallbackMatch: false });
+        if (eduDirect && eduDirect.handled) {
+            return {
+                conversationalIntent: CONVERSATIONAL_INTENTS.EDUCATIONAL_QUESTION,
+                response: eduDirect.answer,
+                topicId: eduDirect.topicId || convState.lastTopicId || null,
+                topicTitle: eduDirect.topicTitle || convState.lastTopicTitle || null,
+                lastDictionaryWord: null,
+                listedItems: eduDirect.listedItems && eduDirect.listedItems.length > 0
+                    ? eduDirect.listedItems
+                    : (convState.lastListedItems || []),
             };
         }
     }

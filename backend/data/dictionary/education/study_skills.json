@@ -8,14 +8,14 @@
     "domainLabel": "Education",
     "description": "Evidence-based learning methods, memory techniques, note-taking, and time management for students.",
     "schemaVersion": "1.0.0",
-    "datasetVersion": "0.1.0",
+    "datasetVersion": "1.0.0",
     "language": [
       "en"
     ],
-    "recordCount": 0,
-    "contentStatus": "scaffold_empty",
+    "recordCount": 105,
+    "contentStatus": "populated",
     "lastUpdated": "2026-12-26",
-    "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+    "provenance": "DOERA AI Verified Education Reference (adapted from established school, university & academic standards)",
     "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
     "specializedFieldsNote": "Optional specialized fields: techniqueSteps, bestFor, timeRequired, commonPitfalls.",
     "recordSchema": {
@@ -31,6 +31,8 @@
         "aliases",
         "category",
         "subcategory",
+        "subject",
+        "topic",
         "simpleExplanation",
         "detailedExplanation",
         "practicalExample",
@@ -38,9 +40,3537 @@
         "commonQuestions",
         "searchKeywords",
         "difficulty",
-        "language"
+        "gradeLevel",
+        "language",
+        "mcqBank",
+        "interviewBank",
+        "examAnswerSections"
       ]
     }
   },
-  "records": []
+  "records": [
+    {
+      "id": "edu_active_recall",
+      "canonicalName": "Active Recall (Retrieval Practice)",
+      "aliases": [
+        "retrieval practice"
+      ],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Memory & Learning",
+      "definition": "Active recall is the learning method of intentionally retrieving information from memory without looking at notes, which strengthens neural recall pathways far more than passive re-reading.",
+      "simpleExplanation": "Close the book and quiz yourself! Pulling answers out of your head builds way stronger memory than reading them ten times.",
+      "detailedExplanation": "Cognitive psychology consistently finds retrieval practice produces the testing effect: each successful (or struggled-and-corrected) recall boosts long-term retention and exposes weak spots immediately.",
+      "practicalExample": "After reading one page on mitosis, look away and list all four PMAT stages before checking.",
+      "relatedConcepts": [
+        "edu_spaced_repetition",
+        "edu_feynman_technique",
+        "edu_math_formula_recall_check"
+      ],
+      "commonQuestions": [
+        "What is active recall?",
+        "Why is active recall better than highlighting?"
+      ],
+      "searchKeywords": [
+        "active recall",
+        "retrieval practice",
+        "testing effect",
+        "self quizzing"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_spaced_repetition",
+      "canonicalName": "Spaced Repetition",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Memory & Learning",
+      "definition": "Spaced repetition reviews material at expanding time intervals (e.g., Day 1, Day 3, Day 7, Day 14, Day 30) right before forgetting occurs, flattening the Ebbinghaus forgetting curve.",
+      "simpleExplanation": "Review a bit today, again in 3 days, then next week—each spaced reminder locks facts into long-term memory.",
+      "detailedExplanation": "Digital SRS tools (e.g., Anki) or paper Leitner boxes automate intervals: hard cards return sooner while mastered cards wait weeks, slashing total study time.",
+      "practicalExample": "Reviewing vocabulary or biology terms on Days 1, 3, 7, 14, and 28 instead of 5 hours in one night.",
+      "relatedConcepts": [
+        "edu_active_recall",
+        "edu_leitner_system",
+        "edu_forgetting_curve"
+      ],
+      "commonQuestions": [
+        "How does spaced repetition work?",
+        "What intervals work best for spaced repetition?"
+      ],
+      "searchKeywords": [
+        "spaced repetition",
+        "srs",
+        "anki",
+        "forgetting curve",
+        "intervals"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_forgetting_curve",
+      "canonicalName": "Ebbinghaus Forgetting Curve",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Cognitive Science",
+      "definition": "The forgetting curve illustrates how newly learned memory decays rapidly without review, while well-spaced retrieval flattens decay dramatically.",
+      "simpleExplanation": "Without quick review, most new facts fade within days—but just a couple of short refreshers keep them sharp.",
+      "detailedExplanation": "Focus first review within 24 hours of a lecture; combine meaning, examples, and retrieval rather than rote repetition.",
+      "practicalExample": "Spending 10 minutes reviewing class notes the same evening prevents re-learning the lecture from scratch a month later.",
+      "relatedConcepts": [
+        "edu_spaced_repetition",
+        "edu_active_recall"
+      ],
+      "commonQuestions": [
+        "What is the forgetting curve?",
+        "How do you stop forgetting what you studied?"
+      ],
+      "searchKeywords": [
+        "forgetting curve",
+        "ebbinghaus",
+        "memory decay"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_feynman_technique",
+      "canonicalName": "Feynman Technique",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Comprehension",
+      "definition": "The Feynman Technique tests genuine understanding by explaining a concept in plain simple words (as if to a 12-year-old), pinpointing where explanations stall, revising gaps, and simplifying analogies.",
+      "simpleExplanation": "If you can’t explain it simply without jargon, you haven’t quite mastered it yet—teach it out loud to spot every gap!",
+      "detailedExplanation": "Four steps: 1) Write topic title, 2) Explain simply on blank paper, 3) Mark stumbles and re-study source, 4) Refine with crisp analogies and examples.",
+      "practicalExample": "Explaining recursion via nested dolls instead of repeating textbook phrasing verbatim.",
+      "relatedConcepts": [
+        "edu_active_recall",
+        "edu_peer_mock_viva"
+      ],
+      "commonQuestions": [
+        "What are the 4 steps of the Feynman Technique?",
+        "Why does teaching help you learn?"
+      ],
+      "searchKeywords": [
+        "feynman technique",
+        "explain simply",
+        "concept mastery"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_cornell_note_taking",
+      "canonicalName": "Cornell Note-Taking System",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Note-Taking",
+      "definition": "Cornell notes divide a page into three zones: a wide right column for class notes, a narrow left cue/question column, and a bottom summary strip for rapid active-recall review.",
+      "simpleExplanation": "Split your page into notes on the right, quiz questions on the left, and a 2-line summary at the bottom.",
+      "detailedExplanation": "During review, cover the right column and answer left-column questions aloud—instantly turning class notes into ready-made study flashcards.",
+      "practicalExample": "Cue: \"Difference between xylem & phloem?\" → Right: covered table → Summary: \"Xylem moves water up; phloem moves sugars everywhere.\"",
+      "relatedConcepts": [
+        "edu_active_recall",
+        "edu_mind_mapping"
+      ],
+      "commonQuestions": [
+        "How do you set up Cornell notes?",
+        "Best way to review Cornell notes?"
+      ],
+      "searchKeywords": [
+        "cornell notes",
+        "note taking",
+        "cue column",
+        "summary"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_mind_mapping",
+      "canonicalName": "Mind Mapping",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Visual Learning",
+      "definition": "Mind mapping radiates branches and sub-branches from one central topic using keywords, color coding, and icons to reveal hierarchies and cross-topic connections.",
+      "simpleExplanation": "A mind map draws a big tree of a chapter on one page so your eyes see how every idea connects.",
+      "detailedExplanation": "Works best for brainstorming essays, summarizing history/biology chapters, and rapid visual revision rather than dense equations.",
+      "practicalExample": "Placing \"Ecosystems\" at the center with branches for Biotic, Abiotic, Food Webs, and Cycles.",
+      "relatedConcepts": [
+        "edu_cornell_note_taking",
+        "edu_dual_coding"
+      ],
+      "commonQuestions": [
+        "When are mind maps most useful?",
+        "How to draw a good study mind map?"
+      ],
+      "searchKeywords": [
+        "mind map",
+        "concept map",
+        "visual notes",
+        "branching"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_leitner_system",
+      "canonicalName": "Leitner Flashcard Box System",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Memory & Learning",
+      "definition": "The Leitner system sorts physical flashcards into sequential boxes: correct answers promote cards to less frequent review boxes, while missed cards drop back to Box 1 for daily practice.",
+      "simpleExplanation": "Right cards move forward so you see them less often; wrong cards jump back to the front so you drill them daily.",
+      "detailedExplanation": "Implements low-tech spaced repetition without apps—ideal for formulas, vocabulary, Tamil/Hindi terms, and dates.",
+      "practicalExample": "Box 1 (daily), Box 2 (every 3 days), Box 3 (weekly), Box 4 (biweekly), Box 5 (monthly).",
+      "relatedConcepts": [
+        "edu_spaced_repetition",
+        "edu_active_recall"
+      ],
+      "commonQuestions": [
+        "How does the Leitner box system work?",
+        "Digital vs paper flashcards?"
+      ],
+      "searchKeywords": [
+        "leitner",
+        "flashcards",
+        "boxes",
+        "spaced review"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_pomodoro_technique",
+      "canonicalName": "Pomodoro Technique",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Focus & Productivity",
+      "definition": "The Pomodoro Technique structures focused work into timed sprints (commonly 25 minutes on, 5 minutes break), taking a longer 15–30 minute break after four cycles.",
+      "simpleExplanation": "Work hard for 25 focused minutes with zero phone peeking, then take a 5-minute stretch break.",
+      "detailedExplanation": "Flexible durations (50/10 for deep coding/math) fit longer flow states. Track distractions on paper instead of switching tabs mid-sprint.",
+      "practicalExample": "Completing 4 Pomodoros of calculus problems with phone kept in another room.",
+      "relatedConcepts": [
+        "edu_time_management_students",
+        "edu_deep_work_focus"
+      ],
+      "commonQuestions": [
+        "Is 25/5 or 50/10 better for studying?",
+        "What should I do during Pomodoro breaks?"
+      ],
+      "searchKeywords": [
+        "pomodoro",
+        "timer",
+        "25 minutes",
+        "study sprint",
+        "focus"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_sq3r_reading",
+      "canonicalName": "SQ3R Reading Method",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Reading Strategies",
+      "definition": "SQ3R turns textbook reading active through five steps: Survey, Question, Read, Recite, and Review.",
+      "simpleExplanation": "Skim headings, turn them into questions, read for answers, say them from memory, then review.",
+      "detailedExplanation": "Prevents the \"read 10 pages, remember nothing\" trap by giving your brain specific questions to hunt before reading.",
+      "practicalExample": "Turning heading \"Acid Rain\" into \"What gases cause acid rain and what does it damage?\" before reading.",
+      "relatedConcepts": [
+        "edu_active_recall",
+        "edu_reading_comprehension_skill"
+      ],
+      "commonQuestions": [
+        "What does SQ3R stand for?",
+        "How to remember dense textbooks better?"
+      ],
+      "searchKeywords": [
+        "sq3r",
+        "textbook reading",
+        "survey question read recite review"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_interleaving_practice",
+      "canonicalName": "Interleaved Practice",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Practice Strategies",
+      "definition": "Interleaving mixes related problem types or subjects within one study session rather than drilling 30 identical problems in a row (blocked practice).",
+      "simpleExplanation": "Mixing different problem types feels harder right now—but it trains your brain to spot *which* formula to pick on real exams!",
+      "detailedExplanation": "Blocked practice builds false fluency because you already know which formula applies; interleaving forces real problem identification.",
+      "practicalExample": "Mixing 5 kinematics, 5 energy, and 5 Newton’s law problems instead of 15 identical kinematics questions.",
+      "relatedConcepts": [
+        "edu_active_recall",
+        "edu_past_papers_analysis"
+      ],
+      "commonQuestions": [
+        "Difference between blocking and interleaving?",
+        "Why does interleaved practice feel tougher?"
+      ],
+      "searchKeywords": [
+        "interleaving",
+        "mixed practice",
+        "blocked practice"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_dual_coding",
+      "canonicalName": "Dual Coding (Words + Visuals)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Memory & Learning",
+      "definition": "Dual coding pairs concise verbal explanations with relevant simple diagrams, timelines, or flowcharts, creating two independent memory retrieval cues.",
+      "simpleExplanation": "Drawing a simple sketch beside your notes gives your brain both a picture AND words to remember.",
+      "detailedExplanation": "Keep visuals meaningful (diagrams, cycles, graphs)—pure decoration adds clutter without aiding memory.",
+      "practicalExample": "Pairing the photosynthesis equation beside a quick leaf cross-section showing stomata and chloroplasts.",
+      "relatedConcepts": [
+        "edu_mind_mapping",
+        "edu_diagram_presentation_exams"
+      ],
+      "commonQuestions": [
+        "What is dual coding in studying?",
+        "Do messy hand-drawn sketches still help memory?"
+      ],
+      "searchKeywords": [
+        "dual coding",
+        "visual memory",
+        "diagrams",
+        "sketch notes"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_elaborative_interrogation",
+      "canonicalName": "Elaborative Interrogation (\"Why?\" & \"How?\")",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Comprehension",
+      "definition": "Elaborative interrogation strengthens encoding by repeatedly asking \"why is this true?\" and \"how does this link to what I already know?\"",
+      "simpleExplanation": "Keep asking “why?” like a curious kid—connecting new facts to old ones makes them stick like glue.",
+      "detailedExplanation": "Links isolated facts into rich mental networks, boosting transfer to unseen exam application questions.",
+      "practicalExample": "Asking \"Why does ice float while most solids sink?\" links density directly to hydrogen-bond crystal spacing.",
+      "relatedConcepts": [
+        "edu_feynman_technique",
+        "edu_exam_blueprint_cognitive_mix"
+      ],
+      "commonQuestions": [
+        "How does elaborative interrogation work?",
+        "Difference from rote memorization?"
+      ],
+      "searchKeywords": [
+        "elaborative interrogation",
+        "why questions",
+        "deep learning"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_mnemonics_memory_palace",
+      "canonicalName": "Mnemonics, Acronyms & Memory Palace",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Memory Techniques",
+      "definition": "Mnemonics encode arbitrary lists or sequences via acronyms, rhymes, vivid imagery, chunking, or spatial placement (Method of Loci / memory palace).",
+      "simpleExplanation": "Turn tricky lists into catchy phrases or place them along an imaginary walk through your home.",
+      "detailedExplanation": "Ideal for sequences (EM spectrum, biological taxonomy, cranial nerves) after concepts are understood.",
+      "practicalExample": "VIBGYOR for rainbow colors; SOH-CAH-TOA for trigonometry ratios; OIL RIG for redox.",
+      "relatedConcepts": [
+        "edu_chunking_memory",
+        "edu_active_recall"
+      ],
+      "commonQuestions": [
+        "How does the Memory Palace technique work?",
+        "Are mnemonics good for science concepts?"
+      ],
+      "searchKeywords": [
+        "mnemonics",
+        "memory palace",
+        "loci",
+        "acronyms",
+        "memorization"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_chunking_memory",
+      "canonicalName": "Chunking Information",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Memory Techniques",
+      "definition": "Chunking groups individual bits of data into meaningful higher-level units, expanding working memory’s limited ~4–7 item capacity.",
+      "simpleExplanation": "Instead of remembering 10 loose digits, group them into 3 small blocks—just like a phone number.",
+      "detailedExplanation": "Works equally for formulas, code patterns, historical eras, and language vocabulary families.",
+      "practicalExample": "Remembering `9876543210` as `9876-543-210` or grouping OSI’s 7 layers into hardware vs software clusters.",
+      "relatedConcepts": [
+        "edu_mnemonics_memory_palace",
+        "edu_active_recall"
+      ],
+      "commonQuestions": [
+        "What is chunking in cognitive psychology?",
+        "How many items fit in working memory?"
+      ],
+      "searchKeywords": [
+        "chunking",
+        "working memory",
+        "grouping"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_exam_timetable_planning",
+      "canonicalName": "Exam Timetable & Revision Planning",
+      "aliases": [
+        "study timetable",
+        "revision timetable"
+      ],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Time Management",
+      "definition": "An effective exam timetable works backward from exam dates, prioritizes high-weight weak (Red) topics, balances hard and light subjects, builds spaced revision loops, buffer slots, and full sleep.",
+      "simpleExplanation": "Good timetables aren’t packed wall-to-wall—leave breathing room, put tough topics when your brain is freshest, and schedule sleep!",
+      "detailedExplanation": "Core design rules for any N-day plan:\n1. **Prioritize:** Audit syllabus using Red/Amber/Green tags + blueprint weightage.\n2. **Block wisely:** Hard analytical subjects in peak-energy morning blocks; memorization/light reviews in evenings.\n3. **Active methods:** Every block ends with 10 min closed-book recall or past-paper drills.\n4. **Buffer & mock:** Reserve 15–20% slack for catch-up plus at least one full timed mock & error audit.\n5. **Protect recovery:** 7–8 hrs sleep, meals, short walks, and breaks every 45–60 min.",
+      "practicalExample": "A 7-day plan puts heavy core modules Days 1–4, interleaved weak-area drills Day 5, full timed mock + error log Day 6, and light formula recap + early sleep Day 7.",
+      "relatedConcepts": [
+        "edu_exam_syllabus_mapping_rag",
+        "edu_spaced_repetition",
+        "edu_time_blocking"
+      ],
+      "commonQuestions": [
+        "Create a 7-day exam timetable.",
+        "How do I stick to a study schedule?"
+      ],
+      "searchKeywords": [
+        "timetable",
+        "study plan",
+        "revision schedule",
+        "7 day timetable",
+        "exam schedule"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_time_management_students",
+      "canonicalName": "Time Management for Students",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Time Management",
+      "definition": "Student time management aligns weekly hours with goals via prioritization (Eisenhower matrix), calendar time blocking, batching small tasks, and guarding deep-study hours.",
+      "simpleExplanation": "Plan tomorrow’s top 3 must-do study tasks the night before so you stop wasting hours wondering what to start.",
+      "detailedExplanation": "Track one honest week of where time actually goes before optimizing—hidden micro-scrolls often drain 2–3 hours daily.",
+      "practicalExample": "Batching all email/admin chores into one 20-minute evening slot instead of checking every 10 minutes.",
+      "relatedConcepts": [
+        "edu_time_blocking",
+        "edu_eisenhower_matrix_students",
+        "edu_pomodoro_technique"
+      ],
+      "commonQuestions": [
+        "How to balance college classes, coding, and exams?",
+        "Best time management rule for students?"
+      ],
+      "searchKeywords": [
+        "time management",
+        "schedule",
+        "prioritize",
+        "productivity"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_time_blocking",
+      "canonicalName": "Time Blocking & Theme Days",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Time Management",
+      "definition": "Time blocking assigns every important study activity a dedicated calendar slot instead of relying on loose to-do lists.",
+      "simpleExplanation": "Give each task its own appointment on your calendar—if it has a time slot, it actually gets done.",
+      "detailedExplanation": "Add 15-minute transition buffers between blocks so one slight overrun doesn’t collapse the whole day.",
+      "practicalExample": "Blocking 07:00–08:30 AM daily for math practice before checking messages.",
+      "relatedConcepts": [
+        "edu_time_management_students",
+        "edu_exam_timetable_planning"
+      ],
+      "commonQuestions": [
+        "Why does time blocking beat to-do lists?",
+        "How to recover when a time block runs late?"
+      ],
+      "searchKeywords": [
+        "time blocking",
+        "calendar",
+        "schedule blocks"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_eisenhower_matrix_students",
+      "canonicalName": "Eisenhower Priority Matrix (Urgent vs Important)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Time Management",
+      "definition": "The Eisenhower Matrix sorts tasks across Urgent and Important: Do Now (urgent + important), Schedule (important, not urgent), Delegate/Simplify, or Eliminate (neither).",
+      "simpleExplanation": "Focus most energy on “Important but NOT urgent”—like starting projects early before panic hits!",
+      "detailedExplanation": "Exam cramming happens when important learning gets delayed until it turns urgent.",
+      "practicalExample": "Writing a paper 2 weeks early sits in Quadrant 2 (calm high quality); doomscrolling sits in Quadrant 4.",
+      "relatedConcepts": [
+        "edu_time_management_students",
+        "edu_overcoming_procrastination"
+      ],
+      "commonQuestions": [
+        "What are the 4 quadrants of the Eisenhower Matrix?",
+        "How do students apply it?"
+      ],
+      "searchKeywords": [
+        "eisenhower matrix",
+        "urgent important",
+        "prioritization"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_overcoming_procrastination",
+      "canonicalName": "Overcoming Academic Procrastination",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Habits & Mindset",
+      "definition": "Procrastination is primarily emotional avoidance (fear of difficulty, perfectionism, overwhelm)—not laziness—best broken via tiny starts (5-minute rule), concrete sub-steps, and friction removal.",
+      "simpleExplanation": "Tell yourself “I’ll just open the file and do 5 easy minutes.” Starting is 90% of the battle!",
+      "detailedExplanation": "Replace vague goals (\"Study Physics\") with crisp micro-actions (\"Solve Q1–Q3 on Ohm’s law\"). Lower perfectionism on first drafts.",
+      "practicalExample": "Starting a daunting thesis by writing just 3 ugly bullet points before editing.",
+      "relatedConcepts": [
+        "edu_five_minute_rule",
+        "edu_pomodoro_technique"
+      ],
+      "commonQuestions": [
+        "Why do students procrastinate even when exams are near?",
+        "How to stop procrastinating fast?"
+      ],
+      "searchKeywords": [
+        "procrastination",
+        "5 minute rule",
+        "motivation",
+        "delay"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_five_minute_rule",
+      "canonicalName": "The 5-Minute Start Rule",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Habits & Mindset",
+      "definition": "Commit to working on a dreaded task for just five minutes with permission to stop afterward; momentum typically takes over once starting friction fades.",
+      "simpleExplanation": "Promise yourself only 5 minutes—most times once you begin, keeping going feels easy.",
+      "detailedExplanation": "Pairs seamlessly with removing phone distractions and setting out books the night before.",
+      "practicalExample": "Opening your laptop to draft only the title and headings of a lab report.",
+      "relatedConcepts": [
+        "edu_overcoming_procrastination",
+        "edu_habit_stacking_study"
+      ],
+      "commonQuestions": [
+        "Does the 5-minute rule really work?",
+        "What if I still want to stop after 5 minutes?"
+      ],
+      "searchKeywords": [
+        "5 minute rule",
+        "starting friction",
+        "momentum"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_deep_work_focus",
+      "canonicalName": "Deep Work & Distraction Management",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Concentration",
+      "definition": "Deep work protects uninterrupted cognitively demanding study blocks free from notifications, tab switching, and phones—countering attention residue.",
+      "simpleExplanation": "Checking one text takes 5 seconds, but your brain loses minutes getting back into deep math focus.",
+      "detailedExplanation": "Put phones face-down in another room (out-of-sight reduces cognitive drag), use website blockers, and keep water + scratchpad ready.",
+      "practicalExample": "90 minutes of phone-free coding beats 3 hours interrupted by constant alerts.",
+      "relatedConcepts": [
+        "edu_pomodoro_technique",
+        "edu_single_tasking_study"
+      ],
+      "commonQuestions": [
+        "What is attention residue?",
+        "How to focus for long hours without phone distraction?"
+      ],
+      "searchKeywords": [
+        "deep work",
+        "concentration",
+        "focus",
+        "distractions",
+        "phone"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_single_tasking_study",
+      "canonicalName": "Single-Tasking vs Multitasking Myths",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Concentration",
+      "definition": "What feels like multitasking on complex tasks is rapid context-switching that degrades accuracy, comprehension, and retention by forcing repeated mental reloading.",
+      "simpleExplanation": "Trying to watch reels and read chemistry at once just makes both slower and fuzzier—do one thing cleanly at a time.",
+      "detailedExplanation": "Low-load chores pair fine with music, but reading/problem-solving suffers with lyrical music or chats.",
+      "practicalExample": "Closing all unrelated browser tabs before writing a proof or essay.",
+      "relatedConcepts": [
+        "edu_deep_work_focus",
+        "edu_study_music_environment"
+      ],
+      "commonQuestions": [
+        "Is multitasking actually bad for studying?",
+        "Does music help or hurt studying?"
+      ],
+      "searchKeywords": [
+        "multitasking",
+        "single tasking",
+        "context switching"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_study_music_environment",
+      "canonicalName": "Study Environment & Acoustic Setup",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Concentration",
+      "definition": "Ideal study spaces feature bright daylight/neutral lamp, uncluttered desk, upright chair, comfortable temperature, fresh air, and quiet or non-lyrical ambient noise.",
+      "simpleExplanation": "A tidy bright desk signals your brain “study time!”—avoid studying in bed so sleep stays restful.",
+      "detailedExplanation": "Instrumental/brown/white noise can mask hallway chatter without competing with language reading.",
+      "practicalExample": "Using the library desk for tough problem sets and reserving the bed strictly for sleeping.",
+      "relatedConcepts": [
+        "edu_deep_work_focus",
+        "edu_sleep_memory_consolidation"
+      ],
+      "commonQuestions": [
+        "Why avoid studying on your bed?",
+        "Best background sound for studying?"
+      ],
+      "searchKeywords": [
+        "study environment",
+        "desk setup",
+        "lighting",
+        "white noise",
+        "library"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_sleep_memory_consolidation",
+      "canonicalName": "Sleep and Memory Consolidation",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Student Health",
+      "definition": "During deep non-REM and REM sleep, the brain consolidates short-term hippocampus traces into durable neocortical memory and clears metabolic fatigue.",
+      "simpleExplanation": "All-nighters steal the exact hours your brain needs to press “Save” on everything you studied!",
+      "detailedExplanation": "Teenagers need ~8–10 hrs and young adults ~7–9 hrs. A short 20-minute afternoon power nap can refresh focus without evening grogginess.",
+      "practicalExample": "Reviewing tough definitions 30 minutes before sleeping, then recalling them briefly next morning.",
+      "relatedConcepts": [
+        "edu_exam_hydration_nutrition",
+        "edu_spaced_repetition"
+      ],
+      "commonQuestions": [
+        "Why do all-nighters hurt exam performance?",
+        "How much sleep do students need?"
+      ],
+      "searchKeywords": [
+        "sleep",
+        "memory consolidation",
+        "all nighter",
+        "power nap"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_growth_mindset_edu",
+      "canonicalName": "Growth Mindset for Learners",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Habits & Mindset",
+      "definition": "A growth mindset views abilities as developable through deliberate strategy, effort, and feedback—unlike fixed mindsets treating mistakes as permanent talent limits.",
+      "simpleExplanation": "Swap “I’m bad at math” for “I haven’t cracked this math topic *yet*.”",
+      "detailedExplanation": "Focus praise and reflection on process and strategy adjustments rather than innate smartness labels.",
+      "practicalExample": "Asking \"What new problem approach can I try?\" after getting a low quiz score.",
+      "relatedConcepts": [
+        "edu_exam_retake_improvement_plan",
+        "edu_metacognition_edu"
+      ],
+      "commonQuestions": [
+        "Difference between fixed and growth mindset?",
+        "How to build confidence in tough subjects?"
+      ],
+      "searchKeywords": [
+        "growth mindset",
+        "yet",
+        "resilience",
+        "confidence"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_metacognition_edu",
+      "canonicalName": "Metacognition (\"Thinking About Thinking\")",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Cognitive Science",
+      "definition": "Metacognition is monitoring and regulating your own learning: planning approaches, checking comprehension honestly in real time, and switching tactics when stuck.",
+      "simpleExplanation": "Check yourself while studying: “Am I actually getting this, or just nodding along?”",
+      "detailedExplanation": "Avoid illusions of competence created by fluent re-reading or watching solved solutions without attempting first.",
+      "practicalExample": "Pausing halfway through a coding tutorial to rebuild the function from blank memory.",
+      "relatedConcepts": [
+        "edu_active_recall",
+        "edu_benchmark_diagnostic_calibration"
+      ],
+      "commonQuestions": [
+        "What is the illusion of competence?",
+        "How do I practice metacognition?"
+      ],
+      "searchKeywords": [
+        "metacognition",
+        "self monitoring",
+        "illusion of competence"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_habit_stacking_study",
+      "canonicalName": "Habit Stacking & Cue-Routine-Reward Loops",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Habits & Mindset",
+      "definition": "Habit stacking anchors a new study habit immediately onto an established daily cue (\"After I drink morning tea, I will review 10 flashcards\").",
+      "simpleExplanation": "Piggyback a tiny new study habit onto something you already do every single day.",
+      "detailedExplanation": "Focus on consistency over intensity first—15 guaranteed daily minutes build identity faster than sporadic 6-hour bursts.",
+      "practicalExample": "Right after brushing teeth at night, lay out tomorrow’s textbook and calculator.",
+      "relatedConcepts": [
+        "edu_five_minute_rule",
+        "edu_study_habits_basics"
+      ],
+      "commonQuestions": [
+        "How long does building a study habit take?",
+        "Give an example of habit stacking."
+      ],
+      "searchKeywords": [
+        "habit stacking",
+        "study routine",
+        "consistency",
+        "atomic habits"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_blurting_outline_review",
+      "canonicalName": "Outlining & Concept Hierarchy Notes",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Note-Taking",
+      "definition": "Outline notes organize ideas with indented parent/child bullets (I → A → 1), making lecture logic and chapter structures instantly scannable.",
+      "simpleExplanation": "Indent smaller points under big headings so your notes look like a clean table of contents.",
+      "detailedExplanation": "Fast for structured humanities, law, or CS lectures; combine with sketches for spatial subjects.",
+      "practicalExample": "Indented outline splitting \"Database Keys\" into Super, Candidate, Primary, Alternate, and Foreign.",
+      "relatedConcepts": [
+        "edu_cornell_note_taking",
+        "edu_mind_mapping"
+      ],
+      "commonQuestions": [
+        "Outline vs Cornell notes—which is better?",
+        "Tips for faster live note-taking?"
+      ],
+      "searchKeywords": [
+        "outline method",
+        "note taking",
+        "hierarchy",
+        "bullets"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_charting_note_method",
+      "canonicalName": "Charting / Comparison-Table Notes",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Note-Taking",
+      "definition": "Charting arranges parallel topics into rows and attributes into columns so similarities, differences, dates, or formulas compare side-by-side effortlessly.",
+      "simpleExplanation": "When a chapter compares 4 types or eras, draw a neat grid—exam comparison answers practically write themselves!",
+      "detailedExplanation": "Excels for sorting algorithms, cell organelles, treaties, constitutional articles, and drug classes.",
+      "practicalExample": "Columns: Algorithm | Best | Average | Worst | Space | Stable.",
+      "relatedConcepts": [
+        "edu_cornell_note_taking",
+        "edu_outline_note_method"
+      ],
+      "commonQuestions": [
+        "Best subjects for the charting note method?",
+        "How to compare concepts quickly?"
+      ],
+      "searchKeywords": [
+        "charting method",
+        "comparison table",
+        "notes"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_smart_goals_students",
+      "canonicalName": "SMART Study Goals",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Goal Setting",
+      "definition": "SMART goals are Specific, Measurable, Achievable, Relevant, and Time-bound—turning vague wishes into trackable study actions.",
+      "simpleExplanation": "Swap “study harder” for “solve 15 trigonometry problems with 85% accuracy by Friday 6 PM.”",
+      "detailedExplanation": "Pair outcome goals (exam grade) with controllable process goals (daily problem sets completed).",
+      "practicalExample": "\"Complete DBMS Normalization Units 1–3 notes + 20 SQL queries by Sunday.\"",
+      "relatedConcepts": [
+        "edu_time_management_students",
+        "edu_exam_timetable_planning"
+      ],
+      "commonQuestions": [
+        "Give a SMART goal example for exams.",
+        "Outcome vs process goals?"
+      ],
+      "searchKeywords": [
+        "smart goals",
+        "goal setting",
+        "study targets"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_deliberate_practice_edu",
+      "canonicalName": "Deliberate Practice",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Practice Strategies",
+      "definition": "Deliberate practice targets specific sub-skills just outside current comfort with focused effort, immediate feedback, and repeated error correction.",
+      "simpleExplanation": "Don’t just repeat problems you already ace—pick the exact edge skill that makes you stumble and drill it.",
+      "detailedExplanation": "Coined by K. Anders Ericsson; explains why thoughtful 1-hour coding debugging beats 5 hours copying tutorials.",
+      "practicalExample": "Drilling exclusively dynamic programming state-transitions until pattern recognition clicks.",
+      "relatedConcepts": [
+        "edu_interleaving_practice",
+        "edu_comprehension_error_log"
+      ],
+      "commonQuestions": [
+        "Difference between normal practice and deliberate practice?",
+        "How to find my weakest sub-skill?"
+      ],
+      "searchKeywords": [
+        "deliberate practice",
+        "feedback",
+        "skill mastery"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_pareto_80_20_study",
+      "canonicalName": "80/20 Pareto Principle for Revision",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Revision Strategy",
+      "definition": "The Pareto principle observes that roughly 20% of high-yield core concepts often drive ~80% of exam questions and downstream understanding—guide triage, never skip fundamentals.",
+      "simpleExplanation": "Master the biggest, most-connected ideas first before sweating tiny trivia details.",
+      "detailedExplanation": "Use blueprints and past papers to locate core pillars, then layer minor details afterward if time allows.",
+      "practicalExample": "Mastering Big-O, pointers/references, recursion, and SQL joins unlocks the majority of CS screening tests.",
+      "relatedConcepts": [
+        "edu_exam_blueprint",
+        "edu_exam_syllabus_mapping_rag"
+      ],
+      "commonQuestions": [
+        "Does 80/20 mean skip parts of the syllabus?",
+        "How to apply Pareto rule to finals?"
+      ],
+      "searchKeywords": [
+        "pareto",
+        "80 20 rule",
+        "high yield",
+        "triage"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_pre_reading_preview",
+      "canonicalName": "Pre-Reading Before Lectures",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Class Engagement",
+      "definition": "Skimming headings, bold terms, and summary boxes for 5–10 minutes before class primes prior knowledge so live lectures click effortlessly.",
+      "simpleExplanation": "Five minutes peeking ahead before class turns a confusing firehose lecture into an easy review.",
+      "detailedExplanation": "Write 1–2 curiosity questions before walking into class to stay alert and engaged.",
+      "practicalExample": "Skimming ER-diagram symbols for 5 minutes before the DBMS lecture.",
+      "relatedConcepts": [
+        "edu_sq3r_reading",
+        "edu_academic_advisor_mentor"
+      ],
+      "commonQuestions": [
+        "What should I pre-read before a hard lecture?",
+        "How long should pre-reading take?"
+      ],
+      "searchKeywords": [
+        "pre reading",
+        "previewing",
+        "lecture prep"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_post_lecture_10_min",
+      "canonicalName": "Same-Day 10-Minute Post-Lecture Review",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Note-Taking",
+      "definition": "Spending 10 minutes right after class to fix messy notes, flag muddy points, and write 3 summary recall questions dramatically arrests memory decay.",
+      "simpleExplanation": "Clean up today’s notes while the teacher’s voice is still fresh—it saves hours later!",
+      "detailedExplanation": "Add unanswered questions immediately to ask during next class or office hours.",
+      "practicalExample": "Turning hurried whiteboard arrows into clean bulleted steps during lunch break.",
+      "relatedConcepts": [
+        "edu_forgetting_curve",
+        "edu_cornell_note_taking"
+      ],
+      "commonQuestions": [
+        "Why review notes the same day?",
+        "What should I fix in messy lecture notes?"
+      ],
+      "searchKeywords": [
+        "post lecture review",
+        "same day review",
+        "clean notes"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_rubber_duck_debugging_study",
+      "canonicalName": "Explain-Aloud / Rubber-Duck Learning",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Comprehension",
+      "definition": "Talking step-by-step through a proof, essay argument, or buggy code aloud—even to an empty desk—forces linear precision and exposes hidden logic jumps.",
+      "simpleExplanation": "Read your steps out loud line by line; your own ears catch mistakes your eyes skipped right over.",
+      "detailedExplanation": "Combines phonological working memory with active self-explanation.",
+      "practicalExample": "Explaining a recursive base case aloud reveals why `n == 0` looped forever.",
+      "relatedConcepts": [
+        "edu_feynman_technique",
+        "edu_coding_lab_exam_tips"
+      ],
+      "commonQuestions": [
+        "What is rubber-ducking?",
+        "Why does reading aloud catch errors?"
+      ],
+      "searchKeywords": [
+        "rubber duck",
+        "explain aloud",
+        "self explanation"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_group_study_rules",
+      "canonicalName": "Effective Group Study Protocol",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Collaborative Learning",
+      "definition": "Productive study groups cap size (3–4 peers), set a concrete agenda before meeting, prepare solo first, quiz one another actively, and stay timed.",
+      "simpleExplanation": "Study groups rock for quizzing and tricky doubts—just pick focused friends and bring a clear game plan.",
+      "detailedExplanation": "Without solo prep, group sessions quickly degrade into socializing or letting one person carry explanations.",
+      "practicalExample": "Each member brings 3 tough past-paper questions to quiz the other two for 45 minutes.",
+      "relatedConcepts": [
+        "edu_peer_mock_viva",
+        "edu_feynman_technique"
+      ],
+      "commonQuestions": [
+        "Is group study better than studying alone?",
+        "Ideal group study size?"
+      ],
+      "searchKeywords": [
+        "group study",
+        "study buddies",
+        "peer learning"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_stress_management_students",
+      "canonicalName": "Student Stress Management & Burnout Prevention",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Student Well-Being",
+      "definition": "Preventing academic burnout balances steady effort with scheduled rest, daily movement, social connection, realistic targets, and early help-seeking.",
+      "simpleExplanation": "Rest isn’t lazy—taking real breaks and moving your body keeps your brain sharp all semester.",
+      "detailedExplanation": "Warning signs of burnout: persistent cynicism, exhaustion despite sleep, shrinking focus, and dread of minor tasks. Speak with campus counselors if persistent.",
+      "practicalExample": "Taking Sunday afternoon completely screen-free for sports, family, or hobbies.",
+      "relatedConcepts": [
+        "edu_exam_anxiety_management",
+        "edu_sleep_memory_consolidation"
+      ],
+      "commonQuestions": [
+        "How do students recover from burnout?",
+        "Signs of academic stress?"
+      ],
+      "searchKeywords": [
+        "burnout",
+        "student stress",
+        "mental wellness",
+        "breaks"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_exercise_cognition_study",
+      "canonicalName": "Physical Movement & Aerobic Exercise for Focus",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Student Health",
+      "definition": "Moderate daily exercise (brisk walk, cycling, stretching, sports) boosts cerebral blood flow, mood, sleep quality, and executive focus for studying.",
+      "simpleExplanation": "A 20-minute brisk walk resets a foggy brain way better than scrolling social media.",
+      "detailedExplanation": "Schedule light movement during afternoon energy slumps before starting evening revision blocks.",
+      "practicalExample": "Walking outdoors without headphones during a 15-minute break between study blocks.",
+      "relatedConcepts": [
+        "edu_stress_management_students",
+        "edu_sleep_memory_consolidation"
+      ],
+      "commonQuestions": [
+        "How does exercise improve memory?",
+        "Best break activity between study sessions?"
+      ],
+      "searchKeywords": [
+        "exercise",
+        "walking",
+        "brain health",
+        "energy slump"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_digital_note_tools",
+      "canonicalName": "Digital vs Handwritten Notes Trade-Offs",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Note-Taking",
+      "definition": "Handwriting slows capture forcing summarization and deeper spatial memory; digital notes excel at searchability, backing up code/images, and fast editing.",
+      "simpleExplanation": "Paper is awesome for understanding and remembering lectures; digital apps shine for organizing huge semester archives.",
+      "detailedExplanation": "Hybrid workflow: sketch/think on paper during class, then distill concise searchable flashcards digitally.",
+      "practicalExample": "Using paper for calculus derivations and Markdown/Notion/Obsidian for searchable DBMS cheat sheets.",
+      "relatedConcepts": [
+        "edu_cornell_note_taking",
+        "edu_mind_mapping"
+      ],
+      "commonQuestions": [
+        "Are handwritten notes better than laptop notes?",
+        "Best hybrid note workflow?"
+      ],
+      "searchKeywords": [
+        "handwritten vs digital",
+        "laptop notes",
+        "obsidian",
+        "notion"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_flashcard_writing_rules",
+      "canonicalName": "Writing Effective Flashcards (Atomic Rule)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Memory & Learning",
+      "definition": "Effective flashcards obey the minimum-information principle: one crisp atomic question per card, unambiguous phrasing, concrete context clues, and zero multi-paragraph dumps.",
+      "simpleExplanation": "Keep each flashcard tiny—one quick question, one clear answer—so reviews stay lightning fast.",
+      "detailedExplanation": "Add images, cloze deletions (`The {{c1::mitochondria}} generates ATP`), and avoid vague yes/no cards.",
+      "practicalExample": "Splitting a giant card on \"All DBMS keys\" into 4 quick atomic cards (Primary, Foreign, Candidate, Super).",
+      "relatedConcepts": [
+        "edu_spaced_repetition",
+        "edu_leitner_system"
+      ],
+      "commonQuestions": [
+        "Why are long flashcards ineffective?",
+        "What is a cloze deletion flashcard?"
+      ],
+      "searchKeywords": [
+        "flashcards",
+        "atomic",
+        "cloze deletion",
+        "minimum information"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_worked_examples_effect",
+      "canonicalName": "Worked Examples Before Unassisted Drilling",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Practice Strategies",
+      "definition": "When encountering a brand-new math/physics/coding topic, study 2–3 annotated worked examples first (asking why each step works), then fade hints away until solving independently.",
+      "simpleExplanation": "Study one solved example carefully first, cover the steps, rebuild it yourself, then jump into fresh exercises.",
+      "detailedExplanation": "Reduces cognitive overload for novices compared to floundering blindly without scaffolds.",
+      "practicalExample": "Covering lines 2–4 of a worked quadratic problem and completing them on scratch paper.",
+      "relatedConcepts": [
+        "edu_deliberate_practice_edu",
+        "edu_active_recall"
+      ],
+      "commonQuestions": [
+        "Should beginners read worked examples first?",
+        "How to avoid copying solutions passively?"
+      ],
+      "searchKeywords": [
+        "worked examples",
+        "fading",
+        "scaffolding",
+        "math practice"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_reflection_journal_weekly",
+      "canonicalName": "Weekly Sunday Study Audit & Reset",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Time Management",
+      "definition": "A 15-minute weekly review checks completed targets, diagnoses slippage honestly, clears messy notes, and maps next week’s top 3 priorities.",
+      "simpleExplanation": "Spend 15 quiet minutes every Sunday checking what worked and sketching next week’s game plan.",
+      "detailedExplanation": "Prevents falling weeks behind quietly by catching schedule friction early.",
+      "practicalExample": "Noticing afternoon tiredness and moving tough coding blocks to 8 AM next week.",
+      "relatedConcepts": [
+        "edu_time_management_students",
+        "edu_smart_goals_students"
+      ],
+      "commonQuestions": [
+        "What should I review in a weekly study check-in?",
+        "How to catch up after falling behind?"
+      ],
+      "searchKeywords": [
+        "weekly review",
+        "sunday reset",
+        "study audit"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_video_lecture_active_watching",
+      "canonicalName": "Active Video-Lecture Watching",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Digital Learning",
+      "definition": "Prevent passive binge-watching by pausing every 5–10 minutes to predict next steps, summarize concepts in one line, or type code yourself before viewing the answer.",
+      "simpleExplanation": "Pause the video and try the step yourself—watching someone else code or solve math doesn’t train your brain!",
+      "detailedExplanation": "Watching at 1.25–1.5× speed works for easy reviews, but slow back to 1× and pause frequently for novel heavy topics.",
+      "practicalExample": "Pausing a Python recursion tutorial before the solution reveals the base case.",
+      "relatedConcepts": [
+        "edu_metacognition_edu",
+        "edu_mooc_online_learning"
+      ],
+      "commonQuestions": [
+        "Why do I forget YouTube tutorials quickly?",
+        "Should I watch lectures at 2x speed?"
+      ],
+      "searchKeywords": [
+        "video lectures",
+        "active watching",
+        "tutorials",
+        "speed"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_two_minute_rule_admin",
+      "canonicalName": "Two-Minute Rule for Small Academic Tasks",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Habits & Mindset",
+      "definition": "Complete tiny low-effort tasks taking under two minutes immediately (e.g., submitting a form, saving a slide deck, setting a deadline reminder) rather than letting dozens clutter working memory.",
+      "simpleExplanation": "If a chore takes under two minutes—like emailing a quick confirmation—knock it out right away!",
+      "detailedExplanation": "Never interrupt a deep focused Pomodoro block; park tiny items on a capture list until the break.",
+      "practicalExample": "Logging a newly announced quiz date into your calendar right after the class ends.",
+      "relatedConcepts": [
+        "edu_time_management_students",
+        "edu_pomodoro_technique"
+      ],
+      "commonQuestions": [
+        "When should I use the 2-minute rule?",
+        "How does it prevent mental clutter?"
+      ],
+      "searchKeywords": [
+        "two minute rule",
+        "quick tasks",
+        "capture list"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_energy_chronotype_scheduling",
+      "canonicalName": "Matching Hard Study to Peak Energy Windows",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Time Management",
+      "definition": "Align cognitively demanding tasks (derivations, proofs, debugging, drafting) with your natural alertness peak, leaving low-energy hours for routine sorting, formatting, or light flashcards.",
+      "simpleExplanation": "Are you a morning lark or night owl? Give your toughest subject your sharpest hours!",
+      "detailedExplanation": "Track alertness across 3 days to spot real energy peaks rather than copying someone else’s 4 AM routine.",
+      "practicalExample": "Solving GATE numericals at 7–9 AM peak energy and organizing reference PDFs at 4 PM.",
+      "relatedConcepts": [
+        "edu_time_blocking",
+        "edu_sleep_memory_consolidation"
+      ],
+      "commonQuestions": [
+        "Is studying early morning always better than night?",
+        "How to schedule around energy dips?"
+      ],
+      "searchKeywords": [
+        "chronotype",
+        "morning vs night",
+        "peak energy",
+        "alertness"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_reading_speed_comprehension",
+      "canonicalName": "Skimming, Scanning & Close Reading",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Reading Strategies",
+      "definition": "Match reading speed to purpose: *skimming* grasps overall structure quickly, *scanning* hunts a specific fact/number, and *close reading* parses dense proofs, literature, or legal text slowly.",
+      "simpleExplanation": "Skim to get the map, scan to hunt one fact, and slow right down for tricky paragraphs.",
+      "detailedExplanation": "Skimming before close reading cuts total textbook time while raising comprehension.",
+      "practicalExample": "Scanning a 10-page paper for \"dataset size\" before deciding whether to close-read the methodology.",
+      "relatedConcepts": [
+        "edu_sq3r_reading",
+        "edu_reading_comprehension_skill"
+      ],
+      "commonQuestions": [
+        "Difference between skimming and scanning?",
+        "When should I read slowly?"
+      ],
+      "searchKeywords": [
+        "skimming",
+        "scanning",
+        "close reading",
+        "reading speed"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_annotation_margin_notes",
+      "canonicalName": "Active Textbook Annotation & Margin Coding",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Reading Strategies",
+      "definition": "Active annotation replaces passive yellow-marker painting with concise margin keywords, question marks for confusion, stars for formulas, and short chapter-end takeaways.",
+      "simpleExplanation": "Highlighting half the page does nothing—write tiny margin notes asking “why?” or marking key formulas instead.",
+      "detailedExplanation": "For library books, use transparent sticky notes or index cards so pages stay clean.",
+      "practicalExample": "Writing `? Check proof step 3` beside a tricky theorem line to revisit during office hours.",
+      "relatedConcepts": [
+        "edu_sq3r_reading",
+        "edu_cornell_note_taking"
+      ],
+      "commonQuestions": [
+        "Why does excessive highlighting fail?",
+        "How to annotate a library book cleanly?"
+      ],
+      "searchKeywords": [
+        "annotation",
+        "margin notes",
+        "highlighting myth"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_break_activities_restorative",
+      "canonicalName": "Restorative vs Draining Study Breaks",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Concentration",
+      "definition": "Restorative breaks relax visual and prefrontal load (stretching, water, short walk, window gaze, light snack), whereas doomscrolling feeds rapid novelty that deepens mental fatigue.",
+      "simpleExplanation": "Step away from screens during breaks—your eyes and focus bounce back way faster.",
+      "detailedExplanation": "Practice the 20-20-20 eye rule: every 20 minutes look 20 feet away for 20 seconds.",
+      "practicalExample": "Doing 2 minutes of shoulder rolls and drinking water during a 5-minute Pomodoro pause.",
+      "relatedConcepts": [
+        "edu_pomodoro_technique",
+        "edu_exercise_cognition_study"
+      ],
+      "commonQuestions": [
+        "Why do social-media breaks make me more tired?",
+        "What is the 20-20-20 eye rule?"
+      ],
+      "searchKeywords": [
+        "study breaks",
+        "20-20-20 rule",
+        "eye strain",
+        "doomscrolling"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_distraction_capture_pad",
+      "canonicalName": "Distraction Capture Pad",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Concentration",
+      "definition": "Keep a small scratch note beside your desk to jot random thoughts (\"check train time\", \"text Arun\") immediately and return straight to studying without opening your phone.",
+      "simpleExplanation": "Write random urges down on paper to handle *after* the timer rings—keeps your brain focused right now.",
+      "detailedExplanation": "Reassures your mind the task won’t be forgotten so attention stops looping.",
+      "practicalExample": "Writing \"buy graph paper\" on a sticky note mid-Pomodoro instead of unlocking your phone.",
+      "relatedConcepts": [
+        "edu_pomodoro_technique",
+        "edu_deep_work_focus"
+      ],
+      "commonQuestions": [
+        "How to stop random thoughts from interrupting studying?",
+        "What is a distraction pad?"
+      ],
+      "searchKeywords": [
+        "distraction pad",
+        "focus loop",
+        "intrusive thoughts"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_concept_connections_synthesis",
+      "canonicalName": "Cross-Subject Concept Linking",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Comprehension",
+      "definition": "Linking principles across disciplines (e.g., logarithms in chemistry pH + CS Big-O + acoustics decibels) strengthens durable schema and creative transfer.",
+      "simpleExplanation": "Spotting the same math or idea wearing different hats in two subjects cuts memorizing in half!",
+      "detailedExplanation": "Add a \"Where else does this show up?\" bullet to every major chapter summary.",
+      "practicalExample": "Recognizing exponential decay connects physics half-life, cooling coffee, and compound discounts.",
+      "relatedConcepts": [
+        "edu_elaborative_interrogation",
+        "edu_mind_mapping"
+      ],
+      "commonQuestions": [
+        "How does connecting subjects help memory?",
+        "Give an example of cross-subject linking."
+      ],
+      "searchKeywords": [
+        "synthesis",
+        "cross subject",
+        "transfer learning"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_goal_accountability_partner",
+      "canonicalName": "Accountability Partners & Check-Ins",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Habits & Mindset",
+      "definition": "Sharing crisp weekly commitments with a trusted classmate or mentor creates gentle social accountability that lifts completion rates.",
+      "simpleExplanation": "Telling a friend “I’ll finish 3 chapters by Friday” makes you far more likely to actually follow through.",
+      "detailedExplanation": "Keep check-ins brief (2 messages/week: planned vs completed + one blocker).",
+      "practicalExample": "Messaging a coding buddy every Sunday night with next week’s 5 solved problem count.",
+      "relatedConcepts": [
+        "edu_group_study_rules",
+        "edu_smart_goals_students"
+      ],
+      "commonQuestions": [
+        "Do accountability partners actually help?",
+        "How to set up a study check-in?"
+      ],
+      "searchKeywords": [
+        "accountability",
+        "study buddy",
+        "check in"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_exam_countdown_reverse_plan",
+      "canonicalName": "Backward Planning From Deadlines",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Time Management",
+      "definition": "Backward planning anchors the final deadline first (exam, thesis, application) and works backward adding milestones, review buffers, and submission safety margins.",
+      "simpleExplanation": "Start at the finish date and step backward—never guess how many days remain until the panic week.",
+      "detailedExplanation": "Always subtract 48 hours from online portal deadlines to guard against outages or payment glitches.",
+      "practicalExample": "Working backward from May 15 thesis deadline sets draft lock May 1 and lit review done April 1.",
+      "relatedConcepts": [
+        "edu_exam_timetable_planning",
+        "edu_time_blocking"
+      ],
+      "commonQuestions": [
+        "What is backward planning?",
+        "Why add a 48-hour buffer to deadlines?"
+      ],
+      "searchKeywords": [
+        "backward planning",
+        "deadlines",
+        "milestones",
+        "buffer"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_memory_encoding_levels",
+      "canonicalName": "Levels of Processing (Shallow vs Deep)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Cognitive Science",
+      "definition": "Deep semantic processing (explaining meaning, generating examples, contrasting concepts) yields dramatically stronger memory than shallow visual/acoustic rehearsal.",
+      "simpleExplanation": "Thinking about what a fact *means* remembers way better than just repeating how it *sounds*.",
+      "detailedExplanation": "Explains why writing examples in your own words beats copying textbook sentences word-for-word.",
+      "practicalExample": "Creating one personal analogy for osmotic pressure instead of chanting its definition 20 times.",
+      "relatedConcepts": [
+        "edu_active_recall",
+        "edu_elaborative_interrogation"
+      ],
+      "commonQuestions": [
+        "Why does chanting definitions fade fast?",
+        "Examples of deep processing?"
+      ],
+      "searchKeywords": [
+        "levels of processing",
+        "semantic encoding",
+        "deep memory"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_learning_environment_minimalism",
+      "canonicalName": "Cognitive Load & Clutter Reduction",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Concentration",
+      "definition": "Minimizing extraneous cognitive load (clear desk, closed chat windows, single textbook, quiet alerts) frees limited working memory strictly for mastering difficult material.",
+      "simpleExplanation": "A messy desk and 30 open tabs eat up brain RAM you need for tough problems.",
+      "detailedExplanation": "Keep only current notebook, pen, water, and active reference open during deep blocks.",
+      "practicalExample": "Using full-screen reading mode and Do Not Disturb while studying calculus proofs.",
+      "relatedConcepts": [
+        "edu_deep_work_focus",
+        "edu_study_music_environment"
+      ],
+      "commonQuestions": [
+        "What is extraneous cognitive load?",
+        "How do open browser tabs hurt focus?"
+      ],
+      "searchKeywords": [
+        "cognitive load",
+        "minimal desk",
+        "full screen",
+        "dnd"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_note_synthesis_master_sheet",
+      "canonicalName": "Progressive Summarization & Master Sheets",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Note-Taking",
+      "definition": "Progressive summarization condenses raw notes through layers: full lecture notes → bold core claims → highlighted key triggers → 1-page master exam sheet.",
+      "simpleExplanation": "Keep boiling your notes down smaller and smaller each review until the whole unit fits on one crisp page.",
+      "detailedExplanation": "Never replace understanding with shrinking—distill *only after* solving practice questions.",
+      "practicalExample": "Compressing 25 pages of Operating Systems notes into 2 dense visual review sheets.",
+      "relatedConcepts": [
+        "edu_short_notes_formula_sheets",
+        "edu_cornell_note_taking"
+      ],
+      "commonQuestions": [
+        "What is progressive summarization?",
+        "When should I make master notes?"
+      ],
+      "searchKeywords": [
+        "progressive summarization",
+        "master sheet",
+        "distillation"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_asking_great_questions",
+      "canonicalName": "Asking Clear Academic Questions",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Class Engagement",
+      "definition": "Effective help-seeking states the exact problem, what you tried, where you got stuck, and your specific hypothesis—speeding feedback and proving effort.",
+      "simpleExplanation": "Instead of “I don’t get this chapter,” ask “I got up to step 3 here—why did the sign turn negative?”",
+      "detailedExplanation": "Applies equally in classrooms, office hours, forums, and AI assistants.",
+      "practicalExample": "Showing attempted SQL query output alongside the expected table result when asking a TA.",
+      "relatedConcepts": [
+        "edu_academic_advisor_mentor",
+        "edu_office_emails_edu"
+      ],
+      "commonQuestions": [
+        "How to ask a teacher for help effectively?",
+        "Why show attempted work first?"
+      ],
+      "searchKeywords": [
+        "asking questions",
+        "help seeking",
+        "office hours"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_language_immersion_study",
+      "canonicalName": "Learning Languages Daily (Input + Output)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Subject Strategies",
+      "definition": "Sustainable language acquisition combines comprehensible input (reading/listening slightly above comfort), daily speaking/writing output, and spaced high-frequency vocabulary.",
+      "simpleExplanation": "Use a new language a little every day—listen, speak aloud, and learn full useful phrases instead of lonely word lists.",
+      "detailedExplanation": "Pair SRS cards with short daily diary sentences and shadowing native audio.",
+      "practicalExample": "Writing 3 Tamil/Hindi/English sentences nightly using today’s newly learned verbs.",
+      "relatedConcepts": [
+        "edu_spaced_repetition",
+        "edu_comprehension_oral_listening_exam"
+      ],
+      "commonQuestions": [
+        "Fastest realistic way to learn a new language?",
+        "What is shadowing in language study?"
+      ],
+      "searchKeywords": [
+        "language learning",
+        "immersion",
+        "shadowing",
+        "vocabulary"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_math_study_protocol",
+      "canonicalName": "How to Study Mathematics Effectively",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Subject Strategies",
+      "definition": "Math is a skill discipline: minimize passive reading and maximize pen-on-paper problem solving, checking conceptual *why* behind theorems, mixed drills, and error auditing.",
+      "simpleExplanation": "You can’t learn to swim by reading a book—and you can’t learn math by reading solved answers. Pick up the pen!",
+      "detailedExplanation": "Sequence: quick concept check → 2 worked examples → graduated unassisted exercises → mixed interleaved set → error log.",
+      "practicalExample": "Re-solving missed problems from scratch 3 days later without peeking at solutions.",
+      "relatedConcepts": [
+        "edu_worked_examples_effect",
+        "edu_interleaving_practice"
+      ],
+      "commonQuestions": [
+        "Why do I understand math in class but freeze on tests?",
+        "How many math problems should I practice daily?"
+      ],
+      "searchKeywords": [
+        "how to study math",
+        "math tips",
+        "problem solving"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_theory_subject_retention",
+      "canonicalName": "Retaining Heavy Theory Subjects (History/Bio/Law)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Subject Strategies",
+      "definition": "Master content-heavy subjects by turning headings into storytelling arcs, cause-and-effect timelines, comparison grids, visual diagrams, and spaced blurting quizzes.",
+      "simpleExplanation": "Turn long walls of theory into stories, timelines, and tables—then quiz yourself out loud.",
+      "detailedExplanation": "Always link *who → why → what changed → consequence* rather than memorizing stray disconnected sentences.",
+      "practicalExample": "Mapping historical acts on a horizontal timeline with color-coded cause/effect arrows.",
+      "relatedConcepts": [
+        "edu_mind_mapping",
+        "edu_active_recall"
+      ],
+      "commonQuestions": [
+        "How to memorize long biology or history answers?",
+        "Best way to remember dates?"
+      ],
+      "searchKeywords": [
+        "theory subjects",
+        "memorize history",
+        "biology tips",
+        "storytelling"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_coding_practice_protocol",
+      "canonicalName": "Effective Coding & CS Study Routine",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Subject Strategies",
+      "definition": "Master programming by building small runnable programs daily, tracing edge cases manually, reading error tracebacks carefully, and explaining time/space complexity.",
+      "simpleExplanation": "Type the code, break it, read the error message, and fix it yourself—copy-pasting teaches almost nothing.",
+      "detailedExplanation": "Follow Understand → Brute Force → Trace Example → Optimize → Test Edge Cases → Re-solve Spaced.",
+      "practicalExample": "Re-implementing recursion, stack, and binary search from scratch without looking up templates.",
+      "relatedConcepts": [
+        "edu_placement_technical_round_overview",
+        "edu_worked_examples_effect"
+      ],
+      "commonQuestions": [
+        "Best way for beginners to get good at coding?",
+        "How to stop getting stuck in tutorial hell?"
+      ],
+      "searchKeywords": [
+        "tutorial hell",
+        "learn coding",
+        "dsa practice",
+        "cs study"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_perfectionism_first_draft",
+      "canonicalName": "Escaping Perfectionism with Ugly First Drafts",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Habits & Mindset",
+      "definition": "Separating drafting from editing allows messy initial progress quickly; revising an imperfect page is vastly easier than staring at a blank screen.",
+      "simpleExplanation": "You can fix a clumsy paragraph—you can’t fix an empty page. Write rough first, polish later!",
+      "detailedExplanation": "Give yourself explicit permission to write `[CHECK STAT]` placeholders during first drafts, returning later to verify.",
+      "practicalExample": "Drafting a rough 800-word essay in 35 minutes before editing clarity, grammar, and citations.",
+      "relatedConcepts": [
+        "edu_overcoming_procrastination",
+        "edu_essay_writing"
+      ],
+      "commonQuestions": [
+        "How does perfectionism block studying?",
+        "Separate drafting and editing?"
+      ],
+      "searchKeywords": [
+        "perfectionism",
+        "first draft",
+        "writers block"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_reward_reinforcement_study",
+      "canonicalName": "Healthy Micro-Rewards & Intrinsic Motivation",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Habits & Mindset",
+      "definition": "Linking completed study milestones to guilt-free small rewards sustains effort while reflecting on personal curiosity and career purpose fosters durable intrinsic motivation.",
+      "simpleExplanation": "Finish the chapter, then enjoy your favorite snack or episode guilt-free—celebrate small wins!",
+      "detailedExplanation": "Avoid giant rewards for tiny starts or punishing deprivation after one off day; reset kindly.",
+      "practicalExample": "Unlocking a 30-minute game match strictly after finishing two timed practice sets.",
+      "relatedConcepts": [
+        "edu_habit_stacking_study",
+        "edu_growth_mindset_edu"
+      ],
+      "commonQuestions": [
+        "How to stay motivated when exams feel far away?",
+        "Intrinsic vs extrinsic motivation?"
+      ],
+      "searchKeywords": [
+        "motivation",
+        "rewards",
+        "consistency",
+        "discipline"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_digital_detox_exam_mode",
+      "canonicalName": "Managing Screen Time During Exam Season",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Concentration",
+      "definition": "Practical digital boundaries include turning off non-essential push notifications, grayscale phone mode, app time caps, charging phones outside bedrooms, and scheduled social windows.",
+      "simpleExplanation": "Make distracting apps slightly harder to open—and suddenly you stop clicking them on autopilot.",
+      "detailedExplanation": "Keep educational YouTube/PDF tools separate from short-form algorithmic feeds using focus profiles.",
+      "practicalExample": "Enabling grayscale mode during finals week immediately reduces compulsive scrolling.",
+      "relatedConcepts": [
+        "edu_deep_work_focus",
+        "edu_break_activities_restorative"
+      ],
+      "commonQuestions": [
+        "How to reduce phone addiction while studying?",
+        "Does grayscale mode help?"
+      ],
+      "searchKeywords": [
+        "screen time",
+        "phone addiction",
+        "notifications",
+        "grayscale",
+        "detox"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_recovery_from_missed_days",
+      "canonicalName": "The \"Never Miss Two Days\" Consistency Rule",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Habits & Mindset",
+      "definition": "Unexpected disruptions happen; committing never to miss two consecutive study days turns slips into minor pauses instead of abandoned routines.",
+      "simpleExplanation": "Missed Tuesday? No guilt—just do even a tiny 10-minute review Wednesday so the chain stays alive!",
+      "detailedExplanation": "Prevents the \"all-or-nothing\" reset spiral common in long competitive-exam prep.",
+      "practicalExample": "Doing 10 flashcards on a busy travel day rather than zero.",
+      "relatedConcepts": [
+        "edu_habit_stacking_study",
+        "edu_growth_mindset_edu"
+      ],
+      "commonQuestions": [
+        "How to bounce back after breaking a study streak?",
+        "What is the all-or-nothing trap?"
+      ],
+      "searchKeywords": [
+        "never miss twice",
+        "consistency",
+        "study streak"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_mock_tests_analysis",
+      "canonicalName": "Mock Test Scheduling & Deep Analysis",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Exam Prep",
+      "definition": "Treat every mock test as a diagnostic cycle: simulate real exam hours and environment, then spend equal or greater time auditing wrong, guessed, and slow questions.",
+      "simpleExplanation": "Taking 20 mocks without reviewing mistakes barely helps—the real score jump happens during review!",
+      "detailedExplanation": "Track trends across mocks (topic accuracy, fatigue drop-off in final hour, time traps) and feed discoveries directly into next week’s plan.",
+      "practicalExample": "Spending 90 minutes analyzing every wrong/slow question after a 90-minute mock test.",
+      "relatedConcepts": [
+        "edu_comprehension_error_log",
+        "edu_past_papers_analysis"
+      ],
+      "commonQuestions": [
+        "How many mocks should I take before competitive exams?",
+        "How long should mock analysis take?"
+      ],
+      "searchKeywords": [
+        "mock test",
+        "mock analysis",
+        "test series",
+        "practice exam"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_morning_launch_routine",
+      "canonicalName": "Simple Study Startup Ritual",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Habits & Mindset",
+      "definition": "A repeatable 2-minute startup cue (water, desk cleared, phone out of sight, timer set, single goal written) lowers activation friction into focused work.",
+      "simpleExplanation": "Give your brain a quick 2-minute “start whistle” so getting into study mode feels automatic.",
+      "detailedExplanation": "Mirror it with a clean shutdown ritual marking day’s end to prevent lingering guilt during rest.",
+      "practicalExample": "Fill water → clear desk → write 1 goal → press 25-min timer.",
+      "relatedConcepts": [
+        "edu_habit_stacking_study",
+        "edu_pomodoro_technique"
+      ],
+      "commonQuestions": [
+        "How do I stop delaying the start of studying?",
+        "What is a shutdown ritual?"
+      ],
+      "searchKeywords": [
+        "startup ritual",
+        "shutdown ritual",
+        "activation energy"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_reading_research_papers_3pass",
+      "canonicalName": "Keshav’s Three-Pass Paper Reading Method",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Academic Reading",
+      "definition": "Pass 1 (5–10 min): read title, abstract, intro, headings, conclusion to decide relevance. Pass 2 (1 hr): inspect figures, methods, results skipping heavy proofs. Pass 3: re-derive and critique deeply.",
+      "simpleExplanation": "Don’t read hard research papers straight from word 1 to the end—skim first, then dive deeper only if it’s worth it!",
+      "detailedExplanation": "Saves massive time during literature reviews and thesis research by filtering irrelevant papers early.",
+      "practicalExample": "Filtering 30 candidate IEEE PDFs down to 8 worth deep Pass-2/3 reading in one afternoon.",
+      "relatedConcepts": [
+        "edu_literature_review",
+        "edu_research_papers_structure"
+      ],
+      "commonQuestions": [
+        "How do I read research papers without getting overwhelmed?",
+        "What is the 3-pass method?"
+      ],
+      "searchKeywords": [
+        "reading papers",
+        "three pass",
+        "keshav",
+        "academic reading"
+      ],
+      "difficulty": "graduate",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_speed_recall_audio_notes",
+      "canonicalName": "Voice-Memo Self-Quizzing",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Memory & Learning",
+      "definition": "Recording short 60-second audio explanations of key concepts in your own words allows hands-free review during walks or commutes while forcing clear verbal synthesis.",
+      "simpleExplanation": "Record yourself explaining tough topics in 1 minute, then play them back while walking.",
+      "detailedExplanation": "Pairs well with commutes and visually tired evenings after heavy screen work.",
+      "practicalExample": "Recording 5 mini voice memos summarizing constitutional amendments before morning walks.",
+      "relatedConcepts": [
+        "edu_feynman_technique",
+        "edu_active_recall"
+      ],
+      "commonQuestions": [
+        "Does listening to your own notes help recall?",
+        "How long should audio revision notes be?"
+      ],
+      "searchKeywords": [
+        "audio notes",
+        "voice memo",
+        "commute study"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_self_testing_question_bank",
+      "canonicalName": "Building Your Own Question Bank",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Exam Prep",
+      "definition": "Converting every lecture section, heading, and homework trap into self-authored questions builds a personalized closed-book exam deck.",
+      "simpleExplanation": "Think like the teacher setting tomorrow’s test—write the exact questions you’d ask!",
+      "detailedExplanation": "Writing good questions engages higher-order synthesis far more deeply than highlighting answers.",
+      "practicalExample": "Adding 3 questions per chapter into a notebook strictly titled \"Questions (No Answers Shown)\".",
+      "relatedConcepts": [
+        "edu_active_recall",
+        "edu_past_papers_analysis"
+      ],
+      "commonQuestions": [
+        "How do I predict likely exam questions?",
+        "Question-bank vs summary notes?"
+      ],
+      "searchKeywords": [
+        "question bank",
+        "self authored questions",
+        "active notes"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_visual_anchor_peg_system",
+      "canonicalName": "Peg & Story-Chain Memory Systems",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Memory Techniques",
+      "definition": "Story-chaining links unrelated items into one absurd vivid narrative sequence, aiding quick short-term recall of ordered steps or lists.",
+      "simpleExplanation": "The sillier the mini-story linking a list together, the harder it is to forget!",
+      "detailedExplanation": "Always verify underlying scientific accuracy so fun stories support—never distort—definitions.",
+      "practicalExample": "Chaining periodic table first-10 elements via a quirky cartoon story.",
+      "relatedConcepts": [
+        "edu_mnemonics_memory_palace",
+        "edu_chunking_memory"
+      ],
+      "commonQuestions": [
+        "When is story-chaining useful?",
+        "Difference between story chain and memory palace?"
+      ],
+      "searchKeywords": [
+        "story chain",
+        "peg system",
+        "ordered recall"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_balanced_study_life_weekly",
+      "canonicalName": "Balancing Academics, Projects & Personal Life",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Student Well-Being",
+      "definition": "Sustainable college weeks protect four buckets: classes/core study, skill projects/placements, health/sleep/exercise, and friendships/downtime—adjusting ratios smoothly near exams.",
+      "simpleExplanation": "A healthy student week isn’t 100% books—save room for projects, sleep, friends, and fun so you don’t burn out.",
+      "detailedExplanation": "During regular weeks push projects & skills steadily; shift ratios temporarily toward revision during exam weeks.",
+      "practicalExample": "Mon–Fri steady classes + 1 hr coding; Saturday project sprint; Sunday morning review + afternoon rest.",
+      "relatedConcepts": [
+        "edu_time_management_students",
+        "edu_stress_management_students"
+      ],
+      "commonQuestions": [
+        "How to avoid neglecting projects during exam prep?",
+        "Can students have hobbies and still get top grades?"
+      ],
+      "searchKeywords": [
+        "study life balance",
+        "college routine",
+        "holistic schedule"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_academic_reflection_end_term",
+      "canonicalName": "End-of-Semester Post-Mortem Review",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Goal Setting",
+      "definition": "Reviewing what worked, what stalled, best resources, and surprise exam patterns right after each semester lets you start the next term noticeably smarter.",
+      "simpleExplanation": "Spend 20 minutes after finals jotting what worked and what didn’t—next-semester you will thank you!",
+      "detailedExplanation": "Archive clean master sheets, code repos, and textbook lists cleanly before clearing desk.",
+      "practicalExample": "Recording that starting lab records weekly saved 12 panic hours before finals.",
+      "relatedConcepts": [
+        "edu_reflection_journal_weekly",
+        "edu_exam_retake_improvement_plan"
+      ],
+      "commonQuestions": [
+        "Why do a semester retrospective?",
+        "What notes should I keep after finishing a class?"
+      ],
+      "searchKeywords": [
+        "semester review",
+        "retrospective",
+        "lessons learned"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_hydration_caffeine_timing",
+      "canonicalName": "Smart Caffeine & Alertness Timing",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Student Health",
+      "definition": "Wait slightly after waking if using caffeine, keep intake moderate, and stop 8–10 hours before bedtime so caffeine does not fragment deep memory-consolidating sleep.",
+      "simpleExplanation": "Late-night coffee keeps your eyes open tonight—but wrecks the deep sleep that locks studying in.",
+      "detailedExplanation": "Hydration with plain water solves mild afternoon sluggishness far more cleanly than sugary energy drinks.",
+      "practicalExample": "Switching from coffee to water or herbal tea after 2–3 PM for deeper overnight rest.",
+      "relatedConcepts": [
+        "edu_sleep_memory_consolidation",
+        "edu_exam_hydration_nutrition"
+      ],
+      "commonQuestions": [
+        "Why does late coffee hurt exam memory?",
+        "Non-caffeine ways to stay alert?"
+      ],
+      "searchKeywords": [
+        "caffeine",
+        "alertness",
+        "hydration",
+        "afternoon slump"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_exam_countdown_buffer_rule",
+      "canonicalName": "Planning Study Around Low-Confidence Days",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Time Management",
+      "definition": "Keep a \"minimum viable study day\" (e.g., 15–20 min flashcard review + 1 practice problem) for exhausting or busy days alongside normal full-effort days.",
+      "simpleExplanation": "Have a tiny backup plan for bad days so a rough Tuesday doesn’t become a lost week.",
+      "detailedExplanation": "Preserves momentum and psychological calm during illness, family events, or heavy project deadlines.",
+      "practicalExample": "Completing just 15 spaced-review cards and 2 easy math warmups when energy is low.",
+      "relatedConcepts": [
+        "edu_recovery_from_missed_days",
+        "edu_exam_timetable_planning"
+      ],
+      "commonQuestions": [
+        "What is a minimum viable study day?",
+        "How do I plan flexibly?"
+      ],
+      "searchKeywords": [
+        "minimum viable day",
+        "flexible plan",
+        "backup routine"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_note_review_1_3_7_rule",
+      "canonicalName": "The 1-3-7 Revision Cadence",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Memory & Learning",
+      "definition": "A simple manual spaced-revision calendar: review each new chapter briefly on Day 1 (same day), Day 3, and Day 7, then weekly/monthly leading up to exams.",
+      "simpleExplanation": "Read once on Day 1, quick quiz on Day 3, quick quiz on Day 7—no app needed!",
+      "detailedExplanation": "Easy to track inside a paper notebook margin by stamping tiny tick dates beside every chapter title.",
+      "practicalExample": "Writing `[✓ Nov 2, Nov 5, Nov 9]` beside the Photosynthesis heading.",
+      "relatedConcepts": [
+        "edu_spaced_repetition",
+        "edu_exam_timetable_planning"
+      ],
+      "commonQuestions": [
+        "How do I use spaced repetition without an app?",
+        "What is the 1-3-7 rule?"
+      ],
+      "searchKeywords": [
+        "1-3-7 rule",
+        "manual spaced repetition",
+        "revision cadence"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_open_ended_self_explanation",
+      "canonicalName": "Self-Explanation Effect",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Comprehension",
+      "definition": "Explaining aloud or in writing *why* each step of a worked solution or textbook paragraph makes sense dramatically boosts comprehension and far-transfer problem solving.",
+      "simpleExplanation": "Instead of just reading step 2, tell yourself *why* step 2 is allowed from step 1.",
+      "detailedExplanation": "Turns passive examples into active reasoning practice across physics, math, code, and law.",
+      "practicalExample": "Asking \"Why did we divide by 2a here?\" while reading the quadratic formula derivation.",
+      "relatedConcepts": [
+        "edu_worked_examples_effect",
+        "edu_elaborative_interrogation"
+      ],
+      "commonQuestions": [
+        "How is self-explanation different from summarizing?",
+        "Best subjects for self-explanation?"
+      ],
+      "searchKeywords": [
+        "self explanation",
+        "step justification",
+        "deep understanding"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_avoid_highlighting_illusion",
+      "canonicalName": "Avoiding Passive Re-Reading & Highlighting Traps",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Cognitive Science",
+      "definition": "Re-reading chapters feels comforting because familiarity increases fluency, yet testing shows minimal long-term recall gains unless converted into retrieval, summarizing, or problem solving.",
+      "simpleExplanation": "Recognizing a page isn’t the same as remembering it in the exam hall—always test yourself closed-book.",
+      "detailedExplanation": "Replace a third passive read with one 10-minute quiz or blank-sheet blurt.",
+      "practicalExample": "Closing the textbook after 1 read and listing 5 key ideas beats reading it passively 3 times.",
+      "relatedConcepts": [
+        "edu_active_recall",
+        "edu_metacognition_edu"
+      ],
+      "commonQuestions": [
+        "Why do I forget chapters even after reading 4 times?",
+        "Is highlighting completely useless?"
+      ],
+      "searchKeywords": [
+        "passive rereading",
+        "fluency illusion",
+        "highlighting trap"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_comprehension_mindset_curiosity",
+      "canonicalName": "Curiosity Hooks & Real-World Anchors",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Habits & Mindset",
+      "definition": "Attaching dry abstract lessons to real-world gadgets, news, or problems activates curiosity, raising dopamine-backed engagement and recall.",
+      "simpleExplanation": "Connect boring formulas to cool real things—like how Wi-Fi, bridges, or games actually use them!",
+      "detailedExplanation": "Ask \"Where would a real engineer, doctor, or economist actually need this?\" at the start of every unit.",
+      "practicalExample": "Learning matrices by looking at how video games rotate 3D characters.",
+      "relatedConcepts": [
+        "edu_elaborative_interrogation",
+        "edu_reward_reinforcement_study"
+      ],
+      "commonQuestions": [
+        "How do I study a subject I find boring?",
+        "Making dry theory interesting?"
+      ],
+      "searchKeywords": [
+        "curiosity",
+        "boring subjects",
+        "real world anchor"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_color_coding_minimal",
+      "canonicalName": "Purposeful Minimal Color-Coding",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Note-Taking",
+      "definition": "Restrict notes to 2–3 consistent functional colors (e.g., black body, blue definitions/formulas, red warnings/mistakes) so visual hierarchy speeds scanning without slowing writing.",
+      "simpleExplanation": "Stick to 2 or 3 colors with clear jobs—spending ages decorating notes steals actual study time.",
+      "detailedExplanation": "Consistent color legends work effortlessly across whole semesters.",
+      "practicalExample": "Red strictly marks exam traps and common sign errors across every notebook.",
+      "relatedConcepts": [
+        "edu_cornell_note_taking",
+        "edu_exam_language_clarity"
+      ],
+      "commonQuestions": [
+        "Does neat color-coding help memory?",
+        "How many pen colors should I use?"
+      ],
+      "searchKeywords": [
+        "color coding",
+        "note aesthetic",
+        "visual hierarchy"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_exam_partner_role_reversal",
+      "canonicalName": "Teaching Younger Students (Protégé Effect)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Comprehension",
+      "definition": "Preparing to teach someone else—even a younger sibling or classmate—triggers the Protégé Effect, forcing tighter organization, deeper checking, and memorable explanations.",
+      "simpleExplanation": "Tutoring someone else is secretly one of the fastest ways to master the subject yourself!",
+      "detailedExplanation": "Explains why peer tutoring clubs raise scores for both tutors and tutees.",
+      "practicalExample": "Explaining fractions to a younger sibling with pizza slices reinforces ratios cleanly.",
+      "relatedConcepts": [
+        "edu_feynman_technique",
+        "edu_group_study_rules"
+      ],
+      "commonQuestions": [
+        "What is the Protégé Effect?",
+        "Does peer tutoring help high-achieving students too?"
+      ],
+      "searchKeywords": [
+        "protege effect",
+        "tutoring",
+        "teach to learn"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_time_estimates_planning_fallacy",
+      "canonicalName": "Beating the Planning Fallacy (1.5× Time Rule)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Time Management",
+      "definition": "People chronically underestimate how long assignments and coding bugs take; multiplying initial estimates by ~1.5× builds realistic, stress-free schedules.",
+      "simpleExplanation": "Think an assignment will take 2 hours? Plan 3 hours—if you finish early, free bonus time!",
+      "detailedExplanation": "Log actual hours vs estimated hours once or twice to calibrate personal pacing accurately.",
+      "practicalExample": "Estimating 6 hours instead of 4 for formatting, citations, and proofreading a final report.",
+      "relatedConcepts": [
+        "edu_exam_countdown_reverse_plan",
+        "edu_time_blocking"
+      ],
+      "commonQuestions": [
+        "What is the planning fallacy?",
+        "Why do my assignments always take longer than expected?"
+      ],
+      "searchKeywords": [
+        "planning fallacy",
+        "time estimation",
+        "buffer rule"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_visual_progress_tracking",
+      "canonicalName": "Visual Habit & Syllabus Progress Bars",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Habits & Mindset",
+      "definition": "Visible progress trackers (checklists, crossed-off calendar boxes, % complete syllabus bars) maintain momentum across multi-month exam preparations.",
+      "simpleExplanation": "Checking off finished chapters gives a quick little boost that keeps you going day after day.",
+      "detailedExplanation": "Measure mastery (recall-tested topics), never just hours sat at a desk.",
+      "practicalExample": "Updating a 20-chapter checklist as each chapter clears past-paper accuracy >80%.",
+      "relatedConcepts": [
+        "edu_exam_syllabus_mapping_rag",
+        "edu_smart_goals_students"
+      ],
+      "commonQuestions": [
+        "Should I track study hours or completed topics?",
+        "Best way to track big syllabus prep?"
+      ],
+      "searchKeywords": [
+        "progress tracker",
+        "checklist",
+        "momentum",
+        "hours vs output"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_switch_subject_fatigue",
+      "canonicalName": "Subject Switching to Beat Mental Fatigue",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Concentration",
+      "definition": "Alternating cognitively distinct modes (e.g., quantitative math → verbal reading/diagrams) reduces modality-specific fatigue during long weekend study blocks.",
+      "simpleExplanation": "Brain fried from equations? Switch to drawing diagrams or reading English for the next slot instead of quitting totally.",
+      "detailedExplanation": "Avoid pairing two near-identical memorization subjects back-to-back to minimize interference.",
+      "practicalExample": "Studying Calculus morning, then History timeline afternoon, then Python practice evening.",
+      "relatedConcepts": [
+        "edu_interleaving_practice",
+        "edu_exam_timetable_planning"
+      ],
+      "commonQuestions": [
+        "How to avoid mixing up similar chapters?",
+        "Best order of subjects in a long study day?"
+      ],
+      "searchKeywords": [
+        "subject switching",
+        "interference",
+        "mental fatigue"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_sleep_before_vs_early_wake",
+      "canonicalName": "Early Revision vs Late-Night Cramming",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Student Health",
+      "definition": "Sleeping normally and waking fresh for a brief morning recap consistently outperforms late-night cramming on comprehension, working memory, and silly-error avoidance.",
+      "simpleExplanation": "An extra hour of morning fresh-brain review beats two exhausted midnight hours every single time.",
+      "detailedExplanation": "Keep sleep/wake times consistent within ±30–45 minutes even on weekends to stabilize circadian rhythm.",
+      "practicalExample": "Sleeping at 10:30 PM and reviewing formulas calmly at 6:30 AM before a 9 AM exam.",
+      "relatedConcepts": [
+        "edu_sleep_memory_consolidation",
+        "edu_energy_chronotype_scheduling"
+      ],
+      "commonQuestions": [
+        "Should I sleep early or stay up late before an exam?",
+        "Consistent wake time benefits?"
+      ],
+      "searchKeywords": [
+        "early morning study",
+        "late night cramming",
+        "circadian rhythm"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_batching_shallow_tasks",
+      "canonicalName": "Task Batching for Administrative Errands",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Time Management",
+      "definition": "Grouping similar low-focus chores (printing records, emailing advisors, uploading PDFs, renaming files) into one daily slot prevents fragmenting deep study hours.",
+      "simpleExplanation": "Do all tiny errands together in one go instead of poking at them all afternoon.",
+      "detailedExplanation": "Keeps mornings completely clean for heavy thinking and problem sets.",
+      "practicalExample": "Handling all LMS uploads and club messages together between 5:30 and 6:00 PM.",
+      "relatedConcepts": [
+        "edu_time_management_students",
+        "edu_deep_work_focus"
+      ],
+      "commonQuestions": [
+        "What is task batching?",
+        "Shallow vs deep tasks for students?"
+      ],
+      "searchKeywords": [
+        "task batching",
+        "shallow work",
+        "errands"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_note_capture_inbox",
+      "canonicalName": "Quick Idea & Doubt Inbox",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Note-Taking",
+      "definition": "Maintaining one dedicated \"Doubts / Ask Teacher\" page gathers confusing questions across all week so none get forgotten before tutorials or office hours.",
+      "simpleExplanation": "Keep one running list of confusing questions—bring it straight to class or office hours!",
+      "detailedExplanation": "Tick each doubt off only after re-solving it independently.",
+      "practicalExample": "Listing \"Why is 3NF not always BCNF?\" on the doubts page to ask during Wednesday DBMS lab.",
+      "relatedConcepts": [
+        "edu_asking_great_questions",
+        "edu_post_lecture_10_min"
+      ],
+      "commonQuestions": [
+        "How to keep track of doubts while self-studying?",
+        "Best format for a doubts list?"
+      ],
+      "searchKeywords": [
+        "doubt list",
+        "inbox",
+        "ask professor"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_study_sprints_countdown_exams",
+      "canonicalName": "90-Minute Ultradian Deep-Focus Blocks",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Concentration",
+      "definition": "Human alertness naturally cycles roughly every 90–110 minutes (ultradian rhythm); pairing one 75–90 minute deep coding/math block with a full 15–20 minute restorative reset suits university learners.",
+      "simpleExplanation": "Longer coding or math flows often love a 90-minute sprint followed by a solid 15–20 minute recharge.",
+      "detailedExplanation": "Cap intense daily deep-focus work around 3–4 quality blocks (4.5–6 real deep hours)—diminishing returns rise steeply afterward.",
+      "practicalExample": "Two 90-min morning algorithm blocks plus one afternoon review block.",
+      "relatedConcepts": [
+        "edu_pomodoro_technique",
+        "edu_deep_work_focus"
+      ],
+      "commonQuestions": [
+        "What is the ultradian rhythm?",
+        "Max realistic deep-study hours per day?"
+      ],
+      "searchKeywords": [
+        "ultradian",
+        "90 minute block",
+        "deep hours limit"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_mental_rehearsal_visualization",
+      "canonicalName": "Process Visualization for High-Stakes Days",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Exam Prep",
+      "definition": "Mentally rehearsing calm *steps* (entering exam hall, pacing clock, pausing to breathe if stuck, presenting slide 1 calmly) reduces threat surprises better than fantasizing blindly about scores.",
+      "simpleExplanation": "Picture yourself calmly handling a tough question—not just dreaming about a 100% scorecard.",
+      "detailedExplanation": "Combines smoothly with timed realistic mock rehearsals.",
+      "practicalExample": "Visualizing smiling, pausing 2 seconds, and answering a tough interview question cleanly.",
+      "relatedConcepts": [
+        "edu_exam_anxiety_management",
+        "edu_college_placement_interview"
+      ],
+      "commonQuestions": [
+        "Does visualization actually help test performance?",
+        "Process vs outcome visualization?"
+      ],
+      "searchKeywords": [
+        "visualization",
+        "mental rehearsal",
+        "calm preparation"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_analogies_bridge_concepts",
+      "canonicalName": "Building Accurate Analogies (and Knowing Limits)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Comprehension",
+      "definition": "Analogies map unfamiliar concepts onto familiar everyday models (voltage ≈ water pressure, RAM ≈ desk), while always checking where the analogy breaks down to prevent misconceptions.",
+      "simpleExplanation": "Good analogies make hard ideas click fast—just remember where the real science differs from the story!",
+      "detailedExplanation": "Add a 1-line \"Where this analogy stops\" note on advanced physics/CS cards.",
+      "practicalExample": "Voltage/pipe analogy explains series vs parallel well, but breaks down for quantum electron behavior.",
+      "relatedConcepts": [
+        "edu_feynman_technique",
+        "edu_concept_connections_synthesis"
+      ],
+      "commonQuestions": [
+        "Why check where an analogy breaks down?",
+        "Give a great CS analogy."
+      ],
+      "searchKeywords": [
+        "analogy",
+        "mental model",
+        "misconception"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_prioritizing_sleep_after_cram",
+      "canonicalName": "Emergency Catch-Up Triage Protocol",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Exam Prep",
+      "definition": "When genuinely behind 24–48 hours before an exam: stop opening unread full chapters, read concise chapter summaries/blueprints, drill top repeated past-paper questions, write key formulas, and sleep ≥6 hrs.",
+      "simpleExplanation": "Behind on time? Focus on the biggest repeating topics, learn key formulas, skim old papers, and still sleep!",
+      "detailedExplanation": "Smart triage maximizes partial/core marks calmly without descending into sleepless blank-out panic.",
+      "practicalExample": "Focusing strictly on top 5 high-weight units + 3 solved past papers when only 1 day remains.",
+      "relatedConcepts": [
+        "edu_pareto_80_20_study",
+        "edu_exam_timetable_planning"
+      ],
+      "commonQuestions": [
+        "How to prepare fast with only 1 day before an exam?",
+        "Should I pull an all-nighter if behind?"
+      ],
+      "searchKeywords": [
+        "one day prep",
+        "emergency triage",
+        "last minute study"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_self_directed_curriculum_map",
+      "canonicalName": "Self-Learning Roadmaps (Zero to Competent)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Lifelong Learning",
+      "definition": "Self-learners build efficient roadmaps in 4 stages: Core Foundations → Guided Small Builds → Original Portfolio Project → Spaced Review & Feedback.",
+      "simpleExplanation": "Pick one trusted beginner resource, build tiny real things fast, and finish one solid project instead of hoarding 10 courses.",
+      "detailedExplanation": "Avoid \"resource hoarding\" (collecting playlists without completing exercises).",
+      "practicalExample": "Learning SQL via 1 concise tutorial → 30 practice queries → building a personal expense database.",
+      "relatedConcepts": [
+        "edu_coding_practice_protocol",
+        "edu_mooc_online_learning"
+      ],
+      "commonQuestions": [
+        "How do I stop buying/bookmarking courses I never finish?",
+        "Steps to self-learn any subject?"
+      ],
+      "searchKeywords": [
+        "self learning",
+        "roadmap",
+        "resource hoarding"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_speed_mental_math_habits",
+      "canonicalName": "Mental Math & Estimation Habits",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Subject Strategies",
+      "definition": "Daily 5-minute drills in percentages, fraction equivalents (1/3 = 33.3%, 1/8 = 12.5%), squares up to 30, and rough rounding dramatically lift STEM and aptitude speed.",
+      "simpleExplanation": "Knowing handy fraction-to-percent shortcuts saves tons of scratchpad seconds in every test.",
+      "detailedExplanation": "Combine exact shortcuts with rough order-of-magnitude checks to spot calculator typos instantly.",
+      "practicalExample": "Computing 15% of 480 mentally as 10% (48) + 5% (24) = 72.",
+      "relatedConcepts": [
+        "edu_quant_aptitude",
+        "edu_exam_special_math_calc_check"
+      ],
+      "commonQuestions": [
+        "Handy fraction-to-percentage table to memorize?",
+        "How to build faster mental math?"
+      ],
+      "searchKeywords": [
+        "mental math",
+        "estimation",
+        "shortcuts",
+        "percentages"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_active_listening_lectures",
+      "canonicalName": "Active Lecture Listening Cues",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Class Engagement",
+      "definition": "Listen for lecturer signposts (\"three reasons\", \"crucial exception\", \"frequently examined\", \"in contrast\") that signal core exam-worthy concepts and thesis structure.",
+      "simpleExplanation": "When a teacher slows down, repeats something, or says “this is classic”—star that line immediately!",
+      "detailedExplanation": "Focus on capturing core reasoning and examples rather than transcribing every spoken filler word.",
+      "practicalExample": "Starring an instructor’s repeated comparison between 3NF and BCNF during lecture.",
+      "relatedConcepts": [
+        "edu_post_lecture_10_min",
+        "edu_cornell_note_taking"
+      ],
+      "commonQuestions": [
+        "How to stay awake in long lectures?",
+        "What cues signal exam-important points?"
+      ],
+      "searchKeywords": [
+        "lecture listening",
+        "signposts",
+        "active focus"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_spaced_skill_review_coding",
+      "canonicalName": "Re-Solving Missed Problems After 7 Days",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Practice Strategies",
+      "definition": "Peeking at a solution creates temporary clarity; re-solving that exact problem blank-slate 5–7 days later verifies true transferable mastery.",
+      "simpleExplanation": "Solving it after peeking doesn’t count yet—mark it and solve it cold again next week!",
+      "detailedExplanation": "Transforms difficult DSA, calculus, and organic chemistry problems into permanent tools.",
+      "practicalExample": "Tagging tough LeetCode/textbook problems in a \"Redo +7 Days\" list.",
+      "relatedConcepts": [
+        "edu_spaced_repetition",
+        "edu_comprehension_error_log"
+      ],
+      "commonQuestions": [
+        "When does a problem count as truly mastered?",
+        "How long should I wait before redoing a missed problem?"
+      ],
+      "searchKeywords": [
+        "redo list",
+        "cold solve",
+        "spaced problem solving"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_environmental_cue_reset",
+      "canonicalName": "Study Reset Ritual After Long Breaks",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Habits & Mindset",
+      "definition": "Returning after holidays or burnout restarts gently with half-length sprints, tidy workspace, updated deadlines, and one quick confidence-building review win.",
+      "simpleExplanation": "Coming back after a holiday? Don’t force 8 hours on day one—start with two easy focused blocks and build back up.",
+      "detailedExplanation": "Prevents guilt-driven avoidance after vacations or exam breaks.",
+      "practicalExample": "Spending 45 minutes reviewing fun favorite concepts on Monday back after semester break.",
+      "relatedConcepts": [
+        "edu_recovery_from_missed_days",
+        "edu_morning_launch_routine"
+      ],
+      "commonQuestions": [
+        "How to get back into study mode after holidays?",
+        "Why ease in gently?"
+      ],
+      "searchKeywords": [
+        "after holiday",
+        "study reset",
+        "ease back in"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_resource_selection_quality",
+      "canonicalName": "Choosing Quality Study Resources",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Exam Prep",
+      "definition": "Limit yourself to 1 primary core textbook + 1 practice/PYQ source + 1 quick doubt reference per subject to avoid fragmented juggling.",
+      "simpleExplanation": "One great book read deeply + solved completely beats five half-read books gathering dust.",
+      "detailedExplanation": "Always favor official syllabus texts and verified peer-reviewed materials over random unverified summaries.",
+      "practicalExample": "Mastering NCERT thoroughly before layering one focused problem bank for JEE/NEET.",
+      "relatedConcepts": [
+        "edu_self_directed_curriculum_map",
+        "edu_exam_blueprint"
+      ],
+      "commonQuestions": [
+        "How many reference books do I need per subject?",
+        "How to check if a study note is trustworthy?"
+      ],
+      "searchKeywords": [
+        "study resources",
+        "reference books",
+        "textbook choice"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_oral_self_summary_end_session",
+      "canonicalName": "60-Second End-of-Session Summary",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Memory & Learning",
+      "definition": "Close every study block with 60 seconds writing 2–3 bullet takeaways from closed-book memory plus the exact next action line for tomorrow.",
+      "simpleExplanation": "End every session with “3 things I learned + where I pick up next”—makes restarting tomorrow instant!",
+      "detailedExplanation": "Eliminates both forgetting and restart friction (Ernest Hemingway / Zeigarnik bridge).",
+      "practicalExample": "Writing: \"Learned 3NF removes transitive dependency. Next: solve normalization Q4–Q6.\"",
+      "relatedConcepts": [
+        "edu_active_recall",
+        "edu_morning_launch_routine"
+      ],
+      "commonQuestions": [
+        "What should I do in the last minute of studying?",
+        "How to avoid restart friction?"
+      ],
+      "searchKeywords": [
+        "end of session",
+        "exit ticket",
+        "next step"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_metacognitive_pause_reading",
+      "canonicalName": "Stop-and-Summarize Paragraph Checks",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Reading Strategies",
+      "definition": "After each dense textbook subsection, pause for 15 seconds and state its single main point in 10–15 words in your own voice before scrolling or turning the page.",
+      "simpleExplanation": "Pause after each chunk and say the gist in one quick sentence—catches daydream-reading instantly!",
+      "detailedExplanation": "Prevents reaching the bottom of page 5 with zero recollection.",
+      "practicalExample": "Summarizing a dense optics derivation in one sentence: \"Convex lenses converge parallel rays to real focus f.\"",
+      "relatedConcepts": [
+        "edu_sq3r_reading",
+        "edu_metacognition_edu"
+      ],
+      "commonQuestions": [
+        "Why do my eyes keep reading while my brain zones out?",
+        "How to stop zoning out while reading?"
+      ],
+      "searchKeywords": [
+        "zoning out",
+        "stop and summarize",
+        "reading focus"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_dual_monitor_layout_study",
+      "canonicalName": "Workspace Ergonomics & Posture for Long Study",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Student Health",
+      "definition": "Keep monitor top near eye level, elbows ~90°, feet flat, lower-back support, and neutral wrist posture—standing/stretching briefly every 45–60 minutes.",
+      "simpleExplanation": "Eyes level with screen top, feet flat, shoulders relaxed—small tweaks stop neck pain during long study weeks.",
+      "detailedExplanation": "Prevents tension headaches and repetitive strain across exam prep and capstone coding sprints.",
+      "practicalExample": "Stacking two textbooks under a laptop plus external keyboard avoids hunching downward.",
+      "relatedConcepts": [
+        "edu_exam_seat_posture_ergonomics",
+        "edu_break_activities_restorative"
+      ],
+      "commonQuestions": [
+        "Proper desk posture for laptop studying?",
+        "How often should I stand up while studying?"
+      ],
+      "searchKeywords": [
+        "ergonomics",
+        "posture",
+        "neck pain",
+        "laptop setup"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_memory_interference_spacing",
+      "canonicalName": "Reducing Proactive & Retroactive Interference",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Cognitive Science",
+      "definition": "Similar topics learned back-to-back interfere with recall (old blurs new or new overwrites old); space similar languages/theories apart and explicitly contrast their differences.",
+      "simpleExplanation": "Don’t cram two super similar subjects right together—space them apart and write a quick comparison box.",
+      "detailedExplanation": "Explicitly testing distinctions (\"Mitosis vs Meiosis\", \"TCP vs UDP\") inoculates memory against swap errors.",
+      "practicalExample": "Practicing Tamil vocabulary morning and English grammar evening instead of mixing both lists together.",
+      "relatedConcepts": [
+        "edu_switch_subject_fatigue",
+        "edu_charting_note_method"
+      ],
+      "commonQuestions": [
+        "Why do I mix up similar formulas in exams?",
+        "How to prevent memory interference?"
+      ],
+      "searchKeywords": [
+        "memory interference",
+        "proactive",
+        "retroactive",
+        "contrast"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_feedback_seeking_rubric_loop",
+      "canonicalName": "Acting on Teacher Feedback Early",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Academic Productivity",
+      "definition": "Review marked assignments specifically for recurring comments (weak citations, missing edge cases, unclear transitions) and maintain a 3-bullet \"Next Draft Fix\" list.",
+      "simpleExplanation": "Read teacher feedback like free cheat-codes for your next grade—don’t just glance at the score and toss the paper!",
+      "detailedExplanation": "Builds rapid upward grade trajectories across sequential essays and lab reports.",
+      "practicalExample": "Noting \"always define axes units\" on Lab 1 fixes it across Labs 2–10 permanently.",
+      "relatedConcepts": [
+        "edu_rubrics_grading",
+        "edu_growth_mindset_edu"
+      ],
+      "commonQuestions": [
+        "How to actually use essay feedback?",
+        "Common recurring grading notes?"
+      ],
+      "searchKeywords": [
+        "feedback",
+        "graded paper",
+        "continuous improvement"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_mindset_comparison_trap",
+      "canonicalName": "Avoiding Peer Comparison Stress",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Student Well-Being",
+      "definition": "Measure progress strictly against *your own* baseline last week rather than social-media study highlights or peer rumors, which distort true readiness.",
+      "simpleExplanation": "Everyone has a different starting line—only compare today’s you against last week’s you.",
+      "detailedExplanation": "Focus on controllable daily inputs (sleep, practice sets, honest reviews) rather than others’ claimed hours.",
+      "practicalExample": "Celebrating lifting your mock math score from 52% to 68% regardless of classmates’ bragging.",
+      "relatedConcepts": [
+        "edu_growth_mindset_edu",
+        "edu_stress_management_students"
+      ],
+      "commonQuestions": [
+        "How to stop feeling behind other students?",
+        "Are claimed 14-hour study days realistic?"
+      ],
+      "searchKeywords": [
+        "comparison",
+        "imposter syndrome",
+        "peer pressure"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_study_group_teach_rotation",
+      "canonicalName": "Jigsaw Learning Strategy",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Collaborative Learning",
+      "definition": "In the Jigsaw method, each team member masters one distinct sub-topic deeply, prepares a crisp 5-minute summary + quiz, and teaches it to the rest of the group.",
+      "simpleExplanation": "Divide a giant chapter into 4 slices—each friend becomes the mini-expert and teaches their piece!",
+      "detailedExplanation": "Pairs peer accountability with the Protégé Effect to cover wide syllabi efficiently.",
+      "practicalExample": "Four students splitting OSI layers, routing, transport protocols, and DNS to teach each other.",
+      "relatedConcepts": [
+        "edu_group_study_rules",
+        "edu_exam_partner_role_reversal"
+      ],
+      "commonQuestions": [
+        "What is the Jigsaw study method?",
+        "How to verify a teammate taught their slice accurately?"
+      ],
+      "searchKeywords": [
+        "jigsaw method",
+        "collaborative learning",
+        "divide and teach"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_digital_backup_notes_321",
+      "canonicalName": "3-2-1 Backup Rule for Projects & Notes",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Academic Productivity",
+      "definition": "Protect theses, code, and semester notes using 3-2-1 backups: 3 copies, 2 different media/locations (laptop + cloud/external drive), 1 off-site copy (e.g., Git remote / encrypted cloud).",
+      "simpleExplanation": "Never trust one laptop with your entire final-year project—keep backups in the cloud too!",
+      "detailedExplanation": "Automate daily commits/cloud sync so hardware loss or spilled coffee never costs a semester.",
+      "practicalExample": "Pushing capstone code to GitHub + syncing PDFs/data to institutional cloud storage.",
+      "relatedConcepts": [
+        "edu_git_version_control_edu",
+        "edu_project_documentation_capstone"
+      ],
+      "commonQuestions": [
+        "What is the 3-2-1 backup rule?",
+        "Best way to back up a thesis?"
+      ],
+      "searchKeywords": [
+        "backup",
+        "3-2-1 rule",
+        "cloud sync",
+        "thesis safety"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_study_check_comprehension_levels",
+      "canonicalName": "Self-Check Questions: What, Why, How, What-If",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "study_skills",
+      "subject": "Study Skills",
+      "topic": "Comprehension",
+      "definition": "Four universal check questions verify deep mastery of any concept: What is it? Why does it matter? How does it work step-by-step? What if a key input changes?",
+      "simpleExplanation": "Answer What, Why, How, and What-If for any topic and you’re ready for both short AND tricky exam questions.",
+      "detailedExplanation": "Works equally well across physics, economics, history, biology, and computer science.",
+      "practicalExample": "What-If check on Ohm’s law: \"If resistance halves at fixed voltage, current doubles.\"",
+      "relatedConcepts": [
+        "edu_feynman_technique",
+        "edu_exam_blueprint_cognitive_mix"
+      ],
+      "commonQuestions": [
+        "Four best self-check questions while studying?",
+        "How to prepare for What-If questions?"
+      ],
+      "searchKeywords": [
+        "what why how",
+        "what if",
+        "deep check"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (evidence-based cognitive learning & study strategies)",
+      "lastVerifiedDate": "2026-12-26"
+    }
+  ]
 }

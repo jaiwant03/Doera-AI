@@ -8,14 +8,14 @@
     "domainLabel": "Education",
     "description": "Essays, reports, citations, literature reviews, formatting styles, and scholarly tone rules.",
     "schemaVersion": "1.0.0",
-    "datasetVersion": "0.1.0",
+    "datasetVersion": "1.0.0",
     "language": [
       "en"
     ],
-    "recordCount": 0,
-    "contentStatus": "scaffold_empty",
+    "recordCount": 104,
+    "contentStatus": "populated",
     "lastUpdated": "2026-12-26",
-    "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+    "provenance": "DOERA AI Verified Education Reference (adapted from established school, university & academic standards)",
     "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
     "specializedFieldsNote": "Optional specialized fields: citationStyle, sectionStructure, formattingRules, examples.",
     "recordSchema": {
@@ -31,6 +31,8 @@
         "aliases",
         "category",
         "subcategory",
+        "subject",
+        "topic",
         "simpleExplanation",
         "detailedExplanation",
         "practicalExample",
@@ -38,9 +40,3528 @@
         "commonQuestions",
         "searchKeywords",
         "difficulty",
-        "language"
+        "gradeLevel",
+        "language",
+        "mcqBank",
+        "interviewBank",
+        "examAnswerSections"
       ]
     }
   },
-  "records": []
+  "records": [
+    {
+      "id": "edu_essay_writing",
+      "canonicalName": "Academic Essay Writing",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Essays",
+      "definition": "An academic essay presents a clear, evidence-backed central argument (thesis) structured into Introduction (hook + context + thesis), Body Paragraphs (PEEL), and Conclusion (synthesis + implication).",
+      "simpleExplanation": "An academic essay states one clear point up front, backs it with proof in tidy paragraphs, and wraps up smartly.",
+      "detailedExplanation": "Maintain formal objective tone, avoid unsupported generalizations, transition smoothly between points, and cite all borrowed ideas.",
+      "practicalExample": "A 1,000-word essay evaluating whether urban transit subsidies reduce air pollution.",
+      "relatedConcepts": [
+        "edu_thesis_statement",
+        "edu_english_essay_paragraphs",
+        "edu_argumentative_essay"
+      ],
+      "commonQuestions": [
+        "What is the structure of an academic essay?",
+        "Tips for writing a strong essay introduction?"
+      ],
+      "searchKeywords": [
+        "essay",
+        "academic essay",
+        "introduction body conclusion",
+        "writing"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_argumentative_essay",
+      "canonicalName": "Argumentative (Persuasive) Essay",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Essays",
+      "definition": "An argumentative essay takes a clear defensible stance on a debatable issue, substantiates claims with credible evidence, addresses counterarguments fairly, and rebuts them logically.",
+      "simpleExplanation": "Pick a clear side, prove it with real facts, mention the other side politely, and explain why your case is stronger.",
+      "detailedExplanation": "Including a genuine counterargument + rebuttal signals mature critical thinking and lifts grading rubrics.",
+      "practicalExample": "Arguing for universal school meals while addressing budget concerns with cost-benefit health studies.",
+      "relatedConcepts": [
+        "edu_essay_writing",
+        "edu_counterargument_rebuttal"
+      ],
+      "commonQuestions": [
+        "Difference between argumentative and expository essay?",
+        "Why include a counterargument?"
+      ],
+      "searchKeywords": [
+        "argumentative essay",
+        "persuasive",
+        "counterargument",
+        "stance"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_expository_essay",
+      "canonicalName": "Expository Essay",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Essays",
+      "definition": "An expository essay informs, explains, or clarifies a topic neutrally using facts, definitions, cause-and-effect, or comparison without pushing a personal opinion.",
+      "simpleExplanation": "An expository essay teaches the reader clearly using facts—just explain how something works, no preaching.",
+      "detailedExplanation": "Common structures: cause/effect, compare/contrast, problem/solution, process sequence.",
+      "practicalExample": "Explaining how solar photovoltaic panels convert sunlight into electricity.",
+      "relatedConcepts": [
+        "edu_essay_writing",
+        "edu_compare_contrast_essay"
+      ],
+      "commonQuestions": [
+        "What is an expository essay?",
+        "Can I use \"I think\" in expository writing?"
+      ],
+      "searchKeywords": [
+        "expository",
+        "informative essay",
+        "explain objectively"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_compare_contrast_essay",
+      "canonicalName": "Compare-and-Contrast Essay",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Essays",
+      "definition": "A compare-and-contrast essay evaluates meaningful similarities and differences across two subjects using either Block format (all A, then all B) or Point-by-Point format (dimension by dimension).",
+      "simpleExplanation": "Point-by-point comparisons usually read sharper because the reader sees both sides side-by-side on every feature.",
+      "detailedExplanation": "Avoid merely listing trivia; synthesize what the comparison reveals about trade-offs or best fit.",
+      "practicalExample": "Comparing renewable microgrids vs centralized coal grids across cost, reliability, and emissions.",
+      "relatedConcepts": [
+        "edu_expository_essay",
+        "edu_thesis_vs_dissertation"
+      ],
+      "commonQuestions": [
+        "Block vs point-by-point comparison structure?",
+        "Good transition words for contrast?"
+      ],
+      "searchKeywords": [
+        "compare contrast",
+        "block method",
+        "point by point"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_narrative_descriptive_essay",
+      "canonicalName": "Narrative and Descriptive Essays",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Essays",
+      "definition": "Narrative essays tell a purposeful structured story with reflection (often first-person), while descriptive essays evoke vivid sensory detail around a person, place, object, or moment.",
+      "simpleExplanation": "Narrative tells what happened and what you learned; descriptive paints a rich picture using all five senses.",
+      "detailedExplanation": "Strong narratives anchor around one turning point and takeaway rather than listing an entire day chronologically.",
+      "practicalExample": "Reflecting on overcoming stage fright during a first science-fair presentation.",
+      "relatedConcepts": [
+        "edu_essay_writing",
+        "edu_scholarships_sop"
+      ],
+      "commonQuestions": [
+        "Difference between narrative and descriptive essay?",
+        "Show-don’t-tell tip?"
+      ],
+      "searchKeywords": [
+        "narrative essay",
+        "descriptive essay",
+        "sensory detail",
+        "story"
+      ],
+      "difficulty": "middle_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_assignments_guide",
+      "canonicalName": "University Assignment Writing Workflow",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Assignments",
+      "definition": "Strong academic assignments follow a disciplined pipeline: decode prompt & rubric → scope sources → outline → rough draft → cite & format → self-edit & similarity check → submit early.",
+      "simpleExplanation": "Read the grading rubric first, plan your headings, write cleanly, cite every source, and double-check before uploading.",
+      "detailedExplanation": "Always match required file format (PDF/DOCX), naming rule (`RollNo_Name_Assign1.pdf`), font/spacing guidelines, and word count.",
+      "practicalExample": "Checking rubric weights reveals citations carry 15% of an economics term paper.",
+      "relatedConcepts": [
+        "edu_rubrics_grading",
+        "edu_essay_writing"
+      ],
+      "commonQuestions": [
+        "How do I start a hard college assignment?",
+        "What to check before submitting?"
+      ],
+      "searchKeywords": [
+        "assignment",
+        "term paper",
+        "coursework",
+        "submission checklist"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_technical_report_writing",
+      "canonicalName": "Technical Report Structure",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Reports",
+      "definition": "Technical reports communicate engineering, lab, or business findings concisely using Title Page, Abstract/Executive Summary, Table of Contents, Intro, Methodology, Results/Analysis, Discussion, Recommendations, References, and Appendices.",
+      "simpleExplanation": "A technical report is built for busy readers—put the summary up front, clear charts in the middle, and raw tables in the appendix.",
+      "detailedExplanation": "Number every section (`1.1`, `1.2`), figure, and table with clear captions referenced inside body text.",
+      "practicalExample": "Documenting load-test benchmarks, bottlenecks, and recommended caching fixes for a web API.",
+      "relatedConcepts": [
+        "edu_lab_reports_writing",
+        "edu_executive_summary"
+      ],
+      "commonQuestions": [
+        "Difference between an essay and a technical report?",
+        "What goes in an appendix?"
+      ],
+      "searchKeywords": [
+        "technical report",
+        "engineering report",
+        "appendix",
+        "table of contents"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_lab_reports_writing",
+      "canonicalName": "Laboratory Report Writing (IMRaD)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Reports",
+      "definition": "Science lab reports follow a reproducible format: Title, Aim/Objective, Theory/Hypothesis, Apparatus/Materials, Procedure (past tense passive), Observations/Tables, Calculations/Errors, Results, Discussion, Conclusion, and Precautions.",
+      "simpleExplanation": "Write a lab report clearly enough that a stranger could repeat your exact experiment and get the same result.",
+      "detailedExplanation": "Report unexpected/messy results honestly and analyze likely error sources rather than fabricating ideal textbook numbers.",
+      "practicalExample": "Reporting measured `g = 9.64 ± 0.18 m/s²` in pendulum lab and citing air drag + stopwatch reaction error.",
+      "relatedConcepts": [
+        "edu_error_analysis_lab",
+        "edu_english_active_passive_voice"
+      ],
+      "commonQuestions": [
+        "What tense is used in a lab report?",
+        "What if my experimental result differs from theory?"
+      ],
+      "searchKeywords": [
+        "lab report",
+        "aim",
+        "apparatus",
+        "observations",
+        "precautions",
+        "imrad"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_abstract_writing",
+      "canonicalName": "Abstract Writing (Informative vs Descriptive)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Research Writing",
+      "definition": "An abstract is a standalone 150–300 word summary of a paper or thesis covering Background/Problem, Objective, Method, Key Results (with numbers), and Conclusion—written *last* with zero unexplained acronyms or citations.",
+      "simpleExplanation": "Think of the abstract as the movie trailer of your paper—tell the problem, how you solved it, and what you found in one tight paragraph.",
+      "detailedExplanation": "Informative abstracts state quantitative outcomes; descriptive abstracts only outline scope without results. Keywords (4–6) aid database indexing.",
+      "practicalExample": "Reporting accuracy gain (\"91.4% F1 vs 86.2% baseline\") concisely inside a 200-word IEEE abstract.",
+      "relatedConcepts": [
+        "edu_research_papers_structure",
+        "edu_executive_summary"
+      ],
+      "commonQuestions": [
+        "How long should an abstract be?",
+        "Should citations appear inside an abstract?"
+      ],
+      "searchKeywords": [
+        "abstract",
+        "informative abstract",
+        "keywords",
+        "summary"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_executive_summary",
+      "canonicalName": "Executive Summary",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Reports",
+      "definition": "An executive summary condenses a long report or proposal (typically 1 page or 5–10% length) emphasizing key findings, financial/operational implications, and concrete recommendations for decision-makers.",
+      "simpleExplanation": "Unlike an academic abstract, an executive summary tells busy leaders *what you recommend doing* right on page 1.",
+      "detailedExplanation": "Keep prose crisp with bullets and bold takeaway metrics.",
+      "practicalExample": "Opening a 30-page campus solar feasibility report with ROI, payback years, and phased rollout steps.",
+      "relatedConcepts": [
+        "edu_technical_report_writing",
+        "edu_abstract_writing"
+      ],
+      "commonQuestions": [
+        "Difference between abstract and executive summary?",
+        "Who reads an executive summary?"
+      ],
+      "searchKeywords": [
+        "executive summary",
+        "business report",
+        "recommendations"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_research_papers_structure",
+      "canonicalName": "Research Paper Structure (IMRaD)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Research Writing",
+      "definition": "Standard empirical research papers follow IMRaD: **I**ntroduction (gap + objective), **M**ethods (reproducible design), **R**esults (objective findings/tables), **a**nd **D**iscussion (interpretation, comparison, limitations, future work).",
+      "simpleExplanation": "IMRaD answers 4 neat questions: Why did you ask? How did you test? What did you find? What does it mean?",
+      "detailedExplanation": "Add Title, Abstract, Keywords, Acknowledgements, References, and Conflict-of-Interest disclosures as required by journals.",
+      "practicalExample": "An empirical CS paper comparing caching algorithms with reproducible scripts, plots, and ablation tables.",
+      "relatedConcepts": [
+        "edu_literature_review",
+        "edu_abstract_writing",
+        "edu_reading_research_papers_3pass"
+      ],
+      "commonQuestions": [
+        "What does IMRaD stand for?",
+        "Difference between Results and Discussion sections?"
+      ],
+      "searchKeywords": [
+        "imrad",
+        "research paper",
+        "methods",
+        "results",
+        "discussion"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_literature_review",
+      "canonicalName": "Literature Review",
+      "aliases": [
+        "lit review"
+      ],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Research Writing",
+      "definition": "A literature review critically surveys, compares, and synthesizes published peer-reviewed scholarship on a topic to map established consensus, controversies, methods, and unresolved research gaps.",
+      "simpleExplanation": "A literature review isn’t a list of book summaries—it connects what experts already discovered to show *why your study is still needed*.",
+      "detailedExplanation": "Effective workflow:\n1. **Define scope & keywords:** formulate focused search strings (Boolean `AND`/`OR`).\n2. **Screen credible sources:** peer-reviewed journals, conferences, scholarly books.\n3. **Organize thematically:** group by theme, method, or chronology—never mere paper-by-paper summary.\n4. **Critique & synthesize:** compare findings, sample limits, conflicting results, and methods.\n5. **Identify the research gap:** close by clearly stating what remains unanswered and how your project addresses it.",
+      "practicalExample": "Grouping 25 solar-forecasting papers into statistical, ML, and hybrid themes to reveal weak performance on cloudy monsoon days.",
+      "relatedConcepts": [
+        "edu_research_papers_structure",
+        "edu_citation_reference_bibliography",
+        "edu_research_gap"
+      ],
+      "commonQuestions": [
+        "What is a literature review?",
+        "How do you organize a literature review?",
+        "Difference between literature review and annotated bibliography?"
+      ],
+      "searchKeywords": [
+        "literature review",
+        "lit review",
+        "research gap",
+        "synthesis",
+        "sources"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26",
+      "examAnswerSections": [
+        {
+          "heading": "Definition",
+          "body": "A literature review is a critical, structured synthesis of existing peer-reviewed scholarship on a specific research question—evaluating strengths, contradictions, and gaps rather than summarizing papers one by one."
+        },
+        {
+          "heading": "Core Purpose",
+          "body": "1) Situates new work within existing knowledge. 2) Prevents reinventing solved problems. 3) Identifies suitable methods/datasets. 4) Pinpoints a defensible **research gap**."
+        },
+        {
+          "heading": "Types",
+          "body": "**Narrative**, **Systematic** (PRISMA protocol, reproducible inclusion criteria), **Scoping**, and **Meta-Analysis** (statistical pooling of quantitative results)."
+        },
+        {
+          "heading": "5-Step Process",
+          "body": "1) Define scope & Boolean search queries. 2) Screen peer-reviewed sources (IEEE, ACM, PubMed, Google Scholar). 3) Extract data into a synthesis matrix. 4) Group thematically/methodologically. 5) Critique limits and formulate the gap."
+        },
+        {
+          "heading": "Common Pitfalls & Conclusion",
+          "body": "Avoid laundry-list summaries (\"Author A said X. Author B said Y.\"), cherry-picking only supportive studies, and unverified blogs. Strong synthesis anchors rigorous theses and papers."
+        }
+      ]
+    },
+    {
+      "id": "edu_annotated_bibliography",
+      "canonicalName": "Annotated Bibliography",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Research Writing",
+      "definition": "An annotated bibliography lists formatted citations alphabetically, each followed by a concise 100–200 word paragraph summarizing the source, evaluating credibility/limits, and noting relevance to your project.",
+      "simpleExplanation": "It’s a reference list with a short mini-note under every source explaining what it says and why you picked it.",
+      "detailedExplanation": "Distinct from a literature review: arranged source-by-source rather than woven into thematic prose.",
+      "practicalExample": "Evaluating 8 foundational climate-policy papers with 120-word critique notes before drafting a thesis.",
+      "relatedConcepts": [
+        "edu_literature_review",
+        "edu_citation_reference_bibliography"
+      ],
+      "commonQuestions": [
+        "Difference between annotated bibliography and literature review?",
+        "What goes inside an annotation?"
+      ],
+      "searchKeywords": [
+        "annotated bibliography",
+        "source evaluation",
+        "citations"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_citation_reference_bibliography",
+      "canonicalName": "Citations, References, and Bibliography",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Referencing",
+      "definition": "An *in-text citation* points briefly inside your sentence to a source; a *Reference List* contains full details strictly for sources cited in text; a *Bibliography* may also list consulted background works.",
+      "simpleExplanation": "Cite inside the paragraph to give credit immediately, then list the full book/paper details neatly at the end.",
+      "detailedExplanation": "Every in-text citation MUST match a Reference List entry and vice versa (1-to-1 integrity check before submission).",
+      "practicalExample": "APA in-text: `(Sharma, 2024, p. 18)` matching full alphabetical entry in References.",
+      "relatedConcepts": [
+        "edu_apa_style",
+        "edu_mla_style",
+        "edu_ieee_style"
+      ],
+      "commonQuestions": [
+        "Difference between References and Bibliography?",
+        "What is an in-text citation?"
+      ],
+      "searchKeywords": [
+        "citation",
+        "references",
+        "bibliography",
+        "in-text citation"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_apa_style",
+      "canonicalName": "APA Citation Style (7th Edition)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Citation Styles",
+      "definition": "APA (American Psychological Association) uses **Author–Date** in-text citations `(Author, Year)` and full alphabetical references, standard in psychology, education, business, and social sciences.",
+      "simpleExplanation": "APA puts `(LastName, Year)` right in your sentence and lists references alphabetically by author.",
+      "detailedExplanation": "Example book: `Last, F. M. (Year). *Title in sentence case*. Publisher.` Use `et al.` for 3+ authors from the first citation in APA 7. Include DOIs as `https://doi.org/...`.",
+      "practicalExample": "In-text: `(Vygotsky, 1978)` or `Vygotsky (1978) argued…`",
+      "relatedConcepts": [
+        "edu_mla_style",
+        "edu_ieee_style",
+        "edu_citation_reference_bibliography"
+      ],
+      "commonQuestions": [
+        "When do you use APA style?",
+        "How does APA 7 cite 3+ authors?"
+      ],
+      "searchKeywords": [
+        "apa",
+        "apa 7",
+        "author date",
+        "citation style"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_mla_style",
+      "canonicalName": "MLA Citation Style (9th Edition)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Citation Styles",
+      "definition": "MLA (Modern Language Association) uses **Author–Page** in-text citations `(Author Page)` with a **Works Cited** page, widely standard in literature, languages, and humanities.",
+      "simpleExplanation": "MLA focuses on *who* and *which page*—no comma between author and page number.",
+      "detailedExplanation": "Uses Title Case for titles and omits publication year from parenthetical citations.",
+      "practicalExample": "In-text: `(Orwell 45)` matching entry under **Works Cited**.",
+      "relatedConcepts": [
+        "edu_apa_style",
+        "edu_chicago_style"
+      ],
+      "commonQuestions": [
+        "Difference between APA and MLA?",
+        "What is the MLA reference page called?"
+      ],
+      "searchKeywords": [
+        "mla",
+        "works cited",
+        "author page",
+        "humanities citation"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_ieee_style",
+      "canonicalName": "IEEE Citation Style",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Citation Styles",
+      "definition": "IEEE uses bracketed **numbered** in-text citations `[1]`, `[2]` listed in **order of first appearance** in References, standard in engineering, computer science, and electronics.",
+      "simpleExplanation": "IEEE puts neat numbers like `[1]` in order you cite them—super clean for code and engineering papers!",
+      "detailedExplanation": "Repeat the exact same number when citing the same paper again; keep author initials before surname (`A. B. Smith`).",
+      "practicalExample": "`Transformer architectures improved translation quality [1].`",
+      "relatedConcepts": [
+        "edu_apa_style",
+        "edu_citation_reference_bibliography"
+      ],
+      "commonQuestions": [
+        "Are IEEE references sorted alphabetically?",
+        "Which fields use IEEE style?"
+      ],
+      "searchKeywords": [
+        "ieee style",
+        "numbered citations",
+        "engineering citation"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_chicago_style",
+      "canonicalName": "Chicago & Harvard Citation Styles",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Citation Styles",
+      "definition": "Chicago offers two systems: Notes–Bibliography (footnotes/endnotes for history/arts) and Author–Date (sciences). Harvard is a widely used UK/Commonwealth Author–Date variant.",
+      "simpleExplanation": "Chicago uses tidy footnotes in history papers; Harvard looks very similar to APA author-date.",
+      "detailedExplanation": "Consistency matters most: pick one style required by your department and apply punctuation uniformly.",
+      "practicalExample": "History essay using superscript footnote `1.` linking full book citation at page bottom.",
+      "relatedConcepts": [
+        "edu_apa_style",
+        "edu_mla_style"
+      ],
+      "commonQuestions": [
+        "When to use Chicago footnotes?",
+        "Harvard vs APA similarity?"
+      ],
+      "searchKeywords": [
+        "chicago style",
+        "harvard style",
+        "footnotes",
+        "endnotes"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_plagiarism_basics",
+      "canonicalName": "Plagiarism and Types of Plagiarism",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Academic Integrity",
+      "definition": "Plagiarism is presenting someone else’s words, ideas, code, data, or images as your own without proper credit—whether direct copy-paste, mosaic patchwriting, uncited paraphrasing, or self-plagiarism.",
+      "simpleExplanation": "Using someone else’s words or ideas without giving credit is plagiarism—even if you forgot accidentally!",
+      "detailedExplanation": "Key types: Direct (verbatim without quotes), Mosaic (swap-a-few-synonyms patchwriting), Paraphrasing plagiarism (uncited ideas), Self-plagiarism (resubmitting old work undisclosed), and Accidental missing citation.",
+      "practicalExample": "Rewriting a paragraph with synonyms *without* citing the original paper still counts as plagiarism.",
+      "relatedConcepts": [
+        "edu_paraphrasing_skill",
+        "edu_plagiarism_turnitin_college",
+        "edu_research_ethics"
+      ],
+      "commonQuestions": [
+        "Does changing a few words avoid plagiarism?",
+        "What is self-plagiarism?"
+      ],
+      "searchKeywords": [
+        "plagiarism",
+        "patchwriting",
+        "self plagiarism",
+        "academic honesty"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_paraphrasing_skill",
+      "canonicalName": "Effective Paraphrasing",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Source Integration",
+      "definition": "Paraphrasing restates a source’s exact meaning in wholly fresh sentence structure and vocabulary while *still citing the original author*.",
+      "simpleExplanation": "Read it, look away, explain the idea your own way, check accuracy, and STILL add the citation!",
+      "detailedExplanation": "Preserves technical terms that lack synonyms (like *photosynthesis*) while avoiding close sentence mirroring.",
+      "practicalExample": "Original: \"Sleep strengthens memory consolidation.\" → Paraphrase: \"Restful sleep helps lock newly learned facts into lasting memory (Walker, 2017).\"",
+      "relatedConcepts": [
+        "edu_plagiarism_basics",
+        "edu_summarizing_vs_paraphrasing"
+      ],
+      "commonQuestions": [
+        "Do you need to cite a paraphrase?",
+        "Steps to paraphrase cleanly?"
+      ],
+      "searchKeywords": [
+        "paraphrasing",
+        "own words",
+        "cite paraphrase"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_summarizing_vs_paraphrasing",
+      "canonicalName": "Quoting vs Paraphrasing vs Summarizing",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Source Integration",
+      "definition": "Quoting copies exact words inside quotation marks (sparingly); paraphrasing rewrites one specific passage at similar length; summarizing condenses main points of a longer text briefly. **All three require citations.**",
+      "simpleExplanation": "Quote exact golden lines, paraphrase tricky points, summarize whole chapters—and cite all three!",
+      "detailedExplanation": "Over-quoting weakens your own analytical voice; prioritize paraphrasing and synthesis in university essays.",
+      "practicalExample": "Citing a 20-page UN report in 2 sentences is summarizing; reproducing one exact legal definition is quoting.",
+      "relatedConcepts": [
+        "edu_paraphrasing_skill",
+        "edu_plagiarism_basics"
+      ],
+      "commonQuestions": [
+        "Difference between quoting, paraphrasing, and summarizing?",
+        "When should I use a direct quote?"
+      ],
+      "searchKeywords": [
+        "quoting",
+        "paraphrasing",
+        "summarizing",
+        "citations"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_thesis_statement",
+      "canonicalName": "Thesis Statement Crafting",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Essays",
+      "definition": "A thesis statement is the single concise, debatable claim (1–2 sentences near the intro end) that anchors every paragraph’s argument in an essay or paper.",
+      "simpleExplanation": "Your thesis is your essay’s bumper sticker: one crisp sentence telling the reader *what you will prove*.",
+      "detailedExplanation": "Strong theses are specific, arguable, and preview scope—avoid vague announcements (\"This essay is about pollution\").",
+      "practicalExample": "Weak: \"AI is changing school.\" Strong: \"Used as a guided tutor rather than answer generator, AI tools improve formative feedback without replacing core reasoning.\"",
+      "relatedConcepts": [
+        "edu_essay_writing",
+        "edu_english_essay_paragraphs"
+      ],
+      "commonQuestions": [
+        "Where does a thesis statement go?",
+        "What makes a thesis statement weak vs strong?"
+      ],
+      "searchKeywords": [
+        "thesis statement",
+        "central claim",
+        "main argument"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_counterargument_rebuttal",
+      "canonicalName": "Counterarguments and Rebuttals",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Argumentation",
+      "definition": "A counterargument acknowledges the strongest opposing objection fairly (\"steel-manning\"), followed by a calm evidence-backed rebuttal explaining why your thesis still holds.",
+      "simpleExplanation": "Mention the best objection *before* your reader thinks of it, then answer it politely with facts.",
+      "detailedExplanation": "Signals intellectual honesty and strengthens persuasiveness.",
+      "practicalExample": "\"Critics note solar drops at night; however, falling battery storage prices and grid balancing mitigate intermittency.\"",
+      "relatedConcepts": [
+        "edu_argumentative_essay",
+        "edu_academic_tone"
+      ],
+      "commonQuestions": [
+        "Why address counterarguments in essays?",
+        "What is steel-manning an argument?"
+      ],
+      "searchKeywords": [
+        "counterargument",
+        "rebuttal",
+        "steel man",
+        "objection"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_academic_tone",
+      "canonicalName": "Formal Academic Tone and Register",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Style",
+      "definition": "Academic tone stays objective, precise, evidence-based, and concise—avoiding slang, emotional exaggeration, vague filler (\"very\", \"a lot of things\"), and contractions.",
+      "simpleExplanation": "Sound calm, exact, and fair—let facts carry the weight instead of exclamation marks or slang.",
+      "detailedExplanation": "Prefer precise verbs (*demonstrates*, *mitigates*, *indicates*) over informal phrasing (*shows up*, *fixes totally*).",
+      "practicalExample": "Replace \"kids really love this awesome trick\" with \"students consistently reported stronger engagement with this method.\"",
+      "relatedConcepts": [
+        "edu_hedging_academic_writing",
+        "edu_essay_writing"
+      ],
+      "commonQuestions": [
+        "What words should I avoid in academic writing?",
+        "Is first-person \"I\" always banned?"
+      ],
+      "searchKeywords": [
+        "academic tone",
+        "formal register",
+        "objective writing"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_hedging_academic_writing",
+      "canonicalName": "Hedging and Cautious Language",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Style",
+      "definition": "Hedging qualifies claims proportionately to evidence strength using calibrated verbs and adverbs (*suggests*, *appears to*, *may*, *typically*, *under tested conditions*).",
+      "simpleExplanation": "Don’t shout “this PROVES everything forever” when your study tested 40 students—be honest about certainty!",
+      "detailedExplanation": "Prevents overclaiming in scientific conclusions and discussion sections.",
+      "practicalExample": "\"The sample results suggest a moderate correlation\" rather than \"proves universal causation.\"",
+      "relatedConcepts": [
+        "edu_academic_tone",
+        "edu_research_papers_structure"
+      ],
+      "commonQuestions": [
+        "What is hedging in research papers?",
+        "Give examples of hedging words."
+      ],
+      "searchKeywords": [
+        "hedging",
+        "cautious language",
+        "overclaiming"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_transitions_cohesion",
+      "canonicalName": "Cohesion, Coherence, and Transition Words",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Style",
+      "definition": "Cohesion connects sentences cleanly via transitions, pronouns, and repeated key terms; coherence ensures the overall logical flow makes sense from start to finish.",
+      "simpleExplanation": "Transition words are road signs telling your reader “here comes a contrast,” “next step,” or “big result.”",
+      "detailedExplanation": "Match connectors accurately: addition (*furthermore*), contrast (*however*, *whereas*), cause (*consequently*, *therefore*), example (*for instance*).",
+      "practicalExample": "Swapping abrupt jumps with \"Conversely, rural sites showed lower peak latency.\"",
+      "relatedConcepts": [
+        "edu_english_essay_paragraphs",
+        "edu_essay_writing"
+      ],
+      "commonQuestions": [
+        "Difference between cohesion and coherence?",
+        "Useful contrast transition words?"
+      ],
+      "searchKeywords": [
+        "cohesion",
+        "coherence",
+        "transitions",
+        "flow"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_reference_managers",
+      "canonicalName": "Reference Management Tools (Zotero, Mendeley, BibTeX)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Tools",
+      "definition": "Reference managers store PDFs, auto-capture metadata/DOIs, organize reading tags, and format in-text citations and bibliographies instantaneously across Word, Docs, or LaTeX.",
+      "simpleExplanation": "Let tools like Zotero or BibTeX handle commas, italics, and brackets automatically—zero manual typo headaches!",
+      "detailedExplanation": "Always inspect auto-imported metadata (capitalization, missing volume/year) once because scraper imports occasionally slip.",
+      "practicalExample": "Exporting a `.bib` file from Zotero straight into an Overleaf IEEE conference template.",
+      "relatedConcepts": [
+        "edu_latex_academic_typesetting",
+        "edu_citation_reference_bibliography"
+      ],
+      "commonQuestions": [
+        "Best free reference manager for students?",
+        "What is a BibTeX file?"
+      ],
+      "searchKeywords": [
+        "zotero",
+        "mendeley",
+        "bibtex",
+        "reference manager"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_latex_academic_typesetting",
+      "canonicalName": "LaTeX Typesetting for Theses & Papers",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Tools",
+      "definition": "LaTeX is a markup-based typesetting system widely used in STEM for crisp mathematical equations, automated figure/table/section numbering, BibTeX references, and journal templates.",
+      "simpleExplanation": "Instead of fighting shifting Word images, write clean structure and equations and let LaTeX lay everything out beautifully.",
+      "detailedExplanation": "Steeper initial curve offset rapidly on 50+ page theses and equation-heavy papers; Overleaf offers zero-setup collaborative editing.",
+      "practicalExample": "Rendering `\\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}` cleanly inline.",
+      "relatedConcepts": [
+        "edu_reference_managers",
+        "edu_research_papers_structure"
+      ],
+      "commonQuestions": [
+        "Should I write my thesis in Word or LaTeX?",
+        "What is Overleaf?"
+      ],
+      "searchKeywords": [
+        "latex",
+        "overleaf",
+        "typesetting",
+        "equations"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_primary_secondary_tertiary_sources",
+      "canonicalName": "Primary, Secondary & Tertiary Sources",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Source Evaluation",
+      "definition": "Primary sources are original eyewitness data/works/experiments; secondary sources analyze/interpret primary work (reviews, histories); tertiary sources aggregate summaries (textbooks, encyclopedias).",
+      "simpleExplanation": "Primary = straight from the source; secondary = explaining it; tertiary = quick overview book.",
+      "detailedExplanation": "Use tertiary sources to orient quickly, then cite primary/peer-reviewed secondary sources inside academic arguments.",
+      "practicalExample": "Census raw dataset (primary) → journal analysis (secondary) → textbook chapter box (tertiary).",
+      "relatedConcepts": [
+        "edu_craap_source_evaluation",
+        "edu_literature_review"
+      ],
+      "commonQuestions": [
+        "Difference between primary and secondary sources?",
+        "Can Wikipedia be cited in college papers?"
+      ],
+      "searchKeywords": [
+        "primary source",
+        "secondary source",
+        "tertiary source"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_craap_source_evaluation",
+      "canonicalName": "Evaluating Source Credibility (CRAAP Test)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Source Evaluation",
+      "definition": "CRAAP evaluates sources across **C**urrency (date), **R**elevance (fit), **A**uthority (credentials), **A**ccuracy (evidence/peer review), and **P**urpose (objectivity vs bias/ads).",
+      "simpleExplanation": "Check *when*, *who*, *proof*, and *why* before trusting any website in an essay.",
+      "detailedExplanation": "Beware anonymous blogs, AI-slop content farms, and vendor brochures disguised as studies.",
+      "practicalExample": "Checking a medical article’s author credentials, publication date, and cited clinical trials.",
+      "relatedConcepts": [
+        "edu_primary_secondary_tertiary_sources",
+        "edu_literature_review"
+      ],
+      "commonQuestions": [
+        "What does CRAAP stand for?",
+        "How to spot unreliable web sources?"
+      ],
+      "searchKeywords": [
+        "craap test",
+        "credibility",
+        "source evaluation",
+        "fact check"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_proofreading_editing_stages",
+      "canonicalName": "Editing vs Revision vs Proofreading",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Editing",
+      "definition": "Revision reshapes big structure, logic, and evidence; line editing tightens clarity and flow; proofreading fixes final spelling, grammar, punctuation, and formatting slips.",
+      "simpleExplanation": "Fix the big story FIRST, smooth sentences SECOND, and hunt typos LAST—never waste time polishing paragraphs you might cut!",
+      "detailedExplanation": "Reading drafts aloud or after a 1-day break catches missed words instantly.",
+      "practicalExample": "Swapping paragraph order (revision) → cutting wordy phrases (editing) → fixing comma splice (proofreading).",
+      "relatedConcepts": [
+        "edu_perfectionism_first_draft",
+        "edu_conciseness_editing"
+      ],
+      "commonQuestions": [
+        "Difference between editing and proofreading?",
+        "Best way to catch typos in your own writing?"
+      ],
+      "searchKeywords": [
+        "revision",
+        "editing",
+        "proofreading",
+        "self edit"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_conciseness_editing",
+      "canonicalName": "Concise Academic Writing & Cutting Fluff",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Editing",
+      "definition": "Strong academic writing conveys maximum precision in minimum words—replacing padded phrases (\"due to the fact that\" → \"because\", \"in order to\" → \"to\") and nominalizations.",
+      "simpleExplanation": "Short clear words usually beat puffy bloated sentences—every word should earn its spot.",
+      "detailedExplanation": "Cutting 15–20% bloat during editing tightens readability and respects strict journal word limits.",
+      "practicalExample": "\"Make a decision regarding\" → \"decide\"; \"at this point in time\" → \"now.\"",
+      "relatedConcepts": [
+        "edu_proofreading_editing_stages",
+        "edu_academic_tone"
+      ],
+      "commonQuestions": [
+        "Examples of wordy phrases to cut?",
+        "How to stay inside a word limit?"
+      ],
+      "searchKeywords": [
+        "conciseness",
+        "wordiness",
+        "clarity",
+        "editing"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_tables_figures_captions",
+      "canonicalName": "Effective Tables, Figures & Captions",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Visual Data",
+      "definition": "Figures/tables must stand cleanly on their own with numbered captions (Table titles typically above; Figure captions below), units, legends, and explicit text cross-references (\"as shown in Fig. 2\").",
+      "simpleExplanation": "Label every chart clearly with units and mention it inside your paragraph—never dump orphan charts!",
+      "detailedExplanation": "Include source notes if adapted from published data; use high-resolution vector graphics (SVG/PDF) when possible.",
+      "practicalExample": "Table 1: Accuracy and Latency Comparison (mean ± SD across 5 runs).",
+      "relatedConcepts": [
+        "edu_technical_report_writing",
+        "edu_lab_practical_graph_plotting"
+      ],
+      "commonQuestions": [
+        "Where do table titles vs figure captions go?",
+        "Can I copy a chart without citing?"
+      ],
+      "searchKeywords": [
+        "captions",
+        "tables",
+        "figures",
+        "visual data"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_doi_isbn_issn",
+      "canonicalName": "Identifiers: DOI, ISBN, and ISSN",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Referencing",
+      "definition": "A DOI (Digital Object Identifier) permanently links a scholarly article/dataset; ISBN identifies a specific book edition; ISSN identifies a recurring journal or magazine series.",
+      "simpleExplanation": "DOIs are forever-links that never break even if a journal changes its website.",
+      "detailedExplanation": "Include `https://doi.org/...` in APA/IEEE references whenever available.",
+      "practicalExample": "DOI example format: `10.1145/1234567.1234568`.",
+      "relatedConcepts": [
+        "edu_apa_style",
+        "edu_peer_review_publishing"
+      ],
+      "commonQuestions": [
+        "Difference between DOI, ISBN, and ISSN?",
+        "Why use DOIs over plain URLs?"
+      ],
+      "searchKeywords": [
+        "doi",
+        "isbn",
+        "issn",
+        "permanent link"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_active_reading_synthesis_matrix",
+      "canonicalName": "Literature Synthesis Matrix",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Research Writing",
+      "definition": "A synthesis matrix tabulates sources (rows) against key themes, methods, datasets, results, and limitations (columns), turning scattered notes into crisp comparative paragraphs.",
+      "simpleExplanation": "Put every paper in a neat spreadsheet grid so patterns and gaps jump straight off the page.",
+      "detailedExplanation": "Eliminates disorganized paper-by-paper summary sections.",
+      "practicalExample": "Columns: Paper | Year | Method | Dataset | Metric | Key Limitation.",
+      "relatedConcepts": [
+        "edu_literature_review",
+        "edu_annotated_bibliography"
+      ],
+      "commonQuestions": [
+        "How do you build a synthesis matrix?",
+        "Tools for literature matrices?"
+      ],
+      "searchKeywords": [
+        "synthesis matrix",
+        "lit review grid",
+        "comparison table"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_case_study_report_writing",
+      "canonicalName": "Case-Study Report Writing",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Reports",
+      "definition": "Academic/business case reports diagnose a real scenario: Context/Background → Problem Definition → Evidence Analysis → Alternative Options → Recommended Solution → Risks & Implementation.",
+      "simpleExplanation": "Tell the situation, pinpoint the real problem, compare options fairly, and pick the best fix backed by proof.",
+      "detailedExplanation": "Explicitly weigh pros, cons, cost, and feasibility of rejected alternatives.",
+      "practicalExample": "Evaluating why a hospital chose phased EHR rollout over single-day cutover.",
+      "relatedConcepts": [
+        "edu_technical_report_writing",
+        "edu_case_study_questions"
+      ],
+      "commonQuestions": [
+        "How do you structure a case-study analysis?",
+        "Should I mention rejected options?"
+      ],
+      "searchKeywords": [
+        "case study report",
+        "alternatives",
+        "recommendation"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_reflective_essay_gibbs",
+      "canonicalName": "Reflective Writing (Gibbs Reflective Cycle)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Essays",
+      "definition": "Reflective essays analyze personal learning experiences systematically—using Gibbs’ 6 stages: Description, Feelings, Evaluation, Analysis, Conclusion, and Action Plan.",
+      "simpleExplanation": "Go beyond “what happened”—explain what you learned and what you’ll do differently next time.",
+      "detailedExplanation": "First-person (\"I\") *is* expected in reflective essays, unlike standard lab reports.",
+      "practicalExample": "Reflecting on a team hackathon pivot explaining conflict resolution and improved task splits.",
+      "relatedConcepts": [
+        "edu_narrative_descriptive_essay",
+        "edu_academic_tone"
+      ],
+      "commonQuestions": [
+        "Can I use \"I\" in a reflective essay?",
+        "What are the 6 steps of Gibbs cycle?"
+      ],
+      "searchKeywords": [
+        "reflective writing",
+        "gibbs cycle",
+        "internship reflection"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_proposal_writing_academic",
+      "canonicalName": "Research & Project Proposal Writing",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Proposals",
+      "definition": "A proposal persuades reviewers a planned study or project is worthwhile and feasible, detailing Title, Problem, Objectives, Literature Context, Methodology, Timeline/Gantt, Budget, and Expected Outcomes.",
+      "simpleExplanation": "A proposal sells your *plan* before you build—clear problem, doable steps, realistic timeline.",
+      "detailedExplanation": "Write realistic measurable deliverables (\"achieve ≥90% accuracy on test split\") rather than vague promises.",
+      "practicalExample": "Submitting a 5-page final-year capstone proposal with hardware BOM and weekly schedule.",
+      "relatedConcepts": [
+        "edu_research_and_thesis",
+        "edu_research_grants_undergrad"
+      ],
+      "commonQuestions": [
+        "What sections go in a project proposal?",
+        "Difference between proposal and final report?"
+      ],
+      "searchKeywords": [
+        "project proposal",
+        "research proposal",
+        "gantt",
+        "objectives"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_academic_acknowledgements",
+      "canonicalName": "Acknowledgements Section",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Front Matter",
+      "definition": "Acknowledgements briefly and professionally thank advisors, lab staff, funding grants, datasets, and supportive peers who aided the work without meeting authorship criteria.",
+      "simpleExplanation": "Say a sincere, short thank-you to mentors, labs, and funders—keeping it classy and professional.",
+      "detailedExplanation": "Mandatory for funded grants: quote exact grant numbers and agency wording.",
+      "practicalExample": "Thanking a department technician for calibrating oscilloscope probes and citing grant ID.",
+      "relatedConcepts": [
+        "edu_project_documentation_capstone",
+        "edu_authorship_ethics"
+      ],
+      "commonQuestions": [
+        "Difference between co-author and acknowledgement?",
+        "How long should acknowledgements be?"
+      ],
+      "searchKeywords": [
+        "acknowledgements",
+        "grant number",
+        "thank you"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_glossary_abbreviations_front",
+      "canonicalName": "Abbreviations List & Consistent Acronym First-Use",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Formatting",
+      "definition": "Define every acronym at its *first* occurrence (\"Database Management System (DBMS)\"), then use the acronym consistently; long theses add a front-matter List of Abbreviations.",
+      "simpleExplanation": "Spell out an acronym the very first time you use it—don’t leave readers guessing!",
+      "detailedExplanation": "Avoid defining acronyms inside titles or repeating definitions every single paragraph.",
+      "practicalExample": "First mention: \"Natural Language Processing (NLP)\"; thereafter: \"NLP\".",
+      "relatedConcepts": [
+        "edu_technical_report_writing",
+        "edu_abstract_writing"
+      ],
+      "commonQuestions": [
+        "Should you spell out acronyms on first use?",
+        "Where does a List of Abbreviations go?"
+      ],
+      "searchKeywords": [
+        "acronyms",
+        "abbreviations list",
+        "first use"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_signposting_sentences",
+      "canonicalName": "Signposting & Roadmap Paragraphs",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Structure",
+      "definition": "Signposting phrases guide readers explicitly through long arguments (\"This section examines…\", \"Building on these findings…\", \"Finally, Section 4 evaluates…\").",
+      "simpleExplanation": "Little roadmap sentences keep readers from ever feeling lost inside a 20-page report.",
+      "detailedExplanation": "Close every Introduction with a crisp 2–3 line roadmap previewing remaining sections.",
+      "practicalExample": "\"Section 2 reviews prior work, Section 3 presents our schema, and Section 4 reports benchmarks.\"",
+      "relatedConcepts": [
+        "edu_transitions_cohesion",
+        "edu_technical_report_writing"
+      ],
+      "commonQuestions": [
+        "What is signposting in academic writing?",
+        "Where does a roadmap paragraph belong?"
+      ],
+      "searchKeywords": [
+        "signposting",
+        "roadmap paragraph",
+        "structure"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_synthesis_vs_summary_lit",
+      "canonicalName": "Synthesis vs Source-by-Source Summary",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Research Writing",
+      "definition": "Summary describes one paper’s claims alone; synthesis weaves multiple sources together in one paragraph highlighting agreement, tension, trends, or methodological evolution.",
+      "simpleExplanation": "Put 3 authors in conversation inside the same paragraph—don’t write isolated mini-book-reports!",
+      "detailedExplanation": "Use framing like \"While Smith (2022) and Rao (2023) report gains… Patel (2024) notes degradation under…\" ",
+      "practicalExample": "Contrasting three sorting benchmark papers in one cohesive paragraph organized by memory constraint.",
+      "relatedConcepts": [
+        "edu_literature_review",
+        "edu_active_reading_synthesis_matrix"
+      ],
+      "commonQuestions": [
+        "How do I turn summaries into synthesis?",
+        "Example of a synthesis sentence?"
+      ],
+      "searchKeywords": [
+        "synthesis",
+        "academic synthesis",
+        "multiple sources"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_punctuation_academic_basics",
+      "canonicalName": "Academic Punctuation (Semicolons, Colons, Em-Dashes)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Grammar & Mechanics",
+      "definition": "Semicolons join two closely linked independent clauses; colons introduce lists/explanations after a complete clause; em-dashes set off crisp emphasis; hyphens form compound modifiers (*real-time data*).",
+      "simpleExplanation": "Semicolon links two full sister sentences; colon says “here comes the list or answer.”",
+      "detailedExplanation": "Avoid comma splices (joining two complete sentences with just a comma).",
+      "practicalExample": "Incorrect: \"Tests ran slowly, memory peaked.\" Correct: \"Tests ran slowly; memory peaked.\"",
+      "relatedConcepts": [
+        "edu_proofreading_editing_stages",
+        "edu_subject_english"
+      ],
+      "commonQuestions": [
+        "How to fix a comma splice?",
+        "Difference between hyphen and em-dash?"
+      ],
+      "searchKeywords": [
+        "semicolon",
+        "colon",
+        "comma splice",
+        "em dash",
+        "punctuation"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_secondary_citations",
+      "canonicalName": "Secondary Citations (\"as cited in\")",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Referencing",
+      "definition": "When you cannot obtain an original source directly, cite it through the secondary source reading it (`Original, Year, as cited in Reader, Year`), listing only the source you actually read in References.",
+      "simpleExplanation": "Always hunt down the original paper if you can—use “as cited in” only as a last resort.",
+      "detailedExplanation": "Avoids inheriting misquotes from middle authors.",
+      "practicalExample": "`(Piaget, 1952, as cited in Woolfolk, 2020)`",
+      "relatedConcepts": [
+        "edu_citation_reference_bibliography",
+        "edu_apa_style"
+      ],
+      "commonQuestions": [
+        "How do I cite a source quoted inside another book?",
+        "Which goes in the Reference list?"
+      ],
+      "searchKeywords": [
+        "secondary citation",
+        "as cited in",
+        "indirect citation"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_rebuttal_letter_peer_review",
+      "canonicalName": "Response-to-Reviewers (Rebuttal) Letter",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Publishing",
+      "definition": "A rebuttal letter replies politely and point-by-point to every peer-reviewer comment, quoting the critique, explaining the exact revision made, and citing changed page/line numbers.",
+      "simpleExplanation": "Thank reviewers warmly, answer every single note one by one, and point to the exact line you improved.",
+      "detailedExplanation": "Even when disagreeing respectfully, back the stance with data/citations rather than defensiveness.",
+      "practicalExample": "Using a clean table: Reviewer Comment | Our Response | Exact Manuscript Change.",
+      "relatedConcepts": [
+        "edu_peer_review_publishing",
+        "edu_research_papers_structure"
+      ],
+      "commonQuestions": [
+        "How to handle harsh peer-review comments?",
+        "Structure of a rebuttal letter?"
+      ],
+      "searchKeywords": [
+        "rebuttal letter",
+        "response to reviewers",
+        "revision"
+      ],
+      "difficulty": "graduate",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_critical_review_critique",
+      "canonicalName": "Article Critique / Critical Review Essay",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Essays",
+      "definition": "A critique evaluates a paper’s logic, methods, sample bias, evidence strength, and contribution—balancing legitimate strengths against concrete methodological limitations.",
+      "simpleExplanation": "A critique isn’t just being negative—judge fairly what the paper nailed AND what gaps remain.",
+      "detailedExplanation": "Check sample representativeness, control groups, baselines, statistical tests, and alternative interpretations.",
+      "practicalExample": "Noting strong code reproducibility alongside a small single-campus sample limiting generalizability.",
+      "relatedConcepts": [
+        "edu_literature_review",
+        "edu_research_validity"
+      ],
+      "commonQuestions": [
+        "Does \"critique\" mean only find flaws?",
+        "Checklist for critiquing a study?"
+      ],
+      "searchKeywords": [
+        "article critique",
+        "critical review",
+        "evaluate paper"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_white_paper_vs_research",
+      "canonicalName": "White Papers vs Academic Research Papers",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Document Types",
+      "definition": "White papers are authoritative industry/policy problem-solution briefs for practitioners; academic papers undergo formal peer review to advance generalizable scholarly knowledge.",
+      "simpleExplanation": "White papers explain practical industry solutions; research papers prove new scientific knowledge via peer review.",
+      "detailedExplanation": "Both value clear evidence, transparent limits, and crisp visuals, though white papers skip formal hypothesis machinery.",
+      "practicalExample": "A cloud security team publishing an architecture white paper vs an IEEE Symposium paper.",
+      "relatedConcepts": [
+        "edu_research_papers_structure",
+        "edu_technical_report_writing"
+      ],
+      "commonQuestions": [
+        "Difference between white paper and journal paper?",
+        "Are white papers peer-reviewed?"
+      ],
+      "searchKeywords": [
+        "white paper",
+        "industry report",
+        "policy brief"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_poster_academic_design",
+      "canonicalName": "Academic Conference Poster Design",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Visual Communication",
+      "definition": "Research posters communicate key study results visually in seconds using large scannable titles, generous whitespace, 3–4 logical columns, minimal bullet text, bold charts, and a QR code to the full paper/repo.",
+      "simpleExplanation": "A poster isn’t a printed paper glued on a wall—keep text short, fonts huge, and charts impossible to miss!",
+      "detailedExplanation": "Viewers should grasp problem → method → headline result from 2 meters away in 30 seconds.",
+      "practicalExample": "Using 72pt+ title, 28pt+ body, and one centerpiece bar chart highlighting +14% efficiency.",
+      "relatedConcepts": [
+        "edu_oral_presentation_grading",
+        "edu_tables_figures_captions"
+      ],
+      "commonQuestions": [
+        "How many words should be on a research poster?",
+        "Standard poster dimensions?"
+      ],
+      "searchKeywords": [
+        "research poster",
+        "conference poster",
+        "visual hierarchy"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_documentation_readme_academic",
+      "canonicalName": "Reproducible Code & Dataset README Writing",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Technical Docs",
+      "definition": "A strong project README documents overview, setup steps, dependencies, dataset schema/provenance, exact commands to reproduce tables/charts, tests, and license.",
+      "simpleExplanation": "Write a README so cleanly that someone cloning your repo tonight gets it running in 5 minutes.",
+      "detailedExplanation": "Boosts open-science credibility, capstone marks, and recruiter impressions simultaneously.",
+      "practicalExample": "Adding `npm test` instructions, environment template `.env.example`, and license badge.",
+      "relatedConcepts": [
+        "edu_git_version_control_edu",
+        "edu_project_documentation_capstone"
+      ],
+      "commonQuestions": [
+        "What makes a great project README?",
+        "Why include reproducibility steps?"
+      ],
+      "searchKeywords": [
+        "readme",
+        "documentation",
+        "reproducibility",
+        "capstone"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_plain_language_summary",
+      "canonicalName": "Plain-Language / Lay Summary",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Science Communication",
+      "definition": "A lay summary translates specialized findings into accessible jargon-free English so non-specialist readers, policymakers, and funders understand why the work matters.",
+      "simpleExplanation": "Tell grandma why your cool research matters without drowning her in acronyms!",
+      "detailedExplanation": "Many journals and grant agencies mandate lay summaries alongside technical abstracts.",
+      "practicalExample": "Explaining a CRISPR study using clear \"molecular scissors\" framing rather than nuclease jargon.",
+      "relatedConcepts": [
+        "edu_abstract_writing",
+        "edu_feynman_technique"
+      ],
+      "commonQuestions": [
+        "Difference between abstract and lay summary?",
+        "Who reads lay summaries?"
+      ],
+      "searchKeywords": [
+        "lay summary",
+        "plain language",
+        "science communication"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_block_quotes_ellipsis",
+      "canonicalName": "Block Quotes, Ellipses & [sic]",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Formatting",
+      "definition": "Longer verbatim quotes (e.g., ≥40 words in APA) indent as standalone blocks without quotation marks; ellipses (`...`) mark omitted words cleanly without altering meaning; `[sic]` notes an original typo verbatim.",
+      "simpleExplanation": "Block quotes set long quotes apart cleanly; `...` trims fluff safely without twisting what the author meant.",
+      "detailedExplanation": "Never trim a negation like \"not\" using an ellipsis—it falsifies the source.",
+      "practicalExample": "Quoting a 55-word constitutional excerpt indented 0.5 inch with citation after final punctuation.",
+      "relatedConcepts": [
+        "edu_summarizing_vs_paraphrasing",
+        "edu_apa_style"
+      ],
+      "commonQuestions": [
+        "When is a block quote required?",
+        "What does [sic] mean?"
+      ],
+      "searchKeywords": [
+        "block quote",
+        "ellipsis",
+        "sic",
+        "quoting rules"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_numbers_units_style_writing",
+      "canonicalName": "Numbers, Units & Equations Formatting",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Formatting",
+      "definition": "Scientific prose keeps spaces between numbers and SI units (`12 kg`, `5.0 mL`, exception `%` and `°`), spells small standalone numbers consistently per style guide (APA: one–nine), and explains every symbol beneath equations.",
+      "simpleExplanation": "Write `10 m` with a space—never `10m`—and tell readers what every letter inside a formula means.",
+      "detailedExplanation": "Number equations right-aligned `(1)` so later sections reference them crisply (\"Eq. (1)\").",
+      "practicalExample": "`F = ma  (1), where F is net force (N), m is mass (kg), and a is acceleration (m/s²).`",
+      "relatedConcepts": [
+        "edu_technical_report_writing",
+        "edu_significant_figures_lab"
+      ],
+      "commonQuestions": [
+        "Should there be a space between number and unit?",
+        "How to present equations in a thesis?"
+      ],
+      "searchKeywords": [
+        "si units",
+        "equation numbering",
+        "numbers style"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_et_al_ibid_latin",
+      "canonicalName": "Scholarly Abbreviations (et al., ibid., e.g., i.e.)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Style",
+      "definition": "*et al.* = \"and others\" (multiple authors); *e.g.* = \"for example\"; *i.e.* = \"that is / in other words\"; *ibid.* = \"same source just cited\" (Chicago notes); *cf.* = \"compare.\"",
+      "simpleExplanation": "Use *e.g.* when giving examples and *i.e.* when saying the exact same thing a clearer way!",
+      "detailedExplanation": "Note APA 7 drops *ibid.* and *op. cit.*; always put commas cleanly per chosen guide.",
+      "practicalExample": "Programming languages (e.g., Python, Java) vs the standard library, i.e., built-in modules.",
+      "relatedConcepts": [
+        "edu_apa_style",
+        "edu_chicago_style"
+      ],
+      "commonQuestions": [
+        "Difference between e.g. and i.e.?",
+        "What does et al. mean?"
+      ],
+      "searchKeywords": [
+        "et al",
+        "e.g.",
+        "i.e.",
+        "ibid",
+        "latin abbreviations"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_problem_solution_essay",
+      "canonicalName": "Problem–Solution Report / Essay",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Essays",
+      "definition": "Problem–solution writing defines the scope and root causes of an issue, evaluates candidate solutions by cost/feasibility, recommends one prioritized plan, and anticipates risks.",
+      "simpleExplanation": "Show the problem, weigh a few fixes, pick the strongest realistic one, and explain how to roll it out.",
+      "detailedExplanation": "Avoid magical uncosted fixes (\"just educate everyone\"); attach concrete owners, steps, and metrics.",
+      "practicalExample": "Proposing timed sensor lighting + solar backup to cut campus hallway electricity bills.",
+      "relatedConcepts": [
+        "edu_case_study_report_writing",
+        "edu_essay_writing"
+      ],
+      "commonQuestions": [
+        "Structure of a problem-solution essay?",
+        "How to evaluate proposed solutions?"
+      ],
+      "searchKeywords": [
+        "problem solution",
+        "feasibility",
+        "proposal essay"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_definition_essay_writing",
+      "canonicalName": "Extended Definition Essay",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Essays",
+      "definition": "An extended definition unpacks a nuanced concept (like *fairness*, *resilience*, or *sustainability*) using etymology, formal criteria, examples, non-examples, and real-world boundaries.",
+      "simpleExplanation": "Go beyond a dictionary line—show what the idea IS, what it is NOT, and vivid examples.",
+      "detailedExplanation": "Clarifies fuzzy abstract terms before building policy or technical arguments.",
+      "practicalExample": "Clarifying *sustainability* by distinguishing genuine efficiency from superficial greenwashing.",
+      "relatedConcepts": [
+        "edu_expository_essay",
+        "edu_essay_writing"
+      ],
+      "commonQuestions": [
+        "How do you write an extended definition?",
+        "What is a non-example?"
+      ],
+      "searchKeywords": [
+        "extended definition",
+        "non-example",
+        "concept essay"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_peer_editing_checklist",
+      "canonicalName": "Peer Editing & Constructive Feedback",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Editing",
+      "definition": "Effective peer review gives kind, specific, actionable feedback balancing global concerns (thesis clarity, evidence gaps, structure) before minor typos.",
+      "simpleExplanation": "Praise what works clearly, ask curious questions where confused, and suggest specific fixes kindly.",
+      "detailedExplanation": "Never rewrite a classmate’s essay for them; point to exact lines needing clarification.",
+      "practicalExample": "\"Your second body paragraph makes a great point, though linking it back to your thesis would make it sharper.\"",
+      "relatedConcepts": [
+        "edu_proofreading_editing_stages",
+        "edu_group_project_assessment"
+      ],
+      "commonQuestions": [
+        "How to give helpful peer essay feedback?",
+        "What should peer editors look for first?"
+      ],
+      "searchKeywords": [
+        "peer editing",
+        "writing review",
+        "constructive feedback"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_inclusive_bias_free_language",
+      "canonicalName": "Inclusive & Bias-Free Academic Language",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Style",
+      "definition": "Bias-free scholarly writing uses respectful, precise, person-first or identity-respecting terminology, avoids stereotyping or unneeded gendered defaults, and reports demographic attributes only when scientifically relevant.",
+      "simpleExplanation": "Write accurately and respectfully about all people—skip stereotypes and dated labels.",
+      "detailedExplanation": "Use *chairperson*, *first-year students*, *humankind* rather than unnecessarily gendered nouns.",
+      "practicalExample": "Preferring \"older adults aged 65+\" rather than vague loaded labels.",
+      "relatedConcepts": [
+        "edu_academic_tone",
+        "edu_research_ethics"
+      ],
+      "commonQuestions": [
+        "Why use bias-free language in research?",
+        "Examples of inclusive academic terms?"
+      ],
+      "searchKeywords": [
+        "bias free",
+        "inclusive language",
+        "academic style"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_policy_brief_writing",
+      "canonicalName": "Policy Brief Writing",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Reports",
+      "definition": "A concise 2–4 page policy brief translates research evidence into urgent, actionable policy options, fiscal trade-offs, and clear takeaways for legislators or administrators.",
+      "simpleExplanation": "Turn heavy academic findings into a short visual memo busy decision-makers can act on today.",
+      "detailedExplanation": "Lead with the core takeaway and bulleted policy recommendations rather than burying them on page 4.",
+      "practicalExample": "A 3-page brief recommending heat-action cool-roof grants backed by urban temperature data.",
+      "relatedConcepts": [
+        "edu_executive_summary",
+        "edu_white_paper_vs_research"
+      ],
+      "commonQuestions": [
+        "How long is a policy brief?",
+        "Tone of a policy brief?"
+      ],
+      "searchKeywords": [
+        "policy brief",
+        "recommendations",
+        "evidence to policy"
+      ],
+      "difficulty": "graduate",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_abstract_keywords_seo",
+      "canonicalName": "Choosing Academic Title & Indexing Keywords",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Publishing",
+      "definition": "Clear titles combine core topic, method/population, and key context concisely without clickbait; 4–6 specific keywords avoid duplicating title words verbatim to maximize database discoverability.",
+      "simpleExplanation": "Name your paper clearly so future students searching databases actually find it!",
+      "detailedExplanation": "Search keywords should reflect standard MeSH/IEEE/ACM taxonomy synonyms.",
+      "practicalExample": "Title: \"Low-Cost LoRa Soil-Moisture Monitoring for Smallholder Farms\" + Keywords: precision agriculture, IoT, irrigation, wireless sensor networks.",
+      "relatedConcepts": [
+        "edu_abstract_writing",
+        "edu_library_digital_databases"
+      ],
+      "commonQuestions": [
+        "What makes a strong research paper title?",
+        "How to pick indexing keywords?"
+      ],
+      "searchKeywords": [
+        "paper title",
+        "keywords",
+        "discoverability",
+        "indexing"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_ethics_statement_ai_writing",
+      "canonicalName": "Disclosing Tools & AI Assistance in Academic Work",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Academic Integrity",
+      "definition": "Responsible scholarship obeys course/journal policies regarding assistive software (grammar checkers, code linters, translation/AI tools)—disclosing permitted uses transparently and retaining full author accountability for facts and citations.",
+      "simpleExplanation": "Follow your teacher’s exact rules on tools—never let an app invent fake citations or do thinking you must learn yourself!",
+      "detailedExplanation": "Always verify every fact, statistic, and reference independently against primary sources.",
+      "practicalExample": "Noting copy-editing grammar tool usage inside an Acknowledgements note when allowed by policy.",
+      "relatedConcepts": [
+        "edu_plagiarism_basics",
+        "edu_research_ethics"
+      ],
+      "commonQuestions": [
+        "Can I use grammar tools in academic essays?",
+        "Why verify every citation manually?"
+      ],
+      "searchKeywords": [
+        "tool disclosure",
+        "fake citations",
+        "academic honesty",
+        "verification"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_voice_passive_methods",
+      "canonicalName": "Choosing Active vs Passive Voice in Reports",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Style",
+      "definition": "Modern APA/IEEE encourage crisp active voice (\"We evaluated three models\") for clarity, reserving passive voice for lab procedures where the specimen/protocol is the primary focus (\"Samples were centrifuged\").",
+      "simpleExplanation": "Use active voice when it makes sentences punchier and clearer; use passive when the action matters more than the person.",
+      "detailedExplanation": "Mix naturally instead of turning every single sentence stiff and robotic.",
+      "practicalExample": "\"We collected 120 surveys\" (active, direct) vs \"The flask was rinsed with distilled water\" (passive lab method).",
+      "relatedConcepts": [
+        "edu_english_active_passive_voice",
+        "edu_lab_reports_writing"
+      ],
+      "commonQuestions": [
+        "Does IEEE allow \"we\"?",
+        "When is passive voice best?"
+      ],
+      "searchKeywords": [
+        "active vs passive",
+        "we in papers",
+        "report style"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_literature_search_boolean",
+      "canonicalName": "Boolean Search Strings (AND, OR, NOT, Quotes)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Source Discovery",
+      "definition": "Database search uses `\"exact phrase\"`, `AND` (narrow/require both), `OR` (broaden synonyms), `NOT` (exclude noise), and parentheses `()` to group logic cleanly.",
+      "simpleExplanation": "Use AND to tighten, OR to catch synonyms, and quotation marks to hunt exact phrases!",
+      "detailedExplanation": "Indispensable for IEEE Xplore, PubMed, Scopus, and Google Scholar systematic searches.",
+      "practicalExample": "`(\"spaced repetition\" OR \"retrieval practice\") AND (undergraduate OR college) NOT preschool`",
+      "relatedConcepts": [
+        "edu_literature_review",
+        "edu_library_digital_databases"
+      ],
+      "commonQuestions": [
+        "How do Boolean operators improve Google Scholar searches?",
+        "What do quotes do in database search?"
+      ],
+      "searchKeywords": [
+        "boolean search",
+        "and or not",
+        "google scholar",
+        "search string"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_table_of_contents_numbering",
+      "canonicalName": "Decimal Section Numbering & Cross-References",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Formatting",
+      "definition": "Structured reports use hierarchical decimal headings (`1`, `1.1`, `1.1.1`) rarely exceeding 3–4 levels, paired with auto-generated Table of Contents, List of Figures, and List of Tables.",
+      "simpleExplanation": "Keep heading numbers neat (stop at 3 levels deep!) and let Word/LaTeX auto-build your Table of Contents.",
+      "detailedExplanation": "Manual page numbers drift immediately after edits; always refresh fields before exporting final PDF.",
+      "practicalExample": "Using Heading 1/2/3 styles in Docs/Word so PDF bookmarks generate automatically.",
+      "relatedConcepts": [
+        "edu_technical_report_writing",
+        "edu_latex_academic_typesetting"
+      ],
+      "commonQuestions": [
+        "How many heading levels are ideal?",
+        "Why use automated TOC styles?"
+      ],
+      "searchKeywords": [
+        "heading numbering",
+        "toc",
+        "list of figures",
+        "pdf bookmarks"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_data_visualization_honesty",
+      "canonicalName": "Honest Charts & Avoiding Misleading Axes",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Visual Data",
+      "definition": "Ethical visualization starts bar-chart baselines at zero, preserves consistent scales, displays error bars/sample sizes (`n`), uses colorblind-safe palettes, and never hides outliers selectively.",
+      "simpleExplanation": "Don’t chop the bottom off a bar chart to make a tiny 1% difference look huge—let the data tell the truth!",
+      "detailedExplanation": "Always label whether error bars indicate SD, SE, or 95% confidence interval.",
+      "practicalExample": "Adding `n = 60` and ±1 SD bars on an experiment comparison chart.",
+      "relatedConcepts": [
+        "edu_tables_figures_captions",
+        "edu_research_ethics"
+      ],
+      "commonQuestions": [
+        "Why must bar charts start at zero?",
+        "Colorblind-friendly chart tips?"
+      ],
+      "searchKeywords": [
+        "misleading charts",
+        "zero baseline",
+        "error bars",
+        "chart ethics"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_revising_word_count_balance",
+      "canonicalName": "Proportional Section Weighting",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Structure",
+      "definition": "Healthy essays and papers budget word counts proportionally: ~10% Introduction, ~75–80% Body/Methods/Results/Discussion, ~10% Conclusion—never spending 40% on background fluff.",
+      "simpleExplanation": "Save most of your word budget for your actual analysis and evidence—keep intros brisk!",
+      "detailedExplanation": "Check section lengths during outlining before writing 1,000 extra background words.",
+      "practicalExample": "In a 2,000-word essay: ~200 intro, ~1,600 analysis across 4 body sections, ~200 conclusion.",
+      "relatedConcepts": [
+        "edu_essay_writing",
+        "edu_assignments_guide"
+      ],
+      "commonQuestions": [
+        "How long should an essay intro and conclusion be?",
+        "What if my intro is too long?"
+      ],
+      "searchKeywords": [
+        "section length",
+        "word budget",
+        "essay balance"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_footnote_vs_endnote",
+      "canonicalName": "Footnotes vs Endnotes",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Formatting",
+      "definition": "Footnotes appear at the bottom of the relevant page for instant reading; endnotes collect notes at chapter or document end to keep pages visually uncluttered.",
+      "simpleExplanation": "Footnotes sit at the bottom of the page; endnotes gather together at the very end.",
+      "detailedExplanation": "Used for Chicago citations or brief side clarifications that would interrupt main prose.",
+      "practicalExample": "Adding a footnote clarifying a historical currency conversion without derailing the paragraph.",
+      "relatedConcepts": [
+        "edu_chicago_style",
+        "edu_citation_reference_bibliography"
+      ],
+      "commonQuestions": [
+        "Difference between footnotes and endnotes?",
+        "When are explanatory notes helpful?"
+      ],
+      "searchKeywords": [
+        "footnote",
+        "endnote",
+        "chicago",
+        "clarification note"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_fact_vs_opinion_writing",
+      "canonicalName": "Distinguishing Fact, Claim, Interpretation & Opinion",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Argumentation",
+      "definition": "Facts are independently verifiable observations; claims are arguable positions supported by evidence; interpretations explain meaning; opinions reflect personal taste lacking objective proof.",
+      "simpleExplanation": "Facts can be checked, claims need proof, and personal opinions alone don’t win academic essays.",
+      "detailedExplanation": "Pair strong verifiable facts directly with explicit reasoning showing why they support your claim.",
+      "practicalExample": "Fact: \"CO₂ reached ~420 ppm.\" Opinion: \"Winter feels gloomy.\"",
+      "relatedConcepts": [
+        "edu_argumentative_essay",
+        "edu_craap_source_evaluation"
+      ],
+      "commonQuestions": [
+        "Difference between fact, claim, and opinion?",
+        "Can academic essays include opinions?"
+      ],
+      "searchKeywords": [
+        "fact vs opinion",
+        "evidence",
+        "claim",
+        "reasoning"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_citation_missing_date_nd",
+      "canonicalName": "Citing Online Pages Without Author or Date (n.d.)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Referencing",
+      "definition": "When a legitimate institutional page lacks a named author, use the organization name; when it lacks a publication date, use `(n.d.)` (\"no date\") and note retrieval date if content changes frequently.",
+      "simpleExplanation": "Use the organization name when no person is listed, and write `(n.d.)` if there’s no date.",
+      "detailedExplanation": "Still verify credibility via CRAAP before citing undated web pages.",
+      "practicalExample": "`World Health Organization. (n.d.). Clean air overview. https://...`",
+      "relatedConcepts": [
+        "edu_apa_style",
+        "edu_craap_source_evaluation"
+      ],
+      "commonQuestions": [
+        "What does (n.d.) mean in APA?",
+        "How to cite a webpage with no author?"
+      ],
+      "searchKeywords": [
+        "n.d.",
+        "no date",
+        "corporate author",
+        "web citation"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_style_consistency_check",
+      "canonicalName": "Formatting Consistency Pass (Fonts, Spelling, Tense)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Editing",
+      "definition": "A final visual QA locks one spelling variant (US *analyze* OR UK *analyse* consistently), one font/margin preset, uniform bullet punctuation, aligned numbering, and clean page breaks (no orphan headings).",
+      "simpleExplanation": "Pick American OR British spelling and stick with it—don’t mix `color` and `colour` on the same page!",
+      "detailedExplanation": "Always export and visually flip through every page of the final PDF before uploading.",
+      "practicalExample": "Preventing an isolated heading sitting alone at the bottom of page 6 without its paragraph.",
+      "relatedConcepts": [
+        "edu_proofreading_editing_stages",
+        "edu_assignments_guide"
+      ],
+      "commonQuestions": [
+        "US vs UK spelling in assignments?",
+        "What is an orphan heading?"
+      ],
+      "searchKeywords": [
+        "consistency",
+        "us vs uk spelling",
+        "orphan heading",
+        "pdf check"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_writing_style_parallelism",
+      "canonicalName": "Parallel Structure in Lists & Bullets",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Style",
+      "definition": "Parallelism keeps items in a list or comparison in the same grammatical form (all verbs, all noun phrases, or all full sentences) for crisp scannability.",
+      "simpleExplanation": "Start every bullet in the same style—all action verbs or all nouns—so lists read effortlessly.",
+      "detailedExplanation": "Common slip: mixing \"Collect data\", \"Analyzing metrics\", and \"A final report.\"",
+      "practicalExample": "Parallel: \"Collect data, analyze metrics, and publish the report.\"",
+      "relatedConcepts": [
+        "edu_proofreading_editing_stages",
+        "edu_transitions_cohesion"
+      ],
+      "commonQuestions": [
+        "What is parallel structure?",
+        "Give a before-and-after example."
+      ],
+      "searchKeywords": [
+        "parallelism",
+        "bullet style",
+        "grammar clarity"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_transition_from_notes_to_prose",
+      "canonicalName": "From Outline Bullets to Cohesive Paragraphs",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Drafting",
+      "definition": "Expand each outline bullet into a topic sentence backed by 2–3 evidence/explanation sentences, adding connectors so ideas flow logically rather than reading like pasted bullet notes.",
+      "simpleExplanation": "Turn each bullet point into a full mini-story: state it, prove it, explain why it matters.",
+      "detailedExplanation": "Avoid copying raw bullet fragments back-to-back into formal essays.",
+      "practicalExample": "Expanding bullet \"Cost barrier\" into a 4-sentence PEEL paragraph citing comparative tuition data.",
+      "relatedConcepts": [
+        "edu_english_essay_paragraphs",
+        "edu_essay_writing"
+      ],
+      "commonQuestions": [
+        "How do I stop my essay from sounding choppy?",
+        "Turning notes into paragraphs?"
+      ],
+      "searchKeywords": [
+        "choppy writing",
+        "outline to essay",
+        "drafting"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_academic_email_cover_note",
+      "canonicalName": "Submitting Academic Work With a Cover Note",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Communication",
+      "definition": "Professional assignment or manuscript cover letters/emails summarize submission title, file name/format, word count, compliance notes, and concise author contact info.",
+      "simpleExplanation": "A polite 4-line note when emailing a professor makes your submission look sharp and organized.",
+      "detailedExplanation": "Double-check the attachment is actually attached before clicking send!",
+      "practicalExample": "Journal cover letter explaining why the paper fits scope plus confirming no dual submission.",
+      "relatedConcepts": [
+        "edu_office_emails_edu",
+        "edu_peer_review_publishing"
+      ],
+      "commonQuestions": [
+        "What goes in a journal submission cover letter?",
+        "Format for emailing an assignment?"
+      ],
+      "searchKeywords": [
+        "cover letter",
+        "submission email",
+        "attachment check"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_zero_plagiarism_code_citing",
+      "canonicalName": "Citing Code Snippets & Open-Source Libraries",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Academic Integrity",
+      "definition": "Academic software projects must attribute borrowed code blocks, templates, libraries, and pretrained assets via comments, README Credits, license files (MIT/Apache), and Reference entries.",
+      "simpleExplanation": "Just like quoting a book, credit borrowed code or libraries—never pretend a GitHub template is 100% yours.",
+      "detailedExplanation": "Verify license compatibility before redistributing open-source assets.",
+      "practicalExample": "Adding `// Adapted from ... (MIT License)` above a helper utility and listing packages in README.",
+      "relatedConcepts": [
+        "edu_plagiarism_basics",
+        "edu_documentation_readme_academic"
+      ],
+      "commonQuestions": [
+        "Is using StackOverflow code plagiarism in college?",
+        "How do you cite a GitHub repo?"
+      ],
+      "searchKeywords": [
+        "code citation",
+        "open source license",
+        "mit license",
+        "software ethics"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_academic_voice_nuance",
+      "canonicalName": "Handling Contradictory Evidence Honestly",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Argumentation",
+      "definition": "Mature academic writing acknowledges conflicting published findings rather than cherry-picking supportive studies, proposing plausible reasons (sample size, context, measurement differences).",
+      "simpleExplanation": "Admitting “Study A found X, Study B found Y” makes you sound way smarter and more trustworthy than hiding Study B.",
+      "detailedExplanation": "Cherry-picking weakens peer-review credibility fatally.",
+      "practicalExample": "Explaining opposite battery-life results stemmed from indoor vs cold-outdoor test temperatures.",
+      "relatedConcepts": [
+        "edu_literature_review",
+        "edu_counterargument_rebuttal"
+      ],
+      "commonQuestions": [
+        "What is cherry-picking in research?",
+        "What if two peer-reviewed papers disagree?"
+      ],
+      "searchKeywords": [
+        "cherry picking",
+        "conflicting evidence",
+        "objectivity"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_copywriting_avoid_jargon",
+      "canonicalName": "Managing Jargon & Reader Audience Awareness",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Style",
+      "definition": "Calibrate technical depth to the target reader: specialist journals accept domain shorthand, while interdisciplinary committees and lay readers require brief plain-English definitions.",
+      "simpleExplanation": "Know who’s grading your paper—define tricky terms once if someone outside your niche will read it.",
+      "detailedExplanation": "Avoid sprinkling buzzwords purely to sound smart when simpler accurate words work better.",
+      "practicalExample": "Defining *latency* as \"request-to-response delay in milliseconds\" for a business committee report.",
+      "relatedConcepts": [
+        "edu_plain_language_summary",
+        "edu_academic_tone"
+      ],
+      "commonQuestions": [
+        "Should I use heavy jargon in essays?",
+        "How to write for mixed-background readers?"
+      ],
+      "searchKeywords": [
+        "jargon",
+        "audience",
+        "readability"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_aw_hook_intro_techniques",
+      "canonicalName": "Effective Essay Introduction Hooks",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Drafting",
+      "definition": "Strong openings engage readers cleanly via a concise verified statistic, crisp puzzle/question, brief real-world scenario, or scholarly tension—avoiding clichés like \"Since the dawn of time.\"",
+      "simpleExplanation": "Skip “since ancient times…”—open straight with one sharp fact or question that makes readers care!",
+      "detailedExplanation": "Move quickly from hook → brief background context → exact scope → thesis statement.",
+      "practicalExample": "Opening an energy essay with the exact share of daytime peak load covered by rooftop solar.",
+      "relatedConcepts": [
+        "edu_essay_writing",
+        "edu_thesis_statement"
+      ],
+      "commonQuestions": [
+        "What opening lines should I avoid in essays?",
+        "Good hooks for academic papers?"
+      ],
+      "searchKeywords": [
+        "essay hook",
+        "opening line",
+        "introduction"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_aw_topic_narrowing_funnel",
+      "canonicalName": "Funnel Approach for Broad-to-Narrow Introductions",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Structure",
+      "definition": "The funnel model opens with the broad context domain, progressively narrows toward a specific problem/population, highlights the gap, and lands on the precise thesis or research objective.",
+      "simpleExplanation": "Start wide like a funnel mouth and squeeze neatly down to your exact single question at the tip!",
+      "detailedExplanation": "Keep the wide opening brief (1–2 sentences) rather than drifting into irrelevant history.",
+      "practicalExample": "Education → Digital exams → Connectivity disruptions → Resilient CBT retry protocols.",
+      "relatedConcepts": [
+        "edu_aw_hook_intro_techniques",
+        "edu_problem_statement"
+      ],
+      "commonQuestions": [
+        "What is the funnel method for intros?",
+        "How broad should sentence 1 be?"
+      ],
+      "searchKeywords": [
+        "funnel intro",
+        "narrowing scope",
+        "academic intro"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_aw_nominalization_fix",
+      "canonicalName": "Reducing Heavy Nominalizations for Clarity",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Style",
+      "definition": "Nominalizations turn lively verbs into stiff nouns (*conduct an investigation of* → *investigate*; *provide a demonstration of* → *demonstrate*), slowing reader comprehension.",
+      "simpleExplanation": "Swap clunky noun-chains back into sharp action verbs—your writing instantly breathes!",
+      "detailedExplanation": "Keep standard discipline terms (*normalization*, *photosynthesis*), trimming only unnecessary padded wrappers.",
+      "practicalExample": "\"Perform an evaluation of the algorithm\" → \"Evaluate the algorithm.\"",
+      "relatedConcepts": [
+        "edu_conciseness_editing",
+        "edu_academic_tone"
+      ],
+      "commonQuestions": [
+        "What is a nominalization?",
+        "Examples of verb upgrades?"
+      ],
+      "searchKeywords": [
+        "nominalization",
+        "active verbs",
+        "clarity"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_aw_apa_journal_vs_book_vs_web",
+      "canonicalName": "APA 7 Format Quick Guide (Journal, Book, Website)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Citation Styles",
+      "definition": "APA 7 standard patterns—Journal: `Author, A. A. (Year). Title. *Journal*, *Vol*(Issue), pages. https://doi.org/...` | Book: `Author, A. A. (Year). *Title*. Publisher.` | Web: `Author/Org. (Year). *Page title*. Site. URL`.",
+      "simpleExplanation": "Check the core four pieces every time: **Who, When, What, and Where**—in sentence case for titles!",
+      "detailedExplanation": "Use hanging indents (0.5 in) and omit \"Retrieved from\" unless content changes dynamically (e.g., wikis).",
+      "practicalExample": "Italicizing *Journal Name* and *Volume*, keeping issue number `(2)` roman.",
+      "relatedConcepts": [
+        "edu_apa_style",
+        "edu_doi_isbn_issn"
+      ],
+      "commonQuestions": [
+        "What gets italicized in APA 7?",
+        "Difference between sentence case and title case?"
+      ],
+      "searchKeywords": [
+        "apa journal format",
+        "apa book format",
+        "hanging indent"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_aw_ieee_format_patterns",
+      "canonicalName": "IEEE Reference Patterns (Journal, Conference, Web)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Citation Styles",
+      "definition": "IEEE orders references numerically `[1]` by first appearance: Journal `A. Author, \"Title,\" *J. Abbrev.*, vol. x, no. y, pp. z, Month Year.` | Conf: `in *Proc. Conf.*, Year, pp. z.`",
+      "simpleExplanation": "Notice IEEE puts article titles inside quotes, initials before last name, and numbers in order cited!",
+      "detailedExplanation": "Repeat `[1]` later whenever citing the same source—never assign a duplicate entry.",
+      "practicalExample": "`[1] A. Vaswani et al., \"Attention is all you need,\" in *Adv. Neural Inf. Process. Syst.*, 2017.`",
+      "relatedConcepts": [
+        "edu_ieee_style",
+        "edu_reference_managers"
+      ],
+      "commonQuestions": [
+        "How do you format a conference paper in IEEE?",
+        "Can IEEE use et al. for 6+ authors?"
+      ],
+      "searchKeywords": [
+        "ieee format",
+        "conference citation",
+        "numbered references"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_aw_literature_gap_phrases",
+      "canonicalName": "Sentence Frames for Academic Synthesis & Gaps",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Drafting",
+      "definition": "Reusable unbiased academic frames clarify scholarly positioning: *\"Prior work establishes…\"*, *\"However, less attention has been paid to…\"*, *\"Collectively, these studies indicate…\"*, *\"By contrast, our work…\"*.",
+      "simpleExplanation": "Clean starter phrases keep academic tone sharp without sounding robotic or repetitive!",
+      "detailedExplanation": "Always plug real cited evidence directly into every frame—phrases never replace citations.",
+      "practicalExample": "\"While prior benchmarks evaluate latency under steady load, few examine cold-start memory spikes.\"",
+      "relatedConcepts": [
+        "edu_synthesis_vs_summary_lit",
+        "edu_hedging_academic_writing"
+      ],
+      "commonQuestions": [
+        "Good phrases to introduce a research gap?",
+        "Phrases to compare two authors smoothly?"
+      ],
+      "searchKeywords": [
+        "sentence frames",
+        "academic phrasebank",
+        "gap phrases"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_aw_hanging_indent_layout",
+      "canonicalName": "Manuscript Layout Basics (Margins, Spacing, Fonts)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Formatting",
+      "definition": "Standard readable layouts use 1-inch margins, serif/clean sans fonts (11–12 pt Times/Georgia/Calibri/Arial), 1.5 or double line spacing for drafts, left-aligned or neatly justified text, and clear page numbers.",
+      "simpleExplanation": "Give your reader’s eyes breathing room—clean margins and spacing make good work look instantly polished!",
+      "detailedExplanation": "Always obey university/journal template overrides strictly before submitting.",
+      "practicalExample": "Using consistent 12 pt serif, 1.5 spacing, and numbered bottom-right pages on a term report.",
+      "relatedConcepts": [
+        "edu_style_consistency_check",
+        "edu_assignments_guide"
+      ],
+      "commonQuestions": [
+        "Standard font size and margin for college essays?",
+        "Left-aligned vs justified text?"
+      ],
+      "searchKeywords": [
+        "margins",
+        "line spacing",
+        "font size",
+        "layout"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_aw_table_rules_academic",
+      "canonicalName": "Academic Table Design (Booktabs Rule)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Visual Data",
+      "definition": "Clean scholarly tables avoid vertical grid clutter, using three crisp horizontal rules (top, below header, bottom), left-aligned text, right-aligned numbers, consistent decimal places, and explicit units in column headers.",
+      "simpleExplanation": "Ditch heavy spreadsheet grid boxes—three neat horizontal lines make data tables look journal-ready!",
+      "detailedExplanation": "Bold the winning metric cleanly without garish neon highlights.",
+      "practicalExample": "Headers: `Method | Accuracy (%) | Latency (ms)` with values rounded uniformly to 1 decimal.",
+      "relatedConcepts": [
+        "edu_tables_figures_captions",
+        "edu_data_visualization_honesty"
+      ],
+      "commonQuestions": [
+        "Why avoid vertical lines in research tables?",
+        "Should decimal places align in table columns?"
+      ],
+      "searchKeywords": [
+        "booktabs",
+        "clean tables",
+        "units in headers"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_aw_appendix_vs_body",
+      "canonicalName": "Deciding What Belongs in the Appendix",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Structure",
+      "definition": "Appendices hold bulky supporting materials (full questionnaires, ethics forms, raw benchmark dumps, long code listings, supplementary derivations) that interrupt reading flow yet confirm rigor.",
+      "simpleExplanation": "Keep the main story crisp and readable—put extra bulky questionnaires or raw tables neatly in the back Appendix!",
+      "detailedExplanation": "Never hide core essential findings solely in an Appendix; cite every Appendix explicitly (\"see Appendix A\").",
+      "practicalExample": "Placing the 20-item blank survey instrument inside Appendix B.",
+      "relatedConcepts": [
+        "edu_technical_report_writing",
+        "edu_thesis_chapters_blueprint"
+      ],
+      "commonQuestions": [
+        "Does appendix text count toward essay word limits?",
+        "What should NOT go into an appendix?"
+      ],
+      "searchKeywords": [
+        "appendix",
+        "supplementary material",
+        "word limit"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_aw_reading_matrix_columns",
+      "canonicalName": "Annotated Notes Template for Reading Papers",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Research Writing",
+      "definition": "Save one structured 8-field card per paper: Citation/DOI, Problem, Research Question, Method/Model, Dataset/Sample, Main Result, Key Limitation, Relevance to My Work.",
+      "simpleExplanation": "Jot 8 tiny boxes for every paper you read so you never forget which PDF said what!",
+      "detailedExplanation": "Directly powers synthesis matrices and cuts literature-review drafting time sharply.",
+      "practicalExample": "Keeping a CSV or Zotero note card tagged by theme for every downloaded paper.",
+      "relatedConcepts": [
+        "edu_active_reading_synthesis_matrix",
+        "edu_reading_research_papers_3pass"
+      ],
+      "commonQuestions": [
+        "How do I remember 30 papers during thesis writing?",
+        "Best template for paper notes?"
+      ],
+      "searchKeywords": [
+        "paper notes",
+        "reading template",
+        "zotero notes"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_aw_avoiding_absolutes_claims",
+      "canonicalName": "Avoiding Overgeneralizations & Unsupported Absolutes",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Style",
+      "definition": "Words like *always*, *never*, *proves*, *everyone*, *obviously*, and *undoubtedly* invite instant rebuttal; qualify claims precisely to the actual evidence scope.",
+      "simpleExplanation": "Swap “everyone knows…” and “always proves…” for exact measured facts!",
+      "detailedExplanation": "Especially scrutinized in argumentative essays, research discussions, and peer review.",
+      "practicalExample": "Weak: \"Online learning always fails.\" Strong: \"Several cohorts reported lower completion without active check-ins.\"",
+      "relatedConcepts": [
+        "edu_hedging_academic_writing",
+        "edu_fact_vs_opinion_writing"
+      ],
+      "commonQuestions": [
+        "Why avoid \"obviously\" and \"always\" in essays?",
+        "How to fix an overgeneralization?"
+      ],
+      "searchKeywords": [
+        "overgeneralization",
+        "absolutes",
+        "evidence precision"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_aw_pronoun_clarity_this",
+      "canonicalName": "Fixing Ambiguous \"This\" / \"It\" References",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Editing",
+      "definition": "Unanchored pronouns (*\"This shows…\"*) confuse readers when the prior sentence holds multiple nouns; always attach a crisp summary noun (*\"This latency spike shows…\"*).",
+      "simpleExplanation": "Whenever you write “This shows…”, add a noun right after “This” so readers know *which* thing you mean!",
+      "detailedExplanation": "Instant readability upgrade during line-editing passes.",
+      "practicalExample": "Weak: \"This increased costs.\" Strong: \"This supply delay increased transport costs.\"",
+      "relatedConcepts": [
+        "edu_transitions_cohesion",
+        "edu_proofreading_editing_stages"
+      ],
+      "commonQuestions": [
+        "Why is naked \"this\" confusing in writing?",
+        "Quick edit trick for pronoun clarity?"
+      ],
+      "searchKeywords": [
+        "pronoun clarity",
+        "naked this",
+        "editing"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_aw_sentence_length_variety",
+      "canonicalName": "Sentence Length & Readability Pacing",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Style",
+      "definition": "Mix medium explanatory sentences (15–22 words) with crisp shorter emphasis lines (8–12 words); break breathless 45-word run-ons into two clean statements.",
+      "simpleExplanation": "If you run out of breath reading a sentence aloud, split it cleanly in two!",
+      "detailedExplanation": "Clear prose signals confident mastery—complexity lives in ideas, never tangled grammar.",
+      "practicalExample": "Splitting a 52-word methodology sentence into one setup line plus one measurement line.",
+      "relatedConcepts": [
+        "edu_conciseness_editing",
+        "edu_proofreading_editing_stages"
+      ],
+      "commonQuestions": [
+        "Ideal average sentence length for academic writing?",
+        "Do long sentences sound smarter?"
+      ],
+      "searchKeywords": [
+        "readability",
+        "sentence length",
+        "run on"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_aw_citation_needed_rule",
+      "canonicalName": "What Requires Citation vs Common Knowledge",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Academic Integrity",
+      "definition": "Cite exact statistics, quotes, specialized theories, visuals, code, datasets, and non-obvious claims; widely undisputed textbook facts (*Water boils at 100 °C at 1 atm*) are common knowledge and skip citation. When unsure, cite!",
+      "simpleExplanation": "Numbers, quotes, charts, and specific studies ALWAYS need credit; basic universal facts don’t—when in doubt, cite it!",
+      "detailedExplanation": "Note common knowledge varies by audience/discipline.",
+      "practicalExample": "No citation for \"Earth orbits the Sun\"; cite exact source for \"2024 global solar additions reached X GW.\"",
+      "relatedConcepts": [
+        "edu_citation_reference_bibliography",
+        "edu_plagiarism_basics"
+      ],
+      "commonQuestions": [
+        "Do I have to cite common facts like boiling point of water?",
+        "When in doubt should I cite?"
+      ],
+      "searchKeywords": [
+        "common knowledge",
+        "when to cite",
+        "statistics citation"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_aw_self_editing_reverse_outline",
+      "canonicalName": "Reverse Outlining for Structural Revision",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Editing",
+      "definition": "After drafting, list each paragraph’s *actual* main point in one line in order. Spot duplicates, drifting tangents, missing bridges, or paragraphs packing 3 clashing ideas immediately.",
+      "simpleExplanation": "Write a 1-line summary of each finished paragraph—if it reads messy, move or split paragraphs cleanly!",
+      "detailedExplanation": "One of the fastest tools for fixing long essays and thesis chapters.",
+      "practicalExample": "Discovering paragraphs 4 and 7 repeat the exact same cost limitation and merging them.",
+      "relatedConcepts": [
+        "edu_proofreading_editing_stages",
+        "edu_essay_writing"
+      ],
+      "commonQuestions": [
+        "What is reverse outlining?",
+        "How do I fix a disorganized essay draft?"
+      ],
+      "searchKeywords": [
+        "reverse outline",
+        "structural edit",
+        "paragraph order"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_aw_literature_synthesis_chronology",
+      "canonicalName": "Thematic vs Chronological vs Methodological Lit Reviews",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Research Writing",
+      "definition": "Choose review structure to fit your story: *Chronological* tracks historical evolution, *Thematic* groups concepts/debates, and *Methodological* contrasts techniques/algorithms/designs.",
+      "simpleExplanation": "Pick the grouping that helps your reader see patterns fastest—themes usually beat plain date lists!",
+      "detailedExplanation": "Hybrid outlines work cleanly (thematic sections ordered chronologically inside each theme).",
+      "practicalExample": "Comparing rule-based, classical ML, and neural methods across separate subsections.",
+      "relatedConcepts": [
+        "edu_literature_review",
+        "edu_active_reading_synthesis_matrix"
+      ],
+      "commonQuestions": [
+        "Best way to organize a literature review chapter?",
+        "When is chronological order best?"
+      ],
+      "searchKeywords": [
+        "thematic review",
+        "chronological review",
+        "methodological review"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_aw_grant_executive_letter",
+      "canonicalName": "Letter of Inquiry (LOI) for Grants & Projects",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Proposals",
+      "definition": "An LOI is a concise 1–2 page pitch summarizing organizational/team capability, problem urgency, proposed plan, rough budget ask, and measurable impact—inviting funders to request a full proposal.",
+      "simpleExplanation": "Think of an LOI as a sharp 1-page preview before writing a giant 20-page grant proposal!",
+      "detailedExplanation": "Follow exact funder character/page caps strictly.",
+      "practicalExample": "Submitting a 1-page LOI pitching a rural library tablet-lending pilot.",
+      "relatedConcepts": [
+        "edu_proposal_writing_academic",
+        "edu_educational_grants"
+      ],
+      "commonQuestions": [
+        "Difference between LOI and full grant proposal?",
+        "How long should an LOI be?"
+      ],
+      "searchKeywords": [
+        "letter of inquiry",
+        "loi",
+        "grant pitch"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_aw_meeting_report_memo",
+      "canonicalName": "Academic & Lab Memos",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Reports",
+      "definition": "A memo (`TO / FROM / DATE / SUBJECT`) delivers one concise internal update, policy reminder, or project decision swiftly with action items bolded at the top.",
+      "simpleExplanation": "Short internal note: who it’s for, what changed, and what needs doing—all on one clean page!",
+      "detailedExplanation": "Include owners and exact due dates in action bullets.",
+      "practicalExample": "Circulating a 1-page project memo notifying teammates of API endpoint freeze date.",
+      "relatedConcepts": [
+        "edu_office_emails_edu",
+        "edu_technical_report_writing"
+      ],
+      "commonQuestions": [
+        "Format header of a formal memo?",
+        "Memo vs email vs report?"
+      ],
+      "searchKeywords": [
+        "memo",
+        "memorandum",
+        "action items"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_aw_persuasive_ethos_pathos_logos",
+      "canonicalName": "Rhetorical Appeals (Ethos, Pathos, Logos)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Argumentation",
+      "definition": "*Ethos* builds credibility (fair tone, authoritative sources), *Logos* drives logic/evidence (data, clear reasoning), and *Pathos* evokes human relevance ethically—academic essays lead with Logos + Ethos.",
+      "simpleExplanation": "Trustworthy sources (Ethos), hard proof (Logos), and why it matters to real humans (Pathos)!",
+      "detailedExplanation": "Avoid manipulative emotional language substituting for weak evidence.",
+      "practicalExample": "Citing verified public health data (Logos) from peer-reviewed authors (Ethos) on student sleep impact (Pathos).",
+      "relatedConcepts": [
+        "edu_argumentative_essay",
+        "edu_craap_source_evaluation"
+      ],
+      "commonQuestions": [
+        "Difference between ethos, pathos, and logos?",
+        "Which appeal leads scientific papers?"
+      ],
+      "searchKeywords": [
+        "ethos",
+        "pathos",
+        "logos",
+        "rhetoric"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_aw_logical_fallacies_writing",
+      "canonicalName": "Common Logical Fallacies to Avoid in Essays",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Argumentation",
+      "definition": "Watch classic reasoning traps: *Straw Man* (distorting opponent), *Ad Hominem* (attacking person), *False Dichotomy* (only 2 options), *Hasty Generalization* (tiny anecdote), *Appeal to Authority* (unrelated expert), and *Circular Reasoning*.",
+      "simpleExplanation": "Attack weak *evidence*, never the person—and watch out for fake “either A or doom!” choices!",
+      "detailedExplanation": "Spotting fallacies strengthens both essay rebuttals and verbal critical-reasoning tests.",
+      "practicalExample": "False dichotomy: \"Either ban all phones on campus or grades collapse.\"",
+      "relatedConcepts": [
+        "edu_counterargument_rebuttal",
+        "edu_aptitude_critical_reasoning"
+      ],
+      "commonQuestions": [
+        "What is a straw man fallacy?",
+        "Give an example of ad hominem."
+      ],
+      "searchKeywords": [
+        "logical fallacies",
+        "straw man",
+        "ad hominem",
+        "false dichotomy"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_aw_translating_code_docs",
+      "canonicalName": "Technical Documentation Style (API & Architecture Specs)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Technical Docs",
+      "definition": "Clear software docs state audience, quick-start commands, architecture diagram, endpoint schemas (inputs, outputs, error codes), edge cases, and copy-pasteable minimal verified examples.",
+      "simpleExplanation": "Write specs clearly enough that a new teammate runs your endpoint correctly on the very first try!",
+      "detailedExplanation": "Keep docs updated alongside code changes so examples never rot silently.",
+      "practicalExample": "Documenting HTTP 400/401/404 response payloads clearly in an OpenAPI/README spec.",
+      "relatedConcepts": [
+        "edu_documentation_readme_academic",
+        "edu_srs_requirements_doc"
+      ],
+      "commonQuestions": [
+        "What makes API documentation good?",
+        "Why document error codes too?"
+      ],
+      "searchKeywords": [
+        "api docs",
+        "technical writing",
+        "openapi",
+        "spec"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_aw_book_review_academic",
+      "canonicalName": "Academic Book Review Structure",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Essays",
+      "definition": "An academic book review summarizes core thesis briefly (~25%), evaluates scholarship, evidence, organization, and gaps critically (~60%), and identifies ideal readership (~15%).",
+      "simpleExplanation": "Don’t just retell every chapter—spend most space judging how well the author proved their point!",
+      "detailedExplanation": "Avoid spoiling fiction plots; cite specific chapters/pages for concrete observations.",
+      "practicalExample": "Assessing whether a textbook balances intuitive analogies cleanly with rigorous exercises.",
+      "relatedConcepts": [
+        "edu_critical_review_critique",
+        "edu_essay_writing"
+      ],
+      "commonQuestions": [
+        "Difference between book report and book review?",
+        "What % should summary take in a review?"
+      ],
+      "searchKeywords": [
+        "book review",
+        "book report",
+        "critical evaluation"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_aw_graphical_abstract",
+      "canonicalName": "Graphical Abstracts & Visual Summaries",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Visual Communication",
+      "definition": "A graphical abstract is one clean visual panel summarizing a study’s input, method, and main takeaway at a glance for journal feeds and social science communication.",
+      "simpleExplanation": "A single tidy comic-strip style graphic showing Problem → Method → Result in five seconds!",
+      "detailedExplanation": "Keep typography legible, arrows left-to-right, and color palette restrained.",
+      "practicalExample": "Three-box visual showing raw crop images → lightweight detector → early blight alert.",
+      "relatedConcepts": [
+        "edu_abstract_writing",
+        "edu_poster_academic_design"
+      ],
+      "commonQuestions": [
+        "What is a graphical abstract?",
+        "Best flow direction for visual abstracts?"
+      ],
+      "searchKeywords": [
+        "graphical abstract",
+        "visual summary",
+        "infographic"
+      ],
+      "difficulty": "graduate",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_aw_citation_multi_author_same_year",
+      "canonicalName": "Disambiguating Same-Author Same-Year Citations (2024a, 2024b)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Referencing",
+      "definition": "When citing two papers by the exact same author(s) published in the same year, append lowercase letters (`2024a`, `2024b`) ordered alphabetically by title in References.",
+      "simpleExplanation": "Same author + same year? Tag them `2024a` and `2024b` so readers know which paper is which!",
+      "detailedExplanation": "Standard across APA, Harvard, and Chicago Author–Date.",
+      "practicalExample": "`(Patel, 2024a)` vs `(Patel, 2024b)`.",
+      "relatedConcepts": [
+        "edu_apa_style",
+        "edu_citation_reference_bibliography"
+      ],
+      "commonQuestions": [
+        "How to cite two works by the same author in one year?",
+        "How are a and b ordered?"
+      ],
+      "searchKeywords": [
+        "2024a",
+        "same author",
+        "disambiguation"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_aw_direct_quote_accuracy",
+      "canonicalName": "Verifying Verbatim Quotes & Bracketed Edits",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Source Integration",
+      "definition": "Copy quotes verbatim including exact punctuation and capitalization; enclose any tiny clarifying additions or tense edits strictly inside square brackets `[like this]`.",
+      "simpleExplanation": "Never silently tweak words inside quotation marks—put your tiny helper clarifications inside `[square brackets]`!",
+      "detailedExplanation": "Include exact page numbers whenever quoting paginated books/articles.",
+      "practicalExample": "`\"She [the principal investigator] noted consistent gains\" (p. 14).`",
+      "relatedConcepts": [
+        "edu_block_quotes_ellipsis",
+        "edu_summarizing_vs_paraphrasing"
+      ],
+      "commonQuestions": [
+        "How do I clarify a pronoun inside a direct quote?",
+        "Always include page numbers for quotes?"
+      ],
+      "searchKeywords": [
+        "verbatim quote",
+        "square brackets",
+        "page number"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_aw_executive_slides_text_rule",
+      "canonicalName": "Slide Writing Density (6×6 Guideline)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Visual Communication",
+      "definition": "Presentation slides serve visual anchors—never printed scripts. Aim for concise phrases (one idea per slide, short scannable bullets, generous margins, ≥24 pt body font) while keeping detailed prose in speaker notes.",
+      "simpleExplanation": "Slides are billboards, not textbooks—short crisp points plus clean visuals keep eyes on *you*!",
+      "detailedExplanation": "Let charts carry numeric comparisons rather than crowded raw tables.",
+      "practicalExample": "Moving a 120-word paragraph into Speaker Notes while leaving a 10-word headline + bar chart on screen.",
+      "relatedConcepts": [
+        "edu_oral_presentation_grading",
+        "edu_poster_academic_design"
+      ],
+      "commonQuestions": [
+        "What is the 6x6 slide rule?",
+        "Minimum readable font size for presentations?"
+      ],
+      "searchKeywords": [
+        "slide design",
+        "6x6 rule",
+        "speaker notes"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_aw_grammar_homophones_academic",
+      "canonicalName": "Frequently Confused Academic Word Pairs",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Grammar & Mechanics",
+      "definition": "Watch classic traps during proofreading: *affect* (verb) vs *effect* (noun), *principal* (head/main) vs *principle* (rule), *complement* (completes) vs *compliment* (praise), *data are/is* (style-dependent consistency), *ensure* vs *insure*.",
+      "simpleExplanation": "Spell-check won’t catch real words used wrongly—read once specifically hunting look-alike twins!",
+      "detailedExplanation": "Maintain a personal watchlist of your own top 5 frequent slips.",
+      "practicalExample": "Correct: \"Temperature **affects** reaction rate; the **effect** is exponential.\"",
+      "relatedConcepts": [
+        "edu_proofreading_editing_stages",
+        "edu_english_error_spotting_placement"
+      ],
+      "commonQuestions": [
+        "Difference between affect and effect?",
+        "Principal vs principle?"
+      ],
+      "searchKeywords": [
+        "affect effect",
+        "principal principle",
+        "homophones",
+        "confusables"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_aw_writing_time_pomodoro_sprint",
+      "canonicalName": "Daily Writing Sprints & Word-Count Momentum",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Drafting",
+      "definition": "Sustained daily 30–60 minute writing blocks (\"300–500 clean draft words/day\") finish 10,000-word theses calmly in weeks, preventing late-night marathon burnout.",
+      "simpleExplanation": "Writing 400 words a day beats praying for a miraculous 5,000-word midnight burst!",
+      "detailedExplanation": "Log words drafted without judging quality until editing day.",
+      "practicalExample": "Drafting one thesis subsection every weekday morning before opening email.",
+      "relatedConcepts": [
+        "edu_pomodoro_technique",
+        "edu_perfectionism_first_draft"
+      ],
+      "commonQuestions": [
+        "Realistic daily writing target for a thesis?",
+        "How to stay consistent on long reports?"
+      ],
+      "searchKeywords": [
+        "writing sprint",
+        "daily words",
+        "thesis momentum"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_aw_copyright_fair_use_edu",
+      "canonicalName": "Copyright, Attribution & Reusing Figures Legally",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "academic_writing",
+      "subject": "Academic Writing",
+      "topic": "Academic Integrity",
+      "definition": "Copying published figures into a thesis or paper generally requires publisher permission or an open license (e.g., CC-BY) plus explicit source credit—fair use covers brief educational excerpts, never unrestricted republication.",
+      "simpleExplanation": "Redrawing your own diagram or picking CC-licensed graphics keeps you safe—always credit the original!",
+      "detailedExplanation": "Label adapted redraws explicitly: *\"Adapted from Author (Year), licensed CC BY 4.0.\"* ",
+      "practicalExample": "Obtaining RightsLink permission or recreating a classic block diagram cleanly with citation.",
+      "relatedConcepts": [
+        "edu_open_educational_resources",
+        "edu_plagiarism_basics"
+      ],
+      "commonQuestions": [
+        "Can I copy Google Images into my published paper?",
+        "Difference between adapted and reprinted figure?"
+      ],
+      "searchKeywords": [
+        "copyright",
+        "fair use",
+        "reusing figures",
+        "cc by"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (academic writing, citations, formatting & integrity standards)",
+      "lastVerifiedDate": "2026-12-26"
+    }
+  ]
 }

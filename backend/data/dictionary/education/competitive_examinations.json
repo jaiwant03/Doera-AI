@@ -8,14 +8,14 @@
     "domainLabel": "Education",
     "description": "Major entrance, civil service, graduate, and certification exams and their structures.",
     "schemaVersion": "1.0.0",
-    "datasetVersion": "0.1.0",
+    "datasetVersion": "1.0.0",
     "language": [
       "en"
     ],
-    "recordCount": 0,
-    "contentStatus": "scaffold_empty",
+    "recordCount": 102,
+    "contentStatus": "populated",
     "lastUpdated": "2026-12-26",
-    "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+    "provenance": "DOERA AI Verified Education Reference (adapted from established school, university & academic standards)",
     "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
     "specializedFieldsNote": "Optional specialized fields: conductingBody, eligibilityOverview, examPattern, syllabusAreas.",
     "recordSchema": {
@@ -31,6 +31,8 @@
         "aliases",
         "category",
         "subcategory",
+        "subject",
+        "topic",
         "simpleExplanation",
         "detailedExplanation",
         "practicalExample",
@@ -38,9 +40,3597 @@
         "commonQuestions",
         "searchKeywords",
         "difficulty",
-        "language"
+        "gradeLevel",
+        "language",
+        "mcqBank",
+        "interviewBank",
+        "examAnswerSections"
       ]
     }
   },
-  "records": []
+  "records": [
+    {
+      "id": "edu_competitive_exam_overview",
+      "canonicalName": "Competitive Examinations Overview",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Competitive Exams",
+      "topic": "Foundations",
+      "definition": "Competitive examinations rank large applicant pools for limited seats or jobs using standardized tests (entrance, civil service, banking, graduate, language) rather than absolute pass/fail bars.",
+      "simpleExplanation": "Unlike school finals where everyone can score 90%, competitive exams rank you against everyone else for limited seats.",
+      "detailedExplanation": "Key pillars: syllabus mapping, strong fundamentals, timed mock series, negative-marking discipline, error logs, and sustainable pacing.",
+      "practicalExample": "Preparing for JEE, NEET, GATE, CAT, or UPSC using official syllabus PDFs and 10 years of PYQs.",
+      "relatedConcepts": [
+        "edu_percentile_vs_percentage",
+        "edu_negative_marking",
+        "edu_mock_tests_analysis"
+      ],
+      "commonQuestions": [
+        "School exams vs competitive exams?",
+        "How do I start competitive exam prep?"
+      ],
+      "searchKeywords": [
+        "competitive exams",
+        "entrance exam",
+        "rank",
+        "selection"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_college_placement_interview",
+      "canonicalName": "College Placement Interview Questions & Prep",
+      "aliases": [
+        "campus placement interview",
+        "placement questions"
+      ],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Placements",
+      "topic": "Interviews",
+      "definition": "Campus placement interviews evaluate academic fundamentals (DSA, DBMS, OOP, OS, networks, core branch), project depth, aptitude/problem solving, communication clarity, and behavioral fit (STAR).",
+      "simpleExplanation": "Placement panels look for clear thinking, honest projects you actually built, solid basics, and calm team communication.",
+      "detailedExplanation": "Typical rounds: Online aptitude/coding screen → Technical Interview 1 (DSA + Core CS) → Technical/Managerial Interview 2 (Projects + System Basics) → HR Round (fit, strengths, goals).",
+      "practicalExample": "Answering \"Tell me about yourself\" concisely in 60–90 seconds linking degree, 2 shipped projects, and target role.",
+      "relatedConcepts": [
+        "edu_placement_technical_round_overview",
+        "edu_placement_cell_campus",
+        "edu_star_method_interviews"
+      ],
+      "commonQuestions": [
+        "Give me interview questions for a college placement.",
+        "How do I prepare for HR placement rounds?",
+        "Give me 10 placement interview questions."
+      ],
+      "searchKeywords": [
+        "placement interview",
+        "college placement",
+        "interview questions",
+        "hr round",
+        "technical interview",
+        "campus placement"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26",
+      "interviewBank": [
+        {
+          "category": "HR & Introduction",
+          "q": "Tell me about yourself.",
+          "tip": "Use Present → Past → Future in 60–90 seconds: current degree/strengths, 1–2 concrete projects/internships, and why this role excites you."
+        },
+        {
+          "category": "HR & Fit",
+          "q": "Why do you want to join our company and this specific role?",
+          "tip": "Connect one specific product, engineering practice, or mission fact about the company to your verified skills."
+        },
+        {
+          "category": "HR & Self-Awareness",
+          "q": "What are your biggest strengths and one area you are actively improving?",
+          "tip": "Back strengths with a quick result; pair a genuine minor growth area with the concrete habit improving it."
+        },
+        {
+          "category": "Behavioral (STAR)",
+          "q": "Tell me about a time you faced a difficult bug, setback, or failure and how you handled it.",
+          "tip": "Frame Situation → Task → Action → Result honestly; focus on diagnosis, ownership, and lessons learned."
+        },
+        {
+          "category": "Behavioral (Teamwork)",
+          "q": "Describe a disagreement inside a college project team and how you resolved it.",
+          "tip": "Show calm listening, objective criteria (tests/benchmarks/rubric), compromise, and clean outcome without blaming teammates."
+        },
+        {
+          "category": "Behavioral (Deadline)",
+          "q": "Give an example of working under a tight deadline with competing priorities.",
+          "tip": "Explain scoping MVP features, clear task splits, early risk communication, and on-time delivery."
+        },
+        {
+          "category": "Behavioral (Initiative)",
+          "q": "Tell me about something meaningful you learned or built outside regular syllabus requirements.",
+          "tip": "Highlight curiosity, self-direction, demo link/outcome, and practical takeaway."
+        },
+        {
+          "category": "Project Deep-Dive",
+          "q": "Walk me through your best final-year or portfolio project and the architecture decisions you made.",
+          "tip": "Explain problem, your exact individual contribution, tech choices + trade-offs, testing, and one future improvement."
+        },
+        {
+          "category": "Core CS — DBMS",
+          "q": "What is the difference between a primary key, candidate key, and foreign key? Why normalize to 3NF?",
+          "tip": "Candidate keys uniquely identify rows; one becomes primary; foreign links another table. 3NF removes transitive dependencies and anomalies."
+        },
+        {
+          "category": "Core CS — DBMS/SQL",
+          "q": "Explain ACID properties and the difference between WHERE and HAVING in SQL.",
+          "tip": "Atomicity, Consistency, Isolation, Durability. WHERE filters individual rows before grouping; HAVING filters aggregated groups."
+        },
+        {
+          "category": "Core CS — OOP",
+          "q": "Explain the four pillars of OOP with one real-world software example.",
+          "tip": "Encapsulation, Abstraction, Inheritance, Polymorphism—illustrate cleanly (e.g., Payment interface with Card/UPI subclasses)."
+        },
+        {
+          "category": "Core CS — DSA",
+          "q": "When would you choose a hash map, stack, queue, or binary search tree?",
+          "tip": "Hash map O(1) lookup, stack LIFO/recursion/undo, queue FIFO/BFS, balanced BST sorted range queries."
+        },
+        {
+          "category": "Core CS — Complexity",
+          "q": "Explain recursion, base case, stack overflow, and recursion vs iteration.",
+          "tip": "Base case stops infinite unwinding; each call consumes stack frame memory; iteration avoids call-stack overhead for simple loops."
+        },
+        {
+          "category": "Core CS — OS",
+          "q": "What is the difference between a process and a thread, and what causes a deadlock?",
+          "tip": "Processes isolate address spaces; threads share process memory. Deadlock requires mutual exclusion, hold-and-wait, no preemption, circular wait."
+        },
+        {
+          "category": "Core CS — Networks",
+          "q": "What happens step-by-step when you type a URL into a browser? (DNS, TCP, TLS, HTTP)",
+          "tip": "DNS lookup → TCP 3-way handshake → TLS encryption → HTTP GET → server response → browser DOM/CSS/JS rendering."
+        },
+        {
+          "category": "Web / API",
+          "q": "Difference between REST GET, POST, PUT, PATCH, and DELETE, plus common HTTP status codes (200, 201, 400, 401, 403, 404, 500)?",
+          "tip": "Map idempotency cleanly (GET/PUT/DELETE idempotent) and distinguish 401 unauthenticated vs 403 forbidden."
+        },
+        {
+          "category": "Problem Solving",
+          "q": "How would you optimize a slow search feature on a million-record table?",
+          "tip": "Profile query plan first; add appropriate index, avoid `SELECT *`, paginate results, consider caching hot reads."
+        },
+        {
+          "category": "Testing & Quality",
+          "q": "How do you verify your code works correctly before deploying or demoing?",
+          "tip": "Unit tests for happy path + edge cases (empty/null/boundary/zero), integration checks, error handling, and logging."
+        },
+        {
+          "category": "Situational",
+          "q": "What would you do if you realized you couldn’t meet a promised project milestone two days before the deadline?",
+          "tip": "Flag immediately with honest status, propose scoped deliverable options, and outline mitigation—never go silent."
+        },
+        {
+          "category": "Candidate Questions",
+          "q": "Do you have any questions for us?",
+          "tip": "Ask thoughtful questions about onboarding, team mentorship, how success is measured in the first 90 days, or current engineering challenges."
+        }
+      ]
+    },
+    {
+      "id": "edu_star_method_interviews",
+      "canonicalName": "STAR Method for Behavioral Interviews",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Placements",
+      "topic": "Interviews",
+      "definition": "STAR structures behavioral answers into **S**ituation (brief context), **T**ask (your goal), **A**ction (specific steps *you* took), and **R**esult (measurable outcome + lesson).",
+      "simpleExplanation": "Tell a crisp 90-second story with setup, your action, and the clear result—no rambling!",
+      "detailedExplanation": "Spend ~60% of speaking time on **Action** (\"I profiled… I refactored…\") rather than vague \"we\" descriptions.",
+      "practicalExample": "Debugging a failing API before demo day, isolating a race condition, cutting error rate to 0%.",
+      "relatedConcepts": [
+        "edu_college_placement_interview",
+        "edu_communication_school"
+      ],
+      "commonQuestions": [
+        "What does STAR stand for in interviews?",
+        "How long should a behavioral answer take?"
+      ],
+      "searchKeywords": [
+        "star method",
+        "behavioral interview",
+        "hr answer"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_resume_fresher_edu",
+      "canonicalName": "Fresher / Student Resume Essentials",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Placements",
+      "topic": "Career Prep",
+      "definition": "A strong student resume fits cleanly on 1 ATS-friendly page prioritizing contact/links, education, technical skills, 2–4 impactful quantified projects, internships, achievements, and certifications.",
+      "simpleExplanation": "Keep it 1 clean page, lead with real projects and results, and skip decorative graphics that confuse ATS scanners.",
+      "detailedExplanation": "Start project bullets with strong action verbs (*Built*, *Automated*, *Optimized*, *Tested*) plus concrete tech and measurable outcomes.",
+      "practicalExample": "\"Built React/Node quiz portal supporting 120+ practice items with automated Jest unit tests.\"",
+      "relatedConcepts": [
+        "edu_college_placement_interview",
+        "edu_digital_portfolios_github"
+      ],
+      "commonQuestions": [
+        "Should a fresher resume be 1 page?",
+        "What is ATS-friendly formatting?"
+      ],
+      "searchKeywords": [
+        "fresher resume",
+        "ats resume",
+        "cv",
+        "student resume"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_quant_aptitude",
+      "canonicalName": "Quantitative Aptitude",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Aptitude",
+      "topic": "Core Sections",
+      "definition": "Quantitative aptitude tests rapid numerical problem solving across percentages, profit/loss, ratios, averages, time-speed-distance, time-and-work, simple/compound interest, probability, and number properties.",
+      "simpleExplanation": "Quant is fast practical school math—ratios, speeds, interest, and percentages—without a calculator.",
+      "detailedExplanation": "Memorize fraction-percent equivalents, squares 1–30, cubes 1–15, and practice mental approximation under strict 45–60 second item pacing.",
+      "practicalExample": "If A completes a job in 10 days and B in 15 days, together they finish in (10×15)/(10+15) = 6 days.",
+      "relatedConcepts": [
+        "edu_aptitude_test_overview",
+        "edu_logical_reasoning_section",
+        "edu_verbal_ability_section"
+      ],
+      "commonQuestions": [
+        "Most important topics in quantitative aptitude?",
+        "Shortcut for time and work?"
+      ],
+      "searchKeywords": [
+        "quantitative aptitude",
+        "quant",
+        "percentages",
+        "time and work",
+        "speed distance"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_logical_reasoning_section",
+      "canonicalName": "Logical Reasoning (LR)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Aptitude",
+      "topic": "Core Sections",
+      "definition": "Logical reasoning evaluates structured deduction across seating arrangements, blood relations, syllogisms, coding-decoding, series/patterns, directions, puzzles, and statement-assumption arguments.",
+      "simpleExplanation": "LR is pure detective puzzles—draw clean grids or diagrams and never assume extra clues that weren’t stated.",
+      "detailedExplanation": "Use Venn diagrams for syllogisms and clean compass axes for direction tests.",
+      "practicalExample": "Drawing an 8-seat circle diagram facing center before placing left/right neighbor clues.",
+      "relatedConcepts": [
+        "edu_quant_aptitude",
+        "edu_verbal_ability_section"
+      ],
+      "commonQuestions": [
+        "How to solve syllogisms without mistakes?",
+        "Tips for seating arrangement puzzles?"
+      ],
+      "searchKeywords": [
+        "logical reasoning",
+        "lr",
+        "syllogism",
+        "seating arrangement",
+        "blood relations",
+        "puzzles"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_verbal_ability_section",
+      "canonicalName": "Verbal Ability & Reading Comprehension (VARC)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Aptitude",
+      "topic": "Core Sections",
+      "definition": "Verbal ability tests English precision across reading comprehension, para-jumbles, sentence correction, fill-in-the-blanks, vocabulary in context, synonyms/antonyms, and critical reasoning.",
+      "simpleExplanation": "Read carefully every day—spotting tone, grammar parallelisms, and main ideas beats cramming giant word lists.",
+      "detailedExplanation": "For para-jumbles, anchor opening topic sentences, pronoun references (*this, he, they*), and chronological transitions.",
+      "practicalExample": "Eliminating extreme words (*always*, *impossible*) in inference RC choices unless directly supported.",
+      "relatedConcepts": [
+        "edu_reading_comprehension_skill",
+        "edu_english_vocabulary_roots"
+      ],
+      "commonQuestions": [
+        "How to improve VARC scores?",
+        "Best trick for para-jumbles?"
+      ],
+      "searchKeywords": [
+        "verbal ability",
+        "varc",
+        "para jumbles",
+        "sentence correction",
+        "rc"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_data_interpretation_di",
+      "canonicalName": "Data Interpretation (DI)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Aptitude",
+      "topic": "Core Sections",
+      "definition": "Data interpretation extracts accurate conclusions from tables, bar/line/pie charts, radar plots, and caselets using fast ratio comparisons and percentage approximations.",
+      "simpleExplanation": "DI is smart chart math—check units, totals, and approximate before doing messy long division!",
+      "detailedExplanation": "Watch denominator traps: percentage *of A* vs *percentage more than B* changes the base completely.",
+      "practicalExample": "Comparing growth rate `(New − Old)/Old` rather than raw bar height when base years differ.",
+      "relatedConcepts": [
+        "edu_data_handling_charts_school",
+        "edu_quant_aptitude"
+      ],
+      "commonQuestions": [
+        "How to calculate DI faster without calculators?",
+        "Common trap in percentage-change DI?"
+      ],
+      "searchKeywords": [
+        "data interpretation",
+        "di",
+        "charts",
+        "caselet",
+        "approximation"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_jee_main_advanced",
+      "canonicalName": "JEE Main & JEE Advanced",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Entrance Exams",
+      "topic": "Engineering (India)",
+      "definition": "Joint Entrance Examination (JEE) Main (CBT) and Advanced admit students to Indian engineering institutes (NITs, IIITs, CFTIs, and IITs) testing Physics, Chemistry, and Mathematics from Grades 11–12.",
+      "simpleExplanation": "JEE is India’s main engineering entrance test—Main opens NITs/IIITs and qualifies top scorers for IIT Advanced.",
+      "detailedExplanation": "Requires deep conceptual clarity beyond memorization, multi-concept numerical problem solving, NCERT Chemistry mastery, and strict mock timing. Always confirm current year official NTA/IIT brochures for exact pattern/eligibility.",
+      "practicalExample": "Mastering mechanics, electrostatics, organic mechanisms, and calculus through graduated problem sets.",
+      "relatedConcepts": [
+        "edu_engineering_education",
+        "edu_competitive_exam_overview"
+      ],
+      "commonQuestions": [
+        "Difference between JEE Main and JEE Advanced?",
+        "Subjects tested in JEE?"
+      ],
+      "searchKeywords": [
+        "jee",
+        "jee main",
+        "jee advanced",
+        "iit",
+        "nit"
+      ],
+      "difficulty": "higher_secondary",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_neet_exam",
+      "canonicalName": "NEET-UG (Medical Entrance)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Entrance Exams",
+      "topic": "Medicine (India)",
+      "definition": "NEET-UG is India’s centralized undergraduate medical entrance exam for MBBS, BDS, and allied medical admissions testing Physics, Chemistry, and Biology (Botany + Zoology, heaviest weight).",
+      "simpleExplanation": "NEET is the national medical entrance exam where Biology counts for half the total score.",
+      "detailedExplanation": "Line-by-line mastery of NCERT Biology and Chemistry, formula accuracy in Physics, and disciplined OMR bubbling under timed pressure. Verify current year NMC/NTA brochure for exact rules.",
+      "practicalExample": "Practicing 180–200 timed MCQ drills focusing on zero negative-marking slips in Biology.",
+      "relatedConcepts": [
+        "edu_medical_education",
+        "edu_omr_sheet_rules"
+      ],
+      "commonQuestions": [
+        "What is the weightage of Biology in NEET?",
+        "Is NCERT enough for NEET Biology?"
+      ],
+      "searchKeywords": [
+        "neet",
+        "neet ug",
+        "mbbs entrance",
+        "biology weightage"
+      ],
+      "difficulty": "higher_secondary",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_gate_exam",
+      "canonicalName": "GATE (Graduate Aptitude Test in Engineering)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Entrance Exams",
+      "topic": "Postgraduate (India)",
+      "definition": "GATE tests undergraduate engineering, science, and humanities mastery (MCQ, MSQ, NAT + General Aptitude) for M.Tech/Ph.D. admissions (IITs/NITs/IISc) and select PSU recruitments.",
+      "simpleExplanation": "GATE opens doors to top Master’s/Ph.D. programs and public-sector engineering jobs—and validates core degree fundamentals!",
+      "detailedExplanation": "High weight on Engineering Mathematics + General Aptitude alongside core branch pillars (e.g., for CS: DSA, OS, DBMS, Networks, TOC, Compiler, Discrete Math, COA). Uses on-screen virtual calculator.",
+      "practicalExample": "Solving the last 15 years of GATE branch PYQs topic-wise reveals recurring conceptual patterns.",
+      "relatedConcepts": [
+        "edu_postgraduate_education",
+        "edu_numerical_answer_type_nat",
+        "edu_comprehension_multi_select_mcq"
+      ],
+      "commonQuestions": [
+        "Can 3rd-year students write GATE?",
+        "Types of questions in GATE?"
+      ],
+      "searchKeywords": [
+        "gate",
+        "mtech entrance",
+        "psu",
+        "virtual calculator"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_cat_exam",
+      "canonicalName": "CAT (Common Admission Test — MBA)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Entrance Exams",
+      "topic": "Management (India)",
+      "definition": "CAT is a computer-based MBA entrance exam (IIMs and top B-schools) evaluating three timed sections: VARC, DILR (Data Interpretation & Logical Reasoning), and QA (Quantitative Aptitude).",
+      "simpleExplanation": "CAT tests smart reading, tricky logic puzzles, and fast math—choosing *which* puzzles to skip matters as much as solving!",
+      "detailedExplanation": "Strong percentile scores pair with academics, work experience, WAT/essays, and personal interviews.",
+      "practicalExample": "Targeting 2 clean puzzle sets in DILR accurately instead of half-solving 4 sets.",
+      "relatedConcepts": [
+        "edu_management_education",
+        "edu_percentile_vs_percentage"
+      ],
+      "commonQuestions": [
+        "What are the three sections of CAT?",
+        "Is CAT tough without a math background?"
+      ],
+      "searchKeywords": [
+        "cat",
+        "iim",
+        "mba entrance",
+        "dilr",
+        "varc",
+        "qa"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_upsc_cse_exam",
+      "canonicalName": "UPSC Civil Services Examination (CSE)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Competitive Exams",
+      "topic": "Civil Services (India)",
+      "definition": "UPSC CSE selects India’s civil servants (IAS, IPS, IFS, etc.) via three rigorous stages: Prelims (objective GS + CSAT), Mains (9 descriptive essay/GS/optional papers), and Personality Test (interview).",
+      "simpleExplanation": "UPSC is a marathon test of broad general awareness, clear balanced writing, ethics, and calm judgment.",
+      "detailedExplanation": "Core pillars: NCERT foundations, standard polity/history/economy texts, daily current-affairs synthesis, disciplined answer-writing practice, and ethics case studies. Verify official annual notification.",
+      "practicalExample": "Practicing 150- and 250-word structured Mains answers linking theory to current governance examples.",
+      "relatedConcepts": [
+        "edu_subjective_vs_objective_exams",
+        "edu_indian_constitution_basics"
+      ],
+      "commonQuestions": [
+        "What are the three stages of UPSC CSE?",
+        "What is CSAT in UPSC Prelims?"
+      ],
+      "searchKeywords": [
+        "upsc",
+        "ias",
+        "ips",
+        "cse",
+        "prelims",
+        "mains",
+        "csat"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_ssc_ibps_banking",
+      "canonicalName": "SSC CGL, IBPS & SBI Banking Exams",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Competitive Exams",
+      "topic": "Government Jobs (India)",
+      "definition": "Central government and public-bank exams (SSC CGL, IBPS PO/Clerk, SBI PO) combine Quant, Reasoning, English, General/Banking Awareness, and Computer basics across Tier 1/2/interview stages.",
+      "simpleExplanation": "Bank and SSC exams reward super fast, accurate aptitude and steady current-affairs reading.",
+      "detailedExplanation": "Daily timed sectional quizzes + monthly current-affairs revisions are essential to clear sectional cutoffs.",
+      "practicalExample": "Clearing sectional cutoffs in Reasoning, English, and Quant simultaneously inside IBPS Prelims.",
+      "relatedConcepts": [
+        "edu_quant_aptitude",
+        "edu_data_interpretation_di"
+      ],
+      "commonQuestions": [
+        "Difference between SSC CGL and IBPS PO?",
+        "Do banking exams have sectional cutoffs?"
+      ],
+      "searchKeywords": [
+        "ssc cgl",
+        "ibps",
+        "sbi po",
+        "banking exams",
+        "sectional cutoff"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_cuet_exam",
+      "canonicalName": "CUET (Common University Entrance Test)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Entrance Exams",
+      "topic": "UG/PG Admissions (India)",
+      "definition": "CUET provides a unified computer-based entrance gateway to participating Indian Central and partner universities across Language, Domain Subjects, and General Test modules.",
+      "simpleExplanation": "One single entrance exam lets you apply to dozens of top universities instead of writing separate tests everywhere.",
+      "detailedExplanation": "Always verify specific university-program subject-mapping rules in official bulletins before registering.",
+      "practicalExample": "Checking that B.Sc. CS requires Mathematics + Language + General Test at your target university.",
+      "relatedConcepts": [
+        "edu_undergraduate_education",
+        "edu_university_types"
+      ],
+      "commonQuestions": [
+        "Who needs to write CUET?",
+        "How are domain subjects chosen?"
+      ],
+      "searchKeywords": [
+        "cuet",
+        "central university entrance",
+        "nta"
+      ],
+      "difficulty": "higher_secondary",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_clat_exam",
+      "canonicalName": "CLAT (Common Law Admission Test)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Entrance Exams",
+      "topic": "Law (India)",
+      "definition": "CLAT assesses passage-based comprehension across English, Current Affairs/GK, Legal Reasoning, Logical Reasoning, and Quantitative Techniques for National Law Universities (NLUs).",
+      "simpleExplanation": "CLAT tests fast reading and applying legal rules directly from passages—not memorizing giant law books!",
+      "detailedExplanation": "Focus on daily editorials, reading speed, and legal principle-fact deduction.",
+      "practicalExample": "Applying a contract-law passage rule neutrally to an unseen dispute scenario.",
+      "relatedConcepts": [
+        "edu_law_education",
+        "edu_reading_comprehension_skill"
+      ],
+      "commonQuestions": [
+        "Does CLAT require memorizing legal sections?",
+        "Sections tested in CLAT?"
+      ],
+      "searchKeywords": [
+        "clat",
+        "nlu",
+        "law entrance",
+        "legal reasoning"
+      ],
+      "difficulty": "higher_secondary",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_tnpsc_state_psc",
+      "canonicalName": "State PSC Exams (e.g., TNPSC, KPSC, MPSC)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Competitive Exams",
+      "topic": "State Civil Services",
+      "definition": "State Public Service Commissions recruit state administrative, group, and technical officers testing general studies, state history/culture/geography, aptitude, and official state language papers.",
+      "simpleExplanation": "State PSC exams mirror national civil-service tests but zoom in tightly on your state’s history, economy, and language.",
+      "detailedExplanation": "Group I–IV tiers vary by educational qualification (from Grade 10 up to Bachelor’s degree).",
+      "practicalExample": "Studying Tamil Nadu social-reform history and state textbook Samacheer fundamentals for TNPSC.",
+      "relatedConcepts": [
+        "edu_upsc_cse_exam",
+        "edu_subject_tamil"
+      ],
+      "commonQuestions": [
+        "How do State PSC exams differ from UPSC?",
+        "Are state textbooks important for PSC?"
+      ],
+      "searchKeywords": [
+        "tnpsc",
+        "state psc",
+        "group 1",
+        "group 2",
+        "group 4"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_ugc_net_exam",
+      "canonicalName": "UGC-NET & SET (Lectureship & JRF)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Competitive Exams",
+      "topic": "Academic Careers",
+      "definition": "UGC-NET assesses postgraduate candidates for Assistant Professor eligibility and Junior Research Fellowship (JRF) across Paper 1 (teaching/research aptitude) and Paper 2 (chosen subject).",
+      "simpleExplanation": "NET is the qualifying exam to become a college lecturer or win a research fellowship for a Ph.D.",
+      "detailedExplanation": "Paper 1 covers teaching aptitude, research methodology, comprehension, reasoning, higher-education systems, and ICT.",
+      "practicalExample": "Qualifying JRF awards a monthly Ph.D. stipend while pursuing doctoral research.",
+      "relatedConcepts": [
+        "edu_research_degrees_phd",
+        "edu_education_teaching_degrees"
+      ],
+      "commonQuestions": [
+        "Difference between JRF and Assistant Professor eligibility?",
+        "What is Paper 1 in UGC-NET?"
+      ],
+      "searchKeywords": [
+        "ugc net",
+        "jrf",
+        "set",
+        "lectureship",
+        "assistant professor"
+      ],
+      "difficulty": "graduate",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_sat_act_exams",
+      "canonicalName": "SAT and ACT (US/Global UG Admissions)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Entrance Exams",
+      "topic": "Global UG Exams",
+      "definition": "Digital SAT (Reading/Writing + Math, adaptive) and ACT (English, Math, Reading, Science, optional Writing) evaluate college readiness for US and global undergraduate admissions.",
+      "simpleExplanation": "Global undergrad tests that measure crisp reading, grammar, and high-school math speed.",
+      "detailedExplanation": "Check each target university’s current test-optional vs test-required policy directly.",
+      "practicalExample": "Taking official Bluebook adaptive Digital SAT practice exams to master timing.",
+      "relatedConcepts": [
+        "edu_study_abroad_overview",
+        "edu_benchmark_standardized_scoring"
+      ],
+      "commonQuestions": [
+        "Difference between SAT and ACT?",
+        "Is the Digital SAT adaptive?"
+      ],
+      "searchKeywords": [
+        "sat",
+        "act",
+        "digital sat",
+        "us undergrad"
+      ],
+      "difficulty": "higher_secondary",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_gre_gmat_exams",
+      "canonicalName": "GRE and GMAT (Global Graduate/MBA)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Entrance Exams",
+      "topic": "Global PG Exams",
+      "definition": "GRE General (Verbal, Quant, Analytical Writing) serves MS/Ph.D. and many MBA programs worldwide; GMAT Focus targets business schools (Quant, Verbal, Data Insights).",
+      "simpleExplanation": "GRE opens Master’s/Ph.D. programs across fields; GMAT is built specifically for business school admissions.",
+      "detailedExplanation": "Both use computer-adaptive scoring and last typically 5 years from test date. Verify exact program waivers.",
+      "practicalExample": "Targeting strong Quant percentile for MS Computer Science or Data Science applications.",
+      "relatedConcepts": [
+        "edu_study_abroad_overview",
+        "edu_postgraduate_education"
+      ],
+      "commonQuestions": [
+        "Difference between GRE and GMAT?",
+        "How long are GRE scores valid?"
+      ],
+      "searchKeywords": [
+        "gre",
+        "gmat",
+        "ms abroad",
+        "analytical writing"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_ielts_toefl_exams",
+      "canonicalName": "IELTS, TOEFL & PTE (English Proficiency)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Entrance Exams",
+      "topic": "Language Proficiency",
+      "definition": "International English proficiency tests certify Listening, Reading, Writing, and Speaking readiness for study abroad or migration (IELTS bands 0–9, TOEFL iBT 0–120, PTE 10–90).",
+      "simpleExplanation": "Universities abroad want proof you can follow lectures, write essays, and chat comfortably in English.",
+      "detailedExplanation": "Scores typically remain valid for 2 years. IELTS offers Academic vs General Training—always pick **Academic** for university degrees.",
+      "practicalExample": "Preparing structured Speaking Part-2 cue-card talks and Academic Task-1 graph summaries for IELTS.",
+      "relatedConcepts": [
+        "edu_comprehension_oral_listening_exam",
+        "edu_study_abroad_overview"
+      ],
+      "commonQuestions": [
+        "Difference between IELTS Academic and General?",
+        "IELTS vs TOEFL?"
+      ],
+      "searchKeywords": [
+        "ielts",
+        "toefl",
+        "pte",
+        "duolingo english test",
+        "english proficiency"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_nda_cds_afcat",
+      "canonicalName": "Defense Exams (NDA, CDS, AFCAT)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Competitive Exams",
+      "topic": "Defense (India)",
+      "definition": "Officer-entry defense exams combine written aptitude/math/English/GS tests with multi-day SSB psychological, group-task, and interview assessments plus medical standards.",
+      "simpleExplanation": "Defense exams test both your book smarts AND leadership, teamwork, integrity, and physical fitness at SSB.",
+      "detailedExplanation": "Verify age limits, marital/eligibility criteria, and physical standards on official recruitment portals.",
+      "practicalExample": "NDA admits after Grade 12; CDS/AFCAT admit graduates.",
+      "relatedConcepts": [
+        "edu_competitive_exam_overview",
+        "edu_communication_school"
+      ],
+      "commonQuestions": [
+        "Difference between NDA and CDS?",
+        "What happens during an SSB interview?"
+      ],
+      "searchKeywords": [
+        "nda",
+        "cds",
+        "afcat",
+        "ssb interview",
+        "defense"
+      ],
+      "difficulty": "higher_secondary",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_coding_patterns_interview",
+      "canonicalName": "Core DSA Coding Patterns for Interviews",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Placements",
+      "topic": "Technical Prep",
+      "definition": "Most placement coding problems map onto ~12 reusable patterns: Two Pointers, Sliding Window, Prefix Sum, Hashing, Binary Search, Recursion/Backtracking, Stack/Monotonic, BFS/DFS, Greedy, Heap, Union-Find, and DP.",
+      "simpleExplanation": "Spot the *pattern* instead of memorizing 500 random answers—one pattern unlocks 30 different problems!",
+      "detailedExplanation": "Always clarify input bounds, duplicates, empty inputs, and complexity targets before coding.",
+      "practicalExample": "Recognizing \"longest substring without repeating characters\" immediately as a Sliding Window + Hash Set task.",
+      "relatedConcepts": [
+        "edu_placement_technical_round_overview",
+        "edu_algorithms_basics"
+      ],
+      "commonQuestions": [
+        "Most common coding interview patterns?",
+        "How to explain brute force before optimizing?"
+      ],
+      "searchKeywords": [
+        "dsa patterns",
+        "sliding window",
+        "two pointers",
+        "dp",
+        "bfs",
+        "dfs"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_system_design_fresher",
+      "canonicalName": "System Design Basics for Grad Interviews",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Placements",
+      "topic": "Technical Prep",
+      "definition": "Fresh-grad system design covers basic client–server flow, REST APIs, database schema choice (SQL vs NoSQL), indexing, caching, load balancing, pagination, and rate limiting.",
+      "simpleExplanation": "Explain cleanly how an app serves 10,000 users at once without slowing down or losing data.",
+      "detailedExplanation": "Start with requirements → simple working diagram → bottleneck → targeted optimization (never over-engineer microservices on minute 1).",
+      "practicalExample": "Designing a URL shortener using base62 IDs, relational mapping, and Redis cache for hot redirects.",
+      "relatedConcepts": [
+        "edu_dbms_fundamentals",
+        "edu_computer_networks_school"
+      ],
+      "commonQuestions": [
+        "Do freshers get asked system design?",
+        "How to explain scaling a simple web app?"
+      ],
+      "searchKeywords": [
+        "system design",
+        "caching",
+        "load balancer",
+        "indexing",
+        "url shortener"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_aptitude_syllogisms",
+      "canonicalName": "Syllogisms & Venn Diagram Logic",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Aptitude",
+      "topic": "Logical Reasoning",
+      "definition": "Syllogisms test whether a conclusion strictly follows from given premises (*All*, *Some*, *No*, *Some not*) regardless of real-world truth.",
+      "simpleExplanation": "Even if a rule sounds silly (“All cats are phones”), accept it strictly and draw circles to test what MUST be true!",
+      "detailedExplanation": "Always test both minimum and maximum overlap diagrams before accepting \"must follow\" conclusions.",
+      "practicalExample": "\"All A are B\" and \"All B are C\" guarantees \"All A are C\"—never \"All C are A.\"",
+      "relatedConcepts": [
+        "edu_logical_reasoning_section",
+        "edu_mathematical_logic_school"
+      ],
+      "commonQuestions": [
+        "Common trap in syllogisms?",
+        "What is an Either–Or pair in syllogisms?"
+      ],
+      "searchKeywords": [
+        "syllogism",
+        "venn diagram",
+        "either or",
+        "premises"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_aptitude_coding_decoding",
+      "canonicalName": "Coding–Decoding & Letter-Position Shortcuts",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Aptitude",
+      "topic": "Logical Reasoning",
+      "definition": "Coding-decoding replaces letters/words/numbers using shifts, reversals, opposite pairs (A↔Z, B↔Y), or positional arithmetic (`EJOTY` = 5, 10, 15, 20, 25).",
+      "simpleExplanation": "Memorize `EJOTY` (5-10-15-20-25) so you find any letter’s alphabet number in half a second!",
+      "detailedExplanation": "Check letter-shift deltas first, then vowel/consonant rules, then reverse order.",
+      "practicalExample": "If `CAT` → `DBU` (+1 shift), then `DOG` → `EPH`.",
+      "relatedConcepts": [
+        "edu_logical_reasoning_section",
+        "edu_aptitude_number_series"
+      ],
+      "commonQuestions": [
+        "What is the EJOTY trick?",
+        "How to spot opposite letter pairs?"
+      ],
+      "searchKeywords": [
+        "coding decoding",
+        "ejoty",
+        "alphabet shift",
+        "reasoning"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_aptitude_number_series",
+      "canonicalName": "Number Series & Missing-Pattern Recognition",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Aptitude",
+      "topic": "Logical Reasoning",
+      "definition": "Solve number series systematically: check constant differences, second-level differences, ratios, squares/cubes ±1, primes, alternating sub-series, and Fibonacci sums.",
+      "simpleExplanation": "First write the gaps between numbers—the hidden pattern almost always pops right out!",
+      "detailedExplanation": "Check multiplicative/ratio jumps immediately if numbers triple or quadruple rapidly.",
+      "practicalExample": "`2, 6, 12, 20, 30, ?` → gaps `4, 6, 8, 10` → next gap `12` → **42**.",
+      "relatedConcepts": [
+        "edu_sequences_ap_gp",
+        "edu_logical_reasoning_section"
+      ],
+      "commonQuestions": [
+        "Checklist for tricky number series?",
+        "What are second-level differences?"
+      ],
+      "searchKeywords": [
+        "number series",
+        "missing number",
+        "sequence pattern"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_aptitude_blood_relations",
+      "canonicalName": "Blood Relations Family-Tree Mapping",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Aptitude",
+      "topic": "Logical Reasoning",
+      "definition": "Solve blood-relation puzzles cleanly using consistent tree notation (vertical parent→child, horizontal `=` spouses, `—` siblings, `+/−` gender only when explicitly stated).",
+      "simpleExplanation": "Draw a quick family stick-chart instead of guessing genders from names!",
+      "detailedExplanation": "Never assume gender from Indian or English names unless stated explicitly.",
+      "practicalExample": "Breaking down \"my mother’s only son’s daughter\" right-to-left from \"my\" clarifies the exact relation.",
+      "relatedConcepts": [
+        "edu_logical_reasoning_section",
+        "edu_aptitude_directions"
+      ],
+      "commonQuestions": [
+        "Can you assume gender from a name in reasoning?",
+        "How to solve pointing-at-a-photo questions?"
+      ],
+      "searchKeywords": [
+        "blood relations",
+        "family tree",
+        "pointing photo"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_aptitude_directions",
+      "canonicalName": "Direction Sense & Shadow Problems",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Aptitude",
+      "topic": "Logical Reasoning",
+      "definition": "Direction problems track net North–South and East–West displacement on a 2D compass grid, computing shortest straight-line distance via Pythagoras (`√(Δx² + Δy²)`).",
+      "simpleExplanation": "North cancels South, East cancels West—whatever’s left gives the shortest shortcut line!",
+      "detailedExplanation": "At sunrise (East), shadows fall West; at sunset (West), shadows fall East.",
+      "practicalExample": "3 km North + 4 km East → straight distance from start = `√(9+16) = 5 km` NE.",
+      "relatedConcepts": [
+        "edu_geometry_triangles_circles",
+        "edu_logical_reasoning_section"
+      ],
+      "commonQuestions": [
+        "Which direction does a morning shadow fall?",
+        "Shortest distance formula?"
+      ],
+      "searchKeywords": [
+        "direction sense",
+        "compass",
+        "shadow",
+        "pythagoras"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_aptitude_clocks_calendars",
+      "canonicalName": "Clocks & Calendar Aptitude Rules",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Aptitude",
+      "topic": "Quantitative Aptitude",
+      "definition": "Clock angle between hands at H:M = `|30H − 5.5M|`; calendar odd-days count remainders mod 7 (ordinary year = 1 odd day, leap year = 2 odd days; century leap only if divisible by 400).",
+      "simpleExplanation": "Minute hand races ahead of the hour hand at 5.5° every minute; calendar days simply repeat every 7!",
+      "detailedExplanation": "Remember 1900 was NOT a leap year (divisible by 100 but not 400), whereas 2000 WAS.",
+      "practicalExample": "At 3:00, angle = `|30(3) − 0| = 90°`.",
+      "relatedConcepts": [
+        "edu_quant_aptitude",
+        "edu_seasons_earth_rotation"
+      ],
+      "commonQuestions": [
+        "Formula for angle between clock hands?",
+        "Was 1900 a leap year?"
+      ],
+      "searchKeywords": [
+        "clock angle",
+        "calendar",
+        "odd days",
+        "leap year"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_aptitude_profit_loss_discount",
+      "canonicalName": "Profit, Loss, Markup & Successive Discounts",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Aptitude",
+      "topic": "Quantitative Aptitude",
+      "definition": "Profit/loss % always uses Cost Price (CP) as base; discounts use Marked Price (MP). Two successive discounts `a%` and `b%` combine to `a + b − ab/100` (less than `a + b`).",
+      "simpleExplanation": "A “50% + 50% off” sale isn’t free—it’s 50% off, then half of what’s left (75% off total)!",
+      "detailedExplanation": "Watch dishonest-weight and tax-after-discount phrasing closely.",
+      "practicalExample": "₹1,000 item with 20% then 10% discount sells for `1000 × 0.8 × 0.9 = ₹720` (28% total off).",
+      "relatedConcepts": [
+        "edu_fractions_decimals_percentages",
+        "edu_quant_aptitude"
+      ],
+      "commonQuestions": [
+        "Is 20%+10% discount equal to 30%?",
+        "Base for profit percentage?"
+      ],
+      "searchKeywords": [
+        "profit loss",
+        "discount",
+        "successive discount",
+        "cp",
+        "sp",
+        "mp"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_aptitude_time_speed_distance",
+      "canonicalName": "Time, Speed, Distance, Trains & Boats",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Aptitude",
+      "topic": "Quantitative Aptitude",
+      "definition": "Core formula: `D = S × T` (convert km/h → m/s via `× 5/18`; m/s → km/h via `× 18/5`). Relative speed adds opposite directions and subtracts same directions.",
+      "simpleExplanation": "Remember `× 5/18` flips km/h straight into m/s—saves huge time on train questions!",
+      "detailedExplanation": "Average speed for equal distances `u` and `v` is the harmonic mean `2uv / (u + v)`, NOT `(u + v)/2`. Boats: downstream `b + s`, upstream `b − s`.",
+      "practicalExample": "36 km/h × 5/18 = 10 m/s; a 100 m train passes a pole in 10 s.",
+      "relatedConcepts": [
+        "edu_quant_aptitude",
+        "edu_ratios_proportions"
+      ],
+      "commonQuestions": [
+        "Why multiply by 5/18 to convert km/h to m/s?",
+        "Average speed for round trip?"
+      ],
+      "searchKeywords": [
+        "speed distance time",
+        "trains",
+        "boats streams",
+        "relative speed",
+        "5/18"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_aptitude_time_work_pipes",
+      "canonicalName": "Time, Work & Pipes-Cisterns",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Aptitude",
+      "topic": "Quantitative Aptitude",
+      "definition": "Work problems convert days/hours into rates (1/T per unit time) or use LCM total-work units to avoid messy fractions; outlet pipes take negative rates.",
+      "simpleExplanation": "Pick a nice easy total-work number (LCM of the days) and turn every worker into units per day!",
+      "detailedExplanation": "If A takes 12 days and B takes 18 days, LCM = 36 units → A does 3/day, B does 2/day → together 5/day → 7.2 days.",
+      "practicalExample": "Inlet fills in 6 hr (+2/hr), leak empties in 12 hr (−1/hr) → net +1/hr → fills in 12 hr.",
+      "relatedConcepts": [
+        "edu_lcm_hcf",
+        "edu_quant_aptitude"
+      ],
+      "commonQuestions": [
+        "Fastest method for time and work?",
+        "How to handle leak pipes?"
+      ],
+      "searchKeywords": [
+        "time and work",
+        "pipes cisterns",
+        "lcm method",
+        "efficiency"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_aptitude_mixtures_alligation",
+      "canonicalName": "Mixtures, Ratios & Alligation Rule",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Aptitude",
+      "topic": "Quantitative Aptitude",
+      "definition": "Alligation computes the mixing ratio of two quantities (cheaper `c`, dearer `d`) needed to hit mean `m`: `Qty_c : Qty_d = (d − m) : (m − c)`.",
+      "simpleExplanation": "Cross-subtract from the target average to get the exact mixing ratio in seconds!",
+      "detailedExplanation": "Applies to milk-water dilution, blended tea prices, average class scores, and interest splits.",
+      "practicalExample": "Mixing ₹40/kg and ₹60/kg rice to hit ₹48/kg → `(60−48):(48−40) = 12:8 = 3:2`.",
+      "relatedConcepts": [
+        "edu_ratios_proportions",
+        "edu_quant_aptitude"
+      ],
+      "commonQuestions": [
+        "When can I use the alligation rule?",
+        "Milk-water replacement formula?"
+      ],
+      "searchKeywords": [
+        "alligation",
+        "mixtures",
+        "weighted average",
+        "dilution"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_aptitude_averages_weighted",
+      "canonicalName": "Averages & Weighted Mean Tricks",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Aptitude",
+      "topic": "Quantitative Aptitude",
+      "definition": "Average = Sum ÷ Count. Adding/removing items shifts average via total surplus/deficit; combined group averages weight strictly by group size (`(n₁A₁ + n₂A₂)/(n₁ + n₂)`).",
+      "simpleExplanation": "Think of an average like sharing evenly—find how much extra or short each new item brings!",
+      "detailedExplanation": "Shortcut for equally spaced series (AP): average equals the exact midpoint `(First + Last)/2`.",
+      "practicalExample": "Class A (20 students, avg 70) + Class B (30 students, avg 80) → combined = `(1400+2400)/50 = 76`.",
+      "relatedConcepts": [
+        "edu_probability_statistics_school",
+        "edu_quant_aptitude"
+      ],
+      "commonQuestions": [
+        "Shortcut for average of consecutive numbers?",
+        "Weighted vs simple average?"
+      ],
+      "searchKeywords": [
+        "average",
+        "weighted mean",
+        "combined average"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_gd_round_placement",
+      "canonicalName": "Group Discussion (GD) Evaluation Criteria",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Placements",
+      "topic": "Interviews",
+      "definition": "Recruiters score GDs across Content (facts/originality), Communication (clarity, tone), Listening & Collaboration (building on others), and Leadership (summarizing, guiding quietly).",
+      "simpleExplanation": "Speak 2–3 sharp, calm, fact-backed entries—never interrupt or turn a GD into a shouting match!",
+      "detailedExplanation": "Types include factual topics, abstract prompts, and business caselets.",
+      "practicalExample": "Summarizing all three viewpoints neutrally during the final 30 seconds shows mature leadership.",
+      "relatedConcepts": [
+        "edu_communication_school",
+        "edu_college_placement_interview"
+      ],
+      "commonQuestions": [
+        "How to start a GD cleanly?",
+        "What if someone keeps interrupting in a GD?"
+      ],
+      "searchKeywords": [
+        "group discussion",
+        "gd placement",
+        "summary",
+        "leadership"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_aptitude_parajumbles",
+      "canonicalName": "Para-Jumbles & Odd-Sentence-Out",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Aptitude",
+      "topic": "Verbal Ability",
+      "definition": "Solve para-jumbles by finding the standalone intro sentence, pairing mandatory links (noun→pronoun, cause→effect, chronology, full name→acronym), and checking final wrap-up.",
+      "simpleExplanation": "Hunt clue pairs like puzzle pieces—once “they” links to “scientists,” half the order snaps shut!",
+      "detailedExplanation": "Avoid picking a sentence starting with *However*, *Therefore*, or *This* as opening.",
+      "practicalExample": "Pairing \"Dr. Rao proposed…\" before \"She later tested…\".",
+      "relatedConcepts": [
+        "edu_verbal_ability_section",
+        "edu_transitions_cohesion"
+      ],
+      "commonQuestions": [
+        "Fastest way to solve para-jumbles?",
+        "How to spot the odd sentence out?"
+      ],
+      "searchKeywords": [
+        "para jumbles",
+        "sentence rearrangement",
+        "odd sentence"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_aptitude_critical_reasoning",
+      "canonicalName": "Critical Reasoning (Assumption, Strengthen, Weaken)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Aptitude",
+      "topic": "Verbal Ability",
+      "definition": "Critical reasoning breaks short arguments into Premise → Conclusion, finding unstated Assumptions (negation test: if negated, conclusion collapses), Strengtheners, or Weakeners.",
+      "simpleExplanation": "Cover the choices and spot the missing bridge jump between the facts and the conclusion!",
+      "detailedExplanation": "Classic traps: correlation ≠ causation, reversed causality, unrepresentative sample, out-of-scope extreme claims.",
+      "practicalExample": "Using the negation test to isolate a true necessary assumption.",
+      "relatedConcepts": [
+        "edu_verbal_ability_section",
+        "edu_argumentative_essay"
+      ],
+      "commonQuestions": [
+        "What is the negation test in critical reasoning?",
+        "Difference between inference and assumption?"
+      ],
+      "searchKeywords": [
+        "critical reasoning",
+        "assumption",
+        "strengthen",
+        "weaken",
+        "gmat cr"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_off_campus_job_search",
+      "canonicalName": "Off-Campus Internships & Placement Channels",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Placements",
+      "topic": "Career Prep",
+      "definition": "Beyond college TPO drives, students source opportunities via career portals, hackathons, open-source programs (e.g., GSoC), alumni referrals, LinkedIn networking, and research internships.",
+      "simpleExplanation": "Don’t wait only for campus day—build public work and apply early to internships and referrals too!",
+      "detailedExplanation": "Tailor resumes subtly per job description keywords and keep application trackers with dates and follow-ups.",
+      "practicalExample": "Earning a referral from a senior alum after sharing a clean portfolio project matching the team’s stack.",
+      "relatedConcepts": [
+        "edu_placement_cell_campus",
+        "edu_resume_fresher_edu"
+      ],
+      "commonQuestions": [
+        "How to apply off-campus as a fresher?",
+        "How to ask politely for a job referral?"
+      ],
+      "searchKeywords": [
+        "off campus",
+        "referrals",
+        "gsoc",
+        "internships",
+        "job search"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_nptel_gate_synergy",
+      "canonicalName": "Olympiads, NTSE, KVPY/INSPIRE & Science Contests",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Competitive Exams",
+      "topic": "School Contests",
+      "definition": "Academic Olympiads (IMO, IPhO, IChO, IOI, regional rounds) and science fellowships challenge school students with proof-based, creative non-routine problem solving.",
+      "simpleExplanation": "Olympiads train deep creative thinking on fun tricky puzzles—not just fast textbook plugging!",
+      "detailedExplanation": "Great launchpad for top research colleges and scholarships.",
+      "practicalExample": "Solving proof-style combinatorics problems preparing for Regional Mathematical Olympiad.",
+      "relatedConcepts": [
+        "edu_math_proof_exam_structure",
+        "edu_scholarships_merit_need"
+      ],
+      "commonQuestions": [
+        "Difference between school exams and Olympiads?",
+        "How to start math Olympiad prep?"
+      ],
+      "searchKeywords": [
+        "olympiad",
+        "imo",
+        "ipho",
+        "ioi",
+        "inspire",
+        "science contest"
+      ],
+      "difficulty": "school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_ca_cs_cma_exams",
+      "canonicalName": "Professional Accounting Exams (CA, CS, CMA, ACCA, CFA)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Competitive Exams",
+      "topic": "Finance & Commerce",
+      "definition": "Chartered certifications assess staged mastery in accounting, auditing, tax, corporate law, cost management, or investments paired with mandatory practical articleship/work experience.",
+      "simpleExplanation": "These respected badges open top finance, audit, corporate-law, and investment roles alongside or after B.Com.",
+      "detailedExplanation": "Plan realistic study hours around articleship workloads and stay updated on current tax/law amendments.",
+      "practicalExample": "Clearing CA Foundation → Intermediate → 2-year articleship → Final exams.",
+      "relatedConcepts": [
+        "edu_commerce_education",
+        "edu_competitive_exam_overview"
+      ],
+      "commonQuestions": [
+        "Difference between CA, CMA, and CS?",
+        "Can you start CA right after 12th?"
+      ],
+      "searchKeywords": [
+        "ca exam",
+        "cs",
+        "cma",
+        "acca",
+        "cfa",
+        "articleship"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_design_entrance_uceed_nata",
+      "canonicalName": "Design & Architecture Entrances (UCEED, NID, NATA, JEE B.Arch)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Entrance Exams",
+      "topic": "Design & Architecture",
+      "definition": "Design and architecture admissions test spatial visualization, observation, sketching, proportion, environmental awareness, color/composition, and creative problem solving.",
+      "simpleExplanation": "Build sharp observation, clean line sketching, and everyday design empathy—not just fancy shading!",
+      "detailedExplanation": "Time sketching drills strictly and assemble a crisp story-driven portfolio for NID/B.Des interviews.",
+      "practicalExample": "Sketching a wheelchair-friendly bus-stop shelter from two perspectives in 25 minutes.",
+      "relatedConcepts": [
+        "edu_architecture_design_edu",
+        "edu_portfolio_assessment_art_design"
+      ],
+      "commonQuestions": [
+        "Do you need to be a fine artist to crack NID/UCEED?",
+        "Difference between NATA and UCEED?"
+      ],
+      "searchKeywords": [
+        "uceed",
+        "nid",
+        "nata",
+        "b.arch entrance",
+        "design entrance"
+      ],
+      "difficulty": "higher_secondary",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_bar_exam_judiciary",
+      "canonicalName": "Judicial Services, AIBE & Law Career Exams",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Competitive Exams",
+      "topic": "Law",
+      "definition": "Law graduates clear bar qualification exams (e.g., AIBE in India) to earn Certificate of Practice, or prepare for judicial services, CLAT-PG, and corporate/public-sector legal roles.",
+      "simpleExplanation": "Passing the bar exam turns your law degree into an official license to practice in court.",
+      "detailedExplanation": "Verify bare-act allowance rules and recent statutory updates prior to exam sitting.",
+      "practicalExample": "Clearing AIBE open-book test using indexed bare acts.",
+      "relatedConcepts": [
+        "edu_law_education",
+        "edu_clat_exam"
+      ],
+      "commonQuestions": [
+        "What is AIBE?",
+        "Can you practice law immediately after LL.B.?"
+      ],
+      "searchKeywords": [
+        "aibe",
+        "bar exam",
+        "judiciary",
+        "clat pg"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_mock_strategy_plateau",
+      "canonicalName": "Breaking Score Plateaus in Competitive Prep",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Competitive Exams",
+      "topic": "Prep Strategy",
+      "definition": "When mock scores stall flat for weeks, stop cranking volume blindly: isolate top 3 bleeding topics, fix conceptual errors, shift timing order, and rest briefly to avoid staleness.",
+      "simpleExplanation": "Stuck at the same score? Writing *more* mocks won’t fix it—digging into *why* you lose marks will!",
+      "detailedExplanation": "Often one weak section or careless last-hour fatigue accounts for half the gap to target cutoff.",
+      "practicalExample": "Pivoting 10 days exclusively to RC inference drills and DI approximation lifts CAT mock scores sharply.",
+      "relatedConcepts": [
+        "edu_mock_tests_analysis",
+        "edu_deliberate_practice_edu"
+      ],
+      "commonQuestions": [
+        "Why did my mock scores stop improving?",
+        "Should I take a 2-day break during a plateau?"
+      ],
+      "searchKeywords": [
+        "score plateau",
+        "stuck mock score",
+        "break plateau"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_current_affairs_prep",
+      "canonicalName": "Smart Current-Affairs Note-Taking",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Competitive Exams",
+      "topic": "GK & Current Affairs",
+      "definition": "Focus current-affairs prep on reliable newspapers/official summaries (policy, economy, science, environment, international), filing concise *Issue → Context → Pros/Cons → Static Link* bullets.",
+      "simpleExplanation": "Don’t copy whole newspaper articles—write 3 lines linking today’s news straight back to syllabus topics!",
+      "detailedExplanation": "Monthly consolidated revisions prevent getting buried in 365 loose daily scraps.",
+      "practicalExample": "Linking a new EV battery rule directly to static economics + climate policy notes.",
+      "relatedConcepts": [
+        "edu_upsc_cse_exam",
+        "edu_ssc_ibps_banking"
+      ],
+      "commonQuestions": [
+        "How much time should go to newspapers daily?",
+        "Best way to revise current affairs?"
+      ],
+      "searchKeywords": [
+        "current affairs",
+        "gk",
+        "newspaper notes",
+        "monthly revision"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_company_hr_salary_ctc",
+      "canonicalName": "Understanding Job Offers (CTC vs In-Hand, Bonds)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Placements",
+      "topic": "Career Prep",
+      "definition": "CTC (Cost to Company) includes fixed base, employer PF/gratuity, bonuses, ESOPs, and insurance—so monthly in-hand take-home pay is lower after taxes and deductions. Read clauses and bond terms carefully.",
+      "simpleExplanation": "Never divide CTC by 12 and expect that in your bank—check the fixed monthly pay and any joining bond rules first!",
+      "detailedExplanation": "Verify role title, location, probation, notice period, variable pay conditions, and non-compete/bond penalties before signing.",
+      "practicalExample": "₹12 LPA CTC with ₹2L variable + ₹1.5L ESOPs has noticeably lower monthly cash than ₹12L fixed base.",
+      "relatedConcepts": [
+        "edu_placement_cell_campus",
+        "edu_college_placement_interview"
+      ],
+      "commonQuestions": [
+        "Difference between CTC and take-home salary?",
+        "Should freshers sign service bonds?"
+      ],
+      "searchKeywords": [
+        "ctc vs in hand",
+        "offer letter",
+        "variable pay",
+        "bond",
+        "esop"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_coding_complexity_cheatsheet",
+      "canonicalName": "Interview Time & Space Complexity Benchmarks",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Placements",
+      "topic": "Technical Prep",
+      "definition": "Input constraint size `n` hints expected algorithm complexity: `n ≤ 20` (exponential/backtracking), `n ≤ 10³` (O(n²)), `n ≤ 10⁵` (O(n log n)), `n ≤ 10⁶` (O(n)), `n ≤ 10¹⁸` (O(log n)/O(1)).",
+      "simpleExplanation": "Peek at `n` in the problem statement—it quietly whispers how fast your code needs to be!",
+      "detailedExplanation": "Rough rule: modern online judges execute ~10⁷–10⁸ simple operations per second.",
+      "practicalExample": "Seeing `n = 2 × 10⁵` immediately rules out nested O(n²) loops and points to sorting/hashing.",
+      "relatedConcepts": [
+        "edu_algorithms_basics",
+        "edu_coding_patterns_interview"
+      ],
+      "commonQuestions": [
+        "How to avoid Time Limit Exceeded (TLE)?",
+        "What complexity fits n = 10^5?"
+      ],
+      "searchKeywords": [
+        "tle",
+        "constraints",
+        "big o interview",
+        "time limit exceeded"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_technical_sql_interview_prep",
+      "canonicalName": "Top SQL Concepts Tested in Placements",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Placements",
+      "topic": "Technical Prep",
+      "definition": "Placement SQL rounds test JOINs (INNER/LEFT/RIGHT/FULL/SELF), GROUP BY + HAVING, subqueries/CTEs, window functions (`ROW_NUMBER`, `RANK`, `DENSE_RANK`), NULL handling, and indexing.",
+      "simpleExplanation": "Practice joins, grouping, and “find the 2nd highest salary”—those show up in almost every data/SDE test!",
+      "detailedExplanation": "Always watch duplicate ties (`RANK` vs `DENSE_RANK`) and `NULL` comparisons (`IS NULL`, never `= NULL`).",
+      "practicalExample": "Using `DENSE_RANK() OVER (ORDER BY salary DESC)` to cleanly return the 2nd distinct highest salary.",
+      "relatedConcepts": [
+        "edu_sql_basics",
+        "edu_dbms_fundamentals"
+      ],
+      "commonQuestions": [
+        "Difference between RANK and DENSE_RANK?",
+        "Difference between UNION and UNION ALL?"
+      ],
+      "searchKeywords": [
+        "sql interview",
+        "window functions",
+        "joins",
+        "second highest salary"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_oop_interview_solid",
+      "canonicalName": "SOLID Principles & Clean Design Basics",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Placements",
+      "topic": "Technical Prep",
+      "definition": "SOLID summarizes five maintainable OOP design habits: Single Responsibility, Open/Closed, Liskov Substitution, Interface Segregation, and Dependency Inversion.",
+      "simpleExplanation": "Keep each class doing one clear job so fixing one feature doesn’t accidentally smash three others!",
+      "detailedExplanation": "Frequent bonus question for strong SDE intern and fresher interviews.",
+      "practicalExample": "Separating invoice calculation from PDF rendering and email sending satisfies Single Responsibility.",
+      "relatedConcepts": [
+        "edu_oop_fundamentals",
+        "edu_college_placement_interview"
+      ],
+      "commonQuestions": [
+        "What does SOLID stand for?",
+        "Explain Single Responsibility simply."
+      ],
+      "searchKeywords": [
+        "solid principles",
+        "clean code",
+        "srp",
+        "oop interview"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_whiteboard_thinking_aloud",
+      "canonicalName": "Thinking Aloud During Live Interviews",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Placements",
+      "topic": "Interviews",
+      "definition": "Narrating assumptions, trade-offs, and test dry-runs calmly turns interviews into collaborative engineering discussions rather than silent guessing.",
+      "simpleExplanation": "Let the interviewer peek inside your brain—even if you hit a snag, they can nudge you in the right direction!",
+      "detailedExplanation": "Repeat problem requirements once, test one tiny example before coding, and trace final code with edge cases.",
+      "practicalExample": "Saying \"I’ll start with an O(n²) brute force to verify correctness, then trade O(n) hash space to hit O(n).\"",
+      "relatedConcepts": [
+        "edu_college_placement_interview",
+        "edu_rubber_duck_debugging_study"
+      ],
+      "commonQuestions": [
+        "What if I get completely stuck in a live coding interview?",
+        "Why think aloud?"
+      ],
+      "searchKeywords": [
+        "thinking aloud",
+        "live coding",
+        "interviewer hints"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_test_series_sectional_vs_full",
+      "canonicalName": "Sectional Tests vs Full-Length Mocks",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Competitive Exams",
+      "topic": "Prep Strategy",
+      "definition": "Sectional tests build stamina and speed in one targeted area (e.g., 40-min DILR drills), while full-length mocks build 3-hour endurance, section switching, and overall rank readiness.",
+      "simpleExplanation": "Use mini section tests to fix weak muscles, and full mocks to train for race day!",
+      "detailedExplanation": "Start with topic quizzes → sectional tests → weekly full mocks in the final 8–10 weeks.",
+      "practicalExample": "Taking 3 sectional Quant tests mid-week plus 1 full CAT mock Sunday morning.",
+      "relatedConcepts": [
+        "edu_mock_tests_analysis",
+        "edu_exam_timetable_planning"
+      ],
+      "commonQuestions": [
+        "When to shift from topic tests to full mocks?",
+        "How often should I take full mocks?"
+      ],
+      "searchKeywords": [
+        "sectional test",
+        "full mock",
+        "test series"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_coaching_vs_self_study",
+      "canonicalName": "Self-Study vs Coaching Evaluation",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Competitive Exams",
+      "topic": "Prep Strategy",
+      "definition": "Self-study suits disciplined learners using curated books/PYQs/mocks at low cost; structured coaching helps learners needing external pacing, live doubt clearing, and curated test ecosystems.",
+      "simpleExplanation": "Coaching gives you a map and rhythm—but *nobody* can learn for you except your own self-study hours.",
+      "detailedExplanation": "Avoid signing up blindly for 8-hour daily lectures leaving zero time for personal problem solving and revision.",
+      "practicalExample": "Combining free official lectures for tough doubts with 70% daily self-practice and mocks.",
+      "relatedConcepts": [
+        "edu_self_directed_curriculum_map",
+        "edu_time_management_students"
+      ],
+      "commonQuestions": [
+        "Can you crack competitive exams without coaching?",
+        "Biggest risk of joining heavy coaching?"
+      ],
+      "searchKeywords": [
+        "self study",
+        "coaching",
+        "test prep"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_aptitude_probability_cards_dice",
+      "canonicalName": "Cards, Dice & Coins Probability Tricks",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Aptitude",
+      "topic": "Quantitative Aptitude",
+      "definition": "Standard deck = 52 cards (4 suits × 13; 26 red/black; 12 face cards J/Q/K); two dice = 36 outcomes; n coins = 2ⁿ outcomes. Use complement `1 − P(none)` for \"at least one.\"",
+      "simpleExplanation": "Whenever you hear “at least one,” flip it: compute `1 minus probability of ZERO`—way faster!",
+      "detailedExplanation": "Verify whether drawing is *with replacement* (independent) or *without replacement* (shrinking denominator).",
+      "practicalExample": "Chance of at least one head in 3 fair coin tosses = `1 − (1/2)³ = 7/8`.",
+      "relatedConcepts": [
+        "edu_probability_statistics_school",
+        "edu_permutations_combinations"
+      ],
+      "commonQuestions": [
+        "How many face cards are in a 52-card deck?",
+        "Fast trick for \"at least one\" probability?"
+      ],
+      "searchKeywords": [
+        "probability tricks",
+        "cards",
+        "dice",
+        "at least one"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_aptitude_seating_circular_linear",
+      "canonicalName": "Linear & Circular Seating Puzzles",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Aptitude",
+      "topic": "Logical Reasoning",
+      "definition": "Always start seating puzzles with the most fixed definite clue (e.g., ends or exact count), draw facing directions carefully (inward vs outward reverses left/right!), and branch cases cleanly.",
+      "simpleExplanation": "Facing *in* means clockwise = left; facing *out* flips left and right—always jot tiny direction arrows!",
+      "detailedExplanation": "Park ambiguous negative clues (\"A does not sit next to B\") beside the grid until definite anchors lock in.",
+      "practicalExample": "Testing just 2 clean parallel circles instead of scribbling over one messy drawing.",
+      "relatedConcepts": [
+        "edu_logical_reasoning_section",
+        "edu_aptitude_syllogisms"
+      ],
+      "commonQuestions": [
+        "Clockwise vs anti-clockwise when facing center?",
+        "Where to start a tough seating puzzle?"
+      ],
+      "searchKeywords": [
+        "seating arrangement",
+        "circular",
+        "linear",
+        "facing center"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_aptitude_rc_tone_types",
+      "canonicalName": "Reading Comprehension Question Types (Main Idea, Tone, Inference)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Aptitude",
+      "topic": "Verbal Ability",
+      "definition": "RC items test 4 core angles: Main Idea (whole-passage scope, never too narrow/broad), Inference (strictly entailed, zero wild leaps), Detail (verify exact line), and Tone (analytical, skeptical, objective vs exaggerated).",
+      "simpleExplanation": "Match the author’s exact vibe—test makers love sneaking extreme words like “furious” when the author was mildly skeptical.",
+      "detailedExplanation": "Prefer options true to *all* paragraphs for Main Idea questions.",
+      "practicalExample": "Eliminating a true-sounding fact from paragraph 3 when asked for the *whole passage’s* primary purpose.",
+      "relatedConcepts": [
+        "edu_reading_comprehension_skill",
+        "edu_verbal_ability_section"
+      ],
+      "commonQuestions": [
+        "How to eliminate wrong RC options quickly?",
+        "Common author tones in passages?"
+      ],
+      "searchKeywords": [
+        "rc tone",
+        "main idea",
+        "inference",
+        "reading comprehension"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_aptitude_ratio_ages",
+      "canonicalName": "Age & Ratio Word-Problem Framing",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Aptitude",
+      "topic": "Quantitative Aptitude",
+      "definition": "Solve age puzzles by locking present ages as `kx` variables, shifting `+t` or `−t` consistently for *both* people, and remembering the age *difference* between two people never changes.",
+      "simpleExplanation": "Your age gap with your sibling is the exact same today, 10 years ago, and 20 years from now!",
+      "detailedExplanation": "Exploiting invariant difference scales ratios without quadratic algebra.",
+      "practicalExample": "If A:B = 3:5 (gap 2 parts) and gap = 8 yrs → 1 part = 4 → ages 12 and 20.",
+      "relatedConcepts": [
+        "edu_ratios_proportions",
+        "edu_algebra_basics"
+      ],
+      "commonQuestions": [
+        "Quickest trick for age ratio questions?",
+        "Common mistake in age word problems?"
+      ],
+      "searchKeywords": [
+        "age problems",
+        "ratios",
+        "invariant difference"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_english_error_spotting_placement",
+      "canonicalName": "Error Spotting Checklist for Competitive English",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Aptitude",
+      "topic": "Verbal Ability",
+      "definition": "Check 7 fast grammar sweeps: Subject–Verb Agreement, Pronoun antecedent, Tense consistency, Preposition collocation, Modifier placement, Parallelism, and Articles/Countables (*fewer* vs *less*).",
+      "simpleExplanation": "Run the same 7-point radar on every sentence—subjects, tenses, and pronouns catch 80% of errors fast!",
+      "detailedExplanation": "Ignore intervening \"along with / as well as\" phrases when matching singular verbs.",
+      "practicalExample": "\"The team, along with its coaches, **is** arriving\" (singular *team*).",
+      "relatedConcepts": [
+        "edu_verbal_ability_section",
+        "edu_writing_style_parallelism"
+      ],
+      "commonQuestions": [
+        "Difference between fewer and less?",
+        "Does \"along with\" make a verb plural?"
+      ],
+      "searchKeywords": [
+        "error spotting",
+        "sva",
+        "fewer vs less",
+        "grammar rules"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_aptitude_geometry_mensuration_fast",
+      "canonicalName": "Quick Ratio Shortcuts in Geometry & Mensuration",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Aptitude",
+      "topic": "Quantitative Aptitude",
+      "definition": "When linear dimensions scale by `k`: perimeter scales by `k`, 2D area scales by `k²`, and 3D volume scales by `k³`. Common Pythagorean triples (`3-4-5`, `5-12-13`, `8-15-17`, `7-24-25`) skip square roots.",
+      "simpleExplanation": "Double the side of a square → area becomes **4×** bigger, cube volume becomes **8×** bigger!",
+      "detailedExplanation": "Saves massive calculation steps on timed exam items.",
+      "practicalExample": "Increasing circle radius by 10% (×1.1) multiplies area by `1.1² = 1.21` (+21% area).",
+      "relatedConcepts": [
+        "edu_mensuration_area_volume",
+        "edu_geometry_triangles_circles"
+      ],
+      "commonQuestions": [
+        "If square side increases 20%, how much does area grow?",
+        "Top Pythagorean triples to memorize?"
+      ],
+      "searchKeywords": [
+        "area scaling",
+        "pythagorean triples",
+        "mensuration shortcut"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_resume_project_quantification",
+      "canonicalName": "Quantifying Student Project Impact (XYZ Formula)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Placements",
+      "topic": "Career Prep",
+      "definition": "Describe resume bullets via the XYZ template: \"Accomplished [X] as measured by [Y], by doing [Z]\"—using honest verifiable counts (tests, latency, users, records) without fabricating metrics.",
+      "simpleExplanation": "Tell *what you built*, *how you proved it worked*, and *which tools you used* in one crisp line!",
+      "detailedExplanation": "Avoid fluffy adjectives (\"hardworking, passionate coder\"); let shipped artifacts speak.",
+      "practicalExample": "\"Automated CSV report validation cutting manual review time from 20 min to 1 min using Python + pytest.\"",
+      "relatedConcepts": [
+        "edu_resume_fresher_edu",
+        "edu_digital_portfolios_github"
+      ],
+      "commonQuestions": [
+        "How to quantify a student project with no real users?",
+        "Best action verbs for tech resumes?"
+      ],
+      "searchKeywords": [
+        "xyz formula",
+        "resume bullets",
+        "action verbs",
+        "quantify"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_mock_interview_recording",
+      "canonicalName": "Self-Recording Mock Interviews",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Placements",
+      "topic": "Interviews",
+      "definition": "Recording yourself answering 5 core placement questions exposes filler words (*um, like, basically*), rushed pacing, missing eye contact, and rambling intros faster than silent reading.",
+      "simpleExplanation": "Watch yourself answer once on your phone camera—you’ll spot and fix habits in ten minutes flat!",
+      "detailedExplanation": "Repeat a week later and verify answers fit crisply under 90–120 seconds.",
+      "practicalExample": "Catching \"actually, like, basically\" 14 times inside a 2-minute intro and trimming cleanly.",
+      "relatedConcepts": [
+        "edu_college_placement_interview",
+        "edu_public_speaking_school"
+      ],
+      "commonQuestions": [
+        "Best free way to practice interviews alone?",
+        "How to reduce filler words?"
+      ],
+      "searchKeywords": [
+        "mock interview",
+        "filler words",
+        "self recording"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_dsa_time_complexity_sorting_table",
+      "canonicalName": "Big-O Reference for Interview Data Structures",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Placements",
+      "topic": "Technical Prep",
+      "definition": "Average ops: Array index O(1) / search O(n); Hash Map O(1) insert/lookup; Stack/Queue push/pop O(1); Balanced BST O(log n); Binary Heap push/pop O(log n), peek O(1).",
+      "simpleExplanation": "Know the everyday speed of arrays, hash maps, stacks, queues, heaps, and trees cold—recruiters ask constantly!",
+      "detailedExplanation": "Always remember Hash Map worst case (severe collisions) degrades unless well-hashed, and Array insert-middle is O(n).",
+      "practicalExample": "Choosing a Min-Heap to track the Top-K largest elements in `O(n log k)` time.",
+      "relatedConcepts": [
+        "edu_coding_patterns_interview",
+        "edu_algorithms_basics"
+      ],
+      "commonQuestions": [
+        "Time complexity of Heap push vs peek?",
+        "When is Hash Map lookup slow?"
+      ],
+      "searchKeywords": [
+        "data structure complexity",
+        "heap",
+        "hash map",
+        "bst",
+        "big o"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_aptitude_statement_course_action",
+      "canonicalName": "Statement & Course-of-Action Logic",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Aptitude",
+      "topic": "Logical Reasoning",
+      "definition": "Valid courses of action directly reduce the stated problem, stay practical/proportionate, and avoid creating harsher side-effects or extreme bans.",
+      "simpleExplanation": "Pick calm, realistic fixes that actually solve the problem—skip drastic unfair punishments!",
+      "detailedExplanation": "Eliminate options that merely repeat the problem without offering action.",
+      "practicalExample": "Fixing school bus overcrowding by adding a bus route rather than expelling students.",
+      "relatedConcepts": [
+        "edu_logical_reasoning_section",
+        "edu_aptitude_critical_reasoning"
+      ],
+      "commonQuestions": [
+        "How to eliminate extreme courses of action?",
+        "Common test trap?"
+      ],
+      "searchKeywords": [
+        "course of action",
+        "practicality",
+        "banking reasoning"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_aptitude_input_output_machine",
+      "canonicalName": "Machine Input–Output Shifting Puzzles",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Aptitude",
+      "topic": "Logical Reasoning",
+      "definition": "In banking/reasoning machine puzzles, compare Input directly with the **final** Step first to identify the sorting/rearrangement rule, then track how many steps items need.",
+      "simpleExplanation": "Jump straight to the last line first to spot the hidden sorting rule, then count the moves!",
+      "detailedExplanation": "Shortcuts prevent manually simulating every intermediate step.",
+      "practicalExample": "Words sorted reverse-alphabetically left while numbers sort ascending right in alternating passes.",
+      "relatedConcepts": [
+        "edu_logical_reasoning_section",
+        "edu_aptitude_number_series"
+      ],
+      "commonQuestions": [
+        "Fast trick for Input-Output reasoning?",
+        "Do you always need to write every step?"
+      ],
+      "searchKeywords": [
+        "input output",
+        "machine puzzle",
+        "step counting"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_exam_form_filling_accuracy",
+      "canonicalName": "Competitive Exam Application Hygiene",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Competitive Exams",
+      "topic": "Logistics",
+      "definition": "Verify exact name spelling against government ID/10th certificate, photo/signature pixel limits, category certificate dates, fee confirmation receipt, and saved login credentials well before deadlines.",
+      "simpleExplanation": "One tiny spelling mismatch or blurry photo can trigger panic at the gate—double-check and save the PDF receipt!",
+      "detailedExplanation": "Never wait for the final 24 hours when high-traffic national portals slow down or time out.",
+      "practicalExample": "Matching Aadhaar/Passport exact name sequence with JEE/GATE/GRE registration forms.",
+      "relatedConcepts": [
+        "edu_exam_day_checklist",
+        "edu_admission_documents_checklist"
+      ],
+      "commonQuestions": [
+        "What if I make a typo on an entrance exam form?",
+        "Should I save the confirmation PDF?"
+      ],
+      "searchKeywords": [
+        "exam form",
+        "registration",
+        "photo specs",
+        "correction window"
+      ],
+      "difficulty": "general",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_attempt_order_strategy",
+      "canonicalName": "Exam Attempt-Order Strategy (Multi-Round Sweep)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Competitive Exams",
+      "topic": "Execution",
+      "definition": "Multi-round sweeping solves tests in 3 waves: Round 1 grabs instant <45-second confident wins; Round 2 solves moderate calculations; Round 3 tackles tough puzzles with remaining margin.",
+      "simpleExplanation": "Sweep the paper like picking low-hanging fruit first—never let a monster question block 10 easy marks behind it!",
+      "detailedExplanation": "Builds calm momentum early and guarantees maximum score per minute.",
+      "practicalExample": "Clearing 25 easy direct questions in 20 minutes during Round 1 before investing in lengthier sets.",
+      "relatedConcepts": [
+        "edu_exam_time_management",
+        "edu_negative_marking"
+      ],
+      "commonQuestions": [
+        "Is jumping around questions allowed in CBT?",
+        "What is the 3-round sweep strategy?"
+      ],
+      "searchKeywords": [
+        "round strategy",
+        "attempt order",
+        "low hanging fruit"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_government_exam_eligibility_check",
+      "canonicalName": "Verifying Official Exam Notifications & Eligibility",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Competitive Exams",
+      "topic": "Logistics",
+      "definition": "Always confirm age bounds, cut-off dates, degree equivalence, domicile/reservation criteria, fees, and syllabus changes directly from the *current year’s* official commission PDF—never outdated blogs.",
+      "simpleExplanation": "Rules tweak slightly every year—always read the official brochure PDF first!",
+      "detailedExplanation": "Cross-check official websites ending in `.gov.in` / `.nic.in` / official testing bodies.",
+      "practicalExample": "Confirming final-year students’ provisional eligibility date on the current GATE/UPSC PDF.",
+      "relatedConcepts": [
+        "edu_competitive_exam_overview",
+        "edu_exam_form_filling_accuracy"
+      ],
+      "commonQuestions": [
+        "Where to verify official competitive exam dates?",
+        "Why avoid third-party blog rumors?"
+      ],
+      "searchKeywords": [
+        "official notification",
+        "eligibility",
+        "brochure",
+        "age limit"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_multiple_exam_syllabus_overlap",
+      "canonicalName": "Preparing Overlapping Exams Together Efficiently",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Competitive Exams",
+      "topic": "Prep Strategy",
+      "definition": "Combine prep for overlapping syllabi (e.g., SSC + IBPS + campus aptitude, or JEE + Board PCM) via one core concept track plus exam-specific mock adjustments during the final month.",
+      "simpleExplanation": "Build one strong shared base, then tweak mock speed and format separately for each exam!",
+      "detailedExplanation": "Prevents burnout from duplicating identical notes across 4 separate exam folders.",
+      "practicalExample": "Using one shared Quant/LR foundation for both campus placements and CAT/MBA mocks.",
+      "relatedConcepts": [
+        "edu_exam_timetable_planning",
+        "edu_pareto_80_20_study"
+      ],
+      "commonQuestions": [
+        "Can I prepare for GATE and campus placements together?",
+        "How to balance boards and JEE/NEET?"
+      ],
+      "searchKeywords": [
+        "exam overlap",
+        "dual prep",
+        "boards and jee",
+        "gate and placements"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_ce_rrb_railway_exams",
+      "canonicalName": "Railway Recruitment Exams (RRB NTPC, ALP, JE)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Competitive Exams",
+      "topic": "Government Jobs (India)",
+      "definition": "Railway Recruitment Board exams recruit technical and non-technical staff across CBT-1, CBT-2, skill/typing or aptitude tests testing Mathematics, General Intelligence, General Science, and Current Affairs.",
+      "simpleExplanation": "RRB tests steady school math, science, reasoning, and fast computer-based accuracy across huge pools!",
+      "detailedExplanation": "Verify zone-wise vacancies and medical/vision standards on official regional RRB sites only.",
+      "practicalExample": "Drilling 10th-grade physics/chemistry basics alongside timed speed math for RRB NTPC.",
+      "relatedConcepts": [
+        "edu_ssc_ibps_banking",
+        "edu_government_exam_eligibility_check"
+      ],
+      "commonQuestions": [
+        "Difference between RRB NTPC and RRB JE?",
+        "Subjects tested in RRB CBT-1?"
+      ],
+      "searchKeywords": [
+        "rrb",
+        "rrb ntpc",
+        "rrb je",
+        "railway exam"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_ce_ctet_tet_exams",
+      "canonicalName": "Teacher Eligibility Tests (CTET & State TET)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Competitive Exams",
+      "topic": "Teaching (India)",
+      "definition": "CTET and State TET qualify candidates for primary (Paper I, Grades 1–5) and upper-primary (Paper II, Grades 6–8) school teaching roles across Child Development & Pedagogy, languages, and subject pedagogy.",
+      "simpleExplanation": "TET tests both *what* you teach and *how* children actually learn and grow!",
+      "detailedExplanation": "Strong grasp of Piaget, Vygotsky, Bloom, NEP 2020, and inclusive classroom scenarios drives high Paper-1/2 scores.",
+      "practicalExample": "Applying ZPD and scaffolding concepts to classroom vignette MCQs.",
+      "relatedConcepts": [
+        "edu_education_teaching_degrees",
+        "edu_zpd_scaffolding"
+      ],
+      "commonQuestions": [
+        "Difference between CTET Paper 1 and Paper 2?",
+        "Is CTET mandatory for government school teachers?"
+      ],
+      "searchKeywords": [
+        "ctet",
+        "stet",
+        "tet",
+        "child development pedagogy"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_ce_csir_net_science",
+      "canonicalName": "CSIR-UGC NET (Life, Physical, Chemical & Math Sciences)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Competitive Exams",
+      "topic": "Research (India)",
+      "definition": "CSIR-NET screens M.Sc. science graduates for Ph.D. JRF fellowships and Assistant Professor eligibility across Part A (general aptitude), Part B (core concepts), and Part C (analytical research-level questions).",
+      "simpleExplanation": "CSIR-NET rewards deep problem solving in science rather than memorizing dry formulas!",
+      "detailedExplanation": "Part C carries the heaviest mark weight per question—practicing conceptual multi-step problems yields top ranks.",
+      "practicalExample": "Solving analytical Part-C genetics and spectroscopy puzzles under time limits.",
+      "relatedConcepts": [
+        "edu_ugc_net_exam",
+        "edu_research_degrees_phd"
+      ],
+      "commonQuestions": [
+        "Difference between UGC-NET and CSIR-NET?",
+        "What is Part C in CSIR-NET?"
+      ],
+      "searchKeywords": [
+        "csir net",
+        "science jrf",
+        "lectureship"
+      ],
+      "difficulty": "graduate",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_ce_neet_pg_fmge_medical",
+      "canonicalName": "Medical PG Exams (NEET-PG, INI-CET, USMLE, PLAB)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Entrance Exams",
+      "topic": "Medicine",
+      "definition": "Post-MBBS licensing and residency tests assess integrated clinical vignettes spanning pre-clinical, para-clinical, and clinical medicine—including NEET-PG/INI-CET (India), USMLE Steps (US), and PLAB/UKMLA (UK).",
+      "simpleExplanation": "Clinical exams tell a short patient story and ask for the best next test, diagnosis, or treatment!",
+      "detailedExplanation": "Verify current official board transition rules (e.g., NExT/UKMLA updates) before starting multi-year prep.",
+      "practicalExample": "Using spaced-repetition clinical cards alongside question banks for high-yield differential diagnosis.",
+      "relatedConcepts": [
+        "edu_medical_education",
+        "edu_ex_clinical_osce_medical"
+      ],
+      "commonQuestions": [
+        "What is USMLE?",
+        "How do clinical vignette MCQs differ from school biology?"
+      ],
+      "searchKeywords": [
+        "neet pg",
+        "ini cet",
+        "usmle",
+        "plab",
+        "clinical vignette"
+      ],
+      "difficulty": "graduate",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_ce_tancet_mat_xat_snap",
+      "canonicalName": "State & Private MBA/PG Entrances (XAT, SNAP, NMAT, TANCET)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Entrance Exams",
+      "topic": "Management (India)",
+      "definition": "Beyond CAT, B-schools use XAT (adds Decision Making!), SNAP (speed-heavy), NMAT (adaptive, retakable), CMAT, and state tests like TANCET/MAH-CET.",
+      "simpleExplanation": "Writing 2–3 smart backup MBA exams keeps your options wide open beyond one single CAT morning!",
+      "detailedExplanation": "XAT’s ethical Decision Making section rewards calm, balanced, stakeholder-aware choices.",
+      "practicalExample": "Practicing 10 years of XAT Decision Making cases alongside CAT mocks.",
+      "relatedConcepts": [
+        "edu_cat_exam",
+        "edu_management_education"
+      ],
+      "commonQuestions": [
+        "What makes XAT unique compared to CAT?",
+        "Is NMAT adaptive?"
+      ],
+      "searchKeywords": [
+        "xat",
+        "snap",
+        "nmat",
+        "cmat",
+        "tancet"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_ce_bitsat_viteee_comedk",
+      "canonicalName": "Private Engineering Entrances (BITSAT, VITEEE, COMEDK, MHT-CET)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Entrance Exams",
+      "topic": "Engineering (India)",
+      "definition": "University and state engineering tests complement JEE with faster question-per-minute pacing and often include English/Logical Reasoning sections (e.g., BITSAT).",
+      "simpleExplanation": "Speed + accuracy on clean Grade 11–12 fundamentals beats ultra-hard Olympiad tricks on these tests!",
+      "detailedExplanation": "Practice NCERT Chemistry and high-speed easy physics/math sweeps to unlock bonus items where permitted.",
+      "practicalExample": "BITSAT includes English proficiency & logical reasoning plus extra unlocked questions if finished early.",
+      "relatedConcepts": [
+        "edu_jee_main_advanced",
+        "edu_engineering_education"
+      ],
+      "commonQuestions": [
+        "How is BITSAT different from JEE Main?",
+        "Role of speed in state engineering tests?"
+      ],
+      "searchKeywords": [
+        "bitsat",
+        "viteee",
+        "comedk",
+        "mht cet",
+        "kcet",
+        "tnea"
+      ],
+      "difficulty": "higher_secondary",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_ce_lsat_du_ailet",
+      "canonicalName": "Other Law Entrances (AILET, SLAT, LSAT-style Logic)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Entrance Exams",
+      "topic": "Law",
+      "definition": "Alongside CLAT, tests like AILET (NLU Delhi) and university law exams stress dense reading comprehension, analytical puzzles, logical deductions, and current legal affairs.",
+      "simpleExplanation": "Sharpen daily reading speed and strict rule-following logic—don’t inject outside opinions into passage questions!",
+      "detailedExplanation": "Build timed stamina for long consecutive reading blocks.",
+      "practicalExample": "Solving daily 2-passage legal reasoning sets under 15-minute caps.",
+      "relatedConcepts": [
+        "edu_clat_exam",
+        "edu_aptitude_critical_reasoning"
+      ],
+      "commonQuestions": [
+        "Difference between CLAT and AILET?",
+        "Do law entrances test memorizing IPC/BNS?"
+      ],
+      "searchKeywords": [
+        "ailet",
+        "slat",
+        "law entrance",
+        "analytical reasoning"
+      ],
+      "difficulty": "higher_secondary",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_ce_duolingo_cambridge_eng",
+      "canonicalName": "Alternative English Tests (DET, Cambridge C1/C2)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Entrance Exams",
+      "topic": "Language Proficiency",
+      "definition": "Alongside IELTS/TOEFL, the Duolingo English Test (DET, adaptive home-based, quick turnaround) and Cambridge C1/C2 qualifications are accepted by select global institutions.",
+      "simpleExplanation": "DET is shorter and cheaper—just check your target university’s official page accepts it before booking!",
+      "detailedExplanation": "Visa agencies sometimes apply stricter accepted-test lists than universities.",
+      "practicalExample": "Confirming UK/Canadian visa rules before substituting DET for IELTS Academic.",
+      "relatedConcepts": [
+        "edu_ielts_toefl_exams",
+        "edu_english_waiver_rules"
+      ],
+      "commonQuestions": [
+        "Is Duolingo English Test accepted everywhere?",
+        "What is Cambridge C1 Advanced?"
+      ],
+      "searchKeywords": [
+        "duolingo english test",
+        "det",
+        "cambridge c1",
+        "language test"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_ce_aptitude_simple_compound",
+      "canonicalName": "Simple & Compound Interest Aptitude Shortcuts",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Aptitude",
+      "topic": "Quantitative Aptitude",
+      "definition": "For 2 years at rate `R%`, difference `CI − SI = P(R/100)²`. Use Rule of 72 (`72 / R ≈ years`) for fast doubling-time estimates.",
+      "simpleExplanation": "Rule of 72 estimates how fast money doubles in your head—at 8%, money doubles in about 9 years!",
+      "detailedExplanation": "For half-yearly compounding, halve rate (`R/2`) and double periods (`2n`).",
+      "practicalExample": "₹10,000 at 10% for 2 years: `CI − SI = 10,000 × 0.01 = ₹100`.",
+      "relatedConcepts": [
+        "edu_money_credit_school",
+        "edu_quant_aptitude"
+      ],
+      "commonQuestions": [
+        "Shortcut for 2-year CI minus SI?",
+        "What is the Rule of 72?"
+      ],
+      "searchKeywords": [
+        "ci si difference",
+        "rule of 72",
+        "compounding shortcut"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_ce_aptitude_number_properties",
+      "canonicalName": "Divisibility, Remainders & Unit-Digit Cycles",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Aptitude",
+      "topic": "Quantitative Aptitude",
+      "definition": "Fast divisibility checks: `3/9` (digit sum), `4` (last 2 digits), `8` (last 3 digits), `11` (alternating digit sum diff = 0/multiple of 11). Powers repeat unit digits every 4 cycles (`2¹..2⁴ → 2,4,8,6`).",
+      "simpleExplanation": "Most giant exponent questions just want the last digit—divide the power by 4 and check the tiny pattern!",
+      "detailedExplanation": "Save huge scratchpad time on number-system aptitude questions.",
+      "practicalExample": "Unit digit of `7²³`: `23 mod 4 = 3`, same as `7³ = 343` → **3**.",
+      "relatedConcepts": [
+        "edu_lcm_hcf",
+        "edu_quant_aptitude"
+      ],
+      "commonQuestions": [
+        "Fast divisibility test for 11?",
+        "How to find the unit digit of big powers?"
+      ],
+      "searchKeywords": [
+        "divisibility",
+        "unit digit",
+        "cyclicity",
+        "remainder"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_ce_aptitude_partnerships_shares",
+      "canonicalName": "Partnership & Profit-Sharing Ratios",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Aptitude",
+      "topic": "Quantitative Aptitude",
+      "definition": "Business partnership profits split proportionally to `(Capital × Time invested)` for each partner when durations differ.",
+      "simpleExplanation": "Who put in more money *for longer* earns the bigger slice of the profit pie!",
+      "detailedExplanation": "Sleeping partners share profit proportionally strictly per investment-time ratio.",
+      "practicalExample": "A puts ₹10k for 12 mo (`120`), B puts ₹15k for 8 mo (`120`) → split profit **1:1**.",
+      "relatedConcepts": [
+        "edu_ratios_proportions",
+        "edu_quant_aptitude"
+      ],
+      "commonQuestions": [
+        "Formula for unequal-time partnerships?",
+        "What is a sleeping partner?"
+      ],
+      "searchKeywords": [
+        "partnership",
+        "capital time",
+        "profit ratio"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_ce_aptitude_percentage_change",
+      "canonicalName": "Successive % Change & Price-Consumption Invariance",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Aptitude",
+      "topic": "Quantitative Aptitude",
+      "definition": "Successive changes `a%` and `b%` yield net `a + b + ab/100`. If price rises `25% (+1/4)`, cut consumption by `1/5 = 20%` to keep total spend flat.",
+      "simpleExplanation": "Raising a price 20% then cutting 20% does NOT return to ₹100—it lands at ₹96!",
+      "detailedExplanation": "Remember fraction pairs: `+1/n` increase needs `−1/(n+1)` decrease to cancel back.",
+      "practicalExample": "₹100 → +20% (₹120) → −20% (₹96, net −4%).",
+      "relatedConcepts": [
+        "edu_fractions_decimals_percentages",
+        "edu_aptitude_profit_loss_discount"
+      ],
+      "commonQuestions": [
+        "Why does +20% then -20% leave a net loss?",
+        "Price-consumption shortcut?"
+      ],
+      "searchKeywords": [
+        "successive percentage",
+        "net change",
+        "consumption cut"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_ce_aptitude_races_circular",
+      "canonicalName": "Linear Races & Circular Track Meeting Times",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Aptitude",
+      "topic": "Quantitative Aptitude",
+      "definition": "On a circular track of length `L`, two runners meet again *anywhere* every `L / relative_speed`, and meet back at the **starting line** every `LCM(L/s₁, L/s₂)`.",
+      "simpleExplanation": "Use relative speed to find *any* meeting; use LCM of lap times to find meeting back at the start flag!",
+      "detailedExplanation": "In head-start races (\"A beats B by 20 m or 4 s\"), B’s speed directly equals `20 / 4 = 5 m/s`.",
+      "practicalExample": "Track 400 m, speeds 5 and 3 m/s same way → meet every `400 / 2 = 200 s`.",
+      "relatedConcepts": [
+        "edu_aptitude_time_speed_distance",
+        "edu_lcm_hcf"
+      ],
+      "commonQuestions": [
+        "Difference between first meeting anywhere vs at starting point?",
+        "What does \"gives a start of 10m\" mean?"
+      ],
+      "searchKeywords": [
+        "circular track",
+        "races",
+        "meeting time",
+        "head start"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_ce_aptitude_venn_set_theory",
+      "canonicalName": "2-Set & 3-Set Venn Diagrams (Inclusion–Exclusion)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Aptitude",
+      "topic": "Quantitative Aptitude",
+      "definition": "`n(A ∪ B) = n(A) + n(B) − n(A ∩ B)`; for 3 sets add singles, subtract pairs, add triple overlap back. Fill innermost overlap **first**!",
+      "simpleExplanation": "Always start filling Venn circles from the tiny center overlap outward so you never double-count anyone!",
+      "detailedExplanation": "Track \"neither\" outside the circles explicitly when total population is given.",
+      "practicalExample": "60 like tea, 50 coffee, 20 both → `60 + 50 − 20 = 90` like at least one.",
+      "relatedConcepts": [
+        "edu_sets_relations_functions",
+        "edu_data_interpretation_di"
+      ],
+      "commonQuestions": [
+        "Formula for 3-set inclusion-exclusion?",
+        "Difference between \"only A\" and \"A\"?"
+      ],
+      "searchKeywords": [
+        "venn diagram",
+        "inclusion exclusion",
+        "only vs total"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_ce_aptitude_cubes_dice_spatial",
+      "canonicalName": "Painted Cube Cuts & Dice Opposite-Face Puzzles",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Aptitude",
+      "topic": "Logical Reasoning",
+      "definition": "Cutting an `n×n×n` painted cube into unit cubes gives: 3-face painted = `8` (corners), 2-face = `12(n−2)` (edges), 1-face = `6(n−2)²` (faces), 0-face = `(n−2)³` (inner core).",
+      "simpleExplanation": "Corners always get 3 painted sides (`8`), edges get 2, flat faces get 1, and hidden insides get zero!",
+      "detailedExplanation": "Verify standard vs general dice rules: on *standard* dice opposite faces sum to 7; on *puzzle* dice deduce from shared adjacent faces.",
+      "practicalExample": "For a 4×4×4 painted cube: `8` corners, `24` two-face, `24` one-face, `8` unpainted inside.",
+      "relatedConcepts": [
+        "edu_logical_reasoning_section",
+        "edu_design_entrance_uceed_nata"
+      ],
+      "commonQuestions": [
+        "How many cubes have 0 faces painted in an n×n×n cube?",
+        "Rule for opposite faces on standard dice?"
+      ],
+      "searchKeywords": [
+        "painted cube",
+        "dice puzzle",
+        "spatial reasoning"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_ce_aptitude_inequalities_symbols",
+      "canonicalName": "Coded Inequalities (Banking Reasoning)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Aptitude",
+      "topic": "Logical Reasoning",
+      "definition": "Chain symbol links (`>`, `≥`, `=`, `<`, `≤`) checking priority: `>` dominates `≥` dominates `=` within one consistent direction; opposite signs (`>` meeting `<`) break certainty (\"cannot determine\").",
+      "simpleExplanation": "Treat signs like one-way doors: if doors point opposite ways between A and C, you can’t conclude anything!",
+      "detailedExplanation": "Spot \"Either `A > B` or `A = B`\" cleanly when `A ≥ B` holds true.",
+      "practicalExample": "From `A ≥ B > C`, conclude definitely `A > C` (strict `>` wins!).",
+      "relatedConcepts": [
+        "edu_logical_reasoning_section",
+        "edu_ssc_ibps_banking"
+      ],
+      "commonQuestions": [
+        "When does Either-Or hold in coded inequalities?",
+        "Priority order of >, >=, =?"
+      ],
+      "searchKeywords": [
+        "coded inequality",
+        "either or",
+        "priority rule"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_ce_aptitude_data_sufficiency",
+      "canonicalName": "Data Sufficiency Strategy (AD/BCE)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Aptitude",
+      "topic": "Logical Reasoning",
+      "definition": "Data Sufficiency asks *whether* Statements (1) and (2) give enough information to answer **uniquely**—without needing to finish messy arithmetic once uniqueness is guaranteed.",
+      "simpleExplanation": "Stop solving the second you know *one exact answer exists*—don’t waste time calculating the actual number!",
+      "detailedExplanation": "Watch Yes/No traps: a definite \"NO\" counts as *sufficient*! Always test Statement 2 *independently* forgetting Statement 1.",
+      "practicalExample": "Knowing `x² = 16` is NOT sufficient to find `x` (`+4` or `−4`), whereas `x > 0` makes it unique.",
+      "relatedConcepts": [
+        "edu_data_interpretation_di",
+        "edu_gre_gmat_exams"
+      ],
+      "commonQuestions": [
+        "Does a definite \"No\" count as sufficient?",
+        "Biggest trap in Data Sufficiency?"
+      ],
+      "searchKeywords": [
+        "data sufficiency",
+        "uniqueness",
+        "yes no trap"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_ce_aptitude_cause_effect",
+      "canonicalName": "Cause-and-Effect & Statement–Assumption Logic",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Aptitude",
+      "topic": "Logical Reasoning",
+      "definition": "An *assumption* is an unstated premise the author takes for granted; *cause* must precede effect chronologically and possess plausible mechanism rather than coincidence or common third factor.",
+      "simpleExplanation": "Ask “Did this speaker secretly assume this had to be true?”—and check timeline order for cause vs effect!",
+      "detailedExplanation": "Both statements sharing a common hidden cause (e.g., heatwave) do not cause each other directly.",
+      "practicalExample": "Heavy monsoon → flooded roads (cause → effect).",
+      "relatedConcepts": [
+        "edu_aptitude_critical_reasoning",
+        "edu_correlation_vs_causation_research"
+      ],
+      "commonQuestions": [
+        "How to separate common cause from direct cause?",
+        "Test for valid statement assumption?"
+      ],
+      "searchKeywords": [
+        "cause and effect",
+        "statement assumption",
+        "logical deduction"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_ce_aptitude_figure_mirror_water",
+      "canonicalName": "Mirror Image, Water Image & Paper Folding",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Aptitude",
+      "topic": "Non-Verbal Reasoning",
+      "definition": "Mirror images flip left↔right keeping top/bottom upright; water images flip top↔bottom keeping left/right intact; paper-punch folding mirrors holes across every unfold crease symmetrically.",
+      "simpleExplanation": "Mirror swaps left and right; water flips upside down—unfold paper folds backward one crease at a time!",
+      "detailedExplanation": "Symmetric letters (`A, H, I, M, O, T, U, V, W, X, Y`) look unchanged horizontally in vertical mirrors.",
+      "practicalExample": "Check the shape of just one asymmetric tip (`F`, `R`, or clock arrow) to eliminate 3 choices fast.",
+      "relatedConcepts": [
+        "edu_logical_reasoning_section",
+        "edu_ce_aptitude_cubes_dice_spatial"
+      ],
+      "commonQuestions": [
+        "Difference between mirror image and water image?",
+        "Which capital letters stay identical in a mirror?"
+      ],
+      "searchKeywords": [
+        "mirror image",
+        "water image",
+        "paper folding",
+        "non verbal"
+      ],
+      "difficulty": "school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_ce_verbal_cloze_test",
+      "canonicalName": "Cloze Test Strategy (Contextual Passage Fill)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Aptitude",
+      "topic": "Verbal Ability",
+      "definition": "Cloze passages delete sequential words inside coherent paragraphs—read the full paragraph *first* for tone and logic, then pick choices matching grammar (POS/preposition), collocation, and transition flow.",
+      "simpleExplanation": "Never fill blank 1 before skimming the end—the mood of paragraph 2 often reveals the exact word for blank 1!",
+      "detailedExplanation": "Check preposition companions (`comply with`, `abide by`, `interested in`).",
+      "practicalExample": "Eliminating positive words instantly when the sentence follows *However* after praise.",
+      "relatedConcepts": [
+        "edu_verbal_ability_section",
+        "edu_english_error_spotting_placement"
+      ],
+      "commonQuestions": [
+        "Fastest method for cloze tests?",
+        "Why do collocations matter?"
+      ],
+      "searchKeywords": [
+        "cloze test",
+        "collocation",
+        "fill blanks"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_ce_verbal_sentence_improvement",
+      "canonicalName": "Modifier Placement & Parallelism in Sentence Correction",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Aptitude",
+      "topic": "Verbal Ability",
+      "definition": "Place descriptive modifiers right next to the noun they modify (avoid dangling modifiers: *\"Running late, the bus was missed\"*), and match paired structures (*not only X but also Y*, *both X and Y*).",
+      "simpleExplanation": "Keep describing phrases hugging the exact thing they describe—don’t leave a floating modifier accusing the bus of running!",
+      "detailedExplanation": "High-frequency GMAT/CAT/placement verbal rule.",
+      "practicalExample": "Fix: \"Running late, **she** missed the bus.\"",
+      "relatedConcepts": [
+        "edu_writing_style_parallelism",
+        "edu_english_error_spotting_placement"
+      ],
+      "commonQuestions": [
+        "What is a dangling modifier?",
+        "Paired conjunction parallelism rule?"
+      ],
+      "searchKeywords": [
+        "dangling modifier",
+        "sentence correction",
+        "not only but also"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_ce_verbal_idioms_prep_tests",
+      "canonicalName": "High-Yield Idioms & Fixed Prepositions in Exams",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Aptitude",
+      "topic": "Verbal Ability",
+      "definition": "Competitive verbal sections test exact idiomatic pairings and prepositions (*prefer A to B*, *senior to*, *abstain from*, *accused of*, *adapt to*, *different from*).",
+      "simpleExplanation": "Tiny preposition swaps (*prefer than* vs *prefer to*) sneak straight into placement grammar tests!",
+      "detailedExplanation": "Keep a quick flashcards deck for only the idioms/prepositions you personally miss in mocks.",
+      "practicalExample": "Correct: \"She is senior **to** me\" (not *than*).",
+      "relatedConcepts": [
+        "edu_verbal_ability_section",
+        "edu_english_error_spotting_placement"
+      ],
+      "commonQuestions": [
+        "Prefer X to Y or prefer X than Y?",
+        "Senior to vs senior than?"
+      ],
+      "searchKeywords": [
+        "fixed prepositions",
+        "idioms exam",
+        "prefer to"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_ce_verbal_active_passive_narration",
+      "canonicalName": "Voice & Narration Transformations in SSC/School Tests",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Aptitude",
+      "topic": "Verbal Ability",
+      "definition": "Solve voice/narration MCQs fastest by matching the **helping verb tense** first (`is/was/has been/had been`)—eliminating 2–3 wrong tense choices immediately without reading full strings.",
+      "simpleExplanation": "Spot the exact helping verb first—it knocks out wrong options in two seconds flat!",
+      "detailedExplanation": "Remember passive voice NEVER alters time tense (present stays present, past stays past).",
+      "practicalExample": "\"He wrote the code\" (simple past) → must contain `was/were written`.",
+      "relatedConcepts": [
+        "edu_english_active_passive_voice",
+        "edu_english_direct_indirect_speech"
+      ],
+      "commonQuestions": [
+        "Fastest way to eliminate wrong passive-voice MCQs?",
+        "Does passive change tense?"
+      ],
+      "searchKeywords": [
+        "voice transformation",
+        "narration mcq",
+        "ssc english"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_ce_dsa_recursion_backtracking_prep",
+      "canonicalName": "Backtracking Pattern for Coding Rounds",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Placements",
+      "topic": "Technical Prep",
+      "definition": "Backtracking explores decision trees recursively (*choose → explore → undo/un-choose*), pruning invalid branches early—solving subsets, permutations, N-Queens, Sudoku, and path searches.",
+      "simpleExplanation": "Try a move, go deeper, and if it hits a dead end, neatly *undo* the move and try the next choice!",
+      "detailedExplanation": "Clearly state base condition, choice list, and undo step during interviews.",
+      "practicalExample": "Generating all subsets of `[1,2,3]` via include/exclude recursive choices.",
+      "relatedConcepts": [
+        "edu_recursion_cs",
+        "edu_coding_patterns_interview"
+      ],
+      "commonQuestions": [
+        "Difference between recursion and backtracking?",
+        "Classic backtracking interview problems?"
+      ],
+      "searchKeywords": [
+        "backtracking",
+        "subsets",
+        "permutations",
+        "n queens"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_ce_dsa_dynamic_programming_prep",
+      "canonicalName": "Dynamic Programming (Memoization vs Tabulation)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Placements",
+      "topic": "Technical Prep",
+      "definition": "DP optimizes overlapping subproblems with optimal substructure via *top-down memoization* (recursion + cache) or *bottom-up tabulation* (iterative DP table).",
+      "simpleExplanation": "Stop solving the exact same sub-puzzle 1,000 times—write the answer down once and reuse it!",
+      "detailedExplanation": "4-step recipe: Define `dp[state]` clearly → Base case → Transition formula → Answer location & space compression.",
+      "practicalExample": "Turning exponential recursive Fibonacci into O(n) time via memo table.",
+      "relatedConcepts": [
+        "edu_recursion_cs",
+        "edu_lab_recursion_sorting"
+      ],
+      "commonQuestions": [
+        "Difference between memoization and tabulation?",
+        "Two properties required for DP?"
+      ],
+      "searchKeywords": [
+        "dynamic programming",
+        "dp",
+        "memoization",
+        "tabulation"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_ce_dsa_trees_graphs_prep",
+      "canonicalName": "Trees & Graphs Traversal (BFS vs DFS)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Placements",
+      "topic": "Technical Prep",
+      "definition": "BFS explores level-by-level via a **Queue** (guarantees shortest path in unweighted graphs); DFS dives deep via a **Stack/Recursion** (ideal for cycles, topological sort, connected components).",
+      "simpleExplanation": "BFS ripples outward like a pond wave (shortest hops); DFS walks down one hallway till the dead end first!",
+      "detailedExplanation": "Always keep a `visited` set on graphs to avoid infinite loops on cycles.",
+      "practicalExample": "Finding minimum steps in a maze using BFS queue.",
+      "relatedConcepts": [
+        "edu_stack_queue_cs",
+        "edu_coding_patterns_interview"
+      ],
+      "commonQuestions": [
+        "When to pick BFS vs DFS?",
+        "Why use a visited set in graph search?"
+      ],
+      "searchKeywords": [
+        "bfs",
+        "dfs",
+        "graph traversal",
+        "shortest path"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_ce_networking_http_rest_interview",
+      "canonicalName": "HTTP Methods, Status Codes & Auth (JWT/Sessions)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Placements",
+      "topic": "Technical Prep",
+      "definition": "Web interviews cover idempotent REST verbs (`GET`, `PUT`, `DELETE` vs `POST`), key statuses (`200/201/204/400/401/403/404/409/429/500`), CORS, cookies/sessions vs stateless JWTs, and HTTPS.",
+      "simpleExplanation": "401 means “who are you? log in”; 403 means “I know who you are, no permission”; 429 means “slow down!”",
+      "detailedExplanation": "Always store passwords hashed with strong salted algorithms (bcrypt/Argon2), never plaintext.",
+      "practicalExample": "Returning HTTP `201 Created` on `POST /users` and `409 Conflict` for duplicate email.",
+      "relatedConcepts": [
+        "edu_computer_networks_school",
+        "edu_system_design_fresher"
+      ],
+      "commonQuestions": [
+        "Difference between 401 and 403?",
+        "Session cookie vs JWT trade-off?"
+      ],
+      "searchKeywords": [
+        "http status codes",
+        "rest api",
+        "jwt",
+        "401 vs 403",
+        "cors"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_ce_os_deadlock_paging_interview",
+      "canonicalName": "OS Interview Essentials (Paging, Thrashing, Mutex vs Semaphore)",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Placements",
+      "topic": "Technical Prep",
+      "definition": "Operating system screens emphasize virtual memory paging/page faults, thrashing (excessive swapping), race conditions, mutex (exclusive lock ownership) vs semaphore (signaling counter), and deadlock avoidance.",
+      "simpleExplanation": "Mutex is a single bathroom key; semaphore is a parking-lot counter tracking multiple free spots!",
+      "detailedExplanation": "Understand context-switching overhead and Banker’s algorithm concept briefly.",
+      "practicalExample": "Protecting a shared bank-balance update with a mutex lock to stop lost updates.",
+      "relatedConcepts": [
+        "edu_operating_systems_basics",
+        "edu_college_placement_interview"
+      ],
+      "commonQuestions": [
+        "Difference between mutex and semaphore?",
+        "What causes thrashing?"
+      ],
+      "searchKeywords": [
+        "mutex",
+        "semaphore",
+        "paging",
+        "thrashing",
+        "race condition"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_ce_hr_weakness_strength_answers",
+      "canonicalName": "Answering \"Tell Me About Yourself\" & \"Weakness\" Honestly",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Placements",
+      "topic": "Interviews",
+      "definition": "Frame intros as Present → Past → Future (~75 s). Frame weaknesses honestly around a real *non-critical* growth habit paired with the concrete system actively improving it—never fake \"I work too hard.\"",
+      "simpleExplanation": "Give a real small habit you’re actively fixing (like over-editing early drafts) and show the exact fix working!",
+      "detailedExplanation": "Avoid rehearsed robotic memorization; practice bullet anchors so tone stays warm and natural.",
+      "practicalExample": "\"Earlier I rushed straight into coding; now I spend 5 minutes sketching edge cases and tests first.\"",
+      "relatedConcepts": [
+        "edu_college_placement_interview",
+        "edu_star_method_interviews"
+      ],
+      "commonQuestions": [
+        "Worst answers to \"What is your biggest weakness?\"",
+        "Ideal length of Tell me about yourself?"
+      ],
+      "searchKeywords": [
+        "tell me about yourself",
+        "weakness answer",
+        "hr interview"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_ce_hr_salary_negotiation_fresher",
+      "canonicalName": "Navigating First-Job Offer Discussions Politely",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Placements",
+      "topic": "Career Prep",
+      "definition": "Research realistic role/city bands first, express genuine enthusiasm, ask clarifying questions on fixed/variable/equity/growth/location, and negotiate politely on data rather than ultimatums.",
+      "simpleExplanation": "It’s totally okay to politely ask about role growth, fixed pay breakup, and location before signing!",
+      "detailedExplanation": "Evaluate mentorship, learning curve, and tech quality heavily for early career compounding.",
+      "practicalExample": "Asking HR nicely for the written CTC component breakup and probation timeline.",
+      "relatedConcepts": [
+        "edu_company_hr_salary_ctc",
+        "edu_college_placement_interview"
+      ],
+      "commonQuestions": [
+        "Can freshers negotiate salary?",
+        "Questions to clarify before accepting an offer?"
+      ],
+      "searchKeywords": [
+        "offer negotiation",
+        "fresher salary",
+        "ctc breakup"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_ce_post_interview_thankyou",
+      "canonicalName": "Post-Interview Thank-You Note & Follow-Up",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Placements",
+      "topic": "Interviews",
+      "definition": "Send a concise 4–5 sentence thank-you email within 24 hours referencing one specific moment discussed, reiterating enthusiasm, and thanking interviewers for their time.",
+      "simpleExplanation": "A warm, short thank-you note the next morning keeps your name fresh and shows great polish!",
+      "detailedExplanation": "Keep follow-up status pings patient (~1 week past promised timeline).",
+      "practicalExample": "Thanking the panel and briefly sharing a promised GitHub link to your discussed project.",
+      "relatedConcepts": [
+        "edu_office_emails_edu",
+        "edu_college_placement_interview"
+      ],
+      "commonQuestions": [
+        "Should I send a thank-you email after an interview?",
+        "When is it okay to follow up on interview results?"
+      ],
+      "searchKeywords": [
+        "thank you email",
+        "follow up",
+        "interview etiquette"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_ce_linkedin_student_profile",
+      "canonicalName": "Building a Clean Student LinkedIn Profile",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Placements",
+      "topic": "Career Prep",
+      "definition": "Optimize LinkedIn with a clear headshot, specific headline (*CS Final Year | React, Node.js, SQL | Built X*), crisp About summary, quantified Projects/Internships, Featured GitHub/demos, and skills.",
+      "simpleExplanation": "Make your headline say *what you build*, not just “Student at ABC College”!",
+      "detailedExplanation": "Engage thoughtfully on domain posts and send concise personalized connection notes (zero spam asks).",
+      "practicalExample": "Adding a 1-line note referencing a shared college/hackathon when connecting with an alum.",
+      "relatedConcepts": [
+        "edu_resume_fresher_edu",
+        "edu_digital_portfolios_github"
+      ],
+      "commonQuestions": [
+        "Good LinkedIn headline for freshers?",
+        "Should I ask strangers immediately for referrals?"
+      ],
+      "searchKeywords": [
+        "linkedin profile",
+        "student headline",
+        "networking"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_ce_aptitude_mental_tables_pack",
+      "canonicalName": "Essential Aptitude Memorization Pack",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Aptitude",
+      "topic": "Quantitative Aptitude",
+      "definition": "High-leverage mental lookups: fractions `1/2..1/12` as `%`, squares `1²..30²`, cubes `1³..15³`, primes up to 100 (`25` primes total), and `2¹..2¹⁰` (`1024`).",
+      "simpleExplanation": "Memorize those tiny shortcut sets once and save 5–10 minutes on *every single* aptitude test!",
+      "detailedExplanation": "Drill 5 minutes daily with flashcards for one week—instant speed dividend.",
+      "practicalExample": "`1/6 = 16.67%`, `1/7 = 14.28%`, `1/8 = 12.5%`, `1/9 = 11.11%`, `1/11 = 9.09%`.",
+      "relatedConcepts": [
+        "edu_speed_mental_math_habits",
+        "edu_quant_aptitude"
+      ],
+      "commonQuestions": [
+        "How many prime numbers are below 100?",
+        "What is 1/7 and 1/8 as a percentage?"
+      ],
+      "searchKeywords": [
+        "fraction to percent",
+        "squares cubes",
+        "primes under 100"
+      ],
+      "difficulty": "high_school",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_ce_exam_resilience_multiple_attempts",
+      "canonicalName": "Managing Re-Attempts & Backup Career Plans",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Competitive Exams",
+      "topic": "Mindset",
+      "definition": "For ultra-competitive multi-year exams (UPSC, NEET, JEE), define a clear honest attempt cap upfront, pair with parallel skill/degree backups, protect mental health, and audit *measurable* score progress between attempts.",
+      "simpleExplanation": "Chase big dreams boldly—while keeping smart backups and honest yearly checkpoints so life never stalls!",
+      "detailedExplanation": "Avoid sunk-cost traps when passion/scores diverge over multiple cycles.",
+      "practicalExample": "Working a part-time role or completing an M.Sc./cert track alongside a targeted final attempt.",
+      "relatedConcepts": [
+        "edu_gap_year_education",
+        "edu_dealing_with_rejections"
+      ],
+      "commonQuestions": [
+        "How many attempts should someone give UPSC/NEET?",
+        "Why have a Plan B alongside competitive exams?"
+      ],
+      "searchKeywords": [
+        "re-attempt",
+        "plan b",
+        "sunk cost",
+        "drop year"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "edu_ce_descriptive_mains_answer",
+      "canonicalName": "UPSC / Mains Descriptive Answer Framework",
+      "aliases": [],
+      "domain": "education",
+      "category": "education",
+      "subcategory": "competitive_examinations",
+      "subject": "Competitive Exams",
+      "topic": "Civil Services",
+      "definition": "Structure 150–250 word Mains answers in 3 tight bands: Crisp Intro (definition/data/context, 2 lines) → Balanced Multi-Dimensional Body (headings/sub-bullets, pros/cons, diagram/flow, committee/case citations) → Forward-Looking Conclusion (2–3 lines).",
+      "simpleExplanation": "Hit the prompt directly with balanced points, crisp headings, one real stat or example, and a hopeful balanced close!",
+      "detailedExplanation": "Stay strictly neutral, constitutional, and solution-oriented—never partisan or sweeping.",
+      "practicalExample": "Adding a quick 3-box stakeholder flow diagram inside a 10-minute Mains governance answer.",
+      "relatedConcepts": [
+        "edu_upsc_cse_exam",
+        "edu_directive_verbs_exams"
+      ],
+      "commonQuestions": [
+        "How to finish all 20 UPSC Mains questions on time?",
+        "Should Mains answers use bullets or paragraphs?"
+      ],
+      "searchKeywords": [
+        "mains answer",
+        "upsc writing",
+        "150 words",
+        "250 words"
+      ],
+      "difficulty": "college",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Education Reference (entrance, competitive, aptitude & placement assessments)",
+      "lastVerifiedDate": "2026-12-26"
+    }
+  ]
 }
