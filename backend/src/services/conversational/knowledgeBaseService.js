@@ -610,11 +610,16 @@ export function findKnowledgeTopic(query = '') {
       return { id: fileConcept.id, entry: adaptConceptEntry(fileConcept) };
     }
   }
+  // Check education record only when NOT a generic bare single-word dictionary lookup
   if (!best) {
-    const eduHit = findEducationRecord(query);
-    if (eduHit && eduHit.score >= 70) {
-      const adapted = getEducationTopicById(`edu:${eduHit.record.id}`);
-      if (adapted) return { id: `edu:${eduHit.record.id}`, entry: adapted };
+    const cleanQ = String(query || '').trim();
+    const isBareSingleWord = /^[a-z]+$/i.test(cleanQ);
+    if (!isBareSingleWord) {
+      const eduHit = findEducationRecord(query);
+      if (eduHit && eduHit.score >= 70) {
+        const adapted = getEducationTopicById(`edu:${eduHit.record.id}`);
+        if (adapted) return { id: `edu:${eduHit.record.id}`, entry: adapted };
+      }
     }
   }
   return best;
@@ -646,11 +651,13 @@ export function answerGeneralQuestion(query = '', convState = {}) {
   const lower = raw.toLowerCase();
   const fmt = detectRequestedFormat(raw);
 
-  // 0a. Explicit Education-domain formats & high-confidence education topics
-  // (e.g., 20 Biology MCQs, 7-day exam timetable, 12-mark DBMS answer, placement interviews, school-level photosynthesis, CGPA, thesis vs dissertation, literature review)
-  const eduPriority = answerEducationQuery(raw, convState, { allowFallbackMatch: false });
-  if (eduPriority && eduPriority.handled) {
-    return eduPriority;
+  // 0a. Explicit Education-domain formats & high-confidence explicit education triggers ONLY
+  // (never hijack general concepts like "Explain machine learning simply.")
+  if (isExplicitEducationTrigger(raw)) {
+    const eduPriority = answerEducationQuery(raw, convState, { allowFallbackMatch: false });
+    if (eduPriority && eduPriority.handled) {
+      return eduPriority;
+    }
   }
 
   // 0b. Irregular verb tense / form queries ("What is the past tense of go?")

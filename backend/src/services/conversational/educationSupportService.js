@@ -64,7 +64,14 @@ function getEducationIndex() {
         keys.add(stripApostrophes(noParen));
       }
       const parenMatch = rec.canonicalName.match(/\(([^)]{2,40})\)/);
-      if (parenMatch) keys.add(parenMatch[1].trim());
+      if (parenMatch) {
+        const inner = parenMatch[1].trim();
+        // Only treat parenthetical text as an alias if it is an acronym/abbreviation (e.g. DBMS, CGPA, EVS, SRS, CBCS)
+        // or a multi-word proper expansion, never single generic descriptors like "(Learning)" or "(India)".
+        const isAcronym = /^[A-Z][A-Z0-9./-]{1,11}$/.test(inner);
+        const isMultiWord = /\s/.test(inner) && inner.length >= 8 && !/^(?:india|school|college|global|types?|basics?|overview|simple|safety|ethics|style|notes?)$/i.test(inner);
+        if (isAcronym || isMultiWord) keys.add(inner);
+      }
 
       for (const k of keys) {
         const norm = normalizePhraseKey(k);
@@ -211,20 +218,24 @@ function lightStem(word = '') {
   return w.replace(/(?:ings|ing|tions|tion|ment|ness|ers|ies|es|ed|s)$/i, '');
 }
 
-function scorePreindexed(entry, normCandidate, genericStripped, queryTokens, hasCatExamCue) {
+function scorePreindexed(entry, normCandidate, genericStripped, queryTokens, hasCatExamCue, rawQuery = '') {
   const { rec, nameNorm, noParenNorm, aliases, keywords, questions, titleWords, titleStems } = entry;
   if (rec.id === 'edu_cat_exam' && !hasCatExamCue) return 0;
 
+  const paddedName = ` ${nameNorm} `;
+  const paddedNoParen = ` ${noParenNorm} `;
   let score = 0;
   if (normCandidate) {
+    const isSingleWord = !normCandidate.includes(' ');
+    const hasExplicitAcronymForm = /\b[A-Z]{2,}\b/.test(rawQuery);
     if (nameNorm === normCandidate || noParenNorm === normCandidate) score += 120;
     else if (aliases.includes(normCandidate)) score += 110;
     else if (questions.includes(normCandidate)) score += 105;
-    else if (keywords.includes(normCandidate)) score += 90;
-    else if (genericStripped && genericStripped.length >= 3 && (nameNorm === genericStripped || noParenNorm === genericStripped || aliases.includes(genericStripped) || keywords.includes(genericStripped))) score += 88;
-    else if (nameNorm.includes(normCandidate) && normCandidate.length >= 4) score += 70;
-    else if (aliases.some((a) => a.includes(normCandidate) && normCandidate.length >= 4)) score += 62;
-    else if (genericStripped && genericStripped.length >= 5 && (nameNorm.includes(genericStripped) || keywords.some((k) => k === genericStripped || k.startsWith(genericStripped)))) score += 64;
+    else if (keywords.includes(normCandidate) && (!isSingleWord || hasExplicitAcronymForm || normCandidate.length >= 9)) score += 90;
+    else if (genericStripped && genericStripped.length >= 3 && (nameNorm === genericStripped || noParenNorm === genericStripped || aliases.includes(genericStripped) || (keywords.includes(genericStripped) && (genericStripped.includes(' ') || hasExplicitAcronymForm || genericStripped.length >= 7)))) score += 88;
+    else if (normCandidate.length >= 4 && (paddedName.includes(` ${normCandidate} `) || paddedNoParen.includes(` ${normCandidate} `))) score += 70;
+    else if (normCandidate.length >= 4 && aliases.some((a) => ` ${a} `.includes(` ${normCandidate} `))) score += 62;
+    else if (genericStripped && genericStripped.length >= 5 && (paddedName.includes(` ${genericStripped} `) || keywords.some((k) => k === genericStripped))) score += 64;
   }
 
   if (score < 60 && normCandidate) {
@@ -313,7 +324,7 @@ export function findEducationRecord(query = '') {
 
   // Fast scoring across preindexed records (zero RegExp allocations!)
   for (const entry of idx.preindexed) {
-    const sc = scorePreindexed(entry, normCandidate, genericStripped, queryTokens, hasCatExamCue);
+    const sc = scorePreindexed(entry, normCandidate, genericStripped, queryTokens, hasCatExamCue, rawQuery);
     if (sc > bestScore) {
       best = entry.rec;
       bestScore = sc;
@@ -650,8 +661,9 @@ export function answerEducationQuery(query = '', convState = {}, { allowFallback
   }
 
   if (!hit) return null;
-  // When called *before* core KNOWLEDGE_TOPICS/concepts, handle only explicit education cues or very high-confidence records.
-  if (!allowFallbackMatch && !isExplicitEducationTrigger(raw) && cue.difficulty === 'standard' && !cue.marksRequested) {
+  // When called *before* core KNOWLEDGE_TOPICS/concepts/grammar, ONLY handle explicit education triggers
+  // (never hijack general concepts like "Explain machine learning simply.").
+  if (!allowFallbackMatch && !isExplicitEducationTrigger(raw)) {
     return null;
   }
 
