@@ -30,6 +30,32 @@ const AMBIGUOUS_ACRONYMS = new Set([
   'hdr', 'led', 'fps',
 ]);
 
+const GENERIC_SINGLE_WORD_NO_PAREN = new Set([
+  'check', 'king', 'queen', 'rook', 'bishop', 'knight', 'pawn', 'fork', 'pin',
+  'skewer', 'drama', 'comedy', 'horror', 'action', 'fantasy', 'mystery', 'pilot',
+  'melody', 'tempo', 'dynamics', 'scale', 'tone', 'mood', 'plot', 'theme', 'play',
+  'risk', 'clue', 'tag', 'hearts', 'spades', 'bridge', 'go', 'darts', 'bowling',
+  'boxing', 'golf', 'rugby', 'tennis', 'hockey', 'cycling', 'rowing', 'fencing',
+  'archery', 'shooting', 'passing', 'draft', 'seed', 'bye', 'tilt', 'ring', 'card',
+  'deck', 'dice', 'grid', 'line', 'form', 'note', 'beat', 'solo', 'rock', 'jazz',
+  'pop', 'folk', 'soul', 'film', 'book', 'epic', 'myth', 'tale', 'poem', 'cast',
+  'crew', 'grip', 'cut', 'key', 'mix', 'cue', 'act', 'era', 'set', 'run', 'hit',
+  'win', 'cup', 'bat', 'net', 'par', 'gap', 'map', 'log', 'top', 'low', 'iron',
+  'save', 'push', 'drop', 'lock', 'pass', 'shot', 'goal', 'kick', 'meta', 'buff',
+  'nerf', 'fade', 'wipe', 'hook', 'cameo', 'remix', 'opera', 'dance', 'music',
+  'theatre', 'theater', 'anime', 'manga', 'cartoon', 'cartoons', 'movies', 'movie',
+  'sports', 'sport', 'games', 'game', 'books', 'essay', 'novel', 'genre', 'genres',
+  'pace', 'flow', 'loop', 'boss', 'mode', 'level', 'frame', 'sound', 'light',
+  'color', 'colour', 'space', 'depth', 'focus', 'zoom', 'pan', 'tilt', 'roll',
+  'pitch', 'chord', 'rhythm', 'voice', 'stage', 'round', 'match', 'score', 'point',
+  'points', 'serve', 'spike', 'block', 'smash', 'clear', 'press', 'zone', 'break',
+  'fault', 'foul', 'over', 'duck', 'pin', 'grip', 'spot', 'turn', 'jump', 'throw',
+  'sprint', 'hurdle', 'relay', 'vault', 'medal', 'coach', 'judge', 'host', 'star',
+  'fan', 'fans', 'lore', 'canon', 'filler', 'trope', 'cliche', 'twist', 'arc',
+  'flash', 'blur', 'grain', 'layer', 'rig', 'mesh', 'pose', 'walk', 'talk', 'show',
+  'series', 'film', 'clip', 'reel', 'take', 'wrap', 'call', 'note', 'list', 'plan',
+]);
+
 function stripApostrophes(s = '') {
   return String(s || '').replace(/['’]s\b/g, '').replace(/['’]/g, '');
 }
@@ -67,7 +93,7 @@ function isProtectedNonEntertainmentQuery(text = '') {
 export function isLiveEntertainmentQuery(text = '') {
   const lower = String(text || '').toLowerCase().trim();
   if (!lower || isProtectedNonEntertainmentQuery(lower)) return false;
-  return /\b(?:live\s+(?:cricket|football|soccer|match|ipl|nba|fifa|tennis|esports?)?\s*scores?|who\s+won\s+(?:yesterday|today|last\s+night)|current\s+(?:fifa|icc|atp|wta|world|esports?)\s+rankings?|upcoming\s+(?:matches|fixtures|schedule|movies?|releases?|tournaments?|games?)|tonight['’]s\s+match|today['’]s\s+(?:match|score|release|fixture)|latest\s+(?:box[\s-]office|movie\s+release|game\s+release|oscar\s+winners?)|202[6-9]\s+oscar\s+winners?)\b/i.test(lower);
+  return /\b(?:live\s+(?:[a-z0-9]+\s+){0,2}scores?|who\s+won\s+(?:yesterday|today|last\s+night)|current\s+(?:[a-z0-9]+\s+){0,2}rankings?|upcoming\s+(?:[a-z0-9]+\s+){0,2}(?:matches|fixtures|schedule|movies?|releases?|tournaments?|games?)|tonight['’]s\s+match|today['’]s\s+(?:match|score|release|fixture)|latest\s+(?:[a-z0-9]+\s+){0,2}(?:box[\s-]office|movie\s+release|game\s+release|oscar\s+winners?|scores?)|202[6-9]\s+oscar\s+winners?)\b/i.test(lower);
 }
 
 function getEntertainmentIndex() {
@@ -96,7 +122,8 @@ function getEntertainmentIndex() {
         ...(Array.isArray(rec.aliases) ? rec.aliases : []),
       ]);
       const noParen = rec.canonicalName.replace(/\s*\([^)]*\)\s*/g, ' ').trim();
-      if (noParen && noParen !== rec.canonicalName) {
+      const noParenNormRaw = normalizePhraseKey(noParen);
+      if (noParen && noParen !== rec.canonicalName && (noParenNormRaw.includes(' ') || !GENERIC_SINGLE_WORD_NO_PAREN.has(noParenNormRaw))) {
         keys.add(noParen);
         keys.add(stripApostrophes(noParen));
       }
@@ -294,7 +321,10 @@ export function findEntertainmentRecord(query = '') {
   if (normFull) {
     const paddedFull = ` ${normFull} `;
     for (const alias of idx.sortedAliases) {
-      if (alias.length < 4 && !(alias.length === 3 && idx.entAcronyms.has(alias))) continue;
+      const isAcronym = idx.entAcronyms.has(alias);
+      // Only allow multi-word phrases or unambiguous entertainment acronyms in full-sentence substring scan
+      // (single non-acronym words must match normCandidate cleanly, never arbitrary words like "check" or "play"!)
+      if (!alias.includes(' ') && !(alias.length >= 3 && isAcronym)) continue;
       if (paddedFull.includes(` ${alias} `)) {
         const rec = idx.aliasMap.get(alias)[0];
         const aliasScore = 80 + Math.min(30, alias.length);

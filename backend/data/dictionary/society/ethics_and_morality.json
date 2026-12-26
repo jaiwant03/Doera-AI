@@ -8,14 +8,14 @@
     "domainLabel": "Society, History and Culture",
     "description": "Ethical frameworks, moral dilemmas, applied ethics (AI, bioethics, business), and principles.",
     "schemaVersion": "1.0.0",
-    "datasetVersion": "0.1.0",
+    "datasetVersion": "1.0.0",
     "language": [
       "en"
     ],
-    "recordCount": 0,
-    "contentStatus": "scaffold_empty",
+    "recordCount": 102,
+    "contentStatus": "populated",
     "lastUpdated": "2026-12-26",
-    "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+    "provenance": "DOERA AI Verified Society, History, Culture, Law & Philosophy Reference (UNESCO/ASI/Constitution of India/UN/SEP-aligned; neutral, jurisdiction-aware, NOT legal advice)",
     "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
     "specializedFieldsNote": "Optional specialized fields: ethicalFramework, corePrinciple, dilemmaExample.",
     "recordSchema": {
@@ -31,6 +31,7 @@
         "aliases",
         "category",
         "subcategory",
+        "topic",
         "simpleExplanation",
         "detailedExplanation",
         "practicalExample",
@@ -38,9 +39,3614 @@
         "commonQuestions",
         "searchKeywords",
         "difficulty",
-        "language"
+        "language",
+        "timePeriod",
+        "region",
+        "keyFigures",
+        "causesAndEffects",
+        "culturalGroup",
+        "originContext",
+        "observanceNotes",
+        "jurisdictionScope",
+        "legalBranch",
+        "civicApplication",
+        "disclaimer",
+        "tradition",
+        "historicalEra",
+        "coreTenets",
+        "keyThinkers",
+        "ethicalFramework",
+        "corePrinciple",
+        "dilemmaExample",
+        "discipline",
+        "theoryAuthor",
+        "keyFindings",
+        "realWorldExamples",
+        "governanceType",
+        "institutionalRole",
+        "neutralityNote",
+        "charterOrInstrument",
+        "adoptedYear",
+        "protectedRight",
+        "scope",
+        "theoryOrFramework",
+        "treatyYear",
+        "participatingBodies",
+        "affectedGroups",
+        "keyFactors",
+        "proposedApproaches"
       ]
     }
   },
-  "records": []
+  "records": [
+    {
+      "id": "soc_eth_ethics_vs_morals",
+      "canonicalName": "Ethics vs. Morality vs. Law",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Ethics Basics",
+      "definition": "**Morality** reflects personal/cultural right-and-wrong; **ethics** structures reasoned principles for groups/professions; **law** enforces minimum binding rules backed by state courts.",
+      "simpleExplanation": "**Morality** reflects personal/cultural right-and-wrong; **ethics** structures reasoned principles for groups/professions; **law** enforces minimum binding rules backed by state courts.",
+      "detailedExplanation": "**Morality** reflects personal/cultural right-and-wrong; **ethics** structures reasoned principles for groups/professions; **law** enforces minimum binding rules backed by state courts.\n\n**Framework:** Comparative | **Core Principle:** Personal conscience vs shared principles vs enforceable rules\n**Example Dilemma:** An unjust law may be *legal* yet fail ethical scrutiny!",
+      "practicalExample": "An unjust law may be *legal* yet fail ethical scrutiny!",
+      "ethicalFramework": "Comparative",
+      "corePrinciple": "Personal conscience vs shared principles vs enforceable rules",
+      "dilemmaExample": "An unjust law may be *legal* yet fail ethical scrutiny!",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is ethics vs. morality vs. law?",
+        "How does ethics vs. morality vs. law guide decisions?"
+      ],
+      "searchKeywords": [
+        "ethics vs. morality vs. law",
+        "ethics basics",
+        "comparative"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_three_frameworks",
+      "canonicalName": "Three Major Normative Ethics Frameworks",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Normative Ethics",
+      "definition": "Classic complementary lenses: **Virtue** (*what builds good character?*), **Deontology** (*what moral duty applies?*), and **Consequentialism** (*what outcome yields fairest good?*).",
+      "simpleExplanation": "Classic complementary lenses: **Virtue** (*what builds good character?*), **Deontology** (*what moral duty applies?*), and **Consequentialism** (*what outcome yields fairest good?*).",
+      "detailedExplanation": "Classic complementary lenses: **Virtue** (*what builds good character?*), **Deontology** (*what moral duty applies?*), and **Consequentialism** (*what outcome yields fairest good?*).\n\n**Framework:** Overview | **Core Principle:** Virtue, Duty (Deontology) & Outcomes (Consequentialism)\n**Example Dilemma:** Choosing honestly during a whistleblowing crisis",
+      "practicalExample": "Choosing honestly during a whistleblowing crisis",
+      "ethicalFramework": "Overview",
+      "corePrinciple": "Virtue, Duty (Deontology) & Outcomes (Consequentialism)",
+      "dilemmaExample": "Choosing honestly during a whistleblowing crisis",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is three major normative ethics frameworks?",
+        "How does three major normative ethics frameworks guide decisions?"
+      ],
+      "searchKeywords": [
+        "three major normative ethics frameworks",
+        "normative ethics",
+        "overview"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_utilitarianism",
+      "canonicalName": "Utilitarianism (Greatest Fair Good)",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Normative Ethics",
+      "definition": "Evaluates choices by their overall consequences for suffering and flourishing—critics warn never to trample minority rights merely to please a majority.",
+      "simpleExplanation": "Evaluates choices by their overall consequences for suffering and flourishing—critics warn never to trample minority rights merely to please a majority.",
+      "detailedExplanation": "Evaluates choices by their overall consequences for suffering and flourishing—critics warn never to trample minority rights merely to please a majority.\n\n**Framework:** Consequentialism | **Core Principle:** Weighs well-being & harm across *everyone* affected\n**Example Dilemma:** Allocating limited vaccines fairly during crisis",
+      "practicalExample": "Allocating limited vaccines fairly during crisis",
+      "ethicalFramework": "Consequentialism",
+      "corePrinciple": "Weighs well-being & harm across *everyone* affected",
+      "dilemmaExample": "Allocating limited vaccines fairly during crisis",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is utilitarianism (greatest fair good)?",
+        "How does utilitarianism (greatest fair good) guide decisions?"
+      ],
+      "searchKeywords": [
+        "utilitarianism (greatest fair good)",
+        "normative ethics",
+        "consequentialism"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_deontology_kant",
+      "canonicalName": "Deontology (Duty-Based Ethics)",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Normative Ethics",
+      "definition": "Insists honest promises, fairness, and treating humans with intrinsic respect matter *in themselves* regardless of tempting shortcuts.",
+      "simpleExplanation": "Insists honest promises, fairness, and treating humans with intrinsic respect matter *in themselves* regardless of tempting shortcuts.",
+      "detailedExplanation": "Insists honest promises, fairness, and treating humans with intrinsic respect matter *in themselves* regardless of tempting shortcuts.\n\n**Framework:** Kantian | **Core Principle:** Certain duties & dignity cannot be traded away casually\n**Example Dilemma:** Refusing to fabricate test data even to win funding",
+      "practicalExample": "Refusing to fabricate test data even to win funding",
+      "ethicalFramework": "Kantian",
+      "corePrinciple": "Certain duties & dignity cannot be traded away casually",
+      "dilemmaExample": "Refusing to fabricate test data even to win funding",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is deontology (duty-based ethics)?",
+        "How does deontology (duty-based ethics) guide decisions?"
+      ],
+      "searchKeywords": [
+        "deontology (duty-based ethics)",
+        "normative ethics",
+        "kantian"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_virtue_ethics",
+      "canonicalName": "Virtue Ethics (Character Flourishing)",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Normative Ethics",
+      "definition": "Focuses less on rigid checklists and more on becoming a trustworthy wise person through practiced daily habits.",
+      "simpleExplanation": "Focuses less on rigid checklists and more on becoming a trustworthy wise person through practiced daily habits.",
+      "detailedExplanation": "Focuses less on rigid checklists and more on becoming a trustworthy wise person through practiced daily habits.\n\n**Framework:** Aristotelian | **Core Principle:** Cultivating courage, justice, honesty & temperance\n**Example Dilemma:** Choosing kind restraint amid heated online arguments",
+      "practicalExample": "Choosing kind restraint amid heated online arguments",
+      "ethicalFramework": "Aristotelian",
+      "corePrinciple": "Cultivating courage, justice, honesty & temperance",
+      "dilemmaExample": "Choosing kind restraint amid heated online arguments",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is virtue ethics (character flourishing)?",
+        "How does virtue ethics (character flourishing) guide decisions?"
+      ],
+      "searchKeywords": [
+        "virtue ethics (character flourishing)",
+        "normative ethics",
+        "aristotelian"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_ethics_of_care",
+      "canonicalName": "Ethics of Care (Relational Responsibility)",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Normative Ethics",
+      "definition": "Highlights that real ethical lives happen inside concrete caring relationships—complementing abstract detached rule-making cleanly.",
+      "simpleExplanation": "Highlights that real ethical lives happen inside concrete caring relationships—complementing abstract detached rule-making cleanly.",
+      "detailedExplanation": "Highlights that real ethical lives happen inside concrete caring relationships—complementing abstract detached rule-making cleanly.\n\n**Framework:** Care Ethics | **Core Principle:** Attentiveness, empathy & protecting vulnerable bonds\n**Example Dilemma:** Caring fairly for aging parents & young children",
+      "practicalExample": "Caring fairly for aging parents & young children",
+      "ethicalFramework": "Care Ethics",
+      "corePrinciple": "Attentiveness, empathy & protecting vulnerable bonds",
+      "dilemmaExample": "Caring fairly for aging parents & young children",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is ethics of care (relational responsibility)?",
+        "How does ethics of care (relational responsibility) guide decisions?"
+      ],
+      "searchKeywords": [
+        "ethics of care (relational responsibility)",
+        "normative ethics",
+        "care ethics"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_contractarianism",
+      "canonicalName": "Social-Contract Ethics (Mutual Fairness)",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Normative Ethics",
+      "definition": "Asks whether policies remain fair even if you swapped seats blindly with the least-advantaged person affected.",
+      "simpleExplanation": "Asks whether policies remain fair even if you swapped seats blindly with the least-advantaged person affected.",
+      "detailedExplanation": "Asks whether policies remain fair even if you swapped seats blindly with the least-advantaged person affected.\n\n**Framework:** Contractualism | **Core Principle:** Rules everyone reasonable could accept impartially\n**Example Dilemma:** Designing transparent shared workplace policies",
+      "practicalExample": "Designing transparent shared workplace policies",
+      "ethicalFramework": "Contractualism",
+      "corePrinciple": "Rules everyone reasonable could accept impartially",
+      "dilemmaExample": "Designing transparent shared workplace policies",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is social-contract ethics (mutual fairness)?",
+        "How does social-contract ethics (mutual fairness) guide decisions?"
+      ],
+      "searchKeywords": [
+        "social-contract ethics (mutual fairness)",
+        "normative ethics",
+        "contractualism"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_trolley_problem",
+      "canonicalName": "The Trolley Problem (Thought Experiment)",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Moral Dilemmas",
+      "definition": "Famous philosophical probe contrasting *deontological* bans on using a person with *utilitarian* head-count reasoning—never meant as a rigid real-life recipe!",
+      "simpleExplanation": "Famous philosophical probe contrasting *deontological* bans on using a person with *utilitarian* head-count reasoning—never meant as a rigid real-life recipe!",
+      "detailedExplanation": "Famous philosophical probe contrasting *deontological* bans on using a person with *utilitarian* head-count reasoning—never meant as a rigid real-life recipe!\n\n**Framework:** Applied Ethics | **Core Principle:** Contrasts active harm vs passive outcomes\n**Example Dilemma:** Diverting runaway trolley vs refusing to harm one",
+      "practicalExample": "Diverting runaway trolley vs refusing to harm one",
+      "ethicalFramework": "Applied Ethics",
+      "corePrinciple": "Contrasts active harm vs passive outcomes",
+      "dilemmaExample": "Diverting runaway trolley vs refusing to harm one",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is the trolley problem (thought experiment)?",
+        "How does the trolley problem (thought experiment) guide decisions?"
+      ],
+      "searchKeywords": [
+        "the trolley problem (thought experiment)",
+        "moral dilemmas",
+        "applied ethics"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_moral_relativism",
+      "canonicalName": "Moral Relativism vs. Moral Universalism",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Meta-Ethics",
+      "definition": "Distinguishes legitimate respect for varied etiquette from universal minimum protections of human dignity and non-harm.",
+      "simpleExplanation": "Distinguishes legitimate respect for varied etiquette from universal minimum protections of human dignity and non-harm.",
+      "detailedExplanation": "Distinguishes legitimate respect for varied etiquette from universal minimum protections of human dignity and non-harm.\n\n**Framework:** Meta-Ethics | **Core Principle:** Culture-specific norms vs cross-border core dignity\n**Example Dilemma:** Polite customs vary; torture & slavery stay condemned widely",
+      "practicalExample": "Polite customs vary; torture & slavery stay condemned widely",
+      "ethicalFramework": "Meta-Ethics",
+      "corePrinciple": "Culture-specific norms vs cross-border core dignity",
+      "dilemmaExample": "Polite customs vary; torture & slavery stay condemned widely",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is moral relativism vs. moral universalism?",
+        "How does moral relativism vs. moral universalism guide decisions?"
+      ],
+      "searchKeywords": [
+        "moral relativism vs. moral universalism",
+        "meta-ethics"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_meta_ethics_intro",
+      "canonicalName": "Meta-Ethics, Normative Ethics & Applied Ethics",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Ethics Basics",
+      "definition": "Three zoomed-out layers connecting deep linguistic/metaphysical inquiry down to practical everyday hospital and engineering dilemmas.",
+      "simpleExplanation": "Three zoomed-out layers connecting deep linguistic/metaphysical inquiry down to practical everyday hospital and engineering dilemmas.",
+      "detailedExplanation": "Three zoomed-out layers connecting deep linguistic/metaphysical inquiry down to practical everyday hospital and engineering dilemmas.\n\n**Framework:** Taxonomy | **Core Principle:** What does \"good\" mean? → General rules → Real cases\n**Example Dilemma:** Bioethics, AI ethics & journalism cases",
+      "practicalExample": "Bioethics, AI ethics & journalism cases",
+      "ethicalFramework": "Taxonomy",
+      "corePrinciple": "What does \"good\" mean? → General rules → Real cases",
+      "dilemmaExample": "Bioethics, AI ethics & journalism cases",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is meta-ethics, normative ethics & applied ethics?",
+        "How does meta-ethics, normative ethics & applied ethics guide decisions?"
+      ],
+      "searchKeywords": [
+        "meta-ethics, normative ethics & applied ethics",
+        "ethics basics",
+        "taxonomy"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_moral_luck",
+      "canonicalName": "Moral Luck (Intention vs. Outcome)",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Moral Dilemmas",
+      "definition": "Probes why we sometimes judge identical careless acts harshly only when misfortune strikes—reminding us to inspect choices honestly.",
+      "simpleExplanation": "Probes why we sometimes judge identical careless acts harshly only when misfortune strikes—reminding us to inspect choices honestly.",
+      "detailedExplanation": "Probes why we sometimes judge identical careless acts harshly only when misfortune strikes—reminding us to inspect choices honestly.\n\n**Framework:** Meta-Ethics | **Core Principle:** Judge fairness consistently beyond random luck\n**Example Dilemma:** Two equally distracted drivers where only one hits a tree",
+      "practicalExample": "Two equally distracted drivers where only one hits a tree",
+      "ethicalFramework": "Meta-Ethics",
+      "corePrinciple": "Judge fairness consistently beyond random luck",
+      "dilemmaExample": "Two equally distracted drivers where only one hits a tree",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is moral luck (intention vs. outcome)?",
+        "How does moral luck (intention vs. outcome) guide decisions?"
+      ],
+      "searchKeywords": [
+        "moral luck (intention vs. outcome)",
+        "moral dilemmas",
+        "meta-ethics"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_double_effect",
+      "canonicalName": "Doctrine of Double Effect",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Applied Ethics",
+      "definition": "Carefully weighs intention, proportionality, and whether gentler alternatives exist before accepting unavoidable harms.",
+      "simpleExplanation": "Carefully weighs intention, proportionality, and whether gentler alternatives exist before accepting unavoidable harms.",
+      "detailedExplanation": "Carefully weighs intention, proportionality, and whether gentler alternatives exist before accepting unavoidable harms.\n\n**Framework:** Ethical Principle | **Core Principle:** Distinguishes intended harm from foreseen side-effect\n**Example Dilemma:** Giving strong pain relief gently even if it risks drowsiness",
+      "practicalExample": "Giving strong pain relief gently even if it risks drowsiness",
+      "ethicalFramework": "Ethical Principle",
+      "corePrinciple": "Distinguishes intended harm from foreseen side-effect",
+      "dilemmaExample": "Giving strong pain relief gently even if it risks drowsiness",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is doctrine of double effect?",
+        "How does doctrine of double effect guide decisions?"
+      ],
+      "searchKeywords": [
+        "doctrine of double effect",
+        "applied ethics",
+        "ethical principle"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_bioethics_four",
+      "canonicalName": "Four Principles of Bioethics",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Bioethics",
+      "definition": "Global healthcare compass balancing patient choice (**autonomy**), doing good (**beneficence**), avoiding harm (**non-maleficence**), and fair access (**justice**).",
+      "simpleExplanation": "Global healthcare compass balancing patient choice (**autonomy**), doing good (**beneficence**), avoiding harm (**non-maleficence**), and fair access (**justice**).",
+      "detailedExplanation": "Global healthcare compass balancing patient choice (**autonomy**), doing good (**beneficence**), avoiding harm (**non-maleficence**), and fair access (**justice**).\n\n**Framework:** Medical Ethics | **Core Principle:** Autonomy, Beneficence, Non-Maleficence, Justice\n**Example Dilemma:** Respecting a patient’s informed choice in treatment",
+      "practicalExample": "Respecting a patient’s informed choice in treatment",
+      "ethicalFramework": "Medical Ethics",
+      "corePrinciple": "Autonomy, Beneficence, Non-Maleficence, Justice",
+      "dilemmaExample": "Respecting a patient’s informed choice in treatment",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is four principles of bioethics?",
+        "How does four principles of bioethics guide decisions?"
+      ],
+      "searchKeywords": [
+        "four principles of bioethics",
+        "bioethics",
+        "medical ethics"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_informed_consent",
+      "canonicalName": "Informed Consent (Medicine & Research)",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Bioethics",
+      "definition": "Cornerstone ethical safeguard ensuring people participate knowingly without pressure, fine-print tricks, or fear of retaliation.",
+      "simpleExplanation": "Cornerstone ethical safeguard ensuring people participate knowingly without pressure, fine-print tricks, or fear of retaliation.",
+      "detailedExplanation": "Cornerstone ethical safeguard ensuring people participate knowingly without pressure, fine-print tricks, or fear of retaliation.\n\n**Framework:** Autonomy | **Core Principle:** Clear plain info + voluntary choice + right to pause\n**Example Dilemma:** Signing clinical trial forms only after real Q&A",
+      "practicalExample": "Signing clinical trial forms only after real Q&A",
+      "ethicalFramework": "Autonomy",
+      "corePrinciple": "Clear plain info + voluntary choice + right to pause",
+      "dilemmaExample": "Signing clinical trial forms only after real Q&A",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is informed consent (medicine & research)?",
+        "How does informed consent (medicine & research) guide decisions?"
+      ],
+      "searchKeywords": [
+        "informed consent (medicine & research)",
+        "bioethics",
+        "autonomy"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_confidentiality",
+      "canonicalName": "Confidentiality & Privacy Ethics",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Applied Ethics",
+      "definition": "Protects dignity and candor; exceptions exist strictly under lawful duties such as imminent severe harm or mandatory child protection.",
+      "simpleExplanation": "Protects dignity and candor; exceptions exist strictly under lawful duties such as imminent severe harm or mandatory child protection.",
+      "detailedExplanation": "Protects dignity and candor; exceptions exist strictly under lawful duties such as imminent severe harm or mandatory child protection.\n\n**Framework:** Professional Duty | **Core Principle:** Guarding sensitive personal info except imminent danger\n**Example Dilemma:** Doctors, counselors & journalists honoring trust",
+      "practicalExample": "Doctors, counselors & journalists honoring trust",
+      "ethicalFramework": "Professional Duty",
+      "corePrinciple": "Guarding sensitive personal info except imminent danger",
+      "dilemmaExample": "Doctors, counselors & journalists honoring trust",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is confidentiality & privacy ethics?",
+        "How does confidentiality & privacy ethics guide decisions?"
+      ],
+      "searchKeywords": [
+        "confidentiality & privacy ethics",
+        "applied ethics",
+        "professional duty"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_research_integrity",
+      "canonicalName": "Research Ethics (Honesty, Credit & Non-Fabrication)",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Research Ethics",
+      "definition": "Keeps science trustworthy across peer review, transparent methods, authorship honesty, and acknowledging conflicts of interest.",
+      "simpleExplanation": "Keeps science trustworthy across peer review, transparent methods, authorship honesty, and acknowledging conflicts of interest.",
+      "detailedExplanation": "Keeps science trustworthy across peer review, transparent methods, authorship honesty, and acknowledging conflicts of interest.\n\n**Framework:** Academic Integrity | **Core Principle:** Never fake data, cherry-pick results or steal credit\n**Example Dilemma:** Retracting flawed graphs openly rather than hiding errors",
+      "practicalExample": "Retracting flawed graphs openly rather than hiding errors",
+      "ethicalFramework": "Academic Integrity",
+      "corePrinciple": "Never fake data, cherry-pick results or steal credit",
+      "dilemmaExample": "Retracting flawed graphs openly rather than hiding errors",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is research ethics (honesty, credit & non-fabrication)?",
+        "How does research ethics (honesty, credit & non-fabrication) guide decisions?"
+      ],
+      "searchKeywords": [
+        "research ethics (honesty, credit & non-fabrication)",
+        "research ethics",
+        "academic integrity"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_belmont_report",
+      "canonicalName": "The Belmont Report (Human-Subjects Ethics)",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Research Ethics",
+      "definition": "Landmark 1979 framework drafted post-abuses ensuring trials never exploit marginalized people while withholding fair benefits.",
+      "simpleExplanation": "Landmark 1979 framework drafted post-abuses ensuring trials never exploit marginalized people while withholding fair benefits.",
+      "detailedExplanation": "Landmark 1979 framework drafted post-abuses ensuring trials never exploit marginalized people while withholding fair benefits.\n\n**Framework:** Human Research | **Core Principle:** Respect for Persons, Beneficence & Justice\n**Example Dilemma:** Fairly protecting vulnerable communities in trials",
+      "practicalExample": "Fairly protecting vulnerable communities in trials",
+      "ethicalFramework": "Human Research",
+      "corePrinciple": "Respect for Persons, Beneficence & Justice",
+      "dilemmaExample": "Fairly protecting vulnerable communities in trials",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is the belmont report (human-subjects ethics)?",
+        "How does the belmont report (human-subjects ethics) guide decisions?"
+      ],
+      "searchKeywords": [
+        "the belmont report (human-subjects ethics)",
+        "research ethics",
+        "human research"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_animal_welfare_3rs",
+      "canonicalName": "Animal Research Ethics (The 3Rs Principle)",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Bioethics",
+      "definition": "International standard pushing science to replace animal testing wherever feasible, cut numbers sharply, and minimize suffering rigorously.",
+      "simpleExplanation": "International standard pushing science to replace animal testing wherever feasible, cut numbers sharply, and minimize suffering rigorously.",
+      "detailedExplanation": "International standard pushing science to replace animal testing wherever feasible, cut numbers sharply, and minimize suffering rigorously.\n\n**Framework:** Animal Welfare | **Core Principle:** Replacement, Reduction & Refinement\n**Example Dilemma:** Using computer/cell models before live studies",
+      "practicalExample": "Using computer/cell models before live studies",
+      "ethicalFramework": "Animal Welfare",
+      "corePrinciple": "Replacement, Reduction & Refinement",
+      "dilemmaExample": "Using computer/cell models before live studies",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is animal research ethics (the 3rs principle)?",
+        "How does animal research ethics (the 3rs principle) guide decisions?"
+      ],
+      "searchKeywords": [
+        "animal research ethics (the 3rs principle)",
+        "bioethics",
+        "animal welfare"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_ai_ethics_overview",
+      "canonicalName": "AI Ethics Principles (UNESCO / Global Consensus)",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Digital Ethics",
+      "definition": "Ensures automated systems serve human dignity, explain high-stakes outcomes clearly, respect privacy, and preserve meaningful human accountability.",
+      "simpleExplanation": "Ensures automated systems serve human dignity, explain high-stakes outcomes clearly, respect privacy, and preserve meaningful human accountability.",
+      "detailedExplanation": "Ensures automated systems serve human dignity, explain high-stakes outcomes clearly, respect privacy, and preserve meaningful human accountability.\n\n**Framework:** AI Governance | **Core Principle:** Fairness, transparency, privacy, safety & human oversight\n**Example Dilemma:** Auditing hiring algorithms for hidden demographic bias",
+      "practicalExample": "Auditing hiring algorithms for hidden demographic bias",
+      "ethicalFramework": "AI Governance",
+      "corePrinciple": "Fairness, transparency, privacy, safety & human oversight",
+      "dilemmaExample": "Auditing hiring algorithms for hidden demographic bias",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is ai ethics principles (unesco / global consensus)?",
+        "How does ai ethics principles (unesco / global consensus) guide decisions?"
+      ],
+      "searchKeywords": [
+        "ai ethics principles (unesco / global consensus)",
+        "digital ethics",
+        "ai governance"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_algorithmic_bias",
+      "canonicalName": "Algorithmic Bias & Fairness",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Digital Ethics",
+      "definition": "Reminding engineers that math formulas reflect real-world data flaws—requiring diverse testing and human appeal channels!",
+      "simpleExplanation": "Reminding engineers that math formulas reflect real-world data flaws—requiring diverse testing and human appeal channels!",
+      "detailedExplanation": "Reminding engineers that math formulas reflect real-world data flaws—requiring diverse testing and human appeal channels!\n\n**Framework:** AI Ethics | **Core Principle:** Biased historical data perpetuates unfair loops\n**Example Dilemma:** Skewed loan/medical scoring missing minority groups",
+      "practicalExample": "Skewed loan/medical scoring missing minority groups",
+      "ethicalFramework": "AI Ethics",
+      "corePrinciple": "Biased historical data perpetuates unfair loops",
+      "dilemmaExample": "Skewed loan/medical scoring missing minority groups",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is algorithmic bias & fairness?",
+        "How does algorithmic bias & fairness guide decisions?"
+      ],
+      "searchKeywords": [
+        "algorithmic bias & fairness",
+        "digital ethics",
+        "ai ethics"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_digital_privacy_ethics",
+      "canonicalName": "Data Minimization & Surveillance Ethics",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Digital Ethics",
+      "definition": "Respects citizens’ private spheres resisting silent profiling, manipulative dark patterns, or disproportionate tracking.",
+      "simpleExplanation": "Respects citizens’ private spheres resisting silent profiling, manipulative dark patterns, or disproportionate tracking.",
+      "detailedExplanation": "Respects citizens’ private spheres resisting silent profiling, manipulative dark patterns, or disproportionate tracking.\n\n**Framework:** Privacy | **Core Principle:** Collect strictly what’s necessary & guard fiercely\n**Example Dilemma:** Apps demanding contact lists just to run a flashlight",
+      "practicalExample": "Apps demanding contact lists just to run a flashlight",
+      "ethicalFramework": "Privacy",
+      "corePrinciple": "Collect strictly what’s necessary & guard fiercely",
+      "dilemmaExample": "Apps demanding contact lists just to run a flashlight",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is data minimization & surveillance ethics?",
+        "How does data minimization & surveillance ethics guide decisions?"
+      ],
+      "searchKeywords": [
+        "data minimization & surveillance ethics",
+        "digital ethics",
+        "privacy"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_deepfake_truth_ethic",
+      "canonicalName": "Synthetic Media & Truthfulness Ethics",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Digital Ethics",
+      "definition": "Protects shared public trust and personal consent in an era of effortless realistic audio/video synthesis.",
+      "simpleExplanation": "Protects shared public trust and personal consent in an era of effortless realistic audio/video synthesis.",
+      "detailedExplanation": "Protects shared public trust and personal consent in an era of effortless realistic audio/video synthesis.\n\n**Framework:** Media Ethics | **Core Principle:** Label AI-generated images/audio transparently\n**Example Dilemma:** Never impersonating real voices to deceive voters/kin",
+      "practicalExample": "Never impersonating real voices to deceive voters/kin",
+      "ethicalFramework": "Media Ethics",
+      "corePrinciple": "Label AI-generated images/audio transparently",
+      "dilemmaExample": "Never impersonating real voices to deceive voters/kin",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is synthetic media & truthfulness ethics?",
+        "How does synthetic media & truthfulness ethics guide decisions?"
+      ],
+      "searchKeywords": [
+        "synthetic media & truthfulness ethics",
+        "digital ethics",
+        "media ethics"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_dark_patterns_ux",
+      "canonicalName": "Ethical UX & Rejecting Dark Patterns",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Digital Ethics",
+      "definition": "Honors user autonomy rather than exploiting cognitive fatigue for manipulative short-term clicks.",
+      "simpleExplanation": "Honors user autonomy rather than exploiting cognitive fatigue for manipulative short-term clicks.",
+      "detailedExplanation": "Honors user autonomy rather than exploiting cognitive fatigue for manipulative short-term clicks.\n\n**Framework:** Design Ethics | **Core Principle:** Cancel should be just as simple as subscribe!\n**Example Dilemma:** Banning fake countdown timers & hidden pre-checked fees",
+      "practicalExample": "Banning fake countdown timers & hidden pre-checked fees",
+      "ethicalFramework": "Design Ethics",
+      "corePrinciple": "Cancel should be just as simple as subscribe!",
+      "dilemmaExample": "Banning fake countdown timers & hidden pre-checked fees",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is ethical ux & rejecting dark patterns?",
+        "How does ethical ux & rejecting dark patterns guide decisions?"
+      ],
+      "searchKeywords": [
+        "ethical ux & rejecting dark patterns",
+        "digital ethics",
+        "design ethics"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_journalism_ethics",
+      "canonicalName": "Journalism Ethics (Verify, Balance, Minimize Harm)",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Media Ethics",
+      "definition": "Safeguards democracy by separating verified news reporting cleanly from paid ads, rumors, or sensational outrage.",
+      "simpleExplanation": "Safeguards democracy by separating verified news reporting cleanly from paid ads, rumors, or sensational outrage.",
+      "detailedExplanation": "Safeguards democracy by separating verified news reporting cleanly from paid ads, rumors, or sensational outrage.\n\n**Framework:** Press Integrity | **Core Principle:** Seek truth independently, label opinion, correct fast\n**Example Dilemma:** Verifying viral clips via two sources before publishing",
+      "practicalExample": "Verifying viral clips via two sources before publishing",
+      "ethicalFramework": "Press Integrity",
+      "corePrinciple": "Seek truth independently, label opinion, correct fast",
+      "dilemmaExample": "Verifying viral clips via two sources before publishing",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is journalism ethics (verify, balance, minimize harm)?",
+        "How does journalism ethics (verify, balance, minimize harm) guide decisions?"
+      ],
+      "searchKeywords": [
+        "journalism ethics (verify, balance, minimize harm)",
+        "media ethics",
+        "press integrity"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_business_csr_ethics",
+      "canonicalName": "Business Ethics & Social Responsibility",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Professional Ethics",
+      "definition": "Long-term trust rests on treating workers, customers, suppliers, and ecosystems fairly beyond quarterly margin targets.",
+      "simpleExplanation": "Long-term trust rests on treating workers, customers, suppliers, and ecosystems fairly beyond quarterly margin targets.",
+      "detailedExplanation": "Long-term trust rests on treating workers, customers, suppliers, and ecosystems fairly beyond quarterly margin targets.\n\n**Framework:** Corporate Governance | **Core Principle:** Fair wages, honest labeling, safety & accountability\n**Example Dilemma:** Honest recall of faulty batteries ahead of profits",
+      "practicalExample": "Honest recall of faulty batteries ahead of profits",
+      "ethicalFramework": "Corporate Governance",
+      "corePrinciple": "Fair wages, honest labeling, safety & accountability",
+      "dilemmaExample": "Honest recall of faulty batteries ahead of profits",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is business ethics & social responsibility?",
+        "How does business ethics & social responsibility guide decisions?"
+      ],
+      "searchKeywords": [
+        "business ethics & social responsibility",
+        "professional ethics",
+        "corporate governance"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_conflict_of_interest",
+      "canonicalName": "Conflicts of Interest (Real & Perceived)",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Professional Ethics",
+      "definition": "Protects institutional fairness by preventing private favors or financial stakes from skewing neutral professional judgment.",
+      "simpleExplanation": "Protects institutional fairness by preventing private favors or financial stakes from skewing neutral professional judgment.",
+      "detailedExplanation": "Protects institutional fairness by preventing private favors or financial stakes from skewing neutral professional judgment.\n\n**Framework:** Integrity | **Core Principle:** Disclose ties early & recuse from biased decisions\n**Example Dilemma:** Reviewer excusing themselves from grading a sibling’s bid",
+      "practicalExample": "Reviewer excusing themselves from grading a sibling’s bid",
+      "ethicalFramework": "Integrity",
+      "corePrinciple": "Disclose ties early & recuse from biased decisions",
+      "dilemmaExample": "Reviewer excusing themselves from grading a sibling’s bid",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is conflicts of interest (real & perceived)?",
+        "How does conflicts of interest (real & perceived) guide decisions?"
+      ],
+      "searchKeywords": [
+        "conflicts of interest (real & perceived)",
+        "professional ethics",
+        "integrity"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_bribery_corruption",
+      "canonicalName": "Anti-Corruption & Bribery Ethics",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Civic Ethics",
+      "definition": "Quietly protects the poorest citizens most, since corrupt skimming drains schools, medicines, and safe roads directly.",
+      "simpleExplanation": "Quietly protects the poorest citizens most, since corrupt skimming drains schools, medicines, and safe roads directly.",
+      "detailedExplanation": "Quietly protects the poorest citizens most, since corrupt skimming drains schools, medicines, and safe roads directly.\n\n**Framework:** Public Integrity | **Core Principle:** Decisions by merit & transparent rules—never payoffs\n**Example Dilemma:** Refusing secret kickbacks during public procurement",
+      "practicalExample": "Refusing secret kickbacks during public procurement",
+      "ethicalFramework": "Public Integrity",
+      "corePrinciple": "Decisions by merit & transparent rules—never payoffs",
+      "dilemmaExample": "Refusing secret kickbacks during public procurement",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is anti-corruption & bribery ethics?",
+        "How does anti-corruption & bribery ethics guide decisions?"
+      ],
+      "searchKeywords": [
+        "anti-corruption & bribery ethics",
+        "civic ethics",
+        "public integrity"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_whistleblowing_ethic",
+      "canonicalName": "Ethics of Whistleblowing",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Professional Ethics",
+      "definition": "Balances legitimate workplace loyalty against the far higher duty to shield human lives and prevent serious fraud.",
+      "simpleExplanation": "Balances legitimate workplace loyalty against the far higher duty to shield human lives and prevent serious fraud.",
+      "detailedExplanation": "Balances legitimate workplace loyalty against the far higher duty to shield human lives and prevent serious fraud.\n\n**Framework:** Courage & Duty | **Core Principle:** Last-resort truth-telling serving public safety\n**Example Dilemma:** Flagging unsafe bridge welds suppressed internally",
+      "practicalExample": "Flagging unsafe bridge welds suppressed internally",
+      "ethicalFramework": "Courage & Duty",
+      "corePrinciple": "Last-resort truth-telling serving public safety",
+      "dilemmaExample": "Flagging unsafe bridge welds suppressed internally",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is ethics of whistleblowing?",
+        "How does ethics of whistleblowing guide decisions?"
+      ],
+      "searchKeywords": [
+        "ethics of whistleblowing",
+        "professional ethics",
+        "courage & duty"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_academic_honesty",
+      "canonicalName": "Academic Integrity (Plagiarism, Collusion, Citations)",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Research Ethics",
+      "definition": "Protects earned credibility and personal skill growth across schools, universities, and open research.",
+      "simpleExplanation": "Protects earned credibility and personal skill growth across schools, universities, and open research.",
+      "detailedExplanation": "Protects earned credibility and personal skill growth across schools, universities, and open research.\n\n**Framework:** Education | **Core Principle:** Credit borrowed ideas clearly; learn honestly\n**Example Dilemma:** Paraphrasing + citing sources rather than copy-pasting",
+      "practicalExample": "Paraphrasing + citing sources rather than copy-pasting",
+      "ethicalFramework": "Education",
+      "corePrinciple": "Credit borrowed ideas clearly; learn honestly",
+      "dilemmaExample": "Paraphrasing + citing sources rather than copy-pasting",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is academic integrity (plagiarism, collusion, citations)?",
+        "How does academic integrity (plagiarism, collusion, citations) guide decisions?"
+      ],
+      "searchKeywords": [
+        "academic integrity (plagiarism, collusion, citations)",
+        "research ethics",
+        "education"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_environmental_ethics",
+      "canonicalName": "Environmental Ethics (Anthropocentric vs. Ecocentric)",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Environmental Ethics",
+      "definition": "Extends moral concern past immediate human convenience to ecosystems, biodiversity, and children yet to be born.",
+      "simpleExplanation": "Extends moral concern past immediate human convenience to ecosystems, biodiversity, and children yet to be born.",
+      "detailedExplanation": "Extends moral concern past immediate human convenience to ecosystems, biodiversity, and children yet to be born.\n\n**Framework:** Sustainability | **Core Principle:** Stewardship weighing future generations & living webs\n**Example Dilemma:** Balancing city expansion with protecting wetland buffers",
+      "practicalExample": "Balancing city expansion with protecting wetland buffers",
+      "ethicalFramework": "Sustainability",
+      "corePrinciple": "Stewardship weighing future generations & living webs",
+      "dilemmaExample": "Balancing city expansion with protecting wetland buffers",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is environmental ethics (anthropocentric vs. ecocentric)?",
+        "How does environmental ethics (anthropocentric vs. ecocentric) guide decisions?"
+      ],
+      "searchKeywords": [
+        "environmental ethics (anthropocentric vs. ecocentric)",
+        "environmental ethics",
+        "sustainability"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_intergenerational_j",
+      "canonicalName": "Intergenerational Justice",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Environmental Ethics",
+      "definition": "Invites societies to treat future citizens as genuine moral stakeholders despite having no vote in today’s elections.",
+      "simpleExplanation": "Invites societies to treat future citizens as genuine moral stakeholders despite having no vote in today’s elections.",
+      "detailedExplanation": "Invites societies to treat future citizens as genuine moral stakeholders despite having no vote in today’s elections.\n\n**Framework:** Long-Term Ethics | **Core Principle:** Avoid passing unfixable debt or ruined climate forward\n**Example Dilemma:** Managing aquifers sustainably for decades ahead",
+      "practicalExample": "Managing aquifers sustainably for decades ahead",
+      "ethicalFramework": "Long-Term Ethics",
+      "corePrinciple": "Avoid passing unfixable debt or ruined climate forward",
+      "dilemmaExample": "Managing aquifers sustainably for decades ahead",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is intergenerational justice?",
+        "How does intergenerational justice guide decisions?"
+      ],
+      "searchKeywords": [
+        "intergenerational justice",
+        "environmental ethics",
+        "long-term ethics"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_civic_duty_ethic",
+      "canonicalName": "Civic Virtue & Everyday Public Responsibility",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Civic Ethics",
+      "definition": "Thriving democracies rely on small everyday courtesies and informed participation—never courts and police alone!",
+      "simpleExplanation": "Thriving democracies rely on small everyday courtesies and informed participation—never courts and police alone!",
+      "detailedExplanation": "Thriving democracies rely on small everyday courtesies and informed participation—never courts and police alone!\n\n**Framework:** Public Life | **Core Principle:** Stewardship of parks, queues, votes & neighbor trust\n**Example Dilemma:** Keeping shared streets clean & yielding seats kindly",
+      "practicalExample": "Keeping shared streets clean & yielding seats kindly",
+      "ethicalFramework": "Public Life",
+      "corePrinciple": "Stewardship of parks, queues, votes & neighbor trust",
+      "dilemmaExample": "Keeping shared streets clean & yielding seats kindly",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is civic virtue & everyday public responsibility?",
+        "How does civic virtue & everyday public responsibility guide decisions?"
+      ],
+      "searchKeywords": [
+        "civic virtue & everyday public responsibility",
+        "civic ethics",
+        "public life"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_honesty_white_lies",
+      "canonicalName": "Truthfulness vs. Tact & Compassionate Honesty",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Everyday Ethics",
+      "definition": "Honesty and warmth strengthen each other when phrasing feedback thoughtfully without hiding important truths.",
+      "simpleExplanation": "Honesty and warmth strengthen each other when phrasing feedback thoughtfully without hiding important truths.",
+      "detailedExplanation": "Honesty and warmth strengthen each other when phrasing feedback thoughtfully without hiding important truths.\n\n**Framework:** Interpersonal | **Core Principle:** Kindness without deceitful manipulation\n**Example Dilemma:** Giving gentle constructive feedback instead of cruel bluntness",
+      "practicalExample": "Giving gentle constructive feedback instead of cruel bluntness",
+      "ethicalFramework": "Interpersonal",
+      "corePrinciple": "Kindness without deceitful manipulation",
+      "dilemmaExample": "Giving gentle constructive feedback instead of cruel bluntness",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is truthfulness vs. tact & compassionate honesty?",
+        "How does truthfulness vs. tact & compassionate honesty guide decisions?"
+      ],
+      "searchKeywords": [
+        "truthfulness vs. tact & compassionate honesty",
+        "everyday ethics",
+        "interpersonal"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_forgiveness_account",
+      "canonicalName": "Forgiveness, Apology & Accountability",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Everyday Ethics",
+      "definition": "Genuine forgiveness releases vengeful bitterness peacefully without excusing harm or abandoning safe boundaries.",
+      "simpleExplanation": "Genuine forgiveness releases vengeful bitterness peacefully without excusing harm or abandoning safe boundaries.",
+      "detailedExplanation": "Genuine forgiveness releases vengeful bitterness peacefully without excusing harm or abandoning safe boundaries.\n\n**Framework:** Restorative Ethics | **Core Principle:** Owning harm concretely precedes rebuilding trust\n**Example Dilemma:** Sincere apology naming impact + changed behavior",
+      "practicalExample": "Sincere apology naming impact + changed behavior",
+      "ethicalFramework": "Restorative Ethics",
+      "corePrinciple": "Owning harm concretely precedes rebuilding trust",
+      "dilemmaExample": "Sincere apology naming impact + changed behavior",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is forgiveness, apology & accountability?",
+        "How does forgiveness, apology & accountability guide decisions?"
+      ],
+      "searchKeywords": [
+        "forgiveness, apology & accountability",
+        "everyday ethics",
+        "restorative ethics"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_empathy_sympathy_c",
+      "canonicalName": "Empathy, Sympathy & Compassion",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Everyday Ethics",
+      "definition": "**Sympathy** feels concern *for* someone; **empathy** understands *with* them; **compassion** adds caring action without burning out.",
+      "simpleExplanation": "**Sympathy** feels concern *for* someone; **empathy** understands *with* them; **compassion** adds caring action without burning out.",
+      "detailedExplanation": "**Sympathy** feels concern *for* someone; **empathy** understands *with* them; **compassion** adds caring action without burning out.\n\n**Framework:** Moral Psychology | **Core Principle:** Noticing pain warmly + taking helpful steady action\n**Example Dilemma:** Checking quietly on an excluded classmate",
+      "practicalExample": "Checking quietly on an excluded classmate",
+      "ethicalFramework": "Moral Psychology",
+      "corePrinciple": "Noticing pain warmly + taking helpful steady action",
+      "dilemmaExample": "Checking quietly on an excluded classmate",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is empathy, sympathy & compassion?",
+        "How does empathy, sympathy & compassion guide decisions?"
+      ],
+      "searchKeywords": [
+        "empathy, sympathy & compassion",
+        "everyday ethics",
+        "moral psychology"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_fairness_equality",
+      "canonicalName": "Equality vs. Equity vs. Justice",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Social Ethics",
+      "definition": "Clear visual lens clarifying why identical treatment sometimes leaves structural barriers intact unless access adapts fairly.",
+      "simpleExplanation": "Clear visual lens clarifying why identical treatment sometimes leaves structural barriers intact unless access adapts fairly.",
+      "detailedExplanation": "Clear visual lens clarifying why identical treatment sometimes leaves structural barriers intact unless access adapts fairly.\n\n**Framework:** Distributive Justice | **Core Principle:** Same box vs tailored step vs removing the wall!\n**Example Dilemma:** Offering wheelchair ramps alongside ordinary stairs",
+      "practicalExample": "Offering wheelchair ramps alongside ordinary stairs",
+      "ethicalFramework": "Distributive Justice",
+      "corePrinciple": "Same box vs tailored step vs removing the wall!",
+      "dilemmaExample": "Offering wheelchair ramps alongside ordinary stairs",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is equality vs. equity vs. justice?",
+        "How does equality vs. equity vs. justice guide decisions?"
+      ],
+      "searchKeywords": [
+        "equality vs. equity vs. justice",
+        "social ethics",
+        "distributive justice"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_merit_vs_equity_deb",
+      "canonicalName": "Distributive Justice Debates (Need, Merit, Equality)",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Social Ethics",
+      "definition": "Healthy societies apply different fairness rules wisely depending on context rather than forcing one slogan everywhere.",
+      "simpleExplanation": "Healthy societies apply different fairness rules wisely depending on context rather than forcing one slogan everywhere.",
+      "detailedExplanation": "Healthy societies apply different fairness rules wisely depending on context rather than forcing one slogan everywhere.\n\n**Framework:** Political Ethics | **Core Principle:** Multiple reasonable principles balanced contextually\n**Example Dilemma:** Emergency triage (need) vs races (merit) vs voting (equality)",
+      "practicalExample": "Emergency triage (need) vs races (merit) vs voting (equality)",
+      "ethicalFramework": "Political Ethics",
+      "corePrinciple": "Multiple reasonable principles balanced contextually",
+      "dilemmaExample": "Emergency triage (need) vs races (merit) vs voting (equality)",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is distributive justice debates (need, merit, equality)?",
+        "How does distributive justice debates (need, merit, equality) guide decisions?"
+      ],
+      "searchKeywords": [
+        "distributive justice debates (need, merit, equality)",
+        "social ethics",
+        "political ethics"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_procedural_justice",
+      "canonicalName": "Procedural Justice (Fair *Process*)",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Civic Ethics",
+      "definition": "People accept tough outcomes far more peacefully when convinced the **decision process itself** stayed respectful and impartial.",
+      "simpleExplanation": "People accept tough outcomes far more peacefully when convinced the **decision process itself** stayed respectful and impartial.",
+      "detailedExplanation": "People accept tough outcomes far more peacefully when convinced the **decision process itself** stayed respectful and impartial.\n\n**Framework:** Legal / Org Ethics | **Core Principle:** Voice, neutrality, respect & transparency build trust\n**Example Dilemma:** Hearing employees fairly before disciplinary action",
+      "practicalExample": "Hearing employees fairly before disciplinary action",
+      "ethicalFramework": "Legal / Org Ethics",
+      "corePrinciple": "Voice, neutrality, respect & transparency build trust",
+      "dilemmaExample": "Hearing employees fairly before disciplinary action",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is procedural justice (fair *process*)?",
+        "How does procedural justice (fair *process*) guide decisions?"
+      ],
+      "searchKeywords": [
+        "procedural justice (fair *process*)",
+        "civic ethics",
+        "legal / org ethics"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_restorative_vs_retrib",
+      "canonicalName": "Retributive vs. Restorative vs. Rehabilitative Justice",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Social Ethics",
+      "definition": "Diverse balanced aims inside modern justice systems weighing deterrence, victim healing, and safe reintegration together.",
+      "simpleExplanation": "Diverse balanced aims inside modern justice systems weighing deterrence, victim healing, and safe reintegration together.",
+      "detailedExplanation": "Diverse balanced aims inside modern justice systems weighing deterrence, victim healing, and safe reintegration together.\n\n**Framework:** Penal Philosophy | **Core Principle:** Proportional penalty vs repair harm vs growth\n**Example Dilemma:** Community mediation helping youth repay & learn",
+      "practicalExample": "Community mediation helping youth repay & learn",
+      "ethicalFramework": "Penal Philosophy",
+      "corePrinciple": "Proportional penalty vs repair harm vs growth",
+      "dilemmaExample": "Community mediation helping youth repay & learn",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is retributive vs. restorative vs. rehabilitative justice?",
+        "How does retributive vs. restorative vs. rehabilitative justice guide decisions?"
+      ],
+      "searchKeywords": [
+        "retributive vs. restorative vs. rehabilitative justice",
+        "social ethics",
+        "penal philosophy"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_digital_citizenship",
+      "canonicalName": "Digital Citizenship & Online Respect",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Digital Ethics",
+      "definition": "Extends basic offline courtesy, privacy respect, and anti-bullying courage into everyday messaging and social feeds.",
+      "simpleExplanation": "Extends basic offline courtesy, privacy respect, and anti-bullying courage into everyday messaging and social feeds.",
+      "detailedExplanation": "Extends basic offline courtesy, privacy respect, and anti-bullying courage into everyday messaging and social feeds.\n\n**Framework:** Internet Conduct | **Core Principle:** Real human feelings sit behind every screen name\n**Example Dilemma:** Pausing before forwarding unverified rumors",
+      "practicalExample": "Pausing before forwarding unverified rumors",
+      "ethicalFramework": "Internet Conduct",
+      "corePrinciple": "Real human feelings sit behind every screen name",
+      "dilemmaExample": "Pausing before forwarding unverified rumors",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is digital citizenship & online respect?",
+        "How does digital citizenship & online respect guide decisions?"
+      ],
+      "searchKeywords": [
+        "digital citizenship & online respect",
+        "digital ethics",
+        "internet conduct"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_intellectual_humility",
+      "canonicalName": "Intellectual Humility & Charity Principle",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Everyday Ethics",
+      "definition": "Highest standard of productive disagreement—replacing arrogant gotchas with genuine shared truth-seeking.",
+      "simpleExplanation": "Highest standard of productive disagreement—replacing arrogant gotchas with genuine shared truth-seeking.",
+      "detailedExplanation": "Highest standard of productive disagreement—replacing arrogant gotchas with genuine shared truth-seeking.\n\n**Framework:** Discourse Ethics | **Core Principle:** Saying *\"I might be wrong\"* & reading rivals fairly\n**Example Dilemma:** Interpreting a colleague’s unclear point in its best light",
+      "practicalExample": "Interpreting a colleague’s unclear point in its best light",
+      "ethicalFramework": "Discourse Ethics",
+      "corePrinciple": "Saying *\"I might be wrong\"* & reading rivals fairly",
+      "dilemmaExample": "Interpreting a colleague’s unclear point in its best light",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is intellectual humility & charity principle?",
+        "How does intellectual humility & charity principle guide decisions?"
+      ],
+      "searchKeywords": [
+        "intellectual humility & charity principle",
+        "everyday ethics",
+        "discourse ethics"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_steelmanning_debate",
+      "canonicalName": "Steelmanning (Strongest Rival Argument)",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Everyday Ethics",
+      "definition": "Direct cure for strawman shouting—elevating civic debates, science reviews, and family talks dramatically.",
+      "simpleExplanation": "Direct cure for strawman shouting—elevating civic debates, science reviews, and family talks dramatically.",
+      "detailedExplanation": "Direct cure for strawman shouting—elevating civic debates, science reviews, and family talks dramatically.\n\n**Framework:** Discourse Ethics | **Core Principle:** Understand opposing view well enough they’d agree!\n**Example Dilemma:** Summarizing a critic’s case accurately before replying",
+      "practicalExample": "Summarizing a critic’s case accurately before replying",
+      "ethicalFramework": "Discourse Ethics",
+      "corePrinciple": "Understand opposing view well enough they’d agree!",
+      "dilemmaExample": "Summarizing a critic’s case accurately before replying",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is steelmanning (strongest rival argument)?",
+        "How does steelmanning (strongest rival argument) guide decisions?"
+      ],
+      "searchKeywords": [
+        "steelmanning (strongest rival argument)",
+        "everyday ethics",
+        "discourse ethics"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_bystander_moral_c",
+      "canonicalName": "Moral Courage & Active Upstander Ethics",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Everyday Ethics",
+      "definition": "Bridges the gap between merely *knowing* what is fair and stepping up safely when integrity feels inconvenient.",
+      "simpleExplanation": "Bridges the gap between merely *knowing* what is fair and stepping up safely when integrity feels inconvenient.",
+      "detailedExplanation": "Bridges the gap between merely *knowing* what is fair and stepping up safely when integrity feels inconvenient.\n\n**Framework:** Action | **Core Principle:** Safely speaking up or fetching help when harm occurs\n**Example Dilemma:** Supporting a bullied peer calmly & alerting staff",
+      "practicalExample": "Supporting a bullied peer calmly & alerting staff",
+      "ethicalFramework": "Action",
+      "corePrinciple": "Safely speaking up or fetching help when harm occurs",
+      "dilemmaExample": "Supporting a bullied peer calmly & alerting staff",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is moral courage & active upstander ethics?",
+        "How does moral courage & active upstander ethics guide decisions?"
+      ],
+      "searchKeywords": [
+        "moral courage & active upstander ethics",
+        "everyday ethics",
+        "action"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_gratitude_reciprocity",
+      "canonicalName": "Reciprocity & Gratitude",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Everyday Ethics",
+      "definition": "Quiet ethical glue reinforcing mutual dignity across every socioeconomic layer of shared society.",
+      "simpleExplanation": "Quiet ethical glue reinforcing mutual dignity across every socioeconomic layer of shared society.",
+      "detailedExplanation": "Quiet ethical glue reinforcing mutual dignity across every socioeconomic layer of shared society.\n\n**Framework:** Social Bonds | **Core Principle:** Acknowledging unseen labor keeping communities running\n**Example Dilemma:** Thanking sanitation, transit & support staff warmly",
+      "practicalExample": "Thanking sanitation, transit & support staff warmly",
+      "ethicalFramework": "Social Bonds",
+      "corePrinciple": "Acknowledging unseen labor keeping communities running",
+      "dilemmaExample": "Thanking sanitation, transit & support staff warmly",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is reciprocity & gratitude?",
+        "How does reciprocity & gratitude guide decisions?"
+      ],
+      "searchKeywords": [
+        "reciprocity & gratitude",
+        "everyday ethics",
+        "social bonds"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_consumer_ethics",
+      "canonicalName": "Ethical Consumption & Sustainability Awareness",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Everyday Ethics",
+      "definition": "Recognizes everyday buying choices carry ripple impacts across distant workers, forests, and oceans—without shaming tight budgets!",
+      "simpleExplanation": "Recognizes everyday buying choices carry ripple impacts across distant workers, forests, and oceans—without shaming tight budgets!",
+      "detailedExplanation": "Recognizes everyday buying choices carry ripple impacts across distant workers, forests, and oceans—without shaming tight budgets!\n\n**Framework:** Practical Ethics | **Core Principle:** Repair, reuse, check fair labor & avoid waste\n**Example Dilemma:** Choosing durable repaired tools over disposable junk",
+      "practicalExample": "Choosing durable repaired tools over disposable junk",
+      "ethicalFramework": "Practical Ethics",
+      "corePrinciple": "Repair, reuse, check fair labor & avoid waste",
+      "dilemmaExample": "Choosing durable repaired tools over disposable junk",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is ethical consumption & sustainability awareness?",
+        "How does ethical consumption & sustainability awareness guide decisions?"
+      ],
+      "searchKeywords": [
+        "ethical consumption & sustainability awareness",
+        "everyday ethics",
+        "practical ethics"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_integrity_private",
+      "canonicalName": "Integrity (\"Doing Right When Unwatched\")",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Everyday Ethics",
+      "definition": "Foundation of personal self-respect and lasting reliability across friendships, teams, and leadership.",
+      "simpleExplanation": "Foundation of personal self-respect and lasting reliability across friendships, teams, and leadership.",
+      "detailedExplanation": "Foundation of personal self-respect and lasting reliability across friendships, teams, and leadership.\n\n**Framework:** Virtue | **Core Principle:** Aligning private actions cleanly with public values\n**Example Dilemma:** Returning extra wrong change even when no one saw",
+      "practicalExample": "Returning extra wrong change even when no one saw",
+      "ethicalFramework": "Virtue",
+      "corePrinciple": "Aligning private actions cleanly with public values",
+      "dilemmaExample": "Returning extra wrong change even when no one saw",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is integrity (\"doing right when unwatched\")?",
+        "How does integrity (\"doing right when unwatched\") guide decisions?"
+      ],
+      "searchKeywords": [
+        "integrity (\"doing right when unwatched\")",
+        "everyday ethics",
+        "virtue"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_humane_tech_design",
+      "canonicalName": "Attention Ethics & Humane Technology",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Digital Ethics",
+      "definition": "Critiques addictive infinite-scroll mechanics urging technology designs that leave minds clearer and relationships richer.",
+      "simpleExplanation": "Critiques addictive infinite-scroll mechanics urging technology designs that leave minds clearer and relationships richer.",
+      "detailedExplanation": "Critiques addictive infinite-scroll mechanics urging technology designs that leave minds clearer and relationships richer.\n\n**Framework:** Tech Design | **Core Principle:** Tools should serve goals—not hijack human attention\n**Example Dilemma:** Calm notification defaults respecting sleep & study",
+      "practicalExample": "Calm notification defaults respecting sleep & study",
+      "ethicalFramework": "Tech Design",
+      "corePrinciple": "Tools should serve goals—not hijack human attention",
+      "dilemmaExample": "Calm notification defaults respecting sleep & study",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is attention ethics & humane technology?",
+        "How does attention ethics & humane technology guide decisions?"
+      ],
+      "searchKeywords": [
+        "attention ethics & humane technology",
+        "digital ethics",
+        "tech design"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_dual_use_ethics",
+      "canonicalName": "Dual-Use Research & Engineering Ethics",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Research Ethics",
+      "definition": "Urges inventors and engineers to reflect seriously on downstream misuse *before* releasing powerful capabilities recklessly.",
+      "simpleExplanation": "Urges inventors and engineers to reflect seriously on downstream misuse *before* releasing powerful capabilities recklessly.",
+      "detailedExplanation": "Urges inventors and engineers to reflect seriously on downstream misuse *before* releasing powerful capabilities recklessly.\n\n**Framework:** Science Ethics | **Core Principle:** Anticipate both life-saving use and harmful misuse\n**Example Dilemma:** Biosecurity checks & safe cybersecurity disclosures",
+      "practicalExample": "Biosecurity checks & safe cybersecurity disclosures",
+      "ethicalFramework": "Science Ethics",
+      "corePrinciple": "Anticipate both life-saving use and harmful misuse",
+      "dilemmaExample": "Biosecurity checks & safe cybersecurity disclosures",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is dual-use research & engineering ethics?",
+        "How does dual-use research & engineering ethics guide decisions?"
+      ],
+      "searchKeywords": [
+        "dual-use research & engineering ethics",
+        "research ethics",
+        "science ethics"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_responsible_disclosure",
+      "canonicalName": "Responsible Vulnerability Disclosure",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Digital Ethics",
+      "definition": "Ethical gold standard protecting everyday users’ data over chasing ego or reckless publicity.",
+      "simpleExplanation": "Ethical gold standard protecting everyday users’ data over chasing ego or reckless publicity.",
+      "detailedExplanation": "Ethical gold standard protecting everyday users’ data over chasing ego or reckless publicity.\n\n**Framework:** Cybersecurity Ethics | **Core Principle:** Report flaws privately to fix before public exploit\n**Example Dilemma:** Alerting developers to security leaks safely first",
+      "practicalExample": "Alerting developers to security leaks safely first",
+      "ethicalFramework": "Cybersecurity Ethics",
+      "corePrinciple": "Report flaws privately to fix before public exploit",
+      "dilemmaExample": "Alerting developers to security leaks safely first",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is responsible vulnerability disclosure?",
+        "How does responsible vulnerability disclosure guide decisions?"
+      ],
+      "searchKeywords": [
+        "responsible vulnerability disclosure",
+        "digital ethics",
+        "cybersecurity ethics"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_open_science_ethics",
+      "canonicalName": "Open Science & Accessible Knowledge",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Research Ethics",
+      "definition": "Advances global equity while checking carefully for patient privacy and dual-use safety boundaries.",
+      "simpleExplanation": "Advances global equity while checking carefully for patient privacy and dual-use safety boundaries.",
+      "detailedExplanation": "Advances global equity while checking carefully for patient privacy and dual-use safety boundaries.\n\n**Framework:** Academic Ethics | **Core Principle:** Transparency, replication & fair global sharing\n**Example Dilemma:** Open preprints & shared datasets speeding cures",
+      "practicalExample": "Open preprints & shared datasets speeding cures",
+      "ethicalFramework": "Academic Ethics",
+      "corePrinciple": "Transparency, replication & fair global sharing",
+      "dilemmaExample": "Open preprints & shared datasets speeding cures",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is open science & accessible knowledge?",
+        "How does open science & accessible knowledge guide decisions?"
+      ],
+      "searchKeywords": [
+        "open science & accessible knowledge",
+        "research ethics",
+        "academic ethics"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_consent_photography",
+      "canonicalName": "Consent & Dignity in Photography / Storytelling",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Media Ethics",
+      "definition": "Treats photographed subjects as dignified fellow humans with agency rather than props for viral sympathy clicks.",
+      "simpleExplanation": "Treats photographed subjects as dignified fellow humans with agency rather than props for viral sympathy clicks.",
+      "detailedExplanation": "Treats photographed subjects as dignified fellow humans with agency rather than props for viral sympathy clicks.\n\n**Framework:** Visual Ethics | **Core Principle:** Ask permission; avoid exploiting vulnerable suffering\n**Example Dilemma:** Blurring children’s faces in sensitive news stories",
+      "practicalExample": "Blurring children’s faces in sensitive news stories",
+      "ethicalFramework": "Visual Ethics",
+      "corePrinciple": "Ask permission; avoid exploiting vulnerable suffering",
+      "dilemmaExample": "Blurring children’s faces in sensitive news stories",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is consent & dignity in photography / storytelling?",
+        "How does consent & dignity in photography / storytelling guide decisions?"
+      ],
+      "searchKeywords": [
+        "consent & dignity in photography / storytelling",
+        "media ethics",
+        "visual ethics"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_stereotypes_unconsc",
+      "canonicalName": "Stereotypes, Prejudice & Discrimination (Distinction)",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Social Ethics",
+      "definition": "**Stereotype** = oversimplified mental shortcut; **prejudice** = negative feeling/attitude; **discrimination** = unequal real-world treatment!",
+      "simpleExplanation": "**Stereotype** = oversimplified mental shortcut; **prejudice** = negative feeling/attitude; **discrimination** = unequal real-world treatment!",
+      "detailedExplanation": "**Stereotype** = oversimplified mental shortcut; **prejudice** = negative feeling/attitude; **discrimination** = unequal real-world treatment!\n\n**Framework:** Bias Awareness | **Core Principle:** Thought → Feeling → Unfair *Action*\n**Example Dilemma:** Rejecting assumptions about ability from accents",
+      "practicalExample": "Rejecting assumptions about ability from accents",
+      "ethicalFramework": "Bias Awareness",
+      "corePrinciple": "Thought → Feeling → Unfair *Action*",
+      "dilemmaExample": "Rejecting assumptions about ability from accents",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is stereotypes, prejudice & discrimination (distinction)?",
+        "How does stereotypes, prejudice & discrimination (distinction) guide decisions?"
+      ],
+      "searchKeywords": [
+        "stereotypes, prejudice & discrimination (distinction)",
+        "social ethics",
+        "bias awareness"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_slippery_slope_eval",
+      "canonicalName": "Evaluating Moral Slippery-Slope Claims",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Moral Dilemmas",
+      "definition": "Balanced analytical tool preventing both reckless dismissal of real risks and hysterical overreaction.",
+      "simpleExplanation": "Balanced analytical tool preventing both reckless dismissal of real risks and hysterical overreaction.",
+      "detailedExplanation": "Balanced analytical tool preventing both reckless dismissal of real risks and hysterical overreaction.\n\n**Framework:** Reasoning | **Core Principle:** Demand realistic causal steps—not panic leaps\n**Example Dilemma:** Distinguishing sensible regulation from total bans",
+      "practicalExample": "Distinguishing sensible regulation from total bans",
+      "ethicalFramework": "Reasoning",
+      "corePrinciple": "Demand realistic causal steps—not panic leaps",
+      "dilemmaExample": "Distinguishing sensible regulation from total bans",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is evaluating moral slippery-slope claims?",
+        "How does evaluating moral slippery-slope claims guide decisions?"
+      ],
+      "searchKeywords": [
+        "evaluating moral slippery-slope claims",
+        "moral dilemmas",
+        "reasoning"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_collective_action",
+      "canonicalName": "Tragedy of the Commons (Shared-Resource Ethics)",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Social Ethics",
+      "definition": "Demonstrates why clear shared norms, local trust, and fair rules (see Elinor Ostrom!) protect forests, rivers, and air together.",
+      "simpleExplanation": "Demonstrates why clear shared norms, local trust, and fair rules (see Elinor Ostrom!) protect forests, rivers, and air together.",
+      "detailedExplanation": "Demonstrates why clear shared norms, local trust, and fair rules (see Elinor Ostrom!) protect forests, rivers, and air together.\n\n**Framework:** Systems Ethics | **Core Principle:** Short-term selfish extraction ruins shared pools\n**Example Dilemma:** Overfishing oceans or over-pumping village groundwater",
+      "practicalExample": "Overfishing oceans or over-pumping village groundwater",
+      "ethicalFramework": "Systems Ethics",
+      "corePrinciple": "Short-term selfish extraction ruins shared pools",
+      "dilemmaExample": "Overfishing oceans or over-pumping village groundwater",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is tragedy of the commons (shared-resource ethics)?",
+        "How does tragedy of the commons (shared-resource ethics) guide decisions?"
+      ],
+      "searchKeywords": [
+        "tragedy of the commons (shared-resource ethics)",
+        "social ethics",
+        "systems ethics"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_ostrom_commons",
+      "canonicalName": "Governing the Commons (Elinor Ostrom)",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Social Ethics",
+      "definition": "Nobel-winning insight disproving pessimism: transparent monitoring, fair local rules, and graduated sanctions make shared stewardship thrive!",
+      "simpleExplanation": "Nobel-winning insight disproving pessimism: transparent monitoring, fair local rules, and graduated sanctions make shared stewardship thrive!",
+      "detailedExplanation": "Nobel-winning insight disproving pessimism: transparent monitoring, fair local rules, and graduated sanctions make shared stewardship thrive!\n\n**Framework:** Institutional Ethics | **Core Principle:** Local communities *can* sustainably co-manage resources\n**Example Dilemma:** Cooperative forest/irrigation councils worldwide",
+      "practicalExample": "Cooperative forest/irrigation councils worldwide",
+      "ethicalFramework": "Institutional Ethics",
+      "corePrinciple": "Local communities *can* sustainably co-manage resources",
+      "dilemmaExample": "Cooperative forest/irrigation councils worldwide",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is governing the commons (elinor ostrom)?",
+        "How does governing the commons (elinor ostrom) guide decisions?"
+      ],
+      "searchKeywords": [
+        "governing the commons (elinor ostrom)",
+        "social ethics",
+        "institutional ethics"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_supererogation",
+      "canonicalName": "Obligation vs. Supererogation (\"Above and Beyond\")",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Meta-Ethics",
+      "definition": "Helps keep ethics humane, fair, and grounded without guilting ordinary caring people for not being tireless saints 24/7.",
+      "simpleExplanation": "Helps keep ethics humane, fair, and grounded without guilting ordinary caring people for not being tireless saints 24/7.",
+      "detailedExplanation": "Helps keep ethics humane, fair, and grounded without guilting ordinary caring people for not being tireless saints 24/7.\n\n**Framework:** Moral Theory | **Core Principle:** Required minimum duties vs heroic generosity\n**Example Dilemma:** Returning lost wallets (duty) vs donating kidneys (heroic)",
+      "practicalExample": "Returning lost wallets (duty) vs donating kidneys (heroic)",
+      "ethicalFramework": "Moral Theory",
+      "corePrinciple": "Required minimum duties vs heroic generosity",
+      "dilemmaExample": "Returning lost wallets (duty) vs donating kidneys (heroic)",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is obligation vs. supererogation (\"above and beyond\")?",
+        "How does obligation vs. supererogation (\"above and beyond\") guide decisions?"
+      ],
+      "searchKeywords": [
+        "obligation vs. supererogation (\"above and beyond\")",
+        "meta-ethics",
+        "moral theory"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_moral_distress",
+      "canonicalName": "Ethical Dilemmas (\"Right vs. Right\")",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Moral Dilemmas",
+      "definition": "Not every tough choice pits pure good against cartoon evil—naming competing values transparently yields calmer wiser judgment.",
+      "simpleExplanation": "Not every tough choice pits pure good against cartoon evil—naming competing values transparently yields calmer wiser judgment.",
+      "detailedExplanation": "Not every tough choice pits pure good against cartoon evil—naming competing values transparently yields calmer wiser judgment.\n\n**Framework:** Decision-Making | **Core Principle:** Competing genuine values (truth vs loyalty, mercy vs rule)\n**Example Dilemma:** Protecting a friend’s secret vs preventing real harm",
+      "practicalExample": "Protecting a friend’s secret vs preventing real harm",
+      "ethicalFramework": "Decision-Making",
+      "corePrinciple": "Competing genuine values (truth vs loyalty, mercy vs rule)",
+      "dilemmaExample": "Protecting a friend’s secret vs preventing real harm",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is ethical dilemmas (\"right vs. right\")?",
+        "How does ethical dilemmas (\"right vs. right\") guide decisions?"
+      ],
+      "searchKeywords": [
+        "ethical dilemmas (\"right vs. right\")",
+        "moral dilemmas",
+        "decision-making"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_precautionary_princ",
+      "canonicalName": "The Precautionary Principle",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Environmental Ethics",
+      "definition": "Balances scientific uncertainty safely when stakes threaten irreversible ecosystems or widespread public health.",
+      "simpleExplanation": "Balances scientific uncertainty safely when stakes threaten irreversible ecosystems or widespread public health.",
+      "detailedExplanation": "Balances scientific uncertainty safely when stakes threaten irreversible ecosystems or widespread public health.\n\n**Framework:** Risk Governance | **Core Principle:** Pause & verify before irreversible catastrophic harm\n**Example Dilemma:** Testing new industrial chemicals before river dumping",
+      "practicalExample": "Testing new industrial chemicals before river dumping",
+      "ethicalFramework": "Risk Governance",
+      "corePrinciple": "Pause & verify before irreversible catastrophic harm",
+      "dilemmaExample": "Testing new industrial chemicals before river dumping",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is the precautionary principle?",
+        "How does the precautionary principle guide decisions?"
+      ],
+      "searchKeywords": [
+        "the precautionary principle",
+        "environmental ethics",
+        "risk governance"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_cost_benefit_limits",
+      "canonicalName": "Limits of Pure Cost–Benefit Analysis",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Applied Ethics",
+      "definition": "Financial numbers illuminate trade-offs usefully yet never replace moral deliberation on human dignity and equity.",
+      "simpleExplanation": "Financial numbers illuminate trade-offs usefully yet never replace moral deliberation on human dignity and equity.",
+      "detailedExplanation": "Financial numbers illuminate trade-offs usefully yet never replace moral deliberation on human dignity and equity.\n\n**Framework:** Policy Ethics | **Core Principle:** Some things—rights, lives, trust—resist bare price tags\n**Example Dilemma:** Valuing sacred habitats or minority dignity carefully",
+      "practicalExample": "Valuing sacred habitats or minority dignity carefully",
+      "ethicalFramework": "Policy Ethics",
+      "corePrinciple": "Some things—rights, lives, trust—resist bare price tags",
+      "dilemmaExample": "Valuing sacred habitats or minority dignity carefully",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is limits of pure cost–benefit analysis?",
+        "How does limits of pure cost–benefit analysis guide decisions?"
+      ],
+      "searchKeywords": [
+        "limits of pure cost–benefit analysis",
+        "applied ethics",
+        "policy ethics"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_proportionality_eth",
+      "canonicalName": "Proportionality & Necessity in Ethics",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Applied Ethics",
+      "definition": "Guards liberty smoothly even amid genuine security or public-health emergencies.",
+      "simpleExplanation": "Guards liberty smoothly even amid genuine security or public-health emergencies.",
+      "detailedExplanation": "Guards liberty smoothly even amid genuine security or public-health emergencies.\n\n**Framework:** Governance / Rights | **Core Principle:** Use the least-intrusive fair measure needed\n**Example Dilemma:** Temporary targeted curfews vs sweeping indefinite bans",
+      "practicalExample": "Temporary targeted curfews vs sweeping indefinite bans",
+      "ethicalFramework": "Governance / Rights",
+      "corePrinciple": "Use the least-intrusive fair measure needed",
+      "dilemmaExample": "Temporary targeted curfews vs sweeping indefinite bans",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is proportionality & necessity in ethics?",
+        "How does proportionality & necessity in ethics guide decisions?"
+      ],
+      "searchKeywords": [
+        "proportionality & necessity in ethics",
+        "applied ethics",
+        "governance / rights"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_accountability_chain",
+      "canonicalName": "Moral Responsibility vs. Diffusion of Responsibility",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Social Ethics",
+      "definition": "Prevents group passivity by anchoring clear named ownership across complex corporate and civic systems.",
+      "simpleExplanation": "Prevents group passivity by anchoring clear named ownership across complex corporate and civic systems.",
+      "detailedExplanation": "Prevents group passivity by anchoring clear named ownership across complex corporate and civic systems.\n\n**Framework:** Organizational Ethics | **Core Principle:** Don’t hide behind *\"just following orders\"* or *\"someone else\"*\n**Example Dilemma:** Every engineer signing off on safety tests counts",
+      "practicalExample": "Every engineer signing off on safety tests counts",
+      "ethicalFramework": "Organizational Ethics",
+      "corePrinciple": "Don’t hide behind *\"just following orders\"* or *\"someone else\"*",
+      "dilemmaExample": "Every engineer signing off on safety tests counts",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is moral responsibility vs. diffusion of responsibility?",
+        "How does moral responsibility vs. diffusion of responsibility guide decisions?"
+      ],
+      "searchKeywords": [
+        "moral responsibility vs. diffusion of responsibility",
+        "social ethics",
+        "organizational ethics"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_apology_nonapology",
+      "canonicalName": "Authentic Apology vs. Non-Apology",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Everyday Ethics",
+      "definition": "Clear everyday litmus test nurturing sincerity, humility, and genuine relationship repair.",
+      "simpleExplanation": "Clear everyday litmus test nurturing sincerity, humility, and genuine relationship repair.",
+      "detailedExplanation": "Clear everyday litmus test nurturing sincerity, humility, and genuine relationship repair.\n\n**Framework:** Integrity | **Core Principle:** Own exact mistake without blaming victims\n**Example Dilemma:** *\"I broke trust\"* vs *\"Sorry if you felt upset\"*",
+      "practicalExample": "*\"I broke trust\"* vs *\"Sorry if you felt upset\"*",
+      "ethicalFramework": "Integrity",
+      "corePrinciple": "Own exact mistake without blaming victims",
+      "dilemmaExample": "*\"I broke trust\"* vs *\"Sorry if you felt upset\"*",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is authentic apology vs. non-apology?",
+        "How does authentic apology vs. non-apology guide decisions?"
+      ],
+      "searchKeywords": [
+        "authentic apology vs. non-apology",
+        "everyday ethics",
+        "integrity"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_paternalism_auto",
+      "canonicalName": "Paternalism vs. Respecting Autonomy",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Bioethics",
+      "definition": "Carefully bounds well-meaning overrides strictly to emergencies or genuinely impaired decision capacity.",
+      "simpleExplanation": "Carefully bounds well-meaning overrides strictly to emergencies or genuinely impaired decision capacity.",
+      "detailedExplanation": "Carefully bounds well-meaning overrides strictly to emergencies or genuinely impaired decision capacity.\n\n**Framework:** Applied Ethics | **Core Principle:** Helping safely without infantilizing capable adults\n**Example Dilemma:** Advising risks clearly while honoring patient refusal",
+      "practicalExample": "Advising risks clearly while honoring patient refusal",
+      "ethicalFramework": "Applied Ethics",
+      "corePrinciple": "Helping safely without infantilizing capable adults",
+      "dilemmaExample": "Advising risks clearly while honoring patient refusal",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is paternalism vs. respecting autonomy?",
+        "How does paternalism vs. respecting autonomy guide decisions?"
+      ],
+      "searchKeywords": [
+        "paternalism vs. respecting autonomy",
+        "bioethics",
+        "applied ethics"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_altruism_effective",
+      "canonicalName": "Thoughtful Charity & Evidence-Based Giving",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Everyday Ethics",
+      "definition": "Ensures generous donations genuinely empower dignity and lasting local resilience over flashy waste.",
+      "simpleExplanation": "Ensures generous donations genuinely empower dignity and lasting local resilience over flashy waste.",
+      "detailedExplanation": "Ensures generous donations genuinely empower dignity and lasting local resilience over flashy waste.\n\n**Framework:** Compassion | **Core Principle:** Combine warm heart with checking real impact\n**Example Dilemma:** Verifying transparent local NGOs addressing root needs",
+      "practicalExample": "Verifying transparent local NGOs addressing root needs",
+      "ethicalFramework": "Compassion",
+      "corePrinciple": "Combine warm heart with checking real impact",
+      "dilemmaExample": "Verifying transparent local NGOs addressing root needs",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is thoughtful charity & evidence-based giving?",
+        "How does thoughtful charity & evidence-based giving guide decisions?"
+      ],
+      "searchKeywords": [
+        "thoughtful charity & evidence-based giving",
+        "everyday ethics",
+        "compassion"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_fair_trade_labor",
+      "canonicalName": "Decent Work & Supply-Chain Responsibility",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Professional Ethics",
+      "definition": "Connects modern global brands responsibly to the dignity of distant farmers, miners, and stitchers.",
+      "simpleExplanation": "Connects modern global brands responsibly to the dignity of distant farmers, miners, and stitchers.",
+      "detailedExplanation": "Connects modern global brands responsibly to the dignity of distant farmers, miners, and stitchers.\n\n**Framework:** Global Ethics | **Core Principle:** Safe factories, zero child/forced labor & fair pay\n**Example Dilemma:** Auditing textile and mineral supply chains honestly",
+      "practicalExample": "Auditing textile and mineral supply chains honestly",
+      "ethicalFramework": "Global Ethics",
+      "corePrinciple": "Safe factories, zero child/forced labor & fair pay",
+      "dilemmaExample": "Auditing textile and mineral supply chains honestly",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is decent work & supply-chain responsibility?",
+        "How does decent work & supply-chain responsibility guide decisions?"
+      ],
+      "searchKeywords": [
+        "decent work & supply-chain responsibility",
+        "professional ethics",
+        "global ethics"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_privacy_children_dig",
+      "canonicalName": "Children’s Digital Privacy & Safety Ethics",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Digital Ethics",
+      "definition": "Recognizes children’s developing autonomy deserves heightened digital protection across schools, apps, and family feeds.",
+      "simpleExplanation": "Recognizes children’s developing autonomy deserves heightened digital protection across schools, apps, and family feeds.",
+      "detailedExplanation": "Recognizes children’s developing autonomy deserves heightened digital protection across schools, apps, and family feeds.\n\n**Framework:** Online Safety | **Core Principle:** Extra care minimizing tracking, ads & sharenting\n**Example Dilemma:** Asking kids kindly before posting awkward photos",
+      "practicalExample": "Asking kids kindly before posting awkward photos",
+      "ethicalFramework": "Online Safety",
+      "corePrinciple": "Extra care minimizing tracking, ads & sharenting",
+      "dilemmaExample": "Asking kids kindly before posting awkward photos",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is children’s digital privacy & safety ethics?",
+        "How does children’s digital privacy & safety ethics guide decisions?"
+      ],
+      "searchKeywords": [
+        "children’s digital privacy & safety ethics",
+        "digital ethics",
+        "online safety"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_free_speech_harm",
+      "canonicalName": "Free Expression vs. Incitement & Hate Harm (Debate)",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Civic Ethics",
+      "definition": "Neutral overview contrasting broad US protections against hate-incitement restrictions common in India, Europe, and international law.",
+      "simpleExplanation": "Neutral overview contrasting broad US protections against hate-incitement restrictions common in India, Europe, and international law.",
+      "detailedExplanation": "Neutral overview contrasting broad US protections against hate-incitement restrictions common in India, Europe, and international law.\n\n**Framework:** Global Discourse | **Core Principle:** Balancing vigorous debate against violence/incitement\n**Example Dilemma:** Different democracies draw lines slightly differently",
+      "practicalExample": "Different democracies draw lines slightly differently",
+      "ethicalFramework": "Global Discourse",
+      "corePrinciple": "Balancing vigorous debate against violence/incitement",
+      "dilemmaExample": "Different democracies draw lines slightly differently",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is free expression vs. incitement & hate harm (debate)?",
+        "How does free expression vs. incitement & hate harm (debate) guide decisions?"
+      ],
+      "searchKeywords": [
+        "free expression vs. incitement & hate harm (debate)",
+        "civic ethics",
+        "global discourse"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_civil_disobedience",
+      "canonicalName": "Civil Disobedience (Ethical Criteria)",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Civic Ethics",
+      "definition": "Distinguished historically from secret sabotage or violent riots by its peaceful transparent appeal to shared higher justice.",
+      "simpleExplanation": "Distinguished historically from secret sabotage or violent riots by its peaceful transparent appeal to shared higher justice.",
+      "detailedExplanation": "Distinguished historically from secret sabotage or violent riots by its peaceful transparent appeal to shared higher justice.\n\n**Framework:** Political Ethics | **Core Principle:** Public, non-violent, conscience-driven & accountable\n**Example Dilemma:** Salt March / Rosa Parks accepting lawful penalty openly",
+      "practicalExample": "Salt March / Rosa Parks accepting lawful penalty openly",
+      "ethicalFramework": "Political Ethics",
+      "corePrinciple": "Public, non-violent, conscience-driven & accountable",
+      "dilemmaExample": "Salt March / Rosa Parks accepting lawful penalty openly",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is civil disobedience (ethical criteria)?",
+        "How does civil disobedience (ethical criteria) guide decisions?"
+      ],
+      "searchKeywords": [
+        "civil disobedience (ethical criteria)",
+        "civic ethics",
+        "political ethics"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_fair_credit_collab",
+      "canonicalName": "Team Credit & Attribution Ethics",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Professional Ethics",
+      "definition": "Multiplies psychological safety, loyalty, and trust effortlessly across academic labs and workplaces.",
+      "simpleExplanation": "Multiplies psychological safety, loyalty, and trust effortlessly across academic labs and workplaces.",
+      "detailedExplanation": "Multiplies psychological safety, loyalty, and trust effortlessly across academic labs and workplaces.\n\n**Framework:** Workplace | **Core Principle:** Name quiet contributors visibly alongside presenters\n**Example Dilemma:** Crediting interns/coders clearly on project demos",
+      "practicalExample": "Crediting interns/coders clearly on project demos",
+      "ethicalFramework": "Workplace",
+      "corePrinciple": "Name quiet contributors visibly alongside presenters",
+      "dilemmaExample": "Crediting interns/coders clearly on project demos",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is team credit & attribution ethics?",
+        "How does team credit & attribution ethics guide decisions?"
+      ],
+      "searchKeywords": [
+        "team credit & attribution ethics",
+        "professional ethics",
+        "workplace"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_truth_reconciliation",
+      "canonicalName": "Truth & Reconciliation (Post-Conflict Ethics)",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Social Ethics",
+      "definition": "Shows how acknowledging historical truth openly creates fragile yet durable pathways toward peaceful coexistence.",
+      "simpleExplanation": "Shows how acknowledging historical truth openly creates fragile yet durable pathways toward peaceful coexistence.",
+      "detailedExplanation": "Shows how acknowledging historical truth openly creates fragile yet durable pathways toward peaceful coexistence.\n\n**Framework:** Transitional Justice | **Core Principle:** Honest memory + healing past cycles of revenge\n**Example Dilemma:** Post-apartheid South Africa’s public hearings",
+      "practicalExample": "Post-apartheid South Africa’s public hearings",
+      "ethicalFramework": "Transitional Justice",
+      "corePrinciple": "Honest memory + healing past cycles of revenge",
+      "dilemmaExample": "Post-apartheid South Africa’s public hearings",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is truth & reconciliation (post-conflict ethics)?",
+        "How does truth & reconciliation (post-conflict ethics) guide decisions?"
+      ],
+      "searchKeywords": [
+        "truth & reconciliation (post-conflict ethics)",
+        "social ethics",
+        "transitional justice"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_nonmaleficence_tech",
+      "canonicalName": "Safety Testing Before Deployment (\"Move Carefully\")",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Digital Ethics",
+      "definition": "Rejects reckless *\"break things\"* haste whenever real livelihoods, safety, or democratic trust sit on the line.",
+      "simpleExplanation": "Rejects reckless *\"break things\"* haste whenever real livelihoods, safety, or democratic trust sit on the line.",
+      "detailedExplanation": "Rejects reckless *\"break things\"* haste whenever real livelihoods, safety, or democratic trust sit on the line.\n\n**Framework:** Engineering | **Core Principle:** Red-team edge cases before exposing millions\n**Example Dilemma:** Thorough QA on medical/financial/transport software",
+      "practicalExample": "Thorough QA on medical/financial/transport software",
+      "ethicalFramework": "Engineering",
+      "corePrinciple": "Red-team edge cases before exposing millions",
+      "dilemmaExample": "Thorough QA on medical/financial/transport software",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is safety testing before deployment (\"move carefully\")?",
+        "How does safety testing before deployment (\"move carefully\") guide decisions?"
+      ],
+      "searchKeywords": [
+        "safety testing before deployment (\"move carefully\")",
+        "digital ethics",
+        "engineering"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_data_consent_cookies",
+      "canonicalName": "Meaningful Consent vs. \"Consent Fatigue\"",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Digital Ethics",
+      "definition": "Good ethical design treats human attention respectfully rather than burying surprise sharing clauses deep in fine print.",
+      "simpleExplanation": "Good ethical design treats human attention respectfully rather than burying surprise sharing clauses deep in fine print.",
+      "detailedExplanation": "Good ethical design treats human attention respectfully rather than burying surprise sharing clauses deep in fine print.\n\n**Framework:** Privacy | **Core Principle:** Plain short summaries beat 80-page walls of legalese\n**Example Dilemma:** One-tap plain opt-out matching one-tap opt-in",
+      "practicalExample": "One-tap plain opt-out matching one-tap opt-in",
+      "ethicalFramework": "Privacy",
+      "corePrinciple": "Plain short summaries beat 80-page walls of legalese",
+      "dilemmaExample": "One-tap plain opt-out matching one-tap opt-in",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is meaningful consent vs. \"consent fatigue\"?",
+        "How does meaningful consent vs. \"consent fatigue\" guide decisions?"
+      ],
+      "searchKeywords": [
+        "meaningful consent vs. \"consent fatigue\"",
+        "digital ethics",
+        "privacy"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_medical_triage_eth",
+      "canonicalName": "Triage Ethics in Scarce Emergencies",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Bioethics",
+      "definition": "Hardest applied ethics balancing equal dignity with saving the most lives transparently during overwhelming disasters.",
+      "simpleExplanation": "Hardest applied ethics balancing equal dignity with saving the most lives transparently during overwhelming disasters.",
+      "detailedExplanation": "Hardest applied ethics balancing equal dignity with saving the most lives transparently during overwhelming disasters.\n\n**Framework:** Crisis Ethics | **Core Principle:** Transparent clinical need—never wealth or status\n**Example Dilemma:** Disaster hospitals prioritizing survivable urgent care",
+      "practicalExample": "Disaster hospitals prioritizing survivable urgent care",
+      "ethicalFramework": "Crisis Ethics",
+      "corePrinciple": "Transparent clinical need—never wealth or status",
+      "dilemmaExample": "Disaster hospitals prioritizing survivable urgent care",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is triage ethics in scarce emergencies?",
+        "How does triage ethics in scarce emergencies guide decisions?"
+      ],
+      "searchKeywords": [
+        "triage ethics in scarce emergencies",
+        "bioethics",
+        "crisis ethics"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_inclusive_design_eth",
+      "canonicalName": "Universal Design & Accessibility as Ethics",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Applied Ethics",
+      "definition": "Frames ramps, screen-reader labels, and readable fonts not as charity extras but fundamental equal-access dignity.",
+      "simpleExplanation": "Frames ramps, screen-reader labels, and readable fonts not as charity extras but fundamental equal-access dignity.",
+      "detailedExplanation": "Frames ramps, screen-reader labels, and readable fonts not as charity extras but fundamental equal-access dignity.\n\n**Framework:** Inclusion | **Core Principle:** Designing for disability helps everyone (*curb-cut effect*)\n**Example Dilemma:** Captions assist deaf users, commuters & learners alike!",
+      "practicalExample": "Captions assist deaf users, commuters & learners alike!",
+      "ethicalFramework": "Inclusion",
+      "corePrinciple": "Designing for disability helps everyone (*curb-cut effect*)",
+      "dilemmaExample": "Captions assist deaf users, commuters & learners alike!",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is universal design & accessibility as ethics?",
+        "How does universal design & accessibility as ethics guide decisions?"
+      ],
+      "searchKeywords": [
+        "universal design & accessibility as ethics",
+        "applied ethics",
+        "inclusion"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_ethics_committee",
+      "canonicalName": "Institutional Ethics Review Boards (IRB / IEC)",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Research Ethics",
+      "definition": "Structural safeguard catching blind spots early because passionate researchers alone cannot impartially judge their own risks.",
+      "simpleExplanation": "Structural safeguard catching blind spots early because passionate researchers alone cannot impartially judge their own risks.",
+      "detailedExplanation": "Structural safeguard catching blind spots early because passionate researchers alone cannot impartially judge their own risks.\n\n**Framework:** Oversight | **Core Principle:** Independent review *before* human research begins\n**Example Dilemma:** Checking risks, privacy & consent forms proactively",
+      "practicalExample": "Checking risks, privacy & consent forms proactively",
+      "ethicalFramework": "Oversight",
+      "corePrinciple": "Independent review *before* human research begins",
+      "dilemmaExample": "Checking risks, privacy & consent forms proactively",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is institutional ethics review boards (irb / iec)?",
+        "How does institutional ethics review boards (irb / iec) guide decisions?"
+      ],
+      "searchKeywords": [
+        "institutional ethics review boards (irb / iec)",
+        "research ethics",
+        "oversight"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_bias_confirmation_m",
+      "canonicalName": "Avoiding Self-Serving Ethical Blind Spots",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Everyday Ethics",
+      "definition": "Everyday moral hygiene protecting honest thinkers from slowly drifting past their own values unnoticed.",
+      "simpleExplanation": "Everyday moral hygiene protecting honest thinkers from slowly drifting past their own values unnoticed.",
+      "detailedExplanation": "Everyday moral hygiene protecting honest thinkers from slowly drifting past their own values unnoticed.\n\n**Framework:** Moral Psychology | **Core Principle:** Check motives honestly using a neutral friend’s eyes\n**Example Dilemma:** Noticing rationalizations like *\"everyone bends this rule\"*",
+      "practicalExample": "Noticing rationalizations like *\"everyone bends this rule\"*",
+      "ethicalFramework": "Moral Psychology",
+      "corePrinciple": "Check motives honestly using a neutral friend’s eyes",
+      "dilemmaExample": "Noticing rationalizations like *\"everyone bends this rule\"*",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is avoiding self-serving ethical blind spots?",
+        "How does avoiding self-serving ethical blind spots guide decisions?"
+      ],
+      "searchKeywords": [
+        "avoiding self-serving ethical blind spots",
+        "everyday ethics",
+        "moral psychology"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_cultural_peace_eth",
+      "canonicalName": "Tolerance vs. Pluralistic Respect",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Social Ethics",
+      "definition": "Deepens peaceful coexistence beyond fragile silence into confident shared civic affection.",
+      "simpleExplanation": "Deepens peaceful coexistence beyond fragile silence into confident shared civic affection.",
+      "detailedExplanation": "Deepens peaceful coexistence beyond fragile silence into confident shared civic affection.\n\n**Framework:** Peace Studies | **Core Principle:** Moving from \"putting up with\" toward genuine warmth\n**Example Dilemma:** Learning neighbors’ festival stories openly in schools",
+      "practicalExample": "Learning neighbors’ festival stories openly in schools",
+      "ethicalFramework": "Peace Studies",
+      "corePrinciple": "Moving from \"putting up with\" toward genuine warmth",
+      "dilemmaExample": "Learning neighbors’ festival stories openly in schools",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is tolerance vs. pluralistic respect?",
+        "How does tolerance vs. pluralistic respect guide decisions?"
+      ],
+      "searchKeywords": [
+        "tolerance vs. pluralistic respect",
+        "social ethics",
+        "peace studies"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_promise_keeping",
+      "canonicalName": "Promise-Keeping & Reliability",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Everyday Ethics",
+      "definition": "Predictable reliability quietly builds deeper social capital than grand dramatic speeches.",
+      "simpleExplanation": "Predictable reliability quietly builds deeper social capital than grand dramatic speeches.",
+      "detailedExplanation": "Predictable reliability quietly builds deeper social capital than grand dramatic speeches.\n\n**Framework:** Trust | **Core Principle:** Make realistic commitments; update early if blocked\n**Example Dilemma:** Alerting teammates days early instead of vanishing",
+      "practicalExample": "Alerting teammates days early instead of vanishing",
+      "ethicalFramework": "Trust",
+      "corePrinciple": "Make realistic commitments; update early if blocked",
+      "dilemmaExample": "Alerting teammates days early instead of vanishing",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is promise-keeping & reliability?",
+        "How does promise-keeping & reliability guide decisions?"
+      ],
+      "searchKeywords": [
+        "promise-keeping & reliability",
+        "everyday ethics",
+        "trust"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_stewardship_public",
+      "canonicalName": "Public-Asset Stewardship",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Civic Ethics",
+      "definition": "Shared care preserves beauty and opportunity across income levels simultaneously.",
+      "simpleExplanation": "Shared care preserves beauty and opportunity across income levels simultaneously.",
+      "detailedExplanation": "Shared care preserves beauty and opportunity across income levels simultaneously.\n\n**Framework:** Civic Life | **Core Principle:** Treat libraries, buses & monuments like your home\n**Example Dilemma:** Returning clean library books promptly undamaged",
+      "practicalExample": "Returning clean library books promptly undamaged",
+      "ethicalFramework": "Civic Life",
+      "corePrinciple": "Treat libraries, buses & monuments like your home",
+      "dilemmaExample": "Returning clean library books promptly undamaged",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is public-asset stewardship?",
+        "How does public-asset stewardship guide decisions?"
+      ],
+      "searchKeywords": [
+        "public-asset stewardship",
+        "civic ethics",
+        "civic life"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_mercy_fairness_bal",
+      "canonicalName": "Balancing Consistency & Compassionate Discretion",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Applied Ethics",
+      "definition": "Prevents both chaotic favoritism and robotic cruelty when unforeseen hardship hits.",
+      "simpleExplanation": "Prevents both chaotic favoritism and robotic cruelty when unforeseen hardship hits.",
+      "detailedExplanation": "Prevents both chaotic favoritism and robotic cruelty when unforeseen hardship hits.\n\n**Framework:** Leadership | **Core Principle:** Clear fair rules + calm human judgment on exceptions\n**Example Dilemma:** Extending a deadline briefly during family emergencies",
+      "practicalExample": "Extending a deadline briefly during family emergencies",
+      "ethicalFramework": "Leadership",
+      "corePrinciple": "Clear fair rules + calm human judgment on exceptions",
+      "dilemmaExample": "Extending a deadline briefly during family emergencies",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is balancing consistency & compassionate discretion?",
+        "How does balancing consistency & compassionate discretion guide decisions?"
+      ],
+      "searchKeywords": [
+        "balancing consistency & compassionate discretion",
+        "applied ethics",
+        "leadership"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_fair_competition",
+      "canonicalName": "Sportsmanship & Fair Competition Ethics",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Applied Ethics",
+      "definition": "Turns rivals into respected partners sharpening everyone’s excellence cleanly.",
+      "simpleExplanation": "Turns rivals into respected partners sharpening everyone’s excellence cleanly.",
+      "detailedExplanation": "Turns rivals into respected partners sharpening everyone’s excellence cleanly.\n\n**Framework:** Games & Business | **Core Principle:** Win honestly—reject cheating, doping & sabotage\n**Example Dilemma:** Shaking hands warmly regardless of scoreboard result",
+      "practicalExample": "Shaking hands warmly regardless of scoreboard result",
+      "ethicalFramework": "Games & Business",
+      "corePrinciple": "Win honestly—reject cheating, doping & sabotage",
+      "dilemmaExample": "Shaking hands warmly regardless of scoreboard result",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is sportsmanship & fair competition ethics?",
+        "How does sportsmanship & fair competition ethics guide decisions?"
+      ],
+      "searchKeywords": [
+        "sportsmanship & fair competition ethics",
+        "applied ethics",
+        "games & business"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_editorial_indep",
+      "canonicalName": "Editorial Independence & Disclosing Sponsorships",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Media Ethics",
+      "definition": "Honors audience trust across legacy newspapers, podcasts, YouTubers, and tech reviewers alike.",
+      "simpleExplanation": "Honors audience trust across legacy newspapers, podcasts, YouTubers, and tech reviewers alike.",
+      "detailedExplanation": "Honors audience trust across legacy newspapers, podcasts, YouTubers, and tech reviewers alike.\n\n**Framework:** Publishing | **Core Principle:** Label paid ads unmistakably apart from reviews\n**Example Dilemma:** Tagging `#ad` visibly before product endorsements",
+      "practicalExample": "Tagging `#ad` visibly before product endorsements",
+      "ethicalFramework": "Publishing",
+      "corePrinciple": "Label paid ads unmistakably apart from reviews",
+      "dilemmaExample": "Tagging `#ad` visibly before product endorsements",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is editorial independence & disclosing sponsorships?",
+        "How does editorial independence & disclosing sponsorships guide decisions?"
+      ],
+      "searchKeywords": [
+        "editorial independence & disclosing sponsorships",
+        "media ethics",
+        "publishing"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_algorithm_explain",
+      "canonicalName": "Right to Explanation in Automated Decisions",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Digital Ethics",
+      "definition": "Prevents Kafkaesque helpless black-box rejections when software errors impact real lives.",
+      "simpleExplanation": "Prevents Kafkaesque helpless black-box rejections when software errors impact real lives.",
+      "detailedExplanation": "Prevents Kafkaesque helpless black-box rejections when software errors impact real lives.\n\n**Framework:** AI Ethics | **Core Principle:** Contest wrong automated bans with a real human!\n**Example Dilemma:** Appealing automated insurance/exam flags clearly",
+      "practicalExample": "Appealing automated insurance/exam flags clearly",
+      "ethicalFramework": "AI Ethics",
+      "corePrinciple": "Contest wrong automated bans with a real human!",
+      "dilemmaExample": "Appealing automated insurance/exam flags clearly",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is right to explanation in automated decisions?",
+        "How does right to explanation in automated decisions guide decisions?"
+      ],
+      "searchKeywords": [
+        "right to explanation in automated decisions",
+        "digital ethics",
+        "ai ethics"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_environmental_just",
+      "canonicalName": "Environmental Justice (Equitable Burden Sharing)",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Environmental Ethics",
+      "definition": "Connects ecological care directly to equal dignity and fair public health.",
+      "simpleExplanation": "Connects ecological care directly to equal dignity and fair public health.",
+      "detailedExplanation": "Connects ecological care directly to equal dignity and fair public health.\n\n**Framework:** Social Justice | **Core Principle:** Polluting dumps shouldn’t cluster on vulnerable areas\n**Example Dilemma:** Monitoring air quality equally across low-income wards",
+      "practicalExample": "Monitoring air quality equally across low-income wards",
+      "ethicalFramework": "Social Justice",
+      "corePrinciple": "Polluting dumps shouldn’t cluster on vulnerable areas",
+      "dilemmaExample": "Monitoring air quality equally across low-income wards",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is environmental justice (equitable burden sharing)?",
+        "How does environmental justice (equitable burden sharing) guide decisions?"
+      ],
+      "searchKeywords": [
+        "environmental justice (equitable burden sharing)",
+        "environmental ethics",
+        "social justice"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_citizen_science_eth",
+      "canonicalName": "Ethical Citizen Science & Local Knowledge",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Research Ethics",
+      "definition": "Empowers everyday curiosity responsibly without risking fragile habitats.",
+      "simpleExplanation": "Empowers everyday curiosity responsibly without risking fragile habitats.",
+      "detailedExplanation": "Empowers everyday curiosity responsibly without risking fragile habitats.\n\n**Framework:** Community Science | **Core Principle:** Credit volunteer observers & protect rare species sites\n**Example Dilemma:** Not publishing GPS pins of poached endangered nests",
+      "practicalExample": "Not publishing GPS pins of poached endangered nests",
+      "ethicalFramework": "Community Science",
+      "corePrinciple": "Credit volunteer observers & protect rare species sites",
+      "dilemmaExample": "Not publishing GPS pins of poached endangered nests",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is ethical citizen science & local knowledge?",
+        "How does ethical citizen science & local knowledge guide decisions?"
+      ],
+      "searchKeywords": [
+        "ethical citizen science & local knowledge",
+        "research ethics",
+        "community science"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_conflict_mediation",
+      "canonicalName": "Neutral Mediation & De-Escalation Ethics",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Everyday Ethics",
+      "definition": "Transforms heated zero-sum battles into creative sustainable agreements.",
+      "simpleExplanation": "Transforms heated zero-sum battles into creative sustainable agreements.",
+      "detailedExplanation": "Transforms heated zero-sum battles into creative sustainable agreements.\n\n**Framework:** Peacebuilding | **Core Principle:** Listen equally, name interests, seek win-win respect\n**Example Dilemma:** Helping disputing clubs draft shared ground rules",
+      "practicalExample": "Helping disputing clubs draft shared ground rules",
+      "ethicalFramework": "Peacebuilding",
+      "corePrinciple": "Listen equally, name interests, seek win-win respect",
+      "dilemmaExample": "Helping disputing clubs draft shared ground rules",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is neutral mediation & de-escalation ethics?",
+        "How does neutral mediation & de-escalation ethics guide decisions?"
+      ],
+      "searchKeywords": [
+        "neutral mediation & de-escalation ethics",
+        "everyday ethics",
+        "peacebuilding"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_humane_punishment",
+      "canonicalName": "Proportionality & Cruel-Punishment Prohibition",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Human Rights Ethics",
+      "definition": "Unites Kantian dignity and international human-rights treaties cleanly.",
+      "simpleExplanation": "Unites Kantian dignity and international human-rights treaties cleanly.",
+      "detailedExplanation": "Unites Kantian dignity and international human-rights treaties cleanly.\n\n**Framework:** Justice | **Core Principle:** Discipline may never degrade human dignity\n**Example Dilemma:** Global bans on torture & humiliating punishments",
+      "practicalExample": "Global bans on torture & humiliating punishments",
+      "ethicalFramework": "Justice",
+      "corePrinciple": "Discipline may never degrade human dignity",
+      "dilemmaExample": "Global bans on torture & humiliating punishments",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is proportionality & cruel-punishment prohibition?",
+        "How does proportionality & cruel-punishment prohibition guide decisions?"
+      ],
+      "searchKeywords": [
+        "proportionality & cruel-punishment prohibition",
+        "human rights ethics",
+        "justice"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_bias_in_hiring_eth",
+      "canonicalName": "Fair Hiring & Equal-Opportunity Ethics",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Professional Ethics",
+      "definition": "Benefits organizations and applicants alike by widening real talent pools cleanly.",
+      "simpleExplanation": "Benefits organizations and applicants alike by widening real talent pools cleanly.",
+      "detailedExplanation": "Benefits organizations and applicants alike by widening real talent pools cleanly.\n\n**Framework:** HR / Workplace | **Core Principle:** Judge relevant skills—avoid irrelevant bias\n**Example Dilemma:** Structured interview rubrics for all candidates equally",
+      "practicalExample": "Structured interview rubrics for all candidates equally",
+      "ethicalFramework": "HR / Workplace",
+      "corePrinciple": "Judge relevant skills—avoid irrelevant bias",
+      "dilemmaExample": "Structured interview rubrics for all candidates equally",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is fair hiring & equal-opportunity ethics?",
+        "How does fair hiring & equal-opportunity ethics guide decisions?"
+      ],
+      "searchKeywords": [
+        "fair hiring & equal-opportunity ethics",
+        "professional ethics",
+        "hr / workplace"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_truth_in_advertising",
+      "canonicalName": "Truth in Advertising & Vulnerable Consumers",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Media Ethics",
+      "definition": "Protects household savings and trust inside open competitive markets.",
+      "simpleExplanation": "Protects household savings and trust inside open competitive markets.",
+      "detailedExplanation": "Protects household savings and trust inside open competitive markets.\n\n**Framework:** Commerce | **Core Principle:** No false health miracles or exploiting kids/elders\n**Example Dilemma:** Accurate nutrition/fee claims verifiable with evidence",
+      "practicalExample": "Accurate nutrition/fee claims verifiable with evidence",
+      "ethicalFramework": "Commerce",
+      "corePrinciple": "No false health miracles or exploiting kids/elders",
+      "dilemmaExample": "Accurate nutrition/fee claims verifiable with evidence",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is truth in advertising & vulnerable consumers?",
+        "How does truth in advertising & vulnerable consumers guide decisions?"
+      ],
+      "searchKeywords": [
+        "truth in advertising & vulnerable consumers",
+        "media ethics",
+        "commerce"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_ethics_code_profs",
+      "canonicalName": "Professional Codes of Ethics (Med, Eng, Law, CS)",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Professional Ethics",
+      "definition": "Publicly commits experts to prioritize human safety, honesty, and competence over short-term gain.",
+      "simpleExplanation": "Publicly commits experts to prioritize human safety, honesty, and competence over short-term gain.",
+      "detailedExplanation": "Publicly commits experts to prioritize human safety, honesty, and competence over short-term gain.\n\n**Framework:** Governance | **Core Principle:** Shared public trust commitments across practitioners\n**Example Dilemma:** ACM Code of Ethics / Hippocratic tradition",
+      "practicalExample": "ACM Code of Ethics / Hippocratic tradition",
+      "ethicalFramework": "Governance",
+      "corePrinciple": "Shared public trust commitments across practitioners",
+      "dilemmaExample": "ACM Code of Ethics / Hippocratic tradition",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is professional codes of ethics (med, eng, law, cs)?",
+        "How does professional codes of ethics (med, eng, law, cs) guide decisions?"
+      ],
+      "searchKeywords": [
+        "professional codes of ethics (med, eng, law, cs)",
+        "professional ethics",
+        "governance"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_duty_rescue_context",
+      "canonicalName": "Duty to Help vs. Personal Safety Limits",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Moral Dilemmas",
+      "definition": "Sensible compassionate ethics pairs brave concern with sober judgment protecting everyone’s safety.",
+      "simpleExplanation": "Sensible compassionate ethics pairs brave concern with sober judgment protecting everyone’s safety.",
+      "detailedExplanation": "Sensible compassionate ethics pairs brave concern with sober judgment protecting everyone’s safety.\n\n**Framework:** Applied Ethics | **Core Principle:** Call trained rescuers; don’t create a second victim!\n**Example Dilemma:** Calling fire/ambulance safely instead of jumping in flood",
+      "practicalExample": "Calling fire/ambulance safely instead of jumping in flood",
+      "ethicalFramework": "Applied Ethics",
+      "corePrinciple": "Call trained rescuers; don’t create a second victim!",
+      "dilemmaExample": "Calling fire/ambulance safely instead of jumping in flood",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is duty to help vs. personal safety limits?",
+        "How does duty to help vs. personal safety limits guide decisions?"
+      ],
+      "searchKeywords": [
+        "duty to help vs. personal safety limits",
+        "moral dilemmas",
+        "applied ethics"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_privacy_health_data",
+      "canonicalName": "Protecting Genetic & Medical Data Confidentiality",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Bioethics",
+      "definition": "Safeguards families as lifelong genomic data grows ubiquitous in healthcare.",
+      "simpleExplanation": "Safeguards families as lifelong genomic data grows ubiquitous in healthcare.",
+      "detailedExplanation": "Safeguards families as lifelong genomic data grows ubiquitous in healthcare.\n\n**Framework:** Privacy | **Core Principle:** Prevent unfair insurance/job discrimination\n**Example Dilemma:** Strict de-identification & secure encrypted storage",
+      "practicalExample": "Strict de-identification & secure encrypted storage",
+      "ethicalFramework": "Privacy",
+      "corePrinciple": "Prevent unfair insurance/job discrimination",
+      "dilemmaExample": "Strict de-identification & secure encrypted storage",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is protecting genetic & medical data confidentiality?",
+        "How does protecting genetic & medical data confidentiality guide decisions?"
+      ],
+      "searchKeywords": [
+        "protecting genetic & medical data confidentiality",
+        "bioethics",
+        "privacy"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_humble_uncertainty",
+      "canonicalName": "Honesty About Uncertainty (Epistemic Ethics)",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Epistemology",
+      "definition": "Crucial modern ethic resisting fake confident guesses in science, journalism, medicine, and AI alike!",
+      "simpleExplanation": "Crucial modern ethic resisting fake confident guesses in science, journalism, medicine, and AI alike!",
+      "detailedExplanation": "Crucial modern ethic resisting fake confident guesses in science, journalism, medicine, and AI alike!\n\n**Framework:** Integrity | **Core Principle:** Never bluff certainty where evidence stays partial\n**Example Dilemma:** AI & experts flagging *\"not verified\"* openly",
+      "practicalExample": "AI & experts flagging *\"not verified\"* openly",
+      "ethicalFramework": "Integrity",
+      "corePrinciple": "Never bluff certainty where evidence stays partial",
+      "dilemmaExample": "AI & experts flagging *\"not verified\"* openly",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is honesty about uncertainty (epistemic ethics)?",
+        "How does honesty about uncertainty (epistemic ethics) guide decisions?"
+      ],
+      "searchKeywords": [
+        "honesty about uncertainty (epistemic ethics)",
+        "epistemology",
+        "integrity"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_moral_growth_life",
+      "canonicalName": "Lifelong Moral Growth & Updating Beliefs",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Everyday Ethics",
+      "definition": "Celebrates honest self-reflection keeping ethics alive and humane across changing decades.",
+      "simpleExplanation": "Celebrates honest self-reflection keeping ethics alive and humane across changing decades.",
+      "detailedExplanation": "Celebrates honest self-reflection keeping ethics alive and humane across changing decades.\n\n**Framework:** Character | **Core Principle:** Outgrowing past blind spots shows strength, not weakness\n**Example Dilemma:** Apologizing sincerely for outdated assumptions",
+      "practicalExample": "Apologizing sincerely for outdated assumptions",
+      "ethicalFramework": "Character",
+      "corePrinciple": "Outgrowing past blind spots shows strength, not weakness",
+      "dilemmaExample": "Apologizing sincerely for outdated assumptions",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is lifelong moral growth & updating beliefs?",
+        "How does lifelong moral growth & updating beliefs guide decisions?"
+      ],
+      "searchKeywords": [
+        "lifelong moral growth & updating beliefs",
+        "everyday ethics",
+        "character"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_dignity_elderly",
+      "canonicalName": "Dignity & Autonomy of Older Adults",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Bioethics",
+      "definition": "Honors lifelong personhood and wisdom rejecting dismissive infantilization.",
+      "simpleExplanation": "Honors lifelong personhood and wisdom rejecting dismissive infantilization.",
+      "detailedExplanation": "Honors lifelong personhood and wisdom rejecting dismissive infantilization.\n\n**Framework:** Care Ethics | **Core Principle:** Include elders actively inside choices affecting them\n**Example Dilemma:** Speaking directly to senior patients—not past them",
+      "practicalExample": "Speaking directly to senior patients—not past them",
+      "ethicalFramework": "Care Ethics",
+      "corePrinciple": "Include elders actively inside choices affecting them",
+      "dilemmaExample": "Speaking directly to senior patients—not past them",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is dignity & autonomy of older adults?",
+        "How does dignity & autonomy of older adults guide decisions?"
+      ],
+      "searchKeywords": [
+        "dignity & autonomy of older adults",
+        "bioethics",
+        "care ethics"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_anti_bullying_eth",
+      "canonicalName": "Anti-Bullying & Psychological Safety",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Everyday Ethics",
+      "definition": "Protects dignity across classrooms, offices, gaming lobbies, and neighborhoods alike.",
+      "simpleExplanation": "Protects dignity across classrooms, offices, gaming lobbies, and neighborhoods alike.",
+      "detailedExplanation": "Protects dignity across classrooms, offices, gaming lobbies, and neighborhoods alike.\n\n**Framework:** Community Ethics | **Core Principle:** Cruelty destroys belonging; kindness builds resilience\n**Example Dilemma:** Clear fair school/team norms supporting targets promptly",
+      "practicalExample": "Clear fair school/team norms supporting targets promptly",
+      "ethicalFramework": "Community Ethics",
+      "corePrinciple": "Cruelty destroys belonging; kindness builds resilience",
+      "dilemmaExample": "Clear fair school/team norms supporting targets promptly",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is anti-bullying & psychological safety?",
+        "How does anti-bullying & psychological safety guide decisions?"
+      ],
+      "searchKeywords": [
+        "anti-bullying & psychological safety",
+        "everyday ethics",
+        "community ethics"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_digital_legacy_eth",
+      "canonicalName": "Digital Legacy & Posthumous Privacy",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Digital Ethics",
+      "definition": "Thoughtful modern courtesy extending privacy dignity gently past life.",
+      "simpleExplanation": "Thoughtful modern courtesy extending privacy dignity gently past life.",
+      "detailedExplanation": "Thoughtful modern courtesy extending privacy dignity gently past life.\n\n**Framework:** Emerging Ethics | **Core Principle:** Respect loved ones’ wishes around online accounts\n**Example Dilemma:** Setting memorial contacts rather than impersonating accounts",
+      "practicalExample": "Setting memorial contacts rather than impersonating accounts",
+      "ethicalFramework": "Emerging Ethics",
+      "corePrinciple": "Respect loved ones’ wishes around online accounts",
+      "dilemmaExample": "Setting memorial contacts rather than impersonating accounts",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is digital legacy & posthumous privacy?",
+        "How does digital legacy & posthumous privacy guide decisions?"
+      ],
+      "searchKeywords": [
+        "digital legacy & posthumous privacy",
+        "digital ethics",
+        "emerging ethics"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_reconciliation_comm",
+      "canonicalName": "Civic Healing & Rejecting Dehumanization",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Social Ethics",
+      "definition": "Vital democratic guardrail preventing sharp policy disagreement from spiraling into hatred.",
+      "simpleExplanation": "Vital democratic guardrail preventing sharp policy disagreement from spiraling into hatred.",
+      "detailedExplanation": "Vital democratic guardrail preventing sharp policy disagreement from spiraling into hatred.\n\n**Framework:** Peace Ethics | **Core Principle:** Critique ideas fiercely—never dehumanize *people*\n**Example Dilemma:** Keeping political rivals framed as fellow citizens",
+      "practicalExample": "Keeping political rivals framed as fellow citizens",
+      "ethicalFramework": "Peace Ethics",
+      "corePrinciple": "Critique ideas fiercely—never dehumanize *people*",
+      "dilemmaExample": "Keeping political rivals framed as fellow citizens",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is civic healing & rejecting dehumanization?",
+        "How does civic healing & rejecting dehumanization guide decisions?"
+      ],
+      "searchKeywords": [
+        "civic healing & rejecting dehumanization",
+        "social ethics",
+        "peace ethics"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_fair_play_algorithms",
+      "canonicalName": "Transparency in AI Content Moderation",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Digital Ethics",
+      "definition": "Balances fighting real harm safely against protecting legitimate speech and accountability.",
+      "simpleExplanation": "Balances fighting real harm safely against protecting legitimate speech and accountability.",
+      "detailedExplanation": "Balances fighting real harm safely against protecting legitimate speech and accountability.\n\n**Framework:** Governance | **Core Principle:** Clear rules, consistent enforcement & human appeal\n**Example Dilemma:** Explaining why a post was flagged with appeal steps",
+      "practicalExample": "Explaining why a post was flagged with appeal steps",
+      "ethicalFramework": "Governance",
+      "corePrinciple": "Clear rules, consistent enforcement & human appeal",
+      "dilemmaExample": "Explaining why a post was flagged with appeal steps",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is transparency in ai content moderation?",
+        "How does transparency in ai content moderation guide decisions?"
+      ],
+      "searchKeywords": [
+        "transparency in ai content moderation",
+        "digital ethics",
+        "governance"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_ethical_mentoring",
+      "canonicalName": "Mentoring Ethics (Boundaries & Empowerment)",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Professional Ethics",
+      "definition": "Builds healthy flourishing academic and engineering ecosystems across generations.",
+      "simpleExplanation": "Builds healthy flourishing academic and engineering ecosystems across generations.",
+      "detailedExplanation": "Builds healthy flourishing academic and engineering ecosystems across generations.\n\n**Framework:** Education | **Core Principle:** Guide independence—never exploit mentees’ work\n**Example Dilemma:** Encouraging mentees to lead & claim earned credit",
+      "practicalExample": "Encouraging mentees to lead & claim earned credit",
+      "ethicalFramework": "Education",
+      "corePrinciple": "Guide independence—never exploit mentees’ work",
+      "dilemmaExample": "Encouraging mentees to lead & claim earned credit",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is mentoring ethics (boundaries & empowerment)?",
+        "How does mentoring ethics (boundaries & empowerment) guide decisions?"
+      ],
+      "searchKeywords": [
+        "mentoring ethics (boundaries & empowerment)",
+        "professional ethics",
+        "education"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_commonsense_golden",
+      "canonicalName": "The Platinum Rule (Adapt Care to *Their* Needs)",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Everyday Ethics",
+      "definition": "Refines the Golden Rule gently across neurodivergent, cultural, and personal differences.",
+      "simpleExplanation": "Refines the Golden Rule gently across neurodivergent, cultural, and personal differences.",
+      "detailedExplanation": "Refines the Golden Rule gently across neurodivergent, cultural, and personal differences.\n\n**Framework:** Empathy | **Core Principle:** Ask how *others* wish to be treated respectfully\n**Example Dilemma:** Respecting introvert quiet space vs extrovert celebration",
+      "practicalExample": "Respecting introvert quiet space vs extrovert celebration",
+      "ethicalFramework": "Empathy",
+      "corePrinciple": "Ask how *others* wish to be treated respectfully",
+      "dilemmaExample": "Respecting introvert quiet space vs extrovert celebration",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is the platinum rule (adapt care to *their* needs)?",
+        "How does the platinum rule (adapt care to *their* needs) guide decisions?"
+      ],
+      "searchKeywords": [
+        "the platinum rule (adapt care to *their* needs)",
+        "everyday ethics",
+        "empathy"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    },
+    {
+      "id": "soc_eth_applied_ethics_limit",
+      "canonicalName": "Why Ethical Frameworks Need Real Dialogue",
+      "aliases": [],
+      "domain": "society",
+      "category": "philosophy",
+      "subcategory": "ethics_and_morality",
+      "topic": "Ethics Basics",
+      "definition": "Philosophy equips sharper lenses—fair human decisions still require compassion, humility, and shared civic conversation.",
+      "simpleExplanation": "Philosophy equips sharper lenses—fair human decisions still require compassion, humility, and shared civic conversation.",
+      "detailedExplanation": "Philosophy equips sharper lenses—fair human decisions still require compassion, humility, and shared civic conversation.\n\n**Framework:** Synthesis | **Core Principle:** No formula substitutes for honest listening & context\n**Example Dilemma:** Weighing diverse voices across local community panels",
+      "practicalExample": "Weighing diverse voices across local community panels",
+      "ethicalFramework": "Synthesis",
+      "corePrinciple": "No formula substitutes for honest listening & context",
+      "dilemmaExample": "Weighing diverse voices across local community panels",
+      "relatedConcepts": [
+        "soc_eth_ethics_vs_morals",
+        "soc_eth_three_frameworks"
+      ],
+      "commonQuestions": [
+        "What is why ethical frameworks need real dialogue?",
+        "How does why ethical frameworks need real dialogue guide decisions?"
+      ],
+      "searchKeywords": [
+        "why ethical frameworks need real dialogue",
+        "ethics basics",
+        "synthesis"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Ethics & Moral Philosophy Reference (aligned with Stanford Encyclopedia of Philosophy, Belmont Report & UNESCO AI Ethics guidelines)",
+      "lastVerifiedDate": "2026-12-26"
+    }
+  ]
 }

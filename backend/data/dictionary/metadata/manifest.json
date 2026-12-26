@@ -1,15 +1,15 @@
 {
   "schemaVersion": "2.0.0",
-  "manifestVersion": "2.6.0",
+  "manifestVersion": "2.7.0",
   "lastUpdated": "2026-12-26",
   "storageBackend": "file-based-only (zero MongoDB dictionary/concept storage)",
   "dictionaryRoot": "backend/data/dictionary",
   "totals": {
     "localJsonDatasets": 131,
-    "populatedDatasets": 61,
-    "scaffoldDatasets": 70,
-    "localJsonRecords": 16919,
-    "localJsonBytes": 25642984,
+    "populatedDatasets": 71,
+    "scaffoldDatasets": 60,
+    "localJsonRecords": 17957,
+    "localJsonBytes": 27837660,
     "localJsonByCategory": {
       "abbreviations": 1098,
       "vocabulary": 2402,
@@ -22,7 +22,7 @@
       "lifestyle": 1035,
       "health": 1034,
       "entertainment": 1037,
-      "society": 0,
+      "society": 1038,
       "practical": 0,
       "environment": 0,
       "creative": 0,
@@ -2344,20 +2344,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 108,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 108
       },
-      "byteSize": 1388,
+      "byteSize": 236425,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
+      "datasetVersion": "1.0.0",
       "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "provenance": "DOERA AI Verified Society, History, Culture, Law & Philosophy Reference (UNESCO/ASI/Constitution of India/UN/SEP-aligned; neutral, jurisdiction-aware, NOT legal advice)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 65,
+      "contentStatus": "populated",
+      "searchPriority": 35,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -2381,20 +2381,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 104,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 104
       },
-      "byteSize": 1381,
+      "byteSize": 219785,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
+      "datasetVersion": "1.0.0",
       "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "provenance": "DOERA AI Verified Society, History, Culture, Law & Philosophy Reference (UNESCO/ASI/Constitution of India/UN/SEP-aligned; neutral, jurisdiction-aware, NOT legal advice)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 65,
+      "contentStatus": "populated",
+      "searchPriority": 35,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -2418,20 +2418,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 108,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 108
       },
-      "byteSize": 1401,
+      "byteSize": 270977,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
+      "datasetVersion": "1.0.0",
       "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "provenance": "DOERA AI Verified Society, History, Culture, Law & Philosophy Reference (UNESCO/ASI/Constitution of India/UN/SEP-aligned; neutral, jurisdiction-aware, NOT legal advice)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 65,
+      "contentStatus": "populated",
+      "searchPriority": 35,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -2455,20 +2455,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 106,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 106
       },
-      "byteSize": 1386,
+      "byteSize": 222450,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
+      "datasetVersion": "1.0.0",
       "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "provenance": "DOERA AI Verified Society, History, Culture, Law & Philosophy Reference (UNESCO/ASI/Constitution of India/UN/SEP-aligned; neutral, jurisdiction-aware, NOT legal advice)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 65,
+      "contentStatus": "populated",
+      "searchPriority": 35,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -2492,20 +2492,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 102,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 102
       },
-      "byteSize": 1392,
+      "byteSize": 199561,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
+      "datasetVersion": "1.0.0",
       "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "provenance": "DOERA AI Verified Society, History, Culture, Law & Philosophy Reference (UNESCO/ASI/Constitution of India/UN/SEP-aligned; neutral, jurisdiction-aware, NOT legal advice)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 65,
+      "contentStatus": "populated",
+      "searchPriority": 35,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -2529,20 +2529,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 102,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 102
       },
-      "byteSize": 1385,
+      "byteSize": 237066,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
+      "datasetVersion": "1.0.0",
       "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "provenance": "DOERA AI Verified Society, History, Culture, Law & Philosophy Reference (UNESCO/ASI/Constitution of India/UN/SEP-aligned; neutral, jurisdiction-aware, NOT legal advice)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 65,
+      "contentStatus": "populated",
+      "searchPriority": 35,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -2566,20 +2566,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 102,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 102
       },
-      "byteSize": 1355,
+      "byteSize": 197049,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
+      "datasetVersion": "1.0.0",
       "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "provenance": "DOERA AI Verified Society, History, Culture, Law & Philosophy Reference (UNESCO/ASI/Constitution of India/UN/SEP-aligned; neutral, jurisdiction-aware, NOT legal advice)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 65,
+      "contentStatus": "populated",
+      "searchPriority": 35,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -2603,20 +2603,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 102,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 102
       },
-      "byteSize": 1380,
+      "byteSize": 197573,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
+      "datasetVersion": "1.0.0",
       "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "provenance": "DOERA AI Verified Society, History, Culture, Law & Philosophy Reference (UNESCO/ASI/Constitution of India/UN/SEP-aligned; neutral, jurisdiction-aware, NOT legal advice)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 65,
+      "contentStatus": "populated",
+      "searchPriority": 35,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -2640,20 +2640,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 102,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 102
       },
-      "byteSize": 1372,
+      "byteSize": 234984,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
+      "datasetVersion": "1.0.0",
       "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "provenance": "DOERA AI Verified Society, History, Culture, Law & Philosophy Reference (UNESCO/ASI/Constitution of India/UN/SEP-aligned; neutral, jurisdiction-aware, NOT legal advice)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 65,
+      "contentStatus": "populated",
+      "searchPriority": 35,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -2677,20 +2677,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 102,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 102
       },
-      "byteSize": 1370,
+      "byteSize": 192616,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
+      "datasetVersion": "1.0.0",
       "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "provenance": "DOERA AI Verified Society, History, Culture, Law & Philosophy Reference (UNESCO/ASI/Constitution of India/UN/SEP-aligned; neutral, jurisdiction-aware, NOT legal advice)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 65,
+      "contentStatus": "populated",
+      "searchPriority": 35,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
