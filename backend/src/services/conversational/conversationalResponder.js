@@ -14,6 +14,7 @@ import {
 } from './emotionalSupportService.js';
 import { handleTranslationQuery, parseTranslationQuery } from './translationService.js';
 import { answerEducationQuery, isExplicitEducationTrigger } from './educationSupportService.js';
+import { answerCareerQuery, isExplicitCareerTrigger } from './careerSupportService.js';
 
 export const CONVERSATIONAL_INTENTS = {
     GREETING: 'GREETING',
@@ -602,6 +603,23 @@ export function generateConversationalResponse(text = '', options = {}) {
                 lastDictionaryWord: null,
                 listedItems: eduDirect.listedItems && eduDirect.listedItems.length > 0
                     ? eduDirect.listedItems
+                    : (convState.lastListedItems || []),
+            };
+        }
+    }
+
+    // 2c. High-priority explicit Career & Professional domain requests (e.g., 50 Java interview Qs, HR prep, fresher resume, resignation letter, role guides, internship vs apprenticeship)
+    if (isExplicitCareerTrigger(trimmed)) {
+        const careerDirect = answerCareerQuery(trimmed, convState, { allowFallbackMatch: false });
+        if (careerDirect && careerDirect.handled) {
+            return {
+                conversationalIntent: CONVERSATIONAL_INTENTS.EDUCATIONAL_QUESTION,
+                response: careerDirect.answer,
+                topicId: careerDirect.topicId || convState.lastTopicId || null,
+                topicTitle: careerDirect.topicTitle || convState.lastTopicTitle || null,
+                lastDictionaryWord: null,
+                listedItems: careerDirect.listedItems && careerDirect.listedItems.length > 0
+                    ? careerDirect.listedItems
                     : (convState.lastListedItems || []),
             };
         }

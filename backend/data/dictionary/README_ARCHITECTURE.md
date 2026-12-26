@@ -1,6 +1,6 @@
 # DOERA AI — General-Purpose Offline Knowledge Library Architecture
 
-> **Status Notice:** Of the 12 domain directories introduced in this architecture expansion, **`education/` is now populated (`10` files, `1,154` verified records, `contentStatus: "populated"`)**. The remaining **11 domains (`110` files)** remain **empty scaffolds only (`records: []`, `recordCount: 0`)** awaiting separate content prompts.
+> **Status Notice:** Of the 12 domain directories introduced in this architecture expansion, **`education/` (`10` files, `1,154` verified records)** and **`career/` (`10` files, `1,082` verified records)** are now populated (`contentStatus: "populated"`). The remaining **10 domains (`100` files)** remain **empty scaffolds only (`records: []`, `recordCount: 0`)** awaiting separate content prompts.
 
 All datasets are stored strictly as local UTF-8 JSON files under `backend/data/dictionary/` (zero MongoDB dictionary storage, zero external AI APIs, zero downloaded LLM weights).
 
@@ -70,17 +70,17 @@ All new files follow the versioned `schemaVersion: "1.0.0"` container:
 - `education/laboratory_experiments.json` — Laboratory Experiments *(102 records)*
 - `education/educational_terminology.json` — Educational Terminology *(102 records)*
 
-#### `career/` — Career and Professional Development (priority 61, 10 files)
-- `career/careers_and_professions.json` — Careers and Professions *(0 records, scaffold)*
-- `career/job_interviews.json` — Job Interviews *(0 records, scaffold)*
-- `career/resume_and_jobs.json` — Resume and Jobs *(0 records, scaffold)*
-- `career/workplace_knowledge.json` — Workplace Knowledge *(0 records, scaffold)*
-- `career/professional_skills.json` — Professional Skills *(0 records, scaffold)*
-- `career/internships_and_training.json` — Internships and Training *(0 records, scaffold)*
-- `career/freelancing_and_remote_work.json` — Freelancing and Remote Work *(0 records, scaffold)*
-- `career/leadership_and_management.json` — Leadership and Management *(0 records, scaffold)*
-- `career/office_communication.json` — Office Communication *(0 records, scaffold)*
-- `career/career_planning.json` — Career Planning *(0 records, scaffold)*
+#### `career/` — Career and Professional Development (priority 27, 10 files — **POPULATED: 1,082 records**)
+- `career/careers_and_professions.json` — Careers and Professions *(148 records)*
+- `career/job_interviews.json` — Job Interviews *(105 records, incl. 50 verified Java & 25 verified HR Q&As)*
+- `career/resume_and_jobs.json` — Resume and Jobs *(105 records, incl. fresher resume, cover letter & resignation letter templates)*
+- `career/workplace_knowledge.json` — Workplace Knowledge *(103 records)*
+- `career/professional_skills.json` — Professional Skills *(105 records)*
+- `career/internships_and_training.json` — Internships and Training *(102 records)*
+- `career/freelancing_and_remote_work.json` — Freelancing and Remote Work *(103 records)*
+- `career/leadership_and_management.json` — Leadership and Management *(103 records)*
+- `career/office_communication.json` — Office Communication *(103 records)*
+- `career/career_planning.json` — Career Planning *(105 records)*
 
 #### `lifestyle/` — Personal Development and Social Life (priority 62, 10 files)
 - `lifestyle/personal_development.json` — Personal Development *(0 records, scaffold)*

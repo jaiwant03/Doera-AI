@@ -19,6 +19,7 @@ import { isEmotionalSupportQuery } from './conversational/emotionalSupportServic
 import { parseDictionaryQuery } from './conversational/dictionaryService.js';
 import { findConceptByPhrase, findGrammarTopic, findConfusablePair, findIrregularVerbQuery, findEntityEntry } from './conversational/conceptKnowledgeLoader.js';
 import { isEducationQuestion } from './conversational/educationSupportService.js';
+import { isCareerQuestion, isCareerWritingRequest } from './conversational/careerSupportService.js';
 
 export const CATEGORIES = {
   RESEARCH: 'RESEARCH',
@@ -160,10 +161,14 @@ class UniversalIntentService {
       !/\b(dataset|dataframe|csv|excel|spreadsheet|variance|standard\s*deviation|std\s*dev|stdev|regression|correlation|skewness|kurtosis|quartiles?|iqr)\b/i.test(lower);
 
     const isEduQuery = !hasAttachments && !hasSpreadsheetAttachment && !hasImageAttachment && isEducationQuestion(text);
+    const isCareerDocWrite = !hasAttachments && !hasSpreadsheetAttachment && !hasImageAttachment && isCareerWritingRequest(text);
+    const isCareerQuery = !hasAttachments && !hasSpreadsheetAttachment && !hasImageAttachment && isCareerQuestion(text);
     const isConceptQuestionShape = /^\s*(?:what\s+(?:is|are|does)|explain|define|describe|tell\s+me\s+(?:about|the\s+meaning)|meaning\s+of)\b/i.test(lower);
     const isLinguisticMeaning =
       !hasSpreadsheetAttachment &&
       (isEduQuery ||
+        isCareerQuery ||
+        isCareerDocWrite ||
         /^\s*i\s+mean\b/i.test(lower) ||
         (isConceptQuestionShape && (Boolean(findConceptByPhrase(text)) || Boolean(findGrammarTopic(text)) || Boolean(findEntityEntry(text)))) ||
         Boolean(findConfusablePair(text)) ||
@@ -192,6 +197,7 @@ class UniversalIntentService {
       !isDataAnalysis &&
       !isDocAnalysis &&
       !isEmailSendExplicit &&
+      !isCareerDocWrite &&
       (nlu.detectedFeatures.includes('COMMUNICATION') ||
         /(?:^\s*(?:please\s+)?(?:draft|write|compose|prepare|shorten|rewrite)\s+(?:a|an|the)?\s*(?:formal|professional|friendly|warm|concise|official|polite|brief)?\s*(?:email|mail|letter|subject|permission\s+letter|request\s+email)|\b(?:draft|write|compose)\s+(?:a|an)?\s*(?:[a-z]+\s+){0,2}(?:email|mail|letter)\b)/i.test(lower)) &&
       !/\b(execution\s*plan|complete\s*plan|hackathon)\b/i.test(lower);
@@ -304,6 +310,7 @@ class UniversalIntentService {
         convIntent === CONVERSATIONAL_INTENTS.CALCULATION ||
         convIntent === CONVERSATIONAL_INTENTS.CREATIVE_REQUEST ||
         (isEduQuery && !isMissionPlanning && !isRoadmapPlanning && !isBudgetOnly) ||
+        ((isCareerQuery || isCareerDocWrite) && !isMissionPlanning && !isRoadmapPlanning && !isBudgetOnly && !isEmailDraftOnly && !isEmailSendExplicit) ||
         (isLinguisticMeaning && (convIntent === CONVERSATIONAL_INTENTS.CONCEPT_EXPLANATION || convIntent === CONVERSATIONAL_INTENTS.EDUCATIONAL_QUESTION || convIntent === CONVERSATIONAL_INTENTS.FOLLOW_UP_QUESTION)) ||
         (convIntent === CONVERSATIONAL_INTENTS.COMPARISON && !/\b(?:near|nearby|clinic|hospital|restaurant|hotel|shop|store|plumber|electrician|dentist|repair|service\s+cent(?:er|re))\b/i.test(lower))
       );

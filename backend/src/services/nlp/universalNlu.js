@@ -135,10 +135,14 @@ export function analyzeNaturalLanguageRequest(userRequest, {
     /\b(?:organize\s+(?:a|an|the|my)?\s*(?:\w+\s+){0,3}(?:hackathon|event|conference|workshop|symposium|meetup)|development\s+roadmap|project\s+plan|execution\s+strategy|step[-\s]?by[-\s]?step\s+(?:execution\s+)?strategy|divide\s+(?:this\s+)?project\s+into|smaller\s+tasks|assign\s+dependencies|identify\s+(?:dependencies|risks)|implementation\s+plan|create\s+(?:a\s+)?roadmap|move\s+.+\s+before\s+.+\s+and\s+add)\b/i.test(lower) ||
     (/\b(?:research\s+this\s+topic|structured\s+plan)\b/i.test(lower) && /\bplan\b/i.test(lower));
 
-  // 5. Email Assistant signals
+  // 5. Email Assistant signals (exclude standalone resume/cover-letter/resignation-letter writing templates when no email/mail/send/address is requested)
+  const isStandaloneCareerTemplate =
+    !/\b(?:e-?mail|mail|send|dispatch|inbox|gmail|subject\s+line)\b/i.test(lower) &&
+    !/[\w.-]+@[\w.-]+\.\w+/.test(lower) &&
+    /\b(?:fresher\s+resume|resume(?:\s+template|\s+format|\s+sample)?|cv(?:\s+template|\s+format)?|cover\s+letter|resignation\s+letter)\b/i.test(lower);
   const emailMention = /\b(?:email|emails|mail|message|letter|subject|recipient|professor)\b/i.test(lower);
   const emailAction = /\b(?:draft|write|compose|prepare|shorten|make\s+(?:this\s+email\s+)?shorter|rewrite|summari[sz]e|reply|follow[-\s]?up\s+email|important\s+information\s+in\s+this\s+email|send|more\s+polite)\b/i.test(lower);
-  const isEmailIntent = emailMention && emailAction && !/\b(?:execution\s*plan|hackathon)\b/i.test(lower);
+  const isEmailIntent = emailMention && emailAction && !isStandaloneCareerTemplate && !/\b(?:execution\s*plan|hackathon)\b/i.test(lower);
 
   // 6. Local Service Research signals
   const isLocalServiceIntent =

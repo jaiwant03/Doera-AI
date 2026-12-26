@@ -22,6 +22,12 @@ import {
   isExplicitEducationTrigger,
   parseEducationRequestCue,
 } from './educationSupportService.js';
+import {
+  answerCareerQuery,
+  findCareerRecord,
+  getCareerTopicById,
+  isExplicitCareerTrigger,
+} from './careerSupportService.js';
 
 const KNOWLEDGE_TOPICS = {
   artificial_intelligence: {
@@ -573,6 +579,9 @@ function getTopicById(id) {
   if (String(id).startsWith('edu:')) {
     return getEducationTopicById(id);
   }
+  if (String(id).startsWith('career:')) {
+    return getCareerTopicById(id);
+  }
   if (KNOWLEDGE_TOPICS[id]) return KNOWLEDGE_TOPICS[id];
   const fileConcept = getConceptById(id);
   return fileConcept ? adaptConceptEntry(fileConcept) : null;
@@ -585,6 +594,13 @@ export function findKnowledgeTopic(query = '') {
     if (eduPriorityHit && eduPriorityHit.score >= 60) {
       const adapted = getEducationTopicById(`edu:${eduPriorityHit.record.id}`);
       if (adapted) return { id: `edu:${eduPriorityHit.record.id}`, entry: adapted };
+    }
+  }
+  if (isExplicitCareerTrigger(query)) {
+    const careerPriorityHit = findCareerRecord(query);
+    if (careerPriorityHit && careerPriorityHit.score >= 60) {
+      const adapted = getCareerTopicById(`career:${careerPriorityHit.record.id}`);
+      if (adapted) return { id: `career:${careerPriorityHit.record.id}`, entry: adapted };
     }
   }
   let best = null;
@@ -619,6 +635,11 @@ export function findKnowledgeTopic(query = '') {
       if (eduHit && eduHit.score >= 70) {
         const adapted = getEducationTopicById(`edu:${eduHit.record.id}`);
         if (adapted) return { id: `edu:${eduHit.record.id}`, entry: adapted };
+      }
+      const careerHit = findCareerRecord(query);
+      if (careerHit && careerHit.score >= 76) {
+        const adapted = getCareerTopicById(`career:${careerHit.record.id}`);
+        if (adapted) return { id: `career:${careerHit.record.id}`, entry: adapted };
       }
     }
   }
@@ -657,6 +678,14 @@ export function answerGeneralQuestion(query = '', convState = {}) {
     const eduPriority = answerEducationQuery(raw, convState, { allowFallbackMatch: false });
     if (eduPriority && eduPriority.handled) {
       return eduPriority;
+    }
+  }
+
+  // 0a2. Explicit Career-domain formats & triggers ONLY (never hijack general tech/business concepts)
+  if (isExplicitCareerTrigger(raw)) {
+    const careerPriority = answerCareerQuery(raw, convState, { allowFallbackMatch: false });
+    if (careerPriority && careerPriority.handled) {
+      return careerPriority;
     }
   }
 
@@ -826,9 +855,16 @@ export function answerGeneralQuestion(query = '', convState = {}) {
 
   if (!matched) {
     // 3c. Full fallback lookup across all 1,154 populated Education datasets (zero eager reads for empty domains)
-    const eduFallback = answerEducationQuery(raw, convState, { allowFallbackMatch: true });
-    if (eduFallback && eduFallback.handled) {
-      return eduFallback;
+    // Never hijack bare single lowercase words (e.g. "honesty") that belong to dictionary / WordNet.
+    if (!/^[a-z]+$/.test(raw)) {
+      const eduFallback = answerEducationQuery(raw, convState, { allowFallbackMatch: true });
+      if (eduFallback && eduFallback.handled) {
+        return eduFallback;
+      }
+      const careerFallback = answerCareerQuery(raw, convState, { allowFallbackMatch: true });
+      if (careerFallback && careerFallback.handled) {
+        return careerFallback;
+      }
     }
 
     return {

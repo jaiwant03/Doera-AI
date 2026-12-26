@@ -1,15 +1,15 @@
 {
   "schemaVersion": "2.0.0",
-  "manifestVersion": "2.2.0",
+  "manifestVersion": "2.3.0",
   "lastUpdated": "2026-12-26",
   "storageBackend": "file-based-only (zero MongoDB dictionary/concept storage)",
   "dictionaryRoot": "backend/data/dictionary",
   "totals": {
     "localJsonDatasets": 131,
-    "populatedDatasets": 21,
-    "scaffoldDatasets": 110,
-    "localJsonRecords": 12731,
-    "localJsonBytes": 16386824,
+    "populatedDatasets": 31,
+    "scaffoldDatasets": 100,
+    "localJsonRecords": 13813,
+    "localJsonBytes": 19109126,
     "localJsonByCategory": {
       "abbreviations": 1098,
       "vocabulary": 2402,
@@ -18,7 +18,7 @@
       "grammar": 1288,
       "translation": 1377,
       "education": 1154,
-      "career": 0,
+      "career": 1082,
       "lifestyle": 0,
       "health": 0,
       "entertainment": 0,
@@ -864,20 +864,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 148,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 148
       },
-      "byteSize": 1397,
+      "byteSize": 575567,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
+      "datasetVersion": "1.0.0",
       "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "provenance": "DOERA AI Verified Career Reference (stable occupational, interview, resume & workplace standards; live salaries/openings/laws require live verification)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 61,
+      "contentStatus": "populated",
+      "searchPriority": 27,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -901,20 +901,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 105,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 105
       },
-      "byteSize": 1367,
+      "byteSize": 254747,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
+      "datasetVersion": "1.0.0",
       "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "provenance": "DOERA AI Verified Career Reference (stable occupational, interview, resume & workplace standards; live salaries/openings/laws require live verification)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 61,
+      "contentStatus": "populated",
+      "searchPriority": 27,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -938,20 +938,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 105,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 105
       },
-      "byteSize": 1367,
+      "byteSize": 253869,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
+      "datasetVersion": "1.0.0",
       "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "provenance": "DOERA AI Verified Career Reference (stable occupational, interview, resume & workplace standards; live salaries/openings/laws require live verification)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 61,
+      "contentStatus": "populated",
+      "searchPriority": 27,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -975,20 +975,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 103,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 103
       },
-      "byteSize": 1374,
+      "byteSize": 229971,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
+      "datasetVersion": "1.0.0",
       "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "provenance": "DOERA AI Verified Career Reference (stable occupational, interview, resume & workplace standards; live salaries/openings/laws require live verification)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 61,
+      "contentStatus": "populated",
+      "searchPriority": 27,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -1012,20 +1012,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 105,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 105
       },
-      "byteSize": 1386,
+      "byteSize": 255176,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
+      "datasetVersion": "1.0.0",
       "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "provenance": "DOERA AI Verified Career Reference (stable occupational, interview, resume & workplace standards; live salaries/openings/laws require live verification)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 61,
+      "contentStatus": "populated",
+      "searchPriority": 27,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -1049,20 +1049,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 102,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 102
       },
-      "byteSize": 1402,
+      "byteSize": 227296,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
+      "datasetVersion": "1.0.0",
       "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "provenance": "DOERA AI Verified Career Reference (stable occupational, interview, resume & workplace standards; live salaries/openings/laws require live verification)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 61,
+      "contentStatus": "populated",
+      "searchPriority": 27,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -1086,20 +1086,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 103,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 103
       },
-      "byteSize": 1418,
+      "byteSize": 239969,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
+      "datasetVersion": "1.0.0",
       "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "provenance": "DOERA AI Verified Career Reference (stable occupational, interview, resume & workplace standards; live salaries/openings/laws require live verification)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 61,
+      "contentStatus": "populated",
+      "searchPriority": 27,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -1123,20 +1123,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 103,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 103
       },
-      "byteSize": 1382,
+      "byteSize": 210764,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
+      "datasetVersion": "1.0.0",
       "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "provenance": "DOERA AI Verified Career Reference (stable occupational, interview, resume & workplace standards; live salaries/openings/laws require live verification)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 61,
+      "contentStatus": "populated",
+      "searchPriority": 27,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -1160,20 +1160,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 103,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 103
       },
-      "byteSize": 1391,
+      "byteSize": 240012,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
+      "datasetVersion": "1.0.0",
       "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "provenance": "DOERA AI Verified Career Reference (stable occupational, interview, resume & workplace standards; live salaries/openings/laws require live verification)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 61,
+      "contentStatus": "populated",
+      "searchPriority": 27,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -1197,20 +1197,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 105,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 105
       },
-      "byteSize": 1368,
+      "byteSize": 248783,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
+      "datasetVersion": "1.0.0",
       "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "provenance": "DOERA AI Verified Career Reference (stable occupational, interview, resume & workplace standards; live salaries/openings/laws require live verification)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 61,
+      "contentStatus": "populated",
+      "searchPriority": 27,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",

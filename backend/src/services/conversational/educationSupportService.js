@@ -231,11 +231,11 @@ function scorePreindexed(entry, normCandidate, genericStripped, queryTokens, has
     if (nameNorm === normCandidate || noParenNorm === normCandidate) score += 120;
     else if (aliases.includes(normCandidate)) score += 110;
     else if (questions.includes(normCandidate)) score += 105;
-    else if (keywords.includes(normCandidate) && (!isSingleWord || hasExplicitAcronymForm || normCandidate.length >= 9)) score += 90;
-    else if (genericStripped && genericStripped.length >= 3 && (nameNorm === genericStripped || noParenNorm === genericStripped || aliases.includes(genericStripped) || (keywords.includes(genericStripped) && (genericStripped.includes(' ') || hasExplicitAcronymForm || genericStripped.length >= 7)))) score += 88;
+    else if (keywords.includes(normCandidate) && (!isSingleWord || hasExplicitAcronymForm)) score += 90;
+    else if (genericStripped && genericStripped.length >= 3 && (nameNorm === genericStripped || noParenNorm === genericStripped || aliases.includes(genericStripped) || (keywords.includes(genericStripped) && (genericStripped.includes(' ') || hasExplicitAcronymForm)))) score += 88;
     else if (normCandidate.length >= 4 && (paddedName.includes(` ${normCandidate} `) || paddedNoParen.includes(` ${normCandidate} `))) score += 70;
     else if (normCandidate.length >= 4 && aliases.some((a) => ` ${a} `.includes(` ${normCandidate} `))) score += 62;
-    else if (genericStripped && genericStripped.length >= 5 && (paddedName.includes(` ${genericStripped} `) || keywords.some((k) => k === genericStripped))) score += 64;
+    else if (genericStripped && genericStripped.length >= 5 && (paddedName.includes(` ${genericStripped} `) || (genericStripped.includes(' ') && keywords.some((k) => k === genericStripped)))) score += 64;
   }
 
   if (score < 60 && normCandidate) {
