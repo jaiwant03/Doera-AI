@@ -1,15 +1,15 @@
 {
   "schemaVersion": "2.0.0",
-  "manifestVersion": "2.4.0",
+  "manifestVersion": "2.5.0",
   "lastUpdated": "2026-12-26",
   "storageBackend": "file-based-only (zero MongoDB dictionary/concept storage)",
   "dictionaryRoot": "backend/data/dictionary",
   "totals": {
     "localJsonDatasets": 131,
-    "populatedDatasets": 41,
-    "scaffoldDatasets": 90,
-    "localJsonRecords": 14848,
-    "localJsonBytes": 21319290,
+    "populatedDatasets": 51,
+    "scaffoldDatasets": 80,
+    "localJsonRecords": 15882,
+    "localJsonBytes": 23729910,
     "localJsonByCategory": {
       "abbreviations": 1098,
       "vocabulary": 2402,
@@ -20,7 +20,7 @@
       "education": 1154,
       "career": 1082,
       "lifestyle": 1035,
-      "health": 0,
+      "health": 1034,
       "entertainment": 0,
       "society": 0,
       "practical": 0,
@@ -1604,20 +1604,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 105,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 105
       },
-      "byteSize": 1370,
+      "byteSize": 247904,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
+      "datasetVersion": "1.0.0",
       "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "provenance": "DOERA AI Verified Health Education (aligned with WHO, CDC, NIH MedlinePlus, NHS & OpenStax A&P public-health references; strictly educational, NOT diagnosis or treatment)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 63,
+      "contentStatus": "populated",
+      "searchPriority": 31,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -1641,20 +1641,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 105,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 105
       },
-      "byteSize": 1371,
+      "byteSize": 253752,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
+      "datasetVersion": "1.0.0",
       "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "provenance": "DOERA AI Verified Health Education (aligned with WHO, CDC, NIH MedlinePlus, NHS & OpenStax A&P public-health references; strictly educational, NOT diagnosis or treatment)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 63,
+      "contentStatus": "populated",
+      "searchPriority": 31,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -1678,20 +1678,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 105,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 105
       },
-      "byteSize": 1370,
+      "byteSize": 252994,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
+      "datasetVersion": "1.0.0",
       "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "provenance": "DOERA AI Verified Health Education (aligned with WHO, CDC, NIH MedlinePlus, NHS & OpenStax A&P public-health references; strictly educational, NOT diagnosis or treatment)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 63,
+      "contentStatus": "populated",
+      "searchPriority": 31,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -1715,20 +1715,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 102,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 102
       },
-      "byteSize": 1358,
+      "byteSize": 259639,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
+      "datasetVersion": "1.0.0",
       "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "provenance": "DOERA AI Verified Health Education (aligned with WHO, CDC, NIH MedlinePlus, NHS & OpenStax A&P public-health references; strictly educational, NOT diagnosis or treatment)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 63,
+      "contentStatus": "populated",
+      "searchPriority": 31,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -1752,20 +1752,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 105,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 105
       },
-      "byteSize": 1353,
+      "byteSize": 246426,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
+      "datasetVersion": "1.0.0",
       "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "provenance": "DOERA AI Verified Health Education (aligned with WHO, CDC, NIH MedlinePlus, NHS & OpenStax A&P public-health references; strictly educational, NOT diagnosis or treatment)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 63,
+      "contentStatus": "populated",
+      "searchPriority": 31,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -1789,20 +1789,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 103,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 103
       },
-      "byteSize": 1344,
+      "byteSize": 219989,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
+      "datasetVersion": "1.0.0",
       "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "provenance": "DOERA AI Verified Health Education (aligned with WHO, CDC, NIH MedlinePlus, NHS & OpenStax A&P public-health references; strictly educational, NOT diagnosis or treatment)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 63,
+      "contentStatus": "populated",
+      "searchPriority": 31,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -1826,20 +1826,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 103,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 103
       },
-      "byteSize": 1336,
+      "byteSize": 223893,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
+      "datasetVersion": "1.0.0",
       "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "provenance": "DOERA AI Verified Health Education (aligned with WHO, CDC, NIH MedlinePlus, NHS & OpenStax A&P public-health references; strictly educational, NOT diagnosis or treatment)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 63,
+      "contentStatus": "populated",
+      "searchPriority": 31,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -1863,20 +1863,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 102,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 102
       },
-      "byteSize": 1372,
+      "byteSize": 262333,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
+      "datasetVersion": "1.0.0",
       "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "provenance": "DOERA AI Verified Health Education (aligned with WHO, CDC, NIH MedlinePlus, NHS & OpenStax A&P public-health references; strictly educational, NOT diagnosis or treatment)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 63,
+      "contentStatus": "populated",
+      "searchPriority": 31,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -1900,20 +1900,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 102,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 102
       },
-      "byteSize": 1355,
+      "byteSize": 231773,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
+      "datasetVersion": "1.0.0",
       "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "provenance": "DOERA AI Verified Health Education (aligned with WHO, CDC, NIH MedlinePlus, NHS & OpenStax A&P public-health references; strictly educational, NOT diagnosis or treatment)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 63,
+      "contentStatus": "populated",
+      "searchPriority": 31,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -1937,20 +1937,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 102,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 102
       },
-      "byteSize": 1364,
+      "byteSize": 225510,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
+      "datasetVersion": "1.0.0",
       "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "provenance": "DOERA AI Verified Health Education (aligned with WHO, CDC, NIH MedlinePlus, NHS & OpenStax A&P public-health references; strictly educational, NOT diagnosis or treatment)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 63,
+      "contentStatus": "populated",
+      "searchPriority": 31,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",

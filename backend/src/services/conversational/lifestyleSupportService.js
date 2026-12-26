@@ -55,6 +55,13 @@ function getLifestyleIndex() {
         keys.add(noParen);
         keys.add(stripApostrophes(noParen));
       }
+      const parenMatch = rec.canonicalName.match(/\(([^)]{4,40})\)/);
+      if (parenMatch) {
+        const inner = parenMatch[1].trim();
+        if (/\s/.test(inner) && inner.length >= 6 && !/^(?:comparison|overview|basics?|non[\s-]?clinical|everyday|spectrum|concept|safety|habit|rule)$/i.test(inner)) {
+          keys.add(inner);
+        }
+      }
 
       for (const k of keys) {
         const norm = normalizePhraseKey(k);
