@@ -53,6 +53,80 @@ function extractUserName(text = '') {
     return candidate.charAt(0).toUpperCase() + candidate.slice(1);
 }
 
+const MAX_QUERY_LENGTH = 2000;
+
+function sanitizeUserQuery(input = '') {
+    return String(input || '').replace(/\u0000/g, '').replace(/[\u0001-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').trim();
+}
+
+/**
+ * Pure safe recursive-descent arithmetic parser (zero eval / zero new Function).
+ * Supports +, -, *, /, parentheses, decimals, and unary +/-.
+ */
+function safeParseArithmetic(expr) {
+    const tokens = [];
+    let i = 0;
+    while (i < expr.length) {
+        const ch = expr[i];
+        if (/\s/.test(ch)) { i++; continue; }
+        if (/[+\-*/()]/.test(ch)) { tokens.push(ch); i++; continue; }
+        if (/[0-9.]/.test(ch)) {
+            let num = '';
+            while (i < expr.length && /[0-9.]/.test(expr[i])) num += expr[i++];
+            if (!/^\d*(?:\.\d+)?$/.test(num) || num === '.' || num === '') return null;
+            tokens.push(Number(num));
+            continue;
+        }
+        return null;
+    }
+    let pos = 0;
+    const peek = () => tokens[pos];
+    const consume = () => tokens[pos++];
+
+    function parseExpr() {
+        let left = parseTerm();
+        if (left === null) return null;
+        while (peek() === '+' || peek() === '-') {
+            const op = consume();
+            const right = parseTerm();
+            if (right === null) return null;
+            left = op === '+' ? left + right : left - right;
+        }
+        return left;
+    }
+    function parseTerm() {
+        let left = parseFactor();
+        if (left === null) return null;
+        while (peek() === '*' || peek() === '/') {
+            const op = consume();
+            const right = parseFactor();
+            if (right === null) return null;
+            if (op === '/' && right === 0) return null;
+            left = op === '*' ? left * right : left / right;
+        }
+        return left;
+    }
+    function parseFactor() {
+        if (peek() === '+') { consume(); return parseFactor(); }
+        if (peek() === '-') {
+            consume();
+            const v = parseFactor();
+            return v === null ? null : -v;
+        }
+        if (peek() === '(') {
+            consume();
+            const v = parseExpr();
+            if (v === null || consume() !== ')') return null;
+            return v;
+        }
+        const tok = consume();
+        return typeof tok === 'number' && Number.isFinite(tok) ? tok : null;
+    }
+    const result = parseExpr();
+    if (result === null || pos !== tokens.length || !Number.isFinite(result)) return null;
+    return result;
+}
+
 /**
  * Safely evaluate simple arithmetic expressions like "25 * 4 + 10", "what is 15% of 200", etc.
  */
@@ -84,20 +158,14 @@ function evaluateSafeArithmetic(text = '') {
         .replace(/,/g, '');
 
     if (/^[0-9+\-*/().\s]{3,80}$/.test(exprCandidate) && /[+\-*/]/.test(exprCandidate) && /\d/.test(exprCandidate)) {
-        try {
-            // Tokenize and evaluate safely via Function only after strict character whitelist
-            const fn = new Function(`"use strict"; return (${exprCandidate});`);
-            const val = fn();
-            if (typeof val === 'number' && Number.isFinite(val)) {
-                const formatted = Number.isInteger(val) ? String(val) : String(Number(val.toFixed(6)));
-                return {
-                    expression: exprCandidate,
-                    result: formatted,
-                    explanation: `\`${exprCandidate}\` = **${formatted}**`,
-                };
-            }
-        } catch {
-            return null;
+        const val = safeParseArithmetic(exprCandidate);
+        if (typeof val === 'number' && Number.isFinite(val)) {
+            const formatted = Number.isInteger(val) ? String(val) : String(Number(val.toFixed(6)));
+            return {
+                expression: exprCandidate,
+                result: formatted,
+                explanation: `\`${exprCandidate}\` = **${formatted}**`,
+            };
         }
     }
 
@@ -316,7 +384,8 @@ export function classifyConversationalIntent(text = '', { convState = {} } = {})
         && (
             /\b(?:it|its|that|this|they|their|them)\b/i.test(lower)
             || /\b(?:first|second|third|fourth|fifth|last)\s+(?:one|example|application|point|item)\b/i.test(lower)
-            || /^(?:explain|give\s+me|tell\s+me|summarize|in\s+simple|make\s+it|what\s+about|why|how)\b/i.test(lower)
+            || /^(?:explain|give\s+(?:me\s+)?(?:more|another|\d+|one|two|three|four|five)|tell\s+me\s+more|summarize|in\s+simple|make\s+it|what\s+about|why|how|elaborate)\b/i.test(lower)
+            || /\b(?:mcqs?|multiple[\s-]+choice|more\s+details?)\b/i.test(lower)
         )
         && !findKnowledgeTopic(trimmed)
     );
@@ -450,9 +519,19 @@ function handleCreativeOrCalculation(text = '', intent) {
  * Generate a complete, natural conversational response for any non-specialist-workflow user prompt.
  */
 export function generateConversationalResponse(text = '', options = {}) {
-    const trimmed = String(text || '').trim();
+    const trimmed = sanitizeUserQuery(text);
     const convState = options.convState
         || extractConversationalStateFromHistory(options.historyContext || '', options.rawMessages || []);
+
+    if (trimmed.length > MAX_QUERY_LENGTH) {
+        return {
+            conversationalIntent: CONVERSATIONAL_INTENTS.UNKNOWN_OR_NEEDS_CLARIFICATION,
+            response: `Your message is a bit too long for a quick dictionary or concept lookup (limit: ${MAX_QUERY_LENGTH} characters). Please shorten it to the specific word, phrase, or question you'd like explained.`,
+            topicId: convState.lastTopicId || null,
+            topicTitle: convState.lastTopicTitle || null,
+            listedItems: convState.lastListedItems || [],
+        };
+    }
 
     const intent = classifyConversationalIntent(trimmed, { convState });
 

@@ -527,8 +527,17 @@ const COMPARISONS = [
 
 function matchComparison(lower) {
   for (const c of COMPARISONS) {
-    const hits = c.keys.filter((k) => new RegExp(`\\b${k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test(lower));
-    if (hits.length >= 2) return c;
+    const aLower = c.a.toLowerCase();
+    const bLower = c.b.toLowerCase();
+    const hasSideA = c.keys.some((k) => {
+      const kl = k.toLowerCase();
+      return aLower.includes(kl) && new RegExp(`\\b${kl.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test(lower);
+    });
+    const hasSideB = c.keys.some((k) => {
+      const kl = k.toLowerCase();
+      return bLower.includes(kl) && new RegExp(`\\b${kl.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test(lower);
+    });
+    if (hasSideA && hasSideB) return c;
   }
   return null;
 }
@@ -589,16 +598,18 @@ export function findKnowledgeTopic(query = '') {
 
 export function detectRequestedFormat(text = '') {
   const lower = String(text || '').toLowerCase();
-  const numMatch = lower.match(/\b(two|three|four|five|six|seven|eight|ten|\d+)\s+(?:advantages|benefits|disadvantages|examples|points|steps|ideas|reasons|features|lines)\b/i);
+  const numMatch = lower.match(/\b(two|three|four|five|six|seven|eight|ten|\d+)\s+(?:advantages|benefits|disadvantages|examples|points|steps|ideas|reasons|features|lines|mcqs?|questions?)\b/i);
   const wordNum = { two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, ten: 10 };
   const requestedCount = numMatch ? (wordNum[numMatch[1]] || parseInt(numMatch[1], 10)) : null;
 
   return {
     isSimple: /\b(?:simple\s+(?:words|english|terms)|simply|eli5|for\s+a\s+beginner)\b/i.test(lower),
-    isDetailed: /\b(?:in\s+detail|detailed|12[\s-]*marks?|10[\s-]*marks?|comprehensive|thorough)\b/i.test(lower),
+    isShorter: /\b(?:shorter|more\s+concise|briefly|condense|shorten)\b/i.test(lower),
+    isDetailed: /\b(?:in\s+detail|more\s+details?|detailed|elaborate|tell\s+me\s+more|12[\s-]*marks?|10[\s-]*marks?|comprehensive|thorough)\b/i.test(lower),
     isTable: /\b(?:in\s+(?:a\s+)?table|table\s+format|tabular)\b/i.test(lower),
     isStepByStep: /\b(?:step[\s-]+by[\s-]+step|how\s+(?:do\s+i|to|does))\b/i.test(lower),
     isThreeLines: /\b(?:three|3)\s+lines?\b/i.test(lower),
+    wantsMcqs: /\b(?:mcqs?|multiple[\s-]+choice(?:\s+questions?)?|quiz\s+questions?)\b/i.test(lower),
     wantsExamples: /\b(?:examples?|real[-\s]?world\s+example|ideas?)\b/i.test(lower),
     wantsAdvantages: /\b(?:advantages?|benefits?|pros)\b/i.test(lower),
     wantsApplications: /\b(?:applications?|uses?|used\s+for)\b/i.test(lower),
@@ -726,8 +737,8 @@ export function answerGeneralQuestion(query = '', convState = {}) {
   }
   const wantsTechnologies = /\b(?:technologies|tech\s*stack|tools|frameworks|languages)\b/i.test(lower);
   const wantsHowItWorks = /\b(?:how\s+does\s+(?:it|this)\s+work|how\s+it\s+works)\b/i.test(lower);
-  const wantsSameConcept = /\b(?:the\s+same\s+concept|this\s+concept|that\s+concept|the\s+same\s+topic|more\s+detail|elaborate|tell\s+me\s+more)\b/i.test(lower);
-  if (!matched && (fmt.wantsExamples || fmt.wantsAdvantages || fmt.wantsApplications || fmt.isSimple || fmt.isDetailed || fmt.isTable || wantsTechnologies || wantsHowItWorks || wantsSameConcept) && Boolean(lastEntry)) {
+  const wantsSameConcept = /\b(?:the\s+same\s+concept|this\s+concept|that\s+concept|the\s+same\s+topic|more\s+details?|elaborate|tell\s+me\s+more)\b/i.test(lower);
+  if (!matched && (fmt.wantsExamples || fmt.wantsAdvantages || fmt.wantsApplications || fmt.wantsMcqs || fmt.isSimple || fmt.isShorter || fmt.isDetailed || fmt.isTable || wantsTechnologies || wantsHowItWorks || wantsSameConcept) && Boolean(lastEntry)) {
     matched = { id: convState.lastTopicId, entry: lastEntry };
   }
 
@@ -826,6 +837,108 @@ export function answerGeneralQuestion(query = '', convState = {}) {
     listedItems = slice;
     const md = `Here are ${slice.length} **MERN Stack Developer** interview questions:\n\n${slice.map((q, i) => `${i + 1}. **${q.name}**`).join('\n')}\n\nLet me know which one you'd like to answer or have me explain!`;
     return { handled: true, topicId: id, topicTitle: entry.title, listedItems, answer: md };
+  }
+
+  // Format: Shorter / concise summary
+  if (fmt.isShorter) {
+    const concise = (entry.simple || entry.overview || '').split(/(?<=[.!?])\s+/)[0].trim();
+    return {
+      handled: true,
+      topicId: id,
+      topicTitle: entry.title,
+      listedItems,
+      answer: `**${entry.title} (short summary):** ${concise}`,
+    };
+  }
+
+  // Format: Multiple-Choice Questions (MCQs) grounded strictly in verified topic facts
+  if (fmt.wantsMcqs) {
+    const count = Math.max(1, Math.min(5, fmt.requestedCount || 5));
+    const pool = [];
+    const defText = (entry.simple || entry.overview || '').split(/(?<=[.!?])\s+/)[0].trim();
+    pool.push({
+      q: `Which statement best describes **${entry.title}**?`,
+      opts: [
+        defText,
+        'A physical tool used strictly for manual carpentry',
+        'An unrelated historical calendar system',
+        'A method that ignores all input or evidence',
+      ],
+      ans: 'A',
+    });
+    if (Array.isArray(entry.applications) && entry.applications[0]) {
+      pool.push({
+        q: `Which of the following is a recognized application of **${entry.title}**?`,
+        opts: [
+          'Painting wooden fences manually',
+          entry.applications[0],
+          'Replacing gravity inside buildings',
+          'Growing crops without water or light',
+        ],
+        ans: 'B',
+      });
+    }
+    if (Array.isArray(entry.examples) && entry.examples[0]) {
+      pool.push({
+        q: `Which example directly illustrates **${entry.title}**?`,
+        opts: [
+          'Washing dishes by hand',
+          'Storing dry grain inside a jar',
+          `${entry.examples[0].name} — ${entry.examples[0].detail.split(/(?<=[.!?])\s+/)[0]}`,
+          'Folding paper origami cranes',
+        ],
+        ans: 'C',
+      });
+    }
+    if (Array.isArray(entry.advantages) && entry.advantages[0]) {
+      pool.push({
+        q: `What is a verified advantage of **${entry.title}**?`,
+        opts: [
+          'It removes every possible real-world constraint automatically',
+          'It requires zero electricity, data, or preparation under all conditions',
+          'It only works once every century',
+          entry.advantages[0],
+        ],
+        ans: 'D',
+      });
+    }
+    if (Array.isArray(entry.disadvantages) && entry.disadvantages[0]) {
+      pool.push({
+        q: `Which limitation or challenge is commonly associated with **${entry.title}**?`,
+        opts: [
+          entry.disadvantages[0],
+          'It guarantees 100% perfection with zero oversight',
+          'It cannot ever be studied by humans',
+          'It has no measurable inputs or outputs',
+        ],
+        ans: 'A',
+      });
+    } else if (Array.isArray(entry.applications) && entry.applications[1]) {
+      pool.push({
+        q: `Where else is **${entry.title}** widely applied?`,
+        opts: [
+          entry.applications[1],
+          'Manual candle making only',
+          'Traditional stone carving only',
+          'Unrelated fictional astronomy',
+        ],
+        ans: 'A',
+      });
+    }
+    const letters = ['A', 'B', 'C', 'D'];
+    const selected = pool.slice(0, count);
+    const lines = [`Here are **${selected.length} MCQs on ${entry.title}**:`];
+    selected.forEach((m, i) => {
+      lines.push(`**${i + 1}.** ${m.q}\n${m.opts.map((o, j) => `   - **${letters[j]})** ${o}`).join('\n')}`);
+    });
+    lines.push(`**Answer Key:** ${selected.map((m, i) => `${i + 1}: ${m.ans}`).join(' | ')}`);
+    return {
+      handled: true,
+      topicId: id,
+      topicTitle: entry.title,
+      listedItems,
+      answer: lines.join('\n\n'),
+    };
   }
 
   // Format: Three lines

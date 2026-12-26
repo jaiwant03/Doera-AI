@@ -728,7 +728,8 @@ function findCloseLexiconSuggestions(word = '') {
  * Extracts target word/phrase, optional context domain, requested count, and relation type.
  */
 export function parseDictionaryQuery(text = '', convState = {}) {
-  const raw = String(text || '').trim();
+  const raw = String(text || '').replace(/\u0000/g, '').trim();
+  if (!raw || raw.length > 2000) return null;
   let clean = raw.replace(/[?!.]+$/g, '').trim();
 
   // Strip natural conversational lead-ins iteratively so arbitrary phrasing reaches dictionary matching
@@ -934,8 +935,14 @@ export function parseDictionaryQuery(text = '', convState = {}) {
   if (defMatch) {
     const wordCandidate = defMatch[1].trim();
     if (!PRONOUN_STOPWORDS.has(wordCandidate.toLowerCase())) {
-      // Defer multi-word concepts or named entities (e.g. "full stack development", "ChatGPT") to the Concept & Entity Engine
-      if ((/\s/.test(wordCandidate) && findConceptByPhrase(wordCandidate)) || findEntityEntry(wordCandidate)) {
+      const explicitWordAsk = /\b(?:dictionary|the\s+word)\b/i.test(clean);
+      // Defer concepts, grammar topics, and named entities unless user explicitly requested a word dictionary entry
+      if (
+        !explicitWordAsk && (
+          findEntityEntry(wordCandidate)
+          || (/\s/.test(wordCandidate) && findConceptByPhrase(wordCandidate))
+        )
+      ) {
         return null;
       }
       return {
@@ -948,13 +955,21 @@ export function parseDictionaryQuery(text = '', convState = {}) {
     }
   }
 
-  // "Explain <word> [in simple/easy words]" for single-word queries not owned by a knowledge topic
+  // "Explain <word> [in simple/easy words]" for single-word queries not owned by a concept, grammar, or entity topic
   const explainSingleMatch = clean.match(
     /^explain\s+["']?([a-zA-Z][a-zA-Z'-]{1,35})["']?(?:\s+in\s+(?:simple|easy)\s+(?:english|words|terms))?$/i
   );
   if (explainSingleMatch && !PRONOUN_STOPWORDS.has(explainSingleMatch[1].trim().toLowerCase())) {
+    const wordCandidate = explainSingleMatch[1].trim();
+    if (
+      findConceptByPhrase(wordCandidate)
+      || findGrammarTopic(wordCandidate)
+      || findEntityEntry(wordCandidate)
+    ) {
+      return null;
+    }
     return {
-      word: explainSingleMatch[1].trim(),
+      word: wordCandidate,
       contextDomain: null,
       isSimple: /\b(?:simple|easy)\b/i.test(clean),
       isUsageRequest: false,
@@ -989,8 +1004,8 @@ export function parseDictionaryQuery(text = '', convState = {}) {
     }
   }
 
-  // "What is <single-word>?" (excluding multi-word topics, concepts, grammar, and named entities)
-  const whatIsMatch = clean.match(/^what\s+is\s+["']?([a-zA-Z][a-zA-Z'.-]{2,35})["']?$/i);
+  // "What is [a/an/the] <single-word>?" (excluding multi-word topics, concepts, grammar, and named entities)
+  const whatIsMatch = clean.match(/^what\s+is\s+(?:(?:a|an|the)\s+)?["']?([a-zA-Z][a-zA-Z'.-]{2,35})["']?$/i);
   if (whatIsMatch && !PRONOUN_STOPWORDS.has(whatIsMatch[1].trim().toLowerCase())) {
     const candidate = whatIsMatch[1].trim().toLowerCase();
     // Only treat "What is <word>?" as dictionary if not a KB-only acronym/topic or structured Concept/Grammar/Entity entry
@@ -1047,10 +1062,10 @@ function scoreSenseForContext(sense, contextDomain = '') {
 }
 
 export function lookupWord(word, contextDomain = null, { includeAllMeanings = false } = {}) {
-  const rawInput = String(word || '').trim().replace(/^["']|["']$/g, '');
+  const rawInput = String(word || '').replace(/\u0000/g, '').trim().replace(/^["']|["']$/g, '');
   const key = rawInput.toLowerCase();
-  if (!key) {
-    return { found: false, word: '', reason: 'EMPTY_WORD' };
+  if (!key || rawInput.length > 200) {
+    return { found: false, word: '', reason: !key ? 'EMPTY_WORD' : 'QUERY_TOO_LONG' };
   }
 
   // 0. Expression example list sentinel ("__expr_list__:<type>:<count>:<sepFilter>")
