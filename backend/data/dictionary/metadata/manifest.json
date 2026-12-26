@@ -9,7 +9,7 @@
     "populatedDatasets": 41,
     "scaffoldDatasets": 90,
     "localJsonRecords": 14848,
-    "localJsonBytes": 21318848,
+    "localJsonBytes": 21319290,
     "localJsonByCategory": {
       "abbreviations": 1098,
       "vocabulary": 2402,
@@ -1276,7 +1276,7 @@
       "breakdown": {
         "records": 105
       },
-      "byteSize": 254288,
+      "byteSize": 254429,
       "schemaVersion": "1.0.0",
       "datasetVersion": "1.0.0",
       "lastUpdated": "2026-12-26",
@@ -1424,7 +1424,7 @@
       "breakdown": {
         "records": 102
       },
-      "byteSize": 217861,
+      "byteSize": 218162,
       "schemaVersion": "1.0.0",
       "datasetVersion": "1.0.0",
       "lastUpdated": "2026-12-26",

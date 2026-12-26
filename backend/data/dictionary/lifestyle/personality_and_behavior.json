@@ -2060,16 +2060,16 @@
     },
     {
       "id": "life_body_language_context_rule",
-      "canonicalName": "Avoid Over-Reading Single Gestures",
+      "canonicalName": "Avoid Over-Reading Single Gestures (Body Language Context Rule)",
       "aliases": [],
       "domain": "lifestyle",
       "category": "lifestyle",
       "subcategory": "personality_and_behavior",
       "topic": "Body Language",
-      "definition": "Crossed arms might simply mean someone is cold or resting comfortably—never jump to \"mind-reading\" accusations off one pose.",
-      "simpleExplanation": "Crossed arms might simply mean someone is cold or resting comfortably—never jump to \"mind-reading\" accusations off one pose.",
-      "detailedExplanation": "Crossed arms might simply mean someone is cold or resting comfortably—never jump to \"mind-reading\" accusations off one pose.\n\n**Dimension:** Caution | **Context:** Critical Thinking\n**Note:** Personality traits describe flexible tendencies—not rigid labels or medical diagnoses.",
-      "practicalExample": "Noticing how **Avoid Over-Reading Single Gestures** shows up flexibly in varied everyday settings rather than putting yourself or others inside a fixed box.",
+      "definition": "Crossed arms might simply mean someone is cold or resting comfortably—read body language in context and clusters rather than jumping to \"mind-reading\" accusations off one pose.",
+      "simpleExplanation": "Crossed arms might simply mean someone is cold or resting comfortably—read body language in context and clusters rather than jumping to \"mind-reading\" accusations off one pose.",
+      "detailedExplanation": "Crossed arms might simply mean someone is cold or resting comfortably—read body language in context and clusters rather than jumping to \"mind-reading\" accusations off one pose.\n\n**Dimension:** Caution | **Context:** Critical Thinking\n**Note:** Personality traits describe flexible tendencies—not rigid labels or medical diagnoses.",
+      "practicalExample": "Noticing how **Avoid Over-Reading Single Gestures (Body Language Context Rule)** shows up flexibly in varied everyday settings rather than putting yourself or others inside a fixed box.",
       "practicalApplication": "Observe your natural energy pattern, adapt calmly where situations benefit, and respect differing styles in others.",
       "traitDimension": "Caution",
       "modelContext": "Critical Thinking",
@@ -2082,11 +2082,11 @@
         "life_big_five_overview"
       ],
       "commonQuestions": [
-        "What is avoid over-reading single gestures?",
-        "How does avoid over-reading single gestures shape everyday behavior?"
+        "What is avoid over-reading single gestures (body language context rule)?",
+        "How does avoid over-reading single gestures (body language context rule) shape everyday behavior?"
       ],
       "searchKeywords": [
-        "avoid over-reading single gestures",
+        "avoid over-reading single gestures (body language context rule)",
         "body language"
       ],
       "difficulty": "standard",
