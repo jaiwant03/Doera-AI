@@ -34,6 +34,12 @@ import {
   getLifestyleTopicById,
   isExplicitLifestyleTrigger,
 } from './lifestyleSupportService.js';
+import {
+  answerHealthQuery,
+  findHealthRecord,
+  getHealthTopicById,
+  isExplicitHealthTrigger,
+} from './healthSupportService.js';
 
 const KNOWLEDGE_TOPICS = {
   artificial_intelligence: {
@@ -591,6 +597,9 @@ function getTopicById(id) {
   if (String(id).startsWith('life:')) {
     return getLifestyleTopicById(id);
   }
+  if (String(id).startsWith('health:')) {
+    return getHealthTopicById(id);
+  }
   if (KNOWLEDGE_TOPICS[id]) return KNOWLEDGE_TOPICS[id];
   const fileConcept = getConceptById(id);
   return fileConcept ? adaptConceptEntry(fileConcept) : null;
@@ -617,6 +626,13 @@ export function findKnowledgeTopic(query = '') {
     if (lifePriorityHit && lifePriorityHit.score >= 60) {
       const adapted = getLifestyleTopicById(`life:${lifePriorityHit.record.id}`);
       if (adapted) return { id: `life:${lifePriorityHit.record.id}`, entry: adapted };
+    }
+  }
+  if (isExplicitHealthTrigger(query)) {
+    const healthPriorityHit = findHealthRecord(query);
+    if (healthPriorityHit && healthPriorityHit.score >= 60) {
+      const adapted = getHealthTopicById(`health:${healthPriorityHit.record.id}`);
+      if (adapted) return { id: `health:${healthPriorityHit.record.id}`, entry: adapted };
     }
   }
   let best = null;
@@ -661,6 +677,11 @@ export function findKnowledgeTopic(query = '') {
       if (lifeHit && lifeHit.score >= 82) {
         const adapted = getLifestyleTopicById(`life:${lifeHit.record.id}`);
         if (adapted) return { id: `life:${lifeHit.record.id}`, entry: adapted };
+      }
+      const healthHit = findHealthRecord(query);
+      if (healthHit && healthHit.score >= 82) {
+        const adapted = getHealthTopicById(`health:${healthHit.record.id}`);
+        if (adapted) return { id: `health:${healthHit.record.id}`, entry: adapted };
       }
     }
   }
@@ -715,6 +736,14 @@ export function answerGeneralQuestion(query = '', convState = {}) {
     const lifePriority = answerLifestyleQuery(raw, convState, { allowFallbackMatch: false });
     if (lifePriority && lifePriority.handled) {
       return lifePriority;
+    }
+  }
+
+  // 0a4. Explicit Health-domain triggers ONLY (strictly educational, non-diagnostic)
+  if (isExplicitHealthTrigger(raw)) {
+    const healthPriority = answerHealthQuery(raw, convState, { allowFallbackMatch: false });
+    if (healthPriority && healthPriority.handled) {
+      return healthPriority;
     }
   }
 
@@ -898,6 +927,10 @@ export function answerGeneralQuestion(query = '', convState = {}) {
       if (lifeFallback && lifeFallback.handled) {
         return lifeFallback;
       }
+      const healthFallback = answerHealthQuery(raw, convState, { allowFallbackMatch: true });
+      if (healthFallback && healthFallback.handled) {
+        return healthFallback;
+      }
     }
 
     return {
@@ -928,6 +961,14 @@ export function answerGeneralQuestion(query = '', convState = {}) {
     const lifeStyled = answerLifestyleQuery(raw, convState, { allowFallbackMatch: true });
     if (lifeStyled && lifeStyled.handled) {
       return lifeStyled;
+    }
+  }
+
+  // If the matched topic is a health record (including multi-turn pronoun follow-ups), render full educational & safety-aware guide!
+  if (matched.entry?.isHealthRecord && matched.entry.healthRecord) {
+    const healthStyled = answerHealthQuery(raw, convState, { allowFallbackMatch: true });
+    if (healthStyled && healthStyled.handled) {
+      return healthStyled;
     }
   }
 

@@ -16,6 +16,7 @@ import { handleTranslationQuery, parseTranslationQuery } from './translationServ
 import { answerEducationQuery, isExplicitEducationTrigger } from './educationSupportService.js';
 import { answerCareerQuery, isExplicitCareerTrigger } from './careerSupportService.js';
 import { answerLifestyleQuery, isExplicitLifestyleTrigger } from './lifestyleSupportService.js';
+import { answerHealthQuery, isExplicitHealthTrigger } from './healthSupportService.js';
 
 export const CONVERSATIONAL_INTENTS = {
     GREETING: 'GREETING',
@@ -358,7 +359,11 @@ export function classifyConversationalIntent(text = '', { convState = {} } = {})
     if (THANKS_PATTERN.test(trimmed) || CASUAL_CHECKIN_PATTERN.test(trimmed)) {
         return CONVERSATIONAL_INTENTS.GENERAL_CONVERSATION;
     }
-    if (isEmotionalSupportQuery(trimmed)) {
+    const isThirdPersonHealthConcept =
+        /^(?:what\s+(?:is|are)|explain|define|describe|tell\s+me\s+about)\b/i.test(trimmed)
+        && !/\b(?:i\s+am|i'm|my|me|feel(?:ing)?)\b/i.test(trimmed)
+        && isExplicitHealthTrigger(trimmed);
+    if (!isThirdPersonHealthConcept && isEmotionalSupportQuery(trimmed)) {
         return CONVERSATIONAL_INTENTS.EMOTIONAL_SUPPORT;
     }
 
@@ -638,6 +643,23 @@ export function generateConversationalResponse(text = '', options = {}) {
                 lastDictionaryWord: null,
                 listedItems: lifeDirect.listedItems && lifeDirect.listedItems.length > 0
                     ? lifeDirect.listedItems
+                    : (convState.lastListedItems || []),
+            };
+        }
+    }
+
+    // 2e. High-priority explicit Health, Fitness & Wellness education requests (non-diagnostic; strictly after Emotional Support safety check!)
+    if (isExplicitHealthTrigger(trimmed)) {
+        const healthDirect = answerHealthQuery(trimmed, convState, { allowFallbackMatch: false });
+        if (healthDirect && healthDirect.handled) {
+            return {
+                conversationalIntent: CONVERSATIONAL_INTENTS.EDUCATIONAL_QUESTION,
+                response: healthDirect.answer,
+                topicId: healthDirect.topicId || convState.lastTopicId || null,
+                topicTitle: healthDirect.topicTitle || convState.lastTopicTitle || null,
+                lastDictionaryWord: null,
+                listedItems: healthDirect.listedItems && healthDirect.listedItems.length > 0
+                    ? healthDirect.listedItems
                     : (convState.lastListedItems || []),
             };
         }

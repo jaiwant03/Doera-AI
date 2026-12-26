@@ -1,6 +1,6 @@
 # DOERA AI — General-Purpose Offline Knowledge Library Architecture
 
-> **Status Notice:** Of the 12 domain directories introduced in this architecture expansion, **`education/` (`10` files, `1,154` records)**, **`career/` (`10` files, `1,082` records)**, and **`lifestyle/` (`10` files, `1,035` records)** are now populated (`contentStatus: "populated"`). The remaining **9 domains (`90` files)** remain **empty scaffolds only (`records: []`, `recordCount: 0`)** awaiting separate content prompts.
+> **Status Notice:** Of the 12 domain directories introduced in this architecture expansion, **`education/` (`10` files, `1,154` records)**, **`career/` (`10` files, `1,082` records)**, **`lifestyle/` (`10` files, `1,035` records)**, and **`health/` (`10` files, `1,034` records)** are now populated (`contentStatus: "populated"`). The remaining **8 domains (`80` files)** remain **empty scaffolds only (`records: []`, `recordCount: 0`)** awaiting separate content prompts.
 
 All datasets are stored strictly as local UTF-8 JSON files under `backend/data/dictionary/` (zero MongoDB dictionary storage, zero external AI APIs, zero downloaded LLM weights).
 
@@ -94,17 +94,17 @@ All new files follow the versioned `schemaVersion: "1.0.0"` container:
 - `lifestyle/habits_and_productivity.json` — Habits and Productivity *(105 records)*
 - `lifestyle/life_skills.json` — Life Skills *(102 records)*
 
-#### `health/` — Health and Wellness (priority 63, 10 files)
-- `health/human_health.json` — Human Health *(0 records, scaffold)*
-- `health/nutrition_and_food.json` — Nutrition and Food *(0 records, scaffold)*
-- `health/fitness_and_exercise.json` — Fitness and Exercise *(0 records, scaffold)*
-- `health/mental_wellness.json` — Mental Wellness *(0 records, scaffold)*
-- `health/medical_terminology.json` — Medical Terminology *(0 records, scaffold)*
-- `health/human_anatomy.json` — Human Anatomy *(0 records, scaffold)*
-- `health/human_physiology.json` — Human Physiology *(0 records, scaffold)*
-- `health/first_aid_and_safety.json` — First Aid and Safety *(0 records, scaffold)*
-- `health/sleep_and_hygiene.json` — Sleep and Hygiene *(0 records, scaffold)*
-- `health/healthcare_systems.json` — Healthcare Systems *(0 records, scaffold)*
+#### `health/` — Health and Wellness (priority 31, 10 files — **POPULATED: 1,034 records**)
+- `health/human_anatomy.json` — Human Anatomy *(103 records)*
+- `health/human_physiology.json` — Human Physiology *(103 records)*
+- `health/nutrition_and_food.json` — Nutrition and Food *(105 records)*
+- `health/fitness_and_exercise.json` — Fitness and Exercise *(105 records)*
+- `health/sleep_and_hygiene.json` — Sleep and Hygiene *(102 records)*
+- `health/mental_wellness.json` — Mental Wellness *(102 records)*
+- `health/first_aid_and_safety.json` — First Aid and Safety *(102 records)*
+- `health/medical_terminology.json` — Medical Terminology *(105 records)*
+- `health/human_health.json` — Human Health *(105 records)*
+- `health/healthcare_systems.json` — Healthcare Systems *(102 records)*
 
 #### `entertainment/` — Entertainment and Games (priority 64, 10 files)
 - `entertainment/games_and_gaming.json` — Games and Gaming *(0 records, scaffold)*
