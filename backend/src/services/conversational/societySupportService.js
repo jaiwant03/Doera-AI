@@ -76,7 +76,7 @@ function isProtectedNonSocietyQuery(text = '') {
   if (/^\s*(?:what\s+(?:is|are)\s+the\s+(?:meaning|definition)\s+of|meaning\s+of|definition\s+of|define\s+|synonyms?\s+(?:of|for)|antonyms?\s+(?:of|for)|opposite\s+(?:of|for))\b/i.test(lower)) {
     return true;
   }
-  if (/^\s*what\s+is\s+culture\s+in\s+anthropology\??\s*$/i.test(lower)) {
+  if (/^\s*what\s+(?:is|does)\s+[a-z]+\s+(?:mean\s+)?in\s+(?:anthropology|sociology|psychology|biology|programming|business|english|general\s+english)\??\s*$/i.test(lower)) {
     return true;
   }
   return false;
