@@ -72,6 +72,13 @@ function isProtectedNonSocietyQuery(text = '') {
   if (/\b(?:i\s+am|i'm|feeling|feel)\s+(?:very\s+|so\s+|really\s+|deeply\s+)?(?:depressed|anxious|stressed|nervous|hopeless|overwhelmed|sad|lonely)\b/i.test(lower)) {
     return true;
   }
+  // Preserve contextual dictionary & word-meaning lookups ("What is the meaning of X?", "What is culture in anthropology?")
+  if (/^\s*(?:what\s+(?:is|are)\s+the\s+(?:meaning|definition)\s+of|meaning\s+of|definition\s+of|define\s+|synonyms?\s+(?:of|for)|antonyms?\s+(?:of|for)|opposite\s+(?:of|for))\b/i.test(lower)) {
+    return true;
+  }
+  if (/^\s*what\s+is\s+culture\s+in\s+anthropology\??\s*$/i.test(lower)) {
+    return true;
+  }
   return false;
 }
 
@@ -355,16 +362,20 @@ function formatSocietyResponse(rec) {
   if (rec.simpleExplanation && rec.simpleExplanation !== rec.definition) {
     parts.push(`**In simple terms:** ${rec.simpleExplanation}`);
   }
-  if (rec.detailedExplanation && rec.detailedExplanation !== rec.definition && !rec.detailedExplanation.startsWith(rec.definition)) {
-    parts.push(rec.detailedExplanation);
+  let shownDetail = '';
+  if (rec.detailedExplanation && rec.detailedExplanation !== rec.definition) {
+    shownDetail = rec.detailedExplanation.startsWith(rec.definition)
+      ? rec.detailedExplanation.slice(rec.definition.length).trim()
+      : rec.detailedExplanation;
+    if (shownDetail) parts.push(shownDetail);
   }
-  if (rec.practicalExample && !(rec.detailedExplanation || '').includes(rec.practicalExample)) {
+  if (rec.practicalExample && !shownDetail.includes(rec.practicalExample)) {
     parts.push(`**Example / Context:** ${rec.practicalExample}`);
   }
-  if (rec.neutralityNote && !(rec.detailedExplanation || '').includes(rec.neutralityNote)) {
+  if (rec.neutralityNote && !shownDetail.includes(rec.neutralityNote)) {
     parts.push(`*Neutrality Note:* ${rec.neutralityNote}`);
   }
-  if (rec.disclaimer && !(rec.detailedExplanation || '').includes(rec.disclaimer)) {
+  if (rec.disclaimer && !shownDetail.includes(rec.disclaimer)) {
     parts.push(`*Legal Notice:* ${rec.disclaimer}`);
   }
   if (rel.length > 0) {
