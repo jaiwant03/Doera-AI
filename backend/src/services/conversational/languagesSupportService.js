@@ -65,6 +65,20 @@ function isProtectedNonLanguageQuery(text = '') {
   if (/\bin\s+(?:tamil|telugu|malayalam|kannada|hindi)\s*[.?!]*$/i.test(lower)) {
     return true;
   }
+  // Protect core grammar & general single-word "What is (a/an/the) <word>?" lookups so dictionaryService / grammar always win
+  const singleWhat = lower.match(/^\s*what\s+is\s+(?:(?:a|an|the)\s+)?([a-z]+)\s*[?.!]*$/i);
+  if (singleWhat) {
+    const w = singleWhat[1].toLowerCase();
+    const allowSingleLing = new Set([
+      'morpheme', 'phoneme', 'allophone', 'diglossia', 'abugida', 'abjad', 'syllabary',
+      'devanagari', 'ipa', 'bluf', 'schwa', 'hypernym', 'hyponym', 'meronym', 'holonym',
+      'phonetics', 'phonology', 'morphology', 'syntax', 'semantics', 'pragmatics',
+      'sociolinguistics', 'psycholinguistics', 'neurolinguistics', 'deixis', 'cognate',
+      'etymology', 'orthography', 'grapheme', 'collocation', 'pronunciation', 'romanization',
+      'romaji', 'pinyin', 'semicolon', 'anaphora', 'oxymoron', 'polysemy', 'homonym',
+    ]);
+    if (!allowSingleLing.has(w)) return true;
+  }
   return false;
 }
 
@@ -129,6 +143,7 @@ function getLanguagesIndex() {
       preindexed.push({
         rec,
         normTitle: normalizePhraseKey(stripApostrophes(rec.canonicalName)),
+        normSub: normalizePhraseKey(rec.subcategory || ''),
         normKeys,
         titleTokens,
         titleStems: new Set(titleTokens.map(lightStem)),
@@ -167,6 +182,7 @@ function scorePreindexed(entry, normCandidate, queryTokens) {
   if (normCandidate && entry.normKeys.has(normCandidate)) return 115;
   if (normCandidate && normCandidate.length >= 4) {
     if (entry.normTitle === normCandidate) return 112;
+    if (entry.normSub === normCandidate) score += 60;
     if (entry.normTitle.includes(normCandidate)) score += 62;
     else if (normCandidate.includes(entry.normTitle) && entry.normTitle.length >= 6) score += 58;
   }
@@ -241,7 +257,9 @@ export function findLanguageRecord(query = '') {
     }
   }
 
+  const asksSemanticField = /\bsemantic\s+field\b/i.test(rawQuery);
   for (const entry of idx.preindexed) {
+    if (!asksSemanticField && entry.rec.subcategory === 'Semantic Fields') continue;
     const sc = scorePreindexed(entry, normCandidate, queryTokens);
     if (sc > bestScore) {
       best = entry.rec;
