@@ -751,8 +751,12 @@ export function generateConversationalResponse(text = '', options = {}) {
     }
 
     // 2i. High-priority explicit Natural World, Environment, Geography, Agriculture & Weather requests (evergreen science only!)
-    if (isExplicitEnvironmentTrigger(trimmed)) {
-        const envDirect = answerEnvironmentQuery(trimmed, convState, { allowFallbackMatch: false });
+    const isEnvFollowUp = Boolean(
+        convState?.lastTopicId?.startsWith('env:')
+        && /\b(?:it|its|this|that|habitat|diet|scientific\s+name|conservation|status|where\s+does|lifespan|more\s+details?)\b/i.test(trimmed)
+    );
+    if (isExplicitEnvironmentTrigger(trimmed) || isEnvFollowUp) {
+        const envDirect = answerEnvironmentQuery(trimmed, convState, { allowFallbackMatch: isEnvFollowUp });
         if (envDirect && envDirect.handled) {
             return {
                 conversationalIntent: CONVERSATIONAL_INTENTS.EDUCATIONAL_QUESTION,
