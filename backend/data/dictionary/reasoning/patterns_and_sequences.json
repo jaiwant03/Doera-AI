@@ -8,14 +8,14 @@
     "domainLabel": "Reasoning and Problem Solving",
     "description": "Number sequences, geometric patterns, visual analogies, recurrences, and pattern recognition rules.",
     "schemaVersion": "1.0.0",
-    "datasetVersion": "0.1.0",
+    "datasetVersion": "1.0.0",
     "language": [
       "en"
     ],
-    "recordCount": 0,
-    "contentStatus": "scaffold_empty",
-    "lastUpdated": "2026-12-26",
-    "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+    "recordCount": 100,
+    "contentStatus": "populated",
+    "lastUpdated": "2026-12-27",
+    "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
     "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
     "specializedFieldsNote": "Optional specialized fields: patternRule, formula, exampleTerms, nextTermExplanation.",
     "recordSchema": {
@@ -42,5 +42,3406 @@
       ]
     }
   },
-  "records": []
+  "records": [
+    {
+      "id": "rs_sq_arithmetic_progression",
+      "canonicalName": "Arithmetic Progression (AP)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Sequences",
+      "definition": "Linear sequence climbing or falling steadily by identical jumps.",
+      "simpleExplanation": "Linear sequence climbing or falling steadily by identical jumps. Next: **17 (add +3 each step)**",
+      "detailedExplanation": "Linear sequence climbing or falling steadily by identical jumps.\n\n**Pattern Rule:** Add a constant common difference `d` every step\n\n**Formula:** `a_n = a_1 + (n − 1)d`\n\n**Example Terms:** 2, 5, 8, 11, 14, ?\n\n**Next Term:** 17 (add +3 each step)",
+      "practicalExample": "2, 5, 8, 11, 14, ? → 17 (add +3 each step)",
+      "patternRule": "Add a constant common difference `d` every step",
+      "formula": "a_n = a_1 + (n − 1)d",
+      "exampleTerms": "2, 5, 8, 11, 14, ?",
+      "nextTermExplanation": "17 (add +3 each step)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in 2, 5, 8, 11, 14, ??"
+      ],
+      "searchKeywords": [
+        "arithmetic progression (ap)",
+        "sequences"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_geometric_progression",
+      "canonicalName": "Geometric Progression (GP)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Sequences",
+      "definition": "Exponential sequence multiplying cleanly step by step (compounding, doubling cells!).",
+      "simpleExplanation": "Exponential sequence multiplying cleanly step by step (compounding, doubling cells!). Next: **96 (multiply ×2 each step)**",
+      "detailedExplanation": "Exponential sequence multiplying cleanly step by step (compounding, doubling cells!).\n\n**Pattern Rule:** Multiply by a constant common ratio `r` every step\n\n**Formula:** `a_n = a_1 · r^(n − 1)`\n\n**Example Terms:** 3, 6, 12, 24, 48, ?\n\n**Next Term:** 96 (multiply ×2 each step)",
+      "practicalExample": "3, 6, 12, 24, 48, ? → 96 (multiply ×2 each step)",
+      "patternRule": "Multiply by a constant common ratio `r` every step",
+      "formula": "a_n = a_1 · r^(n − 1)",
+      "exampleTerms": "3, 6, 12, 24, 48, ?",
+      "nextTermExplanation": "96 (multiply ×2 each step)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in 3, 6, 12, 24, 48, ??"
+      ],
+      "searchKeywords": [
+        "geometric progression (gp)",
+        "sequences"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_fibonacci",
+      "canonicalName": "Fibonacci Sequence",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Classic Sequences",
+      "definition": "Famous recursive sequence appearing across sunflower spirals, pinecones, and dynamic programming!",
+      "simpleExplanation": "Famous recursive sequence appearing across sunflower spirals, pinecones, and dynamic programming! Next: **21 (8 + 13 = 21)**",
+      "detailedExplanation": "Famous recursive sequence appearing across sunflower spirals, pinecones, and dynamic programming!\n\n**Pattern Rule:** Each term equals the sum of the two previous terms\n\n**Formula:** `F_n = F_(n−1) + F_(n−2)`\n\n**Example Terms:** 0, 1, 1, 2, 3, 5, 8, 13, ?\n\n**Next Term:** 21 (8 + 13 = 21)",
+      "practicalExample": "0, 1, 1, 2, 3, 5, 8, 13, ? → 21 (8 + 13 = 21)",
+      "patternRule": "Each term equals the sum of the two previous terms",
+      "formula": "F_n = F_(n−1) + F_(n−2)",
+      "exampleTerms": "0, 1, 1, 2, 3, 5, 8, 13, ?",
+      "nextTermExplanation": "21 (8 + 13 = 21)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in 0, 1, 1, 2, 3, 5, 8, 13, ??"
+      ],
+      "searchKeywords": [
+        "fibonacci sequence",
+        "classic sequences"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_perfect_squares",
+      "canonicalName": "Perfect Square Sequence",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Classic Sequences",
+      "definition": "Classic aptitude baseline recognized immediately by consecutive odd differences!",
+      "simpleExplanation": "Classic aptitude baseline recognized immediately by consecutive odd differences! Next: **49 (7² = 49); differences grow +3,+5,+7,+9,+11,+13!**",
+      "detailedExplanation": "Classic aptitude baseline recognized immediately by consecutive odd differences!\n\n**Pattern Rule:** Square natural integers 1, 2, 3, 4...\n\n**Formula:** `a_n = n²`\n\n**Example Terms:** 1, 4, 9, 16, 25, 36, ?\n\n**Next Term:** 49 (7² = 49); differences grow +3,+5,+7,+9,+11,+13!",
+      "practicalExample": "1, 4, 9, 16, 25, 36, ? → 49 (7² = 49); differences grow +3,+5,+7,+9,+11,+13!",
+      "patternRule": "Square natural integers 1, 2, 3, 4...",
+      "formula": "a_n = n²",
+      "exampleTerms": "1, 4, 9, 16, 25, 36, ?",
+      "nextTermExplanation": "49 (7² = 49); differences grow +3,+5,+7,+9,+11,+13!",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in 1, 4, 9, 16, 25, 36, ??"
+      ],
+      "searchKeywords": [
+        "perfect square sequence",
+        "classic sequences"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_perfect_cubes",
+      "canonicalName": "Perfect Cube Sequence",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Classic Sequences",
+      "definition": "Rapid cubic growth powering 3D volume scaling puzzles!",
+      "simpleExplanation": "Rapid cubic growth powering 3D volume scaling puzzles! Next: **216 (6³ = 216)**",
+      "detailedExplanation": "Rapid cubic growth powering 3D volume scaling puzzles!\n\n**Pattern Rule:** Cube natural integers 1, 2, 3, 4...\n\n**Formula:** `a_n = n³`\n\n**Example Terms:** 1, 8, 27, 64, 125, ?\n\n**Next Term:** 216 (6³ = 216)",
+      "practicalExample": "1, 8, 27, 64, 125, ? → 216 (6³ = 216)",
+      "patternRule": "Cube natural integers 1, 2, 3, 4...",
+      "formula": "a_n = n³",
+      "exampleTerms": "1, 8, 27, 64, 125, ?",
+      "nextTermExplanation": "216 (6³ = 216)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in 1, 8, 27, 64, 125, ??"
+      ],
+      "searchKeywords": [
+        "perfect cube sequence",
+        "classic sequences"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_triangular_numbers",
+      "canonicalName": "Triangular Numbers",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Classic Sequences",
+      "definition": "Counts dots inside neat equilateral triangles AND unordered handshake pairs!",
+      "simpleExplanation": "Counts dots inside neat equilateral triangles AND unordered handshake pairs! Next: **28 (21 + 7 = 28)**",
+      "detailedExplanation": "Counts dots inside neat equilateral triangles AND unordered handshake pairs!\n\n**Pattern Rule:** Add increasing integers +2, +3, +4, +5...\n\n**Formula:** `T_n = n(n + 1) / 2`\n\n**Example Terms:** 1, 3, 6, 10, 15, 21, ?\n\n**Next Term:** 28 (21 + 7 = 28)",
+      "practicalExample": "1, 3, 6, 10, 15, 21, ? → 28 (21 + 7 = 28)",
+      "patternRule": "Add increasing integers +2, +3, +4, +5...",
+      "formula": "T_n = n(n + 1) / 2",
+      "exampleTerms": "1, 3, 6, 10, 15, 21, ?",
+      "nextTermExplanation": "28 (21 + 7 = 28)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in 1, 3, 6, 10, 15, 21, ??"
+      ],
+      "searchKeywords": [
+        "triangular numbers",
+        "classic sequences"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_prime_numbers",
+      "canonicalName": "Prime Number Sequence",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Classic Sequences",
+      "definition": "Remember: **2** is the ONLY even prime, and **1** is NOT prime!",
+      "simpleExplanation": "Remember: **2** is the ONLY even prime, and **1** is NOT prime! Next: **19 (18 is divisible by 2/3/6/9; 19 is prime!)**",
+      "detailedExplanation": "Remember: **2** is the ONLY even prime, and **1** is NOT prime!\n\n**Pattern Rule:** Integers >1 divisible ONLY by 1 and themselves\n\n**Formula:** `Prime test up to √n`\n\n**Example Terms:** 2, 3, 5, 7, 11, 13, 17, ?\n\n**Next Term:** 19 (18 is divisible by 2/3/6/9; 19 is prime!)",
+      "practicalExample": "2, 3, 5, 7, 11, 13, 17, ? → 19 (18 is divisible by 2/3/6/9; 19 is prime!)",
+      "patternRule": "Integers >1 divisible ONLY by 1 and themselves",
+      "formula": "Prime test up to √n",
+      "exampleTerms": "2, 3, 5, 7, 11, 13, 17, ?",
+      "nextTermExplanation": "19 (18 is divisible by 2/3/6/9; 19 is prime!)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in 2, 3, 5, 7, 11, 13, 17, ??"
+      ],
+      "searchKeywords": [
+        "prime number sequence",
+        "classic sequences"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_second_difference",
+      "canonicalName": "Difference-of-Differences Method",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Pattern Strategy",
+      "definition": "Universal detective weapon cracking mystery polynomial exam series in 15 seconds!",
+      "simpleExplanation": "Universal detective weapon cracking mystery polynomial exam series in 15 seconds! Next: **37 (gaps: +3,+5,+7,+9 → next gap +11 → 26+11=37)**",
+      "detailedExplanation": "Universal detective weapon cracking mystery polynomial exam series in 15 seconds!\n\n**Pattern Rule:** Take first gaps; if uneven, take gaps of the gaps!\n\n**Formula:** `Δ² = constant → quadratic`\n\n**Example Terms:** 2, 5, 10, 17, 26, ?\n\n**Next Term:** 37 (gaps: +3,+5,+7,+9 → next gap +11 → 26+11=37)",
+      "practicalExample": "2, 5, 10, 17, 26, ? → 37 (gaps: +3,+5,+7,+9 → next gap +11 → 26+11=37)",
+      "patternRule": "Take first gaps; if uneven, take gaps of the gaps!",
+      "formula": "Δ² = constant → quadratic",
+      "exampleTerms": "2, 5, 10, 17, 26, ?",
+      "nextTermExplanation": "37 (gaps: +3,+5,+7,+9 → next gap +11 → 26+11=37)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in 2, 5, 10, 17, 26, ??"
+      ],
+      "searchKeywords": [
+        "difference-of-differences method",
+        "pattern strategy"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_alternating_interleaved",
+      "canonicalName": "Interleaved (Dual) Sequences",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Pattern Strategy",
+      "definition": "Explains jumpy zigzag sequences instantly by splitting cleanly into two calm parallel tracks!",
+      "simpleExplanation": "Explains jumpy zigzag sequences instantly by splitting cleanly into two calm parallel tracks! Next: **16 (evens are 1², 2², 3², 4² = 16!)**",
+      "detailedExplanation": "Explains jumpy zigzag sequences instantly by splitting cleanly into two calm parallel tracks!\n\n**Pattern Rule:** Odd positions follow Rule A; even positions follow Rule B!\n\n**Formula:** `Check indices 1,3,5 & 2,4,6 separately`\n\n**Example Terms:** 10, 1, 20, 4, 30, 9, 40, ?\n\n**Next Term:** 16 (evens are 1², 2², 3², 4² = 16!)",
+      "practicalExample": "10, 1, 20, 4, 30, 9, 40, ? → 16 (evens are 1², 2², 3², 4² = 16!)",
+      "patternRule": "Odd positions follow Rule A; even positions follow Rule B!",
+      "formula": "Check indices 1,3,5 & 2,4,6 separately",
+      "exampleTerms": "10, 1, 20, 4, 30, 9, 40, ?",
+      "nextTermExplanation": "16 (evens are 1², 2², 3², 4² = 16!)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in 10, 1, 20, 4, 30, 9, 40, ??"
+      ],
+      "searchKeywords": [
+        "interleaved (dual) sequences",
+        "pattern strategy"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_factorial_series",
+      "canonicalName": "Factorial Sequence (n!)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Classic Sequences",
+      "definition": "Counts total distinct orderings (**permutations**) of `n` unique items!",
+      "simpleExplanation": "Counts total distinct orderings (**permutations**) of `n` unique items! Next: **720 (120 × 6 = 720)**",
+      "detailedExplanation": "Counts total distinct orderings (**permutations**) of `n` unique items!\n\n**Pattern Rule:** Multiply all positive integers up to `n`\n\n**Formula:** `n! = n × (n−1)!`\n\n**Example Terms:** 1, 2, 6, 24, 120, ?\n\n**Next Term:** 720 (120 × 6 = 720)",
+      "practicalExample": "1, 2, 6, 24, 120, ? → 720 (120 × 6 = 720)",
+      "patternRule": "Multiply all positive integers up to `n`",
+      "formula": "n! = n × (n−1)!",
+      "exampleTerms": "1, 2, 6, 24, 120, ?",
+      "nextTermExplanation": "720 (120 × 6 = 720)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in 1, 2, 6, 24, 120, ??"
+      ],
+      "searchKeywords": [
+        "factorial sequence (n!)",
+        "classic sequences"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_1",
+      "canonicalName": "Arithmetic Sequence #1 (+3)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Number Patterns",
+      "definition": "Linear AP starting at 2 with constant difference +3.",
+      "simpleExplanation": "Linear AP starting at 2 with constant difference +3. Next: **17 (14 + 3 = 17)**",
+      "detailedExplanation": "Linear AP starting at 2 with constant difference +3.\n\n**Pattern Rule:** Add +3 each step\n\n**Formula:** `a_n = 2 + 3(n−1)`\n\n**Example Terms:** 2, 5, 8, 11, 14, ?\n\n**Next Term:** 17 (14 + 3 = 17)",
+      "practicalExample": "2, 5, 8, 11, 14, ? → 17 (14 + 3 = 17)",
+      "patternRule": "Add +3 each step",
+      "formula": "a_n = 2 + 3(n−1)",
+      "exampleTerms": "2, 5, 8, 11, 14, ?",
+      "nextTermExplanation": "17 (14 + 3 = 17)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in 2, 5, 8, 11, 14, ??"
+      ],
+      "searchKeywords": [
+        "arithmetic sequence #1 (+3)",
+        "number patterns"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_2",
+      "canonicalName": "Geometric Sequence #1 (×3)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Number Patterns",
+      "definition": "Multiplicative GP scaling by factor 3.",
+      "simpleExplanation": "Multiplicative GP scaling by factor 3. Next: **81 (27 × 3 = 81)**",
+      "detailedExplanation": "Multiplicative GP scaling by factor 3.\n\n**Pattern Rule:** Multiply by ×3 each step\n\n**Formula:** `a_n = 1·3^(n−1)`\n\n**Example Terms:** 1, 3, 9, 27, ?\n\n**Next Term:** 81 (27 × 3 = 81)",
+      "practicalExample": "1, 3, 9, 27, ? → 81 (27 × 3 = 81)",
+      "patternRule": "Multiply by ×3 each step",
+      "formula": "a_n = 1·3^(n−1)",
+      "exampleTerms": "1, 3, 9, 27, ?",
+      "nextTermExplanation": "81 (27 × 3 = 81)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in 1, 3, 9, 27, ??"
+      ],
+      "searchKeywords": [
+        "geometric sequence #1 (×3)",
+        "number patterns"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_3",
+      "canonicalName": "Shifted Squares Series (n²+1)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Number Patterns",
+      "definition": "Quadratic pattern shifted upward by +1.",
+      "simpleExplanation": "Quadratic pattern shifted upward by +1. Next: **37 (6² + 1 = 37)**",
+      "detailedExplanation": "Quadratic pattern shifted upward by +1.\n\n**Pattern Rule:** Square index n and add 1\n\n**Formula:** `a_n = n² + 1`\n\n**Example Terms:** 2, 5, 10, 17, 26, ?\n\n**Next Term:** 37 (6² + 1 = 37)",
+      "practicalExample": "2, 5, 10, 17, 26, ? → 37 (6² + 1 = 37)",
+      "patternRule": "Square index n and add 1",
+      "formula": "a_n = n² + 1",
+      "exampleTerms": "2, 5, 10, 17, 26, ?",
+      "nextTermExplanation": "37 (6² + 1 = 37)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in 2, 5, 10, 17, 26, ??"
+      ],
+      "searchKeywords": [
+        "shifted squares series (n²+1)",
+        "number patterns"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_4",
+      "canonicalName": "Pronic Product Series #1",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Number Patterns",
+      "definition": "Consecutive-integer product sequence (always even!).",
+      "simpleExplanation": "Consecutive-integer product sequence (always even!). Next: **42 (6 × 7 = 42)**",
+      "detailedExplanation": "Consecutive-integer product sequence (always even!).\n\n**Pattern Rule:** Multiply consecutive integers `m(m+1)`\n\n**Formula:** `a_n = (n+0)(n+1)`\n\n**Example Terms:** 2, 6, 12, 20, 30, ?\n\n**Next Term:** 42 (6 × 7 = 42)",
+      "practicalExample": "2, 6, 12, 20, 30, ? → 42 (6 × 7 = 42)",
+      "patternRule": "Multiply consecutive integers `m(m+1)`",
+      "formula": "a_n = (n+0)(n+1)",
+      "exampleTerms": "2, 6, 12, 20, 30, ?",
+      "nextTermExplanation": "42 (6 × 7 = 42)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in 2, 6, 12, 20, 30, ??"
+      ],
+      "searchKeywords": [
+        "pronic product series #1",
+        "number patterns"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_5",
+      "canonicalName": "Alphabet Step Pattern (+2, #1)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Letter Patterns",
+      "definition": "Modular alphabetical progression jumping by +2.",
+      "simpleExplanation": "Modular alphabetical progression jumping by +2. Next: **K (+2 after I)**",
+      "detailedExplanation": "Modular alphabetical progression jumping by +2.\n\n**Pattern Rule:** Advance +2 letter(s) modulo 26\n\n**Formula:** `pos = (pos + 2) mod 26`\n\n**Example Terms:** A, C, E, G, I, ?\n\n**Next Term:** K (+2 after I)",
+      "practicalExample": "A, C, E, G, I, ? → K (+2 after I)",
+      "patternRule": "Advance +2 letter(s) modulo 26",
+      "formula": "pos = (pos + 2) mod 26",
+      "exampleTerms": "A, C, E, G, I, ?",
+      "nextTermExplanation": "K (+2 after I)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in A, C, E, G, I, ??"
+      ],
+      "searchKeywords": [
+        "alphabet step pattern (+2, #1)",
+        "letter patterns"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_6",
+      "canonicalName": "Custom Fibonacci Series #1",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Classic Sequences",
+      "definition": "Additive recursive sequence seeded with 2 and 4.",
+      "simpleExplanation": "Additive recursive sequence seeded with 2 and 4. Next: **26 (10 + 16 = 26)**",
+      "detailedExplanation": "Additive recursive sequence seeded with 2 and 4.\n\n**Pattern Rule:** Sum the previous two terms\n\n**Formula:** `a_n = a_(n−1) + a_(n−2)`\n\n**Example Terms:** 2, 4, 6, 10, 16, ?\n\n**Next Term:** 26 (10 + 16 = 26)",
+      "practicalExample": "2, 4, 6, 10, 16, ? → 26 (10 + 16 = 26)",
+      "patternRule": "Sum the previous two terms",
+      "formula": "a_n = a_(n−1) + a_(n−2)",
+      "exampleTerms": "2, 4, 6, 10, 16, ?",
+      "nextTermExplanation": "26 (10 + 16 = 26)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in 2, 4, 6, 10, 16, ??"
+      ],
+      "searchKeywords": [
+        "custom fibonacci series #1",
+        "classic sequences"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_7",
+      "canonicalName": "Arithmetic Sequence #2 (+4)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Number Patterns",
+      "definition": "Linear AP starting at 4 with constant difference +4.",
+      "simpleExplanation": "Linear AP starting at 4 with constant difference +4. Next: **24 (20 + 4 = 24)**",
+      "detailedExplanation": "Linear AP starting at 4 with constant difference +4.\n\n**Pattern Rule:** Add +4 each step\n\n**Formula:** `a_n = 4 + 4(n−1)`\n\n**Example Terms:** 4, 8, 12, 16, 20, ?\n\n**Next Term:** 24 (20 + 4 = 24)",
+      "practicalExample": "4, 8, 12, 16, 20, ? → 24 (20 + 4 = 24)",
+      "patternRule": "Add +4 each step",
+      "formula": "a_n = 4 + 4(n−1)",
+      "exampleTerms": "4, 8, 12, 16, 20, ?",
+      "nextTermExplanation": "24 (20 + 4 = 24)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in 4, 8, 12, 16, 20, ??"
+      ],
+      "searchKeywords": [
+        "arithmetic sequence #2 (+4)",
+        "number patterns"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_8",
+      "canonicalName": "Geometric Sequence #2 (×4)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Number Patterns",
+      "definition": "Multiplicative GP scaling by factor 4.",
+      "simpleExplanation": "Multiplicative GP scaling by factor 4. Next: **512 (128 × 4 = 512)**",
+      "detailedExplanation": "Multiplicative GP scaling by factor 4.\n\n**Pattern Rule:** Multiply by ×4 each step\n\n**Formula:** `a_n = 2·4^(n−1)`\n\n**Example Terms:** 2, 8, 32, 128, ?\n\n**Next Term:** 512 (128 × 4 = 512)",
+      "practicalExample": "2, 8, 32, 128, ? → 512 (128 × 4 = 512)",
+      "patternRule": "Multiply by ×4 each step",
+      "formula": "a_n = 2·4^(n−1)",
+      "exampleTerms": "2, 8, 32, 128, ?",
+      "nextTermExplanation": "512 (128 × 4 = 512)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in 2, 8, 32, 128, ??"
+      ],
+      "searchKeywords": [
+        "geometric sequence #2 (×4)",
+        "number patterns"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_9",
+      "canonicalName": "Shifted Squares Series (n²+2)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Number Patterns",
+      "definition": "Quadratic pattern shifted upward by +2.",
+      "simpleExplanation": "Quadratic pattern shifted upward by +2. Next: **38 (6² + 2 = 38)**",
+      "detailedExplanation": "Quadratic pattern shifted upward by +2.\n\n**Pattern Rule:** Square index n and add 2\n\n**Formula:** `a_n = n² + 2`\n\n**Example Terms:** 3, 6, 11, 18, 27, ?\n\n**Next Term:** 38 (6² + 2 = 38)",
+      "practicalExample": "3, 6, 11, 18, 27, ? → 38 (6² + 2 = 38)",
+      "patternRule": "Square index n and add 2",
+      "formula": "a_n = n² + 2",
+      "exampleTerms": "3, 6, 11, 18, 27, ?",
+      "nextTermExplanation": "38 (6² + 2 = 38)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in 3, 6, 11, 18, 27, ??"
+      ],
+      "searchKeywords": [
+        "shifted squares series (n²+2)",
+        "number patterns"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_10",
+      "canonicalName": "Pronic Product Series #2",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Number Patterns",
+      "definition": "Consecutive-integer product sequence (always even!).",
+      "simpleExplanation": "Consecutive-integer product sequence (always even!). Next: **56 (7 × 8 = 56)**",
+      "detailedExplanation": "Consecutive-integer product sequence (always even!).\n\n**Pattern Rule:** Multiply consecutive integers `m(m+1)`\n\n**Formula:** `a_n = (n+1)(n+2)`\n\n**Example Terms:** 6, 12, 20, 30, 42, ?\n\n**Next Term:** 56 (7 × 8 = 56)",
+      "practicalExample": "6, 12, 20, 30, 42, ? → 56 (7 × 8 = 56)",
+      "patternRule": "Multiply consecutive integers `m(m+1)`",
+      "formula": "a_n = (n+1)(n+2)",
+      "exampleTerms": "6, 12, 20, 30, 42, ?",
+      "nextTermExplanation": "56 (7 × 8 = 56)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in 6, 12, 20, 30, 42, ??"
+      ],
+      "searchKeywords": [
+        "pronic product series #2",
+        "number patterns"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_11",
+      "canonicalName": "Alphabet Step Pattern (+3, #2)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Letter Patterns",
+      "definition": "Modular alphabetical progression jumping by +3.",
+      "simpleExplanation": "Modular alphabetical progression jumping by +3. Next: **P (+3 after M)**",
+      "detailedExplanation": "Modular alphabetical progression jumping by +3.\n\n**Pattern Rule:** Advance +3 letter(s) modulo 26\n\n**Formula:** `pos = (pos + 3) mod 26`\n\n**Example Terms:** A, D, G, J, M, ?\n\n**Next Term:** P (+3 after M)",
+      "practicalExample": "A, D, G, J, M, ? → P (+3 after M)",
+      "patternRule": "Advance +3 letter(s) modulo 26",
+      "formula": "pos = (pos + 3) mod 26",
+      "exampleTerms": "A, D, G, J, M, ?",
+      "nextTermExplanation": "P (+3 after M)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in A, D, G, J, M, ??"
+      ],
+      "searchKeywords": [
+        "alphabet step pattern (+3, #2)",
+        "letter patterns"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_12",
+      "canonicalName": "Custom Fibonacci Series #2",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Classic Sequences",
+      "definition": "Additive recursive sequence seeded with 3 and 5.",
+      "simpleExplanation": "Additive recursive sequence seeded with 3 and 5. Next: **34 (13 + 21 = 34)**",
+      "detailedExplanation": "Additive recursive sequence seeded with 3 and 5.\n\n**Pattern Rule:** Sum the previous two terms\n\n**Formula:** `a_n = a_(n−1) + a_(n−2)`\n\n**Example Terms:** 3, 5, 8, 13, 21, ?\n\n**Next Term:** 34 (13 + 21 = 34)",
+      "practicalExample": "3, 5, 8, 13, 21, ? → 34 (13 + 21 = 34)",
+      "patternRule": "Sum the previous two terms",
+      "formula": "a_n = a_(n−1) + a_(n−2)",
+      "exampleTerms": "3, 5, 8, 13, 21, ?",
+      "nextTermExplanation": "34 (13 + 21 = 34)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in 3, 5, 8, 13, 21, ??"
+      ],
+      "searchKeywords": [
+        "custom fibonacci series #2",
+        "classic sequences"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_13",
+      "canonicalName": "Arithmetic Sequence #3 (+5)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Number Patterns",
+      "definition": "Linear AP starting at 6 with constant difference +5.",
+      "simpleExplanation": "Linear AP starting at 6 with constant difference +5. Next: **31 (26 + 5 = 31)**",
+      "detailedExplanation": "Linear AP starting at 6 with constant difference +5.\n\n**Pattern Rule:** Add +5 each step\n\n**Formula:** `a_n = 6 + 5(n−1)`\n\n**Example Terms:** 6, 11, 16, 21, 26, ?\n\n**Next Term:** 31 (26 + 5 = 31)",
+      "practicalExample": "6, 11, 16, 21, 26, ? → 31 (26 + 5 = 31)",
+      "patternRule": "Add +5 each step",
+      "formula": "a_n = 6 + 5(n−1)",
+      "exampleTerms": "6, 11, 16, 21, 26, ?",
+      "nextTermExplanation": "31 (26 + 5 = 31)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in 6, 11, 16, 21, 26, ??"
+      ],
+      "searchKeywords": [
+        "arithmetic sequence #3 (+5)",
+        "number patterns"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_14",
+      "canonicalName": "Geometric Sequence #3 (×2)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Number Patterns",
+      "definition": "Multiplicative GP scaling by factor 2.",
+      "simpleExplanation": "Multiplicative GP scaling by factor 2. Next: **48 (24 × 2 = 48)**",
+      "detailedExplanation": "Multiplicative GP scaling by factor 2.\n\n**Pattern Rule:** Multiply by ×2 each step\n\n**Formula:** `a_n = 3·2^(n−1)`\n\n**Example Terms:** 3, 6, 12, 24, ?\n\n**Next Term:** 48 (24 × 2 = 48)",
+      "practicalExample": "3, 6, 12, 24, ? → 48 (24 × 2 = 48)",
+      "patternRule": "Multiply by ×2 each step",
+      "formula": "a_n = 3·2^(n−1)",
+      "exampleTerms": "3, 6, 12, 24, ?",
+      "nextTermExplanation": "48 (24 × 2 = 48)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in 3, 6, 12, 24, ??"
+      ],
+      "searchKeywords": [
+        "geometric sequence #3 (×2)",
+        "number patterns"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_15",
+      "canonicalName": "Shifted Squares Series (n²+3)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Number Patterns",
+      "definition": "Quadratic pattern shifted upward by +3.",
+      "simpleExplanation": "Quadratic pattern shifted upward by +3. Next: **39 (6² + 3 = 39)**",
+      "detailedExplanation": "Quadratic pattern shifted upward by +3.\n\n**Pattern Rule:** Square index n and add 3\n\n**Formula:** `a_n = n² + 3`\n\n**Example Terms:** 4, 7, 12, 19, 28, ?\n\n**Next Term:** 39 (6² + 3 = 39)",
+      "practicalExample": "4, 7, 12, 19, 28, ? → 39 (6² + 3 = 39)",
+      "patternRule": "Square index n and add 3",
+      "formula": "a_n = n² + 3",
+      "exampleTerms": "4, 7, 12, 19, 28, ?",
+      "nextTermExplanation": "39 (6² + 3 = 39)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in 4, 7, 12, 19, 28, ??"
+      ],
+      "searchKeywords": [
+        "shifted squares series (n²+3)",
+        "number patterns"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_16",
+      "canonicalName": "Pronic Product Series #3",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Number Patterns",
+      "definition": "Consecutive-integer product sequence (always even!).",
+      "simpleExplanation": "Consecutive-integer product sequence (always even!). Next: **72 (8 × 9 = 72)**",
+      "detailedExplanation": "Consecutive-integer product sequence (always even!).\n\n**Pattern Rule:** Multiply consecutive integers `m(m+1)`\n\n**Formula:** `a_n = (n+2)(n+3)`\n\n**Example Terms:** 12, 20, 30, 42, 56, ?\n\n**Next Term:** 72 (8 × 9 = 72)",
+      "practicalExample": "12, 20, 30, 42, 56, ? → 72 (8 × 9 = 72)",
+      "patternRule": "Multiply consecutive integers `m(m+1)`",
+      "formula": "a_n = (n+2)(n+3)",
+      "exampleTerms": "12, 20, 30, 42, 56, ?",
+      "nextTermExplanation": "72 (8 × 9 = 72)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in 12, 20, 30, 42, 56, ??"
+      ],
+      "searchKeywords": [
+        "pronic product series #3",
+        "number patterns"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_17",
+      "canonicalName": "Alphabet Step Pattern (+4, #3)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Letter Patterns",
+      "definition": "Modular alphabetical progression jumping by +4.",
+      "simpleExplanation": "Modular alphabetical progression jumping by +4. Next: **U (+4 after Q)**",
+      "detailedExplanation": "Modular alphabetical progression jumping by +4.\n\n**Pattern Rule:** Advance +4 letter(s) modulo 26\n\n**Formula:** `pos = (pos + 4) mod 26`\n\n**Example Terms:** A, E, I, M, Q, ?\n\n**Next Term:** U (+4 after Q)",
+      "practicalExample": "A, E, I, M, Q, ? → U (+4 after Q)",
+      "patternRule": "Advance +4 letter(s) modulo 26",
+      "formula": "pos = (pos + 4) mod 26",
+      "exampleTerms": "A, E, I, M, Q, ?",
+      "nextTermExplanation": "U (+4 after Q)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in A, E, I, M, Q, ??"
+      ],
+      "searchKeywords": [
+        "alphabet step pattern (+4, #3)",
+        "letter patterns"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_18",
+      "canonicalName": "Custom Fibonacci Series #3",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Classic Sequences",
+      "definition": "Additive recursive sequence seeded with 4 and 6.",
+      "simpleExplanation": "Additive recursive sequence seeded with 4 and 6. Next: **42 (16 + 26 = 42)**",
+      "detailedExplanation": "Additive recursive sequence seeded with 4 and 6.\n\n**Pattern Rule:** Sum the previous two terms\n\n**Formula:** `a_n = a_(n−1) + a_(n−2)`\n\n**Example Terms:** 4, 6, 10, 16, 26, ?\n\n**Next Term:** 42 (16 + 26 = 42)",
+      "practicalExample": "4, 6, 10, 16, 26, ? → 42 (16 + 26 = 42)",
+      "patternRule": "Sum the previous two terms",
+      "formula": "a_n = a_(n−1) + a_(n−2)",
+      "exampleTerms": "4, 6, 10, 16, 26, ?",
+      "nextTermExplanation": "42 (16 + 26 = 42)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in 4, 6, 10, 16, 26, ??"
+      ],
+      "searchKeywords": [
+        "custom fibonacci series #3",
+        "classic sequences"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_19",
+      "canonicalName": "Arithmetic Sequence #4 (+6)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Number Patterns",
+      "definition": "Linear AP starting at 8 with constant difference +6.",
+      "simpleExplanation": "Linear AP starting at 8 with constant difference +6. Next: **38 (32 + 6 = 38)**",
+      "detailedExplanation": "Linear AP starting at 8 with constant difference +6.\n\n**Pattern Rule:** Add +6 each step\n\n**Formula:** `a_n = 8 + 6(n−1)`\n\n**Example Terms:** 8, 14, 20, 26, 32, ?\n\n**Next Term:** 38 (32 + 6 = 38)",
+      "practicalExample": "8, 14, 20, 26, 32, ? → 38 (32 + 6 = 38)",
+      "patternRule": "Add +6 each step",
+      "formula": "a_n = 8 + 6(n−1)",
+      "exampleTerms": "8, 14, 20, 26, 32, ?",
+      "nextTermExplanation": "38 (32 + 6 = 38)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in 8, 14, 20, 26, 32, ??"
+      ],
+      "searchKeywords": [
+        "arithmetic sequence #4 (+6)",
+        "number patterns"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_20",
+      "canonicalName": "Geometric Sequence #4 (×3)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Number Patterns",
+      "definition": "Multiplicative GP scaling by factor 3.",
+      "simpleExplanation": "Multiplicative GP scaling by factor 3. Next: **324 (108 × 3 = 324)**",
+      "detailedExplanation": "Multiplicative GP scaling by factor 3.\n\n**Pattern Rule:** Multiply by ×3 each step\n\n**Formula:** `a_n = 4·3^(n−1)`\n\n**Example Terms:** 4, 12, 36, 108, ?\n\n**Next Term:** 324 (108 × 3 = 324)",
+      "practicalExample": "4, 12, 36, 108, ? → 324 (108 × 3 = 324)",
+      "patternRule": "Multiply by ×3 each step",
+      "formula": "a_n = 4·3^(n−1)",
+      "exampleTerms": "4, 12, 36, 108, ?",
+      "nextTermExplanation": "324 (108 × 3 = 324)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in 4, 12, 36, 108, ??"
+      ],
+      "searchKeywords": [
+        "geometric sequence #4 (×3)",
+        "number patterns"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_21",
+      "canonicalName": "Shifted Squares Series (n²+4)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Number Patterns",
+      "definition": "Quadratic pattern shifted upward by +4.",
+      "simpleExplanation": "Quadratic pattern shifted upward by +4. Next: **40 (6² + 4 = 40)**",
+      "detailedExplanation": "Quadratic pattern shifted upward by +4.\n\n**Pattern Rule:** Square index n and add 4\n\n**Formula:** `a_n = n² + 4`\n\n**Example Terms:** 5, 8, 13, 20, 29, ?\n\n**Next Term:** 40 (6² + 4 = 40)",
+      "practicalExample": "5, 8, 13, 20, 29, ? → 40 (6² + 4 = 40)",
+      "patternRule": "Square index n and add 4",
+      "formula": "a_n = n² + 4",
+      "exampleTerms": "5, 8, 13, 20, 29, ?",
+      "nextTermExplanation": "40 (6² + 4 = 40)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in 5, 8, 13, 20, 29, ??"
+      ],
+      "searchKeywords": [
+        "shifted squares series (n²+4)",
+        "number patterns"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_22",
+      "canonicalName": "Pronic Product Series #4",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Number Patterns",
+      "definition": "Consecutive-integer product sequence (always even!).",
+      "simpleExplanation": "Consecutive-integer product sequence (always even!). Next: **90 (9 × 10 = 90)**",
+      "detailedExplanation": "Consecutive-integer product sequence (always even!).\n\n**Pattern Rule:** Multiply consecutive integers `m(m+1)`\n\n**Formula:** `a_n = (n+3)(n+4)`\n\n**Example Terms:** 20, 30, 42, 56, 72, ?\n\n**Next Term:** 90 (9 × 10 = 90)",
+      "practicalExample": "20, 30, 42, 56, 72, ? → 90 (9 × 10 = 90)",
+      "patternRule": "Multiply consecutive integers `m(m+1)`",
+      "formula": "a_n = (n+3)(n+4)",
+      "exampleTerms": "20, 30, 42, 56, 72, ?",
+      "nextTermExplanation": "90 (9 × 10 = 90)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in 20, 30, 42, 56, 72, ??"
+      ],
+      "searchKeywords": [
+        "pronic product series #4",
+        "number patterns"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_23",
+      "canonicalName": "Alphabet Step Pattern (+1, #4)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Letter Patterns",
+      "definition": "Modular alphabetical progression jumping by +1.",
+      "simpleExplanation": "Modular alphabetical progression jumping by +1. Next: **F (+1 after E)**",
+      "detailedExplanation": "Modular alphabetical progression jumping by +1.\n\n**Pattern Rule:** Advance +1 letter(s) modulo 26\n\n**Formula:** `pos = (pos + 1) mod 26`\n\n**Example Terms:** A, B, C, D, E, ?\n\n**Next Term:** F (+1 after E)",
+      "practicalExample": "A, B, C, D, E, ? → F (+1 after E)",
+      "patternRule": "Advance +1 letter(s) modulo 26",
+      "formula": "pos = (pos + 1) mod 26",
+      "exampleTerms": "A, B, C, D, E, ?",
+      "nextTermExplanation": "F (+1 after E)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in A, B, C, D, E, ??"
+      ],
+      "searchKeywords": [
+        "alphabet step pattern (+1, #4)",
+        "letter patterns"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_24",
+      "canonicalName": "Custom Fibonacci Series #4",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Classic Sequences",
+      "definition": "Additive recursive sequence seeded with 5 and 7.",
+      "simpleExplanation": "Additive recursive sequence seeded with 5 and 7. Next: **50 (19 + 31 = 50)**",
+      "detailedExplanation": "Additive recursive sequence seeded with 5 and 7.\n\n**Pattern Rule:** Sum the previous two terms\n\n**Formula:** `a_n = a_(n−1) + a_(n−2)`\n\n**Example Terms:** 5, 7, 12, 19, 31, ?\n\n**Next Term:** 50 (19 + 31 = 50)",
+      "practicalExample": "5, 7, 12, 19, 31, ? → 50 (19 + 31 = 50)",
+      "patternRule": "Sum the previous two terms",
+      "formula": "a_n = a_(n−1) + a_(n−2)",
+      "exampleTerms": "5, 7, 12, 19, 31, ?",
+      "nextTermExplanation": "50 (19 + 31 = 50)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in 5, 7, 12, 19, 31, ??"
+      ],
+      "searchKeywords": [
+        "custom fibonacci series #4",
+        "classic sequences"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_25",
+      "canonicalName": "Arithmetic Sequence #5 (+7)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Number Patterns",
+      "definition": "Linear AP starting at 10 with constant difference +7.",
+      "simpleExplanation": "Linear AP starting at 10 with constant difference +7. Next: **45 (38 + 7 = 45)**",
+      "detailedExplanation": "Linear AP starting at 10 with constant difference +7.\n\n**Pattern Rule:** Add +7 each step\n\n**Formula:** `a_n = 10 + 7(n−1)`\n\n**Example Terms:** 10, 17, 24, 31, 38, ?\n\n**Next Term:** 45 (38 + 7 = 45)",
+      "practicalExample": "10, 17, 24, 31, 38, ? → 45 (38 + 7 = 45)",
+      "patternRule": "Add +7 each step",
+      "formula": "a_n = 10 + 7(n−1)",
+      "exampleTerms": "10, 17, 24, 31, 38, ?",
+      "nextTermExplanation": "45 (38 + 7 = 45)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in 10, 17, 24, 31, 38, ??"
+      ],
+      "searchKeywords": [
+        "arithmetic sequence #5 (+7)",
+        "number patterns"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_26",
+      "canonicalName": "Geometric Sequence #5 (×4)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Number Patterns",
+      "definition": "Multiplicative GP scaling by factor 4.",
+      "simpleExplanation": "Multiplicative GP scaling by factor 4. Next: **1280 (320 × 4 = 1280)**",
+      "detailedExplanation": "Multiplicative GP scaling by factor 4.\n\n**Pattern Rule:** Multiply by ×4 each step\n\n**Formula:** `a_n = 5·4^(n−1)`\n\n**Example Terms:** 5, 20, 80, 320, ?\n\n**Next Term:** 1280 (320 × 4 = 1280)",
+      "practicalExample": "5, 20, 80, 320, ? → 1280 (320 × 4 = 1280)",
+      "patternRule": "Multiply by ×4 each step",
+      "formula": "a_n = 5·4^(n−1)",
+      "exampleTerms": "5, 20, 80, 320, ?",
+      "nextTermExplanation": "1280 (320 × 4 = 1280)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in 5, 20, 80, 320, ??"
+      ],
+      "searchKeywords": [
+        "geometric sequence #5 (×4)",
+        "number patterns"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_27",
+      "canonicalName": "Shifted Squares Series (n²+5)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Number Patterns",
+      "definition": "Quadratic pattern shifted upward by +5.",
+      "simpleExplanation": "Quadratic pattern shifted upward by +5. Next: **41 (6² + 5 = 41)**",
+      "detailedExplanation": "Quadratic pattern shifted upward by +5.\n\n**Pattern Rule:** Square index n and add 5\n\n**Formula:** `a_n = n² + 5`\n\n**Example Terms:** 6, 9, 14, 21, 30, ?\n\n**Next Term:** 41 (6² + 5 = 41)",
+      "practicalExample": "6, 9, 14, 21, 30, ? → 41 (6² + 5 = 41)",
+      "patternRule": "Square index n and add 5",
+      "formula": "a_n = n² + 5",
+      "exampleTerms": "6, 9, 14, 21, 30, ?",
+      "nextTermExplanation": "41 (6² + 5 = 41)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in 6, 9, 14, 21, 30, ??"
+      ],
+      "searchKeywords": [
+        "shifted squares series (n²+5)",
+        "number patterns"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_28",
+      "canonicalName": "Pronic Product Series #5",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Number Patterns",
+      "definition": "Consecutive-integer product sequence (always even!).",
+      "simpleExplanation": "Consecutive-integer product sequence (always even!). Next: **110 (10 × 11 = 110)**",
+      "detailedExplanation": "Consecutive-integer product sequence (always even!).\n\n**Pattern Rule:** Multiply consecutive integers `m(m+1)`\n\n**Formula:** `a_n = (n+4)(n+5)`\n\n**Example Terms:** 30, 42, 56, 72, 90, ?\n\n**Next Term:** 110 (10 × 11 = 110)",
+      "practicalExample": "30, 42, 56, 72, 90, ? → 110 (10 × 11 = 110)",
+      "patternRule": "Multiply consecutive integers `m(m+1)`",
+      "formula": "a_n = (n+4)(n+5)",
+      "exampleTerms": "30, 42, 56, 72, 90, ?",
+      "nextTermExplanation": "110 (10 × 11 = 110)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in 30, 42, 56, 72, 90, ??"
+      ],
+      "searchKeywords": [
+        "pronic product series #5",
+        "number patterns"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_29",
+      "canonicalName": "Alphabet Step Pattern (+2, #5)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Letter Patterns",
+      "definition": "Modular alphabetical progression jumping by +2.",
+      "simpleExplanation": "Modular alphabetical progression jumping by +2. Next: **K (+2 after I)**",
+      "detailedExplanation": "Modular alphabetical progression jumping by +2.\n\n**Pattern Rule:** Advance +2 letter(s) modulo 26\n\n**Formula:** `pos = (pos + 2) mod 26`\n\n**Example Terms:** A, C, E, G, I, ?\n\n**Next Term:** K (+2 after I)",
+      "practicalExample": "A, C, E, G, I, ? → K (+2 after I)",
+      "patternRule": "Advance +2 letter(s) modulo 26",
+      "formula": "pos = (pos + 2) mod 26",
+      "exampleTerms": "A, C, E, G, I, ?",
+      "nextTermExplanation": "K (+2 after I)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in A, C, E, G, I, ??"
+      ],
+      "searchKeywords": [
+        "alphabet step pattern (+2, #5)",
+        "letter patterns"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_30",
+      "canonicalName": "Custom Fibonacci Series #5",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Classic Sequences",
+      "definition": "Additive recursive sequence seeded with 6 and 8.",
+      "simpleExplanation": "Additive recursive sequence seeded with 6 and 8. Next: **58 (22 + 36 = 58)**",
+      "detailedExplanation": "Additive recursive sequence seeded with 6 and 8.\n\n**Pattern Rule:** Sum the previous two terms\n\n**Formula:** `a_n = a_(n−1) + a_(n−2)`\n\n**Example Terms:** 6, 8, 14, 22, 36, ?\n\n**Next Term:** 58 (22 + 36 = 58)",
+      "practicalExample": "6, 8, 14, 22, 36, ? → 58 (22 + 36 = 58)",
+      "patternRule": "Sum the previous two terms",
+      "formula": "a_n = a_(n−1) + a_(n−2)",
+      "exampleTerms": "6, 8, 14, 22, 36, ?",
+      "nextTermExplanation": "58 (22 + 36 = 58)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in 6, 8, 14, 22, 36, ??"
+      ],
+      "searchKeywords": [
+        "custom fibonacci series #5",
+        "classic sequences"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_31",
+      "canonicalName": "Arithmetic Sequence #6 (+8)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Number Patterns",
+      "definition": "Linear AP starting at 12 with constant difference +8.",
+      "simpleExplanation": "Linear AP starting at 12 with constant difference +8. Next: **52 (44 + 8 = 52)**",
+      "detailedExplanation": "Linear AP starting at 12 with constant difference +8.\n\n**Pattern Rule:** Add +8 each step\n\n**Formula:** `a_n = 12 + 8(n−1)`\n\n**Example Terms:** 12, 20, 28, 36, 44, ?\n\n**Next Term:** 52 (44 + 8 = 52)",
+      "practicalExample": "12, 20, 28, 36, 44, ? → 52 (44 + 8 = 52)",
+      "patternRule": "Add +8 each step",
+      "formula": "a_n = 12 + 8(n−1)",
+      "exampleTerms": "12, 20, 28, 36, 44, ?",
+      "nextTermExplanation": "52 (44 + 8 = 52)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in 12, 20, 28, 36, 44, ??"
+      ],
+      "searchKeywords": [
+        "arithmetic sequence #6 (+8)",
+        "number patterns"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_32",
+      "canonicalName": "Geometric Sequence #6 (×2)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Number Patterns",
+      "definition": "Multiplicative GP scaling by factor 2.",
+      "simpleExplanation": "Multiplicative GP scaling by factor 2. Next: **96 (48 × 2 = 96)**",
+      "detailedExplanation": "Multiplicative GP scaling by factor 2.\n\n**Pattern Rule:** Multiply by ×2 each step\n\n**Formula:** `a_n = 6·2^(n−1)`\n\n**Example Terms:** 6, 12, 24, 48, ?\n\n**Next Term:** 96 (48 × 2 = 96)",
+      "practicalExample": "6, 12, 24, 48, ? → 96 (48 × 2 = 96)",
+      "patternRule": "Multiply by ×2 each step",
+      "formula": "a_n = 6·2^(n−1)",
+      "exampleTerms": "6, 12, 24, 48, ?",
+      "nextTermExplanation": "96 (48 × 2 = 96)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in 6, 12, 24, 48, ??"
+      ],
+      "searchKeywords": [
+        "geometric sequence #6 (×2)",
+        "number patterns"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_33",
+      "canonicalName": "Shifted Squares Series (n²+6)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Number Patterns",
+      "definition": "Quadratic pattern shifted upward by +6.",
+      "simpleExplanation": "Quadratic pattern shifted upward by +6. Next: **42 (6² + 6 = 42)**",
+      "detailedExplanation": "Quadratic pattern shifted upward by +6.\n\n**Pattern Rule:** Square index n and add 6\n\n**Formula:** `a_n = n² + 6`\n\n**Example Terms:** 7, 10, 15, 22, 31, ?\n\n**Next Term:** 42 (6² + 6 = 42)",
+      "practicalExample": "7, 10, 15, 22, 31, ? → 42 (6² + 6 = 42)",
+      "patternRule": "Square index n and add 6",
+      "formula": "a_n = n² + 6",
+      "exampleTerms": "7, 10, 15, 22, 31, ?",
+      "nextTermExplanation": "42 (6² + 6 = 42)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in 7, 10, 15, 22, 31, ??"
+      ],
+      "searchKeywords": [
+        "shifted squares series (n²+6)",
+        "number patterns"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_34",
+      "canonicalName": "Pronic Product Series #6",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Number Patterns",
+      "definition": "Consecutive-integer product sequence (always even!).",
+      "simpleExplanation": "Consecutive-integer product sequence (always even!). Next: **132 (11 × 12 = 132)**",
+      "detailedExplanation": "Consecutive-integer product sequence (always even!).\n\n**Pattern Rule:** Multiply consecutive integers `m(m+1)`\n\n**Formula:** `a_n = (n+5)(n+6)`\n\n**Example Terms:** 42, 56, 72, 90, 110, ?\n\n**Next Term:** 132 (11 × 12 = 132)",
+      "practicalExample": "42, 56, 72, 90, 110, ? → 132 (11 × 12 = 132)",
+      "patternRule": "Multiply consecutive integers `m(m+1)`",
+      "formula": "a_n = (n+5)(n+6)",
+      "exampleTerms": "42, 56, 72, 90, 110, ?",
+      "nextTermExplanation": "132 (11 × 12 = 132)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in 42, 56, 72, 90, 110, ??"
+      ],
+      "searchKeywords": [
+        "pronic product series #6",
+        "number patterns"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_35",
+      "canonicalName": "Alphabet Step Pattern (+3, #6)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Letter Patterns",
+      "definition": "Modular alphabetical progression jumping by +3.",
+      "simpleExplanation": "Modular alphabetical progression jumping by +3. Next: **P (+3 after M)**",
+      "detailedExplanation": "Modular alphabetical progression jumping by +3.\n\n**Pattern Rule:** Advance +3 letter(s) modulo 26\n\n**Formula:** `pos = (pos + 3) mod 26`\n\n**Example Terms:** A, D, G, J, M, ?\n\n**Next Term:** P (+3 after M)",
+      "practicalExample": "A, D, G, J, M, ? → P (+3 after M)",
+      "patternRule": "Advance +3 letter(s) modulo 26",
+      "formula": "pos = (pos + 3) mod 26",
+      "exampleTerms": "A, D, G, J, M, ?",
+      "nextTermExplanation": "P (+3 after M)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in A, D, G, J, M, ??"
+      ],
+      "searchKeywords": [
+        "alphabet step pattern (+3, #6)",
+        "letter patterns"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_36",
+      "canonicalName": "Custom Fibonacci Series #6",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Classic Sequences",
+      "definition": "Additive recursive sequence seeded with 7 and 9.",
+      "simpleExplanation": "Additive recursive sequence seeded with 7 and 9. Next: **66 (25 + 41 = 66)**",
+      "detailedExplanation": "Additive recursive sequence seeded with 7 and 9.\n\n**Pattern Rule:** Sum the previous two terms\n\n**Formula:** `a_n = a_(n−1) + a_(n−2)`\n\n**Example Terms:** 7, 9, 16, 25, 41, ?\n\n**Next Term:** 66 (25 + 41 = 66)",
+      "practicalExample": "7, 9, 16, 25, 41, ? → 66 (25 + 41 = 66)",
+      "patternRule": "Sum the previous two terms",
+      "formula": "a_n = a_(n−1) + a_(n−2)",
+      "exampleTerms": "7, 9, 16, 25, 41, ?",
+      "nextTermExplanation": "66 (25 + 41 = 66)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in 7, 9, 16, 25, 41, ??"
+      ],
+      "searchKeywords": [
+        "custom fibonacci series #6",
+        "classic sequences"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_37",
+      "canonicalName": "Arithmetic Sequence #7 (+9)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Number Patterns",
+      "definition": "Linear AP starting at 14 with constant difference +9.",
+      "simpleExplanation": "Linear AP starting at 14 with constant difference +9. Next: **59 (50 + 9 = 59)**",
+      "detailedExplanation": "Linear AP starting at 14 with constant difference +9.\n\n**Pattern Rule:** Add +9 each step\n\n**Formula:** `a_n = 14 + 9(n−1)`\n\n**Example Terms:** 14, 23, 32, 41, 50, ?\n\n**Next Term:** 59 (50 + 9 = 59)",
+      "practicalExample": "14, 23, 32, 41, 50, ? → 59 (50 + 9 = 59)",
+      "patternRule": "Add +9 each step",
+      "formula": "a_n = 14 + 9(n−1)",
+      "exampleTerms": "14, 23, 32, 41, 50, ?",
+      "nextTermExplanation": "59 (50 + 9 = 59)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in 14, 23, 32, 41, 50, ??"
+      ],
+      "searchKeywords": [
+        "arithmetic sequence #7 (+9)",
+        "number patterns"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_38",
+      "canonicalName": "Geometric Sequence #7 (×3)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Number Patterns",
+      "definition": "Multiplicative GP scaling by factor 3.",
+      "simpleExplanation": "Multiplicative GP scaling by factor 3. Next: **567 (189 × 3 = 567)**",
+      "detailedExplanation": "Multiplicative GP scaling by factor 3.\n\n**Pattern Rule:** Multiply by ×3 each step\n\n**Formula:** `a_n = 7·3^(n−1)`\n\n**Example Terms:** 7, 21, 63, 189, ?\n\n**Next Term:** 567 (189 × 3 = 567)",
+      "practicalExample": "7, 21, 63, 189, ? → 567 (189 × 3 = 567)",
+      "patternRule": "Multiply by ×3 each step",
+      "formula": "a_n = 7·3^(n−1)",
+      "exampleTerms": "7, 21, 63, 189, ?",
+      "nextTermExplanation": "567 (189 × 3 = 567)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in 7, 21, 63, 189, ??"
+      ],
+      "searchKeywords": [
+        "geometric sequence #7 (×3)",
+        "number patterns"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_39",
+      "canonicalName": "Shifted Squares Series (n²+7)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Number Patterns",
+      "definition": "Quadratic pattern shifted upward by +7.",
+      "simpleExplanation": "Quadratic pattern shifted upward by +7. Next: **43 (6² + 7 = 43)**",
+      "detailedExplanation": "Quadratic pattern shifted upward by +7.\n\n**Pattern Rule:** Square index n and add 7\n\n**Formula:** `a_n = n² + 7`\n\n**Example Terms:** 8, 11, 16, 23, 32, ?\n\n**Next Term:** 43 (6² + 7 = 43)",
+      "practicalExample": "8, 11, 16, 23, 32, ? → 43 (6² + 7 = 43)",
+      "patternRule": "Square index n and add 7",
+      "formula": "a_n = n² + 7",
+      "exampleTerms": "8, 11, 16, 23, 32, ?",
+      "nextTermExplanation": "43 (6² + 7 = 43)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in 8, 11, 16, 23, 32, ??"
+      ],
+      "searchKeywords": [
+        "shifted squares series (n²+7)",
+        "number patterns"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_40",
+      "canonicalName": "Pronic Product Series #7",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Number Patterns",
+      "definition": "Consecutive-integer product sequence (always even!).",
+      "simpleExplanation": "Consecutive-integer product sequence (always even!). Next: **156 (12 × 13 = 156)**",
+      "detailedExplanation": "Consecutive-integer product sequence (always even!).\n\n**Pattern Rule:** Multiply consecutive integers `m(m+1)`\n\n**Formula:** `a_n = (n+6)(n+7)`\n\n**Example Terms:** 56, 72, 90, 110, 132, ?\n\n**Next Term:** 156 (12 × 13 = 156)",
+      "practicalExample": "56, 72, 90, 110, 132, ? → 156 (12 × 13 = 156)",
+      "patternRule": "Multiply consecutive integers `m(m+1)`",
+      "formula": "a_n = (n+6)(n+7)",
+      "exampleTerms": "56, 72, 90, 110, 132, ?",
+      "nextTermExplanation": "156 (12 × 13 = 156)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in 56, 72, 90, 110, 132, ??"
+      ],
+      "searchKeywords": [
+        "pronic product series #7",
+        "number patterns"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_41",
+      "canonicalName": "Alphabet Step Pattern (+4, #7)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Letter Patterns",
+      "definition": "Modular alphabetical progression jumping by +4.",
+      "simpleExplanation": "Modular alphabetical progression jumping by +4. Next: **U (+4 after Q)**",
+      "detailedExplanation": "Modular alphabetical progression jumping by +4.\n\n**Pattern Rule:** Advance +4 letter(s) modulo 26\n\n**Formula:** `pos = (pos + 4) mod 26`\n\n**Example Terms:** A, E, I, M, Q, ?\n\n**Next Term:** U (+4 after Q)",
+      "practicalExample": "A, E, I, M, Q, ? → U (+4 after Q)",
+      "patternRule": "Advance +4 letter(s) modulo 26",
+      "formula": "pos = (pos + 4) mod 26",
+      "exampleTerms": "A, E, I, M, Q, ?",
+      "nextTermExplanation": "U (+4 after Q)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in A, E, I, M, Q, ??"
+      ],
+      "searchKeywords": [
+        "alphabet step pattern (+4, #7)",
+        "letter patterns"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_42",
+      "canonicalName": "Custom Fibonacci Series #7",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Classic Sequences",
+      "definition": "Additive recursive sequence seeded with 8 and 10.",
+      "simpleExplanation": "Additive recursive sequence seeded with 8 and 10. Next: **74 (28 + 46 = 74)**",
+      "detailedExplanation": "Additive recursive sequence seeded with 8 and 10.\n\n**Pattern Rule:** Sum the previous two terms\n\n**Formula:** `a_n = a_(n−1) + a_(n−2)`\n\n**Example Terms:** 8, 10, 18, 28, 46, ?\n\n**Next Term:** 74 (28 + 46 = 74)",
+      "practicalExample": "8, 10, 18, 28, 46, ? → 74 (28 + 46 = 74)",
+      "patternRule": "Sum the previous two terms",
+      "formula": "a_n = a_(n−1) + a_(n−2)",
+      "exampleTerms": "8, 10, 18, 28, 46, ?",
+      "nextTermExplanation": "74 (28 + 46 = 74)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in 8, 10, 18, 28, 46, ??"
+      ],
+      "searchKeywords": [
+        "custom fibonacci series #7",
+        "classic sequences"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_43",
+      "canonicalName": "Arithmetic Sequence #8 (+10)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Number Patterns",
+      "definition": "Linear AP starting at 16 with constant difference +10.",
+      "simpleExplanation": "Linear AP starting at 16 with constant difference +10. Next: **66 (56 + 10 = 66)**",
+      "detailedExplanation": "Linear AP starting at 16 with constant difference +10.\n\n**Pattern Rule:** Add +10 each step\n\n**Formula:** `a_n = 16 + 10(n−1)`\n\n**Example Terms:** 16, 26, 36, 46, 56, ?\n\n**Next Term:** 66 (56 + 10 = 66)",
+      "practicalExample": "16, 26, 36, 46, 56, ? → 66 (56 + 10 = 66)",
+      "patternRule": "Add +10 each step",
+      "formula": "a_n = 16 + 10(n−1)",
+      "exampleTerms": "16, 26, 36, 46, 56, ?",
+      "nextTermExplanation": "66 (56 + 10 = 66)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in 16, 26, 36, 46, 56, ??"
+      ],
+      "searchKeywords": [
+        "arithmetic sequence #8 (+10)",
+        "number patterns"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_44",
+      "canonicalName": "Geometric Sequence #8 (×4)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Number Patterns",
+      "definition": "Multiplicative GP scaling by factor 4.",
+      "simpleExplanation": "Multiplicative GP scaling by factor 4. Next: **2048 (512 × 4 = 2048)**",
+      "detailedExplanation": "Multiplicative GP scaling by factor 4.\n\n**Pattern Rule:** Multiply by ×4 each step\n\n**Formula:** `a_n = 8·4^(n−1)`\n\n**Example Terms:** 8, 32, 128, 512, ?\n\n**Next Term:** 2048 (512 × 4 = 2048)",
+      "practicalExample": "8, 32, 128, 512, ? → 2048 (512 × 4 = 2048)",
+      "patternRule": "Multiply by ×4 each step",
+      "formula": "a_n = 8·4^(n−1)",
+      "exampleTerms": "8, 32, 128, 512, ?",
+      "nextTermExplanation": "2048 (512 × 4 = 2048)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in 8, 32, 128, 512, ??"
+      ],
+      "searchKeywords": [
+        "geometric sequence #8 (×4)",
+        "number patterns"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_45",
+      "canonicalName": "Shifted Squares Series (n²+8)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Number Patterns",
+      "definition": "Quadratic pattern shifted upward by +8.",
+      "simpleExplanation": "Quadratic pattern shifted upward by +8. Next: **44 (6² + 8 = 44)**",
+      "detailedExplanation": "Quadratic pattern shifted upward by +8.\n\n**Pattern Rule:** Square index n and add 8\n\n**Formula:** `a_n = n² + 8`\n\n**Example Terms:** 9, 12, 17, 24, 33, ?\n\n**Next Term:** 44 (6² + 8 = 44)",
+      "practicalExample": "9, 12, 17, 24, 33, ? → 44 (6² + 8 = 44)",
+      "patternRule": "Square index n and add 8",
+      "formula": "a_n = n² + 8",
+      "exampleTerms": "9, 12, 17, 24, 33, ?",
+      "nextTermExplanation": "44 (6² + 8 = 44)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in 9, 12, 17, 24, 33, ??"
+      ],
+      "searchKeywords": [
+        "shifted squares series (n²+8)",
+        "number patterns"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_46",
+      "canonicalName": "Pronic Product Series #8",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Number Patterns",
+      "definition": "Consecutive-integer product sequence (always even!).",
+      "simpleExplanation": "Consecutive-integer product sequence (always even!). Next: **182 (13 × 14 = 182)**",
+      "detailedExplanation": "Consecutive-integer product sequence (always even!).\n\n**Pattern Rule:** Multiply consecutive integers `m(m+1)`\n\n**Formula:** `a_n = (n+7)(n+8)`\n\n**Example Terms:** 72, 90, 110, 132, 156, ?\n\n**Next Term:** 182 (13 × 14 = 182)",
+      "practicalExample": "72, 90, 110, 132, 156, ? → 182 (13 × 14 = 182)",
+      "patternRule": "Multiply consecutive integers `m(m+1)`",
+      "formula": "a_n = (n+7)(n+8)",
+      "exampleTerms": "72, 90, 110, 132, 156, ?",
+      "nextTermExplanation": "182 (13 × 14 = 182)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in 72, 90, 110, 132, 156, ??"
+      ],
+      "searchKeywords": [
+        "pronic product series #8",
+        "number patterns"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_47",
+      "canonicalName": "Alphabet Step Pattern (+1, #8)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Letter Patterns",
+      "definition": "Modular alphabetical progression jumping by +1.",
+      "simpleExplanation": "Modular alphabetical progression jumping by +1. Next: **F (+1 after E)**",
+      "detailedExplanation": "Modular alphabetical progression jumping by +1.\n\n**Pattern Rule:** Advance +1 letter(s) modulo 26\n\n**Formula:** `pos = (pos + 1) mod 26`\n\n**Example Terms:** A, B, C, D, E, ?\n\n**Next Term:** F (+1 after E)",
+      "practicalExample": "A, B, C, D, E, ? → F (+1 after E)",
+      "patternRule": "Advance +1 letter(s) modulo 26",
+      "formula": "pos = (pos + 1) mod 26",
+      "exampleTerms": "A, B, C, D, E, ?",
+      "nextTermExplanation": "F (+1 after E)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in A, B, C, D, E, ??"
+      ],
+      "searchKeywords": [
+        "alphabet step pattern (+1, #8)",
+        "letter patterns"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_48",
+      "canonicalName": "Custom Fibonacci Series #8",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Classic Sequences",
+      "definition": "Additive recursive sequence seeded with 9 and 11.",
+      "simpleExplanation": "Additive recursive sequence seeded with 9 and 11. Next: **82 (31 + 51 = 82)**",
+      "detailedExplanation": "Additive recursive sequence seeded with 9 and 11.\n\n**Pattern Rule:** Sum the previous two terms\n\n**Formula:** `a_n = a_(n−1) + a_(n−2)`\n\n**Example Terms:** 9, 11, 20, 31, 51, ?\n\n**Next Term:** 82 (31 + 51 = 82)",
+      "practicalExample": "9, 11, 20, 31, 51, ? → 82 (31 + 51 = 82)",
+      "patternRule": "Sum the previous two terms",
+      "formula": "a_n = a_(n−1) + a_(n−2)",
+      "exampleTerms": "9, 11, 20, 31, 51, ?",
+      "nextTermExplanation": "82 (31 + 51 = 82)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in 9, 11, 20, 31, 51, ??"
+      ],
+      "searchKeywords": [
+        "custom fibonacci series #8",
+        "classic sequences"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_49",
+      "canonicalName": "Arithmetic Sequence #9 (+11)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Number Patterns",
+      "definition": "Linear AP starting at 18 with constant difference +11.",
+      "simpleExplanation": "Linear AP starting at 18 with constant difference +11. Next: **73 (62 + 11 = 73)**",
+      "detailedExplanation": "Linear AP starting at 18 with constant difference +11.\n\n**Pattern Rule:** Add +11 each step\n\n**Formula:** `a_n = 18 + 11(n−1)`\n\n**Example Terms:** 18, 29, 40, 51, 62, ?\n\n**Next Term:** 73 (62 + 11 = 73)",
+      "practicalExample": "18, 29, 40, 51, 62, ? → 73 (62 + 11 = 73)",
+      "patternRule": "Add +11 each step",
+      "formula": "a_n = 18 + 11(n−1)",
+      "exampleTerms": "18, 29, 40, 51, 62, ?",
+      "nextTermExplanation": "73 (62 + 11 = 73)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in 18, 29, 40, 51, 62, ??"
+      ],
+      "searchKeywords": [
+        "arithmetic sequence #9 (+11)",
+        "number patterns"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_50",
+      "canonicalName": "Geometric Sequence #9 (×2)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Number Patterns",
+      "definition": "Multiplicative GP scaling by factor 2.",
+      "simpleExplanation": "Multiplicative GP scaling by factor 2. Next: **144 (72 × 2 = 144)**",
+      "detailedExplanation": "Multiplicative GP scaling by factor 2.\n\n**Pattern Rule:** Multiply by ×2 each step\n\n**Formula:** `a_n = 9·2^(n−1)`\n\n**Example Terms:** 9, 18, 36, 72, ?\n\n**Next Term:** 144 (72 × 2 = 144)",
+      "practicalExample": "9, 18, 36, 72, ? → 144 (72 × 2 = 144)",
+      "patternRule": "Multiply by ×2 each step",
+      "formula": "a_n = 9·2^(n−1)",
+      "exampleTerms": "9, 18, 36, 72, ?",
+      "nextTermExplanation": "144 (72 × 2 = 144)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in 9, 18, 36, 72, ??"
+      ],
+      "searchKeywords": [
+        "geometric sequence #9 (×2)",
+        "number patterns"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_51",
+      "canonicalName": "Shifted Squares Series (n²+9)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Number Patterns",
+      "definition": "Quadratic pattern shifted upward by +9.",
+      "simpleExplanation": "Quadratic pattern shifted upward by +9. Next: **45 (6² + 9 = 45)**",
+      "detailedExplanation": "Quadratic pattern shifted upward by +9.\n\n**Pattern Rule:** Square index n and add 9\n\n**Formula:** `a_n = n² + 9`\n\n**Example Terms:** 10, 13, 18, 25, 34, ?\n\n**Next Term:** 45 (6² + 9 = 45)",
+      "practicalExample": "10, 13, 18, 25, 34, ? → 45 (6² + 9 = 45)",
+      "patternRule": "Square index n and add 9",
+      "formula": "a_n = n² + 9",
+      "exampleTerms": "10, 13, 18, 25, 34, ?",
+      "nextTermExplanation": "45 (6² + 9 = 45)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in 10, 13, 18, 25, 34, ??"
+      ],
+      "searchKeywords": [
+        "shifted squares series (n²+9)",
+        "number patterns"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_52",
+      "canonicalName": "Pronic Product Series #9",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Number Patterns",
+      "definition": "Consecutive-integer product sequence (always even!).",
+      "simpleExplanation": "Consecutive-integer product sequence (always even!). Next: **210 (14 × 15 = 210)**",
+      "detailedExplanation": "Consecutive-integer product sequence (always even!).\n\n**Pattern Rule:** Multiply consecutive integers `m(m+1)`\n\n**Formula:** `a_n = (n+8)(n+9)`\n\n**Example Terms:** 90, 110, 132, 156, 182, ?\n\n**Next Term:** 210 (14 × 15 = 210)",
+      "practicalExample": "90, 110, 132, 156, 182, ? → 210 (14 × 15 = 210)",
+      "patternRule": "Multiply consecutive integers `m(m+1)`",
+      "formula": "a_n = (n+8)(n+9)",
+      "exampleTerms": "90, 110, 132, 156, 182, ?",
+      "nextTermExplanation": "210 (14 × 15 = 210)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in 90, 110, 132, 156, 182, ??"
+      ],
+      "searchKeywords": [
+        "pronic product series #9",
+        "number patterns"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_53",
+      "canonicalName": "Alphabet Step Pattern (+2, #9)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Letter Patterns",
+      "definition": "Modular alphabetical progression jumping by +2.",
+      "simpleExplanation": "Modular alphabetical progression jumping by +2. Next: **K (+2 after I)**",
+      "detailedExplanation": "Modular alphabetical progression jumping by +2.\n\n**Pattern Rule:** Advance +2 letter(s) modulo 26\n\n**Formula:** `pos = (pos + 2) mod 26`\n\n**Example Terms:** A, C, E, G, I, ?\n\n**Next Term:** K (+2 after I)",
+      "practicalExample": "A, C, E, G, I, ? → K (+2 after I)",
+      "patternRule": "Advance +2 letter(s) modulo 26",
+      "formula": "pos = (pos + 2) mod 26",
+      "exampleTerms": "A, C, E, G, I, ?",
+      "nextTermExplanation": "K (+2 after I)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in A, C, E, G, I, ??"
+      ],
+      "searchKeywords": [
+        "alphabet step pattern (+2, #9)",
+        "letter patterns"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_54",
+      "canonicalName": "Custom Fibonacci Series #9",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Classic Sequences",
+      "definition": "Additive recursive sequence seeded with 10 and 12.",
+      "simpleExplanation": "Additive recursive sequence seeded with 10 and 12. Next: **90 (34 + 56 = 90)**",
+      "detailedExplanation": "Additive recursive sequence seeded with 10 and 12.\n\n**Pattern Rule:** Sum the previous two terms\n\n**Formula:** `a_n = a_(n−1) + a_(n−2)`\n\n**Example Terms:** 10, 12, 22, 34, 56, ?\n\n**Next Term:** 90 (34 + 56 = 90)",
+      "practicalExample": "10, 12, 22, 34, 56, ? → 90 (34 + 56 = 90)",
+      "patternRule": "Sum the previous two terms",
+      "formula": "a_n = a_(n−1) + a_(n−2)",
+      "exampleTerms": "10, 12, 22, 34, 56, ?",
+      "nextTermExplanation": "90 (34 + 56 = 90)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in 10, 12, 22, 34, 56, ??"
+      ],
+      "searchKeywords": [
+        "custom fibonacci series #9",
+        "classic sequences"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_55",
+      "canonicalName": "Arithmetic Sequence #10 (+12)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Number Patterns",
+      "definition": "Linear AP starting at 20 with constant difference +12.",
+      "simpleExplanation": "Linear AP starting at 20 with constant difference +12. Next: **80 (68 + 12 = 80)**",
+      "detailedExplanation": "Linear AP starting at 20 with constant difference +12.\n\n**Pattern Rule:** Add +12 each step\n\n**Formula:** `a_n = 20 + 12(n−1)`\n\n**Example Terms:** 20, 32, 44, 56, 68, ?\n\n**Next Term:** 80 (68 + 12 = 80)",
+      "practicalExample": "20, 32, 44, 56, 68, ? → 80 (68 + 12 = 80)",
+      "patternRule": "Add +12 each step",
+      "formula": "a_n = 20 + 12(n−1)",
+      "exampleTerms": "20, 32, 44, 56, 68, ?",
+      "nextTermExplanation": "80 (68 + 12 = 80)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in 20, 32, 44, 56, 68, ??"
+      ],
+      "searchKeywords": [
+        "arithmetic sequence #10 (+12)",
+        "number patterns"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_56",
+      "canonicalName": "Geometric Sequence #10 (×3)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Number Patterns",
+      "definition": "Multiplicative GP scaling by factor 3.",
+      "simpleExplanation": "Multiplicative GP scaling by factor 3. Next: **810 (270 × 3 = 810)**",
+      "detailedExplanation": "Multiplicative GP scaling by factor 3.\n\n**Pattern Rule:** Multiply by ×3 each step\n\n**Formula:** `a_n = 10·3^(n−1)`\n\n**Example Terms:** 10, 30, 90, 270, ?\n\n**Next Term:** 810 (270 × 3 = 810)",
+      "practicalExample": "10, 30, 90, 270, ? → 810 (270 × 3 = 810)",
+      "patternRule": "Multiply by ×3 each step",
+      "formula": "a_n = 10·3^(n−1)",
+      "exampleTerms": "10, 30, 90, 270, ?",
+      "nextTermExplanation": "810 (270 × 3 = 810)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in 10, 30, 90, 270, ??"
+      ],
+      "searchKeywords": [
+        "geometric sequence #10 (×3)",
+        "number patterns"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_57",
+      "canonicalName": "Shifted Squares Series (n²+10)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Number Patterns",
+      "definition": "Quadratic pattern shifted upward by +10.",
+      "simpleExplanation": "Quadratic pattern shifted upward by +10. Next: **46 (6² + 10 = 46)**",
+      "detailedExplanation": "Quadratic pattern shifted upward by +10.\n\n**Pattern Rule:** Square index n and add 10\n\n**Formula:** `a_n = n² + 10`\n\n**Example Terms:** 11, 14, 19, 26, 35, ?\n\n**Next Term:** 46 (6² + 10 = 46)",
+      "practicalExample": "11, 14, 19, 26, 35, ? → 46 (6² + 10 = 46)",
+      "patternRule": "Square index n and add 10",
+      "formula": "a_n = n² + 10",
+      "exampleTerms": "11, 14, 19, 26, 35, ?",
+      "nextTermExplanation": "46 (6² + 10 = 46)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in 11, 14, 19, 26, 35, ??"
+      ],
+      "searchKeywords": [
+        "shifted squares series (n²+10)",
+        "number patterns"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_58",
+      "canonicalName": "Pronic Product Series #10",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Number Patterns",
+      "definition": "Consecutive-integer product sequence (always even!).",
+      "simpleExplanation": "Consecutive-integer product sequence (always even!). Next: **240 (15 × 16 = 240)**",
+      "detailedExplanation": "Consecutive-integer product sequence (always even!).\n\n**Pattern Rule:** Multiply consecutive integers `m(m+1)`\n\n**Formula:** `a_n = (n+9)(n+10)`\n\n**Example Terms:** 110, 132, 156, 182, 210, ?\n\n**Next Term:** 240 (15 × 16 = 240)",
+      "practicalExample": "110, 132, 156, 182, 210, ? → 240 (15 × 16 = 240)",
+      "patternRule": "Multiply consecutive integers `m(m+1)`",
+      "formula": "a_n = (n+9)(n+10)",
+      "exampleTerms": "110, 132, 156, 182, 210, ?",
+      "nextTermExplanation": "240 (15 × 16 = 240)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in 110, 132, 156, 182, 210, ??"
+      ],
+      "searchKeywords": [
+        "pronic product series #10",
+        "number patterns"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_59",
+      "canonicalName": "Alphabet Step Pattern (+3, #10)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Letter Patterns",
+      "definition": "Modular alphabetical progression jumping by +3.",
+      "simpleExplanation": "Modular alphabetical progression jumping by +3. Next: **P (+3 after M)**",
+      "detailedExplanation": "Modular alphabetical progression jumping by +3.\n\n**Pattern Rule:** Advance +3 letter(s) modulo 26\n\n**Formula:** `pos = (pos + 3) mod 26`\n\n**Example Terms:** A, D, G, J, M, ?\n\n**Next Term:** P (+3 after M)",
+      "practicalExample": "A, D, G, J, M, ? → P (+3 after M)",
+      "patternRule": "Advance +3 letter(s) modulo 26",
+      "formula": "pos = (pos + 3) mod 26",
+      "exampleTerms": "A, D, G, J, M, ?",
+      "nextTermExplanation": "P (+3 after M)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in A, D, G, J, M, ??"
+      ],
+      "searchKeywords": [
+        "alphabet step pattern (+3, #10)",
+        "letter patterns"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_60",
+      "canonicalName": "Custom Fibonacci Series #10",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Classic Sequences",
+      "definition": "Additive recursive sequence seeded with 11 and 13.",
+      "simpleExplanation": "Additive recursive sequence seeded with 11 and 13. Next: **98 (37 + 61 = 98)**",
+      "detailedExplanation": "Additive recursive sequence seeded with 11 and 13.\n\n**Pattern Rule:** Sum the previous two terms\n\n**Formula:** `a_n = a_(n−1) + a_(n−2)`\n\n**Example Terms:** 11, 13, 24, 37, 61, ?\n\n**Next Term:** 98 (37 + 61 = 98)",
+      "practicalExample": "11, 13, 24, 37, 61, ? → 98 (37 + 61 = 98)",
+      "patternRule": "Sum the previous two terms",
+      "formula": "a_n = a_(n−1) + a_(n−2)",
+      "exampleTerms": "11, 13, 24, 37, 61, ?",
+      "nextTermExplanation": "98 (37 + 61 = 98)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in 11, 13, 24, 37, 61, ??"
+      ],
+      "searchKeywords": [
+        "custom fibonacci series #10",
+        "classic sequences"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_61",
+      "canonicalName": "Arithmetic Sequence #11 (+13)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Number Patterns",
+      "definition": "Linear AP starting at 22 with constant difference +13.",
+      "simpleExplanation": "Linear AP starting at 22 with constant difference +13. Next: **87 (74 + 13 = 87)**",
+      "detailedExplanation": "Linear AP starting at 22 with constant difference +13.\n\n**Pattern Rule:** Add +13 each step\n\n**Formula:** `a_n = 22 + 13(n−1)`\n\n**Example Terms:** 22, 35, 48, 61, 74, ?\n\n**Next Term:** 87 (74 + 13 = 87)",
+      "practicalExample": "22, 35, 48, 61, 74, ? → 87 (74 + 13 = 87)",
+      "patternRule": "Add +13 each step",
+      "formula": "a_n = 22 + 13(n−1)",
+      "exampleTerms": "22, 35, 48, 61, 74, ?",
+      "nextTermExplanation": "87 (74 + 13 = 87)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in 22, 35, 48, 61, 74, ??"
+      ],
+      "searchKeywords": [
+        "arithmetic sequence #11 (+13)",
+        "number patterns"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_62",
+      "canonicalName": "Geometric Sequence #11 (×4)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Number Patterns",
+      "definition": "Multiplicative GP scaling by factor 4.",
+      "simpleExplanation": "Multiplicative GP scaling by factor 4. Next: **2816 (704 × 4 = 2816)**",
+      "detailedExplanation": "Multiplicative GP scaling by factor 4.\n\n**Pattern Rule:** Multiply by ×4 each step\n\n**Formula:** `a_n = 11·4^(n−1)`\n\n**Example Terms:** 11, 44, 176, 704, ?\n\n**Next Term:** 2816 (704 × 4 = 2816)",
+      "practicalExample": "11, 44, 176, 704, ? → 2816 (704 × 4 = 2816)",
+      "patternRule": "Multiply by ×4 each step",
+      "formula": "a_n = 11·4^(n−1)",
+      "exampleTerms": "11, 44, 176, 704, ?",
+      "nextTermExplanation": "2816 (704 × 4 = 2816)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in 11, 44, 176, 704, ??"
+      ],
+      "searchKeywords": [
+        "geometric sequence #11 (×4)",
+        "number patterns"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_63",
+      "canonicalName": "Shifted Squares Series (n²+11)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Number Patterns",
+      "definition": "Quadratic pattern shifted upward by +11.",
+      "simpleExplanation": "Quadratic pattern shifted upward by +11. Next: **47 (6² + 11 = 47)**",
+      "detailedExplanation": "Quadratic pattern shifted upward by +11.\n\n**Pattern Rule:** Square index n and add 11\n\n**Formula:** `a_n = n² + 11`\n\n**Example Terms:** 12, 15, 20, 27, 36, ?\n\n**Next Term:** 47 (6² + 11 = 47)",
+      "practicalExample": "12, 15, 20, 27, 36, ? → 47 (6² + 11 = 47)",
+      "patternRule": "Square index n and add 11",
+      "formula": "a_n = n² + 11",
+      "exampleTerms": "12, 15, 20, 27, 36, ?",
+      "nextTermExplanation": "47 (6² + 11 = 47)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in 12, 15, 20, 27, 36, ??"
+      ],
+      "searchKeywords": [
+        "shifted squares series (n²+11)",
+        "number patterns"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_64",
+      "canonicalName": "Pronic Product Series #11",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Number Patterns",
+      "definition": "Consecutive-integer product sequence (always even!).",
+      "simpleExplanation": "Consecutive-integer product sequence (always even!). Next: **272 (16 × 17 = 272)**",
+      "detailedExplanation": "Consecutive-integer product sequence (always even!).\n\n**Pattern Rule:** Multiply consecutive integers `m(m+1)`\n\n**Formula:** `a_n = (n+10)(n+11)`\n\n**Example Terms:** 132, 156, 182, 210, 240, ?\n\n**Next Term:** 272 (16 × 17 = 272)",
+      "practicalExample": "132, 156, 182, 210, 240, ? → 272 (16 × 17 = 272)",
+      "patternRule": "Multiply consecutive integers `m(m+1)`",
+      "formula": "a_n = (n+10)(n+11)",
+      "exampleTerms": "132, 156, 182, 210, 240, ?",
+      "nextTermExplanation": "272 (16 × 17 = 272)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in 132, 156, 182, 210, 240, ??"
+      ],
+      "searchKeywords": [
+        "pronic product series #11",
+        "number patterns"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_65",
+      "canonicalName": "Alphabet Step Pattern (+4, #11)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Letter Patterns",
+      "definition": "Modular alphabetical progression jumping by +4.",
+      "simpleExplanation": "Modular alphabetical progression jumping by +4. Next: **U (+4 after Q)**",
+      "detailedExplanation": "Modular alphabetical progression jumping by +4.\n\n**Pattern Rule:** Advance +4 letter(s) modulo 26\n\n**Formula:** `pos = (pos + 4) mod 26`\n\n**Example Terms:** A, E, I, M, Q, ?\n\n**Next Term:** U (+4 after Q)",
+      "practicalExample": "A, E, I, M, Q, ? → U (+4 after Q)",
+      "patternRule": "Advance +4 letter(s) modulo 26",
+      "formula": "pos = (pos + 4) mod 26",
+      "exampleTerms": "A, E, I, M, Q, ?",
+      "nextTermExplanation": "U (+4 after Q)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in A, E, I, M, Q, ??"
+      ],
+      "searchKeywords": [
+        "alphabet step pattern (+4, #11)",
+        "letter patterns"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_66",
+      "canonicalName": "Custom Fibonacci Series #11",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Classic Sequences",
+      "definition": "Additive recursive sequence seeded with 12 and 14.",
+      "simpleExplanation": "Additive recursive sequence seeded with 12 and 14. Next: **106 (40 + 66 = 106)**",
+      "detailedExplanation": "Additive recursive sequence seeded with 12 and 14.\n\n**Pattern Rule:** Sum the previous two terms\n\n**Formula:** `a_n = a_(n−1) + a_(n−2)`\n\n**Example Terms:** 12, 14, 26, 40, 66, ?\n\n**Next Term:** 106 (40 + 66 = 106)",
+      "practicalExample": "12, 14, 26, 40, 66, ? → 106 (40 + 66 = 106)",
+      "patternRule": "Sum the previous two terms",
+      "formula": "a_n = a_(n−1) + a_(n−2)",
+      "exampleTerms": "12, 14, 26, 40, 66, ?",
+      "nextTermExplanation": "106 (40 + 66 = 106)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in 12, 14, 26, 40, 66, ??"
+      ],
+      "searchKeywords": [
+        "custom fibonacci series #11",
+        "classic sequences"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_67",
+      "canonicalName": "Arithmetic Sequence #12 (+14)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Number Patterns",
+      "definition": "Linear AP starting at 24 with constant difference +14.",
+      "simpleExplanation": "Linear AP starting at 24 with constant difference +14. Next: **94 (80 + 14 = 94)**",
+      "detailedExplanation": "Linear AP starting at 24 with constant difference +14.\n\n**Pattern Rule:** Add +14 each step\n\n**Formula:** `a_n = 24 + 14(n−1)`\n\n**Example Terms:** 24, 38, 52, 66, 80, ?\n\n**Next Term:** 94 (80 + 14 = 94)",
+      "practicalExample": "24, 38, 52, 66, 80, ? → 94 (80 + 14 = 94)",
+      "patternRule": "Add +14 each step",
+      "formula": "a_n = 24 + 14(n−1)",
+      "exampleTerms": "24, 38, 52, 66, 80, ?",
+      "nextTermExplanation": "94 (80 + 14 = 94)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in 24, 38, 52, 66, 80, ??"
+      ],
+      "searchKeywords": [
+        "arithmetic sequence #12 (+14)",
+        "number patterns"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_68",
+      "canonicalName": "Geometric Sequence #12 (×2)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Number Patterns",
+      "definition": "Multiplicative GP scaling by factor 2.",
+      "simpleExplanation": "Multiplicative GP scaling by factor 2. Next: **192 (96 × 2 = 192)**",
+      "detailedExplanation": "Multiplicative GP scaling by factor 2.\n\n**Pattern Rule:** Multiply by ×2 each step\n\n**Formula:** `a_n = 12·2^(n−1)`\n\n**Example Terms:** 12, 24, 48, 96, ?\n\n**Next Term:** 192 (96 × 2 = 192)",
+      "practicalExample": "12, 24, 48, 96, ? → 192 (96 × 2 = 192)",
+      "patternRule": "Multiply by ×2 each step",
+      "formula": "a_n = 12·2^(n−1)",
+      "exampleTerms": "12, 24, 48, 96, ?",
+      "nextTermExplanation": "192 (96 × 2 = 192)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in 12, 24, 48, 96, ??"
+      ],
+      "searchKeywords": [
+        "geometric sequence #12 (×2)",
+        "number patterns"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_69",
+      "canonicalName": "Shifted Squares Series (n²+12)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Number Patterns",
+      "definition": "Quadratic pattern shifted upward by +12.",
+      "simpleExplanation": "Quadratic pattern shifted upward by +12. Next: **48 (6² + 12 = 48)**",
+      "detailedExplanation": "Quadratic pattern shifted upward by +12.\n\n**Pattern Rule:** Square index n and add 12\n\n**Formula:** `a_n = n² + 12`\n\n**Example Terms:** 13, 16, 21, 28, 37, ?\n\n**Next Term:** 48 (6² + 12 = 48)",
+      "practicalExample": "13, 16, 21, 28, 37, ? → 48 (6² + 12 = 48)",
+      "patternRule": "Square index n and add 12",
+      "formula": "a_n = n² + 12",
+      "exampleTerms": "13, 16, 21, 28, 37, ?",
+      "nextTermExplanation": "48 (6² + 12 = 48)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in 13, 16, 21, 28, 37, ??"
+      ],
+      "searchKeywords": [
+        "shifted squares series (n²+12)",
+        "number patterns"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_70",
+      "canonicalName": "Pronic Product Series #12",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Number Patterns",
+      "definition": "Consecutive-integer product sequence (always even!).",
+      "simpleExplanation": "Consecutive-integer product sequence (always even!). Next: **306 (17 × 18 = 306)**",
+      "detailedExplanation": "Consecutive-integer product sequence (always even!).\n\n**Pattern Rule:** Multiply consecutive integers `m(m+1)`\n\n**Formula:** `a_n = (n+11)(n+12)`\n\n**Example Terms:** 156, 182, 210, 240, 272, ?\n\n**Next Term:** 306 (17 × 18 = 306)",
+      "practicalExample": "156, 182, 210, 240, 272, ? → 306 (17 × 18 = 306)",
+      "patternRule": "Multiply consecutive integers `m(m+1)`",
+      "formula": "a_n = (n+11)(n+12)",
+      "exampleTerms": "156, 182, 210, 240, 272, ?",
+      "nextTermExplanation": "306 (17 × 18 = 306)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in 156, 182, 210, 240, 272, ??"
+      ],
+      "searchKeywords": [
+        "pronic product series #12",
+        "number patterns"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_71",
+      "canonicalName": "Alphabet Step Pattern (+1, #12)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Letter Patterns",
+      "definition": "Modular alphabetical progression jumping by +1.",
+      "simpleExplanation": "Modular alphabetical progression jumping by +1. Next: **F (+1 after E)**",
+      "detailedExplanation": "Modular alphabetical progression jumping by +1.\n\n**Pattern Rule:** Advance +1 letter(s) modulo 26\n\n**Formula:** `pos = (pos + 1) mod 26`\n\n**Example Terms:** A, B, C, D, E, ?\n\n**Next Term:** F (+1 after E)",
+      "practicalExample": "A, B, C, D, E, ? → F (+1 after E)",
+      "patternRule": "Advance +1 letter(s) modulo 26",
+      "formula": "pos = (pos + 1) mod 26",
+      "exampleTerms": "A, B, C, D, E, ?",
+      "nextTermExplanation": "F (+1 after E)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in A, B, C, D, E, ??"
+      ],
+      "searchKeywords": [
+        "alphabet step pattern (+1, #12)",
+        "letter patterns"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_72",
+      "canonicalName": "Custom Fibonacci Series #12",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Classic Sequences",
+      "definition": "Additive recursive sequence seeded with 13 and 15.",
+      "simpleExplanation": "Additive recursive sequence seeded with 13 and 15. Next: **114 (43 + 71 = 114)**",
+      "detailedExplanation": "Additive recursive sequence seeded with 13 and 15.\n\n**Pattern Rule:** Sum the previous two terms\n\n**Formula:** `a_n = a_(n−1) + a_(n−2)`\n\n**Example Terms:** 13, 15, 28, 43, 71, ?\n\n**Next Term:** 114 (43 + 71 = 114)",
+      "practicalExample": "13, 15, 28, 43, 71, ? → 114 (43 + 71 = 114)",
+      "patternRule": "Sum the previous two terms",
+      "formula": "a_n = a_(n−1) + a_(n−2)",
+      "exampleTerms": "13, 15, 28, 43, 71, ?",
+      "nextTermExplanation": "114 (43 + 71 = 114)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in 13, 15, 28, 43, 71, ??"
+      ],
+      "searchKeywords": [
+        "custom fibonacci series #12",
+        "classic sequences"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_73",
+      "canonicalName": "Arithmetic Sequence #13 (+15)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Number Patterns",
+      "definition": "Linear AP starting at 26 with constant difference +15.",
+      "simpleExplanation": "Linear AP starting at 26 with constant difference +15. Next: **101 (86 + 15 = 101)**",
+      "detailedExplanation": "Linear AP starting at 26 with constant difference +15.\n\n**Pattern Rule:** Add +15 each step\n\n**Formula:** `a_n = 26 + 15(n−1)`\n\n**Example Terms:** 26, 41, 56, 71, 86, ?\n\n**Next Term:** 101 (86 + 15 = 101)",
+      "practicalExample": "26, 41, 56, 71, 86, ? → 101 (86 + 15 = 101)",
+      "patternRule": "Add +15 each step",
+      "formula": "a_n = 26 + 15(n−1)",
+      "exampleTerms": "26, 41, 56, 71, 86, ?",
+      "nextTermExplanation": "101 (86 + 15 = 101)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in 26, 41, 56, 71, 86, ??"
+      ],
+      "searchKeywords": [
+        "arithmetic sequence #13 (+15)",
+        "number patterns"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_74",
+      "canonicalName": "Geometric Sequence #13 (×3)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Number Patterns",
+      "definition": "Multiplicative GP scaling by factor 3.",
+      "simpleExplanation": "Multiplicative GP scaling by factor 3. Next: **1053 (351 × 3 = 1053)**",
+      "detailedExplanation": "Multiplicative GP scaling by factor 3.\n\n**Pattern Rule:** Multiply by ×3 each step\n\n**Formula:** `a_n = 13·3^(n−1)`\n\n**Example Terms:** 13, 39, 117, 351, ?\n\n**Next Term:** 1053 (351 × 3 = 1053)",
+      "practicalExample": "13, 39, 117, 351, ? → 1053 (351 × 3 = 1053)",
+      "patternRule": "Multiply by ×3 each step",
+      "formula": "a_n = 13·3^(n−1)",
+      "exampleTerms": "13, 39, 117, 351, ?",
+      "nextTermExplanation": "1053 (351 × 3 = 1053)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in 13, 39, 117, 351, ??"
+      ],
+      "searchKeywords": [
+        "geometric sequence #13 (×3)",
+        "number patterns"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_75",
+      "canonicalName": "Shifted Squares Series (n²+13)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Number Patterns",
+      "definition": "Quadratic pattern shifted upward by +13.",
+      "simpleExplanation": "Quadratic pattern shifted upward by +13. Next: **49 (6² + 13 = 49)**",
+      "detailedExplanation": "Quadratic pattern shifted upward by +13.\n\n**Pattern Rule:** Square index n and add 13\n\n**Formula:** `a_n = n² + 13`\n\n**Example Terms:** 14, 17, 22, 29, 38, ?\n\n**Next Term:** 49 (6² + 13 = 49)",
+      "practicalExample": "14, 17, 22, 29, 38, ? → 49 (6² + 13 = 49)",
+      "patternRule": "Square index n and add 13",
+      "formula": "a_n = n² + 13",
+      "exampleTerms": "14, 17, 22, 29, 38, ?",
+      "nextTermExplanation": "49 (6² + 13 = 49)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in 14, 17, 22, 29, 38, ??"
+      ],
+      "searchKeywords": [
+        "shifted squares series (n²+13)",
+        "number patterns"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_76",
+      "canonicalName": "Pronic Product Series #13",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Number Patterns",
+      "definition": "Consecutive-integer product sequence (always even!).",
+      "simpleExplanation": "Consecutive-integer product sequence (always even!). Next: **342 (18 × 19 = 342)**",
+      "detailedExplanation": "Consecutive-integer product sequence (always even!).\n\n**Pattern Rule:** Multiply consecutive integers `m(m+1)`\n\n**Formula:** `a_n = (n+12)(n+13)`\n\n**Example Terms:** 182, 210, 240, 272, 306, ?\n\n**Next Term:** 342 (18 × 19 = 342)",
+      "practicalExample": "182, 210, 240, 272, 306, ? → 342 (18 × 19 = 342)",
+      "patternRule": "Multiply consecutive integers `m(m+1)`",
+      "formula": "a_n = (n+12)(n+13)",
+      "exampleTerms": "182, 210, 240, 272, 306, ?",
+      "nextTermExplanation": "342 (18 × 19 = 342)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in 182, 210, 240, 272, 306, ??"
+      ],
+      "searchKeywords": [
+        "pronic product series #13",
+        "number patterns"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_77",
+      "canonicalName": "Alphabet Step Pattern (+2, #13)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Letter Patterns",
+      "definition": "Modular alphabetical progression jumping by +2.",
+      "simpleExplanation": "Modular alphabetical progression jumping by +2. Next: **K (+2 after I)**",
+      "detailedExplanation": "Modular alphabetical progression jumping by +2.\n\n**Pattern Rule:** Advance +2 letter(s) modulo 26\n\n**Formula:** `pos = (pos + 2) mod 26`\n\n**Example Terms:** A, C, E, G, I, ?\n\n**Next Term:** K (+2 after I)",
+      "practicalExample": "A, C, E, G, I, ? → K (+2 after I)",
+      "patternRule": "Advance +2 letter(s) modulo 26",
+      "formula": "pos = (pos + 2) mod 26",
+      "exampleTerms": "A, C, E, G, I, ?",
+      "nextTermExplanation": "K (+2 after I)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in A, C, E, G, I, ??"
+      ],
+      "searchKeywords": [
+        "alphabet step pattern (+2, #13)",
+        "letter patterns"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_78",
+      "canonicalName": "Custom Fibonacci Series #13",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Classic Sequences",
+      "definition": "Additive recursive sequence seeded with 14 and 16.",
+      "simpleExplanation": "Additive recursive sequence seeded with 14 and 16. Next: **122 (46 + 76 = 122)**",
+      "detailedExplanation": "Additive recursive sequence seeded with 14 and 16.\n\n**Pattern Rule:** Sum the previous two terms\n\n**Formula:** `a_n = a_(n−1) + a_(n−2)`\n\n**Example Terms:** 14, 16, 30, 46, 76, ?\n\n**Next Term:** 122 (46 + 76 = 122)",
+      "practicalExample": "14, 16, 30, 46, 76, ? → 122 (46 + 76 = 122)",
+      "patternRule": "Sum the previous two terms",
+      "formula": "a_n = a_(n−1) + a_(n−2)",
+      "exampleTerms": "14, 16, 30, 46, 76, ?",
+      "nextTermExplanation": "122 (46 + 76 = 122)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in 14, 16, 30, 46, 76, ??"
+      ],
+      "searchKeywords": [
+        "custom fibonacci series #13",
+        "classic sequences"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_79",
+      "canonicalName": "Arithmetic Sequence #14 (+16)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Number Patterns",
+      "definition": "Linear AP starting at 28 with constant difference +16.",
+      "simpleExplanation": "Linear AP starting at 28 with constant difference +16. Next: **108 (92 + 16 = 108)**",
+      "detailedExplanation": "Linear AP starting at 28 with constant difference +16.\n\n**Pattern Rule:** Add +16 each step\n\n**Formula:** `a_n = 28 + 16(n−1)`\n\n**Example Terms:** 28, 44, 60, 76, 92, ?\n\n**Next Term:** 108 (92 + 16 = 108)",
+      "practicalExample": "28, 44, 60, 76, 92, ? → 108 (92 + 16 = 108)",
+      "patternRule": "Add +16 each step",
+      "formula": "a_n = 28 + 16(n−1)",
+      "exampleTerms": "28, 44, 60, 76, 92, ?",
+      "nextTermExplanation": "108 (92 + 16 = 108)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in 28, 44, 60, 76, 92, ??"
+      ],
+      "searchKeywords": [
+        "arithmetic sequence #14 (+16)",
+        "number patterns"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_80",
+      "canonicalName": "Geometric Sequence #14 (×4)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Number Patterns",
+      "definition": "Multiplicative GP scaling by factor 4.",
+      "simpleExplanation": "Multiplicative GP scaling by factor 4. Next: **3584 (896 × 4 = 3584)**",
+      "detailedExplanation": "Multiplicative GP scaling by factor 4.\n\n**Pattern Rule:** Multiply by ×4 each step\n\n**Formula:** `a_n = 14·4^(n−1)`\n\n**Example Terms:** 14, 56, 224, 896, ?\n\n**Next Term:** 3584 (896 × 4 = 3584)",
+      "practicalExample": "14, 56, 224, 896, ? → 3584 (896 × 4 = 3584)",
+      "patternRule": "Multiply by ×4 each step",
+      "formula": "a_n = 14·4^(n−1)",
+      "exampleTerms": "14, 56, 224, 896, ?",
+      "nextTermExplanation": "3584 (896 × 4 = 3584)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in 14, 56, 224, 896, ??"
+      ],
+      "searchKeywords": [
+        "geometric sequence #14 (×4)",
+        "number patterns"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_81",
+      "canonicalName": "Shifted Squares Series (n²+14)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Number Patterns",
+      "definition": "Quadratic pattern shifted upward by +14.",
+      "simpleExplanation": "Quadratic pattern shifted upward by +14. Next: **50 (6² + 14 = 50)**",
+      "detailedExplanation": "Quadratic pattern shifted upward by +14.\n\n**Pattern Rule:** Square index n and add 14\n\n**Formula:** `a_n = n² + 14`\n\n**Example Terms:** 15, 18, 23, 30, 39, ?\n\n**Next Term:** 50 (6² + 14 = 50)",
+      "practicalExample": "15, 18, 23, 30, 39, ? → 50 (6² + 14 = 50)",
+      "patternRule": "Square index n and add 14",
+      "formula": "a_n = n² + 14",
+      "exampleTerms": "15, 18, 23, 30, 39, ?",
+      "nextTermExplanation": "50 (6² + 14 = 50)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in 15, 18, 23, 30, 39, ??"
+      ],
+      "searchKeywords": [
+        "shifted squares series (n²+14)",
+        "number patterns"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_82",
+      "canonicalName": "Pronic Product Series #14",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Number Patterns",
+      "definition": "Consecutive-integer product sequence (always even!).",
+      "simpleExplanation": "Consecutive-integer product sequence (always even!). Next: **380 (19 × 20 = 380)**",
+      "detailedExplanation": "Consecutive-integer product sequence (always even!).\n\n**Pattern Rule:** Multiply consecutive integers `m(m+1)`\n\n**Formula:** `a_n = (n+13)(n+14)`\n\n**Example Terms:** 210, 240, 272, 306, 342, ?\n\n**Next Term:** 380 (19 × 20 = 380)",
+      "practicalExample": "210, 240, 272, 306, 342, ? → 380 (19 × 20 = 380)",
+      "patternRule": "Multiply consecutive integers `m(m+1)`",
+      "formula": "a_n = (n+13)(n+14)",
+      "exampleTerms": "210, 240, 272, 306, 342, ?",
+      "nextTermExplanation": "380 (19 × 20 = 380)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in 210, 240, 272, 306, 342, ??"
+      ],
+      "searchKeywords": [
+        "pronic product series #14",
+        "number patterns"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_83",
+      "canonicalName": "Alphabet Step Pattern (+3, #14)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Letter Patterns",
+      "definition": "Modular alphabetical progression jumping by +3.",
+      "simpleExplanation": "Modular alphabetical progression jumping by +3. Next: **P (+3 after M)**",
+      "detailedExplanation": "Modular alphabetical progression jumping by +3.\n\n**Pattern Rule:** Advance +3 letter(s) modulo 26\n\n**Formula:** `pos = (pos + 3) mod 26`\n\n**Example Terms:** A, D, G, J, M, ?\n\n**Next Term:** P (+3 after M)",
+      "practicalExample": "A, D, G, J, M, ? → P (+3 after M)",
+      "patternRule": "Advance +3 letter(s) modulo 26",
+      "formula": "pos = (pos + 3) mod 26",
+      "exampleTerms": "A, D, G, J, M, ?",
+      "nextTermExplanation": "P (+3 after M)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in A, D, G, J, M, ??"
+      ],
+      "searchKeywords": [
+        "alphabet step pattern (+3, #14)",
+        "letter patterns"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_84",
+      "canonicalName": "Custom Fibonacci Series #14",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Classic Sequences",
+      "definition": "Additive recursive sequence seeded with 15 and 17.",
+      "simpleExplanation": "Additive recursive sequence seeded with 15 and 17. Next: **130 (49 + 81 = 130)**",
+      "detailedExplanation": "Additive recursive sequence seeded with 15 and 17.\n\n**Pattern Rule:** Sum the previous two terms\n\n**Formula:** `a_n = a_(n−1) + a_(n−2)`\n\n**Example Terms:** 15, 17, 32, 49, 81, ?\n\n**Next Term:** 130 (49 + 81 = 130)",
+      "practicalExample": "15, 17, 32, 49, 81, ? → 130 (49 + 81 = 130)",
+      "patternRule": "Sum the previous two terms",
+      "formula": "a_n = a_(n−1) + a_(n−2)",
+      "exampleTerms": "15, 17, 32, 49, 81, ?",
+      "nextTermExplanation": "130 (49 + 81 = 130)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in 15, 17, 32, 49, 81, ??"
+      ],
+      "searchKeywords": [
+        "custom fibonacci series #14",
+        "classic sequences"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_85",
+      "canonicalName": "Arithmetic Sequence #15 (+17)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Number Patterns",
+      "definition": "Linear AP starting at 30 with constant difference +17.",
+      "simpleExplanation": "Linear AP starting at 30 with constant difference +17. Next: **115 (98 + 17 = 115)**",
+      "detailedExplanation": "Linear AP starting at 30 with constant difference +17.\n\n**Pattern Rule:** Add +17 each step\n\n**Formula:** `a_n = 30 + 17(n−1)`\n\n**Example Terms:** 30, 47, 64, 81, 98, ?\n\n**Next Term:** 115 (98 + 17 = 115)",
+      "practicalExample": "30, 47, 64, 81, 98, ? → 115 (98 + 17 = 115)",
+      "patternRule": "Add +17 each step",
+      "formula": "a_n = 30 + 17(n−1)",
+      "exampleTerms": "30, 47, 64, 81, 98, ?",
+      "nextTermExplanation": "115 (98 + 17 = 115)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in 30, 47, 64, 81, 98, ??"
+      ],
+      "searchKeywords": [
+        "arithmetic sequence #15 (+17)",
+        "number patterns"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_86",
+      "canonicalName": "Geometric Sequence #15 (×2)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Number Patterns",
+      "definition": "Multiplicative GP scaling by factor 2.",
+      "simpleExplanation": "Multiplicative GP scaling by factor 2. Next: **240 (120 × 2 = 240)**",
+      "detailedExplanation": "Multiplicative GP scaling by factor 2.\n\n**Pattern Rule:** Multiply by ×2 each step\n\n**Formula:** `a_n = 15·2^(n−1)`\n\n**Example Terms:** 15, 30, 60, 120, ?\n\n**Next Term:** 240 (120 × 2 = 240)",
+      "practicalExample": "15, 30, 60, 120, ? → 240 (120 × 2 = 240)",
+      "patternRule": "Multiply by ×2 each step",
+      "formula": "a_n = 15·2^(n−1)",
+      "exampleTerms": "15, 30, 60, 120, ?",
+      "nextTermExplanation": "240 (120 × 2 = 240)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in 15, 30, 60, 120, ??"
+      ],
+      "searchKeywords": [
+        "geometric sequence #15 (×2)",
+        "number patterns"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_87",
+      "canonicalName": "Shifted Squares Series (n²+15)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Number Patterns",
+      "definition": "Quadratic pattern shifted upward by +15.",
+      "simpleExplanation": "Quadratic pattern shifted upward by +15. Next: **51 (6² + 15 = 51)**",
+      "detailedExplanation": "Quadratic pattern shifted upward by +15.\n\n**Pattern Rule:** Square index n and add 15\n\n**Formula:** `a_n = n² + 15`\n\n**Example Terms:** 16, 19, 24, 31, 40, ?\n\n**Next Term:** 51 (6² + 15 = 51)",
+      "practicalExample": "16, 19, 24, 31, 40, ? → 51 (6² + 15 = 51)",
+      "patternRule": "Square index n and add 15",
+      "formula": "a_n = n² + 15",
+      "exampleTerms": "16, 19, 24, 31, 40, ?",
+      "nextTermExplanation": "51 (6² + 15 = 51)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in 16, 19, 24, 31, 40, ??"
+      ],
+      "searchKeywords": [
+        "shifted squares series (n²+15)",
+        "number patterns"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_88",
+      "canonicalName": "Pronic Product Series #15",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Number Patterns",
+      "definition": "Consecutive-integer product sequence (always even!).",
+      "simpleExplanation": "Consecutive-integer product sequence (always even!). Next: **420 (20 × 21 = 420)**",
+      "detailedExplanation": "Consecutive-integer product sequence (always even!).\n\n**Pattern Rule:** Multiply consecutive integers `m(m+1)`\n\n**Formula:** `a_n = (n+14)(n+15)`\n\n**Example Terms:** 240, 272, 306, 342, 380, ?\n\n**Next Term:** 420 (20 × 21 = 420)",
+      "practicalExample": "240, 272, 306, 342, 380, ? → 420 (20 × 21 = 420)",
+      "patternRule": "Multiply consecutive integers `m(m+1)`",
+      "formula": "a_n = (n+14)(n+15)",
+      "exampleTerms": "240, 272, 306, 342, 380, ?",
+      "nextTermExplanation": "420 (20 × 21 = 420)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in 240, 272, 306, 342, 380, ??"
+      ],
+      "searchKeywords": [
+        "pronic product series #15",
+        "number patterns"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_89",
+      "canonicalName": "Alphabet Step Pattern (+4, #15)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Letter Patterns",
+      "definition": "Modular alphabetical progression jumping by +4.",
+      "simpleExplanation": "Modular alphabetical progression jumping by +4. Next: **U (+4 after Q)**",
+      "detailedExplanation": "Modular alphabetical progression jumping by +4.\n\n**Pattern Rule:** Advance +4 letter(s) modulo 26\n\n**Formula:** `pos = (pos + 4) mod 26`\n\n**Example Terms:** A, E, I, M, Q, ?\n\n**Next Term:** U (+4 after Q)",
+      "practicalExample": "A, E, I, M, Q, ? → U (+4 after Q)",
+      "patternRule": "Advance +4 letter(s) modulo 26",
+      "formula": "pos = (pos + 4) mod 26",
+      "exampleTerms": "A, E, I, M, Q, ?",
+      "nextTermExplanation": "U (+4 after Q)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in A, E, I, M, Q, ??"
+      ],
+      "searchKeywords": [
+        "alphabet step pattern (+4, #15)",
+        "letter patterns"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sq_gen_90",
+      "canonicalName": "Custom Fibonacci Series #15",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "patterns_and_sequences",
+      "topic": "Classic Sequences",
+      "definition": "Additive recursive sequence seeded with 16 and 18.",
+      "simpleExplanation": "Additive recursive sequence seeded with 16 and 18. Next: **138 (52 + 86 = 138)**",
+      "detailedExplanation": "Additive recursive sequence seeded with 16 and 18.\n\n**Pattern Rule:** Sum the previous two terms\n\n**Formula:** `a_n = a_(n−1) + a_(n−2)`\n\n**Example Terms:** 16, 18, 34, 52, 86, ?\n\n**Next Term:** 138 (52 + 86 = 138)",
+      "practicalExample": "16, 18, 34, 52, 86, ? → 138 (52 + 86 = 138)",
+      "patternRule": "Sum the previous two terms",
+      "formula": "a_n = a_(n−1) + a_(n−2)",
+      "exampleTerms": "16, 18, 34, 52, 86, ?",
+      "nextTermExplanation": "138 (52 + 86 = 138)",
+      "relatedConcepts": [
+        "rs_ar_coding_decoding",
+        "rs_pz_bat_and_ball"
+      ],
+      "commonQuestions": [
+        "What comes next in 16, 18, 34, 52, 86, ??"
+      ],
+      "searchKeywords": [
+        "custom fibonacci series #15",
+        "classic sequences"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    }
+  ]
 }

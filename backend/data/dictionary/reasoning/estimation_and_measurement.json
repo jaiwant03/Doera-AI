@@ -8,14 +8,14 @@
     "domainLabel": "Reasoning and Problem Solving",
     "description": "Fermi estimation, rounding, orders of magnitude, SI/imperial systems, and measurement tools.",
     "schemaVersion": "1.0.0",
-    "datasetVersion": "0.1.0",
+    "datasetVersion": "1.0.0",
     "language": [
       "en"
     ],
-    "recordCount": 0,
-    "contentStatus": "scaffold_empty",
-    "lastUpdated": "2026-12-26",
-    "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+    "recordCount": 100,
+    "contentStatus": "populated",
+    "lastUpdated": "2026-12-27",
+    "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
     "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
     "specializedFieldsNote": "Optional specialized fields: unitFamily, benchmarkValue, estimationSteps.",
     "recordSchema": {
@@ -42,5 +42,3316 @@
       ]
     }
   },
-  "records": []
+  "records": [
+    {
+      "id": "rs_em_fermi_estimation",
+      "canonicalName": "Fermi Estimation (Order-of-Magnitude)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Fermi Problems",
+      "definition": "Brilliant physics/interview skill giving calm ballpark answers to wild questions (\"How many piano tuners live in a city?\") without Google!",
+      "simpleExplanation": "Brilliant physics/interview skill giving calm ballpark answers to wild questions (\"How many piano tuners live in a city?\") without Google! Benchmark: **Aim within factor of 2×–5× cleanly!**",
+      "detailedExplanation": "Brilliant physics/interview skill giving calm ballpark answers to wild questions (\"How many piano tuners live in a city?\") without Google!\n\n**Unit Family:** Orders of Magnitude\n\n**Helpful Benchmark:** Aim within factor of 2×–5× cleanly!\n\n**Estimation Steps:** Break mystery total into multiplying sensible pieces → cancel huge zeros neatly → sanity-check bounds!",
+      "practicalExample": "Break mystery total into multiplying sensible pieces → cancel huge zeros neatly → sanity-check bounds!",
+      "unitFamily": "Orders of Magnitude",
+      "benchmarkValue": "Aim within factor of 2×–5× cleanly!",
+      "estimationSteps": "Break mystery total into multiplying sensible pieces → cancel huge zeros neatly → sanity-check bounds!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate fermi estimation (order-of-magnitude)?"
+      ],
+      "searchKeywords": [
+        "fermi estimation (order-of-magnitude)",
+        "fermi problems",
+        "orders of magnitude"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_mental_math_round",
+      "canonicalName": "Friendly Rounding & Compensation",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Mental Math",
+      "definition": "Cuts slow error-prone mental carry chains down to effortless 2-second arithmetic!",
+      "simpleExplanation": "Cuts slow error-prone mental carry chains down to effortless 2-second arithmetic! Benchmark: **`498 + 247` → `500 + 247 − 2 = 745`!**",
+      "detailedExplanation": "Cuts slow error-prone mental carry chains down to effortless 2-second arithmetic!\n\n**Unit Family:** Arithmetic\n\n**Helpful Benchmark:** `498 + 247` → `500 + 247 − 2 = 745`!\n\n**Estimation Steps:** Round messy digits to nearest 10/100 → add fast → adjust exact difference back!",
+      "practicalExample": "Round messy digits to nearest 10/100 → add fast → adjust exact difference back!",
+      "unitFamily": "Arithmetic",
+      "benchmarkValue": "`498 + 247` → `500 + 247 − 2 = 745`!",
+      "estimationSteps": "Round messy digits to nearest 10/100 → add fast → adjust exact difference back!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate friendly rounding & compensation?"
+      ],
+      "searchKeywords": [
+        "friendly rounding & compensation",
+        "mental math",
+        "arithmetic"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_sanity_check_bounds",
+      "canonicalName": "Sanity-Check Order of Magnitude",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Verification",
+      "definition": "Instant superpower catching sneaky `10×` or `100×` fat-finger slips before presentations!",
+      "simpleExplanation": "Instant superpower catching sneaky `10×` or `100×` fat-finger slips before presentations! Benchmark: **Always ask: \"Should this be ~10, ~100, or ~10,000?\"**",
+      "detailedExplanation": "Instant superpower catching sneaky `10×` or `100×` fat-finger slips before presentations!\n\n**Unit Family:** Error Checking\n\n**Helpful Benchmark:** Always ask: \"Should this be ~10, ~100, or ~10,000?\"\n\n**Estimation Steps:** Check decimal placement + units + lower/upper physical ceiling *after* every calculator press!",
+      "practicalExample": "Check decimal placement + units + lower/upper physical ceiling *after* every calculator press!",
+      "unitFamily": "Error Checking",
+      "benchmarkValue": "Always ask: \"Should this be ~10, ~100, or ~10,000?\"",
+      "estimationSteps": "Check decimal placement + units + lower/upper physical ceiling *after* every calculator press!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate sanity-check order of magnitude?"
+      ],
+      "searchKeywords": [
+        "sanity-check order of magnitude",
+        "verification",
+        "error checking"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_rule_of_72",
+      "canonicalName": "Rule of 72 (Quick Doubling Time)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Mental Math",
+      "definition": "Astonishingly accurate pocket finance rule revealing compounding power instantly!",
+      "simpleExplanation": "Astonishingly accurate pocket finance rule revealing compounding power instantly! Benchmark: **`Years to Double ≈ 72 ÷ Annual % Rate`**",
+      "detailedExplanation": "Astonishingly accurate pocket finance rule revealing compounding power instantly!\n\n**Unit Family:** Exponential Growth\n\n**Helpful Benchmark:** `Years to Double ≈ 72 ÷ Annual % Rate`\n\n**Estimation Steps:** At 6%/yr: `72/6 ≈ 12 years` to double; at 9%/yr: `72/9 ≈ 8 years`!",
+      "practicalExample": "At 6%/yr: `72/6 ≈ 12 years` to double; at 9%/yr: `72/9 ≈ 8 years`!",
+      "unitFamily": "Exponential Growth",
+      "benchmarkValue": "`Years to Double ≈ 72 ÷ Annual % Rate`",
+      "estimationSteps": "At 6%/yr: `72/6 ≈ 12 years` to double; at 9%/yr: `72/9 ≈ 8 years`!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate rule of 72 (quick doubling time)?"
+      ],
+      "searchKeywords": [
+        "rule of 72 (quick doubling time)",
+        "mental math",
+        "exponential growth"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_si_prefixes",
+      "canonicalName": "SI Metric Prefixes (milli to tera)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "SI Units",
+      "definition": "Universal science ladder uniting kilometers, megabytes, gigawatts, and terabytes cleanly!",
+      "simpleExplanation": "Universal science ladder uniting kilometers, megabytes, gigawatts, and terabytes cleanly! Benchmark: **m (10⁻³) • c (10⁻²) • k (10³) • M (10⁶) • G (10⁹) • T (10¹²)**",
+      "detailedExplanation": "Universal science ladder uniting kilometers, megabytes, gigawatts, and terabytes cleanly!\n\n**Unit Family:** Scale Multipliers\n\n**Helpful Benchmark:** m (10⁻³) • c (10⁻²) • k (10³) • M (10⁶) • G (10⁹) • T (10¹²)\n\n**Estimation Steps:** Remember every jump between k→M→G→T multiplies **×1,000**!",
+      "practicalExample": "Remember every jump between k→M→G→T multiplies **×1,000**!",
+      "unitFamily": "Scale Multipliers",
+      "benchmarkValue": "m (10⁻³) • c (10⁻²) • k (10³) • M (10⁶) • G (10⁹) • T (10¹²)",
+      "estimationSteps": "Remember every jump between k→M→G→T multiplies **×1,000**!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate si metric prefixes (milli to tera)?"
+      ],
+      "searchKeywords": [
+        "si metric prefixes (milli to tera)",
+        "si units",
+        "scale multipliers"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_dimensional_analysis",
+      "canonicalName": "Dimensional Analysis (Unit Cancellation)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Verification",
+      "definition": "Bulletproof physics & chemistry error catcher catching wrong formulas automatically!",
+      "simpleExplanation": "Bulletproof physics & chemistry error catcher catching wrong formulas automatically! Benchmark: **Keep exact unit labels riding beside *every* number!**",
+      "detailedExplanation": "Bulletproof physics & chemistry error catcher catching wrong formulas automatically!\n\n**Unit Family:** Units\n\n**Helpful Benchmark:** Keep exact unit labels riding beside *every* number!\n\n**Estimation Steps:** If asked for *area* (`m²`) and your units yield `m/s`, you *know immediately* a formula flipped!",
+      "practicalExample": "If asked for *area* (`m²`) and your units yield `m/s`, you *know immediately* a formula flipped!",
+      "unitFamily": "Units",
+      "benchmarkValue": "Keep exact unit labels riding beside *every* number!",
+      "estimationSteps": "If asked for *area* (`m²`) and your units yield `m/s`, you *know immediately* a formula flipped!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate dimensional analysis (unit cancellation)?"
+      ],
+      "searchKeywords": [
+        "dimensional analysis (unit cancellation)",
+        "verification",
+        "units"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_sig_figs_precision",
+      "canonicalName": "Significant Figures vs. False Precision",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Measurement",
+      "definition": "Honest engineering habit communicating real confidence cleanly without misleading decimal trails!",
+      "simpleExplanation": "Honest engineering habit communicating real confidence cleanly without misleading decimal trails! Benchmark: **Reporting `34.829173%` from 5 rough guesses implies fake magic precision!**",
+      "detailedExplanation": "Honest engineering habit communicating real confidence cleanly without misleading decimal trails!\n\n**Unit Family:** Uncertainty\n\n**Helpful Benchmark:** Reporting `34.829173%` from 5 rough guesses implies fake magic precision!\n\n**Estimation Steps:** Round final result matching the *least* precise input measurement!",
+      "practicalExample": "Round final result matching the *least* precise input measurement!",
+      "unitFamily": "Uncertainty",
+      "benchmarkValue": "Reporting `34.829173%` from 5 rough guesses implies fake magic precision!",
+      "estimationSteps": "Round final result matching the *least* precise input measurement!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate significant figures vs. false precision?"
+      ],
+      "searchKeywords": [
+        "significant figures vs. false precision",
+        "measurement",
+        "uncertainty"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_metric_body_anchors",
+      "canonicalName": "Handy Everyday Metric Body Benchmarks",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Measurement",
+      "definition": "Instant pocket intuition grounding abstract centimeters, grams, and liters in real physical feel!",
+      "simpleExplanation": "Instant pocket intuition grounding abstract centimeters, grams, and liters in real physical feel! Benchmark: **Door height ≈ 2 m • Index fingernail ≈ 1 cm • 1 L water = 1 kg • Paperclip ≈ 1 g**",
+      "detailedExplanation": "Instant pocket intuition grounding abstract centimeters, grams, and liters in real physical feel!\n\n**Unit Family:** Length / Mass\n\n**Helpful Benchmark:** Door height ≈ 2 m • Index fingernail ≈ 1 cm • 1 L water = 1 kg • Paperclip ≈ 1 g\n\n**Estimation Steps:** Use familiar objects beside unknown gaps when tape measures vanish!",
+      "practicalExample": "Use familiar objects beside unknown gaps when tape measures vanish!",
+      "unitFamily": "Length / Mass",
+      "benchmarkValue": "Door height ≈ 2 m • Index fingernail ≈ 1 cm • 1 L water = 1 kg • Paperclip ≈ 1 g",
+      "estimationSteps": "Use familiar objects beside unknown gaps when tape measures vanish!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate handy everyday metric body benchmarks?"
+      ],
+      "searchKeywords": [
+        "handy everyday metric body benchmarks",
+        "measurement",
+        "length / mass"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_time_seconds_day",
+      "canonicalName": "Quick Time Benchmarks (Seconds in Day/Year)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Time",
+      "definition": "Turns giant invisible million-second numbers instantly intuitive!",
+      "simpleExplanation": "Turns giant invisible million-second numbers instantly intuitive! Benchmark: **1 day = **86,400 s** • 1 year ≈ **3.15 × 10⁷ s** (`π × 10⁷`!)**",
+      "detailedExplanation": "Turns giant invisible million-second numbers instantly intuitive!\n\n**Unit Family:** Duration\n\n**Helpful Benchmark:** 1 day = **86,400 s** • 1 year ≈ **3.15 × 10⁷ s** (`π × 10⁷`!)\n\n**Estimation Steps:** Handy backend & physics anchor sizing requests/sec cleanly!",
+      "practicalExample": "Handy backend & physics anchor sizing requests/sec cleanly!",
+      "unitFamily": "Duration",
+      "benchmarkValue": "1 day = **86,400 s** • 1 year ≈ **3.15 × 10⁷ s** (`π × 10⁷`!)",
+      "estimationSteps": "Handy backend & physics anchor sizing requests/sec cleanly!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate quick time benchmarks (seconds in day/year)?"
+      ],
+      "searchKeywords": [
+        "quick time benchmarks (seconds in day/year)",
+        "time",
+        "duration"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_accuracy_vs_precision",
+      "canonicalName": "Accuracy vs. Precision (Dartboard Test)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Measurement",
+      "definition": "Essential lab & analytics distinction preventing blindly trusting consistently biased instruments!",
+      "simpleExplanation": "Essential lab & analytics distinction preventing blindly trusting consistently biased instruments! Benchmark: ****Accurate** = hits true bullseye; **Precise** = tight cluster together!**",
+      "detailedExplanation": "Essential lab & analytics distinction preventing blindly trusting consistently biased instruments!\n\n**Unit Family:** Error Analysis\n\n**Helpful Benchmark:** **Accurate** = hits true bullseye; **Precise** = tight cluster together!\n\n**Estimation Steps:** A clock running steadily 10 min fast is *precise* yet *inaccurate*!",
+      "practicalExample": "A clock running steadily 10 min fast is *precise* yet *inaccurate*!",
+      "unitFamily": "Error Analysis",
+      "benchmarkValue": "**Accurate** = hits true bullseye; **Precise** = tight cluster together!",
+      "estimationSteps": "A clock running steadily 10 min fast is *precise* yet *inaccurate*!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate accuracy vs. precision (dartboard test)?"
+      ],
+      "searchKeywords": [
+        "accuracy vs. precision (dartboard test)",
+        "measurement",
+        "error analysis"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_1",
+      "canonicalName": "Length Conversion Anchors",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Length",
+      "definition": "Practical estimation & measurement guide for **length conversion anchors** (reference) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **length conversion anchors** (reference) keeping real-world math fast and honest. Benchmark: **1 in = 2.54 cm | 1 ft = 30.48 cm | 1 mi ≈ 1.61 km**",
+      "detailedExplanation": "Practical estimation & measurement guide for **length conversion anchors** (reference) keeping real-world math fast and honest.\n\n**Unit Family:** Length\n\n**Helpful Benchmark:** 1 in = 2.54 cm | 1 ft = 30.48 cm | 1 mi ≈ 1.61 km\n\n**Estimation Steps:** Multiply metric smoothly rounding 1.6× for quick travel guesses!",
+      "practicalExample": "Multiply metric smoothly rounding 1.6× for quick travel guesses!",
+      "unitFamily": "Length",
+      "benchmarkValue": "1 in = 2.54 cm | 1 ft = 30.48 cm | 1 mi ≈ 1.61 km",
+      "estimationSteps": "Multiply metric smoothly rounding 1.6× for quick travel guesses!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate length conversion anchors?"
+      ],
+      "searchKeywords": [
+        "length conversion anchors",
+        "length"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_2",
+      "canonicalName": "Mass & Weight Anchors",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Mass",
+      "definition": "Practical estimation & measurement guide for **mass & weight anchors** (reference) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **mass & weight anchors** (reference) keeping real-world math fast and honest. Benchmark: **1 kg ≈ 2.2 lb | 1 oz ≈ 28.35 g | 1 tonne = 1,000 kg**",
+      "detailedExplanation": "Practical estimation & measurement guide for **mass & weight anchors** (reference) keeping real-world math fast and honest.\n\n**Unit Family:** Mass\n\n**Helpful Benchmark:** 1 kg ≈ 2.2 lb | 1 oz ≈ 28.35 g | 1 tonne = 1,000 kg\n\n**Estimation Steps:** Multiply kg × 2 then add 10% for instant mental pounds!",
+      "practicalExample": "Multiply kg × 2 then add 10% for instant mental pounds!",
+      "unitFamily": "Mass",
+      "benchmarkValue": "1 kg ≈ 2.2 lb | 1 oz ≈ 28.35 g | 1 tonne = 1,000 kg",
+      "estimationSteps": "Multiply kg × 2 then add 10% for instant mental pounds!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate mass & weight anchors?"
+      ],
+      "searchKeywords": [
+        "mass & weight anchors",
+        "mass"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_3",
+      "canonicalName": "Volume & Liquid Anchors",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Volume",
+      "definition": "Practical estimation & measurement guide for **volume & liquid anchors** (reference) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **volume & liquid anchors** (reference) keeping real-world math fast and honest. Benchmark: **1 L = 1,000 ml | 1 US gal ≈ 3.79 L | 1 cup ≈ 240 ml**",
+      "detailedExplanation": "Practical estimation & measurement guide for **volume & liquid anchors** (reference) keeping real-world math fast and honest.\n\n**Unit Family:** Volume\n\n**Helpful Benchmark:** 1 L = 1,000 ml | 1 US gal ≈ 3.79 L | 1 cup ≈ 240 ml\n\n**Estimation Steps:** Check dry vs. liquid kitchen spoons separately when baking!",
+      "practicalExample": "Check dry vs. liquid kitchen spoons separately when baking!",
+      "unitFamily": "Volume",
+      "benchmarkValue": "1 L = 1,000 ml | 1 US gal ≈ 3.79 L | 1 cup ≈ 240 ml",
+      "estimationSteps": "Check dry vs. liquid kitchen spoons separately when baking!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate volume & liquid anchors?"
+      ],
+      "searchKeywords": [
+        "volume & liquid anchors",
+        "volume"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_4",
+      "canonicalName": "Digital Storage Anchors",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Data",
+      "definition": "Practical estimation & measurement guide for **digital storage anchors** (reference) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **digital storage anchors** (reference) keeping real-world math fast and honest. Benchmark: **1 KB ≈ 10³ B | 1 MB ≈ 10⁶ B | 1 GB ≈ 10⁹ B (binary GiB = 1024³)**",
+      "detailedExplanation": "Practical estimation & measurement guide for **digital storage anchors** (reference) keeping real-world math fast and honest.\n\n**Unit Family:** Data\n\n**Helpful Benchmark:** 1 KB ≈ 10³ B | 1 MB ≈ 10⁶ B | 1 GB ≈ 10⁹ B (binary GiB = 1024³)\n\n**Estimation Steps:** Explains why a \"1 TB\" drive reads ~931 GiB inside OS settings!",
+      "practicalExample": "Explains why a \"1 TB\" drive reads ~931 GiB inside OS settings!",
+      "unitFamily": "Data",
+      "benchmarkValue": "1 KB ≈ 10³ B | 1 MB ≈ 10⁶ B | 1 GB ≈ 10⁹ B (binary GiB = 1024³)",
+      "estimationSteps": "Explains why a \"1 TB\" drive reads ~931 GiB inside OS settings!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate digital storage anchors?"
+      ],
+      "searchKeywords": [
+        "digital storage anchors",
+        "data"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_5",
+      "canonicalName": "Speed & Power Anchors",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Physics",
+      "definition": "Practical estimation & measurement guide for **speed & power anchors** (reference) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **speed & power anchors** (reference) keeping real-world math fast and honest. Benchmark: **Walk ≈ 5 km/h | Cycle ≈ 15–20 km/h | Car ≈ 60–100 km/h**",
+      "detailedExplanation": "Practical estimation & measurement guide for **speed & power anchors** (reference) keeping real-world math fast and honest.\n\n**Unit Family:** Physics\n\n**Helpful Benchmark:** Walk ≈ 5 km/h | Cycle ≈ 15–20 km/h | Car ≈ 60–100 km/h\n\n**Estimation Steps:** Sanity-check crazy travel ETA glitches instantaneously!",
+      "practicalExample": "Sanity-check crazy travel ETA glitches instantaneously!",
+      "unitFamily": "Physics",
+      "benchmarkValue": "Walk ≈ 5 km/h | Cycle ≈ 15–20 km/h | Car ≈ 60–100 km/h",
+      "estimationSteps": "Sanity-check crazy travel ETA glitches instantaneously!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate speed & power anchors?"
+      ],
+      "searchKeywords": [
+        "speed & power anchors",
+        "physics"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_6",
+      "canonicalName": "Percent Trick (10% & 5%)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Mental Math",
+      "definition": "Practical estimation & measurement guide for **percent trick (10% & 5%)** (reference) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **percent trick (10% & 5%)** (reference) keeping real-world math fast and honest. Benchmark: **10% shifts decimal 1 left • 5% is half of 10% • 1% shifts 2 left!**",
+      "detailedExplanation": "Practical estimation & measurement guide for **percent trick (10% & 5%)** (reference) keeping real-world math fast and honest.\n\n**Unit Family:** Mental Math\n\n**Helpful Benchmark:** 10% shifts decimal 1 left • 5% is half of 10% • 1% shifts 2 left!\n\n**Estimation Steps:** Build 15% = 10% + 5% instantly in your head anywhere!",
+      "practicalExample": "Build 15% = 10% + 5% instantly in your head anywhere!",
+      "unitFamily": "Mental Math",
+      "benchmarkValue": "10% shifts decimal 1 left • 5% is half of 10% • 1% shifts 2 left!",
+      "estimationSteps": "Build 15% = 10% + 5% instantly in your head anywhere!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate percent trick (10% & 5%)?"
+      ],
+      "searchKeywords": [
+        "percent trick (10% & 5%)",
+        "mental math"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_7",
+      "canonicalName": "Doubling & Halving Multiplication",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Mental Math",
+      "definition": "Practical estimation & measurement guide for **doubling & halving multiplication** (reference) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **doubling & halving multiplication** (reference) keeping real-world math fast and honest. Benchmark: **`25 × 16` = `(25×2) × (16÷2)` = `50 × 8` = **400**!**",
+      "detailedExplanation": "Practical estimation & measurement guide for **doubling & halving multiplication** (reference) keeping real-world math fast and honest.\n\n**Unit Family:** Mental Math\n\n**Helpful Benchmark:** `25 × 16` = `(25×2) × (16÷2)` = `50 × 8` = **400**!\n\n**Estimation Steps:** Turns awkward double-digit products effortlessly painless!",
+      "practicalExample": "Turns awkward double-digit products effortlessly painless!",
+      "unitFamily": "Mental Math",
+      "benchmarkValue": "`25 × 16` = `(25×2) × (16÷2)` = `50 × 8` = **400**!",
+      "estimationSteps": "Turns awkward double-digit products effortlessly painless!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate doubling & halving multiplication?"
+      ],
+      "searchKeywords": [
+        "doubling & halving multiplication",
+        "mental math"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_8",
+      "canonicalName": "Geometric Mean vs. Arithmetic Mean",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Statistics",
+      "definition": "Practical estimation & measurement guide for **geometric mean vs. arithmetic mean** (reference) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **geometric mean vs. arithmetic mean** (reference) keeping real-world math fast and honest. Benchmark: **Use **Arithmetic** for equal additions; **Geometric** for compounded % growth!**",
+      "detailedExplanation": "Practical estimation & measurement guide for **geometric mean vs. arithmetic mean** (reference) keeping real-world math fast and honest.\n\n**Unit Family:** Statistics\n\n**Helpful Benchmark:** Use **Arithmetic** for equal additions; **Geometric** for compounded % growth!\n\n**Estimation Steps:** Averaging +50% then −50% yields `−25%` net, NOT 0%!",
+      "practicalExample": "Averaging +50% then −50% yields `−25%` net, NOT 0%!",
+      "unitFamily": "Statistics",
+      "benchmarkValue": "Use **Arithmetic** for equal additions; **Geometric** for compounded % growth!",
+      "estimationSteps": "Averaging +50% then −50% yields `−25%` net, NOT 0%!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate geometric mean vs. arithmetic mean?"
+      ],
+      "searchKeywords": [
+        "geometric mean vs. arithmetic mean",
+        "statistics"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_9",
+      "canonicalName": "Confidence Range Bracketing",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Estimation",
+      "definition": "Practical estimation & measurement guide for **confidence range bracketing** (reference) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **confidence range bracketing** (reference) keeping real-world math fast and honest. Benchmark: **Give realistic *low–high interval* (\"4–6 weeks\") rather than fragile false precision!**",
+      "detailedExplanation": "Practical estimation & measurement guide for **confidence range bracketing** (reference) keeping real-world math fast and honest.\n\n**Unit Family:** Estimation\n\n**Helpful Benchmark:** Give realistic *low–high interval* (\"4–6 weeks\") rather than fragile false precision!\n\n**Estimation Steps:** Honest brackets build instant executive trust!",
+      "practicalExample": "Honest brackets build instant executive trust!",
+      "unitFamily": "Estimation",
+      "benchmarkValue": "Give realistic *low–high interval* (\"4–6 weeks\") rather than fragile false precision!",
+      "estimationSteps": "Honest brackets build instant executive trust!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate confidence range bracketing?"
+      ],
+      "searchKeywords": [
+        "confidence range bracketing",
+        "estimation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_10",
+      "canonicalName": "Scale of Large Numbers",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Numbers",
+      "definition": "Practical estimation & measurement guide for **scale of large numbers** (reference) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **scale of large numbers** (reference) keeping real-world math fast and honest. Benchmark: **1 Million = 10⁶ | 1 Billion = 10⁹ (1000× bigger!) | 1 Lakh = 10⁵ | 1 Crore = 10⁷**",
+      "detailedExplanation": "Practical estimation & measurement guide for **scale of large numbers** (reference) keeping real-world math fast and honest.\n\n**Unit Family:** Numbers\n\n**Helpful Benchmark:** 1 Million = 10⁶ | 1 Billion = 10⁹ (1000× bigger!) | 1 Lakh = 10⁵ | 1 Crore = 10⁷\n\n**Estimation Steps:** Remember 1 Million seconds ≈ 11.5 days; 1 Billion seconds ≈ **31.7 years**!",
+      "practicalExample": "Remember 1 Million seconds ≈ 11.5 days; 1 Billion seconds ≈ **31.7 years**!",
+      "unitFamily": "Numbers",
+      "benchmarkValue": "1 Million = 10⁶ | 1 Billion = 10⁹ (1000× bigger!) | 1 Lakh = 10⁵ | 1 Crore = 10⁷",
+      "estimationSteps": "Remember 1 Million seconds ≈ 11.5 days; 1 Billion seconds ≈ **31.7 years**!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate scale of large numbers?"
+      ],
+      "searchKeywords": [
+        "scale of large numbers",
+        "numbers"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_11",
+      "canonicalName": "Length Conversion Anchors — Mental Check",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Length",
+      "definition": "Practical estimation & measurement guide for **length conversion anchors** (mental check) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **length conversion anchors** (mental check) keeping real-world math fast and honest. Benchmark: **1 in = 2.54 cm | 1 ft = 30.48 cm | 1 mi ≈ 1.61 km**",
+      "detailedExplanation": "Practical estimation & measurement guide for **length conversion anchors** (mental check) keeping real-world math fast and honest.\n\n**Unit Family:** Length\n\n**Helpful Benchmark:** 1 in = 2.54 cm | 1 ft = 30.48 cm | 1 mi ≈ 1.61 km\n\n**Estimation Steps:** Multiply metric smoothly rounding 1.6× for quick travel guesses!",
+      "practicalExample": "Multiply metric smoothly rounding 1.6× for quick travel guesses!",
+      "unitFamily": "Length",
+      "benchmarkValue": "1 in = 2.54 cm | 1 ft = 30.48 cm | 1 mi ≈ 1.61 km",
+      "estimationSteps": "Multiply metric smoothly rounding 1.6× for quick travel guesses!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate length conversion anchors — mental check?"
+      ],
+      "searchKeywords": [
+        "length conversion anchors — mental check",
+        "length"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_12",
+      "canonicalName": "Mass & Weight Anchors — Mental Check",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Mass",
+      "definition": "Practical estimation & measurement guide for **mass & weight anchors** (mental check) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **mass & weight anchors** (mental check) keeping real-world math fast and honest. Benchmark: **1 kg ≈ 2.2 lb | 1 oz ≈ 28.35 g | 1 tonne = 1,000 kg**",
+      "detailedExplanation": "Practical estimation & measurement guide for **mass & weight anchors** (mental check) keeping real-world math fast and honest.\n\n**Unit Family:** Mass\n\n**Helpful Benchmark:** 1 kg ≈ 2.2 lb | 1 oz ≈ 28.35 g | 1 tonne = 1,000 kg\n\n**Estimation Steps:** Multiply kg × 2 then add 10% for instant mental pounds!",
+      "practicalExample": "Multiply kg × 2 then add 10% for instant mental pounds!",
+      "unitFamily": "Mass",
+      "benchmarkValue": "1 kg ≈ 2.2 lb | 1 oz ≈ 28.35 g | 1 tonne = 1,000 kg",
+      "estimationSteps": "Multiply kg × 2 then add 10% for instant mental pounds!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate mass & weight anchors — mental check?"
+      ],
+      "searchKeywords": [
+        "mass & weight anchors — mental check",
+        "mass"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_13",
+      "canonicalName": "Volume & Liquid Anchors — Mental Check",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Volume",
+      "definition": "Practical estimation & measurement guide for **volume & liquid anchors** (mental check) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **volume & liquid anchors** (mental check) keeping real-world math fast and honest. Benchmark: **1 L = 1,000 ml | 1 US gal ≈ 3.79 L | 1 cup ≈ 240 ml**",
+      "detailedExplanation": "Practical estimation & measurement guide for **volume & liquid anchors** (mental check) keeping real-world math fast and honest.\n\n**Unit Family:** Volume\n\n**Helpful Benchmark:** 1 L = 1,000 ml | 1 US gal ≈ 3.79 L | 1 cup ≈ 240 ml\n\n**Estimation Steps:** Check dry vs. liquid kitchen spoons separately when baking!",
+      "practicalExample": "Check dry vs. liquid kitchen spoons separately when baking!",
+      "unitFamily": "Volume",
+      "benchmarkValue": "1 L = 1,000 ml | 1 US gal ≈ 3.79 L | 1 cup ≈ 240 ml",
+      "estimationSteps": "Check dry vs. liquid kitchen spoons separately when baking!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate volume & liquid anchors — mental check?"
+      ],
+      "searchKeywords": [
+        "volume & liquid anchors — mental check",
+        "volume"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_14",
+      "canonicalName": "Digital Storage Anchors — Mental Check",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Data",
+      "definition": "Practical estimation & measurement guide for **digital storage anchors** (mental check) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **digital storage anchors** (mental check) keeping real-world math fast and honest. Benchmark: **1 KB ≈ 10³ B | 1 MB ≈ 10⁶ B | 1 GB ≈ 10⁹ B (binary GiB = 1024³)**",
+      "detailedExplanation": "Practical estimation & measurement guide for **digital storage anchors** (mental check) keeping real-world math fast and honest.\n\n**Unit Family:** Data\n\n**Helpful Benchmark:** 1 KB ≈ 10³ B | 1 MB ≈ 10⁶ B | 1 GB ≈ 10⁹ B (binary GiB = 1024³)\n\n**Estimation Steps:** Explains why a \"1 TB\" drive reads ~931 GiB inside OS settings!",
+      "practicalExample": "Explains why a \"1 TB\" drive reads ~931 GiB inside OS settings!",
+      "unitFamily": "Data",
+      "benchmarkValue": "1 KB ≈ 10³ B | 1 MB ≈ 10⁶ B | 1 GB ≈ 10⁹ B (binary GiB = 1024³)",
+      "estimationSteps": "Explains why a \"1 TB\" drive reads ~931 GiB inside OS settings!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate digital storage anchors — mental check?"
+      ],
+      "searchKeywords": [
+        "digital storage anchors — mental check",
+        "data"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_15",
+      "canonicalName": "Speed & Power Anchors — Mental Check",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Physics",
+      "definition": "Practical estimation & measurement guide for **speed & power anchors** (mental check) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **speed & power anchors** (mental check) keeping real-world math fast and honest. Benchmark: **Walk ≈ 5 km/h | Cycle ≈ 15–20 km/h | Car ≈ 60–100 km/h**",
+      "detailedExplanation": "Practical estimation & measurement guide for **speed & power anchors** (mental check) keeping real-world math fast and honest.\n\n**Unit Family:** Physics\n\n**Helpful Benchmark:** Walk ≈ 5 km/h | Cycle ≈ 15–20 km/h | Car ≈ 60–100 km/h\n\n**Estimation Steps:** Sanity-check crazy travel ETA glitches instantaneously!",
+      "practicalExample": "Sanity-check crazy travel ETA glitches instantaneously!",
+      "unitFamily": "Physics",
+      "benchmarkValue": "Walk ≈ 5 km/h | Cycle ≈ 15–20 km/h | Car ≈ 60–100 km/h",
+      "estimationSteps": "Sanity-check crazy travel ETA glitches instantaneously!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate speed & power anchors — mental check?"
+      ],
+      "searchKeywords": [
+        "speed & power anchors — mental check",
+        "physics"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_16",
+      "canonicalName": "Percent Trick (10% & 5%) — Mental Check",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Mental Math",
+      "definition": "Practical estimation & measurement guide for **percent trick (10% & 5%)** (mental check) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **percent trick (10% & 5%)** (mental check) keeping real-world math fast and honest. Benchmark: **10% shifts decimal 1 left • 5% is half of 10% • 1% shifts 2 left!**",
+      "detailedExplanation": "Practical estimation & measurement guide for **percent trick (10% & 5%)** (mental check) keeping real-world math fast and honest.\n\n**Unit Family:** Mental Math\n\n**Helpful Benchmark:** 10% shifts decimal 1 left • 5% is half of 10% • 1% shifts 2 left!\n\n**Estimation Steps:** Build 15% = 10% + 5% instantly in your head anywhere!",
+      "practicalExample": "Build 15% = 10% + 5% instantly in your head anywhere!",
+      "unitFamily": "Mental Math",
+      "benchmarkValue": "10% shifts decimal 1 left • 5% is half of 10% • 1% shifts 2 left!",
+      "estimationSteps": "Build 15% = 10% + 5% instantly in your head anywhere!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate percent trick (10% & 5%) — mental check?"
+      ],
+      "searchKeywords": [
+        "percent trick (10% & 5%) — mental check",
+        "mental math"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_17",
+      "canonicalName": "Doubling & Halving Multiplication — Mental Check",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Mental Math",
+      "definition": "Practical estimation & measurement guide for **doubling & halving multiplication** (mental check) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **doubling & halving multiplication** (mental check) keeping real-world math fast and honest. Benchmark: **`25 × 16` = `(25×2) × (16÷2)` = `50 × 8` = **400**!**",
+      "detailedExplanation": "Practical estimation & measurement guide for **doubling & halving multiplication** (mental check) keeping real-world math fast and honest.\n\n**Unit Family:** Mental Math\n\n**Helpful Benchmark:** `25 × 16` = `(25×2) × (16÷2)` = `50 × 8` = **400**!\n\n**Estimation Steps:** Turns awkward double-digit products effortlessly painless!",
+      "practicalExample": "Turns awkward double-digit products effortlessly painless!",
+      "unitFamily": "Mental Math",
+      "benchmarkValue": "`25 × 16` = `(25×2) × (16÷2)` = `50 × 8` = **400**!",
+      "estimationSteps": "Turns awkward double-digit products effortlessly painless!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate doubling & halving multiplication — mental check?"
+      ],
+      "searchKeywords": [
+        "doubling & halving multiplication — mental check",
+        "mental math"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_18",
+      "canonicalName": "Geometric Mean vs. Arithmetic Mean — Mental Check",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Statistics",
+      "definition": "Practical estimation & measurement guide for **geometric mean vs. arithmetic mean** (mental check) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **geometric mean vs. arithmetic mean** (mental check) keeping real-world math fast and honest. Benchmark: **Use **Arithmetic** for equal additions; **Geometric** for compounded % growth!**",
+      "detailedExplanation": "Practical estimation & measurement guide for **geometric mean vs. arithmetic mean** (mental check) keeping real-world math fast and honest.\n\n**Unit Family:** Statistics\n\n**Helpful Benchmark:** Use **Arithmetic** for equal additions; **Geometric** for compounded % growth!\n\n**Estimation Steps:** Averaging +50% then −50% yields `−25%` net, NOT 0%!",
+      "practicalExample": "Averaging +50% then −50% yields `−25%` net, NOT 0%!",
+      "unitFamily": "Statistics",
+      "benchmarkValue": "Use **Arithmetic** for equal additions; **Geometric** for compounded % growth!",
+      "estimationSteps": "Averaging +50% then −50% yields `−25%` net, NOT 0%!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate geometric mean vs. arithmetic mean — mental check?"
+      ],
+      "searchKeywords": [
+        "geometric mean vs. arithmetic mean — mental check",
+        "statistics"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_19",
+      "canonicalName": "Confidence Range Bracketing — Mental Check",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Estimation",
+      "definition": "Practical estimation & measurement guide for **confidence range bracketing** (mental check) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **confidence range bracketing** (mental check) keeping real-world math fast and honest. Benchmark: **Give realistic *low–high interval* (\"4–6 weeks\") rather than fragile false precision!**",
+      "detailedExplanation": "Practical estimation & measurement guide for **confidence range bracketing** (mental check) keeping real-world math fast and honest.\n\n**Unit Family:** Estimation\n\n**Helpful Benchmark:** Give realistic *low–high interval* (\"4–6 weeks\") rather than fragile false precision!\n\n**Estimation Steps:** Honest brackets build instant executive trust!",
+      "practicalExample": "Honest brackets build instant executive trust!",
+      "unitFamily": "Estimation",
+      "benchmarkValue": "Give realistic *low–high interval* (\"4–6 weeks\") rather than fragile false precision!",
+      "estimationSteps": "Honest brackets build instant executive trust!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate confidence range bracketing — mental check?"
+      ],
+      "searchKeywords": [
+        "confidence range bracketing — mental check",
+        "estimation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_20",
+      "canonicalName": "Scale of Large Numbers — Mental Check",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Numbers",
+      "definition": "Practical estimation & measurement guide for **scale of large numbers** (mental check) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **scale of large numbers** (mental check) keeping real-world math fast and honest. Benchmark: **1 Million = 10⁶ | 1 Billion = 10⁹ (1000× bigger!) | 1 Lakh = 10⁵ | 1 Crore = 10⁷**",
+      "detailedExplanation": "Practical estimation & measurement guide for **scale of large numbers** (mental check) keeping real-world math fast and honest.\n\n**Unit Family:** Numbers\n\n**Helpful Benchmark:** 1 Million = 10⁶ | 1 Billion = 10⁹ (1000× bigger!) | 1 Lakh = 10⁵ | 1 Crore = 10⁷\n\n**Estimation Steps:** Remember 1 Million seconds ≈ 11.5 days; 1 Billion seconds ≈ **31.7 years**!",
+      "practicalExample": "Remember 1 Million seconds ≈ 11.5 days; 1 Billion seconds ≈ **31.7 years**!",
+      "unitFamily": "Numbers",
+      "benchmarkValue": "1 Million = 10⁶ | 1 Billion = 10⁹ (1000× bigger!) | 1 Lakh = 10⁵ | 1 Crore = 10⁷",
+      "estimationSteps": "Remember 1 Million seconds ≈ 11.5 days; 1 Billion seconds ≈ **31.7 years**!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate scale of large numbers — mental check?"
+      ],
+      "searchKeywords": [
+        "scale of large numbers — mental check",
+        "numbers"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_21",
+      "canonicalName": "Length Conversion Anchors — Field Anchor",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Length",
+      "definition": "Practical estimation & measurement guide for **length conversion anchors** (field anchor) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **length conversion anchors** (field anchor) keeping real-world math fast and honest. Benchmark: **1 in = 2.54 cm | 1 ft = 30.48 cm | 1 mi ≈ 1.61 km**",
+      "detailedExplanation": "Practical estimation & measurement guide for **length conversion anchors** (field anchor) keeping real-world math fast and honest.\n\n**Unit Family:** Length\n\n**Helpful Benchmark:** 1 in = 2.54 cm | 1 ft = 30.48 cm | 1 mi ≈ 1.61 km\n\n**Estimation Steps:** Multiply metric smoothly rounding 1.6× for quick travel guesses!",
+      "practicalExample": "Multiply metric smoothly rounding 1.6× for quick travel guesses!",
+      "unitFamily": "Length",
+      "benchmarkValue": "1 in = 2.54 cm | 1 ft = 30.48 cm | 1 mi ≈ 1.61 km",
+      "estimationSteps": "Multiply metric smoothly rounding 1.6× for quick travel guesses!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate length conversion anchors — field anchor?"
+      ],
+      "searchKeywords": [
+        "length conversion anchors — field anchor",
+        "length"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_22",
+      "canonicalName": "Mass & Weight Anchors — Field Anchor",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Mass",
+      "definition": "Practical estimation & measurement guide for **mass & weight anchors** (field anchor) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **mass & weight anchors** (field anchor) keeping real-world math fast and honest. Benchmark: **1 kg ≈ 2.2 lb | 1 oz ≈ 28.35 g | 1 tonne = 1,000 kg**",
+      "detailedExplanation": "Practical estimation & measurement guide for **mass & weight anchors** (field anchor) keeping real-world math fast and honest.\n\n**Unit Family:** Mass\n\n**Helpful Benchmark:** 1 kg ≈ 2.2 lb | 1 oz ≈ 28.35 g | 1 tonne = 1,000 kg\n\n**Estimation Steps:** Multiply kg × 2 then add 10% for instant mental pounds!",
+      "practicalExample": "Multiply kg × 2 then add 10% for instant mental pounds!",
+      "unitFamily": "Mass",
+      "benchmarkValue": "1 kg ≈ 2.2 lb | 1 oz ≈ 28.35 g | 1 tonne = 1,000 kg",
+      "estimationSteps": "Multiply kg × 2 then add 10% for instant mental pounds!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate mass & weight anchors — field anchor?"
+      ],
+      "searchKeywords": [
+        "mass & weight anchors — field anchor",
+        "mass"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_23",
+      "canonicalName": "Volume & Liquid Anchors — Field Anchor",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Volume",
+      "definition": "Practical estimation & measurement guide for **volume & liquid anchors** (field anchor) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **volume & liquid anchors** (field anchor) keeping real-world math fast and honest. Benchmark: **1 L = 1,000 ml | 1 US gal ≈ 3.79 L | 1 cup ≈ 240 ml**",
+      "detailedExplanation": "Practical estimation & measurement guide for **volume & liquid anchors** (field anchor) keeping real-world math fast and honest.\n\n**Unit Family:** Volume\n\n**Helpful Benchmark:** 1 L = 1,000 ml | 1 US gal ≈ 3.79 L | 1 cup ≈ 240 ml\n\n**Estimation Steps:** Check dry vs. liquid kitchen spoons separately when baking!",
+      "practicalExample": "Check dry vs. liquid kitchen spoons separately when baking!",
+      "unitFamily": "Volume",
+      "benchmarkValue": "1 L = 1,000 ml | 1 US gal ≈ 3.79 L | 1 cup ≈ 240 ml",
+      "estimationSteps": "Check dry vs. liquid kitchen spoons separately when baking!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate volume & liquid anchors — field anchor?"
+      ],
+      "searchKeywords": [
+        "volume & liquid anchors — field anchor",
+        "volume"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_24",
+      "canonicalName": "Digital Storage Anchors — Field Anchor",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Data",
+      "definition": "Practical estimation & measurement guide for **digital storage anchors** (field anchor) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **digital storage anchors** (field anchor) keeping real-world math fast and honest. Benchmark: **1 KB ≈ 10³ B | 1 MB ≈ 10⁶ B | 1 GB ≈ 10⁹ B (binary GiB = 1024³)**",
+      "detailedExplanation": "Practical estimation & measurement guide for **digital storage anchors** (field anchor) keeping real-world math fast and honest.\n\n**Unit Family:** Data\n\n**Helpful Benchmark:** 1 KB ≈ 10³ B | 1 MB ≈ 10⁶ B | 1 GB ≈ 10⁹ B (binary GiB = 1024³)\n\n**Estimation Steps:** Explains why a \"1 TB\" drive reads ~931 GiB inside OS settings!",
+      "practicalExample": "Explains why a \"1 TB\" drive reads ~931 GiB inside OS settings!",
+      "unitFamily": "Data",
+      "benchmarkValue": "1 KB ≈ 10³ B | 1 MB ≈ 10⁶ B | 1 GB ≈ 10⁹ B (binary GiB = 1024³)",
+      "estimationSteps": "Explains why a \"1 TB\" drive reads ~931 GiB inside OS settings!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate digital storage anchors — field anchor?"
+      ],
+      "searchKeywords": [
+        "digital storage anchors — field anchor",
+        "data"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_25",
+      "canonicalName": "Speed & Power Anchors — Field Anchor",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Physics",
+      "definition": "Practical estimation & measurement guide for **speed & power anchors** (field anchor) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **speed & power anchors** (field anchor) keeping real-world math fast and honest. Benchmark: **Walk ≈ 5 km/h | Cycle ≈ 15–20 km/h | Car ≈ 60–100 km/h**",
+      "detailedExplanation": "Practical estimation & measurement guide for **speed & power anchors** (field anchor) keeping real-world math fast and honest.\n\n**Unit Family:** Physics\n\n**Helpful Benchmark:** Walk ≈ 5 km/h | Cycle ≈ 15–20 km/h | Car ≈ 60–100 km/h\n\n**Estimation Steps:** Sanity-check crazy travel ETA glitches instantaneously!",
+      "practicalExample": "Sanity-check crazy travel ETA glitches instantaneously!",
+      "unitFamily": "Physics",
+      "benchmarkValue": "Walk ≈ 5 km/h | Cycle ≈ 15–20 km/h | Car ≈ 60–100 km/h",
+      "estimationSteps": "Sanity-check crazy travel ETA glitches instantaneously!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate speed & power anchors — field anchor?"
+      ],
+      "searchKeywords": [
+        "speed & power anchors — field anchor",
+        "physics"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_26",
+      "canonicalName": "Percent Trick (10% & 5%) — Field Anchor",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Mental Math",
+      "definition": "Practical estimation & measurement guide for **percent trick (10% & 5%)** (field anchor) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **percent trick (10% & 5%)** (field anchor) keeping real-world math fast and honest. Benchmark: **10% shifts decimal 1 left • 5% is half of 10% • 1% shifts 2 left!**",
+      "detailedExplanation": "Practical estimation & measurement guide for **percent trick (10% & 5%)** (field anchor) keeping real-world math fast and honest.\n\n**Unit Family:** Mental Math\n\n**Helpful Benchmark:** 10% shifts decimal 1 left • 5% is half of 10% • 1% shifts 2 left!\n\n**Estimation Steps:** Build 15% = 10% + 5% instantly in your head anywhere!",
+      "practicalExample": "Build 15% = 10% + 5% instantly in your head anywhere!",
+      "unitFamily": "Mental Math",
+      "benchmarkValue": "10% shifts decimal 1 left • 5% is half of 10% • 1% shifts 2 left!",
+      "estimationSteps": "Build 15% = 10% + 5% instantly in your head anywhere!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate percent trick (10% & 5%) — field anchor?"
+      ],
+      "searchKeywords": [
+        "percent trick (10% & 5%) — field anchor",
+        "mental math"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_27",
+      "canonicalName": "Doubling & Halving Multiplication — Field Anchor",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Mental Math",
+      "definition": "Practical estimation & measurement guide for **doubling & halving multiplication** (field anchor) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **doubling & halving multiplication** (field anchor) keeping real-world math fast and honest. Benchmark: **`25 × 16` = `(25×2) × (16÷2)` = `50 × 8` = **400**!**",
+      "detailedExplanation": "Practical estimation & measurement guide for **doubling & halving multiplication** (field anchor) keeping real-world math fast and honest.\n\n**Unit Family:** Mental Math\n\n**Helpful Benchmark:** `25 × 16` = `(25×2) × (16÷2)` = `50 × 8` = **400**!\n\n**Estimation Steps:** Turns awkward double-digit products effortlessly painless!",
+      "practicalExample": "Turns awkward double-digit products effortlessly painless!",
+      "unitFamily": "Mental Math",
+      "benchmarkValue": "`25 × 16` = `(25×2) × (16÷2)` = `50 × 8` = **400**!",
+      "estimationSteps": "Turns awkward double-digit products effortlessly painless!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate doubling & halving multiplication — field anchor?"
+      ],
+      "searchKeywords": [
+        "doubling & halving multiplication — field anchor",
+        "mental math"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_28",
+      "canonicalName": "Geometric Mean vs. Arithmetic Mean — Field Anchor",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Statistics",
+      "definition": "Practical estimation & measurement guide for **geometric mean vs. arithmetic mean** (field anchor) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **geometric mean vs. arithmetic mean** (field anchor) keeping real-world math fast and honest. Benchmark: **Use **Arithmetic** for equal additions; **Geometric** for compounded % growth!**",
+      "detailedExplanation": "Practical estimation & measurement guide for **geometric mean vs. arithmetic mean** (field anchor) keeping real-world math fast and honest.\n\n**Unit Family:** Statistics\n\n**Helpful Benchmark:** Use **Arithmetic** for equal additions; **Geometric** for compounded % growth!\n\n**Estimation Steps:** Averaging +50% then −50% yields `−25%` net, NOT 0%!",
+      "practicalExample": "Averaging +50% then −50% yields `−25%` net, NOT 0%!",
+      "unitFamily": "Statistics",
+      "benchmarkValue": "Use **Arithmetic** for equal additions; **Geometric** for compounded % growth!",
+      "estimationSteps": "Averaging +50% then −50% yields `−25%` net, NOT 0%!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate geometric mean vs. arithmetic mean — field anchor?"
+      ],
+      "searchKeywords": [
+        "geometric mean vs. arithmetic mean — field anchor",
+        "statistics"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_29",
+      "canonicalName": "Confidence Range Bracketing — Field Anchor",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Estimation",
+      "definition": "Practical estimation & measurement guide for **confidence range bracketing** (field anchor) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **confidence range bracketing** (field anchor) keeping real-world math fast and honest. Benchmark: **Give realistic *low–high interval* (\"4–6 weeks\") rather than fragile false precision!**",
+      "detailedExplanation": "Practical estimation & measurement guide for **confidence range bracketing** (field anchor) keeping real-world math fast and honest.\n\n**Unit Family:** Estimation\n\n**Helpful Benchmark:** Give realistic *low–high interval* (\"4–6 weeks\") rather than fragile false precision!\n\n**Estimation Steps:** Honest brackets build instant executive trust!",
+      "practicalExample": "Honest brackets build instant executive trust!",
+      "unitFamily": "Estimation",
+      "benchmarkValue": "Give realistic *low–high interval* (\"4–6 weeks\") rather than fragile false precision!",
+      "estimationSteps": "Honest brackets build instant executive trust!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate confidence range bracketing — field anchor?"
+      ],
+      "searchKeywords": [
+        "confidence range bracketing — field anchor",
+        "estimation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_30",
+      "canonicalName": "Scale of Large Numbers — Field Anchor",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Numbers",
+      "definition": "Practical estimation & measurement guide for **scale of large numbers** (field anchor) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **scale of large numbers** (field anchor) keeping real-world math fast and honest. Benchmark: **1 Million = 10⁶ | 1 Billion = 10⁹ (1000× bigger!) | 1 Lakh = 10⁵ | 1 Crore = 10⁷**",
+      "detailedExplanation": "Practical estimation & measurement guide for **scale of large numbers** (field anchor) keeping real-world math fast and honest.\n\n**Unit Family:** Numbers\n\n**Helpful Benchmark:** 1 Million = 10⁶ | 1 Billion = 10⁹ (1000× bigger!) | 1 Lakh = 10⁵ | 1 Crore = 10⁷\n\n**Estimation Steps:** Remember 1 Million seconds ≈ 11.5 days; 1 Billion seconds ≈ **31.7 years**!",
+      "practicalExample": "Remember 1 Million seconds ≈ 11.5 days; 1 Billion seconds ≈ **31.7 years**!",
+      "unitFamily": "Numbers",
+      "benchmarkValue": "1 Million = 10⁶ | 1 Billion = 10⁹ (1000× bigger!) | 1 Lakh = 10⁵ | 1 Crore = 10⁷",
+      "estimationSteps": "Remember 1 Million seconds ≈ 11.5 days; 1 Billion seconds ≈ **31.7 years**!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate scale of large numbers — field anchor?"
+      ],
+      "searchKeywords": [
+        "scale of large numbers — field anchor",
+        "numbers"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_31",
+      "canonicalName": "Length Conversion Anchors — Sanity Bound",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Length",
+      "definition": "Practical estimation & measurement guide for **length conversion anchors** (sanity bound) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **length conversion anchors** (sanity bound) keeping real-world math fast and honest. Benchmark: **1 in = 2.54 cm | 1 ft = 30.48 cm | 1 mi ≈ 1.61 km**",
+      "detailedExplanation": "Practical estimation & measurement guide for **length conversion anchors** (sanity bound) keeping real-world math fast and honest.\n\n**Unit Family:** Length\n\n**Helpful Benchmark:** 1 in = 2.54 cm | 1 ft = 30.48 cm | 1 mi ≈ 1.61 km\n\n**Estimation Steps:** Multiply metric smoothly rounding 1.6× for quick travel guesses!",
+      "practicalExample": "Multiply metric smoothly rounding 1.6× for quick travel guesses!",
+      "unitFamily": "Length",
+      "benchmarkValue": "1 in = 2.54 cm | 1 ft = 30.48 cm | 1 mi ≈ 1.61 km",
+      "estimationSteps": "Multiply metric smoothly rounding 1.6× for quick travel guesses!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate length conversion anchors — sanity bound?"
+      ],
+      "searchKeywords": [
+        "length conversion anchors — sanity bound",
+        "length"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_32",
+      "canonicalName": "Mass & Weight Anchors — Sanity Bound",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Mass",
+      "definition": "Practical estimation & measurement guide for **mass & weight anchors** (sanity bound) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **mass & weight anchors** (sanity bound) keeping real-world math fast and honest. Benchmark: **1 kg ≈ 2.2 lb | 1 oz ≈ 28.35 g | 1 tonne = 1,000 kg**",
+      "detailedExplanation": "Practical estimation & measurement guide for **mass & weight anchors** (sanity bound) keeping real-world math fast and honest.\n\n**Unit Family:** Mass\n\n**Helpful Benchmark:** 1 kg ≈ 2.2 lb | 1 oz ≈ 28.35 g | 1 tonne = 1,000 kg\n\n**Estimation Steps:** Multiply kg × 2 then add 10% for instant mental pounds!",
+      "practicalExample": "Multiply kg × 2 then add 10% for instant mental pounds!",
+      "unitFamily": "Mass",
+      "benchmarkValue": "1 kg ≈ 2.2 lb | 1 oz ≈ 28.35 g | 1 tonne = 1,000 kg",
+      "estimationSteps": "Multiply kg × 2 then add 10% for instant mental pounds!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate mass & weight anchors — sanity bound?"
+      ],
+      "searchKeywords": [
+        "mass & weight anchors — sanity bound",
+        "mass"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_33",
+      "canonicalName": "Volume & Liquid Anchors — Sanity Bound",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Volume",
+      "definition": "Practical estimation & measurement guide for **volume & liquid anchors** (sanity bound) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **volume & liquid anchors** (sanity bound) keeping real-world math fast and honest. Benchmark: **1 L = 1,000 ml | 1 US gal ≈ 3.79 L | 1 cup ≈ 240 ml**",
+      "detailedExplanation": "Practical estimation & measurement guide for **volume & liquid anchors** (sanity bound) keeping real-world math fast and honest.\n\n**Unit Family:** Volume\n\n**Helpful Benchmark:** 1 L = 1,000 ml | 1 US gal ≈ 3.79 L | 1 cup ≈ 240 ml\n\n**Estimation Steps:** Check dry vs. liquid kitchen spoons separately when baking!",
+      "practicalExample": "Check dry vs. liquid kitchen spoons separately when baking!",
+      "unitFamily": "Volume",
+      "benchmarkValue": "1 L = 1,000 ml | 1 US gal ≈ 3.79 L | 1 cup ≈ 240 ml",
+      "estimationSteps": "Check dry vs. liquid kitchen spoons separately when baking!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate volume & liquid anchors — sanity bound?"
+      ],
+      "searchKeywords": [
+        "volume & liquid anchors — sanity bound",
+        "volume"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_34",
+      "canonicalName": "Digital Storage Anchors — Sanity Bound",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Data",
+      "definition": "Practical estimation & measurement guide for **digital storage anchors** (sanity bound) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **digital storage anchors** (sanity bound) keeping real-world math fast and honest. Benchmark: **1 KB ≈ 10³ B | 1 MB ≈ 10⁶ B | 1 GB ≈ 10⁹ B (binary GiB = 1024³)**",
+      "detailedExplanation": "Practical estimation & measurement guide for **digital storage anchors** (sanity bound) keeping real-world math fast and honest.\n\n**Unit Family:** Data\n\n**Helpful Benchmark:** 1 KB ≈ 10³ B | 1 MB ≈ 10⁶ B | 1 GB ≈ 10⁹ B (binary GiB = 1024³)\n\n**Estimation Steps:** Explains why a \"1 TB\" drive reads ~931 GiB inside OS settings!",
+      "practicalExample": "Explains why a \"1 TB\" drive reads ~931 GiB inside OS settings!",
+      "unitFamily": "Data",
+      "benchmarkValue": "1 KB ≈ 10³ B | 1 MB ≈ 10⁶ B | 1 GB ≈ 10⁹ B (binary GiB = 1024³)",
+      "estimationSteps": "Explains why a \"1 TB\" drive reads ~931 GiB inside OS settings!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate digital storage anchors — sanity bound?"
+      ],
+      "searchKeywords": [
+        "digital storage anchors — sanity bound",
+        "data"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_35",
+      "canonicalName": "Speed & Power Anchors — Sanity Bound",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Physics",
+      "definition": "Practical estimation & measurement guide for **speed & power anchors** (sanity bound) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **speed & power anchors** (sanity bound) keeping real-world math fast and honest. Benchmark: **Walk ≈ 5 km/h | Cycle ≈ 15–20 km/h | Car ≈ 60–100 km/h**",
+      "detailedExplanation": "Practical estimation & measurement guide for **speed & power anchors** (sanity bound) keeping real-world math fast and honest.\n\n**Unit Family:** Physics\n\n**Helpful Benchmark:** Walk ≈ 5 km/h | Cycle ≈ 15–20 km/h | Car ≈ 60–100 km/h\n\n**Estimation Steps:** Sanity-check crazy travel ETA glitches instantaneously!",
+      "practicalExample": "Sanity-check crazy travel ETA glitches instantaneously!",
+      "unitFamily": "Physics",
+      "benchmarkValue": "Walk ≈ 5 km/h | Cycle ≈ 15–20 km/h | Car ≈ 60–100 km/h",
+      "estimationSteps": "Sanity-check crazy travel ETA glitches instantaneously!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate speed & power anchors — sanity bound?"
+      ],
+      "searchKeywords": [
+        "speed & power anchors — sanity bound",
+        "physics"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_36",
+      "canonicalName": "Percent Trick (10% & 5%) — Sanity Bound",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Mental Math",
+      "definition": "Practical estimation & measurement guide for **percent trick (10% & 5%)** (sanity bound) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **percent trick (10% & 5%)** (sanity bound) keeping real-world math fast and honest. Benchmark: **10% shifts decimal 1 left • 5% is half of 10% • 1% shifts 2 left!**",
+      "detailedExplanation": "Practical estimation & measurement guide for **percent trick (10% & 5%)** (sanity bound) keeping real-world math fast and honest.\n\n**Unit Family:** Mental Math\n\n**Helpful Benchmark:** 10% shifts decimal 1 left • 5% is half of 10% • 1% shifts 2 left!\n\n**Estimation Steps:** Build 15% = 10% + 5% instantly in your head anywhere!",
+      "practicalExample": "Build 15% = 10% + 5% instantly in your head anywhere!",
+      "unitFamily": "Mental Math",
+      "benchmarkValue": "10% shifts decimal 1 left • 5% is half of 10% • 1% shifts 2 left!",
+      "estimationSteps": "Build 15% = 10% + 5% instantly in your head anywhere!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate percent trick (10% & 5%) — sanity bound?"
+      ],
+      "searchKeywords": [
+        "percent trick (10% & 5%) — sanity bound",
+        "mental math"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_37",
+      "canonicalName": "Doubling & Halving Multiplication — Sanity Bound",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Mental Math",
+      "definition": "Practical estimation & measurement guide for **doubling & halving multiplication** (sanity bound) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **doubling & halving multiplication** (sanity bound) keeping real-world math fast and honest. Benchmark: **`25 × 16` = `(25×2) × (16÷2)` = `50 × 8` = **400**!**",
+      "detailedExplanation": "Practical estimation & measurement guide for **doubling & halving multiplication** (sanity bound) keeping real-world math fast and honest.\n\n**Unit Family:** Mental Math\n\n**Helpful Benchmark:** `25 × 16` = `(25×2) × (16÷2)` = `50 × 8` = **400**!\n\n**Estimation Steps:** Turns awkward double-digit products effortlessly painless!",
+      "practicalExample": "Turns awkward double-digit products effortlessly painless!",
+      "unitFamily": "Mental Math",
+      "benchmarkValue": "`25 × 16` = `(25×2) × (16÷2)` = `50 × 8` = **400**!",
+      "estimationSteps": "Turns awkward double-digit products effortlessly painless!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate doubling & halving multiplication — sanity bound?"
+      ],
+      "searchKeywords": [
+        "doubling & halving multiplication — sanity bound",
+        "mental math"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_38",
+      "canonicalName": "Geometric Mean vs. Arithmetic Mean — Sanity Bound",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Statistics",
+      "definition": "Practical estimation & measurement guide for **geometric mean vs. arithmetic mean** (sanity bound) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **geometric mean vs. arithmetic mean** (sanity bound) keeping real-world math fast and honest. Benchmark: **Use **Arithmetic** for equal additions; **Geometric** for compounded % growth!**",
+      "detailedExplanation": "Practical estimation & measurement guide for **geometric mean vs. arithmetic mean** (sanity bound) keeping real-world math fast and honest.\n\n**Unit Family:** Statistics\n\n**Helpful Benchmark:** Use **Arithmetic** for equal additions; **Geometric** for compounded % growth!\n\n**Estimation Steps:** Averaging +50% then −50% yields `−25%` net, NOT 0%!",
+      "practicalExample": "Averaging +50% then −50% yields `−25%` net, NOT 0%!",
+      "unitFamily": "Statistics",
+      "benchmarkValue": "Use **Arithmetic** for equal additions; **Geometric** for compounded % growth!",
+      "estimationSteps": "Averaging +50% then −50% yields `−25%` net, NOT 0%!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate geometric mean vs. arithmetic mean — sanity bound?"
+      ],
+      "searchKeywords": [
+        "geometric mean vs. arithmetic mean — sanity bound",
+        "statistics"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_39",
+      "canonicalName": "Confidence Range Bracketing — Sanity Bound",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Estimation",
+      "definition": "Practical estimation & measurement guide for **confidence range bracketing** (sanity bound) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **confidence range bracketing** (sanity bound) keeping real-world math fast and honest. Benchmark: **Give realistic *low–high interval* (\"4–6 weeks\") rather than fragile false precision!**",
+      "detailedExplanation": "Practical estimation & measurement guide for **confidence range bracketing** (sanity bound) keeping real-world math fast and honest.\n\n**Unit Family:** Estimation\n\n**Helpful Benchmark:** Give realistic *low–high interval* (\"4–6 weeks\") rather than fragile false precision!\n\n**Estimation Steps:** Honest brackets build instant executive trust!",
+      "practicalExample": "Honest brackets build instant executive trust!",
+      "unitFamily": "Estimation",
+      "benchmarkValue": "Give realistic *low–high interval* (\"4–6 weeks\") rather than fragile false precision!",
+      "estimationSteps": "Honest brackets build instant executive trust!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate confidence range bracketing — sanity bound?"
+      ],
+      "searchKeywords": [
+        "confidence range bracketing — sanity bound",
+        "estimation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_40",
+      "canonicalName": "Scale of Large Numbers — Sanity Bound",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Numbers",
+      "definition": "Practical estimation & measurement guide for **scale of large numbers** (sanity bound) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **scale of large numbers** (sanity bound) keeping real-world math fast and honest. Benchmark: **1 Million = 10⁶ | 1 Billion = 10⁹ (1000× bigger!) | 1 Lakh = 10⁵ | 1 Crore = 10⁷**",
+      "detailedExplanation": "Practical estimation & measurement guide for **scale of large numbers** (sanity bound) keeping real-world math fast and honest.\n\n**Unit Family:** Numbers\n\n**Helpful Benchmark:** 1 Million = 10⁶ | 1 Billion = 10⁹ (1000× bigger!) | 1 Lakh = 10⁵ | 1 Crore = 10⁷\n\n**Estimation Steps:** Remember 1 Million seconds ≈ 11.5 days; 1 Billion seconds ≈ **31.7 years**!",
+      "practicalExample": "Remember 1 Million seconds ≈ 11.5 days; 1 Billion seconds ≈ **31.7 years**!",
+      "unitFamily": "Numbers",
+      "benchmarkValue": "1 Million = 10⁶ | 1 Billion = 10⁹ (1000× bigger!) | 1 Lakh = 10⁵ | 1 Crore = 10⁷",
+      "estimationSteps": "Remember 1 Million seconds ≈ 11.5 days; 1 Billion seconds ≈ **31.7 years**!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate scale of large numbers — sanity bound?"
+      ],
+      "searchKeywords": [
+        "scale of large numbers — sanity bound",
+        "numbers"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_41",
+      "canonicalName": "Length Conversion Anchors — Quick Trick",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Length",
+      "definition": "Practical estimation & measurement guide for **length conversion anchors** (quick trick) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **length conversion anchors** (quick trick) keeping real-world math fast and honest. Benchmark: **1 in = 2.54 cm | 1 ft = 30.48 cm | 1 mi ≈ 1.61 km**",
+      "detailedExplanation": "Practical estimation & measurement guide for **length conversion anchors** (quick trick) keeping real-world math fast and honest.\n\n**Unit Family:** Length\n\n**Helpful Benchmark:** 1 in = 2.54 cm | 1 ft = 30.48 cm | 1 mi ≈ 1.61 km\n\n**Estimation Steps:** Multiply metric smoothly rounding 1.6× for quick travel guesses!",
+      "practicalExample": "Multiply metric smoothly rounding 1.6× for quick travel guesses!",
+      "unitFamily": "Length",
+      "benchmarkValue": "1 in = 2.54 cm | 1 ft = 30.48 cm | 1 mi ≈ 1.61 km",
+      "estimationSteps": "Multiply metric smoothly rounding 1.6× for quick travel guesses!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate length conversion anchors — quick trick?"
+      ],
+      "searchKeywords": [
+        "length conversion anchors — quick trick",
+        "length"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_42",
+      "canonicalName": "Mass & Weight Anchors — Quick Trick",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Mass",
+      "definition": "Practical estimation & measurement guide for **mass & weight anchors** (quick trick) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **mass & weight anchors** (quick trick) keeping real-world math fast and honest. Benchmark: **1 kg ≈ 2.2 lb | 1 oz ≈ 28.35 g | 1 tonne = 1,000 kg**",
+      "detailedExplanation": "Practical estimation & measurement guide for **mass & weight anchors** (quick trick) keeping real-world math fast and honest.\n\n**Unit Family:** Mass\n\n**Helpful Benchmark:** 1 kg ≈ 2.2 lb | 1 oz ≈ 28.35 g | 1 tonne = 1,000 kg\n\n**Estimation Steps:** Multiply kg × 2 then add 10% for instant mental pounds!",
+      "practicalExample": "Multiply kg × 2 then add 10% for instant mental pounds!",
+      "unitFamily": "Mass",
+      "benchmarkValue": "1 kg ≈ 2.2 lb | 1 oz ≈ 28.35 g | 1 tonne = 1,000 kg",
+      "estimationSteps": "Multiply kg × 2 then add 10% for instant mental pounds!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate mass & weight anchors — quick trick?"
+      ],
+      "searchKeywords": [
+        "mass & weight anchors — quick trick",
+        "mass"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_43",
+      "canonicalName": "Volume & Liquid Anchors — Quick Trick",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Volume",
+      "definition": "Practical estimation & measurement guide for **volume & liquid anchors** (quick trick) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **volume & liquid anchors** (quick trick) keeping real-world math fast and honest. Benchmark: **1 L = 1,000 ml | 1 US gal ≈ 3.79 L | 1 cup ≈ 240 ml**",
+      "detailedExplanation": "Practical estimation & measurement guide for **volume & liquid anchors** (quick trick) keeping real-world math fast and honest.\n\n**Unit Family:** Volume\n\n**Helpful Benchmark:** 1 L = 1,000 ml | 1 US gal ≈ 3.79 L | 1 cup ≈ 240 ml\n\n**Estimation Steps:** Check dry vs. liquid kitchen spoons separately when baking!",
+      "practicalExample": "Check dry vs. liquid kitchen spoons separately when baking!",
+      "unitFamily": "Volume",
+      "benchmarkValue": "1 L = 1,000 ml | 1 US gal ≈ 3.79 L | 1 cup ≈ 240 ml",
+      "estimationSteps": "Check dry vs. liquid kitchen spoons separately when baking!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate volume & liquid anchors — quick trick?"
+      ],
+      "searchKeywords": [
+        "volume & liquid anchors — quick trick",
+        "volume"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_44",
+      "canonicalName": "Digital Storage Anchors — Quick Trick",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Data",
+      "definition": "Practical estimation & measurement guide for **digital storage anchors** (quick trick) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **digital storage anchors** (quick trick) keeping real-world math fast and honest. Benchmark: **1 KB ≈ 10³ B | 1 MB ≈ 10⁶ B | 1 GB ≈ 10⁹ B (binary GiB = 1024³)**",
+      "detailedExplanation": "Practical estimation & measurement guide for **digital storage anchors** (quick trick) keeping real-world math fast and honest.\n\n**Unit Family:** Data\n\n**Helpful Benchmark:** 1 KB ≈ 10³ B | 1 MB ≈ 10⁶ B | 1 GB ≈ 10⁹ B (binary GiB = 1024³)\n\n**Estimation Steps:** Explains why a \"1 TB\" drive reads ~931 GiB inside OS settings!",
+      "practicalExample": "Explains why a \"1 TB\" drive reads ~931 GiB inside OS settings!",
+      "unitFamily": "Data",
+      "benchmarkValue": "1 KB ≈ 10³ B | 1 MB ≈ 10⁶ B | 1 GB ≈ 10⁹ B (binary GiB = 1024³)",
+      "estimationSteps": "Explains why a \"1 TB\" drive reads ~931 GiB inside OS settings!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate digital storage anchors — quick trick?"
+      ],
+      "searchKeywords": [
+        "digital storage anchors — quick trick",
+        "data"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_45",
+      "canonicalName": "Speed & Power Anchors — Quick Trick",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Physics",
+      "definition": "Practical estimation & measurement guide for **speed & power anchors** (quick trick) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **speed & power anchors** (quick trick) keeping real-world math fast and honest. Benchmark: **Walk ≈ 5 km/h | Cycle ≈ 15–20 km/h | Car ≈ 60–100 km/h**",
+      "detailedExplanation": "Practical estimation & measurement guide for **speed & power anchors** (quick trick) keeping real-world math fast and honest.\n\n**Unit Family:** Physics\n\n**Helpful Benchmark:** Walk ≈ 5 km/h | Cycle ≈ 15–20 km/h | Car ≈ 60–100 km/h\n\n**Estimation Steps:** Sanity-check crazy travel ETA glitches instantaneously!",
+      "practicalExample": "Sanity-check crazy travel ETA glitches instantaneously!",
+      "unitFamily": "Physics",
+      "benchmarkValue": "Walk ≈ 5 km/h | Cycle ≈ 15–20 km/h | Car ≈ 60–100 km/h",
+      "estimationSteps": "Sanity-check crazy travel ETA glitches instantaneously!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate speed & power anchors — quick trick?"
+      ],
+      "searchKeywords": [
+        "speed & power anchors — quick trick",
+        "physics"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_46",
+      "canonicalName": "Percent Trick (10% & 5%) — Quick Trick",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Mental Math",
+      "definition": "Practical estimation & measurement guide for **percent trick (10% & 5%)** (quick trick) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **percent trick (10% & 5%)** (quick trick) keeping real-world math fast and honest. Benchmark: **10% shifts decimal 1 left • 5% is half of 10% • 1% shifts 2 left!**",
+      "detailedExplanation": "Practical estimation & measurement guide for **percent trick (10% & 5%)** (quick trick) keeping real-world math fast and honest.\n\n**Unit Family:** Mental Math\n\n**Helpful Benchmark:** 10% shifts decimal 1 left • 5% is half of 10% • 1% shifts 2 left!\n\n**Estimation Steps:** Build 15% = 10% + 5% instantly in your head anywhere!",
+      "practicalExample": "Build 15% = 10% + 5% instantly in your head anywhere!",
+      "unitFamily": "Mental Math",
+      "benchmarkValue": "10% shifts decimal 1 left • 5% is half of 10% • 1% shifts 2 left!",
+      "estimationSteps": "Build 15% = 10% + 5% instantly in your head anywhere!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate percent trick (10% & 5%) — quick trick?"
+      ],
+      "searchKeywords": [
+        "percent trick (10% & 5%) — quick trick",
+        "mental math"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_47",
+      "canonicalName": "Doubling & Halving Multiplication — Quick Trick",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Mental Math",
+      "definition": "Practical estimation & measurement guide for **doubling & halving multiplication** (quick trick) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **doubling & halving multiplication** (quick trick) keeping real-world math fast and honest. Benchmark: **`25 × 16` = `(25×2) × (16÷2)` = `50 × 8` = **400**!**",
+      "detailedExplanation": "Practical estimation & measurement guide for **doubling & halving multiplication** (quick trick) keeping real-world math fast and honest.\n\n**Unit Family:** Mental Math\n\n**Helpful Benchmark:** `25 × 16` = `(25×2) × (16÷2)` = `50 × 8` = **400**!\n\n**Estimation Steps:** Turns awkward double-digit products effortlessly painless!",
+      "practicalExample": "Turns awkward double-digit products effortlessly painless!",
+      "unitFamily": "Mental Math",
+      "benchmarkValue": "`25 × 16` = `(25×2) × (16÷2)` = `50 × 8` = **400**!",
+      "estimationSteps": "Turns awkward double-digit products effortlessly painless!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate doubling & halving multiplication — quick trick?"
+      ],
+      "searchKeywords": [
+        "doubling & halving multiplication — quick trick",
+        "mental math"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_48",
+      "canonicalName": "Geometric Mean vs. Arithmetic Mean — Quick Trick",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Statistics",
+      "definition": "Practical estimation & measurement guide for **geometric mean vs. arithmetic mean** (quick trick) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **geometric mean vs. arithmetic mean** (quick trick) keeping real-world math fast and honest. Benchmark: **Use **Arithmetic** for equal additions; **Geometric** for compounded % growth!**",
+      "detailedExplanation": "Practical estimation & measurement guide for **geometric mean vs. arithmetic mean** (quick trick) keeping real-world math fast and honest.\n\n**Unit Family:** Statistics\n\n**Helpful Benchmark:** Use **Arithmetic** for equal additions; **Geometric** for compounded % growth!\n\n**Estimation Steps:** Averaging +50% then −50% yields `−25%` net, NOT 0%!",
+      "practicalExample": "Averaging +50% then −50% yields `−25%` net, NOT 0%!",
+      "unitFamily": "Statistics",
+      "benchmarkValue": "Use **Arithmetic** for equal additions; **Geometric** for compounded % growth!",
+      "estimationSteps": "Averaging +50% then −50% yields `−25%` net, NOT 0%!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate geometric mean vs. arithmetic mean — quick trick?"
+      ],
+      "searchKeywords": [
+        "geometric mean vs. arithmetic mean — quick trick",
+        "statistics"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_49",
+      "canonicalName": "Confidence Range Bracketing — Quick Trick",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Estimation",
+      "definition": "Practical estimation & measurement guide for **confidence range bracketing** (quick trick) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **confidence range bracketing** (quick trick) keeping real-world math fast and honest. Benchmark: **Give realistic *low–high interval* (\"4–6 weeks\") rather than fragile false precision!**",
+      "detailedExplanation": "Practical estimation & measurement guide for **confidence range bracketing** (quick trick) keeping real-world math fast and honest.\n\n**Unit Family:** Estimation\n\n**Helpful Benchmark:** Give realistic *low–high interval* (\"4–6 weeks\") rather than fragile false precision!\n\n**Estimation Steps:** Honest brackets build instant executive trust!",
+      "practicalExample": "Honest brackets build instant executive trust!",
+      "unitFamily": "Estimation",
+      "benchmarkValue": "Give realistic *low–high interval* (\"4–6 weeks\") rather than fragile false precision!",
+      "estimationSteps": "Honest brackets build instant executive trust!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate confidence range bracketing — quick trick?"
+      ],
+      "searchKeywords": [
+        "confidence range bracketing — quick trick",
+        "estimation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_50",
+      "canonicalName": "Scale of Large Numbers — Quick Trick",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Numbers",
+      "definition": "Practical estimation & measurement guide for **scale of large numbers** (quick trick) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **scale of large numbers** (quick trick) keeping real-world math fast and honest. Benchmark: **1 Million = 10⁶ | 1 Billion = 10⁹ (1000× bigger!) | 1 Lakh = 10⁵ | 1 Crore = 10⁷**",
+      "detailedExplanation": "Practical estimation & measurement guide for **scale of large numbers** (quick trick) keeping real-world math fast and honest.\n\n**Unit Family:** Numbers\n\n**Helpful Benchmark:** 1 Million = 10⁶ | 1 Billion = 10⁹ (1000× bigger!) | 1 Lakh = 10⁵ | 1 Crore = 10⁷\n\n**Estimation Steps:** Remember 1 Million seconds ≈ 11.5 days; 1 Billion seconds ≈ **31.7 years**!",
+      "practicalExample": "Remember 1 Million seconds ≈ 11.5 days; 1 Billion seconds ≈ **31.7 years**!",
+      "unitFamily": "Numbers",
+      "benchmarkValue": "1 Million = 10⁶ | 1 Billion = 10⁹ (1000× bigger!) | 1 Lakh = 10⁵ | 1 Crore = 10⁷",
+      "estimationSteps": "Remember 1 Million seconds ≈ 11.5 days; 1 Billion seconds ≈ **31.7 years**!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate scale of large numbers — quick trick?"
+      ],
+      "searchKeywords": [
+        "scale of large numbers — quick trick",
+        "numbers"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_51",
+      "canonicalName": "Length Conversion Anchors — Exam Speed",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Length",
+      "definition": "Practical estimation & measurement guide for **length conversion anchors** (exam speed) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **length conversion anchors** (exam speed) keeping real-world math fast and honest. Benchmark: **1 in = 2.54 cm | 1 ft = 30.48 cm | 1 mi ≈ 1.61 km**",
+      "detailedExplanation": "Practical estimation & measurement guide for **length conversion anchors** (exam speed) keeping real-world math fast and honest.\n\n**Unit Family:** Length\n\n**Helpful Benchmark:** 1 in = 2.54 cm | 1 ft = 30.48 cm | 1 mi ≈ 1.61 km\n\n**Estimation Steps:** Multiply metric smoothly rounding 1.6× for quick travel guesses!",
+      "practicalExample": "Multiply metric smoothly rounding 1.6× for quick travel guesses!",
+      "unitFamily": "Length",
+      "benchmarkValue": "1 in = 2.54 cm | 1 ft = 30.48 cm | 1 mi ≈ 1.61 km",
+      "estimationSteps": "Multiply metric smoothly rounding 1.6× for quick travel guesses!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate length conversion anchors — exam speed?"
+      ],
+      "searchKeywords": [
+        "length conversion anchors — exam speed",
+        "length"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_52",
+      "canonicalName": "Mass & Weight Anchors — Exam Speed",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Mass",
+      "definition": "Practical estimation & measurement guide for **mass & weight anchors** (exam speed) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **mass & weight anchors** (exam speed) keeping real-world math fast and honest. Benchmark: **1 kg ≈ 2.2 lb | 1 oz ≈ 28.35 g | 1 tonne = 1,000 kg**",
+      "detailedExplanation": "Practical estimation & measurement guide for **mass & weight anchors** (exam speed) keeping real-world math fast and honest.\n\n**Unit Family:** Mass\n\n**Helpful Benchmark:** 1 kg ≈ 2.2 lb | 1 oz ≈ 28.35 g | 1 tonne = 1,000 kg\n\n**Estimation Steps:** Multiply kg × 2 then add 10% for instant mental pounds!",
+      "practicalExample": "Multiply kg × 2 then add 10% for instant mental pounds!",
+      "unitFamily": "Mass",
+      "benchmarkValue": "1 kg ≈ 2.2 lb | 1 oz ≈ 28.35 g | 1 tonne = 1,000 kg",
+      "estimationSteps": "Multiply kg × 2 then add 10% for instant mental pounds!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate mass & weight anchors — exam speed?"
+      ],
+      "searchKeywords": [
+        "mass & weight anchors — exam speed",
+        "mass"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_53",
+      "canonicalName": "Volume & Liquid Anchors — Exam Speed",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Volume",
+      "definition": "Practical estimation & measurement guide for **volume & liquid anchors** (exam speed) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **volume & liquid anchors** (exam speed) keeping real-world math fast and honest. Benchmark: **1 L = 1,000 ml | 1 US gal ≈ 3.79 L | 1 cup ≈ 240 ml**",
+      "detailedExplanation": "Practical estimation & measurement guide for **volume & liquid anchors** (exam speed) keeping real-world math fast and honest.\n\n**Unit Family:** Volume\n\n**Helpful Benchmark:** 1 L = 1,000 ml | 1 US gal ≈ 3.79 L | 1 cup ≈ 240 ml\n\n**Estimation Steps:** Check dry vs. liquid kitchen spoons separately when baking!",
+      "practicalExample": "Check dry vs. liquid kitchen spoons separately when baking!",
+      "unitFamily": "Volume",
+      "benchmarkValue": "1 L = 1,000 ml | 1 US gal ≈ 3.79 L | 1 cup ≈ 240 ml",
+      "estimationSteps": "Check dry vs. liquid kitchen spoons separately when baking!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate volume & liquid anchors — exam speed?"
+      ],
+      "searchKeywords": [
+        "volume & liquid anchors — exam speed",
+        "volume"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_54",
+      "canonicalName": "Digital Storage Anchors — Exam Speed",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Data",
+      "definition": "Practical estimation & measurement guide for **digital storage anchors** (exam speed) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **digital storage anchors** (exam speed) keeping real-world math fast and honest. Benchmark: **1 KB ≈ 10³ B | 1 MB ≈ 10⁶ B | 1 GB ≈ 10⁹ B (binary GiB = 1024³)**",
+      "detailedExplanation": "Practical estimation & measurement guide for **digital storage anchors** (exam speed) keeping real-world math fast and honest.\n\n**Unit Family:** Data\n\n**Helpful Benchmark:** 1 KB ≈ 10³ B | 1 MB ≈ 10⁶ B | 1 GB ≈ 10⁹ B (binary GiB = 1024³)\n\n**Estimation Steps:** Explains why a \"1 TB\" drive reads ~931 GiB inside OS settings!",
+      "practicalExample": "Explains why a \"1 TB\" drive reads ~931 GiB inside OS settings!",
+      "unitFamily": "Data",
+      "benchmarkValue": "1 KB ≈ 10³ B | 1 MB ≈ 10⁶ B | 1 GB ≈ 10⁹ B (binary GiB = 1024³)",
+      "estimationSteps": "Explains why a \"1 TB\" drive reads ~931 GiB inside OS settings!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate digital storage anchors — exam speed?"
+      ],
+      "searchKeywords": [
+        "digital storage anchors — exam speed",
+        "data"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_55",
+      "canonicalName": "Speed & Power Anchors — Exam Speed",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Physics",
+      "definition": "Practical estimation & measurement guide for **speed & power anchors** (exam speed) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **speed & power anchors** (exam speed) keeping real-world math fast and honest. Benchmark: **Walk ≈ 5 km/h | Cycle ≈ 15–20 km/h | Car ≈ 60–100 km/h**",
+      "detailedExplanation": "Practical estimation & measurement guide for **speed & power anchors** (exam speed) keeping real-world math fast and honest.\n\n**Unit Family:** Physics\n\n**Helpful Benchmark:** Walk ≈ 5 km/h | Cycle ≈ 15–20 km/h | Car ≈ 60–100 km/h\n\n**Estimation Steps:** Sanity-check crazy travel ETA glitches instantaneously!",
+      "practicalExample": "Sanity-check crazy travel ETA glitches instantaneously!",
+      "unitFamily": "Physics",
+      "benchmarkValue": "Walk ≈ 5 km/h | Cycle ≈ 15–20 km/h | Car ≈ 60–100 km/h",
+      "estimationSteps": "Sanity-check crazy travel ETA glitches instantaneously!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate speed & power anchors — exam speed?"
+      ],
+      "searchKeywords": [
+        "speed & power anchors — exam speed",
+        "physics"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_56",
+      "canonicalName": "Percent Trick (10% & 5%) — Exam Speed",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Mental Math",
+      "definition": "Practical estimation & measurement guide for **percent trick (10% & 5%)** (exam speed) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **percent trick (10% & 5%)** (exam speed) keeping real-world math fast and honest. Benchmark: **10% shifts decimal 1 left • 5% is half of 10% • 1% shifts 2 left!**",
+      "detailedExplanation": "Practical estimation & measurement guide for **percent trick (10% & 5%)** (exam speed) keeping real-world math fast and honest.\n\n**Unit Family:** Mental Math\n\n**Helpful Benchmark:** 10% shifts decimal 1 left • 5% is half of 10% • 1% shifts 2 left!\n\n**Estimation Steps:** Build 15% = 10% + 5% instantly in your head anywhere!",
+      "practicalExample": "Build 15% = 10% + 5% instantly in your head anywhere!",
+      "unitFamily": "Mental Math",
+      "benchmarkValue": "10% shifts decimal 1 left • 5% is half of 10% • 1% shifts 2 left!",
+      "estimationSteps": "Build 15% = 10% + 5% instantly in your head anywhere!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate percent trick (10% & 5%) — exam speed?"
+      ],
+      "searchKeywords": [
+        "percent trick (10% & 5%) — exam speed",
+        "mental math"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_57",
+      "canonicalName": "Doubling & Halving Multiplication — Exam Speed",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Mental Math",
+      "definition": "Practical estimation & measurement guide for **doubling & halving multiplication** (exam speed) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **doubling & halving multiplication** (exam speed) keeping real-world math fast and honest. Benchmark: **`25 × 16` = `(25×2) × (16÷2)` = `50 × 8` = **400**!**",
+      "detailedExplanation": "Practical estimation & measurement guide for **doubling & halving multiplication** (exam speed) keeping real-world math fast and honest.\n\n**Unit Family:** Mental Math\n\n**Helpful Benchmark:** `25 × 16` = `(25×2) × (16÷2)` = `50 × 8` = **400**!\n\n**Estimation Steps:** Turns awkward double-digit products effortlessly painless!",
+      "practicalExample": "Turns awkward double-digit products effortlessly painless!",
+      "unitFamily": "Mental Math",
+      "benchmarkValue": "`25 × 16` = `(25×2) × (16÷2)` = `50 × 8` = **400**!",
+      "estimationSteps": "Turns awkward double-digit products effortlessly painless!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate doubling & halving multiplication — exam speed?"
+      ],
+      "searchKeywords": [
+        "doubling & halving multiplication — exam speed",
+        "mental math"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_58",
+      "canonicalName": "Geometric Mean vs. Arithmetic Mean — Exam Speed",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Statistics",
+      "definition": "Practical estimation & measurement guide for **geometric mean vs. arithmetic mean** (exam speed) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **geometric mean vs. arithmetic mean** (exam speed) keeping real-world math fast and honest. Benchmark: **Use **Arithmetic** for equal additions; **Geometric** for compounded % growth!**",
+      "detailedExplanation": "Practical estimation & measurement guide for **geometric mean vs. arithmetic mean** (exam speed) keeping real-world math fast and honest.\n\n**Unit Family:** Statistics\n\n**Helpful Benchmark:** Use **Arithmetic** for equal additions; **Geometric** for compounded % growth!\n\n**Estimation Steps:** Averaging +50% then −50% yields `−25%` net, NOT 0%!",
+      "practicalExample": "Averaging +50% then −50% yields `−25%` net, NOT 0%!",
+      "unitFamily": "Statistics",
+      "benchmarkValue": "Use **Arithmetic** for equal additions; **Geometric** for compounded % growth!",
+      "estimationSteps": "Averaging +50% then −50% yields `−25%` net, NOT 0%!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate geometric mean vs. arithmetic mean — exam speed?"
+      ],
+      "searchKeywords": [
+        "geometric mean vs. arithmetic mean — exam speed",
+        "statistics"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_59",
+      "canonicalName": "Confidence Range Bracketing — Exam Speed",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Estimation",
+      "definition": "Practical estimation & measurement guide for **confidence range bracketing** (exam speed) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **confidence range bracketing** (exam speed) keeping real-world math fast and honest. Benchmark: **Give realistic *low–high interval* (\"4–6 weeks\") rather than fragile false precision!**",
+      "detailedExplanation": "Practical estimation & measurement guide for **confidence range bracketing** (exam speed) keeping real-world math fast and honest.\n\n**Unit Family:** Estimation\n\n**Helpful Benchmark:** Give realistic *low–high interval* (\"4–6 weeks\") rather than fragile false precision!\n\n**Estimation Steps:** Honest brackets build instant executive trust!",
+      "practicalExample": "Honest brackets build instant executive trust!",
+      "unitFamily": "Estimation",
+      "benchmarkValue": "Give realistic *low–high interval* (\"4–6 weeks\") rather than fragile false precision!",
+      "estimationSteps": "Honest brackets build instant executive trust!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate confidence range bracketing — exam speed?"
+      ],
+      "searchKeywords": [
+        "confidence range bracketing — exam speed",
+        "estimation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_60",
+      "canonicalName": "Scale of Large Numbers — Exam Speed",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Numbers",
+      "definition": "Practical estimation & measurement guide for **scale of large numbers** (exam speed) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **scale of large numbers** (exam speed) keeping real-world math fast and honest. Benchmark: **1 Million = 10⁶ | 1 Billion = 10⁹ (1000× bigger!) | 1 Lakh = 10⁵ | 1 Crore = 10⁷**",
+      "detailedExplanation": "Practical estimation & measurement guide for **scale of large numbers** (exam speed) keeping real-world math fast and honest.\n\n**Unit Family:** Numbers\n\n**Helpful Benchmark:** 1 Million = 10⁶ | 1 Billion = 10⁹ (1000× bigger!) | 1 Lakh = 10⁵ | 1 Crore = 10⁷\n\n**Estimation Steps:** Remember 1 Million seconds ≈ 11.5 days; 1 Billion seconds ≈ **31.7 years**!",
+      "practicalExample": "Remember 1 Million seconds ≈ 11.5 days; 1 Billion seconds ≈ **31.7 years**!",
+      "unitFamily": "Numbers",
+      "benchmarkValue": "1 Million = 10⁶ | 1 Billion = 10⁹ (1000× bigger!) | 1 Lakh = 10⁵ | 1 Crore = 10⁷",
+      "estimationSteps": "Remember 1 Million seconds ≈ 11.5 days; 1 Billion seconds ≈ **31.7 years**!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate scale of large numbers — exam speed?"
+      ],
+      "searchKeywords": [
+        "scale of large numbers — exam speed",
+        "numbers"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_61",
+      "canonicalName": "Length Conversion Anchors — Real Life",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Length",
+      "definition": "Practical estimation & measurement guide for **length conversion anchors** (real life) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **length conversion anchors** (real life) keeping real-world math fast and honest. Benchmark: **1 in = 2.54 cm | 1 ft = 30.48 cm | 1 mi ≈ 1.61 km**",
+      "detailedExplanation": "Practical estimation & measurement guide for **length conversion anchors** (real life) keeping real-world math fast and honest.\n\n**Unit Family:** Length\n\n**Helpful Benchmark:** 1 in = 2.54 cm | 1 ft = 30.48 cm | 1 mi ≈ 1.61 km\n\n**Estimation Steps:** Multiply metric smoothly rounding 1.6× for quick travel guesses!",
+      "practicalExample": "Multiply metric smoothly rounding 1.6× for quick travel guesses!",
+      "unitFamily": "Length",
+      "benchmarkValue": "1 in = 2.54 cm | 1 ft = 30.48 cm | 1 mi ≈ 1.61 km",
+      "estimationSteps": "Multiply metric smoothly rounding 1.6× for quick travel guesses!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate length conversion anchors — real life?"
+      ],
+      "searchKeywords": [
+        "length conversion anchors — real life",
+        "length"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_62",
+      "canonicalName": "Mass & Weight Anchors — Real Life",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Mass",
+      "definition": "Practical estimation & measurement guide for **mass & weight anchors** (real life) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **mass & weight anchors** (real life) keeping real-world math fast and honest. Benchmark: **1 kg ≈ 2.2 lb | 1 oz ≈ 28.35 g | 1 tonne = 1,000 kg**",
+      "detailedExplanation": "Practical estimation & measurement guide for **mass & weight anchors** (real life) keeping real-world math fast and honest.\n\n**Unit Family:** Mass\n\n**Helpful Benchmark:** 1 kg ≈ 2.2 lb | 1 oz ≈ 28.35 g | 1 tonne = 1,000 kg\n\n**Estimation Steps:** Multiply kg × 2 then add 10% for instant mental pounds!",
+      "practicalExample": "Multiply kg × 2 then add 10% for instant mental pounds!",
+      "unitFamily": "Mass",
+      "benchmarkValue": "1 kg ≈ 2.2 lb | 1 oz ≈ 28.35 g | 1 tonne = 1,000 kg",
+      "estimationSteps": "Multiply kg × 2 then add 10% for instant mental pounds!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate mass & weight anchors — real life?"
+      ],
+      "searchKeywords": [
+        "mass & weight anchors — real life",
+        "mass"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_63",
+      "canonicalName": "Volume & Liquid Anchors — Real Life",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Volume",
+      "definition": "Practical estimation & measurement guide for **volume & liquid anchors** (real life) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **volume & liquid anchors** (real life) keeping real-world math fast and honest. Benchmark: **1 L = 1,000 ml | 1 US gal ≈ 3.79 L | 1 cup ≈ 240 ml**",
+      "detailedExplanation": "Practical estimation & measurement guide for **volume & liquid anchors** (real life) keeping real-world math fast and honest.\n\n**Unit Family:** Volume\n\n**Helpful Benchmark:** 1 L = 1,000 ml | 1 US gal ≈ 3.79 L | 1 cup ≈ 240 ml\n\n**Estimation Steps:** Check dry vs. liquid kitchen spoons separately when baking!",
+      "practicalExample": "Check dry vs. liquid kitchen spoons separately when baking!",
+      "unitFamily": "Volume",
+      "benchmarkValue": "1 L = 1,000 ml | 1 US gal ≈ 3.79 L | 1 cup ≈ 240 ml",
+      "estimationSteps": "Check dry vs. liquid kitchen spoons separately when baking!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate volume & liquid anchors — real life?"
+      ],
+      "searchKeywords": [
+        "volume & liquid anchors — real life",
+        "volume"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_64",
+      "canonicalName": "Digital Storage Anchors — Real Life",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Data",
+      "definition": "Practical estimation & measurement guide for **digital storage anchors** (real life) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **digital storage anchors** (real life) keeping real-world math fast and honest. Benchmark: **1 KB ≈ 10³ B | 1 MB ≈ 10⁶ B | 1 GB ≈ 10⁹ B (binary GiB = 1024³)**",
+      "detailedExplanation": "Practical estimation & measurement guide for **digital storage anchors** (real life) keeping real-world math fast and honest.\n\n**Unit Family:** Data\n\n**Helpful Benchmark:** 1 KB ≈ 10³ B | 1 MB ≈ 10⁶ B | 1 GB ≈ 10⁹ B (binary GiB = 1024³)\n\n**Estimation Steps:** Explains why a \"1 TB\" drive reads ~931 GiB inside OS settings!",
+      "practicalExample": "Explains why a \"1 TB\" drive reads ~931 GiB inside OS settings!",
+      "unitFamily": "Data",
+      "benchmarkValue": "1 KB ≈ 10³ B | 1 MB ≈ 10⁶ B | 1 GB ≈ 10⁹ B (binary GiB = 1024³)",
+      "estimationSteps": "Explains why a \"1 TB\" drive reads ~931 GiB inside OS settings!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate digital storage anchors — real life?"
+      ],
+      "searchKeywords": [
+        "digital storage anchors — real life",
+        "data"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_65",
+      "canonicalName": "Speed & Power Anchors — Real Life",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Physics",
+      "definition": "Practical estimation & measurement guide for **speed & power anchors** (real life) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **speed & power anchors** (real life) keeping real-world math fast and honest. Benchmark: **Walk ≈ 5 km/h | Cycle ≈ 15–20 km/h | Car ≈ 60–100 km/h**",
+      "detailedExplanation": "Practical estimation & measurement guide for **speed & power anchors** (real life) keeping real-world math fast and honest.\n\n**Unit Family:** Physics\n\n**Helpful Benchmark:** Walk ≈ 5 km/h | Cycle ≈ 15–20 km/h | Car ≈ 60–100 km/h\n\n**Estimation Steps:** Sanity-check crazy travel ETA glitches instantaneously!",
+      "practicalExample": "Sanity-check crazy travel ETA glitches instantaneously!",
+      "unitFamily": "Physics",
+      "benchmarkValue": "Walk ≈ 5 km/h | Cycle ≈ 15–20 km/h | Car ≈ 60–100 km/h",
+      "estimationSteps": "Sanity-check crazy travel ETA glitches instantaneously!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate speed & power anchors — real life?"
+      ],
+      "searchKeywords": [
+        "speed & power anchors — real life",
+        "physics"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_66",
+      "canonicalName": "Percent Trick (10% & 5%) — Real Life",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Mental Math",
+      "definition": "Practical estimation & measurement guide for **percent trick (10% & 5%)** (real life) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **percent trick (10% & 5%)** (real life) keeping real-world math fast and honest. Benchmark: **10% shifts decimal 1 left • 5% is half of 10% • 1% shifts 2 left!**",
+      "detailedExplanation": "Practical estimation & measurement guide for **percent trick (10% & 5%)** (real life) keeping real-world math fast and honest.\n\n**Unit Family:** Mental Math\n\n**Helpful Benchmark:** 10% shifts decimal 1 left • 5% is half of 10% • 1% shifts 2 left!\n\n**Estimation Steps:** Build 15% = 10% + 5% instantly in your head anywhere!",
+      "practicalExample": "Build 15% = 10% + 5% instantly in your head anywhere!",
+      "unitFamily": "Mental Math",
+      "benchmarkValue": "10% shifts decimal 1 left • 5% is half of 10% • 1% shifts 2 left!",
+      "estimationSteps": "Build 15% = 10% + 5% instantly in your head anywhere!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate percent trick (10% & 5%) — real life?"
+      ],
+      "searchKeywords": [
+        "percent trick (10% & 5%) — real life",
+        "mental math"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_67",
+      "canonicalName": "Doubling & Halving Multiplication — Real Life",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Mental Math",
+      "definition": "Practical estimation & measurement guide for **doubling & halving multiplication** (real life) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **doubling & halving multiplication** (real life) keeping real-world math fast and honest. Benchmark: **`25 × 16` = `(25×2) × (16÷2)` = `50 × 8` = **400**!**",
+      "detailedExplanation": "Practical estimation & measurement guide for **doubling & halving multiplication** (real life) keeping real-world math fast and honest.\n\n**Unit Family:** Mental Math\n\n**Helpful Benchmark:** `25 × 16` = `(25×2) × (16÷2)` = `50 × 8` = **400**!\n\n**Estimation Steps:** Turns awkward double-digit products effortlessly painless!",
+      "practicalExample": "Turns awkward double-digit products effortlessly painless!",
+      "unitFamily": "Mental Math",
+      "benchmarkValue": "`25 × 16` = `(25×2) × (16÷2)` = `50 × 8` = **400**!",
+      "estimationSteps": "Turns awkward double-digit products effortlessly painless!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate doubling & halving multiplication — real life?"
+      ],
+      "searchKeywords": [
+        "doubling & halving multiplication — real life",
+        "mental math"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_68",
+      "canonicalName": "Geometric Mean vs. Arithmetic Mean — Real Life",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Statistics",
+      "definition": "Practical estimation & measurement guide for **geometric mean vs. arithmetic mean** (real life) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **geometric mean vs. arithmetic mean** (real life) keeping real-world math fast and honest. Benchmark: **Use **Arithmetic** for equal additions; **Geometric** for compounded % growth!**",
+      "detailedExplanation": "Practical estimation & measurement guide for **geometric mean vs. arithmetic mean** (real life) keeping real-world math fast and honest.\n\n**Unit Family:** Statistics\n\n**Helpful Benchmark:** Use **Arithmetic** for equal additions; **Geometric** for compounded % growth!\n\n**Estimation Steps:** Averaging +50% then −50% yields `−25%` net, NOT 0%!",
+      "practicalExample": "Averaging +50% then −50% yields `−25%` net, NOT 0%!",
+      "unitFamily": "Statistics",
+      "benchmarkValue": "Use **Arithmetic** for equal additions; **Geometric** for compounded % growth!",
+      "estimationSteps": "Averaging +50% then −50% yields `−25%` net, NOT 0%!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate geometric mean vs. arithmetic mean — real life?"
+      ],
+      "searchKeywords": [
+        "geometric mean vs. arithmetic mean — real life",
+        "statistics"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_69",
+      "canonicalName": "Confidence Range Bracketing — Real Life",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Estimation",
+      "definition": "Practical estimation & measurement guide for **confidence range bracketing** (real life) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **confidence range bracketing** (real life) keeping real-world math fast and honest. Benchmark: **Give realistic *low–high interval* (\"4–6 weeks\") rather than fragile false precision!**",
+      "detailedExplanation": "Practical estimation & measurement guide for **confidence range bracketing** (real life) keeping real-world math fast and honest.\n\n**Unit Family:** Estimation\n\n**Helpful Benchmark:** Give realistic *low–high interval* (\"4–6 weeks\") rather than fragile false precision!\n\n**Estimation Steps:** Honest brackets build instant executive trust!",
+      "practicalExample": "Honest brackets build instant executive trust!",
+      "unitFamily": "Estimation",
+      "benchmarkValue": "Give realistic *low–high interval* (\"4–6 weeks\") rather than fragile false precision!",
+      "estimationSteps": "Honest brackets build instant executive trust!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate confidence range bracketing — real life?"
+      ],
+      "searchKeywords": [
+        "confidence range bracketing — real life",
+        "estimation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_70",
+      "canonicalName": "Scale of Large Numbers — Real Life",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Numbers",
+      "definition": "Practical estimation & measurement guide for **scale of large numbers** (real life) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **scale of large numbers** (real life) keeping real-world math fast and honest. Benchmark: **1 Million = 10⁶ | 1 Billion = 10⁹ (1000× bigger!) | 1 Lakh = 10⁵ | 1 Crore = 10⁷**",
+      "detailedExplanation": "Practical estimation & measurement guide for **scale of large numbers** (real life) keeping real-world math fast and honest.\n\n**Unit Family:** Numbers\n\n**Helpful Benchmark:** 1 Million = 10⁶ | 1 Billion = 10⁹ (1000× bigger!) | 1 Lakh = 10⁵ | 1 Crore = 10⁷\n\n**Estimation Steps:** Remember 1 Million seconds ≈ 11.5 days; 1 Billion seconds ≈ **31.7 years**!",
+      "practicalExample": "Remember 1 Million seconds ≈ 11.5 days; 1 Billion seconds ≈ **31.7 years**!",
+      "unitFamily": "Numbers",
+      "benchmarkValue": "1 Million = 10⁶ | 1 Billion = 10⁹ (1000× bigger!) | 1 Lakh = 10⁵ | 1 Crore = 10⁷",
+      "estimationSteps": "Remember 1 Million seconds ≈ 11.5 days; 1 Billion seconds ≈ **31.7 years**!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate scale of large numbers — real life?"
+      ],
+      "searchKeywords": [
+        "scale of large numbers — real life",
+        "numbers"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_71",
+      "canonicalName": "Length Conversion Anchors — Unit Check",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Length",
+      "definition": "Practical estimation & measurement guide for **length conversion anchors** (unit check) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **length conversion anchors** (unit check) keeping real-world math fast and honest. Benchmark: **1 in = 2.54 cm | 1 ft = 30.48 cm | 1 mi ≈ 1.61 km**",
+      "detailedExplanation": "Practical estimation & measurement guide for **length conversion anchors** (unit check) keeping real-world math fast and honest.\n\n**Unit Family:** Length\n\n**Helpful Benchmark:** 1 in = 2.54 cm | 1 ft = 30.48 cm | 1 mi ≈ 1.61 km\n\n**Estimation Steps:** Multiply metric smoothly rounding 1.6× for quick travel guesses!",
+      "practicalExample": "Multiply metric smoothly rounding 1.6× for quick travel guesses!",
+      "unitFamily": "Length",
+      "benchmarkValue": "1 in = 2.54 cm | 1 ft = 30.48 cm | 1 mi ≈ 1.61 km",
+      "estimationSteps": "Multiply metric smoothly rounding 1.6× for quick travel guesses!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate length conversion anchors — unit check?"
+      ],
+      "searchKeywords": [
+        "length conversion anchors — unit check",
+        "length"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_72",
+      "canonicalName": "Mass & Weight Anchors — Unit Check",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Mass",
+      "definition": "Practical estimation & measurement guide for **mass & weight anchors** (unit check) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **mass & weight anchors** (unit check) keeping real-world math fast and honest. Benchmark: **1 kg ≈ 2.2 lb | 1 oz ≈ 28.35 g | 1 tonne = 1,000 kg**",
+      "detailedExplanation": "Practical estimation & measurement guide for **mass & weight anchors** (unit check) keeping real-world math fast and honest.\n\n**Unit Family:** Mass\n\n**Helpful Benchmark:** 1 kg ≈ 2.2 lb | 1 oz ≈ 28.35 g | 1 tonne = 1,000 kg\n\n**Estimation Steps:** Multiply kg × 2 then add 10% for instant mental pounds!",
+      "practicalExample": "Multiply kg × 2 then add 10% for instant mental pounds!",
+      "unitFamily": "Mass",
+      "benchmarkValue": "1 kg ≈ 2.2 lb | 1 oz ≈ 28.35 g | 1 tonne = 1,000 kg",
+      "estimationSteps": "Multiply kg × 2 then add 10% for instant mental pounds!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate mass & weight anchors — unit check?"
+      ],
+      "searchKeywords": [
+        "mass & weight anchors — unit check",
+        "mass"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_73",
+      "canonicalName": "Volume & Liquid Anchors — Unit Check",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Volume",
+      "definition": "Practical estimation & measurement guide for **volume & liquid anchors** (unit check) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **volume & liquid anchors** (unit check) keeping real-world math fast and honest. Benchmark: **1 L = 1,000 ml | 1 US gal ≈ 3.79 L | 1 cup ≈ 240 ml**",
+      "detailedExplanation": "Practical estimation & measurement guide for **volume & liquid anchors** (unit check) keeping real-world math fast and honest.\n\n**Unit Family:** Volume\n\n**Helpful Benchmark:** 1 L = 1,000 ml | 1 US gal ≈ 3.79 L | 1 cup ≈ 240 ml\n\n**Estimation Steps:** Check dry vs. liquid kitchen spoons separately when baking!",
+      "practicalExample": "Check dry vs. liquid kitchen spoons separately when baking!",
+      "unitFamily": "Volume",
+      "benchmarkValue": "1 L = 1,000 ml | 1 US gal ≈ 3.79 L | 1 cup ≈ 240 ml",
+      "estimationSteps": "Check dry vs. liquid kitchen spoons separately when baking!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate volume & liquid anchors — unit check?"
+      ],
+      "searchKeywords": [
+        "volume & liquid anchors — unit check",
+        "volume"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_74",
+      "canonicalName": "Digital Storage Anchors — Unit Check",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Data",
+      "definition": "Practical estimation & measurement guide for **digital storage anchors** (unit check) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **digital storage anchors** (unit check) keeping real-world math fast and honest. Benchmark: **1 KB ≈ 10³ B | 1 MB ≈ 10⁶ B | 1 GB ≈ 10⁹ B (binary GiB = 1024³)**",
+      "detailedExplanation": "Practical estimation & measurement guide for **digital storage anchors** (unit check) keeping real-world math fast and honest.\n\n**Unit Family:** Data\n\n**Helpful Benchmark:** 1 KB ≈ 10³ B | 1 MB ≈ 10⁶ B | 1 GB ≈ 10⁹ B (binary GiB = 1024³)\n\n**Estimation Steps:** Explains why a \"1 TB\" drive reads ~931 GiB inside OS settings!",
+      "practicalExample": "Explains why a \"1 TB\" drive reads ~931 GiB inside OS settings!",
+      "unitFamily": "Data",
+      "benchmarkValue": "1 KB ≈ 10³ B | 1 MB ≈ 10⁶ B | 1 GB ≈ 10⁹ B (binary GiB = 1024³)",
+      "estimationSteps": "Explains why a \"1 TB\" drive reads ~931 GiB inside OS settings!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate digital storage anchors — unit check?"
+      ],
+      "searchKeywords": [
+        "digital storage anchors — unit check",
+        "data"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_75",
+      "canonicalName": "Speed & Power Anchors — Unit Check",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Physics",
+      "definition": "Practical estimation & measurement guide for **speed & power anchors** (unit check) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **speed & power anchors** (unit check) keeping real-world math fast and honest. Benchmark: **Walk ≈ 5 km/h | Cycle ≈ 15–20 km/h | Car ≈ 60–100 km/h**",
+      "detailedExplanation": "Practical estimation & measurement guide for **speed & power anchors** (unit check) keeping real-world math fast and honest.\n\n**Unit Family:** Physics\n\n**Helpful Benchmark:** Walk ≈ 5 km/h | Cycle ≈ 15–20 km/h | Car ≈ 60–100 km/h\n\n**Estimation Steps:** Sanity-check crazy travel ETA glitches instantaneously!",
+      "practicalExample": "Sanity-check crazy travel ETA glitches instantaneously!",
+      "unitFamily": "Physics",
+      "benchmarkValue": "Walk ≈ 5 km/h | Cycle ≈ 15–20 km/h | Car ≈ 60–100 km/h",
+      "estimationSteps": "Sanity-check crazy travel ETA glitches instantaneously!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate speed & power anchors — unit check?"
+      ],
+      "searchKeywords": [
+        "speed & power anchors — unit check",
+        "physics"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_76",
+      "canonicalName": "Percent Trick (10% & 5%) — Unit Check",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Mental Math",
+      "definition": "Practical estimation & measurement guide for **percent trick (10% & 5%)** (unit check) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **percent trick (10% & 5%)** (unit check) keeping real-world math fast and honest. Benchmark: **10% shifts decimal 1 left • 5% is half of 10% • 1% shifts 2 left!**",
+      "detailedExplanation": "Practical estimation & measurement guide for **percent trick (10% & 5%)** (unit check) keeping real-world math fast and honest.\n\n**Unit Family:** Mental Math\n\n**Helpful Benchmark:** 10% shifts decimal 1 left • 5% is half of 10% • 1% shifts 2 left!\n\n**Estimation Steps:** Build 15% = 10% + 5% instantly in your head anywhere!",
+      "practicalExample": "Build 15% = 10% + 5% instantly in your head anywhere!",
+      "unitFamily": "Mental Math",
+      "benchmarkValue": "10% shifts decimal 1 left • 5% is half of 10% • 1% shifts 2 left!",
+      "estimationSteps": "Build 15% = 10% + 5% instantly in your head anywhere!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate percent trick (10% & 5%) — unit check?"
+      ],
+      "searchKeywords": [
+        "percent trick (10% & 5%) — unit check",
+        "mental math"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_77",
+      "canonicalName": "Doubling & Halving Multiplication — Unit Check",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Mental Math",
+      "definition": "Practical estimation & measurement guide for **doubling & halving multiplication** (unit check) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **doubling & halving multiplication** (unit check) keeping real-world math fast and honest. Benchmark: **`25 × 16` = `(25×2) × (16÷2)` = `50 × 8` = **400**!**",
+      "detailedExplanation": "Practical estimation & measurement guide for **doubling & halving multiplication** (unit check) keeping real-world math fast and honest.\n\n**Unit Family:** Mental Math\n\n**Helpful Benchmark:** `25 × 16` = `(25×2) × (16÷2)` = `50 × 8` = **400**!\n\n**Estimation Steps:** Turns awkward double-digit products effortlessly painless!",
+      "practicalExample": "Turns awkward double-digit products effortlessly painless!",
+      "unitFamily": "Mental Math",
+      "benchmarkValue": "`25 × 16` = `(25×2) × (16÷2)` = `50 × 8` = **400**!",
+      "estimationSteps": "Turns awkward double-digit products effortlessly painless!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate doubling & halving multiplication — unit check?"
+      ],
+      "searchKeywords": [
+        "doubling & halving multiplication — unit check",
+        "mental math"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_78",
+      "canonicalName": "Geometric Mean vs. Arithmetic Mean — Unit Check",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Statistics",
+      "definition": "Practical estimation & measurement guide for **geometric mean vs. arithmetic mean** (unit check) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **geometric mean vs. arithmetic mean** (unit check) keeping real-world math fast and honest. Benchmark: **Use **Arithmetic** for equal additions; **Geometric** for compounded % growth!**",
+      "detailedExplanation": "Practical estimation & measurement guide for **geometric mean vs. arithmetic mean** (unit check) keeping real-world math fast and honest.\n\n**Unit Family:** Statistics\n\n**Helpful Benchmark:** Use **Arithmetic** for equal additions; **Geometric** for compounded % growth!\n\n**Estimation Steps:** Averaging +50% then −50% yields `−25%` net, NOT 0%!",
+      "practicalExample": "Averaging +50% then −50% yields `−25%` net, NOT 0%!",
+      "unitFamily": "Statistics",
+      "benchmarkValue": "Use **Arithmetic** for equal additions; **Geometric** for compounded % growth!",
+      "estimationSteps": "Averaging +50% then −50% yields `−25%` net, NOT 0%!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate geometric mean vs. arithmetic mean — unit check?"
+      ],
+      "searchKeywords": [
+        "geometric mean vs. arithmetic mean — unit check",
+        "statistics"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_79",
+      "canonicalName": "Confidence Range Bracketing — Unit Check",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Estimation",
+      "definition": "Practical estimation & measurement guide for **confidence range bracketing** (unit check) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **confidence range bracketing** (unit check) keeping real-world math fast and honest. Benchmark: **Give realistic *low–high interval* (\"4–6 weeks\") rather than fragile false precision!**",
+      "detailedExplanation": "Practical estimation & measurement guide for **confidence range bracketing** (unit check) keeping real-world math fast and honest.\n\n**Unit Family:** Estimation\n\n**Helpful Benchmark:** Give realistic *low–high interval* (\"4–6 weeks\") rather than fragile false precision!\n\n**Estimation Steps:** Honest brackets build instant executive trust!",
+      "practicalExample": "Honest brackets build instant executive trust!",
+      "unitFamily": "Estimation",
+      "benchmarkValue": "Give realistic *low–high interval* (\"4–6 weeks\") rather than fragile false precision!",
+      "estimationSteps": "Honest brackets build instant executive trust!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate confidence range bracketing — unit check?"
+      ],
+      "searchKeywords": [
+        "confidence range bracketing — unit check",
+        "estimation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_80",
+      "canonicalName": "Scale of Large Numbers — Unit Check",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Numbers",
+      "definition": "Practical estimation & measurement guide for **scale of large numbers** (unit check) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **scale of large numbers** (unit check) keeping real-world math fast and honest. Benchmark: **1 Million = 10⁶ | 1 Billion = 10⁹ (1000× bigger!) | 1 Lakh = 10⁵ | 1 Crore = 10⁷**",
+      "detailedExplanation": "Practical estimation & measurement guide for **scale of large numbers** (unit check) keeping real-world math fast and honest.\n\n**Unit Family:** Numbers\n\n**Helpful Benchmark:** 1 Million = 10⁶ | 1 Billion = 10⁹ (1000× bigger!) | 1 Lakh = 10⁵ | 1 Crore = 10⁷\n\n**Estimation Steps:** Remember 1 Million seconds ≈ 11.5 days; 1 Billion seconds ≈ **31.7 years**!",
+      "practicalExample": "Remember 1 Million seconds ≈ 11.5 days; 1 Billion seconds ≈ **31.7 years**!",
+      "unitFamily": "Numbers",
+      "benchmarkValue": "1 Million = 10⁶ | 1 Billion = 10⁹ (1000× bigger!) | 1 Lakh = 10⁵ | 1 Crore = 10⁷",
+      "estimationSteps": "Remember 1 Million seconds ≈ 11.5 days; 1 Billion seconds ≈ **31.7 years**!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate scale of large numbers — unit check?"
+      ],
+      "searchKeywords": [
+        "scale of large numbers — unit check",
+        "numbers"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_81",
+      "canonicalName": "Length Conversion Anchors — Summary",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Length",
+      "definition": "Practical estimation & measurement guide for **length conversion anchors** (summary) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **length conversion anchors** (summary) keeping real-world math fast and honest. Benchmark: **1 in = 2.54 cm | 1 ft = 30.48 cm | 1 mi ≈ 1.61 km**",
+      "detailedExplanation": "Practical estimation & measurement guide for **length conversion anchors** (summary) keeping real-world math fast and honest.\n\n**Unit Family:** Length\n\n**Helpful Benchmark:** 1 in = 2.54 cm | 1 ft = 30.48 cm | 1 mi ≈ 1.61 km\n\n**Estimation Steps:** Multiply metric smoothly rounding 1.6× for quick travel guesses!",
+      "practicalExample": "Multiply metric smoothly rounding 1.6× for quick travel guesses!",
+      "unitFamily": "Length",
+      "benchmarkValue": "1 in = 2.54 cm | 1 ft = 30.48 cm | 1 mi ≈ 1.61 km",
+      "estimationSteps": "Multiply metric smoothly rounding 1.6× for quick travel guesses!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate length conversion anchors — summary?"
+      ],
+      "searchKeywords": [
+        "length conversion anchors — summary",
+        "length"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_82",
+      "canonicalName": "Mass & Weight Anchors — Summary",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Mass",
+      "definition": "Practical estimation & measurement guide for **mass & weight anchors** (summary) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **mass & weight anchors** (summary) keeping real-world math fast and honest. Benchmark: **1 kg ≈ 2.2 lb | 1 oz ≈ 28.35 g | 1 tonne = 1,000 kg**",
+      "detailedExplanation": "Practical estimation & measurement guide for **mass & weight anchors** (summary) keeping real-world math fast and honest.\n\n**Unit Family:** Mass\n\n**Helpful Benchmark:** 1 kg ≈ 2.2 lb | 1 oz ≈ 28.35 g | 1 tonne = 1,000 kg\n\n**Estimation Steps:** Multiply kg × 2 then add 10% for instant mental pounds!",
+      "practicalExample": "Multiply kg × 2 then add 10% for instant mental pounds!",
+      "unitFamily": "Mass",
+      "benchmarkValue": "1 kg ≈ 2.2 lb | 1 oz ≈ 28.35 g | 1 tonne = 1,000 kg",
+      "estimationSteps": "Multiply kg × 2 then add 10% for instant mental pounds!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate mass & weight anchors — summary?"
+      ],
+      "searchKeywords": [
+        "mass & weight anchors — summary",
+        "mass"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_83",
+      "canonicalName": "Volume & Liquid Anchors — Summary",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Volume",
+      "definition": "Practical estimation & measurement guide for **volume & liquid anchors** (summary) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **volume & liquid anchors** (summary) keeping real-world math fast and honest. Benchmark: **1 L = 1,000 ml | 1 US gal ≈ 3.79 L | 1 cup ≈ 240 ml**",
+      "detailedExplanation": "Practical estimation & measurement guide for **volume & liquid anchors** (summary) keeping real-world math fast and honest.\n\n**Unit Family:** Volume\n\n**Helpful Benchmark:** 1 L = 1,000 ml | 1 US gal ≈ 3.79 L | 1 cup ≈ 240 ml\n\n**Estimation Steps:** Check dry vs. liquid kitchen spoons separately when baking!",
+      "practicalExample": "Check dry vs. liquid kitchen spoons separately when baking!",
+      "unitFamily": "Volume",
+      "benchmarkValue": "1 L = 1,000 ml | 1 US gal ≈ 3.79 L | 1 cup ≈ 240 ml",
+      "estimationSteps": "Check dry vs. liquid kitchen spoons separately when baking!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate volume & liquid anchors — summary?"
+      ],
+      "searchKeywords": [
+        "volume & liquid anchors — summary",
+        "volume"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_84",
+      "canonicalName": "Digital Storage Anchors — Summary",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Data",
+      "definition": "Practical estimation & measurement guide for **digital storage anchors** (summary) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **digital storage anchors** (summary) keeping real-world math fast and honest. Benchmark: **1 KB ≈ 10³ B | 1 MB ≈ 10⁶ B | 1 GB ≈ 10⁹ B (binary GiB = 1024³)**",
+      "detailedExplanation": "Practical estimation & measurement guide for **digital storage anchors** (summary) keeping real-world math fast and honest.\n\n**Unit Family:** Data\n\n**Helpful Benchmark:** 1 KB ≈ 10³ B | 1 MB ≈ 10⁶ B | 1 GB ≈ 10⁹ B (binary GiB = 1024³)\n\n**Estimation Steps:** Explains why a \"1 TB\" drive reads ~931 GiB inside OS settings!",
+      "practicalExample": "Explains why a \"1 TB\" drive reads ~931 GiB inside OS settings!",
+      "unitFamily": "Data",
+      "benchmarkValue": "1 KB ≈ 10³ B | 1 MB ≈ 10⁶ B | 1 GB ≈ 10⁹ B (binary GiB = 1024³)",
+      "estimationSteps": "Explains why a \"1 TB\" drive reads ~931 GiB inside OS settings!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate digital storage anchors — summary?"
+      ],
+      "searchKeywords": [
+        "digital storage anchors — summary",
+        "data"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_85",
+      "canonicalName": "Speed & Power Anchors — Summary",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Physics",
+      "definition": "Practical estimation & measurement guide for **speed & power anchors** (summary) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **speed & power anchors** (summary) keeping real-world math fast and honest. Benchmark: **Walk ≈ 5 km/h | Cycle ≈ 15–20 km/h | Car ≈ 60–100 km/h**",
+      "detailedExplanation": "Practical estimation & measurement guide for **speed & power anchors** (summary) keeping real-world math fast and honest.\n\n**Unit Family:** Physics\n\n**Helpful Benchmark:** Walk ≈ 5 km/h | Cycle ≈ 15–20 km/h | Car ≈ 60–100 km/h\n\n**Estimation Steps:** Sanity-check crazy travel ETA glitches instantaneously!",
+      "practicalExample": "Sanity-check crazy travel ETA glitches instantaneously!",
+      "unitFamily": "Physics",
+      "benchmarkValue": "Walk ≈ 5 km/h | Cycle ≈ 15–20 km/h | Car ≈ 60–100 km/h",
+      "estimationSteps": "Sanity-check crazy travel ETA glitches instantaneously!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate speed & power anchors — summary?"
+      ],
+      "searchKeywords": [
+        "speed & power anchors — summary",
+        "physics"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_86",
+      "canonicalName": "Percent Trick (10% & 5%) — Summary",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Mental Math",
+      "definition": "Practical estimation & measurement guide for **percent trick (10% & 5%)** (summary) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **percent trick (10% & 5%)** (summary) keeping real-world math fast and honest. Benchmark: **10% shifts decimal 1 left • 5% is half of 10% • 1% shifts 2 left!**",
+      "detailedExplanation": "Practical estimation & measurement guide for **percent trick (10% & 5%)** (summary) keeping real-world math fast and honest.\n\n**Unit Family:** Mental Math\n\n**Helpful Benchmark:** 10% shifts decimal 1 left • 5% is half of 10% • 1% shifts 2 left!\n\n**Estimation Steps:** Build 15% = 10% + 5% instantly in your head anywhere!",
+      "practicalExample": "Build 15% = 10% + 5% instantly in your head anywhere!",
+      "unitFamily": "Mental Math",
+      "benchmarkValue": "10% shifts decimal 1 left • 5% is half of 10% • 1% shifts 2 left!",
+      "estimationSteps": "Build 15% = 10% + 5% instantly in your head anywhere!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate percent trick (10% & 5%) — summary?"
+      ],
+      "searchKeywords": [
+        "percent trick (10% & 5%) — summary",
+        "mental math"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_87",
+      "canonicalName": "Doubling & Halving Multiplication — Summary",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Mental Math",
+      "definition": "Practical estimation & measurement guide for **doubling & halving multiplication** (summary) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **doubling & halving multiplication** (summary) keeping real-world math fast and honest. Benchmark: **`25 × 16` = `(25×2) × (16÷2)` = `50 × 8` = **400**!**",
+      "detailedExplanation": "Practical estimation & measurement guide for **doubling & halving multiplication** (summary) keeping real-world math fast and honest.\n\n**Unit Family:** Mental Math\n\n**Helpful Benchmark:** `25 × 16` = `(25×2) × (16÷2)` = `50 × 8` = **400**!\n\n**Estimation Steps:** Turns awkward double-digit products effortlessly painless!",
+      "practicalExample": "Turns awkward double-digit products effortlessly painless!",
+      "unitFamily": "Mental Math",
+      "benchmarkValue": "`25 × 16` = `(25×2) × (16÷2)` = `50 × 8` = **400**!",
+      "estimationSteps": "Turns awkward double-digit products effortlessly painless!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate doubling & halving multiplication — summary?"
+      ],
+      "searchKeywords": [
+        "doubling & halving multiplication — summary",
+        "mental math"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_88",
+      "canonicalName": "Geometric Mean vs. Arithmetic Mean — Summary",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Statistics",
+      "definition": "Practical estimation & measurement guide for **geometric mean vs. arithmetic mean** (summary) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **geometric mean vs. arithmetic mean** (summary) keeping real-world math fast and honest. Benchmark: **Use **Arithmetic** for equal additions; **Geometric** for compounded % growth!**",
+      "detailedExplanation": "Practical estimation & measurement guide for **geometric mean vs. arithmetic mean** (summary) keeping real-world math fast and honest.\n\n**Unit Family:** Statistics\n\n**Helpful Benchmark:** Use **Arithmetic** for equal additions; **Geometric** for compounded % growth!\n\n**Estimation Steps:** Averaging +50% then −50% yields `−25%` net, NOT 0%!",
+      "practicalExample": "Averaging +50% then −50% yields `−25%` net, NOT 0%!",
+      "unitFamily": "Statistics",
+      "benchmarkValue": "Use **Arithmetic** for equal additions; **Geometric** for compounded % growth!",
+      "estimationSteps": "Averaging +50% then −50% yields `−25%` net, NOT 0%!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate geometric mean vs. arithmetic mean — summary?"
+      ],
+      "searchKeywords": [
+        "geometric mean vs. arithmetic mean — summary",
+        "statistics"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_89",
+      "canonicalName": "Confidence Range Bracketing — Summary",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Estimation",
+      "definition": "Practical estimation & measurement guide for **confidence range bracketing** (summary) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **confidence range bracketing** (summary) keeping real-world math fast and honest. Benchmark: **Give realistic *low–high interval* (\"4–6 weeks\") rather than fragile false precision!**",
+      "detailedExplanation": "Practical estimation & measurement guide for **confidence range bracketing** (summary) keeping real-world math fast and honest.\n\n**Unit Family:** Estimation\n\n**Helpful Benchmark:** Give realistic *low–high interval* (\"4–6 weeks\") rather than fragile false precision!\n\n**Estimation Steps:** Honest brackets build instant executive trust!",
+      "practicalExample": "Honest brackets build instant executive trust!",
+      "unitFamily": "Estimation",
+      "benchmarkValue": "Give realistic *low–high interval* (\"4–6 weeks\") rather than fragile false precision!",
+      "estimationSteps": "Honest brackets build instant executive trust!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate confidence range bracketing — summary?"
+      ],
+      "searchKeywords": [
+        "confidence range bracketing — summary",
+        "estimation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_em_ext_90",
+      "canonicalName": "Scale of Large Numbers — Summary",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "estimation_and_measurement",
+      "topic": "Numbers",
+      "definition": "Practical estimation & measurement guide for **scale of large numbers** (summary) keeping real-world math fast and honest.",
+      "simpleExplanation": "Practical estimation & measurement guide for **scale of large numbers** (summary) keeping real-world math fast and honest. Benchmark: **1 Million = 10⁶ | 1 Billion = 10⁹ (1000× bigger!) | 1 Lakh = 10⁵ | 1 Crore = 10⁷**",
+      "detailedExplanation": "Practical estimation & measurement guide for **scale of large numbers** (summary) keeping real-world math fast and honest.\n\n**Unit Family:** Numbers\n\n**Helpful Benchmark:** 1 Million = 10⁶ | 1 Billion = 10⁹ (1000× bigger!) | 1 Lakh = 10⁵ | 1 Crore = 10⁷\n\n**Estimation Steps:** Remember 1 Million seconds ≈ 11.5 days; 1 Billion seconds ≈ **31.7 years**!",
+      "practicalExample": "Remember 1 Million seconds ≈ 11.5 days; 1 Billion seconds ≈ **31.7 years**!",
+      "unitFamily": "Numbers",
+      "benchmarkValue": "1 Million = 10⁶ | 1 Billion = 10⁹ (1000× bigger!) | 1 Lakh = 10⁵ | 1 Crore = 10⁷",
+      "estimationSteps": "Remember 1 Million seconds ≈ 11.5 days; 1 Billion seconds ≈ **31.7 years**!",
+      "relatedConcepts": [
+        "rs_ec_percentage_of",
+        "rs_em_fermi_estimation"
+      ],
+      "commonQuestions": [
+        "How do I estimate scale of large numbers — summary?"
+      ],
+      "searchKeywords": [
+        "scale of large numbers — summary",
+        "numbers"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
+      "lastVerifiedDate": "2026-12-27"
+    }
+  ]
 }

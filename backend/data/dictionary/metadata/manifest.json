@@ -1,15 +1,15 @@
 {
   "schemaVersion": "2.0.0",
-  "manifestVersion": "3.0.0",
+  "manifestVersion": "3.1.0",
   "lastUpdated": "2026-12-27",
   "storageBackend": "file-based-only (zero MongoDB dictionary/concept storage)",
   "dictionaryRoot": "backend/data/dictionary",
   "totals": {
     "localJsonDatasets": 131,
-    "populatedDatasets": 101,
-    "scaffoldDatasets": 30,
-    "localJsonRecords": 21041,
-    "localJsonBytes": 34367307,
+    "populatedDatasets": 111,
+    "scaffoldDatasets": 20,
+    "localJsonRecords": 22045,
+    "localJsonBytes": 36207438,
     "localJsonByCategory": {
       "abbreviations": 1098,
       "vocabulary": 2402,
@@ -26,7 +26,7 @@
       "practical": 1048,
       "environment": 1029,
       "creative": 1007,
-      "reasoning": 0,
+      "reasoning": 1004,
       "general": 0,
       "languages": 0
     },
@@ -3824,20 +3824,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 104,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 104
       },
-      "byteSize": 1378,
+      "byteSize": 217743,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
-      "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "datasetVersion": "1.0.0",
+      "lastUpdated": "2026-12-27",
+      "provenance": "DOERA AI Verified Formal & Informal Logic Reference (evergreen standard validity rules & counter-examples)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 69,
+      "contentStatus": "populated",
+      "searchPriority": 43,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -3861,20 +3861,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 100,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 100
       },
-      "byteSize": 1385,
+      "byteSize": 195709,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
-      "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "datasetVersion": "1.0.0",
+      "lastUpdated": "2026-12-27",
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 69,
+      "contentStatus": "populated",
+      "searchPriority": 43,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -3898,20 +3898,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 100,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 100
       },
-      "byteSize": 1357,
+      "byteSize": 194386,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
-      "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "datasetVersion": "1.0.0",
+      "lastUpdated": "2026-12-27",
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 69,
+      "contentStatus": "populated",
+      "searchPriority": 43,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -3935,20 +3935,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 100,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 100
       },
-      "byteSize": 1379,
+      "byteSize": 153060,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
-      "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "datasetVersion": "1.0.0",
+      "lastUpdated": "2026-12-27",
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 69,
+      "contentStatus": "populated",
+      "searchPriority": 43,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -3972,20 +3972,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 100,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 100
       },
-      "byteSize": 1378,
+      "byteSize": 194065,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
-      "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "datasetVersion": "1.0.0",
+      "lastUpdated": "2026-12-27",
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 69,
+      "contentStatus": "populated",
+      "searchPriority": 43,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -4009,20 +4009,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 100,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 100
       },
-      "byteSize": 1385,
+      "byteSize": 189108,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
-      "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "datasetVersion": "1.0.0",
+      "lastUpdated": "2026-12-27",
+      "provenance": "DOERA AI Verified Analytical Reasoning & Aptitude Reference (checked worked examples)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 69,
+      "contentStatus": "populated",
+      "searchPriority": 43,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -4046,20 +4046,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 100,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 100
       },
-      "byteSize": 1359,
+      "byteSize": 185497,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
-      "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "datasetVersion": "1.0.0",
+      "lastUpdated": "2026-12-27",
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 69,
+      "contentStatus": "populated",
+      "searchPriority": 43,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -4083,20 +4083,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 100,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 100
       },
-      "byteSize": 1393,
+      "byteSize": 187649,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
-      "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "datasetVersion": "1.0.0",
+      "lastUpdated": "2026-12-27",
+      "provenance": "DOERA AI Verified Estimation, Fermi Reasoning & Measurement Reference (SI-aligned)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 69,
+      "contentStatus": "populated",
+      "searchPriority": 43,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -4120,20 +4120,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 100,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 100
       },
-      "byteSize": 1400,
+      "byteSize": 150120,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
-      "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "datasetVersion": "1.0.0",
+      "lastUpdated": "2026-12-27",
+      "provenance": "DOERA AI Verified Mathematical Patterns & Sequences Reference (every next term computed programmatically)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 69,
+      "contentStatus": "populated",
+      "searchPriority": 43,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -4157,20 +4157,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 100,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 100
       },
-      "byteSize": 1365,
+      "byteSize": 186573,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
-      "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "datasetVersion": "1.0.0",
+      "lastUpdated": "2026-12-27",
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 69,
+      "contentStatus": "populated",
+      "searchPriority": 43,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",

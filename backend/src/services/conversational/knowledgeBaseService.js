@@ -70,6 +70,12 @@ import {
   getCreativeTopicById,
   isExplicitCreativeTrigger,
 } from './creativeSupportService.js';
+import {
+  answerReasoningQuery,
+  findReasoningRecord,
+  getReasoningTopicById,
+  isExplicitReasoningTrigger,
+} from './reasoningSupportService.js';
 
 const KNOWLEDGE_TOPICS = {
   artificial_intelligence: {
@@ -645,6 +651,9 @@ function getTopicById(id) {
   if (String(id).startsWith('cr:')) {
     return getCreativeTopicById(id);
   }
+  if (String(id).startsWith('rs:')) {
+    return getReasoningTopicById(id);
+  }
   if (KNOWLEDGE_TOPICS[id]) return KNOWLEDGE_TOPICS[id];
   const fileConcept = getConceptById(id);
   return fileConcept ? adaptConceptEntry(fileConcept) : null;
@@ -713,6 +722,13 @@ export function findKnowledgeTopic(query = '') {
     if (crPriorityHit && crPriorityHit.score >= 60) {
       const adapted = getCreativeTopicById(`cr:${crPriorityHit.record.id}`);
       if (adapted) return { id: `cr:${crPriorityHit.record.id}`, entry: adapted };
+    }
+  }
+  if (isExplicitReasoningTrigger(query)) {
+    const rsPriorityHit = findReasoningRecord(query);
+    if (rsPriorityHit && rsPriorityHit.score >= 60) {
+      const adapted = getReasoningTopicById(`rs:${rsPriorityHit.record.id}`);
+      if (adapted) return { id: `rs:${rsPriorityHit.record.id}`, entry: adapted };
     }
   }
   let best = null;
@@ -787,6 +803,11 @@ export function findKnowledgeTopic(query = '') {
       if (crHit && crHit.score >= 82) {
         const adapted = getCreativeTopicById(`cr:${crHit.record.id}`);
         if (adapted) return { id: `cr:${crHit.record.id}`, entry: adapted };
+      }
+      const rsHit = findReasoningRecord(query);
+      if (rsHit && rsHit.score >= 82) {
+        const adapted = getReasoningTopicById(`rs:${rsHit.record.id}`);
+        if (adapted) return { id: `rs:${rsHit.record.id}`, entry: adapted };
       }
     }
   }
@@ -889,6 +910,14 @@ export function answerGeneralQuestion(query = '', convState = {}) {
     const crPriority = answerCreativeQuery(raw, convState, { allowFallbackMatch: false });
     if (crPriority && crPriority.handled) {
       return crPriority;
+    }
+  }
+
+  // 0a10. Explicit Logic, Reasoning, Puzzles, Aptitude & Calculation triggers
+  if (isExplicitReasoningTrigger(raw)) {
+    const rsPriority = answerReasoningQuery(raw, convState, { allowFallbackMatch: false });
+    if (rsPriority && rsPriority.handled) {
+      return rsPriority;
     }
   }
 
@@ -1096,6 +1125,10 @@ export function answerGeneralQuestion(query = '', convState = {}) {
       if (crFallback && crFallback.handled) {
         return crFallback;
       }
+      const rsFallback = answerReasoningQuery(raw, convState, { allowFallbackMatch: true });
+      if (rsFallback && rsFallback.handled) {
+        return rsFallback;
+      }
     }
 
     return {
@@ -1174,6 +1207,14 @@ export function answerGeneralQuestion(query = '', convState = {}) {
     const crStyled = answerCreativeQuery(raw, convState, { allowFallbackMatch: true });
     if (crStyled && crStyled.handled) {
       return crStyled;
+    }
+  }
+
+  // If the matched topic is a reasoning record (including multi-turn pronoun follow-ups), render verified solution/guide!
+  if (matched.entry?.isReasoningRecord && matched.entry.reasoningRecord) {
+    const rsStyled = answerReasoningQuery(raw, convState, { allowFallbackMatch: true });
+    if (rsStyled && rsStyled.handled) {
+      return rsStyled;
     }
   }
 

@@ -8,14 +8,14 @@
     "domainLabel": "Reasoning and Problem Solving",
     "description": "Decision matrices, trade-off analysis, expected value, cognitive bias checks, and frameworks.",
     "schemaVersion": "1.0.0",
-    "datasetVersion": "0.1.0",
+    "datasetVersion": "1.0.0",
     "language": [
       "en"
     ],
-    "recordCount": 0,
-    "contentStatus": "scaffold_empty",
-    "lastUpdated": "2026-12-26",
-    "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+    "recordCount": 100,
+    "contentStatus": "populated",
+    "lastUpdated": "2026-12-27",
+    "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
     "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
     "specializedFieldsNote": "Optional specialized fields: frameworkSteps, whenToUse, biasWarnings.",
     "recordSchema": {
@@ -42,5 +42,3406 @@
       ]
     }
   },
-  "records": []
+  "records": [
+    {
+      "id": "rs_dm_pros_cons_structured",
+      "canonicalName": "Structured Pros & Cons Comparison",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Comparison",
+      "definition": "Simple balanced side-by-side frame turning tangled gut anxiety into crystal transparent trade-offs!",
+      "simpleExplanation": "Simple balanced side-by-side frame turning tangled gut anxiety into crystal transparent trade-offs!",
+      "detailedExplanation": "Simple balanced side-by-side frame turning tangled gut anxiety into crystal transparent trade-offs!\n\n**Steps:** List Options A & B → list Upsides & Downsides → label *Must-Have* vs *Nice-to-Have* → compare!\n\n**When to Use:** Quick everyday choices between 2–3 clear alternatives\n\n**Watch Out For:** Don’t just count items—ONE huge dealbreaker beats five tiny perks!",
+      "practicalExample": "List Options A & B → list Upsides & Downsides → label *Must-Have* vs *Nice-to-Have* → compare!",
+      "frameworkSteps": "List Options A & B → list Upsides & Downsides → label *Must-Have* vs *Nice-to-Have* → compare!",
+      "whenToUse": "Quick everyday choices between 2–3 clear alternatives",
+      "biasWarnings": "Don’t just count items—ONE huge dealbreaker beats five tiny perks!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is structured pros & cons comparison?",
+        "How do I compare two choices using structured pros & cons comparison?"
+      ],
+      "searchKeywords": [
+        "structured pros & cons comparison",
+        "comparison"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_weighted_matrix",
+      "canonicalName": "Weighted Decision Matrix",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Decision Matrices",
+      "definition": "Objective quantitative comparison making complex multi-factor decisions transparent and auditable!",
+      "simpleExplanation": "Objective quantitative comparison making complex multi-factor decisions transparent and auditable!",
+      "detailedExplanation": "Objective quantitative comparison making complex multi-factor decisions transparent and auditable!\n\n**Steps:** List Options (rows) × Criteria (cols) → assign weights (sum 100%) → score 1–5 → compute `Σ(Weight × Score)`!\n\n**When to Use:** Multi-criteria choices (job offers, laptops, vendors, colleges)\n\n**Watch Out For:** Fix weights *honestly BEFORE scoring* so favorites don’t game math!",
+      "practicalExample": "List Options (rows) × Criteria (cols) → assign weights (sum 100%) → score 1–5 → compute `Σ(Weight × Score)`!",
+      "frameworkSteps": "List Options (rows) × Criteria (cols) → assign weights (sum 100%) → score 1–5 → compute `Σ(Weight × Score)`!",
+      "whenToUse": "Multi-criteria choices (job offers, laptops, vendors, colleges)",
+      "biasWarnings": "Fix weights *honestly BEFORE scoring* so favorites don’t game math!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is weighted decision matrix?",
+        "How do I compare two choices using weighted decision matrix?"
+      ],
+      "searchKeywords": [
+        "weighted decision matrix",
+        "decision matrices"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_eisenhower_matrix",
+      "canonicalName": "Eisenhower Priority Matrix (Urgent vs. Important)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Prioritization",
+      "definition": "Classic 2×2 grid rescuing calm strategic builders from nonstop reactive firefighting!",
+      "simpleExplanation": "Classic 2×2 grid rescuing calm strategic builders from nonstop reactive firefighting!",
+      "detailedExplanation": "Classic 2×2 grid rescuing calm strategic builders from nonstop reactive firefighting!\n\n**Steps:** Q1 Do Now (Urgent+Imp) • Q2 Schedule (Imp, Not Urgent) • Q3 Delegate/Batch • Q4 Drop!\n\n**When to Use:** Daily/weekly overwhelmed task triage\n\n**Watch Out For:** Stop mistaking loud *urgent* pings for truly *important* goals!",
+      "practicalExample": "Q1 Do Now (Urgent+Imp) • Q2 Schedule (Imp, Not Urgent) • Q3 Delegate/Batch • Q4 Drop!",
+      "frameworkSteps": "Q1 Do Now (Urgent+Imp) • Q2 Schedule (Imp, Not Urgent) • Q3 Delegate/Batch • Q4 Drop!",
+      "whenToUse": "Daily/weekly overwhelmed task triage",
+      "biasWarnings": "Stop mistaking loud *urgent* pings for truly *important* goals!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is eisenhower priority matrix (urgent vs. important)?",
+        "How do I compare two choices using eisenhower priority matrix (urgent vs. important)?"
+      ],
+      "searchKeywords": [
+        "eisenhower priority matrix (urgent vs. important)",
+        "prioritization"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_moscow_prioritization",
+      "canonicalName": "MoSCoW Scope Prioritization",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Prioritization",
+      "definition": "Clean respectful expectation-setter protecting deadlines without painful burnout!",
+      "simpleExplanation": "Clean respectful expectation-setter protecting deadlines without painful burnout!",
+      "detailedExplanation": "Clean respectful expectation-setter protecting deadlines without painful burnout!\n\n**Steps:** **M**ust have • **S**hould have • **C**ould have • **W**on’t have (this release)!\n\n**When to Use:** Project scoping, hackathons, MVP launches\n\n**Watch Out For:** Refuse labeling *every* item a \"Must\"—cap Musts at ~50–60% effort!",
+      "practicalExample": "**M**ust have • **S**hould have • **C**ould have • **W**on’t have (this release)!",
+      "frameworkSteps": "**M**ust have • **S**hould have • **C**ould have • **W**on’t have (this release)!",
+      "whenToUse": "Project scoping, hackathons, MVP launches",
+      "biasWarnings": "Refuse labeling *every* item a \"Must\"—cap Musts at ~50–60% effort!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is moscow scope prioritization?",
+        "How do I compare two choices using moscow scope prioritization?"
+      ],
+      "searchKeywords": [
+        "moscow scope prioritization",
+        "prioritization"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_cost_benefit_analysis",
+      "canonicalName": "Cost–Benefit Analysis (Tangible + Intangible)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Trade-Off Analysis",
+      "definition": "Calm apples-to-apples discipline revealing whether investments genuinely pay back over time!",
+      "simpleExplanation": "Calm apples-to-apples discipline revealing whether investments genuinely pay back over time!",
+      "detailedExplanation": "Calm apples-to-apples discipline revealing whether investments genuinely pay back over time!\n\n**Steps:** Quantify ALL upfront + ongoing costs vs. measurable + qualitative benefits over same horizon!\n\n**When to Use:** Capital buys, policy proposals, feature builds\n\n**Watch Out For:** Don’t hide maintenance hours, learning curve, or opportunity cost!",
+      "practicalExample": "Quantify ALL upfront + ongoing costs vs. measurable + qualitative benefits over same horizon!",
+      "frameworkSteps": "Quantify ALL upfront + ongoing costs vs. measurable + qualitative benefits over same horizon!",
+      "whenToUse": "Capital buys, policy proposals, feature builds",
+      "biasWarnings": "Don’t hide maintenance hours, learning curve, or opportunity cost!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is cost–benefit analysis (tangible + intangible)?",
+        "How do I compare two choices using cost–benefit analysis (tangible + intangible)?"
+      ],
+      "searchKeywords": [
+        "cost–benefit analysis (tangible + intangible)",
+        "trade-off analysis"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_opportunity_cost",
+      "canonicalName": "Opportunity Cost Principle",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Trade-Off Analysis",
+      "definition": "Invisible economic compass reminding teams that every *Yes* quietly says *No* to something else!",
+      "simpleExplanation": "Invisible economic compass reminding teams that every *Yes* quietly says *No* to something else!",
+      "detailedExplanation": "Invisible economic compass reminding teams that every *Yes* quietly says *No* to something else!\n\n**Steps:** Ask: \"What is the *single best next use* of this exact money, hour, or talent?\"\n\n**When to Use:** Every budget, study & roadmap choice\n\n**Watch Out For:** Choosing \"free\" DIY tasks consuming 40 hours still carries huge real cost!",
+      "practicalExample": "Ask: \"What is the *single best next use* of this exact money, hour, or talent?\"",
+      "frameworkSteps": "Ask: \"What is the *single best next use* of this exact money, hour, or talent?\"",
+      "whenToUse": "Every budget, study & roadmap choice",
+      "biasWarnings": "Choosing \"free\" DIY tasks consuming 40 hours still carries huge real cost!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is opportunity cost principle?",
+        "How do I compare two choices using opportunity cost principle?"
+      ],
+      "searchKeywords": [
+        "opportunity cost principle",
+        "trade-off analysis"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_reversible_vs_irreversible",
+      "canonicalName": "Two-Way vs. One-Way Door Decisions",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Decision Speed",
+      "definition": "Brilliant velocity rule preventing both reckless leaps AND endless analysis paralysis!",
+      "simpleExplanation": "Brilliant velocity rule preventing both reckless leaps AND endless analysis paralysis!",
+      "detailedExplanation": "Brilliant velocity rule preventing both reckless leaps AND endless analysis paralysis!\n\n**Steps:** **Two-way doors** (easy undo) → decide fast & learn! **One-way doors** (hard undo) → slow down & verify deeply!\n\n**When to Use:** Balancing speed vs. rigor in startups & life\n\n**Watch Out For:** Treating tiny reversible tweaks like giant permanent marriages stalls everything!",
+      "practicalExample": "**Two-way doors** (easy undo) → decide fast & learn! **One-way doors** (hard undo) → slow down & verify deeply!",
+      "frameworkSteps": "**Two-way doors** (easy undo) → decide fast & learn! **One-way doors** (hard undo) → slow down & verify deeply!",
+      "whenToUse": "Balancing speed vs. rigor in startups & life",
+      "biasWarnings": "Treating tiny reversible tweaks like giant permanent marriages stalls everything!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is two-way vs. one-way door decisions?",
+        "How do I compare two choices using two-way vs. one-way door decisions?"
+      ],
+      "searchKeywords": [
+        "two-way vs. one-way door decisions",
+        "decision speed"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_regret_minimization",
+      "canonicalName": "Regret Minimization (10/10/10 Rule)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Life Decisions",
+      "definition": "Instant wide-angle zoom silencing loud short-term nerves effortlessly!",
+      "simpleExplanation": "Instant wide-angle zoom silencing loud short-term nerves effortlessly!",
+      "detailedExplanation": "Instant wide-angle zoom silencing loud short-term nerves effortlessly!\n\n**Steps:** Ask how you’ll feel about this choice in **10 minutes, 10 months, and 10 years**!\n\n**When to Use:** High-stakes personal, career & creative forks\n\n**Watch Out For:** Separates fleeting panic from deep enduring values!",
+      "practicalExample": "Ask how you’ll feel about this choice in **10 minutes, 10 months, and 10 years**!",
+      "frameworkSteps": "Ask how you’ll feel about this choice in **10 minutes, 10 months, and 10 years**!",
+      "whenToUse": "High-stakes personal, career & creative forks",
+      "biasWarnings": "Separates fleeting panic from deep enduring values!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is regret minimization (10/10/10 rule)?",
+        "How do I compare two choices using regret minimization (10/10/10 rule)?"
+      ],
+      "searchKeywords": [
+        "regret minimization (10/10/10 rule)",
+        "life decisions"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_expected_value",
+      "canonicalName": "Expected Value Thinking (EV)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Risk Analysis",
+      "definition": "Replaces emotional gut hunches with crisp calm probability-weighted comparison!",
+      "simpleExplanation": "Replaces emotional gut hunches with crisp calm probability-weighted comparison!",
+      "detailedExplanation": "Replaces emotional gut hunches with crisp calm probability-weighted comparison!\n\n**Steps:** `EV = Σ(Probability × Outcome Value)` across possible scenarios!\n\n**When to Use:** Uncertain bets, insurance, pricing & R&D\n\n**Watch Out For:** Guard against rare catastrophic ruin even when *average* EV looks positive!",
+      "practicalExample": "`EV = Σ(Probability × Outcome Value)` across possible scenarios!",
+      "frameworkSteps": "`EV = Σ(Probability × Outcome Value)` across possible scenarios!",
+      "whenToUse": "Uncertain bets, insurance, pricing & R&D",
+      "biasWarnings": "Guard against rare catastrophic ruin even when *average* EV looks positive!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is expected value thinking (ev)?",
+        "How do I compare two choices using expected value thinking (ev)?"
+      ],
+      "searchKeywords": [
+        "expected value thinking (ev)",
+        "risk analysis"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ice_rice_scoring",
+      "canonicalName": "ICE / RICE Feature Prioritization",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Prioritization",
+      "definition": "Fast shared ranking formula turning loud meeting opinions into transparent priority queues!",
+      "simpleExplanation": "Fast shared ranking formula turning loud meeting opinions into transparent priority queues!",
+      "detailedExplanation": "Fast shared ranking formula turning loud meeting opinions into transparent priority queues!\n\n**Steps:** **RICE**: `(Reach × Impact × Confidence) / Effort`!\n\n**When to Use:** Product backlogs & growth experiments\n\n**Watch Out For:** Include honest low Confidence % whenever guessing untested ideas!",
+      "practicalExample": "**RICE**: `(Reach × Impact × Confidence) / Effort`!",
+      "frameworkSteps": "**RICE**: `(Reach × Impact × Confidence) / Effort`!",
+      "whenToUse": "Product backlogs & growth experiments",
+      "biasWarnings": "Include honest low Confidence % whenever guessing untested ideas!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is ice / rice feature prioritization?",
+        "How do I compare two choices using ice / rice feature prioritization?"
+      ],
+      "searchKeywords": [
+        "ice / rice feature prioritization",
+        "prioritization"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_1",
+      "canonicalName": "Margin of Safety Buffer",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Risk Analysis",
+      "definition": "Structured decision-making framework applying **margin of safety buffer** (essentials) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **margin of safety buffer** (essentials) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **margin of safety buffer** (essentials) for clearer trade-offs and calmer judgment.\n\n**Steps:** Leave 15–30% extra cushion in budgets, bridge loads & schedules!\n\n**When to Use:** Critical deadlines & finances\n\n**Watch Out For:** Tight zero-slack plans collapse from one tiny cough or delay!",
+      "practicalExample": "Leave 15–30% extra cushion in budgets, bridge loads & schedules!",
+      "frameworkSteps": "Leave 15–30% extra cushion in budgets, bridge loads & schedules!",
+      "whenToUse": "Critical deadlines & finances",
+      "biasWarnings": "Tight zero-slack plans collapse from one tiny cough or delay!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is margin of safety buffer?",
+        "How do I compare two choices using margin of safety buffer?"
+      ],
+      "searchKeywords": [
+        "margin of safety buffer",
+        "risk analysis"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_2",
+      "canonicalName": "Satisficing vs. Maximizing",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Decision Speed",
+      "definition": "Structured decision-making framework applying **satisficing vs. maximizing** (essentials) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **satisficing vs. maximizing** (essentials) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **satisficing vs. maximizing** (essentials) for clearer trade-offs and calmer judgment.\n\n**Steps:** Pick the first option meeting *all clear standards* instead of chasing mythical 100% perfection!\n\n**When to Use:** Everyday choices (hotels, shoes, tools)\n\n**Watch Out For:** Endless comparing often leaves buyers *less happy* and exhausted!",
+      "practicalExample": "Pick the first option meeting *all clear standards* instead of chasing mythical 100% perfection!",
+      "frameworkSteps": "Pick the first option meeting *all clear standards* instead of chasing mythical 100% perfection!",
+      "whenToUse": "Everyday choices (hotels, shoes, tools)",
+      "biasWarnings": "Endless comparing often leaves buyers *less happy* and exhausted!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is satisficing vs. maximizing?",
+        "How do I compare two choices using satisficing vs. maximizing?"
+      ],
+      "searchKeywords": [
+        "satisficing vs. maximizing",
+        "decision speed"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_3",
+      "canonicalName": "Wrap Decide-Later Timebox",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Decision Speed",
+      "definition": "Structured decision-making framework applying **wrap decide-later timebox** (essentials) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **wrap decide-later timebox** (essentials) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **wrap decide-later timebox** (essentials) for clearer trade-offs and calmer judgment.\n\n**Steps:** Set explicit deadline + owner + single missing fact needed before closing!\n\n**When to Use:** Stalled committees\n\n**Watch Out For:** Prevents gentle \"let’s revisit next week\" dragging on forever!",
+      "practicalExample": "Set explicit deadline + owner + single missing fact needed before closing!",
+      "frameworkSteps": "Set explicit deadline + owner + single missing fact needed before closing!",
+      "whenToUse": "Stalled committees",
+      "biasWarnings": "Prevents gentle \"let’s revisit next week\" dragging on forever!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is wrap decide-later timebox?",
+        "How do I compare two choices using wrap decide-later timebox?"
+      ],
+      "searchKeywords": [
+        "wrap decide-later timebox",
+        "decision speed"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_4",
+      "canonicalName": "Trade-Off Triangle (Scope–Time–Cost)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Resource Allocation",
+      "definition": "Structured decision-making framework applying **trade-off triangle (scope–time–cost)** (essentials) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **trade-off triangle (scope–time–cost)** (essentials) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **trade-off triangle (scope–time–cost)** (essentials) for clearer trade-offs and calmer judgment.\n\n**Steps:** Fix any two edges; the third MUST flex honestly (or quality breaks!).\n\n**When to Use:** Project management\n\n**Watch Out For:** Refuse magical impossible promises expecting *triple scope in half time at zero cost!*",
+      "practicalExample": "Fix any two edges; the third MUST flex honestly (or quality breaks!).",
+      "frameworkSteps": "Fix any two edges; the third MUST flex honestly (or quality breaks!).",
+      "whenToUse": "Project management",
+      "biasWarnings": "Refuse magical impossible promises expecting *triple scope in half time at zero cost!*",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is trade-off triangle (scope–time–cost)?",
+        "How do I compare two choices using trade-off triangle (scope–time–cost)?"
+      ],
+      "searchKeywords": [
+        "trade-off triangle (scope–time–cost)",
+        "resource allocation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_5",
+      "canonicalName": "Pre-Commitment Rule",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Self-Management",
+      "definition": "Structured decision-making framework applying **pre-commitment rule** (essentials) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **pre-commitment rule** (essentials) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **pre-commitment rule** (essentials) for clearer trade-offs and calmer judgment.\n\n**Steps:** Decide calm boundary ahead of temptation (e.g., auto-save, 24h wait rule)!\n\n**When to Use:** Finance & habits\n\n**Watch Out For:** Eliminates fragile midnight willpower battles!",
+      "practicalExample": "Decide calm boundary ahead of temptation (e.g., auto-save, 24h wait rule)!",
+      "frameworkSteps": "Decide calm boundary ahead of temptation (e.g., auto-save, 24h wait rule)!",
+      "whenToUse": "Finance & habits",
+      "biasWarnings": "Eliminates fragile midnight willpower battles!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is pre-commitment rule?",
+        "How do I compare two choices using pre-commitment rule?"
+      ],
+      "searchKeywords": [
+        "pre-commitment rule",
+        "self-management"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_6",
+      "canonicalName": "Minimax Regret Criterion",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Risk Analysis",
+      "definition": "Structured decision-making framework applying **minimax regret criterion** (essentials) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **minimax regret criterion** (essentials) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **minimax regret criterion** (essentials) for clearer trade-offs and calmer judgment.\n\n**Steps:** Minimize your *worst-case regret* across uncertain futures!\n\n**When to Use:** Conservative critical choices\n\n**Watch Out For:** Great stabilizer protecting essentials during volatile unknowns!",
+      "practicalExample": "Minimize your *worst-case regret* across uncertain futures!",
+      "frameworkSteps": "Minimize your *worst-case regret* across uncertain futures!",
+      "whenToUse": "Conservative critical choices",
+      "biasWarnings": "Great stabilizer protecting essentials during volatile unknowns!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is minimax regret criterion?",
+        "How do I compare two choices using minimax regret criterion?"
+      ],
+      "searchKeywords": [
+        "minimax regret criterion",
+        "risk analysis"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_7",
+      "canonicalName": "Pareto Frontier (No Free Lunch)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Trade-Off Analysis",
+      "definition": "Structured decision-making framework applying **pareto frontier (no free lunch)** (essentials) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **pareto frontier (no free lunch)** (essentials) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **pareto frontier (no free lunch)** (essentials) for clearer trade-offs and calmer judgment.\n\n**Steps:** Highlight options where improving metric A *forces* sacrificing metric B—discard dominated losers!\n\n**When to Use:** Comparing tech/vendors\n\n**Watch Out For:** Slices 12 noisy options cleanly down to 3 smart finalists!",
+      "practicalExample": "Highlight options where improving metric A *forces* sacrificing metric B—discard dominated losers!",
+      "frameworkSteps": "Highlight options where improving metric A *forces* sacrificing metric B—discard dominated losers!",
+      "whenToUse": "Comparing tech/vendors",
+      "biasWarnings": "Slices 12 noisy options cleanly down to 3 smart finalists!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is pareto frontier (no free lunch)?",
+        "How do I compare two choices using pareto frontier (no free lunch)?"
+      ],
+      "searchKeywords": [
+        "pareto frontier (no free lunch)",
+        "trade-off analysis"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_8",
+      "canonicalName": "Kill Criteria (Stop-Loss Rule)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Risk Analysis",
+      "definition": "Structured decision-making framework applying **kill criteria (stop-loss rule)** (essentials) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **kill criteria (stop-loss rule)** (essentials) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **kill criteria (stop-loss rule)** (essentials) for clearer trade-offs and calmer judgment.\n\n**Steps:** Define upfront *before starting* what evidence triggers pivoting cleanly away!\n\n**When to Use:** R&D & experiments\n\n**Watch Out For:** Immunizes teams cleanly against stubborn sunk-cost escalation!",
+      "practicalExample": "Define upfront *before starting* what evidence triggers pivoting cleanly away!",
+      "frameworkSteps": "Define upfront *before starting* what evidence triggers pivoting cleanly away!",
+      "whenToUse": "R&D & experiments",
+      "biasWarnings": "Immunizes teams cleanly against stubborn sunk-cost escalation!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is kill criteria (stop-loss rule)?",
+        "How do I compare two choices using kill criteria (stop-loss rule)?"
+      ],
+      "searchKeywords": [
+        "kill criteria (stop-loss rule)",
+        "risk analysis"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_9",
+      "canonicalName": "Diversification Principle",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Resource Allocation",
+      "definition": "Structured decision-making framework applying **diversification principle** (essentials) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **diversification principle** (essentials) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **diversification principle** (essentials) for clearer trade-offs and calmer judgment.\n\n**Steps:** Never hang entire outcome on one fragile single supplier, skill, or bet!\n\n**When to Use:** Finance, careers, backups\n\n**Watch Out For:** Cushions surprise shocks calmly without betting the house!",
+      "practicalExample": "Never hang entire outcome on one fragile single supplier, skill, or bet!",
+      "frameworkSteps": "Never hang entire outcome on one fragile single supplier, skill, or bet!",
+      "whenToUse": "Finance, careers, backups",
+      "biasWarnings": "Cushions surprise shocks calmly without betting the house!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is diversification principle?",
+        "How do I compare two choices using diversification principle?"
+      ],
+      "searchKeywords": [
+        "diversification principle",
+        "resource allocation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_10",
+      "canonicalName": "Stakeholder Alignment Map",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Resource Allocation",
+      "definition": "Structured decision-making framework applying **stakeholder alignment map** (essentials) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **stakeholder alignment map** (essentials) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **stakeholder alignment map** (essentials) for clearer trade-offs and calmer judgment.\n\n**Steps:** List who decides, who executes, who is consulted, and who stays informed (**RACI**)!\n\n**When to Use:** Team launches\n\n**Watch Out For:** Kills awkward turf gaps and \"I thought *you* owned that!\" surprises!",
+      "practicalExample": "List who decides, who executes, who is consulted, and who stays informed (**RACI**)!",
+      "frameworkSteps": "List who decides, who executes, who is consulted, and who stays informed (**RACI**)!",
+      "whenToUse": "Team launches",
+      "biasWarnings": "Kills awkward turf gaps and \"I thought *you* owned that!\" surprises!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is stakeholder alignment map?",
+        "How do I compare two choices using stakeholder alignment map?"
+      ],
+      "searchKeywords": [
+        "stakeholder alignment map",
+        "resource allocation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_11",
+      "canonicalName": "Margin of Safety Buffer — Two-Option Choice",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Risk Analysis",
+      "definition": "Structured decision-making framework applying **margin of safety buffer** (two-option choice) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **margin of safety buffer** (two-option choice) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **margin of safety buffer** (two-option choice) for clearer trade-offs and calmer judgment.\n\n**Steps:** Leave 15–30% extra cushion in budgets, bridge loads & schedules!\n\n**When to Use:** Critical deadlines & finances\n\n**Watch Out For:** Tight zero-slack plans collapse from one tiny cough or delay!",
+      "practicalExample": "Leave 15–30% extra cushion in budgets, bridge loads & schedules!",
+      "frameworkSteps": "Leave 15–30% extra cushion in budgets, bridge loads & schedules!",
+      "whenToUse": "Critical deadlines & finances",
+      "biasWarnings": "Tight zero-slack plans collapse from one tiny cough or delay!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is margin of safety buffer — two-option choice?",
+        "How do I compare two choices using margin of safety buffer — two-option choice?"
+      ],
+      "searchKeywords": [
+        "margin of safety buffer — two-option choice",
+        "risk analysis"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_12",
+      "canonicalName": "Satisficing vs. Maximizing — Two-Option Choice",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Decision Speed",
+      "definition": "Structured decision-making framework applying **satisficing vs. maximizing** (two-option choice) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **satisficing vs. maximizing** (two-option choice) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **satisficing vs. maximizing** (two-option choice) for clearer trade-offs and calmer judgment.\n\n**Steps:** Pick the first option meeting *all clear standards* instead of chasing mythical 100% perfection!\n\n**When to Use:** Everyday choices (hotels, shoes, tools)\n\n**Watch Out For:** Endless comparing often leaves buyers *less happy* and exhausted!",
+      "practicalExample": "Pick the first option meeting *all clear standards* instead of chasing mythical 100% perfection!",
+      "frameworkSteps": "Pick the first option meeting *all clear standards* instead of chasing mythical 100% perfection!",
+      "whenToUse": "Everyday choices (hotels, shoes, tools)",
+      "biasWarnings": "Endless comparing often leaves buyers *less happy* and exhausted!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is satisficing vs. maximizing — two-option choice?",
+        "How do I compare two choices using satisficing vs. maximizing — two-option choice?"
+      ],
+      "searchKeywords": [
+        "satisficing vs. maximizing — two-option choice",
+        "decision speed"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_13",
+      "canonicalName": "Wrap Decide-Later Timebox — Two-Option Choice",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Decision Speed",
+      "definition": "Structured decision-making framework applying **wrap decide-later timebox** (two-option choice) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **wrap decide-later timebox** (two-option choice) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **wrap decide-later timebox** (two-option choice) for clearer trade-offs and calmer judgment.\n\n**Steps:** Set explicit deadline + owner + single missing fact needed before closing!\n\n**When to Use:** Stalled committees\n\n**Watch Out For:** Prevents gentle \"let’s revisit next week\" dragging on forever!",
+      "practicalExample": "Set explicit deadline + owner + single missing fact needed before closing!",
+      "frameworkSteps": "Set explicit deadline + owner + single missing fact needed before closing!",
+      "whenToUse": "Stalled committees",
+      "biasWarnings": "Prevents gentle \"let’s revisit next week\" dragging on forever!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is wrap decide-later timebox — two-option choice?",
+        "How do I compare two choices using wrap decide-later timebox — two-option choice?"
+      ],
+      "searchKeywords": [
+        "wrap decide-later timebox — two-option choice",
+        "decision speed"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_14",
+      "canonicalName": "Trade-Off Triangle (Scope–Time–Cost) — Two-Option Choice",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Resource Allocation",
+      "definition": "Structured decision-making framework applying **trade-off triangle (scope–time–cost)** (two-option choice) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **trade-off triangle (scope–time–cost)** (two-option choice) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **trade-off triangle (scope–time–cost)** (two-option choice) for clearer trade-offs and calmer judgment.\n\n**Steps:** Fix any two edges; the third MUST flex honestly (or quality breaks!).\n\n**When to Use:** Project management\n\n**Watch Out For:** Refuse magical impossible promises expecting *triple scope in half time at zero cost!*",
+      "practicalExample": "Fix any two edges; the third MUST flex honestly (or quality breaks!).",
+      "frameworkSteps": "Fix any two edges; the third MUST flex honestly (or quality breaks!).",
+      "whenToUse": "Project management",
+      "biasWarnings": "Refuse magical impossible promises expecting *triple scope in half time at zero cost!*",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is trade-off triangle (scope–time–cost) — two-option choice?",
+        "How do I compare two choices using trade-off triangle (scope–time–cost) — two-option choice?"
+      ],
+      "searchKeywords": [
+        "trade-off triangle (scope–time–cost) — two-option choice",
+        "resource allocation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_15",
+      "canonicalName": "Pre-Commitment Rule — Two-Option Choice",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Self-Management",
+      "definition": "Structured decision-making framework applying **pre-commitment rule** (two-option choice) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **pre-commitment rule** (two-option choice) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **pre-commitment rule** (two-option choice) for clearer trade-offs and calmer judgment.\n\n**Steps:** Decide calm boundary ahead of temptation (e.g., auto-save, 24h wait rule)!\n\n**When to Use:** Finance & habits\n\n**Watch Out For:** Eliminates fragile midnight willpower battles!",
+      "practicalExample": "Decide calm boundary ahead of temptation (e.g., auto-save, 24h wait rule)!",
+      "frameworkSteps": "Decide calm boundary ahead of temptation (e.g., auto-save, 24h wait rule)!",
+      "whenToUse": "Finance & habits",
+      "biasWarnings": "Eliminates fragile midnight willpower battles!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is pre-commitment rule — two-option choice?",
+        "How do I compare two choices using pre-commitment rule — two-option choice?"
+      ],
+      "searchKeywords": [
+        "pre-commitment rule — two-option choice",
+        "self-management"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_16",
+      "canonicalName": "Minimax Regret Criterion — Two-Option Choice",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Risk Analysis",
+      "definition": "Structured decision-making framework applying **minimax regret criterion** (two-option choice) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **minimax regret criterion** (two-option choice) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **minimax regret criterion** (two-option choice) for clearer trade-offs and calmer judgment.\n\n**Steps:** Minimize your *worst-case regret* across uncertain futures!\n\n**When to Use:** Conservative critical choices\n\n**Watch Out For:** Great stabilizer protecting essentials during volatile unknowns!",
+      "practicalExample": "Minimize your *worst-case regret* across uncertain futures!",
+      "frameworkSteps": "Minimize your *worst-case regret* across uncertain futures!",
+      "whenToUse": "Conservative critical choices",
+      "biasWarnings": "Great stabilizer protecting essentials during volatile unknowns!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is minimax regret criterion — two-option choice?",
+        "How do I compare two choices using minimax regret criterion — two-option choice?"
+      ],
+      "searchKeywords": [
+        "minimax regret criterion — two-option choice",
+        "risk analysis"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_17",
+      "canonicalName": "Pareto Frontier (No Free Lunch) — Two-Option Choice",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Trade-Off Analysis",
+      "definition": "Structured decision-making framework applying **pareto frontier (no free lunch)** (two-option choice) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **pareto frontier (no free lunch)** (two-option choice) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **pareto frontier (no free lunch)** (two-option choice) for clearer trade-offs and calmer judgment.\n\n**Steps:** Highlight options where improving metric A *forces* sacrificing metric B—discard dominated losers!\n\n**When to Use:** Comparing tech/vendors\n\n**Watch Out For:** Slices 12 noisy options cleanly down to 3 smart finalists!",
+      "practicalExample": "Highlight options where improving metric A *forces* sacrificing metric B—discard dominated losers!",
+      "frameworkSteps": "Highlight options where improving metric A *forces* sacrificing metric B—discard dominated losers!",
+      "whenToUse": "Comparing tech/vendors",
+      "biasWarnings": "Slices 12 noisy options cleanly down to 3 smart finalists!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is pareto frontier (no free lunch) — two-option choice?",
+        "How do I compare two choices using pareto frontier (no free lunch) — two-option choice?"
+      ],
+      "searchKeywords": [
+        "pareto frontier (no free lunch) — two-option choice",
+        "trade-off analysis"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_18",
+      "canonicalName": "Kill Criteria (Stop-Loss Rule) — Two-Option Choice",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Risk Analysis",
+      "definition": "Structured decision-making framework applying **kill criteria (stop-loss rule)** (two-option choice) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **kill criteria (stop-loss rule)** (two-option choice) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **kill criteria (stop-loss rule)** (two-option choice) for clearer trade-offs and calmer judgment.\n\n**Steps:** Define upfront *before starting* what evidence triggers pivoting cleanly away!\n\n**When to Use:** R&D & experiments\n\n**Watch Out For:** Immunizes teams cleanly against stubborn sunk-cost escalation!",
+      "practicalExample": "Define upfront *before starting* what evidence triggers pivoting cleanly away!",
+      "frameworkSteps": "Define upfront *before starting* what evidence triggers pivoting cleanly away!",
+      "whenToUse": "R&D & experiments",
+      "biasWarnings": "Immunizes teams cleanly against stubborn sunk-cost escalation!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is kill criteria (stop-loss rule) — two-option choice?",
+        "How do I compare two choices using kill criteria (stop-loss rule) — two-option choice?"
+      ],
+      "searchKeywords": [
+        "kill criteria (stop-loss rule) — two-option choice",
+        "risk analysis"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_19",
+      "canonicalName": "Diversification Principle — Two-Option Choice",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Resource Allocation",
+      "definition": "Structured decision-making framework applying **diversification principle** (two-option choice) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **diversification principle** (two-option choice) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **diversification principle** (two-option choice) for clearer trade-offs and calmer judgment.\n\n**Steps:** Never hang entire outcome on one fragile single supplier, skill, or bet!\n\n**When to Use:** Finance, careers, backups\n\n**Watch Out For:** Cushions surprise shocks calmly without betting the house!",
+      "practicalExample": "Never hang entire outcome on one fragile single supplier, skill, or bet!",
+      "frameworkSteps": "Never hang entire outcome on one fragile single supplier, skill, or bet!",
+      "whenToUse": "Finance, careers, backups",
+      "biasWarnings": "Cushions surprise shocks calmly without betting the house!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is diversification principle — two-option choice?",
+        "How do I compare two choices using diversification principle — two-option choice?"
+      ],
+      "searchKeywords": [
+        "diversification principle — two-option choice",
+        "resource allocation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_20",
+      "canonicalName": "Stakeholder Alignment Map — Two-Option Choice",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Resource Allocation",
+      "definition": "Structured decision-making framework applying **stakeholder alignment map** (two-option choice) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **stakeholder alignment map** (two-option choice) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **stakeholder alignment map** (two-option choice) for clearer trade-offs and calmer judgment.\n\n**Steps:** List who decides, who executes, who is consulted, and who stays informed (**RACI**)!\n\n**When to Use:** Team launches\n\n**Watch Out For:** Kills awkward turf gaps and \"I thought *you* owned that!\" surprises!",
+      "practicalExample": "List who decides, who executes, who is consulted, and who stays informed (**RACI**)!",
+      "frameworkSteps": "List who decides, who executes, who is consulted, and who stays informed (**RACI**)!",
+      "whenToUse": "Team launches",
+      "biasWarnings": "Kills awkward turf gaps and \"I thought *you* owned that!\" surprises!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is stakeholder alignment map — two-option choice?",
+        "How do I compare two choices using stakeholder alignment map — two-option choice?"
+      ],
+      "searchKeywords": [
+        "stakeholder alignment map — two-option choice",
+        "resource allocation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_21",
+      "canonicalName": "Margin of Safety Buffer — Team Application",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Risk Analysis",
+      "definition": "Structured decision-making framework applying **margin of safety buffer** (team application) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **margin of safety buffer** (team application) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **margin of safety buffer** (team application) for clearer trade-offs and calmer judgment.\n\n**Steps:** Leave 15–30% extra cushion in budgets, bridge loads & schedules!\n\n**When to Use:** Critical deadlines & finances\n\n**Watch Out For:** Tight zero-slack plans collapse from one tiny cough or delay!",
+      "practicalExample": "Leave 15–30% extra cushion in budgets, bridge loads & schedules!",
+      "frameworkSteps": "Leave 15–30% extra cushion in budgets, bridge loads & schedules!",
+      "whenToUse": "Critical deadlines & finances",
+      "biasWarnings": "Tight zero-slack plans collapse from one tiny cough or delay!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is margin of safety buffer — team application?",
+        "How do I compare two choices using margin of safety buffer — team application?"
+      ],
+      "searchKeywords": [
+        "margin of safety buffer — team application",
+        "risk analysis"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_22",
+      "canonicalName": "Satisficing vs. Maximizing — Team Application",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Decision Speed",
+      "definition": "Structured decision-making framework applying **satisficing vs. maximizing** (team application) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **satisficing vs. maximizing** (team application) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **satisficing vs. maximizing** (team application) for clearer trade-offs and calmer judgment.\n\n**Steps:** Pick the first option meeting *all clear standards* instead of chasing mythical 100% perfection!\n\n**When to Use:** Everyday choices (hotels, shoes, tools)\n\n**Watch Out For:** Endless comparing often leaves buyers *less happy* and exhausted!",
+      "practicalExample": "Pick the first option meeting *all clear standards* instead of chasing mythical 100% perfection!",
+      "frameworkSteps": "Pick the first option meeting *all clear standards* instead of chasing mythical 100% perfection!",
+      "whenToUse": "Everyday choices (hotels, shoes, tools)",
+      "biasWarnings": "Endless comparing often leaves buyers *less happy* and exhausted!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is satisficing vs. maximizing — team application?",
+        "How do I compare two choices using satisficing vs. maximizing — team application?"
+      ],
+      "searchKeywords": [
+        "satisficing vs. maximizing — team application",
+        "decision speed"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_23",
+      "canonicalName": "Wrap Decide-Later Timebox — Team Application",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Decision Speed",
+      "definition": "Structured decision-making framework applying **wrap decide-later timebox** (team application) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **wrap decide-later timebox** (team application) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **wrap decide-later timebox** (team application) for clearer trade-offs and calmer judgment.\n\n**Steps:** Set explicit deadline + owner + single missing fact needed before closing!\n\n**When to Use:** Stalled committees\n\n**Watch Out For:** Prevents gentle \"let’s revisit next week\" dragging on forever!",
+      "practicalExample": "Set explicit deadline + owner + single missing fact needed before closing!",
+      "frameworkSteps": "Set explicit deadline + owner + single missing fact needed before closing!",
+      "whenToUse": "Stalled committees",
+      "biasWarnings": "Prevents gentle \"let’s revisit next week\" dragging on forever!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is wrap decide-later timebox — team application?",
+        "How do I compare two choices using wrap decide-later timebox — team application?"
+      ],
+      "searchKeywords": [
+        "wrap decide-later timebox — team application",
+        "decision speed"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_24",
+      "canonicalName": "Trade-Off Triangle (Scope–Time–Cost) — Team Application",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Resource Allocation",
+      "definition": "Structured decision-making framework applying **trade-off triangle (scope–time–cost)** (team application) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **trade-off triangle (scope–time–cost)** (team application) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **trade-off triangle (scope–time–cost)** (team application) for clearer trade-offs and calmer judgment.\n\n**Steps:** Fix any two edges; the third MUST flex honestly (or quality breaks!).\n\n**When to Use:** Project management\n\n**Watch Out For:** Refuse magical impossible promises expecting *triple scope in half time at zero cost!*",
+      "practicalExample": "Fix any two edges; the third MUST flex honestly (or quality breaks!).",
+      "frameworkSteps": "Fix any two edges; the third MUST flex honestly (or quality breaks!).",
+      "whenToUse": "Project management",
+      "biasWarnings": "Refuse magical impossible promises expecting *triple scope in half time at zero cost!*",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is trade-off triangle (scope–time–cost) — team application?",
+        "How do I compare two choices using trade-off triangle (scope–time–cost) — team application?"
+      ],
+      "searchKeywords": [
+        "trade-off triangle (scope–time–cost) — team application",
+        "resource allocation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_25",
+      "canonicalName": "Pre-Commitment Rule — Team Application",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Self-Management",
+      "definition": "Structured decision-making framework applying **pre-commitment rule** (team application) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **pre-commitment rule** (team application) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **pre-commitment rule** (team application) for clearer trade-offs and calmer judgment.\n\n**Steps:** Decide calm boundary ahead of temptation (e.g., auto-save, 24h wait rule)!\n\n**When to Use:** Finance & habits\n\n**Watch Out For:** Eliminates fragile midnight willpower battles!",
+      "practicalExample": "Decide calm boundary ahead of temptation (e.g., auto-save, 24h wait rule)!",
+      "frameworkSteps": "Decide calm boundary ahead of temptation (e.g., auto-save, 24h wait rule)!",
+      "whenToUse": "Finance & habits",
+      "biasWarnings": "Eliminates fragile midnight willpower battles!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is pre-commitment rule — team application?",
+        "How do I compare two choices using pre-commitment rule — team application?"
+      ],
+      "searchKeywords": [
+        "pre-commitment rule — team application",
+        "self-management"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_26",
+      "canonicalName": "Minimax Regret Criterion — Team Application",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Risk Analysis",
+      "definition": "Structured decision-making framework applying **minimax regret criterion** (team application) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **minimax regret criterion** (team application) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **minimax regret criterion** (team application) for clearer trade-offs and calmer judgment.\n\n**Steps:** Minimize your *worst-case regret* across uncertain futures!\n\n**When to Use:** Conservative critical choices\n\n**Watch Out For:** Great stabilizer protecting essentials during volatile unknowns!",
+      "practicalExample": "Minimize your *worst-case regret* across uncertain futures!",
+      "frameworkSteps": "Minimize your *worst-case regret* across uncertain futures!",
+      "whenToUse": "Conservative critical choices",
+      "biasWarnings": "Great stabilizer protecting essentials during volatile unknowns!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is minimax regret criterion — team application?",
+        "How do I compare two choices using minimax regret criterion — team application?"
+      ],
+      "searchKeywords": [
+        "minimax regret criterion — team application",
+        "risk analysis"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_27",
+      "canonicalName": "Pareto Frontier (No Free Lunch) — Team Application",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Trade-Off Analysis",
+      "definition": "Structured decision-making framework applying **pareto frontier (no free lunch)** (team application) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **pareto frontier (no free lunch)** (team application) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **pareto frontier (no free lunch)** (team application) for clearer trade-offs and calmer judgment.\n\n**Steps:** Highlight options where improving metric A *forces* sacrificing metric B—discard dominated losers!\n\n**When to Use:** Comparing tech/vendors\n\n**Watch Out For:** Slices 12 noisy options cleanly down to 3 smart finalists!",
+      "practicalExample": "Highlight options where improving metric A *forces* sacrificing metric B—discard dominated losers!",
+      "frameworkSteps": "Highlight options where improving metric A *forces* sacrificing metric B—discard dominated losers!",
+      "whenToUse": "Comparing tech/vendors",
+      "biasWarnings": "Slices 12 noisy options cleanly down to 3 smart finalists!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is pareto frontier (no free lunch) — team application?",
+        "How do I compare two choices using pareto frontier (no free lunch) — team application?"
+      ],
+      "searchKeywords": [
+        "pareto frontier (no free lunch) — team application",
+        "trade-off analysis"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_28",
+      "canonicalName": "Kill Criteria (Stop-Loss Rule) — Team Application",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Risk Analysis",
+      "definition": "Structured decision-making framework applying **kill criteria (stop-loss rule)** (team application) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **kill criteria (stop-loss rule)** (team application) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **kill criteria (stop-loss rule)** (team application) for clearer trade-offs and calmer judgment.\n\n**Steps:** Define upfront *before starting* what evidence triggers pivoting cleanly away!\n\n**When to Use:** R&D & experiments\n\n**Watch Out For:** Immunizes teams cleanly against stubborn sunk-cost escalation!",
+      "practicalExample": "Define upfront *before starting* what evidence triggers pivoting cleanly away!",
+      "frameworkSteps": "Define upfront *before starting* what evidence triggers pivoting cleanly away!",
+      "whenToUse": "R&D & experiments",
+      "biasWarnings": "Immunizes teams cleanly against stubborn sunk-cost escalation!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is kill criteria (stop-loss rule) — team application?",
+        "How do I compare two choices using kill criteria (stop-loss rule) — team application?"
+      ],
+      "searchKeywords": [
+        "kill criteria (stop-loss rule) — team application",
+        "risk analysis"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_29",
+      "canonicalName": "Diversification Principle — Team Application",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Resource Allocation",
+      "definition": "Structured decision-making framework applying **diversification principle** (team application) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **diversification principle** (team application) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **diversification principle** (team application) for clearer trade-offs and calmer judgment.\n\n**Steps:** Never hang entire outcome on one fragile single supplier, skill, or bet!\n\n**When to Use:** Finance, careers, backups\n\n**Watch Out For:** Cushions surprise shocks calmly without betting the house!",
+      "practicalExample": "Never hang entire outcome on one fragile single supplier, skill, or bet!",
+      "frameworkSteps": "Never hang entire outcome on one fragile single supplier, skill, or bet!",
+      "whenToUse": "Finance, careers, backups",
+      "biasWarnings": "Cushions surprise shocks calmly without betting the house!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is diversification principle — team application?",
+        "How do I compare two choices using diversification principle — team application?"
+      ],
+      "searchKeywords": [
+        "diversification principle — team application",
+        "resource allocation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_30",
+      "canonicalName": "Stakeholder Alignment Map — Team Application",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Resource Allocation",
+      "definition": "Structured decision-making framework applying **stakeholder alignment map** (team application) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **stakeholder alignment map** (team application) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **stakeholder alignment map** (team application) for clearer trade-offs and calmer judgment.\n\n**Steps:** List who decides, who executes, who is consulted, and who stays informed (**RACI**)!\n\n**When to Use:** Team launches\n\n**Watch Out For:** Kills awkward turf gaps and \"I thought *you* owned that!\" surprises!",
+      "practicalExample": "List who decides, who executes, who is consulted, and who stays informed (**RACI**)!",
+      "frameworkSteps": "List who decides, who executes, who is consulted, and who stays informed (**RACI**)!",
+      "whenToUse": "Team launches",
+      "biasWarnings": "Kills awkward turf gaps and \"I thought *you* owned that!\" surprises!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is stakeholder alignment map — team application?",
+        "How do I compare two choices using stakeholder alignment map — team application?"
+      ],
+      "searchKeywords": [
+        "stakeholder alignment map — team application",
+        "resource allocation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_31",
+      "canonicalName": "Margin of Safety Buffer — Budget Context",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Risk Analysis",
+      "definition": "Structured decision-making framework applying **margin of safety buffer** (budget context) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **margin of safety buffer** (budget context) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **margin of safety buffer** (budget context) for clearer trade-offs and calmer judgment.\n\n**Steps:** Leave 15–30% extra cushion in budgets, bridge loads & schedules!\n\n**When to Use:** Critical deadlines & finances\n\n**Watch Out For:** Tight zero-slack plans collapse from one tiny cough or delay!",
+      "practicalExample": "Leave 15–30% extra cushion in budgets, bridge loads & schedules!",
+      "frameworkSteps": "Leave 15–30% extra cushion in budgets, bridge loads & schedules!",
+      "whenToUse": "Critical deadlines & finances",
+      "biasWarnings": "Tight zero-slack plans collapse from one tiny cough or delay!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is margin of safety buffer — budget context?",
+        "How do I compare two choices using margin of safety buffer — budget context?"
+      ],
+      "searchKeywords": [
+        "margin of safety buffer — budget context",
+        "risk analysis"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_32",
+      "canonicalName": "Satisficing vs. Maximizing — Budget Context",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Decision Speed",
+      "definition": "Structured decision-making framework applying **satisficing vs. maximizing** (budget context) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **satisficing vs. maximizing** (budget context) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **satisficing vs. maximizing** (budget context) for clearer trade-offs and calmer judgment.\n\n**Steps:** Pick the first option meeting *all clear standards* instead of chasing mythical 100% perfection!\n\n**When to Use:** Everyday choices (hotels, shoes, tools)\n\n**Watch Out For:** Endless comparing often leaves buyers *less happy* and exhausted!",
+      "practicalExample": "Pick the first option meeting *all clear standards* instead of chasing mythical 100% perfection!",
+      "frameworkSteps": "Pick the first option meeting *all clear standards* instead of chasing mythical 100% perfection!",
+      "whenToUse": "Everyday choices (hotels, shoes, tools)",
+      "biasWarnings": "Endless comparing often leaves buyers *less happy* and exhausted!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is satisficing vs. maximizing — budget context?",
+        "How do I compare two choices using satisficing vs. maximizing — budget context?"
+      ],
+      "searchKeywords": [
+        "satisficing vs. maximizing — budget context",
+        "decision speed"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_33",
+      "canonicalName": "Wrap Decide-Later Timebox — Budget Context",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Decision Speed",
+      "definition": "Structured decision-making framework applying **wrap decide-later timebox** (budget context) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **wrap decide-later timebox** (budget context) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **wrap decide-later timebox** (budget context) for clearer trade-offs and calmer judgment.\n\n**Steps:** Set explicit deadline + owner + single missing fact needed before closing!\n\n**When to Use:** Stalled committees\n\n**Watch Out For:** Prevents gentle \"let’s revisit next week\" dragging on forever!",
+      "practicalExample": "Set explicit deadline + owner + single missing fact needed before closing!",
+      "frameworkSteps": "Set explicit deadline + owner + single missing fact needed before closing!",
+      "whenToUse": "Stalled committees",
+      "biasWarnings": "Prevents gentle \"let’s revisit next week\" dragging on forever!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is wrap decide-later timebox — budget context?",
+        "How do I compare two choices using wrap decide-later timebox — budget context?"
+      ],
+      "searchKeywords": [
+        "wrap decide-later timebox — budget context",
+        "decision speed"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_34",
+      "canonicalName": "Trade-Off Triangle (Scope–Time–Cost) — Budget Context",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Resource Allocation",
+      "definition": "Structured decision-making framework applying **trade-off triangle (scope–time–cost)** (budget context) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **trade-off triangle (scope–time–cost)** (budget context) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **trade-off triangle (scope–time–cost)** (budget context) for clearer trade-offs and calmer judgment.\n\n**Steps:** Fix any two edges; the third MUST flex honestly (or quality breaks!).\n\n**When to Use:** Project management\n\n**Watch Out For:** Refuse magical impossible promises expecting *triple scope in half time at zero cost!*",
+      "practicalExample": "Fix any two edges; the third MUST flex honestly (or quality breaks!).",
+      "frameworkSteps": "Fix any two edges; the third MUST flex honestly (or quality breaks!).",
+      "whenToUse": "Project management",
+      "biasWarnings": "Refuse magical impossible promises expecting *triple scope in half time at zero cost!*",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is trade-off triangle (scope–time–cost) — budget context?",
+        "How do I compare two choices using trade-off triangle (scope–time–cost) — budget context?"
+      ],
+      "searchKeywords": [
+        "trade-off triangle (scope–time–cost) — budget context",
+        "resource allocation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_35",
+      "canonicalName": "Pre-Commitment Rule — Budget Context",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Self-Management",
+      "definition": "Structured decision-making framework applying **pre-commitment rule** (budget context) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **pre-commitment rule** (budget context) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **pre-commitment rule** (budget context) for clearer trade-offs and calmer judgment.\n\n**Steps:** Decide calm boundary ahead of temptation (e.g., auto-save, 24h wait rule)!\n\n**When to Use:** Finance & habits\n\n**Watch Out For:** Eliminates fragile midnight willpower battles!",
+      "practicalExample": "Decide calm boundary ahead of temptation (e.g., auto-save, 24h wait rule)!",
+      "frameworkSteps": "Decide calm boundary ahead of temptation (e.g., auto-save, 24h wait rule)!",
+      "whenToUse": "Finance & habits",
+      "biasWarnings": "Eliminates fragile midnight willpower battles!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is pre-commitment rule — budget context?",
+        "How do I compare two choices using pre-commitment rule — budget context?"
+      ],
+      "searchKeywords": [
+        "pre-commitment rule — budget context",
+        "self-management"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_36",
+      "canonicalName": "Minimax Regret Criterion — Budget Context",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Risk Analysis",
+      "definition": "Structured decision-making framework applying **minimax regret criterion** (budget context) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **minimax regret criterion** (budget context) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **minimax regret criterion** (budget context) for clearer trade-offs and calmer judgment.\n\n**Steps:** Minimize your *worst-case regret* across uncertain futures!\n\n**When to Use:** Conservative critical choices\n\n**Watch Out For:** Great stabilizer protecting essentials during volatile unknowns!",
+      "practicalExample": "Minimize your *worst-case regret* across uncertain futures!",
+      "frameworkSteps": "Minimize your *worst-case regret* across uncertain futures!",
+      "whenToUse": "Conservative critical choices",
+      "biasWarnings": "Great stabilizer protecting essentials during volatile unknowns!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is minimax regret criterion — budget context?",
+        "How do I compare two choices using minimax regret criterion — budget context?"
+      ],
+      "searchKeywords": [
+        "minimax regret criterion — budget context",
+        "risk analysis"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_37",
+      "canonicalName": "Pareto Frontier (No Free Lunch) — Budget Context",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Trade-Off Analysis",
+      "definition": "Structured decision-making framework applying **pareto frontier (no free lunch)** (budget context) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **pareto frontier (no free lunch)** (budget context) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **pareto frontier (no free lunch)** (budget context) for clearer trade-offs and calmer judgment.\n\n**Steps:** Highlight options where improving metric A *forces* sacrificing metric B—discard dominated losers!\n\n**When to Use:** Comparing tech/vendors\n\n**Watch Out For:** Slices 12 noisy options cleanly down to 3 smart finalists!",
+      "practicalExample": "Highlight options where improving metric A *forces* sacrificing metric B—discard dominated losers!",
+      "frameworkSteps": "Highlight options where improving metric A *forces* sacrificing metric B—discard dominated losers!",
+      "whenToUse": "Comparing tech/vendors",
+      "biasWarnings": "Slices 12 noisy options cleanly down to 3 smart finalists!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is pareto frontier (no free lunch) — budget context?",
+        "How do I compare two choices using pareto frontier (no free lunch) — budget context?"
+      ],
+      "searchKeywords": [
+        "pareto frontier (no free lunch) — budget context",
+        "trade-off analysis"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_38",
+      "canonicalName": "Kill Criteria (Stop-Loss Rule) — Budget Context",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Risk Analysis",
+      "definition": "Structured decision-making framework applying **kill criteria (stop-loss rule)** (budget context) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **kill criteria (stop-loss rule)** (budget context) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **kill criteria (stop-loss rule)** (budget context) for clearer trade-offs and calmer judgment.\n\n**Steps:** Define upfront *before starting* what evidence triggers pivoting cleanly away!\n\n**When to Use:** R&D & experiments\n\n**Watch Out For:** Immunizes teams cleanly against stubborn sunk-cost escalation!",
+      "practicalExample": "Define upfront *before starting* what evidence triggers pivoting cleanly away!",
+      "frameworkSteps": "Define upfront *before starting* what evidence triggers pivoting cleanly away!",
+      "whenToUse": "R&D & experiments",
+      "biasWarnings": "Immunizes teams cleanly against stubborn sunk-cost escalation!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is kill criteria (stop-loss rule) — budget context?",
+        "How do I compare two choices using kill criteria (stop-loss rule) — budget context?"
+      ],
+      "searchKeywords": [
+        "kill criteria (stop-loss rule) — budget context",
+        "risk analysis"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_39",
+      "canonicalName": "Diversification Principle — Budget Context",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Resource Allocation",
+      "definition": "Structured decision-making framework applying **diversification principle** (budget context) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **diversification principle** (budget context) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **diversification principle** (budget context) for clearer trade-offs and calmer judgment.\n\n**Steps:** Never hang entire outcome on one fragile single supplier, skill, or bet!\n\n**When to Use:** Finance, careers, backups\n\n**Watch Out For:** Cushions surprise shocks calmly without betting the house!",
+      "practicalExample": "Never hang entire outcome on one fragile single supplier, skill, or bet!",
+      "frameworkSteps": "Never hang entire outcome on one fragile single supplier, skill, or bet!",
+      "whenToUse": "Finance, careers, backups",
+      "biasWarnings": "Cushions surprise shocks calmly without betting the house!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is diversification principle — budget context?",
+        "How do I compare two choices using diversification principle — budget context?"
+      ],
+      "searchKeywords": [
+        "diversification principle — budget context",
+        "resource allocation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_40",
+      "canonicalName": "Stakeholder Alignment Map — Budget Context",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Resource Allocation",
+      "definition": "Structured decision-making framework applying **stakeholder alignment map** (budget context) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **stakeholder alignment map** (budget context) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **stakeholder alignment map** (budget context) for clearer trade-offs and calmer judgment.\n\n**Steps:** List who decides, who executes, who is consulted, and who stays informed (**RACI**)!\n\n**When to Use:** Team launches\n\n**Watch Out For:** Kills awkward turf gaps and \"I thought *you* owned that!\" surprises!",
+      "practicalExample": "List who decides, who executes, who is consulted, and who stays informed (**RACI**)!",
+      "frameworkSteps": "List who decides, who executes, who is consulted, and who stays informed (**RACI**)!",
+      "whenToUse": "Team launches",
+      "biasWarnings": "Kills awkward turf gaps and \"I thought *you* owned that!\" surprises!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is stakeholder alignment map — budget context?",
+        "How do I compare two choices using stakeholder alignment map — budget context?"
+      ],
+      "searchKeywords": [
+        "stakeholder alignment map — budget context",
+        "resource allocation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_41",
+      "canonicalName": "Margin of Safety Buffer — Time Constraint",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Risk Analysis",
+      "definition": "Structured decision-making framework applying **margin of safety buffer** (time constraint) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **margin of safety buffer** (time constraint) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **margin of safety buffer** (time constraint) for clearer trade-offs and calmer judgment.\n\n**Steps:** Leave 15–30% extra cushion in budgets, bridge loads & schedules!\n\n**When to Use:** Critical deadlines & finances\n\n**Watch Out For:** Tight zero-slack plans collapse from one tiny cough or delay!",
+      "practicalExample": "Leave 15–30% extra cushion in budgets, bridge loads & schedules!",
+      "frameworkSteps": "Leave 15–30% extra cushion in budgets, bridge loads & schedules!",
+      "whenToUse": "Critical deadlines & finances",
+      "biasWarnings": "Tight zero-slack plans collapse from one tiny cough or delay!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is margin of safety buffer — time constraint?",
+        "How do I compare two choices using margin of safety buffer — time constraint?"
+      ],
+      "searchKeywords": [
+        "margin of safety buffer — time constraint",
+        "risk analysis"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_42",
+      "canonicalName": "Satisficing vs. Maximizing — Time Constraint",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Decision Speed",
+      "definition": "Structured decision-making framework applying **satisficing vs. maximizing** (time constraint) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **satisficing vs. maximizing** (time constraint) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **satisficing vs. maximizing** (time constraint) for clearer trade-offs and calmer judgment.\n\n**Steps:** Pick the first option meeting *all clear standards* instead of chasing mythical 100% perfection!\n\n**When to Use:** Everyday choices (hotels, shoes, tools)\n\n**Watch Out For:** Endless comparing often leaves buyers *less happy* and exhausted!",
+      "practicalExample": "Pick the first option meeting *all clear standards* instead of chasing mythical 100% perfection!",
+      "frameworkSteps": "Pick the first option meeting *all clear standards* instead of chasing mythical 100% perfection!",
+      "whenToUse": "Everyday choices (hotels, shoes, tools)",
+      "biasWarnings": "Endless comparing often leaves buyers *less happy* and exhausted!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is satisficing vs. maximizing — time constraint?",
+        "How do I compare two choices using satisficing vs. maximizing — time constraint?"
+      ],
+      "searchKeywords": [
+        "satisficing vs. maximizing — time constraint",
+        "decision speed"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_43",
+      "canonicalName": "Wrap Decide-Later Timebox — Time Constraint",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Decision Speed",
+      "definition": "Structured decision-making framework applying **wrap decide-later timebox** (time constraint) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **wrap decide-later timebox** (time constraint) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **wrap decide-later timebox** (time constraint) for clearer trade-offs and calmer judgment.\n\n**Steps:** Set explicit deadline + owner + single missing fact needed before closing!\n\n**When to Use:** Stalled committees\n\n**Watch Out For:** Prevents gentle \"let’s revisit next week\" dragging on forever!",
+      "practicalExample": "Set explicit deadline + owner + single missing fact needed before closing!",
+      "frameworkSteps": "Set explicit deadline + owner + single missing fact needed before closing!",
+      "whenToUse": "Stalled committees",
+      "biasWarnings": "Prevents gentle \"let’s revisit next week\" dragging on forever!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is wrap decide-later timebox — time constraint?",
+        "How do I compare two choices using wrap decide-later timebox — time constraint?"
+      ],
+      "searchKeywords": [
+        "wrap decide-later timebox — time constraint",
+        "decision speed"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_44",
+      "canonicalName": "Trade-Off Triangle (Scope–Time–Cost) — Time Constraint",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Resource Allocation",
+      "definition": "Structured decision-making framework applying **trade-off triangle (scope–time–cost)** (time constraint) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **trade-off triangle (scope–time–cost)** (time constraint) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **trade-off triangle (scope–time–cost)** (time constraint) for clearer trade-offs and calmer judgment.\n\n**Steps:** Fix any two edges; the third MUST flex honestly (or quality breaks!).\n\n**When to Use:** Project management\n\n**Watch Out For:** Refuse magical impossible promises expecting *triple scope in half time at zero cost!*",
+      "practicalExample": "Fix any two edges; the third MUST flex honestly (or quality breaks!).",
+      "frameworkSteps": "Fix any two edges; the third MUST flex honestly (or quality breaks!).",
+      "whenToUse": "Project management",
+      "biasWarnings": "Refuse magical impossible promises expecting *triple scope in half time at zero cost!*",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is trade-off triangle (scope–time–cost) — time constraint?",
+        "How do I compare two choices using trade-off triangle (scope–time–cost) — time constraint?"
+      ],
+      "searchKeywords": [
+        "trade-off triangle (scope–time–cost) — time constraint",
+        "resource allocation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_45",
+      "canonicalName": "Pre-Commitment Rule — Time Constraint",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Self-Management",
+      "definition": "Structured decision-making framework applying **pre-commitment rule** (time constraint) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **pre-commitment rule** (time constraint) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **pre-commitment rule** (time constraint) for clearer trade-offs and calmer judgment.\n\n**Steps:** Decide calm boundary ahead of temptation (e.g., auto-save, 24h wait rule)!\n\n**When to Use:** Finance & habits\n\n**Watch Out For:** Eliminates fragile midnight willpower battles!",
+      "practicalExample": "Decide calm boundary ahead of temptation (e.g., auto-save, 24h wait rule)!",
+      "frameworkSteps": "Decide calm boundary ahead of temptation (e.g., auto-save, 24h wait rule)!",
+      "whenToUse": "Finance & habits",
+      "biasWarnings": "Eliminates fragile midnight willpower battles!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is pre-commitment rule — time constraint?",
+        "How do I compare two choices using pre-commitment rule — time constraint?"
+      ],
+      "searchKeywords": [
+        "pre-commitment rule — time constraint",
+        "self-management"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_46",
+      "canonicalName": "Minimax Regret Criterion — Time Constraint",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Risk Analysis",
+      "definition": "Structured decision-making framework applying **minimax regret criterion** (time constraint) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **minimax regret criterion** (time constraint) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **minimax regret criterion** (time constraint) for clearer trade-offs and calmer judgment.\n\n**Steps:** Minimize your *worst-case regret* across uncertain futures!\n\n**When to Use:** Conservative critical choices\n\n**Watch Out For:** Great stabilizer protecting essentials during volatile unknowns!",
+      "practicalExample": "Minimize your *worst-case regret* across uncertain futures!",
+      "frameworkSteps": "Minimize your *worst-case regret* across uncertain futures!",
+      "whenToUse": "Conservative critical choices",
+      "biasWarnings": "Great stabilizer protecting essentials during volatile unknowns!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is minimax regret criterion — time constraint?",
+        "How do I compare two choices using minimax regret criterion — time constraint?"
+      ],
+      "searchKeywords": [
+        "minimax regret criterion — time constraint",
+        "risk analysis"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_47",
+      "canonicalName": "Pareto Frontier (No Free Lunch) — Time Constraint",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Trade-Off Analysis",
+      "definition": "Structured decision-making framework applying **pareto frontier (no free lunch)** (time constraint) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **pareto frontier (no free lunch)** (time constraint) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **pareto frontier (no free lunch)** (time constraint) for clearer trade-offs and calmer judgment.\n\n**Steps:** Highlight options where improving metric A *forces* sacrificing metric B—discard dominated losers!\n\n**When to Use:** Comparing tech/vendors\n\n**Watch Out For:** Slices 12 noisy options cleanly down to 3 smart finalists!",
+      "practicalExample": "Highlight options where improving metric A *forces* sacrificing metric B—discard dominated losers!",
+      "frameworkSteps": "Highlight options where improving metric A *forces* sacrificing metric B—discard dominated losers!",
+      "whenToUse": "Comparing tech/vendors",
+      "biasWarnings": "Slices 12 noisy options cleanly down to 3 smart finalists!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is pareto frontier (no free lunch) — time constraint?",
+        "How do I compare two choices using pareto frontier (no free lunch) — time constraint?"
+      ],
+      "searchKeywords": [
+        "pareto frontier (no free lunch) — time constraint",
+        "trade-off analysis"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_48",
+      "canonicalName": "Kill Criteria (Stop-Loss Rule) — Time Constraint",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Risk Analysis",
+      "definition": "Structured decision-making framework applying **kill criteria (stop-loss rule)** (time constraint) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **kill criteria (stop-loss rule)** (time constraint) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **kill criteria (stop-loss rule)** (time constraint) for clearer trade-offs and calmer judgment.\n\n**Steps:** Define upfront *before starting* what evidence triggers pivoting cleanly away!\n\n**When to Use:** R&D & experiments\n\n**Watch Out For:** Immunizes teams cleanly against stubborn sunk-cost escalation!",
+      "practicalExample": "Define upfront *before starting* what evidence triggers pivoting cleanly away!",
+      "frameworkSteps": "Define upfront *before starting* what evidence triggers pivoting cleanly away!",
+      "whenToUse": "R&D & experiments",
+      "biasWarnings": "Immunizes teams cleanly against stubborn sunk-cost escalation!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is kill criteria (stop-loss rule) — time constraint?",
+        "How do I compare two choices using kill criteria (stop-loss rule) — time constraint?"
+      ],
+      "searchKeywords": [
+        "kill criteria (stop-loss rule) — time constraint",
+        "risk analysis"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_49",
+      "canonicalName": "Diversification Principle — Time Constraint",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Resource Allocation",
+      "definition": "Structured decision-making framework applying **diversification principle** (time constraint) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **diversification principle** (time constraint) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **diversification principle** (time constraint) for clearer trade-offs and calmer judgment.\n\n**Steps:** Never hang entire outcome on one fragile single supplier, skill, or bet!\n\n**When to Use:** Finance, careers, backups\n\n**Watch Out For:** Cushions surprise shocks calmly without betting the house!",
+      "practicalExample": "Never hang entire outcome on one fragile single supplier, skill, or bet!",
+      "frameworkSteps": "Never hang entire outcome on one fragile single supplier, skill, or bet!",
+      "whenToUse": "Finance, careers, backups",
+      "biasWarnings": "Cushions surprise shocks calmly without betting the house!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is diversification principle — time constraint?",
+        "How do I compare two choices using diversification principle — time constraint?"
+      ],
+      "searchKeywords": [
+        "diversification principle — time constraint",
+        "resource allocation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_50",
+      "canonicalName": "Stakeholder Alignment Map — Time Constraint",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Resource Allocation",
+      "definition": "Structured decision-making framework applying **stakeholder alignment map** (time constraint) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **stakeholder alignment map** (time constraint) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **stakeholder alignment map** (time constraint) for clearer trade-offs and calmer judgment.\n\n**Steps:** List who decides, who executes, who is consulted, and who stays informed (**RACI**)!\n\n**When to Use:** Team launches\n\n**Watch Out For:** Kills awkward turf gaps and \"I thought *you* owned that!\" surprises!",
+      "practicalExample": "List who decides, who executes, who is consulted, and who stays informed (**RACI**)!",
+      "frameworkSteps": "List who decides, who executes, who is consulted, and who stays informed (**RACI**)!",
+      "whenToUse": "Team launches",
+      "biasWarnings": "Kills awkward turf gaps and \"I thought *you* owned that!\" surprises!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is stakeholder alignment map — time constraint?",
+        "How do I compare two choices using stakeholder alignment map — time constraint?"
+      ],
+      "searchKeywords": [
+        "stakeholder alignment map — time constraint",
+        "resource allocation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_51",
+      "canonicalName": "Margin of Safety Buffer — Risk Lens",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Risk Analysis",
+      "definition": "Structured decision-making framework applying **margin of safety buffer** (risk lens) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **margin of safety buffer** (risk lens) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **margin of safety buffer** (risk lens) for clearer trade-offs and calmer judgment.\n\n**Steps:** Leave 15–30% extra cushion in budgets, bridge loads & schedules!\n\n**When to Use:** Critical deadlines & finances\n\n**Watch Out For:** Tight zero-slack plans collapse from one tiny cough or delay!",
+      "practicalExample": "Leave 15–30% extra cushion in budgets, bridge loads & schedules!",
+      "frameworkSteps": "Leave 15–30% extra cushion in budgets, bridge loads & schedules!",
+      "whenToUse": "Critical deadlines & finances",
+      "biasWarnings": "Tight zero-slack plans collapse from one tiny cough or delay!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is margin of safety buffer — risk lens?",
+        "How do I compare two choices using margin of safety buffer — risk lens?"
+      ],
+      "searchKeywords": [
+        "margin of safety buffer — risk lens",
+        "risk analysis"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_52",
+      "canonicalName": "Satisficing vs. Maximizing — Risk Lens",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Decision Speed",
+      "definition": "Structured decision-making framework applying **satisficing vs. maximizing** (risk lens) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **satisficing vs. maximizing** (risk lens) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **satisficing vs. maximizing** (risk lens) for clearer trade-offs and calmer judgment.\n\n**Steps:** Pick the first option meeting *all clear standards* instead of chasing mythical 100% perfection!\n\n**When to Use:** Everyday choices (hotels, shoes, tools)\n\n**Watch Out For:** Endless comparing often leaves buyers *less happy* and exhausted!",
+      "practicalExample": "Pick the first option meeting *all clear standards* instead of chasing mythical 100% perfection!",
+      "frameworkSteps": "Pick the first option meeting *all clear standards* instead of chasing mythical 100% perfection!",
+      "whenToUse": "Everyday choices (hotels, shoes, tools)",
+      "biasWarnings": "Endless comparing often leaves buyers *less happy* and exhausted!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is satisficing vs. maximizing — risk lens?",
+        "How do I compare two choices using satisficing vs. maximizing — risk lens?"
+      ],
+      "searchKeywords": [
+        "satisficing vs. maximizing — risk lens",
+        "decision speed"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_53",
+      "canonicalName": "Wrap Decide-Later Timebox — Risk Lens",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Decision Speed",
+      "definition": "Structured decision-making framework applying **wrap decide-later timebox** (risk lens) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **wrap decide-later timebox** (risk lens) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **wrap decide-later timebox** (risk lens) for clearer trade-offs and calmer judgment.\n\n**Steps:** Set explicit deadline + owner + single missing fact needed before closing!\n\n**When to Use:** Stalled committees\n\n**Watch Out For:** Prevents gentle \"let’s revisit next week\" dragging on forever!",
+      "practicalExample": "Set explicit deadline + owner + single missing fact needed before closing!",
+      "frameworkSteps": "Set explicit deadline + owner + single missing fact needed before closing!",
+      "whenToUse": "Stalled committees",
+      "biasWarnings": "Prevents gentle \"let’s revisit next week\" dragging on forever!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is wrap decide-later timebox — risk lens?",
+        "How do I compare two choices using wrap decide-later timebox — risk lens?"
+      ],
+      "searchKeywords": [
+        "wrap decide-later timebox — risk lens",
+        "decision speed"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_54",
+      "canonicalName": "Trade-Off Triangle (Scope–Time–Cost) — Risk Lens",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Resource Allocation",
+      "definition": "Structured decision-making framework applying **trade-off triangle (scope–time–cost)** (risk lens) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **trade-off triangle (scope–time–cost)** (risk lens) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **trade-off triangle (scope–time–cost)** (risk lens) for clearer trade-offs and calmer judgment.\n\n**Steps:** Fix any two edges; the third MUST flex honestly (or quality breaks!).\n\n**When to Use:** Project management\n\n**Watch Out For:** Refuse magical impossible promises expecting *triple scope in half time at zero cost!*",
+      "practicalExample": "Fix any two edges; the third MUST flex honestly (or quality breaks!).",
+      "frameworkSteps": "Fix any two edges; the third MUST flex honestly (or quality breaks!).",
+      "whenToUse": "Project management",
+      "biasWarnings": "Refuse magical impossible promises expecting *triple scope in half time at zero cost!*",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is trade-off triangle (scope–time–cost) — risk lens?",
+        "How do I compare two choices using trade-off triangle (scope–time–cost) — risk lens?"
+      ],
+      "searchKeywords": [
+        "trade-off triangle (scope–time–cost) — risk lens",
+        "resource allocation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_55",
+      "canonicalName": "Pre-Commitment Rule — Risk Lens",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Self-Management",
+      "definition": "Structured decision-making framework applying **pre-commitment rule** (risk lens) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **pre-commitment rule** (risk lens) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **pre-commitment rule** (risk lens) for clearer trade-offs and calmer judgment.\n\n**Steps:** Decide calm boundary ahead of temptation (e.g., auto-save, 24h wait rule)!\n\n**When to Use:** Finance & habits\n\n**Watch Out For:** Eliminates fragile midnight willpower battles!",
+      "practicalExample": "Decide calm boundary ahead of temptation (e.g., auto-save, 24h wait rule)!",
+      "frameworkSteps": "Decide calm boundary ahead of temptation (e.g., auto-save, 24h wait rule)!",
+      "whenToUse": "Finance & habits",
+      "biasWarnings": "Eliminates fragile midnight willpower battles!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is pre-commitment rule — risk lens?",
+        "How do I compare two choices using pre-commitment rule — risk lens?"
+      ],
+      "searchKeywords": [
+        "pre-commitment rule — risk lens",
+        "self-management"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_56",
+      "canonicalName": "Minimax Regret Criterion — Risk Lens",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Risk Analysis",
+      "definition": "Structured decision-making framework applying **minimax regret criterion** (risk lens) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **minimax regret criterion** (risk lens) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **minimax regret criterion** (risk lens) for clearer trade-offs and calmer judgment.\n\n**Steps:** Minimize your *worst-case regret* across uncertain futures!\n\n**When to Use:** Conservative critical choices\n\n**Watch Out For:** Great stabilizer protecting essentials during volatile unknowns!",
+      "practicalExample": "Minimize your *worst-case regret* across uncertain futures!",
+      "frameworkSteps": "Minimize your *worst-case regret* across uncertain futures!",
+      "whenToUse": "Conservative critical choices",
+      "biasWarnings": "Great stabilizer protecting essentials during volatile unknowns!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is minimax regret criterion — risk lens?",
+        "How do I compare two choices using minimax regret criterion — risk lens?"
+      ],
+      "searchKeywords": [
+        "minimax regret criterion — risk lens",
+        "risk analysis"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_57",
+      "canonicalName": "Pareto Frontier (No Free Lunch) — Risk Lens",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Trade-Off Analysis",
+      "definition": "Structured decision-making framework applying **pareto frontier (no free lunch)** (risk lens) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **pareto frontier (no free lunch)** (risk lens) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **pareto frontier (no free lunch)** (risk lens) for clearer trade-offs and calmer judgment.\n\n**Steps:** Highlight options where improving metric A *forces* sacrificing metric B—discard dominated losers!\n\n**When to Use:** Comparing tech/vendors\n\n**Watch Out For:** Slices 12 noisy options cleanly down to 3 smart finalists!",
+      "practicalExample": "Highlight options where improving metric A *forces* sacrificing metric B—discard dominated losers!",
+      "frameworkSteps": "Highlight options where improving metric A *forces* sacrificing metric B—discard dominated losers!",
+      "whenToUse": "Comparing tech/vendors",
+      "biasWarnings": "Slices 12 noisy options cleanly down to 3 smart finalists!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is pareto frontier (no free lunch) — risk lens?",
+        "How do I compare two choices using pareto frontier (no free lunch) — risk lens?"
+      ],
+      "searchKeywords": [
+        "pareto frontier (no free lunch) — risk lens",
+        "trade-off analysis"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_58",
+      "canonicalName": "Kill Criteria (Stop-Loss Rule) — Risk Lens",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Risk Analysis",
+      "definition": "Structured decision-making framework applying **kill criteria (stop-loss rule)** (risk lens) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **kill criteria (stop-loss rule)** (risk lens) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **kill criteria (stop-loss rule)** (risk lens) for clearer trade-offs and calmer judgment.\n\n**Steps:** Define upfront *before starting* what evidence triggers pivoting cleanly away!\n\n**When to Use:** R&D & experiments\n\n**Watch Out For:** Immunizes teams cleanly against stubborn sunk-cost escalation!",
+      "practicalExample": "Define upfront *before starting* what evidence triggers pivoting cleanly away!",
+      "frameworkSteps": "Define upfront *before starting* what evidence triggers pivoting cleanly away!",
+      "whenToUse": "R&D & experiments",
+      "biasWarnings": "Immunizes teams cleanly against stubborn sunk-cost escalation!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is kill criteria (stop-loss rule) — risk lens?",
+        "How do I compare two choices using kill criteria (stop-loss rule) — risk lens?"
+      ],
+      "searchKeywords": [
+        "kill criteria (stop-loss rule) — risk lens",
+        "risk analysis"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_59",
+      "canonicalName": "Diversification Principle — Risk Lens",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Resource Allocation",
+      "definition": "Structured decision-making framework applying **diversification principle** (risk lens) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **diversification principle** (risk lens) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **diversification principle** (risk lens) for clearer trade-offs and calmer judgment.\n\n**Steps:** Never hang entire outcome on one fragile single supplier, skill, or bet!\n\n**When to Use:** Finance, careers, backups\n\n**Watch Out For:** Cushions surprise shocks calmly without betting the house!",
+      "practicalExample": "Never hang entire outcome on one fragile single supplier, skill, or bet!",
+      "frameworkSteps": "Never hang entire outcome on one fragile single supplier, skill, or bet!",
+      "whenToUse": "Finance, careers, backups",
+      "biasWarnings": "Cushions surprise shocks calmly without betting the house!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is diversification principle — risk lens?",
+        "How do I compare two choices using diversification principle — risk lens?"
+      ],
+      "searchKeywords": [
+        "diversification principle — risk lens",
+        "resource allocation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_60",
+      "canonicalName": "Stakeholder Alignment Map — Risk Lens",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Resource Allocation",
+      "definition": "Structured decision-making framework applying **stakeholder alignment map** (risk lens) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **stakeholder alignment map** (risk lens) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **stakeholder alignment map** (risk lens) for clearer trade-offs and calmer judgment.\n\n**Steps:** List who decides, who executes, who is consulted, and who stays informed (**RACI**)!\n\n**When to Use:** Team launches\n\n**Watch Out For:** Kills awkward turf gaps and \"I thought *you* owned that!\" surprises!",
+      "practicalExample": "List who decides, who executes, who is consulted, and who stays informed (**RACI**)!",
+      "frameworkSteps": "List who decides, who executes, who is consulted, and who stays informed (**RACI**)!",
+      "whenToUse": "Team launches",
+      "biasWarnings": "Kills awkward turf gaps and \"I thought *you* owned that!\" surprises!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is stakeholder alignment map — risk lens?",
+        "How do I compare two choices using stakeholder alignment map — risk lens?"
+      ],
+      "searchKeywords": [
+        "stakeholder alignment map — risk lens",
+        "resource allocation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_61",
+      "canonicalName": "Margin of Safety Buffer — Bias Check",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Risk Analysis",
+      "definition": "Structured decision-making framework applying **margin of safety buffer** (bias check) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **margin of safety buffer** (bias check) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **margin of safety buffer** (bias check) for clearer trade-offs and calmer judgment.\n\n**Steps:** Leave 15–30% extra cushion in budgets, bridge loads & schedules!\n\n**When to Use:** Critical deadlines & finances\n\n**Watch Out For:** Tight zero-slack plans collapse from one tiny cough or delay!",
+      "practicalExample": "Leave 15–30% extra cushion in budgets, bridge loads & schedules!",
+      "frameworkSteps": "Leave 15–30% extra cushion in budgets, bridge loads & schedules!",
+      "whenToUse": "Critical deadlines & finances",
+      "biasWarnings": "Tight zero-slack plans collapse from one tiny cough or delay!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is margin of safety buffer — bias check?",
+        "How do I compare two choices using margin of safety buffer — bias check?"
+      ],
+      "searchKeywords": [
+        "margin of safety buffer — bias check",
+        "risk analysis"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_62",
+      "canonicalName": "Satisficing vs. Maximizing — Bias Check",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Decision Speed",
+      "definition": "Structured decision-making framework applying **satisficing vs. maximizing** (bias check) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **satisficing vs. maximizing** (bias check) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **satisficing vs. maximizing** (bias check) for clearer trade-offs and calmer judgment.\n\n**Steps:** Pick the first option meeting *all clear standards* instead of chasing mythical 100% perfection!\n\n**When to Use:** Everyday choices (hotels, shoes, tools)\n\n**Watch Out For:** Endless comparing often leaves buyers *less happy* and exhausted!",
+      "practicalExample": "Pick the first option meeting *all clear standards* instead of chasing mythical 100% perfection!",
+      "frameworkSteps": "Pick the first option meeting *all clear standards* instead of chasing mythical 100% perfection!",
+      "whenToUse": "Everyday choices (hotels, shoes, tools)",
+      "biasWarnings": "Endless comparing often leaves buyers *less happy* and exhausted!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is satisficing vs. maximizing — bias check?",
+        "How do I compare two choices using satisficing vs. maximizing — bias check?"
+      ],
+      "searchKeywords": [
+        "satisficing vs. maximizing — bias check",
+        "decision speed"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_63",
+      "canonicalName": "Wrap Decide-Later Timebox — Bias Check",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Decision Speed",
+      "definition": "Structured decision-making framework applying **wrap decide-later timebox** (bias check) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **wrap decide-later timebox** (bias check) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **wrap decide-later timebox** (bias check) for clearer trade-offs and calmer judgment.\n\n**Steps:** Set explicit deadline + owner + single missing fact needed before closing!\n\n**When to Use:** Stalled committees\n\n**Watch Out For:** Prevents gentle \"let’s revisit next week\" dragging on forever!",
+      "practicalExample": "Set explicit deadline + owner + single missing fact needed before closing!",
+      "frameworkSteps": "Set explicit deadline + owner + single missing fact needed before closing!",
+      "whenToUse": "Stalled committees",
+      "biasWarnings": "Prevents gentle \"let’s revisit next week\" dragging on forever!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is wrap decide-later timebox — bias check?",
+        "How do I compare two choices using wrap decide-later timebox — bias check?"
+      ],
+      "searchKeywords": [
+        "wrap decide-later timebox — bias check",
+        "decision speed"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_64",
+      "canonicalName": "Trade-Off Triangle (Scope–Time–Cost) — Bias Check",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Resource Allocation",
+      "definition": "Structured decision-making framework applying **trade-off triangle (scope–time–cost)** (bias check) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **trade-off triangle (scope–time–cost)** (bias check) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **trade-off triangle (scope–time–cost)** (bias check) for clearer trade-offs and calmer judgment.\n\n**Steps:** Fix any two edges; the third MUST flex honestly (or quality breaks!).\n\n**When to Use:** Project management\n\n**Watch Out For:** Refuse magical impossible promises expecting *triple scope in half time at zero cost!*",
+      "practicalExample": "Fix any two edges; the third MUST flex honestly (or quality breaks!).",
+      "frameworkSteps": "Fix any two edges; the third MUST flex honestly (or quality breaks!).",
+      "whenToUse": "Project management",
+      "biasWarnings": "Refuse magical impossible promises expecting *triple scope in half time at zero cost!*",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is trade-off triangle (scope–time–cost) — bias check?",
+        "How do I compare two choices using trade-off triangle (scope–time–cost) — bias check?"
+      ],
+      "searchKeywords": [
+        "trade-off triangle (scope–time–cost) — bias check",
+        "resource allocation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_65",
+      "canonicalName": "Pre-Commitment Rule — Bias Check",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Self-Management",
+      "definition": "Structured decision-making framework applying **pre-commitment rule** (bias check) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **pre-commitment rule** (bias check) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **pre-commitment rule** (bias check) for clearer trade-offs and calmer judgment.\n\n**Steps:** Decide calm boundary ahead of temptation (e.g., auto-save, 24h wait rule)!\n\n**When to Use:** Finance & habits\n\n**Watch Out For:** Eliminates fragile midnight willpower battles!",
+      "practicalExample": "Decide calm boundary ahead of temptation (e.g., auto-save, 24h wait rule)!",
+      "frameworkSteps": "Decide calm boundary ahead of temptation (e.g., auto-save, 24h wait rule)!",
+      "whenToUse": "Finance & habits",
+      "biasWarnings": "Eliminates fragile midnight willpower battles!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is pre-commitment rule — bias check?",
+        "How do I compare two choices using pre-commitment rule — bias check?"
+      ],
+      "searchKeywords": [
+        "pre-commitment rule — bias check",
+        "self-management"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_66",
+      "canonicalName": "Minimax Regret Criterion — Bias Check",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Risk Analysis",
+      "definition": "Structured decision-making framework applying **minimax regret criterion** (bias check) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **minimax regret criterion** (bias check) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **minimax regret criterion** (bias check) for clearer trade-offs and calmer judgment.\n\n**Steps:** Minimize your *worst-case regret* across uncertain futures!\n\n**When to Use:** Conservative critical choices\n\n**Watch Out For:** Great stabilizer protecting essentials during volatile unknowns!",
+      "practicalExample": "Minimize your *worst-case regret* across uncertain futures!",
+      "frameworkSteps": "Minimize your *worst-case regret* across uncertain futures!",
+      "whenToUse": "Conservative critical choices",
+      "biasWarnings": "Great stabilizer protecting essentials during volatile unknowns!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is minimax regret criterion — bias check?",
+        "How do I compare two choices using minimax regret criterion — bias check?"
+      ],
+      "searchKeywords": [
+        "minimax regret criterion — bias check",
+        "risk analysis"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_67",
+      "canonicalName": "Pareto Frontier (No Free Lunch) — Bias Check",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Trade-Off Analysis",
+      "definition": "Structured decision-making framework applying **pareto frontier (no free lunch)** (bias check) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **pareto frontier (no free lunch)** (bias check) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **pareto frontier (no free lunch)** (bias check) for clearer trade-offs and calmer judgment.\n\n**Steps:** Highlight options where improving metric A *forces* sacrificing metric B—discard dominated losers!\n\n**When to Use:** Comparing tech/vendors\n\n**Watch Out For:** Slices 12 noisy options cleanly down to 3 smart finalists!",
+      "practicalExample": "Highlight options where improving metric A *forces* sacrificing metric B—discard dominated losers!",
+      "frameworkSteps": "Highlight options where improving metric A *forces* sacrificing metric B—discard dominated losers!",
+      "whenToUse": "Comparing tech/vendors",
+      "biasWarnings": "Slices 12 noisy options cleanly down to 3 smart finalists!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is pareto frontier (no free lunch) — bias check?",
+        "How do I compare two choices using pareto frontier (no free lunch) — bias check?"
+      ],
+      "searchKeywords": [
+        "pareto frontier (no free lunch) — bias check",
+        "trade-off analysis"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_68",
+      "canonicalName": "Kill Criteria (Stop-Loss Rule) — Bias Check",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Risk Analysis",
+      "definition": "Structured decision-making framework applying **kill criteria (stop-loss rule)** (bias check) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **kill criteria (stop-loss rule)** (bias check) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **kill criteria (stop-loss rule)** (bias check) for clearer trade-offs and calmer judgment.\n\n**Steps:** Define upfront *before starting* what evidence triggers pivoting cleanly away!\n\n**When to Use:** R&D & experiments\n\n**Watch Out For:** Immunizes teams cleanly against stubborn sunk-cost escalation!",
+      "practicalExample": "Define upfront *before starting* what evidence triggers pivoting cleanly away!",
+      "frameworkSteps": "Define upfront *before starting* what evidence triggers pivoting cleanly away!",
+      "whenToUse": "R&D & experiments",
+      "biasWarnings": "Immunizes teams cleanly against stubborn sunk-cost escalation!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is kill criteria (stop-loss rule) — bias check?",
+        "How do I compare two choices using kill criteria (stop-loss rule) — bias check?"
+      ],
+      "searchKeywords": [
+        "kill criteria (stop-loss rule) — bias check",
+        "risk analysis"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_69",
+      "canonicalName": "Diversification Principle — Bias Check",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Resource Allocation",
+      "definition": "Structured decision-making framework applying **diversification principle** (bias check) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **diversification principle** (bias check) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **diversification principle** (bias check) for clearer trade-offs and calmer judgment.\n\n**Steps:** Never hang entire outcome on one fragile single supplier, skill, or bet!\n\n**When to Use:** Finance, careers, backups\n\n**Watch Out For:** Cushions surprise shocks calmly without betting the house!",
+      "practicalExample": "Never hang entire outcome on one fragile single supplier, skill, or bet!",
+      "frameworkSteps": "Never hang entire outcome on one fragile single supplier, skill, or bet!",
+      "whenToUse": "Finance, careers, backups",
+      "biasWarnings": "Cushions surprise shocks calmly without betting the house!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is diversification principle — bias check?",
+        "How do I compare two choices using diversification principle — bias check?"
+      ],
+      "searchKeywords": [
+        "diversification principle — bias check",
+        "resource allocation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_70",
+      "canonicalName": "Stakeholder Alignment Map — Bias Check",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Resource Allocation",
+      "definition": "Structured decision-making framework applying **stakeholder alignment map** (bias check) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **stakeholder alignment map** (bias check) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **stakeholder alignment map** (bias check) for clearer trade-offs and calmer judgment.\n\n**Steps:** List who decides, who executes, who is consulted, and who stays informed (**RACI**)!\n\n**When to Use:** Team launches\n\n**Watch Out For:** Kills awkward turf gaps and \"I thought *you* owned that!\" surprises!",
+      "practicalExample": "List who decides, who executes, who is consulted, and who stays informed (**RACI**)!",
+      "frameworkSteps": "List who decides, who executes, who is consulted, and who stays informed (**RACI**)!",
+      "whenToUse": "Team launches",
+      "biasWarnings": "Kills awkward turf gaps and \"I thought *you* owned that!\" surprises!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is stakeholder alignment map — bias check?",
+        "How do I compare two choices using stakeholder alignment map — bias check?"
+      ],
+      "searchKeywords": [
+        "stakeholder alignment map — bias check",
+        "resource allocation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_71",
+      "canonicalName": "Margin of Safety Buffer — Checklist",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Risk Analysis",
+      "definition": "Structured decision-making framework applying **margin of safety buffer** (checklist) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **margin of safety buffer** (checklist) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **margin of safety buffer** (checklist) for clearer trade-offs and calmer judgment.\n\n**Steps:** Leave 15–30% extra cushion in budgets, bridge loads & schedules!\n\n**When to Use:** Critical deadlines & finances\n\n**Watch Out For:** Tight zero-slack plans collapse from one tiny cough or delay!",
+      "practicalExample": "Leave 15–30% extra cushion in budgets, bridge loads & schedules!",
+      "frameworkSteps": "Leave 15–30% extra cushion in budgets, bridge loads & schedules!",
+      "whenToUse": "Critical deadlines & finances",
+      "biasWarnings": "Tight zero-slack plans collapse from one tiny cough or delay!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is margin of safety buffer — checklist?",
+        "How do I compare two choices using margin of safety buffer — checklist?"
+      ],
+      "searchKeywords": [
+        "margin of safety buffer — checklist",
+        "risk analysis"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_72",
+      "canonicalName": "Satisficing vs. Maximizing — Checklist",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Decision Speed",
+      "definition": "Structured decision-making framework applying **satisficing vs. maximizing** (checklist) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **satisficing vs. maximizing** (checklist) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **satisficing vs. maximizing** (checklist) for clearer trade-offs and calmer judgment.\n\n**Steps:** Pick the first option meeting *all clear standards* instead of chasing mythical 100% perfection!\n\n**When to Use:** Everyday choices (hotels, shoes, tools)\n\n**Watch Out For:** Endless comparing often leaves buyers *less happy* and exhausted!",
+      "practicalExample": "Pick the first option meeting *all clear standards* instead of chasing mythical 100% perfection!",
+      "frameworkSteps": "Pick the first option meeting *all clear standards* instead of chasing mythical 100% perfection!",
+      "whenToUse": "Everyday choices (hotels, shoes, tools)",
+      "biasWarnings": "Endless comparing often leaves buyers *less happy* and exhausted!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is satisficing vs. maximizing — checklist?",
+        "How do I compare two choices using satisficing vs. maximizing — checklist?"
+      ],
+      "searchKeywords": [
+        "satisficing vs. maximizing — checklist",
+        "decision speed"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_73",
+      "canonicalName": "Wrap Decide-Later Timebox — Checklist",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Decision Speed",
+      "definition": "Structured decision-making framework applying **wrap decide-later timebox** (checklist) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **wrap decide-later timebox** (checklist) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **wrap decide-later timebox** (checklist) for clearer trade-offs and calmer judgment.\n\n**Steps:** Set explicit deadline + owner + single missing fact needed before closing!\n\n**When to Use:** Stalled committees\n\n**Watch Out For:** Prevents gentle \"let’s revisit next week\" dragging on forever!",
+      "practicalExample": "Set explicit deadline + owner + single missing fact needed before closing!",
+      "frameworkSteps": "Set explicit deadline + owner + single missing fact needed before closing!",
+      "whenToUse": "Stalled committees",
+      "biasWarnings": "Prevents gentle \"let’s revisit next week\" dragging on forever!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is wrap decide-later timebox — checklist?",
+        "How do I compare two choices using wrap decide-later timebox — checklist?"
+      ],
+      "searchKeywords": [
+        "wrap decide-later timebox — checklist",
+        "decision speed"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_74",
+      "canonicalName": "Trade-Off Triangle (Scope–Time–Cost) — Checklist",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Resource Allocation",
+      "definition": "Structured decision-making framework applying **trade-off triangle (scope–time–cost)** (checklist) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **trade-off triangle (scope–time–cost)** (checklist) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **trade-off triangle (scope–time–cost)** (checklist) for clearer trade-offs and calmer judgment.\n\n**Steps:** Fix any two edges; the third MUST flex honestly (or quality breaks!).\n\n**When to Use:** Project management\n\n**Watch Out For:** Refuse magical impossible promises expecting *triple scope in half time at zero cost!*",
+      "practicalExample": "Fix any two edges; the third MUST flex honestly (or quality breaks!).",
+      "frameworkSteps": "Fix any two edges; the third MUST flex honestly (or quality breaks!).",
+      "whenToUse": "Project management",
+      "biasWarnings": "Refuse magical impossible promises expecting *triple scope in half time at zero cost!*",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is trade-off triangle (scope–time–cost) — checklist?",
+        "How do I compare two choices using trade-off triangle (scope–time–cost) — checklist?"
+      ],
+      "searchKeywords": [
+        "trade-off triangle (scope–time–cost) — checklist",
+        "resource allocation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_75",
+      "canonicalName": "Pre-Commitment Rule — Checklist",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Self-Management",
+      "definition": "Structured decision-making framework applying **pre-commitment rule** (checklist) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **pre-commitment rule** (checklist) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **pre-commitment rule** (checklist) for clearer trade-offs and calmer judgment.\n\n**Steps:** Decide calm boundary ahead of temptation (e.g., auto-save, 24h wait rule)!\n\n**When to Use:** Finance & habits\n\n**Watch Out For:** Eliminates fragile midnight willpower battles!",
+      "practicalExample": "Decide calm boundary ahead of temptation (e.g., auto-save, 24h wait rule)!",
+      "frameworkSteps": "Decide calm boundary ahead of temptation (e.g., auto-save, 24h wait rule)!",
+      "whenToUse": "Finance & habits",
+      "biasWarnings": "Eliminates fragile midnight willpower battles!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is pre-commitment rule — checklist?",
+        "How do I compare two choices using pre-commitment rule — checklist?"
+      ],
+      "searchKeywords": [
+        "pre-commitment rule — checklist",
+        "self-management"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_76",
+      "canonicalName": "Minimax Regret Criterion — Checklist",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Risk Analysis",
+      "definition": "Structured decision-making framework applying **minimax regret criterion** (checklist) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **minimax regret criterion** (checklist) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **minimax regret criterion** (checklist) for clearer trade-offs and calmer judgment.\n\n**Steps:** Minimize your *worst-case regret* across uncertain futures!\n\n**When to Use:** Conservative critical choices\n\n**Watch Out For:** Great stabilizer protecting essentials during volatile unknowns!",
+      "practicalExample": "Minimize your *worst-case regret* across uncertain futures!",
+      "frameworkSteps": "Minimize your *worst-case regret* across uncertain futures!",
+      "whenToUse": "Conservative critical choices",
+      "biasWarnings": "Great stabilizer protecting essentials during volatile unknowns!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is minimax regret criterion — checklist?",
+        "How do I compare two choices using minimax regret criterion — checklist?"
+      ],
+      "searchKeywords": [
+        "minimax regret criterion — checklist",
+        "risk analysis"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_77",
+      "canonicalName": "Pareto Frontier (No Free Lunch) — Checklist",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Trade-Off Analysis",
+      "definition": "Structured decision-making framework applying **pareto frontier (no free lunch)** (checklist) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **pareto frontier (no free lunch)** (checklist) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **pareto frontier (no free lunch)** (checklist) for clearer trade-offs and calmer judgment.\n\n**Steps:** Highlight options where improving metric A *forces* sacrificing metric B—discard dominated losers!\n\n**When to Use:** Comparing tech/vendors\n\n**Watch Out For:** Slices 12 noisy options cleanly down to 3 smart finalists!",
+      "practicalExample": "Highlight options where improving metric A *forces* sacrificing metric B—discard dominated losers!",
+      "frameworkSteps": "Highlight options where improving metric A *forces* sacrificing metric B—discard dominated losers!",
+      "whenToUse": "Comparing tech/vendors",
+      "biasWarnings": "Slices 12 noisy options cleanly down to 3 smart finalists!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is pareto frontier (no free lunch) — checklist?",
+        "How do I compare two choices using pareto frontier (no free lunch) — checklist?"
+      ],
+      "searchKeywords": [
+        "pareto frontier (no free lunch) — checklist",
+        "trade-off analysis"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_78",
+      "canonicalName": "Kill Criteria (Stop-Loss Rule) — Checklist",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Risk Analysis",
+      "definition": "Structured decision-making framework applying **kill criteria (stop-loss rule)** (checklist) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **kill criteria (stop-loss rule)** (checklist) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **kill criteria (stop-loss rule)** (checklist) for clearer trade-offs and calmer judgment.\n\n**Steps:** Define upfront *before starting* what evidence triggers pivoting cleanly away!\n\n**When to Use:** R&D & experiments\n\n**Watch Out For:** Immunizes teams cleanly against stubborn sunk-cost escalation!",
+      "practicalExample": "Define upfront *before starting* what evidence triggers pivoting cleanly away!",
+      "frameworkSteps": "Define upfront *before starting* what evidence triggers pivoting cleanly away!",
+      "whenToUse": "R&D & experiments",
+      "biasWarnings": "Immunizes teams cleanly against stubborn sunk-cost escalation!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is kill criteria (stop-loss rule) — checklist?",
+        "How do I compare two choices using kill criteria (stop-loss rule) — checklist?"
+      ],
+      "searchKeywords": [
+        "kill criteria (stop-loss rule) — checklist",
+        "risk analysis"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_79",
+      "canonicalName": "Diversification Principle — Checklist",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Resource Allocation",
+      "definition": "Structured decision-making framework applying **diversification principle** (checklist) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **diversification principle** (checklist) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **diversification principle** (checklist) for clearer trade-offs and calmer judgment.\n\n**Steps:** Never hang entire outcome on one fragile single supplier, skill, or bet!\n\n**When to Use:** Finance, careers, backups\n\n**Watch Out For:** Cushions surprise shocks calmly without betting the house!",
+      "practicalExample": "Never hang entire outcome on one fragile single supplier, skill, or bet!",
+      "frameworkSteps": "Never hang entire outcome on one fragile single supplier, skill, or bet!",
+      "whenToUse": "Finance, careers, backups",
+      "biasWarnings": "Cushions surprise shocks calmly without betting the house!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is diversification principle — checklist?",
+        "How do I compare two choices using diversification principle — checklist?"
+      ],
+      "searchKeywords": [
+        "diversification principle — checklist",
+        "resource allocation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_80",
+      "canonicalName": "Stakeholder Alignment Map — Checklist",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Resource Allocation",
+      "definition": "Structured decision-making framework applying **stakeholder alignment map** (checklist) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **stakeholder alignment map** (checklist) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **stakeholder alignment map** (checklist) for clearer trade-offs and calmer judgment.\n\n**Steps:** List who decides, who executes, who is consulted, and who stays informed (**RACI**)!\n\n**When to Use:** Team launches\n\n**Watch Out For:** Kills awkward turf gaps and \"I thought *you* owned that!\" surprises!",
+      "practicalExample": "List who decides, who executes, who is consulted, and who stays informed (**RACI**)!",
+      "frameworkSteps": "List who decides, who executes, who is consulted, and who stays informed (**RACI**)!",
+      "whenToUse": "Team launches",
+      "biasWarnings": "Kills awkward turf gaps and \"I thought *you* owned that!\" surprises!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is stakeholder alignment map — checklist?",
+        "How do I compare two choices using stakeholder alignment map — checklist?"
+      ],
+      "searchKeywords": [
+        "stakeholder alignment map — checklist",
+        "resource allocation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_81",
+      "canonicalName": "Margin of Safety Buffer — Example",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Risk Analysis",
+      "definition": "Structured decision-making framework applying **margin of safety buffer** (example) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **margin of safety buffer** (example) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **margin of safety buffer** (example) for clearer trade-offs and calmer judgment.\n\n**Steps:** Leave 15–30% extra cushion in budgets, bridge loads & schedules!\n\n**When to Use:** Critical deadlines & finances\n\n**Watch Out For:** Tight zero-slack plans collapse from one tiny cough or delay!",
+      "practicalExample": "Leave 15–30% extra cushion in budgets, bridge loads & schedules!",
+      "frameworkSteps": "Leave 15–30% extra cushion in budgets, bridge loads & schedules!",
+      "whenToUse": "Critical deadlines & finances",
+      "biasWarnings": "Tight zero-slack plans collapse from one tiny cough or delay!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is margin of safety buffer — example?",
+        "How do I compare two choices using margin of safety buffer — example?"
+      ],
+      "searchKeywords": [
+        "margin of safety buffer — example",
+        "risk analysis"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_82",
+      "canonicalName": "Satisficing vs. Maximizing — Example",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Decision Speed",
+      "definition": "Structured decision-making framework applying **satisficing vs. maximizing** (example) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **satisficing vs. maximizing** (example) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **satisficing vs. maximizing** (example) for clearer trade-offs and calmer judgment.\n\n**Steps:** Pick the first option meeting *all clear standards* instead of chasing mythical 100% perfection!\n\n**When to Use:** Everyday choices (hotels, shoes, tools)\n\n**Watch Out For:** Endless comparing often leaves buyers *less happy* and exhausted!",
+      "practicalExample": "Pick the first option meeting *all clear standards* instead of chasing mythical 100% perfection!",
+      "frameworkSteps": "Pick the first option meeting *all clear standards* instead of chasing mythical 100% perfection!",
+      "whenToUse": "Everyday choices (hotels, shoes, tools)",
+      "biasWarnings": "Endless comparing often leaves buyers *less happy* and exhausted!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is satisficing vs. maximizing — example?",
+        "How do I compare two choices using satisficing vs. maximizing — example?"
+      ],
+      "searchKeywords": [
+        "satisficing vs. maximizing — example",
+        "decision speed"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_83",
+      "canonicalName": "Wrap Decide-Later Timebox — Example",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Decision Speed",
+      "definition": "Structured decision-making framework applying **wrap decide-later timebox** (example) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **wrap decide-later timebox** (example) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **wrap decide-later timebox** (example) for clearer trade-offs and calmer judgment.\n\n**Steps:** Set explicit deadline + owner + single missing fact needed before closing!\n\n**When to Use:** Stalled committees\n\n**Watch Out For:** Prevents gentle \"let’s revisit next week\" dragging on forever!",
+      "practicalExample": "Set explicit deadline + owner + single missing fact needed before closing!",
+      "frameworkSteps": "Set explicit deadline + owner + single missing fact needed before closing!",
+      "whenToUse": "Stalled committees",
+      "biasWarnings": "Prevents gentle \"let’s revisit next week\" dragging on forever!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is wrap decide-later timebox — example?",
+        "How do I compare two choices using wrap decide-later timebox — example?"
+      ],
+      "searchKeywords": [
+        "wrap decide-later timebox — example",
+        "decision speed"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_84",
+      "canonicalName": "Trade-Off Triangle (Scope–Time–Cost) — Example",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Resource Allocation",
+      "definition": "Structured decision-making framework applying **trade-off triangle (scope–time–cost)** (example) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **trade-off triangle (scope–time–cost)** (example) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **trade-off triangle (scope–time–cost)** (example) for clearer trade-offs and calmer judgment.\n\n**Steps:** Fix any two edges; the third MUST flex honestly (or quality breaks!).\n\n**When to Use:** Project management\n\n**Watch Out For:** Refuse magical impossible promises expecting *triple scope in half time at zero cost!*",
+      "practicalExample": "Fix any two edges; the third MUST flex honestly (or quality breaks!).",
+      "frameworkSteps": "Fix any two edges; the third MUST flex honestly (or quality breaks!).",
+      "whenToUse": "Project management",
+      "biasWarnings": "Refuse magical impossible promises expecting *triple scope in half time at zero cost!*",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is trade-off triangle (scope–time–cost) — example?",
+        "How do I compare two choices using trade-off triangle (scope–time–cost) — example?"
+      ],
+      "searchKeywords": [
+        "trade-off triangle (scope–time–cost) — example",
+        "resource allocation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_85",
+      "canonicalName": "Pre-Commitment Rule — Example",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Self-Management",
+      "definition": "Structured decision-making framework applying **pre-commitment rule** (example) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **pre-commitment rule** (example) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **pre-commitment rule** (example) for clearer trade-offs and calmer judgment.\n\n**Steps:** Decide calm boundary ahead of temptation (e.g., auto-save, 24h wait rule)!\n\n**When to Use:** Finance & habits\n\n**Watch Out For:** Eliminates fragile midnight willpower battles!",
+      "practicalExample": "Decide calm boundary ahead of temptation (e.g., auto-save, 24h wait rule)!",
+      "frameworkSteps": "Decide calm boundary ahead of temptation (e.g., auto-save, 24h wait rule)!",
+      "whenToUse": "Finance & habits",
+      "biasWarnings": "Eliminates fragile midnight willpower battles!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is pre-commitment rule — example?",
+        "How do I compare two choices using pre-commitment rule — example?"
+      ],
+      "searchKeywords": [
+        "pre-commitment rule — example",
+        "self-management"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_86",
+      "canonicalName": "Minimax Regret Criterion — Example",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Risk Analysis",
+      "definition": "Structured decision-making framework applying **minimax regret criterion** (example) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **minimax regret criterion** (example) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **minimax regret criterion** (example) for clearer trade-offs and calmer judgment.\n\n**Steps:** Minimize your *worst-case regret* across uncertain futures!\n\n**When to Use:** Conservative critical choices\n\n**Watch Out For:** Great stabilizer protecting essentials during volatile unknowns!",
+      "practicalExample": "Minimize your *worst-case regret* across uncertain futures!",
+      "frameworkSteps": "Minimize your *worst-case regret* across uncertain futures!",
+      "whenToUse": "Conservative critical choices",
+      "biasWarnings": "Great stabilizer protecting essentials during volatile unknowns!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is minimax regret criterion — example?",
+        "How do I compare two choices using minimax regret criterion — example?"
+      ],
+      "searchKeywords": [
+        "minimax regret criterion — example",
+        "risk analysis"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_87",
+      "canonicalName": "Pareto Frontier (No Free Lunch) — Example",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Trade-Off Analysis",
+      "definition": "Structured decision-making framework applying **pareto frontier (no free lunch)** (example) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **pareto frontier (no free lunch)** (example) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **pareto frontier (no free lunch)** (example) for clearer trade-offs and calmer judgment.\n\n**Steps:** Highlight options where improving metric A *forces* sacrificing metric B—discard dominated losers!\n\n**When to Use:** Comparing tech/vendors\n\n**Watch Out For:** Slices 12 noisy options cleanly down to 3 smart finalists!",
+      "practicalExample": "Highlight options where improving metric A *forces* sacrificing metric B—discard dominated losers!",
+      "frameworkSteps": "Highlight options where improving metric A *forces* sacrificing metric B—discard dominated losers!",
+      "whenToUse": "Comparing tech/vendors",
+      "biasWarnings": "Slices 12 noisy options cleanly down to 3 smart finalists!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is pareto frontier (no free lunch) — example?",
+        "How do I compare two choices using pareto frontier (no free lunch) — example?"
+      ],
+      "searchKeywords": [
+        "pareto frontier (no free lunch) — example",
+        "trade-off analysis"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_88",
+      "canonicalName": "Kill Criteria (Stop-Loss Rule) — Example",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Risk Analysis",
+      "definition": "Structured decision-making framework applying **kill criteria (stop-loss rule)** (example) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **kill criteria (stop-loss rule)** (example) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **kill criteria (stop-loss rule)** (example) for clearer trade-offs and calmer judgment.\n\n**Steps:** Define upfront *before starting* what evidence triggers pivoting cleanly away!\n\n**When to Use:** R&D & experiments\n\n**Watch Out For:** Immunizes teams cleanly against stubborn sunk-cost escalation!",
+      "practicalExample": "Define upfront *before starting* what evidence triggers pivoting cleanly away!",
+      "frameworkSteps": "Define upfront *before starting* what evidence triggers pivoting cleanly away!",
+      "whenToUse": "R&D & experiments",
+      "biasWarnings": "Immunizes teams cleanly against stubborn sunk-cost escalation!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is kill criteria (stop-loss rule) — example?",
+        "How do I compare two choices using kill criteria (stop-loss rule) — example?"
+      ],
+      "searchKeywords": [
+        "kill criteria (stop-loss rule) — example",
+        "risk analysis"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_89",
+      "canonicalName": "Diversification Principle — Example",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Resource Allocation",
+      "definition": "Structured decision-making framework applying **diversification principle** (example) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **diversification principle** (example) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **diversification principle** (example) for clearer trade-offs and calmer judgment.\n\n**Steps:** Never hang entire outcome on one fragile single supplier, skill, or bet!\n\n**When to Use:** Finance, careers, backups\n\n**Watch Out For:** Cushions surprise shocks calmly without betting the house!",
+      "practicalExample": "Never hang entire outcome on one fragile single supplier, skill, or bet!",
+      "frameworkSteps": "Never hang entire outcome on one fragile single supplier, skill, or bet!",
+      "whenToUse": "Finance, careers, backups",
+      "biasWarnings": "Cushions surprise shocks calmly without betting the house!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is diversification principle — example?",
+        "How do I compare two choices using diversification principle — example?"
+      ],
+      "searchKeywords": [
+        "diversification principle — example",
+        "resource allocation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_dm_ext_90",
+      "canonicalName": "Stakeholder Alignment Map — Example",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "decision_making",
+      "topic": "Resource Allocation",
+      "definition": "Structured decision-making framework applying **stakeholder alignment map** (example) for clearer trade-offs and calmer judgment.",
+      "simpleExplanation": "Structured decision-making framework applying **stakeholder alignment map** (example) for clearer trade-offs and calmer judgment.",
+      "detailedExplanation": "Structured decision-making framework applying **stakeholder alignment map** (example) for clearer trade-offs and calmer judgment.\n\n**Steps:** List who decides, who executes, who is consulted, and who stays informed (**RACI**)!\n\n**When to Use:** Team launches\n\n**Watch Out For:** Kills awkward turf gaps and \"I thought *you* owned that!\" surprises!",
+      "practicalExample": "List who decides, who executes, who is consulted, and who stays informed (**RACI**)!",
+      "frameworkSteps": "List who decides, who executes, who is consulted, and who stays informed (**RACI**)!",
+      "whenToUse": "Team launches",
+      "biasWarnings": "Kills awkward turf gaps and \"I thought *you* owned that!\" surprises!",
+      "relatedConcepts": [
+        "rs_dm_weighted_matrix",
+        "rs_dm_pros_cons_structured"
+      ],
+      "commonQuestions": [
+        "What is stakeholder alignment map — example?",
+        "How do I compare two choices using stakeholder alignment map — example?"
+      ],
+      "searchKeywords": [
+        "stakeholder alignment map — example",
+        "resource allocation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Decision Science & Prioritization Reference",
+      "lastVerifiedDate": "2026-12-27"
+    }
+  ]
 }

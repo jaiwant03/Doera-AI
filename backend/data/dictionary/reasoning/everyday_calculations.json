@@ -8,14 +8,14 @@
     "domainLabel": "Reasoning and Problem Solving",
     "description": "Unit conversions, percentages, discounts, ratios, tips, averages, and practical mental math.",
     "schemaVersion": "1.0.0",
-    "datasetVersion": "0.1.0",
+    "datasetVersion": "1.0.0",
     "language": [
       "en"
     ],
-    "recordCount": 0,
-    "contentStatus": "scaffold_empty",
-    "lastUpdated": "2026-12-26",
-    "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+    "recordCount": 100,
+    "contentStatus": "populated",
+    "lastUpdated": "2026-12-27",
+    "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
     "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
     "specializedFieldsNote": "Optional specialized fields: formula, workedExample, commonMistake, units.",
     "recordSchema": {
@@ -42,5 +42,3406 @@
       ]
     }
   },
-  "records": []
+  "records": [
+    {
+      "id": "rs_ec_percentage_of",
+      "canonicalName": "Percentage of a Number",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Percentages",
+      "definition": "Finds exact proportional share out of 100 parts.",
+      "simpleExplanation": "Finds exact proportional share out of 100 parts. Formula: `Value = (P / 100) × Total`",
+      "detailedExplanation": "Finds exact proportional share out of 100 parts.\n\n**Formula:** `Value = (P / 100) × Total`\n\n**Worked Example:** 15% of 800 = (15 / 100) × 800 = **120**.\n\n**Units:** Unit matches Total\n\n**Common Mistake:** Forgetting to divide by 100 first (multiplying by 15 instead of 0.15!).",
+      "practicalExample": "15% of 800 = (15 / 100) × 800 = **120**.",
+      "formula": "Value = (P / 100) × Total",
+      "workedExample": "15% of 800 = (15 / 100) × 800 = **120**.",
+      "commonMistake": "Forgetting to divide by 100 first (multiplying by 15 instead of 0.15!).",
+      "units": "Unit matches Total",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate percentage of a number?"
+      ],
+      "searchKeywords": [
+        "percentage of a number",
+        "percentages"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_percentage_change",
+      "canonicalName": "Percentage Increase / Decrease",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Percentages",
+      "definition": "Measures relative growth or drop cleanly against starting value.",
+      "simpleExplanation": "Measures relative growth or drop cleanly against starting value. Formula: `% Change = ((New − Old) / Old) × 100`",
+      "detailedExplanation": "Measures relative growth or drop cleanly against starting value.\n\n**Formula:** `% Change = ((New − Old) / Old) × 100`\n\n**Worked Example:** 50 → 65: ((65 − 50) / 50) × 100 = **+30%**.\n\n**Units:** Percentage (%)\n\n**Common Mistake:** Dividing by *New* instead of *Old* baseline!",
+      "practicalExample": "50 → 65: ((65 − 50) / 50) × 100 = **+30%**.",
+      "formula": "% Change = ((New − Old) / Old) × 100",
+      "workedExample": "50 → 65: ((65 − 50) / 50) × 100 = **+30%**.",
+      "commonMistake": "Dividing by *New* instead of *Old* baseline!",
+      "units": "Percentage (%)",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate percentage increase / decrease?"
+      ],
+      "searchKeywords": [
+        "percentage increase / decrease",
+        "percentages"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_successive_discount",
+      "canonicalName": "Successive Discounts Formula",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Discounts",
+      "definition": "Always apply stacked discounts sequentially onto the *reduced* price!",
+      "simpleExplanation": "Always apply stacked discounts sequentially onto the *reduced* price! Formula: `Net = Original × (1 − d₁) × (1 − d₂)`",
+      "detailedExplanation": "Always apply stacked discounts sequentially onto the *reduced* price!\n\n**Formula:** `Net = Original × (1 − d₁) × (1 − d₂)`\n\n**Worked Example:** 20% off then 10% off ₹1,000 = 1000 × 0.8 × 0.9 = **₹720** (28% total off, NOT 30%!).\n\n**Units:** Currency\n\n**Common Mistake:** Adding 20% + 10% = 30% incorrectly!",
+      "practicalExample": "20% off then 10% off ₹1,000 = 1000 × 0.8 × 0.9 = **₹720** (28% total off, NOT 30%!).",
+      "formula": "Net = Original × (1 − d₁) × (1 − d₂)",
+      "workedExample": "20% off then 10% off ₹1,000 = 1000 × 0.8 × 0.9 = **₹720** (28% total off, NOT 30%!).",
+      "commonMistake": "Adding 20% + 10% = 30% incorrectly!",
+      "units": "Currency",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate successive discounts formula?"
+      ],
+      "searchKeywords": [
+        "successive discounts formula",
+        "discounts"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_profit_loss_pct",
+      "canonicalName": "Profit & Loss Percentage",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Profit & Loss",
+      "definition": "Always measure profit or loss percentage relative to original **Cost Price (CP)**!",
+      "simpleExplanation": "Always measure profit or loss percentage relative to original **Cost Price (CP)**! Formula: `Profit% = ((SP − CP) / CP) × 100`",
+      "detailedExplanation": "Always measure profit or loss percentage relative to original **Cost Price (CP)**!\n\n**Formula:** `Profit% = ((SP − CP) / CP) × 100`\n\n**Worked Example:** Buy ₹400, sell ₹500 → Profit = ₹100 → `100/400 × 100` = **25%**.\n\n**Units:** Currency & %\n\n**Common Mistake:** Computing % over Selling Price instead of Cost Price!",
+      "practicalExample": "Buy ₹400, sell ₹500 → Profit = ₹100 → `100/400 × 100` = **25%**.",
+      "formula": "Profit% = ((SP − CP) / CP) × 100",
+      "workedExample": "Buy ₹400, sell ₹500 → Profit = ₹100 → `100/400 × 100` = **25%**.",
+      "commonMistake": "Computing % over Selling Price instead of Cost Price!",
+      "units": "Currency & %",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate profit & loss percentage?"
+      ],
+      "searchKeywords": [
+        "profit & loss percentage",
+        "profit & loss"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_simple_interest",
+      "canonicalName": "Simple Interest (SI)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Interest",
+      "definition": "Calculates straight-line interest strictly on original principal alone.",
+      "simpleExplanation": "Calculates straight-line interest strictly on original principal alone. Formula: `SI = (P × R × T) / 100`",
+      "detailedExplanation": "Calculates straight-line interest strictly on original principal alone.\n\n**Formula:** `SI = (P × R × T) / 100`\n\n**Worked Example:** P=₹10,000, R=8%/yr, T=3 yrs → SI = **₹2,400** (Total ₹12,400).\n\n**Units:** Currency, %/yr, yrs\n\n**Common Mistake:** Mixing months directly into `T` when `R` is *annual* (divide months by 12!).",
+      "practicalExample": "P=₹10,000, R=8%/yr, T=3 yrs → SI = **₹2,400** (Total ₹12,400).",
+      "formula": "SI = (P × R × T) / 100",
+      "workedExample": "P=₹10,000, R=8%/yr, T=3 yrs → SI = **₹2,400** (Total ₹12,400).",
+      "commonMistake": "Mixing months directly into `T` when `R` is *annual* (divide months by 12!).",
+      "units": "Currency, %/yr, yrs",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate simple interest (si)?"
+      ],
+      "searchKeywords": [
+        "simple interest (si)",
+        "interest"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_compound_interest",
+      "canonicalName": "Compound Interest (CI)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Interest",
+      "definition": "Interest earns interest on itself—small rate gaps explode dramatically over decades!",
+      "simpleExplanation": "Interest earns interest on itself—small rate gaps explode dramatically over decades! Formula: `A = P(1 + r/n)^(nt); CI = A − P`",
+      "detailedExplanation": "Interest earns interest on itself—small rate gaps explode dramatically over decades!\n\n**Formula:** `A = P(1 + r/n)^(nt); CI = A − P`\n\n**Worked Example:** P=₹1,000, R=10%/yr, T=2 yrs (annual) → A = 1000 × 1.21 = **₹1,210** (CI = ₹210).\n\n**Units:** Currency, %/yr, yrs\n\n**Common Mistake:** Confusing final **Amount A** with interest earned **CI**!",
+      "practicalExample": "P=₹1,000, R=10%/yr, T=2 yrs (annual) → A = 1000 × 1.21 = **₹1,210** (CI = ₹210).",
+      "formula": "A = P(1 + r/n)^(nt); CI = A − P",
+      "workedExample": "P=₹1,000, R=10%/yr, T=2 yrs (annual) → A = 1000 × 1.21 = **₹1,210** (CI = ₹210).",
+      "commonMistake": "Confusing final **Amount A** with interest earned **CI**!",
+      "units": "Currency, %/yr, yrs",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate compound interest (ci)?"
+      ],
+      "searchKeywords": [
+        "compound interest (ci)",
+        "interest"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_speed_distance_time",
+      "canonicalName": "Speed, Distance & Time Triangle",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Speed & Distance",
+      "definition": "Fundamental motion trio—always convert units cleanly to match *before* dividing!",
+      "simpleExplanation": "Fundamental motion trio—always convert units cleanly to match *before* dividing! Formula: `Speed = D / T | D = S × T | T = D / S`",
+      "detailedExplanation": "Fundamental motion trio—always convert units cleanly to match *before* dividing!\n\n**Formula:** `Speed = D / T | D = S × T | T = D / S`\n\n**Worked Example:** 180 km in 3 hours → Speed = **60 km/h**.\n\n**Units:** km, h, km/h (or m, s, m/s)\n\n**Common Mistake:** Mixing minutes with km/h (divide minutes by 60 first!).",
+      "practicalExample": "180 km in 3 hours → Speed = **60 km/h**.",
+      "formula": "Speed = D / T | D = S × T | T = D / S",
+      "workedExample": "180 km in 3 hours → Speed = **60 km/h**.",
+      "commonMistake": "Mixing minutes with km/h (divide minutes by 60 first!).",
+      "units": "km, h, km/h (or m, s, m/s)",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate speed, distance & time triangle?"
+      ],
+      "searchKeywords": [
+        "speed, distance & time triangle",
+        "speed & distance"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_average_speed_trap",
+      "canonicalName": "Average Speed (Round-Trip Harmonic Mean)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Speed & Distance",
+      "definition": "Exact weighted average speed when outbound and return distances match!",
+      "simpleExplanation": "Exact weighted average speed when outbound and return distances match! Formula: `Avg = 2·v₁·v₂ / (v₁ + v₂)  [equal distance!]`",
+      "detailedExplanation": "Exact weighted average speed when outbound and return distances match!\n\n**Formula:** `Avg = 2·v₁·v₂ / (v₁ + v₂)  [equal distance!]`\n\n**Worked Example:** Out 60 km/h, back 40 km/h → `2×60×40/100` = **48 km/h** (NOT 50!).\n\n**Units:** km/h or m/s\n\n**Common Mistake:** Averaging speeds straight down the middle ignores spending *longer* at slower speed!",
+      "practicalExample": "Out 60 km/h, back 40 km/h → `2×60×40/100` = **48 km/h** (NOT 50!).",
+      "formula": "Avg = 2·v₁·v₂ / (v₁ + v₂)  [equal distance!]",
+      "workedExample": "Out 60 km/h, back 40 km/h → `2×60×40/100` = **48 km/h** (NOT 50!).",
+      "commonMistake": "Averaging speeds straight down the middle ignores spending *longer* at slower speed!",
+      "units": "km/h or m/s",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate average speed (round-trip harmonic mean)?"
+      ],
+      "searchKeywords": [
+        "average speed (round-trip harmonic mean)",
+        "speed & distance"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_ratio_sharing",
+      "canonicalName": "Splitting an Amount in a Ratio",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Ratios",
+      "definition": "Divides shared budgets, mixtures, or recipes proportionally and fairly.",
+      "simpleExplanation": "Divides shared budgets, mixtures, or recipes proportionally and fairly. Formula: `Part_i = (r_i / Σr) × Total`",
+      "detailedExplanation": "Divides shared budgets, mixtures, or recipes proportionally and fairly.\n\n**Formula:** `Part_i = (r_i / Σr) × Total`\n\n**Worked Example:** Split ₹600 in ratio 2:3 → parts are `2/5×600` = **₹240** and `3/5×600` = **₹360**.\n\n**Units:** Matches Total unit\n\n**Common Mistake:** Dividing by 2 and 3 separately instead of sum `2+3=5`!",
+      "practicalExample": "Split ₹600 in ratio 2:3 → parts are `2/5×600` = **₹240** and `3/5×600` = **₹360**.",
+      "formula": "Part_i = (r_i / Σr) × Total",
+      "workedExample": "Split ₹600 in ratio 2:3 → parts are `2/5×600` = **₹240** and `3/5×600` = **₹360**.",
+      "commonMistake": "Dividing by 2 and 3 separately instead of sum `2+3=5`!",
+      "units": "Matches Total unit",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate splitting an amount in a ratio?"
+      ],
+      "searchKeywords": [
+        "splitting an amount in a ratio",
+        "ratios"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_fraction_add_lcm",
+      "canonicalName": "Adding Fractions Safely (Common Denominator)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Fractions",
+      "definition": "Align equal slice sizes before combining fractions!",
+      "simpleExplanation": "Align equal slice sizes before combining fractions! Formula: `a/b + c/d = (ad + bc) / bd`",
+      "detailedExplanation": "Align equal slice sizes before combining fractions!\n\n**Formula:** `a/b + c/d = (ad + bc) / bd`\n\n**Worked Example:** `1/2 + 1/3 = (3 + 2)/6` = **5/6**.\n\n**Units:** Dimensionless\n\n**Common Mistake:** Adding tops & bottoms straight (`1+1 / 2+3 = 2/5` — WRONG!).",
+      "practicalExample": "`1/2 + 1/3 = (3 + 2)/6` = **5/6**.",
+      "formula": "a/b + c/d = (ad + bc) / bd",
+      "workedExample": "`1/2 + 1/3 = (3 + 2)/6` = **5/6**.",
+      "commonMistake": "Adding tops & bottoms straight (`1+1 / 2+3 = 2/5` — WRONG!).",
+      "units": "Dimensionless",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate adding fractions safely (common denominator)?"
+      ],
+      "searchKeywords": [
+        "adding fractions safely (common denominator)",
+        "fractions"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_rectangle_triangle_circle",
+      "canonicalName": "Area Formulas (Rectangle, Triangle, Circle)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Area",
+      "definition": "Measures flat 2D surface coverage for paint, tiles, and land!",
+      "simpleExplanation": "Measures flat 2D surface coverage for paint, tiles, and land! Formula: `Rect: L·W | Tri: ½·b·h | Circle: πr²`",
+      "detailedExplanation": "Measures flat 2D surface coverage for paint, tiles, and land!\n\n**Formula:** `Rect: L·W | Tri: ½·b·h | Circle: πr²`\n\n**Worked Example:** Circle `r=7 cm`: `π×49 ≈ 154 cm²` (using `π ≈ 22/7`).\n\n**Units:** Square units (m², cm²)\n\n**Common Mistake:** Using diameter `d` instead of radius `r = d/2`!",
+      "practicalExample": "Circle `r=7 cm`: `π×49 ≈ 154 cm²` (using `π ≈ 22/7`).",
+      "formula": "Rect: L·W | Tri: ½·b·h | Circle: πr²",
+      "workedExample": "Circle `r=7 cm`: `π×49 ≈ 154 cm²` (using `π ≈ 22/7`).",
+      "commonMistake": "Using diameter `d` instead of radius `r = d/2`!",
+      "units": "Square units (m², cm²)",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate area formulas (rectangle, triangle, circle)?"
+      ],
+      "searchKeywords": [
+        "area formulas (rectangle, triangle, circle)",
+        "area"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_volume_formulas",
+      "canonicalName": "Volume Formulas (Box & Cylinder)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Volume",
+      "definition": "Measures 3D interior capacity for tanks, boxes, and rooms!",
+      "simpleExplanation": "Measures 3D interior capacity for tanks, boxes, and rooms! Formula: `Box: L·W·H | Cylinder: πr²·h`",
+      "detailedExplanation": "Measures 3D interior capacity for tanks, boxes, and rooms!\n\n**Formula:** `Box: L·W·H | Cylinder: πr²·h`\n\n**Worked Example:** Tank `2m × 1m × 1m = 2 m³` = **2,000 liters** (`1 m³ = 1,000 L`!).\n\n**Units:** Cubic units / Liters\n\n**Common Mistake:** Forgetting `1 m³ = 1,000 L` (not 100 L!).",
+      "practicalExample": "Tank `2m × 1m × 1m = 2 m³` = **2,000 liters** (`1 m³ = 1,000 L`!).",
+      "formula": "Box: L·W·H | Cylinder: πr²·h",
+      "workedExample": "Tank `2m × 1m × 1m = 2 m³` = **2,000 liters** (`1 m³ = 1,000 L`!).",
+      "commonMistake": "Forgetting `1 m³ = 1,000 L` (not 100 L!).",
+      "units": "Cubic units / Liters",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate volume formulas (box & cylinder)?"
+      ],
+      "searchKeywords": [
+        "volume formulas (box & cylinder)",
+        "volume"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_gen_1",
+      "canonicalName": "Worked Percentage #1 (5% of 200)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Percentages",
+      "definition": "Verified step-by-step percentage calculation example.",
+      "simpleExplanation": "Verified step-by-step percentage calculation example. Formula: `(P/100) × Total`",
+      "detailedExplanation": "Verified step-by-step percentage calculation example.\n\n**Formula:** `(P/100) × Total`\n\n**Worked Example:** 5% of 200 = (5/100) × 200 = **10**\n\n**Units:** Same as Total\n\n**Common Mistake:** Move decimal 2 places left cleanly.",
+      "practicalExample": "5% of 200 = (5/100) × 200 = **10**",
+      "formula": "(P/100) × Total",
+      "workedExample": "5% of 200 = (5/100) × 200 = **10**",
+      "commonMistake": "Move decimal 2 places left cleanly.",
+      "units": "Same as Total",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate worked percentage #1 (5% of 200)?"
+      ],
+      "searchKeywords": [
+        "worked percentage #1 (5% of 200)",
+        "percentages"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_gen_2",
+      "canonicalName": "Discount Math #1 (10% off ₹750)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Discounts",
+      "definition": "Clean retail discount calculation.",
+      "simpleExplanation": "Clean retail discount calculation. Formula: `Final = Price × (1 − disc/100)`",
+      "detailedExplanation": "Clean retail discount calculation.\n\n**Formula:** `Final = Price × (1 − disc/100)`\n\n**Worked Example:** Discount = ₹75 → Final price = **₹675**\n\n**Units:** Currency (₹)\n\n**Common Mistake:** Check final price is *lower* than original!",
+      "practicalExample": "Discount = ₹75 → Final price = **₹675**",
+      "formula": "Final = Price × (1 − disc/100)",
+      "workedExample": "Discount = ₹75 → Final price = **₹675**",
+      "commonMistake": "Check final price is *lower* than original!",
+      "units": "Currency (₹)",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate discount math #1 (10% off ₹750)?"
+      ],
+      "searchKeywords": [
+        "discount math #1 (10% off ₹750)",
+        "discounts"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_gen_3",
+      "canonicalName": "Profit Check #1 (20% on ₹500)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Profit & Loss",
+      "definition": "Verified selling price computation.",
+      "simpleExplanation": "Verified selling price computation. Formula: `SP = CP × (1 + Profit%/100)`",
+      "detailedExplanation": "Verified selling price computation.\n\n**Formula:** `SP = CP × (1 + Profit%/100)`\n\n**Worked Example:** CP ₹500 + 20% (₹100) = SP **₹600**\n\n**Units:** Currency (₹)\n\n**Common Mistake:** Base % on CP, never SP.",
+      "practicalExample": "CP ₹500 + 20% (₹100) = SP **₹600**",
+      "formula": "SP = CP × (1 + Profit%/100)",
+      "workedExample": "CP ₹500 + 20% (₹100) = SP **₹600**",
+      "commonMistake": "Base % on CP, never SP.",
+      "units": "Currency (₹)",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate profit check #1 (20% on ₹500)?"
+      ],
+      "searchKeywords": [
+        "profit check #1 (20% on ₹500)",
+        "profit & loss"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_gen_4",
+      "canonicalName": "Simple Interest #1 (₹2000, 7%, 2y)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Interest",
+      "definition": "Verified annual simple interest calculation.",
+      "simpleExplanation": "Verified annual simple interest calculation. Formula: `SI = P·R·T / 100`",
+      "detailedExplanation": "Verified annual simple interest calculation.\n\n**Formula:** `SI = P·R·T / 100`\n\n**Worked Example:** (2000 × 7 × 2)/100 = **₹280** (Total ₹2280)\n\n**Units:** Currency, %, yrs\n\n**Common Mistake:** Match rate period with time period.",
+      "practicalExample": "(2000 × 7 × 2)/100 = **₹280** (Total ₹2280)",
+      "formula": "SI = P·R·T / 100",
+      "workedExample": "(2000 × 7 × 2)/100 = **₹280** (Total ₹2280)",
+      "commonMistake": "Match rate period with time period.",
+      "units": "Currency, %, yrs",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate simple interest #1 (₹2000, 7%, 2y)?"
+      ],
+      "searchKeywords": [
+        "simple interest #1 (₹2000, 7%, 2y)",
+        "interest"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_gen_5",
+      "canonicalName": "Distance Calc #1 (45 km/h × 3h)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Speed & Distance",
+      "definition": "Verified motion distance example.",
+      "simpleExplanation": "Verified motion distance example. Formula: `D = S × T`",
+      "detailedExplanation": "Verified motion distance example.\n\n**Formula:** `D = S × T`\n\n**Worked Example:** 45 × 3 = **135 km**\n\n**Units:** km, km/h, h\n\n**Common Mistake:** Convert minutes to hours before multiplying.",
+      "practicalExample": "45 × 3 = **135 km**",
+      "formula": "D = S × T",
+      "workedExample": "45 × 3 = **135 km**",
+      "commonMistake": "Convert minutes to hours before multiplying.",
+      "units": "km, km/h, h",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate distance calc #1 (45 km/h × 3h)?"
+      ],
+      "searchKeywords": [
+        "distance calc #1 (45 km/h × 3h)",
+        "speed & distance"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_gen_6",
+      "canonicalName": "Room Area #1 (4m × 3m)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Area",
+      "definition": "Clean flooring/paint area example.",
+      "simpleExplanation": "Clean flooring/paint area example. Formula: `Area = L × W`",
+      "detailedExplanation": "Clean flooring/paint area example.\n\n**Formula:** `Area = L × W`\n\n**Worked Example:** 4 × 3 = **12 m²** (Perimeter = 14 m)\n\n**Units:** m², m\n\n**Common Mistake:** Don’t confuse area (m²) with perimeter (m)!",
+      "practicalExample": "4 × 3 = **12 m²** (Perimeter = 14 m)",
+      "formula": "Area = L × W",
+      "workedExample": "4 × 3 = **12 m²** (Perimeter = 14 m)",
+      "commonMistake": "Don’t confuse area (m²) with perimeter (m)!",
+      "units": "m², m",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate room area #1 (4m × 3m)?"
+      ],
+      "searchKeywords": [
+        "room area #1 (4m × 3m)",
+        "area"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_gen_7",
+      "canonicalName": "Speed Unit Convert #1 (18 km/h → m/s)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Unit Conversions",
+      "definition": "Verified exact SI speed conversion.",
+      "simpleExplanation": "Verified exact SI speed conversion. Formula: `m/s = km/h × (5/18)`",
+      "detailedExplanation": "Verified exact SI speed conversion.\n\n**Formula:** `m/s = km/h × (5/18)`\n\n**Worked Example:** 18 × (5/18) = **5 m/s**\n\n**Units:** km/h ↔ m/s\n\n**Common Mistake:** Flip fraction (`× 18/5`) when going m/s → km/h!",
+      "practicalExample": "18 × (5/18) = **5 m/s**",
+      "formula": "m/s = km/h × (5/18)",
+      "workedExample": "18 × (5/18) = **5 m/s**",
+      "commonMistake": "Flip fraction (`× 18/5`) when going m/s → km/h!",
+      "units": "km/h ↔ m/s",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate speed unit convert #1 (18 km/h → m/s)?"
+      ],
+      "searchKeywords": [
+        "speed unit convert #1 (18 km/h → m/s)",
+        "unit conversions"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_gen_8",
+      "canonicalName": "Temp Convert #1 (10 °C → °F)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Unit Conversions",
+      "definition": "Verified exact Celsius to Fahrenheit conversion.",
+      "simpleExplanation": "Verified exact Celsius to Fahrenheit conversion. Formula: `°F = (°C × 9/5) + 32`",
+      "detailedExplanation": "Verified exact Celsius to Fahrenheit conversion.\n\n**Formula:** `°F = (°C × 9/5) + 32`\n\n**Worked Example:** (10 × 9/5) + 32 = **50 °F**\n\n**Units:** °C ↔ °F\n\n**Common Mistake:** Remember `+ 32` *after* multiplying `9/5`!",
+      "practicalExample": "(10 × 9/5) + 32 = **50 °F**",
+      "formula": "°F = (°C × 9/5) + 32",
+      "workedExample": "(10 × 9/5) + 32 = **50 °F**",
+      "commonMistake": "Remember `+ 32` *after* multiplying `9/5`!",
+      "units": "°C ↔ °F",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate temp convert #1 (10 °c → °f)?"
+      ],
+      "searchKeywords": [
+        "temp convert #1 (10 °c → °f)",
+        "unit conversions"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_gen_9",
+      "canonicalName": "Worked Percentage #2 (10% of 400)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Percentages",
+      "definition": "Verified step-by-step percentage calculation example.",
+      "simpleExplanation": "Verified step-by-step percentage calculation example. Formula: `(P/100) × Total`",
+      "detailedExplanation": "Verified step-by-step percentage calculation example.\n\n**Formula:** `(P/100) × Total`\n\n**Worked Example:** 10% of 400 = (10/100) × 400 = **40**\n\n**Units:** Same as Total\n\n**Common Mistake:** Move decimal 2 places left cleanly.",
+      "practicalExample": "10% of 400 = (10/100) × 400 = **40**",
+      "formula": "(P/100) × Total",
+      "workedExample": "10% of 400 = (10/100) × 400 = **40**",
+      "commonMistake": "Move decimal 2 places left cleanly.",
+      "units": "Same as Total",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate worked percentage #2 (10% of 400)?"
+      ],
+      "searchKeywords": [
+        "worked percentage #2 (10% of 400)",
+        "percentages"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_gen_10",
+      "canonicalName": "Discount Math #2 (15% off ₹1000)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Discounts",
+      "definition": "Clean retail discount calculation.",
+      "simpleExplanation": "Clean retail discount calculation. Formula: `Final = Price × (1 − disc/100)`",
+      "detailedExplanation": "Clean retail discount calculation.\n\n**Formula:** `Final = Price × (1 − disc/100)`\n\n**Worked Example:** Discount = ₹150 → Final price = **₹850**\n\n**Units:** Currency (₹)\n\n**Common Mistake:** Check final price is *lower* than original!",
+      "practicalExample": "Discount = ₹150 → Final price = **₹850**",
+      "formula": "Final = Price × (1 − disc/100)",
+      "workedExample": "Discount = ₹150 → Final price = **₹850**",
+      "commonMistake": "Check final price is *lower* than original!",
+      "units": "Currency (₹)",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate discount math #2 (15% off ₹1000)?"
+      ],
+      "searchKeywords": [
+        "discount math #2 (15% off ₹1000)",
+        "discounts"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_gen_11",
+      "canonicalName": "Profit Check #2 (30% on ₹600)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Profit & Loss",
+      "definition": "Verified selling price computation.",
+      "simpleExplanation": "Verified selling price computation. Formula: `SP = CP × (1 + Profit%/100)`",
+      "detailedExplanation": "Verified selling price computation.\n\n**Formula:** `SP = CP × (1 + Profit%/100)`\n\n**Worked Example:** CP ₹600 + 30% (₹180) = SP **₹780**\n\n**Units:** Currency (₹)\n\n**Common Mistake:** Base % on CP, never SP.",
+      "practicalExample": "CP ₹600 + 30% (₹180) = SP **₹780**",
+      "formula": "SP = CP × (1 + Profit%/100)",
+      "workedExample": "CP ₹600 + 30% (₹180) = SP **₹780**",
+      "commonMistake": "Base % on CP, never SP.",
+      "units": "Currency (₹)",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate profit check #2 (30% on ₹600)?"
+      ],
+      "searchKeywords": [
+        "profit check #2 (30% on ₹600)",
+        "profit & loss"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_gen_12",
+      "canonicalName": "Simple Interest #2 (₹4000, 8%, 2y)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Interest",
+      "definition": "Verified annual simple interest calculation.",
+      "simpleExplanation": "Verified annual simple interest calculation. Formula: `SI = P·R·T / 100`",
+      "detailedExplanation": "Verified annual simple interest calculation.\n\n**Formula:** `SI = P·R·T / 100`\n\n**Worked Example:** (4000 × 8 × 2)/100 = **₹640** (Total ₹4640)\n\n**Units:** Currency, %, yrs\n\n**Common Mistake:** Match rate period with time period.",
+      "practicalExample": "(4000 × 8 × 2)/100 = **₹640** (Total ₹4640)",
+      "formula": "SI = P·R·T / 100",
+      "workedExample": "(4000 × 8 × 2)/100 = **₹640** (Total ₹4640)",
+      "commonMistake": "Match rate period with time period.",
+      "units": "Currency, %, yrs",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate simple interest #2 (₹4000, 8%, 2y)?"
+      ],
+      "searchKeywords": [
+        "simple interest #2 (₹4000, 8%, 2y)",
+        "interest"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_gen_13",
+      "canonicalName": "Distance Calc #2 (50 km/h × 4h)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Speed & Distance",
+      "definition": "Verified motion distance example.",
+      "simpleExplanation": "Verified motion distance example. Formula: `D = S × T`",
+      "detailedExplanation": "Verified motion distance example.\n\n**Formula:** `D = S × T`\n\n**Worked Example:** 50 × 4 = **200 km**\n\n**Units:** km, km/h, h\n\n**Common Mistake:** Convert minutes to hours before multiplying.",
+      "practicalExample": "50 × 4 = **200 km**",
+      "formula": "D = S × T",
+      "workedExample": "50 × 4 = **200 km**",
+      "commonMistake": "Convert minutes to hours before multiplying.",
+      "units": "km, km/h, h",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate distance calc #2 (50 km/h × 4h)?"
+      ],
+      "searchKeywords": [
+        "distance calc #2 (50 km/h × 4h)",
+        "speed & distance"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_gen_14",
+      "canonicalName": "Room Area #2 (5m × 4m)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Area",
+      "definition": "Clean flooring/paint area example.",
+      "simpleExplanation": "Clean flooring/paint area example. Formula: `Area = L × W`",
+      "detailedExplanation": "Clean flooring/paint area example.\n\n**Formula:** `Area = L × W`\n\n**Worked Example:** 5 × 4 = **20 m²** (Perimeter = 18 m)\n\n**Units:** m², m\n\n**Common Mistake:** Don’t confuse area (m²) with perimeter (m)!",
+      "practicalExample": "5 × 4 = **20 m²** (Perimeter = 18 m)",
+      "formula": "Area = L × W",
+      "workedExample": "5 × 4 = **20 m²** (Perimeter = 18 m)",
+      "commonMistake": "Don’t confuse area (m²) with perimeter (m)!",
+      "units": "m², m",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate room area #2 (5m × 4m)?"
+      ],
+      "searchKeywords": [
+        "room area #2 (5m × 4m)",
+        "area"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_gen_15",
+      "canonicalName": "Speed Unit Convert #2 (36 km/h → m/s)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Unit Conversions",
+      "definition": "Verified exact SI speed conversion.",
+      "simpleExplanation": "Verified exact SI speed conversion. Formula: `m/s = km/h × (5/18)`",
+      "detailedExplanation": "Verified exact SI speed conversion.\n\n**Formula:** `m/s = km/h × (5/18)`\n\n**Worked Example:** 36 × (5/18) = **10 m/s**\n\n**Units:** km/h ↔ m/s\n\n**Common Mistake:** Flip fraction (`× 18/5`) when going m/s → km/h!",
+      "practicalExample": "36 × (5/18) = **10 m/s**",
+      "formula": "m/s = km/h × (5/18)",
+      "workedExample": "36 × (5/18) = **10 m/s**",
+      "commonMistake": "Flip fraction (`× 18/5`) when going m/s → km/h!",
+      "units": "km/h ↔ m/s",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate speed unit convert #2 (36 km/h → m/s)?"
+      ],
+      "searchKeywords": [
+        "speed unit convert #2 (36 km/h → m/s)",
+        "unit conversions"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_gen_16",
+      "canonicalName": "Temp Convert #2 (20 °C → °F)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Unit Conversions",
+      "definition": "Verified exact Celsius to Fahrenheit conversion.",
+      "simpleExplanation": "Verified exact Celsius to Fahrenheit conversion. Formula: `°F = (°C × 9/5) + 32`",
+      "detailedExplanation": "Verified exact Celsius to Fahrenheit conversion.\n\n**Formula:** `°F = (°C × 9/5) + 32`\n\n**Worked Example:** (20 × 9/5) + 32 = **68 °F**\n\n**Units:** °C ↔ °F\n\n**Common Mistake:** Remember `+ 32` *after* multiplying `9/5`!",
+      "practicalExample": "(20 × 9/5) + 32 = **68 °F**",
+      "formula": "°F = (°C × 9/5) + 32",
+      "workedExample": "(20 × 9/5) + 32 = **68 °F**",
+      "commonMistake": "Remember `+ 32` *after* multiplying `9/5`!",
+      "units": "°C ↔ °F",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate temp convert #2 (20 °c → °f)?"
+      ],
+      "searchKeywords": [
+        "temp convert #2 (20 °c → °f)",
+        "unit conversions"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_gen_17",
+      "canonicalName": "Worked Percentage #3 (15% of 600)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Percentages",
+      "definition": "Verified step-by-step percentage calculation example.",
+      "simpleExplanation": "Verified step-by-step percentage calculation example. Formula: `(P/100) × Total`",
+      "detailedExplanation": "Verified step-by-step percentage calculation example.\n\n**Formula:** `(P/100) × Total`\n\n**Worked Example:** 15% of 600 = (15/100) × 600 = **90**\n\n**Units:** Same as Total\n\n**Common Mistake:** Move decimal 2 places left cleanly.",
+      "practicalExample": "15% of 600 = (15/100) × 600 = **90**",
+      "formula": "(P/100) × Total",
+      "workedExample": "15% of 600 = (15/100) × 600 = **90**",
+      "commonMistake": "Move decimal 2 places left cleanly.",
+      "units": "Same as Total",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate worked percentage #3 (15% of 600)?"
+      ],
+      "searchKeywords": [
+        "worked percentage #3 (15% of 600)",
+        "percentages"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_gen_18",
+      "canonicalName": "Discount Math #3 (20% off ₹1250)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Discounts",
+      "definition": "Clean retail discount calculation.",
+      "simpleExplanation": "Clean retail discount calculation. Formula: `Final = Price × (1 − disc/100)`",
+      "detailedExplanation": "Clean retail discount calculation.\n\n**Formula:** `Final = Price × (1 − disc/100)`\n\n**Worked Example:** Discount = ₹250 → Final price = **₹1000**\n\n**Units:** Currency (₹)\n\n**Common Mistake:** Check final price is *lower* than original!",
+      "practicalExample": "Discount = ₹250 → Final price = **₹1000**",
+      "formula": "Final = Price × (1 − disc/100)",
+      "workedExample": "Discount = ₹250 → Final price = **₹1000**",
+      "commonMistake": "Check final price is *lower* than original!",
+      "units": "Currency (₹)",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate discount math #3 (20% off ₹1250)?"
+      ],
+      "searchKeywords": [
+        "discount math #3 (20% off ₹1250)",
+        "discounts"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_gen_19",
+      "canonicalName": "Profit Check #3 (40% on ₹700)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Profit & Loss",
+      "definition": "Verified selling price computation.",
+      "simpleExplanation": "Verified selling price computation. Formula: `SP = CP × (1 + Profit%/100)`",
+      "detailedExplanation": "Verified selling price computation.\n\n**Formula:** `SP = CP × (1 + Profit%/100)`\n\n**Worked Example:** CP ₹700 + 40% (₹280) = SP **₹980**\n\n**Units:** Currency (₹)\n\n**Common Mistake:** Base % on CP, never SP.",
+      "practicalExample": "CP ₹700 + 40% (₹280) = SP **₹980**",
+      "formula": "SP = CP × (1 + Profit%/100)",
+      "workedExample": "CP ₹700 + 40% (₹280) = SP **₹980**",
+      "commonMistake": "Base % on CP, never SP.",
+      "units": "Currency (₹)",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate profit check #3 (40% on ₹700)?"
+      ],
+      "searchKeywords": [
+        "profit check #3 (40% on ₹700)",
+        "profit & loss"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_gen_20",
+      "canonicalName": "Simple Interest #3 (₹6000, 9%, 2y)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Interest",
+      "definition": "Verified annual simple interest calculation.",
+      "simpleExplanation": "Verified annual simple interest calculation. Formula: `SI = P·R·T / 100`",
+      "detailedExplanation": "Verified annual simple interest calculation.\n\n**Formula:** `SI = P·R·T / 100`\n\n**Worked Example:** (6000 × 9 × 2)/100 = **₹1080** (Total ₹7080)\n\n**Units:** Currency, %, yrs\n\n**Common Mistake:** Match rate period with time period.",
+      "practicalExample": "(6000 × 9 × 2)/100 = **₹1080** (Total ₹7080)",
+      "formula": "SI = P·R·T / 100",
+      "workedExample": "(6000 × 9 × 2)/100 = **₹1080** (Total ₹7080)",
+      "commonMistake": "Match rate period with time period.",
+      "units": "Currency, %, yrs",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate simple interest #3 (₹6000, 9%, 2y)?"
+      ],
+      "searchKeywords": [
+        "simple interest #3 (₹6000, 9%, 2y)",
+        "interest"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_gen_21",
+      "canonicalName": "Distance Calc #3 (55 km/h × 2h)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Speed & Distance",
+      "definition": "Verified motion distance example.",
+      "simpleExplanation": "Verified motion distance example. Formula: `D = S × T`",
+      "detailedExplanation": "Verified motion distance example.\n\n**Formula:** `D = S × T`\n\n**Worked Example:** 55 × 2 = **110 km**\n\n**Units:** km, km/h, h\n\n**Common Mistake:** Convert minutes to hours before multiplying.",
+      "practicalExample": "55 × 2 = **110 km**",
+      "formula": "D = S × T",
+      "workedExample": "55 × 2 = **110 km**",
+      "commonMistake": "Convert minutes to hours before multiplying.",
+      "units": "km, km/h, h",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate distance calc #3 (55 km/h × 2h)?"
+      ],
+      "searchKeywords": [
+        "distance calc #3 (55 km/h × 2h)",
+        "speed & distance"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_gen_22",
+      "canonicalName": "Room Area #3 (6m × 5m)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Area",
+      "definition": "Clean flooring/paint area example.",
+      "simpleExplanation": "Clean flooring/paint area example. Formula: `Area = L × W`",
+      "detailedExplanation": "Clean flooring/paint area example.\n\n**Formula:** `Area = L × W`\n\n**Worked Example:** 6 × 5 = **30 m²** (Perimeter = 22 m)\n\n**Units:** m², m\n\n**Common Mistake:** Don’t confuse area (m²) with perimeter (m)!",
+      "practicalExample": "6 × 5 = **30 m²** (Perimeter = 22 m)",
+      "formula": "Area = L × W",
+      "workedExample": "6 × 5 = **30 m²** (Perimeter = 22 m)",
+      "commonMistake": "Don’t confuse area (m²) with perimeter (m)!",
+      "units": "m², m",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate room area #3 (6m × 5m)?"
+      ],
+      "searchKeywords": [
+        "room area #3 (6m × 5m)",
+        "area"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_gen_23",
+      "canonicalName": "Speed Unit Convert #3 (54 km/h → m/s)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Unit Conversions",
+      "definition": "Verified exact SI speed conversion.",
+      "simpleExplanation": "Verified exact SI speed conversion. Formula: `m/s = km/h × (5/18)`",
+      "detailedExplanation": "Verified exact SI speed conversion.\n\n**Formula:** `m/s = km/h × (5/18)`\n\n**Worked Example:** 54 × (5/18) = **15 m/s**\n\n**Units:** km/h ↔ m/s\n\n**Common Mistake:** Flip fraction (`× 18/5`) when going m/s → km/h!",
+      "practicalExample": "54 × (5/18) = **15 m/s**",
+      "formula": "m/s = km/h × (5/18)",
+      "workedExample": "54 × (5/18) = **15 m/s**",
+      "commonMistake": "Flip fraction (`× 18/5`) when going m/s → km/h!",
+      "units": "km/h ↔ m/s",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate speed unit convert #3 (54 km/h → m/s)?"
+      ],
+      "searchKeywords": [
+        "speed unit convert #3 (54 km/h → m/s)",
+        "unit conversions"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_gen_24",
+      "canonicalName": "Temp Convert #3 (30 °C → °F)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Unit Conversions",
+      "definition": "Verified exact Celsius to Fahrenheit conversion.",
+      "simpleExplanation": "Verified exact Celsius to Fahrenheit conversion. Formula: `°F = (°C × 9/5) + 32`",
+      "detailedExplanation": "Verified exact Celsius to Fahrenheit conversion.\n\n**Formula:** `°F = (°C × 9/5) + 32`\n\n**Worked Example:** (30 × 9/5) + 32 = **86 °F**\n\n**Units:** °C ↔ °F\n\n**Common Mistake:** Remember `+ 32` *after* multiplying `9/5`!",
+      "practicalExample": "(30 × 9/5) + 32 = **86 °F**",
+      "formula": "°F = (°C × 9/5) + 32",
+      "workedExample": "(30 × 9/5) + 32 = **86 °F**",
+      "commonMistake": "Remember `+ 32` *after* multiplying `9/5`!",
+      "units": "°C ↔ °F",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate temp convert #3 (30 °c → °f)?"
+      ],
+      "searchKeywords": [
+        "temp convert #3 (30 °c → °f)",
+        "unit conversions"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_gen_25",
+      "canonicalName": "Worked Percentage #4 (20% of 800)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Percentages",
+      "definition": "Verified step-by-step percentage calculation example.",
+      "simpleExplanation": "Verified step-by-step percentage calculation example. Formula: `(P/100) × Total`",
+      "detailedExplanation": "Verified step-by-step percentage calculation example.\n\n**Formula:** `(P/100) × Total`\n\n**Worked Example:** 20% of 800 = (20/100) × 800 = **160**\n\n**Units:** Same as Total\n\n**Common Mistake:** Move decimal 2 places left cleanly.",
+      "practicalExample": "20% of 800 = (20/100) × 800 = **160**",
+      "formula": "(P/100) × Total",
+      "workedExample": "20% of 800 = (20/100) × 800 = **160**",
+      "commonMistake": "Move decimal 2 places left cleanly.",
+      "units": "Same as Total",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate worked percentage #4 (20% of 800)?"
+      ],
+      "searchKeywords": [
+        "worked percentage #4 (20% of 800)",
+        "percentages"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_gen_26",
+      "canonicalName": "Discount Math #4 (25% off ₹1500)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Discounts",
+      "definition": "Clean retail discount calculation.",
+      "simpleExplanation": "Clean retail discount calculation. Formula: `Final = Price × (1 − disc/100)`",
+      "detailedExplanation": "Clean retail discount calculation.\n\n**Formula:** `Final = Price × (1 − disc/100)`\n\n**Worked Example:** Discount = ₹375 → Final price = **₹1125**\n\n**Units:** Currency (₹)\n\n**Common Mistake:** Check final price is *lower* than original!",
+      "practicalExample": "Discount = ₹375 → Final price = **₹1125**",
+      "formula": "Final = Price × (1 − disc/100)",
+      "workedExample": "Discount = ₹375 → Final price = **₹1125**",
+      "commonMistake": "Check final price is *lower* than original!",
+      "units": "Currency (₹)",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate discount math #4 (25% off ₹1500)?"
+      ],
+      "searchKeywords": [
+        "discount math #4 (25% off ₹1500)",
+        "discounts"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_gen_27",
+      "canonicalName": "Profit Check #4 (10% on ₹800)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Profit & Loss",
+      "definition": "Verified selling price computation.",
+      "simpleExplanation": "Verified selling price computation. Formula: `SP = CP × (1 + Profit%/100)`",
+      "detailedExplanation": "Verified selling price computation.\n\n**Formula:** `SP = CP × (1 + Profit%/100)`\n\n**Worked Example:** CP ₹800 + 10% (₹80) = SP **₹880**\n\n**Units:** Currency (₹)\n\n**Common Mistake:** Base % on CP, never SP.",
+      "practicalExample": "CP ₹800 + 10% (₹80) = SP **₹880**",
+      "formula": "SP = CP × (1 + Profit%/100)",
+      "workedExample": "CP ₹800 + 10% (₹80) = SP **₹880**",
+      "commonMistake": "Base % on CP, never SP.",
+      "units": "Currency (₹)",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate profit check #4 (10% on ₹800)?"
+      ],
+      "searchKeywords": [
+        "profit check #4 (10% on ₹800)",
+        "profit & loss"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_gen_28",
+      "canonicalName": "Simple Interest #4 (₹8000, 10%, 2y)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Interest",
+      "definition": "Verified annual simple interest calculation.",
+      "simpleExplanation": "Verified annual simple interest calculation. Formula: `SI = P·R·T / 100`",
+      "detailedExplanation": "Verified annual simple interest calculation.\n\n**Formula:** `SI = P·R·T / 100`\n\n**Worked Example:** (8000 × 10 × 2)/100 = **₹1600** (Total ₹9600)\n\n**Units:** Currency, %, yrs\n\n**Common Mistake:** Match rate period with time period.",
+      "practicalExample": "(8000 × 10 × 2)/100 = **₹1600** (Total ₹9600)",
+      "formula": "SI = P·R·T / 100",
+      "workedExample": "(8000 × 10 × 2)/100 = **₹1600** (Total ₹9600)",
+      "commonMistake": "Match rate period with time period.",
+      "units": "Currency, %, yrs",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate simple interest #4 (₹8000, 10%, 2y)?"
+      ],
+      "searchKeywords": [
+        "simple interest #4 (₹8000, 10%, 2y)",
+        "interest"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_gen_29",
+      "canonicalName": "Distance Calc #4 (60 km/h × 3h)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Speed & Distance",
+      "definition": "Verified motion distance example.",
+      "simpleExplanation": "Verified motion distance example. Formula: `D = S × T`",
+      "detailedExplanation": "Verified motion distance example.\n\n**Formula:** `D = S × T`\n\n**Worked Example:** 60 × 3 = **180 km**\n\n**Units:** km, km/h, h\n\n**Common Mistake:** Convert minutes to hours before multiplying.",
+      "practicalExample": "60 × 3 = **180 km**",
+      "formula": "D = S × T",
+      "workedExample": "60 × 3 = **180 km**",
+      "commonMistake": "Convert minutes to hours before multiplying.",
+      "units": "km, km/h, h",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate distance calc #4 (60 km/h × 3h)?"
+      ],
+      "searchKeywords": [
+        "distance calc #4 (60 km/h × 3h)",
+        "speed & distance"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_gen_30",
+      "canonicalName": "Room Area #4 (7m × 6m)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Area",
+      "definition": "Clean flooring/paint area example.",
+      "simpleExplanation": "Clean flooring/paint area example. Formula: `Area = L × W`",
+      "detailedExplanation": "Clean flooring/paint area example.\n\n**Formula:** `Area = L × W`\n\n**Worked Example:** 7 × 6 = **42 m²** (Perimeter = 26 m)\n\n**Units:** m², m\n\n**Common Mistake:** Don’t confuse area (m²) with perimeter (m)!",
+      "practicalExample": "7 × 6 = **42 m²** (Perimeter = 26 m)",
+      "formula": "Area = L × W",
+      "workedExample": "7 × 6 = **42 m²** (Perimeter = 26 m)",
+      "commonMistake": "Don’t confuse area (m²) with perimeter (m)!",
+      "units": "m², m",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate room area #4 (7m × 6m)?"
+      ],
+      "searchKeywords": [
+        "room area #4 (7m × 6m)",
+        "area"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_gen_31",
+      "canonicalName": "Speed Unit Convert #4 (72 km/h → m/s)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Unit Conversions",
+      "definition": "Verified exact SI speed conversion.",
+      "simpleExplanation": "Verified exact SI speed conversion. Formula: `m/s = km/h × (5/18)`",
+      "detailedExplanation": "Verified exact SI speed conversion.\n\n**Formula:** `m/s = km/h × (5/18)`\n\n**Worked Example:** 72 × (5/18) = **20 m/s**\n\n**Units:** km/h ↔ m/s\n\n**Common Mistake:** Flip fraction (`× 18/5`) when going m/s → km/h!",
+      "practicalExample": "72 × (5/18) = **20 m/s**",
+      "formula": "m/s = km/h × (5/18)",
+      "workedExample": "72 × (5/18) = **20 m/s**",
+      "commonMistake": "Flip fraction (`× 18/5`) when going m/s → km/h!",
+      "units": "km/h ↔ m/s",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate speed unit convert #4 (72 km/h → m/s)?"
+      ],
+      "searchKeywords": [
+        "speed unit convert #4 (72 km/h → m/s)",
+        "unit conversions"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_gen_32",
+      "canonicalName": "Temp Convert #4 (40 °C → °F)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Unit Conversions",
+      "definition": "Verified exact Celsius to Fahrenheit conversion.",
+      "simpleExplanation": "Verified exact Celsius to Fahrenheit conversion. Formula: `°F = (°C × 9/5) + 32`",
+      "detailedExplanation": "Verified exact Celsius to Fahrenheit conversion.\n\n**Formula:** `°F = (°C × 9/5) + 32`\n\n**Worked Example:** (40 × 9/5) + 32 = **104 °F**\n\n**Units:** °C ↔ °F\n\n**Common Mistake:** Remember `+ 32` *after* multiplying `9/5`!",
+      "practicalExample": "(40 × 9/5) + 32 = **104 °F**",
+      "formula": "°F = (°C × 9/5) + 32",
+      "workedExample": "(40 × 9/5) + 32 = **104 °F**",
+      "commonMistake": "Remember `+ 32` *after* multiplying `9/5`!",
+      "units": "°C ↔ °F",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate temp convert #4 (40 °c → °f)?"
+      ],
+      "searchKeywords": [
+        "temp convert #4 (40 °c → °f)",
+        "unit conversions"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_gen_33",
+      "canonicalName": "Worked Percentage #5 (25% of 1000)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Percentages",
+      "definition": "Verified step-by-step percentage calculation example.",
+      "simpleExplanation": "Verified step-by-step percentage calculation example. Formula: `(P/100) × Total`",
+      "detailedExplanation": "Verified step-by-step percentage calculation example.\n\n**Formula:** `(P/100) × Total`\n\n**Worked Example:** 25% of 1000 = (25/100) × 1000 = **250**\n\n**Units:** Same as Total\n\n**Common Mistake:** Move decimal 2 places left cleanly.",
+      "practicalExample": "25% of 1000 = (25/100) × 1000 = **250**",
+      "formula": "(P/100) × Total",
+      "workedExample": "25% of 1000 = (25/100) × 1000 = **250**",
+      "commonMistake": "Move decimal 2 places left cleanly.",
+      "units": "Same as Total",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate worked percentage #5 (25% of 1000)?"
+      ],
+      "searchKeywords": [
+        "worked percentage #5 (25% of 1000)",
+        "percentages"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_gen_34",
+      "canonicalName": "Discount Math #5 (5% off ₹1750)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Discounts",
+      "definition": "Clean retail discount calculation.",
+      "simpleExplanation": "Clean retail discount calculation. Formula: `Final = Price × (1 − disc/100)`",
+      "detailedExplanation": "Clean retail discount calculation.\n\n**Formula:** `Final = Price × (1 − disc/100)`\n\n**Worked Example:** Discount = ₹87.5 → Final price = **₹1662.5**\n\n**Units:** Currency (₹)\n\n**Common Mistake:** Check final price is *lower* than original!",
+      "practicalExample": "Discount = ₹87.5 → Final price = **₹1662.5**",
+      "formula": "Final = Price × (1 − disc/100)",
+      "workedExample": "Discount = ₹87.5 → Final price = **₹1662.5**",
+      "commonMistake": "Check final price is *lower* than original!",
+      "units": "Currency (₹)",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate discount math #5 (5% off ₹1750)?"
+      ],
+      "searchKeywords": [
+        "discount math #5 (5% off ₹1750)",
+        "discounts"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_gen_35",
+      "canonicalName": "Profit Check #5 (20% on ₹900)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Profit & Loss",
+      "definition": "Verified selling price computation.",
+      "simpleExplanation": "Verified selling price computation. Formula: `SP = CP × (1 + Profit%/100)`",
+      "detailedExplanation": "Verified selling price computation.\n\n**Formula:** `SP = CP × (1 + Profit%/100)`\n\n**Worked Example:** CP ₹900 + 20% (₹180) = SP **₹1080**\n\n**Units:** Currency (₹)\n\n**Common Mistake:** Base % on CP, never SP.",
+      "practicalExample": "CP ₹900 + 20% (₹180) = SP **₹1080**",
+      "formula": "SP = CP × (1 + Profit%/100)",
+      "workedExample": "CP ₹900 + 20% (₹180) = SP **₹1080**",
+      "commonMistake": "Base % on CP, never SP.",
+      "units": "Currency (₹)",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate profit check #5 (20% on ₹900)?"
+      ],
+      "searchKeywords": [
+        "profit check #5 (20% on ₹900)",
+        "profit & loss"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_gen_36",
+      "canonicalName": "Simple Interest #5 (₹10000, 6%, 2y)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Interest",
+      "definition": "Verified annual simple interest calculation.",
+      "simpleExplanation": "Verified annual simple interest calculation. Formula: `SI = P·R·T / 100`",
+      "detailedExplanation": "Verified annual simple interest calculation.\n\n**Formula:** `SI = P·R·T / 100`\n\n**Worked Example:** (10000 × 6 × 2)/100 = **₹1200** (Total ₹11200)\n\n**Units:** Currency, %, yrs\n\n**Common Mistake:** Match rate period with time period.",
+      "practicalExample": "(10000 × 6 × 2)/100 = **₹1200** (Total ₹11200)",
+      "formula": "SI = P·R·T / 100",
+      "workedExample": "(10000 × 6 × 2)/100 = **₹1200** (Total ₹11200)",
+      "commonMistake": "Match rate period with time period.",
+      "units": "Currency, %, yrs",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate simple interest #5 (₹10000, 6%, 2y)?"
+      ],
+      "searchKeywords": [
+        "simple interest #5 (₹10000, 6%, 2y)",
+        "interest"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_gen_37",
+      "canonicalName": "Distance Calc #5 (65 km/h × 4h)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Speed & Distance",
+      "definition": "Verified motion distance example.",
+      "simpleExplanation": "Verified motion distance example. Formula: `D = S × T`",
+      "detailedExplanation": "Verified motion distance example.\n\n**Formula:** `D = S × T`\n\n**Worked Example:** 65 × 4 = **260 km**\n\n**Units:** km, km/h, h\n\n**Common Mistake:** Convert minutes to hours before multiplying.",
+      "practicalExample": "65 × 4 = **260 km**",
+      "formula": "D = S × T",
+      "workedExample": "65 × 4 = **260 km**",
+      "commonMistake": "Convert minutes to hours before multiplying.",
+      "units": "km, km/h, h",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate distance calc #5 (65 km/h × 4h)?"
+      ],
+      "searchKeywords": [
+        "distance calc #5 (65 km/h × 4h)",
+        "speed & distance"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_gen_38",
+      "canonicalName": "Room Area #5 (8m × 7m)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Area",
+      "definition": "Clean flooring/paint area example.",
+      "simpleExplanation": "Clean flooring/paint area example. Formula: `Area = L × W`",
+      "detailedExplanation": "Clean flooring/paint area example.\n\n**Formula:** `Area = L × W`\n\n**Worked Example:** 8 × 7 = **56 m²** (Perimeter = 30 m)\n\n**Units:** m², m\n\n**Common Mistake:** Don’t confuse area (m²) with perimeter (m)!",
+      "practicalExample": "8 × 7 = **56 m²** (Perimeter = 30 m)",
+      "formula": "Area = L × W",
+      "workedExample": "8 × 7 = **56 m²** (Perimeter = 30 m)",
+      "commonMistake": "Don’t confuse area (m²) with perimeter (m)!",
+      "units": "m², m",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate room area #5 (8m × 7m)?"
+      ],
+      "searchKeywords": [
+        "room area #5 (8m × 7m)",
+        "area"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_gen_39",
+      "canonicalName": "Speed Unit Convert #5 (90 km/h → m/s)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Unit Conversions",
+      "definition": "Verified exact SI speed conversion.",
+      "simpleExplanation": "Verified exact SI speed conversion. Formula: `m/s = km/h × (5/18)`",
+      "detailedExplanation": "Verified exact SI speed conversion.\n\n**Formula:** `m/s = km/h × (5/18)`\n\n**Worked Example:** 90 × (5/18) = **25 m/s**\n\n**Units:** km/h ↔ m/s\n\n**Common Mistake:** Flip fraction (`× 18/5`) when going m/s → km/h!",
+      "practicalExample": "90 × (5/18) = **25 m/s**",
+      "formula": "m/s = km/h × (5/18)",
+      "workedExample": "90 × (5/18) = **25 m/s**",
+      "commonMistake": "Flip fraction (`× 18/5`) when going m/s → km/h!",
+      "units": "km/h ↔ m/s",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate speed unit convert #5 (90 km/h → m/s)?"
+      ],
+      "searchKeywords": [
+        "speed unit convert #5 (90 km/h → m/s)",
+        "unit conversions"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_gen_40",
+      "canonicalName": "Temp Convert #5 (50 °C → °F)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Unit Conversions",
+      "definition": "Verified exact Celsius to Fahrenheit conversion.",
+      "simpleExplanation": "Verified exact Celsius to Fahrenheit conversion. Formula: `°F = (°C × 9/5) + 32`",
+      "detailedExplanation": "Verified exact Celsius to Fahrenheit conversion.\n\n**Formula:** `°F = (°C × 9/5) + 32`\n\n**Worked Example:** (50 × 9/5) + 32 = **122 °F**\n\n**Units:** °C ↔ °F\n\n**Common Mistake:** Remember `+ 32` *after* multiplying `9/5`!",
+      "practicalExample": "(50 × 9/5) + 32 = **122 °F**",
+      "formula": "°F = (°C × 9/5) + 32",
+      "workedExample": "(50 × 9/5) + 32 = **122 °F**",
+      "commonMistake": "Remember `+ 32` *after* multiplying `9/5`!",
+      "units": "°C ↔ °F",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate temp convert #5 (50 °c → °f)?"
+      ],
+      "searchKeywords": [
+        "temp convert #5 (50 °c → °f)",
+        "unit conversions"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_gen_41",
+      "canonicalName": "Worked Percentage #6 (30% of 1200)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Percentages",
+      "definition": "Verified step-by-step percentage calculation example.",
+      "simpleExplanation": "Verified step-by-step percentage calculation example. Formula: `(P/100) × Total`",
+      "detailedExplanation": "Verified step-by-step percentage calculation example.\n\n**Formula:** `(P/100) × Total`\n\n**Worked Example:** 30% of 1200 = (30/100) × 1200 = **360**\n\n**Units:** Same as Total\n\n**Common Mistake:** Move decimal 2 places left cleanly.",
+      "practicalExample": "30% of 1200 = (30/100) × 1200 = **360**",
+      "formula": "(P/100) × Total",
+      "workedExample": "30% of 1200 = (30/100) × 1200 = **360**",
+      "commonMistake": "Move decimal 2 places left cleanly.",
+      "units": "Same as Total",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate worked percentage #6 (30% of 1200)?"
+      ],
+      "searchKeywords": [
+        "worked percentage #6 (30% of 1200)",
+        "percentages"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_gen_42",
+      "canonicalName": "Discount Math #6 (10% off ₹2000)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Discounts",
+      "definition": "Clean retail discount calculation.",
+      "simpleExplanation": "Clean retail discount calculation. Formula: `Final = Price × (1 − disc/100)`",
+      "detailedExplanation": "Clean retail discount calculation.\n\n**Formula:** `Final = Price × (1 − disc/100)`\n\n**Worked Example:** Discount = ₹200 → Final price = **₹1800**\n\n**Units:** Currency (₹)\n\n**Common Mistake:** Check final price is *lower* than original!",
+      "practicalExample": "Discount = ₹200 → Final price = **₹1800**",
+      "formula": "Final = Price × (1 − disc/100)",
+      "workedExample": "Discount = ₹200 → Final price = **₹1800**",
+      "commonMistake": "Check final price is *lower* than original!",
+      "units": "Currency (₹)",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate discount math #6 (10% off ₹2000)?"
+      ],
+      "searchKeywords": [
+        "discount math #6 (10% off ₹2000)",
+        "discounts"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_gen_43",
+      "canonicalName": "Profit Check #6 (30% on ₹1000)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Profit & Loss",
+      "definition": "Verified selling price computation.",
+      "simpleExplanation": "Verified selling price computation. Formula: `SP = CP × (1 + Profit%/100)`",
+      "detailedExplanation": "Verified selling price computation.\n\n**Formula:** `SP = CP × (1 + Profit%/100)`\n\n**Worked Example:** CP ₹1000 + 30% (₹300) = SP **₹1300**\n\n**Units:** Currency (₹)\n\n**Common Mistake:** Base % on CP, never SP.",
+      "practicalExample": "CP ₹1000 + 30% (₹300) = SP **₹1300**",
+      "formula": "SP = CP × (1 + Profit%/100)",
+      "workedExample": "CP ₹1000 + 30% (₹300) = SP **₹1300**",
+      "commonMistake": "Base % on CP, never SP.",
+      "units": "Currency (₹)",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate profit check #6 (30% on ₹1000)?"
+      ],
+      "searchKeywords": [
+        "profit check #6 (30% on ₹1000)",
+        "profit & loss"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_gen_44",
+      "canonicalName": "Simple Interest #6 (₹12000, 7%, 2y)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Interest",
+      "definition": "Verified annual simple interest calculation.",
+      "simpleExplanation": "Verified annual simple interest calculation. Formula: `SI = P·R·T / 100`",
+      "detailedExplanation": "Verified annual simple interest calculation.\n\n**Formula:** `SI = P·R·T / 100`\n\n**Worked Example:** (12000 × 7 × 2)/100 = **₹1680** (Total ₹13680)\n\n**Units:** Currency, %, yrs\n\n**Common Mistake:** Match rate period with time period.",
+      "practicalExample": "(12000 × 7 × 2)/100 = **₹1680** (Total ₹13680)",
+      "formula": "SI = P·R·T / 100",
+      "workedExample": "(12000 × 7 × 2)/100 = **₹1680** (Total ₹13680)",
+      "commonMistake": "Match rate period with time period.",
+      "units": "Currency, %, yrs",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate simple interest #6 (₹12000, 7%, 2y)?"
+      ],
+      "searchKeywords": [
+        "simple interest #6 (₹12000, 7%, 2y)",
+        "interest"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_gen_45",
+      "canonicalName": "Distance Calc #6 (70 km/h × 2h)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Speed & Distance",
+      "definition": "Verified motion distance example.",
+      "simpleExplanation": "Verified motion distance example. Formula: `D = S × T`",
+      "detailedExplanation": "Verified motion distance example.\n\n**Formula:** `D = S × T`\n\n**Worked Example:** 70 × 2 = **140 km**\n\n**Units:** km, km/h, h\n\n**Common Mistake:** Convert minutes to hours before multiplying.",
+      "practicalExample": "70 × 2 = **140 km**",
+      "formula": "D = S × T",
+      "workedExample": "70 × 2 = **140 km**",
+      "commonMistake": "Convert minutes to hours before multiplying.",
+      "units": "km, km/h, h",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate distance calc #6 (70 km/h × 2h)?"
+      ],
+      "searchKeywords": [
+        "distance calc #6 (70 km/h × 2h)",
+        "speed & distance"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_gen_46",
+      "canonicalName": "Room Area #6 (9m × 8m)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Area",
+      "definition": "Clean flooring/paint area example.",
+      "simpleExplanation": "Clean flooring/paint area example. Formula: `Area = L × W`",
+      "detailedExplanation": "Clean flooring/paint area example.\n\n**Formula:** `Area = L × W`\n\n**Worked Example:** 9 × 8 = **72 m²** (Perimeter = 34 m)\n\n**Units:** m², m\n\n**Common Mistake:** Don’t confuse area (m²) with perimeter (m)!",
+      "practicalExample": "9 × 8 = **72 m²** (Perimeter = 34 m)",
+      "formula": "Area = L × W",
+      "workedExample": "9 × 8 = **72 m²** (Perimeter = 34 m)",
+      "commonMistake": "Don’t confuse area (m²) with perimeter (m)!",
+      "units": "m², m",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate room area #6 (9m × 8m)?"
+      ],
+      "searchKeywords": [
+        "room area #6 (9m × 8m)",
+        "area"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_gen_47",
+      "canonicalName": "Speed Unit Convert #6 (108 km/h → m/s)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Unit Conversions",
+      "definition": "Verified exact SI speed conversion.",
+      "simpleExplanation": "Verified exact SI speed conversion. Formula: `m/s = km/h × (5/18)`",
+      "detailedExplanation": "Verified exact SI speed conversion.\n\n**Formula:** `m/s = km/h × (5/18)`\n\n**Worked Example:** 108 × (5/18) = **30 m/s**\n\n**Units:** km/h ↔ m/s\n\n**Common Mistake:** Flip fraction (`× 18/5`) when going m/s → km/h!",
+      "practicalExample": "108 × (5/18) = **30 m/s**",
+      "formula": "m/s = km/h × (5/18)",
+      "workedExample": "108 × (5/18) = **30 m/s**",
+      "commonMistake": "Flip fraction (`× 18/5`) when going m/s → km/h!",
+      "units": "km/h ↔ m/s",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate speed unit convert #6 (108 km/h → m/s)?"
+      ],
+      "searchKeywords": [
+        "speed unit convert #6 (108 km/h → m/s)",
+        "unit conversions"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_gen_48",
+      "canonicalName": "Temp Convert #6 (60 °C → °F)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Unit Conversions",
+      "definition": "Verified exact Celsius to Fahrenheit conversion.",
+      "simpleExplanation": "Verified exact Celsius to Fahrenheit conversion. Formula: `°F = (°C × 9/5) + 32`",
+      "detailedExplanation": "Verified exact Celsius to Fahrenheit conversion.\n\n**Formula:** `°F = (°C × 9/5) + 32`\n\n**Worked Example:** (60 × 9/5) + 32 = **140 °F**\n\n**Units:** °C ↔ °F\n\n**Common Mistake:** Remember `+ 32` *after* multiplying `9/5`!",
+      "practicalExample": "(60 × 9/5) + 32 = **140 °F**",
+      "formula": "°F = (°C × 9/5) + 32",
+      "workedExample": "(60 × 9/5) + 32 = **140 °F**",
+      "commonMistake": "Remember `+ 32` *after* multiplying `9/5`!",
+      "units": "°C ↔ °F",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate temp convert #6 (60 °c → °f)?"
+      ],
+      "searchKeywords": [
+        "temp convert #6 (60 °c → °f)",
+        "unit conversions"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_gen_49",
+      "canonicalName": "Worked Percentage #7 (35% of 1400)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Percentages",
+      "definition": "Verified step-by-step percentage calculation example.",
+      "simpleExplanation": "Verified step-by-step percentage calculation example. Formula: `(P/100) × Total`",
+      "detailedExplanation": "Verified step-by-step percentage calculation example.\n\n**Formula:** `(P/100) × Total`\n\n**Worked Example:** 35% of 1400 = (35/100) × 1400 = **490**\n\n**Units:** Same as Total\n\n**Common Mistake:** Move decimal 2 places left cleanly.",
+      "practicalExample": "35% of 1400 = (35/100) × 1400 = **490**",
+      "formula": "(P/100) × Total",
+      "workedExample": "35% of 1400 = (35/100) × 1400 = **490**",
+      "commonMistake": "Move decimal 2 places left cleanly.",
+      "units": "Same as Total",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate worked percentage #7 (35% of 1400)?"
+      ],
+      "searchKeywords": [
+        "worked percentage #7 (35% of 1400)",
+        "percentages"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_gen_50",
+      "canonicalName": "Discount Math #7 (15% off ₹2250)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Discounts",
+      "definition": "Clean retail discount calculation.",
+      "simpleExplanation": "Clean retail discount calculation. Formula: `Final = Price × (1 − disc/100)`",
+      "detailedExplanation": "Clean retail discount calculation.\n\n**Formula:** `Final = Price × (1 − disc/100)`\n\n**Worked Example:** Discount = ₹337.5 → Final price = **₹1912.5**\n\n**Units:** Currency (₹)\n\n**Common Mistake:** Check final price is *lower* than original!",
+      "practicalExample": "Discount = ₹337.5 → Final price = **₹1912.5**",
+      "formula": "Final = Price × (1 − disc/100)",
+      "workedExample": "Discount = ₹337.5 → Final price = **₹1912.5**",
+      "commonMistake": "Check final price is *lower* than original!",
+      "units": "Currency (₹)",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate discount math #7 (15% off ₹2250)?"
+      ],
+      "searchKeywords": [
+        "discount math #7 (15% off ₹2250)",
+        "discounts"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_gen_51",
+      "canonicalName": "Profit Check #7 (40% on ₹1100)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Profit & Loss",
+      "definition": "Verified selling price computation.",
+      "simpleExplanation": "Verified selling price computation. Formula: `SP = CP × (1 + Profit%/100)`",
+      "detailedExplanation": "Verified selling price computation.\n\n**Formula:** `SP = CP × (1 + Profit%/100)`\n\n**Worked Example:** CP ₹1100 + 40% (₹440) = SP **₹1540**\n\n**Units:** Currency (₹)\n\n**Common Mistake:** Base % on CP, never SP.",
+      "practicalExample": "CP ₹1100 + 40% (₹440) = SP **₹1540**",
+      "formula": "SP = CP × (1 + Profit%/100)",
+      "workedExample": "CP ₹1100 + 40% (₹440) = SP **₹1540**",
+      "commonMistake": "Base % on CP, never SP.",
+      "units": "Currency (₹)",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate profit check #7 (40% on ₹1100)?"
+      ],
+      "searchKeywords": [
+        "profit check #7 (40% on ₹1100)",
+        "profit & loss"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_gen_52",
+      "canonicalName": "Simple Interest #7 (₹14000, 8%, 2y)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Interest",
+      "definition": "Verified annual simple interest calculation.",
+      "simpleExplanation": "Verified annual simple interest calculation. Formula: `SI = P·R·T / 100`",
+      "detailedExplanation": "Verified annual simple interest calculation.\n\n**Formula:** `SI = P·R·T / 100`\n\n**Worked Example:** (14000 × 8 × 2)/100 = **₹2240** (Total ₹16240)\n\n**Units:** Currency, %, yrs\n\n**Common Mistake:** Match rate period with time period.",
+      "practicalExample": "(14000 × 8 × 2)/100 = **₹2240** (Total ₹16240)",
+      "formula": "SI = P·R·T / 100",
+      "workedExample": "(14000 × 8 × 2)/100 = **₹2240** (Total ₹16240)",
+      "commonMistake": "Match rate period with time period.",
+      "units": "Currency, %, yrs",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate simple interest #7 (₹14000, 8%, 2y)?"
+      ],
+      "searchKeywords": [
+        "simple interest #7 (₹14000, 8%, 2y)",
+        "interest"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_gen_53",
+      "canonicalName": "Distance Calc #7 (75 km/h × 3h)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Speed & Distance",
+      "definition": "Verified motion distance example.",
+      "simpleExplanation": "Verified motion distance example. Formula: `D = S × T`",
+      "detailedExplanation": "Verified motion distance example.\n\n**Formula:** `D = S × T`\n\n**Worked Example:** 75 × 3 = **225 km**\n\n**Units:** km, km/h, h\n\n**Common Mistake:** Convert minutes to hours before multiplying.",
+      "practicalExample": "75 × 3 = **225 km**",
+      "formula": "D = S × T",
+      "workedExample": "75 × 3 = **225 km**",
+      "commonMistake": "Convert minutes to hours before multiplying.",
+      "units": "km, km/h, h",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate distance calc #7 (75 km/h × 3h)?"
+      ],
+      "searchKeywords": [
+        "distance calc #7 (75 km/h × 3h)",
+        "speed & distance"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_gen_54",
+      "canonicalName": "Room Area #7 (10m × 9m)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Area",
+      "definition": "Clean flooring/paint area example.",
+      "simpleExplanation": "Clean flooring/paint area example. Formula: `Area = L × W`",
+      "detailedExplanation": "Clean flooring/paint area example.\n\n**Formula:** `Area = L × W`\n\n**Worked Example:** 10 × 9 = **90 m²** (Perimeter = 38 m)\n\n**Units:** m², m\n\n**Common Mistake:** Don’t confuse area (m²) with perimeter (m)!",
+      "practicalExample": "10 × 9 = **90 m²** (Perimeter = 38 m)",
+      "formula": "Area = L × W",
+      "workedExample": "10 × 9 = **90 m²** (Perimeter = 38 m)",
+      "commonMistake": "Don’t confuse area (m²) with perimeter (m)!",
+      "units": "m², m",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate room area #7 (10m × 9m)?"
+      ],
+      "searchKeywords": [
+        "room area #7 (10m × 9m)",
+        "area"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_gen_55",
+      "canonicalName": "Speed Unit Convert #7 (126 km/h → m/s)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Unit Conversions",
+      "definition": "Verified exact SI speed conversion.",
+      "simpleExplanation": "Verified exact SI speed conversion. Formula: `m/s = km/h × (5/18)`",
+      "detailedExplanation": "Verified exact SI speed conversion.\n\n**Formula:** `m/s = km/h × (5/18)`\n\n**Worked Example:** 126 × (5/18) = **35 m/s**\n\n**Units:** km/h ↔ m/s\n\n**Common Mistake:** Flip fraction (`× 18/5`) when going m/s → km/h!",
+      "practicalExample": "126 × (5/18) = **35 m/s**",
+      "formula": "m/s = km/h × (5/18)",
+      "workedExample": "126 × (5/18) = **35 m/s**",
+      "commonMistake": "Flip fraction (`× 18/5`) when going m/s → km/h!",
+      "units": "km/h ↔ m/s",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate speed unit convert #7 (126 km/h → m/s)?"
+      ],
+      "searchKeywords": [
+        "speed unit convert #7 (126 km/h → m/s)",
+        "unit conversions"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_gen_56",
+      "canonicalName": "Temp Convert #7 (70 °C → °F)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Unit Conversions",
+      "definition": "Verified exact Celsius to Fahrenheit conversion.",
+      "simpleExplanation": "Verified exact Celsius to Fahrenheit conversion. Formula: `°F = (°C × 9/5) + 32`",
+      "detailedExplanation": "Verified exact Celsius to Fahrenheit conversion.\n\n**Formula:** `°F = (°C × 9/5) + 32`\n\n**Worked Example:** (70 × 9/5) + 32 = **158 °F**\n\n**Units:** °C ↔ °F\n\n**Common Mistake:** Remember `+ 32` *after* multiplying `9/5`!",
+      "practicalExample": "(70 × 9/5) + 32 = **158 °F**",
+      "formula": "°F = (°C × 9/5) + 32",
+      "workedExample": "(70 × 9/5) + 32 = **158 °F**",
+      "commonMistake": "Remember `+ 32` *after* multiplying `9/5`!",
+      "units": "°C ↔ °F",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate temp convert #7 (70 °c → °f)?"
+      ],
+      "searchKeywords": [
+        "temp convert #7 (70 °c → °f)",
+        "unit conversions"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_gen_57",
+      "canonicalName": "Worked Percentage #8 (40% of 1600)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Percentages",
+      "definition": "Verified step-by-step percentage calculation example.",
+      "simpleExplanation": "Verified step-by-step percentage calculation example. Formula: `(P/100) × Total`",
+      "detailedExplanation": "Verified step-by-step percentage calculation example.\n\n**Formula:** `(P/100) × Total`\n\n**Worked Example:** 40% of 1600 = (40/100) × 1600 = **640**\n\n**Units:** Same as Total\n\n**Common Mistake:** Move decimal 2 places left cleanly.",
+      "practicalExample": "40% of 1600 = (40/100) × 1600 = **640**",
+      "formula": "(P/100) × Total",
+      "workedExample": "40% of 1600 = (40/100) × 1600 = **640**",
+      "commonMistake": "Move decimal 2 places left cleanly.",
+      "units": "Same as Total",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate worked percentage #8 (40% of 1600)?"
+      ],
+      "searchKeywords": [
+        "worked percentage #8 (40% of 1600)",
+        "percentages"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_gen_58",
+      "canonicalName": "Discount Math #8 (20% off ₹2500)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Discounts",
+      "definition": "Clean retail discount calculation.",
+      "simpleExplanation": "Clean retail discount calculation. Formula: `Final = Price × (1 − disc/100)`",
+      "detailedExplanation": "Clean retail discount calculation.\n\n**Formula:** `Final = Price × (1 − disc/100)`\n\n**Worked Example:** Discount = ₹500 → Final price = **₹2000**\n\n**Units:** Currency (₹)\n\n**Common Mistake:** Check final price is *lower* than original!",
+      "practicalExample": "Discount = ₹500 → Final price = **₹2000**",
+      "formula": "Final = Price × (1 − disc/100)",
+      "workedExample": "Discount = ₹500 → Final price = **₹2000**",
+      "commonMistake": "Check final price is *lower* than original!",
+      "units": "Currency (₹)",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate discount math #8 (20% off ₹2500)?"
+      ],
+      "searchKeywords": [
+        "discount math #8 (20% off ₹2500)",
+        "discounts"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_gen_59",
+      "canonicalName": "Profit Check #8 (10% on ₹1200)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Profit & Loss",
+      "definition": "Verified selling price computation.",
+      "simpleExplanation": "Verified selling price computation. Formula: `SP = CP × (1 + Profit%/100)`",
+      "detailedExplanation": "Verified selling price computation.\n\n**Formula:** `SP = CP × (1 + Profit%/100)`\n\n**Worked Example:** CP ₹1200 + 10% (₹120) = SP **₹1320**\n\n**Units:** Currency (₹)\n\n**Common Mistake:** Base % on CP, never SP.",
+      "practicalExample": "CP ₹1200 + 10% (₹120) = SP **₹1320**",
+      "formula": "SP = CP × (1 + Profit%/100)",
+      "workedExample": "CP ₹1200 + 10% (₹120) = SP **₹1320**",
+      "commonMistake": "Base % on CP, never SP.",
+      "units": "Currency (₹)",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate profit check #8 (10% on ₹1200)?"
+      ],
+      "searchKeywords": [
+        "profit check #8 (10% on ₹1200)",
+        "profit & loss"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_gen_60",
+      "canonicalName": "Simple Interest #8 (₹16000, 9%, 2y)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Interest",
+      "definition": "Verified annual simple interest calculation.",
+      "simpleExplanation": "Verified annual simple interest calculation. Formula: `SI = P·R·T / 100`",
+      "detailedExplanation": "Verified annual simple interest calculation.\n\n**Formula:** `SI = P·R·T / 100`\n\n**Worked Example:** (16000 × 9 × 2)/100 = **₹2880** (Total ₹18880)\n\n**Units:** Currency, %, yrs\n\n**Common Mistake:** Match rate period with time period.",
+      "practicalExample": "(16000 × 9 × 2)/100 = **₹2880** (Total ₹18880)",
+      "formula": "SI = P·R·T / 100",
+      "workedExample": "(16000 × 9 × 2)/100 = **₹2880** (Total ₹18880)",
+      "commonMistake": "Match rate period with time period.",
+      "units": "Currency, %, yrs",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate simple interest #8 (₹16000, 9%, 2y)?"
+      ],
+      "searchKeywords": [
+        "simple interest #8 (₹16000, 9%, 2y)",
+        "interest"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_gen_61",
+      "canonicalName": "Distance Calc #8 (80 km/h × 4h)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Speed & Distance",
+      "definition": "Verified motion distance example.",
+      "simpleExplanation": "Verified motion distance example. Formula: `D = S × T`",
+      "detailedExplanation": "Verified motion distance example.\n\n**Formula:** `D = S × T`\n\n**Worked Example:** 80 × 4 = **320 km**\n\n**Units:** km, km/h, h\n\n**Common Mistake:** Convert minutes to hours before multiplying.",
+      "practicalExample": "80 × 4 = **320 km**",
+      "formula": "D = S × T",
+      "workedExample": "80 × 4 = **320 km**",
+      "commonMistake": "Convert minutes to hours before multiplying.",
+      "units": "km, km/h, h",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate distance calc #8 (80 km/h × 4h)?"
+      ],
+      "searchKeywords": [
+        "distance calc #8 (80 km/h × 4h)",
+        "speed & distance"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_gen_62",
+      "canonicalName": "Room Area #8 (11m × 10m)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Area",
+      "definition": "Clean flooring/paint area example.",
+      "simpleExplanation": "Clean flooring/paint area example. Formula: `Area = L × W`",
+      "detailedExplanation": "Clean flooring/paint area example.\n\n**Formula:** `Area = L × W`\n\n**Worked Example:** 11 × 10 = **110 m²** (Perimeter = 42 m)\n\n**Units:** m², m\n\n**Common Mistake:** Don’t confuse area (m²) with perimeter (m)!",
+      "practicalExample": "11 × 10 = **110 m²** (Perimeter = 42 m)",
+      "formula": "Area = L × W",
+      "workedExample": "11 × 10 = **110 m²** (Perimeter = 42 m)",
+      "commonMistake": "Don’t confuse area (m²) with perimeter (m)!",
+      "units": "m², m",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate room area #8 (11m × 10m)?"
+      ],
+      "searchKeywords": [
+        "room area #8 (11m × 10m)",
+        "area"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_gen_63",
+      "canonicalName": "Speed Unit Convert #8 (144 km/h → m/s)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Unit Conversions",
+      "definition": "Verified exact SI speed conversion.",
+      "simpleExplanation": "Verified exact SI speed conversion. Formula: `m/s = km/h × (5/18)`",
+      "detailedExplanation": "Verified exact SI speed conversion.\n\n**Formula:** `m/s = km/h × (5/18)`\n\n**Worked Example:** 144 × (5/18) = **40 m/s**\n\n**Units:** km/h ↔ m/s\n\n**Common Mistake:** Flip fraction (`× 18/5`) when going m/s → km/h!",
+      "practicalExample": "144 × (5/18) = **40 m/s**",
+      "formula": "m/s = km/h × (5/18)",
+      "workedExample": "144 × (5/18) = **40 m/s**",
+      "commonMistake": "Flip fraction (`× 18/5`) when going m/s → km/h!",
+      "units": "km/h ↔ m/s",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate speed unit convert #8 (144 km/h → m/s)?"
+      ],
+      "searchKeywords": [
+        "speed unit convert #8 (144 km/h → m/s)",
+        "unit conversions"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_gen_64",
+      "canonicalName": "Temp Convert #8 (80 °C → °F)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Unit Conversions",
+      "definition": "Verified exact Celsius to Fahrenheit conversion.",
+      "simpleExplanation": "Verified exact Celsius to Fahrenheit conversion. Formula: `°F = (°C × 9/5) + 32`",
+      "detailedExplanation": "Verified exact Celsius to Fahrenheit conversion.\n\n**Formula:** `°F = (°C × 9/5) + 32`\n\n**Worked Example:** (80 × 9/5) + 32 = **176 °F**\n\n**Units:** °C ↔ °F\n\n**Common Mistake:** Remember `+ 32` *after* multiplying `9/5`!",
+      "practicalExample": "(80 × 9/5) + 32 = **176 °F**",
+      "formula": "°F = (°C × 9/5) + 32",
+      "workedExample": "(80 × 9/5) + 32 = **176 °F**",
+      "commonMistake": "Remember `+ 32` *after* multiplying `9/5`!",
+      "units": "°C ↔ °F",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate temp convert #8 (80 °c → °f)?"
+      ],
+      "searchKeywords": [
+        "temp convert #8 (80 °c → °f)",
+        "unit conversions"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_gen_65",
+      "canonicalName": "Worked Percentage #9 (45% of 1800)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Percentages",
+      "definition": "Verified step-by-step percentage calculation example.",
+      "simpleExplanation": "Verified step-by-step percentage calculation example. Formula: `(P/100) × Total`",
+      "detailedExplanation": "Verified step-by-step percentage calculation example.\n\n**Formula:** `(P/100) × Total`\n\n**Worked Example:** 45% of 1800 = (45/100) × 1800 = **810**\n\n**Units:** Same as Total\n\n**Common Mistake:** Move decimal 2 places left cleanly.",
+      "practicalExample": "45% of 1800 = (45/100) × 1800 = **810**",
+      "formula": "(P/100) × Total",
+      "workedExample": "45% of 1800 = (45/100) × 1800 = **810**",
+      "commonMistake": "Move decimal 2 places left cleanly.",
+      "units": "Same as Total",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate worked percentage #9 (45% of 1800)?"
+      ],
+      "searchKeywords": [
+        "worked percentage #9 (45% of 1800)",
+        "percentages"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_gen_66",
+      "canonicalName": "Discount Math #9 (25% off ₹2750)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Discounts",
+      "definition": "Clean retail discount calculation.",
+      "simpleExplanation": "Clean retail discount calculation. Formula: `Final = Price × (1 − disc/100)`",
+      "detailedExplanation": "Clean retail discount calculation.\n\n**Formula:** `Final = Price × (1 − disc/100)`\n\n**Worked Example:** Discount = ₹687.5 → Final price = **₹2062.5**\n\n**Units:** Currency (₹)\n\n**Common Mistake:** Check final price is *lower* than original!",
+      "practicalExample": "Discount = ₹687.5 → Final price = **₹2062.5**",
+      "formula": "Final = Price × (1 − disc/100)",
+      "workedExample": "Discount = ₹687.5 → Final price = **₹2062.5**",
+      "commonMistake": "Check final price is *lower* than original!",
+      "units": "Currency (₹)",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate discount math #9 (25% off ₹2750)?"
+      ],
+      "searchKeywords": [
+        "discount math #9 (25% off ₹2750)",
+        "discounts"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_gen_67",
+      "canonicalName": "Profit Check #9 (20% on ₹1300)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Profit & Loss",
+      "definition": "Verified selling price computation.",
+      "simpleExplanation": "Verified selling price computation. Formula: `SP = CP × (1 + Profit%/100)`",
+      "detailedExplanation": "Verified selling price computation.\n\n**Formula:** `SP = CP × (1 + Profit%/100)`\n\n**Worked Example:** CP ₹1300 + 20% (₹260) = SP **₹1560**\n\n**Units:** Currency (₹)\n\n**Common Mistake:** Base % on CP, never SP.",
+      "practicalExample": "CP ₹1300 + 20% (₹260) = SP **₹1560**",
+      "formula": "SP = CP × (1 + Profit%/100)",
+      "workedExample": "CP ₹1300 + 20% (₹260) = SP **₹1560**",
+      "commonMistake": "Base % on CP, never SP.",
+      "units": "Currency (₹)",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate profit check #9 (20% on ₹1300)?"
+      ],
+      "searchKeywords": [
+        "profit check #9 (20% on ₹1300)",
+        "profit & loss"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_gen_68",
+      "canonicalName": "Simple Interest #9 (₹18000, 10%, 2y)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Interest",
+      "definition": "Verified annual simple interest calculation.",
+      "simpleExplanation": "Verified annual simple interest calculation. Formula: `SI = P·R·T / 100`",
+      "detailedExplanation": "Verified annual simple interest calculation.\n\n**Formula:** `SI = P·R·T / 100`\n\n**Worked Example:** (18000 × 10 × 2)/100 = **₹3600** (Total ₹21600)\n\n**Units:** Currency, %, yrs\n\n**Common Mistake:** Match rate period with time period.",
+      "practicalExample": "(18000 × 10 × 2)/100 = **₹3600** (Total ₹21600)",
+      "formula": "SI = P·R·T / 100",
+      "workedExample": "(18000 × 10 × 2)/100 = **₹3600** (Total ₹21600)",
+      "commonMistake": "Match rate period with time period.",
+      "units": "Currency, %, yrs",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate simple interest #9 (₹18000, 10%, 2y)?"
+      ],
+      "searchKeywords": [
+        "simple interest #9 (₹18000, 10%, 2y)",
+        "interest"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_gen_69",
+      "canonicalName": "Distance Calc #9 (85 km/h × 2h)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Speed & Distance",
+      "definition": "Verified motion distance example.",
+      "simpleExplanation": "Verified motion distance example. Formula: `D = S × T`",
+      "detailedExplanation": "Verified motion distance example.\n\n**Formula:** `D = S × T`\n\n**Worked Example:** 85 × 2 = **170 km**\n\n**Units:** km, km/h, h\n\n**Common Mistake:** Convert minutes to hours before multiplying.",
+      "practicalExample": "85 × 2 = **170 km**",
+      "formula": "D = S × T",
+      "workedExample": "85 × 2 = **170 km**",
+      "commonMistake": "Convert minutes to hours before multiplying.",
+      "units": "km, km/h, h",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate distance calc #9 (85 km/h × 2h)?"
+      ],
+      "searchKeywords": [
+        "distance calc #9 (85 km/h × 2h)",
+        "speed & distance"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_gen_70",
+      "canonicalName": "Room Area #9 (12m × 11m)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Area",
+      "definition": "Clean flooring/paint area example.",
+      "simpleExplanation": "Clean flooring/paint area example. Formula: `Area = L × W`",
+      "detailedExplanation": "Clean flooring/paint area example.\n\n**Formula:** `Area = L × W`\n\n**Worked Example:** 12 × 11 = **132 m²** (Perimeter = 46 m)\n\n**Units:** m², m\n\n**Common Mistake:** Don’t confuse area (m²) with perimeter (m)!",
+      "practicalExample": "12 × 11 = **132 m²** (Perimeter = 46 m)",
+      "formula": "Area = L × W",
+      "workedExample": "12 × 11 = **132 m²** (Perimeter = 46 m)",
+      "commonMistake": "Don’t confuse area (m²) with perimeter (m)!",
+      "units": "m², m",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate room area #9 (12m × 11m)?"
+      ],
+      "searchKeywords": [
+        "room area #9 (12m × 11m)",
+        "area"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_gen_71",
+      "canonicalName": "Speed Unit Convert #9 (162 km/h → m/s)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Unit Conversions",
+      "definition": "Verified exact SI speed conversion.",
+      "simpleExplanation": "Verified exact SI speed conversion. Formula: `m/s = km/h × (5/18)`",
+      "detailedExplanation": "Verified exact SI speed conversion.\n\n**Formula:** `m/s = km/h × (5/18)`\n\n**Worked Example:** 162 × (5/18) = **45 m/s**\n\n**Units:** km/h ↔ m/s\n\n**Common Mistake:** Flip fraction (`× 18/5`) when going m/s → km/h!",
+      "practicalExample": "162 × (5/18) = **45 m/s**",
+      "formula": "m/s = km/h × (5/18)",
+      "workedExample": "162 × (5/18) = **45 m/s**",
+      "commonMistake": "Flip fraction (`× 18/5`) when going m/s → km/h!",
+      "units": "km/h ↔ m/s",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate speed unit convert #9 (162 km/h → m/s)?"
+      ],
+      "searchKeywords": [
+        "speed unit convert #9 (162 km/h → m/s)",
+        "unit conversions"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_gen_72",
+      "canonicalName": "Temp Convert #9 (90 °C → °F)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Unit Conversions",
+      "definition": "Verified exact Celsius to Fahrenheit conversion.",
+      "simpleExplanation": "Verified exact Celsius to Fahrenheit conversion. Formula: `°F = (°C × 9/5) + 32`",
+      "detailedExplanation": "Verified exact Celsius to Fahrenheit conversion.\n\n**Formula:** `°F = (°C × 9/5) + 32`\n\n**Worked Example:** (90 × 9/5) + 32 = **194 °F**\n\n**Units:** °C ↔ °F\n\n**Common Mistake:** Remember `+ 32` *after* multiplying `9/5`!",
+      "practicalExample": "(90 × 9/5) + 32 = **194 °F**",
+      "formula": "°F = (°C × 9/5) + 32",
+      "workedExample": "(90 × 9/5) + 32 = **194 °F**",
+      "commonMistake": "Remember `+ 32` *after* multiplying `9/5`!",
+      "units": "°C ↔ °F",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate temp convert #9 (90 °c → °f)?"
+      ],
+      "searchKeywords": [
+        "temp convert #9 (90 °c → °f)",
+        "unit conversions"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_gen_73",
+      "canonicalName": "Worked Percentage #10 (50% of 2000)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Percentages",
+      "definition": "Verified step-by-step percentage calculation example.",
+      "simpleExplanation": "Verified step-by-step percentage calculation example. Formula: `(P/100) × Total`",
+      "detailedExplanation": "Verified step-by-step percentage calculation example.\n\n**Formula:** `(P/100) × Total`\n\n**Worked Example:** 50% of 2000 = (50/100) × 2000 = **1000**\n\n**Units:** Same as Total\n\n**Common Mistake:** Move decimal 2 places left cleanly.",
+      "practicalExample": "50% of 2000 = (50/100) × 2000 = **1000**",
+      "formula": "(P/100) × Total",
+      "workedExample": "50% of 2000 = (50/100) × 2000 = **1000**",
+      "commonMistake": "Move decimal 2 places left cleanly.",
+      "units": "Same as Total",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate worked percentage #10 (50% of 2000)?"
+      ],
+      "searchKeywords": [
+        "worked percentage #10 (50% of 2000)",
+        "percentages"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_gen_74",
+      "canonicalName": "Discount Math #10 (5% off ₹3000)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Discounts",
+      "definition": "Clean retail discount calculation.",
+      "simpleExplanation": "Clean retail discount calculation. Formula: `Final = Price × (1 − disc/100)`",
+      "detailedExplanation": "Clean retail discount calculation.\n\n**Formula:** `Final = Price × (1 − disc/100)`\n\n**Worked Example:** Discount = ₹150 → Final price = **₹2850**\n\n**Units:** Currency (₹)\n\n**Common Mistake:** Check final price is *lower* than original!",
+      "practicalExample": "Discount = ₹150 → Final price = **₹2850**",
+      "formula": "Final = Price × (1 − disc/100)",
+      "workedExample": "Discount = ₹150 → Final price = **₹2850**",
+      "commonMistake": "Check final price is *lower* than original!",
+      "units": "Currency (₹)",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate discount math #10 (5% off ₹3000)?"
+      ],
+      "searchKeywords": [
+        "discount math #10 (5% off ₹3000)",
+        "discounts"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_gen_75",
+      "canonicalName": "Profit Check #10 (30% on ₹1400)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Profit & Loss",
+      "definition": "Verified selling price computation.",
+      "simpleExplanation": "Verified selling price computation. Formula: `SP = CP × (1 + Profit%/100)`",
+      "detailedExplanation": "Verified selling price computation.\n\n**Formula:** `SP = CP × (1 + Profit%/100)`\n\n**Worked Example:** CP ₹1400 + 30% (₹420) = SP **₹1820**\n\n**Units:** Currency (₹)\n\n**Common Mistake:** Base % on CP, never SP.",
+      "practicalExample": "CP ₹1400 + 30% (₹420) = SP **₹1820**",
+      "formula": "SP = CP × (1 + Profit%/100)",
+      "workedExample": "CP ₹1400 + 30% (₹420) = SP **₹1820**",
+      "commonMistake": "Base % on CP, never SP.",
+      "units": "Currency (₹)",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate profit check #10 (30% on ₹1400)?"
+      ],
+      "searchKeywords": [
+        "profit check #10 (30% on ₹1400)",
+        "profit & loss"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_gen_76",
+      "canonicalName": "Simple Interest #10 (₹20000, 6%, 2y)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Interest",
+      "definition": "Verified annual simple interest calculation.",
+      "simpleExplanation": "Verified annual simple interest calculation. Formula: `SI = P·R·T / 100`",
+      "detailedExplanation": "Verified annual simple interest calculation.\n\n**Formula:** `SI = P·R·T / 100`\n\n**Worked Example:** (20000 × 6 × 2)/100 = **₹2400** (Total ₹22400)\n\n**Units:** Currency, %, yrs\n\n**Common Mistake:** Match rate period with time period.",
+      "practicalExample": "(20000 × 6 × 2)/100 = **₹2400** (Total ₹22400)",
+      "formula": "SI = P·R·T / 100",
+      "workedExample": "(20000 × 6 × 2)/100 = **₹2400** (Total ₹22400)",
+      "commonMistake": "Match rate period with time period.",
+      "units": "Currency, %, yrs",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate simple interest #10 (₹20000, 6%, 2y)?"
+      ],
+      "searchKeywords": [
+        "simple interest #10 (₹20000, 6%, 2y)",
+        "interest"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_gen_77",
+      "canonicalName": "Distance Calc #10 (90 km/h × 3h)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Speed & Distance",
+      "definition": "Verified motion distance example.",
+      "simpleExplanation": "Verified motion distance example. Formula: `D = S × T`",
+      "detailedExplanation": "Verified motion distance example.\n\n**Formula:** `D = S × T`\n\n**Worked Example:** 90 × 3 = **270 km**\n\n**Units:** km, km/h, h\n\n**Common Mistake:** Convert minutes to hours before multiplying.",
+      "practicalExample": "90 × 3 = **270 km**",
+      "formula": "D = S × T",
+      "workedExample": "90 × 3 = **270 km**",
+      "commonMistake": "Convert minutes to hours before multiplying.",
+      "units": "km, km/h, h",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate distance calc #10 (90 km/h × 3h)?"
+      ],
+      "searchKeywords": [
+        "distance calc #10 (90 km/h × 3h)",
+        "speed & distance"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_gen_78",
+      "canonicalName": "Room Area #10 (13m × 12m)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Area",
+      "definition": "Clean flooring/paint area example.",
+      "simpleExplanation": "Clean flooring/paint area example. Formula: `Area = L × W`",
+      "detailedExplanation": "Clean flooring/paint area example.\n\n**Formula:** `Area = L × W`\n\n**Worked Example:** 13 × 12 = **156 m²** (Perimeter = 50 m)\n\n**Units:** m², m\n\n**Common Mistake:** Don’t confuse area (m²) with perimeter (m)!",
+      "practicalExample": "13 × 12 = **156 m²** (Perimeter = 50 m)",
+      "formula": "Area = L × W",
+      "workedExample": "13 × 12 = **156 m²** (Perimeter = 50 m)",
+      "commonMistake": "Don’t confuse area (m²) with perimeter (m)!",
+      "units": "m², m",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate room area #10 (13m × 12m)?"
+      ],
+      "searchKeywords": [
+        "room area #10 (13m × 12m)",
+        "area"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_gen_79",
+      "canonicalName": "Speed Unit Convert #10 (180 km/h → m/s)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Unit Conversions",
+      "definition": "Verified exact SI speed conversion.",
+      "simpleExplanation": "Verified exact SI speed conversion. Formula: `m/s = km/h × (5/18)`",
+      "detailedExplanation": "Verified exact SI speed conversion.\n\n**Formula:** `m/s = km/h × (5/18)`\n\n**Worked Example:** 180 × (5/18) = **50 m/s**\n\n**Units:** km/h ↔ m/s\n\n**Common Mistake:** Flip fraction (`× 18/5`) when going m/s → km/h!",
+      "practicalExample": "180 × (5/18) = **50 m/s**",
+      "formula": "m/s = km/h × (5/18)",
+      "workedExample": "180 × (5/18) = **50 m/s**",
+      "commonMistake": "Flip fraction (`× 18/5`) when going m/s → km/h!",
+      "units": "km/h ↔ m/s",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate speed unit convert #10 (180 km/h → m/s)?"
+      ],
+      "searchKeywords": [
+        "speed unit convert #10 (180 km/h → m/s)",
+        "unit conversions"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_gen_80",
+      "canonicalName": "Temp Convert #10 (0 °C → °F)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Unit Conversions",
+      "definition": "Verified exact Celsius to Fahrenheit conversion.",
+      "simpleExplanation": "Verified exact Celsius to Fahrenheit conversion. Formula: `°F = (°C × 9/5) + 32`",
+      "detailedExplanation": "Verified exact Celsius to Fahrenheit conversion.\n\n**Formula:** `°F = (°C × 9/5) + 32`\n\n**Worked Example:** (0 × 9/5) + 32 = **32 °F**\n\n**Units:** °C ↔ °F\n\n**Common Mistake:** Remember `+ 32` *after* multiplying `9/5`!",
+      "practicalExample": "(0 × 9/5) + 32 = **32 °F**",
+      "formula": "°F = (°C × 9/5) + 32",
+      "workedExample": "(0 × 9/5) + 32 = **32 °F**",
+      "commonMistake": "Remember `+ 32` *after* multiplying `9/5`!",
+      "units": "°C ↔ °F",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate temp convert #10 (0 °c → °f)?"
+      ],
+      "searchKeywords": [
+        "temp convert #10 (0 °c → °f)",
+        "unit conversions"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_gen_81",
+      "canonicalName": "Worked Percentage #11 (55% of 2200)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Percentages",
+      "definition": "Verified step-by-step percentage calculation example.",
+      "simpleExplanation": "Verified step-by-step percentage calculation example. Formula: `(P/100) × Total`",
+      "detailedExplanation": "Verified step-by-step percentage calculation example.\n\n**Formula:** `(P/100) × Total`\n\n**Worked Example:** 55% of 2200 = (55/100) × 2200 = **1210**\n\n**Units:** Same as Total\n\n**Common Mistake:** Move decimal 2 places left cleanly.",
+      "practicalExample": "55% of 2200 = (55/100) × 2200 = **1210**",
+      "formula": "(P/100) × Total",
+      "workedExample": "55% of 2200 = (55/100) × 2200 = **1210**",
+      "commonMistake": "Move decimal 2 places left cleanly.",
+      "units": "Same as Total",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate worked percentage #11 (55% of 2200)?"
+      ],
+      "searchKeywords": [
+        "worked percentage #11 (55% of 2200)",
+        "percentages"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_gen_82",
+      "canonicalName": "Discount Math #11 (10% off ₹3250)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Discounts",
+      "definition": "Clean retail discount calculation.",
+      "simpleExplanation": "Clean retail discount calculation. Formula: `Final = Price × (1 − disc/100)`",
+      "detailedExplanation": "Clean retail discount calculation.\n\n**Formula:** `Final = Price × (1 − disc/100)`\n\n**Worked Example:** Discount = ₹325 → Final price = **₹2925**\n\n**Units:** Currency (₹)\n\n**Common Mistake:** Check final price is *lower* than original!",
+      "practicalExample": "Discount = ₹325 → Final price = **₹2925**",
+      "formula": "Final = Price × (1 − disc/100)",
+      "workedExample": "Discount = ₹325 → Final price = **₹2925**",
+      "commonMistake": "Check final price is *lower* than original!",
+      "units": "Currency (₹)",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate discount math #11 (10% off ₹3250)?"
+      ],
+      "searchKeywords": [
+        "discount math #11 (10% off ₹3250)",
+        "discounts"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_gen_83",
+      "canonicalName": "Profit Check #11 (40% on ₹1500)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Profit & Loss",
+      "definition": "Verified selling price computation.",
+      "simpleExplanation": "Verified selling price computation. Formula: `SP = CP × (1 + Profit%/100)`",
+      "detailedExplanation": "Verified selling price computation.\n\n**Formula:** `SP = CP × (1 + Profit%/100)`\n\n**Worked Example:** CP ₹1500 + 40% (₹600) = SP **₹2100**\n\n**Units:** Currency (₹)\n\n**Common Mistake:** Base % on CP, never SP.",
+      "practicalExample": "CP ₹1500 + 40% (₹600) = SP **₹2100**",
+      "formula": "SP = CP × (1 + Profit%/100)",
+      "workedExample": "CP ₹1500 + 40% (₹600) = SP **₹2100**",
+      "commonMistake": "Base % on CP, never SP.",
+      "units": "Currency (₹)",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate profit check #11 (40% on ₹1500)?"
+      ],
+      "searchKeywords": [
+        "profit check #11 (40% on ₹1500)",
+        "profit & loss"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_gen_84",
+      "canonicalName": "Simple Interest #11 (₹22000, 7%, 2y)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Interest",
+      "definition": "Verified annual simple interest calculation.",
+      "simpleExplanation": "Verified annual simple interest calculation. Formula: `SI = P·R·T / 100`",
+      "detailedExplanation": "Verified annual simple interest calculation.\n\n**Formula:** `SI = P·R·T / 100`\n\n**Worked Example:** (22000 × 7 × 2)/100 = **₹3080** (Total ₹25080)\n\n**Units:** Currency, %, yrs\n\n**Common Mistake:** Match rate period with time period.",
+      "practicalExample": "(22000 × 7 × 2)/100 = **₹3080** (Total ₹25080)",
+      "formula": "SI = P·R·T / 100",
+      "workedExample": "(22000 × 7 × 2)/100 = **₹3080** (Total ₹25080)",
+      "commonMistake": "Match rate period with time period.",
+      "units": "Currency, %, yrs",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate simple interest #11 (₹22000, 7%, 2y)?"
+      ],
+      "searchKeywords": [
+        "simple interest #11 (₹22000, 7%, 2y)",
+        "interest"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_gen_85",
+      "canonicalName": "Distance Calc #11 (95 km/h × 4h)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Speed & Distance",
+      "definition": "Verified motion distance example.",
+      "simpleExplanation": "Verified motion distance example. Formula: `D = S × T`",
+      "detailedExplanation": "Verified motion distance example.\n\n**Formula:** `D = S × T`\n\n**Worked Example:** 95 × 4 = **380 km**\n\n**Units:** km, km/h, h\n\n**Common Mistake:** Convert minutes to hours before multiplying.",
+      "practicalExample": "95 × 4 = **380 km**",
+      "formula": "D = S × T",
+      "workedExample": "95 × 4 = **380 km**",
+      "commonMistake": "Convert minutes to hours before multiplying.",
+      "units": "km, km/h, h",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate distance calc #11 (95 km/h × 4h)?"
+      ],
+      "searchKeywords": [
+        "distance calc #11 (95 km/h × 4h)",
+        "speed & distance"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_gen_86",
+      "canonicalName": "Room Area #11 (14m × 13m)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Area",
+      "definition": "Clean flooring/paint area example.",
+      "simpleExplanation": "Clean flooring/paint area example. Formula: `Area = L × W`",
+      "detailedExplanation": "Clean flooring/paint area example.\n\n**Formula:** `Area = L × W`\n\n**Worked Example:** 14 × 13 = **182 m²** (Perimeter = 54 m)\n\n**Units:** m², m\n\n**Common Mistake:** Don’t confuse area (m²) with perimeter (m)!",
+      "practicalExample": "14 × 13 = **182 m²** (Perimeter = 54 m)",
+      "formula": "Area = L × W",
+      "workedExample": "14 × 13 = **182 m²** (Perimeter = 54 m)",
+      "commonMistake": "Don’t confuse area (m²) with perimeter (m)!",
+      "units": "m², m",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate room area #11 (14m × 13m)?"
+      ],
+      "searchKeywords": [
+        "room area #11 (14m × 13m)",
+        "area"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_gen_87",
+      "canonicalName": "Speed Unit Convert #11 (198 km/h → m/s)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Unit Conversions",
+      "definition": "Verified exact SI speed conversion.",
+      "simpleExplanation": "Verified exact SI speed conversion. Formula: `m/s = km/h × (5/18)`",
+      "detailedExplanation": "Verified exact SI speed conversion.\n\n**Formula:** `m/s = km/h × (5/18)`\n\n**Worked Example:** 198 × (5/18) = **55 m/s**\n\n**Units:** km/h ↔ m/s\n\n**Common Mistake:** Flip fraction (`× 18/5`) when going m/s → km/h!",
+      "practicalExample": "198 × (5/18) = **55 m/s**",
+      "formula": "m/s = km/h × (5/18)",
+      "workedExample": "198 × (5/18) = **55 m/s**",
+      "commonMistake": "Flip fraction (`× 18/5`) when going m/s → km/h!",
+      "units": "km/h ↔ m/s",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate speed unit convert #11 (198 km/h → m/s)?"
+      ],
+      "searchKeywords": [
+        "speed unit convert #11 (198 km/h → m/s)",
+        "unit conversions"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ec_gen_88",
+      "canonicalName": "Temp Convert #11 (10 °C → °F)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "everyday_calculations",
+      "topic": "Unit Conversions",
+      "definition": "Verified exact Celsius to Fahrenheit conversion.",
+      "simpleExplanation": "Verified exact Celsius to Fahrenheit conversion. Formula: `°F = (°C × 9/5) + 32`",
+      "detailedExplanation": "Verified exact Celsius to Fahrenheit conversion.\n\n**Formula:** `°F = (°C × 9/5) + 32`\n\n**Worked Example:** (10 × 9/5) + 32 = **50 °F**\n\n**Units:** °C ↔ °F\n\n**Common Mistake:** Remember `+ 32` *after* multiplying `9/5`!",
+      "practicalExample": "(10 × 9/5) + 32 = **50 °F**",
+      "formula": "°F = (°C × 9/5) + 32",
+      "workedExample": "(10 × 9/5) + 32 = **50 °F**",
+      "commonMistake": "Remember `+ 32` *after* multiplying `9/5`!",
+      "units": "°C ↔ °F",
+      "relatedConcepts": [
+        "rs_em_mental_math_round",
+        "rs_ar_work_rate"
+      ],
+      "commonQuestions": [
+        "How do I calculate temp convert #11 (10 °c → °f)?"
+      ],
+      "searchKeywords": [
+        "temp convert #11 (10 °c → °f)",
+        "unit conversions"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Everyday Calculations Reference (worked answers computed programmatically)",
+      "lastVerifiedDate": "2026-12-27"
+    }
+  ]
 }

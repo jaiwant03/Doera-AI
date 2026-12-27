@@ -8,14 +8,14 @@
     "domainLabel": "Reasoning and Problem Solving",
     "description": "Classic logic puzzles, lateral-thinking riddles, verified solutions, and step-by-step explanations.",
     "schemaVersion": "1.0.0",
-    "datasetVersion": "0.1.0",
+    "datasetVersion": "1.0.0",
     "language": [
       "en"
     ],
-    "recordCount": 0,
-    "contentStatus": "scaffold_empty",
-    "lastUpdated": "2026-12-26",
-    "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+    "recordCount": 100,
+    "contentStatus": "populated",
+    "lastUpdated": "2026-12-27",
+    "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
     "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
     "specializedFieldsNote": "Optional specialized fields: puzzleType, hint, solution, stepByStepExplanation.",
     "recordSchema": {
@@ -42,5 +42,3506 @@
       ]
     }
   },
-  "records": []
+  "records": [
+    {
+      "id": "rs_pz_bat_and_ball",
+      "canonicalName": "The Bat and Ball Puzzle",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Mathematical Puzzles",
+      "definition": "A bat and a ball cost $1.10 in total. The bat costs $1.00 more than the ball. How much does the ball cost?",
+      "simpleExplanation": "A bat and a ball cost $1.10 in total. The bat costs $1.00 more than the ball. How much does the ball cost? **Answer:** The ball costs **$0.05** (5 cents) and the bat costs **$1.05**.",
+      "detailedExplanation": "**Puzzle:** A bat and a ball cost $1.10 in total. The bat costs $1.00 more than the ball. How much does the ball cost?\n\n**Hint:** Do NOT say 10 cents! Set ball = `x`.\n\n**Verified Solution:** The ball costs **$0.05** (5 cents) and the bat costs **$1.05**.\n\n**Step-by-Step Reasoning:** Let ball = `x`. Then bat = `x + 1.00`. Total: `x + (x + 1.00) = 1.10 → 2x = 0.10 → x = 0.05`. Check: `1.05 + 0.05 = 1.10` and `1.05 − 0.05 = 1.00` ✓!",
+      "practicalExample": "Let ball = `x`. Then bat = `x + 1.00`. Total: `x + (x + 1.00) = 1.10 → 2x = 0.10 → x = 0.05`. Check: `1.05 + 0.05 = 1.10` and `1.05 − 0.05 = 1.00` ✓!",
+      "puzzleType": "Algebra Trap",
+      "hint": "Do NOT say 10 cents! Set ball = `x`.",
+      "solution": "The ball costs **$0.05** (5 cents) and the bat costs **$1.05**.",
+      "stepByStepExplanation": "Let ball = `x`. Then bat = `x + 1.00`. Total: `x + (x + 1.00) = 1.10 → 2x = 0.10 → x = 0.05`. Check: `1.05 + 0.05 = 1.10` and `1.05 − 0.05 = 1.00` ✓!",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "A bat and a ball cost $1.10 in total. The bat costs $1.00 more than the ball. How much does the ball cost?"
+      ],
+      "searchKeywords": [
+        "the bat and ball puzzle",
+        "mathematical puzzles",
+        "algebra trap"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_lily_pad",
+      "canonicalName": "The Doubling Lily Pad",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Mathematical Puzzles",
+      "definition": "A patch of lily pads doubles in size every day. If it takes 48 days to cover the entire lake, how many days does it take to cover half the lake?",
+      "simpleExplanation": "A patch of lily pads doubles in size every day. If it takes 48 days to cover the entire lake, how many days does it take to cover half the lake? **Answer:** **Day 47**",
+      "detailedExplanation": "**Puzzle:** A patch of lily pads doubles in size every day. If it takes 48 days to cover the entire lake, how many days does it take to cover half the lake?\n\n**Hint:** Work *backward* just one single day from Day 48!\n\n**Verified Solution:** **Day 47**\n\n**Step-by-Step Reasoning:** If the patch *doubles* every day and fills the whole lake on Day 48, then half the lake must have been covered exactly **1 day earlier** (Day 47). Check: Day 47 = 50% × 2 = 100% on Day 48 ✓!",
+      "practicalExample": "If the patch *doubles* every day and fills the whole lake on Day 48, then half the lake must have been covered exactly **1 day earlier** (Day 47). Check: Day 47 = 50% × 2 = 100% on Day 48 ✓!",
+      "puzzleType": "Exponential Growth",
+      "hint": "Work *backward* just one single day from Day 48!",
+      "solution": "**Day 47**",
+      "stepByStepExplanation": "If the patch *doubles* every day and fills the whole lake on Day 48, then half the lake must have been covered exactly **1 day earlier** (Day 47). Check: Day 47 = 50% × 2 = 100% on Day 48 ✓!",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "A patch of lily pads doubles in size every day. If it takes 48 days to cover the entire lake, how many days does it take to cover half the lake?"
+      ],
+      "searchKeywords": [
+        "the doubling lily pad",
+        "mathematical puzzles",
+        "exponential growth"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_three_switches",
+      "canonicalName": "Three Light Switches & One Bulb",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Brain Teasers",
+      "definition": "Three switches outside a closed room control one bulb inside. You may enter the room only once. How do you find which switch controls the bulb?",
+      "simpleExplanation": "Three switches outside a closed room control one bulb inside. You may enter the room only once. How do you find which switch controls the bulb? **Answer:** Flip Switch 1 ON for 5 min → turn OFF → flip Switch 2 ON → enter room: **ON = Switch 2**, **OFF & Warm = Switch 1**, **OFF & Cool = Switch 3**.",
+      "detailedExplanation": "**Puzzle:** Three switches outside a closed room control one bulb inside. You may enter the room only once. How do you find which switch controls the bulb?\n\n**Hint:** Light bulbs produce something besides visible light!\n\n**Verified Solution:** Flip Switch 1 ON for 5 min → turn OFF → flip Switch 2 ON → enter room: **ON = Switch 2**, **OFF & Warm = Switch 1**, **OFF & Cool = Switch 3**.\n\n**Step-by-Step Reasoning:** Uses two independent binary signals (light + residual heat) yielding 3 distinguishable states inside a single room visit!",
+      "practicalExample": "Uses two independent binary signals (light + residual heat) yielding 3 distinguishable states inside a single room visit!",
+      "puzzleType": "Lateral + Physics",
+      "hint": "Light bulbs produce something besides visible light!",
+      "solution": "Flip Switch 1 ON for 5 min → turn OFF → flip Switch 2 ON → enter room: **ON = Switch 2**, **OFF & Warm = Switch 1**, **OFF & Cool = Switch 3**.",
+      "stepByStepExplanation": "Uses two independent binary signals (light + residual heat) yielding 3 distinguishable states inside a single room visit!",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "Three switches outside a closed room control one bulb inside. You may enter the room only once. How do you find which switch controls the bulb?"
+      ],
+      "searchKeywords": [
+        "three light switches & one bulb",
+        "brain teasers",
+        "lateral + physics"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_monty_hall",
+      "canonicalName": "The Monty Hall Three-Door Problem",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Mathematical Puzzles",
+      "definition": "You pick 1 of 3 doors (1 car, 2 goats). The host knowingly opens a goat door and asks if you want to switch. Should you switch?",
+      "simpleExplanation": "You pick 1 of 3 doors (1 car, 2 goats). The host knowingly opens a goat door and asks if you want to switch. Should you switch? **Answer:** **Always SWITCH** (wins **2/3 = 66.7%** vs. staying **1/3 = 33.3%**)!",
+      "detailedExplanation": "**Puzzle:** You pick 1 of 3 doors (1 car, 2 goats). The host knowingly opens a goat door and asks if you want to switch. Should you switch?\n\n**Hint:** Imagine 100 doors where the host opens 98 goats!\n\n**Verified Solution:** **Always SWITCH** (wins **2/3 = 66.7%** vs. staying **1/3 = 33.3%**)!\n\n**Step-by-Step Reasoning:** Your first pick has `1/3` chance of car and `2/3` chance of goat. When Monty *knowingly* opens a goat door, that full `2/3` probability concentrates onto the single remaining unopened door!",
+      "practicalExample": "Your first pick has `1/3` chance of car and `2/3` chance of goat. When Monty *knowingly* opens a goat door, that full `2/3` probability concentrates onto the single remaining unopened door!",
+      "puzzleType": "Probability",
+      "hint": "Imagine 100 doors where the host opens 98 goats!",
+      "solution": "**Always SWITCH** (wins **2/3 = 66.7%** vs. staying **1/3 = 33.3%**)!",
+      "stepByStepExplanation": "Your first pick has `1/3` chance of car and `2/3` chance of goat. When Monty *knowingly* opens a goat door, that full `2/3` probability concentrates onto the single remaining unopened door!",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "You pick 1 of 3 doors (1 car, 2 goats). The host knowingly opens a goat door and asks if you want to switch. Should you switch?"
+      ],
+      "searchKeywords": [
+        "the monty hall three-door problem",
+        "mathematical puzzles",
+        "probability"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_river_wolf_goat_cabbage",
+      "canonicalName": "Wolf, Goat & Cabbage River Crossing",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Logic Grids",
+      "definition": "A farmer must ferry a wolf, a goat, and a cabbage across a river carrying only one at a time, without leaving wolf+goat or goat+cabbage alone. How?",
+      "simpleExplanation": "A farmer must ferry a wolf, a goat, and a cabbage across a river carrying only one at a time, without leaving wolf+goat or goat+cabbage alone. How? **Answer:** 1. Take Goat → 2. Return alone → 3. Take Wolf → 4. **Bring Goat BACK** → 5. Take Cabbage → 6. Return alone → 7. Take Goat.",
+      "detailedExplanation": "**Puzzle:** A farmer must ferry a wolf, a goat, and a cabbage across a river carrying only one at a time, without leaving wolf+goat or goat+cabbage alone. How?\n\n**Hint:** You are allowed to bring something *back* across!\n\n**Verified Solution:** 1. Take Goat → 2. Return alone → 3. Take Wolf → 4. **Bring Goat BACK** → 5. Take Cabbage → 6. Return alone → 7. Take Goat.\n\n**Step-by-Step Reasoning:** Every riverbank state keeps incompatible pairs (Wolf+Goat, Goat+Cabbage) never left alone unattended!",
+      "practicalExample": "Every riverbank state keeps incompatible pairs (Wolf+Goat, Goat+Cabbage) never left alone unattended!",
+      "puzzleType": "Classic State Puzzle",
+      "hint": "You are allowed to bring something *back* across!",
+      "solution": "1. Take Goat → 2. Return alone → 3. Take Wolf → 4. **Bring Goat BACK** → 5. Take Cabbage → 6. Return alone → 7. Take Goat.",
+      "stepByStepExplanation": "Every riverbank state keeps incompatible pairs (Wolf+Goat, Goat+Cabbage) never left alone unattended!",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "A farmer must ferry a wolf, a goat, and a cabbage across a river carrying only one at a time, without leaving wolf+goat or goat+cabbage alone. How?"
+      ],
+      "searchKeywords": [
+        "wolf, goat & cabbage river crossing",
+        "logic grids",
+        "classic state puzzle"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_weigh_9_coins",
+      "canonicalName": "Finding 1 Fake Heavy Coin in 2 Weighings",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Brain Teasers",
+      "definition": "You have 9 identical-looking coins, one slightly heavier. Using a balance scale only twice, how do you guarantee finding the heavy coin?",
+      "simpleExplanation": "You have 9 identical-looking coins, one slightly heavier. Using a balance scale only twice, how do you guarantee finding the heavy coin? **Answer:** Split 3-3-3. Weigh Group A vs Group B (identifies the heavy trio in 1 weighing!). Then weigh any 2 coins from that trio.",
+      "detailedExplanation": "**Puzzle:** You have 9 identical-looking coins, one slightly heavier. Using a balance scale only twice, how do you guarantee finding the heavy coin?\n\n**Hint:** Split into **3 groups**, NOT 2!\n\n**Verified Solution:** Split 3-3-3. Weigh Group A vs Group B (identifies the heavy trio in 1 weighing!). Then weigh any 2 coins from that trio.\n\n**Step-by-Step Reasoning:** Each balance weighing gives **3 outcomes** (`<`, `=`, `>`), letting 2 weighings distinguish up to `3² = 9` coins!",
+      "practicalExample": "Each balance weighing gives **3 outcomes** (`<`, `=`, `>`), letting 2 weighings distinguish up to `3² = 9` coins!",
+      "puzzleType": "Information Theory",
+      "hint": "Split into **3 groups**, NOT 2!",
+      "solution": "Split 3-3-3. Weigh Group A vs Group B (identifies the heavy trio in 1 weighing!). Then weigh any 2 coins from that trio.",
+      "stepByStepExplanation": "Each balance weighing gives **3 outcomes** (`<`, `=`, `>`), letting 2 weighings distinguish up to `3² = 9` coins!",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "You have 9 identical-looking coins, one slightly heavier. Using a balance scale only twice, how do you guarantee finding the heavy coin?"
+      ],
+      "searchKeywords": [
+        "finding 1 fake heavy coin in 2 weighings",
+        "brain teasers",
+        "information theory"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_measure_4l_jugs",
+      "canonicalName": "Measure 4 Liters Using 3L & 5L Jugs",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Mathematical Puzzles",
+      "definition": "With unlimited water, an unmarked 3-liter jug, and an unmarked 5-liter jug, how do you measure exactly 4 liters?",
+      "simpleExplanation": "With unlimited water, an unmarked 3-liter jug, and an unmarked 5-liter jug, how do you measure exactly 4 liters? **Answer:** 1. Fill 5L → 2. Pour into 3L (2L left in 5L) → 3. Empty 3L → 4. Pour 2L into 3L → 5. Fill 5L → 6. Top up 3L (takes 1L) → **4L remains in 5L jug!**",
+      "detailedExplanation": "**Puzzle:** With unlimited water, an unmarked 3-liter jug, and an unmarked 5-liter jug, how do you measure exactly 4 liters?\n\n**Hint:** Fill the larger jug first!\n\n**Verified Solution:** 1. Fill 5L → 2. Pour into 3L (2L left in 5L) → 3. Empty 3L → 4. Pour 2L into 3L → 5. Fill 5L → 6. Top up 3L (takes 1L) → **4L remains in 5L jug!**\n\n**Step-by-Step Reasoning:** Check final contents: `5 − (3 − 2) = 5 − 1 = 4 L` ✓!",
+      "practicalExample": "Check final contents: `5 − (3 − 2) = 5 − 1 = 4 L` ✓!",
+      "puzzleType": "State Steps",
+      "hint": "Fill the larger jug first!",
+      "solution": "1. Fill 5L → 2. Pour into 3L (2L left in 5L) → 3. Empty 3L → 4. Pour 2L into 3L → 5. Fill 5L → 6. Top up 3L (takes 1L) → **4L remains in 5L jug!**",
+      "stepByStepExplanation": "Check final contents: `5 − (3 − 2) = 5 − 1 = 4 L` ✓!",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "With unlimited water, an unmarked 3-liter jug, and an unmarked 5-liter jug, how do you measure exactly 4 liters?"
+      ],
+      "searchKeywords": [
+        "measure 4 liters using 3l & 5l jugs",
+        "mathematical puzzles",
+        "state steps"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_socks_dark_drawer",
+      "canonicalName": "Minimum Socks in a Pitch-Black Drawer",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Brain Teasers",
+      "definition": "A dark drawer holds black and white socks mixed together. What is the minimum number you must pull blindly to guarantee a matching pair?",
+      "simpleExplanation": "A dark drawer holds black and white socks mixed together. What is the minimum number you must pull blindly to guarantee a matching pair? **Answer:** **3 socks** guarantee one matching pair.",
+      "detailedExplanation": "**Puzzle:** A dark drawer holds black and white socks mixed together. What is the minimum number you must pull blindly to guarantee a matching pair?\n\n**Hint:** Think worst-case unlucky draws!\n\n**Verified Solution:** **3 socks** guarantee one matching pair.\n\n**Step-by-Step Reasoning:** Drawer has 2 colors (black & white). Worst case: Sock 1 = black, Sock 2 = white. Sock 3 *must* match one of the first two (`2 + 1 = 3`)!",
+      "practicalExample": "Drawer has 2 colors (black & white). Worst case: Sock 1 = black, Sock 2 = white. Sock 3 *must* match one of the first two (`2 + 1 = 3`)!",
+      "puzzleType": "Pigeonhole Principle",
+      "hint": "Think worst-case unlucky draws!",
+      "solution": "**3 socks** guarantee one matching pair.",
+      "stepByStepExplanation": "Drawer has 2 colors (black & white). Worst case: Sock 1 = black, Sock 2 = white. Sock 3 *must* match one of the first two (`2 + 1 = 3`)!",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "A dark drawer holds black and white socks mixed together. What is the minimum number you must pull blindly to guarantee a matching pair?"
+      ],
+      "searchKeywords": [
+        "minimum socks in a pitch-black drawer",
+        "brain teasers",
+        "pigeonhole principle"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_handshakes_room",
+      "canonicalName": "Total Handshakes Among 10 People",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Mathematical Puzzles",
+      "definition": "Ten people in a room each shake hands with everyone else exactly once. How many total handshakes occur?",
+      "simpleExplanation": "Ten people in a room each shake hands with everyone else exactly once. How many total handshakes occur? **Answer:** **45 handshakes**.",
+      "detailedExplanation": "**Puzzle:** Ten people in a room each shake hands with everyone else exactly once. How many total handshakes occur?\n\n**Hint:** Each unique pair shakes hands *once*.\n\n**Verified Solution:** **45 handshakes**.\n\n**Step-by-Step Reasoning:** Formula `n(n − 1) / 2 = 10 × 9 / 2 = 45`. Avoids double-counting A-B and B-A!",
+      "practicalExample": "Formula `n(n − 1) / 2 = 10 × 9 / 2 = 45`. Avoids double-counting A-B and B-A!",
+      "puzzleType": "Combinatorics",
+      "hint": "Each unique pair shakes hands *once*.",
+      "solution": "**45 handshakes**.",
+      "stepByStepExplanation": "Formula `n(n − 1) / 2 = 10 × 9 / 2 = 45`. Avoids double-counting A-B and B-A!",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "Ten people in a room each shake hands with everyone else exactly once. How many total handshakes occur?"
+      ],
+      "searchKeywords": [
+        "total handshakes among 10 people",
+        "mathematical puzzles",
+        "combinatorics"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_overtake_second_place",
+      "canonicalName": "Passing Second Place in a Race",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Riddles",
+      "definition": "In a running race, if you overtake the person in 2nd place, what position are you in?",
+      "simpleExplanation": "In a running race, if you overtake the person in 2nd place, what position are you in? **Answer:** **2nd place**!",
+      "detailedExplanation": "**Puzzle:** In a running race, if you overtake the person in 2nd place, what position are you in?\n\n**Hint:** You took *their* exact spot—not first!\n\n**Verified Solution:** **2nd place**!\n\n**Step-by-Step Reasoning:** When you overtake the runner currently in 2nd place, you step into **2nd**; the leader in 1st place is still ahead of you!",
+      "practicalExample": "When you overtake the runner currently in 2nd place, you step into **2nd**; the leader in 1st place is still ahead of you!",
+      "puzzleType": "Attention Check",
+      "hint": "You took *their* exact spot—not first!",
+      "solution": "**2nd place**!",
+      "stepByStepExplanation": "When you overtake the runner currently in 2nd place, you step into **2nd**; the leader in 1st place is still ahead of you!",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "In a running race, if you overtake the person in 2nd place, what position are you in?"
+      ],
+      "searchKeywords": [
+        "passing second place in a race",
+        "riddles",
+        "attention check"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_widgets_machines",
+      "canonicalName": "5 Machines Make 5 Widgets in 5 Minutes",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Mathematical Puzzles",
+      "definition": "If 5 machines take 5 minutes to make 5 widgets, how long would 100 machines take to make 100 widgets?",
+      "simpleExplanation": "If 5 machines take 5 minutes to make 5 widgets, how long would 100 machines take to make 100 widgets? **Answer:** **5 minutes**!",
+      "detailedExplanation": "**Puzzle:** If 5 machines take 5 minutes to make 5 widgets, how long would 100 machines take to make 100 widgets?\n\n**Hint:** Compute the rate of *one* machine first!\n\n**Verified Solution:** **5 minutes**!\n\n**Step-by-Step Reasoning:** Each machine makes 1 widget every 5 minutes independently. Therefore 100 machines running in parallel make 100 widgets in the exact same **5 minutes**!",
+      "practicalExample": "Each machine makes 1 widget every 5 minutes independently. Therefore 100 machines running in parallel make 100 widgets in the exact same **5 minutes**!",
+      "puzzleType": "Rate Check",
+      "hint": "Compute the rate of *one* machine first!",
+      "solution": "**5 minutes**!",
+      "stepByStepExplanation": "Each machine makes 1 widget every 5 minutes independently. Therefore 100 machines running in parallel make 100 widgets in the exact same **5 minutes**!",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "If 5 machines take 5 minutes to make 5 widgets, how long would 100 machines take to make 100 widgets?"
+      ],
+      "searchKeywords": [
+        "5 machines make 5 widgets in 5 minutes",
+        "mathematical puzzles",
+        "rate check"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_two_guards_truth_lie",
+      "canonicalName": "One Truth-Teller & One Liar Guard",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Logic Puzzles",
+      "definition": "Two guards stand by two doors (one always tells truth, one always lies). With only one yes/no or choice question, how do you find freedom?",
+      "simpleExplanation": "Two guards stand by two doors (one always tells truth, one always lies). With only one yes/no or choice question, how do you find freedom? **Answer:** Ask either guard: **\"Which door would the OTHER guard say leads to freedom?\"** — then pick the **OPPOSITE** door!",
+      "detailedExplanation": "**Puzzle:** Two guards stand by two doors (one always tells truth, one always lies). With only one yes/no or choice question, how do you find freedom?\n\n**Hint:** Make *both* guards mirror each other’s answer!\n\n**Verified Solution:** Ask either guard: **\"Which door would the OTHER guard say leads to freedom?\"** — then pick the **OPPOSITE** door!\n\n**Step-by-Step Reasoning:** Truth-teller faithfully reports liar’s wrong door; liar lies about truth-teller’s right door → **both point to the WRONG door**!",
+      "practicalExample": "Truth-teller faithfully reports liar’s wrong door; liar lies about truth-teller’s right door → **both point to the WRONG door**!",
+      "puzzleType": "Self-Reference",
+      "hint": "Make *both* guards mirror each other’s answer!",
+      "solution": "Ask either guard: **\"Which door would the OTHER guard say leads to freedom?\"** — then pick the **OPPOSITE** door!",
+      "stepByStepExplanation": "Truth-teller faithfully reports liar’s wrong door; liar lies about truth-teller’s right door → **both point to the WRONG door**!",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "Two guards stand by two doors (one always tells truth, one always lies). With only one yes/no or choice question, how do you find freedom?"
+      ],
+      "searchKeywords": [
+        "one truth-teller & one liar guard",
+        "logic puzzles",
+        "self-reference"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_map_echo_riddle",
+      "canonicalName": "What Has Cities, But No Houses?",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Riddles",
+      "definition": "What has cities but no houses, mountains but no trees, and water but no fish?",
+      "simpleExplanation": "What has cities but no houses, mountains but no trees, and water but no fish? **Answer:** **A map**.",
+      "detailedExplanation": "**Puzzle:** What has cities but no houses, mountains but no trees, and water but no fish?\n\n**Hint:** Think flat paper or screens!\n\n**Verified Solution:** **A map**.\n\n**Step-by-Step Reasoning:** Maps depict cities, rivers, and mountains symbolically without physical houses, water, or trees!",
+      "practicalExample": "Maps depict cities, rivers, and mountains symbolically without physical houses, water, or trees!",
+      "puzzleType": "Classic Wordplay",
+      "hint": "Think flat paper or screens!",
+      "solution": "**A map**.",
+      "stepByStepExplanation": "Maps depict cities, rivers, and mountains symbolically without physical houses, water, or trees!",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "What has cities but no houses, mountains but no trees, and water but no fish?"
+      ],
+      "searchKeywords": [
+        "what has cities, but no houses?",
+        "riddles",
+        "classic wordplay"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_echo_riddle",
+      "canonicalName": "I Speak Without a Mouth",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Riddles",
+      "definition": "I speak without a mouth and hear without ears. I have no body, but I come alive with wind. What am I?",
+      "simpleExplanation": "I speak without a mouth and hear without ears. I have no body, but I come alive with wind. What am I? **Answer:** **An echo**.",
+      "detailedExplanation": "**Puzzle:** I speak without a mouth and hear without ears. I have no body, but I come alive with wind. What am I?\n\n**Hint:** Listen between canyon walls!\n\n**Verified Solution:** **An echo**.\n\n**Step-by-Step Reasoning:** Sound waves bounce off cliffs or walls returning as spoken words with zero mouth or ears!",
+      "practicalExample": "Sound waves bounce off cliffs or walls returning as spoken words with zero mouth or ears!",
+      "puzzleType": "Classic Wordplay",
+      "hint": "Listen between canyon walls!",
+      "solution": "**An echo**.",
+      "stepByStepExplanation": "Sound waves bounce off cliffs or walls returning as spoken words with zero mouth or ears!",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "I speak without a mouth and hear without ears. I have no body, but I come alive with wind. What am I?"
+      ],
+      "searchKeywords": [
+        "i speak without a mouth",
+        "riddles",
+        "classic wordplay"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_candle_riddle",
+      "canonicalName": "Tall When Young, Short When Old",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Riddles",
+      "definition": "I am tall when I am young, and short when I am old. What am I?",
+      "simpleExplanation": "I am tall when I am young, and short when I am old. What am I? **Answer:** **A candle** (or pencil).",
+      "detailedExplanation": "**Puzzle:** I am tall when I am young, and short when I am old. What am I?\n\n**Hint:** Burns steadily downward!\n\n**Verified Solution:** **A candle** (or pencil).\n\n**Step-by-Step Reasoning:** Melting wax shrinks height steadily as hours pass!",
+      "practicalExample": "Melting wax shrinks height steadily as hours pass!",
+      "puzzleType": "Classic Wordplay",
+      "hint": "Burns steadily downward!",
+      "solution": "**A candle** (or pencil).",
+      "stepByStepExplanation": "Melting wax shrinks height steadily as hours pass!",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "I am tall when I am young, and short when I am old. What am I?"
+      ],
+      "searchKeywords": [
+        "tall when young, short when old",
+        "riddles",
+        "classic wordplay"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_towel_riddle",
+      "canonicalName": "Gets Wetter the More It Dries",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Riddles",
+      "definition": "What gets wetter the more it dries?",
+      "simpleExplanation": "What gets wetter the more it dries? **Answer:** **A towel**.",
+      "detailedExplanation": "**Puzzle:** What gets wetter the more it dries?\n\n**Hint:** Check the bathroom rack!\n\n**Verified Solution:** **A towel**.\n\n**Step-by-Step Reasoning:** Absorbs water from your hands/body becoming wetter itself while drying you!",
+      "practicalExample": "Absorbs water from your hands/body becoming wetter itself while drying you!",
+      "puzzleType": "Classic Wordplay",
+      "hint": "Check the bathroom rack!",
+      "solution": "**A towel**.",
+      "stepByStepExplanation": "Absorbs water from your hands/body becoming wetter itself while drying you!",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "What gets wetter the more it dries?"
+      ],
+      "searchKeywords": [
+        "gets wetter the more it dries",
+        "riddles",
+        "classic wordplay"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_footsteps_riddle",
+      "canonicalName": "The More You Take, the More You Leave Behind",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Riddles",
+      "definition": "The more of them you take, the more you leave behind. What are they?",
+      "simpleExplanation": "The more of them you take, the more you leave behind. What are they? **Answer:** **Footsteps**.",
+      "detailedExplanation": "**Puzzle:** The more of them you take, the more you leave behind. What are they?\n\n**Hint:** Walk across sandy beaches!\n\n**Verified Solution:** **Footsteps**.\n\n**Step-by-Step Reasoning:** Every step forward leaves one more footprint trailing behind you!",
+      "practicalExample": "Every step forward leaves one more footprint trailing behind you!",
+      "puzzleType": "Classic Wordplay",
+      "hint": "Walk across sandy beaches!",
+      "solution": "**Footsteps**.",
+      "stepByStepExplanation": "Every step forward leaves one more footprint trailing behind you!",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "The more of them you take, the more you leave behind. What are they?"
+      ],
+      "searchKeywords": [
+        "the more you take, the more you leave behind",
+        "riddles",
+        "classic wordplay"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_keyboard_riddle",
+      "canonicalName": "Keys That Open No Locks",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Riddles",
+      "definition": "What has keys that open no locks, space but no room, and lets you enter without going inside?",
+      "simpleExplanation": "What has keys that open no locks, space but no room, and lets you enter without going inside? **Answer:** **A keyboard** (or piano).",
+      "detailedExplanation": "**Puzzle:** What has keys that open no locks, space but no room, and lets you enter without going inside?\n\n**Hint:** Look down at your desk!\n\n**Verified Solution:** **A keyboard** (or piano).\n\n**Step-by-Step Reasoning:** Contains keys, space, and Enter without physical door locks!",
+      "practicalExample": "Contains keys, space, and Enter without physical door locks!",
+      "puzzleType": "Classic Wordplay",
+      "hint": "Look down at your desk!",
+      "solution": "**A keyboard** (or piano).",
+      "stepByStepExplanation": "Contains keys, space, and Enter without physical door locks!",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "What has keys that open no locks, space but no room, and lets you enter without going inside?"
+      ],
+      "searchKeywords": [
+        "keys that open no locks",
+        "riddles",
+        "classic wordplay"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_hole_riddle",
+      "canonicalName": "The More You Take Away, the Bigger It Gets",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Riddles",
+      "definition": "What gets bigger the more you take away from it?",
+      "simpleExplanation": "What gets bigger the more you take away from it? **Answer:** **A hole**.",
+      "detailedExplanation": "**Puzzle:** What gets bigger the more you take away from it?\n\n**Hint:** Think shovels in dirt!\n\n**Verified Solution:** **A hole**.\n\n**Step-by-Step Reasoning:** Removing extra earth widens and deepens the empty cavity!",
+      "practicalExample": "Removing extra earth widens and deepens the empty cavity!",
+      "puzzleType": "Classic Wordplay",
+      "hint": "Think shovels in dirt!",
+      "solution": "**A hole**.",
+      "stepByStepExplanation": "Removing extra earth widens and deepens the empty cavity!",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "What gets bigger the more you take away from it?"
+      ],
+      "searchKeywords": [
+        "the more you take away, the bigger it gets",
+        "riddles",
+        "classic wordplay"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_promise_riddle",
+      "canonicalName": "What Can You Break Without Touching?",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Riddles",
+      "definition": "What can you break, even if you never pick it up or touch it?",
+      "simpleExplanation": "What can you break, even if you never pick it up or touch it? **Answer:** **A promise** (or silence!).",
+      "detailedExplanation": "**Puzzle:** What can you break, even if you never pick it up or touch it?\n\n**Hint:** Verbal commitment!\n\n**Verified Solution:** **A promise** (or silence!).\n\n**Step-by-Step Reasoning:** Spoken commitments break purely by failing to honor them—zero hands needed!",
+      "practicalExample": "Spoken commitments break purely by failing to honor them—zero hands needed!",
+      "puzzleType": "Classic Wordplay",
+      "hint": "Verbal commitment!",
+      "solution": "**A promise** (or silence!).",
+      "stepByStepExplanation": "Spoken commitments break purely by failing to honor them—zero hands needed!",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "What can you break, even if you never pick it up or touch it?"
+      ],
+      "searchKeywords": [
+        "what can you break without touching?",
+        "riddles",
+        "classic wordplay"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_gen_1",
+      "canonicalName": "Handshake Puzzle (n=6)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Mathematical Puzzles",
+      "definition": "In a meeting of 6 people, everyone shakes hands with everyone else exactly once. How many handshakes happen?",
+      "simpleExplanation": "In a meeting of 6 people, everyone shakes hands with everyone else exactly once. How many handshakes happen? **Answer:** **15 handshakes**",
+      "detailedExplanation": "**Puzzle:** In a meeting of 6 people, everyone shakes hands with everyone else exactly once. How many handshakes happen?\n\n**Hint:** Use n(n−1)/2 with n=6.\n\n**Verified Solution:** **15 handshakes**\n\n**Step-by-Step Reasoning:** Each of the 6 people shakes hands with 5 others; divide by 2 for unordered pairs: 6 × 5 ÷ 2 = 15.",
+      "practicalExample": "Each of the 6 people shakes hands with 5 others; divide by 2 for unordered pairs: 6 × 5 ÷ 2 = 15.",
+      "puzzleType": "Combinatorics",
+      "hint": "Use n(n−1)/2 with n=6.",
+      "solution": "**15 handshakes**",
+      "stepByStepExplanation": "Each of the 6 people shakes hands with 5 others; divide by 2 for unordered pairs: 6 × 5 ÷ 2 = 15.",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "In a meeting of 6 people, everyone shakes hands with everyone else exactly once. How many handshakes happen?"
+      ],
+      "searchKeywords": [
+        "handshake puzzle (n=6)",
+        "mathematical puzzles",
+        "combinatorics"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_gen_2",
+      "canonicalName": "Line Ranking Puzzle #1",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Analytical Puzzles",
+      "definition": "A student is 5th from the left end and 8th from the right end of a straight line. How many students are in the line?",
+      "simpleExplanation": "A student is 5th from the left end and 8th from the right end of a straight line. How many students are in the line? **Answer:** **12 people**",
+      "detailedExplanation": "**Puzzle:** A student is 5th from the left end and 8th from the right end of a straight line. How many students are in the line?\n\n**Hint:** Don’t count the same person twice!\n\n**Verified Solution:** **12 people**\n\n**Step-by-Step Reasoning:** Left rank + Right rank − 1 = 5 + 8 − 1 = 12.",
+      "practicalExample": "Left rank + Right rank − 1 = 5 + 8 − 1 = 12.",
+      "puzzleType": "Order & Ranking",
+      "hint": "Don’t count the same person twice!",
+      "solution": "**12 people**",
+      "stepByStepExplanation": "Left rank + Right rank − 1 = 5 + 8 − 1 = 12.",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "A student is 5th from the left end and 8th from the right end of a straight line. How many students are in the line?"
+      ],
+      "searchKeywords": [
+        "line ranking puzzle #1",
+        "analytical puzzles",
+        "order & ranking"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_gen_3",
+      "canonicalName": "Item Pair Difference Puzzle #1",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Mathematical Puzzles",
+      "definition": "A pen and a notebook cost ₹20 together. The notebook costs ₹10 more than the pen. How much does each cost?",
+      "simpleExplanation": "A pen and a notebook cost ₹20 together. The notebook costs ₹10 more than the pen. How much does each cost? **Answer:** Smaller = **5**, Larger = **15**",
+      "detailedExplanation": "**Puzzle:** A pen and a notebook cost ₹20 together. The notebook costs ₹10 more than the pen. How much does each cost?\n\n**Hint:** Let smaller item = x; x + (x + 10) = 20.\n\n**Verified Solution:** Smaller = **5**, Larger = **15**\n\n**Step-by-Step Reasoning:** 2x + 10 = 20 → 2x = 10 → x = 5. Check: 5 + 15 = 20 and 15 − 5 = 10.",
+      "practicalExample": "2x + 10 = 20 → 2x = 10 → x = 5. Check: 5 + 15 = 20 and 15 − 5 = 10.",
+      "puzzleType": "Algebra",
+      "hint": "Let smaller item = x; x + (x + 10) = 20.",
+      "solution": "Smaller = **5**, Larger = **15**",
+      "stepByStepExplanation": "2x + 10 = 20 → 2x = 10 → x = 5. Check: 5 + 15 = 20 and 15 − 5 = 10.",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "A pen and a notebook cost ₹20 together. The notebook costs ₹10 more than the pen. How much does each cost?"
+      ],
+      "searchKeywords": [
+        "item pair difference puzzle #1",
+        "mathematical puzzles",
+        "algebra"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_gen_4",
+      "canonicalName": "Pigeonhole Sock Draw (3 Colors)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Brain Teasers",
+      "definition": "A dark drawer holds socks in 3 different colors. How many must you grab blindly to guarantee at least one matching pair?",
+      "simpleExplanation": "A dark drawer holds socks in 3 different colors. How many must you grab blindly to guarantee at least one matching pair? **Answer:** **4 socks**",
+      "detailedExplanation": "**Puzzle:** A dark drawer holds socks in 3 different colors. How many must you grab blindly to guarantee at least one matching pair?\n\n**Hint:** Worst case picks 1 of each color first.\n\n**Verified Solution:** **4 socks**\n\n**Step-by-Step Reasoning:** Worst case pulls 1 sock from each of the 3 distinct colors. The very next sock (3 + 1 = 4) guarantees a matching pair!",
+      "practicalExample": "Worst case pulls 1 sock from each of the 3 distinct colors. The very next sock (3 + 1 = 4) guarantees a matching pair!",
+      "puzzleType": "Pigeonhole Principle",
+      "hint": "Worst case picks 1 of each color first.",
+      "solution": "**4 socks**",
+      "stepByStepExplanation": "Worst case pulls 1 sock from each of the 3 distinct colors. The very next sock (3 + 1 = 4) guarantees a matching pair!",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "A dark drawer holds socks in 3 different colors. How many must you grab blindly to guarantee at least one matching pair?"
+      ],
+      "searchKeywords": [
+        "pigeonhole sock draw (3 colors)",
+        "brain teasers",
+        "pigeonhole principle"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_gen_5",
+      "canonicalName": "Clock Angle Puzzle (2:30)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Analytical Puzzles",
+      "definition": "What is the smaller angle between the hour and minute hands of a clock at 2:30?",
+      "simpleExplanation": "What is the smaller angle between the hour and minute hands of a clock at 2:30? **Answer:** **105°**",
+      "detailedExplanation": "**Puzzle:** What is the smaller angle between the hour and minute hands of a clock at 2:30?\n\n**Hint:** Use |30H − 5.5M|.\n\n**Verified Solution:** **105°**\n\n**Step-by-Step Reasoning:** |30(2) − 5.5(30)| = |60 − 165| = 105°. Smaller interior angle = 105°.",
+      "practicalExample": "|30(2) − 5.5(30)| = |60 − 165| = 105°. Smaller interior angle = 105°.",
+      "puzzleType": "Clocks",
+      "hint": "Use |30H − 5.5M|.",
+      "solution": "**105°**",
+      "stepByStepExplanation": "|30(2) − 5.5(30)| = |60 − 165| = 105°. Smaller interior angle = 105°.",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "What is the smaller angle between the hour and minute hands of a clock at 2:30?"
+      ],
+      "searchKeywords": [
+        "clock angle puzzle (2:30)",
+        "analytical puzzles",
+        "clocks"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_gen_6",
+      "canonicalName": "Painted 3×3×3 Cube Puzzle",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Spatial Reasoning",
+      "definition": "A 3×3×3 cube is painted red outside and sliced into 27 unit cubes. How many unit cubes have exactly 2 painted faces (and how many have 0)?",
+      "simpleExplanation": "A 3×3×3 cube is painted red outside and sliced into 27 unit cubes. How many unit cubes have exactly 2 painted faces (and how many have 0)? **Answer:** **12** cubes (2 faces painted), **1** unpainted.",
+      "detailedExplanation": "**Puzzle:** A 3×3×3 cube is painted red outside and sliced into 27 unit cubes. How many unit cubes have exactly 2 painted faces (and how many have 0)?\n\n**Hint:** 12 edges each hold (n−2) middle pieces.\n\n**Verified Solution:** **12** cubes (2 faces painted), **1** unpainted.\n\n**Step-by-Step Reasoning:** 2-face painted = 12 × (3 − 2) = 12. Unpainted core = (3 − 2)³ = 1.",
+      "practicalExample": "2-face painted = 12 × (3 − 2) = 12. Unpainted core = (3 − 2)³ = 1.",
+      "puzzleType": "3D Geometry",
+      "hint": "12 edges each hold (n−2) middle pieces.",
+      "solution": "**12** cubes (2 faces painted), **1** unpainted.",
+      "stepByStepExplanation": "2-face painted = 12 × (3 − 2) = 12. Unpainted core = (3 − 2)³ = 1.",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "A 3×3×3 cube is painted red outside and sliced into 27 unit cubes. How many unit cubes have exactly 2 painted faces (and how many have 0)?"
+      ],
+      "searchKeywords": [
+        "painted 3×3×3 cube puzzle",
+        "spatial reasoning",
+        "3d geometry"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_gen_7",
+      "canonicalName": "Teamwork Speed Puzzle #1",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Mathematical Puzzles",
+      "definition": "If two identical workers each take 4 days alone to finish a task, how many days do they take working together at steady pace?",
+      "simpleExplanation": "If two identical workers each take 4 days alone to finish a task, how many days do they take working together at steady pace? **Answer:** **2 days**",
+      "detailedExplanation": "**Puzzle:** If two identical workers each take 4 days alone to finish a task, how many days do they take working together at steady pace?\n\n**Hint:** Add rates: 1/A + 1/B.\n\n**Verified Solution:** **2 days**\n\n**Step-by-Step Reasoning:** Each finishes 1/4 of the job per day. Together: 1/4 + 1/4 = 2/4 = 1/2 → 2 days.",
+      "practicalExample": "Each finishes 1/4 of the job per day. Together: 1/4 + 1/4 = 2/4 = 1/2 → 2 days.",
+      "puzzleType": "Work & Rate",
+      "hint": "Add rates: 1/A + 1/B.",
+      "solution": "**2 days**",
+      "stepByStepExplanation": "Each finishes 1/4 of the job per day. Together: 1/4 + 1/4 = 2/4 = 1/2 → 2 days.",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "If two identical workers each take 4 days alone to finish a task, how many days do they take working together at steady pace?"
+      ],
+      "searchKeywords": [
+        "teamwork speed puzzle #1",
+        "mathematical puzzles",
+        "work & rate"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_gen_8",
+      "canonicalName": "Age Ratio Puzzle #1",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Mathematical Puzzles",
+      "definition": "One sibling is 3 times as old as the other. Their ages add up to 20. How old is each sibling?",
+      "simpleExplanation": "One sibling is 3 times as old as the other. Their ages add up to 20. How old is each sibling? **Answer:** Younger = **5**, Older = **15**",
+      "detailedExplanation": "**Puzzle:** One sibling is 3 times as old as the other. Their ages add up to 20. How old is each sibling?\n\n**Hint:** Set younger = x; older = 3x.\n\n**Verified Solution:** Younger = **5**, Older = **15**\n\n**Step-by-Step Reasoning:** x + 3x = 20 → 4x = 20 → x = 5. Older = 3 × 5 = 15. Check sum: 5 + 15 = 20.",
+      "practicalExample": "x + 3x = 20 → 4x = 20 → x = 5. Older = 3 × 5 = 15. Check sum: 5 + 15 = 20.",
+      "puzzleType": "Algebra",
+      "hint": "Set younger = x; older = 3x.",
+      "solution": "Younger = **5**, Older = **15**",
+      "stepByStepExplanation": "x + 3x = 20 → 4x = 20 → x = 5. Older = 3 × 5 = 15. Check sum: 5 + 15 = 20.",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "One sibling is 3 times as old as the other. Their ages add up to 20. How old is each sibling?"
+      ],
+      "searchKeywords": [
+        "age ratio puzzle #1",
+        "mathematical puzzles",
+        "algebra"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_gen_9",
+      "canonicalName": "Handshake Puzzle (n=7)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Mathematical Puzzles",
+      "definition": "In a meeting of 7 people, everyone shakes hands with everyone else exactly once. How many handshakes happen?",
+      "simpleExplanation": "In a meeting of 7 people, everyone shakes hands with everyone else exactly once. How many handshakes happen? **Answer:** **21 handshakes**",
+      "detailedExplanation": "**Puzzle:** In a meeting of 7 people, everyone shakes hands with everyone else exactly once. How many handshakes happen?\n\n**Hint:** Use n(n−1)/2 with n=7.\n\n**Verified Solution:** **21 handshakes**\n\n**Step-by-Step Reasoning:** Each of the 7 people shakes hands with 6 others; divide by 2 for unordered pairs: 7 × 6 ÷ 2 = 21.",
+      "practicalExample": "Each of the 7 people shakes hands with 6 others; divide by 2 for unordered pairs: 7 × 6 ÷ 2 = 21.",
+      "puzzleType": "Combinatorics",
+      "hint": "Use n(n−1)/2 with n=7.",
+      "solution": "**21 handshakes**",
+      "stepByStepExplanation": "Each of the 7 people shakes hands with 6 others; divide by 2 for unordered pairs: 7 × 6 ÷ 2 = 21.",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "In a meeting of 7 people, everyone shakes hands with everyone else exactly once. How many handshakes happen?"
+      ],
+      "searchKeywords": [
+        "handshake puzzle (n=7)",
+        "mathematical puzzles",
+        "combinatorics"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_gen_10",
+      "canonicalName": "Line Ranking Puzzle #2",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Analytical Puzzles",
+      "definition": "A student is 6th from the left end and 10th from the right end of a straight line. How many students are in the line?",
+      "simpleExplanation": "A student is 6th from the left end and 10th from the right end of a straight line. How many students are in the line? **Answer:** **15 people**",
+      "detailedExplanation": "**Puzzle:** A student is 6th from the left end and 10th from the right end of a straight line. How many students are in the line?\n\n**Hint:** Don’t count the same person twice!\n\n**Verified Solution:** **15 people**\n\n**Step-by-Step Reasoning:** Left rank + Right rank − 1 = 6 + 10 − 1 = 15.",
+      "practicalExample": "Left rank + Right rank − 1 = 6 + 10 − 1 = 15.",
+      "puzzleType": "Order & Ranking",
+      "hint": "Don’t count the same person twice!",
+      "solution": "**15 people**",
+      "stepByStepExplanation": "Left rank + Right rank − 1 = 6 + 10 − 1 = 15.",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "A student is 6th from the left end and 10th from the right end of a straight line. How many students are in the line?"
+      ],
+      "searchKeywords": [
+        "line ranking puzzle #2",
+        "analytical puzzles",
+        "order & ranking"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_gen_11",
+      "canonicalName": "Item Pair Difference Puzzle #2",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Mathematical Puzzles",
+      "definition": "A pen and a notebook cost ₹40 together. The notebook costs ₹20 more than the pen. How much does each cost?",
+      "simpleExplanation": "A pen and a notebook cost ₹40 together. The notebook costs ₹20 more than the pen. How much does each cost? **Answer:** Smaller = **10**, Larger = **30**",
+      "detailedExplanation": "**Puzzle:** A pen and a notebook cost ₹40 together. The notebook costs ₹20 more than the pen. How much does each cost?\n\n**Hint:** Let smaller item = x; x + (x + 20) = 40.\n\n**Verified Solution:** Smaller = **10**, Larger = **30**\n\n**Step-by-Step Reasoning:** 2x + 20 = 40 → 2x = 20 → x = 10. Check: 10 + 30 = 40 and 30 − 10 = 20.",
+      "practicalExample": "2x + 20 = 40 → 2x = 20 → x = 10. Check: 10 + 30 = 40 and 30 − 10 = 20.",
+      "puzzleType": "Algebra",
+      "hint": "Let smaller item = x; x + (x + 20) = 40.",
+      "solution": "Smaller = **10**, Larger = **30**",
+      "stepByStepExplanation": "2x + 20 = 40 → 2x = 20 → x = 10. Check: 10 + 30 = 40 and 30 − 10 = 20.",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "A pen and a notebook cost ₹40 together. The notebook costs ₹20 more than the pen. How much does each cost?"
+      ],
+      "searchKeywords": [
+        "item pair difference puzzle #2",
+        "mathematical puzzles",
+        "algebra"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_gen_12",
+      "canonicalName": "Pigeonhole Sock Draw (4 Colors)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Brain Teasers",
+      "definition": "A dark drawer holds socks in 4 different colors. How many must you grab blindly to guarantee at least one matching pair?",
+      "simpleExplanation": "A dark drawer holds socks in 4 different colors. How many must you grab blindly to guarantee at least one matching pair? **Answer:** **5 socks**",
+      "detailedExplanation": "**Puzzle:** A dark drawer holds socks in 4 different colors. How many must you grab blindly to guarantee at least one matching pair?\n\n**Hint:** Worst case picks 1 of each color first.\n\n**Verified Solution:** **5 socks**\n\n**Step-by-Step Reasoning:** Worst case pulls 1 sock from each of the 4 distinct colors. The very next sock (4 + 1 = 5) guarantees a matching pair!",
+      "practicalExample": "Worst case pulls 1 sock from each of the 4 distinct colors. The very next sock (4 + 1 = 5) guarantees a matching pair!",
+      "puzzleType": "Pigeonhole Principle",
+      "hint": "Worst case picks 1 of each color first.",
+      "solution": "**5 socks**",
+      "stepByStepExplanation": "Worst case pulls 1 sock from each of the 4 distinct colors. The very next sock (4 + 1 = 5) guarantees a matching pair!",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "A dark drawer holds socks in 4 different colors. How many must you grab blindly to guarantee at least one matching pair?"
+      ],
+      "searchKeywords": [
+        "pigeonhole sock draw (4 colors)",
+        "brain teasers",
+        "pigeonhole principle"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_gen_13",
+      "canonicalName": "Clock Angle Puzzle (3:30)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Analytical Puzzles",
+      "definition": "What is the smaller angle between the hour and minute hands of a clock at 3:30?",
+      "simpleExplanation": "What is the smaller angle between the hour and minute hands of a clock at 3:30? **Answer:** **75°**",
+      "detailedExplanation": "**Puzzle:** What is the smaller angle between the hour and minute hands of a clock at 3:30?\n\n**Hint:** Use |30H − 5.5M|.\n\n**Verified Solution:** **75°**\n\n**Step-by-Step Reasoning:** |30(3) − 5.5(30)| = |90 − 165| = 75°. Smaller interior angle = 75°.",
+      "practicalExample": "|30(3) − 5.5(30)| = |90 − 165| = 75°. Smaller interior angle = 75°.",
+      "puzzleType": "Clocks",
+      "hint": "Use |30H − 5.5M|.",
+      "solution": "**75°**",
+      "stepByStepExplanation": "|30(3) − 5.5(30)| = |90 − 165| = 75°. Smaller interior angle = 75°.",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "What is the smaller angle between the hour and minute hands of a clock at 3:30?"
+      ],
+      "searchKeywords": [
+        "clock angle puzzle (3:30)",
+        "analytical puzzles",
+        "clocks"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_gen_14",
+      "canonicalName": "Painted 4×4×4 Cube Puzzle",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Spatial Reasoning",
+      "definition": "A 4×4×4 cube is painted red outside and sliced into 64 unit cubes. How many unit cubes have exactly 2 painted faces (and how many have 0)?",
+      "simpleExplanation": "A 4×4×4 cube is painted red outside and sliced into 64 unit cubes. How many unit cubes have exactly 2 painted faces (and how many have 0)? **Answer:** **24** cubes (2 faces painted), **8** unpainted.",
+      "detailedExplanation": "**Puzzle:** A 4×4×4 cube is painted red outside and sliced into 64 unit cubes. How many unit cubes have exactly 2 painted faces (and how many have 0)?\n\n**Hint:** 12 edges each hold (n−2) middle pieces.\n\n**Verified Solution:** **24** cubes (2 faces painted), **8** unpainted.\n\n**Step-by-Step Reasoning:** 2-face painted = 12 × (4 − 2) = 24. Unpainted core = (4 − 2)³ = 8.",
+      "practicalExample": "2-face painted = 12 × (4 − 2) = 24. Unpainted core = (4 − 2)³ = 8.",
+      "puzzleType": "3D Geometry",
+      "hint": "12 edges each hold (n−2) middle pieces.",
+      "solution": "**24** cubes (2 faces painted), **8** unpainted.",
+      "stepByStepExplanation": "2-face painted = 12 × (4 − 2) = 24. Unpainted core = (4 − 2)³ = 8.",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "A 4×4×4 cube is painted red outside and sliced into 64 unit cubes. How many unit cubes have exactly 2 painted faces (and how many have 0)?"
+      ],
+      "searchKeywords": [
+        "painted 4×4×4 cube puzzle",
+        "spatial reasoning",
+        "3d geometry"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_gen_15",
+      "canonicalName": "Teamwork Speed Puzzle #2",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Mathematical Puzzles",
+      "definition": "If two identical workers each take 6 days alone to finish a task, how many days do they take working together at steady pace?",
+      "simpleExplanation": "If two identical workers each take 6 days alone to finish a task, how many days do they take working together at steady pace? **Answer:** **3 days**",
+      "detailedExplanation": "**Puzzle:** If two identical workers each take 6 days alone to finish a task, how many days do they take working together at steady pace?\n\n**Hint:** Add rates: 1/A + 1/B.\n\n**Verified Solution:** **3 days**\n\n**Step-by-Step Reasoning:** Each finishes 1/6 of the job per day. Together: 1/6 + 1/6 = 2/6 = 1/3 → 3 days.",
+      "practicalExample": "Each finishes 1/6 of the job per day. Together: 1/6 + 1/6 = 2/6 = 1/3 → 3 days.",
+      "puzzleType": "Work & Rate",
+      "hint": "Add rates: 1/A + 1/B.",
+      "solution": "**3 days**",
+      "stepByStepExplanation": "Each finishes 1/6 of the job per day. Together: 1/6 + 1/6 = 2/6 = 1/3 → 3 days.",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "If two identical workers each take 6 days alone to finish a task, how many days do they take working together at steady pace?"
+      ],
+      "searchKeywords": [
+        "teamwork speed puzzle #2",
+        "mathematical puzzles",
+        "work & rate"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_gen_16",
+      "canonicalName": "Age Ratio Puzzle #2",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Mathematical Puzzles",
+      "definition": "One sibling is 3 times as old as the other. Their ages add up to 24. How old is each sibling?",
+      "simpleExplanation": "One sibling is 3 times as old as the other. Their ages add up to 24. How old is each sibling? **Answer:** Younger = **6**, Older = **18**",
+      "detailedExplanation": "**Puzzle:** One sibling is 3 times as old as the other. Their ages add up to 24. How old is each sibling?\n\n**Hint:** Set younger = x; older = 3x.\n\n**Verified Solution:** Younger = **6**, Older = **18**\n\n**Step-by-Step Reasoning:** x + 3x = 24 → 4x = 24 → x = 6. Older = 3 × 6 = 18. Check sum: 6 + 18 = 24.",
+      "practicalExample": "x + 3x = 24 → 4x = 24 → x = 6. Older = 3 × 6 = 18. Check sum: 6 + 18 = 24.",
+      "puzzleType": "Algebra",
+      "hint": "Set younger = x; older = 3x.",
+      "solution": "Younger = **6**, Older = **18**",
+      "stepByStepExplanation": "x + 3x = 24 → 4x = 24 → x = 6. Older = 3 × 6 = 18. Check sum: 6 + 18 = 24.",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "One sibling is 3 times as old as the other. Their ages add up to 24. How old is each sibling?"
+      ],
+      "searchKeywords": [
+        "age ratio puzzle #2",
+        "mathematical puzzles",
+        "algebra"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_gen_17",
+      "canonicalName": "Handshake Puzzle (n=8)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Mathematical Puzzles",
+      "definition": "In a meeting of 8 people, everyone shakes hands with everyone else exactly once. How many handshakes happen?",
+      "simpleExplanation": "In a meeting of 8 people, everyone shakes hands with everyone else exactly once. How many handshakes happen? **Answer:** **28 handshakes**",
+      "detailedExplanation": "**Puzzle:** In a meeting of 8 people, everyone shakes hands with everyone else exactly once. How many handshakes happen?\n\n**Hint:** Use n(n−1)/2 with n=8.\n\n**Verified Solution:** **28 handshakes**\n\n**Step-by-Step Reasoning:** Each of the 8 people shakes hands with 7 others; divide by 2 for unordered pairs: 8 × 7 ÷ 2 = 28.",
+      "practicalExample": "Each of the 8 people shakes hands with 7 others; divide by 2 for unordered pairs: 8 × 7 ÷ 2 = 28.",
+      "puzzleType": "Combinatorics",
+      "hint": "Use n(n−1)/2 with n=8.",
+      "solution": "**28 handshakes**",
+      "stepByStepExplanation": "Each of the 8 people shakes hands with 7 others; divide by 2 for unordered pairs: 8 × 7 ÷ 2 = 28.",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "In a meeting of 8 people, everyone shakes hands with everyone else exactly once. How many handshakes happen?"
+      ],
+      "searchKeywords": [
+        "handshake puzzle (n=8)",
+        "mathematical puzzles",
+        "combinatorics"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_gen_18",
+      "canonicalName": "Line Ranking Puzzle #3",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Analytical Puzzles",
+      "definition": "A student is 7th from the left end and 12th from the right end of a straight line. How many students are in the line?",
+      "simpleExplanation": "A student is 7th from the left end and 12th from the right end of a straight line. How many students are in the line? **Answer:** **18 people**",
+      "detailedExplanation": "**Puzzle:** A student is 7th from the left end and 12th from the right end of a straight line. How many students are in the line?\n\n**Hint:** Don’t count the same person twice!\n\n**Verified Solution:** **18 people**\n\n**Step-by-Step Reasoning:** Left rank + Right rank − 1 = 7 + 12 − 1 = 18.",
+      "practicalExample": "Left rank + Right rank − 1 = 7 + 12 − 1 = 18.",
+      "puzzleType": "Order & Ranking",
+      "hint": "Don’t count the same person twice!",
+      "solution": "**18 people**",
+      "stepByStepExplanation": "Left rank + Right rank − 1 = 7 + 12 − 1 = 18.",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "A student is 7th from the left end and 12th from the right end of a straight line. How many students are in the line?"
+      ],
+      "searchKeywords": [
+        "line ranking puzzle #3",
+        "analytical puzzles",
+        "order & ranking"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_gen_19",
+      "canonicalName": "Item Pair Difference Puzzle #3",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Mathematical Puzzles",
+      "definition": "A pen and a notebook cost ₹60 together. The notebook costs ₹30 more than the pen. How much does each cost?",
+      "simpleExplanation": "A pen and a notebook cost ₹60 together. The notebook costs ₹30 more than the pen. How much does each cost? **Answer:** Smaller = **15**, Larger = **45**",
+      "detailedExplanation": "**Puzzle:** A pen and a notebook cost ₹60 together. The notebook costs ₹30 more than the pen. How much does each cost?\n\n**Hint:** Let smaller item = x; x + (x + 30) = 60.\n\n**Verified Solution:** Smaller = **15**, Larger = **45**\n\n**Step-by-Step Reasoning:** 2x + 30 = 60 → 2x = 30 → x = 15. Check: 15 + 45 = 60 and 45 − 15 = 30.",
+      "practicalExample": "2x + 30 = 60 → 2x = 30 → x = 15. Check: 15 + 45 = 60 and 45 − 15 = 30.",
+      "puzzleType": "Algebra",
+      "hint": "Let smaller item = x; x + (x + 30) = 60.",
+      "solution": "Smaller = **15**, Larger = **45**",
+      "stepByStepExplanation": "2x + 30 = 60 → 2x = 30 → x = 15. Check: 15 + 45 = 60 and 45 − 15 = 30.",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "A pen and a notebook cost ₹60 together. The notebook costs ₹30 more than the pen. How much does each cost?"
+      ],
+      "searchKeywords": [
+        "item pair difference puzzle #3",
+        "mathematical puzzles",
+        "algebra"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_gen_20",
+      "canonicalName": "Pigeonhole Sock Draw (5 Colors)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Brain Teasers",
+      "definition": "A dark drawer holds socks in 5 different colors. How many must you grab blindly to guarantee at least one matching pair?",
+      "simpleExplanation": "A dark drawer holds socks in 5 different colors. How many must you grab blindly to guarantee at least one matching pair? **Answer:** **6 socks**",
+      "detailedExplanation": "**Puzzle:** A dark drawer holds socks in 5 different colors. How many must you grab blindly to guarantee at least one matching pair?\n\n**Hint:** Worst case picks 1 of each color first.\n\n**Verified Solution:** **6 socks**\n\n**Step-by-Step Reasoning:** Worst case pulls 1 sock from each of the 5 distinct colors. The very next sock (5 + 1 = 6) guarantees a matching pair!",
+      "practicalExample": "Worst case pulls 1 sock from each of the 5 distinct colors. The very next sock (5 + 1 = 6) guarantees a matching pair!",
+      "puzzleType": "Pigeonhole Principle",
+      "hint": "Worst case picks 1 of each color first.",
+      "solution": "**6 socks**",
+      "stepByStepExplanation": "Worst case pulls 1 sock from each of the 5 distinct colors. The very next sock (5 + 1 = 6) guarantees a matching pair!",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "A dark drawer holds socks in 5 different colors. How many must you grab blindly to guarantee at least one matching pair?"
+      ],
+      "searchKeywords": [
+        "pigeonhole sock draw (5 colors)",
+        "brain teasers",
+        "pigeonhole principle"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_gen_21",
+      "canonicalName": "Clock Angle Puzzle (4:30)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Analytical Puzzles",
+      "definition": "What is the smaller angle between the hour and minute hands of a clock at 4:30?",
+      "simpleExplanation": "What is the smaller angle between the hour and minute hands of a clock at 4:30? **Answer:** **45°**",
+      "detailedExplanation": "**Puzzle:** What is the smaller angle between the hour and minute hands of a clock at 4:30?\n\n**Hint:** Use |30H − 5.5M|.\n\n**Verified Solution:** **45°**\n\n**Step-by-Step Reasoning:** |30(4) − 5.5(30)| = |120 − 165| = 45°. Smaller interior angle = 45°.",
+      "practicalExample": "|30(4) − 5.5(30)| = |120 − 165| = 45°. Smaller interior angle = 45°.",
+      "puzzleType": "Clocks",
+      "hint": "Use |30H − 5.5M|.",
+      "solution": "**45°**",
+      "stepByStepExplanation": "|30(4) − 5.5(30)| = |120 − 165| = 45°. Smaller interior angle = 45°.",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "What is the smaller angle between the hour and minute hands of a clock at 4:30?"
+      ],
+      "searchKeywords": [
+        "clock angle puzzle (4:30)",
+        "analytical puzzles",
+        "clocks"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_gen_22",
+      "canonicalName": "Painted 5×5×5 Cube Puzzle",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Spatial Reasoning",
+      "definition": "A 5×5×5 cube is painted red outside and sliced into 125 unit cubes. How many unit cubes have exactly 2 painted faces (and how many have 0)?",
+      "simpleExplanation": "A 5×5×5 cube is painted red outside and sliced into 125 unit cubes. How many unit cubes have exactly 2 painted faces (and how many have 0)? **Answer:** **36** cubes (2 faces painted), **27** unpainted.",
+      "detailedExplanation": "**Puzzle:** A 5×5×5 cube is painted red outside and sliced into 125 unit cubes. How many unit cubes have exactly 2 painted faces (and how many have 0)?\n\n**Hint:** 12 edges each hold (n−2) middle pieces.\n\n**Verified Solution:** **36** cubes (2 faces painted), **27** unpainted.\n\n**Step-by-Step Reasoning:** 2-face painted = 12 × (5 − 2) = 36. Unpainted core = (5 − 2)³ = 27.",
+      "practicalExample": "2-face painted = 12 × (5 − 2) = 36. Unpainted core = (5 − 2)³ = 27.",
+      "puzzleType": "3D Geometry",
+      "hint": "12 edges each hold (n−2) middle pieces.",
+      "solution": "**36** cubes (2 faces painted), **27** unpainted.",
+      "stepByStepExplanation": "2-face painted = 12 × (5 − 2) = 36. Unpainted core = (5 − 2)³ = 27.",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "A 5×5×5 cube is painted red outside and sliced into 125 unit cubes. How many unit cubes have exactly 2 painted faces (and how many have 0)?"
+      ],
+      "searchKeywords": [
+        "painted 5×5×5 cube puzzle",
+        "spatial reasoning",
+        "3d geometry"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_gen_23",
+      "canonicalName": "Teamwork Speed Puzzle #3",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Mathematical Puzzles",
+      "definition": "If two identical workers each take 8 days alone to finish a task, how many days do they take working together at steady pace?",
+      "simpleExplanation": "If two identical workers each take 8 days alone to finish a task, how many days do they take working together at steady pace? **Answer:** **4 days**",
+      "detailedExplanation": "**Puzzle:** If two identical workers each take 8 days alone to finish a task, how many days do they take working together at steady pace?\n\n**Hint:** Add rates: 1/A + 1/B.\n\n**Verified Solution:** **4 days**\n\n**Step-by-Step Reasoning:** Each finishes 1/8 of the job per day. Together: 1/8 + 1/8 = 2/8 = 1/4 → 4 days.",
+      "practicalExample": "Each finishes 1/8 of the job per day. Together: 1/8 + 1/8 = 2/8 = 1/4 → 4 days.",
+      "puzzleType": "Work & Rate",
+      "hint": "Add rates: 1/A + 1/B.",
+      "solution": "**4 days**",
+      "stepByStepExplanation": "Each finishes 1/8 of the job per day. Together: 1/8 + 1/8 = 2/8 = 1/4 → 4 days.",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "If two identical workers each take 8 days alone to finish a task, how many days do they take working together at steady pace?"
+      ],
+      "searchKeywords": [
+        "teamwork speed puzzle #3",
+        "mathematical puzzles",
+        "work & rate"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_gen_24",
+      "canonicalName": "Age Ratio Puzzle #3",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Mathematical Puzzles",
+      "definition": "One sibling is 3 times as old as the other. Their ages add up to 28. How old is each sibling?",
+      "simpleExplanation": "One sibling is 3 times as old as the other. Their ages add up to 28. How old is each sibling? **Answer:** Younger = **7**, Older = **21**",
+      "detailedExplanation": "**Puzzle:** One sibling is 3 times as old as the other. Their ages add up to 28. How old is each sibling?\n\n**Hint:** Set younger = x; older = 3x.\n\n**Verified Solution:** Younger = **7**, Older = **21**\n\n**Step-by-Step Reasoning:** x + 3x = 28 → 4x = 28 → x = 7. Older = 3 × 7 = 21. Check sum: 7 + 21 = 28.",
+      "practicalExample": "x + 3x = 28 → 4x = 28 → x = 7. Older = 3 × 7 = 21. Check sum: 7 + 21 = 28.",
+      "puzzleType": "Algebra",
+      "hint": "Set younger = x; older = 3x.",
+      "solution": "Younger = **7**, Older = **21**",
+      "stepByStepExplanation": "x + 3x = 28 → 4x = 28 → x = 7. Older = 3 × 7 = 21. Check sum: 7 + 21 = 28.",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "One sibling is 3 times as old as the other. Their ages add up to 28. How old is each sibling?"
+      ],
+      "searchKeywords": [
+        "age ratio puzzle #3",
+        "mathematical puzzles",
+        "algebra"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_gen_25",
+      "canonicalName": "Handshake Puzzle (n=9)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Mathematical Puzzles",
+      "definition": "In a meeting of 9 people, everyone shakes hands with everyone else exactly once. How many handshakes happen?",
+      "simpleExplanation": "In a meeting of 9 people, everyone shakes hands with everyone else exactly once. How many handshakes happen? **Answer:** **36 handshakes**",
+      "detailedExplanation": "**Puzzle:** In a meeting of 9 people, everyone shakes hands with everyone else exactly once. How many handshakes happen?\n\n**Hint:** Use n(n−1)/2 with n=9.\n\n**Verified Solution:** **36 handshakes**\n\n**Step-by-Step Reasoning:** Each of the 9 people shakes hands with 8 others; divide by 2 for unordered pairs: 9 × 8 ÷ 2 = 36.",
+      "practicalExample": "Each of the 9 people shakes hands with 8 others; divide by 2 for unordered pairs: 9 × 8 ÷ 2 = 36.",
+      "puzzleType": "Combinatorics",
+      "hint": "Use n(n−1)/2 with n=9.",
+      "solution": "**36 handshakes**",
+      "stepByStepExplanation": "Each of the 9 people shakes hands with 8 others; divide by 2 for unordered pairs: 9 × 8 ÷ 2 = 36.",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "In a meeting of 9 people, everyone shakes hands with everyone else exactly once. How many handshakes happen?"
+      ],
+      "searchKeywords": [
+        "handshake puzzle (n=9)",
+        "mathematical puzzles",
+        "combinatorics"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_gen_26",
+      "canonicalName": "Line Ranking Puzzle #4",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Analytical Puzzles",
+      "definition": "A student is 8th from the left end and 14th from the right end of a straight line. How many students are in the line?",
+      "simpleExplanation": "A student is 8th from the left end and 14th from the right end of a straight line. How many students are in the line? **Answer:** **21 people**",
+      "detailedExplanation": "**Puzzle:** A student is 8th from the left end and 14th from the right end of a straight line. How many students are in the line?\n\n**Hint:** Don’t count the same person twice!\n\n**Verified Solution:** **21 people**\n\n**Step-by-Step Reasoning:** Left rank + Right rank − 1 = 8 + 14 − 1 = 21.",
+      "practicalExample": "Left rank + Right rank − 1 = 8 + 14 − 1 = 21.",
+      "puzzleType": "Order & Ranking",
+      "hint": "Don’t count the same person twice!",
+      "solution": "**21 people**",
+      "stepByStepExplanation": "Left rank + Right rank − 1 = 8 + 14 − 1 = 21.",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "A student is 8th from the left end and 14th from the right end of a straight line. How many students are in the line?"
+      ],
+      "searchKeywords": [
+        "line ranking puzzle #4",
+        "analytical puzzles",
+        "order & ranking"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_gen_27",
+      "canonicalName": "Item Pair Difference Puzzle #4",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Mathematical Puzzles",
+      "definition": "A pen and a notebook cost ₹80 together. The notebook costs ₹40 more than the pen. How much does each cost?",
+      "simpleExplanation": "A pen and a notebook cost ₹80 together. The notebook costs ₹40 more than the pen. How much does each cost? **Answer:** Smaller = **20**, Larger = **60**",
+      "detailedExplanation": "**Puzzle:** A pen and a notebook cost ₹80 together. The notebook costs ₹40 more than the pen. How much does each cost?\n\n**Hint:** Let smaller item = x; x + (x + 40) = 80.\n\n**Verified Solution:** Smaller = **20**, Larger = **60**\n\n**Step-by-Step Reasoning:** 2x + 40 = 80 → 2x = 40 → x = 20. Check: 20 + 60 = 80 and 60 − 20 = 40.",
+      "practicalExample": "2x + 40 = 80 → 2x = 40 → x = 20. Check: 20 + 60 = 80 and 60 − 20 = 40.",
+      "puzzleType": "Algebra",
+      "hint": "Let smaller item = x; x + (x + 40) = 80.",
+      "solution": "Smaller = **20**, Larger = **60**",
+      "stepByStepExplanation": "2x + 40 = 80 → 2x = 40 → x = 20. Check: 20 + 60 = 80 and 60 − 20 = 40.",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "A pen and a notebook cost ₹80 together. The notebook costs ₹40 more than the pen. How much does each cost?"
+      ],
+      "searchKeywords": [
+        "item pair difference puzzle #4",
+        "mathematical puzzles",
+        "algebra"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_gen_28",
+      "canonicalName": "Pigeonhole Sock Draw (6 Colors)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Brain Teasers",
+      "definition": "A dark drawer holds socks in 6 different colors. How many must you grab blindly to guarantee at least one matching pair?",
+      "simpleExplanation": "A dark drawer holds socks in 6 different colors. How many must you grab blindly to guarantee at least one matching pair? **Answer:** **7 socks**",
+      "detailedExplanation": "**Puzzle:** A dark drawer holds socks in 6 different colors. How many must you grab blindly to guarantee at least one matching pair?\n\n**Hint:** Worst case picks 1 of each color first.\n\n**Verified Solution:** **7 socks**\n\n**Step-by-Step Reasoning:** Worst case pulls 1 sock from each of the 6 distinct colors. The very next sock (6 + 1 = 7) guarantees a matching pair!",
+      "practicalExample": "Worst case pulls 1 sock from each of the 6 distinct colors. The very next sock (6 + 1 = 7) guarantees a matching pair!",
+      "puzzleType": "Pigeonhole Principle",
+      "hint": "Worst case picks 1 of each color first.",
+      "solution": "**7 socks**",
+      "stepByStepExplanation": "Worst case pulls 1 sock from each of the 6 distinct colors. The very next sock (6 + 1 = 7) guarantees a matching pair!",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "A dark drawer holds socks in 6 different colors. How many must you grab blindly to guarantee at least one matching pair?"
+      ],
+      "searchKeywords": [
+        "pigeonhole sock draw (6 colors)",
+        "brain teasers",
+        "pigeonhole principle"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_gen_29",
+      "canonicalName": "Clock Angle Puzzle (5:30)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Analytical Puzzles",
+      "definition": "What is the smaller angle between the hour and minute hands of a clock at 5:30?",
+      "simpleExplanation": "What is the smaller angle between the hour and minute hands of a clock at 5:30? **Answer:** **15°**",
+      "detailedExplanation": "**Puzzle:** What is the smaller angle between the hour and minute hands of a clock at 5:30?\n\n**Hint:** Use |30H − 5.5M|.\n\n**Verified Solution:** **15°**\n\n**Step-by-Step Reasoning:** |30(5) − 5.5(30)| = |150 − 165| = 15°. Smaller interior angle = 15°.",
+      "practicalExample": "|30(5) − 5.5(30)| = |150 − 165| = 15°. Smaller interior angle = 15°.",
+      "puzzleType": "Clocks",
+      "hint": "Use |30H − 5.5M|.",
+      "solution": "**15°**",
+      "stepByStepExplanation": "|30(5) − 5.5(30)| = |150 − 165| = 15°. Smaller interior angle = 15°.",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "What is the smaller angle between the hour and minute hands of a clock at 5:30?"
+      ],
+      "searchKeywords": [
+        "clock angle puzzle (5:30)",
+        "analytical puzzles",
+        "clocks"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_gen_30",
+      "canonicalName": "Painted 6×6×6 Cube Puzzle",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Spatial Reasoning",
+      "definition": "A 6×6×6 cube is painted red outside and sliced into 216 unit cubes. How many unit cubes have exactly 2 painted faces (and how many have 0)?",
+      "simpleExplanation": "A 6×6×6 cube is painted red outside and sliced into 216 unit cubes. How many unit cubes have exactly 2 painted faces (and how many have 0)? **Answer:** **48** cubes (2 faces painted), **64** unpainted.",
+      "detailedExplanation": "**Puzzle:** A 6×6×6 cube is painted red outside and sliced into 216 unit cubes. How many unit cubes have exactly 2 painted faces (and how many have 0)?\n\n**Hint:** 12 edges each hold (n−2) middle pieces.\n\n**Verified Solution:** **48** cubes (2 faces painted), **64** unpainted.\n\n**Step-by-Step Reasoning:** 2-face painted = 12 × (6 − 2) = 48. Unpainted core = (6 − 2)³ = 64.",
+      "practicalExample": "2-face painted = 12 × (6 − 2) = 48. Unpainted core = (6 − 2)³ = 64.",
+      "puzzleType": "3D Geometry",
+      "hint": "12 edges each hold (n−2) middle pieces.",
+      "solution": "**48** cubes (2 faces painted), **64** unpainted.",
+      "stepByStepExplanation": "2-face painted = 12 × (6 − 2) = 48. Unpainted core = (6 − 2)³ = 64.",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "A 6×6×6 cube is painted red outside and sliced into 216 unit cubes. How many unit cubes have exactly 2 painted faces (and how many have 0)?"
+      ],
+      "searchKeywords": [
+        "painted 6×6×6 cube puzzle",
+        "spatial reasoning",
+        "3d geometry"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_gen_31",
+      "canonicalName": "Teamwork Speed Puzzle #4",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Mathematical Puzzles",
+      "definition": "If two identical workers each take 10 days alone to finish a task, how many days do they take working together at steady pace?",
+      "simpleExplanation": "If two identical workers each take 10 days alone to finish a task, how many days do they take working together at steady pace? **Answer:** **5 days**",
+      "detailedExplanation": "**Puzzle:** If two identical workers each take 10 days alone to finish a task, how many days do they take working together at steady pace?\n\n**Hint:** Add rates: 1/A + 1/B.\n\n**Verified Solution:** **5 days**\n\n**Step-by-Step Reasoning:** Each finishes 1/10 of the job per day. Together: 1/10 + 1/10 = 2/10 = 1/5 → 5 days.",
+      "practicalExample": "Each finishes 1/10 of the job per day. Together: 1/10 + 1/10 = 2/10 = 1/5 → 5 days.",
+      "puzzleType": "Work & Rate",
+      "hint": "Add rates: 1/A + 1/B.",
+      "solution": "**5 days**",
+      "stepByStepExplanation": "Each finishes 1/10 of the job per day. Together: 1/10 + 1/10 = 2/10 = 1/5 → 5 days.",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "If two identical workers each take 10 days alone to finish a task, how many days do they take working together at steady pace?"
+      ],
+      "searchKeywords": [
+        "teamwork speed puzzle #4",
+        "mathematical puzzles",
+        "work & rate"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_gen_32",
+      "canonicalName": "Age Ratio Puzzle #4",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Mathematical Puzzles",
+      "definition": "One sibling is 3 times as old as the other. Their ages add up to 32. How old is each sibling?",
+      "simpleExplanation": "One sibling is 3 times as old as the other. Their ages add up to 32. How old is each sibling? **Answer:** Younger = **8**, Older = **24**",
+      "detailedExplanation": "**Puzzle:** One sibling is 3 times as old as the other. Their ages add up to 32. How old is each sibling?\n\n**Hint:** Set younger = x; older = 3x.\n\n**Verified Solution:** Younger = **8**, Older = **24**\n\n**Step-by-Step Reasoning:** x + 3x = 32 → 4x = 32 → x = 8. Older = 3 × 8 = 24. Check sum: 8 + 24 = 32.",
+      "practicalExample": "x + 3x = 32 → 4x = 32 → x = 8. Older = 3 × 8 = 24. Check sum: 8 + 24 = 32.",
+      "puzzleType": "Algebra",
+      "hint": "Set younger = x; older = 3x.",
+      "solution": "Younger = **8**, Older = **24**",
+      "stepByStepExplanation": "x + 3x = 32 → 4x = 32 → x = 8. Older = 3 × 8 = 24. Check sum: 8 + 24 = 32.",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "One sibling is 3 times as old as the other. Their ages add up to 32. How old is each sibling?"
+      ],
+      "searchKeywords": [
+        "age ratio puzzle #4",
+        "mathematical puzzles",
+        "algebra"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_gen_33",
+      "canonicalName": "Handshake Puzzle (n=10)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Mathematical Puzzles",
+      "definition": "In a meeting of 10 people, everyone shakes hands with everyone else exactly once. How many handshakes happen?",
+      "simpleExplanation": "In a meeting of 10 people, everyone shakes hands with everyone else exactly once. How many handshakes happen? **Answer:** **45 handshakes**",
+      "detailedExplanation": "**Puzzle:** In a meeting of 10 people, everyone shakes hands with everyone else exactly once. How many handshakes happen?\n\n**Hint:** Use n(n−1)/2 with n=10.\n\n**Verified Solution:** **45 handshakes**\n\n**Step-by-Step Reasoning:** Each of the 10 people shakes hands with 9 others; divide by 2 for unordered pairs: 10 × 9 ÷ 2 = 45.",
+      "practicalExample": "Each of the 10 people shakes hands with 9 others; divide by 2 for unordered pairs: 10 × 9 ÷ 2 = 45.",
+      "puzzleType": "Combinatorics",
+      "hint": "Use n(n−1)/2 with n=10.",
+      "solution": "**45 handshakes**",
+      "stepByStepExplanation": "Each of the 10 people shakes hands with 9 others; divide by 2 for unordered pairs: 10 × 9 ÷ 2 = 45.",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "In a meeting of 10 people, everyone shakes hands with everyone else exactly once. How many handshakes happen?"
+      ],
+      "searchKeywords": [
+        "handshake puzzle (n=10)",
+        "mathematical puzzles",
+        "combinatorics"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_gen_34",
+      "canonicalName": "Line Ranking Puzzle #5",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Analytical Puzzles",
+      "definition": "A student is 9th from the left end and 16th from the right end of a straight line. How many students are in the line?",
+      "simpleExplanation": "A student is 9th from the left end and 16th from the right end of a straight line. How many students are in the line? **Answer:** **24 people**",
+      "detailedExplanation": "**Puzzle:** A student is 9th from the left end and 16th from the right end of a straight line. How many students are in the line?\n\n**Hint:** Don’t count the same person twice!\n\n**Verified Solution:** **24 people**\n\n**Step-by-Step Reasoning:** Left rank + Right rank − 1 = 9 + 16 − 1 = 24.",
+      "practicalExample": "Left rank + Right rank − 1 = 9 + 16 − 1 = 24.",
+      "puzzleType": "Order & Ranking",
+      "hint": "Don’t count the same person twice!",
+      "solution": "**24 people**",
+      "stepByStepExplanation": "Left rank + Right rank − 1 = 9 + 16 − 1 = 24.",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "A student is 9th from the left end and 16th from the right end of a straight line. How many students are in the line?"
+      ],
+      "searchKeywords": [
+        "line ranking puzzle #5",
+        "analytical puzzles",
+        "order & ranking"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_gen_35",
+      "canonicalName": "Item Pair Difference Puzzle #5",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Mathematical Puzzles",
+      "definition": "A pen and a notebook cost ₹100 together. The notebook costs ₹50 more than the pen. How much does each cost?",
+      "simpleExplanation": "A pen and a notebook cost ₹100 together. The notebook costs ₹50 more than the pen. How much does each cost? **Answer:** Smaller = **25**, Larger = **75**",
+      "detailedExplanation": "**Puzzle:** A pen and a notebook cost ₹100 together. The notebook costs ₹50 more than the pen. How much does each cost?\n\n**Hint:** Let smaller item = x; x + (x + 50) = 100.\n\n**Verified Solution:** Smaller = **25**, Larger = **75**\n\n**Step-by-Step Reasoning:** 2x + 50 = 100 → 2x = 50 → x = 25. Check: 25 + 75 = 100 and 75 − 25 = 50.",
+      "practicalExample": "2x + 50 = 100 → 2x = 50 → x = 25. Check: 25 + 75 = 100 and 75 − 25 = 50.",
+      "puzzleType": "Algebra",
+      "hint": "Let smaller item = x; x + (x + 50) = 100.",
+      "solution": "Smaller = **25**, Larger = **75**",
+      "stepByStepExplanation": "2x + 50 = 100 → 2x = 50 → x = 25. Check: 25 + 75 = 100 and 75 − 25 = 50.",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "A pen and a notebook cost ₹100 together. The notebook costs ₹50 more than the pen. How much does each cost?"
+      ],
+      "searchKeywords": [
+        "item pair difference puzzle #5",
+        "mathematical puzzles",
+        "algebra"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_gen_36",
+      "canonicalName": "Pigeonhole Sock Draw (7 Colors)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Brain Teasers",
+      "definition": "A dark drawer holds socks in 7 different colors. How many must you grab blindly to guarantee at least one matching pair?",
+      "simpleExplanation": "A dark drawer holds socks in 7 different colors. How many must you grab blindly to guarantee at least one matching pair? **Answer:** **8 socks**",
+      "detailedExplanation": "**Puzzle:** A dark drawer holds socks in 7 different colors. How many must you grab blindly to guarantee at least one matching pair?\n\n**Hint:** Worst case picks 1 of each color first.\n\n**Verified Solution:** **8 socks**\n\n**Step-by-Step Reasoning:** Worst case pulls 1 sock from each of the 7 distinct colors. The very next sock (7 + 1 = 8) guarantees a matching pair!",
+      "practicalExample": "Worst case pulls 1 sock from each of the 7 distinct colors. The very next sock (7 + 1 = 8) guarantees a matching pair!",
+      "puzzleType": "Pigeonhole Principle",
+      "hint": "Worst case picks 1 of each color first.",
+      "solution": "**8 socks**",
+      "stepByStepExplanation": "Worst case pulls 1 sock from each of the 7 distinct colors. The very next sock (7 + 1 = 8) guarantees a matching pair!",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "A dark drawer holds socks in 7 different colors. How many must you grab blindly to guarantee at least one matching pair?"
+      ],
+      "searchKeywords": [
+        "pigeonhole sock draw (7 colors)",
+        "brain teasers",
+        "pigeonhole principle"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_gen_37",
+      "canonicalName": "Clock Angle Puzzle (6:30)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Analytical Puzzles",
+      "definition": "What is the smaller angle between the hour and minute hands of a clock at 6:30?",
+      "simpleExplanation": "What is the smaller angle between the hour and minute hands of a clock at 6:30? **Answer:** **15°**",
+      "detailedExplanation": "**Puzzle:** What is the smaller angle between the hour and minute hands of a clock at 6:30?\n\n**Hint:** Use |30H − 5.5M|.\n\n**Verified Solution:** **15°**\n\n**Step-by-Step Reasoning:** |30(6) − 5.5(30)| = |180 − 165| = 15°. Smaller interior angle = 15°.",
+      "practicalExample": "|30(6) − 5.5(30)| = |180 − 165| = 15°. Smaller interior angle = 15°.",
+      "puzzleType": "Clocks",
+      "hint": "Use |30H − 5.5M|.",
+      "solution": "**15°**",
+      "stepByStepExplanation": "|30(6) − 5.5(30)| = |180 − 165| = 15°. Smaller interior angle = 15°.",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "What is the smaller angle between the hour and minute hands of a clock at 6:30?"
+      ],
+      "searchKeywords": [
+        "clock angle puzzle (6:30)",
+        "analytical puzzles",
+        "clocks"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_gen_38",
+      "canonicalName": "Painted 7×7×7 Cube Puzzle",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Spatial Reasoning",
+      "definition": "A 7×7×7 cube is painted red outside and sliced into 343 unit cubes. How many unit cubes have exactly 2 painted faces (and how many have 0)?",
+      "simpleExplanation": "A 7×7×7 cube is painted red outside and sliced into 343 unit cubes. How many unit cubes have exactly 2 painted faces (and how many have 0)? **Answer:** **60** cubes (2 faces painted), **125** unpainted.",
+      "detailedExplanation": "**Puzzle:** A 7×7×7 cube is painted red outside and sliced into 343 unit cubes. How many unit cubes have exactly 2 painted faces (and how many have 0)?\n\n**Hint:** 12 edges each hold (n−2) middle pieces.\n\n**Verified Solution:** **60** cubes (2 faces painted), **125** unpainted.\n\n**Step-by-Step Reasoning:** 2-face painted = 12 × (7 − 2) = 60. Unpainted core = (7 − 2)³ = 125.",
+      "practicalExample": "2-face painted = 12 × (7 − 2) = 60. Unpainted core = (7 − 2)³ = 125.",
+      "puzzleType": "3D Geometry",
+      "hint": "12 edges each hold (n−2) middle pieces.",
+      "solution": "**60** cubes (2 faces painted), **125** unpainted.",
+      "stepByStepExplanation": "2-face painted = 12 × (7 − 2) = 60. Unpainted core = (7 − 2)³ = 125.",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "A 7×7×7 cube is painted red outside and sliced into 343 unit cubes. How many unit cubes have exactly 2 painted faces (and how many have 0)?"
+      ],
+      "searchKeywords": [
+        "painted 7×7×7 cube puzzle",
+        "spatial reasoning",
+        "3d geometry"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_gen_39",
+      "canonicalName": "Teamwork Speed Puzzle #5",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Mathematical Puzzles",
+      "definition": "If two identical workers each take 12 days alone to finish a task, how many days do they take working together at steady pace?",
+      "simpleExplanation": "If two identical workers each take 12 days alone to finish a task, how many days do they take working together at steady pace? **Answer:** **6 days**",
+      "detailedExplanation": "**Puzzle:** If two identical workers each take 12 days alone to finish a task, how many days do they take working together at steady pace?\n\n**Hint:** Add rates: 1/A + 1/B.\n\n**Verified Solution:** **6 days**\n\n**Step-by-Step Reasoning:** Each finishes 1/12 of the job per day. Together: 1/12 + 1/12 = 2/12 = 1/6 → 6 days.",
+      "practicalExample": "Each finishes 1/12 of the job per day. Together: 1/12 + 1/12 = 2/12 = 1/6 → 6 days.",
+      "puzzleType": "Work & Rate",
+      "hint": "Add rates: 1/A + 1/B.",
+      "solution": "**6 days**",
+      "stepByStepExplanation": "Each finishes 1/12 of the job per day. Together: 1/12 + 1/12 = 2/12 = 1/6 → 6 days.",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "If two identical workers each take 12 days alone to finish a task, how many days do they take working together at steady pace?"
+      ],
+      "searchKeywords": [
+        "teamwork speed puzzle #5",
+        "mathematical puzzles",
+        "work & rate"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_gen_40",
+      "canonicalName": "Age Ratio Puzzle #5",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Mathematical Puzzles",
+      "definition": "One sibling is 3 times as old as the other. Their ages add up to 36. How old is each sibling?",
+      "simpleExplanation": "One sibling is 3 times as old as the other. Their ages add up to 36. How old is each sibling? **Answer:** Younger = **9**, Older = **27**",
+      "detailedExplanation": "**Puzzle:** One sibling is 3 times as old as the other. Their ages add up to 36. How old is each sibling?\n\n**Hint:** Set younger = x; older = 3x.\n\n**Verified Solution:** Younger = **9**, Older = **27**\n\n**Step-by-Step Reasoning:** x + 3x = 36 → 4x = 36 → x = 9. Older = 3 × 9 = 27. Check sum: 9 + 27 = 36.",
+      "practicalExample": "x + 3x = 36 → 4x = 36 → x = 9. Older = 3 × 9 = 27. Check sum: 9 + 27 = 36.",
+      "puzzleType": "Algebra",
+      "hint": "Set younger = x; older = 3x.",
+      "solution": "Younger = **9**, Older = **27**",
+      "stepByStepExplanation": "x + 3x = 36 → 4x = 36 → x = 9. Older = 3 × 9 = 27. Check sum: 9 + 27 = 36.",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "One sibling is 3 times as old as the other. Their ages add up to 36. How old is each sibling?"
+      ],
+      "searchKeywords": [
+        "age ratio puzzle #5",
+        "mathematical puzzles",
+        "algebra"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_gen_41",
+      "canonicalName": "Handshake Puzzle (n=11)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Mathematical Puzzles",
+      "definition": "In a meeting of 11 people, everyone shakes hands with everyone else exactly once. How many handshakes happen?",
+      "simpleExplanation": "In a meeting of 11 people, everyone shakes hands with everyone else exactly once. How many handshakes happen? **Answer:** **55 handshakes**",
+      "detailedExplanation": "**Puzzle:** In a meeting of 11 people, everyone shakes hands with everyone else exactly once. How many handshakes happen?\n\n**Hint:** Use n(n−1)/2 with n=11.\n\n**Verified Solution:** **55 handshakes**\n\n**Step-by-Step Reasoning:** Each of the 11 people shakes hands with 10 others; divide by 2 for unordered pairs: 11 × 10 ÷ 2 = 55.",
+      "practicalExample": "Each of the 11 people shakes hands with 10 others; divide by 2 for unordered pairs: 11 × 10 ÷ 2 = 55.",
+      "puzzleType": "Combinatorics",
+      "hint": "Use n(n−1)/2 with n=11.",
+      "solution": "**55 handshakes**",
+      "stepByStepExplanation": "Each of the 11 people shakes hands with 10 others; divide by 2 for unordered pairs: 11 × 10 ÷ 2 = 55.",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "In a meeting of 11 people, everyone shakes hands with everyone else exactly once. How many handshakes happen?"
+      ],
+      "searchKeywords": [
+        "handshake puzzle (n=11)",
+        "mathematical puzzles",
+        "combinatorics"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_gen_42",
+      "canonicalName": "Line Ranking Puzzle #6",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Analytical Puzzles",
+      "definition": "A student is 10th from the left end and 18th from the right end of a straight line. How many students are in the line?",
+      "simpleExplanation": "A student is 10th from the left end and 18th from the right end of a straight line. How many students are in the line? **Answer:** **27 people**",
+      "detailedExplanation": "**Puzzle:** A student is 10th from the left end and 18th from the right end of a straight line. How many students are in the line?\n\n**Hint:** Don’t count the same person twice!\n\n**Verified Solution:** **27 people**\n\n**Step-by-Step Reasoning:** Left rank + Right rank − 1 = 10 + 18 − 1 = 27.",
+      "practicalExample": "Left rank + Right rank − 1 = 10 + 18 − 1 = 27.",
+      "puzzleType": "Order & Ranking",
+      "hint": "Don’t count the same person twice!",
+      "solution": "**27 people**",
+      "stepByStepExplanation": "Left rank + Right rank − 1 = 10 + 18 − 1 = 27.",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "A student is 10th from the left end and 18th from the right end of a straight line. How many students are in the line?"
+      ],
+      "searchKeywords": [
+        "line ranking puzzle #6",
+        "analytical puzzles",
+        "order & ranking"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_gen_43",
+      "canonicalName": "Item Pair Difference Puzzle #6",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Mathematical Puzzles",
+      "definition": "A pen and a notebook cost ₹120 together. The notebook costs ₹60 more than the pen. How much does each cost?",
+      "simpleExplanation": "A pen and a notebook cost ₹120 together. The notebook costs ₹60 more than the pen. How much does each cost? **Answer:** Smaller = **30**, Larger = **90**",
+      "detailedExplanation": "**Puzzle:** A pen and a notebook cost ₹120 together. The notebook costs ₹60 more than the pen. How much does each cost?\n\n**Hint:** Let smaller item = x; x + (x + 60) = 120.\n\n**Verified Solution:** Smaller = **30**, Larger = **90**\n\n**Step-by-Step Reasoning:** 2x + 60 = 120 → 2x = 60 → x = 30. Check: 30 + 90 = 120 and 90 − 30 = 60.",
+      "practicalExample": "2x + 60 = 120 → 2x = 60 → x = 30. Check: 30 + 90 = 120 and 90 − 30 = 60.",
+      "puzzleType": "Algebra",
+      "hint": "Let smaller item = x; x + (x + 60) = 120.",
+      "solution": "Smaller = **30**, Larger = **90**",
+      "stepByStepExplanation": "2x + 60 = 120 → 2x = 60 → x = 30. Check: 30 + 90 = 120 and 90 − 30 = 60.",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "A pen and a notebook cost ₹120 together. The notebook costs ₹60 more than the pen. How much does each cost?"
+      ],
+      "searchKeywords": [
+        "item pair difference puzzle #6",
+        "mathematical puzzles",
+        "algebra"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_gen_44",
+      "canonicalName": "Pigeonhole Sock Draw (8 Colors)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Brain Teasers",
+      "definition": "A dark drawer holds socks in 8 different colors. How many must you grab blindly to guarantee at least one matching pair?",
+      "simpleExplanation": "A dark drawer holds socks in 8 different colors. How many must you grab blindly to guarantee at least one matching pair? **Answer:** **9 socks**",
+      "detailedExplanation": "**Puzzle:** A dark drawer holds socks in 8 different colors. How many must you grab blindly to guarantee at least one matching pair?\n\n**Hint:** Worst case picks 1 of each color first.\n\n**Verified Solution:** **9 socks**\n\n**Step-by-Step Reasoning:** Worst case pulls 1 sock from each of the 8 distinct colors. The very next sock (8 + 1 = 9) guarantees a matching pair!",
+      "practicalExample": "Worst case pulls 1 sock from each of the 8 distinct colors. The very next sock (8 + 1 = 9) guarantees a matching pair!",
+      "puzzleType": "Pigeonhole Principle",
+      "hint": "Worst case picks 1 of each color first.",
+      "solution": "**9 socks**",
+      "stepByStepExplanation": "Worst case pulls 1 sock from each of the 8 distinct colors. The very next sock (8 + 1 = 9) guarantees a matching pair!",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "A dark drawer holds socks in 8 different colors. How many must you grab blindly to guarantee at least one matching pair?"
+      ],
+      "searchKeywords": [
+        "pigeonhole sock draw (8 colors)",
+        "brain teasers",
+        "pigeonhole principle"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_gen_45",
+      "canonicalName": "Clock Angle Puzzle (7:30)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Analytical Puzzles",
+      "definition": "What is the smaller angle between the hour and minute hands of a clock at 7:30?",
+      "simpleExplanation": "What is the smaller angle between the hour and minute hands of a clock at 7:30? **Answer:** **45°**",
+      "detailedExplanation": "**Puzzle:** What is the smaller angle between the hour and minute hands of a clock at 7:30?\n\n**Hint:** Use |30H − 5.5M|.\n\n**Verified Solution:** **45°**\n\n**Step-by-Step Reasoning:** |30(7) − 5.5(30)| = |210 − 165| = 45°. Smaller interior angle = 45°.",
+      "practicalExample": "|30(7) − 5.5(30)| = |210 − 165| = 45°. Smaller interior angle = 45°.",
+      "puzzleType": "Clocks",
+      "hint": "Use |30H − 5.5M|.",
+      "solution": "**45°**",
+      "stepByStepExplanation": "|30(7) − 5.5(30)| = |210 − 165| = 45°. Smaller interior angle = 45°.",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "What is the smaller angle between the hour and minute hands of a clock at 7:30?"
+      ],
+      "searchKeywords": [
+        "clock angle puzzle (7:30)",
+        "analytical puzzles",
+        "clocks"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_gen_46",
+      "canonicalName": "Painted 8×8×8 Cube Puzzle",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Spatial Reasoning",
+      "definition": "A 8×8×8 cube is painted red outside and sliced into 512 unit cubes. How many unit cubes have exactly 2 painted faces (and how many have 0)?",
+      "simpleExplanation": "A 8×8×8 cube is painted red outside and sliced into 512 unit cubes. How many unit cubes have exactly 2 painted faces (and how many have 0)? **Answer:** **72** cubes (2 faces painted), **216** unpainted.",
+      "detailedExplanation": "**Puzzle:** A 8×8×8 cube is painted red outside and sliced into 512 unit cubes. How many unit cubes have exactly 2 painted faces (and how many have 0)?\n\n**Hint:** 12 edges each hold (n−2) middle pieces.\n\n**Verified Solution:** **72** cubes (2 faces painted), **216** unpainted.\n\n**Step-by-Step Reasoning:** 2-face painted = 12 × (8 − 2) = 72. Unpainted core = (8 − 2)³ = 216.",
+      "practicalExample": "2-face painted = 12 × (8 − 2) = 72. Unpainted core = (8 − 2)³ = 216.",
+      "puzzleType": "3D Geometry",
+      "hint": "12 edges each hold (n−2) middle pieces.",
+      "solution": "**72** cubes (2 faces painted), **216** unpainted.",
+      "stepByStepExplanation": "2-face painted = 12 × (8 − 2) = 72. Unpainted core = (8 − 2)³ = 216.",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "A 8×8×8 cube is painted red outside and sliced into 512 unit cubes. How many unit cubes have exactly 2 painted faces (and how many have 0)?"
+      ],
+      "searchKeywords": [
+        "painted 8×8×8 cube puzzle",
+        "spatial reasoning",
+        "3d geometry"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_gen_47",
+      "canonicalName": "Teamwork Speed Puzzle #6",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Mathematical Puzzles",
+      "definition": "If two identical workers each take 14 days alone to finish a task, how many days do they take working together at steady pace?",
+      "simpleExplanation": "If two identical workers each take 14 days alone to finish a task, how many days do they take working together at steady pace? **Answer:** **7 days**",
+      "detailedExplanation": "**Puzzle:** If two identical workers each take 14 days alone to finish a task, how many days do they take working together at steady pace?\n\n**Hint:** Add rates: 1/A + 1/B.\n\n**Verified Solution:** **7 days**\n\n**Step-by-Step Reasoning:** Each finishes 1/14 of the job per day. Together: 1/14 + 1/14 = 2/14 = 1/7 → 7 days.",
+      "practicalExample": "Each finishes 1/14 of the job per day. Together: 1/14 + 1/14 = 2/14 = 1/7 → 7 days.",
+      "puzzleType": "Work & Rate",
+      "hint": "Add rates: 1/A + 1/B.",
+      "solution": "**7 days**",
+      "stepByStepExplanation": "Each finishes 1/14 of the job per day. Together: 1/14 + 1/14 = 2/14 = 1/7 → 7 days.",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "If two identical workers each take 14 days alone to finish a task, how many days do they take working together at steady pace?"
+      ],
+      "searchKeywords": [
+        "teamwork speed puzzle #6",
+        "mathematical puzzles",
+        "work & rate"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_gen_48",
+      "canonicalName": "Age Ratio Puzzle #6",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Mathematical Puzzles",
+      "definition": "One sibling is 3 times as old as the other. Their ages add up to 40. How old is each sibling?",
+      "simpleExplanation": "One sibling is 3 times as old as the other. Their ages add up to 40. How old is each sibling? **Answer:** Younger = **10**, Older = **30**",
+      "detailedExplanation": "**Puzzle:** One sibling is 3 times as old as the other. Their ages add up to 40. How old is each sibling?\n\n**Hint:** Set younger = x; older = 3x.\n\n**Verified Solution:** Younger = **10**, Older = **30**\n\n**Step-by-Step Reasoning:** x + 3x = 40 → 4x = 40 → x = 10. Older = 3 × 10 = 30. Check sum: 10 + 30 = 40.",
+      "practicalExample": "x + 3x = 40 → 4x = 40 → x = 10. Older = 3 × 10 = 30. Check sum: 10 + 30 = 40.",
+      "puzzleType": "Algebra",
+      "hint": "Set younger = x; older = 3x.",
+      "solution": "Younger = **10**, Older = **30**",
+      "stepByStepExplanation": "x + 3x = 40 → 4x = 40 → x = 10. Older = 3 × 10 = 30. Check sum: 10 + 30 = 40.",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "One sibling is 3 times as old as the other. Their ages add up to 40. How old is each sibling?"
+      ],
+      "searchKeywords": [
+        "age ratio puzzle #6",
+        "mathematical puzzles",
+        "algebra"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_gen_49",
+      "canonicalName": "Handshake Puzzle (n=12)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Mathematical Puzzles",
+      "definition": "In a meeting of 12 people, everyone shakes hands with everyone else exactly once. How many handshakes happen?",
+      "simpleExplanation": "In a meeting of 12 people, everyone shakes hands with everyone else exactly once. How many handshakes happen? **Answer:** **66 handshakes**",
+      "detailedExplanation": "**Puzzle:** In a meeting of 12 people, everyone shakes hands with everyone else exactly once. How many handshakes happen?\n\n**Hint:** Use n(n−1)/2 with n=12.\n\n**Verified Solution:** **66 handshakes**\n\n**Step-by-Step Reasoning:** Each of the 12 people shakes hands with 11 others; divide by 2 for unordered pairs: 12 × 11 ÷ 2 = 66.",
+      "practicalExample": "Each of the 12 people shakes hands with 11 others; divide by 2 for unordered pairs: 12 × 11 ÷ 2 = 66.",
+      "puzzleType": "Combinatorics",
+      "hint": "Use n(n−1)/2 with n=12.",
+      "solution": "**66 handshakes**",
+      "stepByStepExplanation": "Each of the 12 people shakes hands with 11 others; divide by 2 for unordered pairs: 12 × 11 ÷ 2 = 66.",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "In a meeting of 12 people, everyone shakes hands with everyone else exactly once. How many handshakes happen?"
+      ],
+      "searchKeywords": [
+        "handshake puzzle (n=12)",
+        "mathematical puzzles",
+        "combinatorics"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_gen_50",
+      "canonicalName": "Line Ranking Puzzle #7",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Analytical Puzzles",
+      "definition": "A student is 11th from the left end and 20th from the right end of a straight line. How many students are in the line?",
+      "simpleExplanation": "A student is 11th from the left end and 20th from the right end of a straight line. How many students are in the line? **Answer:** **30 people**",
+      "detailedExplanation": "**Puzzle:** A student is 11th from the left end and 20th from the right end of a straight line. How many students are in the line?\n\n**Hint:** Don’t count the same person twice!\n\n**Verified Solution:** **30 people**\n\n**Step-by-Step Reasoning:** Left rank + Right rank − 1 = 11 + 20 − 1 = 30.",
+      "practicalExample": "Left rank + Right rank − 1 = 11 + 20 − 1 = 30.",
+      "puzzleType": "Order & Ranking",
+      "hint": "Don’t count the same person twice!",
+      "solution": "**30 people**",
+      "stepByStepExplanation": "Left rank + Right rank − 1 = 11 + 20 − 1 = 30.",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "A student is 11th from the left end and 20th from the right end of a straight line. How many students are in the line?"
+      ],
+      "searchKeywords": [
+        "line ranking puzzle #7",
+        "analytical puzzles",
+        "order & ranking"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_gen_51",
+      "canonicalName": "Item Pair Difference Puzzle #7",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Mathematical Puzzles",
+      "definition": "A pen and a notebook cost ₹140 together. The notebook costs ₹70 more than the pen. How much does each cost?",
+      "simpleExplanation": "A pen and a notebook cost ₹140 together. The notebook costs ₹70 more than the pen. How much does each cost? **Answer:** Smaller = **35**, Larger = **105**",
+      "detailedExplanation": "**Puzzle:** A pen and a notebook cost ₹140 together. The notebook costs ₹70 more than the pen. How much does each cost?\n\n**Hint:** Let smaller item = x; x + (x + 70) = 140.\n\n**Verified Solution:** Smaller = **35**, Larger = **105**\n\n**Step-by-Step Reasoning:** 2x + 70 = 140 → 2x = 70 → x = 35. Check: 35 + 105 = 140 and 105 − 35 = 70.",
+      "practicalExample": "2x + 70 = 140 → 2x = 70 → x = 35. Check: 35 + 105 = 140 and 105 − 35 = 70.",
+      "puzzleType": "Algebra",
+      "hint": "Let smaller item = x; x + (x + 70) = 140.",
+      "solution": "Smaller = **35**, Larger = **105**",
+      "stepByStepExplanation": "2x + 70 = 140 → 2x = 70 → x = 35. Check: 35 + 105 = 140 and 105 − 35 = 70.",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "A pen and a notebook cost ₹140 together. The notebook costs ₹70 more than the pen. How much does each cost?"
+      ],
+      "searchKeywords": [
+        "item pair difference puzzle #7",
+        "mathematical puzzles",
+        "algebra"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_gen_52",
+      "canonicalName": "Pigeonhole Sock Draw (9 Colors)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Brain Teasers",
+      "definition": "A dark drawer holds socks in 9 different colors. How many must you grab blindly to guarantee at least one matching pair?",
+      "simpleExplanation": "A dark drawer holds socks in 9 different colors. How many must you grab blindly to guarantee at least one matching pair? **Answer:** **10 socks**",
+      "detailedExplanation": "**Puzzle:** A dark drawer holds socks in 9 different colors. How many must you grab blindly to guarantee at least one matching pair?\n\n**Hint:** Worst case picks 1 of each color first.\n\n**Verified Solution:** **10 socks**\n\n**Step-by-Step Reasoning:** Worst case pulls 1 sock from each of the 9 distinct colors. The very next sock (9 + 1 = 10) guarantees a matching pair!",
+      "practicalExample": "Worst case pulls 1 sock from each of the 9 distinct colors. The very next sock (9 + 1 = 10) guarantees a matching pair!",
+      "puzzleType": "Pigeonhole Principle",
+      "hint": "Worst case picks 1 of each color first.",
+      "solution": "**10 socks**",
+      "stepByStepExplanation": "Worst case pulls 1 sock from each of the 9 distinct colors. The very next sock (9 + 1 = 10) guarantees a matching pair!",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "A dark drawer holds socks in 9 different colors. How many must you grab blindly to guarantee at least one matching pair?"
+      ],
+      "searchKeywords": [
+        "pigeonhole sock draw (9 colors)",
+        "brain teasers",
+        "pigeonhole principle"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_gen_53",
+      "canonicalName": "Clock Angle Puzzle (8:30)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Analytical Puzzles",
+      "definition": "What is the smaller angle between the hour and minute hands of a clock at 8:30?",
+      "simpleExplanation": "What is the smaller angle between the hour and minute hands of a clock at 8:30? **Answer:** **75°**",
+      "detailedExplanation": "**Puzzle:** What is the smaller angle between the hour and minute hands of a clock at 8:30?\n\n**Hint:** Use |30H − 5.5M|.\n\n**Verified Solution:** **75°**\n\n**Step-by-Step Reasoning:** |30(8) − 5.5(30)| = |240 − 165| = 75°. Smaller interior angle = 75°.",
+      "practicalExample": "|30(8) − 5.5(30)| = |240 − 165| = 75°. Smaller interior angle = 75°.",
+      "puzzleType": "Clocks",
+      "hint": "Use |30H − 5.5M|.",
+      "solution": "**75°**",
+      "stepByStepExplanation": "|30(8) − 5.5(30)| = |240 − 165| = 75°. Smaller interior angle = 75°.",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "What is the smaller angle between the hour and minute hands of a clock at 8:30?"
+      ],
+      "searchKeywords": [
+        "clock angle puzzle (8:30)",
+        "analytical puzzles",
+        "clocks"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_gen_54",
+      "canonicalName": "Painted 9×9×9 Cube Puzzle",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Spatial Reasoning",
+      "definition": "A 9×9×9 cube is painted red outside and sliced into 729 unit cubes. How many unit cubes have exactly 2 painted faces (and how many have 0)?",
+      "simpleExplanation": "A 9×9×9 cube is painted red outside and sliced into 729 unit cubes. How many unit cubes have exactly 2 painted faces (and how many have 0)? **Answer:** **84** cubes (2 faces painted), **343** unpainted.",
+      "detailedExplanation": "**Puzzle:** A 9×9×9 cube is painted red outside and sliced into 729 unit cubes. How many unit cubes have exactly 2 painted faces (and how many have 0)?\n\n**Hint:** 12 edges each hold (n−2) middle pieces.\n\n**Verified Solution:** **84** cubes (2 faces painted), **343** unpainted.\n\n**Step-by-Step Reasoning:** 2-face painted = 12 × (9 − 2) = 84. Unpainted core = (9 − 2)³ = 343.",
+      "practicalExample": "2-face painted = 12 × (9 − 2) = 84. Unpainted core = (9 − 2)³ = 343.",
+      "puzzleType": "3D Geometry",
+      "hint": "12 edges each hold (n−2) middle pieces.",
+      "solution": "**84** cubes (2 faces painted), **343** unpainted.",
+      "stepByStepExplanation": "2-face painted = 12 × (9 − 2) = 84. Unpainted core = (9 − 2)³ = 343.",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "A 9×9×9 cube is painted red outside and sliced into 729 unit cubes. How many unit cubes have exactly 2 painted faces (and how many have 0)?"
+      ],
+      "searchKeywords": [
+        "painted 9×9×9 cube puzzle",
+        "spatial reasoning",
+        "3d geometry"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_gen_55",
+      "canonicalName": "Teamwork Speed Puzzle #7",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Mathematical Puzzles",
+      "definition": "If two identical workers each take 16 days alone to finish a task, how many days do they take working together at steady pace?",
+      "simpleExplanation": "If two identical workers each take 16 days alone to finish a task, how many days do they take working together at steady pace? **Answer:** **8 days**",
+      "detailedExplanation": "**Puzzle:** If two identical workers each take 16 days alone to finish a task, how many days do they take working together at steady pace?\n\n**Hint:** Add rates: 1/A + 1/B.\n\n**Verified Solution:** **8 days**\n\n**Step-by-Step Reasoning:** Each finishes 1/16 of the job per day. Together: 1/16 + 1/16 = 2/16 = 1/8 → 8 days.",
+      "practicalExample": "Each finishes 1/16 of the job per day. Together: 1/16 + 1/16 = 2/16 = 1/8 → 8 days.",
+      "puzzleType": "Work & Rate",
+      "hint": "Add rates: 1/A + 1/B.",
+      "solution": "**8 days**",
+      "stepByStepExplanation": "Each finishes 1/16 of the job per day. Together: 1/16 + 1/16 = 2/16 = 1/8 → 8 days.",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "If two identical workers each take 16 days alone to finish a task, how many days do they take working together at steady pace?"
+      ],
+      "searchKeywords": [
+        "teamwork speed puzzle #7",
+        "mathematical puzzles",
+        "work & rate"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_gen_56",
+      "canonicalName": "Age Ratio Puzzle #7",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Mathematical Puzzles",
+      "definition": "One sibling is 3 times as old as the other. Their ages add up to 44. How old is each sibling?",
+      "simpleExplanation": "One sibling is 3 times as old as the other. Their ages add up to 44. How old is each sibling? **Answer:** Younger = **11**, Older = **33**",
+      "detailedExplanation": "**Puzzle:** One sibling is 3 times as old as the other. Their ages add up to 44. How old is each sibling?\n\n**Hint:** Set younger = x; older = 3x.\n\n**Verified Solution:** Younger = **11**, Older = **33**\n\n**Step-by-Step Reasoning:** x + 3x = 44 → 4x = 44 → x = 11. Older = 3 × 11 = 33. Check sum: 11 + 33 = 44.",
+      "practicalExample": "x + 3x = 44 → 4x = 44 → x = 11. Older = 3 × 11 = 33. Check sum: 11 + 33 = 44.",
+      "puzzleType": "Algebra",
+      "hint": "Set younger = x; older = 3x.",
+      "solution": "Younger = **11**, Older = **33**",
+      "stepByStepExplanation": "x + 3x = 44 → 4x = 44 → x = 11. Older = 3 × 11 = 33. Check sum: 11 + 33 = 44.",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "One sibling is 3 times as old as the other. Their ages add up to 44. How old is each sibling?"
+      ],
+      "searchKeywords": [
+        "age ratio puzzle #7",
+        "mathematical puzzles",
+        "algebra"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_gen_57",
+      "canonicalName": "Handshake Puzzle (n=13)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Mathematical Puzzles",
+      "definition": "In a meeting of 13 people, everyone shakes hands with everyone else exactly once. How many handshakes happen?",
+      "simpleExplanation": "In a meeting of 13 people, everyone shakes hands with everyone else exactly once. How many handshakes happen? **Answer:** **78 handshakes**",
+      "detailedExplanation": "**Puzzle:** In a meeting of 13 people, everyone shakes hands with everyone else exactly once. How many handshakes happen?\n\n**Hint:** Use n(n−1)/2 with n=13.\n\n**Verified Solution:** **78 handshakes**\n\n**Step-by-Step Reasoning:** Each of the 13 people shakes hands with 12 others; divide by 2 for unordered pairs: 13 × 12 ÷ 2 = 78.",
+      "practicalExample": "Each of the 13 people shakes hands with 12 others; divide by 2 for unordered pairs: 13 × 12 ÷ 2 = 78.",
+      "puzzleType": "Combinatorics",
+      "hint": "Use n(n−1)/2 with n=13.",
+      "solution": "**78 handshakes**",
+      "stepByStepExplanation": "Each of the 13 people shakes hands with 12 others; divide by 2 for unordered pairs: 13 × 12 ÷ 2 = 78.",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "In a meeting of 13 people, everyone shakes hands with everyone else exactly once. How many handshakes happen?"
+      ],
+      "searchKeywords": [
+        "handshake puzzle (n=13)",
+        "mathematical puzzles",
+        "combinatorics"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_gen_58",
+      "canonicalName": "Line Ranking Puzzle #8",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Analytical Puzzles",
+      "definition": "A student is 12th from the left end and 22th from the right end of a straight line. How many students are in the line?",
+      "simpleExplanation": "A student is 12th from the left end and 22th from the right end of a straight line. How many students are in the line? **Answer:** **33 people**",
+      "detailedExplanation": "**Puzzle:** A student is 12th from the left end and 22th from the right end of a straight line. How many students are in the line?\n\n**Hint:** Don’t count the same person twice!\n\n**Verified Solution:** **33 people**\n\n**Step-by-Step Reasoning:** Left rank + Right rank − 1 = 12 + 22 − 1 = 33.",
+      "practicalExample": "Left rank + Right rank − 1 = 12 + 22 − 1 = 33.",
+      "puzzleType": "Order & Ranking",
+      "hint": "Don’t count the same person twice!",
+      "solution": "**33 people**",
+      "stepByStepExplanation": "Left rank + Right rank − 1 = 12 + 22 − 1 = 33.",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "A student is 12th from the left end and 22th from the right end of a straight line. How many students are in the line?"
+      ],
+      "searchKeywords": [
+        "line ranking puzzle #8",
+        "analytical puzzles",
+        "order & ranking"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_gen_59",
+      "canonicalName": "Item Pair Difference Puzzle #8",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Mathematical Puzzles",
+      "definition": "A pen and a notebook cost ₹160 together. The notebook costs ₹80 more than the pen. How much does each cost?",
+      "simpleExplanation": "A pen and a notebook cost ₹160 together. The notebook costs ₹80 more than the pen. How much does each cost? **Answer:** Smaller = **40**, Larger = **120**",
+      "detailedExplanation": "**Puzzle:** A pen and a notebook cost ₹160 together. The notebook costs ₹80 more than the pen. How much does each cost?\n\n**Hint:** Let smaller item = x; x + (x + 80) = 160.\n\n**Verified Solution:** Smaller = **40**, Larger = **120**\n\n**Step-by-Step Reasoning:** 2x + 80 = 160 → 2x = 80 → x = 40. Check: 40 + 120 = 160 and 120 − 40 = 80.",
+      "practicalExample": "2x + 80 = 160 → 2x = 80 → x = 40. Check: 40 + 120 = 160 and 120 − 40 = 80.",
+      "puzzleType": "Algebra",
+      "hint": "Let smaller item = x; x + (x + 80) = 160.",
+      "solution": "Smaller = **40**, Larger = **120**",
+      "stepByStepExplanation": "2x + 80 = 160 → 2x = 80 → x = 40. Check: 40 + 120 = 160 and 120 − 40 = 80.",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "A pen and a notebook cost ₹160 together. The notebook costs ₹80 more than the pen. How much does each cost?"
+      ],
+      "searchKeywords": [
+        "item pair difference puzzle #8",
+        "mathematical puzzles",
+        "algebra"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_gen_60",
+      "canonicalName": "Pigeonhole Sock Draw (10 Colors)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Brain Teasers",
+      "definition": "A dark drawer holds socks in 10 different colors. How many must you grab blindly to guarantee at least one matching pair?",
+      "simpleExplanation": "A dark drawer holds socks in 10 different colors. How many must you grab blindly to guarantee at least one matching pair? **Answer:** **11 socks**",
+      "detailedExplanation": "**Puzzle:** A dark drawer holds socks in 10 different colors. How many must you grab blindly to guarantee at least one matching pair?\n\n**Hint:** Worst case picks 1 of each color first.\n\n**Verified Solution:** **11 socks**\n\n**Step-by-Step Reasoning:** Worst case pulls 1 sock from each of the 10 distinct colors. The very next sock (10 + 1 = 11) guarantees a matching pair!",
+      "practicalExample": "Worst case pulls 1 sock from each of the 10 distinct colors. The very next sock (10 + 1 = 11) guarantees a matching pair!",
+      "puzzleType": "Pigeonhole Principle",
+      "hint": "Worst case picks 1 of each color first.",
+      "solution": "**11 socks**",
+      "stepByStepExplanation": "Worst case pulls 1 sock from each of the 10 distinct colors. The very next sock (10 + 1 = 11) guarantees a matching pair!",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "A dark drawer holds socks in 10 different colors. How many must you grab blindly to guarantee at least one matching pair?"
+      ],
+      "searchKeywords": [
+        "pigeonhole sock draw (10 colors)",
+        "brain teasers",
+        "pigeonhole principle"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_gen_61",
+      "canonicalName": "Clock Angle Puzzle (9:30)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Analytical Puzzles",
+      "definition": "What is the smaller angle between the hour and minute hands of a clock at 9:30?",
+      "simpleExplanation": "What is the smaller angle between the hour and minute hands of a clock at 9:30? **Answer:** **105°**",
+      "detailedExplanation": "**Puzzle:** What is the smaller angle between the hour and minute hands of a clock at 9:30?\n\n**Hint:** Use |30H − 5.5M|.\n\n**Verified Solution:** **105°**\n\n**Step-by-Step Reasoning:** |30(9) − 5.5(30)| = |270 − 165| = 105°. Smaller interior angle = 105°.",
+      "practicalExample": "|30(9) − 5.5(30)| = |270 − 165| = 105°. Smaller interior angle = 105°.",
+      "puzzleType": "Clocks",
+      "hint": "Use |30H − 5.5M|.",
+      "solution": "**105°**",
+      "stepByStepExplanation": "|30(9) − 5.5(30)| = |270 − 165| = 105°. Smaller interior angle = 105°.",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "What is the smaller angle between the hour and minute hands of a clock at 9:30?"
+      ],
+      "searchKeywords": [
+        "clock angle puzzle (9:30)",
+        "analytical puzzles",
+        "clocks"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_gen_62",
+      "canonicalName": "Painted 10×10×10 Cube Puzzle",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Spatial Reasoning",
+      "definition": "A 10×10×10 cube is painted red outside and sliced into 1000 unit cubes. How many unit cubes have exactly 2 painted faces (and how many have 0)?",
+      "simpleExplanation": "A 10×10×10 cube is painted red outside and sliced into 1000 unit cubes. How many unit cubes have exactly 2 painted faces (and how many have 0)? **Answer:** **96** cubes (2 faces painted), **512** unpainted.",
+      "detailedExplanation": "**Puzzle:** A 10×10×10 cube is painted red outside and sliced into 1000 unit cubes. How many unit cubes have exactly 2 painted faces (and how many have 0)?\n\n**Hint:** 12 edges each hold (n−2) middle pieces.\n\n**Verified Solution:** **96** cubes (2 faces painted), **512** unpainted.\n\n**Step-by-Step Reasoning:** 2-face painted = 12 × (10 − 2) = 96. Unpainted core = (10 − 2)³ = 512.",
+      "practicalExample": "2-face painted = 12 × (10 − 2) = 96. Unpainted core = (10 − 2)³ = 512.",
+      "puzzleType": "3D Geometry",
+      "hint": "12 edges each hold (n−2) middle pieces.",
+      "solution": "**96** cubes (2 faces painted), **512** unpainted.",
+      "stepByStepExplanation": "2-face painted = 12 × (10 − 2) = 96. Unpainted core = (10 − 2)³ = 512.",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "A 10×10×10 cube is painted red outside and sliced into 1000 unit cubes. How many unit cubes have exactly 2 painted faces (and how many have 0)?"
+      ],
+      "searchKeywords": [
+        "painted 10×10×10 cube puzzle",
+        "spatial reasoning",
+        "3d geometry"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_gen_63",
+      "canonicalName": "Teamwork Speed Puzzle #8",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Mathematical Puzzles",
+      "definition": "If two identical workers each take 18 days alone to finish a task, how many days do they take working together at steady pace?",
+      "simpleExplanation": "If two identical workers each take 18 days alone to finish a task, how many days do they take working together at steady pace? **Answer:** **9 days**",
+      "detailedExplanation": "**Puzzle:** If two identical workers each take 18 days alone to finish a task, how many days do they take working together at steady pace?\n\n**Hint:** Add rates: 1/A + 1/B.\n\n**Verified Solution:** **9 days**\n\n**Step-by-Step Reasoning:** Each finishes 1/18 of the job per day. Together: 1/18 + 1/18 = 2/18 = 1/9 → 9 days.",
+      "practicalExample": "Each finishes 1/18 of the job per day. Together: 1/18 + 1/18 = 2/18 = 1/9 → 9 days.",
+      "puzzleType": "Work & Rate",
+      "hint": "Add rates: 1/A + 1/B.",
+      "solution": "**9 days**",
+      "stepByStepExplanation": "Each finishes 1/18 of the job per day. Together: 1/18 + 1/18 = 2/18 = 1/9 → 9 days.",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "If two identical workers each take 18 days alone to finish a task, how many days do they take working together at steady pace?"
+      ],
+      "searchKeywords": [
+        "teamwork speed puzzle #8",
+        "mathematical puzzles",
+        "work & rate"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_gen_64",
+      "canonicalName": "Age Ratio Puzzle #8",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Mathematical Puzzles",
+      "definition": "One sibling is 3 times as old as the other. Their ages add up to 48. How old is each sibling?",
+      "simpleExplanation": "One sibling is 3 times as old as the other. Their ages add up to 48. How old is each sibling? **Answer:** Younger = **12**, Older = **36**",
+      "detailedExplanation": "**Puzzle:** One sibling is 3 times as old as the other. Their ages add up to 48. How old is each sibling?\n\n**Hint:** Set younger = x; older = 3x.\n\n**Verified Solution:** Younger = **12**, Older = **36**\n\n**Step-by-Step Reasoning:** x + 3x = 48 → 4x = 48 → x = 12. Older = 3 × 12 = 36. Check sum: 12 + 36 = 48.",
+      "practicalExample": "x + 3x = 48 → 4x = 48 → x = 12. Older = 3 × 12 = 36. Check sum: 12 + 36 = 48.",
+      "puzzleType": "Algebra",
+      "hint": "Set younger = x; older = 3x.",
+      "solution": "Younger = **12**, Older = **36**",
+      "stepByStepExplanation": "x + 3x = 48 → 4x = 48 → x = 12. Older = 3 × 12 = 36. Check sum: 12 + 36 = 48.",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "One sibling is 3 times as old as the other. Their ages add up to 48. How old is each sibling?"
+      ],
+      "searchKeywords": [
+        "age ratio puzzle #8",
+        "mathematical puzzles",
+        "algebra"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_gen_65",
+      "canonicalName": "Handshake Puzzle (n=14)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Mathematical Puzzles",
+      "definition": "In a meeting of 14 people, everyone shakes hands with everyone else exactly once. How many handshakes happen?",
+      "simpleExplanation": "In a meeting of 14 people, everyone shakes hands with everyone else exactly once. How many handshakes happen? **Answer:** **91 handshakes**",
+      "detailedExplanation": "**Puzzle:** In a meeting of 14 people, everyone shakes hands with everyone else exactly once. How many handshakes happen?\n\n**Hint:** Use n(n−1)/2 with n=14.\n\n**Verified Solution:** **91 handshakes**\n\n**Step-by-Step Reasoning:** Each of the 14 people shakes hands with 13 others; divide by 2 for unordered pairs: 14 × 13 ÷ 2 = 91.",
+      "practicalExample": "Each of the 14 people shakes hands with 13 others; divide by 2 for unordered pairs: 14 × 13 ÷ 2 = 91.",
+      "puzzleType": "Combinatorics",
+      "hint": "Use n(n−1)/2 with n=14.",
+      "solution": "**91 handshakes**",
+      "stepByStepExplanation": "Each of the 14 people shakes hands with 13 others; divide by 2 for unordered pairs: 14 × 13 ÷ 2 = 91.",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "In a meeting of 14 people, everyone shakes hands with everyone else exactly once. How many handshakes happen?"
+      ],
+      "searchKeywords": [
+        "handshake puzzle (n=14)",
+        "mathematical puzzles",
+        "combinatorics"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_gen_66",
+      "canonicalName": "Line Ranking Puzzle #9",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Analytical Puzzles",
+      "definition": "A student is 13th from the left end and 24th from the right end of a straight line. How many students are in the line?",
+      "simpleExplanation": "A student is 13th from the left end and 24th from the right end of a straight line. How many students are in the line? **Answer:** **36 people**",
+      "detailedExplanation": "**Puzzle:** A student is 13th from the left end and 24th from the right end of a straight line. How many students are in the line?\n\n**Hint:** Don’t count the same person twice!\n\n**Verified Solution:** **36 people**\n\n**Step-by-Step Reasoning:** Left rank + Right rank − 1 = 13 + 24 − 1 = 36.",
+      "practicalExample": "Left rank + Right rank − 1 = 13 + 24 − 1 = 36.",
+      "puzzleType": "Order & Ranking",
+      "hint": "Don’t count the same person twice!",
+      "solution": "**36 people**",
+      "stepByStepExplanation": "Left rank + Right rank − 1 = 13 + 24 − 1 = 36.",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "A student is 13th from the left end and 24th from the right end of a straight line. How many students are in the line?"
+      ],
+      "searchKeywords": [
+        "line ranking puzzle #9",
+        "analytical puzzles",
+        "order & ranking"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_gen_67",
+      "canonicalName": "Item Pair Difference Puzzle #9",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Mathematical Puzzles",
+      "definition": "A pen and a notebook cost ₹180 together. The notebook costs ₹90 more than the pen. How much does each cost?",
+      "simpleExplanation": "A pen and a notebook cost ₹180 together. The notebook costs ₹90 more than the pen. How much does each cost? **Answer:** Smaller = **45**, Larger = **135**",
+      "detailedExplanation": "**Puzzle:** A pen and a notebook cost ₹180 together. The notebook costs ₹90 more than the pen. How much does each cost?\n\n**Hint:** Let smaller item = x; x + (x + 90) = 180.\n\n**Verified Solution:** Smaller = **45**, Larger = **135**\n\n**Step-by-Step Reasoning:** 2x + 90 = 180 → 2x = 90 → x = 45. Check: 45 + 135 = 180 and 135 − 45 = 90.",
+      "practicalExample": "2x + 90 = 180 → 2x = 90 → x = 45. Check: 45 + 135 = 180 and 135 − 45 = 90.",
+      "puzzleType": "Algebra",
+      "hint": "Let smaller item = x; x + (x + 90) = 180.",
+      "solution": "Smaller = **45**, Larger = **135**",
+      "stepByStepExplanation": "2x + 90 = 180 → 2x = 90 → x = 45. Check: 45 + 135 = 180 and 135 − 45 = 90.",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "A pen and a notebook cost ₹180 together. The notebook costs ₹90 more than the pen. How much does each cost?"
+      ],
+      "searchKeywords": [
+        "item pair difference puzzle #9",
+        "mathematical puzzles",
+        "algebra"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_gen_68",
+      "canonicalName": "Pigeonhole Sock Draw (11 Colors)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Brain Teasers",
+      "definition": "A dark drawer holds socks in 11 different colors. How many must you grab blindly to guarantee at least one matching pair?",
+      "simpleExplanation": "A dark drawer holds socks in 11 different colors. How many must you grab blindly to guarantee at least one matching pair? **Answer:** **12 socks**",
+      "detailedExplanation": "**Puzzle:** A dark drawer holds socks in 11 different colors. How many must you grab blindly to guarantee at least one matching pair?\n\n**Hint:** Worst case picks 1 of each color first.\n\n**Verified Solution:** **12 socks**\n\n**Step-by-Step Reasoning:** Worst case pulls 1 sock from each of the 11 distinct colors. The very next sock (11 + 1 = 12) guarantees a matching pair!",
+      "practicalExample": "Worst case pulls 1 sock from each of the 11 distinct colors. The very next sock (11 + 1 = 12) guarantees a matching pair!",
+      "puzzleType": "Pigeonhole Principle",
+      "hint": "Worst case picks 1 of each color first.",
+      "solution": "**12 socks**",
+      "stepByStepExplanation": "Worst case pulls 1 sock from each of the 11 distinct colors. The very next sock (11 + 1 = 12) guarantees a matching pair!",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "A dark drawer holds socks in 11 different colors. How many must you grab blindly to guarantee at least one matching pair?"
+      ],
+      "searchKeywords": [
+        "pigeonhole sock draw (11 colors)",
+        "brain teasers",
+        "pigeonhole principle"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_gen_69",
+      "canonicalName": "Clock Angle Puzzle (10:30)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Analytical Puzzles",
+      "definition": "What is the smaller angle between the hour and minute hands of a clock at 10:30?",
+      "simpleExplanation": "What is the smaller angle between the hour and minute hands of a clock at 10:30? **Answer:** **135°**",
+      "detailedExplanation": "**Puzzle:** What is the smaller angle between the hour and minute hands of a clock at 10:30?\n\n**Hint:** Use |30H − 5.5M|.\n\n**Verified Solution:** **135°**\n\n**Step-by-Step Reasoning:** |30(10) − 5.5(30)| = |300 − 165| = 135°. Smaller interior angle = 135°.",
+      "practicalExample": "|30(10) − 5.5(30)| = |300 − 165| = 135°. Smaller interior angle = 135°.",
+      "puzzleType": "Clocks",
+      "hint": "Use |30H − 5.5M|.",
+      "solution": "**135°**",
+      "stepByStepExplanation": "|30(10) − 5.5(30)| = |300 − 165| = 135°. Smaller interior angle = 135°.",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "What is the smaller angle between the hour and minute hands of a clock at 10:30?"
+      ],
+      "searchKeywords": [
+        "clock angle puzzle (10:30)",
+        "analytical puzzles",
+        "clocks"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_gen_70",
+      "canonicalName": "Painted 11×11×11 Cube Puzzle",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Spatial Reasoning",
+      "definition": "A 11×11×11 cube is painted red outside and sliced into 1331 unit cubes. How many unit cubes have exactly 2 painted faces (and how many have 0)?",
+      "simpleExplanation": "A 11×11×11 cube is painted red outside and sliced into 1331 unit cubes. How many unit cubes have exactly 2 painted faces (and how many have 0)? **Answer:** **108** cubes (2 faces painted), **729** unpainted.",
+      "detailedExplanation": "**Puzzle:** A 11×11×11 cube is painted red outside and sliced into 1331 unit cubes. How many unit cubes have exactly 2 painted faces (and how many have 0)?\n\n**Hint:** 12 edges each hold (n−2) middle pieces.\n\n**Verified Solution:** **108** cubes (2 faces painted), **729** unpainted.\n\n**Step-by-Step Reasoning:** 2-face painted = 12 × (11 − 2) = 108. Unpainted core = (11 − 2)³ = 729.",
+      "practicalExample": "2-face painted = 12 × (11 − 2) = 108. Unpainted core = (11 − 2)³ = 729.",
+      "puzzleType": "3D Geometry",
+      "hint": "12 edges each hold (n−2) middle pieces.",
+      "solution": "**108** cubes (2 faces painted), **729** unpainted.",
+      "stepByStepExplanation": "2-face painted = 12 × (11 − 2) = 108. Unpainted core = (11 − 2)³ = 729.",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "A 11×11×11 cube is painted red outside and sliced into 1331 unit cubes. How many unit cubes have exactly 2 painted faces (and how many have 0)?"
+      ],
+      "searchKeywords": [
+        "painted 11×11×11 cube puzzle",
+        "spatial reasoning",
+        "3d geometry"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_gen_71",
+      "canonicalName": "Teamwork Speed Puzzle #9",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Mathematical Puzzles",
+      "definition": "If two identical workers each take 20 days alone to finish a task, how many days do they take working together at steady pace?",
+      "simpleExplanation": "If two identical workers each take 20 days alone to finish a task, how many days do they take working together at steady pace? **Answer:** **10 days**",
+      "detailedExplanation": "**Puzzle:** If two identical workers each take 20 days alone to finish a task, how many days do they take working together at steady pace?\n\n**Hint:** Add rates: 1/A + 1/B.\n\n**Verified Solution:** **10 days**\n\n**Step-by-Step Reasoning:** Each finishes 1/20 of the job per day. Together: 1/20 + 1/20 = 2/20 = 1/10 → 10 days.",
+      "practicalExample": "Each finishes 1/20 of the job per day. Together: 1/20 + 1/20 = 2/20 = 1/10 → 10 days.",
+      "puzzleType": "Work & Rate",
+      "hint": "Add rates: 1/A + 1/B.",
+      "solution": "**10 days**",
+      "stepByStepExplanation": "Each finishes 1/20 of the job per day. Together: 1/20 + 1/20 = 2/20 = 1/10 → 10 days.",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "If two identical workers each take 20 days alone to finish a task, how many days do they take working together at steady pace?"
+      ],
+      "searchKeywords": [
+        "teamwork speed puzzle #9",
+        "mathematical puzzles",
+        "work & rate"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_gen_72",
+      "canonicalName": "Age Ratio Puzzle #9",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Mathematical Puzzles",
+      "definition": "One sibling is 3 times as old as the other. Their ages add up to 52. How old is each sibling?",
+      "simpleExplanation": "One sibling is 3 times as old as the other. Their ages add up to 52. How old is each sibling? **Answer:** Younger = **13**, Older = **39**",
+      "detailedExplanation": "**Puzzle:** One sibling is 3 times as old as the other. Their ages add up to 52. How old is each sibling?\n\n**Hint:** Set younger = x; older = 3x.\n\n**Verified Solution:** Younger = **13**, Older = **39**\n\n**Step-by-Step Reasoning:** x + 3x = 52 → 4x = 52 → x = 13. Older = 3 × 13 = 39. Check sum: 13 + 39 = 52.",
+      "practicalExample": "x + 3x = 52 → 4x = 52 → x = 13. Older = 3 × 13 = 39. Check sum: 13 + 39 = 52.",
+      "puzzleType": "Algebra",
+      "hint": "Set younger = x; older = 3x.",
+      "solution": "Younger = **13**, Older = **39**",
+      "stepByStepExplanation": "x + 3x = 52 → 4x = 52 → x = 13. Older = 3 × 13 = 39. Check sum: 13 + 39 = 52.",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "One sibling is 3 times as old as the other. Their ages add up to 52. How old is each sibling?"
+      ],
+      "searchKeywords": [
+        "age ratio puzzle #9",
+        "mathematical puzzles",
+        "algebra"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_gen_73",
+      "canonicalName": "Handshake Puzzle (n=15)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Mathematical Puzzles",
+      "definition": "In a meeting of 15 people, everyone shakes hands with everyone else exactly once. How many handshakes happen?",
+      "simpleExplanation": "In a meeting of 15 people, everyone shakes hands with everyone else exactly once. How many handshakes happen? **Answer:** **105 handshakes**",
+      "detailedExplanation": "**Puzzle:** In a meeting of 15 people, everyone shakes hands with everyone else exactly once. How many handshakes happen?\n\n**Hint:** Use n(n−1)/2 with n=15.\n\n**Verified Solution:** **105 handshakes**\n\n**Step-by-Step Reasoning:** Each of the 15 people shakes hands with 14 others; divide by 2 for unordered pairs: 15 × 14 ÷ 2 = 105.",
+      "practicalExample": "Each of the 15 people shakes hands with 14 others; divide by 2 for unordered pairs: 15 × 14 ÷ 2 = 105.",
+      "puzzleType": "Combinatorics",
+      "hint": "Use n(n−1)/2 with n=15.",
+      "solution": "**105 handshakes**",
+      "stepByStepExplanation": "Each of the 15 people shakes hands with 14 others; divide by 2 for unordered pairs: 15 × 14 ÷ 2 = 105.",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "In a meeting of 15 people, everyone shakes hands with everyone else exactly once. How many handshakes happen?"
+      ],
+      "searchKeywords": [
+        "handshake puzzle (n=15)",
+        "mathematical puzzles",
+        "combinatorics"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_gen_74",
+      "canonicalName": "Line Ranking Puzzle #10",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Analytical Puzzles",
+      "definition": "A student is 14th from the left end and 26th from the right end of a straight line. How many students are in the line?",
+      "simpleExplanation": "A student is 14th from the left end and 26th from the right end of a straight line. How many students are in the line? **Answer:** **39 people**",
+      "detailedExplanation": "**Puzzle:** A student is 14th from the left end and 26th from the right end of a straight line. How many students are in the line?\n\n**Hint:** Don’t count the same person twice!\n\n**Verified Solution:** **39 people**\n\n**Step-by-Step Reasoning:** Left rank + Right rank − 1 = 14 + 26 − 1 = 39.",
+      "practicalExample": "Left rank + Right rank − 1 = 14 + 26 − 1 = 39.",
+      "puzzleType": "Order & Ranking",
+      "hint": "Don’t count the same person twice!",
+      "solution": "**39 people**",
+      "stepByStepExplanation": "Left rank + Right rank − 1 = 14 + 26 − 1 = 39.",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "A student is 14th from the left end and 26th from the right end of a straight line. How many students are in the line?"
+      ],
+      "searchKeywords": [
+        "line ranking puzzle #10",
+        "analytical puzzles",
+        "order & ranking"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_gen_75",
+      "canonicalName": "Item Pair Difference Puzzle #10",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Mathematical Puzzles",
+      "definition": "A pen and a notebook cost ₹200 together. The notebook costs ₹100 more than the pen. How much does each cost?",
+      "simpleExplanation": "A pen and a notebook cost ₹200 together. The notebook costs ₹100 more than the pen. How much does each cost? **Answer:** Smaller = **50**, Larger = **150**",
+      "detailedExplanation": "**Puzzle:** A pen and a notebook cost ₹200 together. The notebook costs ₹100 more than the pen. How much does each cost?\n\n**Hint:** Let smaller item = x; x + (x + 100) = 200.\n\n**Verified Solution:** Smaller = **50**, Larger = **150**\n\n**Step-by-Step Reasoning:** 2x + 100 = 200 → 2x = 100 → x = 50. Check: 50 + 150 = 200 and 150 − 50 = 100.",
+      "practicalExample": "2x + 100 = 200 → 2x = 100 → x = 50. Check: 50 + 150 = 200 and 150 − 50 = 100.",
+      "puzzleType": "Algebra",
+      "hint": "Let smaller item = x; x + (x + 100) = 200.",
+      "solution": "Smaller = **50**, Larger = **150**",
+      "stepByStepExplanation": "2x + 100 = 200 → 2x = 100 → x = 50. Check: 50 + 150 = 200 and 150 − 50 = 100.",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "A pen and a notebook cost ₹200 together. The notebook costs ₹100 more than the pen. How much does each cost?"
+      ],
+      "searchKeywords": [
+        "item pair difference puzzle #10",
+        "mathematical puzzles",
+        "algebra"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_gen_76",
+      "canonicalName": "Pigeonhole Sock Draw (12 Colors)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Brain Teasers",
+      "definition": "A dark drawer holds socks in 12 different colors. How many must you grab blindly to guarantee at least one matching pair?",
+      "simpleExplanation": "A dark drawer holds socks in 12 different colors. How many must you grab blindly to guarantee at least one matching pair? **Answer:** **13 socks**",
+      "detailedExplanation": "**Puzzle:** A dark drawer holds socks in 12 different colors. How many must you grab blindly to guarantee at least one matching pair?\n\n**Hint:** Worst case picks 1 of each color first.\n\n**Verified Solution:** **13 socks**\n\n**Step-by-Step Reasoning:** Worst case pulls 1 sock from each of the 12 distinct colors. The very next sock (12 + 1 = 13) guarantees a matching pair!",
+      "practicalExample": "Worst case pulls 1 sock from each of the 12 distinct colors. The very next sock (12 + 1 = 13) guarantees a matching pair!",
+      "puzzleType": "Pigeonhole Principle",
+      "hint": "Worst case picks 1 of each color first.",
+      "solution": "**13 socks**",
+      "stepByStepExplanation": "Worst case pulls 1 sock from each of the 12 distinct colors. The very next sock (12 + 1 = 13) guarantees a matching pair!",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "A dark drawer holds socks in 12 different colors. How many must you grab blindly to guarantee at least one matching pair?"
+      ],
+      "searchKeywords": [
+        "pigeonhole sock draw (12 colors)",
+        "brain teasers",
+        "pigeonhole principle"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_gen_77",
+      "canonicalName": "Clock Angle Puzzle (11:30)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Analytical Puzzles",
+      "definition": "What is the smaller angle between the hour and minute hands of a clock at 11:30?",
+      "simpleExplanation": "What is the smaller angle between the hour and minute hands of a clock at 11:30? **Answer:** **165°**",
+      "detailedExplanation": "**Puzzle:** What is the smaller angle between the hour and minute hands of a clock at 11:30?\n\n**Hint:** Use |30H − 5.5M|.\n\n**Verified Solution:** **165°**\n\n**Step-by-Step Reasoning:** |30(11) − 5.5(30)| = |330 − 165| = 165°. Smaller interior angle = 165°.",
+      "practicalExample": "|30(11) − 5.5(30)| = |330 − 165| = 165°. Smaller interior angle = 165°.",
+      "puzzleType": "Clocks",
+      "hint": "Use |30H − 5.5M|.",
+      "solution": "**165°**",
+      "stepByStepExplanation": "|30(11) − 5.5(30)| = |330 − 165| = 165°. Smaller interior angle = 165°.",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "What is the smaller angle between the hour and minute hands of a clock at 11:30?"
+      ],
+      "searchKeywords": [
+        "clock angle puzzle (11:30)",
+        "analytical puzzles",
+        "clocks"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_gen_78",
+      "canonicalName": "Painted 12×12×12 Cube Puzzle",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Spatial Reasoning",
+      "definition": "A 12×12×12 cube is painted red outside and sliced into 1728 unit cubes. How many unit cubes have exactly 2 painted faces (and how many have 0)?",
+      "simpleExplanation": "A 12×12×12 cube is painted red outside and sliced into 1728 unit cubes. How many unit cubes have exactly 2 painted faces (and how many have 0)? **Answer:** **120** cubes (2 faces painted), **1000** unpainted.",
+      "detailedExplanation": "**Puzzle:** A 12×12×12 cube is painted red outside and sliced into 1728 unit cubes. How many unit cubes have exactly 2 painted faces (and how many have 0)?\n\n**Hint:** 12 edges each hold (n−2) middle pieces.\n\n**Verified Solution:** **120** cubes (2 faces painted), **1000** unpainted.\n\n**Step-by-Step Reasoning:** 2-face painted = 12 × (12 − 2) = 120. Unpainted core = (12 − 2)³ = 1000.",
+      "practicalExample": "2-face painted = 12 × (12 − 2) = 120. Unpainted core = (12 − 2)³ = 1000.",
+      "puzzleType": "3D Geometry",
+      "hint": "12 edges each hold (n−2) middle pieces.",
+      "solution": "**120** cubes (2 faces painted), **1000** unpainted.",
+      "stepByStepExplanation": "2-face painted = 12 × (12 − 2) = 120. Unpainted core = (12 − 2)³ = 1000.",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "A 12×12×12 cube is painted red outside and sliced into 1728 unit cubes. How many unit cubes have exactly 2 painted faces (and how many have 0)?"
+      ],
+      "searchKeywords": [
+        "painted 12×12×12 cube puzzle",
+        "spatial reasoning",
+        "3d geometry"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_gen_79",
+      "canonicalName": "Teamwork Speed Puzzle #10",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Mathematical Puzzles",
+      "definition": "If two identical workers each take 22 days alone to finish a task, how many days do they take working together at steady pace?",
+      "simpleExplanation": "If two identical workers each take 22 days alone to finish a task, how many days do they take working together at steady pace? **Answer:** **11 days**",
+      "detailedExplanation": "**Puzzle:** If two identical workers each take 22 days alone to finish a task, how many days do they take working together at steady pace?\n\n**Hint:** Add rates: 1/A + 1/B.\n\n**Verified Solution:** **11 days**\n\n**Step-by-Step Reasoning:** Each finishes 1/22 of the job per day. Together: 1/22 + 1/22 = 2/22 = 1/11 → 11 days.",
+      "practicalExample": "Each finishes 1/22 of the job per day. Together: 1/22 + 1/22 = 2/22 = 1/11 → 11 days.",
+      "puzzleType": "Work & Rate",
+      "hint": "Add rates: 1/A + 1/B.",
+      "solution": "**11 days**",
+      "stepByStepExplanation": "Each finishes 1/22 of the job per day. Together: 1/22 + 1/22 = 2/22 = 1/11 → 11 days.",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "If two identical workers each take 22 days alone to finish a task, how many days do they take working together at steady pace?"
+      ],
+      "searchKeywords": [
+        "teamwork speed puzzle #10",
+        "mathematical puzzles",
+        "work & rate"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_pz_gen_80",
+      "canonicalName": "Age Ratio Puzzle #10",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "puzzles_and_riddles",
+      "topic": "Mathematical Puzzles",
+      "definition": "One sibling is 3 times as old as the other. Their ages add up to 56. How old is each sibling?",
+      "simpleExplanation": "One sibling is 3 times as old as the other. Their ages add up to 56. How old is each sibling? **Answer:** Younger = **14**, Older = **42**",
+      "detailedExplanation": "**Puzzle:** One sibling is 3 times as old as the other. Their ages add up to 56. How old is each sibling?\n\n**Hint:** Set younger = x; older = 3x.\n\n**Verified Solution:** Younger = **14**, Older = **42**\n\n**Step-by-Step Reasoning:** x + 3x = 56 → 4x = 56 → x = 14. Older = 3 × 14 = 42. Check sum: 14 + 42 = 56.",
+      "practicalExample": "x + 3x = 56 → 4x = 56 → x = 14. Older = 3 × 14 = 42. Check sum: 14 + 42 = 56.",
+      "puzzleType": "Algebra",
+      "hint": "Set younger = x; older = 3x.",
+      "solution": "Younger = **14**, Older = **42**",
+      "stepByStepExplanation": "x + 3x = 56 → 4x = 56 → x = 14. Older = 3 × 14 = 42. Check sum: 14 + 42 = 56.",
+      "relatedConcepts": [
+        "rs_ar_grid_logic_elimination",
+        "rs_ps_working_backwards"
+      ],
+      "commonQuestions": [
+        "One sibling is 3 times as old as the other. Their ages add up to 56. How old is each sibling?"
+      ],
+      "searchKeywords": [
+        "age ratio puzzle #10",
+        "mathematical puzzles",
+        "algebra"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Logic Puzzles & Riddles Reference (every solution verified step-by-step)",
+      "lastVerifiedDate": "2026-12-27"
+    }
+  ]
 }

@@ -1,6 +1,6 @@
 # DOERA AI — General-Purpose Offline Knowledge Library Architecture
 
-> **Status Notice:** Of the 12 domain directories introduced in this architecture expansion, **`education/` (`10` files, `1,154` records)**, **`career/` (`10` files, `1,082` records)**, **`lifestyle/` (`10` files, `1,035` records)**, **`health/` (`10` files, `1,034` records)**, **`entertainment/` (`10` files, `1,037` records)**, **`society/` (`10` files, `1,038` records)**, **`practical/` (`10` files, `1,048` records)**, **`environment/` (`10` files, `1,029` records)**, and **`creative/` (`10` files, `1,007` records)** are now populated (`contentStatus: "populated"`). The remaining **3 domains (`30` files)** remain **empty scaffolds only (`records: []`, `recordCount: 0`)** awaiting separate content prompts.
+> **Status Notice:** Of the 12 domain directories introduced in this architecture expansion, **`education/` (`10` files, `1,154` records)**, **`career/` (`10` files, `1,082` records)**, **`lifestyle/` (`10` files, `1,035` records)**, **`health/` (`10` files, `1,034` records)**, **`entertainment/` (`10` files, `1,037` records)**, **`society/` (`10` files, `1,038` records)**, **`practical/` (`10` files, `1,048` records)**, **`environment/` (`10` files, `1,029` records)**, **`creative/` (`10` files, `1,007` records)**, and **`reasoning/` (`10` files, `1,004` records)** are now populated (`contentStatus: "populated"`). The remaining **2 domains (`20` files)** remain **empty scaffolds only (`records: []`, `recordCount: 0`)** awaiting separate content prompts.
 
 All datasets are stored strictly as local UTF-8 JSON files under `backend/data/dictionary/` (zero MongoDB dictionary storage, zero external AI APIs, zero downloaded LLM weights).
 
@@ -166,17 +166,17 @@ All new files follow the versioned `schemaVersion: "1.0.0"` container:
 - `creative/marketing_content.json` — Marketing Content *(100 records)*
 - `creative/presentation_and_documentation.json` — Presentation and Documentation *(100 records)*
 
-#### `reasoning/` — Reasoning and Problem Solving (priority 69, 10 files)
-- `reasoning/logic_and_reasoning.json` — Logic and Reasoning *(0 records, scaffold)*
-- `reasoning/puzzles_and_riddles.json` — Puzzles and Riddles *(0 records, scaffold)*
-- `reasoning/decision_making.json` — Decision Making *(0 records, scaffold)*
-- `reasoning/everyday_calculations.json` — Everyday Calculations *(0 records, scaffold)*
-- `reasoning/critical_thinking.json` — Critical Thinking *(0 records, scaffold)*
-- `reasoning/analytical_reasoning.json` — Analytical Reasoning *(0 records, scaffold)*
-- `reasoning/problem_solving.json` — Problem Solving *(0 records, scaffold)*
-- `reasoning/estimation_and_measurement.json` — Estimation and Measurement *(0 records, scaffold)*
-- `reasoning/patterns_and_sequences.json` — Patterns and Sequences *(0 records, scaffold)*
-- `reasoning/scenario_analysis.json` — Scenario Analysis *(0 records, scaffold)*
+#### `reasoning/` — Reasoning and Problem Solving (priority 43, 10 files — **POPULATED: 1,004 records**)
+- `reasoning/logic_and_reasoning.json` — Logic and Reasoning *(104 records)*
+- `reasoning/critical_thinking.json` — Critical Thinking *(100 records)*
+- `reasoning/analytical_reasoning.json` — Analytical Reasoning *(100 records)*
+- `reasoning/problem_solving.json` — Problem Solving *(100 records)*
+- `reasoning/decision_making.json` — Decision Making *(100 records)*
+- `reasoning/scenario_analysis.json` — Scenario Analysis *(100 records)*
+- `reasoning/puzzles_and_riddles.json` — Puzzles and Riddles *(100 records)*
+- `reasoning/patterns_and_sequences.json` — Patterns and Sequences *(100 records)*
+- `reasoning/everyday_calculations.json` — Everyday Calculations *(100 records)*
+- `reasoning/estimation_and_measurement.json` — Estimation and Measurement *(100 records)*
 
 #### `general/` — Additional Human Knowledge (priority 70, 10 files)
 - `general/inventions_and_discoveries.json` — Inventions and Discoveries *(0 records, scaffold)*

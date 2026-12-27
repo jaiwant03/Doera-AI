@@ -8,14 +8,14 @@
     "domainLabel": "Reasoning and Problem Solving",
     "description": "Best/base/worst-case planning, contingency mapping, sensitivity thinking, and risk walkthroughs.",
     "schemaVersion": "1.0.0",
-    "datasetVersion": "0.1.0",
+    "datasetVersion": "1.0.0",
     "language": [
       "en"
     ],
-    "recordCount": 0,
-    "contentStatus": "scaffold_empty",
-    "lastUpdated": "2026-12-26",
-    "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+    "recordCount": 100,
+    "contentStatus": "populated",
+    "lastUpdated": "2026-12-27",
+    "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
     "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
     "specializedFieldsNote": "Optional specialized fields: assumptions, variables, branchOutcomes.",
     "recordSchema": {
@@ -42,5 +42,3406 @@
       ]
     }
   },
-  "records": []
+  "records": [
+    {
+      "id": "rs_sa_best_base_worst",
+      "canonicalName": "Best / Base / Worst Case Planning",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Scenario Planning",
+      "definition": "Three-band stress test replacing fragile single-number wishful guessing with honest adaptable plans!",
+      "simpleExplanation": "Three-band stress test replacing fragile single-number wishful guessing with honest adaptable plans!",
+      "detailedExplanation": "Three-band stress test replacing fragile single-number wishful guessing with honest adaptable plans!\n\n**Key Assumptions:** Explicitly label growth, cost & timeline guesses separately!\n\n**Variables:** Demand, cost, schedule delay, weather/external shocks\n\n**Branch Outcomes:** Best: smooth fast win • Base: realistic expected • Worst: survivable cushioned floor!",
+      "practicalExample": "Best: smooth fast win • Base: realistic expected • Worst: survivable cushioned floor!",
+      "assumptions": "Explicitly label growth, cost & timeline guesses separately!",
+      "variables": "Demand, cost, schedule delay, weather/external shocks",
+      "branchOutcomes": "Best: smooth fast win • Base: realistic expected • Worst: survivable cushioned floor!",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is best / base / worst case planning?",
+        "How do I run best / base / worst case planning?"
+      ],
+      "searchKeywords": [
+        "best / base / worst case planning",
+        "scenario planning"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_decision_tree",
+      "canonicalName": "Decision Tree Branching",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Decision Trees",
+      "definition": "Visual roadmap clarifying complex multi-step uncertain forks with crystal arithmetic!",
+      "simpleExplanation": "Visual roadmap clarifying complex multi-step uncertain forks with crystal arithmetic!",
+      "detailedExplanation": "Visual roadmap clarifying complex multi-step uncertain forks with crystal arithmetic!\n\n**Key Assumptions:** Probabilities along sibling branches MUST sum cleanly to `100%` (1.0)!\n\n**Variables:** Choice nodes (squares) • Chance nodes (circles) • Payoffs\n\n**Branch Outcomes:** Trace backwards multiplying `p × payoff` to compare expected values cleanly!",
+      "practicalExample": "Trace backwards multiplying `p × payoff` to compare expected values cleanly!",
+      "assumptions": "Probabilities along sibling branches MUST sum cleanly to `100%` (1.0)!",
+      "variables": "Choice nodes (squares) • Chance nodes (circles) • Payoffs",
+      "branchOutcomes": "Trace backwards multiplying `p × payoff` to compare expected values cleanly!",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is decision tree branching?",
+        "How do I run decision tree branching?"
+      ],
+      "searchKeywords": [
+        "decision tree branching",
+        "decision trees"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_sensitivity_analysis",
+      "canonicalName": "Sensitivity Analysis (\"Which Variable Matters Most?\")",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Quantitative Scenarios",
+      "definition": "Finds the 1–2 fragile load-bearing assumptions secretly steering your entire forecast!",
+      "simpleExplanation": "Finds the 1–2 fragile load-bearing assumptions secretly steering your entire forecast!",
+      "detailedExplanation": "Finds the 1–2 fragile load-bearing assumptions secretly steering your entire forecast!\n\n**Key Assumptions:** Hold all other inputs steady while nudging *one* input ±10%–20%!\n\n**Variables:** Price, volume, delay, churn, interest rate\n\n**Branch Outcomes:** Flat line = ignore safely; steep cliff = guard & verify relentlessly!",
+      "practicalExample": "Flat line = ignore safely; steep cliff = guard & verify relentlessly!",
+      "assumptions": "Hold all other inputs steady while nudging *one* input ±10%–20%!",
+      "variables": "Price, volume, delay, churn, interest rate",
+      "branchOutcomes": "Flat line = ignore safely; steep cliff = guard & verify relentlessly!",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is sensitivity analysis (\"which variable matters most?\")?",
+        "How do I run sensitivity analysis (\"which variable matters most?\")?"
+      ],
+      "searchKeywords": [
+        "sensitivity analysis (\"which variable matters most?\")",
+        "quantitative scenarios"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_risk_matrix_prob_impact",
+      "canonicalName": "Risk Matrix (Likelihood × Impact)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Risk Assessment",
+      "definition": "Standard calm triage map putting protective focus right where catastrophic harm hides!",
+      "simpleExplanation": "Standard calm triage map putting protective focus right where catastrophic harm hides!",
+      "detailedExplanation": "Standard calm triage map putting protective focus right where catastrophic harm hides!\n\n**Key Assumptions:** Separate *probability* honestly from *severity*!\n\n**Variables:** Likelihood (1–5) × Impact (1–5) = Priority Score\n\n**Branch Outcomes:** Low/Low: monitor • High/Low: mitigate cheaply • Low/High: insure/backup • High/High: block immediately!",
+      "practicalExample": "Low/Low: monitor • High/Low: mitigate cheaply • Low/High: insure/backup • High/High: block immediately!",
+      "assumptions": "Separate *probability* honestly from *severity*!",
+      "variables": "Likelihood (1–5) × Impact (1–5) = Priority Score",
+      "branchOutcomes": "Low/Low: monitor • High/Low: mitigate cheaply • Low/High: insure/backup • High/High: block immediately!",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is risk matrix (likelihood × impact)?",
+        "How do I run risk matrix (likelihood × impact)?"
+      ],
+      "searchKeywords": [
+        "risk matrix (likelihood × impact)",
+        "risk assessment"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_monte_carlo_concept",
+      "canonicalName": "Monte Carlo Simulation (Intuition)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Quantitative Scenarios",
+      "definition": "Replaces single fragile spreadsheet totals with rich realistic confidence bands!",
+      "simpleExplanation": "Replaces single fragile spreadsheet totals with rich realistic confidence bands!",
+      "detailedExplanation": "Replaces single fragile spreadsheet totals with rich realistic confidence bands!\n\n**Key Assumptions:** Honest input probability ranges (never fake point precision!)\n\n**Variables:** Randomly sampled uncertain inputs × thousands of trials\n\n**Branch Outcomes:** Produces full *distribution of outcomes* (e.g., \"80% chance under budget\")!",
+      "practicalExample": "Produces full *distribution of outcomes* (e.g., \"80% chance under budget\")!",
+      "assumptions": "Honest input probability ranges (never fake point precision!)",
+      "variables": "Randomly sampled uncertain inputs × thousands of trials",
+      "branchOutcomes": "Produces full *distribution of outcomes* (e.g., \"80% chance under budget\")!",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is monte carlo simulation (intuition)?",
+        "How do I run monte carlo simulation (intuition)?"
+      ],
+      "searchKeywords": [
+        "monte carlo simulation (intuition)",
+        "quantitative scenarios"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_contingency_trigger",
+      "canonicalName": "Contingency Planning With Clear Triggers",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Risk Response",
+      "definition": "Eliminates panicked 2 AM scrambling with calm pre-approved Backup Plan B!",
+      "simpleExplanation": "Eliminates panicked 2 AM scrambling with calm pre-approved Backup Plan B!",
+      "detailedExplanation": "Eliminates panicked 2 AM scrambling with calm pre-approved Backup Plan B!\n\n**Key Assumptions:** Define exact observable tripwire *before* crisis heat hits!\n\n**Variables:** Warning signal → Pre-agreed backup action → Owner\n\n**Branch Outcomes:** Example: \"If outdoor wind forecast hits >35 km/h by 8 AM → shift indoor hall automatically!\"",
+      "practicalExample": "Example: \"If outdoor wind forecast hits >35 km/h by 8 AM → shift indoor hall automatically!\"",
+      "assumptions": "Define exact observable tripwire *before* crisis heat hits!",
+      "variables": "Warning signal → Pre-agreed backup action → Owner",
+      "branchOutcomes": "Example: \"If outdoor wind forecast hits >35 km/h by 8 AM → shift indoor hall automatically!\"",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is contingency planning with clear triggers?",
+        "How do I run contingency planning with clear triggers?"
+      ],
+      "searchKeywords": [
+        "contingency planning with clear triggers",
+        "risk response"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_swot_to_action",
+      "canonicalName": "SWOT Analysis (Turned Into Actions!)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Strategic Scenarios",
+      "definition": "Classic strategic lens supercharged when converted directly into concrete decisions!",
+      "simpleExplanation": "Classic strategic lens supercharged when converted directly into concrete decisions!",
+      "detailedExplanation": "Classic strategic lens supercharged when converted directly into concrete decisions!\n\n**Key Assumptions:** Strengths/Weaknesses (internal) • Opportunities/Threats (external)\n\n**Variables:** Resources, skills, trends, competitors\n\n**Branch Outcomes:** Pair S×O (pursue!), W×T (defend/shore up!)—never leave as static bullet lists!",
+      "practicalExample": "Pair S×O (pursue!), W×T (defend/shore up!)—never leave as static bullet lists!",
+      "assumptions": "Strengths/Weaknesses (internal) • Opportunities/Threats (external)",
+      "variables": "Resources, skills, trends, competitors",
+      "branchOutcomes": "Pair S×O (pursue!), W×T (defend/shore up!)—never leave as static bullet lists!",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is swot analysis (turned into actions!)?",
+        "How do I run swot analysis (turned into actions!)?"
+      ],
+      "searchKeywords": [
+        "swot analysis (turned into actions!)",
+        "strategic scenarios"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_black_swan_resilience",
+      "canonicalName": "Building Resilience for Rare Surprises",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Risk Assessment",
+      "definition": "Shifts thinking humbly from predicting exact storms to building sturdy flexible ships!",
+      "simpleExplanation": "Shifts thinking humbly from predicting exact storms to building sturdy flexible ships!",
+      "detailedExplanation": "Shifts thinking humbly from predicting exact storms to building sturdy flexible ships!\n\n**Key Assumptions:** Don’t pretend rare unpredicted shocks have 0% chance!\n\n**Variables:** Buffer savings, modular backups, diverse suppliers\n\n**Branch Outcomes:** Fragile breaks under stress • Robust survives • Resilient adapts & grows stronger!",
+      "practicalExample": "Fragile breaks under stress • Robust survives • Resilient adapts & grows stronger!",
+      "assumptions": "Don’t pretend rare unpredicted shocks have 0% chance!",
+      "variables": "Buffer savings, modular backups, diverse suppliers",
+      "branchOutcomes": "Fragile breaks under stress • Robust survives • Resilient adapts & grows stronger!",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is building resilience for rare surprises?",
+        "How do I run building resilience for rare surprises?"
+      ],
+      "searchKeywords": [
+        "building resilience for rare surprises",
+        "risk assessment"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_break_even_scenario",
+      "canonicalName": "Break-Even Scenario Check",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Quantitative Scenarios",
+      "definition": "Example: ₹10,000 fixed, sell ₹250, cost ₹150 → `10,000 ÷ 100 = 100` units to break even!",
+      "simpleExplanation": "Example: ₹10,000 fixed, sell ₹250, cost ₹150 → `10,000 ÷ 100 = 100` units to break even!",
+      "detailedExplanation": "Example: ₹10,000 fixed, sell ₹250, cost ₹150 → `10,000 ÷ 100 = 100` units to break even!\n\n**Key Assumptions:** Fixed costs stay steady; variable cost scales per unit sold\n\n**Variables:** `Break-Even Units = Fixed Cost ÷ (Price − Variable Cost)`\n\n**Branch Outcomes:** Below break-even = loss • Equal = zero profit • Above = profit margin!",
+      "practicalExample": "Below break-even = loss • Equal = zero profit • Above = profit margin!",
+      "assumptions": "Fixed costs stay steady; variable cost scales per unit sold",
+      "variables": "`Break-Even Units = Fixed Cost ÷ (Price − Variable Cost)`",
+      "branchOutcomes": "Below break-even = loss • Equal = zero profit • Above = profit margin!",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is break-even scenario check?",
+        "How do I run break-even scenario check?"
+      ],
+      "searchKeywords": [
+        "break-even scenario check",
+        "quantitative scenarios"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_fact_vs_assumption_log",
+      "canonicalName": "Explicit Assumption Tracking Log",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Assumptions",
+      "definition": "Prevents silent unverified guesses from disguising themselves inside crisp spreadsheet tables!",
+      "simpleExplanation": "Prevents silent unverified guesses from disguising themselves inside crisp spreadsheet tables!",
+      "detailedExplanation": "Prevents silent unverified guesses from disguising themselves inside crisp spreadsheet tables!\n\n**Key Assumptions:** Every unverified input carries a confidence tag + verification date!\n\n**Variables:** Assumption • Risk if Wrong • Fast Cheap Test • Status\n\n**Branch Outcomes:** High-risk untested assumption → run tiny pilot *first* before scaling spend!",
+      "practicalExample": "High-risk untested assumption → run tiny pilot *first* before scaling spend!",
+      "assumptions": "Every unverified input carries a confidence tag + verification date!",
+      "variables": "Assumption • Risk if Wrong • Fast Cheap Test • Status",
+      "branchOutcomes": "High-risk untested assumption → run tiny pilot *first* before scaling spend!",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is explicit assumption tracking log?",
+        "How do I run explicit assumption tracking log?"
+      ],
+      "searchKeywords": [
+        "explicit assumption tracking log",
+        "assumptions"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_1",
+      "canonicalName": "Capacity Overflow Scenario",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Demand/Headcount",
+      "definition": "Scenario analysis guide for **capacity overflow scenario** (template) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **capacity overflow scenario** (template) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **capacity overflow scenario** (template) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Assume +20% surprise turnout\n\n**Variables:** Seating, bandwidth, food, staff ratio\n\n**Branch Outcomes:** Normal → Smooth; +20% → Queue spillover; +50% → Backup room",
+      "practicalExample": "Normal → Smooth; +20% → Queue spillover; +50% → Backup room",
+      "assumptions": "Assume +20% surprise turnout",
+      "variables": "Seating, bandwidth, food, staff ratio",
+      "branchOutcomes": "Normal → Smooth; +20% → Queue spillover; +50% → Backup room",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is capacity overflow scenario?",
+        "How do I run capacity overflow scenario?"
+      ],
+      "searchKeywords": [
+        "capacity overflow scenario",
+        "demand/headcount"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_2",
+      "canonicalName": "Budget Shortfall Scenario",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Financial Planning",
+      "definition": "Scenario analysis guide for **budget shortfall scenario** (template) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **budget shortfall scenario** (template) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **budget shortfall scenario** (template) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Assume −15% expected revenue/sponsor\n\n**Variables:** Fixed commitments, optional perks\n\n**Branch Outcomes:** Keep core essentials protected; trim optional extras first",
+      "practicalExample": "Keep core essentials protected; trim optional extras first",
+      "assumptions": "Assume −15% expected revenue/sponsor",
+      "variables": "Fixed commitments, optional perks",
+      "branchOutcomes": "Keep core essentials protected; trim optional extras first",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is budget shortfall scenario?",
+        "How do I run budget shortfall scenario?"
+      ],
+      "searchKeywords": [
+        "budget shortfall scenario",
+        "financial planning"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_3",
+      "canonicalName": "Schedule Slippage Scenario",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Timeline Planning",
+      "definition": "Scenario analysis guide for **schedule slippage scenario** (template) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **schedule slippage scenario** (template) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **schedule slippage scenario** (template) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Assume critical dependency arrives 1 week late\n\n**Variables:** Buffer days, parallel tasks\n\n**Branch Outcomes:** Start long-lead items early keeping critical path slack alive",
+      "practicalExample": "Start long-lead items early keeping critical path slack alive",
+      "assumptions": "Assume critical dependency arrives 1 week late",
+      "variables": "Buffer days, parallel tasks",
+      "branchOutcomes": "Start long-lead items early keeping critical path slack alive",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is schedule slippage scenario?",
+        "How do I run schedule slippage scenario?"
+      ],
+      "searchKeywords": [
+        "schedule slippage scenario",
+        "timeline planning"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_4",
+      "canonicalName": "Supplier / Vendor Outage",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Operations",
+      "definition": "Scenario analysis guide for **supplier / vendor outage** (template) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **supplier / vendor outage** (template) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **supplier / vendor outage** (template) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Single primary vendor fails 48h prior\n\n**Variables:** Lead time, backup contact, stock\n\n**Branch Outcomes:** Dual-sourcing eliminates catastrophic single-point failure",
+      "practicalExample": "Dual-sourcing eliminates catastrophic single-point failure",
+      "assumptions": "Single primary vendor fails 48h prior",
+      "variables": "Lead time, backup contact, stock",
+      "branchOutcomes": "Dual-sourcing eliminates catastrophic single-point failure",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is supplier / vendor outage?",
+        "How do I run supplier / vendor outage?"
+      ],
+      "searchKeywords": [
+        "supplier / vendor outage",
+        "operations"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_5",
+      "canonicalName": "Weather Disruption Scenario",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Outdoor Events",
+      "definition": "Scenario analysis guide for **weather disruption scenario** (template) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **weather disruption scenario** (template) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **weather disruption scenario** (template) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Sudden heavy rain or extreme heat alert\n\n**Variables:** Shelter, drainage, power safety\n\n**Branch Outcomes:** Pre-booked indoor hall keeps safety & smile intact",
+      "practicalExample": "Pre-booked indoor hall keeps safety & smile intact",
+      "assumptions": "Sudden heavy rain or extreme heat alert",
+      "variables": "Shelter, drainage, power safety",
+      "branchOutcomes": "Pre-booked indoor hall keeps safety & smile intact",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is weather disruption scenario?",
+        "How do I run weather disruption scenario?"
+      ],
+      "searchKeywords": [
+        "weather disruption scenario",
+        "outdoor events"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_6",
+      "canonicalName": "Technology Downtime Scenario",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Digital Systems",
+      "definition": "Scenario analysis guide for **technology downtime scenario** (template) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **technology downtime scenario** (template) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **technology downtime scenario** (template) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Primary Wi-Fi or API drops live\n\n**Variables:** Offline backup, hotspot, cached PDF\n\n**Branch Outcomes:** Graceful offline fallback preserves core delivery smoothly",
+      "practicalExample": "Graceful offline fallback preserves core delivery smoothly",
+      "assumptions": "Primary Wi-Fi or API drops live",
+      "variables": "Offline backup, hotspot, cached PDF",
+      "branchOutcomes": "Graceful offline fallback preserves core delivery smoothly",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is technology downtime scenario?",
+        "How do I run technology downtime scenario?"
+      ],
+      "searchKeywords": [
+        "technology downtime scenario",
+        "digital systems"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_7",
+      "canonicalName": "Key Member Absence Scenario",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Team Continuity",
+      "definition": "Scenario analysis guide for **key member absence scenario** (template) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **key member absence scenario** (template) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **key member absence scenario** (template) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Lead teammate falls ill right before demo\n\n**Variables:** Cross-training, shared docs, access\n\n**Branch Outcomes:** Shared checklists ensure zero single-person knowledge silos",
+      "practicalExample": "Shared checklists ensure zero single-person knowledge silos",
+      "assumptions": "Lead teammate falls ill right before demo",
+      "variables": "Cross-training, shared docs, access",
+      "branchOutcomes": "Shared checklists ensure zero single-person knowledge silos",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is key member absence scenario?",
+        "How do I run key member absence scenario?"
+      ],
+      "searchKeywords": [
+        "key member absence scenario",
+        "team continuity"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_8",
+      "canonicalName": "Regulatory / Policy Shift",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Compliance",
+      "definition": "Scenario analysis guide for **regulatory / policy shift** (template) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **regulatory / policy shift** (template) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **regulatory / policy shift** (template) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Rule or fee structure updates unexpectedly\n\n**Variables:** Buffer compliance review, legal check\n\n**Branch Outcomes:** Periodic official-portal check keeps operations lawful",
+      "practicalExample": "Periodic official-portal check keeps operations lawful",
+      "assumptions": "Rule or fee structure updates unexpectedly",
+      "variables": "Buffer compliance review, legal check",
+      "branchOutcomes": "Periodic official-portal check keeps operations lawful",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is regulatory / policy shift?",
+        "How do I run regulatory / policy shift?"
+      ],
+      "searchKeywords": [
+        "regulatory / policy shift",
+        "compliance"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_9",
+      "canonicalName": "Adoption Ramp-Up Scenario",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Product Launches",
+      "definition": "Scenario analysis guide for **adoption ramp-up scenario** (template) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **adoption ramp-up scenario** (template) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **adoption ramp-up scenario** (template) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Users take 2× longer than hoped to onboard\n\n**Variables:** Runway, onboarding friction, feedback\n\n**Branch Outcomes:** Iterate onboarding flow early on small beta cohort",
+      "practicalExample": "Iterate onboarding flow early on small beta cohort",
+      "assumptions": "Users take 2× longer than hoped to onboard",
+      "variables": "Runway, onboarding friction, feedback",
+      "branchOutcomes": "Iterate onboarding flow early on small beta cohort",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is adoption ramp-up scenario?",
+        "How do I run adoption ramp-up scenario?"
+      ],
+      "searchKeywords": [
+        "adoption ramp-up scenario",
+        "product launches"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_10",
+      "canonicalName": "Cost Inflation Scenario",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Long-Term Budgets",
+      "definition": "Scenario analysis guide for **cost inflation scenario** (template) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **cost inflation scenario** (template) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **cost inflation scenario** (template) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Input costs creep +5–10% annually\n\n**Variables:** Reserve buffer, annual repricing\n\n**Branch Outcomes:** Avoid multi-year fixed commitments without modest buffer",
+      "practicalExample": "Avoid multi-year fixed commitments without modest buffer",
+      "assumptions": "Input costs creep +5–10% annually",
+      "variables": "Reserve buffer, annual repricing",
+      "branchOutcomes": "Avoid multi-year fixed commitments without modest buffer",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is cost inflation scenario?",
+        "How do I run cost inflation scenario?"
+      ],
+      "searchKeywords": [
+        "cost inflation scenario",
+        "long-term budgets"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_11",
+      "canonicalName": "Capacity Overflow Scenario — Low/Base/High",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Demand/Headcount",
+      "definition": "Scenario analysis guide for **capacity overflow scenario** (low/base/high) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **capacity overflow scenario** (low/base/high) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **capacity overflow scenario** (low/base/high) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Assume +20% surprise turnout\n\n**Variables:** Seating, bandwidth, food, staff ratio\n\n**Branch Outcomes:** Normal → Smooth; +20% → Queue spillover; +50% → Backup room",
+      "practicalExample": "Normal → Smooth; +20% → Queue spillover; +50% → Backup room",
+      "assumptions": "Assume +20% surprise turnout",
+      "variables": "Seating, bandwidth, food, staff ratio",
+      "branchOutcomes": "Normal → Smooth; +20% → Queue spillover; +50% → Backup room",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is capacity overflow scenario — low/base/high?",
+        "How do I run capacity overflow scenario — low/base/high?"
+      ],
+      "searchKeywords": [
+        "capacity overflow scenario — low/base/high",
+        "demand/headcount"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_12",
+      "canonicalName": "Budget Shortfall Scenario — Low/Base/High",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Financial Planning",
+      "definition": "Scenario analysis guide for **budget shortfall scenario** (low/base/high) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **budget shortfall scenario** (low/base/high) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **budget shortfall scenario** (low/base/high) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Assume −15% expected revenue/sponsor\n\n**Variables:** Fixed commitments, optional perks\n\n**Branch Outcomes:** Keep core essentials protected; trim optional extras first",
+      "practicalExample": "Keep core essentials protected; trim optional extras first",
+      "assumptions": "Assume −15% expected revenue/sponsor",
+      "variables": "Fixed commitments, optional perks",
+      "branchOutcomes": "Keep core essentials protected; trim optional extras first",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is budget shortfall scenario — low/base/high?",
+        "How do I run budget shortfall scenario — low/base/high?"
+      ],
+      "searchKeywords": [
+        "budget shortfall scenario — low/base/high",
+        "financial planning"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_13",
+      "canonicalName": "Schedule Slippage Scenario — Low/Base/High",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Timeline Planning",
+      "definition": "Scenario analysis guide for **schedule slippage scenario** (low/base/high) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **schedule slippage scenario** (low/base/high) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **schedule slippage scenario** (low/base/high) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Assume critical dependency arrives 1 week late\n\n**Variables:** Buffer days, parallel tasks\n\n**Branch Outcomes:** Start long-lead items early keeping critical path slack alive",
+      "practicalExample": "Start long-lead items early keeping critical path slack alive",
+      "assumptions": "Assume critical dependency arrives 1 week late",
+      "variables": "Buffer days, parallel tasks",
+      "branchOutcomes": "Start long-lead items early keeping critical path slack alive",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is schedule slippage scenario — low/base/high?",
+        "How do I run schedule slippage scenario — low/base/high?"
+      ],
+      "searchKeywords": [
+        "schedule slippage scenario — low/base/high",
+        "timeline planning"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_14",
+      "canonicalName": "Supplier / Vendor Outage — Low/Base/High",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Operations",
+      "definition": "Scenario analysis guide for **supplier / vendor outage** (low/base/high) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **supplier / vendor outage** (low/base/high) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **supplier / vendor outage** (low/base/high) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Single primary vendor fails 48h prior\n\n**Variables:** Lead time, backup contact, stock\n\n**Branch Outcomes:** Dual-sourcing eliminates catastrophic single-point failure",
+      "practicalExample": "Dual-sourcing eliminates catastrophic single-point failure",
+      "assumptions": "Single primary vendor fails 48h prior",
+      "variables": "Lead time, backup contact, stock",
+      "branchOutcomes": "Dual-sourcing eliminates catastrophic single-point failure",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is supplier / vendor outage — low/base/high?",
+        "How do I run supplier / vendor outage — low/base/high?"
+      ],
+      "searchKeywords": [
+        "supplier / vendor outage — low/base/high",
+        "operations"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_15",
+      "canonicalName": "Weather Disruption Scenario — Low/Base/High",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Outdoor Events",
+      "definition": "Scenario analysis guide for **weather disruption scenario** (low/base/high) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **weather disruption scenario** (low/base/high) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **weather disruption scenario** (low/base/high) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Sudden heavy rain or extreme heat alert\n\n**Variables:** Shelter, drainage, power safety\n\n**Branch Outcomes:** Pre-booked indoor hall keeps safety & smile intact",
+      "practicalExample": "Pre-booked indoor hall keeps safety & smile intact",
+      "assumptions": "Sudden heavy rain or extreme heat alert",
+      "variables": "Shelter, drainage, power safety",
+      "branchOutcomes": "Pre-booked indoor hall keeps safety & smile intact",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is weather disruption scenario — low/base/high?",
+        "How do I run weather disruption scenario — low/base/high?"
+      ],
+      "searchKeywords": [
+        "weather disruption scenario — low/base/high",
+        "outdoor events"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_16",
+      "canonicalName": "Technology Downtime Scenario — Low/Base/High",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Digital Systems",
+      "definition": "Scenario analysis guide for **technology downtime scenario** (low/base/high) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **technology downtime scenario** (low/base/high) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **technology downtime scenario** (low/base/high) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Primary Wi-Fi or API drops live\n\n**Variables:** Offline backup, hotspot, cached PDF\n\n**Branch Outcomes:** Graceful offline fallback preserves core delivery smoothly",
+      "practicalExample": "Graceful offline fallback preserves core delivery smoothly",
+      "assumptions": "Primary Wi-Fi or API drops live",
+      "variables": "Offline backup, hotspot, cached PDF",
+      "branchOutcomes": "Graceful offline fallback preserves core delivery smoothly",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is technology downtime scenario — low/base/high?",
+        "How do I run technology downtime scenario — low/base/high?"
+      ],
+      "searchKeywords": [
+        "technology downtime scenario — low/base/high",
+        "digital systems"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_17",
+      "canonicalName": "Key Member Absence Scenario — Low/Base/High",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Team Continuity",
+      "definition": "Scenario analysis guide for **key member absence scenario** (low/base/high) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **key member absence scenario** (low/base/high) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **key member absence scenario** (low/base/high) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Lead teammate falls ill right before demo\n\n**Variables:** Cross-training, shared docs, access\n\n**Branch Outcomes:** Shared checklists ensure zero single-person knowledge silos",
+      "practicalExample": "Shared checklists ensure zero single-person knowledge silos",
+      "assumptions": "Lead teammate falls ill right before demo",
+      "variables": "Cross-training, shared docs, access",
+      "branchOutcomes": "Shared checklists ensure zero single-person knowledge silos",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is key member absence scenario — low/base/high?",
+        "How do I run key member absence scenario — low/base/high?"
+      ],
+      "searchKeywords": [
+        "key member absence scenario — low/base/high",
+        "team continuity"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_18",
+      "canonicalName": "Regulatory / Policy Shift — Low/Base/High",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Compliance",
+      "definition": "Scenario analysis guide for **regulatory / policy shift** (low/base/high) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **regulatory / policy shift** (low/base/high) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **regulatory / policy shift** (low/base/high) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Rule or fee structure updates unexpectedly\n\n**Variables:** Buffer compliance review, legal check\n\n**Branch Outcomes:** Periodic official-portal check keeps operations lawful",
+      "practicalExample": "Periodic official-portal check keeps operations lawful",
+      "assumptions": "Rule or fee structure updates unexpectedly",
+      "variables": "Buffer compliance review, legal check",
+      "branchOutcomes": "Periodic official-portal check keeps operations lawful",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is regulatory / policy shift — low/base/high?",
+        "How do I run regulatory / policy shift — low/base/high?"
+      ],
+      "searchKeywords": [
+        "regulatory / policy shift — low/base/high",
+        "compliance"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_19",
+      "canonicalName": "Adoption Ramp-Up Scenario — Low/Base/High",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Product Launches",
+      "definition": "Scenario analysis guide for **adoption ramp-up scenario** (low/base/high) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **adoption ramp-up scenario** (low/base/high) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **adoption ramp-up scenario** (low/base/high) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Users take 2× longer than hoped to onboard\n\n**Variables:** Runway, onboarding friction, feedback\n\n**Branch Outcomes:** Iterate onboarding flow early on small beta cohort",
+      "practicalExample": "Iterate onboarding flow early on small beta cohort",
+      "assumptions": "Users take 2× longer than hoped to onboard",
+      "variables": "Runway, onboarding friction, feedback",
+      "branchOutcomes": "Iterate onboarding flow early on small beta cohort",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is adoption ramp-up scenario — low/base/high?",
+        "How do I run adoption ramp-up scenario — low/base/high?"
+      ],
+      "searchKeywords": [
+        "adoption ramp-up scenario — low/base/high",
+        "product launches"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_20",
+      "canonicalName": "Cost Inflation Scenario — Low/Base/High",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Long-Term Budgets",
+      "definition": "Scenario analysis guide for **cost inflation scenario** (low/base/high) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **cost inflation scenario** (low/base/high) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **cost inflation scenario** (low/base/high) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Input costs creep +5–10% annually\n\n**Variables:** Reserve buffer, annual repricing\n\n**Branch Outcomes:** Avoid multi-year fixed commitments without modest buffer",
+      "practicalExample": "Avoid multi-year fixed commitments without modest buffer",
+      "assumptions": "Input costs creep +5–10% annually",
+      "variables": "Reserve buffer, annual repricing",
+      "branchOutcomes": "Avoid multi-year fixed commitments without modest buffer",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is cost inflation scenario — low/base/high?",
+        "How do I run cost inflation scenario — low/base/high?"
+      ],
+      "searchKeywords": [
+        "cost inflation scenario — low/base/high",
+        "long-term budgets"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_21",
+      "canonicalName": "Capacity Overflow Scenario — Trigger Plan",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Demand/Headcount",
+      "definition": "Scenario analysis guide for **capacity overflow scenario** (trigger plan) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **capacity overflow scenario** (trigger plan) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **capacity overflow scenario** (trigger plan) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Assume +20% surprise turnout\n\n**Variables:** Seating, bandwidth, food, staff ratio\n\n**Branch Outcomes:** Normal → Smooth; +20% → Queue spillover; +50% → Backup room",
+      "practicalExample": "Normal → Smooth; +20% → Queue spillover; +50% → Backup room",
+      "assumptions": "Assume +20% surprise turnout",
+      "variables": "Seating, bandwidth, food, staff ratio",
+      "branchOutcomes": "Normal → Smooth; +20% → Queue spillover; +50% → Backup room",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is capacity overflow scenario — trigger plan?",
+        "How do I run capacity overflow scenario — trigger plan?"
+      ],
+      "searchKeywords": [
+        "capacity overflow scenario — trigger plan",
+        "demand/headcount"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_22",
+      "canonicalName": "Budget Shortfall Scenario — Trigger Plan",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Financial Planning",
+      "definition": "Scenario analysis guide for **budget shortfall scenario** (trigger plan) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **budget shortfall scenario** (trigger plan) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **budget shortfall scenario** (trigger plan) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Assume −15% expected revenue/sponsor\n\n**Variables:** Fixed commitments, optional perks\n\n**Branch Outcomes:** Keep core essentials protected; trim optional extras first",
+      "practicalExample": "Keep core essentials protected; trim optional extras first",
+      "assumptions": "Assume −15% expected revenue/sponsor",
+      "variables": "Fixed commitments, optional perks",
+      "branchOutcomes": "Keep core essentials protected; trim optional extras first",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is budget shortfall scenario — trigger plan?",
+        "How do I run budget shortfall scenario — trigger plan?"
+      ],
+      "searchKeywords": [
+        "budget shortfall scenario — trigger plan",
+        "financial planning"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_23",
+      "canonicalName": "Schedule Slippage Scenario — Trigger Plan",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Timeline Planning",
+      "definition": "Scenario analysis guide for **schedule slippage scenario** (trigger plan) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **schedule slippage scenario** (trigger plan) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **schedule slippage scenario** (trigger plan) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Assume critical dependency arrives 1 week late\n\n**Variables:** Buffer days, parallel tasks\n\n**Branch Outcomes:** Start long-lead items early keeping critical path slack alive",
+      "practicalExample": "Start long-lead items early keeping critical path slack alive",
+      "assumptions": "Assume critical dependency arrives 1 week late",
+      "variables": "Buffer days, parallel tasks",
+      "branchOutcomes": "Start long-lead items early keeping critical path slack alive",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is schedule slippage scenario — trigger plan?",
+        "How do I run schedule slippage scenario — trigger plan?"
+      ],
+      "searchKeywords": [
+        "schedule slippage scenario — trigger plan",
+        "timeline planning"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_24",
+      "canonicalName": "Supplier / Vendor Outage — Trigger Plan",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Operations",
+      "definition": "Scenario analysis guide for **supplier / vendor outage** (trigger plan) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **supplier / vendor outage** (trigger plan) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **supplier / vendor outage** (trigger plan) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Single primary vendor fails 48h prior\n\n**Variables:** Lead time, backup contact, stock\n\n**Branch Outcomes:** Dual-sourcing eliminates catastrophic single-point failure",
+      "practicalExample": "Dual-sourcing eliminates catastrophic single-point failure",
+      "assumptions": "Single primary vendor fails 48h prior",
+      "variables": "Lead time, backup contact, stock",
+      "branchOutcomes": "Dual-sourcing eliminates catastrophic single-point failure",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is supplier / vendor outage — trigger plan?",
+        "How do I run supplier / vendor outage — trigger plan?"
+      ],
+      "searchKeywords": [
+        "supplier / vendor outage — trigger plan",
+        "operations"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_25",
+      "canonicalName": "Weather Disruption Scenario — Trigger Plan",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Outdoor Events",
+      "definition": "Scenario analysis guide for **weather disruption scenario** (trigger plan) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **weather disruption scenario** (trigger plan) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **weather disruption scenario** (trigger plan) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Sudden heavy rain or extreme heat alert\n\n**Variables:** Shelter, drainage, power safety\n\n**Branch Outcomes:** Pre-booked indoor hall keeps safety & smile intact",
+      "practicalExample": "Pre-booked indoor hall keeps safety & smile intact",
+      "assumptions": "Sudden heavy rain or extreme heat alert",
+      "variables": "Shelter, drainage, power safety",
+      "branchOutcomes": "Pre-booked indoor hall keeps safety & smile intact",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is weather disruption scenario — trigger plan?",
+        "How do I run weather disruption scenario — trigger plan?"
+      ],
+      "searchKeywords": [
+        "weather disruption scenario — trigger plan",
+        "outdoor events"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_26",
+      "canonicalName": "Technology Downtime Scenario — Trigger Plan",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Digital Systems",
+      "definition": "Scenario analysis guide for **technology downtime scenario** (trigger plan) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **technology downtime scenario** (trigger plan) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **technology downtime scenario** (trigger plan) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Primary Wi-Fi or API drops live\n\n**Variables:** Offline backup, hotspot, cached PDF\n\n**Branch Outcomes:** Graceful offline fallback preserves core delivery smoothly",
+      "practicalExample": "Graceful offline fallback preserves core delivery smoothly",
+      "assumptions": "Primary Wi-Fi or API drops live",
+      "variables": "Offline backup, hotspot, cached PDF",
+      "branchOutcomes": "Graceful offline fallback preserves core delivery smoothly",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is technology downtime scenario — trigger plan?",
+        "How do I run technology downtime scenario — trigger plan?"
+      ],
+      "searchKeywords": [
+        "technology downtime scenario — trigger plan",
+        "digital systems"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_27",
+      "canonicalName": "Key Member Absence Scenario — Trigger Plan",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Team Continuity",
+      "definition": "Scenario analysis guide for **key member absence scenario** (trigger plan) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **key member absence scenario** (trigger plan) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **key member absence scenario** (trigger plan) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Lead teammate falls ill right before demo\n\n**Variables:** Cross-training, shared docs, access\n\n**Branch Outcomes:** Shared checklists ensure zero single-person knowledge silos",
+      "practicalExample": "Shared checklists ensure zero single-person knowledge silos",
+      "assumptions": "Lead teammate falls ill right before demo",
+      "variables": "Cross-training, shared docs, access",
+      "branchOutcomes": "Shared checklists ensure zero single-person knowledge silos",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is key member absence scenario — trigger plan?",
+        "How do I run key member absence scenario — trigger plan?"
+      ],
+      "searchKeywords": [
+        "key member absence scenario — trigger plan",
+        "team continuity"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_28",
+      "canonicalName": "Regulatory / Policy Shift — Trigger Plan",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Compliance",
+      "definition": "Scenario analysis guide for **regulatory / policy shift** (trigger plan) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **regulatory / policy shift** (trigger plan) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **regulatory / policy shift** (trigger plan) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Rule or fee structure updates unexpectedly\n\n**Variables:** Buffer compliance review, legal check\n\n**Branch Outcomes:** Periodic official-portal check keeps operations lawful",
+      "practicalExample": "Periodic official-portal check keeps operations lawful",
+      "assumptions": "Rule or fee structure updates unexpectedly",
+      "variables": "Buffer compliance review, legal check",
+      "branchOutcomes": "Periodic official-portal check keeps operations lawful",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is regulatory / policy shift — trigger plan?",
+        "How do I run regulatory / policy shift — trigger plan?"
+      ],
+      "searchKeywords": [
+        "regulatory / policy shift — trigger plan",
+        "compliance"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_29",
+      "canonicalName": "Adoption Ramp-Up Scenario — Trigger Plan",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Product Launches",
+      "definition": "Scenario analysis guide for **adoption ramp-up scenario** (trigger plan) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **adoption ramp-up scenario** (trigger plan) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **adoption ramp-up scenario** (trigger plan) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Users take 2× longer than hoped to onboard\n\n**Variables:** Runway, onboarding friction, feedback\n\n**Branch Outcomes:** Iterate onboarding flow early on small beta cohort",
+      "practicalExample": "Iterate onboarding flow early on small beta cohort",
+      "assumptions": "Users take 2× longer than hoped to onboard",
+      "variables": "Runway, onboarding friction, feedback",
+      "branchOutcomes": "Iterate onboarding flow early on small beta cohort",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is adoption ramp-up scenario — trigger plan?",
+        "How do I run adoption ramp-up scenario — trigger plan?"
+      ],
+      "searchKeywords": [
+        "adoption ramp-up scenario — trigger plan",
+        "product launches"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_30",
+      "canonicalName": "Cost Inflation Scenario — Trigger Plan",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Long-Term Budgets",
+      "definition": "Scenario analysis guide for **cost inflation scenario** (trigger plan) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **cost inflation scenario** (trigger plan) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **cost inflation scenario** (trigger plan) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Input costs creep +5–10% annually\n\n**Variables:** Reserve buffer, annual repricing\n\n**Branch Outcomes:** Avoid multi-year fixed commitments without modest buffer",
+      "practicalExample": "Avoid multi-year fixed commitments without modest buffer",
+      "assumptions": "Input costs creep +5–10% annually",
+      "variables": "Reserve buffer, annual repricing",
+      "branchOutcomes": "Avoid multi-year fixed commitments without modest buffer",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is cost inflation scenario — trigger plan?",
+        "How do I run cost inflation scenario — trigger plan?"
+      ],
+      "searchKeywords": [
+        "cost inflation scenario — trigger plan",
+        "long-term budgets"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_31",
+      "canonicalName": "Capacity Overflow Scenario — Mitigation",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Demand/Headcount",
+      "definition": "Scenario analysis guide for **capacity overflow scenario** (mitigation) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **capacity overflow scenario** (mitigation) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **capacity overflow scenario** (mitigation) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Assume +20% surprise turnout\n\n**Variables:** Seating, bandwidth, food, staff ratio\n\n**Branch Outcomes:** Normal → Smooth; +20% → Queue spillover; +50% → Backup room",
+      "practicalExample": "Normal → Smooth; +20% → Queue spillover; +50% → Backup room",
+      "assumptions": "Assume +20% surprise turnout",
+      "variables": "Seating, bandwidth, food, staff ratio",
+      "branchOutcomes": "Normal → Smooth; +20% → Queue spillover; +50% → Backup room",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is capacity overflow scenario — mitigation?",
+        "How do I run capacity overflow scenario — mitigation?"
+      ],
+      "searchKeywords": [
+        "capacity overflow scenario — mitigation",
+        "demand/headcount"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_32",
+      "canonicalName": "Budget Shortfall Scenario — Mitigation",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Financial Planning",
+      "definition": "Scenario analysis guide for **budget shortfall scenario** (mitigation) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **budget shortfall scenario** (mitigation) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **budget shortfall scenario** (mitigation) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Assume −15% expected revenue/sponsor\n\n**Variables:** Fixed commitments, optional perks\n\n**Branch Outcomes:** Keep core essentials protected; trim optional extras first",
+      "practicalExample": "Keep core essentials protected; trim optional extras first",
+      "assumptions": "Assume −15% expected revenue/sponsor",
+      "variables": "Fixed commitments, optional perks",
+      "branchOutcomes": "Keep core essentials protected; trim optional extras first",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is budget shortfall scenario — mitigation?",
+        "How do I run budget shortfall scenario — mitigation?"
+      ],
+      "searchKeywords": [
+        "budget shortfall scenario — mitigation",
+        "financial planning"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_33",
+      "canonicalName": "Schedule Slippage Scenario — Mitigation",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Timeline Planning",
+      "definition": "Scenario analysis guide for **schedule slippage scenario** (mitigation) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **schedule slippage scenario** (mitigation) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **schedule slippage scenario** (mitigation) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Assume critical dependency arrives 1 week late\n\n**Variables:** Buffer days, parallel tasks\n\n**Branch Outcomes:** Start long-lead items early keeping critical path slack alive",
+      "practicalExample": "Start long-lead items early keeping critical path slack alive",
+      "assumptions": "Assume critical dependency arrives 1 week late",
+      "variables": "Buffer days, parallel tasks",
+      "branchOutcomes": "Start long-lead items early keeping critical path slack alive",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is schedule slippage scenario — mitigation?",
+        "How do I run schedule slippage scenario — mitigation?"
+      ],
+      "searchKeywords": [
+        "schedule slippage scenario — mitigation",
+        "timeline planning"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_34",
+      "canonicalName": "Supplier / Vendor Outage — Mitigation",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Operations",
+      "definition": "Scenario analysis guide for **supplier / vendor outage** (mitigation) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **supplier / vendor outage** (mitigation) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **supplier / vendor outage** (mitigation) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Single primary vendor fails 48h prior\n\n**Variables:** Lead time, backup contact, stock\n\n**Branch Outcomes:** Dual-sourcing eliminates catastrophic single-point failure",
+      "practicalExample": "Dual-sourcing eliminates catastrophic single-point failure",
+      "assumptions": "Single primary vendor fails 48h prior",
+      "variables": "Lead time, backup contact, stock",
+      "branchOutcomes": "Dual-sourcing eliminates catastrophic single-point failure",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is supplier / vendor outage — mitigation?",
+        "How do I run supplier / vendor outage — mitigation?"
+      ],
+      "searchKeywords": [
+        "supplier / vendor outage — mitigation",
+        "operations"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_35",
+      "canonicalName": "Weather Disruption Scenario — Mitigation",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Outdoor Events",
+      "definition": "Scenario analysis guide for **weather disruption scenario** (mitigation) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **weather disruption scenario** (mitigation) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **weather disruption scenario** (mitigation) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Sudden heavy rain or extreme heat alert\n\n**Variables:** Shelter, drainage, power safety\n\n**Branch Outcomes:** Pre-booked indoor hall keeps safety & smile intact",
+      "practicalExample": "Pre-booked indoor hall keeps safety & smile intact",
+      "assumptions": "Sudden heavy rain or extreme heat alert",
+      "variables": "Shelter, drainage, power safety",
+      "branchOutcomes": "Pre-booked indoor hall keeps safety & smile intact",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is weather disruption scenario — mitigation?",
+        "How do I run weather disruption scenario — mitigation?"
+      ],
+      "searchKeywords": [
+        "weather disruption scenario — mitigation",
+        "outdoor events"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_36",
+      "canonicalName": "Technology Downtime Scenario — Mitigation",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Digital Systems",
+      "definition": "Scenario analysis guide for **technology downtime scenario** (mitigation) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **technology downtime scenario** (mitigation) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **technology downtime scenario** (mitigation) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Primary Wi-Fi or API drops live\n\n**Variables:** Offline backup, hotspot, cached PDF\n\n**Branch Outcomes:** Graceful offline fallback preserves core delivery smoothly",
+      "practicalExample": "Graceful offline fallback preserves core delivery smoothly",
+      "assumptions": "Primary Wi-Fi or API drops live",
+      "variables": "Offline backup, hotspot, cached PDF",
+      "branchOutcomes": "Graceful offline fallback preserves core delivery smoothly",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is technology downtime scenario — mitigation?",
+        "How do I run technology downtime scenario — mitigation?"
+      ],
+      "searchKeywords": [
+        "technology downtime scenario — mitigation",
+        "digital systems"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_37",
+      "canonicalName": "Key Member Absence Scenario — Mitigation",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Team Continuity",
+      "definition": "Scenario analysis guide for **key member absence scenario** (mitigation) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **key member absence scenario** (mitigation) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **key member absence scenario** (mitigation) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Lead teammate falls ill right before demo\n\n**Variables:** Cross-training, shared docs, access\n\n**Branch Outcomes:** Shared checklists ensure zero single-person knowledge silos",
+      "practicalExample": "Shared checklists ensure zero single-person knowledge silos",
+      "assumptions": "Lead teammate falls ill right before demo",
+      "variables": "Cross-training, shared docs, access",
+      "branchOutcomes": "Shared checklists ensure zero single-person knowledge silos",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is key member absence scenario — mitigation?",
+        "How do I run key member absence scenario — mitigation?"
+      ],
+      "searchKeywords": [
+        "key member absence scenario — mitigation",
+        "team continuity"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_38",
+      "canonicalName": "Regulatory / Policy Shift — Mitigation",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Compliance",
+      "definition": "Scenario analysis guide for **regulatory / policy shift** (mitigation) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **regulatory / policy shift** (mitigation) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **regulatory / policy shift** (mitigation) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Rule or fee structure updates unexpectedly\n\n**Variables:** Buffer compliance review, legal check\n\n**Branch Outcomes:** Periodic official-portal check keeps operations lawful",
+      "practicalExample": "Periodic official-portal check keeps operations lawful",
+      "assumptions": "Rule or fee structure updates unexpectedly",
+      "variables": "Buffer compliance review, legal check",
+      "branchOutcomes": "Periodic official-portal check keeps operations lawful",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is regulatory / policy shift — mitigation?",
+        "How do I run regulatory / policy shift — mitigation?"
+      ],
+      "searchKeywords": [
+        "regulatory / policy shift — mitigation",
+        "compliance"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_39",
+      "canonicalName": "Adoption Ramp-Up Scenario — Mitigation",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Product Launches",
+      "definition": "Scenario analysis guide for **adoption ramp-up scenario** (mitigation) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **adoption ramp-up scenario** (mitigation) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **adoption ramp-up scenario** (mitigation) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Users take 2× longer than hoped to onboard\n\n**Variables:** Runway, onboarding friction, feedback\n\n**Branch Outcomes:** Iterate onboarding flow early on small beta cohort",
+      "practicalExample": "Iterate onboarding flow early on small beta cohort",
+      "assumptions": "Users take 2× longer than hoped to onboard",
+      "variables": "Runway, onboarding friction, feedback",
+      "branchOutcomes": "Iterate onboarding flow early on small beta cohort",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is adoption ramp-up scenario — mitigation?",
+        "How do I run adoption ramp-up scenario — mitigation?"
+      ],
+      "searchKeywords": [
+        "adoption ramp-up scenario — mitigation",
+        "product launches"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_40",
+      "canonicalName": "Cost Inflation Scenario — Mitigation",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Long-Term Budgets",
+      "definition": "Scenario analysis guide for **cost inflation scenario** (mitigation) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **cost inflation scenario** (mitigation) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **cost inflation scenario** (mitigation) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Input costs creep +5–10% annually\n\n**Variables:** Reserve buffer, annual repricing\n\n**Branch Outcomes:** Avoid multi-year fixed commitments without modest buffer",
+      "practicalExample": "Avoid multi-year fixed commitments without modest buffer",
+      "assumptions": "Input costs creep +5–10% annually",
+      "variables": "Reserve buffer, annual repricing",
+      "branchOutcomes": "Avoid multi-year fixed commitments without modest buffer",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is cost inflation scenario — mitigation?",
+        "How do I run cost inflation scenario — mitigation?"
+      ],
+      "searchKeywords": [
+        "cost inflation scenario — mitigation",
+        "long-term budgets"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_41",
+      "canonicalName": "Capacity Overflow Scenario — Verification",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Demand/Headcount",
+      "definition": "Scenario analysis guide for **capacity overflow scenario** (verification) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **capacity overflow scenario** (verification) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **capacity overflow scenario** (verification) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Assume +20% surprise turnout\n\n**Variables:** Seating, bandwidth, food, staff ratio\n\n**Branch Outcomes:** Normal → Smooth; +20% → Queue spillover; +50% → Backup room",
+      "practicalExample": "Normal → Smooth; +20% → Queue spillover; +50% → Backup room",
+      "assumptions": "Assume +20% surprise turnout",
+      "variables": "Seating, bandwidth, food, staff ratio",
+      "branchOutcomes": "Normal → Smooth; +20% → Queue spillover; +50% → Backup room",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is capacity overflow scenario — verification?",
+        "How do I run capacity overflow scenario — verification?"
+      ],
+      "searchKeywords": [
+        "capacity overflow scenario — verification",
+        "demand/headcount"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_42",
+      "canonicalName": "Budget Shortfall Scenario — Verification",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Financial Planning",
+      "definition": "Scenario analysis guide for **budget shortfall scenario** (verification) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **budget shortfall scenario** (verification) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **budget shortfall scenario** (verification) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Assume −15% expected revenue/sponsor\n\n**Variables:** Fixed commitments, optional perks\n\n**Branch Outcomes:** Keep core essentials protected; trim optional extras first",
+      "practicalExample": "Keep core essentials protected; trim optional extras first",
+      "assumptions": "Assume −15% expected revenue/sponsor",
+      "variables": "Fixed commitments, optional perks",
+      "branchOutcomes": "Keep core essentials protected; trim optional extras first",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is budget shortfall scenario — verification?",
+        "How do I run budget shortfall scenario — verification?"
+      ],
+      "searchKeywords": [
+        "budget shortfall scenario — verification",
+        "financial planning"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_43",
+      "canonicalName": "Schedule Slippage Scenario — Verification",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Timeline Planning",
+      "definition": "Scenario analysis guide for **schedule slippage scenario** (verification) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **schedule slippage scenario** (verification) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **schedule slippage scenario** (verification) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Assume critical dependency arrives 1 week late\n\n**Variables:** Buffer days, parallel tasks\n\n**Branch Outcomes:** Start long-lead items early keeping critical path slack alive",
+      "practicalExample": "Start long-lead items early keeping critical path slack alive",
+      "assumptions": "Assume critical dependency arrives 1 week late",
+      "variables": "Buffer days, parallel tasks",
+      "branchOutcomes": "Start long-lead items early keeping critical path slack alive",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is schedule slippage scenario — verification?",
+        "How do I run schedule slippage scenario — verification?"
+      ],
+      "searchKeywords": [
+        "schedule slippage scenario — verification",
+        "timeline planning"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_44",
+      "canonicalName": "Supplier / Vendor Outage — Verification",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Operations",
+      "definition": "Scenario analysis guide for **supplier / vendor outage** (verification) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **supplier / vendor outage** (verification) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **supplier / vendor outage** (verification) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Single primary vendor fails 48h prior\n\n**Variables:** Lead time, backup contact, stock\n\n**Branch Outcomes:** Dual-sourcing eliminates catastrophic single-point failure",
+      "practicalExample": "Dual-sourcing eliminates catastrophic single-point failure",
+      "assumptions": "Single primary vendor fails 48h prior",
+      "variables": "Lead time, backup contact, stock",
+      "branchOutcomes": "Dual-sourcing eliminates catastrophic single-point failure",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is supplier / vendor outage — verification?",
+        "How do I run supplier / vendor outage — verification?"
+      ],
+      "searchKeywords": [
+        "supplier / vendor outage — verification",
+        "operations"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_45",
+      "canonicalName": "Weather Disruption Scenario — Verification",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Outdoor Events",
+      "definition": "Scenario analysis guide for **weather disruption scenario** (verification) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **weather disruption scenario** (verification) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **weather disruption scenario** (verification) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Sudden heavy rain or extreme heat alert\n\n**Variables:** Shelter, drainage, power safety\n\n**Branch Outcomes:** Pre-booked indoor hall keeps safety & smile intact",
+      "practicalExample": "Pre-booked indoor hall keeps safety & smile intact",
+      "assumptions": "Sudden heavy rain or extreme heat alert",
+      "variables": "Shelter, drainage, power safety",
+      "branchOutcomes": "Pre-booked indoor hall keeps safety & smile intact",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is weather disruption scenario — verification?",
+        "How do I run weather disruption scenario — verification?"
+      ],
+      "searchKeywords": [
+        "weather disruption scenario — verification",
+        "outdoor events"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_46",
+      "canonicalName": "Technology Downtime Scenario — Verification",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Digital Systems",
+      "definition": "Scenario analysis guide for **technology downtime scenario** (verification) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **technology downtime scenario** (verification) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **technology downtime scenario** (verification) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Primary Wi-Fi or API drops live\n\n**Variables:** Offline backup, hotspot, cached PDF\n\n**Branch Outcomes:** Graceful offline fallback preserves core delivery smoothly",
+      "practicalExample": "Graceful offline fallback preserves core delivery smoothly",
+      "assumptions": "Primary Wi-Fi or API drops live",
+      "variables": "Offline backup, hotspot, cached PDF",
+      "branchOutcomes": "Graceful offline fallback preserves core delivery smoothly",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is technology downtime scenario — verification?",
+        "How do I run technology downtime scenario — verification?"
+      ],
+      "searchKeywords": [
+        "technology downtime scenario — verification",
+        "digital systems"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_47",
+      "canonicalName": "Key Member Absence Scenario — Verification",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Team Continuity",
+      "definition": "Scenario analysis guide for **key member absence scenario** (verification) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **key member absence scenario** (verification) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **key member absence scenario** (verification) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Lead teammate falls ill right before demo\n\n**Variables:** Cross-training, shared docs, access\n\n**Branch Outcomes:** Shared checklists ensure zero single-person knowledge silos",
+      "practicalExample": "Shared checklists ensure zero single-person knowledge silos",
+      "assumptions": "Lead teammate falls ill right before demo",
+      "variables": "Cross-training, shared docs, access",
+      "branchOutcomes": "Shared checklists ensure zero single-person knowledge silos",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is key member absence scenario — verification?",
+        "How do I run key member absence scenario — verification?"
+      ],
+      "searchKeywords": [
+        "key member absence scenario — verification",
+        "team continuity"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_48",
+      "canonicalName": "Regulatory / Policy Shift — Verification",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Compliance",
+      "definition": "Scenario analysis guide for **regulatory / policy shift** (verification) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **regulatory / policy shift** (verification) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **regulatory / policy shift** (verification) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Rule or fee structure updates unexpectedly\n\n**Variables:** Buffer compliance review, legal check\n\n**Branch Outcomes:** Periodic official-portal check keeps operations lawful",
+      "practicalExample": "Periodic official-portal check keeps operations lawful",
+      "assumptions": "Rule or fee structure updates unexpectedly",
+      "variables": "Buffer compliance review, legal check",
+      "branchOutcomes": "Periodic official-portal check keeps operations lawful",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is regulatory / policy shift — verification?",
+        "How do I run regulatory / policy shift — verification?"
+      ],
+      "searchKeywords": [
+        "regulatory / policy shift — verification",
+        "compliance"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_49",
+      "canonicalName": "Adoption Ramp-Up Scenario — Verification",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Product Launches",
+      "definition": "Scenario analysis guide for **adoption ramp-up scenario** (verification) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **adoption ramp-up scenario** (verification) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **adoption ramp-up scenario** (verification) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Users take 2× longer than hoped to onboard\n\n**Variables:** Runway, onboarding friction, feedback\n\n**Branch Outcomes:** Iterate onboarding flow early on small beta cohort",
+      "practicalExample": "Iterate onboarding flow early on small beta cohort",
+      "assumptions": "Users take 2× longer than hoped to onboard",
+      "variables": "Runway, onboarding friction, feedback",
+      "branchOutcomes": "Iterate onboarding flow early on small beta cohort",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is adoption ramp-up scenario — verification?",
+        "How do I run adoption ramp-up scenario — verification?"
+      ],
+      "searchKeywords": [
+        "adoption ramp-up scenario — verification",
+        "product launches"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_50",
+      "canonicalName": "Cost Inflation Scenario — Verification",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Long-Term Budgets",
+      "definition": "Scenario analysis guide for **cost inflation scenario** (verification) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **cost inflation scenario** (verification) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **cost inflation scenario** (verification) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Input costs creep +5–10% annually\n\n**Variables:** Reserve buffer, annual repricing\n\n**Branch Outcomes:** Avoid multi-year fixed commitments without modest buffer",
+      "practicalExample": "Avoid multi-year fixed commitments without modest buffer",
+      "assumptions": "Input costs creep +5–10% annually",
+      "variables": "Reserve buffer, annual repricing",
+      "branchOutcomes": "Avoid multi-year fixed commitments without modest buffer",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is cost inflation scenario — verification?",
+        "How do I run cost inflation scenario — verification?"
+      ],
+      "searchKeywords": [
+        "cost inflation scenario — verification",
+        "long-term budgets"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_51",
+      "canonicalName": "Capacity Overflow Scenario — Early Warning",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Demand/Headcount",
+      "definition": "Scenario analysis guide for **capacity overflow scenario** (early warning) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **capacity overflow scenario** (early warning) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **capacity overflow scenario** (early warning) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Assume +20% surprise turnout\n\n**Variables:** Seating, bandwidth, food, staff ratio\n\n**Branch Outcomes:** Normal → Smooth; +20% → Queue spillover; +50% → Backup room",
+      "practicalExample": "Normal → Smooth; +20% → Queue spillover; +50% → Backup room",
+      "assumptions": "Assume +20% surprise turnout",
+      "variables": "Seating, bandwidth, food, staff ratio",
+      "branchOutcomes": "Normal → Smooth; +20% → Queue spillover; +50% → Backup room",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is capacity overflow scenario — early warning?",
+        "How do I run capacity overflow scenario — early warning?"
+      ],
+      "searchKeywords": [
+        "capacity overflow scenario — early warning",
+        "demand/headcount"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_52",
+      "canonicalName": "Budget Shortfall Scenario — Early Warning",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Financial Planning",
+      "definition": "Scenario analysis guide for **budget shortfall scenario** (early warning) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **budget shortfall scenario** (early warning) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **budget shortfall scenario** (early warning) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Assume −15% expected revenue/sponsor\n\n**Variables:** Fixed commitments, optional perks\n\n**Branch Outcomes:** Keep core essentials protected; trim optional extras first",
+      "practicalExample": "Keep core essentials protected; trim optional extras first",
+      "assumptions": "Assume −15% expected revenue/sponsor",
+      "variables": "Fixed commitments, optional perks",
+      "branchOutcomes": "Keep core essentials protected; trim optional extras first",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is budget shortfall scenario — early warning?",
+        "How do I run budget shortfall scenario — early warning?"
+      ],
+      "searchKeywords": [
+        "budget shortfall scenario — early warning",
+        "financial planning"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_53",
+      "canonicalName": "Schedule Slippage Scenario — Early Warning",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Timeline Planning",
+      "definition": "Scenario analysis guide for **schedule slippage scenario** (early warning) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **schedule slippage scenario** (early warning) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **schedule slippage scenario** (early warning) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Assume critical dependency arrives 1 week late\n\n**Variables:** Buffer days, parallel tasks\n\n**Branch Outcomes:** Start long-lead items early keeping critical path slack alive",
+      "practicalExample": "Start long-lead items early keeping critical path slack alive",
+      "assumptions": "Assume critical dependency arrives 1 week late",
+      "variables": "Buffer days, parallel tasks",
+      "branchOutcomes": "Start long-lead items early keeping critical path slack alive",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is schedule slippage scenario — early warning?",
+        "How do I run schedule slippage scenario — early warning?"
+      ],
+      "searchKeywords": [
+        "schedule slippage scenario — early warning",
+        "timeline planning"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_54",
+      "canonicalName": "Supplier / Vendor Outage — Early Warning",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Operations",
+      "definition": "Scenario analysis guide for **supplier / vendor outage** (early warning) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **supplier / vendor outage** (early warning) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **supplier / vendor outage** (early warning) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Single primary vendor fails 48h prior\n\n**Variables:** Lead time, backup contact, stock\n\n**Branch Outcomes:** Dual-sourcing eliminates catastrophic single-point failure",
+      "practicalExample": "Dual-sourcing eliminates catastrophic single-point failure",
+      "assumptions": "Single primary vendor fails 48h prior",
+      "variables": "Lead time, backup contact, stock",
+      "branchOutcomes": "Dual-sourcing eliminates catastrophic single-point failure",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is supplier / vendor outage — early warning?",
+        "How do I run supplier / vendor outage — early warning?"
+      ],
+      "searchKeywords": [
+        "supplier / vendor outage — early warning",
+        "operations"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_55",
+      "canonicalName": "Weather Disruption Scenario — Early Warning",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Outdoor Events",
+      "definition": "Scenario analysis guide for **weather disruption scenario** (early warning) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **weather disruption scenario** (early warning) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **weather disruption scenario** (early warning) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Sudden heavy rain or extreme heat alert\n\n**Variables:** Shelter, drainage, power safety\n\n**Branch Outcomes:** Pre-booked indoor hall keeps safety & smile intact",
+      "practicalExample": "Pre-booked indoor hall keeps safety & smile intact",
+      "assumptions": "Sudden heavy rain or extreme heat alert",
+      "variables": "Shelter, drainage, power safety",
+      "branchOutcomes": "Pre-booked indoor hall keeps safety & smile intact",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is weather disruption scenario — early warning?",
+        "How do I run weather disruption scenario — early warning?"
+      ],
+      "searchKeywords": [
+        "weather disruption scenario — early warning",
+        "outdoor events"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_56",
+      "canonicalName": "Technology Downtime Scenario — Early Warning",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Digital Systems",
+      "definition": "Scenario analysis guide for **technology downtime scenario** (early warning) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **technology downtime scenario** (early warning) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **technology downtime scenario** (early warning) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Primary Wi-Fi or API drops live\n\n**Variables:** Offline backup, hotspot, cached PDF\n\n**Branch Outcomes:** Graceful offline fallback preserves core delivery smoothly",
+      "practicalExample": "Graceful offline fallback preserves core delivery smoothly",
+      "assumptions": "Primary Wi-Fi or API drops live",
+      "variables": "Offline backup, hotspot, cached PDF",
+      "branchOutcomes": "Graceful offline fallback preserves core delivery smoothly",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is technology downtime scenario — early warning?",
+        "How do I run technology downtime scenario — early warning?"
+      ],
+      "searchKeywords": [
+        "technology downtime scenario — early warning",
+        "digital systems"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_57",
+      "canonicalName": "Key Member Absence Scenario — Early Warning",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Team Continuity",
+      "definition": "Scenario analysis guide for **key member absence scenario** (early warning) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **key member absence scenario** (early warning) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **key member absence scenario** (early warning) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Lead teammate falls ill right before demo\n\n**Variables:** Cross-training, shared docs, access\n\n**Branch Outcomes:** Shared checklists ensure zero single-person knowledge silos",
+      "practicalExample": "Shared checklists ensure zero single-person knowledge silos",
+      "assumptions": "Lead teammate falls ill right before demo",
+      "variables": "Cross-training, shared docs, access",
+      "branchOutcomes": "Shared checklists ensure zero single-person knowledge silos",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is key member absence scenario — early warning?",
+        "How do I run key member absence scenario — early warning?"
+      ],
+      "searchKeywords": [
+        "key member absence scenario — early warning",
+        "team continuity"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_58",
+      "canonicalName": "Regulatory / Policy Shift — Early Warning",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Compliance",
+      "definition": "Scenario analysis guide for **regulatory / policy shift** (early warning) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **regulatory / policy shift** (early warning) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **regulatory / policy shift** (early warning) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Rule or fee structure updates unexpectedly\n\n**Variables:** Buffer compliance review, legal check\n\n**Branch Outcomes:** Periodic official-portal check keeps operations lawful",
+      "practicalExample": "Periodic official-portal check keeps operations lawful",
+      "assumptions": "Rule or fee structure updates unexpectedly",
+      "variables": "Buffer compliance review, legal check",
+      "branchOutcomes": "Periodic official-portal check keeps operations lawful",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is regulatory / policy shift — early warning?",
+        "How do I run regulatory / policy shift — early warning?"
+      ],
+      "searchKeywords": [
+        "regulatory / policy shift — early warning",
+        "compliance"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_59",
+      "canonicalName": "Adoption Ramp-Up Scenario — Early Warning",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Product Launches",
+      "definition": "Scenario analysis guide for **adoption ramp-up scenario** (early warning) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **adoption ramp-up scenario** (early warning) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **adoption ramp-up scenario** (early warning) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Users take 2× longer than hoped to onboard\n\n**Variables:** Runway, onboarding friction, feedback\n\n**Branch Outcomes:** Iterate onboarding flow early on small beta cohort",
+      "practicalExample": "Iterate onboarding flow early on small beta cohort",
+      "assumptions": "Users take 2× longer than hoped to onboard",
+      "variables": "Runway, onboarding friction, feedback",
+      "branchOutcomes": "Iterate onboarding flow early on small beta cohort",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is adoption ramp-up scenario — early warning?",
+        "How do I run adoption ramp-up scenario — early warning?"
+      ],
+      "searchKeywords": [
+        "adoption ramp-up scenario — early warning",
+        "product launches"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_60",
+      "canonicalName": "Cost Inflation Scenario — Early Warning",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Long-Term Budgets",
+      "definition": "Scenario analysis guide for **cost inflation scenario** (early warning) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **cost inflation scenario** (early warning) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **cost inflation scenario** (early warning) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Input costs creep +5–10% annually\n\n**Variables:** Reserve buffer, annual repricing\n\n**Branch Outcomes:** Avoid multi-year fixed commitments without modest buffer",
+      "practicalExample": "Avoid multi-year fixed commitments without modest buffer",
+      "assumptions": "Input costs creep +5–10% annually",
+      "variables": "Reserve buffer, annual repricing",
+      "branchOutcomes": "Avoid multi-year fixed commitments without modest buffer",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is cost inflation scenario — early warning?",
+        "How do I run cost inflation scenario — early warning?"
+      ],
+      "searchKeywords": [
+        "cost inflation scenario — early warning",
+        "long-term budgets"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_61",
+      "canonicalName": "Capacity Overflow Scenario — Backup Option",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Demand/Headcount",
+      "definition": "Scenario analysis guide for **capacity overflow scenario** (backup option) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **capacity overflow scenario** (backup option) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **capacity overflow scenario** (backup option) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Assume +20% surprise turnout\n\n**Variables:** Seating, bandwidth, food, staff ratio\n\n**Branch Outcomes:** Normal → Smooth; +20% → Queue spillover; +50% → Backup room",
+      "practicalExample": "Normal → Smooth; +20% → Queue spillover; +50% → Backup room",
+      "assumptions": "Assume +20% surprise turnout",
+      "variables": "Seating, bandwidth, food, staff ratio",
+      "branchOutcomes": "Normal → Smooth; +20% → Queue spillover; +50% → Backup room",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is capacity overflow scenario — backup option?",
+        "How do I run capacity overflow scenario — backup option?"
+      ],
+      "searchKeywords": [
+        "capacity overflow scenario — backup option",
+        "demand/headcount"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_62",
+      "canonicalName": "Budget Shortfall Scenario — Backup Option",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Financial Planning",
+      "definition": "Scenario analysis guide for **budget shortfall scenario** (backup option) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **budget shortfall scenario** (backup option) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **budget shortfall scenario** (backup option) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Assume −15% expected revenue/sponsor\n\n**Variables:** Fixed commitments, optional perks\n\n**Branch Outcomes:** Keep core essentials protected; trim optional extras first",
+      "practicalExample": "Keep core essentials protected; trim optional extras first",
+      "assumptions": "Assume −15% expected revenue/sponsor",
+      "variables": "Fixed commitments, optional perks",
+      "branchOutcomes": "Keep core essentials protected; trim optional extras first",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is budget shortfall scenario — backup option?",
+        "How do I run budget shortfall scenario — backup option?"
+      ],
+      "searchKeywords": [
+        "budget shortfall scenario — backup option",
+        "financial planning"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_63",
+      "canonicalName": "Schedule Slippage Scenario — Backup Option",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Timeline Planning",
+      "definition": "Scenario analysis guide for **schedule slippage scenario** (backup option) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **schedule slippage scenario** (backup option) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **schedule slippage scenario** (backup option) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Assume critical dependency arrives 1 week late\n\n**Variables:** Buffer days, parallel tasks\n\n**Branch Outcomes:** Start long-lead items early keeping critical path slack alive",
+      "practicalExample": "Start long-lead items early keeping critical path slack alive",
+      "assumptions": "Assume critical dependency arrives 1 week late",
+      "variables": "Buffer days, parallel tasks",
+      "branchOutcomes": "Start long-lead items early keeping critical path slack alive",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is schedule slippage scenario — backup option?",
+        "How do I run schedule slippage scenario — backup option?"
+      ],
+      "searchKeywords": [
+        "schedule slippage scenario — backup option",
+        "timeline planning"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_64",
+      "canonicalName": "Supplier / Vendor Outage — Backup Option",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Operations",
+      "definition": "Scenario analysis guide for **supplier / vendor outage** (backup option) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **supplier / vendor outage** (backup option) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **supplier / vendor outage** (backup option) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Single primary vendor fails 48h prior\n\n**Variables:** Lead time, backup contact, stock\n\n**Branch Outcomes:** Dual-sourcing eliminates catastrophic single-point failure",
+      "practicalExample": "Dual-sourcing eliminates catastrophic single-point failure",
+      "assumptions": "Single primary vendor fails 48h prior",
+      "variables": "Lead time, backup contact, stock",
+      "branchOutcomes": "Dual-sourcing eliminates catastrophic single-point failure",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is supplier / vendor outage — backup option?",
+        "How do I run supplier / vendor outage — backup option?"
+      ],
+      "searchKeywords": [
+        "supplier / vendor outage — backup option",
+        "operations"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_65",
+      "canonicalName": "Weather Disruption Scenario — Backup Option",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Outdoor Events",
+      "definition": "Scenario analysis guide for **weather disruption scenario** (backup option) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **weather disruption scenario** (backup option) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **weather disruption scenario** (backup option) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Sudden heavy rain or extreme heat alert\n\n**Variables:** Shelter, drainage, power safety\n\n**Branch Outcomes:** Pre-booked indoor hall keeps safety & smile intact",
+      "practicalExample": "Pre-booked indoor hall keeps safety & smile intact",
+      "assumptions": "Sudden heavy rain or extreme heat alert",
+      "variables": "Shelter, drainage, power safety",
+      "branchOutcomes": "Pre-booked indoor hall keeps safety & smile intact",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is weather disruption scenario — backup option?",
+        "How do I run weather disruption scenario — backup option?"
+      ],
+      "searchKeywords": [
+        "weather disruption scenario — backup option",
+        "outdoor events"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_66",
+      "canonicalName": "Technology Downtime Scenario — Backup Option",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Digital Systems",
+      "definition": "Scenario analysis guide for **technology downtime scenario** (backup option) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **technology downtime scenario** (backup option) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **technology downtime scenario** (backup option) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Primary Wi-Fi or API drops live\n\n**Variables:** Offline backup, hotspot, cached PDF\n\n**Branch Outcomes:** Graceful offline fallback preserves core delivery smoothly",
+      "practicalExample": "Graceful offline fallback preserves core delivery smoothly",
+      "assumptions": "Primary Wi-Fi or API drops live",
+      "variables": "Offline backup, hotspot, cached PDF",
+      "branchOutcomes": "Graceful offline fallback preserves core delivery smoothly",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is technology downtime scenario — backup option?",
+        "How do I run technology downtime scenario — backup option?"
+      ],
+      "searchKeywords": [
+        "technology downtime scenario — backup option",
+        "digital systems"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_67",
+      "canonicalName": "Key Member Absence Scenario — Backup Option",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Team Continuity",
+      "definition": "Scenario analysis guide for **key member absence scenario** (backup option) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **key member absence scenario** (backup option) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **key member absence scenario** (backup option) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Lead teammate falls ill right before demo\n\n**Variables:** Cross-training, shared docs, access\n\n**Branch Outcomes:** Shared checklists ensure zero single-person knowledge silos",
+      "practicalExample": "Shared checklists ensure zero single-person knowledge silos",
+      "assumptions": "Lead teammate falls ill right before demo",
+      "variables": "Cross-training, shared docs, access",
+      "branchOutcomes": "Shared checklists ensure zero single-person knowledge silos",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is key member absence scenario — backup option?",
+        "How do I run key member absence scenario — backup option?"
+      ],
+      "searchKeywords": [
+        "key member absence scenario — backup option",
+        "team continuity"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_68",
+      "canonicalName": "Regulatory / Policy Shift — Backup Option",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Compliance",
+      "definition": "Scenario analysis guide for **regulatory / policy shift** (backup option) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **regulatory / policy shift** (backup option) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **regulatory / policy shift** (backup option) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Rule or fee structure updates unexpectedly\n\n**Variables:** Buffer compliance review, legal check\n\n**Branch Outcomes:** Periodic official-portal check keeps operations lawful",
+      "practicalExample": "Periodic official-portal check keeps operations lawful",
+      "assumptions": "Rule or fee structure updates unexpectedly",
+      "variables": "Buffer compliance review, legal check",
+      "branchOutcomes": "Periodic official-portal check keeps operations lawful",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is regulatory / policy shift — backup option?",
+        "How do I run regulatory / policy shift — backup option?"
+      ],
+      "searchKeywords": [
+        "regulatory / policy shift — backup option",
+        "compliance"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_69",
+      "canonicalName": "Adoption Ramp-Up Scenario — Backup Option",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Product Launches",
+      "definition": "Scenario analysis guide for **adoption ramp-up scenario** (backup option) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **adoption ramp-up scenario** (backup option) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **adoption ramp-up scenario** (backup option) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Users take 2× longer than hoped to onboard\n\n**Variables:** Runway, onboarding friction, feedback\n\n**Branch Outcomes:** Iterate onboarding flow early on small beta cohort",
+      "practicalExample": "Iterate onboarding flow early on small beta cohort",
+      "assumptions": "Users take 2× longer than hoped to onboard",
+      "variables": "Runway, onboarding friction, feedback",
+      "branchOutcomes": "Iterate onboarding flow early on small beta cohort",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is adoption ramp-up scenario — backup option?",
+        "How do I run adoption ramp-up scenario — backup option?"
+      ],
+      "searchKeywords": [
+        "adoption ramp-up scenario — backup option",
+        "product launches"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_70",
+      "canonicalName": "Cost Inflation Scenario — Backup Option",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Long-Term Budgets",
+      "definition": "Scenario analysis guide for **cost inflation scenario** (backup option) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **cost inflation scenario** (backup option) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **cost inflation scenario** (backup option) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Input costs creep +5–10% annually\n\n**Variables:** Reserve buffer, annual repricing\n\n**Branch Outcomes:** Avoid multi-year fixed commitments without modest buffer",
+      "practicalExample": "Avoid multi-year fixed commitments without modest buffer",
+      "assumptions": "Input costs creep +5–10% annually",
+      "variables": "Reserve buffer, annual repricing",
+      "branchOutcomes": "Avoid multi-year fixed commitments without modest buffer",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is cost inflation scenario — backup option?",
+        "How do I run cost inflation scenario — backup option?"
+      ],
+      "searchKeywords": [
+        "cost inflation scenario — backup option",
+        "long-term budgets"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_71",
+      "canonicalName": "Capacity Overflow Scenario — Trade-Off",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Demand/Headcount",
+      "definition": "Scenario analysis guide for **capacity overflow scenario** (trade-off) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **capacity overflow scenario** (trade-off) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **capacity overflow scenario** (trade-off) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Assume +20% surprise turnout\n\n**Variables:** Seating, bandwidth, food, staff ratio\n\n**Branch Outcomes:** Normal → Smooth; +20% → Queue spillover; +50% → Backup room",
+      "practicalExample": "Normal → Smooth; +20% → Queue spillover; +50% → Backup room",
+      "assumptions": "Assume +20% surprise turnout",
+      "variables": "Seating, bandwidth, food, staff ratio",
+      "branchOutcomes": "Normal → Smooth; +20% → Queue spillover; +50% → Backup room",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is capacity overflow scenario — trade-off?",
+        "How do I run capacity overflow scenario — trade-off?"
+      ],
+      "searchKeywords": [
+        "capacity overflow scenario — trade-off",
+        "demand/headcount"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_72",
+      "canonicalName": "Budget Shortfall Scenario — Trade-Off",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Financial Planning",
+      "definition": "Scenario analysis guide for **budget shortfall scenario** (trade-off) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **budget shortfall scenario** (trade-off) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **budget shortfall scenario** (trade-off) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Assume −15% expected revenue/sponsor\n\n**Variables:** Fixed commitments, optional perks\n\n**Branch Outcomes:** Keep core essentials protected; trim optional extras first",
+      "practicalExample": "Keep core essentials protected; trim optional extras first",
+      "assumptions": "Assume −15% expected revenue/sponsor",
+      "variables": "Fixed commitments, optional perks",
+      "branchOutcomes": "Keep core essentials protected; trim optional extras first",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is budget shortfall scenario — trade-off?",
+        "How do I run budget shortfall scenario — trade-off?"
+      ],
+      "searchKeywords": [
+        "budget shortfall scenario — trade-off",
+        "financial planning"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_73",
+      "canonicalName": "Schedule Slippage Scenario — Trade-Off",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Timeline Planning",
+      "definition": "Scenario analysis guide for **schedule slippage scenario** (trade-off) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **schedule slippage scenario** (trade-off) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **schedule slippage scenario** (trade-off) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Assume critical dependency arrives 1 week late\n\n**Variables:** Buffer days, parallel tasks\n\n**Branch Outcomes:** Start long-lead items early keeping critical path slack alive",
+      "practicalExample": "Start long-lead items early keeping critical path slack alive",
+      "assumptions": "Assume critical dependency arrives 1 week late",
+      "variables": "Buffer days, parallel tasks",
+      "branchOutcomes": "Start long-lead items early keeping critical path slack alive",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is schedule slippage scenario — trade-off?",
+        "How do I run schedule slippage scenario — trade-off?"
+      ],
+      "searchKeywords": [
+        "schedule slippage scenario — trade-off",
+        "timeline planning"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_74",
+      "canonicalName": "Supplier / Vendor Outage — Trade-Off",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Operations",
+      "definition": "Scenario analysis guide for **supplier / vendor outage** (trade-off) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **supplier / vendor outage** (trade-off) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **supplier / vendor outage** (trade-off) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Single primary vendor fails 48h prior\n\n**Variables:** Lead time, backup contact, stock\n\n**Branch Outcomes:** Dual-sourcing eliminates catastrophic single-point failure",
+      "practicalExample": "Dual-sourcing eliminates catastrophic single-point failure",
+      "assumptions": "Single primary vendor fails 48h prior",
+      "variables": "Lead time, backup contact, stock",
+      "branchOutcomes": "Dual-sourcing eliminates catastrophic single-point failure",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is supplier / vendor outage — trade-off?",
+        "How do I run supplier / vendor outage — trade-off?"
+      ],
+      "searchKeywords": [
+        "supplier / vendor outage — trade-off",
+        "operations"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_75",
+      "canonicalName": "Weather Disruption Scenario — Trade-Off",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Outdoor Events",
+      "definition": "Scenario analysis guide for **weather disruption scenario** (trade-off) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **weather disruption scenario** (trade-off) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **weather disruption scenario** (trade-off) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Sudden heavy rain or extreme heat alert\n\n**Variables:** Shelter, drainage, power safety\n\n**Branch Outcomes:** Pre-booked indoor hall keeps safety & smile intact",
+      "practicalExample": "Pre-booked indoor hall keeps safety & smile intact",
+      "assumptions": "Sudden heavy rain or extreme heat alert",
+      "variables": "Shelter, drainage, power safety",
+      "branchOutcomes": "Pre-booked indoor hall keeps safety & smile intact",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is weather disruption scenario — trade-off?",
+        "How do I run weather disruption scenario — trade-off?"
+      ],
+      "searchKeywords": [
+        "weather disruption scenario — trade-off",
+        "outdoor events"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_76",
+      "canonicalName": "Technology Downtime Scenario — Trade-Off",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Digital Systems",
+      "definition": "Scenario analysis guide for **technology downtime scenario** (trade-off) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **technology downtime scenario** (trade-off) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **technology downtime scenario** (trade-off) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Primary Wi-Fi or API drops live\n\n**Variables:** Offline backup, hotspot, cached PDF\n\n**Branch Outcomes:** Graceful offline fallback preserves core delivery smoothly",
+      "practicalExample": "Graceful offline fallback preserves core delivery smoothly",
+      "assumptions": "Primary Wi-Fi or API drops live",
+      "variables": "Offline backup, hotspot, cached PDF",
+      "branchOutcomes": "Graceful offline fallback preserves core delivery smoothly",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is technology downtime scenario — trade-off?",
+        "How do I run technology downtime scenario — trade-off?"
+      ],
+      "searchKeywords": [
+        "technology downtime scenario — trade-off",
+        "digital systems"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_77",
+      "canonicalName": "Key Member Absence Scenario — Trade-Off",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Team Continuity",
+      "definition": "Scenario analysis guide for **key member absence scenario** (trade-off) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **key member absence scenario** (trade-off) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **key member absence scenario** (trade-off) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Lead teammate falls ill right before demo\n\n**Variables:** Cross-training, shared docs, access\n\n**Branch Outcomes:** Shared checklists ensure zero single-person knowledge silos",
+      "practicalExample": "Shared checklists ensure zero single-person knowledge silos",
+      "assumptions": "Lead teammate falls ill right before demo",
+      "variables": "Cross-training, shared docs, access",
+      "branchOutcomes": "Shared checklists ensure zero single-person knowledge silos",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is key member absence scenario — trade-off?",
+        "How do I run key member absence scenario — trade-off?"
+      ],
+      "searchKeywords": [
+        "key member absence scenario — trade-off",
+        "team continuity"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_78",
+      "canonicalName": "Regulatory / Policy Shift — Trade-Off",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Compliance",
+      "definition": "Scenario analysis guide for **regulatory / policy shift** (trade-off) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **regulatory / policy shift** (trade-off) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **regulatory / policy shift** (trade-off) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Rule or fee structure updates unexpectedly\n\n**Variables:** Buffer compliance review, legal check\n\n**Branch Outcomes:** Periodic official-portal check keeps operations lawful",
+      "practicalExample": "Periodic official-portal check keeps operations lawful",
+      "assumptions": "Rule or fee structure updates unexpectedly",
+      "variables": "Buffer compliance review, legal check",
+      "branchOutcomes": "Periodic official-portal check keeps operations lawful",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is regulatory / policy shift — trade-off?",
+        "How do I run regulatory / policy shift — trade-off?"
+      ],
+      "searchKeywords": [
+        "regulatory / policy shift — trade-off",
+        "compliance"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_79",
+      "canonicalName": "Adoption Ramp-Up Scenario — Trade-Off",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Product Launches",
+      "definition": "Scenario analysis guide for **adoption ramp-up scenario** (trade-off) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **adoption ramp-up scenario** (trade-off) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **adoption ramp-up scenario** (trade-off) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Users take 2× longer than hoped to onboard\n\n**Variables:** Runway, onboarding friction, feedback\n\n**Branch Outcomes:** Iterate onboarding flow early on small beta cohort",
+      "practicalExample": "Iterate onboarding flow early on small beta cohort",
+      "assumptions": "Users take 2× longer than hoped to onboard",
+      "variables": "Runway, onboarding friction, feedback",
+      "branchOutcomes": "Iterate onboarding flow early on small beta cohort",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is adoption ramp-up scenario — trade-off?",
+        "How do I run adoption ramp-up scenario — trade-off?"
+      ],
+      "searchKeywords": [
+        "adoption ramp-up scenario — trade-off",
+        "product launches"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_80",
+      "canonicalName": "Cost Inflation Scenario — Trade-Off",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Long-Term Budgets",
+      "definition": "Scenario analysis guide for **cost inflation scenario** (trade-off) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **cost inflation scenario** (trade-off) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **cost inflation scenario** (trade-off) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Input costs creep +5–10% annually\n\n**Variables:** Reserve buffer, annual repricing\n\n**Branch Outcomes:** Avoid multi-year fixed commitments without modest buffer",
+      "practicalExample": "Avoid multi-year fixed commitments without modest buffer",
+      "assumptions": "Input costs creep +5–10% annually",
+      "variables": "Reserve buffer, annual repricing",
+      "branchOutcomes": "Avoid multi-year fixed commitments without modest buffer",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is cost inflation scenario — trade-off?",
+        "How do I run cost inflation scenario — trade-off?"
+      ],
+      "searchKeywords": [
+        "cost inflation scenario — trade-off",
+        "long-term budgets"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_81",
+      "canonicalName": "Capacity Overflow Scenario — Checklist",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Demand/Headcount",
+      "definition": "Scenario analysis guide for **capacity overflow scenario** (checklist) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **capacity overflow scenario** (checklist) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **capacity overflow scenario** (checklist) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Assume +20% surprise turnout\n\n**Variables:** Seating, bandwidth, food, staff ratio\n\n**Branch Outcomes:** Normal → Smooth; +20% → Queue spillover; +50% → Backup room",
+      "practicalExample": "Normal → Smooth; +20% → Queue spillover; +50% → Backup room",
+      "assumptions": "Assume +20% surprise turnout",
+      "variables": "Seating, bandwidth, food, staff ratio",
+      "branchOutcomes": "Normal → Smooth; +20% → Queue spillover; +50% → Backup room",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is capacity overflow scenario — checklist?",
+        "How do I run capacity overflow scenario — checklist?"
+      ],
+      "searchKeywords": [
+        "capacity overflow scenario — checklist",
+        "demand/headcount"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_82",
+      "canonicalName": "Budget Shortfall Scenario — Checklist",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Financial Planning",
+      "definition": "Scenario analysis guide for **budget shortfall scenario** (checklist) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **budget shortfall scenario** (checklist) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **budget shortfall scenario** (checklist) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Assume −15% expected revenue/sponsor\n\n**Variables:** Fixed commitments, optional perks\n\n**Branch Outcomes:** Keep core essentials protected; trim optional extras first",
+      "practicalExample": "Keep core essentials protected; trim optional extras first",
+      "assumptions": "Assume −15% expected revenue/sponsor",
+      "variables": "Fixed commitments, optional perks",
+      "branchOutcomes": "Keep core essentials protected; trim optional extras first",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is budget shortfall scenario — checklist?",
+        "How do I run budget shortfall scenario — checklist?"
+      ],
+      "searchKeywords": [
+        "budget shortfall scenario — checklist",
+        "financial planning"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_83",
+      "canonicalName": "Schedule Slippage Scenario — Checklist",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Timeline Planning",
+      "definition": "Scenario analysis guide for **schedule slippage scenario** (checklist) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **schedule slippage scenario** (checklist) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **schedule slippage scenario** (checklist) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Assume critical dependency arrives 1 week late\n\n**Variables:** Buffer days, parallel tasks\n\n**Branch Outcomes:** Start long-lead items early keeping critical path slack alive",
+      "practicalExample": "Start long-lead items early keeping critical path slack alive",
+      "assumptions": "Assume critical dependency arrives 1 week late",
+      "variables": "Buffer days, parallel tasks",
+      "branchOutcomes": "Start long-lead items early keeping critical path slack alive",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is schedule slippage scenario — checklist?",
+        "How do I run schedule slippage scenario — checklist?"
+      ],
+      "searchKeywords": [
+        "schedule slippage scenario — checklist",
+        "timeline planning"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_84",
+      "canonicalName": "Supplier / Vendor Outage — Checklist",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Operations",
+      "definition": "Scenario analysis guide for **supplier / vendor outage** (checklist) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **supplier / vendor outage** (checklist) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **supplier / vendor outage** (checklist) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Single primary vendor fails 48h prior\n\n**Variables:** Lead time, backup contact, stock\n\n**Branch Outcomes:** Dual-sourcing eliminates catastrophic single-point failure",
+      "practicalExample": "Dual-sourcing eliminates catastrophic single-point failure",
+      "assumptions": "Single primary vendor fails 48h prior",
+      "variables": "Lead time, backup contact, stock",
+      "branchOutcomes": "Dual-sourcing eliminates catastrophic single-point failure",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is supplier / vendor outage — checklist?",
+        "How do I run supplier / vendor outage — checklist?"
+      ],
+      "searchKeywords": [
+        "supplier / vendor outage — checklist",
+        "operations"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_85",
+      "canonicalName": "Weather Disruption Scenario — Checklist",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Outdoor Events",
+      "definition": "Scenario analysis guide for **weather disruption scenario** (checklist) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **weather disruption scenario** (checklist) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **weather disruption scenario** (checklist) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Sudden heavy rain or extreme heat alert\n\n**Variables:** Shelter, drainage, power safety\n\n**Branch Outcomes:** Pre-booked indoor hall keeps safety & smile intact",
+      "practicalExample": "Pre-booked indoor hall keeps safety & smile intact",
+      "assumptions": "Sudden heavy rain or extreme heat alert",
+      "variables": "Shelter, drainage, power safety",
+      "branchOutcomes": "Pre-booked indoor hall keeps safety & smile intact",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is weather disruption scenario — checklist?",
+        "How do I run weather disruption scenario — checklist?"
+      ],
+      "searchKeywords": [
+        "weather disruption scenario — checklist",
+        "outdoor events"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_86",
+      "canonicalName": "Technology Downtime Scenario — Checklist",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Digital Systems",
+      "definition": "Scenario analysis guide for **technology downtime scenario** (checklist) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **technology downtime scenario** (checklist) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **technology downtime scenario** (checklist) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Primary Wi-Fi or API drops live\n\n**Variables:** Offline backup, hotspot, cached PDF\n\n**Branch Outcomes:** Graceful offline fallback preserves core delivery smoothly",
+      "practicalExample": "Graceful offline fallback preserves core delivery smoothly",
+      "assumptions": "Primary Wi-Fi or API drops live",
+      "variables": "Offline backup, hotspot, cached PDF",
+      "branchOutcomes": "Graceful offline fallback preserves core delivery smoothly",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is technology downtime scenario — checklist?",
+        "How do I run technology downtime scenario — checklist?"
+      ],
+      "searchKeywords": [
+        "technology downtime scenario — checklist",
+        "digital systems"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_87",
+      "canonicalName": "Key Member Absence Scenario — Checklist",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Team Continuity",
+      "definition": "Scenario analysis guide for **key member absence scenario** (checklist) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **key member absence scenario** (checklist) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **key member absence scenario** (checklist) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Lead teammate falls ill right before demo\n\n**Variables:** Cross-training, shared docs, access\n\n**Branch Outcomes:** Shared checklists ensure zero single-person knowledge silos",
+      "practicalExample": "Shared checklists ensure zero single-person knowledge silos",
+      "assumptions": "Lead teammate falls ill right before demo",
+      "variables": "Cross-training, shared docs, access",
+      "branchOutcomes": "Shared checklists ensure zero single-person knowledge silos",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is key member absence scenario — checklist?",
+        "How do I run key member absence scenario — checklist?"
+      ],
+      "searchKeywords": [
+        "key member absence scenario — checklist",
+        "team continuity"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_88",
+      "canonicalName": "Regulatory / Policy Shift — Checklist",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Compliance",
+      "definition": "Scenario analysis guide for **regulatory / policy shift** (checklist) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **regulatory / policy shift** (checklist) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **regulatory / policy shift** (checklist) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Rule or fee structure updates unexpectedly\n\n**Variables:** Buffer compliance review, legal check\n\n**Branch Outcomes:** Periodic official-portal check keeps operations lawful",
+      "practicalExample": "Periodic official-portal check keeps operations lawful",
+      "assumptions": "Rule or fee structure updates unexpectedly",
+      "variables": "Buffer compliance review, legal check",
+      "branchOutcomes": "Periodic official-portal check keeps operations lawful",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is regulatory / policy shift — checklist?",
+        "How do I run regulatory / policy shift — checklist?"
+      ],
+      "searchKeywords": [
+        "regulatory / policy shift — checklist",
+        "compliance"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_89",
+      "canonicalName": "Adoption Ramp-Up Scenario — Checklist",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Product Launches",
+      "definition": "Scenario analysis guide for **adoption ramp-up scenario** (checklist) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **adoption ramp-up scenario** (checklist) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **adoption ramp-up scenario** (checklist) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Users take 2× longer than hoped to onboard\n\n**Variables:** Runway, onboarding friction, feedback\n\n**Branch Outcomes:** Iterate onboarding flow early on small beta cohort",
+      "practicalExample": "Iterate onboarding flow early on small beta cohort",
+      "assumptions": "Users take 2× longer than hoped to onboard",
+      "variables": "Runway, onboarding friction, feedback",
+      "branchOutcomes": "Iterate onboarding flow early on small beta cohort",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is adoption ramp-up scenario — checklist?",
+        "How do I run adoption ramp-up scenario — checklist?"
+      ],
+      "searchKeywords": [
+        "adoption ramp-up scenario — checklist",
+        "product launches"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_sa_ext_90",
+      "canonicalName": "Cost Inflation Scenario — Checklist",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "scenario_analysis",
+      "topic": "Long-Term Budgets",
+      "definition": "Scenario analysis guide for **cost inflation scenario** (checklist) explicitly separating facts, assumptions, and actionable backup branches.",
+      "simpleExplanation": "Scenario analysis guide for **cost inflation scenario** (checklist) explicitly separating facts, assumptions, and actionable backup branches.",
+      "detailedExplanation": "Scenario analysis guide for **cost inflation scenario** (checklist) explicitly separating facts, assumptions, and actionable backup branches.\n\n**Key Assumptions:** Input costs creep +5–10% annually\n\n**Variables:** Reserve buffer, annual repricing\n\n**Branch Outcomes:** Avoid multi-year fixed commitments without modest buffer",
+      "practicalExample": "Avoid multi-year fixed commitments without modest buffer",
+      "assumptions": "Input costs creep +5–10% annually",
+      "variables": "Reserve buffer, annual repricing",
+      "branchOutcomes": "Avoid multi-year fixed commitments without modest buffer",
+      "relatedConcepts": [
+        "rs_dm_expected_value",
+        "rs_ps_premortem_check"
+      ],
+      "commonQuestions": [
+        "What is cost inflation scenario — checklist?",
+        "How do I run cost inflation scenario — checklist?"
+      ],
+      "searchKeywords": [
+        "cost inflation scenario — checklist",
+        "long-term budgets"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Scenario Analysis & Risk Assessment Reference",
+      "lastVerifiedDate": "2026-12-27"
+    }
+  ]
 }

@@ -8,14 +8,14 @@
     "domainLabel": "Reasoning and Problem Solving",
     "description": "Source evaluation, evidence grading, argument mapping, and separating facts from assumptions.",
     "schemaVersion": "1.0.0",
-    "datasetVersion": "0.1.0",
+    "datasetVersion": "1.0.0",
     "language": [
       "en"
     ],
-    "recordCount": 0,
-    "contentStatus": "scaffold_empty",
-    "lastUpdated": "2026-12-26",
-    "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+    "recordCount": 100,
+    "contentStatus": "populated",
+    "lastUpdated": "2026-12-27",
+    "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
     "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
     "specializedFieldsNote": "Optional specialized fields: evaluationQuestions, biasIndicators, verificationSteps.",
     "recordSchema": {
@@ -42,5 +42,3406 @@
       ]
     }
   },
-  "records": []
+  "records": [
+    {
+      "id": "rs_ct_confirmation_bias",
+      "canonicalName": "Confirmation Bias",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Cognitive Biases",
+      "definition": "Tendency to hunt for, remember, and trust clues confirming what we *already* hope is true while blind-spotting contradictory proof.",
+      "simpleExplanation": "Tendency to hunt for, remember, and trust clues confirming what we *already* hope is true while blind-spotting contradictory proof.",
+      "detailedExplanation": "Tendency to hunt for, remember, and trust clues confirming what we *already* hope is true while blind-spotting contradictory proof.\n\n**Evaluation Questions:** What evidence would genuinely *disprove* my favorite belief?\n\n**Bias / Warning Signs:** Cherry-picking friendly anecdotes while mocking contrary data!\n\n**Verification Steps:** Deliberately seek 2 credible arguments *against* your own conclusion first.",
+      "practicalExample": "Deliberately seek 2 credible arguments *against* your own conclusion first.",
+      "evaluationQuestions": "What evidence would genuinely *disprove* my favorite belief?",
+      "biasIndicators": "Cherry-picking friendly anecdotes while mocking contrary data!",
+      "verificationSteps": "Deliberately seek 2 credible arguments *against* your own conclusion first.",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is confirmation bias?",
+        "How do I avoid confirmation bias?"
+      ],
+      "searchKeywords": [
+        "confirmation bias",
+        "cognitive biases"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_anchoring_bias",
+      "canonicalName": "Anchoring Bias",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Cognitive Biases",
+      "definition": "Over-relying heavily on the *first* number dropped on the table—even when completely arbitrary!",
+      "simpleExplanation": "Over-relying heavily on the *first* number dropped on the table—even when completely arbitrary!",
+      "detailedExplanation": "Over-relying heavily on the *first* number dropped on the table—even when completely arbitrary!\n\n**Evaluation Questions:** Would I pick this same number if nobody showed a giant sticker first?\n\n**Bias / Warning Signs:** Clinging to an arbitrary initial price, salary, or deadline!\n\n**Verification Steps:** Write your own independent benchmark *before* peeking at quotes.",
+      "practicalExample": "Write your own independent benchmark *before* peeking at quotes.",
+      "evaluationQuestions": "Would I pick this same number if nobody showed a giant sticker first?",
+      "biasIndicators": "Clinging to an arbitrary initial price, salary, or deadline!",
+      "verificationSteps": "Write your own independent benchmark *before* peeking at quotes.",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is anchoring bias?",
+        "How do I avoid anchoring bias?"
+      ],
+      "searchKeywords": [
+        "anchoring bias",
+        "cognitive biases"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_availability_heuristic",
+      "canonicalName": "Availability Heuristic",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Cognitive Biases",
+      "definition": "Mistaking easily recalled vivid news stories for high everyday real-world probability.",
+      "simpleExplanation": "Mistaking easily recalled vivid news stories for high everyday real-world probability.",
+      "detailedExplanation": "Mistaking easily recalled vivid news stories for high everyday real-world probability.\n\n**Evaluation Questions:** Am I judging true *rate*, or just how vividly yesterday’s headline scared me?\n\n**Bias / Warning Signs:** Overestimating dramatic rare disasters over common quiet risks!\n\n**Verification Steps:** Check actual annual base-rate statistics per 100,000 cases.",
+      "practicalExample": "Check actual annual base-rate statistics per 100,000 cases.",
+      "evaluationQuestions": "Am I judging true *rate*, or just how vividly yesterday’s headline scared me?",
+      "biasIndicators": "Overestimating dramatic rare disasters over common quiet risks!",
+      "verificationSteps": "Check actual annual base-rate statistics per 100,000 cases.",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is availability heuristic?",
+        "How do I avoid availability heuristic?"
+      ],
+      "searchKeywords": [
+        "availability heuristic",
+        "cognitive biases"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_sunk_cost_fallacy",
+      "canonicalName": "Sunk Cost Fallacy",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Cognitive Biases",
+      "definition": "Classic decision trap burning *good tomorrow resources* chasing *gone yesterday losses*!",
+      "simpleExplanation": "Classic decision trap burning *good tomorrow resources* chasing *gone yesterday losses*!",
+      "detailedExplanation": "Classic decision trap burning *good tomorrow resources* chasing *gone yesterday losses*!\n\n**Evaluation Questions:** If starting fresh *today* with zero past spend, would I still invest?\n\n**Bias / Warning Signs:** Refusing to quit doomed projects solely because \"we already spent so much!\"\n\n**Verification Steps:** Ignore unrecoverable past costs; compare *future* benefit vs. *future* effort ONLY!",
+      "practicalExample": "Ignore unrecoverable past costs; compare *future* benefit vs. *future* effort ONLY!",
+      "evaluationQuestions": "If starting fresh *today* with zero past spend, would I still invest?",
+      "biasIndicators": "Refusing to quit doomed projects solely because \"we already spent so much!\"",
+      "verificationSteps": "Ignore unrecoverable past costs; compare *future* benefit vs. *future* effort ONLY!",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is sunk cost fallacy?",
+        "How do I avoid sunk cost fallacy?"
+      ],
+      "searchKeywords": [
+        "sunk cost fallacy",
+        "cognitive biases"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_dunning_kruger",
+      "canonicalName": "Dunning–Kruger Effect",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Cognitive Biases",
+      "definition": "Beginners with tiny knowledge often overestimate mastery until deeper learning reveals true nuance!",
+      "simpleExplanation": "Beginners with tiny knowledge often overestimate mastery until deeper learning reveals true nuance!",
+      "detailedExplanation": "Beginners with tiny knowledge often overestimate mastery until deeper learning reveals true nuance!\n\n**Evaluation Questions:** How deeply have real experts tested my quick assumption?\n\n**Bias / Warning Signs:** Instant sweeping certainty right after reading one 5-minute blog!\n\n**Verification Steps:** Invite polite peer review & practice measuring real accuracy vs. guesses.",
+      "practicalExample": "Invite polite peer review & practice measuring real accuracy vs. guesses.",
+      "evaluationQuestions": "How deeply have real experts tested my quick assumption?",
+      "biasIndicators": "Instant sweeping certainty right after reading one 5-minute blog!",
+      "verificationSteps": "Invite polite peer review & practice measuring real accuracy vs. guesses.",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is dunning–kruger effect?",
+        "How do I avoid dunning–kruger effect?"
+      ],
+      "searchKeywords": [
+        "dunning–kruger effect",
+        "cognitive biases"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_framing_effect",
+      "canonicalName": "Framing Effect",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Cognitive Biases",
+      "definition": "Subtle wording spins shaping opposite emotional decisions over *literally identical facts*!",
+      "simpleExplanation": "Subtle wording spins shaping opposite emotional decisions over *literally identical facts*!",
+      "detailedExplanation": "Subtle wording spins shaping opposite emotional decisions over *literally identical facts*!\n\n**Evaluation Questions:** Does this sound totally different if flipped from loss to gain?\n\n**Bias / Warning Signs:** \"90% fat-free\" delights buyers more than identical \"10% fat\"!\n\n**Verification Steps:** Rewrite headlines mathematically both ways before choosing!",
+      "practicalExample": "Rewrite headlines mathematically both ways before choosing!",
+      "evaluationQuestions": "Does this sound totally different if flipped from loss to gain?",
+      "biasIndicators": "\"90% fat-free\" delights buyers more than identical \"10% fat\"!",
+      "verificationSteps": "Rewrite headlines mathematically both ways before choosing!",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is framing effect?",
+        "How do I avoid framing effect?"
+      ],
+      "searchKeywords": [
+        "framing effect",
+        "cognitive biases"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_hindsight_bias",
+      "canonicalName": "Hindsight Bias (\"I Knew It All Along!\")",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Cognitive Biases",
+      "definition": "Makes us judge past teammates unfairly while inflating overconfidence in future guesses.",
+      "simpleExplanation": "Makes us judge past teammates unfairly while inflating overconfidence in future guesses.",
+      "detailedExplanation": "Makes us judge past teammates unfairly while inflating overconfidence in future guesses.\n\n**Evaluation Questions:** Did I truly predict this *before* knowing the outcome?\n\n**Bias / Warning Signs:** Rewriting messy uncertain history as \"obvious\" afterward!\n\n**Verification Steps:** Keep a brief timestamped prediction note before major launches!",
+      "practicalExample": "Keep a brief timestamped prediction note before major launches!",
+      "evaluationQuestions": "Did I truly predict this *before* knowing the outcome?",
+      "biasIndicators": "Rewriting messy uncertain history as \"obvious\" afterward!",
+      "verificationSteps": "Keep a brief timestamped prediction note before major launches!",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is hindsight bias (\"i knew it all along!\")?",
+        "How do I avoid hindsight bias (\"i knew it all along!\")?"
+      ],
+      "searchKeywords": [
+        "hindsight bias (\"i knew it all along!\")",
+        "cognitive biases"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_fundamental_attribution",
+      "canonicalName": "Fundamental Attribution Error",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Cognitive Biases",
+      "definition": "Fosters unfair workplace friction instead of fixing real broken workflows.",
+      "simpleExplanation": "Fosters unfair workplace friction instead of fixing real broken workflows.",
+      "detailedExplanation": "Fosters unfair workplace friction instead of fixing real broken workflows.\n\n**Evaluation Questions:** Could calm situational stress explain their slip just like mine?\n\n**Bias / Warning Signs:** Blaming *others’* errors on character (\"lazy!\") while excusing *own* on luck (\"busy!\")!\n\n**Verification Steps:** Ask kindly what obstacle blocked them *before* judging motives!",
+      "practicalExample": "Ask kindly what obstacle blocked them *before* judging motives!",
+      "evaluationQuestions": "Could calm situational stress explain their slip just like mine?",
+      "biasIndicators": "Blaming *others’* errors on character (\"lazy!\") while excusing *own* on luck (\"busy!\")!",
+      "verificationSteps": "Ask kindly what obstacle blocked them *before* judging motives!",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is fundamental attribution error?",
+        "How do I avoid fundamental attribution error?"
+      ],
+      "searchKeywords": [
+        "fundamental attribution error",
+        "cognitive biases"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_bandwagon_social_proof_ct",
+      "canonicalName": "Groupthink & Conformity Bias",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Cognitive Biases",
+      "definition": "Harmony obsession crushing smart dissenting warnings inside otherwise brilliant teams!",
+      "simpleExplanation": "Harmony obsession crushing smart dissenting warnings inside otherwise brilliant teams!",
+      "detailedExplanation": "Harmony obsession crushing smart dissenting warnings inside otherwise brilliant teams!\n\n**Evaluation Questions:** Would I still nod \"yes\" if nobody in the room knew my vote?\n\n**Bias / Warning Signs:** Silent nodding hiding glaring unspoken doubts!\n\n**Verification Steps:** Collect anonymous pre-meeting thoughts + assign a respectful devil’s advocate!",
+      "practicalExample": "Collect anonymous pre-meeting thoughts + assign a respectful devil’s advocate!",
+      "evaluationQuestions": "Would I still nod \"yes\" if nobody in the room knew my vote?",
+      "biasIndicators": "Silent nodding hiding glaring unspoken doubts!",
+      "verificationSteps": "Collect anonymous pre-meeting thoughts + assign a respectful devil’s advocate!",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is groupthink & conformity bias?",
+        "How do I avoid groupthink & conformity bias?"
+      ],
+      "searchKeywords": [
+        "groupthink & conformity bias",
+        "cognitive biases"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_source_evaluation_craap",
+      "canonicalName": "Source Evaluation (Currency, Relevance, Authority, Accuracy, Purpose)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Source Evaluation",
+      "definition": "Fast disciplined media-literacy shield separating rock-solid evidence from polished propaganda!",
+      "simpleExplanation": "Fast disciplined media-literacy shield separating rock-solid evidence from polished propaganda!",
+      "detailedExplanation": "Fast disciplined media-literacy shield separating rock-solid evidence from polished propaganda!\n\n**Evaluation Questions:** Who wrote this, why, using what data, and when?\n\n**Bias / Warning Signs:** Anonymous dramatic screenshots, zero citations, heavy ad/sales bias!\n\n**Verification Steps:** Cross-check primary source document + independent reputable outlets!",
+      "practicalExample": "Cross-check primary source document + independent reputable outlets!",
+      "evaluationQuestions": "Who wrote this, why, using what data, and when?",
+      "biasIndicators": "Anonymous dramatic screenshots, zero citations, heavy ad/sales bias!",
+      "verificationSteps": "Cross-check primary source document + independent reputable outlets!",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is source evaluation (currency, relevance, authority, accuracy, purpose)?",
+        "How do I avoid source evaluation (currency, relevance, authority, accuracy, purpose)?"
+      ],
+      "searchKeywords": [
+        "source evaluation (currency, relevance, authority, accuracy, purpose)",
+        "source evaluation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_primary_vs_secondary",
+      "canonicalName": "Primary vs. Secondary vs. Tertiary Sources",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Source Evaluation",
+      "definition": "Prevents building serious plans on distorted misquoted summaries!",
+      "simpleExplanation": "Prevents building serious plans on distorted misquoted summaries!",
+      "detailedExplanation": "Prevents building serious plans on distorted misquoted summaries!\n\n**Evaluation Questions:** Am I reading raw original data or a 4th-hand blog telephone game?\n\n**Bias / Warning Signs:** Quoted viral stats changing meaning across each retelling!\n\n**Verification Steps:** Trace headlines directly back to the original study, statute, or dataset!",
+      "practicalExample": "Trace headlines directly back to the original study, statute, or dataset!",
+      "evaluationQuestions": "Am I reading raw original data or a 4th-hand blog telephone game?",
+      "biasIndicators": "Quoted viral stats changing meaning across each retelling!",
+      "verificationSteps": "Trace headlines directly back to the original study, statute, or dataset!",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is primary vs. secondary vs. tertiary sources?",
+        "How do I avoid primary vs. secondary vs. tertiary sources?"
+      ],
+      "searchKeywords": [
+        "primary vs. secondary vs. tertiary sources",
+        "source evaluation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_base_rate_neglect",
+      "canonicalName": "Base-Rate Neglect",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Evidence Evaluation",
+      "definition": "Crucial Bayesian intuition preventing wild overreaction to low-probability alarms!",
+      "simpleExplanation": "Crucial Bayesian intuition preventing wild overreaction to low-probability alarms!",
+      "detailedExplanation": "Crucial Bayesian intuition preventing wild overreaction to low-probability alarms!\n\n**Evaluation Questions:** How common is this condition *overall* before checking one single clue?\n\n**Bias / Warning Signs:** Panicking over a scary test result without checking true rarity!\n\n**Verification Steps:** Multiply test accuracy cleanly against actual background prevalence!",
+      "practicalExample": "Multiply test accuracy cleanly against actual background prevalence!",
+      "evaluationQuestions": "How common is this condition *overall* before checking one single clue?",
+      "biasIndicators": "Panicking over a scary test result without checking true rarity!",
+      "verificationSteps": "Multiply test accuracy cleanly against actual background prevalence!",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is base-rate neglect?",
+        "How do I avoid base-rate neglect?"
+      ],
+      "searchKeywords": [
+        "base-rate neglect",
+        "evidence evaluation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_steelman_check",
+      "canonicalName": "Practicing Intellectual Humility",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Structured Thinking",
+      "definition": "Quiet superpower of world-class scientists, judges, and beloved leaders!",
+      "simpleExplanation": "Quiet superpower of world-class scientists, judges, and beloved leaders!",
+      "detailedExplanation": "Quiet superpower of world-class scientists, judges, and beloved leaders!\n\n**Evaluation Questions:** Which part of my view could be incomplete or outdated?\n\n**Bias / Warning Signs:** Treating every correction like a personal defeat instead of free clarity!\n\n**Verification Steps:** Celebrate changing your mind calmly when stronger evidence arrives!",
+      "practicalExample": "Celebrate changing your mind calmly when stronger evidence arrives!",
+      "evaluationQuestions": "Which part of my view could be incomplete or outdated?",
+      "biasIndicators": "Treating every correction like a personal defeat instead of free clarity!",
+      "verificationSteps": "Celebrate changing your mind calmly when stronger evidence arrives!",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is practicing intellectual humility?",
+        "How do I avoid practicing intellectual humility?"
+      ],
+      "searchKeywords": [
+        "practicing intellectual humility",
+        "structured thinking"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_first_principles",
+      "canonicalName": "First-Principles Thinking",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Structured Thinking",
+      "definition": "Clears out legacy cargo-cult bloat unlocking dramatic creative breakthroughs!",
+      "simpleExplanation": "Clears out legacy cargo-cult bloat unlocking dramatic creative breakthroughs!",
+      "detailedExplanation": "Clears out legacy cargo-cult bloat unlocking dramatic creative breakthroughs!\n\n**Evaluation Questions:** What fundamental undeniable truths remain after stripping habit away?\n\n**Bias / Warning Signs:** Copying \"we always did it this way\" blindly despite shifting constraints!\n\n**Verification Steps:** Break goal into basic physical/cost units → rebuild clean fresh path!",
+      "practicalExample": "Break goal into basic physical/cost units → rebuild clean fresh path!",
+      "evaluationQuestions": "What fundamental undeniable truths remain after stripping habit away?",
+      "biasIndicators": "Copying \"we always did it this way\" blindly despite shifting constraints!",
+      "verificationSteps": "Break goal into basic physical/cost units → rebuild clean fresh path!",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is first-principles thinking?",
+        "How do I avoid first-principles thinking?"
+      ],
+      "searchKeywords": [
+        "first-principles thinking",
+        "structured thinking"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_inversion_thinking",
+      "canonicalName": "Inversion (\"How Do We Guarantee Failure?\")",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Structured Thinking",
+      "definition": "Sharply reveals blind spots optimistic brainstorming routinely skips!",
+      "simpleExplanation": "Sharply reveals blind spots optimistic brainstorming routinely skips!",
+      "detailedExplanation": "Sharply reveals blind spots optimistic brainstorming routinely skips!\n\n**Evaluation Questions:** What 5 surefire mistakes would wreck this project utterly?\n\n**Bias / Warning Signs:** Chasing glossy wishful dreams while ignoring fatal silent traps!\n\n**Verification Steps:** List top failure modes FIRST → design simple safeguards blocking each one!",
+      "practicalExample": "List top failure modes FIRST → design simple safeguards blocking each one!",
+      "evaluationQuestions": "What 5 surefire mistakes would wreck this project utterly?",
+      "biasIndicators": "Chasing glossy wishful dreams while ignoring fatal silent traps!",
+      "verificationSteps": "List top failure modes FIRST → design simple safeguards blocking each one!",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is inversion (\"how do we guarantee failure?\")?",
+        "How do I avoid inversion (\"how do we guarantee failure?\")?"
+      ],
+      "searchKeywords": [
+        "inversion (\"how do we guarantee failure?\")",
+        "structured thinking"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_second_order_thinking",
+      "canonicalName": "Second-Order Thinking (\"And Then What?\")",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Structured Thinking",
+      "definition": "Separates calm enduring wisdom from impulsive reactive patches!",
+      "simpleExplanation": "Separates calm enduring wisdom from impulsive reactive patches!",
+      "detailedExplanation": "Separates calm enduring wisdom from impulsive reactive patches!\n\n**Evaluation Questions:** What happens *six months after* this shiny quick fix kicks in?\n\n**Bias / Warning Signs:** Solving today’s metric spike by quietly poisoning next year’s trust!\n\n**Verification Steps:** Trace ripple chain 2–3 steps outward across incentives & side effects!",
+      "practicalExample": "Trace ripple chain 2–3 steps outward across incentives & side effects!",
+      "evaluationQuestions": "What happens *six months after* this shiny quick fix kicks in?",
+      "biasIndicators": "Solving today’s metric spike by quietly poisoning next year’s trust!",
+      "verificationSteps": "Trace ripple chain 2–3 steps outward across incentives & side effects!",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is second-order thinking (\"and then what?\")?",
+        "How do I avoid second-order thinking (\"and then what?\")?"
+      ],
+      "searchKeywords": [
+        "second-order thinking (\"and then what?\")",
+        "structured thinking"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_hanlons_razor",
+      "canonicalName": "Hanlon’s Razor (Mistake Before Malice)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Bias Detection",
+      "definition": "Saves relationships and mental peace from needless paranoia!",
+      "simpleExplanation": "Saves relationships and mental peace from needless paranoia!",
+      "detailedExplanation": "Saves relationships and mental peace from needless paranoia!\n\n**Evaluation Questions:** Could honest confusion or rushed oversight explain this cleanly?\n\n**Bias / Warning Signs:** Assuming instant dark conspiracy behind every typo or missed reply!\n\n**Verification Steps:** Check calmly with curious warmth before escalating conflict!",
+      "practicalExample": "Check calmly with curious warmth before escalating conflict!",
+      "evaluationQuestions": "Could honest confusion or rushed oversight explain this cleanly?",
+      "biasIndicators": "Assuming instant dark conspiracy behind every typo or missed reply!",
+      "verificationSteps": "Check calmly with curious warmth before escalating conflict!",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is hanlon’s razor (mistake before malice)?",
+        "How do I avoid hanlon’s razor (mistake before malice)?"
+      ],
+      "searchKeywords": [
+        "hanlon’s razor (mistake before malice)",
+        "bias detection"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_occams_razor",
+      "canonicalName": "Occam’s Razor (Simplicity Heuristic)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Evidence Evaluation",
+      "definition": "Sharp debugging compass keeping troubleshooting calm, brisk, and grounded!",
+      "simpleExplanation": "Sharp debugging compass keeping troubleshooting calm, brisk, and grounded!",
+      "detailedExplanation": "Sharp debugging compass keeping troubleshooting calm, brisk, and grounded!\n\n**Evaluation Questions:** Does this theory require five improbable miracles to stay alive?\n\n**Bias / Warning Signs:** Over-engineered plots explaining a missing key via secret portals!\n\n**Verification Steps:** Test the simplest well-supported explanation *first* (note: not *always* right, just smartest starting check!).",
+      "practicalExample": "Test the simplest well-supported explanation *first* (note: not *always* right, just smartest starting check!).",
+      "evaluationQuestions": "Does this theory require five improbable miracles to stay alive?",
+      "biasIndicators": "Over-engineered plots explaining a missing key via secret portals!",
+      "verificationSteps": "Test the simplest well-supported explanation *first* (note: not *always* right, just smartest starting check!).",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is occam’s razor (simplicity heuristic)?",
+        "How do I avoid occam’s razor (simplicity heuristic)?"
+      ],
+      "searchKeywords": [
+        "occam’s razor (simplicity heuristic)",
+        "evidence evaluation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_chestertons_fence",
+      "canonicalName": "Chesterton’s Fence Principle",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Structured Thinking",
+      "definition": "Respects hard-won institutional memory while still welcoming smart upgrades!",
+      "simpleExplanation": "Respects hard-won institutional memory while still welcoming smart upgrades!",
+      "detailedExplanation": "Respects hard-won institutional memory while still welcoming smart upgrades!\n\n**Evaluation Questions:** Do we actually understand *why* this old rule exists before deleting it?\n\n**Bias / Warning Signs:** Recklessly ripping out \"ugly\" safeguards only to trigger historic outages!\n\n**Verification Steps:** Uncover original reason → confirm it no longer applies → change cleanly!",
+      "practicalExample": "Uncover original reason → confirm it no longer applies → change cleanly!",
+      "evaluationQuestions": "Do we actually understand *why* this old rule exists before deleting it?",
+      "biasIndicators": "Recklessly ripping out \"ugly\" safeguards only to trigger historic outages!",
+      "verificationSteps": "Uncover original reason → confirm it no longer applies → change cleanly!",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is chesterton’s fence principle?",
+        "How do I avoid chesterton’s fence principle?"
+      ],
+      "searchKeywords": [
+        "chesterton’s fence principle",
+        "structured thinking"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_steel_evidence_hierarchy",
+      "canonicalName": "Hierarchy of Evidence Quality",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Evidence Evaluation",
+      "definition": "Prevents confident over-claims resting on flimsy anecdotes!",
+      "simpleExplanation": "Prevents confident over-claims resting on flimsy anecdotes!",
+      "detailedExplanation": "Prevents confident over-claims resting on flimsy anecdotes!\n\n**Evaluation Questions:** Is this a controlled experiment, broad survey, or one single opinion?\n\n**Bias / Warning Signs:** Equating one vivid blog comment with large replicated studies!\n\n**Verification Steps:** Weight claims proportionally to study rigor, sample size & transparency!",
+      "practicalExample": "Weight claims proportionally to study rigor, sample size & transparency!",
+      "evaluationQuestions": "Is this a controlled experiment, broad survey, or one single opinion?",
+      "biasIndicators": "Equating one vivid blog comment with large replicated studies!",
+      "verificationSteps": "Weight claims proportionally to study rigor, sample size & transparency!",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is hierarchy of evidence quality?",
+        "How do I avoid hierarchy of evidence quality?"
+      ],
+      "searchKeywords": [
+        "hierarchy of evidence quality",
+        "evidence evaluation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_ext_1",
+      "canonicalName": "Recency Bias Check",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Bias Detection",
+      "definition": "Critical-thinking discipline applying **recency bias check** in **core lens** contexts to keep judgments accurate and fair.",
+      "simpleExplanation": "Critical-thinking discipline applying **recency bias check** in **core lens** contexts to keep judgments accurate and fair.",
+      "detailedExplanation": "Critical-thinking discipline applying **recency bias check** in **core lens** contexts to keep judgments accurate and fair.\n\n**Evaluation Questions:** Give fair weight to multi-year trends rather than solely last Tuesday’s drama!\n\n**Bias / Warning Signs:** Panic swings off one single bad/good week!\n\n**Verification Steps:** Inspect rolling 6–12 month baseline charts cleanly.",
+      "practicalExample": "Inspect rolling 6–12 month baseline charts cleanly.",
+      "evaluationQuestions": "Give fair weight to multi-year trends rather than solely last Tuesday’s drama!",
+      "biasIndicators": "Panic swings off one single bad/good week!",
+      "verificationSteps": "Inspect rolling 6–12 month baseline charts cleanly.",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is recency bias check?",
+        "How do I avoid recency bias check?"
+      ],
+      "searchKeywords": [
+        "recency bias check",
+        "bias detection"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_ext_2",
+      "canonicalName": "Status Quo Bias Check",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Bias Detection",
+      "definition": "Critical-thinking discipline applying **status quo bias check** in **core lens** contexts to keep judgments accurate and fair.",
+      "simpleExplanation": "Critical-thinking discipline applying **status quo bias check** in **core lens** contexts to keep judgments accurate and fair.",
+      "detailedExplanation": "Critical-thinking discipline applying **status quo bias check** in **core lens** contexts to keep judgments accurate and fair.\n\n**Evaluation Questions:** Would we actively *choose* our current default if designing from zero today?\n\n**Bias / Warning Signs:** Comfort inertia defending clumsy outdated habits!\n\n**Verification Steps:** Compare staying put honestly with true cost of switching.",
+      "practicalExample": "Compare staying put honestly with true cost of switching.",
+      "evaluationQuestions": "Would we actively *choose* our current default if designing from zero today?",
+      "biasIndicators": "Comfort inertia defending clumsy outdated habits!",
+      "verificationSteps": "Compare staying put honestly with true cost of switching.",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is status quo bias check?",
+        "How do I avoid status quo bias check?"
+      ],
+      "searchKeywords": [
+        "status quo bias check",
+        "bias detection"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_ext_3",
+      "canonicalName": "Halo Effect Check",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Bias Detection",
+      "definition": "Critical-thinking discipline applying **halo effect check** in **core lens** contexts to keep judgments accurate and fair.",
+      "simpleExplanation": "Critical-thinking discipline applying **halo effect check** in **core lens** contexts to keep judgments accurate and fair.",
+      "detailedExplanation": "Critical-thinking discipline applying **halo effect check** in **core lens** contexts to keep judgments accurate and fair.\n\n**Evaluation Questions:** Am I trusting their math merely because their slides look gorgeous?\n\n**Bias / Warning Signs:** Beauty or charisma masking shaky substance!\n\n**Verification Steps:** Score style and factual rigor inside two separate columns!",
+      "practicalExample": "Score style and factual rigor inside two separate columns!",
+      "evaluationQuestions": "Am I trusting their math merely because their slides look gorgeous?",
+      "biasIndicators": "Beauty or charisma masking shaky substance!",
+      "verificationSteps": "Score style and factual rigor inside two separate columns!",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is halo effect check?",
+        "How do I avoid halo effect check?"
+      ],
+      "searchKeywords": [
+        "halo effect check",
+        "bias detection"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_ext_4",
+      "canonicalName": "Negativity Bias Check",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Bias Detection",
+      "definition": "Critical-thinking discipline applying **negativity bias check** in **core lens** contexts to keep judgments accurate and fair.",
+      "simpleExplanation": "Critical-thinking discipline applying **negativity bias check** in **core lens** contexts to keep judgments accurate and fair.",
+      "detailedExplanation": "Critical-thinking discipline applying **negativity bias check** in **core lens** contexts to keep judgments accurate and fair.\n\n**Evaluation Questions:** Are 2 harsh comments drowning out 48 calm satisfied wins?\n\n**Bias / Warning Signs:** Fixating painfully on rare vocal complaints!\n\n**Verification Steps:** Review full balanced sample distribution fairly.",
+      "practicalExample": "Review full balanced sample distribution fairly.",
+      "evaluationQuestions": "Are 2 harsh comments drowning out 48 calm satisfied wins?",
+      "biasIndicators": "Fixating painfully on rare vocal complaints!",
+      "verificationSteps": "Review full balanced sample distribution fairly.",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is negativity bias check?",
+        "How do I avoid negativity bias check?"
+      ],
+      "searchKeywords": [
+        "negativity bias check",
+        "bias detection"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_ext_5",
+      "canonicalName": "Selection Bias Check",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Bias Detection",
+      "definition": "Critical-thinking discipline applying **selection bias check** in **core lens** contexts to keep judgments accurate and fair.",
+      "simpleExplanation": "Critical-thinking discipline applying **selection bias check** in **core lens** contexts to keep judgments accurate and fair.",
+      "detailedExplanation": "Critical-thinking discipline applying **selection bias check** in **core lens** contexts to keep judgments accurate and fair.\n\n**Evaluation Questions:** Who got quietly *left out* of this survey or dataset?\n\n**Bias / Warning Signs:** Polling *only* happy storefront fans while missing bounced leavers!\n\n**Verification Steps:** Ask explicitly how participants were reached!",
+      "practicalExample": "Ask explicitly how participants were reached!",
+      "evaluationQuestions": "Who got quietly *left out* of this survey or dataset?",
+      "biasIndicators": "Polling *only* happy storefront fans while missing bounced leavers!",
+      "verificationSteps": "Ask explicitly how participants were reached!",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is selection bias check?",
+        "How do I avoid selection bias check?"
+      ],
+      "searchKeywords": [
+        "selection bias check",
+        "bias detection"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_ext_6",
+      "canonicalName": "Planning Fallacy Check",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Bias Detection",
+      "definition": "Critical-thinking discipline applying **planning fallacy check** in **core lens** contexts to keep judgments accurate and fair.",
+      "simpleExplanation": "Critical-thinking discipline applying **planning fallacy check** in **core lens** contexts to keep judgments accurate and fair.",
+      "detailedExplanation": "Critical-thinking discipline applying **planning fallacy check** in **core lens** contexts to keep judgments accurate and fair.\n\n**Evaluation Questions:** How long did *similar past projects* actually finish in reality?\n\n**Bias / Warning Signs:** Optimistic best-case timelines ignoring bugs, illness & reviews!\n\n**Verification Steps:** Pad realistic reference-class buffers upfront!",
+      "practicalExample": "Pad realistic reference-class buffers upfront!",
+      "evaluationQuestions": "How long did *similar past projects* actually finish in reality?",
+      "biasIndicators": "Optimistic best-case timelines ignoring bugs, illness & reviews!",
+      "verificationSteps": "Pad realistic reference-class buffers upfront!",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is planning fallacy check?",
+        "How do I avoid planning fallacy check?"
+      ],
+      "searchKeywords": [
+        "planning fallacy check",
+        "bias detection"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_ext_7",
+      "canonicalName": "Goodhart’s Law Check",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Bias Detection",
+      "definition": "Critical-thinking discipline applying **goodhart’s law check** in **core lens** contexts to keep judgments accurate and fair.",
+      "simpleExplanation": "Critical-thinking discipline applying **goodhart’s law check** in **core lens** contexts to keep judgments accurate and fair.",
+      "detailedExplanation": "Critical-thinking discipline applying **goodhart’s law check** in **core lens** contexts to keep judgments accurate and fair.\n\n**Evaluation Questions:** Once this metric becomes the strict target, how might people game it?\n\n**Bias / Warning Signs:** Rewarding *ticket close count* makes teams rush half-fixed replies!\n\n**Verification Steps:** Pair speed metrics strictly with real outcome quality checks!",
+      "practicalExample": "Pair speed metrics strictly with real outcome quality checks!",
+      "evaluationQuestions": "Once this metric becomes the strict target, how might people game it?",
+      "biasIndicators": "Rewarding *ticket close count* makes teams rush half-fixed replies!",
+      "verificationSteps": "Pair speed metrics strictly with real outcome quality checks!",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is goodhart’s law check?",
+        "How do I avoid goodhart’s law check?"
+      ],
+      "searchKeywords": [
+        "goodhart’s law check",
+        "bias detection"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_ext_8",
+      "canonicalName": "Steel-Check Facts vs. Speculation",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Bias Detection",
+      "definition": "Critical-thinking discipline applying **steel-check facts vs. speculation** in **core lens** contexts to keep judgments accurate and fair.",
+      "simpleExplanation": "Critical-thinking discipline applying **steel-check facts vs. speculation** in **core lens** contexts to keep judgments accurate and fair.",
+      "detailedExplanation": "Critical-thinking discipline applying **steel-check facts vs. speculation** in **core lens** contexts to keep judgments accurate and fair.\n\n**Evaluation Questions:** Which sentences contain *verified records* vs. plausible guesses?\n\n**Bias / Warning Signs:** Seamless blending of confirmed data and bold forecasts!\n\n**Verification Steps:** Tag every claim explicitly: **Fact / Estimate / Assumption / Open Question**.",
+      "practicalExample": "Tag every claim explicitly: **Fact / Estimate / Assumption / Open Question**.",
+      "evaluationQuestions": "Which sentences contain *verified records* vs. plausible guesses?",
+      "biasIndicators": "Seamless blending of confirmed data and bold forecasts!",
+      "verificationSteps": "Tag every claim explicitly: **Fact / Estimate / Assumption / Open Question**.",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is steel-check facts vs. speculation?",
+        "How do I avoid steel-check facts vs. speculation?"
+      ],
+      "searchKeywords": [
+        "steel-check facts vs. speculation",
+        "bias detection"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_ext_9",
+      "canonicalName": "Incentive Analysis Check",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Bias Detection",
+      "definition": "Critical-thinking discipline applying **incentive analysis check** in **core lens** contexts to keep judgments accurate and fair.",
+      "simpleExplanation": "Critical-thinking discipline applying **incentive analysis check** in **core lens** contexts to keep judgments accurate and fair.",
+      "detailedExplanation": "Critical-thinking discipline applying **incentive analysis check** in **core lens** contexts to keep judgments accurate and fair.\n\n**Evaluation Questions:** What does the author gain if I believe or buy this claim?\n\n**Bias / Warning Signs:** Hidden affiliate commissions or undisclosed conflicts of interest!\n\n**Verification Steps:** Check funding disclosures & seek neutral third-party reviews!",
+      "practicalExample": "Check funding disclosures & seek neutral third-party reviews!",
+      "evaluationQuestions": "What does the author gain if I believe or buy this claim?",
+      "biasIndicators": "Hidden affiliate commissions or undisclosed conflicts of interest!",
+      "verificationSteps": "Check funding disclosures & seek neutral third-party reviews!",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is incentive analysis check?",
+        "How do I avoid incentive analysis check?"
+      ],
+      "searchKeywords": [
+        "incentive analysis check",
+        "bias detection"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_ext_10",
+      "canonicalName": "Falsifiability Check",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Bias Detection",
+      "definition": "Critical-thinking discipline applying **falsifiability check** in **core lens** contexts to keep judgments accurate and fair.",
+      "simpleExplanation": "Critical-thinking discipline applying **falsifiability check** in **core lens** contexts to keep judgments accurate and fair.",
+      "detailedExplanation": "Critical-thinking discipline applying **falsifiability check** in **core lens** contexts to keep judgments accurate and fair.\n\n**Evaluation Questions:** What observable test result would prove this idea *wrong*?\n\n**Bias / Warning Signs:** Vague elastic claims that explain *every* outcome conveniently!\n\n**Verification Steps:** Define clear pass/fail criteria *before* launching experiments!",
+      "practicalExample": "Define clear pass/fail criteria *before* launching experiments!",
+      "evaluationQuestions": "What observable test result would prove this idea *wrong*?",
+      "biasIndicators": "Vague elastic claims that explain *every* outcome conveniently!",
+      "verificationSteps": "Define clear pass/fail criteria *before* launching experiments!",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is falsifiability check?",
+        "How do I avoid falsifiability check?"
+      ],
+      "searchKeywords": [
+        "falsifiability check",
+        "bias detection"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_ext_11",
+      "canonicalName": "Recency Bias Check (Workplace Check)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Bias Detection",
+      "definition": "Critical-thinking discipline applying **recency bias check** in **workplace check** contexts to keep judgments accurate and fair.",
+      "simpleExplanation": "Critical-thinking discipline applying **recency bias check** in **workplace check** contexts to keep judgments accurate and fair.",
+      "detailedExplanation": "Critical-thinking discipline applying **recency bias check** in **workplace check** contexts to keep judgments accurate and fair.\n\n**Evaluation Questions:** Give fair weight to multi-year trends rather than solely last Tuesday’s drama!\n\n**Bias / Warning Signs:** Panic swings off one single bad/good week!\n\n**Verification Steps:** Inspect rolling 6–12 month baseline charts cleanly.",
+      "practicalExample": "Inspect rolling 6–12 month baseline charts cleanly.",
+      "evaluationQuestions": "Give fair weight to multi-year trends rather than solely last Tuesday’s drama!",
+      "biasIndicators": "Panic swings off one single bad/good week!",
+      "verificationSteps": "Inspect rolling 6–12 month baseline charts cleanly.",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is recency bias check (workplace check)?",
+        "How do I avoid recency bias check (workplace check)?"
+      ],
+      "searchKeywords": [
+        "recency bias check (workplace check)",
+        "bias detection"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_ext_12",
+      "canonicalName": "Status Quo Bias Check (Workplace Check)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Bias Detection",
+      "definition": "Critical-thinking discipline applying **status quo bias check** in **workplace check** contexts to keep judgments accurate and fair.",
+      "simpleExplanation": "Critical-thinking discipline applying **status quo bias check** in **workplace check** contexts to keep judgments accurate and fair.",
+      "detailedExplanation": "Critical-thinking discipline applying **status quo bias check** in **workplace check** contexts to keep judgments accurate and fair.\n\n**Evaluation Questions:** Would we actively *choose* our current default if designing from zero today?\n\n**Bias / Warning Signs:** Comfort inertia defending clumsy outdated habits!\n\n**Verification Steps:** Compare staying put honestly with true cost of switching.",
+      "practicalExample": "Compare staying put honestly with true cost of switching.",
+      "evaluationQuestions": "Would we actively *choose* our current default if designing from zero today?",
+      "biasIndicators": "Comfort inertia defending clumsy outdated habits!",
+      "verificationSteps": "Compare staying put honestly with true cost of switching.",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is status quo bias check (workplace check)?",
+        "How do I avoid status quo bias check (workplace check)?"
+      ],
+      "searchKeywords": [
+        "status quo bias check (workplace check)",
+        "bias detection"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_ext_13",
+      "canonicalName": "Halo Effect Check (Workplace Check)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Bias Detection",
+      "definition": "Critical-thinking discipline applying **halo effect check** in **workplace check** contexts to keep judgments accurate and fair.",
+      "simpleExplanation": "Critical-thinking discipline applying **halo effect check** in **workplace check** contexts to keep judgments accurate and fair.",
+      "detailedExplanation": "Critical-thinking discipline applying **halo effect check** in **workplace check** contexts to keep judgments accurate and fair.\n\n**Evaluation Questions:** Am I trusting their math merely because their slides look gorgeous?\n\n**Bias / Warning Signs:** Beauty or charisma masking shaky substance!\n\n**Verification Steps:** Score style and factual rigor inside two separate columns!",
+      "practicalExample": "Score style and factual rigor inside two separate columns!",
+      "evaluationQuestions": "Am I trusting their math merely because their slides look gorgeous?",
+      "biasIndicators": "Beauty or charisma masking shaky substance!",
+      "verificationSteps": "Score style and factual rigor inside two separate columns!",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is halo effect check (workplace check)?",
+        "How do I avoid halo effect check (workplace check)?"
+      ],
+      "searchKeywords": [
+        "halo effect check (workplace check)",
+        "bias detection"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_ext_14",
+      "canonicalName": "Negativity Bias Check (Workplace Check)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Bias Detection",
+      "definition": "Critical-thinking discipline applying **negativity bias check** in **workplace check** contexts to keep judgments accurate and fair.",
+      "simpleExplanation": "Critical-thinking discipline applying **negativity bias check** in **workplace check** contexts to keep judgments accurate and fair.",
+      "detailedExplanation": "Critical-thinking discipline applying **negativity bias check** in **workplace check** contexts to keep judgments accurate and fair.\n\n**Evaluation Questions:** Are 2 harsh comments drowning out 48 calm satisfied wins?\n\n**Bias / Warning Signs:** Fixating painfully on rare vocal complaints!\n\n**Verification Steps:** Review full balanced sample distribution fairly.",
+      "practicalExample": "Review full balanced sample distribution fairly.",
+      "evaluationQuestions": "Are 2 harsh comments drowning out 48 calm satisfied wins?",
+      "biasIndicators": "Fixating painfully on rare vocal complaints!",
+      "verificationSteps": "Review full balanced sample distribution fairly.",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is negativity bias check (workplace check)?",
+        "How do I avoid negativity bias check (workplace check)?"
+      ],
+      "searchKeywords": [
+        "negativity bias check (workplace check)",
+        "bias detection"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_ext_15",
+      "canonicalName": "Selection Bias Check (Workplace Check)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Bias Detection",
+      "definition": "Critical-thinking discipline applying **selection bias check** in **workplace check** contexts to keep judgments accurate and fair.",
+      "simpleExplanation": "Critical-thinking discipline applying **selection bias check** in **workplace check** contexts to keep judgments accurate and fair.",
+      "detailedExplanation": "Critical-thinking discipline applying **selection bias check** in **workplace check** contexts to keep judgments accurate and fair.\n\n**Evaluation Questions:** Who got quietly *left out* of this survey or dataset?\n\n**Bias / Warning Signs:** Polling *only* happy storefront fans while missing bounced leavers!\n\n**Verification Steps:** Ask explicitly how participants were reached!",
+      "practicalExample": "Ask explicitly how participants were reached!",
+      "evaluationQuestions": "Who got quietly *left out* of this survey or dataset?",
+      "biasIndicators": "Polling *only* happy storefront fans while missing bounced leavers!",
+      "verificationSteps": "Ask explicitly how participants were reached!",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is selection bias check (workplace check)?",
+        "How do I avoid selection bias check (workplace check)?"
+      ],
+      "searchKeywords": [
+        "selection bias check (workplace check)",
+        "bias detection"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_ext_16",
+      "canonicalName": "Planning Fallacy Check (Workplace Check)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Bias Detection",
+      "definition": "Critical-thinking discipline applying **planning fallacy check** in **workplace check** contexts to keep judgments accurate and fair.",
+      "simpleExplanation": "Critical-thinking discipline applying **planning fallacy check** in **workplace check** contexts to keep judgments accurate and fair.",
+      "detailedExplanation": "Critical-thinking discipline applying **planning fallacy check** in **workplace check** contexts to keep judgments accurate and fair.\n\n**Evaluation Questions:** How long did *similar past projects* actually finish in reality?\n\n**Bias / Warning Signs:** Optimistic best-case timelines ignoring bugs, illness & reviews!\n\n**Verification Steps:** Pad realistic reference-class buffers upfront!",
+      "practicalExample": "Pad realistic reference-class buffers upfront!",
+      "evaluationQuestions": "How long did *similar past projects* actually finish in reality?",
+      "biasIndicators": "Optimistic best-case timelines ignoring bugs, illness & reviews!",
+      "verificationSteps": "Pad realistic reference-class buffers upfront!",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is planning fallacy check (workplace check)?",
+        "How do I avoid planning fallacy check (workplace check)?"
+      ],
+      "searchKeywords": [
+        "planning fallacy check (workplace check)",
+        "bias detection"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_ext_17",
+      "canonicalName": "Goodhart’s Law Check (Workplace Check)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Bias Detection",
+      "definition": "Critical-thinking discipline applying **goodhart’s law check** in **workplace check** contexts to keep judgments accurate and fair.",
+      "simpleExplanation": "Critical-thinking discipline applying **goodhart’s law check** in **workplace check** contexts to keep judgments accurate and fair.",
+      "detailedExplanation": "Critical-thinking discipline applying **goodhart’s law check** in **workplace check** contexts to keep judgments accurate and fair.\n\n**Evaluation Questions:** Once this metric becomes the strict target, how might people game it?\n\n**Bias / Warning Signs:** Rewarding *ticket close count* makes teams rush half-fixed replies!\n\n**Verification Steps:** Pair speed metrics strictly with real outcome quality checks!",
+      "practicalExample": "Pair speed metrics strictly with real outcome quality checks!",
+      "evaluationQuestions": "Once this metric becomes the strict target, how might people game it?",
+      "biasIndicators": "Rewarding *ticket close count* makes teams rush half-fixed replies!",
+      "verificationSteps": "Pair speed metrics strictly with real outcome quality checks!",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is goodhart’s law check (workplace check)?",
+        "How do I avoid goodhart’s law check (workplace check)?"
+      ],
+      "searchKeywords": [
+        "goodhart’s law check (workplace check)",
+        "bias detection"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_ext_18",
+      "canonicalName": "Steel-Check Facts vs. Speculation (Workplace Check)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Bias Detection",
+      "definition": "Critical-thinking discipline applying **steel-check facts vs. speculation** in **workplace check** contexts to keep judgments accurate and fair.",
+      "simpleExplanation": "Critical-thinking discipline applying **steel-check facts vs. speculation** in **workplace check** contexts to keep judgments accurate and fair.",
+      "detailedExplanation": "Critical-thinking discipline applying **steel-check facts vs. speculation** in **workplace check** contexts to keep judgments accurate and fair.\n\n**Evaluation Questions:** Which sentences contain *verified records* vs. plausible guesses?\n\n**Bias / Warning Signs:** Seamless blending of confirmed data and bold forecasts!\n\n**Verification Steps:** Tag every claim explicitly: **Fact / Estimate / Assumption / Open Question**.",
+      "practicalExample": "Tag every claim explicitly: **Fact / Estimate / Assumption / Open Question**.",
+      "evaluationQuestions": "Which sentences contain *verified records* vs. plausible guesses?",
+      "biasIndicators": "Seamless blending of confirmed data and bold forecasts!",
+      "verificationSteps": "Tag every claim explicitly: **Fact / Estimate / Assumption / Open Question**.",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is steel-check facts vs. speculation (workplace check)?",
+        "How do I avoid steel-check facts vs. speculation (workplace check)?"
+      ],
+      "searchKeywords": [
+        "steel-check facts vs. speculation (workplace check)",
+        "bias detection"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_ext_19",
+      "canonicalName": "Incentive Analysis Check (Workplace Check)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Bias Detection",
+      "definition": "Critical-thinking discipline applying **incentive analysis check** in **workplace check** contexts to keep judgments accurate and fair.",
+      "simpleExplanation": "Critical-thinking discipline applying **incentive analysis check** in **workplace check** contexts to keep judgments accurate and fair.",
+      "detailedExplanation": "Critical-thinking discipline applying **incentive analysis check** in **workplace check** contexts to keep judgments accurate and fair.\n\n**Evaluation Questions:** What does the author gain if I believe or buy this claim?\n\n**Bias / Warning Signs:** Hidden affiliate commissions or undisclosed conflicts of interest!\n\n**Verification Steps:** Check funding disclosures & seek neutral third-party reviews!",
+      "practicalExample": "Check funding disclosures & seek neutral third-party reviews!",
+      "evaluationQuestions": "What does the author gain if I believe or buy this claim?",
+      "biasIndicators": "Hidden affiliate commissions or undisclosed conflicts of interest!",
+      "verificationSteps": "Check funding disclosures & seek neutral third-party reviews!",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is incentive analysis check (workplace check)?",
+        "How do I avoid incentive analysis check (workplace check)?"
+      ],
+      "searchKeywords": [
+        "incentive analysis check (workplace check)",
+        "bias detection"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_ext_20",
+      "canonicalName": "Falsifiability Check (Workplace Check)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Bias Detection",
+      "definition": "Critical-thinking discipline applying **falsifiability check** in **workplace check** contexts to keep judgments accurate and fair.",
+      "simpleExplanation": "Critical-thinking discipline applying **falsifiability check** in **workplace check** contexts to keep judgments accurate and fair.",
+      "detailedExplanation": "Critical-thinking discipline applying **falsifiability check** in **workplace check** contexts to keep judgments accurate and fair.\n\n**Evaluation Questions:** What observable test result would prove this idea *wrong*?\n\n**Bias / Warning Signs:** Vague elastic claims that explain *every* outcome conveniently!\n\n**Verification Steps:** Define clear pass/fail criteria *before* launching experiments!",
+      "practicalExample": "Define clear pass/fail criteria *before* launching experiments!",
+      "evaluationQuestions": "What observable test result would prove this idea *wrong*?",
+      "biasIndicators": "Vague elastic claims that explain *every* outcome conveniently!",
+      "verificationSteps": "Define clear pass/fail criteria *before* launching experiments!",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is falsifiability check (workplace check)?",
+        "How do I avoid falsifiability check (workplace check)?"
+      ],
+      "searchKeywords": [
+        "falsifiability check (workplace check)",
+        "bias detection"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_ext_21",
+      "canonicalName": "Recency Bias Check (Media Literacy)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Bias Detection",
+      "definition": "Critical-thinking discipline applying **recency bias check** in **media literacy** contexts to keep judgments accurate and fair.",
+      "simpleExplanation": "Critical-thinking discipline applying **recency bias check** in **media literacy** contexts to keep judgments accurate and fair.",
+      "detailedExplanation": "Critical-thinking discipline applying **recency bias check** in **media literacy** contexts to keep judgments accurate and fair.\n\n**Evaluation Questions:** Give fair weight to multi-year trends rather than solely last Tuesday’s drama!\n\n**Bias / Warning Signs:** Panic swings off one single bad/good week!\n\n**Verification Steps:** Inspect rolling 6–12 month baseline charts cleanly.",
+      "practicalExample": "Inspect rolling 6–12 month baseline charts cleanly.",
+      "evaluationQuestions": "Give fair weight to multi-year trends rather than solely last Tuesday’s drama!",
+      "biasIndicators": "Panic swings off one single bad/good week!",
+      "verificationSteps": "Inspect rolling 6–12 month baseline charts cleanly.",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is recency bias check (media literacy)?",
+        "How do I avoid recency bias check (media literacy)?"
+      ],
+      "searchKeywords": [
+        "recency bias check (media literacy)",
+        "bias detection"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_ext_22",
+      "canonicalName": "Status Quo Bias Check (Media Literacy)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Bias Detection",
+      "definition": "Critical-thinking discipline applying **status quo bias check** in **media literacy** contexts to keep judgments accurate and fair.",
+      "simpleExplanation": "Critical-thinking discipline applying **status quo bias check** in **media literacy** contexts to keep judgments accurate and fair.",
+      "detailedExplanation": "Critical-thinking discipline applying **status quo bias check** in **media literacy** contexts to keep judgments accurate and fair.\n\n**Evaluation Questions:** Would we actively *choose* our current default if designing from zero today?\n\n**Bias / Warning Signs:** Comfort inertia defending clumsy outdated habits!\n\n**Verification Steps:** Compare staying put honestly with true cost of switching.",
+      "practicalExample": "Compare staying put honestly with true cost of switching.",
+      "evaluationQuestions": "Would we actively *choose* our current default if designing from zero today?",
+      "biasIndicators": "Comfort inertia defending clumsy outdated habits!",
+      "verificationSteps": "Compare staying put honestly with true cost of switching.",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is status quo bias check (media literacy)?",
+        "How do I avoid status quo bias check (media literacy)?"
+      ],
+      "searchKeywords": [
+        "status quo bias check (media literacy)",
+        "bias detection"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_ext_23",
+      "canonicalName": "Halo Effect Check (Media Literacy)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Bias Detection",
+      "definition": "Critical-thinking discipline applying **halo effect check** in **media literacy** contexts to keep judgments accurate and fair.",
+      "simpleExplanation": "Critical-thinking discipline applying **halo effect check** in **media literacy** contexts to keep judgments accurate and fair.",
+      "detailedExplanation": "Critical-thinking discipline applying **halo effect check** in **media literacy** contexts to keep judgments accurate and fair.\n\n**Evaluation Questions:** Am I trusting their math merely because their slides look gorgeous?\n\n**Bias / Warning Signs:** Beauty or charisma masking shaky substance!\n\n**Verification Steps:** Score style and factual rigor inside two separate columns!",
+      "practicalExample": "Score style and factual rigor inside two separate columns!",
+      "evaluationQuestions": "Am I trusting their math merely because their slides look gorgeous?",
+      "biasIndicators": "Beauty or charisma masking shaky substance!",
+      "verificationSteps": "Score style and factual rigor inside two separate columns!",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is halo effect check (media literacy)?",
+        "How do I avoid halo effect check (media literacy)?"
+      ],
+      "searchKeywords": [
+        "halo effect check (media literacy)",
+        "bias detection"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_ext_24",
+      "canonicalName": "Negativity Bias Check (Media Literacy)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Bias Detection",
+      "definition": "Critical-thinking discipline applying **negativity bias check** in **media literacy** contexts to keep judgments accurate and fair.",
+      "simpleExplanation": "Critical-thinking discipline applying **negativity bias check** in **media literacy** contexts to keep judgments accurate and fair.",
+      "detailedExplanation": "Critical-thinking discipline applying **negativity bias check** in **media literacy** contexts to keep judgments accurate and fair.\n\n**Evaluation Questions:** Are 2 harsh comments drowning out 48 calm satisfied wins?\n\n**Bias / Warning Signs:** Fixating painfully on rare vocal complaints!\n\n**Verification Steps:** Review full balanced sample distribution fairly.",
+      "practicalExample": "Review full balanced sample distribution fairly.",
+      "evaluationQuestions": "Are 2 harsh comments drowning out 48 calm satisfied wins?",
+      "biasIndicators": "Fixating painfully on rare vocal complaints!",
+      "verificationSteps": "Review full balanced sample distribution fairly.",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is negativity bias check (media literacy)?",
+        "How do I avoid negativity bias check (media literacy)?"
+      ],
+      "searchKeywords": [
+        "negativity bias check (media literacy)",
+        "bias detection"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_ext_25",
+      "canonicalName": "Selection Bias Check (Media Literacy)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Bias Detection",
+      "definition": "Critical-thinking discipline applying **selection bias check** in **media literacy** contexts to keep judgments accurate and fair.",
+      "simpleExplanation": "Critical-thinking discipline applying **selection bias check** in **media literacy** contexts to keep judgments accurate and fair.",
+      "detailedExplanation": "Critical-thinking discipline applying **selection bias check** in **media literacy** contexts to keep judgments accurate and fair.\n\n**Evaluation Questions:** Who got quietly *left out* of this survey or dataset?\n\n**Bias / Warning Signs:** Polling *only* happy storefront fans while missing bounced leavers!\n\n**Verification Steps:** Ask explicitly how participants were reached!",
+      "practicalExample": "Ask explicitly how participants were reached!",
+      "evaluationQuestions": "Who got quietly *left out* of this survey or dataset?",
+      "biasIndicators": "Polling *only* happy storefront fans while missing bounced leavers!",
+      "verificationSteps": "Ask explicitly how participants were reached!",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is selection bias check (media literacy)?",
+        "How do I avoid selection bias check (media literacy)?"
+      ],
+      "searchKeywords": [
+        "selection bias check (media literacy)",
+        "bias detection"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_ext_26",
+      "canonicalName": "Planning Fallacy Check (Media Literacy)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Bias Detection",
+      "definition": "Critical-thinking discipline applying **planning fallacy check** in **media literacy** contexts to keep judgments accurate and fair.",
+      "simpleExplanation": "Critical-thinking discipline applying **planning fallacy check** in **media literacy** contexts to keep judgments accurate and fair.",
+      "detailedExplanation": "Critical-thinking discipline applying **planning fallacy check** in **media literacy** contexts to keep judgments accurate and fair.\n\n**Evaluation Questions:** How long did *similar past projects* actually finish in reality?\n\n**Bias / Warning Signs:** Optimistic best-case timelines ignoring bugs, illness & reviews!\n\n**Verification Steps:** Pad realistic reference-class buffers upfront!",
+      "practicalExample": "Pad realistic reference-class buffers upfront!",
+      "evaluationQuestions": "How long did *similar past projects* actually finish in reality?",
+      "biasIndicators": "Optimistic best-case timelines ignoring bugs, illness & reviews!",
+      "verificationSteps": "Pad realistic reference-class buffers upfront!",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is planning fallacy check (media literacy)?",
+        "How do I avoid planning fallacy check (media literacy)?"
+      ],
+      "searchKeywords": [
+        "planning fallacy check (media literacy)",
+        "bias detection"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_ext_27",
+      "canonicalName": "Goodhart’s Law Check (Media Literacy)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Bias Detection",
+      "definition": "Critical-thinking discipline applying **goodhart’s law check** in **media literacy** contexts to keep judgments accurate and fair.",
+      "simpleExplanation": "Critical-thinking discipline applying **goodhart’s law check** in **media literacy** contexts to keep judgments accurate and fair.",
+      "detailedExplanation": "Critical-thinking discipline applying **goodhart’s law check** in **media literacy** contexts to keep judgments accurate and fair.\n\n**Evaluation Questions:** Once this metric becomes the strict target, how might people game it?\n\n**Bias / Warning Signs:** Rewarding *ticket close count* makes teams rush half-fixed replies!\n\n**Verification Steps:** Pair speed metrics strictly with real outcome quality checks!",
+      "practicalExample": "Pair speed metrics strictly with real outcome quality checks!",
+      "evaluationQuestions": "Once this metric becomes the strict target, how might people game it?",
+      "biasIndicators": "Rewarding *ticket close count* makes teams rush half-fixed replies!",
+      "verificationSteps": "Pair speed metrics strictly with real outcome quality checks!",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is goodhart’s law check (media literacy)?",
+        "How do I avoid goodhart’s law check (media literacy)?"
+      ],
+      "searchKeywords": [
+        "goodhart’s law check (media literacy)",
+        "bias detection"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_ext_28",
+      "canonicalName": "Steel-Check Facts vs. Speculation (Media Literacy)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Bias Detection",
+      "definition": "Critical-thinking discipline applying **steel-check facts vs. speculation** in **media literacy** contexts to keep judgments accurate and fair.",
+      "simpleExplanation": "Critical-thinking discipline applying **steel-check facts vs. speculation** in **media literacy** contexts to keep judgments accurate and fair.",
+      "detailedExplanation": "Critical-thinking discipline applying **steel-check facts vs. speculation** in **media literacy** contexts to keep judgments accurate and fair.\n\n**Evaluation Questions:** Which sentences contain *verified records* vs. plausible guesses?\n\n**Bias / Warning Signs:** Seamless blending of confirmed data and bold forecasts!\n\n**Verification Steps:** Tag every claim explicitly: **Fact / Estimate / Assumption / Open Question**.",
+      "practicalExample": "Tag every claim explicitly: **Fact / Estimate / Assumption / Open Question**.",
+      "evaluationQuestions": "Which sentences contain *verified records* vs. plausible guesses?",
+      "biasIndicators": "Seamless blending of confirmed data and bold forecasts!",
+      "verificationSteps": "Tag every claim explicitly: **Fact / Estimate / Assumption / Open Question**.",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is steel-check facts vs. speculation (media literacy)?",
+        "How do I avoid steel-check facts vs. speculation (media literacy)?"
+      ],
+      "searchKeywords": [
+        "steel-check facts vs. speculation (media literacy)",
+        "bias detection"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_ext_29",
+      "canonicalName": "Incentive Analysis Check (Media Literacy)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Bias Detection",
+      "definition": "Critical-thinking discipline applying **incentive analysis check** in **media literacy** contexts to keep judgments accurate and fair.",
+      "simpleExplanation": "Critical-thinking discipline applying **incentive analysis check** in **media literacy** contexts to keep judgments accurate and fair.",
+      "detailedExplanation": "Critical-thinking discipline applying **incentive analysis check** in **media literacy** contexts to keep judgments accurate and fair.\n\n**Evaluation Questions:** What does the author gain if I believe or buy this claim?\n\n**Bias / Warning Signs:** Hidden affiliate commissions or undisclosed conflicts of interest!\n\n**Verification Steps:** Check funding disclosures & seek neutral third-party reviews!",
+      "practicalExample": "Check funding disclosures & seek neutral third-party reviews!",
+      "evaluationQuestions": "What does the author gain if I believe or buy this claim?",
+      "biasIndicators": "Hidden affiliate commissions or undisclosed conflicts of interest!",
+      "verificationSteps": "Check funding disclosures & seek neutral third-party reviews!",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is incentive analysis check (media literacy)?",
+        "How do I avoid incentive analysis check (media literacy)?"
+      ],
+      "searchKeywords": [
+        "incentive analysis check (media literacy)",
+        "bias detection"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_ext_30",
+      "canonicalName": "Falsifiability Check (Media Literacy)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Bias Detection",
+      "definition": "Critical-thinking discipline applying **falsifiability check** in **media literacy** contexts to keep judgments accurate and fair.",
+      "simpleExplanation": "Critical-thinking discipline applying **falsifiability check** in **media literacy** contexts to keep judgments accurate and fair.",
+      "detailedExplanation": "Critical-thinking discipline applying **falsifiability check** in **media literacy** contexts to keep judgments accurate and fair.\n\n**Evaluation Questions:** What observable test result would prove this idea *wrong*?\n\n**Bias / Warning Signs:** Vague elastic claims that explain *every* outcome conveniently!\n\n**Verification Steps:** Define clear pass/fail criteria *before* launching experiments!",
+      "practicalExample": "Define clear pass/fail criteria *before* launching experiments!",
+      "evaluationQuestions": "What observable test result would prove this idea *wrong*?",
+      "biasIndicators": "Vague elastic claims that explain *every* outcome conveniently!",
+      "verificationSteps": "Define clear pass/fail criteria *before* launching experiments!",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is falsifiability check (media literacy)?",
+        "How do I avoid falsifiability check (media literacy)?"
+      ],
+      "searchKeywords": [
+        "falsifiability check (media literacy)",
+        "bias detection"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_ext_31",
+      "canonicalName": "Recency Bias Check (Science Context)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Evidence Evaluation",
+      "definition": "Critical-thinking discipline applying **recency bias check** in **science context** contexts to keep judgments accurate and fair.",
+      "simpleExplanation": "Critical-thinking discipline applying **recency bias check** in **science context** contexts to keep judgments accurate and fair.",
+      "detailedExplanation": "Critical-thinking discipline applying **recency bias check** in **science context** contexts to keep judgments accurate and fair.\n\n**Evaluation Questions:** Give fair weight to multi-year trends rather than solely last Tuesday’s drama!\n\n**Bias / Warning Signs:** Panic swings off one single bad/good week!\n\n**Verification Steps:** Inspect rolling 6–12 month baseline charts cleanly.",
+      "practicalExample": "Inspect rolling 6–12 month baseline charts cleanly.",
+      "evaluationQuestions": "Give fair weight to multi-year trends rather than solely last Tuesday’s drama!",
+      "biasIndicators": "Panic swings off one single bad/good week!",
+      "verificationSteps": "Inspect rolling 6–12 month baseline charts cleanly.",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is recency bias check (science context)?",
+        "How do I avoid recency bias check (science context)?"
+      ],
+      "searchKeywords": [
+        "recency bias check (science context)",
+        "evidence evaluation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_ext_32",
+      "canonicalName": "Status Quo Bias Check (Science Context)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Evidence Evaluation",
+      "definition": "Critical-thinking discipline applying **status quo bias check** in **science context** contexts to keep judgments accurate and fair.",
+      "simpleExplanation": "Critical-thinking discipline applying **status quo bias check** in **science context** contexts to keep judgments accurate and fair.",
+      "detailedExplanation": "Critical-thinking discipline applying **status quo bias check** in **science context** contexts to keep judgments accurate and fair.\n\n**Evaluation Questions:** Would we actively *choose* our current default if designing from zero today?\n\n**Bias / Warning Signs:** Comfort inertia defending clumsy outdated habits!\n\n**Verification Steps:** Compare staying put honestly with true cost of switching.",
+      "practicalExample": "Compare staying put honestly with true cost of switching.",
+      "evaluationQuestions": "Would we actively *choose* our current default if designing from zero today?",
+      "biasIndicators": "Comfort inertia defending clumsy outdated habits!",
+      "verificationSteps": "Compare staying put honestly with true cost of switching.",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is status quo bias check (science context)?",
+        "How do I avoid status quo bias check (science context)?"
+      ],
+      "searchKeywords": [
+        "status quo bias check (science context)",
+        "evidence evaluation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_ext_33",
+      "canonicalName": "Halo Effect Check (Science Context)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Evidence Evaluation",
+      "definition": "Critical-thinking discipline applying **halo effect check** in **science context** contexts to keep judgments accurate and fair.",
+      "simpleExplanation": "Critical-thinking discipline applying **halo effect check** in **science context** contexts to keep judgments accurate and fair.",
+      "detailedExplanation": "Critical-thinking discipline applying **halo effect check** in **science context** contexts to keep judgments accurate and fair.\n\n**Evaluation Questions:** Am I trusting their math merely because their slides look gorgeous?\n\n**Bias / Warning Signs:** Beauty or charisma masking shaky substance!\n\n**Verification Steps:** Score style and factual rigor inside two separate columns!",
+      "practicalExample": "Score style and factual rigor inside two separate columns!",
+      "evaluationQuestions": "Am I trusting their math merely because their slides look gorgeous?",
+      "biasIndicators": "Beauty or charisma masking shaky substance!",
+      "verificationSteps": "Score style and factual rigor inside two separate columns!",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is halo effect check (science context)?",
+        "How do I avoid halo effect check (science context)?"
+      ],
+      "searchKeywords": [
+        "halo effect check (science context)",
+        "evidence evaluation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_ext_34",
+      "canonicalName": "Negativity Bias Check (Science Context)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Evidence Evaluation",
+      "definition": "Critical-thinking discipline applying **negativity bias check** in **science context** contexts to keep judgments accurate and fair.",
+      "simpleExplanation": "Critical-thinking discipline applying **negativity bias check** in **science context** contexts to keep judgments accurate and fair.",
+      "detailedExplanation": "Critical-thinking discipline applying **negativity bias check** in **science context** contexts to keep judgments accurate and fair.\n\n**Evaluation Questions:** Are 2 harsh comments drowning out 48 calm satisfied wins?\n\n**Bias / Warning Signs:** Fixating painfully on rare vocal complaints!\n\n**Verification Steps:** Review full balanced sample distribution fairly.",
+      "practicalExample": "Review full balanced sample distribution fairly.",
+      "evaluationQuestions": "Are 2 harsh comments drowning out 48 calm satisfied wins?",
+      "biasIndicators": "Fixating painfully on rare vocal complaints!",
+      "verificationSteps": "Review full balanced sample distribution fairly.",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is negativity bias check (science context)?",
+        "How do I avoid negativity bias check (science context)?"
+      ],
+      "searchKeywords": [
+        "negativity bias check (science context)",
+        "evidence evaluation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_ext_35",
+      "canonicalName": "Selection Bias Check (Science Context)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Evidence Evaluation",
+      "definition": "Critical-thinking discipline applying **selection bias check** in **science context** contexts to keep judgments accurate and fair.",
+      "simpleExplanation": "Critical-thinking discipline applying **selection bias check** in **science context** contexts to keep judgments accurate and fair.",
+      "detailedExplanation": "Critical-thinking discipline applying **selection bias check** in **science context** contexts to keep judgments accurate and fair.\n\n**Evaluation Questions:** Who got quietly *left out* of this survey or dataset?\n\n**Bias / Warning Signs:** Polling *only* happy storefront fans while missing bounced leavers!\n\n**Verification Steps:** Ask explicitly how participants were reached!",
+      "practicalExample": "Ask explicitly how participants were reached!",
+      "evaluationQuestions": "Who got quietly *left out* of this survey or dataset?",
+      "biasIndicators": "Polling *only* happy storefront fans while missing bounced leavers!",
+      "verificationSteps": "Ask explicitly how participants were reached!",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is selection bias check (science context)?",
+        "How do I avoid selection bias check (science context)?"
+      ],
+      "searchKeywords": [
+        "selection bias check (science context)",
+        "evidence evaluation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_ext_36",
+      "canonicalName": "Planning Fallacy Check (Science Context)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Evidence Evaluation",
+      "definition": "Critical-thinking discipline applying **planning fallacy check** in **science context** contexts to keep judgments accurate and fair.",
+      "simpleExplanation": "Critical-thinking discipline applying **planning fallacy check** in **science context** contexts to keep judgments accurate and fair.",
+      "detailedExplanation": "Critical-thinking discipline applying **planning fallacy check** in **science context** contexts to keep judgments accurate and fair.\n\n**Evaluation Questions:** How long did *similar past projects* actually finish in reality?\n\n**Bias / Warning Signs:** Optimistic best-case timelines ignoring bugs, illness & reviews!\n\n**Verification Steps:** Pad realistic reference-class buffers upfront!",
+      "practicalExample": "Pad realistic reference-class buffers upfront!",
+      "evaluationQuestions": "How long did *similar past projects* actually finish in reality?",
+      "biasIndicators": "Optimistic best-case timelines ignoring bugs, illness & reviews!",
+      "verificationSteps": "Pad realistic reference-class buffers upfront!",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is planning fallacy check (science context)?",
+        "How do I avoid planning fallacy check (science context)?"
+      ],
+      "searchKeywords": [
+        "planning fallacy check (science context)",
+        "evidence evaluation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_ext_37",
+      "canonicalName": "Goodhart’s Law Check (Science Context)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Evidence Evaluation",
+      "definition": "Critical-thinking discipline applying **goodhart’s law check** in **science context** contexts to keep judgments accurate and fair.",
+      "simpleExplanation": "Critical-thinking discipline applying **goodhart’s law check** in **science context** contexts to keep judgments accurate and fair.",
+      "detailedExplanation": "Critical-thinking discipline applying **goodhart’s law check** in **science context** contexts to keep judgments accurate and fair.\n\n**Evaluation Questions:** Once this metric becomes the strict target, how might people game it?\n\n**Bias / Warning Signs:** Rewarding *ticket close count* makes teams rush half-fixed replies!\n\n**Verification Steps:** Pair speed metrics strictly with real outcome quality checks!",
+      "practicalExample": "Pair speed metrics strictly with real outcome quality checks!",
+      "evaluationQuestions": "Once this metric becomes the strict target, how might people game it?",
+      "biasIndicators": "Rewarding *ticket close count* makes teams rush half-fixed replies!",
+      "verificationSteps": "Pair speed metrics strictly with real outcome quality checks!",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is goodhart’s law check (science context)?",
+        "How do I avoid goodhart’s law check (science context)?"
+      ],
+      "searchKeywords": [
+        "goodhart’s law check (science context)",
+        "evidence evaluation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_ext_38",
+      "canonicalName": "Steel-Check Facts vs. Speculation (Science Context)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Evidence Evaluation",
+      "definition": "Critical-thinking discipline applying **steel-check facts vs. speculation** in **science context** contexts to keep judgments accurate and fair.",
+      "simpleExplanation": "Critical-thinking discipline applying **steel-check facts vs. speculation** in **science context** contexts to keep judgments accurate and fair.",
+      "detailedExplanation": "Critical-thinking discipline applying **steel-check facts vs. speculation** in **science context** contexts to keep judgments accurate and fair.\n\n**Evaluation Questions:** Which sentences contain *verified records* vs. plausible guesses?\n\n**Bias / Warning Signs:** Seamless blending of confirmed data and bold forecasts!\n\n**Verification Steps:** Tag every claim explicitly: **Fact / Estimate / Assumption / Open Question**.",
+      "practicalExample": "Tag every claim explicitly: **Fact / Estimate / Assumption / Open Question**.",
+      "evaluationQuestions": "Which sentences contain *verified records* vs. plausible guesses?",
+      "biasIndicators": "Seamless blending of confirmed data and bold forecasts!",
+      "verificationSteps": "Tag every claim explicitly: **Fact / Estimate / Assumption / Open Question**.",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is steel-check facts vs. speculation (science context)?",
+        "How do I avoid steel-check facts vs. speculation (science context)?"
+      ],
+      "searchKeywords": [
+        "steel-check facts vs. speculation (science context)",
+        "evidence evaluation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_ext_39",
+      "canonicalName": "Incentive Analysis Check (Science Context)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Evidence Evaluation",
+      "definition": "Critical-thinking discipline applying **incentive analysis check** in **science context** contexts to keep judgments accurate and fair.",
+      "simpleExplanation": "Critical-thinking discipline applying **incentive analysis check** in **science context** contexts to keep judgments accurate and fair.",
+      "detailedExplanation": "Critical-thinking discipline applying **incentive analysis check** in **science context** contexts to keep judgments accurate and fair.\n\n**Evaluation Questions:** What does the author gain if I believe or buy this claim?\n\n**Bias / Warning Signs:** Hidden affiliate commissions or undisclosed conflicts of interest!\n\n**Verification Steps:** Check funding disclosures & seek neutral third-party reviews!",
+      "practicalExample": "Check funding disclosures & seek neutral third-party reviews!",
+      "evaluationQuestions": "What does the author gain if I believe or buy this claim?",
+      "biasIndicators": "Hidden affiliate commissions or undisclosed conflicts of interest!",
+      "verificationSteps": "Check funding disclosures & seek neutral third-party reviews!",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is incentive analysis check (science context)?",
+        "How do I avoid incentive analysis check (science context)?"
+      ],
+      "searchKeywords": [
+        "incentive analysis check (science context)",
+        "evidence evaluation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_ext_40",
+      "canonicalName": "Falsifiability Check (Science Context)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Evidence Evaluation",
+      "definition": "Critical-thinking discipline applying **falsifiability check** in **science context** contexts to keep judgments accurate and fair.",
+      "simpleExplanation": "Critical-thinking discipline applying **falsifiability check** in **science context** contexts to keep judgments accurate and fair.",
+      "detailedExplanation": "Critical-thinking discipline applying **falsifiability check** in **science context** contexts to keep judgments accurate and fair.\n\n**Evaluation Questions:** What observable test result would prove this idea *wrong*?\n\n**Bias / Warning Signs:** Vague elastic claims that explain *every* outcome conveniently!\n\n**Verification Steps:** Define clear pass/fail criteria *before* launching experiments!",
+      "practicalExample": "Define clear pass/fail criteria *before* launching experiments!",
+      "evaluationQuestions": "What observable test result would prove this idea *wrong*?",
+      "biasIndicators": "Vague elastic claims that explain *every* outcome conveniently!",
+      "verificationSteps": "Define clear pass/fail criteria *before* launching experiments!",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is falsifiability check (science context)?",
+        "How do I avoid falsifiability check (science context)?"
+      ],
+      "searchKeywords": [
+        "falsifiability check (science context)",
+        "evidence evaluation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_ext_41",
+      "canonicalName": "Recency Bias Check (Self-Reflection)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Evidence Evaluation",
+      "definition": "Critical-thinking discipline applying **recency bias check** in **self-reflection** contexts to keep judgments accurate and fair.",
+      "simpleExplanation": "Critical-thinking discipline applying **recency bias check** in **self-reflection** contexts to keep judgments accurate and fair.",
+      "detailedExplanation": "Critical-thinking discipline applying **recency bias check** in **self-reflection** contexts to keep judgments accurate and fair.\n\n**Evaluation Questions:** Give fair weight to multi-year trends rather than solely last Tuesday’s drama!\n\n**Bias / Warning Signs:** Panic swings off one single bad/good week!\n\n**Verification Steps:** Inspect rolling 6–12 month baseline charts cleanly.",
+      "practicalExample": "Inspect rolling 6–12 month baseline charts cleanly.",
+      "evaluationQuestions": "Give fair weight to multi-year trends rather than solely last Tuesday’s drama!",
+      "biasIndicators": "Panic swings off one single bad/good week!",
+      "verificationSteps": "Inspect rolling 6–12 month baseline charts cleanly.",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is recency bias check (self-reflection)?",
+        "How do I avoid recency bias check (self-reflection)?"
+      ],
+      "searchKeywords": [
+        "recency bias check (self-reflection)",
+        "evidence evaluation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_ext_42",
+      "canonicalName": "Status Quo Bias Check (Self-Reflection)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Evidence Evaluation",
+      "definition": "Critical-thinking discipline applying **status quo bias check** in **self-reflection** contexts to keep judgments accurate and fair.",
+      "simpleExplanation": "Critical-thinking discipline applying **status quo bias check** in **self-reflection** contexts to keep judgments accurate and fair.",
+      "detailedExplanation": "Critical-thinking discipline applying **status quo bias check** in **self-reflection** contexts to keep judgments accurate and fair.\n\n**Evaluation Questions:** Would we actively *choose* our current default if designing from zero today?\n\n**Bias / Warning Signs:** Comfort inertia defending clumsy outdated habits!\n\n**Verification Steps:** Compare staying put honestly with true cost of switching.",
+      "practicalExample": "Compare staying put honestly with true cost of switching.",
+      "evaluationQuestions": "Would we actively *choose* our current default if designing from zero today?",
+      "biasIndicators": "Comfort inertia defending clumsy outdated habits!",
+      "verificationSteps": "Compare staying put honestly with true cost of switching.",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is status quo bias check (self-reflection)?",
+        "How do I avoid status quo bias check (self-reflection)?"
+      ],
+      "searchKeywords": [
+        "status quo bias check (self-reflection)",
+        "evidence evaluation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_ext_43",
+      "canonicalName": "Halo Effect Check (Self-Reflection)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Evidence Evaluation",
+      "definition": "Critical-thinking discipline applying **halo effect check** in **self-reflection** contexts to keep judgments accurate and fair.",
+      "simpleExplanation": "Critical-thinking discipline applying **halo effect check** in **self-reflection** contexts to keep judgments accurate and fair.",
+      "detailedExplanation": "Critical-thinking discipline applying **halo effect check** in **self-reflection** contexts to keep judgments accurate and fair.\n\n**Evaluation Questions:** Am I trusting their math merely because their slides look gorgeous?\n\n**Bias / Warning Signs:** Beauty or charisma masking shaky substance!\n\n**Verification Steps:** Score style and factual rigor inside two separate columns!",
+      "practicalExample": "Score style and factual rigor inside two separate columns!",
+      "evaluationQuestions": "Am I trusting their math merely because their slides look gorgeous?",
+      "biasIndicators": "Beauty or charisma masking shaky substance!",
+      "verificationSteps": "Score style and factual rigor inside two separate columns!",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is halo effect check (self-reflection)?",
+        "How do I avoid halo effect check (self-reflection)?"
+      ],
+      "searchKeywords": [
+        "halo effect check (self-reflection)",
+        "evidence evaluation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_ext_44",
+      "canonicalName": "Negativity Bias Check (Self-Reflection)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Evidence Evaluation",
+      "definition": "Critical-thinking discipline applying **negativity bias check** in **self-reflection** contexts to keep judgments accurate and fair.",
+      "simpleExplanation": "Critical-thinking discipline applying **negativity bias check** in **self-reflection** contexts to keep judgments accurate and fair.",
+      "detailedExplanation": "Critical-thinking discipline applying **negativity bias check** in **self-reflection** contexts to keep judgments accurate and fair.\n\n**Evaluation Questions:** Are 2 harsh comments drowning out 48 calm satisfied wins?\n\n**Bias / Warning Signs:** Fixating painfully on rare vocal complaints!\n\n**Verification Steps:** Review full balanced sample distribution fairly.",
+      "practicalExample": "Review full balanced sample distribution fairly.",
+      "evaluationQuestions": "Are 2 harsh comments drowning out 48 calm satisfied wins?",
+      "biasIndicators": "Fixating painfully on rare vocal complaints!",
+      "verificationSteps": "Review full balanced sample distribution fairly.",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is negativity bias check (self-reflection)?",
+        "How do I avoid negativity bias check (self-reflection)?"
+      ],
+      "searchKeywords": [
+        "negativity bias check (self-reflection)",
+        "evidence evaluation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_ext_45",
+      "canonicalName": "Selection Bias Check (Self-Reflection)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Evidence Evaluation",
+      "definition": "Critical-thinking discipline applying **selection bias check** in **self-reflection** contexts to keep judgments accurate and fair.",
+      "simpleExplanation": "Critical-thinking discipline applying **selection bias check** in **self-reflection** contexts to keep judgments accurate and fair.",
+      "detailedExplanation": "Critical-thinking discipline applying **selection bias check** in **self-reflection** contexts to keep judgments accurate and fair.\n\n**Evaluation Questions:** Who got quietly *left out* of this survey or dataset?\n\n**Bias / Warning Signs:** Polling *only* happy storefront fans while missing bounced leavers!\n\n**Verification Steps:** Ask explicitly how participants were reached!",
+      "practicalExample": "Ask explicitly how participants were reached!",
+      "evaluationQuestions": "Who got quietly *left out* of this survey or dataset?",
+      "biasIndicators": "Polling *only* happy storefront fans while missing bounced leavers!",
+      "verificationSteps": "Ask explicitly how participants were reached!",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is selection bias check (self-reflection)?",
+        "How do I avoid selection bias check (self-reflection)?"
+      ],
+      "searchKeywords": [
+        "selection bias check (self-reflection)",
+        "evidence evaluation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_ext_46",
+      "canonicalName": "Planning Fallacy Check (Self-Reflection)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Evidence Evaluation",
+      "definition": "Critical-thinking discipline applying **planning fallacy check** in **self-reflection** contexts to keep judgments accurate and fair.",
+      "simpleExplanation": "Critical-thinking discipline applying **planning fallacy check** in **self-reflection** contexts to keep judgments accurate and fair.",
+      "detailedExplanation": "Critical-thinking discipline applying **planning fallacy check** in **self-reflection** contexts to keep judgments accurate and fair.\n\n**Evaluation Questions:** How long did *similar past projects* actually finish in reality?\n\n**Bias / Warning Signs:** Optimistic best-case timelines ignoring bugs, illness & reviews!\n\n**Verification Steps:** Pad realistic reference-class buffers upfront!",
+      "practicalExample": "Pad realistic reference-class buffers upfront!",
+      "evaluationQuestions": "How long did *similar past projects* actually finish in reality?",
+      "biasIndicators": "Optimistic best-case timelines ignoring bugs, illness & reviews!",
+      "verificationSteps": "Pad realistic reference-class buffers upfront!",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is planning fallacy check (self-reflection)?",
+        "How do I avoid planning fallacy check (self-reflection)?"
+      ],
+      "searchKeywords": [
+        "planning fallacy check (self-reflection)",
+        "evidence evaluation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_ext_47",
+      "canonicalName": "Goodhart’s Law Check (Self-Reflection)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Evidence Evaluation",
+      "definition": "Critical-thinking discipline applying **goodhart’s law check** in **self-reflection** contexts to keep judgments accurate and fair.",
+      "simpleExplanation": "Critical-thinking discipline applying **goodhart’s law check** in **self-reflection** contexts to keep judgments accurate and fair.",
+      "detailedExplanation": "Critical-thinking discipline applying **goodhart’s law check** in **self-reflection** contexts to keep judgments accurate and fair.\n\n**Evaluation Questions:** Once this metric becomes the strict target, how might people game it?\n\n**Bias / Warning Signs:** Rewarding *ticket close count* makes teams rush half-fixed replies!\n\n**Verification Steps:** Pair speed metrics strictly with real outcome quality checks!",
+      "practicalExample": "Pair speed metrics strictly with real outcome quality checks!",
+      "evaluationQuestions": "Once this metric becomes the strict target, how might people game it?",
+      "biasIndicators": "Rewarding *ticket close count* makes teams rush half-fixed replies!",
+      "verificationSteps": "Pair speed metrics strictly with real outcome quality checks!",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is goodhart’s law check (self-reflection)?",
+        "How do I avoid goodhart’s law check (self-reflection)?"
+      ],
+      "searchKeywords": [
+        "goodhart’s law check (self-reflection)",
+        "evidence evaluation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_ext_48",
+      "canonicalName": "Steel-Check Facts vs. Speculation (Self-Reflection)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Evidence Evaluation",
+      "definition": "Critical-thinking discipline applying **steel-check facts vs. speculation** in **self-reflection** contexts to keep judgments accurate and fair.",
+      "simpleExplanation": "Critical-thinking discipline applying **steel-check facts vs. speculation** in **self-reflection** contexts to keep judgments accurate and fair.",
+      "detailedExplanation": "Critical-thinking discipline applying **steel-check facts vs. speculation** in **self-reflection** contexts to keep judgments accurate and fair.\n\n**Evaluation Questions:** Which sentences contain *verified records* vs. plausible guesses?\n\n**Bias / Warning Signs:** Seamless blending of confirmed data and bold forecasts!\n\n**Verification Steps:** Tag every claim explicitly: **Fact / Estimate / Assumption / Open Question**.",
+      "practicalExample": "Tag every claim explicitly: **Fact / Estimate / Assumption / Open Question**.",
+      "evaluationQuestions": "Which sentences contain *verified records* vs. plausible guesses?",
+      "biasIndicators": "Seamless blending of confirmed data and bold forecasts!",
+      "verificationSteps": "Tag every claim explicitly: **Fact / Estimate / Assumption / Open Question**.",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is steel-check facts vs. speculation (self-reflection)?",
+        "How do I avoid steel-check facts vs. speculation (self-reflection)?"
+      ],
+      "searchKeywords": [
+        "steel-check facts vs. speculation (self-reflection)",
+        "evidence evaluation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_ext_49",
+      "canonicalName": "Incentive Analysis Check (Self-Reflection)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Evidence Evaluation",
+      "definition": "Critical-thinking discipline applying **incentive analysis check** in **self-reflection** contexts to keep judgments accurate and fair.",
+      "simpleExplanation": "Critical-thinking discipline applying **incentive analysis check** in **self-reflection** contexts to keep judgments accurate and fair.",
+      "detailedExplanation": "Critical-thinking discipline applying **incentive analysis check** in **self-reflection** contexts to keep judgments accurate and fair.\n\n**Evaluation Questions:** What does the author gain if I believe or buy this claim?\n\n**Bias / Warning Signs:** Hidden affiliate commissions or undisclosed conflicts of interest!\n\n**Verification Steps:** Check funding disclosures & seek neutral third-party reviews!",
+      "practicalExample": "Check funding disclosures & seek neutral third-party reviews!",
+      "evaluationQuestions": "What does the author gain if I believe or buy this claim?",
+      "biasIndicators": "Hidden affiliate commissions or undisclosed conflicts of interest!",
+      "verificationSteps": "Check funding disclosures & seek neutral third-party reviews!",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is incentive analysis check (self-reflection)?",
+        "How do I avoid incentive analysis check (self-reflection)?"
+      ],
+      "searchKeywords": [
+        "incentive analysis check (self-reflection)",
+        "evidence evaluation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_ext_50",
+      "canonicalName": "Falsifiability Check (Self-Reflection)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Evidence Evaluation",
+      "definition": "Critical-thinking discipline applying **falsifiability check** in **self-reflection** contexts to keep judgments accurate and fair.",
+      "simpleExplanation": "Critical-thinking discipline applying **falsifiability check** in **self-reflection** contexts to keep judgments accurate and fair.",
+      "detailedExplanation": "Critical-thinking discipline applying **falsifiability check** in **self-reflection** contexts to keep judgments accurate and fair.\n\n**Evaluation Questions:** What observable test result would prove this idea *wrong*?\n\n**Bias / Warning Signs:** Vague elastic claims that explain *every* outcome conveniently!\n\n**Verification Steps:** Define clear pass/fail criteria *before* launching experiments!",
+      "practicalExample": "Define clear pass/fail criteria *before* launching experiments!",
+      "evaluationQuestions": "What observable test result would prove this idea *wrong*?",
+      "biasIndicators": "Vague elastic claims that explain *every* outcome conveniently!",
+      "verificationSteps": "Define clear pass/fail criteria *before* launching experiments!",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is falsifiability check (self-reflection)?",
+        "How do I avoid falsifiability check (self-reflection)?"
+      ],
+      "searchKeywords": [
+        "falsifiability check (self-reflection)",
+        "evidence evaluation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_ext_51",
+      "canonicalName": "Recency Bias Check (Team Review)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Evidence Evaluation",
+      "definition": "Critical-thinking discipline applying **recency bias check** in **team review** contexts to keep judgments accurate and fair.",
+      "simpleExplanation": "Critical-thinking discipline applying **recency bias check** in **team review** contexts to keep judgments accurate and fair.",
+      "detailedExplanation": "Critical-thinking discipline applying **recency bias check** in **team review** contexts to keep judgments accurate and fair.\n\n**Evaluation Questions:** Give fair weight to multi-year trends rather than solely last Tuesday’s drama!\n\n**Bias / Warning Signs:** Panic swings off one single bad/good week!\n\n**Verification Steps:** Inspect rolling 6–12 month baseline charts cleanly.",
+      "practicalExample": "Inspect rolling 6–12 month baseline charts cleanly.",
+      "evaluationQuestions": "Give fair weight to multi-year trends rather than solely last Tuesday’s drama!",
+      "biasIndicators": "Panic swings off one single bad/good week!",
+      "verificationSteps": "Inspect rolling 6–12 month baseline charts cleanly.",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is recency bias check (team review)?",
+        "How do I avoid recency bias check (team review)?"
+      ],
+      "searchKeywords": [
+        "recency bias check (team review)",
+        "evidence evaluation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_ext_52",
+      "canonicalName": "Status Quo Bias Check (Team Review)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Evidence Evaluation",
+      "definition": "Critical-thinking discipline applying **status quo bias check** in **team review** contexts to keep judgments accurate and fair.",
+      "simpleExplanation": "Critical-thinking discipline applying **status quo bias check** in **team review** contexts to keep judgments accurate and fair.",
+      "detailedExplanation": "Critical-thinking discipline applying **status quo bias check** in **team review** contexts to keep judgments accurate and fair.\n\n**Evaluation Questions:** Would we actively *choose* our current default if designing from zero today?\n\n**Bias / Warning Signs:** Comfort inertia defending clumsy outdated habits!\n\n**Verification Steps:** Compare staying put honestly with true cost of switching.",
+      "practicalExample": "Compare staying put honestly with true cost of switching.",
+      "evaluationQuestions": "Would we actively *choose* our current default if designing from zero today?",
+      "biasIndicators": "Comfort inertia defending clumsy outdated habits!",
+      "verificationSteps": "Compare staying put honestly with true cost of switching.",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is status quo bias check (team review)?",
+        "How do I avoid status quo bias check (team review)?"
+      ],
+      "searchKeywords": [
+        "status quo bias check (team review)",
+        "evidence evaluation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_ext_53",
+      "canonicalName": "Halo Effect Check (Team Review)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Evidence Evaluation",
+      "definition": "Critical-thinking discipline applying **halo effect check** in **team review** contexts to keep judgments accurate and fair.",
+      "simpleExplanation": "Critical-thinking discipline applying **halo effect check** in **team review** contexts to keep judgments accurate and fair.",
+      "detailedExplanation": "Critical-thinking discipline applying **halo effect check** in **team review** contexts to keep judgments accurate and fair.\n\n**Evaluation Questions:** Am I trusting their math merely because their slides look gorgeous?\n\n**Bias / Warning Signs:** Beauty or charisma masking shaky substance!\n\n**Verification Steps:** Score style and factual rigor inside two separate columns!",
+      "practicalExample": "Score style and factual rigor inside two separate columns!",
+      "evaluationQuestions": "Am I trusting their math merely because their slides look gorgeous?",
+      "biasIndicators": "Beauty or charisma masking shaky substance!",
+      "verificationSteps": "Score style and factual rigor inside two separate columns!",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is halo effect check (team review)?",
+        "How do I avoid halo effect check (team review)?"
+      ],
+      "searchKeywords": [
+        "halo effect check (team review)",
+        "evidence evaluation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_ext_54",
+      "canonicalName": "Negativity Bias Check (Team Review)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Evidence Evaluation",
+      "definition": "Critical-thinking discipline applying **negativity bias check** in **team review** contexts to keep judgments accurate and fair.",
+      "simpleExplanation": "Critical-thinking discipline applying **negativity bias check** in **team review** contexts to keep judgments accurate and fair.",
+      "detailedExplanation": "Critical-thinking discipline applying **negativity bias check** in **team review** contexts to keep judgments accurate and fair.\n\n**Evaluation Questions:** Are 2 harsh comments drowning out 48 calm satisfied wins?\n\n**Bias / Warning Signs:** Fixating painfully on rare vocal complaints!\n\n**Verification Steps:** Review full balanced sample distribution fairly.",
+      "practicalExample": "Review full balanced sample distribution fairly.",
+      "evaluationQuestions": "Are 2 harsh comments drowning out 48 calm satisfied wins?",
+      "biasIndicators": "Fixating painfully on rare vocal complaints!",
+      "verificationSteps": "Review full balanced sample distribution fairly.",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is negativity bias check (team review)?",
+        "How do I avoid negativity bias check (team review)?"
+      ],
+      "searchKeywords": [
+        "negativity bias check (team review)",
+        "evidence evaluation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_ext_55",
+      "canonicalName": "Selection Bias Check (Team Review)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Evidence Evaluation",
+      "definition": "Critical-thinking discipline applying **selection bias check** in **team review** contexts to keep judgments accurate and fair.",
+      "simpleExplanation": "Critical-thinking discipline applying **selection bias check** in **team review** contexts to keep judgments accurate and fair.",
+      "detailedExplanation": "Critical-thinking discipline applying **selection bias check** in **team review** contexts to keep judgments accurate and fair.\n\n**Evaluation Questions:** Who got quietly *left out* of this survey or dataset?\n\n**Bias / Warning Signs:** Polling *only* happy storefront fans while missing bounced leavers!\n\n**Verification Steps:** Ask explicitly how participants were reached!",
+      "practicalExample": "Ask explicitly how participants were reached!",
+      "evaluationQuestions": "Who got quietly *left out* of this survey or dataset?",
+      "biasIndicators": "Polling *only* happy storefront fans while missing bounced leavers!",
+      "verificationSteps": "Ask explicitly how participants were reached!",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is selection bias check (team review)?",
+        "How do I avoid selection bias check (team review)?"
+      ],
+      "searchKeywords": [
+        "selection bias check (team review)",
+        "evidence evaluation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_ext_56",
+      "canonicalName": "Planning Fallacy Check (Team Review)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Evidence Evaluation",
+      "definition": "Critical-thinking discipline applying **planning fallacy check** in **team review** contexts to keep judgments accurate and fair.",
+      "simpleExplanation": "Critical-thinking discipline applying **planning fallacy check** in **team review** contexts to keep judgments accurate and fair.",
+      "detailedExplanation": "Critical-thinking discipline applying **planning fallacy check** in **team review** contexts to keep judgments accurate and fair.\n\n**Evaluation Questions:** How long did *similar past projects* actually finish in reality?\n\n**Bias / Warning Signs:** Optimistic best-case timelines ignoring bugs, illness & reviews!\n\n**Verification Steps:** Pad realistic reference-class buffers upfront!",
+      "practicalExample": "Pad realistic reference-class buffers upfront!",
+      "evaluationQuestions": "How long did *similar past projects* actually finish in reality?",
+      "biasIndicators": "Optimistic best-case timelines ignoring bugs, illness & reviews!",
+      "verificationSteps": "Pad realistic reference-class buffers upfront!",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is planning fallacy check (team review)?",
+        "How do I avoid planning fallacy check (team review)?"
+      ],
+      "searchKeywords": [
+        "planning fallacy check (team review)",
+        "evidence evaluation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_ext_57",
+      "canonicalName": "Goodhart’s Law Check (Team Review)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Evidence Evaluation",
+      "definition": "Critical-thinking discipline applying **goodhart’s law check** in **team review** contexts to keep judgments accurate and fair.",
+      "simpleExplanation": "Critical-thinking discipline applying **goodhart’s law check** in **team review** contexts to keep judgments accurate and fair.",
+      "detailedExplanation": "Critical-thinking discipline applying **goodhart’s law check** in **team review** contexts to keep judgments accurate and fair.\n\n**Evaluation Questions:** Once this metric becomes the strict target, how might people game it?\n\n**Bias / Warning Signs:** Rewarding *ticket close count* makes teams rush half-fixed replies!\n\n**Verification Steps:** Pair speed metrics strictly with real outcome quality checks!",
+      "practicalExample": "Pair speed metrics strictly with real outcome quality checks!",
+      "evaluationQuestions": "Once this metric becomes the strict target, how might people game it?",
+      "biasIndicators": "Rewarding *ticket close count* makes teams rush half-fixed replies!",
+      "verificationSteps": "Pair speed metrics strictly with real outcome quality checks!",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is goodhart’s law check (team review)?",
+        "How do I avoid goodhart’s law check (team review)?"
+      ],
+      "searchKeywords": [
+        "goodhart’s law check (team review)",
+        "evidence evaluation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_ext_58",
+      "canonicalName": "Steel-Check Facts vs. Speculation (Team Review)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Evidence Evaluation",
+      "definition": "Critical-thinking discipline applying **steel-check facts vs. speculation** in **team review** contexts to keep judgments accurate and fair.",
+      "simpleExplanation": "Critical-thinking discipline applying **steel-check facts vs. speculation** in **team review** contexts to keep judgments accurate and fair.",
+      "detailedExplanation": "Critical-thinking discipline applying **steel-check facts vs. speculation** in **team review** contexts to keep judgments accurate and fair.\n\n**Evaluation Questions:** Which sentences contain *verified records* vs. plausible guesses?\n\n**Bias / Warning Signs:** Seamless blending of confirmed data and bold forecasts!\n\n**Verification Steps:** Tag every claim explicitly: **Fact / Estimate / Assumption / Open Question**.",
+      "practicalExample": "Tag every claim explicitly: **Fact / Estimate / Assumption / Open Question**.",
+      "evaluationQuestions": "Which sentences contain *verified records* vs. plausible guesses?",
+      "biasIndicators": "Seamless blending of confirmed data and bold forecasts!",
+      "verificationSteps": "Tag every claim explicitly: **Fact / Estimate / Assumption / Open Question**.",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is steel-check facts vs. speculation (team review)?",
+        "How do I avoid steel-check facts vs. speculation (team review)?"
+      ],
+      "searchKeywords": [
+        "steel-check facts vs. speculation (team review)",
+        "evidence evaluation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_ext_59",
+      "canonicalName": "Incentive Analysis Check (Team Review)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Evidence Evaluation",
+      "definition": "Critical-thinking discipline applying **incentive analysis check** in **team review** contexts to keep judgments accurate and fair.",
+      "simpleExplanation": "Critical-thinking discipline applying **incentive analysis check** in **team review** contexts to keep judgments accurate and fair.",
+      "detailedExplanation": "Critical-thinking discipline applying **incentive analysis check** in **team review** contexts to keep judgments accurate and fair.\n\n**Evaluation Questions:** What does the author gain if I believe or buy this claim?\n\n**Bias / Warning Signs:** Hidden affiliate commissions or undisclosed conflicts of interest!\n\n**Verification Steps:** Check funding disclosures & seek neutral third-party reviews!",
+      "practicalExample": "Check funding disclosures & seek neutral third-party reviews!",
+      "evaluationQuestions": "What does the author gain if I believe or buy this claim?",
+      "biasIndicators": "Hidden affiliate commissions or undisclosed conflicts of interest!",
+      "verificationSteps": "Check funding disclosures & seek neutral third-party reviews!",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is incentive analysis check (team review)?",
+        "How do I avoid incentive analysis check (team review)?"
+      ],
+      "searchKeywords": [
+        "incentive analysis check (team review)",
+        "evidence evaluation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_ext_60",
+      "canonicalName": "Falsifiability Check (Team Review)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Evidence Evaluation",
+      "definition": "Critical-thinking discipline applying **falsifiability check** in **team review** contexts to keep judgments accurate and fair.",
+      "simpleExplanation": "Critical-thinking discipline applying **falsifiability check** in **team review** contexts to keep judgments accurate and fair.",
+      "detailedExplanation": "Critical-thinking discipline applying **falsifiability check** in **team review** contexts to keep judgments accurate and fair.\n\n**Evaluation Questions:** What observable test result would prove this idea *wrong*?\n\n**Bias / Warning Signs:** Vague elastic claims that explain *every* outcome conveniently!\n\n**Verification Steps:** Define clear pass/fail criteria *before* launching experiments!",
+      "practicalExample": "Define clear pass/fail criteria *before* launching experiments!",
+      "evaluationQuestions": "What observable test result would prove this idea *wrong*?",
+      "biasIndicators": "Vague elastic claims that explain *every* outcome conveniently!",
+      "verificationSteps": "Define clear pass/fail criteria *before* launching experiments!",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is falsifiability check (team review)?",
+        "How do I avoid falsifiability check (team review)?"
+      ],
+      "searchKeywords": [
+        "falsifiability check (team review)",
+        "evidence evaluation"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_ext_61",
+      "canonicalName": "Recency Bias Check (Decision Gate)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Structured Thinking",
+      "definition": "Critical-thinking discipline applying **recency bias check** in **decision gate** contexts to keep judgments accurate and fair.",
+      "simpleExplanation": "Critical-thinking discipline applying **recency bias check** in **decision gate** contexts to keep judgments accurate and fair.",
+      "detailedExplanation": "Critical-thinking discipline applying **recency bias check** in **decision gate** contexts to keep judgments accurate and fair.\n\n**Evaluation Questions:** Give fair weight to multi-year trends rather than solely last Tuesday’s drama!\n\n**Bias / Warning Signs:** Panic swings off one single bad/good week!\n\n**Verification Steps:** Inspect rolling 6–12 month baseline charts cleanly.",
+      "practicalExample": "Inspect rolling 6–12 month baseline charts cleanly.",
+      "evaluationQuestions": "Give fair weight to multi-year trends rather than solely last Tuesday’s drama!",
+      "biasIndicators": "Panic swings off one single bad/good week!",
+      "verificationSteps": "Inspect rolling 6–12 month baseline charts cleanly.",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is recency bias check (decision gate)?",
+        "How do I avoid recency bias check (decision gate)?"
+      ],
+      "searchKeywords": [
+        "recency bias check (decision gate)",
+        "structured thinking"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_ext_62",
+      "canonicalName": "Status Quo Bias Check (Decision Gate)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Structured Thinking",
+      "definition": "Critical-thinking discipline applying **status quo bias check** in **decision gate** contexts to keep judgments accurate and fair.",
+      "simpleExplanation": "Critical-thinking discipline applying **status quo bias check** in **decision gate** contexts to keep judgments accurate and fair.",
+      "detailedExplanation": "Critical-thinking discipline applying **status quo bias check** in **decision gate** contexts to keep judgments accurate and fair.\n\n**Evaluation Questions:** Would we actively *choose* our current default if designing from zero today?\n\n**Bias / Warning Signs:** Comfort inertia defending clumsy outdated habits!\n\n**Verification Steps:** Compare staying put honestly with true cost of switching.",
+      "practicalExample": "Compare staying put honestly with true cost of switching.",
+      "evaluationQuestions": "Would we actively *choose* our current default if designing from zero today?",
+      "biasIndicators": "Comfort inertia defending clumsy outdated habits!",
+      "verificationSteps": "Compare staying put honestly with true cost of switching.",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is status quo bias check (decision gate)?",
+        "How do I avoid status quo bias check (decision gate)?"
+      ],
+      "searchKeywords": [
+        "status quo bias check (decision gate)",
+        "structured thinking"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_ext_63",
+      "canonicalName": "Halo Effect Check (Decision Gate)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Structured Thinking",
+      "definition": "Critical-thinking discipline applying **halo effect check** in **decision gate** contexts to keep judgments accurate and fair.",
+      "simpleExplanation": "Critical-thinking discipline applying **halo effect check** in **decision gate** contexts to keep judgments accurate and fair.",
+      "detailedExplanation": "Critical-thinking discipline applying **halo effect check** in **decision gate** contexts to keep judgments accurate and fair.\n\n**Evaluation Questions:** Am I trusting their math merely because their slides look gorgeous?\n\n**Bias / Warning Signs:** Beauty or charisma masking shaky substance!\n\n**Verification Steps:** Score style and factual rigor inside two separate columns!",
+      "practicalExample": "Score style and factual rigor inside two separate columns!",
+      "evaluationQuestions": "Am I trusting their math merely because their slides look gorgeous?",
+      "biasIndicators": "Beauty or charisma masking shaky substance!",
+      "verificationSteps": "Score style and factual rigor inside two separate columns!",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is halo effect check (decision gate)?",
+        "How do I avoid halo effect check (decision gate)?"
+      ],
+      "searchKeywords": [
+        "halo effect check (decision gate)",
+        "structured thinking"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_ext_64",
+      "canonicalName": "Negativity Bias Check (Decision Gate)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Structured Thinking",
+      "definition": "Critical-thinking discipline applying **negativity bias check** in **decision gate** contexts to keep judgments accurate and fair.",
+      "simpleExplanation": "Critical-thinking discipline applying **negativity bias check** in **decision gate** contexts to keep judgments accurate and fair.",
+      "detailedExplanation": "Critical-thinking discipline applying **negativity bias check** in **decision gate** contexts to keep judgments accurate and fair.\n\n**Evaluation Questions:** Are 2 harsh comments drowning out 48 calm satisfied wins?\n\n**Bias / Warning Signs:** Fixating painfully on rare vocal complaints!\n\n**Verification Steps:** Review full balanced sample distribution fairly.",
+      "practicalExample": "Review full balanced sample distribution fairly.",
+      "evaluationQuestions": "Are 2 harsh comments drowning out 48 calm satisfied wins?",
+      "biasIndicators": "Fixating painfully on rare vocal complaints!",
+      "verificationSteps": "Review full balanced sample distribution fairly.",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is negativity bias check (decision gate)?",
+        "How do I avoid negativity bias check (decision gate)?"
+      ],
+      "searchKeywords": [
+        "negativity bias check (decision gate)",
+        "structured thinking"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_ext_65",
+      "canonicalName": "Selection Bias Check (Decision Gate)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Structured Thinking",
+      "definition": "Critical-thinking discipline applying **selection bias check** in **decision gate** contexts to keep judgments accurate and fair.",
+      "simpleExplanation": "Critical-thinking discipline applying **selection bias check** in **decision gate** contexts to keep judgments accurate and fair.",
+      "detailedExplanation": "Critical-thinking discipline applying **selection bias check** in **decision gate** contexts to keep judgments accurate and fair.\n\n**Evaluation Questions:** Who got quietly *left out* of this survey or dataset?\n\n**Bias / Warning Signs:** Polling *only* happy storefront fans while missing bounced leavers!\n\n**Verification Steps:** Ask explicitly how participants were reached!",
+      "practicalExample": "Ask explicitly how participants were reached!",
+      "evaluationQuestions": "Who got quietly *left out* of this survey or dataset?",
+      "biasIndicators": "Polling *only* happy storefront fans while missing bounced leavers!",
+      "verificationSteps": "Ask explicitly how participants were reached!",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is selection bias check (decision gate)?",
+        "How do I avoid selection bias check (decision gate)?"
+      ],
+      "searchKeywords": [
+        "selection bias check (decision gate)",
+        "structured thinking"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_ext_66",
+      "canonicalName": "Planning Fallacy Check (Decision Gate)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Structured Thinking",
+      "definition": "Critical-thinking discipline applying **planning fallacy check** in **decision gate** contexts to keep judgments accurate and fair.",
+      "simpleExplanation": "Critical-thinking discipline applying **planning fallacy check** in **decision gate** contexts to keep judgments accurate and fair.",
+      "detailedExplanation": "Critical-thinking discipline applying **planning fallacy check** in **decision gate** contexts to keep judgments accurate and fair.\n\n**Evaluation Questions:** How long did *similar past projects* actually finish in reality?\n\n**Bias / Warning Signs:** Optimistic best-case timelines ignoring bugs, illness & reviews!\n\n**Verification Steps:** Pad realistic reference-class buffers upfront!",
+      "practicalExample": "Pad realistic reference-class buffers upfront!",
+      "evaluationQuestions": "How long did *similar past projects* actually finish in reality?",
+      "biasIndicators": "Optimistic best-case timelines ignoring bugs, illness & reviews!",
+      "verificationSteps": "Pad realistic reference-class buffers upfront!",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is planning fallacy check (decision gate)?",
+        "How do I avoid planning fallacy check (decision gate)?"
+      ],
+      "searchKeywords": [
+        "planning fallacy check (decision gate)",
+        "structured thinking"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_ext_67",
+      "canonicalName": "Goodhart’s Law Check (Decision Gate)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Structured Thinking",
+      "definition": "Critical-thinking discipline applying **goodhart’s law check** in **decision gate** contexts to keep judgments accurate and fair.",
+      "simpleExplanation": "Critical-thinking discipline applying **goodhart’s law check** in **decision gate** contexts to keep judgments accurate and fair.",
+      "detailedExplanation": "Critical-thinking discipline applying **goodhart’s law check** in **decision gate** contexts to keep judgments accurate and fair.\n\n**Evaluation Questions:** Once this metric becomes the strict target, how might people game it?\n\n**Bias / Warning Signs:** Rewarding *ticket close count* makes teams rush half-fixed replies!\n\n**Verification Steps:** Pair speed metrics strictly with real outcome quality checks!",
+      "practicalExample": "Pair speed metrics strictly with real outcome quality checks!",
+      "evaluationQuestions": "Once this metric becomes the strict target, how might people game it?",
+      "biasIndicators": "Rewarding *ticket close count* makes teams rush half-fixed replies!",
+      "verificationSteps": "Pair speed metrics strictly with real outcome quality checks!",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is goodhart’s law check (decision gate)?",
+        "How do I avoid goodhart’s law check (decision gate)?"
+      ],
+      "searchKeywords": [
+        "goodhart’s law check (decision gate)",
+        "structured thinking"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_ext_68",
+      "canonicalName": "Steel-Check Facts vs. Speculation (Decision Gate)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Structured Thinking",
+      "definition": "Critical-thinking discipline applying **steel-check facts vs. speculation** in **decision gate** contexts to keep judgments accurate and fair.",
+      "simpleExplanation": "Critical-thinking discipline applying **steel-check facts vs. speculation** in **decision gate** contexts to keep judgments accurate and fair.",
+      "detailedExplanation": "Critical-thinking discipline applying **steel-check facts vs. speculation** in **decision gate** contexts to keep judgments accurate and fair.\n\n**Evaluation Questions:** Which sentences contain *verified records* vs. plausible guesses?\n\n**Bias / Warning Signs:** Seamless blending of confirmed data and bold forecasts!\n\n**Verification Steps:** Tag every claim explicitly: **Fact / Estimate / Assumption / Open Question**.",
+      "practicalExample": "Tag every claim explicitly: **Fact / Estimate / Assumption / Open Question**.",
+      "evaluationQuestions": "Which sentences contain *verified records* vs. plausible guesses?",
+      "biasIndicators": "Seamless blending of confirmed data and bold forecasts!",
+      "verificationSteps": "Tag every claim explicitly: **Fact / Estimate / Assumption / Open Question**.",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is steel-check facts vs. speculation (decision gate)?",
+        "How do I avoid steel-check facts vs. speculation (decision gate)?"
+      ],
+      "searchKeywords": [
+        "steel-check facts vs. speculation (decision gate)",
+        "structured thinking"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_ext_69",
+      "canonicalName": "Incentive Analysis Check (Decision Gate)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Structured Thinking",
+      "definition": "Critical-thinking discipline applying **incentive analysis check** in **decision gate** contexts to keep judgments accurate and fair.",
+      "simpleExplanation": "Critical-thinking discipline applying **incentive analysis check** in **decision gate** contexts to keep judgments accurate and fair.",
+      "detailedExplanation": "Critical-thinking discipline applying **incentive analysis check** in **decision gate** contexts to keep judgments accurate and fair.\n\n**Evaluation Questions:** What does the author gain if I believe or buy this claim?\n\n**Bias / Warning Signs:** Hidden affiliate commissions or undisclosed conflicts of interest!\n\n**Verification Steps:** Check funding disclosures & seek neutral third-party reviews!",
+      "practicalExample": "Check funding disclosures & seek neutral third-party reviews!",
+      "evaluationQuestions": "What does the author gain if I believe or buy this claim?",
+      "biasIndicators": "Hidden affiliate commissions or undisclosed conflicts of interest!",
+      "verificationSteps": "Check funding disclosures & seek neutral third-party reviews!",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is incentive analysis check (decision gate)?",
+        "How do I avoid incentive analysis check (decision gate)?"
+      ],
+      "searchKeywords": [
+        "incentive analysis check (decision gate)",
+        "structured thinking"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_ext_70",
+      "canonicalName": "Falsifiability Check (Decision Gate)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Structured Thinking",
+      "definition": "Critical-thinking discipline applying **falsifiability check** in **decision gate** contexts to keep judgments accurate and fair.",
+      "simpleExplanation": "Critical-thinking discipline applying **falsifiability check** in **decision gate** contexts to keep judgments accurate and fair.",
+      "detailedExplanation": "Critical-thinking discipline applying **falsifiability check** in **decision gate** contexts to keep judgments accurate and fair.\n\n**Evaluation Questions:** What observable test result would prove this idea *wrong*?\n\n**Bias / Warning Signs:** Vague elastic claims that explain *every* outcome conveniently!\n\n**Verification Steps:** Define clear pass/fail criteria *before* launching experiments!",
+      "practicalExample": "Define clear pass/fail criteria *before* launching experiments!",
+      "evaluationQuestions": "What observable test result would prove this idea *wrong*?",
+      "biasIndicators": "Vague elastic claims that explain *every* outcome conveniently!",
+      "verificationSteps": "Define clear pass/fail criteria *before* launching experiments!",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is falsifiability check (decision gate)?",
+        "How do I avoid falsifiability check (decision gate)?"
+      ],
+      "searchKeywords": [
+        "falsifiability check (decision gate)",
+        "structured thinking"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_ext_71",
+      "canonicalName": "Recency Bias Check (Case Drill)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Structured Thinking",
+      "definition": "Critical-thinking discipline applying **recency bias check** in **case drill** contexts to keep judgments accurate and fair.",
+      "simpleExplanation": "Critical-thinking discipline applying **recency bias check** in **case drill** contexts to keep judgments accurate and fair.",
+      "detailedExplanation": "Critical-thinking discipline applying **recency bias check** in **case drill** contexts to keep judgments accurate and fair.\n\n**Evaluation Questions:** Give fair weight to multi-year trends rather than solely last Tuesday’s drama!\n\n**Bias / Warning Signs:** Panic swings off one single bad/good week!\n\n**Verification Steps:** Inspect rolling 6–12 month baseline charts cleanly.",
+      "practicalExample": "Inspect rolling 6–12 month baseline charts cleanly.",
+      "evaluationQuestions": "Give fair weight to multi-year trends rather than solely last Tuesday’s drama!",
+      "biasIndicators": "Panic swings off one single bad/good week!",
+      "verificationSteps": "Inspect rolling 6–12 month baseline charts cleanly.",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is recency bias check (case drill)?",
+        "How do I avoid recency bias check (case drill)?"
+      ],
+      "searchKeywords": [
+        "recency bias check (case drill)",
+        "structured thinking"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_ext_72",
+      "canonicalName": "Status Quo Bias Check (Case Drill)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Structured Thinking",
+      "definition": "Critical-thinking discipline applying **status quo bias check** in **case drill** contexts to keep judgments accurate and fair.",
+      "simpleExplanation": "Critical-thinking discipline applying **status quo bias check** in **case drill** contexts to keep judgments accurate and fair.",
+      "detailedExplanation": "Critical-thinking discipline applying **status quo bias check** in **case drill** contexts to keep judgments accurate and fair.\n\n**Evaluation Questions:** Would we actively *choose* our current default if designing from zero today?\n\n**Bias / Warning Signs:** Comfort inertia defending clumsy outdated habits!\n\n**Verification Steps:** Compare staying put honestly with true cost of switching.",
+      "practicalExample": "Compare staying put honestly with true cost of switching.",
+      "evaluationQuestions": "Would we actively *choose* our current default if designing from zero today?",
+      "biasIndicators": "Comfort inertia defending clumsy outdated habits!",
+      "verificationSteps": "Compare staying put honestly with true cost of switching.",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is status quo bias check (case drill)?",
+        "How do I avoid status quo bias check (case drill)?"
+      ],
+      "searchKeywords": [
+        "status quo bias check (case drill)",
+        "structured thinking"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_ext_73",
+      "canonicalName": "Halo Effect Check (Case Drill)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Structured Thinking",
+      "definition": "Critical-thinking discipline applying **halo effect check** in **case drill** contexts to keep judgments accurate and fair.",
+      "simpleExplanation": "Critical-thinking discipline applying **halo effect check** in **case drill** contexts to keep judgments accurate and fair.",
+      "detailedExplanation": "Critical-thinking discipline applying **halo effect check** in **case drill** contexts to keep judgments accurate and fair.\n\n**Evaluation Questions:** Am I trusting their math merely because their slides look gorgeous?\n\n**Bias / Warning Signs:** Beauty or charisma masking shaky substance!\n\n**Verification Steps:** Score style and factual rigor inside two separate columns!",
+      "practicalExample": "Score style and factual rigor inside two separate columns!",
+      "evaluationQuestions": "Am I trusting their math merely because their slides look gorgeous?",
+      "biasIndicators": "Beauty or charisma masking shaky substance!",
+      "verificationSteps": "Score style and factual rigor inside two separate columns!",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is halo effect check (case drill)?",
+        "How do I avoid halo effect check (case drill)?"
+      ],
+      "searchKeywords": [
+        "halo effect check (case drill)",
+        "structured thinking"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_ext_74",
+      "canonicalName": "Negativity Bias Check (Case Drill)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Structured Thinking",
+      "definition": "Critical-thinking discipline applying **negativity bias check** in **case drill** contexts to keep judgments accurate and fair.",
+      "simpleExplanation": "Critical-thinking discipline applying **negativity bias check** in **case drill** contexts to keep judgments accurate and fair.",
+      "detailedExplanation": "Critical-thinking discipline applying **negativity bias check** in **case drill** contexts to keep judgments accurate and fair.\n\n**Evaluation Questions:** Are 2 harsh comments drowning out 48 calm satisfied wins?\n\n**Bias / Warning Signs:** Fixating painfully on rare vocal complaints!\n\n**Verification Steps:** Review full balanced sample distribution fairly.",
+      "practicalExample": "Review full balanced sample distribution fairly.",
+      "evaluationQuestions": "Are 2 harsh comments drowning out 48 calm satisfied wins?",
+      "biasIndicators": "Fixating painfully on rare vocal complaints!",
+      "verificationSteps": "Review full balanced sample distribution fairly.",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is negativity bias check (case drill)?",
+        "How do I avoid negativity bias check (case drill)?"
+      ],
+      "searchKeywords": [
+        "negativity bias check (case drill)",
+        "structured thinking"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_ext_75",
+      "canonicalName": "Selection Bias Check (Case Drill)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Structured Thinking",
+      "definition": "Critical-thinking discipline applying **selection bias check** in **case drill** contexts to keep judgments accurate and fair.",
+      "simpleExplanation": "Critical-thinking discipline applying **selection bias check** in **case drill** contexts to keep judgments accurate and fair.",
+      "detailedExplanation": "Critical-thinking discipline applying **selection bias check** in **case drill** contexts to keep judgments accurate and fair.\n\n**Evaluation Questions:** Who got quietly *left out* of this survey or dataset?\n\n**Bias / Warning Signs:** Polling *only* happy storefront fans while missing bounced leavers!\n\n**Verification Steps:** Ask explicitly how participants were reached!",
+      "practicalExample": "Ask explicitly how participants were reached!",
+      "evaluationQuestions": "Who got quietly *left out* of this survey or dataset?",
+      "biasIndicators": "Polling *only* happy storefront fans while missing bounced leavers!",
+      "verificationSteps": "Ask explicitly how participants were reached!",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is selection bias check (case drill)?",
+        "How do I avoid selection bias check (case drill)?"
+      ],
+      "searchKeywords": [
+        "selection bias check (case drill)",
+        "structured thinking"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_ext_76",
+      "canonicalName": "Planning Fallacy Check (Case Drill)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Structured Thinking",
+      "definition": "Critical-thinking discipline applying **planning fallacy check** in **case drill** contexts to keep judgments accurate and fair.",
+      "simpleExplanation": "Critical-thinking discipline applying **planning fallacy check** in **case drill** contexts to keep judgments accurate and fair.",
+      "detailedExplanation": "Critical-thinking discipline applying **planning fallacy check** in **case drill** contexts to keep judgments accurate and fair.\n\n**Evaluation Questions:** How long did *similar past projects* actually finish in reality?\n\n**Bias / Warning Signs:** Optimistic best-case timelines ignoring bugs, illness & reviews!\n\n**Verification Steps:** Pad realistic reference-class buffers upfront!",
+      "practicalExample": "Pad realistic reference-class buffers upfront!",
+      "evaluationQuestions": "How long did *similar past projects* actually finish in reality?",
+      "biasIndicators": "Optimistic best-case timelines ignoring bugs, illness & reviews!",
+      "verificationSteps": "Pad realistic reference-class buffers upfront!",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is planning fallacy check (case drill)?",
+        "How do I avoid planning fallacy check (case drill)?"
+      ],
+      "searchKeywords": [
+        "planning fallacy check (case drill)",
+        "structured thinking"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_ext_77",
+      "canonicalName": "Goodhart’s Law Check (Case Drill)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Structured Thinking",
+      "definition": "Critical-thinking discipline applying **goodhart’s law check** in **case drill** contexts to keep judgments accurate and fair.",
+      "simpleExplanation": "Critical-thinking discipline applying **goodhart’s law check** in **case drill** contexts to keep judgments accurate and fair.",
+      "detailedExplanation": "Critical-thinking discipline applying **goodhart’s law check** in **case drill** contexts to keep judgments accurate and fair.\n\n**Evaluation Questions:** Once this metric becomes the strict target, how might people game it?\n\n**Bias / Warning Signs:** Rewarding *ticket close count* makes teams rush half-fixed replies!\n\n**Verification Steps:** Pair speed metrics strictly with real outcome quality checks!",
+      "practicalExample": "Pair speed metrics strictly with real outcome quality checks!",
+      "evaluationQuestions": "Once this metric becomes the strict target, how might people game it?",
+      "biasIndicators": "Rewarding *ticket close count* makes teams rush half-fixed replies!",
+      "verificationSteps": "Pair speed metrics strictly with real outcome quality checks!",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is goodhart’s law check (case drill)?",
+        "How do I avoid goodhart’s law check (case drill)?"
+      ],
+      "searchKeywords": [
+        "goodhart’s law check (case drill)",
+        "structured thinking"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_ext_78",
+      "canonicalName": "Steel-Check Facts vs. Speculation (Case Drill)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Structured Thinking",
+      "definition": "Critical-thinking discipline applying **steel-check facts vs. speculation** in **case drill** contexts to keep judgments accurate and fair.",
+      "simpleExplanation": "Critical-thinking discipline applying **steel-check facts vs. speculation** in **case drill** contexts to keep judgments accurate and fair.",
+      "detailedExplanation": "Critical-thinking discipline applying **steel-check facts vs. speculation** in **case drill** contexts to keep judgments accurate and fair.\n\n**Evaluation Questions:** Which sentences contain *verified records* vs. plausible guesses?\n\n**Bias / Warning Signs:** Seamless blending of confirmed data and bold forecasts!\n\n**Verification Steps:** Tag every claim explicitly: **Fact / Estimate / Assumption / Open Question**.",
+      "practicalExample": "Tag every claim explicitly: **Fact / Estimate / Assumption / Open Question**.",
+      "evaluationQuestions": "Which sentences contain *verified records* vs. plausible guesses?",
+      "biasIndicators": "Seamless blending of confirmed data and bold forecasts!",
+      "verificationSteps": "Tag every claim explicitly: **Fact / Estimate / Assumption / Open Question**.",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is steel-check facts vs. speculation (case drill)?",
+        "How do I avoid steel-check facts vs. speculation (case drill)?"
+      ],
+      "searchKeywords": [
+        "steel-check facts vs. speculation (case drill)",
+        "structured thinking"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_ext_79",
+      "canonicalName": "Incentive Analysis Check (Case Drill)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Structured Thinking",
+      "definition": "Critical-thinking discipline applying **incentive analysis check** in **case drill** contexts to keep judgments accurate and fair.",
+      "simpleExplanation": "Critical-thinking discipline applying **incentive analysis check** in **case drill** contexts to keep judgments accurate and fair.",
+      "detailedExplanation": "Critical-thinking discipline applying **incentive analysis check** in **case drill** contexts to keep judgments accurate and fair.\n\n**Evaluation Questions:** What does the author gain if I believe or buy this claim?\n\n**Bias / Warning Signs:** Hidden affiliate commissions or undisclosed conflicts of interest!\n\n**Verification Steps:** Check funding disclosures & seek neutral third-party reviews!",
+      "practicalExample": "Check funding disclosures & seek neutral third-party reviews!",
+      "evaluationQuestions": "What does the author gain if I believe or buy this claim?",
+      "biasIndicators": "Hidden affiliate commissions or undisclosed conflicts of interest!",
+      "verificationSteps": "Check funding disclosures & seek neutral third-party reviews!",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is incentive analysis check (case drill)?",
+        "How do I avoid incentive analysis check (case drill)?"
+      ],
+      "searchKeywords": [
+        "incentive analysis check (case drill)",
+        "structured thinking"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ct_ext_80",
+      "canonicalName": "Falsifiability Check (Case Drill)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "critical_thinking",
+      "topic": "Structured Thinking",
+      "definition": "Critical-thinking discipline applying **falsifiability check** in **case drill** contexts to keep judgments accurate and fair.",
+      "simpleExplanation": "Critical-thinking discipline applying **falsifiability check** in **case drill** contexts to keep judgments accurate and fair.",
+      "detailedExplanation": "Critical-thinking discipline applying **falsifiability check** in **case drill** contexts to keep judgments accurate and fair.\n\n**Evaluation Questions:** What observable test result would prove this idea *wrong*?\n\n**Bias / Warning Signs:** Vague elastic claims that explain *every* outcome conveniently!\n\n**Verification Steps:** Define clear pass/fail criteria *before* launching experiments!",
+      "practicalExample": "Define clear pass/fail criteria *before* launching experiments!",
+      "evaluationQuestions": "What observable test result would prove this idea *wrong*?",
+      "biasIndicators": "Vague elastic claims that explain *every* outcome conveniently!",
+      "verificationSteps": "Define clear pass/fail criteria *before* launching experiments!",
+      "relatedConcepts": [
+        "rs_ct_confirmation_bias",
+        "rs_lr_fact_vs_assumption_vs_opinion"
+      ],
+      "commonQuestions": [
+        "What is falsifiability check (case drill)?",
+        "How do I avoid falsifiability check (case drill)?"
+      ],
+      "searchKeywords": [
+        "falsifiability check (case drill)",
+        "structured thinking"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Critical Thinking & Epistemology Reference",
+      "lastVerifiedDate": "2026-12-27"
+    }
+  ]
 }

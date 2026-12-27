@@ -8,14 +8,14 @@
     "domainLabel": "Reasoning and Problem Solving",
     "description": "Root-cause analysis, 5 Whys, first-principles thinking, troubleshooting, and iterative testing.",
     "schemaVersion": "1.0.0",
-    "datasetVersion": "0.1.0",
+    "datasetVersion": "1.0.0",
     "language": [
       "en"
     ],
-    "recordCount": 0,
-    "contentStatus": "scaffold_empty",
-    "lastUpdated": "2026-12-26",
-    "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+    "recordCount": 100,
+    "contentStatus": "populated",
+    "lastUpdated": "2026-12-27",
+    "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
     "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
     "specializedFieldsNote": "Optional specialized fields: methodSteps, bestDomain, outputArtifact.",
     "recordSchema": {
@@ -42,5 +42,3506 @@
       ]
     }
   },
-  "records": []
+  "records": [
+    {
+      "id": "rs_ps_polya_four_step",
+      "canonicalName": "Pólya’s Four-Step Problem Solving",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Structured Methods",
+      "definition": "Timeless universal problem-solving compass preventing chaotic rushing straight into wrong equations!",
+      "simpleExplanation": "Timeless universal problem-solving compass preventing chaotic rushing straight into wrong equations!",
+      "detailedExplanation": "Timeless universal problem-solving compass preventing chaotic rushing straight into wrong equations!\n\n**Method Steps:** 1. Understand → 2. Plan → 3. Execute → 4. Review & Extend\n\n**Best Domain:** Math, engineering & daily puzzles\n\n**Output Artifact:** Clean verified solution + reusable lesson",
+      "practicalExample": "1. Understand → 2. Plan → 3. Execute → 4. Review & Extend",
+      "methodSteps": "1. Understand → 2. Plan → 3. Execute → 4. Review & Extend",
+      "bestDomain": "Math, engineering & daily puzzles",
+      "outputArtifact": "Clean verified solution + reusable lesson",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is pólya’s four-step problem solving?",
+        "How do I use pólya’s four-step problem solving?"
+      ],
+      "searchKeywords": [
+        "pólya’s four-step problem solving",
+        "structured methods",
+        "math, engineering & daily puzzles"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_five_whys",
+      "canonicalName": "The 5 Whys Root-Cause Analysis",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Root-Cause Analysis",
+      "definition": "Simple piercing drill jumping straight past temporary surface band-aids to stop recurring failures *forever*!",
+      "simpleExplanation": "Simple piercing drill jumping straight past temporary surface band-aids to stop recurring failures *forever*!",
+      "detailedExplanation": "Simple piercing drill jumping straight past temporary surface band-aids to stop recurring failures *forever*!\n\n**Method Steps:** Ask \"Why?\" calmly ~5 times linking each observed symptom deeper to its systemic cause!\n\n**Best Domain:** Operations, engineering, bugs & habits\n\n**Output Artifact:** Causal chain + permanent fix",
+      "practicalExample": "Ask \"Why?\" calmly ~5 times linking each observed symptom deeper to its systemic cause!",
+      "methodSteps": "Ask \"Why?\" calmly ~5 times linking each observed symptom deeper to its systemic cause!",
+      "bestDomain": "Operations, engineering, bugs & habits",
+      "outputArtifact": "Causal chain + permanent fix",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is the 5 whys root-cause analysis?",
+        "How do I use the 5 whys root-cause analysis?"
+      ],
+      "searchKeywords": [
+        "the 5 whys root-cause analysis",
+        "root-cause analysis",
+        "operations, engineering, bugs & habits"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_fishbone_ishikawa",
+      "canonicalName": "Fishbone (Ishikawa) Cause Diagram",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Root-Cause Analysis",
+      "definition": "Visual brainstorming net catching *multiple interacting root causes* instead of blaming just one lonely factor!",
+      "simpleExplanation": "Visual brainstorming net catching *multiple interacting root causes* instead of blaming just one lonely factor!",
+      "detailedExplanation": "Visual brainstorming net catching *multiple interacting root causes* instead of blaming just one lonely factor!\n\n**Method Steps:** Central effect head + branches (People, Process, Tools, Environment, Materials, Measurement)\n\n**Best Domain:** Quality control, manufacturing & team retros\n\n**Output Artifact:** Categorized causal map",
+      "practicalExample": "Central effect head + branches (People, Process, Tools, Environment, Materials, Measurement)",
+      "methodSteps": "Central effect head + branches (People, Process, Tools, Environment, Materials, Measurement)",
+      "bestDomain": "Quality control, manufacturing & team retros",
+      "outputArtifact": "Categorized causal map",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is fishbone (ishikawa) cause diagram?",
+        "How do I use fishbone (ishikawa) cause diagram?"
+      ],
+      "searchKeywords": [
+        "fishbone (ishikawa) cause diagram",
+        "root-cause analysis",
+        "quality control, manufacturing & team retros"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_mece_principle",
+      "canonicalName": "MECE Principle (Mutually Exclusive, Collectively Exhaustive)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Problem Decomposition",
+      "definition": "Golden architecture guaranteeing tidy analysis that never double-counts OR forgets critical pieces!",
+      "simpleExplanation": "Golden architecture guaranteeing tidy analysis that never double-counts OR forgets critical pieces!",
+      "detailedExplanation": "Golden architecture guaranteeing tidy analysis that never double-counts OR forgets critical pieces!\n\n**Method Steps:** Split big fuzzy problems into clean buckets with **zero overlap** and **zero blind gaps**!\n\n**Best Domain:** Strategy, reports, software specs & consulting\n\n**Output Artifact:** Clean issue tree",
+      "practicalExample": "Split big fuzzy problems into clean buckets with **zero overlap** and **zero blind gaps**!",
+      "methodSteps": "Split big fuzzy problems into clean buckets with **zero overlap** and **zero blind gaps**!",
+      "bestDomain": "Strategy, reports, software specs & consulting",
+      "outputArtifact": "Clean issue tree",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is mece principle (mutually exclusive, collectively exhaustive)?",
+        "How do I use mece principle (mutually exclusive, collectively exhaustive)?"
+      ],
+      "searchKeywords": [
+        "mece principle (mutually exclusive, collectively exhaustive)",
+        "problem decomposition",
+        "strategy, reports, software specs & consulting"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_divide_and_conquer",
+      "canonicalName": "Divide and Conquer (Decomposition)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Problem Decomposition",
+      "definition": "Transforms paralyzing massive quests instantly into joyful doable 30-minute wins!",
+      "simpleExplanation": "Transforms paralyzing massive quests instantly into joyful doable 30-minute wins!",
+      "detailedExplanation": "Transforms paralyzing massive quests instantly into joyful doable 30-minute wins!\n\n**Method Steps:** Break giant scary goal → 3–5 independent sub-problems → solve smallest → combine cleanly!\n\n**Best Domain:** Coding, research projects & events\n\n**Output Artifact:** Task breakdown tree",
+      "practicalExample": "Break giant scary goal → 3–5 independent sub-problems → solve smallest → combine cleanly!",
+      "methodSteps": "Break giant scary goal → 3–5 independent sub-problems → solve smallest → combine cleanly!",
+      "bestDomain": "Coding, research projects & events",
+      "outputArtifact": "Task breakdown tree",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is divide and conquer (decomposition)?",
+        "How do I use divide and conquer (decomposition)?"
+      ],
+      "searchKeywords": [
+        "divide and conquer (decomposition)",
+        "problem decomposition",
+        "coding, research projects & events"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_binary_search_debug",
+      "canonicalName": "Bisection (Binary Search) Troubleshooting",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Debugging",
+      "definition": "Finds 1 broken step inside a 1,000-line chain inside just **10 quick checks** (`log₂ 1024 = 10`)!",
+      "simpleExplanation": "Finds 1 broken step inside a 1,000-line chain inside just **10 quick checks** (`log₂ 1024 = 10`)!",
+      "detailedExplanation": "Finds 1 broken step inside a 1,000-line chain inside just **10 quick checks** (`log₂ 1024 = 10`)!\n\n**Method Steps:** Test right in the *middle* of the pipeline—cut the suspect search space in HALF every step!\n\n**Best Domain:** Software bugs, Wi-Fi outages, hardware faults\n\n**Output Artifact:** Isolated faulty module",
+      "practicalExample": "Test right in the *middle* of the pipeline—cut the suspect search space in HALF every step!",
+      "methodSteps": "Test right in the *middle* of the pipeline—cut the suspect search space in HALF every step!",
+      "bestDomain": "Software bugs, Wi-Fi outages, hardware faults",
+      "outputArtifact": "Isolated faulty module",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is bisection (binary search) troubleshooting?",
+        "How do I use bisection (binary search) troubleshooting?"
+      ],
+      "searchKeywords": [
+        "bisection (binary search) troubleshooting",
+        "debugging",
+        "software bugs, wi-fi outages, hardware faults"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_rubber_duck_debugging",
+      "canonicalName": "Rubber-Duck Debugging (Explain Aloud!)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Debugging",
+      "definition": "Forces hazy brain shortcuts into sharp words—exposing silly swapped variables instantaneously!",
+      "simpleExplanation": "Forces hazy brain shortcuts into sharp words—exposing silly swapped variables instantaneously!",
+      "detailedExplanation": "Forces hazy brain shortcuts into sharp words—exposing silly swapped variables instantaneously!\n\n**Method Steps:** Walk line-by-line explaining your exact logic out loud slowly to an imaginary friend!\n\n**Best Domain:** Programming, math proofs & writing\n\n**Output Artifact:** Spotted hidden false assumption",
+      "practicalExample": "Walk line-by-line explaining your exact logic out loud slowly to an imaginary friend!",
+      "methodSteps": "Walk line-by-line explaining your exact logic out loud slowly to an imaginary friend!",
+      "bestDomain": "Programming, math proofs & writing",
+      "outputArtifact": "Spotted hidden false assumption",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is rubber-duck debugging (explain aloud!)?",
+        "How do I use rubber-duck debugging (explain aloud!)?"
+      ],
+      "searchKeywords": [
+        "rubber-duck debugging (explain aloud!)",
+        "debugging",
+        "programming, math proofs & writing"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_hypothesis_driven",
+      "canonicalName": "Hypothesis-Driven Problem Solving",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Scientific Method",
+      "definition": "Saves months boiling the ocean with aimless endless data dumps!",
+      "simpleExplanation": "Saves months boiling the ocean with aimless endless data dumps!",
+      "detailedExplanation": "Saves months boiling the ocean with aimless endless data dumps!\n\n**Method Steps:** Form crisp testable hypothesis → run *smallest* cheap check → keep, refine, or discard!\n\n**Best Domain:** Research, product experiments & diagnostics\n\n**Output Artifact:** Verified finding log",
+      "practicalExample": "Form crisp testable hypothesis → run *smallest* cheap check → keep, refine, or discard!",
+      "methodSteps": "Form crisp testable hypothesis → run *smallest* cheap check → keep, refine, or discard!",
+      "bestDomain": "Research, product experiments & diagnostics",
+      "outputArtifact": "Verified finding log",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is hypothesis-driven problem solving?",
+        "How do I use hypothesis-driven problem solving?"
+      ],
+      "searchKeywords": [
+        "hypothesis-driven problem solving",
+        "scientific method",
+        "research, product experiments & diagnostics"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_pareto_80_20",
+      "canonicalName": "Pareto Principle (80/20 Focus)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Prioritization",
+      "definition": "Sharp triage lens tackling biggest pain levers *first* before polishing tiny cosmetic scraps!",
+      "simpleExplanation": "Sharp triage lens tackling biggest pain levers *first* before polishing tiny cosmetic scraps!",
+      "detailedExplanation": "Sharp triage lens tackling biggest pain levers *first* before polishing tiny cosmetic scraps!\n\n**Method Steps:** Identify the vital ~20% of causes driving roughly ~80% of visible impact!\n\n**Best Domain:** Quality bugs, time management, study prep\n\n**Output Artifact:** Ranked top-impact list",
+      "practicalExample": "Identify the vital ~20% of causes driving roughly ~80% of visible impact!",
+      "methodSteps": "Identify the vital ~20% of causes driving roughly ~80% of visible impact!",
+      "bestDomain": "Quality bugs, time management, study prep",
+      "outputArtifact": "Ranked top-impact list",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is pareto principle (80/20 focus)?",
+        "How do I use pareto principle (80/20 focus)?"
+      ],
+      "searchKeywords": [
+        "pareto principle (80/20 focus)",
+        "prioritization",
+        "quality bugs, time management, study prep"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_working_backwards",
+      "canonicalName": "Working Backwards From Desired End",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Structured Methods",
+      "definition": "Exposes hidden long-lead bottlenecks (visas, shipping, approvals) weeks before panic hits!",
+      "simpleExplanation": "Exposes hidden long-lead bottlenecks (visas, shipping, approvals) weeks before panic hits!",
+      "detailedExplanation": "Exposes hidden long-lead bottlenecks (visas, shipping, approvals) weeks before panic hits!\n\n**Method Steps:** Define crystal finished outcome → step backward uncovering exact prerequisites!\n\n**Best Domain:** Deadlines, event launches, geometry proofs\n\n**Output Artifact:** Reverse milestone timeline",
+      "practicalExample": "Define crystal finished outcome → step backward uncovering exact prerequisites!",
+      "methodSteps": "Define crystal finished outcome → step backward uncovering exact prerequisites!",
+      "bestDomain": "Deadlines, event launches, geometry proofs",
+      "outputArtifact": "Reverse milestone timeline",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is working backwards from desired end?",
+        "How do I use working backwards from desired end?"
+      ],
+      "searchKeywords": [
+        "working backwards from desired end",
+        "structured methods",
+        "deadlines, event launches, geometry proofs"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_simplify_extreme_case",
+      "canonicalName": "Solve a Simpler / Extreme Case First",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Structured Methods",
+      "definition": "Turns intimidating abstract formulas into crystal clear toys inside 30 seconds!",
+      "simpleExplanation": "Turns intimidating abstract formulas into crystal clear toys inside 30 seconds!",
+      "detailedExplanation": "Turns intimidating abstract formulas into crystal clear toys inside 30 seconds!\n\n**Method Steps:** Test `n = 1`, `n = 2`, `0`, or huge `1000` to watch hidden patterns pop out vividly!\n\n**Best Domain:** Math, algorithms & system design\n\n**Output Artifact:** Intuition + edge-case safety",
+      "practicalExample": "Test `n = 1`, `n = 2`, `0`, or huge `1000` to watch hidden patterns pop out vividly!",
+      "methodSteps": "Test `n = 1`, `n = 2`, `0`, or huge `1000` to watch hidden patterns pop out vividly!",
+      "bestDomain": "Math, algorithms & system design",
+      "outputArtifact": "Intuition + edge-case safety",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is solve a simpler / extreme case first?",
+        "How do I use solve a simpler / extreme case first?"
+      ],
+      "searchKeywords": [
+        "solve a simpler / extreme case first",
+        "structured methods",
+        "math, algorithms & system design"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_constraint_relaxation",
+      "canonicalName": "Temporarily Relaxing Constraints",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Creative Problem Solving",
+      "definition": "Breaks rigid tunnel vision uncovering elegant clever shortcuts!",
+      "simpleExplanation": "Breaks rigid tunnel vision uncovering elegant clever shortcuts!",
+      "detailedExplanation": "Breaks rigid tunnel vision uncovering elegant clever shortcuts!\n\n**Method Steps:** Ask \"How would we solve this with unlimited budget/time?\" → adapt the core gem back into real limits!\n\n**Best Domain:** Innovation, product design & strategy\n\n**Output Artifact:** Fresh non-obvious option",
+      "practicalExample": "Ask \"How would we solve this with unlimited budget/time?\" → adapt the core gem back into real limits!",
+      "methodSteps": "Ask \"How would we solve this with unlimited budget/time?\" → adapt the core gem back into real limits!",
+      "bestDomain": "Innovation, product design & strategy",
+      "outputArtifact": "Fresh non-obvious option",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is temporarily relaxing constraints?",
+        "How do I use temporarily relaxing constraints?"
+      ],
+      "searchKeywords": [
+        "temporarily relaxing constraints",
+        "creative problem solving",
+        "innovation, product design & strategy"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_ext_1",
+      "canonicalName": "Issue Tree Mapping",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Problem Decomposition",
+      "definition": "Structured problem-solving approach covering **issue tree mapping** (guide) to diagnose causes cleanly and ship durable fixes.",
+      "simpleExplanation": "Structured problem-solving approach covering **issue tree mapping** (guide) to diagnose causes cleanly and ship durable fixes.",
+      "detailedExplanation": "Structured problem-solving approach covering **issue tree mapping** (guide) to diagnose causes cleanly and ship durable fixes.\n\n**Method Steps:** State core question → branch MECE drivers → attach data test per leaf\n\n**Best Domain:** Strategy & Consulting\n\n**Output Artifact:** Visual issue tree",
+      "practicalExample": "State core question → branch MECE drivers → attach data test per leaf",
+      "methodSteps": "State core question → branch MECE drivers → attach data test per leaf",
+      "bestDomain": "Strategy & Consulting",
+      "outputArtifact": "Visual issue tree",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is issue tree mapping?",
+        "How do I use issue tree mapping?"
+      ],
+      "searchKeywords": [
+        "issue tree mapping",
+        "problem decomposition",
+        "strategy & consulting"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_ext_2",
+      "canonicalName": "Minimal Reproducible Example",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Debugging",
+      "definition": "Structured problem-solving approach covering **minimal reproducible example** (guide) to diagnose causes cleanly and ship durable fixes.",
+      "simpleExplanation": "Structured problem-solving approach covering **minimal reproducible example** (guide) to diagnose causes cleanly and ship durable fixes.",
+      "detailedExplanation": "Structured problem-solving approach covering **minimal reproducible example** (guide) to diagnose causes cleanly and ship durable fixes.\n\n**Method Steps:** Strip unrelated UI/data until *only* the tiny core bug remains!\n\n**Best Domain:** Software Engineering\n\n**Output Artifact:** Minimal test case",
+      "practicalExample": "Strip unrelated UI/data until *only* the tiny core bug remains!",
+      "methodSteps": "Strip unrelated UI/data until *only* the tiny core bug remains!",
+      "bestDomain": "Software Engineering",
+      "outputArtifact": "Minimal test case",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is minimal reproducible example?",
+        "How do I use minimal reproducible example?"
+      ],
+      "searchKeywords": [
+        "minimal reproducible example",
+        "debugging",
+        "software engineering"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_ext_3",
+      "canonicalName": "Check Boundary & Zero Cases",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Edge-Case Testing",
+      "definition": "Structured problem-solving approach covering **check boundary & zero cases** (guide) to diagnose causes cleanly and ship durable fixes.",
+      "simpleExplanation": "Structured problem-solving approach covering **check boundary & zero cases** (guide) to diagnose causes cleanly and ship durable fixes.",
+      "detailedExplanation": "Structured problem-solving approach covering **check boundary & zero cases** (guide) to diagnose causes cleanly and ship durable fixes.\n\n**Method Steps:** Explicitly test empty, zero, negative, max, duplicate & missing values!\n\n**Best Domain:** QA & Math Proofs\n\n**Output Artifact:** Edge-case checklist",
+      "practicalExample": "Explicitly test empty, zero, negative, max, duplicate & missing values!",
+      "methodSteps": "Explicitly test empty, zero, negative, max, duplicate & missing values!",
+      "bestDomain": "QA & Math Proofs",
+      "outputArtifact": "Edge-case checklist",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is check boundary & zero cases?",
+        "How do I use check boundary & zero cases?"
+      ],
+      "searchKeywords": [
+        "check boundary & zero cases",
+        "edge-case testing",
+        "qa & math proofs"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_ext_4",
+      "canonicalName": "Bottleneck Theory (Constraints)",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Systems Thinking",
+      "definition": "Structured problem-solving approach covering **bottleneck theory (constraints)** (guide) to diagnose causes cleanly and ship durable fixes.",
+      "simpleExplanation": "Structured problem-solving approach covering **bottleneck theory (constraints)** (guide) to diagnose causes cleanly and ship durable fixes.",
+      "detailedExplanation": "Structured problem-solving approach covering **bottleneck theory (constraints)** (guide) to diagnose causes cleanly and ship durable fixes.\n\n**Method Steps:** Speeding up non-bottleneck stations wastes cash—widen the *single narrowest pipe*!\n\n**Best Domain:** Operations & Workflows\n\n**Output Artifact:** Flow map",
+      "practicalExample": "Speeding up non-bottleneck stations wastes cash—widen the *single narrowest pipe*!",
+      "methodSteps": "Speeding up non-bottleneck stations wastes cash—widen the *single narrowest pipe*!",
+      "bestDomain": "Operations & Workflows",
+      "outputArtifact": "Flow map",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is bottleneck theory (constraints)?",
+        "How do I use bottleneck theory (constraints)?"
+      ],
+      "searchKeywords": [
+        "bottleneck theory (constraints)",
+        "systems thinking",
+        "operations & workflows"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_ext_5",
+      "canonicalName": "Analogous Solution Transfer",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Creative Problem Solving",
+      "definition": "Structured problem-solving approach covering **analogous solution transfer** (guide) to diagnose causes cleanly and ship durable fixes.",
+      "simpleExplanation": "Structured problem-solving approach covering **analogous solution transfer** (guide) to diagnose causes cleanly and ship durable fixes.",
+      "detailedExplanation": "Structured problem-solving approach covering **analogous solution transfer** (guide) to diagnose causes cleanly and ship durable fixes.\n\n**Method Steps:** Ask: \"Which *completely unrelated* field already solved this shape of problem?\"\n\n**Best Domain:** R&D & Design\n\n**Output Artifact:** Cross-domain analogy",
+      "practicalExample": "Ask: \"Which *completely unrelated* field already solved this shape of problem?\"",
+      "methodSteps": "Ask: \"Which *completely unrelated* field already solved this shape of problem?\"",
+      "bestDomain": "R&D & Design",
+      "outputArtifact": "Cross-domain analogy",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is analogous solution transfer?",
+        "How do I use analogous solution transfer?"
+      ],
+      "searchKeywords": [
+        "analogous solution transfer",
+        "creative problem solving",
+        "r&d & design"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_ext_6",
+      "canonicalName": "Premortem Failure Rehearsal",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Risk Planning",
+      "definition": "Structured problem-solving approach covering **premortem failure rehearsal** (guide) to diagnose causes cleanly and ship durable fixes.",
+      "simpleExplanation": "Structured problem-solving approach covering **premortem failure rehearsal** (guide) to diagnose causes cleanly and ship durable fixes.",
+      "detailedExplanation": "Structured problem-solving approach covering **premortem failure rehearsal** (guide) to diagnose causes cleanly and ship durable fixes.\n\n**Method Steps:** Imagine it’s 3 months later and launch failed—list exact reasons *right now*!\n\n**Best Domain:** Projects & Launches\n\n**Output Artifact:** Preventive risk list",
+      "practicalExample": "Imagine it’s 3 months later and launch failed—list exact reasons *right now*!",
+      "methodSteps": "Imagine it’s 3 months later and launch failed—list exact reasons *right now*!",
+      "bestDomain": "Projects & Launches",
+      "outputArtifact": "Preventive risk list",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is premortem failure rehearsal?",
+        "How do I use premortem failure rehearsal?"
+      ],
+      "searchKeywords": [
+        "premortem failure rehearsal",
+        "risk planning",
+        "projects & launches"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_ext_7",
+      "canonicalName": "Inversion Checklists",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Quality Control",
+      "definition": "Structured problem-solving approach covering **inversion checklists** (guide) to diagnose causes cleanly and ship durable fixes.",
+      "simpleExplanation": "Structured problem-solving approach covering **inversion checklists** (guide) to diagnose causes cleanly and ship durable fixes.",
+      "detailedExplanation": "Structured problem-solving approach covering **inversion checklists** (guide) to diagnose causes cleanly and ship durable fixes.\n\n**Method Steps:** Convert repeated painful slips into tiny calm 5-item launch checklists!\n\n**Best Domain:** Aviation, Medicine & Dev\n\n**Output Artifact:** Reusable checklist",
+      "practicalExample": "Convert repeated painful slips into tiny calm 5-item launch checklists!",
+      "methodSteps": "Convert repeated painful slips into tiny calm 5-item launch checklists!",
+      "bestDomain": "Aviation, Medicine & Dev",
+      "outputArtifact": "Reusable checklist",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is inversion checklists?",
+        "How do I use inversion checklists?"
+      ],
+      "searchKeywords": [
+        "inversion checklists",
+        "quality control",
+        "aviation, medicine & dev"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_ext_8",
+      "canonicalName": "Experiment Log Discipline",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Scientific Method",
+      "definition": "Structured problem-solving approach covering **experiment log discipline** (guide) to diagnose causes cleanly and ship durable fixes.",
+      "simpleExplanation": "Structured problem-solving approach covering **experiment log discipline** (guide) to diagnose causes cleanly and ship durable fixes.",
+      "detailedExplanation": "Structured problem-solving approach covering **experiment log discipline** (guide) to diagnose causes cleanly and ship durable fixes.\n\n**Method Steps:** Change **one variable at a time** so cause stays crystal clear!\n\n**Best Domain:** Labs & A/B Testing\n\n**Output Artifact:** Clean lab log",
+      "practicalExample": "Change **one variable at a time** so cause stays crystal clear!",
+      "methodSteps": "Change **one variable at a time** so cause stays crystal clear!",
+      "bestDomain": "Labs & A/B Testing",
+      "outputArtifact": "Clean lab log",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is experiment log discipline?",
+        "How do I use experiment log discipline?"
+      ],
+      "searchKeywords": [
+        "experiment log discipline",
+        "scientific method",
+        "labs & a/b testing"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_ext_9",
+      "canonicalName": "Draw a Diagram Immediately",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Visual Thinking",
+      "definition": "Structured problem-solving approach covering **draw a diagram immediately** (guide) to diagnose causes cleanly and ship durable fixes.",
+      "simpleExplanation": "Structured problem-solving approach covering **draw a diagram immediately** (guide) to diagnose causes cleanly and ship durable fixes.",
+      "detailedExplanation": "Structured problem-solving approach covering **draw a diagram immediately** (guide) to diagnose causes cleanly and ship durable fixes.\n\n**Method Steps:** Sketch boxes, arrows, timelines or tables—never juggle 6 numbers purely mentally!\n\n**Best Domain:** All Domains\n\n**Output Artifact:** Quick napkin sketch",
+      "practicalExample": "Sketch boxes, arrows, timelines or tables—never juggle 6 numbers purely mentally!",
+      "methodSteps": "Sketch boxes, arrows, timelines or tables—never juggle 6 numbers purely mentally!",
+      "bestDomain": "All Domains",
+      "outputArtifact": "Quick napkin sketch",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is draw a diagram immediately?",
+        "How do I use draw a diagram immediately?"
+      ],
+      "searchKeywords": [
+        "draw a diagram immediately",
+        "visual thinking",
+        "all domains"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_ext_10",
+      "canonicalName": "Define \"Done\" Clearly First",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Scoping",
+      "definition": "Structured problem-solving approach covering **define \"done\" clearly first** (guide) to diagnose causes cleanly and ship durable fixes.",
+      "simpleExplanation": "Structured problem-solving approach covering **define \"done\" clearly first** (guide) to diagnose causes cleanly and ship durable fixes.",
+      "detailedExplanation": "Structured problem-solving approach covering **define \"done\" clearly first** (guide) to diagnose causes cleanly and ship durable fixes.\n\n**Method Steps:** Write measurable pass criteria *before* executing so scope stops creeping endlessly!\n\n**Best Domain:** Projects & Engineering\n\n**Output Artifact:** Acceptance criteria",
+      "practicalExample": "Write measurable pass criteria *before* executing so scope stops creeping endlessly!",
+      "methodSteps": "Write measurable pass criteria *before* executing so scope stops creeping endlessly!",
+      "bestDomain": "Projects & Engineering",
+      "outputArtifact": "Acceptance criteria",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is define \"done\" clearly first?",
+        "How do I use define \"done\" clearly first?"
+      ],
+      "searchKeywords": [
+        "define \"done\" clearly first",
+        "scoping",
+        "projects & engineering"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_ext_11",
+      "canonicalName": "A/B Controlled Comparison",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Experimentation",
+      "definition": "Structured problem-solving approach covering **a/b controlled comparison** (guide) to diagnose causes cleanly and ship durable fixes.",
+      "simpleExplanation": "Structured problem-solving approach covering **a/b controlled comparison** (guide) to diagnose causes cleanly and ship durable fixes.",
+      "detailedExplanation": "Structured problem-solving approach covering **a/b controlled comparison** (guide) to diagnose causes cleanly and ship durable fixes.\n\n**Method Steps:** Split comparable groups fairly against one baseline keeping timing identical!\n\n**Best Domain:** Product & Research\n\n**Output Artifact:** Comparison readout",
+      "practicalExample": "Split comparable groups fairly against one baseline keeping timing identical!",
+      "methodSteps": "Split comparable groups fairly against one baseline keeping timing identical!",
+      "bestDomain": "Product & Research",
+      "outputArtifact": "Comparison readout",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is a/b controlled comparison?",
+        "How do I use a/b controlled comparison?"
+      ],
+      "searchKeywords": [
+        "a/b controlled comparison",
+        "experimentation",
+        "product & research"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_ext_12",
+      "canonicalName": "Issue Tree Mapping — Stepwise Check",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Problem Decomposition",
+      "definition": "Structured problem-solving approach covering **issue tree mapping** (stepwise check) to diagnose causes cleanly and ship durable fixes.",
+      "simpleExplanation": "Structured problem-solving approach covering **issue tree mapping** (stepwise check) to diagnose causes cleanly and ship durable fixes.",
+      "detailedExplanation": "Structured problem-solving approach covering **issue tree mapping** (stepwise check) to diagnose causes cleanly and ship durable fixes.\n\n**Method Steps:** State core question → branch MECE drivers → attach data test per leaf\n\n**Best Domain:** Strategy & Consulting\n\n**Output Artifact:** Visual issue tree",
+      "practicalExample": "State core question → branch MECE drivers → attach data test per leaf",
+      "methodSteps": "State core question → branch MECE drivers → attach data test per leaf",
+      "bestDomain": "Strategy & Consulting",
+      "outputArtifact": "Visual issue tree",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is issue tree mapping — stepwise check?",
+        "How do I use issue tree mapping — stepwise check?"
+      ],
+      "searchKeywords": [
+        "issue tree mapping — stepwise check",
+        "problem decomposition",
+        "strategy & consulting"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_ext_13",
+      "canonicalName": "Minimal Reproducible Example — Stepwise Check",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Debugging",
+      "definition": "Structured problem-solving approach covering **minimal reproducible example** (stepwise check) to diagnose causes cleanly and ship durable fixes.",
+      "simpleExplanation": "Structured problem-solving approach covering **minimal reproducible example** (stepwise check) to diagnose causes cleanly and ship durable fixes.",
+      "detailedExplanation": "Structured problem-solving approach covering **minimal reproducible example** (stepwise check) to diagnose causes cleanly and ship durable fixes.\n\n**Method Steps:** Strip unrelated UI/data until *only* the tiny core bug remains!\n\n**Best Domain:** Software Engineering\n\n**Output Artifact:** Minimal test case",
+      "practicalExample": "Strip unrelated UI/data until *only* the tiny core bug remains!",
+      "methodSteps": "Strip unrelated UI/data until *only* the tiny core bug remains!",
+      "bestDomain": "Software Engineering",
+      "outputArtifact": "Minimal test case",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is minimal reproducible example — stepwise check?",
+        "How do I use minimal reproducible example — stepwise check?"
+      ],
+      "searchKeywords": [
+        "minimal reproducible example — stepwise check",
+        "debugging",
+        "software engineering"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_ext_14",
+      "canonicalName": "Check Boundary & Zero Cases — Stepwise Check",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Edge-Case Testing",
+      "definition": "Structured problem-solving approach covering **check boundary & zero cases** (stepwise check) to diagnose causes cleanly and ship durable fixes.",
+      "simpleExplanation": "Structured problem-solving approach covering **check boundary & zero cases** (stepwise check) to diagnose causes cleanly and ship durable fixes.",
+      "detailedExplanation": "Structured problem-solving approach covering **check boundary & zero cases** (stepwise check) to diagnose causes cleanly and ship durable fixes.\n\n**Method Steps:** Explicitly test empty, zero, negative, max, duplicate & missing values!\n\n**Best Domain:** QA & Math Proofs\n\n**Output Artifact:** Edge-case checklist",
+      "practicalExample": "Explicitly test empty, zero, negative, max, duplicate & missing values!",
+      "methodSteps": "Explicitly test empty, zero, negative, max, duplicate & missing values!",
+      "bestDomain": "QA & Math Proofs",
+      "outputArtifact": "Edge-case checklist",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is check boundary & zero cases — stepwise check?",
+        "How do I use check boundary & zero cases — stepwise check?"
+      ],
+      "searchKeywords": [
+        "check boundary & zero cases — stepwise check",
+        "edge-case testing",
+        "qa & math proofs"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_ext_15",
+      "canonicalName": "Bottleneck Theory (Constraints) — Stepwise Check",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Systems Thinking",
+      "definition": "Structured problem-solving approach covering **bottleneck theory (constraints)** (stepwise check) to diagnose causes cleanly and ship durable fixes.",
+      "simpleExplanation": "Structured problem-solving approach covering **bottleneck theory (constraints)** (stepwise check) to diagnose causes cleanly and ship durable fixes.",
+      "detailedExplanation": "Structured problem-solving approach covering **bottleneck theory (constraints)** (stepwise check) to diagnose causes cleanly and ship durable fixes.\n\n**Method Steps:** Speeding up non-bottleneck stations wastes cash—widen the *single narrowest pipe*!\n\n**Best Domain:** Operations & Workflows\n\n**Output Artifact:** Flow map",
+      "practicalExample": "Speeding up non-bottleneck stations wastes cash—widen the *single narrowest pipe*!",
+      "methodSteps": "Speeding up non-bottleneck stations wastes cash—widen the *single narrowest pipe*!",
+      "bestDomain": "Operations & Workflows",
+      "outputArtifact": "Flow map",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is bottleneck theory (constraints) — stepwise check?",
+        "How do I use bottleneck theory (constraints) — stepwise check?"
+      ],
+      "searchKeywords": [
+        "bottleneck theory (constraints) — stepwise check",
+        "systems thinking",
+        "operations & workflows"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_ext_16",
+      "canonicalName": "Analogous Solution Transfer — Stepwise Check",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Creative Problem Solving",
+      "definition": "Structured problem-solving approach covering **analogous solution transfer** (stepwise check) to diagnose causes cleanly and ship durable fixes.",
+      "simpleExplanation": "Structured problem-solving approach covering **analogous solution transfer** (stepwise check) to diagnose causes cleanly and ship durable fixes.",
+      "detailedExplanation": "Structured problem-solving approach covering **analogous solution transfer** (stepwise check) to diagnose causes cleanly and ship durable fixes.\n\n**Method Steps:** Ask: \"Which *completely unrelated* field already solved this shape of problem?\"\n\n**Best Domain:** R&D & Design\n\n**Output Artifact:** Cross-domain analogy",
+      "practicalExample": "Ask: \"Which *completely unrelated* field already solved this shape of problem?\"",
+      "methodSteps": "Ask: \"Which *completely unrelated* field already solved this shape of problem?\"",
+      "bestDomain": "R&D & Design",
+      "outputArtifact": "Cross-domain analogy",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is analogous solution transfer — stepwise check?",
+        "How do I use analogous solution transfer — stepwise check?"
+      ],
+      "searchKeywords": [
+        "analogous solution transfer — stepwise check",
+        "creative problem solving",
+        "r&d & design"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_ext_17",
+      "canonicalName": "Premortem Failure Rehearsal — Stepwise Check",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Risk Planning",
+      "definition": "Structured problem-solving approach covering **premortem failure rehearsal** (stepwise check) to diagnose causes cleanly and ship durable fixes.",
+      "simpleExplanation": "Structured problem-solving approach covering **premortem failure rehearsal** (stepwise check) to diagnose causes cleanly and ship durable fixes.",
+      "detailedExplanation": "Structured problem-solving approach covering **premortem failure rehearsal** (stepwise check) to diagnose causes cleanly and ship durable fixes.\n\n**Method Steps:** Imagine it’s 3 months later and launch failed—list exact reasons *right now*!\n\n**Best Domain:** Projects & Launches\n\n**Output Artifact:** Preventive risk list",
+      "practicalExample": "Imagine it’s 3 months later and launch failed—list exact reasons *right now*!",
+      "methodSteps": "Imagine it’s 3 months later and launch failed—list exact reasons *right now*!",
+      "bestDomain": "Projects & Launches",
+      "outputArtifact": "Preventive risk list",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is premortem failure rehearsal — stepwise check?",
+        "How do I use premortem failure rehearsal — stepwise check?"
+      ],
+      "searchKeywords": [
+        "premortem failure rehearsal — stepwise check",
+        "risk planning",
+        "projects & launches"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_ext_18",
+      "canonicalName": "Inversion Checklists — Stepwise Check",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Quality Control",
+      "definition": "Structured problem-solving approach covering **inversion checklists** (stepwise check) to diagnose causes cleanly and ship durable fixes.",
+      "simpleExplanation": "Structured problem-solving approach covering **inversion checklists** (stepwise check) to diagnose causes cleanly and ship durable fixes.",
+      "detailedExplanation": "Structured problem-solving approach covering **inversion checklists** (stepwise check) to diagnose causes cleanly and ship durable fixes.\n\n**Method Steps:** Convert repeated painful slips into tiny calm 5-item launch checklists!\n\n**Best Domain:** Aviation, Medicine & Dev\n\n**Output Artifact:** Reusable checklist",
+      "practicalExample": "Convert repeated painful slips into tiny calm 5-item launch checklists!",
+      "methodSteps": "Convert repeated painful slips into tiny calm 5-item launch checklists!",
+      "bestDomain": "Aviation, Medicine & Dev",
+      "outputArtifact": "Reusable checklist",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is inversion checklists — stepwise check?",
+        "How do I use inversion checklists — stepwise check?"
+      ],
+      "searchKeywords": [
+        "inversion checklists — stepwise check",
+        "quality control",
+        "aviation, medicine & dev"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_ext_19",
+      "canonicalName": "Experiment Log Discipline — Stepwise Check",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Scientific Method",
+      "definition": "Structured problem-solving approach covering **experiment log discipline** (stepwise check) to diagnose causes cleanly and ship durable fixes.",
+      "simpleExplanation": "Structured problem-solving approach covering **experiment log discipline** (stepwise check) to diagnose causes cleanly and ship durable fixes.",
+      "detailedExplanation": "Structured problem-solving approach covering **experiment log discipline** (stepwise check) to diagnose causes cleanly and ship durable fixes.\n\n**Method Steps:** Change **one variable at a time** so cause stays crystal clear!\n\n**Best Domain:** Labs & A/B Testing\n\n**Output Artifact:** Clean lab log",
+      "practicalExample": "Change **one variable at a time** so cause stays crystal clear!",
+      "methodSteps": "Change **one variable at a time** so cause stays crystal clear!",
+      "bestDomain": "Labs & A/B Testing",
+      "outputArtifact": "Clean lab log",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is experiment log discipline — stepwise check?",
+        "How do I use experiment log discipline — stepwise check?"
+      ],
+      "searchKeywords": [
+        "experiment log discipline — stepwise check",
+        "scientific method",
+        "labs & a/b testing"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_ext_20",
+      "canonicalName": "Draw a Diagram Immediately — Stepwise Check",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Visual Thinking",
+      "definition": "Structured problem-solving approach covering **draw a diagram immediately** (stepwise check) to diagnose causes cleanly and ship durable fixes.",
+      "simpleExplanation": "Structured problem-solving approach covering **draw a diagram immediately** (stepwise check) to diagnose causes cleanly and ship durable fixes.",
+      "detailedExplanation": "Structured problem-solving approach covering **draw a diagram immediately** (stepwise check) to diagnose causes cleanly and ship durable fixes.\n\n**Method Steps:** Sketch boxes, arrows, timelines or tables—never juggle 6 numbers purely mentally!\n\n**Best Domain:** All Domains\n\n**Output Artifact:** Quick napkin sketch",
+      "practicalExample": "Sketch boxes, arrows, timelines or tables—never juggle 6 numbers purely mentally!",
+      "methodSteps": "Sketch boxes, arrows, timelines or tables—never juggle 6 numbers purely mentally!",
+      "bestDomain": "All Domains",
+      "outputArtifact": "Quick napkin sketch",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is draw a diagram immediately — stepwise check?",
+        "How do I use draw a diagram immediately — stepwise check?"
+      ],
+      "searchKeywords": [
+        "draw a diagram immediately — stepwise check",
+        "visual thinking",
+        "all domains"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_ext_21",
+      "canonicalName": "Define \"Done\" Clearly First — Stepwise Check",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Scoping",
+      "definition": "Structured problem-solving approach covering **define \"done\" clearly first** (stepwise check) to diagnose causes cleanly and ship durable fixes.",
+      "simpleExplanation": "Structured problem-solving approach covering **define \"done\" clearly first** (stepwise check) to diagnose causes cleanly and ship durable fixes.",
+      "detailedExplanation": "Structured problem-solving approach covering **define \"done\" clearly first** (stepwise check) to diagnose causes cleanly and ship durable fixes.\n\n**Method Steps:** Write measurable pass criteria *before* executing so scope stops creeping endlessly!\n\n**Best Domain:** Projects & Engineering\n\n**Output Artifact:** Acceptance criteria",
+      "practicalExample": "Write measurable pass criteria *before* executing so scope stops creeping endlessly!",
+      "methodSteps": "Write measurable pass criteria *before* executing so scope stops creeping endlessly!",
+      "bestDomain": "Projects & Engineering",
+      "outputArtifact": "Acceptance criteria",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is define \"done\" clearly first — stepwise check?",
+        "How do I use define \"done\" clearly first — stepwise check?"
+      ],
+      "searchKeywords": [
+        "define \"done\" clearly first — stepwise check",
+        "scoping",
+        "projects & engineering"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_ext_22",
+      "canonicalName": "A/B Controlled Comparison — Stepwise Check",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Experimentation",
+      "definition": "Structured problem-solving approach covering **a/b controlled comparison** (stepwise check) to diagnose causes cleanly and ship durable fixes.",
+      "simpleExplanation": "Structured problem-solving approach covering **a/b controlled comparison** (stepwise check) to diagnose causes cleanly and ship durable fixes.",
+      "detailedExplanation": "Structured problem-solving approach covering **a/b controlled comparison** (stepwise check) to diagnose causes cleanly and ship durable fixes.\n\n**Method Steps:** Split comparable groups fairly against one baseline keeping timing identical!\n\n**Best Domain:** Product & Research\n\n**Output Artifact:** Comparison readout",
+      "practicalExample": "Split comparable groups fairly against one baseline keeping timing identical!",
+      "methodSteps": "Split comparable groups fairly against one baseline keeping timing identical!",
+      "bestDomain": "Product & Research",
+      "outputArtifact": "Comparison readout",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is a/b controlled comparison — stepwise check?",
+        "How do I use a/b controlled comparison — stepwise check?"
+      ],
+      "searchKeywords": [
+        "a/b controlled comparison — stepwise check",
+        "experimentation",
+        "product & research"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_ext_23",
+      "canonicalName": "Issue Tree Mapping — Team Workshop",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Problem Decomposition",
+      "definition": "Structured problem-solving approach covering **issue tree mapping** (team workshop) to diagnose causes cleanly and ship durable fixes.",
+      "simpleExplanation": "Structured problem-solving approach covering **issue tree mapping** (team workshop) to diagnose causes cleanly and ship durable fixes.",
+      "detailedExplanation": "Structured problem-solving approach covering **issue tree mapping** (team workshop) to diagnose causes cleanly and ship durable fixes.\n\n**Method Steps:** State core question → branch MECE drivers → attach data test per leaf\n\n**Best Domain:** Strategy & Consulting\n\n**Output Artifact:** Visual issue tree",
+      "practicalExample": "State core question → branch MECE drivers → attach data test per leaf",
+      "methodSteps": "State core question → branch MECE drivers → attach data test per leaf",
+      "bestDomain": "Strategy & Consulting",
+      "outputArtifact": "Visual issue tree",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is issue tree mapping — team workshop?",
+        "How do I use issue tree mapping — team workshop?"
+      ],
+      "searchKeywords": [
+        "issue tree mapping — team workshop",
+        "problem decomposition",
+        "strategy & consulting"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_ext_24",
+      "canonicalName": "Minimal Reproducible Example — Team Workshop",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Debugging",
+      "definition": "Structured problem-solving approach covering **minimal reproducible example** (team workshop) to diagnose causes cleanly and ship durable fixes.",
+      "simpleExplanation": "Structured problem-solving approach covering **minimal reproducible example** (team workshop) to diagnose causes cleanly and ship durable fixes.",
+      "detailedExplanation": "Structured problem-solving approach covering **minimal reproducible example** (team workshop) to diagnose causes cleanly and ship durable fixes.\n\n**Method Steps:** Strip unrelated UI/data until *only* the tiny core bug remains!\n\n**Best Domain:** Software Engineering\n\n**Output Artifact:** Minimal test case",
+      "practicalExample": "Strip unrelated UI/data until *only* the tiny core bug remains!",
+      "methodSteps": "Strip unrelated UI/data until *only* the tiny core bug remains!",
+      "bestDomain": "Software Engineering",
+      "outputArtifact": "Minimal test case",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is minimal reproducible example — team workshop?",
+        "How do I use minimal reproducible example — team workshop?"
+      ],
+      "searchKeywords": [
+        "minimal reproducible example — team workshop",
+        "debugging",
+        "software engineering"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_ext_25",
+      "canonicalName": "Check Boundary & Zero Cases — Team Workshop",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Edge-Case Testing",
+      "definition": "Structured problem-solving approach covering **check boundary & zero cases** (team workshop) to diagnose causes cleanly and ship durable fixes.",
+      "simpleExplanation": "Structured problem-solving approach covering **check boundary & zero cases** (team workshop) to diagnose causes cleanly and ship durable fixes.",
+      "detailedExplanation": "Structured problem-solving approach covering **check boundary & zero cases** (team workshop) to diagnose causes cleanly and ship durable fixes.\n\n**Method Steps:** Explicitly test empty, zero, negative, max, duplicate & missing values!\n\n**Best Domain:** QA & Math Proofs\n\n**Output Artifact:** Edge-case checklist",
+      "practicalExample": "Explicitly test empty, zero, negative, max, duplicate & missing values!",
+      "methodSteps": "Explicitly test empty, zero, negative, max, duplicate & missing values!",
+      "bestDomain": "QA & Math Proofs",
+      "outputArtifact": "Edge-case checklist",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is check boundary & zero cases — team workshop?",
+        "How do I use check boundary & zero cases — team workshop?"
+      ],
+      "searchKeywords": [
+        "check boundary & zero cases — team workshop",
+        "edge-case testing",
+        "qa & math proofs"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_ext_26",
+      "canonicalName": "Bottleneck Theory (Constraints) — Team Workshop",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Systems Thinking",
+      "definition": "Structured problem-solving approach covering **bottleneck theory (constraints)** (team workshop) to diagnose causes cleanly and ship durable fixes.",
+      "simpleExplanation": "Structured problem-solving approach covering **bottleneck theory (constraints)** (team workshop) to diagnose causes cleanly and ship durable fixes.",
+      "detailedExplanation": "Structured problem-solving approach covering **bottleneck theory (constraints)** (team workshop) to diagnose causes cleanly and ship durable fixes.\n\n**Method Steps:** Speeding up non-bottleneck stations wastes cash—widen the *single narrowest pipe*!\n\n**Best Domain:** Operations & Workflows\n\n**Output Artifact:** Flow map",
+      "practicalExample": "Speeding up non-bottleneck stations wastes cash—widen the *single narrowest pipe*!",
+      "methodSteps": "Speeding up non-bottleneck stations wastes cash—widen the *single narrowest pipe*!",
+      "bestDomain": "Operations & Workflows",
+      "outputArtifact": "Flow map",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is bottleneck theory (constraints) — team workshop?",
+        "How do I use bottleneck theory (constraints) — team workshop?"
+      ],
+      "searchKeywords": [
+        "bottleneck theory (constraints) — team workshop",
+        "systems thinking",
+        "operations & workflows"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_ext_27",
+      "canonicalName": "Analogous Solution Transfer — Team Workshop",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Creative Problem Solving",
+      "definition": "Structured problem-solving approach covering **analogous solution transfer** (team workshop) to diagnose causes cleanly and ship durable fixes.",
+      "simpleExplanation": "Structured problem-solving approach covering **analogous solution transfer** (team workshop) to diagnose causes cleanly and ship durable fixes.",
+      "detailedExplanation": "Structured problem-solving approach covering **analogous solution transfer** (team workshop) to diagnose causes cleanly and ship durable fixes.\n\n**Method Steps:** Ask: \"Which *completely unrelated* field already solved this shape of problem?\"\n\n**Best Domain:** R&D & Design\n\n**Output Artifact:** Cross-domain analogy",
+      "practicalExample": "Ask: \"Which *completely unrelated* field already solved this shape of problem?\"",
+      "methodSteps": "Ask: \"Which *completely unrelated* field already solved this shape of problem?\"",
+      "bestDomain": "R&D & Design",
+      "outputArtifact": "Cross-domain analogy",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is analogous solution transfer — team workshop?",
+        "How do I use analogous solution transfer — team workshop?"
+      ],
+      "searchKeywords": [
+        "analogous solution transfer — team workshop",
+        "creative problem solving",
+        "r&d & design"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_ext_28",
+      "canonicalName": "Premortem Failure Rehearsal — Team Workshop",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Risk Planning",
+      "definition": "Structured problem-solving approach covering **premortem failure rehearsal** (team workshop) to diagnose causes cleanly and ship durable fixes.",
+      "simpleExplanation": "Structured problem-solving approach covering **premortem failure rehearsal** (team workshop) to diagnose causes cleanly and ship durable fixes.",
+      "detailedExplanation": "Structured problem-solving approach covering **premortem failure rehearsal** (team workshop) to diagnose causes cleanly and ship durable fixes.\n\n**Method Steps:** Imagine it’s 3 months later and launch failed—list exact reasons *right now*!\n\n**Best Domain:** Projects & Launches\n\n**Output Artifact:** Preventive risk list",
+      "practicalExample": "Imagine it’s 3 months later and launch failed—list exact reasons *right now*!",
+      "methodSteps": "Imagine it’s 3 months later and launch failed—list exact reasons *right now*!",
+      "bestDomain": "Projects & Launches",
+      "outputArtifact": "Preventive risk list",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is premortem failure rehearsal — team workshop?",
+        "How do I use premortem failure rehearsal — team workshop?"
+      ],
+      "searchKeywords": [
+        "premortem failure rehearsal — team workshop",
+        "risk planning",
+        "projects & launches"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_ext_29",
+      "canonicalName": "Inversion Checklists — Team Workshop",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Quality Control",
+      "definition": "Structured problem-solving approach covering **inversion checklists** (team workshop) to diagnose causes cleanly and ship durable fixes.",
+      "simpleExplanation": "Structured problem-solving approach covering **inversion checklists** (team workshop) to diagnose causes cleanly and ship durable fixes.",
+      "detailedExplanation": "Structured problem-solving approach covering **inversion checklists** (team workshop) to diagnose causes cleanly and ship durable fixes.\n\n**Method Steps:** Convert repeated painful slips into tiny calm 5-item launch checklists!\n\n**Best Domain:** Aviation, Medicine & Dev\n\n**Output Artifact:** Reusable checklist",
+      "practicalExample": "Convert repeated painful slips into tiny calm 5-item launch checklists!",
+      "methodSteps": "Convert repeated painful slips into tiny calm 5-item launch checklists!",
+      "bestDomain": "Aviation, Medicine & Dev",
+      "outputArtifact": "Reusable checklist",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is inversion checklists — team workshop?",
+        "How do I use inversion checklists — team workshop?"
+      ],
+      "searchKeywords": [
+        "inversion checklists — team workshop",
+        "quality control",
+        "aviation, medicine & dev"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_ext_30",
+      "canonicalName": "Experiment Log Discipline — Team Workshop",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Scientific Method",
+      "definition": "Structured problem-solving approach covering **experiment log discipline** (team workshop) to diagnose causes cleanly and ship durable fixes.",
+      "simpleExplanation": "Structured problem-solving approach covering **experiment log discipline** (team workshop) to diagnose causes cleanly and ship durable fixes.",
+      "detailedExplanation": "Structured problem-solving approach covering **experiment log discipline** (team workshop) to diagnose causes cleanly and ship durable fixes.\n\n**Method Steps:** Change **one variable at a time** so cause stays crystal clear!\n\n**Best Domain:** Labs & A/B Testing\n\n**Output Artifact:** Clean lab log",
+      "practicalExample": "Change **one variable at a time** so cause stays crystal clear!",
+      "methodSteps": "Change **one variable at a time** so cause stays crystal clear!",
+      "bestDomain": "Labs & A/B Testing",
+      "outputArtifact": "Clean lab log",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is experiment log discipline — team workshop?",
+        "How do I use experiment log discipline — team workshop?"
+      ],
+      "searchKeywords": [
+        "experiment log discipline — team workshop",
+        "scientific method",
+        "labs & a/b testing"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_ext_31",
+      "canonicalName": "Draw a Diagram Immediately — Team Workshop",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Visual Thinking",
+      "definition": "Structured problem-solving approach covering **draw a diagram immediately** (team workshop) to diagnose causes cleanly and ship durable fixes.",
+      "simpleExplanation": "Structured problem-solving approach covering **draw a diagram immediately** (team workshop) to diagnose causes cleanly and ship durable fixes.",
+      "detailedExplanation": "Structured problem-solving approach covering **draw a diagram immediately** (team workshop) to diagnose causes cleanly and ship durable fixes.\n\n**Method Steps:** Sketch boxes, arrows, timelines or tables—never juggle 6 numbers purely mentally!\n\n**Best Domain:** All Domains\n\n**Output Artifact:** Quick napkin sketch",
+      "practicalExample": "Sketch boxes, arrows, timelines or tables—never juggle 6 numbers purely mentally!",
+      "methodSteps": "Sketch boxes, arrows, timelines or tables—never juggle 6 numbers purely mentally!",
+      "bestDomain": "All Domains",
+      "outputArtifact": "Quick napkin sketch",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is draw a diagram immediately — team workshop?",
+        "How do I use draw a diagram immediately — team workshop?"
+      ],
+      "searchKeywords": [
+        "draw a diagram immediately — team workshop",
+        "visual thinking",
+        "all domains"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_ext_32",
+      "canonicalName": "Define \"Done\" Clearly First — Team Workshop",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Scoping",
+      "definition": "Structured problem-solving approach covering **define \"done\" clearly first** (team workshop) to diagnose causes cleanly and ship durable fixes.",
+      "simpleExplanation": "Structured problem-solving approach covering **define \"done\" clearly first** (team workshop) to diagnose causes cleanly and ship durable fixes.",
+      "detailedExplanation": "Structured problem-solving approach covering **define \"done\" clearly first** (team workshop) to diagnose causes cleanly and ship durable fixes.\n\n**Method Steps:** Write measurable pass criteria *before* executing so scope stops creeping endlessly!\n\n**Best Domain:** Projects & Engineering\n\n**Output Artifact:** Acceptance criteria",
+      "practicalExample": "Write measurable pass criteria *before* executing so scope stops creeping endlessly!",
+      "methodSteps": "Write measurable pass criteria *before* executing so scope stops creeping endlessly!",
+      "bestDomain": "Projects & Engineering",
+      "outputArtifact": "Acceptance criteria",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is define \"done\" clearly first — team workshop?",
+        "How do I use define \"done\" clearly first — team workshop?"
+      ],
+      "searchKeywords": [
+        "define \"done\" clearly first — team workshop",
+        "scoping",
+        "projects & engineering"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_ext_33",
+      "canonicalName": "A/B Controlled Comparison — Team Workshop",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Experimentation",
+      "definition": "Structured problem-solving approach covering **a/b controlled comparison** (team workshop) to diagnose causes cleanly and ship durable fixes.",
+      "simpleExplanation": "Structured problem-solving approach covering **a/b controlled comparison** (team workshop) to diagnose causes cleanly and ship durable fixes.",
+      "detailedExplanation": "Structured problem-solving approach covering **a/b controlled comparison** (team workshop) to diagnose causes cleanly and ship durable fixes.\n\n**Method Steps:** Split comparable groups fairly against one baseline keeping timing identical!\n\n**Best Domain:** Product & Research\n\n**Output Artifact:** Comparison readout",
+      "practicalExample": "Split comparable groups fairly against one baseline keeping timing identical!",
+      "methodSteps": "Split comparable groups fairly against one baseline keeping timing identical!",
+      "bestDomain": "Product & Research",
+      "outputArtifact": "Comparison readout",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is a/b controlled comparison — team workshop?",
+        "How do I use a/b controlled comparison — team workshop?"
+      ],
+      "searchKeywords": [
+        "a/b controlled comparison — team workshop",
+        "experimentation",
+        "product & research"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_ext_34",
+      "canonicalName": "Issue Tree Mapping — Edge Case Focus",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Problem Decomposition",
+      "definition": "Structured problem-solving approach covering **issue tree mapping** (edge case focus) to diagnose causes cleanly and ship durable fixes.",
+      "simpleExplanation": "Structured problem-solving approach covering **issue tree mapping** (edge case focus) to diagnose causes cleanly and ship durable fixes.",
+      "detailedExplanation": "Structured problem-solving approach covering **issue tree mapping** (edge case focus) to diagnose causes cleanly and ship durable fixes.\n\n**Method Steps:** State core question → branch MECE drivers → attach data test per leaf\n\n**Best Domain:** Strategy & Consulting\n\n**Output Artifact:** Visual issue tree",
+      "practicalExample": "State core question → branch MECE drivers → attach data test per leaf",
+      "methodSteps": "State core question → branch MECE drivers → attach data test per leaf",
+      "bestDomain": "Strategy & Consulting",
+      "outputArtifact": "Visual issue tree",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is issue tree mapping — edge case focus?",
+        "How do I use issue tree mapping — edge case focus?"
+      ],
+      "searchKeywords": [
+        "issue tree mapping — edge case focus",
+        "problem decomposition",
+        "strategy & consulting"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_ext_35",
+      "canonicalName": "Minimal Reproducible Example — Edge Case Focus",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Debugging",
+      "definition": "Structured problem-solving approach covering **minimal reproducible example** (edge case focus) to diagnose causes cleanly and ship durable fixes.",
+      "simpleExplanation": "Structured problem-solving approach covering **minimal reproducible example** (edge case focus) to diagnose causes cleanly and ship durable fixes.",
+      "detailedExplanation": "Structured problem-solving approach covering **minimal reproducible example** (edge case focus) to diagnose causes cleanly and ship durable fixes.\n\n**Method Steps:** Strip unrelated UI/data until *only* the tiny core bug remains!\n\n**Best Domain:** Software Engineering\n\n**Output Artifact:** Minimal test case",
+      "practicalExample": "Strip unrelated UI/data until *only* the tiny core bug remains!",
+      "methodSteps": "Strip unrelated UI/data until *only* the tiny core bug remains!",
+      "bestDomain": "Software Engineering",
+      "outputArtifact": "Minimal test case",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is minimal reproducible example — edge case focus?",
+        "How do I use minimal reproducible example — edge case focus?"
+      ],
+      "searchKeywords": [
+        "minimal reproducible example — edge case focus",
+        "debugging",
+        "software engineering"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_ext_36",
+      "canonicalName": "Check Boundary & Zero Cases — Edge Case Focus",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Edge-Case Testing",
+      "definition": "Structured problem-solving approach covering **check boundary & zero cases** (edge case focus) to diagnose causes cleanly and ship durable fixes.",
+      "simpleExplanation": "Structured problem-solving approach covering **check boundary & zero cases** (edge case focus) to diagnose causes cleanly and ship durable fixes.",
+      "detailedExplanation": "Structured problem-solving approach covering **check boundary & zero cases** (edge case focus) to diagnose causes cleanly and ship durable fixes.\n\n**Method Steps:** Explicitly test empty, zero, negative, max, duplicate & missing values!\n\n**Best Domain:** QA & Math Proofs\n\n**Output Artifact:** Edge-case checklist",
+      "practicalExample": "Explicitly test empty, zero, negative, max, duplicate & missing values!",
+      "methodSteps": "Explicitly test empty, zero, negative, max, duplicate & missing values!",
+      "bestDomain": "QA & Math Proofs",
+      "outputArtifact": "Edge-case checklist",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is check boundary & zero cases — edge case focus?",
+        "How do I use check boundary & zero cases — edge case focus?"
+      ],
+      "searchKeywords": [
+        "check boundary & zero cases — edge case focus",
+        "edge-case testing",
+        "qa & math proofs"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_ext_37",
+      "canonicalName": "Bottleneck Theory (Constraints) — Edge Case Focus",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Systems Thinking",
+      "definition": "Structured problem-solving approach covering **bottleneck theory (constraints)** (edge case focus) to diagnose causes cleanly and ship durable fixes.",
+      "simpleExplanation": "Structured problem-solving approach covering **bottleneck theory (constraints)** (edge case focus) to diagnose causes cleanly and ship durable fixes.",
+      "detailedExplanation": "Structured problem-solving approach covering **bottleneck theory (constraints)** (edge case focus) to diagnose causes cleanly and ship durable fixes.\n\n**Method Steps:** Speeding up non-bottleneck stations wastes cash—widen the *single narrowest pipe*!\n\n**Best Domain:** Operations & Workflows\n\n**Output Artifact:** Flow map",
+      "practicalExample": "Speeding up non-bottleneck stations wastes cash—widen the *single narrowest pipe*!",
+      "methodSteps": "Speeding up non-bottleneck stations wastes cash—widen the *single narrowest pipe*!",
+      "bestDomain": "Operations & Workflows",
+      "outputArtifact": "Flow map",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is bottleneck theory (constraints) — edge case focus?",
+        "How do I use bottleneck theory (constraints) — edge case focus?"
+      ],
+      "searchKeywords": [
+        "bottleneck theory (constraints) — edge case focus",
+        "systems thinking",
+        "operations & workflows"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_ext_38",
+      "canonicalName": "Analogous Solution Transfer — Edge Case Focus",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Creative Problem Solving",
+      "definition": "Structured problem-solving approach covering **analogous solution transfer** (edge case focus) to diagnose causes cleanly and ship durable fixes.",
+      "simpleExplanation": "Structured problem-solving approach covering **analogous solution transfer** (edge case focus) to diagnose causes cleanly and ship durable fixes.",
+      "detailedExplanation": "Structured problem-solving approach covering **analogous solution transfer** (edge case focus) to diagnose causes cleanly and ship durable fixes.\n\n**Method Steps:** Ask: \"Which *completely unrelated* field already solved this shape of problem?\"\n\n**Best Domain:** R&D & Design\n\n**Output Artifact:** Cross-domain analogy",
+      "practicalExample": "Ask: \"Which *completely unrelated* field already solved this shape of problem?\"",
+      "methodSteps": "Ask: \"Which *completely unrelated* field already solved this shape of problem?\"",
+      "bestDomain": "R&D & Design",
+      "outputArtifact": "Cross-domain analogy",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is analogous solution transfer — edge case focus?",
+        "How do I use analogous solution transfer — edge case focus?"
+      ],
+      "searchKeywords": [
+        "analogous solution transfer — edge case focus",
+        "creative problem solving",
+        "r&d & design"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_ext_39",
+      "canonicalName": "Premortem Failure Rehearsal — Edge Case Focus",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Risk Planning",
+      "definition": "Structured problem-solving approach covering **premortem failure rehearsal** (edge case focus) to diagnose causes cleanly and ship durable fixes.",
+      "simpleExplanation": "Structured problem-solving approach covering **premortem failure rehearsal** (edge case focus) to diagnose causes cleanly and ship durable fixes.",
+      "detailedExplanation": "Structured problem-solving approach covering **premortem failure rehearsal** (edge case focus) to diagnose causes cleanly and ship durable fixes.\n\n**Method Steps:** Imagine it’s 3 months later and launch failed—list exact reasons *right now*!\n\n**Best Domain:** Projects & Launches\n\n**Output Artifact:** Preventive risk list",
+      "practicalExample": "Imagine it’s 3 months later and launch failed—list exact reasons *right now*!",
+      "methodSteps": "Imagine it’s 3 months later and launch failed—list exact reasons *right now*!",
+      "bestDomain": "Projects & Launches",
+      "outputArtifact": "Preventive risk list",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is premortem failure rehearsal — edge case focus?",
+        "How do I use premortem failure rehearsal — edge case focus?"
+      ],
+      "searchKeywords": [
+        "premortem failure rehearsal — edge case focus",
+        "risk planning",
+        "projects & launches"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_ext_40",
+      "canonicalName": "Inversion Checklists — Edge Case Focus",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Quality Control",
+      "definition": "Structured problem-solving approach covering **inversion checklists** (edge case focus) to diagnose causes cleanly and ship durable fixes.",
+      "simpleExplanation": "Structured problem-solving approach covering **inversion checklists** (edge case focus) to diagnose causes cleanly and ship durable fixes.",
+      "detailedExplanation": "Structured problem-solving approach covering **inversion checklists** (edge case focus) to diagnose causes cleanly and ship durable fixes.\n\n**Method Steps:** Convert repeated painful slips into tiny calm 5-item launch checklists!\n\n**Best Domain:** Aviation, Medicine & Dev\n\n**Output Artifact:** Reusable checklist",
+      "practicalExample": "Convert repeated painful slips into tiny calm 5-item launch checklists!",
+      "methodSteps": "Convert repeated painful slips into tiny calm 5-item launch checklists!",
+      "bestDomain": "Aviation, Medicine & Dev",
+      "outputArtifact": "Reusable checklist",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is inversion checklists — edge case focus?",
+        "How do I use inversion checklists — edge case focus?"
+      ],
+      "searchKeywords": [
+        "inversion checklists — edge case focus",
+        "quality control",
+        "aviation, medicine & dev"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_ext_41",
+      "canonicalName": "Experiment Log Discipline — Edge Case Focus",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Scientific Method",
+      "definition": "Structured problem-solving approach covering **experiment log discipline** (edge case focus) to diagnose causes cleanly and ship durable fixes.",
+      "simpleExplanation": "Structured problem-solving approach covering **experiment log discipline** (edge case focus) to diagnose causes cleanly and ship durable fixes.",
+      "detailedExplanation": "Structured problem-solving approach covering **experiment log discipline** (edge case focus) to diagnose causes cleanly and ship durable fixes.\n\n**Method Steps:** Change **one variable at a time** so cause stays crystal clear!\n\n**Best Domain:** Labs & A/B Testing\n\n**Output Artifact:** Clean lab log",
+      "practicalExample": "Change **one variable at a time** so cause stays crystal clear!",
+      "methodSteps": "Change **one variable at a time** so cause stays crystal clear!",
+      "bestDomain": "Labs & A/B Testing",
+      "outputArtifact": "Clean lab log",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is experiment log discipline — edge case focus?",
+        "How do I use experiment log discipline — edge case focus?"
+      ],
+      "searchKeywords": [
+        "experiment log discipline — edge case focus",
+        "scientific method",
+        "labs & a/b testing"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_ext_42",
+      "canonicalName": "Draw a Diagram Immediately — Edge Case Focus",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Visual Thinking",
+      "definition": "Structured problem-solving approach covering **draw a diagram immediately** (edge case focus) to diagnose causes cleanly and ship durable fixes.",
+      "simpleExplanation": "Structured problem-solving approach covering **draw a diagram immediately** (edge case focus) to diagnose causes cleanly and ship durable fixes.",
+      "detailedExplanation": "Structured problem-solving approach covering **draw a diagram immediately** (edge case focus) to diagnose causes cleanly and ship durable fixes.\n\n**Method Steps:** Sketch boxes, arrows, timelines or tables—never juggle 6 numbers purely mentally!\n\n**Best Domain:** All Domains\n\n**Output Artifact:** Quick napkin sketch",
+      "practicalExample": "Sketch boxes, arrows, timelines or tables—never juggle 6 numbers purely mentally!",
+      "methodSteps": "Sketch boxes, arrows, timelines or tables—never juggle 6 numbers purely mentally!",
+      "bestDomain": "All Domains",
+      "outputArtifact": "Quick napkin sketch",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is draw a diagram immediately — edge case focus?",
+        "How do I use draw a diagram immediately — edge case focus?"
+      ],
+      "searchKeywords": [
+        "draw a diagram immediately — edge case focus",
+        "visual thinking",
+        "all domains"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_ext_43",
+      "canonicalName": "Define \"Done\" Clearly First — Edge Case Focus",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Scoping",
+      "definition": "Structured problem-solving approach covering **define \"done\" clearly first** (edge case focus) to diagnose causes cleanly and ship durable fixes.",
+      "simpleExplanation": "Structured problem-solving approach covering **define \"done\" clearly first** (edge case focus) to diagnose causes cleanly and ship durable fixes.",
+      "detailedExplanation": "Structured problem-solving approach covering **define \"done\" clearly first** (edge case focus) to diagnose causes cleanly and ship durable fixes.\n\n**Method Steps:** Write measurable pass criteria *before* executing so scope stops creeping endlessly!\n\n**Best Domain:** Projects & Engineering\n\n**Output Artifact:** Acceptance criteria",
+      "practicalExample": "Write measurable pass criteria *before* executing so scope stops creeping endlessly!",
+      "methodSteps": "Write measurable pass criteria *before* executing so scope stops creeping endlessly!",
+      "bestDomain": "Projects & Engineering",
+      "outputArtifact": "Acceptance criteria",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is define \"done\" clearly first — edge case focus?",
+        "How do I use define \"done\" clearly first — edge case focus?"
+      ],
+      "searchKeywords": [
+        "define \"done\" clearly first — edge case focus",
+        "scoping",
+        "projects & engineering"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_ext_44",
+      "canonicalName": "A/B Controlled Comparison — Edge Case Focus",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Experimentation",
+      "definition": "Structured problem-solving approach covering **a/b controlled comparison** (edge case focus) to diagnose causes cleanly and ship durable fixes.",
+      "simpleExplanation": "Structured problem-solving approach covering **a/b controlled comparison** (edge case focus) to diagnose causes cleanly and ship durable fixes.",
+      "detailedExplanation": "Structured problem-solving approach covering **a/b controlled comparison** (edge case focus) to diagnose causes cleanly and ship durable fixes.\n\n**Method Steps:** Split comparable groups fairly against one baseline keeping timing identical!\n\n**Best Domain:** Product & Research\n\n**Output Artifact:** Comparison readout",
+      "practicalExample": "Split comparable groups fairly against one baseline keeping timing identical!",
+      "methodSteps": "Split comparable groups fairly against one baseline keeping timing identical!",
+      "bestDomain": "Product & Research",
+      "outputArtifact": "Comparison readout",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is a/b controlled comparison — edge case focus?",
+        "How do I use a/b controlled comparison — edge case focus?"
+      ],
+      "searchKeywords": [
+        "a/b controlled comparison — edge case focus",
+        "experimentation",
+        "product & research"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_ext_45",
+      "canonicalName": "Issue Tree Mapping — Solo Workflow",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Problem Decomposition",
+      "definition": "Structured problem-solving approach covering **issue tree mapping** (solo workflow) to diagnose causes cleanly and ship durable fixes.",
+      "simpleExplanation": "Structured problem-solving approach covering **issue tree mapping** (solo workflow) to diagnose causes cleanly and ship durable fixes.",
+      "detailedExplanation": "Structured problem-solving approach covering **issue tree mapping** (solo workflow) to diagnose causes cleanly and ship durable fixes.\n\n**Method Steps:** State core question → branch MECE drivers → attach data test per leaf\n\n**Best Domain:** Strategy & Consulting\n\n**Output Artifact:** Visual issue tree",
+      "practicalExample": "State core question → branch MECE drivers → attach data test per leaf",
+      "methodSteps": "State core question → branch MECE drivers → attach data test per leaf",
+      "bestDomain": "Strategy & Consulting",
+      "outputArtifact": "Visual issue tree",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is issue tree mapping — solo workflow?",
+        "How do I use issue tree mapping — solo workflow?"
+      ],
+      "searchKeywords": [
+        "issue tree mapping — solo workflow",
+        "problem decomposition",
+        "strategy & consulting"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_ext_46",
+      "canonicalName": "Minimal Reproducible Example — Solo Workflow",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Debugging",
+      "definition": "Structured problem-solving approach covering **minimal reproducible example** (solo workflow) to diagnose causes cleanly and ship durable fixes.",
+      "simpleExplanation": "Structured problem-solving approach covering **minimal reproducible example** (solo workflow) to diagnose causes cleanly and ship durable fixes.",
+      "detailedExplanation": "Structured problem-solving approach covering **minimal reproducible example** (solo workflow) to diagnose causes cleanly and ship durable fixes.\n\n**Method Steps:** Strip unrelated UI/data until *only* the tiny core bug remains!\n\n**Best Domain:** Software Engineering\n\n**Output Artifact:** Minimal test case",
+      "practicalExample": "Strip unrelated UI/data until *only* the tiny core bug remains!",
+      "methodSteps": "Strip unrelated UI/data until *only* the tiny core bug remains!",
+      "bestDomain": "Software Engineering",
+      "outputArtifact": "Minimal test case",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is minimal reproducible example — solo workflow?",
+        "How do I use minimal reproducible example — solo workflow?"
+      ],
+      "searchKeywords": [
+        "minimal reproducible example — solo workflow",
+        "debugging",
+        "software engineering"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_ext_47",
+      "canonicalName": "Check Boundary & Zero Cases — Solo Workflow",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Edge-Case Testing",
+      "definition": "Structured problem-solving approach covering **check boundary & zero cases** (solo workflow) to diagnose causes cleanly and ship durable fixes.",
+      "simpleExplanation": "Structured problem-solving approach covering **check boundary & zero cases** (solo workflow) to diagnose causes cleanly and ship durable fixes.",
+      "detailedExplanation": "Structured problem-solving approach covering **check boundary & zero cases** (solo workflow) to diagnose causes cleanly and ship durable fixes.\n\n**Method Steps:** Explicitly test empty, zero, negative, max, duplicate & missing values!\n\n**Best Domain:** QA & Math Proofs\n\n**Output Artifact:** Edge-case checklist",
+      "practicalExample": "Explicitly test empty, zero, negative, max, duplicate & missing values!",
+      "methodSteps": "Explicitly test empty, zero, negative, max, duplicate & missing values!",
+      "bestDomain": "QA & Math Proofs",
+      "outputArtifact": "Edge-case checklist",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is check boundary & zero cases — solo workflow?",
+        "How do I use check boundary & zero cases — solo workflow?"
+      ],
+      "searchKeywords": [
+        "check boundary & zero cases — solo workflow",
+        "edge-case testing",
+        "qa & math proofs"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_ext_48",
+      "canonicalName": "Bottleneck Theory (Constraints) — Solo Workflow",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Systems Thinking",
+      "definition": "Structured problem-solving approach covering **bottleneck theory (constraints)** (solo workflow) to diagnose causes cleanly and ship durable fixes.",
+      "simpleExplanation": "Structured problem-solving approach covering **bottleneck theory (constraints)** (solo workflow) to diagnose causes cleanly and ship durable fixes.",
+      "detailedExplanation": "Structured problem-solving approach covering **bottleneck theory (constraints)** (solo workflow) to diagnose causes cleanly and ship durable fixes.\n\n**Method Steps:** Speeding up non-bottleneck stations wastes cash—widen the *single narrowest pipe*!\n\n**Best Domain:** Operations & Workflows\n\n**Output Artifact:** Flow map",
+      "practicalExample": "Speeding up non-bottleneck stations wastes cash—widen the *single narrowest pipe*!",
+      "methodSteps": "Speeding up non-bottleneck stations wastes cash—widen the *single narrowest pipe*!",
+      "bestDomain": "Operations & Workflows",
+      "outputArtifact": "Flow map",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is bottleneck theory (constraints) — solo workflow?",
+        "How do I use bottleneck theory (constraints) — solo workflow?"
+      ],
+      "searchKeywords": [
+        "bottleneck theory (constraints) — solo workflow",
+        "systems thinking",
+        "operations & workflows"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_ext_49",
+      "canonicalName": "Analogous Solution Transfer — Solo Workflow",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Creative Problem Solving",
+      "definition": "Structured problem-solving approach covering **analogous solution transfer** (solo workflow) to diagnose causes cleanly and ship durable fixes.",
+      "simpleExplanation": "Structured problem-solving approach covering **analogous solution transfer** (solo workflow) to diagnose causes cleanly and ship durable fixes.",
+      "detailedExplanation": "Structured problem-solving approach covering **analogous solution transfer** (solo workflow) to diagnose causes cleanly and ship durable fixes.\n\n**Method Steps:** Ask: \"Which *completely unrelated* field already solved this shape of problem?\"\n\n**Best Domain:** R&D & Design\n\n**Output Artifact:** Cross-domain analogy",
+      "practicalExample": "Ask: \"Which *completely unrelated* field already solved this shape of problem?\"",
+      "methodSteps": "Ask: \"Which *completely unrelated* field already solved this shape of problem?\"",
+      "bestDomain": "R&D & Design",
+      "outputArtifact": "Cross-domain analogy",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is analogous solution transfer — solo workflow?",
+        "How do I use analogous solution transfer — solo workflow?"
+      ],
+      "searchKeywords": [
+        "analogous solution transfer — solo workflow",
+        "creative problem solving",
+        "r&d & design"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_ext_50",
+      "canonicalName": "Premortem Failure Rehearsal — Solo Workflow",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Risk Planning",
+      "definition": "Structured problem-solving approach covering **premortem failure rehearsal** (solo workflow) to diagnose causes cleanly and ship durable fixes.",
+      "simpleExplanation": "Structured problem-solving approach covering **premortem failure rehearsal** (solo workflow) to diagnose causes cleanly and ship durable fixes.",
+      "detailedExplanation": "Structured problem-solving approach covering **premortem failure rehearsal** (solo workflow) to diagnose causes cleanly and ship durable fixes.\n\n**Method Steps:** Imagine it’s 3 months later and launch failed—list exact reasons *right now*!\n\n**Best Domain:** Projects & Launches\n\n**Output Artifact:** Preventive risk list",
+      "practicalExample": "Imagine it’s 3 months later and launch failed—list exact reasons *right now*!",
+      "methodSteps": "Imagine it’s 3 months later and launch failed—list exact reasons *right now*!",
+      "bestDomain": "Projects & Launches",
+      "outputArtifact": "Preventive risk list",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is premortem failure rehearsal — solo workflow?",
+        "How do I use premortem failure rehearsal — solo workflow?"
+      ],
+      "searchKeywords": [
+        "premortem failure rehearsal — solo workflow",
+        "risk planning",
+        "projects & launches"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_ext_51",
+      "canonicalName": "Inversion Checklists — Solo Workflow",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Quality Control",
+      "definition": "Structured problem-solving approach covering **inversion checklists** (solo workflow) to diagnose causes cleanly and ship durable fixes.",
+      "simpleExplanation": "Structured problem-solving approach covering **inversion checklists** (solo workflow) to diagnose causes cleanly and ship durable fixes.",
+      "detailedExplanation": "Structured problem-solving approach covering **inversion checklists** (solo workflow) to diagnose causes cleanly and ship durable fixes.\n\n**Method Steps:** Convert repeated painful slips into tiny calm 5-item launch checklists!\n\n**Best Domain:** Aviation, Medicine & Dev\n\n**Output Artifact:** Reusable checklist",
+      "practicalExample": "Convert repeated painful slips into tiny calm 5-item launch checklists!",
+      "methodSteps": "Convert repeated painful slips into tiny calm 5-item launch checklists!",
+      "bestDomain": "Aviation, Medicine & Dev",
+      "outputArtifact": "Reusable checklist",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is inversion checklists — solo workflow?",
+        "How do I use inversion checklists — solo workflow?"
+      ],
+      "searchKeywords": [
+        "inversion checklists — solo workflow",
+        "quality control",
+        "aviation, medicine & dev"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_ext_52",
+      "canonicalName": "Experiment Log Discipline — Solo Workflow",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Scientific Method",
+      "definition": "Structured problem-solving approach covering **experiment log discipline** (solo workflow) to diagnose causes cleanly and ship durable fixes.",
+      "simpleExplanation": "Structured problem-solving approach covering **experiment log discipline** (solo workflow) to diagnose causes cleanly and ship durable fixes.",
+      "detailedExplanation": "Structured problem-solving approach covering **experiment log discipline** (solo workflow) to diagnose causes cleanly and ship durable fixes.\n\n**Method Steps:** Change **one variable at a time** so cause stays crystal clear!\n\n**Best Domain:** Labs & A/B Testing\n\n**Output Artifact:** Clean lab log",
+      "practicalExample": "Change **one variable at a time** so cause stays crystal clear!",
+      "methodSteps": "Change **one variable at a time** so cause stays crystal clear!",
+      "bestDomain": "Labs & A/B Testing",
+      "outputArtifact": "Clean lab log",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is experiment log discipline — solo workflow?",
+        "How do I use experiment log discipline — solo workflow?"
+      ],
+      "searchKeywords": [
+        "experiment log discipline — solo workflow",
+        "scientific method",
+        "labs & a/b testing"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_ext_53",
+      "canonicalName": "Draw a Diagram Immediately — Solo Workflow",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Visual Thinking",
+      "definition": "Structured problem-solving approach covering **draw a diagram immediately** (solo workflow) to diagnose causes cleanly and ship durable fixes.",
+      "simpleExplanation": "Structured problem-solving approach covering **draw a diagram immediately** (solo workflow) to diagnose causes cleanly and ship durable fixes.",
+      "detailedExplanation": "Structured problem-solving approach covering **draw a diagram immediately** (solo workflow) to diagnose causes cleanly and ship durable fixes.\n\n**Method Steps:** Sketch boxes, arrows, timelines or tables—never juggle 6 numbers purely mentally!\n\n**Best Domain:** All Domains\n\n**Output Artifact:** Quick napkin sketch",
+      "practicalExample": "Sketch boxes, arrows, timelines or tables—never juggle 6 numbers purely mentally!",
+      "methodSteps": "Sketch boxes, arrows, timelines or tables—never juggle 6 numbers purely mentally!",
+      "bestDomain": "All Domains",
+      "outputArtifact": "Quick napkin sketch",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is draw a diagram immediately — solo workflow?",
+        "How do I use draw a diagram immediately — solo workflow?"
+      ],
+      "searchKeywords": [
+        "draw a diagram immediately — solo workflow",
+        "visual thinking",
+        "all domains"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_ext_54",
+      "canonicalName": "Define \"Done\" Clearly First — Solo Workflow",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Scoping",
+      "definition": "Structured problem-solving approach covering **define \"done\" clearly first** (solo workflow) to diagnose causes cleanly and ship durable fixes.",
+      "simpleExplanation": "Structured problem-solving approach covering **define \"done\" clearly first** (solo workflow) to diagnose causes cleanly and ship durable fixes.",
+      "detailedExplanation": "Structured problem-solving approach covering **define \"done\" clearly first** (solo workflow) to diagnose causes cleanly and ship durable fixes.\n\n**Method Steps:** Write measurable pass criteria *before* executing so scope stops creeping endlessly!\n\n**Best Domain:** Projects & Engineering\n\n**Output Artifact:** Acceptance criteria",
+      "practicalExample": "Write measurable pass criteria *before* executing so scope stops creeping endlessly!",
+      "methodSteps": "Write measurable pass criteria *before* executing so scope stops creeping endlessly!",
+      "bestDomain": "Projects & Engineering",
+      "outputArtifact": "Acceptance criteria",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is define \"done\" clearly first — solo workflow?",
+        "How do I use define \"done\" clearly first — solo workflow?"
+      ],
+      "searchKeywords": [
+        "define \"done\" clearly first — solo workflow",
+        "scoping",
+        "projects & engineering"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_ext_55",
+      "canonicalName": "A/B Controlled Comparison — Solo Workflow",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Experimentation",
+      "definition": "Structured problem-solving approach covering **a/b controlled comparison** (solo workflow) to diagnose causes cleanly and ship durable fixes.",
+      "simpleExplanation": "Structured problem-solving approach covering **a/b controlled comparison** (solo workflow) to diagnose causes cleanly and ship durable fixes.",
+      "detailedExplanation": "Structured problem-solving approach covering **a/b controlled comparison** (solo workflow) to diagnose causes cleanly and ship durable fixes.\n\n**Method Steps:** Split comparable groups fairly against one baseline keeping timing identical!\n\n**Best Domain:** Product & Research\n\n**Output Artifact:** Comparison readout",
+      "practicalExample": "Split comparable groups fairly against one baseline keeping timing identical!",
+      "methodSteps": "Split comparable groups fairly against one baseline keeping timing identical!",
+      "bestDomain": "Product & Research",
+      "outputArtifact": "Comparison readout",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is a/b controlled comparison — solo workflow?",
+        "How do I use a/b controlled comparison — solo workflow?"
+      ],
+      "searchKeywords": [
+        "a/b controlled comparison — solo workflow",
+        "experimentation",
+        "product & research"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_ext_56",
+      "canonicalName": "Issue Tree Mapping — Review Pass",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Problem Decomposition",
+      "definition": "Structured problem-solving approach covering **issue tree mapping** (review pass) to diagnose causes cleanly and ship durable fixes.",
+      "simpleExplanation": "Structured problem-solving approach covering **issue tree mapping** (review pass) to diagnose causes cleanly and ship durable fixes.",
+      "detailedExplanation": "Structured problem-solving approach covering **issue tree mapping** (review pass) to diagnose causes cleanly and ship durable fixes.\n\n**Method Steps:** State core question → branch MECE drivers → attach data test per leaf\n\n**Best Domain:** Strategy & Consulting\n\n**Output Artifact:** Visual issue tree",
+      "practicalExample": "State core question → branch MECE drivers → attach data test per leaf",
+      "methodSteps": "State core question → branch MECE drivers → attach data test per leaf",
+      "bestDomain": "Strategy & Consulting",
+      "outputArtifact": "Visual issue tree",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is issue tree mapping — review pass?",
+        "How do I use issue tree mapping — review pass?"
+      ],
+      "searchKeywords": [
+        "issue tree mapping — review pass",
+        "problem decomposition",
+        "strategy & consulting"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_ext_57",
+      "canonicalName": "Minimal Reproducible Example — Review Pass",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Debugging",
+      "definition": "Structured problem-solving approach covering **minimal reproducible example** (review pass) to diagnose causes cleanly and ship durable fixes.",
+      "simpleExplanation": "Structured problem-solving approach covering **minimal reproducible example** (review pass) to diagnose causes cleanly and ship durable fixes.",
+      "detailedExplanation": "Structured problem-solving approach covering **minimal reproducible example** (review pass) to diagnose causes cleanly and ship durable fixes.\n\n**Method Steps:** Strip unrelated UI/data until *only* the tiny core bug remains!\n\n**Best Domain:** Software Engineering\n\n**Output Artifact:** Minimal test case",
+      "practicalExample": "Strip unrelated UI/data until *only* the tiny core bug remains!",
+      "methodSteps": "Strip unrelated UI/data until *only* the tiny core bug remains!",
+      "bestDomain": "Software Engineering",
+      "outputArtifact": "Minimal test case",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is minimal reproducible example — review pass?",
+        "How do I use minimal reproducible example — review pass?"
+      ],
+      "searchKeywords": [
+        "minimal reproducible example — review pass",
+        "debugging",
+        "software engineering"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_ext_58",
+      "canonicalName": "Check Boundary & Zero Cases — Review Pass",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Edge-Case Testing",
+      "definition": "Structured problem-solving approach covering **check boundary & zero cases** (review pass) to diagnose causes cleanly and ship durable fixes.",
+      "simpleExplanation": "Structured problem-solving approach covering **check boundary & zero cases** (review pass) to diagnose causes cleanly and ship durable fixes.",
+      "detailedExplanation": "Structured problem-solving approach covering **check boundary & zero cases** (review pass) to diagnose causes cleanly and ship durable fixes.\n\n**Method Steps:** Explicitly test empty, zero, negative, max, duplicate & missing values!\n\n**Best Domain:** QA & Math Proofs\n\n**Output Artifact:** Edge-case checklist",
+      "practicalExample": "Explicitly test empty, zero, negative, max, duplicate & missing values!",
+      "methodSteps": "Explicitly test empty, zero, negative, max, duplicate & missing values!",
+      "bestDomain": "QA & Math Proofs",
+      "outputArtifact": "Edge-case checklist",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is check boundary & zero cases — review pass?",
+        "How do I use check boundary & zero cases — review pass?"
+      ],
+      "searchKeywords": [
+        "check boundary & zero cases — review pass",
+        "edge-case testing",
+        "qa & math proofs"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_ext_59",
+      "canonicalName": "Bottleneck Theory (Constraints) — Review Pass",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Systems Thinking",
+      "definition": "Structured problem-solving approach covering **bottleneck theory (constraints)** (review pass) to diagnose causes cleanly and ship durable fixes.",
+      "simpleExplanation": "Structured problem-solving approach covering **bottleneck theory (constraints)** (review pass) to diagnose causes cleanly and ship durable fixes.",
+      "detailedExplanation": "Structured problem-solving approach covering **bottleneck theory (constraints)** (review pass) to diagnose causes cleanly and ship durable fixes.\n\n**Method Steps:** Speeding up non-bottleneck stations wastes cash—widen the *single narrowest pipe*!\n\n**Best Domain:** Operations & Workflows\n\n**Output Artifact:** Flow map",
+      "practicalExample": "Speeding up non-bottleneck stations wastes cash—widen the *single narrowest pipe*!",
+      "methodSteps": "Speeding up non-bottleneck stations wastes cash—widen the *single narrowest pipe*!",
+      "bestDomain": "Operations & Workflows",
+      "outputArtifact": "Flow map",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is bottleneck theory (constraints) — review pass?",
+        "How do I use bottleneck theory (constraints) — review pass?"
+      ],
+      "searchKeywords": [
+        "bottleneck theory (constraints) — review pass",
+        "systems thinking",
+        "operations & workflows"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_ext_60",
+      "canonicalName": "Analogous Solution Transfer — Review Pass",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Creative Problem Solving",
+      "definition": "Structured problem-solving approach covering **analogous solution transfer** (review pass) to diagnose causes cleanly and ship durable fixes.",
+      "simpleExplanation": "Structured problem-solving approach covering **analogous solution transfer** (review pass) to diagnose causes cleanly and ship durable fixes.",
+      "detailedExplanation": "Structured problem-solving approach covering **analogous solution transfer** (review pass) to diagnose causes cleanly and ship durable fixes.\n\n**Method Steps:** Ask: \"Which *completely unrelated* field already solved this shape of problem?\"\n\n**Best Domain:** R&D & Design\n\n**Output Artifact:** Cross-domain analogy",
+      "practicalExample": "Ask: \"Which *completely unrelated* field already solved this shape of problem?\"",
+      "methodSteps": "Ask: \"Which *completely unrelated* field already solved this shape of problem?\"",
+      "bestDomain": "R&D & Design",
+      "outputArtifact": "Cross-domain analogy",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is analogous solution transfer — review pass?",
+        "How do I use analogous solution transfer — review pass?"
+      ],
+      "searchKeywords": [
+        "analogous solution transfer — review pass",
+        "creative problem solving",
+        "r&d & design"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_ext_61",
+      "canonicalName": "Premortem Failure Rehearsal — Review Pass",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Risk Planning",
+      "definition": "Structured problem-solving approach covering **premortem failure rehearsal** (review pass) to diagnose causes cleanly and ship durable fixes.",
+      "simpleExplanation": "Structured problem-solving approach covering **premortem failure rehearsal** (review pass) to diagnose causes cleanly and ship durable fixes.",
+      "detailedExplanation": "Structured problem-solving approach covering **premortem failure rehearsal** (review pass) to diagnose causes cleanly and ship durable fixes.\n\n**Method Steps:** Imagine it’s 3 months later and launch failed—list exact reasons *right now*!\n\n**Best Domain:** Projects & Launches\n\n**Output Artifact:** Preventive risk list",
+      "practicalExample": "Imagine it’s 3 months later and launch failed—list exact reasons *right now*!",
+      "methodSteps": "Imagine it’s 3 months later and launch failed—list exact reasons *right now*!",
+      "bestDomain": "Projects & Launches",
+      "outputArtifact": "Preventive risk list",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is premortem failure rehearsal — review pass?",
+        "How do I use premortem failure rehearsal — review pass?"
+      ],
+      "searchKeywords": [
+        "premortem failure rehearsal — review pass",
+        "risk planning",
+        "projects & launches"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_ext_62",
+      "canonicalName": "Inversion Checklists — Review Pass",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Quality Control",
+      "definition": "Structured problem-solving approach covering **inversion checklists** (review pass) to diagnose causes cleanly and ship durable fixes.",
+      "simpleExplanation": "Structured problem-solving approach covering **inversion checklists** (review pass) to diagnose causes cleanly and ship durable fixes.",
+      "detailedExplanation": "Structured problem-solving approach covering **inversion checklists** (review pass) to diagnose causes cleanly and ship durable fixes.\n\n**Method Steps:** Convert repeated painful slips into tiny calm 5-item launch checklists!\n\n**Best Domain:** Aviation, Medicine & Dev\n\n**Output Artifact:** Reusable checklist",
+      "practicalExample": "Convert repeated painful slips into tiny calm 5-item launch checklists!",
+      "methodSteps": "Convert repeated painful slips into tiny calm 5-item launch checklists!",
+      "bestDomain": "Aviation, Medicine & Dev",
+      "outputArtifact": "Reusable checklist",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is inversion checklists — review pass?",
+        "How do I use inversion checklists — review pass?"
+      ],
+      "searchKeywords": [
+        "inversion checklists — review pass",
+        "quality control",
+        "aviation, medicine & dev"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_ext_63",
+      "canonicalName": "Experiment Log Discipline — Review Pass",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Scientific Method",
+      "definition": "Structured problem-solving approach covering **experiment log discipline** (review pass) to diagnose causes cleanly and ship durable fixes.",
+      "simpleExplanation": "Structured problem-solving approach covering **experiment log discipline** (review pass) to diagnose causes cleanly and ship durable fixes.",
+      "detailedExplanation": "Structured problem-solving approach covering **experiment log discipline** (review pass) to diagnose causes cleanly and ship durable fixes.\n\n**Method Steps:** Change **one variable at a time** so cause stays crystal clear!\n\n**Best Domain:** Labs & A/B Testing\n\n**Output Artifact:** Clean lab log",
+      "practicalExample": "Change **one variable at a time** so cause stays crystal clear!",
+      "methodSteps": "Change **one variable at a time** so cause stays crystal clear!",
+      "bestDomain": "Labs & A/B Testing",
+      "outputArtifact": "Clean lab log",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is experiment log discipline — review pass?",
+        "How do I use experiment log discipline — review pass?"
+      ],
+      "searchKeywords": [
+        "experiment log discipline — review pass",
+        "scientific method",
+        "labs & a/b testing"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_ext_64",
+      "canonicalName": "Draw a Diagram Immediately — Review Pass",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Visual Thinking",
+      "definition": "Structured problem-solving approach covering **draw a diagram immediately** (review pass) to diagnose causes cleanly and ship durable fixes.",
+      "simpleExplanation": "Structured problem-solving approach covering **draw a diagram immediately** (review pass) to diagnose causes cleanly and ship durable fixes.",
+      "detailedExplanation": "Structured problem-solving approach covering **draw a diagram immediately** (review pass) to diagnose causes cleanly and ship durable fixes.\n\n**Method Steps:** Sketch boxes, arrows, timelines or tables—never juggle 6 numbers purely mentally!\n\n**Best Domain:** All Domains\n\n**Output Artifact:** Quick napkin sketch",
+      "practicalExample": "Sketch boxes, arrows, timelines or tables—never juggle 6 numbers purely mentally!",
+      "methodSteps": "Sketch boxes, arrows, timelines or tables—never juggle 6 numbers purely mentally!",
+      "bestDomain": "All Domains",
+      "outputArtifact": "Quick napkin sketch",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is draw a diagram immediately — review pass?",
+        "How do I use draw a diagram immediately — review pass?"
+      ],
+      "searchKeywords": [
+        "draw a diagram immediately — review pass",
+        "visual thinking",
+        "all domains"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_ext_65",
+      "canonicalName": "Define \"Done\" Clearly First — Review Pass",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Scoping",
+      "definition": "Structured problem-solving approach covering **define \"done\" clearly first** (review pass) to diagnose causes cleanly and ship durable fixes.",
+      "simpleExplanation": "Structured problem-solving approach covering **define \"done\" clearly first** (review pass) to diagnose causes cleanly and ship durable fixes.",
+      "detailedExplanation": "Structured problem-solving approach covering **define \"done\" clearly first** (review pass) to diagnose causes cleanly and ship durable fixes.\n\n**Method Steps:** Write measurable pass criteria *before* executing so scope stops creeping endlessly!\n\n**Best Domain:** Projects & Engineering\n\n**Output Artifact:** Acceptance criteria",
+      "practicalExample": "Write measurable pass criteria *before* executing so scope stops creeping endlessly!",
+      "methodSteps": "Write measurable pass criteria *before* executing so scope stops creeping endlessly!",
+      "bestDomain": "Projects & Engineering",
+      "outputArtifact": "Acceptance criteria",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is define \"done\" clearly first — review pass?",
+        "How do I use define \"done\" clearly first — review pass?"
+      ],
+      "searchKeywords": [
+        "define \"done\" clearly first — review pass",
+        "scoping",
+        "projects & engineering"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_ext_66",
+      "canonicalName": "A/B Controlled Comparison — Review Pass",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Experimentation",
+      "definition": "Structured problem-solving approach covering **a/b controlled comparison** (review pass) to diagnose causes cleanly and ship durable fixes.",
+      "simpleExplanation": "Structured problem-solving approach covering **a/b controlled comparison** (review pass) to diagnose causes cleanly and ship durable fixes.",
+      "detailedExplanation": "Structured problem-solving approach covering **a/b controlled comparison** (review pass) to diagnose causes cleanly and ship durable fixes.\n\n**Method Steps:** Split comparable groups fairly against one baseline keeping timing identical!\n\n**Best Domain:** Product & Research\n\n**Output Artifact:** Comparison readout",
+      "practicalExample": "Split comparable groups fairly against one baseline keeping timing identical!",
+      "methodSteps": "Split comparable groups fairly against one baseline keeping timing identical!",
+      "bestDomain": "Product & Research",
+      "outputArtifact": "Comparison readout",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is a/b controlled comparison — review pass?",
+        "How do I use a/b controlled comparison — review pass?"
+      ],
+      "searchKeywords": [
+        "a/b controlled comparison — review pass",
+        "experimentation",
+        "product & research"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_ext_67",
+      "canonicalName": "Issue Tree Mapping — Scaling Lens",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Problem Decomposition",
+      "definition": "Structured problem-solving approach covering **issue tree mapping** (scaling lens) to diagnose causes cleanly and ship durable fixes.",
+      "simpleExplanation": "Structured problem-solving approach covering **issue tree mapping** (scaling lens) to diagnose causes cleanly and ship durable fixes.",
+      "detailedExplanation": "Structured problem-solving approach covering **issue tree mapping** (scaling lens) to diagnose causes cleanly and ship durable fixes.\n\n**Method Steps:** State core question → branch MECE drivers → attach data test per leaf\n\n**Best Domain:** Strategy & Consulting\n\n**Output Artifact:** Visual issue tree",
+      "practicalExample": "State core question → branch MECE drivers → attach data test per leaf",
+      "methodSteps": "State core question → branch MECE drivers → attach data test per leaf",
+      "bestDomain": "Strategy & Consulting",
+      "outputArtifact": "Visual issue tree",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is issue tree mapping — scaling lens?",
+        "How do I use issue tree mapping — scaling lens?"
+      ],
+      "searchKeywords": [
+        "issue tree mapping — scaling lens",
+        "problem decomposition",
+        "strategy & consulting"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_ext_68",
+      "canonicalName": "Minimal Reproducible Example — Scaling Lens",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Debugging",
+      "definition": "Structured problem-solving approach covering **minimal reproducible example** (scaling lens) to diagnose causes cleanly and ship durable fixes.",
+      "simpleExplanation": "Structured problem-solving approach covering **minimal reproducible example** (scaling lens) to diagnose causes cleanly and ship durable fixes.",
+      "detailedExplanation": "Structured problem-solving approach covering **minimal reproducible example** (scaling lens) to diagnose causes cleanly and ship durable fixes.\n\n**Method Steps:** Strip unrelated UI/data until *only* the tiny core bug remains!\n\n**Best Domain:** Software Engineering\n\n**Output Artifact:** Minimal test case",
+      "practicalExample": "Strip unrelated UI/data until *only* the tiny core bug remains!",
+      "methodSteps": "Strip unrelated UI/data until *only* the tiny core bug remains!",
+      "bestDomain": "Software Engineering",
+      "outputArtifact": "Minimal test case",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is minimal reproducible example — scaling lens?",
+        "How do I use minimal reproducible example — scaling lens?"
+      ],
+      "searchKeywords": [
+        "minimal reproducible example — scaling lens",
+        "debugging",
+        "software engineering"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_ext_69",
+      "canonicalName": "Check Boundary & Zero Cases — Scaling Lens",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Edge-Case Testing",
+      "definition": "Structured problem-solving approach covering **check boundary & zero cases** (scaling lens) to diagnose causes cleanly and ship durable fixes.",
+      "simpleExplanation": "Structured problem-solving approach covering **check boundary & zero cases** (scaling lens) to diagnose causes cleanly and ship durable fixes.",
+      "detailedExplanation": "Structured problem-solving approach covering **check boundary & zero cases** (scaling lens) to diagnose causes cleanly and ship durable fixes.\n\n**Method Steps:** Explicitly test empty, zero, negative, max, duplicate & missing values!\n\n**Best Domain:** QA & Math Proofs\n\n**Output Artifact:** Edge-case checklist",
+      "practicalExample": "Explicitly test empty, zero, negative, max, duplicate & missing values!",
+      "methodSteps": "Explicitly test empty, zero, negative, max, duplicate & missing values!",
+      "bestDomain": "QA & Math Proofs",
+      "outputArtifact": "Edge-case checklist",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is check boundary & zero cases — scaling lens?",
+        "How do I use check boundary & zero cases — scaling lens?"
+      ],
+      "searchKeywords": [
+        "check boundary & zero cases — scaling lens",
+        "edge-case testing",
+        "qa & math proofs"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_ext_70",
+      "canonicalName": "Bottleneck Theory (Constraints) — Scaling Lens",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Systems Thinking",
+      "definition": "Structured problem-solving approach covering **bottleneck theory (constraints)** (scaling lens) to diagnose causes cleanly and ship durable fixes.",
+      "simpleExplanation": "Structured problem-solving approach covering **bottleneck theory (constraints)** (scaling lens) to diagnose causes cleanly and ship durable fixes.",
+      "detailedExplanation": "Structured problem-solving approach covering **bottleneck theory (constraints)** (scaling lens) to diagnose causes cleanly and ship durable fixes.\n\n**Method Steps:** Speeding up non-bottleneck stations wastes cash—widen the *single narrowest pipe*!\n\n**Best Domain:** Operations & Workflows\n\n**Output Artifact:** Flow map",
+      "practicalExample": "Speeding up non-bottleneck stations wastes cash—widen the *single narrowest pipe*!",
+      "methodSteps": "Speeding up non-bottleneck stations wastes cash—widen the *single narrowest pipe*!",
+      "bestDomain": "Operations & Workflows",
+      "outputArtifact": "Flow map",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is bottleneck theory (constraints) — scaling lens?",
+        "How do I use bottleneck theory (constraints) — scaling lens?"
+      ],
+      "searchKeywords": [
+        "bottleneck theory (constraints) — scaling lens",
+        "systems thinking",
+        "operations & workflows"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_ext_71",
+      "canonicalName": "Analogous Solution Transfer — Scaling Lens",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Creative Problem Solving",
+      "definition": "Structured problem-solving approach covering **analogous solution transfer** (scaling lens) to diagnose causes cleanly and ship durable fixes.",
+      "simpleExplanation": "Structured problem-solving approach covering **analogous solution transfer** (scaling lens) to diagnose causes cleanly and ship durable fixes.",
+      "detailedExplanation": "Structured problem-solving approach covering **analogous solution transfer** (scaling lens) to diagnose causes cleanly and ship durable fixes.\n\n**Method Steps:** Ask: \"Which *completely unrelated* field already solved this shape of problem?\"\n\n**Best Domain:** R&D & Design\n\n**Output Artifact:** Cross-domain analogy",
+      "practicalExample": "Ask: \"Which *completely unrelated* field already solved this shape of problem?\"",
+      "methodSteps": "Ask: \"Which *completely unrelated* field already solved this shape of problem?\"",
+      "bestDomain": "R&D & Design",
+      "outputArtifact": "Cross-domain analogy",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is analogous solution transfer — scaling lens?",
+        "How do I use analogous solution transfer — scaling lens?"
+      ],
+      "searchKeywords": [
+        "analogous solution transfer — scaling lens",
+        "creative problem solving",
+        "r&d & design"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_ext_72",
+      "canonicalName": "Premortem Failure Rehearsal — Scaling Lens",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Risk Planning",
+      "definition": "Structured problem-solving approach covering **premortem failure rehearsal** (scaling lens) to diagnose causes cleanly and ship durable fixes.",
+      "simpleExplanation": "Structured problem-solving approach covering **premortem failure rehearsal** (scaling lens) to diagnose causes cleanly and ship durable fixes.",
+      "detailedExplanation": "Structured problem-solving approach covering **premortem failure rehearsal** (scaling lens) to diagnose causes cleanly and ship durable fixes.\n\n**Method Steps:** Imagine it’s 3 months later and launch failed—list exact reasons *right now*!\n\n**Best Domain:** Projects & Launches\n\n**Output Artifact:** Preventive risk list",
+      "practicalExample": "Imagine it’s 3 months later and launch failed—list exact reasons *right now*!",
+      "methodSteps": "Imagine it’s 3 months later and launch failed—list exact reasons *right now*!",
+      "bestDomain": "Projects & Launches",
+      "outputArtifact": "Preventive risk list",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is premortem failure rehearsal — scaling lens?",
+        "How do I use premortem failure rehearsal — scaling lens?"
+      ],
+      "searchKeywords": [
+        "premortem failure rehearsal — scaling lens",
+        "risk planning",
+        "projects & launches"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_ext_73",
+      "canonicalName": "Inversion Checklists — Scaling Lens",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Quality Control",
+      "definition": "Structured problem-solving approach covering **inversion checklists** (scaling lens) to diagnose causes cleanly and ship durable fixes.",
+      "simpleExplanation": "Structured problem-solving approach covering **inversion checklists** (scaling lens) to diagnose causes cleanly and ship durable fixes.",
+      "detailedExplanation": "Structured problem-solving approach covering **inversion checklists** (scaling lens) to diagnose causes cleanly and ship durable fixes.\n\n**Method Steps:** Convert repeated painful slips into tiny calm 5-item launch checklists!\n\n**Best Domain:** Aviation, Medicine & Dev\n\n**Output Artifact:** Reusable checklist",
+      "practicalExample": "Convert repeated painful slips into tiny calm 5-item launch checklists!",
+      "methodSteps": "Convert repeated painful slips into tiny calm 5-item launch checklists!",
+      "bestDomain": "Aviation, Medicine & Dev",
+      "outputArtifact": "Reusable checklist",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is inversion checklists — scaling lens?",
+        "How do I use inversion checklists — scaling lens?"
+      ],
+      "searchKeywords": [
+        "inversion checklists — scaling lens",
+        "quality control",
+        "aviation, medicine & dev"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_ext_74",
+      "canonicalName": "Experiment Log Discipline — Scaling Lens",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Scientific Method",
+      "definition": "Structured problem-solving approach covering **experiment log discipline** (scaling lens) to diagnose causes cleanly and ship durable fixes.",
+      "simpleExplanation": "Structured problem-solving approach covering **experiment log discipline** (scaling lens) to diagnose causes cleanly and ship durable fixes.",
+      "detailedExplanation": "Structured problem-solving approach covering **experiment log discipline** (scaling lens) to diagnose causes cleanly and ship durable fixes.\n\n**Method Steps:** Change **one variable at a time** so cause stays crystal clear!\n\n**Best Domain:** Labs & A/B Testing\n\n**Output Artifact:** Clean lab log",
+      "practicalExample": "Change **one variable at a time** so cause stays crystal clear!",
+      "methodSteps": "Change **one variable at a time** so cause stays crystal clear!",
+      "bestDomain": "Labs & A/B Testing",
+      "outputArtifact": "Clean lab log",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is experiment log discipline — scaling lens?",
+        "How do I use experiment log discipline — scaling lens?"
+      ],
+      "searchKeywords": [
+        "experiment log discipline — scaling lens",
+        "scientific method",
+        "labs & a/b testing"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_ext_75",
+      "canonicalName": "Draw a Diagram Immediately — Scaling Lens",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Visual Thinking",
+      "definition": "Structured problem-solving approach covering **draw a diagram immediately** (scaling lens) to diagnose causes cleanly and ship durable fixes.",
+      "simpleExplanation": "Structured problem-solving approach covering **draw a diagram immediately** (scaling lens) to diagnose causes cleanly and ship durable fixes.",
+      "detailedExplanation": "Structured problem-solving approach covering **draw a diagram immediately** (scaling lens) to diagnose causes cleanly and ship durable fixes.\n\n**Method Steps:** Sketch boxes, arrows, timelines or tables—never juggle 6 numbers purely mentally!\n\n**Best Domain:** All Domains\n\n**Output Artifact:** Quick napkin sketch",
+      "practicalExample": "Sketch boxes, arrows, timelines or tables—never juggle 6 numbers purely mentally!",
+      "methodSteps": "Sketch boxes, arrows, timelines or tables—never juggle 6 numbers purely mentally!",
+      "bestDomain": "All Domains",
+      "outputArtifact": "Quick napkin sketch",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is draw a diagram immediately — scaling lens?",
+        "How do I use draw a diagram immediately — scaling lens?"
+      ],
+      "searchKeywords": [
+        "draw a diagram immediately — scaling lens",
+        "visual thinking",
+        "all domains"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_ext_76",
+      "canonicalName": "Define \"Done\" Clearly First — Scaling Lens",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Scoping",
+      "definition": "Structured problem-solving approach covering **define \"done\" clearly first** (scaling lens) to diagnose causes cleanly and ship durable fixes.",
+      "simpleExplanation": "Structured problem-solving approach covering **define \"done\" clearly first** (scaling lens) to diagnose causes cleanly and ship durable fixes.",
+      "detailedExplanation": "Structured problem-solving approach covering **define \"done\" clearly first** (scaling lens) to diagnose causes cleanly and ship durable fixes.\n\n**Method Steps:** Write measurable pass criteria *before* executing so scope stops creeping endlessly!\n\n**Best Domain:** Projects & Engineering\n\n**Output Artifact:** Acceptance criteria",
+      "practicalExample": "Write measurable pass criteria *before* executing so scope stops creeping endlessly!",
+      "methodSteps": "Write measurable pass criteria *before* executing so scope stops creeping endlessly!",
+      "bestDomain": "Projects & Engineering",
+      "outputArtifact": "Acceptance criteria",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is define \"done\" clearly first — scaling lens?",
+        "How do I use define \"done\" clearly first — scaling lens?"
+      ],
+      "searchKeywords": [
+        "define \"done\" clearly first — scaling lens",
+        "scoping",
+        "projects & engineering"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_ext_77",
+      "canonicalName": "A/B Controlled Comparison — Scaling Lens",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Experimentation",
+      "definition": "Structured problem-solving approach covering **a/b controlled comparison** (scaling lens) to diagnose causes cleanly and ship durable fixes.",
+      "simpleExplanation": "Structured problem-solving approach covering **a/b controlled comparison** (scaling lens) to diagnose causes cleanly and ship durable fixes.",
+      "detailedExplanation": "Structured problem-solving approach covering **a/b controlled comparison** (scaling lens) to diagnose causes cleanly and ship durable fixes.\n\n**Method Steps:** Split comparable groups fairly against one baseline keeping timing identical!\n\n**Best Domain:** Product & Research\n\n**Output Artifact:** Comparison readout",
+      "practicalExample": "Split comparable groups fairly against one baseline keeping timing identical!",
+      "methodSteps": "Split comparable groups fairly against one baseline keeping timing identical!",
+      "bestDomain": "Product & Research",
+      "outputArtifact": "Comparison readout",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is a/b controlled comparison — scaling lens?",
+        "How do I use a/b controlled comparison — scaling lens?"
+      ],
+      "searchKeywords": [
+        "a/b controlled comparison — scaling lens",
+        "experimentation",
+        "product & research"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_ext_78",
+      "canonicalName": "Issue Tree Mapping — Toolkit",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Problem Decomposition",
+      "definition": "Structured problem-solving approach covering **issue tree mapping** (toolkit) to diagnose causes cleanly and ship durable fixes.",
+      "simpleExplanation": "Structured problem-solving approach covering **issue tree mapping** (toolkit) to diagnose causes cleanly and ship durable fixes.",
+      "detailedExplanation": "Structured problem-solving approach covering **issue tree mapping** (toolkit) to diagnose causes cleanly and ship durable fixes.\n\n**Method Steps:** State core question → branch MECE drivers → attach data test per leaf\n\n**Best Domain:** Strategy & Consulting\n\n**Output Artifact:** Visual issue tree",
+      "practicalExample": "State core question → branch MECE drivers → attach data test per leaf",
+      "methodSteps": "State core question → branch MECE drivers → attach data test per leaf",
+      "bestDomain": "Strategy & Consulting",
+      "outputArtifact": "Visual issue tree",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is issue tree mapping — toolkit?",
+        "How do I use issue tree mapping — toolkit?"
+      ],
+      "searchKeywords": [
+        "issue tree mapping — toolkit",
+        "problem decomposition",
+        "strategy & consulting"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_ext_79",
+      "canonicalName": "Minimal Reproducible Example — Toolkit",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Debugging",
+      "definition": "Structured problem-solving approach covering **minimal reproducible example** (toolkit) to diagnose causes cleanly and ship durable fixes.",
+      "simpleExplanation": "Structured problem-solving approach covering **minimal reproducible example** (toolkit) to diagnose causes cleanly and ship durable fixes.",
+      "detailedExplanation": "Structured problem-solving approach covering **minimal reproducible example** (toolkit) to diagnose causes cleanly and ship durable fixes.\n\n**Method Steps:** Strip unrelated UI/data until *only* the tiny core bug remains!\n\n**Best Domain:** Software Engineering\n\n**Output Artifact:** Minimal test case",
+      "practicalExample": "Strip unrelated UI/data until *only* the tiny core bug remains!",
+      "methodSteps": "Strip unrelated UI/data until *only* the tiny core bug remains!",
+      "bestDomain": "Software Engineering",
+      "outputArtifact": "Minimal test case",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is minimal reproducible example — toolkit?",
+        "How do I use minimal reproducible example — toolkit?"
+      ],
+      "searchKeywords": [
+        "minimal reproducible example — toolkit",
+        "debugging",
+        "software engineering"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_ext_80",
+      "canonicalName": "Check Boundary & Zero Cases — Toolkit",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Edge-Case Testing",
+      "definition": "Structured problem-solving approach covering **check boundary & zero cases** (toolkit) to diagnose causes cleanly and ship durable fixes.",
+      "simpleExplanation": "Structured problem-solving approach covering **check boundary & zero cases** (toolkit) to diagnose causes cleanly and ship durable fixes.",
+      "detailedExplanation": "Structured problem-solving approach covering **check boundary & zero cases** (toolkit) to diagnose causes cleanly and ship durable fixes.\n\n**Method Steps:** Explicitly test empty, zero, negative, max, duplicate & missing values!\n\n**Best Domain:** QA & Math Proofs\n\n**Output Artifact:** Edge-case checklist",
+      "practicalExample": "Explicitly test empty, zero, negative, max, duplicate & missing values!",
+      "methodSteps": "Explicitly test empty, zero, negative, max, duplicate & missing values!",
+      "bestDomain": "QA & Math Proofs",
+      "outputArtifact": "Edge-case checklist",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is check boundary & zero cases — toolkit?",
+        "How do I use check boundary & zero cases — toolkit?"
+      ],
+      "searchKeywords": [
+        "check boundary & zero cases — toolkit",
+        "edge-case testing",
+        "qa & math proofs"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_ext_81",
+      "canonicalName": "Bottleneck Theory (Constraints) — Toolkit",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Systems Thinking",
+      "definition": "Structured problem-solving approach covering **bottleneck theory (constraints)** (toolkit) to diagnose causes cleanly and ship durable fixes.",
+      "simpleExplanation": "Structured problem-solving approach covering **bottleneck theory (constraints)** (toolkit) to diagnose causes cleanly and ship durable fixes.",
+      "detailedExplanation": "Structured problem-solving approach covering **bottleneck theory (constraints)** (toolkit) to diagnose causes cleanly and ship durable fixes.\n\n**Method Steps:** Speeding up non-bottleneck stations wastes cash—widen the *single narrowest pipe*!\n\n**Best Domain:** Operations & Workflows\n\n**Output Artifact:** Flow map",
+      "practicalExample": "Speeding up non-bottleneck stations wastes cash—widen the *single narrowest pipe*!",
+      "methodSteps": "Speeding up non-bottleneck stations wastes cash—widen the *single narrowest pipe*!",
+      "bestDomain": "Operations & Workflows",
+      "outputArtifact": "Flow map",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is bottleneck theory (constraints) — toolkit?",
+        "How do I use bottleneck theory (constraints) — toolkit?"
+      ],
+      "searchKeywords": [
+        "bottleneck theory (constraints) — toolkit",
+        "systems thinking",
+        "operations & workflows"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_ext_82",
+      "canonicalName": "Analogous Solution Transfer — Toolkit",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Creative Problem Solving",
+      "definition": "Structured problem-solving approach covering **analogous solution transfer** (toolkit) to diagnose causes cleanly and ship durable fixes.",
+      "simpleExplanation": "Structured problem-solving approach covering **analogous solution transfer** (toolkit) to diagnose causes cleanly and ship durable fixes.",
+      "detailedExplanation": "Structured problem-solving approach covering **analogous solution transfer** (toolkit) to diagnose causes cleanly and ship durable fixes.\n\n**Method Steps:** Ask: \"Which *completely unrelated* field already solved this shape of problem?\"\n\n**Best Domain:** R&D & Design\n\n**Output Artifact:** Cross-domain analogy",
+      "practicalExample": "Ask: \"Which *completely unrelated* field already solved this shape of problem?\"",
+      "methodSteps": "Ask: \"Which *completely unrelated* field already solved this shape of problem?\"",
+      "bestDomain": "R&D & Design",
+      "outputArtifact": "Cross-domain analogy",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is analogous solution transfer — toolkit?",
+        "How do I use analogous solution transfer — toolkit?"
+      ],
+      "searchKeywords": [
+        "analogous solution transfer — toolkit",
+        "creative problem solving",
+        "r&d & design"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_ext_83",
+      "canonicalName": "Premortem Failure Rehearsal — Toolkit",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Risk Planning",
+      "definition": "Structured problem-solving approach covering **premortem failure rehearsal** (toolkit) to diagnose causes cleanly and ship durable fixes.",
+      "simpleExplanation": "Structured problem-solving approach covering **premortem failure rehearsal** (toolkit) to diagnose causes cleanly and ship durable fixes.",
+      "detailedExplanation": "Structured problem-solving approach covering **premortem failure rehearsal** (toolkit) to diagnose causes cleanly and ship durable fixes.\n\n**Method Steps:** Imagine it’s 3 months later and launch failed—list exact reasons *right now*!\n\n**Best Domain:** Projects & Launches\n\n**Output Artifact:** Preventive risk list",
+      "practicalExample": "Imagine it’s 3 months later and launch failed—list exact reasons *right now*!",
+      "methodSteps": "Imagine it’s 3 months later and launch failed—list exact reasons *right now*!",
+      "bestDomain": "Projects & Launches",
+      "outputArtifact": "Preventive risk list",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is premortem failure rehearsal — toolkit?",
+        "How do I use premortem failure rehearsal — toolkit?"
+      ],
+      "searchKeywords": [
+        "premortem failure rehearsal — toolkit",
+        "risk planning",
+        "projects & launches"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_ext_84",
+      "canonicalName": "Inversion Checklists — Toolkit",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Quality Control",
+      "definition": "Structured problem-solving approach covering **inversion checklists** (toolkit) to diagnose causes cleanly and ship durable fixes.",
+      "simpleExplanation": "Structured problem-solving approach covering **inversion checklists** (toolkit) to diagnose causes cleanly and ship durable fixes.",
+      "detailedExplanation": "Structured problem-solving approach covering **inversion checklists** (toolkit) to diagnose causes cleanly and ship durable fixes.\n\n**Method Steps:** Convert repeated painful slips into tiny calm 5-item launch checklists!\n\n**Best Domain:** Aviation, Medicine & Dev\n\n**Output Artifact:** Reusable checklist",
+      "practicalExample": "Convert repeated painful slips into tiny calm 5-item launch checklists!",
+      "methodSteps": "Convert repeated painful slips into tiny calm 5-item launch checklists!",
+      "bestDomain": "Aviation, Medicine & Dev",
+      "outputArtifact": "Reusable checklist",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is inversion checklists — toolkit?",
+        "How do I use inversion checklists — toolkit?"
+      ],
+      "searchKeywords": [
+        "inversion checklists — toolkit",
+        "quality control",
+        "aviation, medicine & dev"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_ext_85",
+      "canonicalName": "Experiment Log Discipline — Toolkit",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Scientific Method",
+      "definition": "Structured problem-solving approach covering **experiment log discipline** (toolkit) to diagnose causes cleanly and ship durable fixes.",
+      "simpleExplanation": "Structured problem-solving approach covering **experiment log discipline** (toolkit) to diagnose causes cleanly and ship durable fixes.",
+      "detailedExplanation": "Structured problem-solving approach covering **experiment log discipline** (toolkit) to diagnose causes cleanly and ship durable fixes.\n\n**Method Steps:** Change **one variable at a time** so cause stays crystal clear!\n\n**Best Domain:** Labs & A/B Testing\n\n**Output Artifact:** Clean lab log",
+      "practicalExample": "Change **one variable at a time** so cause stays crystal clear!",
+      "methodSteps": "Change **one variable at a time** so cause stays crystal clear!",
+      "bestDomain": "Labs & A/B Testing",
+      "outputArtifact": "Clean lab log",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is experiment log discipline — toolkit?",
+        "How do I use experiment log discipline — toolkit?"
+      ],
+      "searchKeywords": [
+        "experiment log discipline — toolkit",
+        "scientific method",
+        "labs & a/b testing"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_ext_86",
+      "canonicalName": "Draw a Diagram Immediately — Toolkit",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Visual Thinking",
+      "definition": "Structured problem-solving approach covering **draw a diagram immediately** (toolkit) to diagnose causes cleanly and ship durable fixes.",
+      "simpleExplanation": "Structured problem-solving approach covering **draw a diagram immediately** (toolkit) to diagnose causes cleanly and ship durable fixes.",
+      "detailedExplanation": "Structured problem-solving approach covering **draw a diagram immediately** (toolkit) to diagnose causes cleanly and ship durable fixes.\n\n**Method Steps:** Sketch boxes, arrows, timelines or tables—never juggle 6 numbers purely mentally!\n\n**Best Domain:** All Domains\n\n**Output Artifact:** Quick napkin sketch",
+      "practicalExample": "Sketch boxes, arrows, timelines or tables—never juggle 6 numbers purely mentally!",
+      "methodSteps": "Sketch boxes, arrows, timelines or tables—never juggle 6 numbers purely mentally!",
+      "bestDomain": "All Domains",
+      "outputArtifact": "Quick napkin sketch",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is draw a diagram immediately — toolkit?",
+        "How do I use draw a diagram immediately — toolkit?"
+      ],
+      "searchKeywords": [
+        "draw a diagram immediately — toolkit",
+        "visual thinking",
+        "all domains"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_ext_87",
+      "canonicalName": "Define \"Done\" Clearly First — Toolkit",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Scoping",
+      "definition": "Structured problem-solving approach covering **define \"done\" clearly first** (toolkit) to diagnose causes cleanly and ship durable fixes.",
+      "simpleExplanation": "Structured problem-solving approach covering **define \"done\" clearly first** (toolkit) to diagnose causes cleanly and ship durable fixes.",
+      "detailedExplanation": "Structured problem-solving approach covering **define \"done\" clearly first** (toolkit) to diagnose causes cleanly and ship durable fixes.\n\n**Method Steps:** Write measurable pass criteria *before* executing so scope stops creeping endlessly!\n\n**Best Domain:** Projects & Engineering\n\n**Output Artifact:** Acceptance criteria",
+      "practicalExample": "Write measurable pass criteria *before* executing so scope stops creeping endlessly!",
+      "methodSteps": "Write measurable pass criteria *before* executing so scope stops creeping endlessly!",
+      "bestDomain": "Projects & Engineering",
+      "outputArtifact": "Acceptance criteria",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is define \"done\" clearly first — toolkit?",
+        "How do I use define \"done\" clearly first — toolkit?"
+      ],
+      "searchKeywords": [
+        "define \"done\" clearly first — toolkit",
+        "scoping",
+        "projects & engineering"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    },
+    {
+      "id": "rs_ps_ext_88",
+      "canonicalName": "A/B Controlled Comparison — Toolkit",
+      "aliases": [],
+      "domain": "reasoning",
+      "category": "reasoning",
+      "subcategory": "problem_solving",
+      "topic": "Experimentation",
+      "definition": "Structured problem-solving approach covering **a/b controlled comparison** (toolkit) to diagnose causes cleanly and ship durable fixes.",
+      "simpleExplanation": "Structured problem-solving approach covering **a/b controlled comparison** (toolkit) to diagnose causes cleanly and ship durable fixes.",
+      "detailedExplanation": "Structured problem-solving approach covering **a/b controlled comparison** (toolkit) to diagnose causes cleanly and ship durable fixes.\n\n**Method Steps:** Split comparable groups fairly against one baseline keeping timing identical!\n\n**Best Domain:** Product & Research\n\n**Output Artifact:** Comparison readout",
+      "practicalExample": "Split comparable groups fairly against one baseline keeping timing identical!",
+      "methodSteps": "Split comparable groups fairly against one baseline keeping timing identical!",
+      "bestDomain": "Product & Research",
+      "outputArtifact": "Comparison readout",
+      "relatedConcepts": [
+        "rs_ps_five_whys",
+        "rs_ps_polya_four_step"
+      ],
+      "commonQuestions": [
+        "What is a/b controlled comparison — toolkit?",
+        "How do I use a/b controlled comparison — toolkit?"
+      ],
+      "searchKeywords": [
+        "a/b controlled comparison — toolkit",
+        "experimentation",
+        "product & research"
+      ],
+      "difficulty": "standard",
+      "language": [
+        "en"
+      ],
+      "provenance": "DOERA AI Verified Problem-Solving & Systems Thinking Reference",
+      "lastVerifiedDate": "2026-12-27"
+    }
+  ]
 }

@@ -22,6 +22,7 @@ import { answerSocietyQuery, isExplicitSocietyTrigger } from './societySupportSe
 import { answerPracticalQuery, isExplicitPracticalTrigger, isLivePracticalQuery } from './practicalSupportService.js';
 import { answerEnvironmentQuery, isExplicitEnvironmentTrigger, isLiveEnvironmentQuery } from './environmentSupportService.js';
 import { answerCreativeQuery, isExplicitCreativeTrigger } from './creativeSupportService.js';
+import { answerReasoningQuery, isExplicitReasoningTrigger } from './reasoningSupportService.js';
 
 export const CONVERSATIONAL_INTENTS = {
     GREETING: 'GREETING',
@@ -788,6 +789,27 @@ export function generateConversationalResponse(text = '', options = {}) {
                 lastDictionaryWord: null,
                 listedItems: crDirect.listedItems && crDirect.listedItems.length > 0
                     ? crDirect.listedItems
+                    : (convState.lastListedItems || []),
+            };
+        }
+    }
+
+    // 2k. High-priority explicit Logic, Reasoning, Puzzles, Aptitude, Percentage Math & Decision Support requests
+    const isRsFollowUp = Boolean(
+        convState?.lastTopicId?.startsWith('rs:')
+        && /\b(?:it|its|this|that|examples?|solution|hint|steps?|reasoning|more\s+details?)\b/i.test(trimmed)
+    );
+    if (isExplicitReasoningTrigger(trimmed) || isRsFollowUp) {
+        const rsDirect = answerReasoningQuery(trimmed, convState, { allowFallbackMatch: isRsFollowUp });
+        if (rsDirect && rsDirect.handled) {
+            return {
+                conversationalIntent: CONVERSATIONAL_INTENTS.CALCULATION,
+                response: rsDirect.answer,
+                topicId: rsDirect.topicId || convState.lastTopicId || null,
+                topicTitle: rsDirect.topicTitle || convState.lastTopicTitle || null,
+                lastDictionaryWord: null,
+                listedItems: rsDirect.listedItems && rsDirect.listedItems.length > 0
+                    ? rsDirect.listedItems
                     : (convState.lastListedItems || []),
             };
         }
