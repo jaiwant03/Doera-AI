@@ -364,6 +364,121 @@ function resolveEntityOrHistory(querySubject = '') {
 }
 
 /**
+ * Detects which specific facet of an entity/person/event/concept the user wants.
+ */
+export function detectEntityFacet(rawText = '') {
+  const lower = String(rawText || '').toLowerCase();
+  if (/\b(?:contributions?|achievements?|accomplishments?|did\s+.+\s+do|impact\s+on)\b/i.test(lower)) return 'contributions';
+  if (/\b(?:teachings?|philosophy|ideals?|principles?|beliefs?|message)\b/i.test(lower)) return 'teachings';
+  if (/\b(?:famous|remembered|important|significance|legacy|why\s+is\s+.+\s+(?:famous|important|remembered))\b/i.test(lower)) return 'significance';
+  if (/\b(?:summarize|summary|in\s+short|briefly|overview\s+of)\b/i.test(lower)) return 'summary';
+  if (/\b(?:history|origin|background|early\s+life|born)\b/i.test(lower)) return 'history';
+  if (/\b(?:careers?|jobs?|roles?|opportunities)\b/i.test(lower)) return 'careers';
+  if (/\b(?:skills?\s+(?:should\s+i|do\s+i|to\s+learn)|learn\s+first)\b/i.test(lower)) return 'skills';
+  if (/\b(?:rules?|how\s+to\s+play|scoring)\b/i.test(lower)) return 'rules';
+  return 'biography';
+}
+
+function formatEntityByFacet(resolved, facet = 'biography') {
+  const base = String(resolved.response || '').trim();
+  const title = resolved.topicTitle || 'This Subject';
+  if (facet === 'summary') {
+    const firstPara = base.split(/\n{2,}/).filter((p) => p && !p.startsWith('*') && !p.startsWith('**'))[0]
+      || base.split(/\n{2,}/)[1] || base;
+    return `**Summary — ${title}**\n\n${firstPara.replace(/\n+/g, ' ').trim()}`;
+  }
+  if (facet === 'contributions') {
+    return `**Key Contributions & Achievements — ${title}**\n\n${base}`;
+  }
+  if (facet === 'teachings') {
+    return `**Teachings & Core Ideas — ${title}**\n\n${base}`;
+  }
+  if (facet === 'significance') {
+    return `**Historical Significance — ${title}**\n\n${base}`;
+  }
+  return base;
+}
+
+/**
+ * Deterministic factual & quality check for generated answers.
+ */
+export function validateAnswerAgainstQuery(query = '', answer = '', { expectedEntity = '', forbiddenTerms = [] } = {}) {
+  const issues = [];
+  const text = String(answer || '').trim();
+  if (!text || text.length < 8) issues.push('empty_or_too_short');
+  if (expectedEntity && !new RegExp(expectedEntity.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i').test(text)) {
+    issues.push(`missing_expected_entity:${expectedEntity}`);
+  }
+  for (const term of forbiddenTerms) {
+    if (term && new RegExp(term, 'i').test(text)) issues.push(`contains_forbidden:${term}`);
+  }
+  if (/\b(?:undefined|\[object Object\]|NaN)\b/.test(text)) issues.push('malformed_value');
+  return { valid: issues.length === 0, issues };
+}
+
+function handleMultiDomainQuery(raw = '') {
+  const lower = String(raw || '').toLowerCase();
+  if (/\bphysics\b.*\bfootball|soccer\b/i.test(lower)) {
+    return {
+      handled: true,
+      conversationalIntent: 'CONCEPT_EXPLANATION',
+      topicId: 'multi:physics_football',
+      topicTitle: 'Physics Behind Football',
+      listedItems: [],
+      response: [
+        `**The Physics Behind Football (Soccer)**`,
+        `Football combines **classical mechanics** and **fluid dynamics** in every pass and shot:`,
+        `- **Newton’s Laws:** A kicked ball accelerates in proportion to applied force ($F = ma$) and slows due to grass friction and air drag.\n- **Magnus Effect (Curving Shots):** When a player strikes the ball off-center, spin creates a pressure difference between opposite sides of the ball, bending its flight path smoothly.\n- **Projectile Motion:** Ball height and range depend on launch speed, vertical angle, and gravity ($g \\approx 9.81\\ \\text{m/s}^2$).\n- **Impulse & Control:** Cushioning the ball on impact increases contact time, reducing peak force so the ball stays at the player’s feet.`,
+      ].join('\n\n'),
+    };
+  }
+  if (/\bmachine\s+learning\b.*\bhealthcare\b/i.test(lower)) {
+    return {
+      handled: true,
+      conversationalIntent: 'CONCEPT_EXPLANATION',
+      topicId: 'multi:ml_healthcare',
+      topicTitle: 'Machine Learning in Healthcare',
+      listedItems: [],
+      response: [
+        `**How Machine Learning Helps Healthcare**`,
+        `**Machine learning (ML)** assists clinicians by spotting patterns across large medical datasets—it supports, rather than replaces, qualified medical judgment:`,
+        `- **Medical Imaging Support:** Flagging anomalies in X-rays, MRIs, and retinal scans for specialist review.\n- **Risk Prediction:** Estimating early risk trends from vital signs and lab histories.\n- **Drug Discovery:** Screening candidate molecules faster to narrow laboratory experiments.\n- **Hospital Operations:** Forecasting patient flow, staffing needs, and appointment scheduling.`,
+        `*Note: Clinical deployment requires regulatory validation, privacy safeguards, and clinician oversight.*`,
+      ].join('\n\n'),
+    };
+  }
+  if (/\bclimate\s+change\b.*\bagriculture\b/i.test(lower)) {
+    return {
+      handled: true,
+      conversationalIntent: 'CONCEPT_EXPLANATION',
+      topicId: 'multi:climate_agriculture',
+      topicTitle: 'Climate Change & Agriculture',
+      listedItems: [],
+      response: [
+        `**How Climate Change Affects Agriculture**`,
+        `Agriculture depends tightly on stable temperature, rainfall, and soil ecosystems:`,
+        `- **Heat Stress:** Higher temperatures reduce yields in heat-sensitive staple crops and stress livestock.\n- **Shifting Rainfall & Droughts:** Irregular monsoons, floods, and prolonged dry spells disrupt planting and harvest schedules.\n- **Pests & Soil Health:** Warmer winters expand pest ranges and accelerate soil moisture evaporation.\n- **Adaptation:** Farmers respond with drought-tolerant varieties, drip irrigation, crop rotation, and soil-carbon practices.`,
+      ].join('\n\n'),
+    };
+  }
+  if (/\bcareer(?:s|\s+opportunities)?\b.*\bdata\s+science\b|\bdata\s+science\b.*\bcareer/i.test(lower)) {
+    return {
+      handled: true,
+      conversationalIntent: 'HOW_TO_GUIDE',
+      topicId: 'multi:data_science_careers',
+      topicTitle: 'Careers in Data Science',
+      listedItems: [],
+      response: [
+        `**Career Opportunities in Data Science**`,
+        `- **Data Analyst:** Cleans data, builds dashboards, and answers business questions using **SQL**, **Excel**, and **BI tools**.\n- **Data Scientist:** Builds statistical models and experiments using **Python/R**, probability, and machine learning.\n- **Machine Learning Engineer:** Deploys, monitors, and scales trained ML models inside production apps.\n- **Data Engineer:** Builds reliable ETL pipelines, warehouses, and streaming infrastructure.\n- **Analytics / BI Engineer:** Bridges raw databases and clean business metrics layers.`,
+        `**First skills to learn:** **SQL** → **Python (pandas/numpy)** → **Statistics & Probability** → **Data Visualization** → **Introductory ML**.`,
+      ].join('\n\n'),
+    };
+  }
+  return null;
+}
+
+/**
  * High-precision universal handler invoked BEFORE weak domain fallbacks or WordNet.
  * Returns { handled: true, conversationalIntent, response, topicId, topicTitle, listedItems } or null.
  */
@@ -465,31 +580,65 @@ export function handleUniversalHighPrecisionQuery(rawText = '', convState = {}) 
     }
   }
 
-  // 0e. Named-Entity Biography & "History of <X>" (prevents returning History (School Subject) or UN!)
-  if (/^\s*(?:tell\s+me\s+)?(?:about\s+)?its\s+history\s*[.?!]*$/i.test(lower) && convState?.lastTopicTitle) {
+  // 0e. Multi-domain synthesis (physics behind football, ML in healthcare, climate & agriculture, data science careers)
+  const multiDomain = handleMultiDomainQuery(raw);
+  if (multiDomain) return multiDomain;
+
+  // 0f. Context follow-up: "What careers are available in it?" / "What skills should I learn first?" after Data Science
+  if (/data\s+science/i.test(`${convState?.lastTopicId || ''} ${convState?.lastTopicTitle || ''}`)) {
+    if (/\b(?:careers?|jobs?|roles?|opportunities)\b/i.test(lower) && /\b(?:it|that|this|field)\b/i.test(lower)) {
+      return handleMultiDomainQuery('career opportunities in data science');
+    }
+    if (/\bskills?\b/i.test(lower) && /\b(?:learn\s+first|should\s+i|need)\b/i.test(lower)) {
+      return {
+        handled: true,
+        conversationalIntent: 'HOW_TO_GUIDE',
+        topicId: 'multi:data_science_careers',
+        topicTitle: 'Data Science Skills Roadmap',
+        listedItems: [],
+        response: [
+          `**Skills to Learn First for Data Science**`,
+          `1. **SQL** — query, filter, and aggregate real relational datasets.\n2. **Python (pandas, NumPy, Matplotlib)** — clean, explore, and plot data.\n3. **Statistics & Probability** — mean, median, variance, distributions, hypothesis testing.\n4. **Exploratory Data Analysis (EDA)** — spot missing values, outliers, and patterns.\n5. **Core Machine Learning** — regression, classification, train/test validation, and avoiding overfitting.\n6. **Communication & Projects** — turn findings into clear charts and concise recommendations.`,
+        ].join('\n\n'),
+      };
+    }
+  }
+
+  // 0g. Facet- & pronoun-aware Entity Biography / History / Contributions / Teachings / Significance / Summary!
+  const facet = detectEntityFacet(raw);
+  const pronounFollow = /\b(?:his|her|their|its|he|she|this\s+(?:great\s+)?personality)\b/i.test(lower)
+    && Boolean(convState?.lastTopicTitle);
+  const isEntityFacetQuery = pronounFollow && ['contributions', 'teachings', 'significance', 'summary', 'history', 'biography'].includes(facet);
+  if (isEntityFacetQuery) {
     const prevClean = String(convState.lastTopicTitle).replace(/\s*\([^)]*\)\s*/g, ' ').split('/')[0].trim();
     const resolved = resolveEntityOrHistory(prevClean);
     if (resolved) {
       return {
         handled: true,
         conversationalIntent: 'EDUCATIONAL_QUESTION',
-        ...resolved,
+        topicId: resolved.topicId,
+        topicTitle: resolved.topicTitle,
+        response: formatEntityByFacet(resolved, facet),
         listedItems: [],
       };
     }
   }
 
-  const historyEntityMatch = raw.match(/^\s*(?:can\s+you\s+)?(?:tell\s+me\s+|explain\s+|what\s+is\s+)?(?:the\s+)?(?:history|biography|life)\s+of\s+(?:the\s+)?([A-Za-z0-9 .,'’-]{2,60})\s*[?.!]*$/i)
-    || raw.match(/^\s*who\s+was\s+([A-Za-z0-9 .,'’-]{2,50})\s*[?.!]*$/i);
-  if (historyEntityMatch) {
-    const subject = historyEntityMatch[1].trim();
-    if (subject && !/^(?:history|school|science|world|india)$/i.test(subject)) {
+  // Explicit named-entity question with any paraphrase ("Tell me the life history of X", "What were X's contributions?", "Why is X remembered?", "Explain X's biography")
+  const explicitEntityMatch =
+    raw.match(/^\s*(?:can\s+you\s+)?(?:tell\s+me\s+|explain\s+|what\s+(?:is|are|were)\s+)?(?:the\s+)?(?:life\s+)?(?:history|biography|life|teachings|contributions|achievements|legacy)\s+of\s+(?:the\s+)?([A-Za-z0-9 .,'’-]{2,60})\s*[?.!]*$/i)
+    || raw.match(/^\s*(?:who\s+(?:is|was)|tell\s+me\s+about|i\s+want\s+to\s+know\s+about|give\s+me\s+information\s+about|what\s+did|why\s+is|explain)\s+(?:the\s+)?([A-Z][A-Za-z0-9 .,'’-]{2,50}?)(?:'s\s+(?:biography|teachings|contributions|life|history))?(?:\s+(?:do|famous|remembered|important.*))?\s*[?.!]*$/);
+  if (explicitEntityMatch) {
+    const subject = explicitEntityMatch[1].replace(/'s\b.*$/i, '').replace(/\s+(?:remembered|famous|important.*)$/i, '').trim();
+    if (subject && !/^(?:history|school|science|world|india|react|dom|javascript|python|java|node|quantum|statistics|eda|this|that|it)$/i.test(subject)) {
       const resolved = resolveEntityOrHistory(subject);
       if (resolved) {
         return {
           handled: true,
           conversationalIntent: 'EDUCATIONAL_QUESTION',
-          ...resolved,
+          topicId: resolved.topicId,
+          topicTitle: resolved.topicTitle,
+          response: formatEntityByFacet(resolved, facet),
           listedItems: [],
         };
       }
