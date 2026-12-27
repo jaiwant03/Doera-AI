@@ -88,6 +88,7 @@ import {
   getLanguageTopicById,
   isExplicitLanguageTrigger,
 } from './languagesSupportService.js';
+import { getNormalizedConceptCandidates } from './universalQuestionEngine.js';
 
 const KNOWLEDGE_TOPICS = {
   artificial_intelligence: {
@@ -679,6 +680,20 @@ function getTopicById(id) {
 
 export function findKnowledgeTopic(query = '') {
   const lower = String(query || '').toLowerCase();
+  const normalizedCandidates = getNormalizedConceptCandidates(query);
+  // 0. Check normalized prepositional/inverted concept candidates FIRST (e.g., "hooks in react" -> "react hooks", "components in react" -> "react component")
+  for (const cand of normalizedCandidates) {
+    if (!cand || cand === lower || cand.split(' ').length < 2) continue;
+    const normConcept = findConceptByPhrase(cand);
+    if (normConcept) {
+      return { id: normConcept.id, entry: adaptConceptEntry(normConcept) };
+    }
+    for (const [id, entry] of Object.entries(KNOWLEDGE_TOPICS)) {
+      if ((entry.aliases || []).some((a) => a.toLowerCase() === cand)) {
+        return { id, entry };
+      }
+    }
+  }
   if (isExplicitEducationTrigger(query)) {
     const eduPriorityHit = findEducationRecord(query);
     if (eduPriorityHit && eduPriorityHit.score >= 60) {

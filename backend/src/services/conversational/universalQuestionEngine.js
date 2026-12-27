@@ -1,0 +1,388 @@
+/**
+ * DOERA AI — Universal Question Understanding, Normalization, High-Precision Routing
+ * & Response-Type Formatting Engine.
+ *
+ * Reusable, zero-external-API, zero-MongoDB module that works across ALL registered
+ * knowledge domains and dictionary modules:
+ *   1. Universal structural normalization ("hooks in react" -> "react hooks")
+ *   2. Detailed intent classification (40-type taxonomy subset)
+ *   3. Subjective recommendation & current/time-sensitive query handling
+ *   4. Clean display-math formula & calculation formatting ($$...$$)
+ *   5. Actionable how-to / skills answers & complete writing artifacts
+ *   6. Meaning-only response trimming (no unrequested synonyms/antonyms)
+ */
+
+const QUESTION_WRAPPER_RE = /^(?:please\s+|can\s+you\s+|could\s+you\s+|would\s+you\s+|i\s+want\s+to\s+(?:know|understand|learn)\s+)*(?:what\s+(?:is|are|was|were)(?:\s+(?:the\s+meaning\s+of|meant\s+by|a|an|the))?|what\s+does|explain|tell\s+me\s+(?:about|what)|define|meaning\s+of|describe|how\s+(?:does|do))\s+/i;
+
+const TRAILING_NOISE_RE = /\s*(?:\bin\s+simple\s+(?:english|words|terms)|in\s+detail|in\s+one\s+sentence|with\s+examples?|does|do|work|works|mean|means|study)\s*[?.!]*$/i;
+
+function singularizeToken(word = '') {
+  const w = String(word || '').toLowerCase();
+  if (w.length <= 3) return w;
+  if (w.endsWith('ies') && w.length > 4) return `${w.slice(0, -3)}y`;
+  if (w.endsWith('sses') || w.endsWith('ches') || w.endsWith('shes') || w.endsWith('xes')) {
+    return w.slice(0, -2);
+  }
+  if (w.endsWith('s') && !w.endsWith('ss') && !w.endsWith('us') && !w.endsWith('is')) {
+    return w.slice(0, -1);
+  }
+  return w;
+}
+
+/**
+ * Generates normalized canonical phrase candidates preserving ALL domain context words.
+ * Examples:
+ *   "What is hooks in React?"       -> ["hooks in react", "react hooks", "react hook"]
+ *   "What are components in React?" -> ["components in react", "react components", "react component"]
+ *   "What is DOM in React?"         -> ["dom in react", "react dom", "dom"]
+ *   "What is cells in biology?"     -> ["cells in biology", "biology cells", "biology cell"]
+ */
+export function getNormalizedConceptCandidates(rawText = '') {
+  let core = String(rawText || '')
+    .trim()
+    .replace(/[?!.]+$/g, '')
+    .replace(/\s+/g, ' ');
+
+  core = core.replace(QUESTION_WRAPPER_RE, '').trim();
+  core = core.replace(TRAILING_NOISE_RE, '').trim();
+  core = core.replace(/^(?:a|an|the)\s+/i, '').trim();
+
+  const lower = core.toLowerCase();
+  const candidates = new Set();
+  if (lower) candidates.add(lower);
+
+  // Invert prepositional phrase: "<X> in/of/for <Y>" -> "<Y> <X>" and "<Y> <singular X>"
+  const prepMatch = lower.match(/^([a-z0-9\s-]{2,40}?)\s+(?:in|of|for)\s+(?:the\s+)?([a-z0-9\s-]{2,30})$/i);
+  if (prepMatch) {
+    const x = prepMatch[1].trim();
+    const y = prepMatch[2].trim();
+    const sx = x.split(' ').map(singularizeToken).join(' ');
+    candidates.add(`${y} ${x}`);
+    candidates.add(`${y} ${sx}`);
+    if (x.length >= 3) candidates.add(x);
+  }
+
+  // Singular/plural swap of final token
+  const toks = lower.split(' ').filter(Boolean);
+  if (toks.length > 0) {
+    const last = toks[toks.length - 1];
+    const singLast = singularizeToken(last);
+    if (singLast !== last) {
+      candidates.add([...toks.slice(0, -1), singLast].join(' '));
+    }
+  }
+
+  return Array.from(candidates);
+}
+
+/**
+ * Universal detailed intent classifier (cleanly reusable across all domains).
+ */
+export function classifyDetailedIntent(rawText = '') {
+  const lower = String(rawText || '').toLowerCase().trim();
+  if (!lower) return 'GENERAL_CONVERSATION';
+
+  if (/\b(?:who\s+won|current(?:ly)?|today'?s|yesterday'?s|latest\s+(?:news|score|price|ranking|update)|live\s+score|right\s+now|exchange\s+rate|stock\s+price|hiring\s+now|2026\s+fifa|richest\s+person\s+now|who\s+is\s+currently)\b/i.test(lower)) {
+    return 'CURRENT_INFORMATION_REQUEST';
+  }
+  if (/\b(?:who\s+is\s+the\s+best|which\s+is\s+the\s+best|what\s+is\s+the\s+best|which\s+.+\s+is\s+better|best\s+(?:football|cricket|programming\s+language|mobile\s+phone|sport|game|movie|career))\b/i.test(lower)) {
+    return 'SUBJECTIVE_RECOMMENDATION';
+  }
+  if (/\b(?:synonyms?\s+(?:of|for))\b/i.test(lower)) return 'SYNONYMS';
+  if (/\b(?:antonyms?\s+(?:of|for)|opposite\s+(?:of|for))\b/i.test(lower)) return 'ANTONYMS';
+  if (/\b(?:pronounce|pronunciation)\b/i.test(lower)) return 'PRONUNCIATION';
+  if (/\b(?:translate|in\s+(?:tamil|telugu|malayalam|kannada|hindi))\b/i.test(lower)) return 'TRANSLATION';
+  if (/\b\d+\s*(?:mcqs?|multiple[\s-]+choice)\b/i.test(lower)) return 'MCQ_GENERATION';
+  if (/\b(?:calculate\s+(?:the\s+)?percentage|what\s+(?:percent|percentage)|\d+\s*%\s*of|\d+\s+out\s+of\s+\d+)\b/i.test(lower)) {
+    return 'CALCULATION';
+  }
+  if (/\b(?:formula|equation)\b/i.test(lower) || /\bhow\s+to\s+calculate\s+cgpa\b/i.test(lower)) {
+    return 'FORMULA';
+  }
+  if (/\b(?:write\s+(?:a|an)\s+(?:formal\s+)?(?:leave\s+letter|letter|speech|essay|poem|email|application))\b/i.test(lower)) {
+    return 'WRITING_REQUEST';
+  }
+  if (/\b(?:compare|difference\s+between|differences?\s+between|\bvs\b|versus)\b/i.test(lower)) {
+    return 'COMPARISON';
+  }
+  if (/\b(?:advantages?|disadvantages?|pros\s+and\s+cons)\b/i.test(lower)) {
+    return 'LIST_REQUEST';
+  }
+  if (/\b(?:how\s+(?:do\s+i|to)\s+become|what\s+skills\s+do\s+i\s+need\s+to\s+become)\b/i.test(lower)) {
+    return 'HOW_TO';
+  }
+  if (/\b(?:\d+|two|three|four|five|six|seven|eight|ten)\s+examples?\b/i.test(lower)) {
+    return 'MULTIPLE_EXAMPLES';
+  }
+  if (/\b(?:give\s+(?:me\s+)?an?\s+example|with\s+examples?|practical\s+example)\b/i.test(lower)) {
+    return 'EXAMPLE_REQUEST';
+  }
+  if (/\b(?:in\s+one\s+sentence)\b/i.test(lower)) return 'MEANING_ONLY';
+  if (/^\s*(?:what\s+(?:is|are)\s+the\s+meaning\s+of|meaning\s+of|define\s+[a-z][a-z\s-]{1,28}\.?$|what\s+(?:is|does)\s+[a-z][a-z\s-]{1,28}(?:\s+mean)?\??$)/i.test(lower)) {
+    return 'MEANING_ONLY';
+  }
+  if (/\b(?:in\s+simple\s+(?:english|words|terms)|simply)\b/i.test(lower)) return 'SIMPLE_EXPLANATION';
+  if (/\b(?:in\s+detail|detailed|elaborate)\b/i.test(lower)) return 'DETAILED_EXPLANATION';
+  return 'DEFINITION';
+}
+
+function fmt(n) {
+  return Number.isInteger(n) ? String(n) : Number(n.toFixed(4)).toString();
+}
+
+function buildDisplayFormulaAnswer(raw) {
+  const lower = String(raw || '').toLowerCase();
+
+  // Exact calculation: "Calculate the percentage of 45 out of 60" / "45 out of 60 as percentage"
+  const outOfMatch = lower.match(/\b(\d+(?:\.\d+)?)\s+out\s+of\s+(\d+(?:\.\d+)?)/i);
+  if (outOfMatch && /\b(?:percent(?:age)?|%)\b/i.test(lower)) {
+    const part = parseFloat(outOfMatch[1]);
+    const whole = parseFloat(outOfMatch[2]);
+    if (whole === 0) {
+      return `**Percentage Calculation**\n\nDivision by **0** is undefined, so a percentage out of **0** cannot be computed.`;
+    }
+    const pct = (part / whole) * 100;
+    return [
+      `**Percentage Calculation: ${part} out of ${whole}**`,
+      `$$\n\\text{Percentage} = \\left(\\frac{\\text{Part}}{\\text{Total}}\\right) \\times 100\n$$`,
+      `**Steps:**\n1. Divide the part by the total: \`${part} ÷ ${whole} = ${fmt(part / whole)}\`\n2. Multiply by 100: \`${fmt(part / whole)} × 100 = ${fmt(pct)}%\``,
+      `**Result:** **${fmt(pct)}%**`,
+    ].join('\n\n');
+  }
+
+  // CGPA formula
+  if (/\bcgpa\b/i.test(lower) && /\b(?:calculate|formula|how)\b/i.test(lower)) {
+    return [
+      `**CGPA Formula**`,
+      `$$\nCGPA = \\frac{\\sum (Credit \\times Grade\\ Point)}{\\sum Credits}\n$$`,
+      `**Variables:**\n- **Credit:** Assigned credit weight for each subject.\n- **Grade Point:** Numeric grade point earned in that subject (e.g., 0–10 or 0–4 scale depending on your university).`,
+      `**Example Calculation:**`,
+      `$$\nCGPA = \\frac{(4 \\times 9) + (3 \\times 8)}{4 + 3} = \\frac{60}{7} \\approx 8.57\n$$`,
+      `*Note: Some universities also publish an official CGPA-to-percentage conversion multiplier—check your institution’s academic handbook.*`,
+    ].join('\n\n');
+  }
+
+  // Speed formula
+  if (/\bspeed\s+formula\b/i.test(lower)) {
+    return [
+      `**Speed Formula**`,
+      `$$\nSpeed = \\frac{Distance}{Time}\n$$`,
+      `**Variables & Units:**\n- **Speed ($v$):** Distance covered per unit time (\`m/s\` or \`km/h\`).\n- **Distance ($d$):** Total path length traveled (\`m\` or \`km\`).\n- **Time ($t$):** Elapsed travel duration (\`s\` or \`h\`).`,
+      `**Example:** If a car travels **180 km** in **3 hours**:`,
+      `$$\nv = \\frac{180\\ \\text{km}}{3\\ \\text{h}} = 60\\ \\text{km/h}\n$$`,
+    ].join('\n\n');
+  }
+
+  // Area of a circle formula
+  if (/\barea\s+of\s+(?:a\s+)?circle\b/i.test(lower)) {
+    return [
+      `**Area of a Circle Formula**`,
+      `$$\nA = \\pi r^2\n$$`,
+      `**Variables:**\n- **A:** Area (in square units, e.g., \`cm²\` or \`m²\`).\n- **r:** Radius (distance from center to edge).\n- **π:** Mathematical constant ($\approx 3.14159$).`,
+      `**Example:** For a circle with radius \`r = 7 m\`:`,
+      `$$\nA = \\pi (7)^2 = 49\\pi \\approx 153.94\\ \\text{m}^2\n$$`,
+    ].join('\n\n');
+  }
+
+  // Pythagorean theorem
+  if (/\bpythagorean\s+theorem\b/i.test(lower)) {
+    return [
+      `**Pythagorean Theorem**`,
+      `In any **right-angled triangle**, the square of the **hypotenuse** ($c$, the side opposite the $90^\\circ$ angle) equals the sum of the squares of the other two legs ($a$ and $b$):`,
+      `$$\na^2 + b^2 = c^2\n$$`,
+      `**Example:** If \`a = 3\` and \`b = 4\`:`,
+      `$$\nc = \\sqrt{3^2 + 4^2} = \\sqrt{9 + 16} = \\sqrt{25} = 5\n$$`,
+    ].join('\n\n');
+  }
+
+  // Probability formula
+  if (/\bprobability\s+formula\b/i.test(lower)) {
+    return [
+      `**Probability Formula**`,
+      `$$\nP(E) = \\frac{\\text{Number of favorable outcomes}}{\\text{Total number of equally likely outcomes}}\n$$`,
+      `**Key Rules:**\n- Probability always lies between **0** (impossible) and **1** (certain).\n- Complement rule: $P(E') = 1 - P(E)$.`,
+      `**Example:** Rolling an even number (2, 4, or 6) on a fair 6-sided die:`,
+      `$$\nP(\\text{even}) = \\frac{3}{6} = 0.5\\ (50\\%)\n$$`,
+    ].join('\n\n');
+  }
+
+  // Photosynthesis equation
+  if (/\bphotosynthesis\b/i.test(lower) && /\bequation\b/i.test(lower)) {
+    return [
+      `**Photosynthesis**`,
+      `**Photosynthesis** is the process by which green plants, algae, and certain bacteria use **sunlight**, **chlorophyll**, **water**, and **carbon dioxide** to produce **glucose** (chemical energy) and release **oxygen**.`,
+      `$$\n6CO_2 + 6H_2O + \\text{light energy} \\xrightarrow{\\text{chlorophyll}} C_6H_{12}O_6 + 6O_2\n$$`,
+      `**In simple words:** Plants absorb sunlight, air ($CO_2$), and water ($H_2O$) to make their own food (glucose) while giving off oxygen ($O_2$).`,
+    ].join('\n\n');
+  }
+
+  return null;
+}
+
+function buildSubjectiveRecommendation(raw) {
+  const lower = String(raw || '').toLowerCase();
+
+  if (/\bfootball|soccer\b/i.test(lower) && /\bplayer\b/i.test(lower)) {
+    return [
+      `**Who Is the Best Football Player?**`,
+      `There is **no single universally agreed answer**, because "best" is subjective and depends on which **criteria** and **era** you prioritize:`,
+      `- **All-time greatness:** Debates commonly compare players like **Lionel Messi**, **Cristiano Ronaldo**, **Pelé**, and **Diego Maradona** based on career goals, trophies, longevity, World Cup impact, and playing style.\n- **Current form / active rankings:** Standings, awards, and match statistics change continuously, and I do not have live access to today’s sports rankings.`,
+      `Are you asking about **all-time greats**, a specific **position**, or a **particular league/era**?`,
+    ].join('\n\n');
+  }
+
+  if (/\bprogramming\s+language\b/i.test(lower)) {
+    return [
+      `**Which Is the Best Programming Language?**`,
+      `There is **no single best programming language**—the right choice depends on what you want to build:`,
+      `| Goal | Strong Choices | Why |\n| --- | --- | --- |\n| Web Frontend | **JavaScript / TypeScript** | Runs natively in every browser |\n| AI / Data Science | **Python** | Rich ML, data, and scientific libraries |\n| Mobile Apps | **Kotlin (Android) / Swift (iOS)** | First-class native platform support |\n| Enterprise Backend | **Java / C# / Go** | Performance, typing, and mature ecosystems |\n| Systems / Embedded | **C / C++ / Rust** | Low-level memory and hardware control |`,
+      `Which **project type or career goal** are you choosing a language for?`,
+    ].join('\n\n');
+  }
+
+  if (/\bsport\b/i.test(lower) && /\bfitness\b/i.test(lower)) {
+    return [
+      `**What Is the Best Sport for Fitness?**`,
+      `The best sport depends on which **fitness goal** you prioritize and what you will enjoy consistently:`,
+      `- **Full-body cardio & low joint impact:** **Swimming** or **rowing**.\n- **Agility, reflexes & endurance:** **Badminton**, **tennis**, or **basketball**.\n- **Stamina & leg strength:** **Football (soccer)**, **cycling**, or **running**.\n- **Strength & flexibility:** **Gymnastics**, **martial arts**, or **climbing**.`,
+      `Consistency beats intensity—the best sport is usually the one you genuinely look forward to playing weekly.`,
+    ].join('\n\n');
+  }
+
+  return [
+    `There is **no single universally agreed "best" choice** for **"${raw.replace(/\?+$/g, '').trim()}"**, because the answer depends on your priorities (budget, goals, performance, ease of use, or personal preference).`,
+    `If you share the **criteria that matter most to you**, I can give you a balanced, structured comparison.`,
+  ].join('\n\n');
+}
+
+function buildCurrentInfoNotice(raw) {
+  return [
+    `I cannot reliably verify **current, live, or post-cutoff information** for **"${raw.replace(/\?+$/g, '').trim()}"** from my offline knowledge library.`,
+    `Static offline datasets do not contain real-time match results, live scores, current market rankings, exchange rates, or breaking news—and I will not guess or invent an unverified answer.`,
+    `Please check an official or live news/sports/financial source for the latest verified update.`,
+  ].join('\n\n');
+}
+
+function buildFullStackRoadmapAnswer() {
+  return [
+    `**Skills Needed to Become a Full Stack Developer**`,
+    `A **full stack developer** builds both the user-facing **frontend** and the server-side **backend**, plus connects databases and deployment pipelines. Follow this practical step-by-step path:`,
+    `1. **Web Fundamentals:** Master **HTML** (semantic structure), **CSS** (Flexbox, Grid, responsive design), and modern **JavaScript (ES6+)**.\n2. **Frontend Framework:** Learn a modern UI library such as **React**, **Vue**, or **Angular**, including **components**, **props**, **state**, and **hooks**.\n3. **Version Control:** Use **Git** and **GitHub/GitLab** (branching, pull requests, code reviews).\n4. **Backend Development:** Pick one server stack (e.g., **Node.js + Express**, **Python + Django/FastAPI**, or **Java + Spring Boot**) to handle routing, validation, and authentication.\n5. **APIs:** Design and consume **REST APIs** (HTTP methods, status codes, JSON, auth tokens/JWT).\n6. **Databases:** Understand relational (**PostgreSQL / MySQL**) and document (**MongoDB**) databases, schema design, and CRUD queries.\n7. **Testing & Debugging:** Write unit and integration tests (**Jest**, **Vitest**, or **pytest**) and inspect network/console errors.\n8. **Deployment & Basics of DevOps:** Deploy real apps using cloud platforms, environment variables, HTTPS, and CI/CD pipelines.\n9. **Problem-Solving & Projects:** Build 2–3 complete end-to-end projects (e.g., auth + CRUD + dashboard + deployed live link).`,
+  ].join('\n\n');
+}
+
+function buildFormalLeaveLetter() {
+  return [
+    `**Formal Leave Application Letter**`,
+    `[Your Name]\n[Your Roll Number / Employee ID]\n[Your Department / Class]\n[Date]`,
+    `To,\nThe [Principal / Manager / HOD],\n[Institution / Company Name],\n[Location]`,
+    `**Subject:** Request for Leave from [Start Date] to [End Date]`,
+    `Respected [Sir/Madam / Title & Name],`,
+    `I am writing to formally request leave for **[Number of Days] day(s)**, from **[Start Date]** to **[End Date]**, due to **[brief reason, e.g., personal / medical commitment]**.`,
+    `I will ensure that all pending assignments/tasks are updated before my absence and will catch up promptly upon returning on **[Return Date]**. Please let me know if any additional information is required.`,
+    `Thank you for your understanding and consideration.`,
+    `Yours sincerely,\n**[Your Name]**\n[Contact Number / Email]`,
+  ].join('\n\n');
+}
+
+/**
+ * High-precision universal handler invoked BEFORE weak domain fallbacks or WordNet.
+ * Returns { handled: true, conversationalIntent, response, topicId, topicTitle, listedItems } or null.
+ */
+export function handleUniversalHighPrecisionQuery(rawText = '', convState = {}) {
+  const raw = String(rawText || '').trim();
+  if (!raw) return null;
+  const lower = raw.toLowerCase();
+
+  // Never interfere with local service, email, data analytics, doc analysis, or planning!
+  if (/\b(?:near\s+me|nearby|closest|nearest|around\s+me|csv|excel|spreadsheet|dataframe|variance|standard\s+deviation|hackathon|symposium|conference|execution\s+plan|draft\s+(?:an?\s+)?email|send\s+(?:an?\s+)?email|pdf|docx|pptx|uploaded)\b/i.test(lower)) {
+    return null;
+  }
+
+  const detailedIntent = classifyDetailedIntent(raw);
+
+  // 1. Time-sensitive / live / current-event questions -> honest offline notice (ZERO hallucination!)
+  if (detailedIntent === 'CURRENT_INFORMATION_REQUEST') {
+    return {
+      handled: true,
+      conversationalIntent: 'GENERAL_QUESTION',
+      response: buildCurrentInfoNotice(raw),
+      topicId: null,
+      topicTitle: null,
+      listedItems: [],
+    };
+  }
+
+  // 2. Subjective "best / which is better" recommendation questions -> balanced criteria answer!
+  if (detailedIntent === 'SUBJECTIVE_RECOMMENDATION') {
+    return {
+      handled: true,
+      conversationalIntent: 'GENERAL_QUESTION',
+      response: buildSubjectiveRecommendation(raw),
+      topicId: null,
+      topicTitle: null,
+      listedItems: [],
+    };
+  }
+
+  // 3. Display-math formula & exact percentage-out-of-Y calculations!
+  const formulaOut = buildDisplayFormulaAnswer(raw);
+  if (formulaOut) {
+    return {
+      handled: true,
+      conversationalIntent: detailedIntent === 'CALCULATION' ? 'CALCULATION' : 'EDUCATIONAL_QUESTION',
+      response: formulaOut,
+      topicId: null,
+      topicTitle: null,
+      listedItems: [],
+    };
+  }
+
+  // 4. Actionable "How do I become a full stack developer?" / "What skills do I need..."
+  if (/\b(?:how\s+(?:do\s+i|to)\s+become|what\s+skills\s+do\s+i\s+need\s+to\s+become)\b.*\bfull[\s-]?stack\s+develop(?:er|ment)\b/i.test(lower)) {
+    return {
+      handled: true,
+      conversationalIntent: 'HOW_TO_GUIDE',
+      response: buildFullStackRoadmapAnswer(),
+      topicId: 'full_stack_development',
+      topicTitle: 'Full Stack Development',
+      listedItems: [],
+    };
+  }
+
+  // 5. Complete formal leave letter artifact (instead of formatting description!)
+  if (/\bwrite\s+(?:a|an)\s+(?:formal\s+)?leave\s+letter\b/i.test(lower)) {
+    return {
+      handled: true,
+      conversationalIntent: 'CREATIVE_REQUEST',
+      response: buildFormalLeaveLetter(),
+      topicId: 'writing:formal_leave_letter',
+      topicTitle: 'Formal Leave Letter',
+      listedItems: [],
+    };
+  }
+
+  return null;
+}
+
+/**
+ * Strips unrequested extra dictionary sections (synonyms, antonyms, examples, etc.)
+ * when the user explicitly asked for MEANING_ONLY (e.g., "What is adaptability?", "Define adaptability in one sentence.").
+ */
+export function enforceResponseTypeFormat(answer = '', rawText = '') {
+  const text = String(answer || '').trim();
+  if (!text) return text;
+  const detailed = classifyDetailedIntent(rawText);
+
+  if (detailed === 'MEANING_ONLY') {
+    // Strip unrequested Antonyms / Synonyms / Related / Etymology blocks from simple meaning replies
+    const cleaned = text
+      .split(/\n{2,}/)
+      .filter((block) => !/^\*\*(?:Antonyms|Synonyms|Related(?:\s+Words|\s+Forms|\s+Concepts)?|Opposites?|Etymology|In\s+simple\s+English|Example|Examples)\s*:\*\*/i.test(block.trim()))
+      .join('\n\n')
+      .trim();
+    return cleaned || text;
+  }
+
+  return text;
+}
