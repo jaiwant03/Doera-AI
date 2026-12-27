@@ -1,15 +1,15 @@
 {
   "schemaVersion": "2.0.0",
-  "manifestVersion": "2.8.0",
+  "manifestVersion": "2.9.0",
   "lastUpdated": "2026-12-27",
   "storageBackend": "file-based-only (zero MongoDB dictionary/concept storage)",
   "dictionaryRoot": "backend/data/dictionary",
   "totals": {
     "localJsonDatasets": 131,
-    "populatedDatasets": 81,
-    "scaffoldDatasets": 50,
-    "localJsonRecords": 19005,
-    "localJsonBytes": 30225336,
+    "populatedDatasets": 91,
+    "scaffoldDatasets": 40,
+    "localJsonRecords": 20034,
+    "localJsonBytes": 32389240,
     "localJsonByCategory": {
       "abbreviations": 1098,
       "vocabulary": 2402,
@@ -24,7 +24,7 @@
       "entertainment": 1037,
       "society": 1038,
       "practical": 1048,
-      "environment": 0,
+      "environment": 1029,
       "creative": 0,
       "reasoning": 0,
       "general": 0,
@@ -3084,20 +3084,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 110,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 110
       },
-      "byteSize": 1407,
+      "byteSize": 236174,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
-      "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "datasetVersion": "1.0.0",
+      "lastUpdated": "2026-12-27",
+      "provenance": "DOERA AI Verified Zoology & Ornithology Reference (binomial taxonomy & general IUCN-aligned status only where widely established; verify current IUCN Red List assessments officially)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 67,
+      "contentStatus": "populated",
+      "searchPriority": 39,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -3121,20 +3121,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 108,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 108
       },
-      "byteSize": 1385,
+      "byteSize": 231318,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
-      "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "datasetVersion": "1.0.0",
+      "lastUpdated": "2026-12-27",
+      "provenance": "DOERA AI Verified Botany, Mycology & Microbiology Reference (binomial names & evergreen physiology; medicinal plants listed educationally only, NOT medical prescriptions)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 67,
+      "contentStatus": "populated",
+      "searchPriority": 39,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -3158,20 +3158,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 102,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 102
       },
-      "byteSize": 1399,
+      "byteSize": 213971,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
-      "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "datasetVersion": "1.0.0",
+      "lastUpdated": "2026-12-27",
+      "provenance": "DOERA AI Verified Ecology & Environmental Science Reference (IPCC/UNEP-aligned evergreen science; no live daily sensor/AQI figures)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 67,
+      "contentStatus": "populated",
+      "searchPriority": 39,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -3195,20 +3195,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 101,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 101
       },
-      "byteSize": 1372,
+      "byteSize": 207136,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
-      "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "datasetVersion": "1.0.0",
+      "lastUpdated": "2026-12-27",
+      "provenance": "DOERA AI Verified Agriculture & Agronomy Reference (FAO/ICAR-aligned evergreen practices; no live market crop prices or subsidy rates)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 67,
+      "contentStatus": "populated",
+      "searchPriority": 39,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -3232,20 +3232,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 105,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 105
       },
-      "byteSize": 1420,
+      "byteSize": 217519,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
-      "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "datasetVersion": "1.0.0",
+      "lastUpdated": "2026-12-27",
+      "provenance": "DOERA AI Verified Physical & World Geography Reference (evergreen Earth features & established geographic definitions; verify live geopolitical/border updates officially)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 67,
+      "contentStatus": "populated",
+      "searchPriority": 39,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -3269,20 +3269,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 102,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 102
       },
-      "byteSize": 1362,
+      "byteSize": 213622,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
-      "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "datasetVersion": "1.0.0",
+      "lastUpdated": "2026-12-27",
+      "provenance": "DOERA AI Verified Marine Biology & Oceanography Reference (NOAA/IUCN-aligned general ranges & binomials; verify live IUCN assessments officially)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 67,
+      "contentStatus": "populated",
+      "searchPriority": 39,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -3306,20 +3306,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 100,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 100
       },
-      "byteSize": 1394,
+      "byteSize": 200440,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
-      "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "datasetVersion": "1.0.0",
+      "lastUpdated": "2026-12-27",
+      "provenance": "DOERA AI Verified Entomology & Invertebrate Zoology Reference (established binomials & orders; no fabricated conservation statuses)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 67,
+      "contentStatus": "populated",
+      "searchPriority": 39,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -3343,20 +3343,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 102,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 102
       },
-      "byteSize": 1437,
+      "byteSize": 218720,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
-      "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "datasetVersion": "1.0.0",
+      "lastUpdated": "2026-12-27",
+      "provenance": "DOERA AI Verified Biodiversity & Conservation Reference (IUCN/CBD/UNESCO-aligned evergreen principles; verify current legal listings & exact status updates officially)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 67,
+      "contentStatus": "populated",
+      "searchPriority": 39,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -3380,20 +3380,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 99,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 99
       },
-      "byteSize": 1415,
+      "byteSize": 220633,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
-      "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "datasetVersion": "1.0.0",
+      "lastUpdated": "2026-12-27",
+      "provenance": "DOERA AI Verified Meteorology & Atmospheric Science Reference (WMO/NOAA-aligned evergreen physics; NEVER supplies live local weather forecasts)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 67,
+      "contentStatus": "populated",
+      "searchPriority": 39,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",
@@ -3417,20 +3417,20 @@
       "language": [
         "en"
       ],
-      "recordCount": 0,
+      "recordCount": 100,
       "recordCountUnit": "records",
       "breakdown": {
-        "records": 0
+        "records": 100
       },
-      "byteSize": 1405,
+      "byteSize": 218367,
       "schemaVersion": "1.0.0",
-      "datasetVersion": "0.1.0",
-      "lastUpdated": "2026-12-26",
-      "provenance": "DOERA AI General-Purpose Knowledge Library Schema (architecture scaffold — awaiting verified content)",
+      "datasetVersion": "1.0.0",
+      "lastUpdated": "2026-12-27",
+      "provenance": "DOERA AI Verified Natural Resources & Energy Reference (IEA/UNEP-aligned evergreen concepts; no live commodity prices or fuel rates)",
       "license": "Original DOERA AI Reference Schema (CC0-1.0 compatible)",
       "validationStatus": "valid",
-      "contentStatus": "scaffold_empty",
-      "searchPriority": 67,
+      "contentStatus": "populated",
+      "searchPriority": 39,
       "supportedLookupTypes": [
         "exact_id",
         "normalized_alias",

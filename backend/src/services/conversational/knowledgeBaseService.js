@@ -58,6 +58,12 @@ import {
   getPracticalTopicById,
   isExplicitPracticalTrigger,
 } from './practicalSupportService.js';
+import {
+  answerEnvironmentQuery,
+  findEnvironmentRecord,
+  getEnvironmentTopicById,
+  isExplicitEnvironmentTrigger,
+} from './environmentSupportService.js';
 
 const KNOWLEDGE_TOPICS = {
   artificial_intelligence: {
@@ -627,6 +633,9 @@ function getTopicById(id) {
   if (String(id).startsWith('prac:')) {
     return getPracticalTopicById(id);
   }
+  if (String(id).startsWith('env:')) {
+    return getEnvironmentTopicById(id);
+  }
   if (KNOWLEDGE_TOPICS[id]) return KNOWLEDGE_TOPICS[id];
   const fileConcept = getConceptById(id);
   return fileConcept ? adaptConceptEntry(fileConcept) : null;
@@ -681,6 +690,13 @@ export function findKnowledgeTopic(query = '') {
     if (pracPriorityHit && pracPriorityHit.score >= 60) {
       const adapted = getPracticalTopicById(`prac:${pracPriorityHit.record.id}`);
       if (adapted) return { id: `prac:${pracPriorityHit.record.id}`, entry: adapted };
+    }
+  }
+  if (isExplicitEnvironmentTrigger(query)) {
+    const envPriorityHit = findEnvironmentRecord(query);
+    if (envPriorityHit && envPriorityHit.score >= 60) {
+      const adapted = getEnvironmentTopicById(`env:${envPriorityHit.record.id}`);
+      if (adapted) return { id: `env:${envPriorityHit.record.id}`, entry: adapted };
     }
   }
   let best = null;
@@ -745,6 +761,11 @@ export function findKnowledgeTopic(query = '') {
       if (pracHit && pracHit.score >= 82) {
         const adapted = getPracticalTopicById(`prac:${pracHit.record.id}`);
         if (adapted) return { id: `prac:${pracHit.record.id}`, entry: adapted };
+      }
+      const envHit = findEnvironmentRecord(query);
+      if (envHit && envHit.score >= 82) {
+        const adapted = getEnvironmentTopicById(`env:${envHit.record.id}`);
+        if (adapted) return { id: `env:${envHit.record.id}`, entry: adapted };
       }
     }
   }
@@ -831,6 +852,14 @@ export function answerGeneralQuestion(query = '', convState = {}) {
     const pracPriority = answerPracticalQuery(raw, convState, { allowFallbackMatch: false });
     if (pracPriority && pracPriority.handled) {
       return pracPriority;
+    }
+  }
+
+  // 0a8. Explicit Natural World & Environment triggers ONLY (evergreen science only; no live forecasts)
+  if (isExplicitEnvironmentTrigger(raw)) {
+    const envPriority = answerEnvironmentQuery(raw, convState, { allowFallbackMatch: false });
+    if (envPriority && envPriority.handled) {
+      return envPriority;
     }
   }
 
@@ -1030,6 +1059,10 @@ export function answerGeneralQuestion(query = '', convState = {}) {
       if (pracFallback && pracFallback.handled) {
         return pracFallback;
       }
+      const envFallback = answerEnvironmentQuery(raw, convState, { allowFallbackMatch: true });
+      if (envFallback && envFallback.handled) {
+        return envFallback;
+      }
     }
 
     return {
@@ -1092,6 +1125,14 @@ export function answerGeneralQuestion(query = '', convState = {}) {
     const pracStyled = answerPracticalQuery(raw, convState, { allowFallbackMatch: true });
     if (pracStyled && pracStyled.handled) {
       return pracStyled;
+    }
+  }
+
+  // If the matched topic is an environment record (including multi-turn pronoun follow-ups), render scientific guide!
+  if (matched.entry?.isEnvironmentRecord && matched.entry.environmentRecord) {
+    const envStyled = answerEnvironmentQuery(raw, convState, { allowFallbackMatch: true });
+    if (envStyled && envStyled.handled) {
+      return envStyled;
     }
   }
 

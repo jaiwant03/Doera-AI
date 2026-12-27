@@ -25,6 +25,7 @@ import { isHealthQuestion } from './conversational/healthSupportService.js';
 import { isEntertainmentQuestion } from './conversational/entertainmentSupportService.js';
 import { isSocietyQuestion } from './conversational/societySupportService.js';
 import { isPracticalQuestion } from './conversational/practicalSupportService.js';
+import { isEnvironmentQuestion } from './conversational/environmentSupportService.js';
 
 export const CATEGORIES = {
   RESEARCH: 'RESEARCH',
@@ -173,6 +174,7 @@ class UniversalIntentService {
     const isEntertainmentQuery = !hasAttachments && !hasSpreadsheetAttachment && !hasImageAttachment && isEntertainmentQuestion(text);
     const isSocietyQuery = !hasAttachments && !hasSpreadsheetAttachment && !hasImageAttachment && isSocietyQuestion(text);
     const isPracticalQuery = !hasAttachments && !hasSpreadsheetAttachment && !hasImageAttachment && isPracticalQuestion(text);
+    const isEnvironmentQuery = !hasAttachments && !hasSpreadsheetAttachment && !hasImageAttachment && isEnvironmentQuestion(text);
     const isConceptQuestionShape = /^\s*(?:what\s+(?:is|are|does)|explain|define|describe|tell\s+me\s+(?:about|the\s+meaning)|meaning\s+of)\b/i.test(lower);
     const isLinguisticMeaning =
       !hasSpreadsheetAttachment &&
@@ -184,6 +186,7 @@ class UniversalIntentService {
         isEntertainmentQuery ||
         isSocietyQuery ||
         isPracticalQuery ||
+        isEnvironmentQuery ||
         /^\s*i\s+mean\b/i.test(lower) ||
         (isConceptQuestionShape && (Boolean(findConceptByPhrase(text)) || Boolean(findGrammarTopic(text)) || Boolean(findEntityEntry(text)))) ||
         Boolean(findConfusablePair(text)) ||
@@ -331,6 +334,7 @@ class UniversalIntentService {
         (isEntertainmentQuery && !isMissionPlanning && !isRoadmapPlanning && !isBudgetOnly && !isEmailDraftOnly && !isEmailSendExplicit) ||
         (isSocietyQuery && !isMissionPlanning && !isRoadmapPlanning && !isBudgetOnly && !isEmailDraftOnly && !isEmailSendExplicit) ||
         (isPracticalQuery && !isMissionPlanning && !isRoadmapPlanning && !isBudgetOnly && !isEmailDraftOnly && !isEmailSendExplicit) ||
+        (isEnvironmentQuery && !isMissionPlanning && !isRoadmapPlanning && !isBudgetOnly && !isEmailDraftOnly && !isEmailSendExplicit) ||
         (isLinguisticMeaning && (convIntent === CONVERSATIONAL_INTENTS.CONCEPT_EXPLANATION || convIntent === CONVERSATIONAL_INTENTS.EDUCATIONAL_QUESTION || convIntent === CONVERSATIONAL_INTENTS.FOLLOW_UP_QUESTION)) ||
         (convIntent === CONVERSATIONAL_INTENTS.COMPARISON && !/\b(?:near|nearby|clinic|hospital|restaurant|hotel|shop|store|plumber|electrician|dentist|repair|service\s+cent(?:er|re))\b/i.test(lower))
       );

@@ -20,6 +20,7 @@ import { answerHealthQuery, isExplicitHealthTrigger } from './healthSupportServi
 import { answerEntertainmentQuery, isExplicitEntertainmentTrigger } from './entertainmentSupportService.js';
 import { answerSocietyQuery, isExplicitSocietyTrigger } from './societySupportService.js';
 import { answerPracticalQuery, isExplicitPracticalTrigger, isLivePracticalQuery } from './practicalSupportService.js';
+import { answerEnvironmentQuery, isExplicitEnvironmentTrigger, isLiveEnvironmentQuery } from './environmentSupportService.js';
 
 export const CONVERSATIONAL_INTENTS = {
     GREETING: 'GREETING',
@@ -615,6 +616,21 @@ export function generateConversationalResponse(text = '', options = {}) {
         }
     }
 
+    // 2a-live-env. Honest offline boundary for live weather forecasts, current temperature/AQI, or active cyclone tracks
+    if (isLiveEnvironmentQuery(trimmed)) {
+        const envLive = answerEnvironmentQuery(trimmed, convState, { allowFallbackMatch: false });
+        if (envLive && envLive.handled) {
+            return {
+                conversationalIntent: CONVERSATIONAL_INTENTS.EDUCATIONAL_QUESTION,
+                response: envLive.answer,
+                topicId: envLive.topicId || convState.lastTopicId || null,
+                topicTitle: envLive.topicTitle || convState.lastTopicTitle || null,
+                lastDictionaryWord: null,
+                listedItems: [],
+            };
+        }
+    }
+
     // 2b. High-priority explicit Education domain requests (e.g., CGPA, SGPA, 12-mark DBMS, 20 Biology MCQs, 7-day timetable, placement interviews, recursion with examples)
     if (isExplicitEducationTrigger(trimmed)) {
         const eduDirect = answerEducationQuery(trimmed, convState, { allowFallbackMatch: false });
@@ -729,6 +745,23 @@ export function generateConversationalResponse(text = '', options = {}) {
                 lastDictionaryWord: null,
                 listedItems: pracDirect.listedItems && pracDirect.listedItems.length > 0
                     ? pracDirect.listedItems
+                    : (convState.lastListedItems || []),
+            };
+        }
+    }
+
+    // 2i. High-priority explicit Natural World, Environment, Geography, Agriculture & Weather requests (evergreen science only!)
+    if (isExplicitEnvironmentTrigger(trimmed)) {
+        const envDirect = answerEnvironmentQuery(trimmed, convState, { allowFallbackMatch: false });
+        if (envDirect && envDirect.handled) {
+            return {
+                conversationalIntent: CONVERSATIONAL_INTENTS.EDUCATIONAL_QUESTION,
+                response: envDirect.answer,
+                topicId: envDirect.topicId || convState.lastTopicId || null,
+                topicTitle: envDirect.topicTitle || convState.lastTopicTitle || null,
+                lastDictionaryWord: null,
+                listedItems: envDirect.listedItems && envDirect.listedItems.length > 0
+                    ? envDirect.listedItems
                     : (convState.lastListedItems || []),
             };
         }

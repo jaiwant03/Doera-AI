@@ -1,6 +1,6 @@
 # DOERA AI — General-Purpose Offline Knowledge Library Architecture
 
-> **Status Notice:** Of the 12 domain directories introduced in this architecture expansion, **`education/` (`10` files, `1,154` records)**, **`career/` (`10` files, `1,082` records)**, **`lifestyle/` (`10` files, `1,035` records)**, **`health/` (`10` files, `1,034` records)**, **`entertainment/` (`10` files, `1,037` records)**, **`society/` (`10` files, `1,038` records)**, and **`practical/` (`10` files, `1,048` records)** are now populated (`contentStatus: "populated"`). The remaining **5 domains (`50` files)** remain **empty scaffolds only (`records: []`, `recordCount: 0`)** awaiting separate content prompts.
+> **Status Notice:** Of the 12 domain directories introduced in this architecture expansion, **`education/` (`10` files, `1,154` records)**, **`career/` (`10` files, `1,082` records)**, **`lifestyle/` (`10` files, `1,035` records)**, **`health/` (`10` files, `1,034` records)**, **`entertainment/` (`10` files, `1,037` records)**, **`society/` (`10` files, `1,038` records)**, **`practical/` (`10` files, `1,048` records)**, and **`environment/` (`10` files, `1,029` records)** are now populated (`contentStatus: "populated"`). The remaining **4 domains (`40` files)** remain **empty scaffolds only (`records: []`, `recordCount: 0`)** awaiting separate content prompts.
 
 All datasets are stored strictly as local UTF-8 JSON files under `backend/data/dictionary/` (zero MongoDB dictionary storage, zero external AI APIs, zero downloaded LLM weights).
 
@@ -142,17 +142,17 @@ All new files follow the versioned `schemaVersion: "1.0.0"` container:
 - `practical/digital_literacy.json` — Digital Literacy *(105 records)*
 - `practical/consumer_awareness.json` — Consumer Awareness *(102 records)*
 
-#### `environment/` — Environment, Geography and Living Things (priority 67, 10 files)
-- `environment/animals_and_birds.json` — Animals and Birds *(0 records, scaffold)*
-- `environment/plants_and_nature.json` — Plants and Nature *(0 records, scaffold)*
-- `environment/ecology_and_environment.json` — Ecology and Environment *(0 records, scaffold)*
-- `environment/agriculture.json` — Agriculture *(0 records, scaffold)*
-- `environment/geography_and_places.json` — Geography and Places *(0 records, scaffold)*
-- `environment/marine_life.json` — Marine Life *(0 records, scaffold)*
-- `environment/insects_and_wildlife.json` — Insects and Wildlife *(0 records, scaffold)*
-- `environment/biodiversity_and_conservation.json` — Biodiversity and Conservation *(0 records, scaffold)*
-- `environment/weather_and_climate.json` — Weather and Climate *(0 records, scaffold)*
-- `environment/natural_resources.json` — Natural Resources *(0 records, scaffold)*
+#### `environment/` — Environment, Geography and Living Things (priority 39, 10 files — **POPULATED: 1,029 records**)
+- `environment/animals_and_birds.json` — Animals and Birds *(110 records)*
+- `environment/insects_and_wildlife.json` — Insects and Wildlife *(100 records)*
+- `environment/marine_life.json` — Marine Life *(102 records)*
+- `environment/plants_and_nature.json` — Plants and Nature *(108 records)*
+- `environment/ecology_and_environment.json` — Ecology and Environment *(102 records)*
+- `environment/biodiversity_and_conservation.json` — Biodiversity and Conservation *(102 records)*
+- `environment/geography_and_places.json` — Geography and Places *(105 records)*
+- `environment/agriculture.json` — Agriculture *(101 records)*
+- `environment/weather_and_climate.json` — Weather and Climate *(99 records)*
+- `environment/natural_resources.json` — Natural Resources *(100 records)*
 
 #### `creative/` — Creative Knowledge and Content Creation (priority 68, 10 files)
 - `creative/creative_writing.json` — Creative Writing *(0 records, scaffold)*
