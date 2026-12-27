@@ -403,6 +403,38 @@ function formatEntityByFacet(resolved, facet = 'biography') {
 }
 
 /**
+ * Universal Final Answer Grounding Gate:
+ * Rejects clearly cross-domain mismatched answers (e.g., Physics Vector math returned for a React query).
+ */
+export function isAnswerDomainGrounded(rawQuery = '', topicId = '', topicTitle = '', responseText = '') {
+  const q = String(rawQuery || '').toLowerCase();
+  const ans = `${topicTitle || ''} ${responseText || ''}`.toLowerCase();
+
+  // Explicit software/web framework query must NEVER return Physics/Math/Biology/History/Geography topics
+  const isWebFrameworkAsk = /\b(?:react|reactjs|next\.?js|angular|vue|vuejs|svelte|redux|jsx|tsx|express\.?js|node\.?js|mongodb|graphql|typescript|webpack|vite)\b/i.test(q);
+  if (isWebFrameworkAsk && !/\b(?:vector|dot product|cross product|physics|mitosis|meiosis|photosynthesis|planet|solar system|history of india|world war)\b/i.test(q)) {
+    if (/\b(?:vector addition|dot product|cross product|scalar vs vector|mitosis|meiosis|photosynthesis|thermodynamics|newton'?s laws?)\b/i.test(ans)) {
+      return false;
+    }
+  }
+
+  // Explicit math query must NEVER return React component explanations
+  const isMathAsk = /\b(?:vector addition|dot product|cross product|quadratic equation|eigenvalue|derivative|integral|matrix multiplication)\b/i.test(q);
+  if (isMathAsk && !/\breact\b/i.test(q)) {
+    if (/\b(?:react hooks|usecontext|usestate|controlled component|uncontrolled component|jsx)\b/i.test(ans)) {
+      return false;
+    }
+  }
+
+  // Never leak internal exam-writing strategy instructions as factual answers
+  if (/always score fastest|examiners love instant apples-to-apples/i.test(responseText) && !/\b(?:exam\s+tip|how\s+to\s+(?:write|format))\b/i.test(q)) {
+    return false;
+  }
+
+  return true;
+}
+
+/**
  * Deterministic factual & quality check for generated answers.
  */
 export function validateAnswerAgainstQuery(query = '', answer = '', { expectedEntity = '', forbiddenTerms = [] } = {}) {
@@ -482,6 +514,22 @@ function handleMultiDomainQuery(raw = '') {
 }
 
 const COMPARISON_TABLES = [
+  {
+    re: /\bcontrolled\b.*\buncontrolled\b|\buncontrolled\b.*\bcontrolled\b/i,
+    title: 'Controlled vs Uncontrolled Components in React',
+    topicId: 'cmp:react_controlled_vs_uncontrolled',
+    colA: 'Controlled Components',
+    colB: 'Uncontrolled Components',
+    rows: [
+      ['Source of Truth', 'React **state** (`useState`) holds the input value.', 'The **DOM element** itself stores its own value internally.'],
+      ['Reading the Value', 'Read directly from React state at any time.', 'Read on demand using a **ref** (`useRef`, `inputRef.current.value`).'],
+      ['Updating the Value', 'Updated via an `onChange` handler calling the state setter.', 'Updated natively by the browser as the user types.'],
+      ['Validation & Control', 'Easy instant validation, formatting, and conditional disabling.', 'Validation typically runs on form submit.'],
+      ['Typical Setup', '`<input value={name} onChange={e => setName(e.target.value)} />`', '`<input defaultValue="Sam" ref={inputRef} />`'],
+      ['Best For', 'Complex forms needing live validation, sync, or dynamic UI.', 'Simple forms, file inputs (`<input type="file" />`), or quick prototypes.'],
+    ],
+    conclusion: 'Use **controlled components** when React needs full real-time control over form data and validation; use **uncontrolled components** (with `useRef`) for simple inputs or file inputs.',
+  },
   {
     re: /\bstate\b.*\bhooks?\b|\bhooks?\b.*\bstate\b/i,
     title: 'State vs Hooks in React',

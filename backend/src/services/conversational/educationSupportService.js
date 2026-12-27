@@ -325,9 +325,32 @@ export function findEducationRecord(query = '') {
   // Fast scoring across preindexed records (zero RegExp allocations!)
   const isActualComparison = /\b(?:differentiate|differences?\s+between|distinguish|compare|\bvs\b|versus|differ\s+from|different\s+from)\b/i.test(rawQuery);
   const asksExamWritingFormat = /\b(?:how\s+to\s+(?:write|format|present)|exam\s+tip|format\s+(?:for|of)|basis\s+column|paragraphs?\s+or\s+tables?)\b/i.test(rawQuery);
+  // Universal domain-conflict guard: if the user explicitly names a software/web stack, do NOT return unrelated school Physics/Chemistry/Biology/History/Civics/Geography records!
+  const hasWebFrameworkDomain = /\b(?:react|reactjs|next\.?js|angular|vue|vuejs|svelte|redux|tailwind|jsx|tsx|express\.?js|node\.?js|mongodb|graphql|typescript|webpack|vite|docker|kubernetes)\b/i.test(rawQuery);
+  const UNRELATED_FOR_WEB_STACK = new Set(['Physics', 'Chemistry', 'Biology', 'History', 'Geography', 'Civics', 'Political Science', 'Environmental Studies', 'Economics', 'Tamil', 'Hindi', 'English']);
+
+  const GENERIC_CROSS_DOMAIN_WORDS = new Set([
+    'component', 'components', 'state', 'states', 'hook', 'hooks', 'model', 'models',
+    'class', 'classes', 'function', 'functions', 'variable', 'variables', 'memory',
+    'speed', 'rate', 'field', 'fields', 'force', 'power', 'work', 'energy', 'system',
+    'systems', 'network', 'networks', 'table', 'chart', 'graph', 'tree', 'node', 'nodes',
+    'list', 'set', 'map', 'key', 'keys', 'value', 'values', 'type', 'types', 'object',
+    'objects', 'method', 'methods', 'property', 'properties', 'event', 'events', 'error',
+    'errors', 'data', 'code', 'file', 'line', 'lines', 'point', 'points', 'controlled',
+  ]);
+
   for (const entry of idx.preindexed) {
     if (isActualComparison && !asksExamWritingFormat && entry.rec.topic === 'Answer Writing') continue;
+    if (hasWebFrameworkDomain && UNRELATED_FOR_WEB_STACK.has(entry.rec.subject)) continue;
     const sc = scorePreindexed(entry, normCandidate, genericStripped, queryTokens, hasCatExamCue, rawQuery);
+    // Prevent a single generic cross-domain keyword from triggering a false-positive hit on a multi-word query
+    if (sc < 90 && queryTokens.length >= 2) {
+      const meaningfulMatches = queryTokens.filter((qt) =>
+        !GENERIC_CROSS_DOMAIN_WORDS.has(qt) &&
+        (entry.titleTokens.includes(qt) || (entry.rec.searchKeywords || []).some((k) => String(k).toLowerCase().includes(qt)))
+      );
+      if (meaningfulMatches.length === 0) continue;
+    }
     if (sc > bestScore) {
       best = entry.rec;
       bestScore = sc;
