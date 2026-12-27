@@ -681,16 +681,19 @@ function getTopicById(id) {
 export function findKnowledgeTopic(query = '') {
   const lower = String(query || '').toLowerCase();
   const normalizedCandidates = getNormalizedConceptCandidates(query);
-  // 0. Check normalized prepositional/inverted concept candidates FIRST (e.g., "hooks in react" -> "react hooks", "components in react" -> "react component")
-  for (const cand of normalizedCandidates) {
-    if (!cand || cand === lower || cand.split(' ').length < 2) continue;
-    const normConcept = findConceptByPhrase(cand);
-    if (normConcept) {
-      return { id: normConcept.id, entry: adaptConceptEntry(normConcept) };
-    }
-    for (const [id, entry] of Object.entries(KNOWLEDGE_TOPICS)) {
-      if ((entry.aliases || []).some((a) => a.toLowerCase() === cand)) {
-        return { id, entry };
+  // 0. Check inverted technical prepositional candidates FIRST ONLY (e.g., "hooks in react" -> "react hooks", "components in react" -> "react component")
+  // Never drop domain context like "in biology" or override multi-example KNOWLEDGE_TOPICS!
+  if (/\b(?:in|of)\s+(?:react|javascript|typescript|java|python|node|css|html|sql|git|docker|kubernetes)\b/i.test(lower)) {
+    const invertedOnly = normalizedCandidates.filter((c) => /^(?:react|javascript|typescript|java|python|node|css|html|sql|git|docker|kubernetes)\s+/i.test(c));
+    for (const cand of invertedOnly) {
+      for (const [id, entry] of Object.entries(KNOWLEDGE_TOPICS)) {
+        if ((entry.aliases || []).some((a) => a.toLowerCase() === cand)) {
+          return { id, entry };
+        }
+      }
+      const normConcept = findConceptByPhrase(cand);
+      if (normConcept) {
+        return { id: normConcept.id, entry: adaptConceptEntry(normConcept) };
       }
     }
   }
