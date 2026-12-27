@@ -15,6 +15,7 @@
 import { findEntityEntry } from './conceptKnowledgeLoader.js';
 import { findGeneralRecord } from './generalSupportService.js';
 import { findSocietyRecord } from './societySupportService.js';
+import { answerEntertainmentQuery } from './entertainmentSupportService.js';
 
 const QUESTION_WRAPPER_RE = /^(?:please\s+|can\s+you\s+|could\s+you\s+|would\s+you\s+|i\s+want\s+to\s+(?:know|understand|learn)\s+)*(?:what\s+(?:is|are|was|were)(?:\s+(?:the\s+meaning\s+of|meant\s+by|a|an|the))?|what\s+does|explain|tell\s+me\s+(?:about|what)|define|meaning\s+of|describe|how\s+(?:does|do))\s+/i;
 
@@ -604,9 +605,25 @@ export function handleUniversalHighPrecisionQuery(rawText = '', convState = {}) 
     }
   }
 
-  // 0g. Facet- & pronoun-aware Entity Biography / History / Contributions / Teachings / Significance / Summary!
+  // 0f-2. Context follow-up: "Explain its rules." after Cricket / Football / sports!
   const facet = detectEntityFacet(raw);
-  const pronounFollow = /\b(?:his|her|their|its|he|she|this\s+(?:great\s+)?personality)\b/i.test(lower)
+  if (facet === 'rules' && /\b(?:its|this|that)\b/i.test(lower) && convState?.lastTopicTitle) {
+    const sportName = String(convState.lastTopicTitle).replace(/\s*\([^)]*\)\s*/g, ' ').trim();
+    const sportRules = answerEntertainmentQuery(`${sportName} rules`, convState, { allowFallbackMatch: true });
+    if (sportRules && sportRules.handled) {
+      return {
+        handled: true,
+        conversationalIntent: 'EDUCATIONAL_QUESTION',
+        topicId: sportRules.topicId,
+        topicTitle: sportRules.topicTitle,
+        response: sportRules.answer,
+        listedItems: [],
+      };
+    }
+  }
+
+  // 0g. Facet- & pronoun-aware Entity Biography / History / Contributions / Teachings / Significance / Summary!
+  const pronounFollow = /\b(?:his|her|their|its|him|he|she|this\s+(?:great\s+)?personality)\b/i.test(lower)
     && Boolean(convState?.lastTopicTitle);
   const isEntityFacetQuery = pronounFollow && ['contributions', 'teachings', 'significance', 'summary', 'history', 'biography'].includes(facet);
   if (isEntityFacetQuery) {
@@ -627,10 +644,13 @@ export function handleUniversalHighPrecisionQuery(rawText = '', convState = {}) 
   // Explicit named-entity question with any paraphrase ("Tell me the life history of X", "What were X's contributions?", "Why is X remembered?", "Explain X's biography")
   const explicitEntityMatch =
     raw.match(/^\s*(?:can\s+you\s+)?(?:tell\s+me\s+|explain\s+|what\s+(?:is|are|were)\s+)?(?:the\s+)?(?:life\s+)?(?:history|biography|life|teachings|contributions|achievements|legacy)\s+of\s+(?:the\s+)?([A-Za-z0-9 .,'’-]{2,60})\s*[?.!]*$/i)
-    || raw.match(/^\s*(?:who\s+(?:is|was)|tell\s+me\s+about|i\s+want\s+to\s+know\s+about|give\s+me\s+information\s+about|what\s+did|why\s+is|explain)\s+(?:the\s+)?([A-Z][A-Za-z0-9 .,'’-]{2,50}?)(?:'s\s+(?:biography|teachings|contributions|life|history))?(?:\s+(?:do|famous|remembered|important.*))?\s*[?.!]*$/);
+    || raw.match(/^\s*(?:who\s+(?:is|was)|tell\s+me\s+about|can\s+you\s+tell\s+me\s+about|i\s+want\s+to\s+know\s+about|give\s+me\s+information\s+about|what\s+did|why\s+is|explain)\s+(?:the\s+)?([A-Za-z0-9 .,'’-]{2,60})\s*[?.!]*$/i);
   if (explicitEntityMatch) {
-    const subject = explicitEntityMatch[1].replace(/'s\b.*$/i, '').replace(/\s+(?:remembered|famous|important.*)$/i, '').trim();
-    if (subject && !/^(?:history|school|science|world|india|react|dom|javascript|python|java|node|quantum|statistics|eda|this|that|it)$/i.test(subject)) {
+    const subject = explicitEntityMatch[1]
+      .replace(/['’]s\s*(?:biography|teachings|contributions|life|history|achievements|legacy)?$/i, '')
+      .replace(/\s+(?:do|famous|remembered|important.*|biography|teachings|contributions)$/i, '')
+      .trim();
+    if (subject && !/^(?:history|school|science|world|india|react|dom|javascript|python|java|node|quantum|statistics|eda|this|that|it|him|her|his|their|them)$/i.test(subject)) {
       const resolved = resolveEntityOrHistory(subject);
       if (resolved) {
         return {
